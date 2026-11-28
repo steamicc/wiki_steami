@@ -1,0 +1,726 @@
+// Rapport de parité MicroPython / Arduino.
+//
+// Apparie les pages de docs/software/micropython/ et docs/software/arduino/
+// par chemin relatif, compare pour chaque paire les sections (titres ## et ###)
+// et les fonctions appelées dans le code, puis écrit :
+//   - docs/software/parite.md, page du wiki hors menu (générée, ignorée par git) ;
+//   - src/data/jumelles.json, lu par le sélecteur BasculeLangage : pour chaque
+//     page, l'adresse de sa jumelle et les ancres sûres de cette jumelle ;
+//   - un résumé dans $GITHUB_STEP_SUMMARY quand la variable existe.
+//
+// Un écart n'est jamais une erreur : le script sort toujours en 0. Il ne lie
+// que des pages qu'il vient de lire et des ancres dont il connaît l'identifiant
+// exact (calculé comme Docusaurus), pour ne jamais casser le build.
+//
+// Lancer : node scripts/parite.mjs [--site <racine du wiki>]
+// (dernière étape de npm run prebuild, après la récupération de .external/).
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { createSlugger, parseMarkdownHeadingId } = require('@docusaurus/utils');
+const yaml = require('js-yaml');
+const { resolveAllowedPath, stripSampleHeader } = require('../plugins/remark-code-file.js');
+
+export const LANGAGES = ['micropython', 'arduino'];
+const NOMS_LANGAGES = { micropython: 'MicroPython', arduino: 'Arduino' };
+
+// Dossiers sortis de l'appariement par règle (chemins relatifs au langage).
+const EXCLUS = { micropython: [], arduino: ['exemples/'] };
+
+// Petits mots ignorés pour rapprocher deux titres écrits autrement.
+const MOTS_VIDES = new Set([
+  'et',
+  'de',
+  'la',
+  'le',
+  'les',
+  'des',
+  'du',
+  'en',
+  'a',
+  'au',
+  'aux',
+  'l',
+  'd',
+]);
+
+// Mots qui désignent la même chose d'un langage à l'autre : la page MicroPython
+// parle de « pilote », la page Arduino de « driver ».
+const SYNONYMES = { driver: 'pilote', drivers: 'pilotes' };
+
+// Langages des blocs de code dont les fonctions sont comparées.
+const LANGAGES_CODE = new Set(['python', 'py', 'micropython', 'cpp', 'c', 'c++', 'arduino', 'ino']);
+
+// Mots du langage et fonctions standard : jamais signalés comme écarts.
+export const EXCLUSIONS = [
+  // Python
+  'print',
+  'range',
+  'len',
+  'int',
+  'float',
+  'str',
+  'bool',
+  'abs',
+  'min',
+  'max',
+  'round',
+  'sleep',
+  'sleep_ms',
+  'sleep_us',
+  'ticks_ms',
+  'ticks_us',
+  'ticks_diff',
+  'def',
+  'elif',
+  'not',
+  'and',
+  'or',
+  'in',
+  'return',
+  'lambda',
+  'assert',
+  // Fonctions natives de Python, ajoutées après le premier rapport
+  'format',
+  'hex',
+  'bytes',
+  'bytearray',
+  'enumerate',
+  'sorted',
+  'type',
+  'open',
+  'items',
+  'get',
+  'append',
+  'pop',
+  'rstrip',
+  'decode',
+  'isnan',
+  'SystemExit',
+  // Bus et broches : module machine d'un côté, Wire et SPI de l'autre
+  'I2C',
+  'SPI',
+  'Pin',
+  'Wire',
+  // C / C++ / Arduino
+  'snprintf',
+  'lroundf',
+  'setup',
+  'loop',
+  'delay',
+  'delayMicroseconds',
+  'millis',
+  'micros',
+  'begin',
+  'Serial',
+  'println',
+  'printf',
+  'F',
+  'sizeof',
+  'switch',
+  // Communs
+  'if',
+  'for',
+  'while',
+];
+
+// ---------------------------------------------------------------------------
+// Lecture des pages
+
+/** Sépare le front matter (objet) du corps d'une page. */
+export function lireFrontMatter(md) {
+  const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!m) return { frontMatter: {}, corps: md };
+  let frontMatter = {};
+  try {
+    frontMatter = yaml.load(m[1]) || {};
+  } catch {
+    frontMatter = {};
+  }
+  return { frontMatter, corps: md.slice(m[0].length) };
+}
+
+/**
+ * Découpe le corps d'une page en lignes hors code et en blocs de code clôturés.
+ * Renvoie { lignes: string[], blocs: [{ langage, meta, contenu }] }.
+ */
+function decouper(md) {
+  const lignes = [];
+  const blocs = [];
+  let bloc = null;
+  for (const ligne of md.split(/\r?\n/)) {
+    if (bloc) {
+      const fin = ligne.match(/^\s*(`{3,}|~{3,})\s*$/);
+      if (fin && fin[1][0] === bloc.clotureCar && fin[1].length >= bloc.clotureLong) {
+        blocs.push({ langage: bloc.langage, meta: bloc.meta, contenu: bloc.contenu.join('\n') });
+        bloc = null;
+      } else {
+        bloc.contenu.push(ligne.slice(Math.min(bloc.retrait, ligne.search(/\S|$/))));
+      }
+      continue;
+    }
+    const debut = ligne.match(/^(\s*)(`{3,}|~{3,})\s*([^\s`]*)\s*(.*)$/);
+    if (debut) {
+      bloc = {
+        retrait: debut[1].length,
+        clotureCar: debut[2][0],
+        clotureLong: debut[2].length,
+        langage: debut[3].toLowerCase(),
+        meta: debut[4],
+        contenu: [],
+      };
+      continue;
+    }
+    lignes.push(ligne);
+  }
+  return { lignes, blocs };
+}
+
+// Caractères qui rendent incertain l'identifiant calculé d'un titre (JSX,
+// lien, emphase, échappement) : un tel titre n'est jamais lié.
+const DOUTEUX = /[<>{}[\]*_\\&]/;
+
+/**
+ * Titres de la page, dans l'ordre, avec l'identifiant que Docusaurus leur
+ * donne : [{ niveau, titre, id, sure }]. `sure` est faux quand le titre porte
+ * une syntaxe dont le texte affiché est incertain.
+ */
+export function ancresPage(md) {
+  const { corps } = lireFrontMatter(md);
+  const slugger = createSlugger();
+  const ancres = [];
+  for (const ligne of decouper(corps).lignes) {
+    const m = ligne.match(/^ {0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$/);
+    if (!m) continue;
+    const { text, id } = parseMarkdownHeadingId(m[2]);
+    const titre = text.trim();
+    if (id) {
+      ancres.push({
+        niveau: m[1].length,
+        titre,
+        id: slugger.slug(id, { maintainCase: true }),
+        sure: true,
+      });
+      continue;
+    }
+    const horsCode = titre.replace(/`[^`]*`/g, '');
+    const texte = titre.replace(/`([^`]*)`/g, '$1');
+    ancres.push({
+      niveau: m[1].length,
+      titre,
+      id: slugger.slug(texte),
+      sure: !DOUTEUX.test(horsCode),
+    });
+  }
+  return ancres;
+}
+
+// ---------------------------------------------------------------------------
+// Appariement
+
+function pagesDe(dossier) {
+  if (!fs.existsSync(dossier)) return [];
+  const pages = [];
+  for (const entree of fs.readdirSync(dossier, { recursive: true, withFileTypes: true })) {
+    if (!entree.isFile() || !/\.mdx?$/.test(entree.name)) continue;
+    const parent = entree.parentPath ?? entree.path;
+    pages.push(path.relative(dossier, path.join(parent, entree.name)).split(path.sep).join('/'));
+  }
+  return pages.sort();
+}
+
+function voulueSeule(fichier) {
+  const { frontMatter } = lireFrontMatter(fs.readFileSync(fichier, 'utf-8'));
+  return frontMatter.jumelle === 'aucune';
+}
+
+/**
+ * Apparie les pages des deux langages par chemin relatif sous
+ * `racineDocs/<langage>/`. Les pages `jumelle: aucune` vont dans `voulues`,
+ * celles des dossiers exclus (arduino/exemples/) dans `exclues`.
+ */
+export function apparier(racineDocs) {
+  const pages = {};
+  const voulues = { micropython: [], arduino: [] };
+  const exclues = [];
+  for (const langage of LANGAGES) {
+    pages[langage] = [];
+    for (const relatif of pagesDe(path.join(racineDocs, langage))) {
+      if (EXCLUS[langage].some((dossier) => relatif.startsWith(dossier))) {
+        exclues.push(relatif);
+      } else if (voulueSeule(path.join(racineDocs, langage, relatif))) {
+        voulues[langage].push(relatif);
+      } else {
+        pages[langage].push(relatif);
+      }
+    }
+  }
+  const arduino = new Set(pages.arduino);
+  const micropython = new Set(pages.micropython);
+  const paires = pages.micropython
+    .filter((relatif) => arduino.has(relatif))
+    .map((relatif) => ({ micropython: relatif, arduino: relatif }));
+  const seules = {
+    micropython: pages.micropython.filter((relatif) => !arduino.has(relatif)),
+    arduino: pages.arduino.filter((relatif) => !micropython.has(relatif)),
+  };
+  return { paires, seules, voulues, exclues: exclues.sort() };
+}
+
+// ---------------------------------------------------------------------------
+// Sections
+
+/** Minuscules, sans accents ni ponctuation, espaces simples. */
+export function normaliserTitre(texte) {
+  return texte
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[’'\s/_-]+/g, ' ')
+    .replace(/[^a-z0-9 ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Mots significatifs d'un titre (sans « et », « de », « la »…). */
+export function motsTitre(texte) {
+  return new Set(
+    normaliserTitre(texte)
+      .split(' ')
+      .filter((mot) => mot && !MOTS_VIDES.has(mot))
+      .map((mot) => SYNONYMES[mot] ?? mot),
+  );
+}
+
+function memesMots(a, b) {
+  if (a.size === 0 || a.size !== b.size) return false;
+  for (const mot of a) if (!b.has(mot)) return false;
+  return true;
+}
+
+function sectionsDe(md) {
+  return ancresPage(md)
+    .filter((a) => a.niveau === 2 || a.niveau === 3)
+    .map(({ titre, id, sure }) => ({ titre, ancre: id, sure }));
+}
+
+/**
+ * Compare les sections (## et ###) de deux pages. `seulesA` et `seulesB` sont
+ * les titres déclarés présents d'un seul côté (`parite_sections_seules`).
+ */
+export function comparerSections(mdA, mdB, seulesA = [], seulesB = []) {
+  const sectionsA = sectionsDe(mdA);
+  const restantesB = sectionsDe(mdB);
+  const communes = [];
+  const nonTrouvees = [];
+
+  // Deux passes : titres normalisés égaux d'abord, mêmes mots ensuite, pour
+  // qu'un titre exact ne soit pas pris par un rapprochement plus lâche.
+  const passes = [
+    (a, b) => normaliserTitre(a.titre) === normaliserTitre(b.titre),
+    (a, b) => memesMots(motsTitre(a.titre), motsTitre(b.titre)),
+  ];
+  let restantesA = sectionsA;
+  for (const egales of passes) {
+    nonTrouvees.length = 0;
+    for (const a of restantesA) {
+      const i = restantesB.findIndex((b) => egales(a, b));
+      if (i === -1) {
+        nonTrouvees.push(a);
+        continue;
+      }
+      const [b] = restantesB.splice(i, 1);
+      communes.push({ a: a.titre, b: b.titre, ancreA: a.ancre, ancreB: b.ancre });
+    }
+    restantesA = [...nonTrouvees];
+  }
+
+  const declarees = (liste) => new Set(liste.map(normaliserTitre));
+  const vouluesA = declarees(seulesA);
+  const vouluesB = declarees(seulesB);
+  const voulues = [];
+  const trier = (sections, voulue, cote) =>
+    sections.filter((s) => {
+      if (!voulue.has(normaliserTitre(s.titre))) return true;
+      voulues.push({ cote, ...s });
+      return false;
+    });
+  const seulementA = trier(restantesA, vouluesA, 'a');
+  const seulementB = trier(restantesB, vouluesB, 'b');
+  return { communes, seulementA, seulementB, voulues };
+}
+
+// ---------------------------------------------------------------------------
+// Fonctions
+
+/** Nom de fonction rapproché entre conventions : minuscules, sans `_`. */
+export function nomFonction(identifiant) {
+  return identifiant.replace(/_/g, '').toLowerCase();
+}
+
+function nettoyerCode(code) {
+  return code
+    .replace(/("""|''')[\s\S]*?\1/g, ' ')
+    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, '""')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/(?:#|\/\/).*$/gm, '');
+}
+
+function fonctionsDe(code, exclusions) {
+  const noms = new Set();
+  for (const m of nettoyerCode(code).matchAll(/([A-Za-z_][A-Za-z0-9_]*)\s*\(/g)) {
+    const nom = nomFonction(m[1]);
+    if (!exclusions.has(nom)) noms.add(nom);
+  }
+  return noms;
+}
+
+/** Fonctions appelées (`nom(`) d'un seul côté ou des deux, noms rapprochés. */
+export function comparerFonctions(codeA, codeB, exclusions = EXCLUSIONS) {
+  const exclus = new Set(exclusions.map(nomFonction));
+  const a = fonctionsDe(codeA, exclus);
+  const b = fonctionsDe(codeB, exclus);
+  return {
+    communes: [...a].filter((nom) => b.has(nom)).sort(),
+    seulementA: [...a].filter((nom) => !b.has(nom)).sort(),
+    seulementB: [...b].filter((nom) => !a.has(nom)).sort(),
+  };
+}
+
+/**
+ * Code d'une page : ses blocs Python ou C++, plus le contenu des blocs `file=`
+ * résolus comme plugins/remark-code-file.js (relatifs à la racine du wiki).
+ * Un fichier absent ou refusé va dans `nonLus`, sans exception.
+ */
+export function lireCode(_cheminPage, md, racineSite = process.cwd()) {
+  const morceaux = [];
+  const nonLus = [];
+  for (const bloc of decouper(lireFrontMatter(md).corps).blocs) {
+    if (!LANGAGES_CODE.has(bloc.langage)) continue;
+    const fichier = bloc.meta.match(/(?:^|\s)file=(\S+)/);
+    if (!fichier) {
+      morceaux.push(bloc.contenu);
+      continue;
+    }
+    try {
+      const absolu = resolveAllowedPath(fichier[1], racineSite, 'parite');
+      morceaux.push(
+        stripSampleHeader(fs.readFileSync(absolu, 'utf-8'), path.normalize(fichier[1])),
+      );
+    } catch {
+      nonLus.push(fichier[1]);
+    }
+  }
+  return { code: morceaux.join('\n'), nonLus };
+}
+
+// ---------------------------------------------------------------------------
+// Sorties
+
+/** Adresse de la page : …/capteurs/index.md → /docs/software/<langage>/capteurs. */
+export function adressePage(langage, relatif) {
+  const sansExt = relatif.replace(/\.mdx?$/, '');
+  const chemin = sansExt === 'index' ? '' : sansExt.replace(/\/index$/, '');
+  return `/docs/software/${langage}${chemin ? `/${chemin}` : ''}`;
+}
+
+// Texte d'un titre dans une page MDX : échappe la syntaxe hors code en ligne.
+function texteMd(titre) {
+  return titre
+    .split(/(`[^`]*`)/)
+    .map((morceau, i) => (i % 2 ? morceau : morceau.replace(/([\\*_[\]<>{}|])/g, '\\$1')))
+    .join('');
+}
+
+function lienPage(langage, relatif, texte = relatif) {
+  return `[${texteMd(texte)}](./${langage}/${relatif})`;
+}
+
+function lienSection(langage, relatif, section) {
+  if (!section.sure) return texteMd(section.titre);
+  return `[${texteMd(section.titre)}](./${langage}/${relatif}#${section.ancre})`;
+}
+
+function analyser(site) {
+  const racineDocs = path.join(site, 'docs', 'software');
+  const appariement = apparier(racineDocs);
+  const lire = (langage, relatif) =>
+    fs.readFileSync(path.join(racineDocs, langage, relatif), 'utf-8');
+
+  const paires = appariement.paires.map(({ micropython, arduino }) => {
+    const mdA = lire('micropython', micropython);
+    const mdB = lire('arduino', arduino);
+    const seules = (md) =>
+      [].concat(lireFrontMatter(md).frontMatter.parite_sections_seules ?? []).map(String);
+    const sections = comparerSections(mdA, mdB, seules(mdA), seules(mdB));
+    const codeA = lireCode(`docs/software/micropython/${micropython}`, mdA, site);
+    const codeB = lireCode(`docs/software/arduino/${arduino}`, mdB, site);
+    const fonctions = comparerFonctions(codeA.code, codeB.code, EXCLUSIONS);
+    return {
+      micropython,
+      arduino,
+      ancresA: ancresPage(mdA),
+      ancresB: ancresPage(mdB),
+      sections,
+      fonctions,
+      nonLus: { micropython: codeA.nonLus, arduino: codeB.nonLus },
+    };
+  });
+  return { ...appariement, paires };
+}
+
+function avecEcart(p) {
+  return (
+    p.sections.seulementA.length +
+      p.sections.seulementB.length +
+      p.fonctions.seulementA.length +
+      p.fonctions.seulementB.length +
+      p.nonLus.micropython.length +
+      p.nonLus.arduino.length >
+    0
+  );
+}
+
+export function totaux(analyse) {
+  const somme = (f) => analyse.paires.reduce((n, p) => n + f(p), 0);
+  return {
+    paires: analyse.paires.length,
+    pairesAvecEcart: analyse.paires.filter(avecEcart).length,
+    seulesMicropython: analyse.seules.micropython.length,
+    seulesArduino: analyse.seules.arduino.length,
+    voulues: analyse.voulues.micropython.length + analyse.voulues.arduino.length,
+    exclues: analyse.exclues.length,
+    sectionsSeules: somme((p) => p.sections.seulementA.length + p.sections.seulementB.length),
+    sectionsVoulues: somme((p) => p.sections.voulues.length),
+    fonctionsSeules: somme((p) => p.fonctions.seulementA.length + p.fonctions.seulementB.length),
+    nonLus: somme((p) => p.nonLus.micropython.length + p.nonLus.arduino.length),
+  };
+}
+
+function tableauTotaux(t) {
+  return [
+    '| Mesure | Nombre |',
+    '| --- | --- |',
+    `| Paires de pages jumelles | ${t.paires} |`,
+    `| Paires avec au moins un écart | ${t.pairesAvecEcart} |`,
+    `| Pages MicroPython sans jumelle | ${t.seulesMicropython} |`,
+    `| Pages Arduino sans jumelle | ${t.seulesArduino} |`,
+    `| Pages voulues sans jumelle | ${t.voulues} |`,
+    `| Sections présentes d'un seul côté | ${t.sectionsSeules} |`,
+    `| Sections voulues d'un seul côté | ${t.sectionsVoulues} |`,
+    `| Fonctions citées d'un seul côté | ${t.fonctionsSeules} |`,
+    `| Fichiers de code non lus | ${t.nonLus} |`,
+  ];
+}
+
+function listePages(langage, pages) {
+  return pages.length ? pages.map((relatif) => `- ${lienPage(langage, relatif)}`) : ['Aucune.'];
+}
+
+function fonctionsMd(noms) {
+  return noms.map((nom) => `\`${nom}\``).join(', ');
+}
+
+export function pageRapport(analyse) {
+  const t = totaux(analyse);
+  const l = [
+    '---',
+    'title: Parité MicroPython / Arduino',
+    'description: Écarts entre les pages MicroPython et Arduino du wiki, calculés à chaque build.',
+    'unlisted: true',
+    '---',
+    '',
+    '<!-- Page générée par scripts/parite.mjs à chaque build : ne pas la modifier à la main. -->',
+    '',
+    '# Parité MicroPython / Arduino',
+    '',
+    'Cette page compare les pages MicroPython et Arduino du wiki qui portent le même chemin. ' +
+      "Elle est recalculée à chaque build. Un écart n'est pas une erreur : il signale une section " +
+      'ou une fonction présente dans un seul langage, à vérifier.',
+    '',
+    '## Totaux',
+    '',
+    ...tableauTotaux(t),
+    '',
+    `Le dossier \`arduino/exemples/\` (${t.exclues} pages) sort de l'appariement par règle.`,
+    '',
+    '## Pages sans jumelle',
+    '',
+    '### Seulement en MicroPython',
+    '',
+    ...listePages('micropython', analyse.seules.micropython),
+    '',
+    '### Seulement en Arduino',
+    '',
+    ...listePages('arduino', analyse.seules.arduino),
+    '',
+    '### Voulues sans jumelle',
+    '',
+    'Pages marquées `jumelle: aucune` dans leur front matter.',
+    '',
+    ...[
+      ...analyse.voulues.micropython.map((r) => `- MicroPython : ${lienPage('micropython', r)}`),
+      ...analyse.voulues.arduino.map((r) => `- Arduino : ${lienPage('arduino', r)}`),
+    ],
+    ...(t.voulues ? [] : ['Aucune.']),
+    '',
+    '## Paires avec des écarts',
+    '',
+  ];
+
+  const ecarts = analyse.paires.filter(avecEcart);
+  if (!ecarts.length) l.push('Aucune.', '');
+  for (const p of ecarts) {
+    l.push(`### ${texteMd(p.micropython.replace(/\.mdx?$/, ''))}`, '');
+    l.push(
+      `${lienPage('micropython', p.micropython, 'MicroPython')} · ${lienPage('arduino', p.arduino, 'Arduino')}. ` +
+        `Sections communes : ${p.sections.communes.length}, fonctions communes : ${p.fonctions.communes.length}.`,
+      '',
+    );
+    const lignes = [];
+    if (p.sections.seulementA.length)
+      lignes.push(
+        `- Sections seulement en MicroPython : ${p.sections.seulementA.map((s) => lienSection('micropython', p.micropython, s)).join(' ; ')}`,
+      );
+    if (p.sections.seulementB.length)
+      lignes.push(
+        `- Sections seulement en Arduino : ${p.sections.seulementB.map((s) => lienSection('arduino', p.arduino, s)).join(' ; ')}`,
+      );
+    if (p.fonctions.seulementA.length)
+      lignes.push(`- Fonctions seulement en MicroPython : ${fonctionsMd(p.fonctions.seulementA)}`);
+    if (p.fonctions.seulementB.length)
+      lignes.push(`- Fonctions seulement en Arduino : ${fonctionsMd(p.fonctions.seulementB)}`);
+    for (const langage of LANGAGES)
+      if (p.nonLus[langage].length)
+        lignes.push(
+          `- Fichiers de code non lus (${NOMS_LANGAGES[langage]}) : ${p.nonLus[langage].map((f) => `\`${f}\``).join(', ')}`,
+        );
+    l.push(...lignes, '');
+  }
+
+  const voulues = analyse.paires.filter((p) => p.sections.voulues.length);
+  l.push('## Sections voulues d’un seul côté', '');
+  l.push('Sections déclarées dans `parite_sections_seules` du front matter.', '');
+  if (!voulues.length) l.push('Aucune.', '');
+  for (const p of voulues)
+    for (const s of p.sections.voulues) {
+      const langage = s.cote === 'a' ? 'micropython' : 'arduino';
+      const relatif = s.cote === 'a' ? p.micropython : p.arduino;
+      l.push(
+        `- ${NOMS_LANGAGES[langage]} : ${lienSection(langage, relatif, s)} (${lienPage(langage, relatif)})`,
+      );
+    }
+  if (voulues.length) l.push('');
+
+  const sansEcart = analyse.paires.filter((p) => !avecEcart(p));
+  l.push('## Paires sans écart', '');
+  l.push(
+    ...(sansEcart.length
+      ? sansEcart.map(
+          (p) =>
+            `- ${texteMd(p.micropython)} : ${lienPage('micropython', p.micropython, 'MicroPython')} · ${lienPage('arduino', p.arduino, 'Arduino')}`,
+        )
+      : ['Aucune.']),
+    '',
+  );
+  return l.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+
+/** Données du sélecteur : chaque page vers sa jumelle et les ancres sûres de celle-ci. */
+export function donneesJumelles(analyse) {
+  const donnees = {};
+  // Le titre de niveau 1 devient le titre de la page, sans identifiant dans le HTML.
+  const sures = (ancres) => [
+    ...new Set(ancres.filter((a) => a.sure && a.niveau > 1).map((a) => a.id)),
+  ];
+  for (const p of analyse.paires) {
+    const a = adressePage('micropython', p.micropython);
+    const b = adressePage('arduino', p.arduino);
+    donnees[a] = { jumelle: b, ancres: sures(p.ancresB) };
+    donnees[b] = { jumelle: a, ancres: sures(p.ancresA) };
+  }
+  return donnees;
+}
+
+export function resume(analyse) {
+  const t = totaux(analyse);
+  const l = ['## Parité MicroPython / Arduino', '', ...tableauTotaux(t), ''];
+  const ecarts = analyse.paires.filter(avecEcart);
+  if (ecarts.length) {
+    l.push(
+      '| Paire | Sections seules (MP / Ard.) | Fonctions seules (MP / Ard.) | Non lus |',
+      '| --- | --- | --- | --- |',
+    );
+    for (const p of ecarts)
+      l.push(
+        `| ${p.micropython} | ${p.sections.seulementA.length} / ${p.sections.seulementB.length} | ` +
+          `${p.fonctions.seulementA.length} / ${p.fonctions.seulementB.length} | ` +
+          `${p.nonLus.micropython.length + p.nonLus.arduino.length} |`,
+      );
+    l.push('');
+  }
+  l.push('Détail : page `/docs/software/parite` du site construit.', '');
+  return l.join('\n');
+}
+
+// Sorties minimales quand l'analyse échoue : le sélecteur et le lien vers la
+// page du rapport restent valides.
+function secours(site) {
+  const page = path.join(site, 'docs', 'software', 'parite.md');
+  const json = path.join(site, 'src', 'data', 'jumelles.json');
+  fs.mkdirSync(path.dirname(json), { recursive: true });
+  fs.writeFileSync(
+    page,
+    [
+      '---',
+      'title: Parité MicroPython / Arduino',
+      'unlisted: true',
+      '---',
+      '',
+      '# Parité MicroPython / Arduino',
+      '',
+      "Le rapport n'a pas pu être calculé lors de ce build : voir le journal de `scripts/parite.mjs`.",
+      '',
+    ].join('\n'),
+  );
+  fs.writeFileSync(json, '{}\n');
+}
+
+export function main(site) {
+  const analyse = analyser(site);
+  const page = path.join(site, 'docs', 'software', 'parite.md');
+  const json = path.join(site, 'src', 'data', 'jumelles.json');
+  fs.mkdirSync(path.dirname(json), { recursive: true });
+  fs.writeFileSync(page, pageRapport(analyse));
+  fs.writeFileSync(json, `${JSON.stringify(donneesJumelles(analyse), null, 2)}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY)
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume(analyse));
+  const t = totaux(analyse);
+  console.log(
+    `[parite] ${t.paires} paires (${t.pairesAvecEcart} avec écart), ` +
+      `${t.seulesMicropython + t.seulesArduino} pages sans jumelle, ${t.nonLus} fichiers non lus`,
+  );
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const i = process.argv.indexOf('--site');
+  const site =
+    i !== -1
+      ? path.resolve(process.argv[i + 1])
+      : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  try {
+    main(site);
+  } catch (erreur) {
+    // Jamais bloquant : une page et des données vides laissent le build continuer.
+    console.warn(`[parite] rapport non calculé : ${erreur.stack || erreur}`);
+    try {
+      secours(site);
+    } catch (autre) {
+      console.warn(`[parite] sorties de secours non écrites : ${autre}`);
+    }
+  }
+  process.exitCode = 0;
+}

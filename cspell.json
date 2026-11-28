@@ -18,7 +18,8 @@
     ".external",
     ".docusaurus",
     "package-lock.json",
-    "static"
+    "static",
+    "docs/software/parite.md"
   ],
   "ignoreRegExpList": [
     "/(```[\\s\\S]*?```)/g",

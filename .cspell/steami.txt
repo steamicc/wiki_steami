@@ -251,3 +251,5 @@ lsusb
 cmsis
 rfcore
 usermod
+# Front matter du rapport de parité (parite_sections_seules)
+parite

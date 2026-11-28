@@ -2,6 +2,7 @@
 title: Essayer le code sur la carte
 sidebar_label: Essayer sur la carte
 sidebar_position: 1.5
+jumelle: aucune
 ---
 
 import TOCInline from '@theme/TOCInline';

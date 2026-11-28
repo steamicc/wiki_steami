@@ -1,6 +1,7 @@
 ---
 title: Développer les drivers (contributeurs)
 sidebar_position: 8
+jumelle: aucune
 ---
 
 # Développer les drivers avec PlatformIO
