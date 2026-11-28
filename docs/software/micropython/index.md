@@ -43,7 +43,7 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 
 ## Par fonction
 
-- [**Capteurs**](./capteurs) — Température, humidité, pression, mouvement, boussole, distance, lumière et batterie, avec la couche `steami`
+- [**Capteurs**](./capteurs) — Une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie), avec la couche `steami` puis le pilote du composant
 - [**Écran**](./ecran) — Dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c
 - [**Entrées et sorties**](./io) — Boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM)
 - [**Communication**](./communication) — Bluetooth, bus I2C et SPI, liaisons série (UART)
