@@ -39,7 +39,7 @@ L'exemple [**STeaMi → STEAMI_BOARD → Buttons**](./exemples/steami-board#butt
 
 ### Les appuis brefs entre deux appels
 
-Un croquis ne lit pas toujours les boutons à temps : il dessine sur l'écran, attend une mesure, ou fait un `delay()`. Depuis la v0.46.7 de la bibliothèque (PR [#322](https://github.com/steamicc/arduino-steami-lib/pull/322) et [#346](https://github.com/steamicc/arduino-steami-lib/pull/346) d'arduino-steami-lib), `SteamiButtons` retrouve quand même, à l'appel suivant, un appui bref fait entre deux appels, quel que soit le temps écoulé :
+Un croquis ne lit pas toujours les boutons à temps : il dessine sur l'écran, attend une mesure, ou fait un `delay()`. Depuis la v0.46.7 de la bibliothèque (PR [#322](https://github.com/steamicc/arduino-steami-lib/pull/322) d'arduino-steami-lib, arrivée en v0.46.0 pour A, B et MENU, puis [#346](https://github.com/steamicc/arduino-steami-lib/pull/346), en v0.46.7, pour `getPresses()` et le D-PAD), `SteamiButtons` retrouve quand même, à l'appel suivant, un appui bref fait entre deux appels, quel que soit le temps écoulé :
 
 - **A, B et MENU** : `begin()` met une interruption sur les deux fronts de chaque broche, qui fait l'anti-rebond au moment du front. Un appui bref donne, à l'appel suivant, `wasPressed()` et `wasReleased()` à `true`, et `isPressed()` à `false`. `getPresses()` compte chacun des appuis faits entre deux appels.
 - **D-PAD** : l'extenseur n'a pas d'interruption vers le microcontrôleur (sa broche `INT_EXPANDER`, PB0, partage la ligne d'interruption EXTI 0 avec MENU, PA0). Chaque appel lit le registre de capture de l'extenseur, qui garde le premier changement arrivé depuis la lecture précédente. Quand une lecture trouve un changement, l'appel relit l'extenseur 20 ms plus tard et ne garde que le niveau d'alors, pour ignorer les rebonds : cet appel dure 20 ms de plus, 40 ms au plus. Un appui bref sur une flèche donne alors la même chose que sur A. En revanche, **deux appuis sur les flèches entre deux lectures n'en donnent qu'un** : l'extenseur ne garde que le premier changement.
@@ -82,7 +82,9 @@ Un croquis qui met sa propre interruption (`attachInterrupt()`) sur `A_BUTTON`, 
 ```cpp
 // À partir de la v0.47.0 : un compteur global, et dans setup(), après boutons.begin() :
 uint32_t appuisHaut = 0;
-Steami.mcp23009e()->interruptOnFalling(MCP23009_BTN_UP, [] { appuisHaut++; });
+if (SteamiMCP23009E* e = Steami.mcp23009e()) {  // nullptr si l'extenseur ne répond pas
+  e->interruptOnFalling(MCP23009_BTN_UP, [] { appuisHaut++; });
+}
 ```
 
 Sans interruption vers le microcontrôleur, ces callbacks sont appelés pendant les appels de `SteamiButtons` (ou d'un `poll()` de l'extenseur) : la boucle du croquis doit continuer à lire les boutons.
