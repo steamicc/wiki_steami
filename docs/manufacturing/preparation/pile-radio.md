@@ -28,7 +28,7 @@ Le même passage fait l'[étape 3](./fus), puis enchaîne ([`tab_wireless_stack.
 
 Avec la v1.4.1, `Wireless stack v1.20.0 is now flashed !` marque la fin de l'installation : l'outil ne l'affiche qu'une fois la pile 1.20.0 relue en marche. Sur une V1c, `VERSION` a été envoyée de 5,19 à 5,25 s après `UPGRADE`, et il s'est écoulé de 36 à 43 s entre le clic sur **Start** et cette ligne (trois installations) : l'[étape 5](./micropython) peut suivre aussitôt. Si la pile ne tourne pas à la fin de la relecture alors que le FUS l'indique installée, l'outil envoie de lui-même `START` ; aucune commande n'est à envoyer à la main (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)).
 
-Deux avertissements `Delete attempt #1 failed. … Operation timed out` et `#2` sont apparus sous `Delete current wireless stack` lors des trois installations : ils n'ont pas empêché l'installation.
+Un ou deux avertissements (`Delete attempt #1 failed. … Operation timed out`, parfois suivi du même avec `#2`) sont apparus sous `Delete current wireless stack` à chaque installation (deux sur deux installations, un seul sur la troisième) : ils n'ont pas empêché l'installation.
 
 Avec la v1.4.0 et les versions antérieures, `Wireless stack is now flashed !` (sans numéro de version) s'affiche dès que le FUS a accepté la commande `UPGRADE`, avant la fin de l'installation : attendre alors encore une minute avant de débrancher la carte, d'appuyer sur **Reset** ou de lancer l'[étape 5](./micropython), dont la copie redémarre le STM32WB55.
 

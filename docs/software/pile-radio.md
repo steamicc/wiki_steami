@@ -110,7 +110,7 @@ Ce chemin reste valable pour tous les cas que le bouton ne traite pas, et pour u
 
    ![Fin du journal de DapLink-EasyFlash v1.4.1 : écriture de la pile vérifiée (Verified OK), commande UPGRADE envoyée, état FUS_STATE_IDLE sans erreur, vérification par VERSION au bout de 5 s, ligne « wireless stack v1.20.0 running », puis « Wireless stack v1.20.0 is now flashed ! »](/img/software/pile-radio-03-fin.png)
 
-   Plus haut dans le journal, sous `Delete current wireless stack`, deux avertissements orange peuvent apparaître : `Delete attempt #1 failed. … Operation timed out`, puis le même avec `#2`. Ils n'empêchent pas l'installation : ils sont apparus lors des trois installations réussies sur une V1c.
+   Plus haut dans le journal, sous `Delete current wireless stack`, un ou deux avertissements orange peuvent apparaître : `Delete attempt #1 failed. … Operation timed out`, parfois suivi du même avec `#2`. Ils n'empêchent pas l'installation : sur une V1c, ils sont apparus à chaque installation réussie (deux sur deux installations, un seul sur la troisième).
 
 6. Téléverser ensuite un programme ou le firmware MicroPython : l'outil laisse sur la carte son propre programme d'installation.
 
