@@ -137,6 +137,9 @@ class TestAppelDesRobots(unittest.TestCase):
                 self.assertEqual(app["with"]["repositories"], depots)
                 # La garde relance une fois un check exigé rouge (gh run rerun).
                 self.assertEqual(app["with"]["permission-actions"], "write")
+                # La garde rebase une PR en retard (gh pr update-branch --rebase) :
+                # sans Workflows, GitHub refuse le push si main a modifié un workflow.
+                self.assertEqual(app["with"]["permission-workflows"], "write")
                 self.assertEqual(app["with"]["permission-contents"], "write")
                 self.assertEqual(app["with"]["permission-pull-requests"], "write")
 
