@@ -3,7 +3,9 @@
 // vers la nouvelle adresse : un lien figé hors du dépôt, comme
 // …/arduino/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas,
 // arrive sur la même section de la nouvelle page.
-// Ignoré si build/ manque. Lancer : npm run build && node --test scripts/redirections-build.test.mjs
+// Ignoré si build/ manque, sauf avec EXIGER_BUILD=1 (étape « Test redirections »
+// de build.yml, après le build) : l'absence de build/ y fait alors échouer le test.
+// Lancer : npm run build && node --test scripts/redirections-build.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +16,8 @@ const require = createRequire(import.meta.url);
 const SITE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const BUILD = path.join(SITE, 'build');
 const redirections = require(path.join(SITE, 'redirections.js'));
-const sansBuild = !fs.existsSync(BUILD) && 'build/ absent : lancer npm run build';
+const exigerBuild = process.env.EXIGER_BUILD === '1';
+const sansBuild = !exigerBuild && !fs.existsSync(BUILD) && 'build/ absent : lancer npm run build';
 
 function echapper(texte) {
   return texte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

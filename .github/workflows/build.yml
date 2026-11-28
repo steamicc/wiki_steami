@@ -70,6 +70,15 @@ jobs:
           set -o pipefail
           npm run build 2>&1 | tee build.log
 
+      # Pages de redirection de redirections.js : elles existent dans build/ et
+      # recopient l'ancre et la requête. Le test est sauté dans test:js (build/
+      # absent à ce moment-là) ; ici, EXIGER_BUILD=1 refuse qu'il soit sauté.
+      - name: Test redirections
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          EXIGER_BUILD: '1'
+        run: node --test scripts/redirections-build.test.mjs
+
       # Lancé même si le build échoue : un exemple retiré ou renommé fait
       # échouer le build (fichier .ino introuvable), et cette vérification dit
       # lequel. Le prebuild du build a déjà écrit l'index des exemples.
