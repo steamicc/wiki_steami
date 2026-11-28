@@ -18,7 +18,7 @@ Sur cette page :
 ## Matériel
 
 - une sonde **ST-Link** (ST-LINK/V2 ou équivalent). Les scripts OpenOCD de DapLink-EasyFlash ([`configs/f1x-*.cfg`](https://github.com/steamicc/DapLink-EasyFlash/tree/main/configs)) chargent `interface/stlink.cfg` : une autre sonde (Black Magic Probe, J-Link) demanderait d'autres scripts ;
-- une **pince à pointes pogo** de 5 contacts au pas de 1,27 mm, reliée à la sonde, pour accéder au port SWD **J8** du STM32F103 sans rien souder : aucun connecteur n'est soudé sur J8 (voir [Port SWD](/docs/hardware/main-components/connectors/swd)) ;
+- une **pince à pointes pogo** pour accéder au port SWD **J8** du STM32F103 sans rien souder, puisque aucun connecteur n'y est soudé (voir [Port SWD](/docs/hardware/main-components/connectors/swd)). C'est une pince à ressort qui serre le bord de la carte et porte une plaquette de pointes pogo interchangeable : prendre la plaquette **au pas de 1,27 mm, en simple rangée** (les plaquettes au pas de 1,5, 2,0 ou 2,54 mm, ou en double rangée, ne tombent pas sur les trous de J8). Une plaquette de plus de 5 pointes convient : n'en relier que 5 à la sonde, en alignant la première sur la pastille carrée de J8 ;
 - un câble USB-C qui transporte les données ;
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases) : l'archive `xpack` de son système (Linux ou Windows), qui contient OpenOCD.
 
