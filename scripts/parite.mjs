@@ -6,9 +6,13 @@
 //   - docs/software/parite.md, page du wiki hors menu (générée, ignorée par git) ;
 //   - src/data/jumelles.json, lu par le sélecteur BasculeLangage : pour chaque
 //     page, l'adresse de sa jumelle et les ancres sûres de cette jumelle ;
-//   - un résumé dans $GITHUB_STEP_SUMMARY quand la variable existe.
+//   - un résumé dans $GITHUB_STEP_SUMMARY, seulement avec PARITE_RESUME=1
+//     (étape « Build site » de build.yml) et une seule fois par étape.
 //
-// Un écart n'est jamais une erreur : le script sort toujours en 0. Il ne lie
+// Un écart n'est jamais une erreur : le script sort toujours en 0, même si ses
+// dépendances manquent (chargées à la première utilisation, dans le try). Une
+// panne est signalée dans le journal et, sous GitHub Actions, par une
+// annotation « ::warning title=parite:: ». Il ne lie
 // que des pages qu'il vient de lire et des ancres dont il connaît l'identifiant
 // exact (calculé comme Docusaurus), pour ne jamais casser le build.
 //
@@ -20,9 +24,24 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const { createSlugger, parseMarkdownHeadingId } = require('@docusaurus/utils');
-const yaml = require('js-yaml');
-const { resolveAllowedPath, stripSampleHeader } = require('../plugins/remark-code-file.js');
+
+// Dépendances chargées à la première utilisation : une dépendance absente
+// lève une erreur dans le try du script au lieu d'empêcher son chargement.
+let deps = null;
+function dependances() {
+  if (!deps) {
+    const { createSlugger, parseMarkdownHeadingId } = require('@docusaurus/utils');
+    const { resolveAllowedPath, stripSampleHeader } = require('../plugins/remark-code-file.js');
+    deps = {
+      createSlugger,
+      parseMarkdownHeadingId,
+      yaml: require('js-yaml'),
+      resolveAllowedPath,
+      stripSampleHeader,
+    };
+  }
+  return deps;
+}
 
 export const LANGAGES = ['micropython', 'arduino'];
 const NOMS_LANGAGES = { micropython: 'MicroPython', arduino: 'Arduino' };
@@ -134,6 +153,9 @@ export const EXCLUSIONS = [
 export function lireFrontMatter(md) {
   const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return { frontMatter: {}, corps: md };
+  // Hors du try : une dépendance absente doit remonter, pas passer pour un
+  // front matter illisible.
+  const { yaml } = dependances();
   let frontMatter = {};
   try {
     frontMatter = yaml.load(m[1]) || {};
@@ -189,6 +211,7 @@ const DOUTEUX = /[<>{}[\]*_\\&]/;
  * une syntaxe dont le texte affiché est incertain.
  */
 export function ancresPage(md) {
+  const { createSlugger, parseMarkdownHeadingId } = dependances();
   const { corps } = lireFrontMatter(md);
   const slugger = createSlugger();
   const ancres = [];
@@ -369,16 +392,64 @@ function nettoyerCode(code) {
     .replace(/(?:#|\/\/).*$/gm, '');
 }
 
+// Types de base du C et d'Arduino : `void afficherCap(`, `int compter(`… sont
+// des définitions de la page, pas des appels.
+const TYPES_C =
+  'void|bool|boolean|int|long|short|char|float|double|byte|word|size_t|auto|u?int(?:8|16|32|64)_t';
+// Types qui commencent par une majuscule sans être une classe de la bibliothèque.
+const TYPES_STANDARD = new Set(['String']);
+
+// `Type nom(`, `Type nom;`, `Type nom =`… en début de ligne : définition d'une
+// fonction ou déclaration d'un objet. Le type est un type C ou une classe.
+const DECLARATION = new RegExp(
+  '^[ \\t]*(?:(?:static|inline|const|constexpr|volatile|unsigned|signed|extern)\\s+)*' +
+    `(${TYPES_C}|[A-Z]\\w*(?:::\\w+)*)(?:<[^>\\n]*>)?[ \\t*&]+([A-Za-z_]\\w*)\\s*[(;={[,]`,
+  'gm',
+);
+
+/**
+ * Identifiants du code : `definis` (fonctions et objets définis dans la page),
+ * `classes` (noms d'origine : constructeurs appelés, types déclarés, `class X`)
+ * et `appels` (noms d'origine suivis de `(`).
+ */
+function identifiants(code) {
+  const propre = nettoyerCode(code);
+  const definis = new Set();
+  const classes = new Set();
+  for (const m of propre.matchAll(/\bdef\s+([A-Za-z_]\w*)/g)) definis.add(m[1]);
+  for (const m of propre.matchAll(/\bclass\s+([A-Za-z_]\w*)/g)) classes.add(m[1]);
+  for (const m of propre.matchAll(DECLARATION)) {
+    definis.add(m[2]);
+    if (/^[A-Z]/.test(m[1]) && !TYPES_STANDARD.has(m[1])) classes.add(m[1].split('::')[0]);
+  }
+  const appels = [];
+  for (const m of propre.matchAll(/(?<![\w])([A-Za-z_]\w*)\s*\(/g)) {
+    const nom = m[1];
+    // Un nom à majuscule appelé seul (ni `obj.Nom(` ni `A::Nom(`) : un constructeur.
+    const seul = !/[.:]/.test(propre[m.index - 1] ?? '');
+    if (seul && TYPES_STANDARD.has(nom)) continue;
+    if (seul && /^[A-Z]/.test(nom)) classes.add(nom);
+    else appels.push(nom);
+  }
+  return { definis, classes, appels };
+}
+
 function fonctionsDe(code, exclusions) {
+  const { definis, classes, appels } = identifiants(code);
   const noms = new Set();
-  for (const m of nettoyerCode(code).matchAll(/([A-Za-z_][A-Za-z0-9_]*)\s*\(/g)) {
-    const nom = nomFonction(m[1]);
-    if (!exclusions.has(nom)) noms.add(nom);
+  for (const nom of appels) {
+    if (definis.has(nom) || classes.has(nom)) continue;
+    const normalise = nomFonction(nom);
+    if (!exclusions.has(normalise)) noms.add(normalise);
   }
   return noms;
 }
 
-/** Fonctions appelées (`nom(`) d'un seul côté ou des deux, noms rapprochés. */
+/**
+ * Fonctions appelées (`nom(`) d'un seul côté ou des deux, noms rapprochés. Les
+ * fonctions et objets définis dans le code de la page et les classes n'en
+ * font pas partie.
+ */
 export function comparerFonctions(codeA, codeB, exclusions = EXCLUSIONS) {
   const exclus = new Set(exclusions.map(nomFonction));
   const a = fonctionsDe(codeA, exclus);
@@ -387,6 +458,46 @@ export function comparerFonctions(codeA, codeB, exclusions = EXCLUSIONS) {
     communes: [...a].filter((nom) => b.has(nom)).sort(),
     seulementA: [...a].filter((nom) => !b.has(nom)).sort(),
     seulementB: [...b].filter((nom) => !a.has(nom)).sort(),
+  };
+}
+
+/**
+ * Nom de classe rapproché : sans le préfixe `Steami` des classes Arduino
+ * (`SteamiBME280` → `BME280`), puis comme un nom de fonction.
+ */
+export function nomClasse(identifiant) {
+  return nomFonction(identifiant.replace(/^Steami(?=[A-Z0-9_])/, ''));
+}
+
+// Classes d'un code : nom rapproché → premier nom d'origine rencontré.
+function classesDe(code, exclusions) {
+  const classes = new Map();
+  for (const nom of identifiants(code).classes) {
+    if (exclusions.has(nomFonction(nom))) continue;
+    const normalise = nomClasse(nom);
+    if (!classes.has(normalise)) classes.set(normalise, nom);
+  }
+  return classes;
+}
+
+/**
+ * Classes citées (constructeurs, objets déclarés, `class X`) d'un seul côté ou
+ * des deux. Les communes sont données sous leur nom rapproché, les autres sous
+ * leur nom d'origine.
+ */
+export function comparerClasses(codeA, codeB, exclusions = EXCLUSIONS) {
+  const exclus = new Set(exclusions.map(nomFonction));
+  const a = classesDe(codeA, exclus);
+  const b = classesDe(codeB, exclus);
+  const seules = (x, y) =>
+    [...x]
+      .filter(([nom]) => !y.has(nom))
+      .map(([, origine]) => origine)
+      .sort();
+  return {
+    communes: [...a.keys()].filter((nom) => b.has(nom)).sort(),
+    seulementA: seules(a, b),
+    seulementB: seules(b, a),
   };
 }
 
@@ -405,6 +516,7 @@ export function lireCode(_cheminPage, md, racineSite = process.cwd()) {
       morceaux.push(bloc.contenu);
       continue;
     }
+    const { resolveAllowedPath, stripSampleHeader } = dependances();
     try {
       const absolu = resolveAllowedPath(fichier[1], racineSite, 'parite');
       morceaux.push(
@@ -459,6 +571,7 @@ function analyser(site) {
     const codeA = lireCode(`docs/software/micropython/${micropython}`, mdA, site);
     const codeB = lireCode(`docs/software/arduino/${arduino}`, mdB, site);
     const fonctions = comparerFonctions(codeA.code, codeB.code, EXCLUSIONS);
+    const classes = comparerClasses(codeA.code, codeB.code, EXCLUSIONS);
     return {
       micropython,
       arduino,
@@ -466,6 +579,7 @@ function analyser(site) {
       ancresB: ancresPage(mdB),
       sections,
       fonctions,
+      classes,
       nonLus: { micropython: codeA.nonLus, arduino: codeB.nonLus },
     };
   });
@@ -478,6 +592,8 @@ function avecEcart(p) {
       p.sections.seulementB.length +
       p.fonctions.seulementA.length +
       p.fonctions.seulementB.length +
+      p.classes.seulementA.length +
+      p.classes.seulementB.length +
       p.nonLus.micropython.length +
       p.nonLus.arduino.length >
     0
@@ -496,6 +612,7 @@ export function totaux(analyse) {
     sectionsSeules: somme((p) => p.sections.seulementA.length + p.sections.seulementB.length),
     sectionsVoulues: somme((p) => p.sections.voulues.length),
     fonctionsSeules: somme((p) => p.fonctions.seulementA.length + p.fonctions.seulementB.length),
+    classesSeules: somme((p) => p.classes.seulementA.length + p.classes.seulementB.length),
     nonLus: somme((p) => p.nonLus.micropython.length + p.nonLus.arduino.length),
   };
 }
@@ -512,6 +629,7 @@ function tableauTotaux(t) {
     `| Sections présentes d'un seul côté | ${t.sectionsSeules} |`,
     `| Sections voulues d'un seul côté | ${t.sectionsVoulues} |`,
     `| Fonctions citées d'un seul côté | ${t.fonctionsSeules} |`,
+    `| Classes citées d'un seul côté | ${t.classesSeules} |`,
     `| Fichiers de code non lus | ${t.nonLus} |`,
   ];
 }
@@ -539,7 +657,9 @@ export function pageRapport(analyse) {
     '',
     'Cette page compare les pages MicroPython et Arduino du wiki qui portent le même chemin. ' +
       "Elle est recalculée à chaque build. Un écart n'est pas une erreur : il signale une section " +
-      'ou une fonction présente dans un seul langage, à vérifier.',
+      'ou une fonction présente dans un seul langage, à vérifier. Les fonctions définies dans ' +
+      'le code de la page ne sont pas comparées ; les classes sont comparées à part, sans le ' +
+      'préfixe `Steami` des classes Arduino.',
     '',
     '## Totaux',
     '',
@@ -577,7 +697,8 @@ export function pageRapport(analyse) {
     l.push(`### ${texteMd(p.micropython.replace(/\.mdx?$/, ''))}`, '');
     l.push(
       `${lienPage('micropython', p.micropython, 'MicroPython')} · ${lienPage('arduino', p.arduino, 'Arduino')}. ` +
-        `Sections communes : ${p.sections.communes.length}, fonctions communes : ${p.fonctions.communes.length}.`,
+        `Sections communes : ${p.sections.communes.length}, fonctions communes : ${p.fonctions.communes.length}, ` +
+        `classes communes : ${p.classes.communes.length}.`,
       '',
     );
     const lignes = [];
@@ -593,6 +714,10 @@ export function pageRapport(analyse) {
       lignes.push(`- Fonctions seulement en MicroPython : ${fonctionsMd(p.fonctions.seulementA)}`);
     if (p.fonctions.seulementB.length)
       lignes.push(`- Fonctions seulement en Arduino : ${fonctionsMd(p.fonctions.seulementB)}`);
+    if (p.classes.seulementA.length)
+      lignes.push(`- Classes seulement en MicroPython : ${fonctionsMd(p.classes.seulementA)}`);
+    if (p.classes.seulementB.length)
+      lignes.push(`- Classes seulement en Arduino : ${fonctionsMd(p.classes.seulementB)}`);
     for (const langage of LANGAGES)
       if (p.nonLus[langage].length)
         lignes.push(
@@ -645,19 +770,24 @@ export function donneesJumelles(analyse) {
   return donnees;
 }
 
+// Repère du résumé : npm run build lance le prebuild deux fois dans la même
+// étape (hook prebuild de npm et appel explicite), le résumé n'y sort qu'une fois.
+const REPERE_RESUME = '<!-- resume-parite -->';
+
 export function resume(analyse) {
   const t = totaux(analyse);
-  const l = ['## Parité MicroPython / Arduino', '', ...tableauTotaux(t), ''];
+  const l = [REPERE_RESUME, '## Parité MicroPython / Arduino', '', ...tableauTotaux(t), ''];
   const ecarts = analyse.paires.filter(avecEcart);
   if (ecarts.length) {
     l.push(
-      '| Paire | Sections seules (MP / Ard.) | Fonctions seules (MP / Ard.) | Non lus |',
-      '| --- | --- | --- | --- |',
+      '| Paire | Sections seules (MP / Ard.) | Fonctions seules (MP / Ard.) | Classes seules (MP / Ard.) | Non lus |',
+      '| --- | --- | --- | --- | --- |',
     );
     for (const p of ecarts)
       l.push(
         `| ${p.micropython} | ${p.sections.seulementA.length} / ${p.sections.seulementB.length} | ` +
           `${p.fonctions.seulementA.length} / ${p.fonctions.seulementB.length} | ` +
+          `${p.classes.seulementA.length} / ${p.classes.seulementB.length} | ` +
           `${p.nonLus.micropython.length + p.nonLus.arduino.length} |`,
       );
     l.push('');
@@ -689,20 +819,47 @@ function secours(site) {
   fs.writeFileSync(json, '{}\n');
 }
 
+// Ajoute le résumé à $GITHUB_STEP_SUMMARY avec PARITE_RESUME=1, une fois par
+// étape. Une erreur d'écriture n'est qu'un avertissement : les autres sorties
+// sont déjà écrites.
+function ecrireResume(texte) {
+  const fichier = process.env.GITHUB_STEP_SUMMARY;
+  if (process.env.PARITE_RESUME !== '1' || !fichier) return;
+  try {
+    if (fs.existsSync(fichier) && fs.readFileSync(fichier, 'utf-8').includes(REPERE_RESUME)) return;
+    fs.appendFileSync(fichier, texte);
+  } catch (erreur) {
+    console.warn(`[parite] résumé non écrit : ${erreur}`);
+  }
+}
+
 export function main(site) {
   const analyse = analyser(site);
+  // Tout est calculé avant la première écriture : une erreur de calcul ne
+  // laisse pas de sortie à moitié écrite.
+  const contenuPage = pageRapport(analyse);
+  const contenuJson = `${JSON.stringify(donneesJumelles(analyse), null, 2)}\n`;
+  const contenuResume = resume(analyse);
+  const t = totaux(analyse);
   const page = path.join(site, 'docs', 'software', 'parite.md');
   const json = path.join(site, 'src', 'data', 'jumelles.json');
   fs.mkdirSync(path.dirname(json), { recursive: true });
-  fs.writeFileSync(page, pageRapport(analyse));
-  fs.writeFileSync(json, `${JSON.stringify(donneesJumelles(analyse), null, 2)}\n`);
-  if (process.env.GITHUB_STEP_SUMMARY)
-    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume(analyse));
-  const t = totaux(analyse);
+  fs.writeFileSync(page, contenuPage);
+  fs.writeFileSync(json, contenuJson);
+  ecrireResume(contenuResume);
   console.log(
     `[parite] ${t.paires} paires (${t.pairesAvecEcart} avec écart), ` +
-      `${t.seulesMicropython + t.seulesArduino} pages sans jumelle, ${t.nonLus} fichiers non lus`,
+      `${t.seulesMicropython + t.seulesArduino} pages sans jumelle, ` +
+      `${t.fonctionsSeules} fonctions et ${t.classesSeules} classes d'un seul côté, ` +
+      `${t.nonLus} fichiers non lus`,
   );
+}
+
+// Annotation GitHub Actions sur une ligne : %, retour chariot et saut de ligne
+// échappés comme le demande la syntaxe des commandes de workflow.
+export function annotation(message) {
+  const texte = String(message).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  return `::warning title=parite::${texte}`;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -716,6 +873,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } catch (erreur) {
     // Jamais bloquant : une page et des données vides laissent le build continuer.
     console.warn(`[parite] rapport non calculé : ${erreur.stack || erreur}`);
+    if (process.env.GITHUB_ACTIONS)
+      console.log(annotation(`rapport non calculé : ${erreur.message || erreur}`));
     try {
       secours(site);
     } catch (autre) {
