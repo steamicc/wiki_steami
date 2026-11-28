@@ -6,7 +6,7 @@ sidebar_position: 5
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Dbfs dbfs -->
+<!-- cspell:ignore Dbfs dbfs Minmax -->
 
 # Capteurs
 
@@ -72,7 +72,7 @@ Au démarrage, sauf si une calibration `cm` est enregistrée sur la carte (voir 
 - `heading()` renvoie un angle en degrés, compté dans le sens des aiguilles d'une montre à partir du nord, de 0 à moins de 360 (jamais 360). Il vaut 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest.
 - `direction()` renvoie la direction la plus proche parmi huit : `"N"`, `"NE"`, `"E"`, `"SE"`, `"S"`, `"SW"`, `"W"` ou `"NW"`. Chacune couvre 45° centrés sur elle : `"N"` va de 337,5° à 22,5°, `"NE"` de 22,5° à 67,5°, etc. `heading()` et `direction()` font chacune leur propre mesure : près de la limite entre deux secteurs, la direction affichée peut ne pas correspondre au cap affiché juste avant (par exemple 22° avec `NE`).
 
-Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux. Si le capteur ne répond pas, `heading()` renvoie `NAN` et `direction()` un texte vide (`""`).
+Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux. Pour une carte tenue inclinée, utiliser `headingTiltCompensated()` (voir [Carte tenue inclinée](#carte-tenue-inclinée)). Si le capteur ne répond pas, `heading()` renvoie `NAN` et `direction()` un texte vide (`""`).
 
 **Calibrer.** Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, plus fort que celui de la Terre : sans calibration, une V1c a lu 176 µT au total, champ terrestre compris, alors que le champ terrestre seul vaut 25 à 65 µT. Sans calibration, le cap est donc faux. Deux façons de calibrer :
 
@@ -84,6 +84,68 @@ Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proc
 **Nord géographique.** Le cap est mesuré par rapport au nord magnétique. `boussole.setDeclination(2.0)` ajoute la déclinaison magnétique du lieu, en degrés, positive vers l'est, pour viser le nord géographique ; elle ne dépasse pas quelques degrés en France métropolitaine. Cet appel peut se faire avant `begin()`.
 
 **Le magnétomètre.** `SteamiMagnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `SteamiMagnetometer` et `SteamiCompass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [**STeaMi → STEAMI_BOARD → Magnetometer**](./exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, `read()`, `x()`, `y()`, `z()` et `strength()` renvoient `NAN` (affiché `nan`), et `calibrate()` ne fait rien.
+
+### Carte tenue inclinée
+
+`headingTiltCompensated()` demande la bibliothèque STeaMi 0.46.6 ou plus récente.
+
+```cpp sample=CAPTEURS/BoussoleInclinee
+#include <SteamiCompass.h>
+#include <SteamiButtons.h>
+
+SteamiCompass boussole;
+SteamiButtons boutons;
+
+unsigned long dernierAffichage = 0;
+
+void afficherCap(float cap) {
+  if (isnan(cap)) {
+    Serial.print("nan");
+  } else {
+    Serial.print(lroundf(cap) % 360);  // arrondi au degré : 359,6 s'affiche 0, jamais 360
+  }
+  Serial.print(" deg");
+}
+
+void setup() {
+  Serial.begin(115200);
+  boussole.begin();
+  boutons.begin();
+}
+
+void loop() {
+  // lire les boutons souvent : une tape brève dure environ 100 ms
+  if (boutons.wasPressed(SteamiButton::MENU)) {
+    Serial.println("Calibration : tourner la carte dans tous les sens pendant 12 s");
+    boussole.calibrate(12);
+    Serial.println("Calibration terminée. Pencher la carte sans la tourner.");
+  }
+
+  if (millis() - dernierAffichage >= 500) {  // affichage deux fois par seconde
+    dernierAffichage = millis();
+    Serial.print("à plat : ");
+    afficherCap(boussole.heading());
+    Serial.print("   compensé : ");
+    afficherCap(boussole.headingTiltCompensated());
+    Serial.println();
+  }
+  delay(5);
+}
+```
+
+Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la carte dans tous les sens pendant 12 secondes, sauf si une calibration `cm` est enregistrée sur la carte.
+
+`headingTiltCompensated()` donne le même cap que `heading()`, corrigé de l'inclinaison de la carte avec l'accéléromètre. Il suit la même convention : 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest, de 0 à moins de 360. Carte à plat, les deux caps sont égaux. Penchée, jusqu'à 60° environ, la carte garde un cap compensé à peu près stable, alors que le cap à plat s'en écarte. Sur une V1c calibrée, le cap compensé est resté à 6° près du cap mesuré à plat en penchant la carte sur le côté, et à 11° près en levant ou baissant le haut de l'écran.
+
+**Quel cap choisir.** `heading()` suffit pour une carte posée sur une table ou tenue bien à plat. Préférer `headingTiltCompensated()` dès que la carte est penchée : tenue à la main pour lire l'écran, fixée de biais sur un robot ou un objet. En France, où le champ terrestre plonge d'environ 60° vers le sol, une inclinaison de 20° suffit à fausser `heading()` d'une trentaine de degrés.
+
+**Ce qu'il coûte.**
+
+- Chaque appel lit deux capteurs, le magnétomètre et l'accéléromètre ISM330DL.
+- Le premier appel démarre l'accéléromètre comme `SteamiAccelerometer::begin()` : il règle l'ISM330DL sur ±8 g à 104 Hz, puis attend 20 ms la première mesure à cette plage. Ce réglage vaut pour toute la carte : un croquis qui avait choisi une autre plage avec le driver ISM330DL la perd.
+- Le cap compensé demande une calibration en trois dimensions : celle de `calibrate()`, la calibration `cm` de la zone de configuration ou `calibrateMinmax3d()` du driver. Après `calibrateMinmax2d()`, qui laisse l'axe z sans calibration, le résultat n'a pas de sens.
+
+`headingTiltCompensated()` renvoie `NAN` si le magnétomètre ou l'accéléromètre manque, ou si une lecture échoue. Un accéléromètre absent est signalé une fois, sous le nom `SteamiAccelerometer` (`E10`) et non `SteamiCompass` ; `heading()` reste alors utilisable. `setDeclination()` s'applique aussi au cap compensé. `direction()`, elle, donne toujours la direction du cap à plat.
 
 ### Avec le driver LIS2MDL
 
@@ -97,7 +159,7 @@ Composant LIS2MDL, présent sur toutes les releases. Driver : bibliothèque STea
 
 Depuis la version 0.34.0 de la bibliothèque, le cap vaut 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, et augmente dans le sens des aiguilles d'une montre : 90° à l'est, 180° au sud, 270° à l'ouest, jamais 360°. `directionLabel()` renvoie l'une des huit directions (`N`, `NE`, `E`…), chacune centrée sur sa valeur : `N` va de 337,5° à 22,5°. Avec une version plus ancienne, le cap et les directions étaient comptés autrement : un programme qui comparait le cap à des valeurs fixes doit être revérifié.
 
-Le cap n'est fiable qu'après une calibration et loin des objets métalliques : sans calibration, le capteur mesure aussi le champ magnétique de la carte elle-même. L'exemple **STeaMi → LIS2MDL → MagneticCalibration** montre comment calibrer la boussole. `headingWithTiltCompensation()`, qui corrige l'inclinaison avec l'accéléromètre, ne suit pas encore cette convention : même carte à plat, son 0° et son sens de rotation peuvent différer de ceux de `headingFlatOnly()`. Cette fonction n'a pas été vérifiée sur une carte. Utiliser `headingFlatOnly()` et tenir la carte à plat.
+Le cap n'est fiable qu'après une calibration et loin des objets métalliques : sans calibration, le capteur mesure aussi le champ magnétique de la carte elle-même. L'exemple **STeaMi → LIS2MDL → MagneticCalibration** montre comment calibrer la boussole. `headingWithTiltCompensation(Vec3f{ax, ay, az})` corrige l'inclinaison avec l'accélération de l'ISM330DL, en g. Depuis la version 0.46.6 de la bibliothèque, il suit la même convention que `headingFlatOnly()` et lui est égal carte à plat ; avec une version plus ancienne, son 0° et son sens de rotation différaient. Il demande `calibrateMinmax3d()`, pas `calibrateMinmax2d()`. `SteamiCompass::headingTiltCompensated()` fait ce calcul avec l'accéléromètre de la carte (voir [Carte tenue inclinée](#carte-tenue-inclinée)).
 
 La classe `SteamiCompass` calcule le même cap, avec `headingFlatOnly()` du driver partagé, et lui applique d'elle-même la calibration `cm` de la zone de configuration du DAPLink. Un driver créé dans le programme, comme ci-dessus, ne reçoit pas cette calibration.
 
