@@ -47,49 +47,11 @@ Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proc
 
 `headingTiltCompensated()` demande la bibliothèque STeaMi 0.46.6 ou plus récente.
 
-```cpp sample=CAPTEURS/BoussoleInclinee
-#include <SteamiCompass.h>
-#include <SteamiButtons.h>
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/BoussoleInclinee/BoussoleInclinee.ino
 
-SteamiCompass boussole;
-SteamiButtons boutons;
-
-unsigned long dernierAffichage = 0;
-
-void afficherCap(float cap) {
-  if (isnan(cap)) {
-    Serial.print("nan");
-  } else {
-    Serial.print(lroundf(cap) % 360);  // arrondi au degré : 359,6 s'affiche 0, jamais 360
-  }
-  Serial.print(" deg");
-}
-
-void setup() {
-  Serial.begin(115200);
-  boussole.begin();
-  boutons.begin();
-}
-
-void loop() {
-  // lire les boutons souvent : une tape brève dure environ 100 ms
-  if (boutons.wasPressed(SteamiButton::MENU)) {
-    Serial.println("Calibration : tourner la carte dans tous les sens pendant 12 s");
-    boussole.calibrate(12);
-    Serial.println("Calibration terminée. Pencher la carte sans la tourner.");
-  }
-
-  if (millis() - dernierAffichage >= 500) {  // affichage deux fois par seconde
-    dernierAffichage = millis();
-    Serial.print("à plat : ");
-    afficherCap(boussole.heading());
-    Serial.print("   compensé : ");
-    afficherCap(boussole.headingTiltCompensated());
-    Serial.println();
-  }
-  delay(5);
-}
 ```
+
+<EssayerExemple id="CAPTEURS/BoussoleInclinee" source="sample" />
 
 Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la carte dans tous les sens pendant 12 secondes, sauf si une calibration `cm` est enregistrée sur la carte.
 
