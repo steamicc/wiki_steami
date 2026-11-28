@@ -209,7 +209,7 @@ Comme le programme de la boussole, celui-ci calibre d'abord pendant 12 secondes 
 
 - Chaque appel lit deux capteurs, le magnétomètre et l'accéléromètre ISM330DL.
 - Le premier appel démarre l'accéléromètre comme `Accelerometer.begin()` : il règle l'ISM330DL sur ±8 g à 104 Hz, puis attend 20 ms la première mesure à cette plage. Ce réglage vaut pour toute la carte : un programme qui avait choisi une autre plage avec le pilote `ism330dl` (`Steami.ism330dl()`) la perd.
-- Le cap compensé demande une calibration en trois dimensions : celle de `calibrate()` ou la calibration `cm` de la zone de configuration. Après `calibrate_minmax_2d()` du pilote, qui laisse l'axe z sans calibration, le résultat n'a pas de sens.
+- Le cap compensé demande une calibration en trois dimensions : celle de `calibrate()` ou la calibration `cm` de la zone de configuration. Après `calibrate_minmax_2d()` du pilote partagé (`Steami.lis2mdl()`), qui laisse l'axe z sans calibration, le résultat n'a pas de sens.
 
 `heading_tilt_compensated()` renvoie `nan` si le magnétomètre ou l'accéléromètre manque. Un accéléromètre absent est signalé une fois, sous le nom `Accelerometer` et non `Compass` ; `heading()` reste alors utilisable. `set_declination()` s'applique aussi au cap compensé. `direction()`, elle, donne toujours la direction du cap à plat.
 
