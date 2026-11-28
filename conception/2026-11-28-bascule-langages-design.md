@@ -91,3 +91,26 @@ Le mainteneur veut deux choses :
 - Le format exact de la page de rapport (tableaux par paire, totaux en tête).
 - La liste d'exclusions de départ des fonctions, à ajuster en voyant le premier rapport.
 - Les tests (`node --test`) du script d'appariement et de comparaison.
+
+## Partie D : adresses cohérentes et préparation d'une version anglaise
+
+Ajouté le 2026-11-28, décidé par le mainteneur.
+
+**Constat.** Les adresses mélangent l'anglais et le français (`/docs/software/arduino/capteurs/`).
+
+**Objectif.** Le français garde des adresses entièrement françaises (`/docs/logiciel/arduino/capteurs/`). Une future version anglaise aura des adresses entièrement anglaises (`/en/docs/software/arduino/sensors/`). Rien n'est traduit dans ce chantier : il pose seulement l'infrastructure.
+
+**Approche retenue : la traduction standard de Docusaurus (i18n).**
+
+- Langues `fr` (par défaut, sans préfixe) et `en` (préfixe `/en/`) dans `docusaurus.config.js`, avec le sélecteur de langue de la barre de navigation.
+- Les dossiers et fichiers source prennent des noms anglais (`docs/software/arduino/sensors/…`), ce qui donne les adresses anglaises. Chaque page française porte un `slug` français (`/logiciel/arduino/capteurs/`), produit par un script à partir d'une table de correspondance des segments (`software` → `logiciel`, `hardware` → `materiel`, `sensors` → `capteurs`…), que le mainteneur valide avant la réalisation.
+- Une page sans traduction anglaise s'affiche en français sous `/en/` (comportement de Docusaurus).
+- Toutes les adresses actuelles redirigent vers les nouvelles adresses françaises, ancre comprise, comme en partie A.
+
+**Écartée : les deux arbres dans le même site sans préfixe** (`/docs/software/…` en anglais, `/docs/logiciel/…` en français). Il aurait fallu un sélecteur de langue maison, et l'interface (menus, boutons) serait restée dans une seule langue.
+
+**Conséquences connues.**
+
+- Le build construit deux langues, et la CI dure environ deux fois plus longtemps.
+- Les outils qui citent des chemins de pages (robots, scripts de vérification, rapport de parité de la partie B) travaillent sur les fichiers source, et non sur les adresses publiées. Le rapport et le sélecteur de la partie B lisent les adresses publiées dans les métadonnées de Docusaurus, sans les recalculer à partir du chemin.
+- Les liens des autres dépôts (README des bibliothèques, starter, devcontainer, flasher) continuent de fonctionner par les redirections, puis sont mis à jour.
