@@ -152,3 +152,29 @@
 ### Tâche C2 : lien du flasher du devcontainer
 
 Fait par la session « Petites corrections » (`.devcontainer/source/flasher/index.html`, l. 52) une fois la nouvelle adresse de `codespace` fusionnée : lui envoyer l'adresse exacte, ancre comprise.
+
+---
+
+## Partie D : adresses cohérentes et version anglaise prête (après la partie B)
+
+Voir la section « Partie D » de la conception.
+
+### Tâche D1 : table des segments (validée par le mainteneur avant toute réalisation)
+
+- [ ] Lister tous les segments d'adresse des 148 pages (dossiers et noms de fichiers) avec, pour chacun, le nom anglais (source) et le nom français (`slug`). Exemples : `software` / `logiciel`, `hardware` / `materiel`, `overview` / `presentation`, `design` / `conception`, `manufacturing` / `fabrication`, `sensors` / `capteurs`, `tools` / `outils`.
+- [ ] Faire valider la table par le mainteneur.
+
+### Tâche D2 : infrastructure i18n
+
+- [ ] `docusaurus.config.js` : `i18n` (`defaultLocale: 'fr'`, `locales: ['fr', 'en']`), sélecteur de langue dans la barre de navigation ; `npm run write-translations -- --locale en` pour le squelette des textes de l'interface.
+- [ ] Build des deux langues vert. Une page non traduite s'affiche sous `/en/` en français.
+
+### Tâche D3 : renommage des sources et slugs français
+
+- [ ] Script `scripts/i18n-slugs.mjs` (avec tests `node --test`) qui applique la table : `git mv` des dossiers et fichiers vers les noms anglais, `slug` français dans le front matter de chaque page, entrées de redirection des adresses actuelles vers les adresses françaises.
+- [ ] Liens internes réparés jusqu'au build vert (`onBrokenLinks` et `onBrokenAnchors` à `throw`) ; robots et scripts qui citent des chemins mis à jour (relecture par la session « Unification CI ») ; parité (partie B) adaptée aux adresses publiées.
+- [ ] Test des redirections avec ancre (comme A3) sur toutes les anciennes adresses.
+
+### Tâche D4 : liens hors du wiki
+
+- [ ] Mettre à jour les liens des README des bibliothèques (`Try it`), du starter, du devcontainer et du flasher vers les nouvelles adresses françaises, en coordination avec les sessions qui portent ces dépôts.
