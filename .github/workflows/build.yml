@@ -64,10 +64,9 @@ jobs:
       - name: Test scripts
         run: npm run test:scripts
 
-      # PARITE_RESUME=1 : seul le prebuild de cette étape écrit le résumé de
-      # parité (scripts/parite.mjs), pas celui de lint:examples plus bas. Le
-      # prebuild y tourne deux fois (hook npm et appel explicite) : le script
-      # n'ajoute le résumé qu'une fois.
+      # npm run build lance le prebuild une fois (hook « prebuild » de npm),
+      # puis docusaurus build. PARITE_RESUME=1 : ce prebuild écrit le résumé de
+      # parité (scripts/parite.mjs) dans le résumé du job.
       - name: Build site
         id: build
         env:
@@ -117,8 +116,10 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         run: npm run lint:inline-sketches
 
+      # Sans relancer le prebuild (npm run lint:examples le relance) : celui de
+      # « Build site » a déjà récupéré les exemples et écrit leurs index.
       - name: Validate code examples
-        run: npm run lint:examples
+        run: python3 scripts/validate-code-examples.py
 
       - name: Check for broken links
         run: |

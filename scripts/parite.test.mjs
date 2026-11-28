@@ -377,7 +377,7 @@ test('le résumé ne sort qu’avec PARITE_RESUME=1, une seule fois par étape',
     });
   assert.equal(lancer({ PARITE_RESUME: '' }).status, 0);
   assert.equal(fs.existsSync(resume), false, 'résumé écrit sans PARITE_RESUME=1');
-  // npm run build lance le prebuild deux fois (hook prebuild et appel explicite).
+  // Deux prebuilds dans la même étape (npm run prebuild relancé) : un seul résumé.
   assert.equal(lancer({ PARITE_RESUME: '1' }).status, 0);
   assert.equal(lancer({ PARITE_RESUME: '1' }).status, 0);
   assert.equal(fs.readFileSync(resume, 'utf-8').match(TITRE_RESUME)?.length, 1);
@@ -434,7 +434,7 @@ test('en panne, l’annotation ne sort qu’une fois par étape', () => {
       env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: resume },
     });
   const annotations = (r) => r.stdout.match(/^::warning title=parite::/gm)?.length ?? 0;
-  // « Build site » : npm run build lance le prebuild deux fois dans la même étape.
+  // Deux prebuilds dans la même étape (npm run prebuild relancé) : une seule annotation.
   const build = path.join(site, 'resume-build.md');
   const premier = lancer(build);
   const second = lancer(build);
