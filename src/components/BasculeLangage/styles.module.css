@@ -1,0 +1,36 @@
+.bascule {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.option {
+  padding: 0.25rem 0.9rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+}
+
+.option + .option {
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+}
+
+a.option:hover {
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-color-emphasis-200);
+  text-decoration: none;
+}
+
+a.option:focus-visible {
+  outline: 2px solid var(--ifm-color-primary-darkest);
+  outline-offset: -2px;
+}
+
+.actif {
+  color: var(--ifm-color-black);
+  background: var(--ifm-color-primary);
+  font-weight: var(--ifm-font-weight-semibold);
+}
