@@ -101,7 +101,7 @@ Treize classes lisent une fonction de la carte sans qu'il faille choisir le capt
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte.
 
-Les autres classes s'utilisent de la même façon. Chaque section de [Capteurs](./capteurs) commence par le programme de sa classe : [mouvement](./capteurs#mouvement--accéléromètre-et-gyroscope), [boussole](./capteurs#boussole--magnétomètre), [distance](./capteurs#distance--capteur-de-temps-de-vol), [boutons](./capteurs#boutons-et-d-pad), [batterie](./capteurs#batterie), [pression, humidité et température](./capteurs#pression-humidité-et-température), [lumière, couleur et gestes](./capteurs#lumière-couleur-et-gestes) ; la page [Écran](./ecran) fait de même pour l'écran.
+Les autres classes s'utilisent de la même façon. Chaque page de [Capteurs](./capteurs), et la page [Entrées et sorties](./io) pour les boutons, commence par le programme de sa classe : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance](./capteurs/distance), [boutons](./io#boutons-et-d-pad), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere) ; la page [Écran](./ecran) fait de même pour l'écran.
 
 Chaque classe a aussi un exemple prêt à téléverser, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : **Temperature**, **Humidity**, **Pressure**, **Distance**, **Battery**, **Accelerometer**, **Gyroscope**, **Magnetometer**, **Compass**, **Light**, **Color**, **Gesture** et **Buttons**.
 
@@ -167,7 +167,7 @@ Si le composant ne répond pas, ou si la release n'a pas la fonction, `begin()` 
 
 Une fonction qui a échoué n'est pas réessayée avant un redémarrage de la carte : ses lectures renvoient aussitôt leur valeur d'absence, sans nouveau message. Après avoir branché une batterie, par exemple, appuyer sur le bouton Reset. Si `begin()` a renvoyé `false` sans message visible, ouvrir le moniteur série puis appuyer sur Reset pour lire le message (voir [Les messages](#les-messages)).
 
-Le détail de chaque classe (décalage de `setOffset()`, altitude avec la pression du jour, ±8 g et `isShaken()`, nombres bruts de la lumière et de la couleur, gestes, `E20` sur une V1c, cap et calibration de la boussole, anti-rebond des boutons) est donné dans sa section de [Capteurs](./capteurs) : [mouvement](./capteurs#mouvement--accéléromètre-et-gyroscope), [boussole](./capteurs#boussole--magnétomètre), [distance](./capteurs#distance--capteur-de-temps-de-vol), [boutons et D-PAD](./capteurs#boutons-et-d-pad), [batterie](./capteurs#batterie), [pression, humidité et température](./capteurs#pression-humidité-et-température), [lumière, couleur et gestes](./capteurs#lumière-couleur-et-gestes), et celui de l'écran sur la page [Écran](./ecran).
+Le détail de chaque classe (décalage de `setOffset()`, altitude avec la pression du jour, ±8 g et `isShaken()`, nombres bruts de la lumière et de la couleur, gestes, `E20` sur une V1c, cap et calibration de la boussole, anti-rebond des boutons) est donné dans sa page de [Capteurs](./capteurs), ou d'[Entrées et sorties](./io) pour les boutons : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance](./capteurs/distance), [boutons et D-PAD](./io#boutons-et-d-pad), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere), et celui de l'écran sur la page [Écran](./ecran).
 
 ### Aller plus loin : les drivers partagés
 
@@ -249,7 +249,7 @@ Les messages `E01` et `E03` disent de placer le `#define` avant `#include <STeaM
 
 ## Utiliser ses propres drivers
 
-Certains composants ne sont partagés ni par une classe ni par `Steami`, comme le [fichier du disque USB](./capteurs#fichier-sur-le-disque-usb). Leur driver se crée dans le programme, sur le bus de la carte, `Steami.wire()`. Ce driver peut être une variable globale : `Steami.wire()` crée et démarre le bus I²C interne à son premier appel. Ce programme affiche chaque seconde le nom du fichier du disque USB, sans le modifier :
+Certains composants ne sont partagés ni par une classe ni par `Steami`, comme le [fichier du disque USB](./stockage#fichier-sur-le-disque-usb). Leur driver se crée dans le programme, sur le bus de la carte, `Steami.wire()`. Ce driver peut être une variable globale : `Steami.wire()` crée et démarre le bus I²C interne à son premier appel. Ce programme affiche chaque seconde le nom du fichier du disque USB, sans le modifier :
 
 ```cpp file=.external/arduino-steami-sample/examples/CARTE/MesDrivers/MesDrivers.ino
 

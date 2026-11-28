@@ -483,7 +483,7 @@ Sans batterie, la jauge n'est pas sur le bus I²C : le constructeur lève une er
 
 ## Microphone
 
-Le microphone IMP34DT05 n'a pas encore de pilote dans le firmware MicroPython : cette page ne le couvre pas. En Arduino, voir la section [Microphone](../arduino/capteurs#microphone).
+Le microphone IMP34DT05 n'a pas encore de pilote dans le firmware MicroPython : cette page ne le couvre pas. En Arduino, voir la section [Microphone](../arduino/capteurs/microphone).
 
 ## Voir aussi
 
