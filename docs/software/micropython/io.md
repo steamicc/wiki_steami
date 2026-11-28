@@ -144,7 +144,8 @@ appuis_callback = 0
 
 
 def haut_appuye():
-    # Appelé pendant un appel de boutons, à chaque appui sur UP.
+    # Appelé pendant un appel de boutons, à chaque passage à 0 de UP
+    # (rebonds compris, sans anti-rebond).
     global appuis_callback
     appuis_callback += 1
 
@@ -162,7 +163,7 @@ while ticks_diff(ticks_ms(), debut) < 15000:
 Steami.mcp23009e().disable_interrupt(MCP23009_BTN_UP)
 ```
 
-Le callback et `was_pressed()` voient les mêmes appuis : les deux nombres avancent ensemble. `disable_interrupt()` retire seulement les callbacks du programme : `Buttons` continue à suivre la flèche. Après un `reset()` de l'expandeur, ou un `power_on()` qui suit un `power_off()`, l'appel suivant de `Buttons` remet en place le suivi des flèches (tant que l'expandeur est éteint, elles sont lues relâchées).
+Le callback voit les mêmes appuis que `was_pressed()`, mais sans anti-rebond : il est appelé à chaque passage à 0 que trouve une lecture de l'expandeur, et un rebond de la flèche peut l'appeler une fois de plus. Le nombre du callback peut donc dépasser celui de `Buttons`. Pour compter les appuis, préférer `was_pressed()` ou `get_presses()`. `disable_interrupt()` retire seulement les callbacks du programme : `Buttons` continue à suivre la flèche. Après un `reset()` de l'expandeur, ou un `power_on()` qui suit un `power_off()`, l'appel suivant de `Buttons` remet en place le suivi des flèches (tant que l'expandeur est éteint, elles sont lues relâchées).
 
 :::caution La ligne d'interruption 0
 
@@ -275,7 +276,7 @@ Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broch
 
 Les sorties de l'expandeur sont à drain ouvert : elles tirent le courant vers la masse (25 mA au plus par broche) mais n'en fournissent pas. Une LED se branche donc entre le 3V3 et le pad, et s'allume quand le pad est mis à 0. En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage : le pad lit 1 en l'air, 0 relié à la masse.
 
-Ce programme de la bibliothèque allume une LED branchée sur P28 et fait biper le buzzer tant que P24 est relié à la masse. Câblage : une LED en série avec une résistance de 220 Ω, entre le 3V3 (anode) et P28 (cathode), et un fil à pince crocodile entre P24 et un pad GND.
+Ce programme de la bibliothèque allume une LED branchée sur P28 tant que P24 est relié à la masse, et fait un bip bref (100 ms) à chaque contact. Câblage : une LED en série avec une résistance de 220 Ω, entre le 3V3 (anode) et P28 (cathode), et un fil à pince crocodile entre P24 et un pad GND.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/pads.py
 
