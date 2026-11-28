@@ -69,15 +69,21 @@
 # fusionnerait tout de suite, même avec un CI rouge. Une PR en brouillon
 # n'est pas fusionnée automatiquement.
 # Ces contrôles sont ceux de la garde commune .github/scripts/garde-fusion-auto.sh,
-# qui refuse aussi un ruleset que le jeton pourrait contourner et relance une
-# fois un check exigé rouge, puis fait échouer le run s'il le reste.
+# qui refuse aussi un ruleset que le jeton pourrait contourner. Si un check
+# exigé est rouge sur une PR en retard sur main, la garde rebase d'abord la
+# branche (gh pr update-branch --rebase) et les checks repartent sur la
+# nouvelle tête : d'où la permission Workflows du jeton, sans laquelle GitHub
+# refuse ce push quand main a modifié un fichier de .github/workflows/.
+# Sinon, elle relance une fois le check rouge, puis fait échouer le run s'il
+# le reste.
 #
 # Prérequis :
 # - secrets RELEASE_APP_ID (identifiant numérique de l'App) et
 #   RELEASE_APP_SECRET (clé privée) dans ce dépôt (secret d'organisation
 #   autorisé sur steamicc/wiki_steami) ;
-# - App installée sur steamicc/wiki_steami, avec Contents, Pull requests
-#   et Actions (relance d'un check rouge par la garde) en écriture ;
+# - App installée sur steamicc/wiki_steami, avec Contents, Pull requests,
+#   Actions (relance d'un check rouge par la garde) et Workflows (rebase
+#   par la garde d'une PR en retard sur main) en écriture ;
 # - « Allow auto-merge » coché (Settings > General > Pull Requests) ;
 # - ruleset sur main exigeant la vérification « build ».
 #
@@ -133,6 +139,11 @@ jobs:
           repositories: wiki_steami
           permission-contents: write
           permission-pull-requests: write
+          # Workflows : la garde rebase une PR en retard sur main dont un check
+          # exigé est rouge (gh pr update-branch --rebase) ; si main a reçu des
+          # changements de .github/workflows/, GitHub refuse ce push sans cette
+          # permission.
+          permission-workflows: write
           # La garde de fusion automatique relance une fois un check exigé rouge.
           permission-actions: write
 
@@ -516,7 +527,8 @@ jobs:
       # ce dépôt, check « build » exigé sur sa branche par défaut sans contournement
       # possible, ni brouillon ni étiquette « garder-ouverte », puis fusion
       # automatique (squash). Si elle est déjà activée et qu'un check exigé est
-      # rouge, la garde le relance une fois, puis fait échouer le run du robot.
+      # rouge, la garde rebase la branche si elle est en retard sur main, sinon
+      # elle relance le check une fois, puis fait échouer le run du robot.
       - name: Active la fusion automatique
         if: steps.comparaison.outputs.nouvelle == 'true'
         env:
