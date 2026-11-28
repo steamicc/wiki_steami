@@ -780,8 +780,8 @@ export function donneesJumelles(analyse) {
   return donnees;
 }
 
-// Repère du résumé : npm run build lance le prebuild deux fois dans la même
-// étape (hook prebuild de npm et appel explicite), le résumé n'y sort qu'une fois.
+// Repère du résumé : si le prebuild tourne plusieurs fois dans la même étape
+// (npm run prebuild relancé, par exemple), le résumé n'y sort qu'une fois.
 const REPERE_RESUME = '<!-- resume-parite -->';
 
 export function resume(analyse) {
@@ -872,8 +872,8 @@ export function annotation(message) {
   return `::warning title=parite::${texte}`;
 }
 
-// Repère de l'annotation, comme celui du résumé : en panne, npm run build lance
-// le prebuild deux fois dans « Build site », l'annotation n'y sort qu'une fois.
+// Repère de l'annotation, comme celui du résumé : en panne, si le prebuild tourne
+// plusieurs fois dans la même étape, l'annotation n'y sort qu'une fois.
 // Chaque étape a son propre fichier $GITHUB_STEP_SUMMARY ; sans ce fichier,
 // l'annotation sort à chaque lancement.
 const REPERE_ANNOTATION = '<!-- annotation-parite -->';
