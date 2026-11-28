@@ -156,7 +156,7 @@ Au démarrage, le programme calibre la boussole pendant 12 secondes : pendant ce
 
 `Compass` donne le cap de la carte tenue à plat, écran vers le haut :
 
-- `heading()` renvoie un angle en degrés, compté dans le sens des aiguilles d'une montre à partir du nord, de 0 à moins de 360. Il vaut 0 quand le haut de l'écran, du côté du connecteur USB, pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest.
+- `heading()` renvoie un angle en degrés, compté dans le sens des aiguilles d'une montre à partir du nord, de 0 à moins de 360. Il vaut 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest.
 - `direction()` renvoie la direction la plus proche parmi huit : `"N"`, `"NE"`, `"E"`, `"SE"`, `"S"`, `"SW"`, `"W"` ou `"NW"`. Chacune couvre 45° centrés sur elle : `"N"` va de 337,5° à 22,5°, `"NE"` de 22,5° à 67,5°, etc. `direction()` fait sa propre mesure : près de la limite entre deux secteurs, la direction affichée peut ne pas correspondre au cap affiché juste avant.
 
 Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux. Si le capteur ne répond pas, `heading()` renvoie `nan` et `direction()` un texte vide (`""`).
@@ -399,7 +399,7 @@ Le pilote règle l'accéléromètre sur ±2 g et le gyroscope sur ±250 °/s ; `
 
 ```
 
-`magnetic_field_ut()` donne le champ en µT, sans retirer le champ propre de la carte. Pour un cap, le pilote offre `calibrate_minmax_3d()` (tourner la carte dans tous les sens pendant la mesure), puis `heading_flat_only()`, qui suit la même convention que `Compass.heading()` : 0° quand le haut de l'écran, du côté du connecteur USB, pointe vers le nord. `direction_label(cap)` donne l'une des huit directions. Les exemples comprennent un détecteur de métal ([`metal_detector.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/metal_detector.py)) et un capteur d'ouverture de porte avec un aimant ([`door_sensor.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/door_sensor.py)).
+`magnetic_field_ut()` donne le champ en µT, sans retirer le champ propre de la carte. Pour un cap, le pilote offre `calibrate_minmax_3d()` (tourner la carte dans tous les sens pendant la mesure), puis `heading_flat_only()`, qui suit la même convention que `Compass.heading()` : 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord. `direction_label(cap)` donne l'une des huit directions. Les exemples comprennent un détecteur de métal ([`metal_detector.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/metal_detector.py)) et un capteur d'ouverture de porte avec un aimant ([`door_sensor.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/door_sensor.py)).
 
 ### Distance : VL53L1X
 

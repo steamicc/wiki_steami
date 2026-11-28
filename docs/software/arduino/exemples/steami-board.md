@@ -168,7 +168,7 @@ Pour ne pas manquer un appui sur MENU, la boucle ne s'endort pas une demi-second
 
 ## Compass {#compass}
 
-**Ce qu'on observe** : `Compass ready. Press MENU to calibrate (12 s).`, puis deux fois par seconde le cap de la carte, en degrés, suivi de la direction la plus proche, par exemple `273 deg W`. Tenir la carte à plat, écran vers le haut : le cap vaut 0 quand le haut de l'écran, le côté opposé au connecteur USB, pointe vers le nord, et 90 vers l'est. Sans calibration, le cap est faux : appuyer sur MENU et tourner la carte dans tous les sens pendant 12 secondes, comme pour [Magnetometer](#magnetometer).
+**Ce qu'on observe** : `Compass ready. Press MENU to calibrate (12 s).`, puis deux fois par seconde le cap de la carte, en degrés, suivi de la direction la plus proche, par exemple `273 deg W`. Tenir la carte à plat, écran vers le haut : le cap vaut 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, et 90 vers l'est. Sans calibration, le cap est faux : appuyer sur MENU et tourner la carte dans tous les sens pendant 12 secondes, comme pour [Magnetometer](#magnetometer).
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Compass/Compass.ino
 
@@ -362,7 +362,7 @@ L'anneau fait 7 pixels d'épaisseur sur l'écran de 128 et 13 sur celui de 240. 
 
 ## ScreenCompass {#screencompass}
 
-**Ce qu'on observe** : une rose des vents remplit l'écran : deux cercles gris foncé, huit graduations et les lettres `N`, en blanc, `E`, `S` et `W`, en gris. Une aiguille la traverse : sa moitié nord, en gris clair, pointe vers `N`, l'autre moitié est gris foncé. Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites. Tenir la carte à plat, écran vers le haut, puis la tourner lentement : la rose tourne dans l'autre sens, et `N` garde la direction du nord. Quand le haut de l'écran, le côté opposé au connecteur USB, pointe vers le nord, `N` est en haut ; quand il pointe vers l'est, `N` est à gauche. Sur une V1a ou une V1b, la même rose s'affiche en niveaux de gris sur l'écran de 128 pixels.
+**Ce qu'on observe** : une rose des vents remplit l'écran : deux cercles gris foncé, huit graduations et les lettres `N`, en blanc, `E`, `S` et `W`, en gris. Une aiguille la traverse : sa moitié nord, en gris clair, pointe vers `N`, l'autre moitié est gris foncé. Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites. Tenir la carte à plat, écran vers le haut, puis la tourner lentement : la rose tourne dans l'autre sens, et `N` garde la direction du nord. Quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, `N` est en haut ; quand il pointe vers l'est, `N` est à gauche. Sur une V1a ou une V1b, la même rose s'affiche en niveaux de gris sur l'écran de 128 pixels.
 
 La console ne reçoit que les lignes de la bibliothèque. Si le magnétomètre ne répond pas, elle reçoit le message `E10` de `SteamiCompass`, et l'écran affiche la rose avec `N` en haut, sans aiguille.
 
