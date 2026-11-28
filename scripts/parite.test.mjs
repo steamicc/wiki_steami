@@ -96,6 +96,22 @@ test('comparerSections rapproche « pilote » et « driver »', () => {
   assert.deepEqual(r.seulementB, []);
 });
 
+test('comparerSections rapproche « expandeur » et « extenseur »', () => {
+  const r = comparerSections(
+    "### Le D-PAD et les callbacks de l'expandeur\n\n## Pads des expandeurs\n",
+    "### Le D-PAD et les callbacks de l'extenseur\n\n## Pads des extenseurs\n",
+  );
+  assert.deepEqual(
+    r.communes.map((c) => [c.ancreA, c.ancreB]),
+    [
+      ['le-d-pad-et-les-callbacks-de-lexpandeur', 'le-d-pad-et-les-callbacks-de-lextenseur'],
+      ['pads-des-expandeurs', 'pads-des-extenseurs'],
+    ],
+  );
+  assert.deepEqual(r.seulementA, []);
+  assert.deepEqual(r.seulementB, []);
+});
+
 test('la liste d’exclusions de départ couvre les bus et fonctions standard', () => {
   const python = 'i2c = I2C(1)\nprint("{}".format(hex(c.device_id())))';
   const cpp = 'Wire.begin(); snprintf(buf, 8, "%d", c.deviceId());';
@@ -326,6 +342,28 @@ test('comparerClasses rapproche BME280 et SteamiBME280, WSEN_HIDS et SteamiWsenH
   });
 });
 
+test('`module.Classe(` est une classe, `A::Nom(` et `obj.methode(` des appels', () => {
+  const python = [
+    'svc = aioble.Service(bluetooth.UUID(0x181A))',
+    'ch = aioble.Characteristic(svc, bluetooth.UUID(0x2A6E), read=True)',
+    'oled = ssd1327.WS_OLED_128X128_SPI(spi, dc, res, cs)',
+    '_ADDR = micropython.const(0x10)',
+    '_REG = const(0x0F)',
+    'print(Steami.bme280().temperature())',
+  ].join('\n');
+  const cpp = 'Steami.bme280().temperature();\nSteamiBoard::Version();';
+  assert.deepEqual(comparerFonctions(python, cpp), {
+    communes: ['bme280', 'temperature'],
+    seulementA: [],
+    seulementB: ['version'],
+  });
+  assert.deepEqual(comparerClasses(python, cpp), {
+    communes: [],
+    seulementA: ['Characteristic', 'Service', 'UUID', 'WS_OLED_128X128_SPI'],
+    seulementB: [],
+  });
+});
+
 test('le résumé ne sort qu’avec PARITE_RESUME=1, une seule fois par étape', () => {
   const site = arbre({
     'docs/software/micropython/x.md': '# X\n\n## A\n',
@@ -371,7 +409,7 @@ test('sans ses dépendances, le script sort en 0, écrit les secours et une anno
   const lancer = (env) =>
     spawnSync(process.execPath, [path.join(ailleurs, 'scripts/parite.mjs'), '--site', site], {
       encoding: 'utf-8',
-      env: { ...process.env, GITHUB_ACTIONS: '', ...env },
+      env: { ...process.env, GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '', ...env },
     });
   const local = lancer({});
   assert.equal(local.status, 0, local.stderr);
@@ -385,6 +423,26 @@ test('sans ses dépendances, le script sort en 0, écrit les secours et une anno
   const annotation = ci.stdout.split('\n').find((l) => l.startsWith('::warning title=parite::'));
   assert.ok(annotation, ci.stdout);
   assert.match(annotation, /rapport non calculé/);
+});
+
+test('en panne, l’annotation ne sort qu’une fois par étape', () => {
+  const ailleurs = arbre({ 'scripts/parite.mjs': fs.readFileSync(SCRIPT, 'utf-8') });
+  const site = arbre({ 'docs/software/micropython/x.md': '---\ntitle: X\n---\n\n# X\n' });
+  const lancer = (resume) =>
+    spawnSync(process.execPath, [path.join(ailleurs, 'scripts/parite.mjs'), '--site', site], {
+      encoding: 'utf-8',
+      env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: resume },
+    });
+  const annotations = (r) => r.stdout.match(/^::warning title=parite::/gm)?.length ?? 0;
+  // « Build site » : npm run build lance le prebuild deux fois dans la même étape.
+  const build = path.join(site, 'resume-build.md');
+  const premier = lancer(build);
+  const second = lancer(build);
+  assert.equal(premier.status, 0, premier.stderr);
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(annotations(premier) + annotations(second), 1);
+  // Autre étape (« Validate code examples ») : autre fichier de résumé, nouvelle annotation.
+  assert.equal(annotations(lancer(path.join(site, 'resume-exemples.md'))), 1);
 });
 
 test('le rapport range les classes à part', () => {

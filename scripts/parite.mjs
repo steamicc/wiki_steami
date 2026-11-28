@@ -12,7 +12,7 @@
 // Un écart n'est jamais une erreur : le script sort toujours en 0, même si ses
 // dépendances manquent (chargées à la première utilisation, dans le try). Une
 // panne est signalée dans le journal et, sous GitHub Actions, par une
-// annotation « ::warning title=parite:: ». Il ne lie
+// annotation « ::warning title=parite:: », une fois par étape. Il ne lie
 // que des pages qu'il vient de lire et des ancres dont il connaît l'identifiant
 // exact (calculé comme Docusaurus), pour ne jamais casser le build.
 //
@@ -66,9 +66,14 @@ const MOTS_VIDES = new Set([
   'd',
 ]);
 
-// Mots qui désignent la même chose d'un langage à l'autre : la page MicroPython
-// parle de « pilote », la page Arduino de « driver ».
-const SYNONYMES = { driver: 'pilote', drivers: 'pilotes' };
+// Mots qui désignent la même chose d'un langage à l'autre, vers le mot de la
+// page MicroPython : « pilote » et « driver », « expandeur » et « extenseur ».
+const SYNONYMES = {
+  driver: 'pilote',
+  drivers: 'pilotes',
+  extenseur: 'expandeur',
+  extenseurs: 'expandeurs',
+};
 
 // Langages des blocs de code dont les fonctions sont comparées.
 const LANGAGES_CODE = new Set(['python', 'py', 'micropython', 'cpp', 'c', 'c++', 'arduino', 'ino']);
@@ -119,6 +124,8 @@ export const EXCLUSIONS = [
   'decode',
   'isnan',
   'SystemExit',
+  // micropython.const() : constante calculée à la compilation
+  'const',
   // Bus et broches : module machine d'un côté, Wire et SPI de l'autre
   'I2C',
   'SPI',
@@ -425,10 +432,13 @@ function identifiants(code) {
   const appels = [];
   for (const m of propre.matchAll(/(?<![\w])([A-Za-z_]\w*)\s*\(/g)) {
     const nom = m[1];
-    // Un nom à majuscule appelé seul (ni `obj.Nom(` ni `A::Nom(`) : un constructeur.
-    const seul = !/[.:]/.test(propre[m.index - 1] ?? '');
-    if (seul && TYPES_STANDARD.has(nom)) continue;
-    if (seul && /^[A-Z]/.test(nom)) classes.add(nom);
+    // Un nom à majuscule appelé seul ou après un point (`BME280(`,
+    // `bluetooth.UUID(`, `aioble.Service(`) : un constructeur. Après `::`
+    // (`A::Nom(`), c'est un appel ; un nom en minuscule reste une méthode.
+    const avant = propre[m.index - 1] ?? '';
+    const constructeur = avant !== ':';
+    if (constructeur && TYPES_STANDARD.has(nom)) continue;
+    if (constructeur && /^[A-Z]/.test(nom)) classes.add(nom);
     else appels.push(nom);
   }
   return { definis, classes, appels };
@@ -862,6 +872,27 @@ export function annotation(message) {
   return `::warning title=parite::${texte}`;
 }
 
+// Repère de l'annotation, comme celui du résumé : en panne, npm run build lance
+// le prebuild deux fois dans « Build site », l'annotation n'y sort qu'une fois.
+// Chaque étape a son propre fichier $GITHUB_STEP_SUMMARY ; sans ce fichier,
+// l'annotation sort à chaque lancement.
+const REPERE_ANNOTATION = '<!-- annotation-parite -->';
+
+function ecrireAnnotation(message) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  const fichier = process.env.GITHUB_STEP_SUMMARY;
+  if (fichier) {
+    try {
+      if (fs.existsSync(fichier) && fs.readFileSync(fichier, 'utf-8').includes(REPERE_ANNOTATION))
+        return;
+      fs.appendFileSync(fichier, `${REPERE_ANNOTATION}\n`);
+    } catch (erreur) {
+      console.warn(`[parite] repère de l'annotation non écrit : ${erreur}`);
+    }
+  }
+  console.log(annotation(message));
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--site');
   const site =
@@ -873,8 +904,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } catch (erreur) {
     // Jamais bloquant : une page et des données vides laissent le build continuer.
     console.warn(`[parite] rapport non calculé : ${erreur.stack || erreur}`);
-    if (process.env.GITHUB_ACTIONS)
-      console.log(annotation(`rapport non calculé : ${erreur.message || erreur}`));
+    ecrireAnnotation(`rapport non calculé : ${erreur.message || erreur}`);
     try {
       secours(site);
     } catch (autre) {
