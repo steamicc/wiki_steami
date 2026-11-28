@@ -1,0 +1,79 @@
+---
+title: Lumière, couleur et gestes
+sidebar_position: 5
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
+# Lumière, couleur et gestes (V1a et V1b)
+
+Ces mesures demandent le capteur APDS-9960, présent sur la V1a et la V1b seulement : la V1c n'a pas de capteur de lumière, de couleur ni de gestes. Sur une V1c, le programme ci-dessous affiche le message `E20`, puis `Pas de capteur de lumière : not on this board`.
+
+```python run
+from time import sleep_ms
+
+from steami import Color, Light
+
+lumiere = Light()
+couleur = Color()
+
+if lumiere.begin():
+    couleur.begin()
+    while True:
+        rouge, vert, bleu = couleur.read()
+        print("lumière", lumiere.read(), " rouge", rouge, " vert", vert, " bleu", bleu)
+        sleep_ms(500)
+else:
+    print("Pas de capteur de lumière :", lumiere.error())
+```
+
+`Light` et `Color` donnent des nombres bruts du capteur, sans unité, qui augmentent avec la lumière ; pas de lux. `couleur.read()` renvoie les trois composantes `(rouge, vert, bleu)`, et `red()`, `green()`, `blue()` en lisent une seule. `couleur.rgb()` donne la teinte, la plus forte composante ramenée à 255, prête à passer comme couleur à l'écran.
+
+Les gestes de la main se lisent avec `Gesture` :
+
+```python run
+from time import sleep_ms
+
+from steami import Gesture
+
+geste = Gesture()
+
+if geste.begin():
+    print("Passer la main au-dessus du capteur.")
+    while True:
+        direction = geste.read(200)
+        if direction != Gesture.NONE:
+            print(direction)
+        sleep_ms(10)
+else:
+    print("Pas de capteur de gestes :", geste.error())
+```
+
+`read()` renvoie `Gesture.LEFT`, `RIGHT`, `UP`, `DOWN`, `NEAR`, `FAR` ou `Gesture.NONE`, qui sont des textes (`Gesture.LEFT == "LEFT"`). `read(200)` lit le geste en cours pendant 200 ms au plus. S'il n'y a pas de main au-dessus du capteur, `read()` renvoie `Gesture.NONE` tout de suite : il n'attend pas qu'un geste commence. L'appeler donc à chaque tour de boucle. Sans délai, `read()` ne lit que ce que le capteur a déjà enregistré et peut couper un geste en cours.
+
+`Gesture` met le capteur en détection de gestes : pendant qu'une main passe au-dessus, la lumière et la couleur ne sont plus mesurées, puis reprennent.
+
+Sur une V1c, les trois classes affichent le message `E20` et leur `begin()` renvoie `False`, sans chercher l'APDS-9960 sur le bus I²C. `Light` renvoie alors `0`, `Color` `(0, 0, 0)` et `Gesture` `Gesture.NONE`.
+
+## Avec le pilote APDS-9960
+
+Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)).
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+La proximité n'a pas de classe par fonction : elle se lit avec ce pilote. Ce programme ne tourne pas sur une V1c : il n'a pas de bouton **Essayer sur la carte**. Le lancer avec [Thonny](../thonny) ou [mpremote](../mpremote).
+
+```python norun file=.external/micropython-steami-lib/lib/apds9960/examples/proximity.py
+
+```
+
+`proximity()` donne un nombre brut, de 0 à 255, qui augmente quand un objet s'approche du capteur. Les autres exemples lisent la lumière ([`ambient_light.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/examples/ambient_light.py)) et les gestes ([`gesture.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/examples/gesture.py)).
+
+</Release>
+<Release releases="v1c">
+
+La V1c n'a pas de capteur de lumière, de couleur, de gestes ni de proximité : l'APDS-9960 a été retiré.
+
+</Release>
+</ReleaseTabs>
