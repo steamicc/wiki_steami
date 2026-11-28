@@ -22,9 +22,9 @@ Les croquis de cette page qui tournent seuls sur la carte sont repris dans le d�
 :::note Version de la bibliothèque
 L'objet `Steami` demande la version 0.31.0 de la bibliothèque STeaMi. Ses méthodes `calibrate()` et `calibrated()`, ainsi que les cinq premières classes par fonction (`SteamiTemperature`, `SteamiHumidity`, `SteamiPressure`, `SteamiDistance` et `SteamiBattery`), demandent la version 0.32.0. Les classes du mouvement, de la boussole, de la lumière et des boutons (`SteamiAccelerometer`, `SteamiCompass`, `SteamiButtons`…) demandent la version 0.34.0, `SteamiDisplay` la version 0.37.0, et `SteamiScreen` la version 0.38.0. Les widgets ronds de `SteamiScreen` (`gauge()`, `compass()`, `watch()`, `face()`), ainsi que `textHeight()`, demandent la version 0.40.0 ; `graph()`, `SteamiHistory` et `menu()` la version 0.41.0. Si la compilation s'arrête sur `SteamiBoard.h: No such file or directory`, sur `SteamiTemperature.h: No such file or directory`, sur `SteamiCompass.h: No such file or directory` (ou l'en-tête d'une autre classe), sur `has no member named 'calibrate'`, sur `has no member named 'gauge'` (ou le nom d'une autre fonction) ou sur `'SteamiHistory' was not declared in this scope`, la bibliothèque STeaMi installée est trop ancienne :
 
-- **Arduino IDE** : mettre à jour STeaMi dans le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./bibliotheques)).
-- **PlatformIO** : indiquer la version demandée ci-dessus (`#v0.38.0` pour `SteamiScreen`, `#v0.41.0` pour son graphe et son menu), ou une plus récente, à la fin de la ligne `lib_deps` de `platformio.ini` (voir [Programmer avec PlatformIO](./platformio)).
-- **Codespace** : la version vient de l'image du Codespace et s'affiche dans la sortie de `steami-compiler` (`STeaMi @ x.y.z`). En dessous de la version demandée, les programmes de cette page ne compilent pas dans ce dépôt. Un dépôt garde la version de sa création. Pour en changer, [sauvegarder son travail](./codespace#7-sauvegarder-son-travail), créer un nouveau dépôt à partir du modèle [arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter) et y recopier son dossier `src/`.
+- **Arduino IDE** : mettre à jour STeaMi dans le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./installation)).
+- **PlatformIO** : indiquer la version demandée ci-dessus (`#v0.38.0` pour `SteamiScreen`, `#v0.41.0` pour son graphe et son menu), ou une plus récente, à la fin de la ligne `lib_deps` de `platformio.ini` (voir [Programmer avec PlatformIO](./outils/platformio)).
+- **Codespace** : la version vient de l'image du Codespace et s'affiche dans la sortie de `steami-compiler` (`STeaMi @ x.y.z`). En dessous de la version demandée, les programmes de cette page ne compilent pas dans ce dépôt. Un dépôt garde la version de sa création. Pour en changer, [sauvegarder son travail](./outils/codespace#7-sauvegarder-son-travail), créer un nouveau dépôt à partir du modèle [arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter) et y recopier son dossier `src/`.
   :::
 
 ## Afficher la carte détectée
@@ -257,7 +257,7 @@ Certains composants ne sont partagés ni par une classe ni par `Steami`, comme l
 
 <EssayerExemple id="CARTE/MesDrivers" source="sample" />
 
-Tous les drivers I²C de la bibliothèque se créent de la même façon, et tous ses exemples qui utilisent le bus interne passent par `Steami.wire()` (voir [Le bus I²C interne](./bibliotheques#le-bus-ic-interne)).
+Tous les drivers I²C de la bibliothèque se créent de la même façon, et tous ses exemples qui utilisent le bus interne passent par `Steami.wire()` (voir [Le bus I²C interne](./installation#le-bus-ic-interne)).
 
 Deux objets `TwoWire` sur le bus interne ne fonctionnent pas ensemble : seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Un programme ne doit donc pas créer son propre `TwoWire` sur les broches `I2C_INT_SDA` et `I2C_INT_SCL`, comme le faisaient les programmes écrits pour des versions antérieures de la bibliothèque : il faut le remplacer par `Steami.wire()`.
 

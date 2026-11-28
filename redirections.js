@@ -1,0 +1,27 @@
+// Redirections permanentes des pages déplacées (@docusaurus/plugin-client-redirects).
+// Une entrée ne se retire jamais : des liens figés hors du dépôt (flasher de chaque
+// image publiée du Codespace, dépôts d'élèves) passent par elle. La page de
+// redirection recopie l'ancre (#…) et la chaîne de requête (?…) vers la cible.
+// Vérifié par scripts/redirections.test.mjs et scripts/redirections-build.test.mjs.
+
+/** @type {{ from: string, to: string }[]} */
+module.exports = [
+  // Premier essai pas à pas : même place des deux côtés.
+  {
+    from: '/docs/software/arduino/exemples/premier-essai',
+    to: '/docs/software/arduino/premier-essai',
+  },
+  // Installer le logiciel de la carte.
+  { from: '/docs/software/micropython/install', to: '/docs/software/micropython/installation' },
+  { from: '/docs/software/arduino/bibliotheques', to: '/docs/software/arduino/installation' },
+  // Outils, rangés sous outils/ des deux côtés.
+  { from: '/docs/software/micropython/thonny', to: '/docs/software/micropython/outils/thonny' },
+  { from: '/docs/software/micropython/mpremote', to: '/docs/software/micropython/outils/mpremote' },
+  {
+    from: '/docs/software/micropython/vittascience',
+    to: '/docs/software/micropython/outils/vittascience',
+  },
+  { from: '/docs/software/arduino/arduino-ide', to: '/docs/software/arduino/outils/arduino-ide' },
+  { from: '/docs/software/arduino/platformio', to: '/docs/software/arduino/outils/platformio' },
+  { from: '/docs/software/arduino/codespace', to: '/docs/software/arduino/outils/codespace' },
+];

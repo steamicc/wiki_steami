@@ -351,7 +351,7 @@ def git(*args, cwd):
                           check=True).stdout.strip()
 
 
-PLATFORMIO = "docs/software/arduino/platformio.md"
+PLATFORMIO = "docs/software/arduino/outils/platformio.md"
 ATTENTE = "scripts/exemples-arduino-a-documenter.txt"
 
 
@@ -372,6 +372,7 @@ def graine_exemples(graine, platformio=True, attente="G/Attente\n"):
     (exemples / "g.md").write_text('## Doc {#doc}\n\n<EssayerExemple id="G/Doc" />\n',
                                    encoding="utf-8")
     if platformio:
+        (graine / PLATFORMIO).parent.mkdir(parents=True, exist_ok=True)
         (graine / PLATFORMIO).write_text(page_platformio("v0.1.0"), encoding="utf-8")
 
 

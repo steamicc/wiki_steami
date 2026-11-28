@@ -53,14 +53,14 @@ Avant de lancer le programme, le wiki vérifie le DAPLink de la carte (son firmw
 
 Si le DAPLink de la carte est plus ancien que la version retenue par le wiki, un encart propose de le mettre à jour. Cette mise à jour n'est pas obligatoire : dans cet encart, **Plus tard** le masque jusqu'au rechargement de la page, et le programme est lancé.
 
-Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, les mêmes que [dans le Codespace](../arduino/codespace#mettre-à-jour-le-daplink-depuis-la-page) :
+Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, les mêmes que [dans le Codespace](../arduino/outils/codespace#mettre-à-jour-le-daplink-depuis-la-page) :
 
 1. Cliquer sur **Télécharger le firmware** : le fichier `stm32f103xb_steami32_if_crc.bin` arrive dans le dossier des téléchargements.
 2. Débrancher le câble USB de la carte, puis le rebrancher en maintenant le bouton **Reset** enfoncé : un lecteur **MAINTENANCE** apparaît à la place du lecteur de la carte (**STEAMI**). Relâcher alors le bouton. Si une batterie est branchée, la débrancher aussi : sinon la carte reste alimentée et le lecteur **MAINTENANCE** n'apparaît pas. Dès le débranchement, la page indique que la carte a été déconnectée : c'est normal, les étapes restent affichées.
 3. Copier le fichier téléchargé sur le lecteur **MAINTENANCE**, puis attendre que le lecteur de la carte revienne.
 4. Cliquer de nouveau sur **Essayer sur la carte**, puis choisir la carte si la fenêtre de connexion s'ouvre.
 
-Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme : cliquer ensuite de nouveau sur **Essayer sur la carte**. Si le lecteur **MAINTENANCE** n'apparaît pas, ou pour ne pas débrancher la batterie, créer un fichier vide nommé `START_BL.ACT` sur le lecteur de la carte (**STEAMI**) : la carte redémarre sur le lecteur **MAINTENANCE**. Voir aussi [le dépannage du Codespace](../arduino/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
+Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme : cliquer ensuite de nouveau sur **Essayer sur la carte**. Si le lecteur **MAINTENANCE** n'apparaît pas, ou pour ne pas débrancher la batterie, créer un fichier vide nommé `START_BL.ACT` sur le lecteur de la carte (**STEAMI**) : la carte redémarre sur le lecteur **MAINTENANCE**. Voir aussi [le dépannage du Codespace](../arduino/outils/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
 
 ### Installation de MicroPython
 
@@ -70,7 +70,7 @@ Si la carte n'a pas MicroPython (carte neuve, programme Arduino…) ou si sa ver
 
 :::warning
 
-L'installation de MicroPython efface les fichiers enregistrés sur la carte (système de fichiers de MicroPython, avec son `main.py`) : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../pile-radio) reste en place. Copier ces fichiers sur l'ordinateur avant de cliquer sur **Installer MicroPython**, avec [Thonny](./thonny#gérer-les-fichiers) ou [mpremote](./mpremote#copier-des-fichiers-sur-la-carte).
+L'installation de MicroPython efface les fichiers enregistrés sur la carte (système de fichiers de MicroPython, avec son `main.py`) : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../pile-radio) reste en place. Copier ces fichiers sur l'ordinateur avant de cliquer sur **Installer MicroPython**, avec [Thonny](./outils/thonny#gérer-les-fichiers) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
 
 :::
 
@@ -114,7 +114,7 @@ Les capteurs WSEN-PADS, WSEN-HIDS et APDS-9960 ne sont pas montés sur la V1c : 
 
 ## Sans Chrome ni Edge
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un renvoi vers [Thonny](./thonny) et [mpremote](./mpremote) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`.
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`.
 
 ## Dépannage
 
@@ -139,11 +139,11 @@ La carte a été débranchée, ou elle a redémarré sur son lecteur **MAINTENAN
 
 ### En dernier recours
 
-Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./thonny) ou [mpremote](./mpremote) : ils passent par le port série de la carte, sans WebUSB.
+Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote) : ils passent par le port série de la carte, sans WebUSB.
 
 ## Enregistrer un programme sur la carte
 
-Le bouton ne fait qu'essayer un programme. Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./thonny) ou [mpremote](./mpremote#copier-des-fichiers-sur-la-carte).
+Le bouton ne fait qu'essayer un programme. Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
 
 ## Marquer un bloc exécutable
 
@@ -179,6 +179,6 @@ npm run lint:micropython-blocks
 ## Voir aussi
 
 - [Premiers pas](../getting-started) : premier programme avec `mpremote`
-- [Installation du firmware](./install) : installer MicroPython à la main
-- [Thonny](./thonny) et [mpremote](./mpremote) : écrire, lancer et enregistrer des programmes
+- [Installation du firmware](./installation) : installer MicroPython à la main
+- [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : écrire, lancer et enregistrer des programmes
 - [Exemples Arduino à essayer](/docs/software/arduino/exemples) : le bouton équivalent pour les programmes Arduino

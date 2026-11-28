@@ -41,7 +41,7 @@
 #   nouvel exemple : seuls les exemples retirés ou renommés encore cités dans
 #   une page ou dans la liste la font échouer, et un humain corrige la page ;
 # - la version de la bibliothèque est réécrite dans
-#   docs/software/arduino/platformio.md (arduino-steami.git#vX.Y.Z de
+#   docs/software/arduino/outils/platformio.md (arduino-steami.git#vX.Y.Z de
 #   lib_deps). Si la page ne contient plus cette forme, un avertissement le
 #   signale et la page reste telle quelle.
 #
@@ -305,7 +305,7 @@ jobs:
           python3 scripts/completer-attente-arduino.py --index "$dl/index.json" \
             --sortie-github "$GITHUB_OUTPUT"
           # Version de la bibliothèque dans la page PlatformIO (lib_deps = ...git#vX.Y.Z).
-          platformio=docs/software/arduino/platformio.md
+          platformio=docs/software/arduino/outils/platformio.md
           motif='arduino-steami\.git#v[0-9]+\.[0-9]+\.[0-9]+'
           if [ -f "$platformio" ] && grep -Eq "$motif" "$platformio"; then
             sed -i -E "s|$motif|arduino-steami.git#$DERNIERE|g" "$platformio"
@@ -356,7 +356,7 @@ jobs:
           Le paquet Arduino STeaMi a une nouvelle release : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
           https://github.com/steamicc/arduino-steami/releases/tag/$DERNIERE
 
-          Cette PR met à jour \`exemples-arduino.json\` (la version et le sha256 de l'archive \`$ARCHIVE\`, calculé sur le fichier de la release) et la version de la bibliothèque dans \`docs/software/arduino/platformio.md\` (\`lib_deps\`).
+          Cette PR met à jour \`exemples-arduino.json\` (la version et le sha256 de l'archive \`$ARCHIVE\`, calculé sur le fichier de la release) et la version de la bibliothèque dans \`docs/software/arduino/outils/platformio.md\` (\`lib_deps\`).
 
           $attente
 

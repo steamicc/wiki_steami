@@ -70,7 +70,7 @@ Le terminal est un shell **zsh** (avec oh-my-zsh). L'historique des commandes es
 ## 4. Lister et compiler un exemple
 
 :::tip Même bibliothèque que l'Arduino IDE
-Le Codespace utilise **la même bibliothèque STeaMi et les mêmes exemples que l'Arduino IDE** (voir [Bibliothèques STeaMi](./bibliotheques)). Un programme écrit dans le Codespace se compile donc tel quel dans l'IDE, et inversement.
+Le Codespace utilise **la même bibliothèque STeaMi et les mêmes exemples que l'Arduino IDE** (voir [Bibliothèques STeaMi](../installation)). Un programme écrit dans le Codespace se compile donc tel quel dans l'IDE, et inversement.
 :::
 
 Les exemples viennent des drivers du paquet Arduino `steamicc/arduino-steami` ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)). Ce sont les mêmes que dans le menu **Fichier → Exemples → STeaMi** de l'Arduino IDE, avec les mêmes noms `COMPOSANT/Exemple`. Pour ne voir que ceux du magnétomètre :
@@ -330,6 +330,6 @@ Avec la version 2026.11.8 de l'image ou une plus récente, la page propose elle-
 ## Aller plus loin
 
 - Le modèle [arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter) et l'image du Codespace, [arduino-steami-devcontainer](https://github.com/steamicc/arduino-steami-devcontainer), sont publiés sur GitHub.
-- [Premiers programmes](./premiers-programmes) : LEDs, boutons et buzzer.
-- [Bibliothèques STeaMi](./bibliotheques) : les drivers des capteurs.
+- [Premiers programmes](../premiers-programmes) : LEDs, boutons et buzzer.
+- [Bibliothèques STeaMi](../installation) : les drivers des capteurs.
 - [Installer l'Arduino IDE](./arduino-ide) : l'alternative avec une installation locale.

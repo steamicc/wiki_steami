@@ -9,7 +9,7 @@ Les drivers de [arduino-steami-lib](https://github.com/steamicc/arduino-steami-l
 
 Chaque driver est une classe `Steami<Composant>` déclarée dans l'en-tête du même nom : `SteamiWsenHids` dans `<SteamiWsenHids.h>`, `SteamiBME280` dans `<SteamiBME280.h>`… Le préfixe `Steami` évite les conflits avec les bibliothèques du gestionnaire qui portent le nom du composant (BME280, VL53L1X…).
 
-Les exemples passent aux drivers le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](./bibliotheques#le-bus-ic-interne)) :
+Les exemples passent aux drivers le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](./installation#le-bus-ic-interne)) :
 
 ```cpp
 #include <SteamiBoard.h>  // déclare Steami.wire()

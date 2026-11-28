@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple **BasicDistance**, le premier exemple de la page [VL53L1X](./vl53l1x) : la carte y mesure la distance de ce qui se trouve devant son capteur. Le même parcours vaut pour tous les exemples. Compter cinq minutes.
+Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple **BasicDistance**, le premier exemple de la page [VL53L1X](./exemples/vl53l1x) : la carte y mesure la distance de ce qui se trouve devant son capteur. Le même parcours vaut pour tous les exemples. Compter cinq minutes.
 
 :::note
 
@@ -32,7 +32,7 @@ Le capteur de distance VL53L1X est le petit boîtier noir à deux fenêtres marq
 
 ## 2. Connecter la carte
 
-Ouvrir la page [Exemples VL53L1X](./vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Sous son code, cliquer sur **Connecter la carte**.
+Ouvrir la page [Exemples VL53L1X](./exemples/vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Sous son code, cliquer sur **Connecter la carte**.
 
 ![Encadré sous le code de l'exemple, avec le bouton orange « Connecter la carte »](/img/software/arduino/essayer-exemple-01-connecter.png)
 
@@ -42,7 +42,7 @@ Le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **
 
 Une fois la carte connectée, chaque bouton **Connecter la carte** de la page devient **Téléverser**, à côté d'un bouton **Déconnecter**. La carte n'est choisie qu'une fois : ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Téléverser** remplacerait le programme de la carte reprise.
 
-Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que celui retenu par le wiki, un encart sous les boutons propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](../codespace#mettre-à-jour-le-daplink-depuis-la-page) ; cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et **Téléverser** reste possible.
+Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que celui retenu par le wiki, un encart sous les boutons propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./outils/codespace#mettre-à-jour-le-daplink-depuis-la-page) ; cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et **Téléverser** reste possible.
 
 Sous les boutons de chaque exemple, une pastille de couleur et son libellé indiquent l'état de la carte : « Carte : déconnectée » (pastille creuse) avant la connexion, « Carte : connexion… » (pastille grise) tant que la fenêtre de choix est ouverte et que la page se connecte, puis « Carte : connectée ». Sous l'exemple qui a servi à connecter la carte, le message « Carte connectée. » s'affiche, et le voyant « Réception série » s'allume brièvement chaque fois que la carte envoie des données ; son libellé passe de « en attente » à « données reçues » dès les premières données. Ce voyant n'apparaît que sous un seul exemple : celui dont le programme tourne, ou, avant le premier téléversement, celui qui a servi à connecter la carte.
 
@@ -52,7 +52,7 @@ Cliquer sur **Téléverser**. Le message « Téléversement en cours… » s'aff
 
 ![Encadré de l'exemple pendant l'envoi : bouton Téléverser grisé et message « Téléversement en cours… »](/img/software/arduino/essayer-exemple-03-televersement.png)
 
-L'exemple remplace le programme qui était sur la carte, MicroPython compris : pour revenir à MicroPython, réinstaller son firmware (voir [Installation du firmware MicroPython](/docs/software/micropython/install)).
+L'exemple remplace le programme qui était sur la carte, MicroPython compris : pour revenir à MicroPython, réinstaller son firmware (voir [Installation du firmware MicroPython](/docs/software/micropython/installation)).
 
 ## 4. Lire la console
 
@@ -68,7 +68,7 @@ L'écran de la carte ne change pas : les exemples VL53L1X ne s'en servent pas, e
 
 Les autres exemples de la page se téléversent directement avec leur bouton **Téléverser**, sans reconnecter la carte. La console de l'exemple précédent disparaît, et celle du nouvel exemple s'ouvre sous lui.
 
-En quittant les pages d'exemples, la carte est libérée au bout d'une seconde environ. Pour la libérer tout de suite, cliquer sur **Déconnecter**, grisé pendant un téléversement pour ne pas l'interrompre : chaque bouton de la page redevient **Connecter la carte**, et l'état « Carte : déconnectée ». Une fois la carte libérée, un [Codespace](../codespace) ou l'[Arduino IDE](../arduino-ide) peut s'en servir, sans fermer l'onglet du wiki. Pour essayer de nouveau un exemple, cliquer sur **Connecter la carte** : la carte déjà autorisée est reprise directement si elle est la seule STeaMi autorisée qui est branchée, sinon la fenêtre de l'étape 2 s'ouvre pour la choisir.
+En quittant les pages d'exemples, la carte est libérée au bout d'une seconde environ. Pour la libérer tout de suite, cliquer sur **Déconnecter**, grisé pendant un téléversement pour ne pas l'interrompre : chaque bouton de la page redevient **Connecter la carte**, et l'état « Carte : déconnectée ». Une fois la carte libérée, un [Codespace](./outils/codespace) ou l'[Arduino IDE](./outils/arduino-ide) peut s'en servir, sans fermer l'onglet du wiki. Pour essayer de nouveau un exemple, cliquer sur **Connecter la carte** : la carte déjà autorisée est reprise directement si elle est la seule STeaMi autorisée qui est branchée, sinon la fenêtre de l'étape 2 s'ouvre pour la choisir.
 
 ## En cas d'erreur
 
@@ -76,9 +76,9 @@ Si la connexion ou l'envoi échoue, un message en rouge s'affiche, le plus souve
 
 ![Encadré de l'exemple après une connexion annulée : message « Aucune carte choisie. », puis le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. »](/img/software/arduino/essayer-exemple-05-erreur.png)
 
-Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](../codespace#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](../codespace#5-envoyer-le-programme-sur-la-carte)).
+Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](./outils/codespace#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](./outils/codespace#5-envoyer-le-programme-sur-la-carte)).
 
-Quand la connexion ou l'envoi échoue en cours de route sur une erreur de la bibliothèque de téléversement, le message demande de débrancher le câble USB et, s'il y en a une, la batterie, d'attendre quelques secondes, puis de rebrancher et de réessayer. Les autres messages (carte débranchée, carte utilisée par un autre programme) ne parlent pas de la batterie, mais le conseil vaut pour tout échec en cours de route. La batterie compte : tant qu'elle est branchée, l'interface USB de la carte (son DAPLink) reste alimentée, et débrancher le câble seul ne la remet pas à zéro. Le bouton Reset ne suffit pas non plus : il redémarre le microcontrôleur de la carte, pas son interface USB. La même procédure sert à relire le fichier de la page [DAPLINK_FLASH](./daplink-flash).
+Quand la connexion ou l'envoi échoue en cours de route sur une erreur de la bibliothèque de téléversement, le message demande de débrancher le câble USB et, s'il y en a une, la batterie, d'attendre quelques secondes, puis de rebrancher et de réessayer. Les autres messages (carte débranchée, carte utilisée par un autre programme) ne parlent pas de la batterie, mais le conseil vaut pour tout échec en cours de route. La batterie compte : tant qu'elle est branchée, l'interface USB de la carte (son DAPLink) reste alimentée, et débrancher le câble seul ne la remet pas à zéro. Le bouton Reset ne suffit pas non plus : il redémarre le microcontrôleur de la carte, pas son interface USB. La même procédure sert à relire le fichier de la page [DAPLINK_FLASH](./exemples/daplink-flash).
 
 ## Sans Chrome ni Edge
 

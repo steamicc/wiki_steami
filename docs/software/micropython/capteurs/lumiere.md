@@ -62,7 +62,7 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-La proximité n'a pas de classe par fonction : elle se lit avec ce pilote. Ce programme ne tourne pas sur une V1c : il n'a pas de bouton **Essayer sur la carte**. Le lancer avec [Thonny](../thonny) ou [mpremote](../mpremote).
+La proximité n'a pas de classe par fonction : elle se lit avec ce pilote. Ce programme ne tourne pas sur une V1c : il n'a pas de bouton **Essayer sur la carte**. Le lancer avec [Thonny](../outils/thonny) ou [mpremote](../outils/mpremote).
 
 ```python norun file=.external/micropython-steami-lib/lib/apds9960/examples/proximity.py
 

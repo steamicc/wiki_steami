@@ -36,7 +36,7 @@ Sauf BleBeacon et ReferenceXiaomi, tous ces exemples demandent **plusieurs carte
 | BleIndoorMap     | récepteur                     | cherche `Beacon_M1` à `Beacon_M3` | 4 : 3 balises + celle-ci            |
 | ReferenceXiaomi  | récepteur                     | cherche un thermomètre Xiaomi     | 1, avec un Xiaomi LYWSD03MMC        |
 
-Aucun exemple de la bibliothèque n'émet tels quels les noms `Beacon_M1`, `Beacon_M2` et `Beacon_M3`. Pour BleRssiMapper, BleTrilateration et BleIndoorMap, les balises exécutent une copie modifiée de BleBeacon, dans un [Codespace](../codespace) ou dans l'[Arduino IDE](../arduino-ide) : remplacer le nom `STeaMi-Beacon` par `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, un par balise.
+Aucun exemple de la bibliothèque n'émet tels quels les noms `Beacon_M1`, `Beacon_M2` et `Beacon_M3`. Pour BleRssiMapper, BleTrilateration et BleIndoorMap, les balises exécutent une copie modifiée de BleBeacon, dans un [Codespace](../outils/codespace) ou dans l'[Arduino IDE](../outils/arduino-ide) : remplacer le nom `STeaMi-Beacon` par `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, un par balise.
 
 Sur une V1c, la copie doit en plus se passer du capteur WSEN-HIDS : retirer `#include <SteamiWsenHids.h>` et la déclaration de `sensor`, le bloc de `setup()` qui appelle `sensor.begin()` et `setContinuous()`, et, dans `loop()`, la lecture de la température (`temp`, `tempRaw`, `data`) ainsi que les trois lignes `Serial.print()` et `Serial.println()` qui l'affichent. Supprimer aussi l'appel à `setManufacturerData()`, ou lui passer des octets fixes, et afficher à la place une simple ligne, par exemple `Serial.println("Advertising");`. Le nom suffit aux récepteurs, qui ne lisent pas ces données.
 
@@ -48,7 +48,7 @@ BleHotCold et BleRssiMapper ont besoin de commandes, des caractères envoyés à
 
 ## Le driver en bref
 
-Les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../bibliotheques)). Elle fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
+Les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../installation)). Elle fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
 
 Pour démarrer la radio :
 

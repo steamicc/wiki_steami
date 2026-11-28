@@ -24,10 +24,10 @@ MicroPython et Arduino sont les deux environnements maintenus. CODAL et MakeCode
 
 ## Outils et éditeurs
 
-- [**mpremote**](./micropython/mpremote) — Outil en ligne de commande officiel MicroPython
-- [**Thonny**](./micropython/thonny) — Éditeur graphique avec REPL intégré
-- [**Vittascience**](./micropython/vittascience) — IDE en ligne avec programmation par blocs
-- [**Arduino IDE**](./arduino/arduino-ide) — Programmation en C++ avec l'environnement Arduino
+- [**mpremote**](./micropython/outils/mpremote) — Outil en ligne de commande officiel MicroPython
+- [**Thonny**](./micropython/outils/thonny) — Éditeur graphique avec REPL intégré
+- [**Vittascience**](./micropython/outils/vittascience) — IDE en ligne avec programmation par blocs
+- [**Arduino IDE**](./arduino/outils/arduino-ide) — Programmation en C++ avec l'environnement Arduino
 
 ## Firmware et infrastructure
 

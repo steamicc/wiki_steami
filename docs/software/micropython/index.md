@@ -43,6 +43,7 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 
 ## Par fonction
 
+- [**Reconnaître la carte**](./carte) — Comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche
 - [**Capteurs**](./capteurs) — Une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie), avec la couche `steami` puis le pilote du composant
 - [**Écran**](./ecran) — Dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c
 - [**Entrées et sorties**](./io) — Boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM)
@@ -51,11 +52,12 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 
 ## Installation et outils
 
-- [**Installation du firmware**](./install) — Flasher MicroPython sur la carte STeaMi
+- [**Installation du firmware**](./installation) — Flasher MicroPython sur la carte STeaMi
 - [**Essayer sur la carte**](./essayer) — Lancer un programme du wiki sur la carte depuis la page, sans rien installer
-- [**mpremote**](./mpremote) — Outil en ligne de commande (recommandé)
-- [**Thonny**](./thonny) — Éditeur graphique avec REPL intégré
-- [**Vittascience**](./vittascience) — IDE en ligne avec programmation par blocs
+- [**Outils**](./outils/) — Écrire un programme et l'envoyer sur la carte :
+  - [**mpremote**](./outils/mpremote) — Outil en ligne de commande (recommandé)
+  - [**Thonny**](./outils/thonny) — Éditeur graphique avec REPL intégré
+  - [**Vittascience**](./outils/vittascience) — IDE en ligne avec programmation par blocs
 
 ## Sujets avancés
 

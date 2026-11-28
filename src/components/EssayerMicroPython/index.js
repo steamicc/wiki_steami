@@ -74,9 +74,9 @@ function SansWebUSB() {
   return (
     <p className={styles.sansWebUSB}>
       Pour lancer ce programme sur la carte, utiliser{' '}
-      <Link to="/docs/software/micropython/thonny">Thonny</Link> ou{' '}
-      <Link to="/docs/software/micropython/mpremote">mpremote</Link> (le bouton « Essayer sur la
-      carte » demande Chrome ou Edge).
+      <Link to="/docs/software/micropython/outils/thonny">Thonny</Link> ou{' '}
+      <Link to="/docs/software/micropython/outils/mpremote">mpremote</Link> (le bouton « Essayer sur
+      la carte » demande Chrome ou Edge).
     </p>
   );
 }

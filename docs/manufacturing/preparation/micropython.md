@@ -7,7 +7,7 @@ sidebar_position: 5
 
 Le firmware MicroPython s'écrit sur le premier cœur du STM32WB55, à la place de l'opérateur laissé par l'[étape 4](./pile-radio). Il contient tous les drivers de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), compilés dans le firmware (modules _frozen_) : les étapes suivantes n'ont aucun fichier à copier sur la carte.
 
-Un utilisateur installe MicroPython depuis le navigateur, avec le bouton **Essayer sur la carte** (voir [Premier essai pas à pas](/docs/software/micropython/premier-essai#3-installer-micropython-si-la-carte-le-demande)) ou par une copie de fichier (voir [Installation du firmware](/docs/software/micropython/install)). En fabrication, la copie de fichier se prête mieux à une série : elle ne demande ni navigateur ni clic.
+Un utilisateur installe MicroPython depuis le navigateur, avec le bouton **Essayer sur la carte** (voir [Premier essai pas à pas](/docs/software/micropython/premier-essai#3-installer-micropython-si-la-carte-le-demande)) ou par une copie de fichier (voir [Installation du firmware](/docs/software/micropython/installation)). En fabrication, la copie de fichier se prête mieux à une série : elle ne demande ni navigateur ni clic.
 
 ## Fichier
 

@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Capteurs en MicroPython
 
-Les pages de cette section donnent un programme MicroPython pour chaque fonction de la carte : température, humidité, pression, mouvement, boussole, distance, lumière et couleur, batterie. Chaque programme affiche ses mesures avec `print()`, dans la console du bouton **Essayer sur la carte** (voir [Essayer le code sur la carte](../essayer)), dans [Thonny](../thonny) ou dans [mpremote](../mpremote).
+Les pages de cette section donnent un programme MicroPython pour chaque fonction de la carte : température, humidité, pression, mouvement, boussole, distance, lumière et couleur, batterie. Chaque programme affiche ses mesures avec `print()`, dans la console du bouton **Essayer sur la carte** (voir [Essayer le code sur la carte](../essayer)), dans [Thonny](../outils/thonny) ou dans [mpremote](../outils/mpremote).
 
 Sur cette page :
 
@@ -23,7 +23,7 @@ Les pilotes des composants (`bme280`, `ism330dl`…) restent disponibles pour ce
 
 Ce qu'il faut savoir :
 
-- **Rien à installer.** La couche `steami` et les pilotes sont inclus dans le firmware MicroPython de la carte (voir [Installation du firmware](../install)). Le bouton **Essayer sur la carte** propose d'installer ce firmware si la carte ne l'a pas.
+- **Rien à installer.** La couche `steami` et les pilotes sont inclus dans le firmware MicroPython de la carte (voir [Installation du firmware](../installation)). Le bouton **Essayer sur la carte** propose d'installer ce firmware si la carte ne l'a pas.
 - **Importer les noms un par un.** `from steami import Temperature` charge seulement ce dont la température a besoin : un programme ne dépense de la mémoire que pour les fonctions qu'il importe. `from steami import *` n'importe rien.
 - **La même forme pour toutes les classes.** Créer l'objet ne touche pas à la carte. `begin()` cherche le composant et renvoie `True` s'il répond, `False` sinon ; une lecture faite avant `begin()` l'appelle d'elle-même. Ensuite, `chip()` donne le nom du composant utilisé (par exemple `"BME280"`), `is_available()` dit si la fonction marche et `error()` donne la raison d'un échec : `"not on this board"` (la release n'a pas ce composant), `"no answer"` (le composant ne répond pas)…
 - **Une valeur à la place d'une mesure absente.** Si la fonction manque, les lectures ne lèvent pas d'erreur : elles renvoient une valeur donnée sur chaque page par fonction, le plus souvent `nan` (_not a number_), qui s'affiche `nan`. `math.isnan(valeur)` permet de la reconnaître. Une fonction qui a échoué n'est pas réessayée avant le redémarrage du programme.
@@ -48,19 +48,7 @@ La V1a et la V1b utilisent les mêmes composants. Une classe qui partage un comp
 
 ### Reconnaître la carte
 
-Ce programme de la bibliothèque affiche la release reconnue, d'où vient la réponse, puis l'état de chaque composant :
-
-```python file=.external/micropython-steami-lib/lib/steami/examples/board_info.py
-
-```
-
-La release est cherchée une seule fois, dans cet ordre :
-
-1. une release imposée par le programme, avec `Steami.begin("V1c")` (ou `"V1a"`, `"V1b"`) : rien n'est lu sur la carte ;
-2. le code de révision enregistré dans la zone de configuration du DAPLink, s'il existe (voir [Identifier sa version](/docs/hardware/revisions#identifier-sa-version)) ;
-3. sinon, les capteurs qui répondent sur le bus I²C : un BME280 désigne une V1c, un WSEN-HIDS, un WSEN-PADS ou un APDS-9960 une V1a ou une V1b, sans pouvoir les distinguer.
-
-Sur une V1c, la première ligne affichée ressemble à `[STeaMi] Board V1c (read from the board config, revision 131)`. Dans un programme, `Steami.release_name()` donne la release en texte (`"V1c"`, ou `"unknown"` si aucun capteur n'a répondu), `Steami.is_v1c()` vaut `True` sur une V1c, et `Steami.has(Function.LIGHT)` dit à l'avance si la release possède une fonction (`Steami`, `Function` : `from steami import Function, Steami`).
+Comment la couche `steami` reconnaît la release de la carte, et le programme qui l'affiche : voir la page [Reconnaître la carte](../carte).
 
 ## Les pages par fonction
 
