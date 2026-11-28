@@ -21,7 +21,7 @@ RACINE = Path(__file__).resolve().parents[2]
 FLUX = RACINE / ".github" / "workflows"
 GARDE = RACINE / ".github" / "scripts" / "garde-fusion-auto.sh"
 FAUX_GH = Path(__file__).resolve().parent / "faux_gh.py"
-REFERENCE = "661489204d121fe3a25dbeb533fab7123f77001dda9f138bc6a157506b983324"
+REFERENCE = "35c146bd209a4127ede43aabed5907e6e03c67c7efb0cbc4fa2ffda4cc10515d"
 ROBOT = "semantic-release-updater"
 JETON = "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0"
 FUSION = "Active la fusion automatique"
@@ -158,7 +158,7 @@ def executable(chemin, contenu):
 class TestGardeExecutee(unittest.TestCase):
     """L'étape de chaque robot, exécutée avec un faux gh."""
 
-    def lancer(self, nom, etat_pr, check_runs=None, jobs=None):
+    def lancer(self, nom, etat_pr, check_runs=None, jobs=None, **autres):
         _, depot, _, _, _ = ROBOTS[nom]
         contexte = "compile" if depot.endswith("sample") else "build"
         d = Path(tempfile.mkdtemp())
@@ -179,6 +179,7 @@ class TestGardeExecutee(unittest.TestCase):
             "rulesets": {"7": {"current_user_can_bypass": "never"}},
             "check_runs": check_runs or [],
             "jobs": jobs or {},
+            **autres,
         }
         (d / "etat.json").write_text(json.dumps(etat), encoding="utf-8")
         env = {
@@ -226,7 +227,39 @@ class TestGardeExecutee(unittest.TestCase):
                 )
                 self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
                 self.assertIn(["run", "rerun", "77", "--failed", "-R", depot], appels)
+                self.assertIn(["api", f"repos/{depot}/compare/main...{'a' * 40}"], appels)
+                self.assertFalse(any(a[:2] == ["pr", "update-branch"] for a in appels))
                 self.assertIn("::warning::", res.stdout)
+
+    def rouge_sur_branche_en_retard(self, nom, **autres):
+        _, depot, _, _, _ = ROBOTS[nom]
+        contexte = "compile" if depot.endswith("sample") else "build"
+        # Run déjà relancé une fois : le rebase passe quand même.
+        return self.lancer(
+            nom, {"autoMergeRequest": {"mergeMethod": "SQUASH"}},
+            check_runs=[{"id": 5, "name": contexte, "status": "completed",
+                         "conclusion": "failure"}],
+            jobs={"5": {"run_id": 77, "run_attempt": 2}},
+            comparaison={"behind_by": 3}, **autres,
+        )
+
+    def test_check_rouge_sur_branche_en_retard_rebase(self):
+        for nom in ROBOTS:
+            with self.subTest(nom):
+                res, appels, depot = self.rouge_sur_branche_en_retard(nom)
+                self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                self.assertIn(["pr", "update-branch", "20", "-R", depot, "--rebase"], appels)
+                self.assertFalse(any(a[:2] == ["run", "rerun"] for a in appels))
+                self.assertIn("::warning::", res.stdout)
+                self.assertIn("rebasée", res.stdout)
+
+    def test_rebase_refuse_fait_echouer_le_robot(self):
+        for nom in ROBOTS:
+            with self.subTest(nom):
+                res, appels, depot = self.rouge_sur_branche_en_retard(nom, rebase_refuse=True)
+                self.assertEqual(res.returncode, 1)
+                self.assertIn(["pr", "update-branch", "20", "-R", depot, "--rebase"], appels)
+                self.assertIn("::error::", res.stdout)
 
     def test_auteur_etranger_fait_echouer_le_robot(self):
         for nom in ROBOTS:
