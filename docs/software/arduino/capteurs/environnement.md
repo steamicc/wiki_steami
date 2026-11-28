@@ -1,0 +1,61 @@
+---
+title: Pression, humidité et température
+sidebar_label: Environnement
+sidebar_position: 4
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+# Pression, humidité et température
+
+Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
+
+Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
+
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Meteo/Meteo.ino
+
+```
+
+<EssayerExemple id="CAPTEURS/Meteo" source="sample" />
+
+`SteamiTemperature` donne la température en °C, `SteamiHumidity` l'humidité relative en % et `SteamiPressure` la pression en hPa. Sur une V1c, les trois classes utilisent le BME280 ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (sinon du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS. `chip()` indique le composant utilisé, par exemple `"BME280"`. Si le capteur ne répond pas, les lectures renvoient `NAN` (affiché `nan`).
+
+La calibration de la température enregistrée dans la zone de configuration du DAPLink est appliquée au démarrage (voir [Calibrations](../carte#calibrations)). `temperature.setOffset(-0.5)` ajoute en plus un décalage, en °C, à chaque `read()` de cet objet.
+
+`altitude()` donne l'altitude en mètres avec la pression standard au niveau de la mer, 1013,25 hPa. Pour une meilleure estimation, lui passer la pression du jour, ramenée au niveau de la mer : `pression.altitude(1020.0)`. La formule est la même sur toutes les releases.
+
+## Avec les drivers WSEN-PADS, WSEN-HIDS et BME280
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+Deux capteurs Würth : WSEN-PADS (pression) et WSEN-HIDS (humidité). Driver : bibliothèque STeaMi.
+
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MeteoDriverWsen/MeteoDriverWsen.ino
+
+```
+
+<EssayerExemple id="CAPTEURS/MeteoDriverWsen" source="sample" />
+
+Exemples à essayer sur la carte : [Exemples WSEN-PADS](../exemples/wsen-pads) et [Exemples WSEN-HIDS](../exemples/wsen-hids).
+
+</Release>
+<Release releases="v1c">
+
+Un seul capteur, le BME280, à l'adresse `0x76`. Driver : bibliothèque STeaMi.
+
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MeteoDriverBme280/MeteoDriverBme280.ino
+
+```
+
+<EssayerExemple id="CAPTEURS/MeteoDriverBme280" source="sample" />
+
+Les exemples **STeaMi → BME280** estiment aussi l'altitude (**Altitude**), le point de rosée (**DewPointMonitor**) et le confort d'une pièce (**ComfortZone**).
+
+Exemples à essayer sur la carte : [Exemples BME280](../exemples/bme280).
+
+</Release>
+</ReleaseTabs>
+
+Ces programmes créent leur propre driver : ils lisent la mesure du capteur sans la calibration de la zone de configuration du DAPLink. Pour une température calibrée, utiliser `SteamiTemperature` (voir plus haut).

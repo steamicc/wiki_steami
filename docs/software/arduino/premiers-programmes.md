@@ -31,7 +31,7 @@ La définition de la carte fournit des noms prêts à l'emploi. Il est inutile d
 
 `LED_BUILTIN` désigne le canal bleu de la LED RGB.
 
-Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `SteamiButtons` ou le driver `SteamiMCP23009E` de la bibliothèque STeaMi (voir [Capteurs](./capteurs#boutons-et-d-pad)).
+Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `SteamiButtons` ou le driver `SteamiMCP23009E` de la bibliothèque STeaMi (voir [Entrées et sorties](./io#boutons-et-d-pad)).
 
 ## Faire clignoter la LED RGB
 

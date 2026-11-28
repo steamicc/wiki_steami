@@ -138,7 +138,7 @@ Les programmes des pilotes, tirés des exemples de la bibliothèque, sont donné
 
 ## Microphone
 
-Le microphone IMP34DT05 n'a pas encore de pilote dans le firmware MicroPython : cette page ne le couvre pas. En Arduino, voir la section [Microphone](../../arduino/capteurs#microphone).
+Le microphone IMP34DT05 n'a pas encore de pilote dans le firmware MicroPython : cette page ne le couvre pas. En Arduino, voir la section [Microphone](../../arduino/capteurs/microphone).
 
 ## Voir aussi
 

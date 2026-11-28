@@ -1,0 +1,65 @@
+---
+title: Lumière, couleur et gestes
+sidebar_label: Lumière
+sidebar_position: 5
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+# Lumière, couleur et gestes
+
+Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
+
+Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
+
+Ces mesures demandent le capteur APDS-9960, présent sur la V1a et la V1b seulement : la V1c n'a pas de capteur de lumière, de couleur ni de gestes. Sur une V1c, les programmes ci-dessous se téléversent, puis affichent le message `E20` et des mesures à 0 (voir plus bas).
+
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/LumiereCouleur/LumiereCouleur.ino
+
+```
+
+<EssayerExemple id="CAPTEURS/LumiereCouleur" source="sample" />
+
+`SteamiLight` et `SteamiColor` donnent des nombres bruts du capteur, sans unité, qui augmentent avec la lumière ; pas de lux ni de couleur prête à afficher. `couleur.read(rouge, vert, bleu)` remplit les trois composantes et renvoie `false` si la mesure manque ; `red()`, `green()` et `blue()` en lisent une seule.
+
+Les gestes de la main se lisent avec `SteamiGesture`. Leur décodage n'a pas encore été vérifié sur une carte.
+
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Gestes/Gestes.ino
+
+```
+
+<EssayerExemple id="CAPTEURS/Gestes" source="sample" />
+
+`read()` renvoie `LEFT`, `RIGHT`, `UP`, `DOWN`, `NEAR`, `FAR` ou `NONE` (de la forme `SteamiGesture::LEFT`), et `SteamiGesture::name(direction)` son nom en texte. `read(200)` lit le geste en cours pendant 200 ms au plus. S'il n'y a pas de main au-dessus du capteur, `read()` renvoie `NONE` tout de suite, quel que soit le délai : il n'attend pas qu'un geste commence. On l'appelle donc à chaque tour de `loop()`, comme ce programme et l'exemple **Gesture** avec `read(200)`. Sans délai, `read()` ne lit que ce que le capteur a déjà enregistré et peut couper un geste en cours.
+
+`SteamiGesture` met le capteur en détection de gestes : pendant qu'une main passe au-dessus, la lumière et la couleur ne sont plus mesurées, puis reprennent.
+
+Sur une V1c, les trois classes affichent le message `E20` (voir [Les messages](../carte#les-messages)) et leur `begin()` renvoie `false`, sans échange sur le bus I²C. `SteamiLight` renvoie alors `0`, `SteamiColor` `false` (et trois `0`) et `SteamiGesture` `NONE`. `Steami.has(SteamiFunction::LIGHT)` indique à l'avance si la carte possède la fonction (voir [les drivers partagés](../carte#aller-plus-loin--les-drivers-partagés)).
+
+## Avec le driver APDS-9960
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+Composant APDS-9960. Driver : bibliothèque STeaMi.
+
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/LumiereDriverApds9960/LumiereDriverApds9960.ino
+
+```
+
+<EssayerExemple id="CAPTEURS/LumiereDriverApds9960" source="sample" />
+
+La valeur est un nombre brut du capteur, sans unité, qui augmente avec la lumière (pas des lux).
+
+Les exemples **STeaMi → APDS9960** montrent aussi la proximité (**proximity**) et la reconnaissance de gestes (**gesture**). La proximité n'a pas de classe par fonction : elle se lit avec ce driver.
+
+Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960).
+
+</Release>
+<Release releases="v1c">
+
+La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré.
+
+</Release>
+</ReleaseTabs>
