@@ -4,7 +4,8 @@
 // chemin, et la page du rapport existe hors de la barre latérale.
 // Ignoré si build/ ou jumelles.json manque, sauf avec EXIGER_BUILD=1 (étape
 // « Test parité » de build.yml, après le build) : leur absence y fait alors
-// échouer le test.
+// échouer le premier test, et les tests qui dépendent de la donnée absente
+// sont sautés.
 // Lancer : npm run build && node --test scripts/parite-build.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,10 +17,16 @@ const BUILD = path.join(SITE, 'build');
 const DOCS = path.join(SITE, 'docs', 'software');
 const JSON_JUMELLES = path.join(SITE, 'src', 'data', 'jumelles.json');
 const exigerBuild = process.env.EXIGER_BUILD === '1';
-const manque =
-  (!fs.existsSync(BUILD) && 'build/ absent : lancer npm run build') ||
-  (!fs.existsSync(JSON_JUMELLES) && 'src/data/jumelles.json absent : lancer npm run build');
+const sansBuild = !fs.existsSync(BUILD) && 'build/ absent : lancer npm run build';
+const sansJson =
+  !fs.existsSync(JSON_JUMELLES) && 'src/data/jumelles.json absent : lancer npm run build';
+const manque = sansBuild || sansJson;
 const absent = !exigerBuild && manque;
+// Avec EXIGER_BUILD=1, seul le premier test échoue quand une donnée manque ;
+// les tests qui en dépendent sont sautés avec la même raison, au lieu
+// d'échouer avec un message trompeur.
+const sansHtml = absent || sansBuild;
+const sansDonnees = absent || sansJson;
 
 function echapper(texte) {
   return texte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -81,7 +88,8 @@ function voulueSeule(langage, relatif) {
   return Boolean(frontMatter && /^jumelle:\s*['"]?aucune['"]?\s*$/m.test(frontMatter[1]));
 }
 
-const jumelles = manque ? {} : JSON.parse(fs.readFileSync(JSON_JUMELLES, 'utf-8'));
+// Lu dès que le fichier existe, avec ou sans build/.
+const jumelles = sansJson ? {} : JSON.parse(fs.readFileSync(JSON_JUMELLES, 'utf-8'));
 
 test('le build et les données du sélecteur sont présents', { skip: absent }, () => {
   assert.ok(!manque, manque);
@@ -92,24 +100,28 @@ test('le build et les données du sélecteur sont présents', { skip: absent }, 
   );
 });
 
-test('chaque page de même chemin dans les deux langages a son entrée', { skip: absent }, () => {
-  const arduino = new Set(
-    pagesDe(path.join(DOCS, 'arduino')).filter((r) => !r.startsWith('exemples/')),
-  );
-  const paires = pagesDe(path.join(DOCS, 'micropython')).filter(
-    (r) => arduino.has(r) && !voulueSeule('micropython', r) && !voulueSeule('arduino', r),
-  );
-  assert.ok(paires.length > 0, 'aucune page de même chemin sous micropython/ et arduino/');
-  for (const relatif of paires) {
-    const mp = adresse('micropython', relatif);
-    const ard = adresse('arduino', relatif);
-    assert.equal(jumelles[mp]?.jumelle, ard, `entrée absente ou fausse : ${mp}`);
-    assert.equal(jumelles[ard]?.jumelle, mp, `entrée absente ou fausse : ${ard}`);
-  }
-});
+test(
+  'chaque page de même chemin dans les deux langages a son entrée',
+  { skip: sansDonnees },
+  () => {
+    const arduino = new Set(
+      pagesDe(path.join(DOCS, 'arduino')).filter((r) => !r.startsWith('exemples/')),
+    );
+    const paires = pagesDe(path.join(DOCS, 'micropython')).filter(
+      (r) => arduino.has(r) && !voulueSeule('micropython', r) && !voulueSeule('arduino', r),
+    );
+    assert.ok(paires.length > 0, 'aucune page de même chemin sous micropython/ et arduino/');
+    for (const relatif of paires) {
+      const mp = adresse('micropython', relatif);
+      const ard = adresse('arduino', relatif);
+      assert.equal(jumelles[mp]?.jumelle, ard, `entrée absente ou fausse : ${mp}`);
+      assert.equal(jumelles[ard]?.jumelle, mp, `entrée absente ou fausse : ${ard}`);
+    }
+  },
+);
 
 for (const [page, { jumelle, ancres }] of Object.entries(jumelles)) {
-  test(`${page} : la jumelle ${jumelle} existe avec ses ancres`, { skip: absent }, () => {
+  test(`${page} : la jumelle ${jumelle} existe avec ses ancres`, { skip: sansHtml }, () => {
     assert.equal(jumelles[jumelle]?.jumelle, page, `appariement non réciproque : ${jumelle}`);
     const contenu = html(jumelle);
     for (const ancre of ancres) {
@@ -118,7 +130,7 @@ for (const [page, { jumelle, ancres }] of Object.entries(jumelles)) {
   });
 }
 
-test('la page du rapport existe et reste hors de la barre latérale', { skip: absent }, () => {
+test('la page du rapport existe et reste hors de la barre latérale', { skip: sansHtml }, () => {
   html('/docs/software/parite');
   const barre = barreLaterale(html('/docs/software/micropython'));
   // Témoin : la même recherche trouve une page qui est bien dans la barre.
