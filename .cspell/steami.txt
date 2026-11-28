@@ -249,3 +249,5 @@ hidraw
 pyyaml
 lsusb
 cmsis
+rfcore
+usermod

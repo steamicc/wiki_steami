@@ -15,25 +15,15 @@ Sur cette page :
 
 :::caution Procédure non déroulée sur une V1c de série
 
-Les commandes et les résultats attendus viennent des scénarios du dépôt (branche `main` au 28 novembre 2026). Les scénarios n'ont pas encore été lancés ensemble sur une V1c de série. Plusieurs tests demandés n'ont pas de scénario : ils sont signalés « à définir ».
+Les commandes et les résultats attendus viennent des scénarios du dépôt (release v0.38.9). Les scénarios n'ont pas encore été lancés ensemble sur une V1c de série. Plusieurs tests demandés n'ont pas de scénario : ils sont signalés « à définir ».
 
 :::
 
-## Installer le banc de test
+## Banc de test
 
-Sur l'ordinateur de test (Linux, avec Python 3, `make` et `npm`), une seule fois :
+Le banc de test est le clone de micropython-steami-lib installé avec le poste, à la release du firmware MicroPython de l'étape 5 (voir [Préparer le poste](../#préparer-le-poste-une-fois)). Les commandes se lancent depuis ce clone, environnement `.venv` activé (Linux, avec Python 3, `make` et `npm`).
 
-```bash
-git clone https://github.com/steamicc/micropython-steami-lib.git
-cd micropython-steami-lib
-make setup
-```
-
-`make setup` crée un environnement Python `.venv` avec `pytest`, `pyyaml` et `mpremote`, et installe les outils du dépôt (voir [`TESTING.md`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/TESTING.md)). Les tests appellent la commande `mpremote` par son nom ([`mpremote_bridge.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/runner/mpremote_bridge.py)) : activer l'environnement dans chaque terminal de test, sauf si `mpremote` est déjà installé sur le système.
-
-```bash
-source .venv/bin/activate
-```
+Les scénarios des capteurs, de `daplink_bridge`, `daplink_flash` et `steami_config`, ainsi que `board_temperature_comparison`, `steami_board` et la détection de la release, montent le dossier `lib/` du clone sur la carte (`mpremote mount`, [`mpremote_bridge.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/runner/mpremote_bridge.py)). Le dossier monté passe avant les modules compilés dans le firmware (`sys.path` commence par le dossier courant, puis `.frozen`) : ces tests exécutent les sources du clone, et non les modules du firmware. Le clone doit donc être au tag du firmware installé, sinon les tests portent sur un autre code que celui livré. Seules les actions `read_register` et les scénarios de carte sans drivers (`board_buttons`, `board_buzzer`, `board_i2c_scan`, `board_leds`, `board_pins`, `steami_screen_v1c`) utilisent le firmware seul.
 
 La carte se branche en USB ; son port série est `/dev/ttyACM0` par défaut, et se change avec `PORT=…`.
 
