@@ -50,6 +50,14 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      // Redirections permanentes des pages déplacées : ne jamais en retirer une.
+      { redirects: require('./redirections') },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
