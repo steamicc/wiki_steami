@@ -84,6 +84,26 @@ test('comparerSections rapproche des titres aux mots dans un autre ordre', () =>
   assert.deepEqual(r.seulementB, []);
 });
 
+test('comparerSections rapproche « pilote » et « driver »', () => {
+  const r = comparerSections(
+    '## Avec le pilote LIS2MDL\n\n## Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS\n',
+    '## Avec le driver LIS2MDL\n\n## Avec les drivers WSEN-PADS, WSEN-HIDS et BME280\n',
+  );
+  assert.equal(r.communes.length, 2);
+  assert.deepEqual(r.seulementA, []);
+  assert.deepEqual(r.seulementB, []);
+});
+
+test('la liste d’exclusions de départ couvre les bus et fonctions standard', () => {
+  const python = 'i2c = I2C(1)\nprint("{}".format(hex(c.device_id())))';
+  const cpp = 'Wire.begin(); snprintf(buf, 8, "%d", c.deviceId());';
+  assert.deepEqual(comparerFonctions(python, cpp), {
+    communes: ['deviceid'],
+    seulementA: [],
+    seulementB: [],
+  });
+});
+
 test('comparerSections signale des titres différents', () => {
   const r = comparerSections('## Graphe\n', '## Graphe et historique\n');
   assert.deepEqual(r.communes, []);

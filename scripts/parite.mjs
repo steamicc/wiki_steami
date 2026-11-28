@@ -47,6 +47,10 @@ const MOTS_VIDES = new Set([
   'd',
 ]);
 
+// Mots qui désignent la même chose d'un langage à l'autre : la page MicroPython
+// parle de « pilote », la page Arduino de « driver ».
+const SYNONYMES = { driver: 'pilote', drivers: 'pilotes' };
+
 // Langages des blocs de code dont les fonctions sont comparées.
 const LANGAGES_CODE = new Set(['python', 'py', 'micropython', 'cpp', 'c', 'c++', 'arduino', 'ino']);
 
@@ -79,7 +83,31 @@ export const EXCLUSIONS = [
   'return',
   'lambda',
   'assert',
+  // Fonctions natives de Python, ajoutées après le premier rapport
+  'format',
+  'hex',
+  'bytes',
+  'bytearray',
+  'enumerate',
+  'sorted',
+  'type',
+  'open',
+  'items',
+  'get',
+  'append',
+  'pop',
+  'rstrip',
+  'decode',
+  'isnan',
+  'SystemExit',
+  // Bus et broches : module machine d'un côté, Wire et SPI de l'autre
+  'I2C',
+  'SPI',
+  'Pin',
+  'Wire',
   // C / C++ / Arduino
+  'snprintf',
+  'lroundf',
   'setup',
   'loop',
   'delay',
@@ -262,7 +290,8 @@ export function motsTitre(texte) {
   return new Set(
     normaliserTitre(texte)
       .split(' ')
-      .filter((mot) => mot && !MOTS_VIDES.has(mot)),
+      .filter((mot) => mot && !MOTS_VIDES.has(mot))
+      .map((mot) => SYNONYMES[mot] ?? mot),
   );
 }
 

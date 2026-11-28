@@ -1,6 +1,8 @@
 ---
 title: Écran
 sidebar_position: 5.2
+parite_sections_seules:
+  - De MicroPython à Arduino
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

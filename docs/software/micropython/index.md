@@ -69,3 +69,4 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 - [DAPLink](../daplink) — Flash externe et config persistante
 - [Stockage](./stockage) — Fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
 - [Code source](https://github.com/steamicc/micropython-steami-lib) — Tous les drivers
+- [Parité MicroPython / Arduino](../parite.md) — Écarts entre les pages MicroPython et Arduino, recalculés à chaque build

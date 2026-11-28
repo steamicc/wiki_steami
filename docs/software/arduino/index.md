@@ -88,3 +88,4 @@ Le détail de chaque composant par langage est dans la [matrice de compatibilit�
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino
 - [Documentation Arduino](https://docs.arduino.cc/) : référence du langage et de l'IDE
 - [Tutoriels STM32duino](https://stm32python.gitlab.io/fr/docs/Stm32duino/) : exercices et ressources
+- [Parité MicroPython / Arduino](../parite.md) : écarts entre les pages MicroPython et Arduino, recalculés à chaque build
