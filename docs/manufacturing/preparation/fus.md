@@ -5,7 +5,7 @@ sidebar_position: 3
 
 # 3. Mise à jour du FUS
 
-Le FUS (_Firmware Upgrade Services_) est le programme de STMicroelectronics qui tourne sur le second cœur du STM32WB55 et installe les piles radio ([documentation ST](https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32WB_FUS)). La version du FUS livrée avec les puces neuves n'est pas connue à l'avance : cette étape amène un FUS 0.x ou 1.0/1.1 à la version **1.2.0**, celle avec laquelle la pile radio de l'[étape 4](./pile-radio) a été vérifiée sur une V1c. Un FUS 2.x reste en 2.x : l'outil n'a aucun FUS 2.x ni aucun retour en arrière.
+Le FUS (_Firmware Upgrade Services_) est le programme de STMicroelectronics qui tourne sur le second cœur du STM32WB55 et installe les piles radio ([documentation ST](https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32WB_FUS)). La version du FUS livrée avec les puces neuves n'est pas connue à l'avance : cette étape amène un FUS 0.5 ou 1.0/1.1 à la version **1.2.0**, celle avec laquelle la pile radio de l'[étape 4](./pile-radio) a été vérifiée sur une V1c. Un FUS 2.x reste en 2.x : l'outil n'a aucun FUS 2.x ni aucun retour en arrière, et la v1.4.1 refuse d'installer la pile radio sur un FUS 2.x.
 
 Le bouton **Vérifier la pile radio** du wiki ne met jamais le FUS à jour (voir [Limites](/docs/software/pile-radio#limites)). En fabrication, la mise à jour passe donc par DapLink-EasyFlash, qui la fait d'office avant d'installer la pile.
 
@@ -33,19 +33,27 @@ DapLink-EasyFlash ne parle pas directement au FUS. Il écrit d'abord sur le prem
 
 Cette étape et la suivante se font dans le même passage de l'onglet **Wireless Stack**, décrit dans [Pile radio](./pile-radio#avec-daplink-easyflash). Après l'écriture de l'opérateur (ligne `Flash operator` du journal), l'outil lit la version du FUS (ligne `FUS update`) et décide ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_wireless_stack.rs)) :
 
-| FUS lu     | Ce que fait l'outil                                                                                                                                                           |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.x        | Installe `stm32wb5xxG_FUS_fw_for_fus_0_5_3.hex`, puis relit la version                                                                                                        |
-| 1.0 ou 1.1 | Installe `stm32wb5xxG_FUS_fw.hex` (FUS 1.2.0), puis relit la version                                                                                                          |
-| 1.2        | Écrit `FUS is up to date` et passe à la pile radio                                                                                                                            |
-| 2.x        | Écrit `FUS is ahead ! Let's give it a try. But it could fail...` et tente quand même d'installer la pile. La pile installée sur un FUS 2.x n'a pas été essayée sur une STeaMi |
-| Autre      | Écrit `Unknown FUS version. Abort.` et s'arrête                                                                                                                               |
+| FUS lu     | Ce que fait la v1.4.1                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 0.5        | Écrit `FUS v… must be upgraded (bundled FUS: v1.2.0).`, installe `stm32wb5xxG_FUS_fw_for_fus_0_5_3.hex`, puis relit la version |
+| 1.0 ou 1.1 | Écrit `FUS v… must be upgraded (bundled FUS: v1.2.0).`, installe `stm32wb5xxG_FUS_fw.hex` (FUS 1.2.0), puis relit la version   |
+| 1.2        | Écrit `FUS v1.2.0 is up to date` et passe à la pile radio                                                                      |
+| 2.x        | Écrit le message ci-dessous et s'arrête, avant `Delete current wireless stack` : la pile radio de la carte n'est pas touchée   |
+| Autre      | Écrit `Unknown FUS version v… (0x…). Abort.` et s'arrête                                                                       |
 
-Chaque installation du FUS apparaît comme `Flash FUS (attempt 1/3)` dans le journal, suivie de `Send UPGRADE command`. L'outil relit la version environ trois secondes après que le FUS a accepté la commande `UPGRADE`, sans attendre la fin de l'installation, et abandonne au bout de trois essais (`FUS upgrade did not converge after 3 attempts. Aborting.`) : la pile radio n'est alors pas installée. Ce qu'il faut faire d'une carte arrêtée à cette étape est **à définir**.
+Le message d'un FUS 2.x, d'après le code de l'outil ([`stackfile_config.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/stackfile_config.rs)), n'a pas encore été vu sur une carte :
+
+```text
+FUS v{version} is newer than the bundled FUS v1.2.0. EasyFlash has not been tested with FUS v2 and stops here: the wireless stack on the board has not been touched. Update the wireless stack with STM32CubeProgrammer over USB (ST: with FUS v2.0.0, coprocessor binaries can only be installed through the USB interface).
+```
+
+Avec la v1.4.0 et les versions antérieures, l'outil écrivait `FUS is up to date` pour un FUS 1.2, et `FUS is ahead ! Let's give it a try. But it could fail...` pour un FUS 2.x, puis tentait quand même d'installer la pile.
+
+Chaque installation du FUS apparaît comme `Flash FUS (attempt 1/3)` dans le journal, suivie de `Send UPGRADE command`. D'après le code de l'outil ([`fus_upgrade.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/fus_upgrade.rs)), la v1.4.1 suit ensuite l'installation par la commande `VERSION`, sans `STATUS`, pendant une minute au plus, jusqu'à lire un FUS 1.2 ou plus récent, ou une pile radio en marche deux fois de suite. Sinon, elle s'arrête avec un message qui demande de ne pas débrancher la carte, d'attendre une minute, puis de recommencer. Ensuite, l'étape `FUS update` relit la version, au besoin pendant 30 s, le temps que le FUS mette à jour sa table (ligne `FUS reports v… right after its upgrade: reading VERSION again for up to 30 s…`). L'outil abandonne au bout de trois installations du FUS (`FUS upgrade did not converge after 3 attempts. Aborting.`) : la pile radio n'est alors pas installée. Ce qu'il faut faire d'une carte arrêtée à cette étape est **à définir**.
 
 ## Résultat attendu
 
-Le journal contient `FUS is up to date` avant `Delete current wireless stack`. Une fois MicroPython installé (étape 5), la version se relit sur la carte :
+Le journal contient `FUS v1.2.0 is up to date` (`FUS is up to date` avant la v1.4.1) avant `Delete current wireless stack`. Une fois MicroPython installé (étape 5), la version se relit sur la carte :
 
 ```bash
 mpremote connect /dev/ttyACM0 exec "import stm; print(stm.rfcore_fw_version(0))"
@@ -53,4 +61,4 @@ mpremote connect /dev/ttyACM0 exec "import stm; print(stm.rfcore_fw_version(0))"
 
 Le résultat commence par `(1, 2, 0` (voir [Vérifier la pile installée](/docs/software/pile-radio#vérifier-la-pile-installée)). Le test [Bluetooth](../qualification/bluetooth) refait cette lecture.
 
-Une carte dont le journal montre `FUS is ahead !` ne satisfait pas ce critère : la mettre de côté ; son traitement est **à définir**.
+Une carte dont le journal montre `FUS v2.… is newer than the bundled FUS v1.2.0.` (`FUS is ahead !` avant la v1.4.1) ne satisfait pas ce critère : la mettre de côté ; son traitement est **à définir**.

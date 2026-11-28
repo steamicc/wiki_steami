@@ -9,20 +9,28 @@ La pile radio est le firmware Bluetooth du second cœur du STM32WB55. La STeaMi 
 
 ## Avec DapLink-EasyFlash
 
-La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), v1.3 ou plus récente, en suivant [Installer la pile](/docs/software/pile-radio#installer-la-pile). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
+La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), en [v1.4.1](https://github.com/steamicc/DapLink-EasyFlash/releases/tag/v1.4.1) ou plus récente (version recommandée), en suivant [Installer la pile](/docs/software/pile-radio#installer-la-pile). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
 
-- **Wireless Stack** : **BLE HCI Layer**. La v1.4.0 la présélectionne ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
+- **Wireless Stack** : **BLE HCI Layer**. Les v1.4.0 et v1.4.1 la présélectionnent ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
 - **Serial port** : le port série de la carte (`/dev/ttyACM0` sous Linux, `COM…` sous Windows). Ce choix ne détermine que le port des commandes de l'opérateur, pas la carte que l'outil programme : une seule carte branchée.
 
 Le même passage fait l'[étape 3](./fus), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_wireless_stack.rs)) :
 
-| Ligne du journal                  | Ce que fait l'outil                                                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `Delete current wireless stack`   | Commande `DELETE` de l'opérateur : efface la pile en place, s'il y en a une                                         |
-| `Send UPGRADE command`            | Après l'écriture de l'opérateur suivi de la pile (`stm32wb5xxG_BLE_HCILayer_fw.hex`), demande au FUS de l'installer |
-| `Wireless stack is now flashed !` | Le FUS a accepté la commande `UPGRADE` : l'installation continue sur le second cœur                                 |
+| Ligne du journal                                   | Ce que fait l'outil                                                                                                                                                           |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Delete current wireless stack`                    | Commande `DELETE` de l'opérateur : efface la pile en place, s'il y en a une                                                                                                   |
+| `Send UPGRADE command`                             | Après l'écriture de l'opérateur suivi de la pile (`stm32wb5xxG_BLE_HCILayer_fw.hex`), demande au FUS de l'installer                                                           |
+| `[upgrade] 5s  \|  acknowledged: yes, …`           | Le FUS a accepté la commande `UPGRADE` (ligne `[upgrade] Upgrade 0s` juste avant) : l'outil relit la version par `VERSION`, qui n'arrête pas la pile ([`fus_upgrade.rs`][fu]) |
+| `[version] 5s  \|  wireless stack v1.20.0 running` | La pile radio tourne sur le second cœur, en version 1.20.0                                                                                                                    |
+| `Wireless stack v1.20.0 is now flashed !`          | Fin de l'installation : la pile attendue tourne                                                                                                                               |
 
-`Wireless stack is now flashed !` ne marque pas la fin de l'installation : l'outil l'affiche dès que le FUS a accepté la commande `UPGRADE` (ligne `[upgrade] status: 0 (FUS_STATE_IDLE)` juste avant), sans relire son état ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_wireless_stack.rs)). Attendre encore une minute avant de débrancher la carte, d'appuyer sur **Reset** ou de lancer l'[étape 5](./micropython), dont la copie redémarre le STM32WB55. L'installation complète a duré environ une minute sur une V1c, plus cette minute d'attente (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)).
+[fu]: https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/fus_upgrade.rs
+
+Avec la v1.4.1, `Wireless stack v1.20.0 is now flashed !` marque la fin de l'installation : l'outil ne l'affiche qu'une fois la pile 1.20.0 relue en marche. Sur une V1c, `VERSION` a été envoyée de 5,19 à 5,25 s après `UPGRADE`, et il s'est écoulé de 36 à 43 s entre le clic sur **Start** et cette ligne (trois installations) : l'[étape 5](./micropython) peut suivre aussitôt. Si la pile ne tourne pas à la fin de la relecture alors que le FUS l'indique installée, l'outil envoie de lui-même `START` ; aucune commande n'est à envoyer à la main (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)).
+
+Un ou deux avertissements (`Delete attempt #1 failed. … Operation timed out`, parfois suivi du même avec `#2`) sont apparus sous `Delete current wireless stack` à chaque installation (deux sur deux installations, un seul sur la troisième) : ils n'ont pas empêché l'installation.
+
+Avec la v1.4.0 et les versions antérieures, `Wireless stack is now flashed !` (sans numéro de version) s'affiche dès que le FUS a accepté la commande `UPGRADE`, avant la fin de l'installation : attendre alors encore une minute avant de débrancher la carte, d'appuyer sur **Reset** ou de lancer l'[étape 5](./micropython), dont la copie redémarre le STM32WB55.
 
 L'outil laisse l'opérateur sur le premier cœur : l'[étape 5](./micropython) le remplace par MicroPython.
 
@@ -32,7 +40,7 @@ Le bouton **Vérifier la pile radio** installe la même pile depuis Chrome ou Ed
 
 ## Résultat attendu
 
-Le journal se termine par `Wireless stack is now flashed !` ; ce message ne prouve pas que la pile est installée : seule la relecture `(1, 20, 0` après l'étape 5 le prouve. Une fois MicroPython installé, la version de la pile se relit sur la carte :
+Le journal se termine par `Wireless stack v1.20.0 is now flashed !`, juste après la ligne `[version]` qui donne `wireless stack v1.20.0 running` : l'outil a déjà relu la pile en marche. La preuve retenue pour la fabrication reste la relecture `(1, 20, 0` après l'étape 5. Une fois MicroPython installé, la version de la pile se relit sur la carte :
 
 ```bash
 mpremote connect /dev/ttyACM0 exec "import stm; print(stm.rfcore_fw_version(1))"

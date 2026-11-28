@@ -8,7 +8,9 @@ Lit l'état simulé dans le fichier JSON $FAUX_GH :
    "commits": [{"sha", "author": {"login"}}]}],
    pour la garde commune .github/scripts/garde-fusion-auto.sh :
    "depot" (repos/<r>), "regles" (rules/branches/<b>), "rulesets" ({id: ...}),
-   "check_runs" (commits/<sha>/check-runs), "jobs" ({id: ...})}
+   "check_runs" (commits/<sha>/check-runs), "jobs" ({id: ...}),
+   "comparaison" (compare/<base>...<tête>, {"behind_by": 0} par défaut),
+   "rebase_refuse" (vrai : "pr update-branch" échoue, comme sur un conflit)}
 et note chaque appel (une ligne JSON par appel) dans $FAUX_GH_LOG.
 "pr create" répond par l'URL de la PR "numero_cree" (99 par défaut).
 """
@@ -76,6 +78,8 @@ def main():
             if ruleset is None:
                 sys.exit(f"faux gh : ruleset inconnu {chemin}")
             return sortir(ruleset, jq)
+        if "/compare/" in chemin:
+            return sortir(etat.get("comparaison", {"behind_by": 0}), jq)
         if chemin.endswith("/check-runs"):
             return sortir({"check_runs": etat.get("check_runs", [])}, jq)
         if "/actions/jobs/" in chemin:
@@ -111,6 +115,11 @@ def main():
 
     if args[:2] == ["pr", "create"]:
         print(f"https://github.com/steamicc/wiki_steami/pull/{etat.get('numero_cree', 99)}")
+        return None
+
+    if args[:2] == ["pr", "update-branch"]:
+        if etat.get("rebase_refuse"):
+            sys.exit("faux gh : rebase refusé (conflit)")
         return None
 
     if args[:2] == ["run", "rerun"]:
