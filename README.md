@@ -36,6 +36,8 @@ npm start
 
 Le site est accessible sur [localhost:3000](http://localhost:3000). Les modifications sont rechargées automatiquement.
 
+`npm start` lance d'abord le prebuild (exemples, firmwares, rapport de parité). `npx docusaurus start` seul reprend ce qu'un prebuild précédent a écrit : sans `src/data/jumelles.json`, le sélecteur MicroPython | Arduino ne s'affiche pas, et le site se lance quand même.
+
 ### Build de production
 
 ```bash
@@ -46,7 +48,7 @@ Les fichiers statiques sont générés dans `build/`.
 
 ## Structure du projet
 
-```
+```text
 ./
 ├── docs/                  # Contenu Markdown du wiki
 │   ├── overview/          # Vue d'ensemble et pinout

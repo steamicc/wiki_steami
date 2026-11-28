@@ -12,6 +12,7 @@ import path from 'node:path';
 import {
   ancresPage,
   apparier,
+  comparerClasses,
   comparerFonctions,
   comparerSections,
   lireCode,
@@ -21,6 +22,7 @@ import {
 } from './parite.mjs';
 
 const SCRIPT = path.join(path.dirname(new URL(import.meta.url).pathname), 'parite.mjs');
+const TITRE_RESUME = /## Parité MicroPython \/ Arduino/g;
 
 // Écrit un arbre factice { 'chemin/relatif.md': 'contenu' } dans un dossier temporaire.
 function arbre(fichiers) {
@@ -90,6 +92,22 @@ test('comparerSections rapproche « pilote » et « driver »', () => {
     '## Avec le driver LIS2MDL\n\n## Avec les drivers WSEN-PADS, WSEN-HIDS et BME280\n',
   );
   assert.equal(r.communes.length, 2);
+  assert.deepEqual(r.seulementA, []);
+  assert.deepEqual(r.seulementB, []);
+});
+
+test('comparerSections rapproche « expandeur » et « extenseur »', () => {
+  const r = comparerSections(
+    "### Le D-PAD et les callbacks de l'expandeur\n\n## Pads des expandeurs\n",
+    "### Le D-PAD et les callbacks de l'extenseur\n\n## Pads des extenseurs\n",
+  );
+  assert.deepEqual(
+    r.communes.map((c) => [c.ancreA, c.ancreB]),
+    [
+      ['le-d-pad-et-les-callbacks-de-lexpandeur', 'le-d-pad-et-les-callbacks-de-lextenseur'],
+      ['pads-des-expandeurs', 'pads-des-extenseurs'],
+    ],
+  );
   assert.deepEqual(r.seulementA, []);
   assert.deepEqual(r.seulementB, []);
 });
@@ -217,7 +235,7 @@ test('le script entier sort en 0 avec des écarts et écrit ses sorties', () => 
   const resume = path.join(site, 'resume.md');
   const r = spawnSync(process.execPath, [SCRIPT, '--site', site], {
     encoding: 'utf-8',
-    env: { ...process.env, GITHUB_STEP_SUMMARY: resume },
+    env: { ...process.env, GITHUB_STEP_SUMMARY: resume, PARITE_RESUME: '1' },
   });
   assert.equal(r.status, 0, r.stderr);
 
@@ -257,4 +275,188 @@ test('les pages index donnent l’adresse du dossier', () => {
     jumelles['/docs/software/arduino/capteurs'].jumelle,
     '/docs/software/micropython/capteurs',
   );
+});
+
+test('comparerFonctions lit les appels imbriqués', () => {
+  assert.deepEqual(
+    comparerFonctions('print(hex(c.chip_id()))', 'Serial.println(c.chipId());', []),
+    {
+      communes: ['chipid'],
+      seulementA: ['hex', 'print'],
+      seulementB: ['println'],
+    },
+  );
+});
+
+test('comparerFonctions ignore les fonctions définies dans la page', () => {
+  const python = [
+    'def degres(x):',
+    '    return x',
+    'class Lecteur:',
+    '    def lire(self):',
+    '        c.heading()',
+    'degres(c.heading())',
+  ].join('\n');
+  const cpp = [
+    'void afficherCap(float cap) {',
+    '  c.heading();',
+    '}',
+    'static bool hautAppuye() { return dpad.wasPressed(); }',
+    'int compter(int n);',
+    'float moyenne(const float *v, int n) {}',
+    'String directionLabel(float h) {}',
+    'void loop() { afficherCap(c.heading()); hautAppuye(); compter(2); }',
+  ].join('\n');
+  const r = comparerFonctions(python, cpp);
+  assert.deepEqual(r, { communes: ['heading'], seulementA: [], seulementB: ['waspressed'] });
+});
+
+test('comparerFonctions laisse les constructeurs et les objets déclarés aux classes', () => {
+  const python = 'bme = BME280(i2c)\nbat = BQ27441(i2c)\nprint(bme.temperature())';
+  const cpp = 'SteamiBME280 bme(Steami.wire());\nSteamiGC9A01 affichage;\nbme.temperature();';
+  assert.deepEqual(comparerFonctions(python, cpp), {
+    communes: ['temperature'],
+    seulementA: [],
+    seulementB: [],
+  });
+});
+
+test('comparerClasses rapproche BME280 et SteamiBME280, WSEN_HIDS et SteamiWsenHids', () => {
+  const python = [
+    'bme = BME280(i2c)',
+    'hids = WSEN_HIDS(i2c)',
+    'bat = BQ27441(i2c)',
+    'class ISM330DLError(Exception): pass',
+    'i2c = I2C(1)',
+  ].join('\n');
+  const cpp = [
+    'SteamiBME280 bme(Steami.wire());',
+    'static SteamiWsenHids hids(Steami.wire());',
+    'SteamiGC9A01 affichage;',
+    'String nom = String(3);',
+  ].join('\n');
+  assert.deepEqual(comparerClasses(python, cpp), {
+    communes: ['bme280', 'wsenhids'],
+    seulementA: ['BQ27441', 'ISM330DLError'],
+    seulementB: ['SteamiGC9A01'],
+  });
+});
+
+test('`module.Classe(` est une classe, `A::Nom(` et `obj.methode(` des appels', () => {
+  const python = [
+    'svc = aioble.Service(bluetooth.UUID(0x181A))',
+    'ch = aioble.Characteristic(svc, bluetooth.UUID(0x2A6E), read=True)',
+    'oled = ssd1327.WS_OLED_128X128_SPI(spi, dc, res, cs)',
+    '_ADDR = micropython.const(0x10)',
+    '_REG = const(0x0F)',
+    'print(Steami.bme280().temperature())',
+  ].join('\n');
+  const cpp = 'Steami.bme280().temperature();\nSteamiBoard::Version();';
+  assert.deepEqual(comparerFonctions(python, cpp), {
+    communes: ['bme280', 'temperature'],
+    seulementA: [],
+    seulementB: ['version'],
+  });
+  assert.deepEqual(comparerClasses(python, cpp), {
+    communes: [],
+    seulementA: ['Characteristic', 'Service', 'UUID', 'WS_OLED_128X128_SPI'],
+    seulementB: [],
+  });
+});
+
+test('le résumé ne sort qu’avec PARITE_RESUME=1, une seule fois par étape', () => {
+  const site = arbre({
+    'docs/software/micropython/x.md': '# X\n\n## A\n',
+    'docs/software/arduino/x.md': '# X\n\n## A\n',
+  });
+  const resume = path.join(site, 'resume.md');
+  const lancer = (env) =>
+    spawnSync(process.execPath, [SCRIPT, '--site', site], {
+      encoding: 'utf-8',
+      env: { ...process.env, GITHUB_STEP_SUMMARY: resume, ...env },
+    });
+  assert.equal(lancer({ PARITE_RESUME: '' }).status, 0);
+  assert.equal(fs.existsSync(resume), false, 'résumé écrit sans PARITE_RESUME=1');
+  // npm run build lance le prebuild deux fois (hook prebuild et appel explicite).
+  assert.equal(lancer({ PARITE_RESUME: '1' }).status, 0);
+  assert.equal(lancer({ PARITE_RESUME: '1' }).status, 0);
+  assert.equal(fs.readFileSync(resume, 'utf-8').match(TITRE_RESUME)?.length, 1);
+});
+
+test('une erreur d’écriture du résumé garde jumelles.json', () => {
+  const site = arbre({
+    'docs/software/micropython/x.md': '# X\n\n## A\n',
+    'docs/software/arduino/x.md': '# X\n\n## A\n',
+  });
+  // Un dossier à la place du fichier : l'ajout au résumé échoue.
+  const resume = path.join(site, 'resume');
+  fs.mkdirSync(resume);
+  const r = spawnSync(process.execPath, [SCRIPT, '--site', site], {
+    encoding: 'utf-8',
+    env: { ...process.env, GITHUB_STEP_SUMMARY: resume, PARITE_RESUME: '1' },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stderr, /\[parite\] résumé non écrit/);
+  const jumelles = JSON.parse(fs.readFileSync(path.join(site, 'src/data/jumelles.json'), 'utf-8'));
+  assert.equal(jumelles['/docs/software/micropython/x'].jumelle, '/docs/software/arduino/x');
+});
+
+test('sans ses dépendances, le script sort en 0, écrit les secours et une annotation', () => {
+  // Copie du script hors du dépôt : ni node_modules ni plugins/ à côté.
+  const ailleurs = arbre({ 'scripts/parite.mjs': fs.readFileSync(SCRIPT, 'utf-8') });
+  // Le front matter oblige à charger js-yaml.
+  const site = arbre({ 'docs/software/micropython/x.md': '---\ntitle: X\n---\n\n# X\n' });
+  const lancer = (env) =>
+    spawnSync(process.execPath, [path.join(ailleurs, 'scripts/parite.mjs'), '--site', site], {
+      encoding: 'utf-8',
+      env: { ...process.env, GITHUB_ACTIONS: '', GITHUB_STEP_SUMMARY: '', ...env },
+    });
+  const local = lancer({});
+  assert.equal(local.status, 0, local.stderr);
+  assert.match(local.stderr, /\[parite\] rapport non calculé/);
+  assert.doesNotMatch(local.stdout, /::warning/);
+  assert.equal(fs.readFileSync(path.join(site, 'src/data/jumelles.json'), 'utf-8'), '{}\n');
+  assert.match(fs.readFileSync(path.join(site, 'docs/software/parite.md'), 'utf-8'), /unlisted/);
+
+  const ci = lancer({ GITHUB_ACTIONS: 'true' });
+  assert.equal(ci.status, 0, ci.stderr);
+  const annotation = ci.stdout.split('\n').find((l) => l.startsWith('::warning title=parite::'));
+  assert.ok(annotation, ci.stdout);
+  assert.match(annotation, /rapport non calculé/);
+});
+
+test('en panne, l’annotation ne sort qu’une fois par étape', () => {
+  const ailleurs = arbre({ 'scripts/parite.mjs': fs.readFileSync(SCRIPT, 'utf-8') });
+  const site = arbre({ 'docs/software/micropython/x.md': '---\ntitle: X\n---\n\n# X\n' });
+  const lancer = (resume) =>
+    spawnSync(process.execPath, [path.join(ailleurs, 'scripts/parite.mjs'), '--site', site], {
+      encoding: 'utf-8',
+      env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: resume },
+    });
+  const annotations = (r) => r.stdout.match(/^::warning title=parite::/gm)?.length ?? 0;
+  // « Build site » : npm run build lance le prebuild deux fois dans la même étape.
+  const build = path.join(site, 'resume-build.md');
+  const premier = lancer(build);
+  const second = lancer(build);
+  assert.equal(premier.status, 0, premier.stderr);
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(annotations(premier) + annotations(second), 1);
+  // Autre étape (« Validate code examples ») : autre fichier de résumé, nouvelle annotation.
+  assert.equal(annotations(lancer(path.join(site, 'resume-exemples.md'))), 1);
+});
+
+test('le rapport range les classes à part', () => {
+  const site = arbre({
+    'docs/software/micropython/capteurs/environnement.md':
+      '# Environnement\n\n```python\nbme = BME280(i2c)\nbat = BQ27441(i2c)\nbme.temperature()\n```\n',
+    'docs/software/arduino/capteurs/environnement.md':
+      '# Environnement\n\n```cpp\nSteamiBME280 bme(Steami.wire());\nvoid setup() { bme.temperature(); }\n```\n',
+  });
+  const r = spawnSync(process.execPath, [SCRIPT, '--site', site], { encoding: 'utf-8' });
+  assert.equal(r.status, 0, r.stderr);
+  const page = fs.readFileSync(path.join(site, 'docs/software/parite.md'), 'utf-8');
+  assert.match(page, /\| Classes citées d'un seul côté \| 1 \|/);
+  assert.match(page, /- Classes seulement en MicroPython : `BQ27441`/);
+  assert.match(page, /classes communes : 1/);
+  assert.doesNotMatch(page, /Fonctions seulement en MicroPython : .*bq27441/i);
 });

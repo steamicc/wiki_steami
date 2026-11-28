@@ -3,13 +3,14 @@
 // docs/software/arduino/). Le lien garde l'ancre courante si la jumelle a le
 // même identifiant de titre, sinon il mène en haut de la jumelle. Les paires
 // et les ancres viennent de src/data/jumelles.json, écrit au build par
-// scripts/parite.mjs. Rien n'est affiché hors des deux arbres ni sans jumelle.
+// scripts/parite.mjs et publié par plugins/jumelles.js (données vides si le
+// fichier manque). Rien n'est affiché hors des deux arbres ni sans jumelle.
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import { useHistory, useLocation } from '@docusaurus/router';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
-import jumelles from '@site/src/data/jumelles.json';
+import { usePluginData } from '@docusaurus/useGlobalData';
 import { LANGAGES, cible, langageDe } from './logique.mjs';
 import styles from './styles.module.css';
 
@@ -27,6 +28,7 @@ export default function BasculeLangage() {
   const { metadata } = useDoc();
   const { hash } = useLocation();
   const history = useHistory();
+  const jumelles = usePluginData('wiki-jumelles');
   const chemin = metadata.permalink;
   const courant = langageDe(chemin);
   const autre = cible(chemin, hash, jumelles);
