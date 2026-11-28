@@ -43,7 +43,7 @@ Seule la nomenclature B1 classe J8 parmi les [composants non montés](../../comp
 Pour équiper le port d'une V1b ou d'une V1c, souder une barrette mâle traversante de 1 rangée de 5 broches au pas de 1,27 mm.
 :::
 
-Aucune release n'offre donc le connecteur Cortex Debug standard (2 × 5 broches) : même en V1a, la colonne paire n'est pas reliée. Relier la sonde fil à fil : GND, SWDIO, SWCLK et, selon la sonde, VREF (référence de tension) et NRST.
+Aucune release n'offre donc le connecteur Cortex Debug standard (2 × 5 broches) : même en V1a, la colonne paire n'est pas reliée. Relier la sonde fil à fil, ou, sans rien souder, par une pince à pointes pogo au pas de 1,27 mm posée sur les 5 trous (le montage habituel) : GND, SWDIO, SWCLK et, selon la sonde, VREF (référence de tension) et NRST.
 
 ## Releases
 

@@ -28,7 +28,7 @@ Cette procédure est rassemblée à partir des dépôts [DAPLink](https://github
 | Matériel                               | Usage                                                                                                                                                                                                                                                                                              |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sonde SWD ST-Link (ST-LINK/V2)         | Étape 1 seulement : écrire le bootloader du STM32F103 par son port SWD (J8). Les scripts de DapLink-EasyFlash sont écrits pour une sonde ST-Link.                                                                                                                                                  |
-| Accès au port J8                       | Les cartes V1c photographiées n'ont pas de connecteur sur J8 (voir [Port SWD](/docs/hardware/main-components/connectors/swd)) : barrette de 5 broches au pas de 1,27 mm, ou contacts à ressort. Le montage retenu pour la série est **à définir**.                                                 |
+| Accès au port J8                       | Aucun connecteur n'est soudé sur J8 (voir [Port SWD](/docs/hardware/main-components/connectors/swd)) : une pince à pointes pogo au pas de 1,27 mm, posée sur ses 5 trous et reliée à la sonde SWD, sert d'accès en série.                                                                          |
 | Câble USB-C qui transporte les données | Toutes les étapes : alimentation, lecteurs **MAINTENANCE** et **STEAMI**, port série, CMSIS-DAP.                                                                                                                                                                                                   |
 | Ordinateur sous Linux ou Windows       | [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) n'existe pas pour macOS. Les tests de qualification se lancent depuis un terminal, avec Python ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib)). Chrome ou Edge pour vérifier la fonction WebUSB. |
 | Batterie LiPo (facultative)            | Les tests de la jauge BQ27441 et de la tension batterie ne passent qu'avec une batterie branchée. Brancher ou non une batterie pendant la qualification est **à définir**.                                                                                                                         |
@@ -63,7 +63,6 @@ Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`]
 
 ## Ce qui reste à définir
 
-- le montage qui donne accès à J8 en série (barrette soudée ou contacts à ressort) ;
 - la règle de nommage des cartes (`board_name`) ;
 - la présence d'une batterie pendant la qualification ;
 - les tests sans scénario : LEDs d'état, microphone, contrôle visuel de l'écran V1c, scan Bluetooth, connecteurs STEMMA/Qwiic et Jacdac, continuité des broches du connecteur de bord (banc de test à concevoir) ;

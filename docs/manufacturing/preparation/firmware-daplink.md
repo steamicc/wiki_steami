@@ -23,9 +23,9 @@ Depuis un clone de [micropython-steami-lib](https://github.com/steamicc/micropyt
 python3 scripts/deploy_usb.py --label MAINTENANCE stm32f103xb_steami32_if_crc.bin
 ```
 
-:::danger Cibles SWD du Makefile de micropython-steami-lib
+:::caution Cibles SWD du Makefile de micropython-steami-lib
 
-Ne pas utiliser `make daplink-deploy-pyocd` ni `make daplink-deploy-openocd` pour installer le firmware par une sonde. Leur adresse, `DAPLINK_FLASH_ADDR ?= 0x08002000` dans [`env.mk`](https://github.com/steamicc/micropython-steami-lib/blob/main/env.mk), tombe dans la zone du bootloader, alors que le firmware d'interface commence à 0x0800C000 ([`daplink_addr.h`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/hic_hal/stm32/stm32f103xb/daplink_addr.h)). `make daplink-deploy-usb`, qui passe par le lecteur **MAINTENANCE**, n'est pas concerné.
+`make daplink-deploy-pyocd` et `make daplink-deploy-openocd` écrivent le firmware d'interface à `DAPLINK_FLASH_ADDR`, dans [`env.mk`](https://github.com/steamicc/micropython-steami-lib/blob/main/env.mk). Jusqu'à la v0.38.5 de micropython-steami-lib, cette adresse valait 0x08002000, dans la zone du bootloader. Elle vaut 0x0800C000 depuis la v0.38.6 ([micropython-steami-lib#519](https://github.com/steamicc/micropython-steami-lib/pull/519)), le début réel du firmware d'interface ([`daplink_addr.h`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/hic_hal/stm32/stm32f103xb/daplink_addr.h)). Avec une copie plus ancienne du dépôt, ne pas utiliser ces deux cibles. `make daplink-deploy-usb`, qui passe par le lecteur **MAINTENANCE**, n'est pas concerné.
 
 :::
 

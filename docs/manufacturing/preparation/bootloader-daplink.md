@@ -18,7 +18,7 @@ Sur cette page :
 ## Matériel
 
 - une sonde **ST-Link** (ST-LINK/V2 ou équivalent). Les scripts OpenOCD de DapLink-EasyFlash ([`configs/f1x-*.cfg`](https://github.com/steamicc/DapLink-EasyFlash/tree/main/configs)) chargent `interface/stlink.cfg` : une autre sonde (Black Magic Probe, J-Link) demanderait d'autres scripts ;
-- un accès au port SWD **J8** du STM32F103. Les cartes V1c photographiées n'ont pas de connecteur soudé sur J8 : souder une barrette mâle de 1 rangée de 5 broches au pas de 1,27 mm, ou appuyer des contacts à ressort sur les trous (voir [Port SWD](/docs/hardware/main-components/connectors/swd)). Le montage retenu pour la série est **à définir** ;
+- une **pince à pointes pogo** de 5 contacts au pas de 1,27 mm, reliée à la sonde, pour accéder au port SWD **J8** du STM32F103 sans rien souder : aucun connecteur n'est soudé sur J8 (voir [Port SWD](/docs/hardware/main-components/connectors/swd)) ;
 - un câble USB-C qui transporte les données ;
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases) : l'archive `xpack` de son système (Linux ou Windows), qui contient OpenOCD.
 
@@ -28,7 +28,7 @@ Le fichier du bootloader est [`stm32f103xb_bl.bin`](https://github.com/steamicc/
 
 ## Câblage
 
-Relier la sonde à J8 fil à fil, comme sur le schéma de câblage du [README de DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/blob/main/README_fr.md#steami) (photographié sur une carte verte, V1a ou V1b : J8 a la même position et le même ordre sur la V1c).
+Relier la pince pogo à la sonde selon le tableau ci-dessous, puis la poser sur les 5 trous de J8, pastille carrée côté GND. Le brochage est celui du schéma de câblage du [README de DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/blob/main/README_fr.md#steami) (photographié sur une carte verte, V1a ou V1b : J8 a la même position et le même ordre sur la V1c).
 
 | Position sur J8     | Signal       | Broche de la sonde ST-Link |
 | ------------------- | ------------ | -------------------------- |
