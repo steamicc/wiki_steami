@@ -46,28 +46,11 @@ Un croquis ne lit pas toujours les boutons à temps : il dessine sur l'écran, a
 
 Ce croquis lit les boutons une seule fois par seconde. Pendant chaque seconde, taper plusieurs fois sur A, puis sur UP :
 
-```cpp sample=BOUTONS/AppuisBoucleLente
-#include <SteamiButtons.h>
+```cpp file=.external/arduino-steami-sample/examples/BOUTONS/AppuisBoucleLente/AppuisBoucleLente.ino
 
-SteamiButtons boutons;
-
-void setup() {
-  Serial.begin(115200);
-  boutons.begin();
-  Serial.println("Taper plusieurs fois sur A ou sur UP");
-}
-
-void loop() {
-  delay(1000);  // une boucle lente : la carte fait autre chose pendant ce temps
-  uint8_t a = boutons.getPresses(SteamiButton::A);
-  uint8_t haut = boutons.getPresses(SteamiButton::UP);
-  Serial.print("A : ");
-  Serial.print(a);
-  Serial.print(" appui(s), UP : ");
-  Serial.print(haut);
-  Serial.println(" appui(s)");
-}
 ```
+
+<EssayerExemple id="BOUTONS/AppuisBoucleLente" source="sample" />
 
 Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : un croquis qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme le premier croquis de cette page.
 
