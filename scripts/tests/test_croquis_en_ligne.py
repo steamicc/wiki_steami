@@ -777,15 +777,12 @@ class TestFluxRobot(unittest.TestCase):
         self.assertEqual(fusion["if"], etapes["Ouvre ou met à jour la PR"]["if"])
         self.assertGreater(noms.index("Active la fusion automatique"), noms.index("Ouvre ou met à jour la PR"))
         self.assertEqual(fusion["env"]["PR"], "${{ steps.ouverture.outputs.pr }}")
-        t = code_robot()
-        self.assertIn('gh pr merge "$PR" --repo steamicc/arduino-steami-sample --auto --squash', t)
-        self.assertIn("repos/steamicc/arduino-steami-sample/rules/branches/main", t)
-        self.assertIn('.context == "compile"', t)
-        self.assertIn("autoMergeRequest", t)
-        self.assertIn("repos/steamicc/arduino-steami-sample/rulesets/$id", t)
-        self.assertIn('.current_user_can_bypass // "inconnu"', t)
-        self.assertIn('"$contournement" != "never"', t)
-        self.assertIn('.type == "required_status_checks"', t)
+        # Garde commune (fork, auteur, « compile » exigé sur le sample sans
+        # contournement, brouillon) : voir test_garde_fusion_auto.
+        self.assertEqual(
+            fusion["run"].strip(),
+            'bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" compile',
+        )
 
     def test_single_branch_and_pr(self):
         t = code_robot()
@@ -1251,7 +1248,7 @@ class TestFluxConversion(unittest.TestCase):
         self.assertIn("sample=G/N", texte)
         self.assertNotIn("point d'extension", texte)
 
-    def ouvrir_pr(self, convertis="", differents="", pousse="true"):
+    def ouvrir_pr(self, convertis="", differents="", pousse="true", ajoutes=""):
         """Lance le script de l'étape « Ouvre la PR » avec un faux gh ; renvoie
         (arguments de gh pr create, corps de la PR)."""
         etapes = yaml.safe_load(FLUX_EPINGLAGE.read_text(encoding="utf-8"))["jobs"]["suivre"]["steps"]
@@ -1275,7 +1272,7 @@ class TestFluxConversion(unittest.TestCase):
                 "GITHUB_OUTPUT": str(d / "sortie"),
                 "ACTUEL": "v1.0.1", "DERNIERE": "v1.1.0", "ARCHIVE": "steami-exemples-v1.1.0.zip",
                 "BRANCHE": "chore/croquis-sample-v1-1-0", "POUSSE": pousse,
-                "CONVERTIS": convertis, "DIFFERENTS": differents,
+                "CONVERTIS": convertis, "DIFFERENTS": differents, "AJOUTES": ajoutes,
             }
             r = subprocess.run(["bash", "-e", "-c", etape["run"]], env=env,
                                capture_output=True, text=True, check=False)
@@ -1289,6 +1286,19 @@ class TestFluxConversion(unittest.TestCase):
         self.assertIn("`PREMIERS/LireBoutons`", corps)
         self.assertNotIn("À vérifier", corps)
         self.assertIn("La fusion automatique (squash) est activée", corps)
+
+    def test_new_sketches_put_on_the_waitlist_are_named_in_the_pr(self):
+        # Nouveau croquis du sample ni utilisé ni en attente (BLE/ReferenceXiaomi) :
+        # le robot l'a ajouté à la liste d'attente, la PR le dit et reste fusionnable.
+        args, corps = self.ouvrir_pr(ajoutes="BLE/ReferenceXiaomi MOTEUR/Nouveau")
+        self.assertNotIn("--draft", args)
+        self.assertIn("`BLE/ReferenceXiaomi`, `MOTEUR/Nouveau`", corps)
+        self.assertIn("sont ajoutés à `scripts/exemples-arduino-sample-a-documenter.txt`", corps)
+        self.assertIn("La fusion automatique (squash) est activée", corps)
+
+    def test_no_waitlist_paragraph_without_new_sketches(self):
+        _, corps = self.ouvrir_pr()
+        self.assertNotIn("sont ajoutés à `scripts/exemples-arduino-sample-a-documenter.txt`", corps)
 
     def test_published_sketch_different_from_page_opens_a_draft(self):
         # Modification faite dans le wiki après la fusion de la PR du sample :
@@ -1311,10 +1321,11 @@ class TestFluxConversion(unittest.TestCase):
         self.assertIn("exécution précédente", corps)
 
     def test_auto_merge_skipped_for_a_draft(self):
+        # La garde commune laisse une PR en brouillon telle quelle
+        # (test_garde_fusion_auto.TestGardeExecutee.test_brouillon_laisse_aux_humains).
         etapes = yaml.safe_load(FLUX_EPINGLAGE.read_text(encoding="utf-8"))["jobs"]["suivre"]["steps"]
         (etape,) = [e for e in etapes if e.get("name") == "Active la fusion automatique"]
-        run = etape["run"]
-        self.assertLess(run.index("jq -e .isDraft"), run.index('gh pr merge "$PR" --auto --squash'))
+        self.assertIn("bash .github/scripts/garde-fusion-auto.sh", etape["run"])
 
 
 if __name__ == "__main__":

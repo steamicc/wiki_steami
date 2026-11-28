@@ -41,6 +41,14 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 
 [**Voir les conventions détaillées →**](./conventions)
 
+## Par fonction
+
+- [**Capteurs**](./capteurs) — Température, humidité, pression, mouvement, boussole, distance, lumière et batterie, avec la couche `steami`
+- [**Écran**](./ecran) — Dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c
+- [**Entrées et sorties**](./io) — Boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM)
+- [**Communication**](./communication) — Bluetooth, bus I2C et SPI, liaisons série (UART)
+- [**Stockage**](./stockage) — Fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
+
 ## Installation et outils
 
 - [**Installation du firmware**](./install) — Flasher MicroPython sur la carte STeaMi
@@ -49,13 +57,13 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 - [**Thonny**](./thonny) — Éditeur graphique avec REPL intégré
 - [**Vittascience**](./vittascience) — IDE en ligne avec programmation par blocs
 
-## Sections à venir
+## Sujets avancés
 
-- Tutoriels par composant (capteurs, écran, I/O, communication, stockage)
-- Sujets avancés (limite RAM, timers, interruptions, low power)
+- [**Sujets avancés**](./avance) — Mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`
 
 ## Voir aussi
 
 - [Premiers pas](../getting-started) — Premier programme
 - [DAPLink](../daplink) — Flash externe et config persistante
+- [Stockage](./stockage) — Fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
 - [Code source](https://github.com/steamicc/micropython-steami-lib) — Tous les drivers

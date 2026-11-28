@@ -5,8 +5,10 @@
 # (version + sha256). Jumeau de suivre-exemples-arduino.yml, qui suit
 # arduino-steami-lib.
 #
-# Une fois par jour (et à la demande), le workflow lit la dernière release
-# publiée du dépôt (ni brouillon ni prerelease : c'est ce que renvoie
+# Une fois par jour, à la demande et après chaque release du dépôt sample
+# (déclenché par steamicc/arduino-steami-sample, une fois l'archive des
+# croquis jointe à la release), le workflow lit la dernière release publiée
+# du dépôt (ni brouillon ni prerelease : c'est ce que renvoie
 # /releases/latest). Si elle est plus récente que la version épinglée, si
 # elle contient l'archive steami-exemples-<tag>.zip et qu'aucune PR
 # `chore/croquis-sample-<tag>` n'existe (points du tag remplacés par
@@ -49,6 +51,12 @@
 # PR est ouverte en brouillon, donc sans fusion automatique, jusqu'à ce
 # qu'un humain ait lu le diff et l'ait passée en « Ready for review ».
 #
+# Croquis nouveaux : ensuite, scripts/completer-attente-arduino.py --source
+# sample lit l'index.json de l'archive et ajoute à la liste d'attente chaque
+# croquis ni utilisé dans une page (source="sample") ni déjà en attente, pour que
+# lint:arduino-examples ne bloque pas la PR ; le corps de la PR les nomme. Les
+# croquis retirés ou renommés encore cités restent bloquants.
+#
 # Tout passe par un jeton d'installation de la GitHub App de l'organisation
 # (celle des releases de steamicc/arduino-steami-lib), limité à ce dépôt :
 # une PR ouverte avec ce jeton déclenche build.yml (pull_request) sans
@@ -60,13 +68,16 @@
 # (ruleset « CI verte avant fusion ») : sans vérification exigée, GitHub
 # fusionnerait tout de suite, même avec un CI rouge. Une PR en brouillon
 # n'est pas fusionnée automatiquement.
+# Ces contrôles sont ceux de la garde commune .github/scripts/garde-fusion-auto.sh,
+# qui refuse aussi un ruleset que le jeton pourrait contourner et relance une
+# fois un check exigé rouge, puis fait échouer le run s'il le reste.
 #
 # Prérequis :
 # - secrets RELEASE_APP_ID (identifiant numérique de l'App) et
 #   RELEASE_APP_SECRET (clé privée) dans ce dépôt (secret d'organisation
 #   autorisé sur steamicc/wiki_steami) ;
-# - App installée sur steamicc/wiki_steami, avec Contents et Pull requests
-#   en écriture ;
+# - App installée sur steamicc/wiki_steami, avec Contents, Pull requests
+#   et Actions (relance d'un check rouge par la garde) en écriture ;
 # - « Allow auto-merge » coché (Settings > General > Pull Requests) ;
 # - ruleset sur main exigeant la vérification « build ».
 #
@@ -114,19 +125,21 @@ jobs:
         id: app
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          # Identifiant numérique de l'App (le secret partagé avec arduino-steami-lib).
-          app-id: ${{ secrets.RELEASE_APP_ID }}
+          # Identifiant de l'App (le secret partagé avec arduino-steami-lib).
+          client-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_SECRET }}
           # Jeton limité à ce dépôt.
           owner: ${{ github.repository_owner }}
           repositories: wiki_steami
           permission-contents: write
           permission-pull-requests: write
+          # La garde de fusion automatique relance une fois un check exigé rouge.
+          permission-actions: write
 
       - name: Explique l'échec du jeton
         if: failure() && steps.app.outcome == 'failure'
         run: |
-          echo "::error::Impossible de créer le jeton de la GitHub App : vérifier que l'App est installée sur steamicc/wiki_steami avec les droits Contents et Pull requests en écriture, et que RELEASE_APP_ID et RELEASE_APP_SECRET sont ceux de cette App."
+          echo "::error::Impossible de créer le jeton de la GitHub App : vérifier que l'App est installée sur steamicc/wiki_steami avec les droits Contents, Pull requests et Actions en écriture, et que RELEASE_APP_ID et RELEASE_APP_SECRET sont ceux de cette App."
           exit 1
 
       # Le jeton de l'App reste dans .git/config : git ls-remote et git push s'en servent.
@@ -283,7 +296,7 @@ jobs:
           TETE: ${{ steps.comparaison.outputs.tete }}
         run: |
           set -euo pipefail
-          # L'archive n'est pas décompressée ici : seul son sha256 est utile.
+          # L'archive n'est pas décompressée ici : seuls son sha256 et son index.json servent.
           dl="$RUNNER_TEMP/croquis-sample"
           mkdir -p "$dl"
           curl -fL --retry 3 --silent --show-error -o "$dl/$ARCHIVE" \
@@ -303,6 +316,15 @@ jobs:
           src="$RUNNER_TEMP/arduino-steami-sample"
           git clone --depth 1 --quiet --branch "$DERNIERE" https://github.com/steamicc/arduino-steami-sample.git "$src"
           python3 scripts/convertir-croquis.py "$src" --sortie-github "$GITHUB_OUTPUT"
+          # Nouveaux croquis de l'index, ni utilisés dans une page (source="sample") ni
+          # en attente : ajoutés à scripts/exemples-arduino-sample-a-documenter.txt
+          # (sortie « ajoutes », citée dans la PR), sinon lint:arduino-examples
+          # bloquerait la PR. Après la conversion, qui retire de la liste les croquis
+          # désormais utilisés. Un croquis retiré ou renommé encore cité reste
+          # bloquant : à corriger à la main.
+          unzip -p "$dl/$ARCHIVE" index.json > "$dl/index.json"
+          python3 scripts/completer-attente-arduino.py --source sample --index "$dl/index.json" \
+            --sortie-github "$GITHUB_OUTPUT"
           # Commit au nom du compte robot de l'App (<slug>[bot]).
           bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
           git config user.name "${APP_SLUG}[bot]"
@@ -330,10 +352,17 @@ jobs:
           # Vides si la branche existait déjà (conversion faite lors d'une exécution précédente).
           CONVERTIS: ${{ steps.epinglage.outputs.convertis }}
           DIFFERENTS: ${{ steps.epinglage.outputs.differents }}
+          AJOUTES: ${{ steps.epinglage.outputs.ajoutes }}
         run: |
           set -euo pipefail
           conversion=""
           ecarts=""
+          attente=""
+          if [ -n "$AJOUTES" ]; then
+            read -ra ids <<<"$AJOUTES"
+            liste=$(printf "\`%s\`, " "${ids[@]}")
+            attente="Les nouveaux croquis de cette release, qui ne sont ni utilisés dans une page ni en attente, sont ajoutés à \`scripts/exemples-arduino-sample-a-documenter.txt\` : ${liste%, }. Ils restent à documenter plus tard : écrire leur section dans une page Arduino du wiki (bloc \`\` \`\`\`cpp file=.external/arduino-steami-sample/examples/G/N/N.ino \`\` suivi de \`<EssayerExemple id=\"G/N\" source=\"sample\" />\`) et retirer leur ligne de la liste."
+          fi
           brouillon=()
           if [ -n "$CONVERTIS" ]; then
             read -ra ids <<<"$CONVERTIS"
@@ -352,7 +381,7 @@ jobs:
           elif [ "$POUSSE" != "true" ]; then
             # Branche poussée par une exécution précédente : les écarts éventuels
             # de sa conversion ne sont plus connus.
-            ecarts="**À vérifier avant de fusionner :** la branche a été préparée par une exécution précédente du robot, qui n'a pas pu ouvrir la PR : les croquis convertis et leurs écarts éventuels avec les pages ne sont plus connus. Lire le diff des pages, puis passer la PR en « Ready for review » : le robot active la fusion automatique à son passage suivant."
+            ecarts="**À vérifier avant de fusionner :** la branche a été préparée par une exécution précédente du robot, qui n'a pas pu ouvrir la PR : les croquis convertis, les croquis ajoutés à \`scripts/exemples-arduino-sample-a-documenter.txt\` et les écarts éventuels avec les pages ne sont plus connus (le diff les montre). Lire le diff des pages, puis passer la PR en « Ready for review » : le robot active la fusion automatique à son passage suivant."
             brouillon=(--draft)
           fi
           if [ "${#brouillon[@]}" -gt 0 ]; then
@@ -371,7 +400,9 @@ jobs:
 
           $ecarts
 
-          La vérification \`lint:arduino-examples\` (build.yml) nomme chaque nouveau croquis qui n'est pas encore utilisé. Pour chacun, il faut soit une section sur une page Arduino du wiki (dossier \`docs/\`) avec un bloc \`\` \`\`\`cpp file=.external/arduino-steami-sample/examples/G/N/N.ino \`\` suivi de \`<EssayerExemple id="G/N" source="sample" />\` (G/N : groupe et nom du croquis), soit une ligne dans \`scripts/exemples-arduino-sample-a-documenter.txt\`, à ajouter sur cette branche avant de fusionner. Elle signale aussi les croquis retirés ou renommés encore cités dans une page ou dans la liste : corriger la page ou la liste. Dans ce cas, le build échoue aussi (fichier \`.ino\` introuvable) ; la vérification tourne quand même et nomme les croquis en cause.
+          $attente
+
+          La vérification \`lint:arduino-examples\` (build.yml) signale encore les croquis retirés ou renommés encore cités dans une page (\`<EssayerExemple id=... source="sample" />\`) ou dans la liste d'attente : corriger la page ou la liste sur cette branche avant de fusionner. Dans ce cas, le build échoue aussi (fichier \`.ino\` introuvable) ; la vérification tourne quand même et nomme les croquis en cause.
 
           $fusion
           EOT
@@ -391,9 +422,15 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           PR: ${{ steps.comparaison.outputs.pr }}
           DIFFERENTS: ${{ steps.epinglage.outputs.differents }}
+          AJOUTES: ${{ steps.epinglage.outputs.ajoutes }}
         run: |
           set -euo pipefail
           corps="Branche reconstruite depuis main par le robot : la PR était en conflit avec main (un autre épinglage y a été fusionné entre-temps). La conversion des croquis écrits en ligne a été refaite sur main."
+          if [ -n "$AJOUTES" ]; then
+            read -ra ids <<<"$AJOUTES"
+            liste=$(printf "\`%s\`, " "${ids[@]}")
+            corps+=" Croquis ajoutés à \`scripts/exemples-arduino-sample-a-documenter.txt\` : ${liste%, }."
+          fi
           if [ -n "$DIFFERENTS" ]; then
             read -ra ids <<<"$DIFFERENTS"
             liste=$(printf "\`%s\`, " "${ids[@]}")
@@ -474,49 +511,16 @@ jobs:
             fi
           done
 
+      # Garde commune .github/scripts/garde-fusion-auto.sh (copiée à l'identique
+      # dans chaque dépôt steamicc qui a un robot) : PR ouverte par le robot dans
+      # ce dépôt, check « build » exigé sur sa branche par défaut sans contournement
+      # possible, ni brouillon ni étiquette « garder-ouverte », puis fusion
+      # automatique (squash). Si elle est déjà activée et qu'un check exigé est
+      # rouge, la garde le relance une fois, puis fait échouer le run du robot.
       - name: Active la fusion automatique
         if: steps.comparaison.outputs.nouvelle == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
           PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
-        run: |
-          set -euo pipefail
-          if ! [[ "$PR" =~ ^[0-9]+$ ]]; then
-            echo "::error::Numéro de PR introuvable (« $PR »)"
-            exit 1
-          fi
-          # Garde-fou : jamais de fusion automatique pour une PR venue d'un fork
-          # ou ouverte par quelqu'un d'autre que le robot.
-          etat=$(gh pr view "$PR" --json isCrossRepository,author,isDraft,autoMergeRequest)
-          if jq -e .isCrossRepository <<<"$etat" >/dev/null; then
-            echo "::error::La PR #$PR vient d'un fork : fusion automatique refusée."
-            exit 1
-          fi
-          auteur=$(jq -r .author.login <<<"$etat")
-          if [ "$auteur" != "app/$APP_SLUG" ] && [ "$auteur" != "${APP_SLUG}[bot]" ]; then
-            echo "::error::La PR #$PR a été ouverte par $auteur, pas par le robot : fusion automatique refusée."
-            exit 1
-          fi
-          # Sans vérification exigée sur main, « gh pr merge --auto » fusionnerait
-          # tout de suite, même avec un CI rouge : on exige la vérification « build ».
-          regles=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/main")
-          if ! jq -e 'any(.[]; .type == "required_status_checks"
-                and any(.parameters.required_status_checks[]; .context == "build"))' \
-                <<<"$regles" >/dev/null; then
-            echo "::warning::Fusion automatique non activée pour la PR #$PR : main n'exige pas la vérification « build ». Créer d'abord un ruleset « CI verte avant fusion » sur main qui exige la vérification « build » (Settings > Rules > Rulesets), puis fusionner cette PR à la main."
-            exit 0
-          fi
-          if jq -e .isDraft <<<"$etat" >/dev/null; then
-            echo "La PR #$PR est en brouillon : fusion automatique non activée."
-            exit 0
-          fi
-          if jq -e '.autoMergeRequest != null' <<<"$etat" >/dev/null; then
-            echo "La fusion automatique de la PR #$PR est déjà activée."
-            exit 0
-          fi
-          if ! gh pr merge "$PR" --auto --squash; then
-            echo "::error::Échec de l'activation de la fusion automatique de la PR #$PR : vérifier « Allow auto-merge » et la fusion squash (Settings > General > Pull Requests)."
-            exit 1
-          fi
-          echo "Fusion automatique (squash) activée pour la PR #$PR : fusion dès que le CI est vert."
+        run: bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build
