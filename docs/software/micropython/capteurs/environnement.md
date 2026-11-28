@@ -46,7 +46,7 @@ Les programmes de cette section viennent des exemples de la bibliothèque (voir 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-Deux capteurs Würth : le WSEN-HIDS (humidité et température, adresse `0x5F`) et le WSEN-PADS (pression et température, adresse `0x5D`). Ces programmes ne tournent pas sur une V1c : ils n'ont pas de bouton **Essayer sur la carte**. Les lancer avec [Thonny](../thonny) ou [mpremote](../mpremote).
+Deux capteurs Würth : le WSEN-HIDS (humidité et température, adresse `0x5F`) et le WSEN-PADS (pression et température, adresse `0x5D`). Ces programmes ne tournent pas sur une V1c : ils n'ont pas de bouton **Essayer sur la carte**. Les lancer avec [Thonny](../outils/thonny) ou [mpremote](../outils/mpremote).
 
 ```python norun file=.external/micropython-steami-lib/lib/wsen-hids/examples/humidity_temperature.py
 

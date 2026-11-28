@@ -24,7 +24,7 @@ Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples �
 
 Les cinq exemples suivent le même schéma et n'utilisent que quatre fonctions du driver `SteamiVL53L1X` :
 
-- `SteamiVL53L1X sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../bibliotheques#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x29`.
+- `SteamiVL53L1X sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../installation#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x29`.
 - `begin()` redémarre le capteur, vérifie qu'il répond avec son identifiant (`0xEACC`), puis lui envoie la configuration par défaut fournie par STMicroelectronics : mode longue distance et toute la surface du récepteur. Cette configuration se termine par l'ordre de démarrer les mesures : après `begin()`, le capteur mesure déjà. Si le capteur ne répond pas, `begin()` renvoie `false` et les exemples écrivent `VL53L1X not detected` puis s'arrêtent.
 - `startRanging()` demande des mesures en continu. Juste après `begin()`, il ne change rien, puisque le capteur mesure déjà : il rend ce démarrage explicite dans le programme, et sert surtout à relancer les mesures après un `stopRanging()`. Le capteur mesure ensuite tout seul, à son propre rythme : environ cinq mesures par seconde avec cette configuration.
 - `dataReady()` demande au capteur si une nouvelle mesure est prête depuis la dernière lecture.

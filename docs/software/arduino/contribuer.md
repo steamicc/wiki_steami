@@ -5,7 +5,7 @@ sidebar_position: 8
 
 # Développer les drivers avec PlatformIO
 
-Cette page s'adresse aux personnes qui modifient les drivers ou en écrivent de nouveaux. Pour programmer la carte, voir l'[Arduino IDE](./arduino-ide) ou [PlatformIO](./platformio).
+Cette page s'adresse aux personnes qui modifient les drivers ou en écrivent de nouveaux. Pour programmer la carte, voir l'[Arduino IDE](./outils/arduino-ide) ou [PlatformIO](./outils/platformio).
 
 Le dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) se compile avec **PlatformIO**. Les commandes courantes passent par un `Makefile`, qui installe tous les outils dans un environnement Python local (`.venv/`).
 

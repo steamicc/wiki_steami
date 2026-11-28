@@ -68,7 +68,7 @@ Le nom de chaque carte se donne dans la commande, par `exec` avant `run`, sans m
 
 ## Résultat attendu
 
-Le script écrit `rev = 131 name = STeaMi-01` (avec le nom choisi). La commande se termine avec le code 0 ; tout autre code signale un échec. La config zone ne contient alors que ces deux clés, `rev` et `name`, en JSON compact. La même lecture se fait avec le programme de [Identifier sa version](/docs/hardware/revisions#identifier-sa-version), lancé avec [mpremote](/docs/software/micropython/mpremote) ou [Thonny](/docs/software/micropython/thonny).
+Le script écrit `rev = 131 name = STeaMi-01` (avec le nom choisi). La commande se termine avec le code 0 ; tout autre code signale un échec. La config zone ne contient alors que ces deux clés, `rev` et `name`, en JSON compact. La même lecture se fait avec le programme de [Identifier sa version](/docs/hardware/revisions#identifier-sa-version), lancé avec [mpremote](/docs/software/micropython/outils/mpremote) ou [Thonny](/docs/software/micropython/outils/thonny).
 
 ## Après la qualification
 

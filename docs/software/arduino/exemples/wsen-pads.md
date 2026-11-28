@@ -22,7 +22,7 @@ Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples �
 
 Les trois exemples suivent le même schéma et n'utilisent que quatre fonctions du driver `SteamiWsenPads` :
 
-- `SteamiWsenPads sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../bibliotheques#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x5D`.
+- `SteamiWsenPads sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../installation#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x5D`.
 - `begin()` attend 5 ms, vérifie que le capteur répond sur le bus, attend qu'il ait fini de démarrer (20 ms au plus), puis contrôle son identifiant (`0xB3`). Il le configure ensuite et le laisse **en veille** : après `begin()`, le capteur ne mesure pas encore. Si l'une de ces étapes échoue, `begin()` renvoie `false`, et les exemples écrivent `WSEN-PADS not detected — check wiring.` puis s'arrêtent.
 - `setContinuous(ODR_1_HZ)` lance les mesures en continu, au rythme choisi : ici une mesure par seconde (`ODR` pour _output data rate_, le débit de mesures ; le capteur va jusqu'à `ODR_200_HZ`). Le capteur mesure ensuite tout seul, à son rythme. Comme `begin()`, elle active aussi la **mise à jour par bloc** : le capteur ne remplace pas une mesure pendant que le programme est en train de la lire, ce qui évite de mélanger les octets de deux mesures.
 - `dataReady()` demande au capteur si une nouvelle mesure de pression **et** une nouvelle mesure de température sont prêtes.
@@ -64,7 +64,7 @@ avec `P0` = 1013,25 hPa (`seaLevelPressure`), `T0` = 288,15 K, soit 15 °C (`sea
 
 La température mesurée n'entre pas dans le calcul : le modèle suppose toujours 15 °C au niveau de la mer.
 
-La pression de référence `P0` est la vraie limite de cet exemple. La pression au niveau de la mer n'est pas toujours de 1013,25 hPa : elle change avec la météo, et chaque hPa d'écart décale l'altitude affichée de 8 m environ. Le commentaire en tête de l'exemple estime ce décalage à environ 80 m : l'altitude affichée est trop basse par temps anticyclonique (haute pression), trop haute par temps dépressionnaire. Pour une altitude juste un jour donné, il faut remplacer `seaLevelPressure` par la pression du jour ramenée au niveau de la mer (le **QNH**), donnée par une station météo proche, puis recompiler l'exemple, par exemple dans un [Codespace](../codespace). Les écarts d'altitude, eux, restent justes sans réglage, tant que la météo ne change pas entre les deux mesures.
+La pression de référence `P0` est la vraie limite de cet exemple. La pression au niveau de la mer n'est pas toujours de 1013,25 hPa : elle change avec la météo, et chaque hPa d'écart décale l'altitude affichée de 8 m environ. Le commentaire en tête de l'exemple estime ce décalage à environ 80 m : l'altitude affichée est trop basse par temps anticyclonique (haute pression), trop haute par temps dépressionnaire. Pour une altitude juste un jour donné, il faut remplacer `seaLevelPressure` par la pression du jour ramenée au niveau de la mer (le **QNH**), donnée par une station météo proche, puis recompiler l'exemple, par exemple dans un [Codespace](../outils/codespace). Les écarts d'altitude, eux, restent justes sans réglage, tant que la météo ne change pas entre les deux mesures.
 
 <EssayerExemple id="WSEN-PADS/altitude" />
 

@@ -18,22 +18,22 @@ Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le
 
 ## Par où commencer
 
-1. [**Installer l'Arduino IDE**](./arduino-ide) : ajouter la carte STeaMi et téléverser un premier programme.
-   - Sans pouvoir installer de logiciel : [**Programmer sans installation**](./codespace), depuis un navigateur, avec un GitHub Codespace.
+1. [**Installer l'Arduino IDE**](./outils/arduino-ide) : ajouter la carte STeaMi et téléverser un premier programme.
+   - Sans pouvoir installer de logiciel : [**Programmer sans installation**](./outils/codespace), depuis un navigateur, avec un GitHub Codespace.
 2. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer, sans bibliothèque.
-3. [**Bibliothèques STeaMi**](./bibliotheques) : installer la bibliothèque STeaMi depuis le gestionnaire de bibliothèques et comprendre le bus I²C interne.
+3. [**Bibliothèques STeaMi**](./installation) : installer la bibliothèque STeaMi depuis le gestionnaire de bibliothèques et comprendre le bus I²C interne.
 4. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant ; le microphone avec son driver.
 5. [**Écran**](./ecran) : dessiner sur l'écran rond avec la classe `SteamiDisplay`, afficher des mesures, des jauges, une boussole, une montre, des visages, un graphe ou un menu avec `SteamiScreen`, ou utiliser le driver de l'écran.
 6. [**Entrées et sorties**](./io) : les sept boutons et le D-PAD avec la classe `SteamiButtons`, puis avec le driver MCP23009E.
 7. [**Communication**](./communication) : le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE.
 8. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** et lire la zone de configuration du DAPLink.
-9. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer. Pour commencer : [**Premier essai pas à pas**](./exemples/premier-essai).
+9. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer. Pour commencer : [**Premier essai pas à pas**](./premier-essai).
 
 Pour aller plus loin :
 
 - [**Reconnaître la carte**](./carte) : comment la bibliothèque reconnaît la V1a, la V1b et la V1c, les calibrations et les messages.
 - [**Conventions de l'API**](./conventions) : ce que les drivers ont en commun.
-- [**Programmer avec PlatformIO**](./platformio) : Visual Studio Code et PlatformIO, pour des projets plus ambitieux.
+- [**Programmer avec PlatformIO**](./outils/platformio) : Visual Studio Code et PlatformIO, pour des projets plus ambitieux.
 - [**Développer les drivers**](./contribuer) : compiler et tester la bibliothèque STeaMi, écrire de nouveaux drivers.
 
 ## État du support

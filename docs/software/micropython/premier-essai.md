@@ -26,7 +26,7 @@ Les captures ont été prises avec MicroPython v0.29.0, avant une retouche de l'
 
 - une carte STeaMi ;
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
-- un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./thonny) et [mpremote](./mpremote).
+- un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote).
 
 Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Accès à la carte refusé](./essayer#accès-à-la-carte-refusé)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
@@ -56,7 +56,7 @@ Une carte qui a déjà la bonne version de MicroPython passe directement à l'é
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris. Les copier avant sur l'ordinateur, avec [Thonny](./thonny#gérer-les-fichiers) ou [mpremote](./mpremote#copier-des-fichiers-sur-la-carte).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris. Les copier avant sur l'ordinateur, avec [Thonny](./outils/thonny#gérer-les-fichiers) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
 
 :::
 

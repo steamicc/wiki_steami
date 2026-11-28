@@ -14,7 +14,7 @@ Cette page rassemble ce qui sert quand un programme MicroPython grossit : la mé
 
 Tout ce qui est décrit ici a été vérifié dans le code du firmware de la carte : le fork [steamicc/micropython-steami](https://github.com/steamicc/micropython-steami/tree/stm32-steami-rev1d-final) (branche `stm32-steami-rev1d-final`, carte `STEAM32_WB55RG`, MicroPython 1.29) et la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) qui y est gelée. Les chiffres valent pour la release v0.38.5 du firmware. Le firmware est le même sur les V1a, V1b et V1c : les programmes de cette page tournent sur les trois, sauf mention contraire.
 
-Les programmes marqués d'un bouton **Essayer sur la carte** se lancent depuis la page (voir [Essayer sur la carte](./essayer)). Les autres, qui redémarrent la carte ou ne s'arrêtent pas d'eux-mêmes, sont à enregistrer sur la carte avec [Thonny](./thonny) ou [mpremote](./mpremote).
+Les programmes marqués d'un bouton **Essayer sur la carte** se lancent depuis la page (voir [Essayer sur la carte](./essayer)). Les autres, qui redémarrent la carte ou ne s'arrêtent pas d'eux-mêmes, sont à enregistrer sur la carte avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote).
 
 Sur cette page :
 

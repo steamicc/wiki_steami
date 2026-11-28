@@ -10,11 +10,11 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Un programme MicroPython peut garder des données d'un démarrage à l'autre à trois endroits de la carte STeaMi :
 
-| Stockage                                                | Mémoire                                                                                                      | Taille                | Depuis le programme                | Depuis l'ordinateur                                   |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------- | ---------------------------------- | ----------------------------------------------------- |
-| [Fichiers de la carte](#les-fichiers-de-la-carte-flash) | flash interne du [STM32WB55](/docs/hardware/main-components/stm32wb55), qui exécute MicroPython              | 256 Ko                | `open()`, module `os`              | [Thonny](./thonny), [mpremote](./mpremote)            |
-| [Fichier du disque USB](#le-fichier-du-disque-usb)      | flash externe [W25Q64](/docs/hardware/main-components/w25q64), gérée par le DAPLink                          | 8 Mo, un seul fichier | `daplink_flash`                    | lecteur **STEAMI**, en lecture (le supprimer le vide) |
-| [Zone de configuration](#la-zone-de-configuration)      | flash interne du [STM32F103](/docs/hardware/main-components/stm32f103), qui exécute le [DAPLink](../daplink) | 1 Ko                  | `Steami.config()`, `steami_config` | aucun accès direct                                    |
+| Stockage                                                | Mémoire                                                                                                      | Taille                | Depuis le programme                | Depuis l'ordinateur                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------- | ---------------------------------- | -------------------------------------------------------- |
+| [Fichiers de la carte](#les-fichiers-de-la-carte-flash) | flash interne du [STM32WB55](/docs/hardware/main-components/stm32wb55), qui exécute MicroPython              | 256 Ko                | `open()`, module `os`              | [Thonny](./outils/thonny), [mpremote](./outils/mpremote) |
+| [Fichier du disque USB](#le-fichier-du-disque-usb)      | flash externe [W25Q64](/docs/hardware/main-components/w25q64), gérée par le DAPLink                          | 8 Mo, un seul fichier | `daplink_flash`                    | lecteur **STEAMI**, en lecture (le supprimer le vide)    |
+| [Zone de configuration](#la-zone-de-configuration)      | flash interne du [STM32F103](/docs/hardware/main-components/stm32f103), qui exécute le [DAPLink](../daplink) | 1 Ko                  | `Steami.config()`, `steami_config` | aucun accès direct                                       |
 
 Les fichiers de la carte servent aux programmes (`main.py`) et aux données du programme ; le fichier du disque USB, à un relevé de mesures que l'ordinateur ouvre comme un fichier ordinaire ; la zone de configuration, au code de révision de la carte, à son nom et aux [calibrations des capteurs](#les-calibrations-des-capteurs).
 
@@ -24,7 +24,7 @@ Sur cette page :
 
 :::warning
 
-Les programmes de cette page qui écrivent dans une mémoire flash n'ont pas de bouton **Essayer sur la carte** : ils modifient la carte de façon durable. Les copier dans [Thonny](./thonny) ou dans un fichier lancé avec [`mpremote run`](./mpremote#exécuter-un-script), après avoir lu les mises en garde de leur section. Les programmes qui ne font que lire ont le bouton (voir [Essayer le code sur la carte](./essayer)).
+Les programmes de cette page qui écrivent dans une mémoire flash n'ont pas de bouton **Essayer sur la carte** : ils modifient la carte de façon durable. Les copier dans [Thonny](./outils/thonny) ou dans un fichier lancé avec [`mpremote run`](./outils/mpremote#exécuter-un-script), après avoir lu les mises en garde de leur section. Les programmes qui ne font que lire ont le bouton (voir [Essayer le code sur la carte](./essayer)).
 
 :::
 
@@ -34,7 +34,7 @@ Les trois releases (V1a, V1b, V1c) ont le même STM32WB55, la même flash W25Q64
 
 MicroPython range ses fichiers dans un système de fichiers monté sous `/flash`, dans 256 Ko de la flash interne du STM32WB55 (à partir de l'adresse `0x08084000`, d'après le [script d'édition de liens de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld)). Au démarrage, MicroPython exécute `boot.py` puis `main.py` s'ils s'y trouvent (voir [Enregistrer un programme sur la carte](./essayer#enregistrer-un-programme-sur-la-carte)). Les drivers de la bibliothèque STeaMi ne prennent pas de place dans `/flash` : ils sont intégrés au firmware.
 
-Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](#le-fichier-du-disque-usb). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](./thonny#gérer-les-fichiers)) ou par mpremote ([Lister les fichiers sur la carte](./mpremote#lister-les-fichiers-sur-la-carte)).
+Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](#le-fichier-du-disque-usb). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](./outils/thonny#gérer-les-fichiers)) ou par mpremote ([Lister les fichiers sur la carte](./outils/mpremote#lister-les-fichiers-sur-la-carte)).
 
 ### Lister les fichiers et la place libre
 
@@ -92,7 +92,7 @@ except OSError:
     print("Pas encore de fichier /flash/mesures.csv")
 ```
 
-Pour copier le fichier sur l'ordinateur : `mpremote cp :mesures.csv .` (voir [mpremote](./mpremote#copier-des-fichiers-sur-la-carte)), ou le menu **Fichiers** de [Thonny](./thonny#gérer-les-fichiers). `mpremote rm :mesures.csv` le supprime.
+Pour copier le fichier sur l'ordinateur : `mpremote cp :mesures.csv .` (voir [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte)), ou le menu **Fichiers** de [Thonny](./outils/thonny#gérer-les-fichiers). `mpremote rm :mesures.csv` le supprime.
 
 Le bouton **Essayer sur la carte** dépose les fichiers annexes d'un programme dans un disque en mémoire vive, `/ram`, qui disparaît au redémarrage (voir [Un programme lancé sans être enregistré](./essayer#un-programme-lancé-sans-être-enregistré)). Rien de ce qui est écrit dans `/ram` ne survit à un redémarrage.
 
@@ -363,7 +363,7 @@ Chaque mémoire a son propre microcontrôleur : une mise à jour n'efface que la
 | Zone de configuration (calibrations)      | gardée                      | gardée                 | gardée                                                    |
 | [Pile radio Bluetooth](../pile-radio)     | gardée                      | gardée                 | gardée                                                    |
 
-- **Installation de MicroPython** (par le bouton du wiki, voir [Installation de MicroPython](./essayer#installation-de-micropython), ou en déposant le fichier `.hex` sur le lecteur **STEAMI**, voir [Installation du firmware](./install)). Elle efface toute la flash du STM32WB55 avant d'écrire le firmware, sauf la pile radio : `main.py` et les autres fichiers de `/flash` disparaissent, et MicroPython crée un système de fichiers neuf au démarrage suivant. Le DAPLink fait cet effacement complet pour tout fichier déposé sur le lecteur ([`flash_manager.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_manager.c) : la STeaMi n'active pas l'effacement page par page). Il en va de même quand un programme Arduino remplace MicroPython, ou pour la [vérification de la pile radio](../pile-radio) depuis le wiki. Copier d'abord les fichiers sur l'ordinateur, par exemple avec `mpremote cp :main.py .` ou avec [Thonny](./thonny#gérer-les-fichiers).
+- **Installation de MicroPython** (par le bouton du wiki, voir [Installation de MicroPython](./essayer#installation-de-micropython), ou en déposant le fichier `.hex` sur le lecteur **STEAMI**, voir [Installation du firmware](./installation)). Elle efface toute la flash du STM32WB55 avant d'écrire le firmware, sauf la pile radio : `main.py` et les autres fichiers de `/flash` disparaissent, et MicroPython crée un système de fichiers neuf au démarrage suivant. Le DAPLink fait cet effacement complet pour tout fichier déposé sur le lecteur ([`flash_manager.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_manager.c) : la STeaMi n'active pas l'effacement page par page). Il en va de même quand un programme Arduino remplace MicroPython, ou pour la [vérification de la pile radio](../pile-radio) depuis le wiki. Copier d'abord les fichiers sur l'ordinateur, par exemple avec `mpremote cp :main.py .` ou avec [Thonny](./outils/thonny#gérer-les-fichiers).
 - **Mise à jour du DAPLink** depuis le lecteur **MAINTENANCE** (voir [DAPLink — Mise à jour du firmware](../daplink#mise-à-jour-du-firmware)). Elle remplace le firmware d'interface du STM32F103 sans effacer la zone de configuration, placée hors de cette partie de la flash (voir [Architecture flash F103](../daplink#architecture-flash-f103)). Elle ne touche ni la flash du STM32WB55 ni la W25Q64.
 - **Installation initiale avec DapLink-EasyFlash** (voir [DAPLink — Installation initiale](../daplink#installation-initiale-daplink-easyflash)). Elle déverrouille et efface toute la flash du STM32F103 : la zone de configuration est perdue, avec le code de révision et les calibrations. Noter d'abord ce qu'affiche `show_config.py` pour les réécrire ensuite.
 - **Fichier supprimé du lecteur STEAMI** (ou mis à la corbeille). Le DAPLink efface alors le contenu du fichier dans la W25Q64, comme `clear_flash()` (voir [Écrire dans le fichier](#écrire-dans-le-fichier)). Copier d'abord le fichier sur l'ordinateur.

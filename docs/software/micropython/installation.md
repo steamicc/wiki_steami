@@ -41,5 +41,5 @@ print(sys.platform)
 ## Voir aussi
 
 - [Premiers pas](../getting-started) — Guide de démarrage rapide
-- [mpremote](./mpremote) — Outil en ligne de commande
+- [mpremote](./outils/mpremote) — Outil en ligne de commande
 - [DAPLink](../daplink) — Firmware interface et mise à jour

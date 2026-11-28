@@ -24,7 +24,7 @@ Ces exemples sont ceux de la bibliothèque STeaMi, à partir de sa version 0.39.
 
 ## Le driver en bref
 
-Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../bibliotheques#le-bus-ic-interne), et le driver se crée sans argument, `SteamiIMP34DT05 mic;`. Tout passe par deux broches du STM32WB55 :
+Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../installation#le-bus-ic-interne), et le driver se crée sans argument, `SteamiIMP34DT05 mic;`. Tout passe par deux broches du STM32WB55 :
 
 - `MIC_CLK` (broche PA3) porte l'horloge du microphone, à **1,28 MHz** ;
 - `MIC_IN` (broche PA10) reçoit le flot de bits, un bit par période d'horloge : 1,28 million de bits par seconde.

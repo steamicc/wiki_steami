@@ -62,7 +62,7 @@ export default function EtapesDaplink({
         Si le lecteur <strong>MAINTENANCE</strong> n&apos;apparaît pas, ou pour ne pas débrancher la
         batterie, créer un fichier vide nommé <code>START_BL.ACT</code> sur le lecteur de la carte (
         <strong>STEAMI</strong>) : la carte redémarre sur le lecteur <strong>MAINTENANCE</strong> (
-        <Link to="/docs/software/arduino/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas">
+        <Link to="/docs/software/arduino/outils/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas">
           voir le dépannage
         </Link>
         ).

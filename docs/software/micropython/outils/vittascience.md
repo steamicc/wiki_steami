@@ -47,5 +47,5 @@ Vittascience est particulièrement adapté pour :
 
 - [mpremote](./mpremote) — Outil en ligne de commande
 - [Thonny](./thonny) — Éditeur graphique local
-- [Premiers pas](../getting-started) — Guide de démarrage
+- [Premiers pas](../../getting-started) — Guide de démarrage
 - [Vittascience](https://fr.vittascience.com/steami/) — Accès à la plateforme

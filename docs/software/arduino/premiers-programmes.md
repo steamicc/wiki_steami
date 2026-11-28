@@ -9,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. Ils s'utilisent avec les fonctions Arduino habituelles (`pinMode`, `digitalWrite`, `digitalRead`, `tone`, `Serial`), sans aucune bibliothèque à installer.
 
-Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Ils supposent l'Arduino IDE configuré comme indiqué dans [Installer l'Arduino IDE](./arduino-ide).
+Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Ils supposent l'Arduino IDE configuré comme indiqué dans [Installer l'Arduino IDE](./outils/arduino-ide).
 
 Les trois croquis de cette page sont repris dans le dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), qui les compile pour la STeaMi et les republie sous licence GPL-3.0.
 
@@ -69,6 +69,6 @@ Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, sép
 
 ## Étapes suivantes
 
-- [Bibliothèques STeaMi](./bibliotheques) : installer les drivers des capteurs.
+- [Bibliothèques STeaMi](./installation) : installer les drivers des capteurs.
 - [Capteurs](./capteurs) : lire les capteurs de la carte.
 - [Écran](./ecran) : dessiner et afficher des mesures sur l'écran rond.
