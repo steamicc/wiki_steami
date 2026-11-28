@@ -48,7 +48,7 @@ Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"
 Le driver sait aussi écrire la zone. Les exemples de calibration s'en servent, show_config non :
 
 - `setTemperatureCalibration(capteur, gain, décalage)`, `setAccelerometerCalibration(ox, oy, oz)` et `setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` changent un champ dans la copie gardée en mémoire, en remplaçant la valeur qu'il avait. `clearTemperatureCalibration(capteur)` retire la calibration de température d'un capteur. Rien n'est encore écrit sur la carte.
-- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. Elle renvoie `false`, sans rien effacer, si le texte obtenu atteint 1024 octets, la taille de la zone.
+- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. Elle renvoie `false`, sans rien effacer, si le texte obtenu atteint 1024 octets, la taille de la zone. Elle renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et ne dit pas lequel de ces cas a eu lieu. Dans ce cas, la zone peut déjà être effacée, ou écrite en partie : le code de révision, le nom et les autres calibrations peuvent être perdus.
 - `isEmpty()` renvoie `true` quand la copie en mémoire n'a aucun champ.
 - `applyTemperatureCalibration(capteur, driver)` et `applyAccelerometerCalibration(driver)` appliquent une calibration de la copie au driver d'un capteur, qui renvoie ensuite des mesures corrigées.
 
@@ -138,8 +138,9 @@ La référence dépend de la release : le BME280 (`bme280`) sur une V1c, dont le
 Le programme s'arrête sans rien écrire dans la zone, après une seule ligne, dans ces cas :
 
 - `The reference sensor bme280 does not answer.` (ou `wsen_hids`) : le capteur de référence n'a pas répondu ;
-- `The calibration does not fit in the config zone: nothing saved.` : avec la nouvelle calibration, le texte de la zone dépasserait sa taille ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
+
+Le programme s'arrête aussi, après une seule ligne, quand `save()` renvoie `false`, avec `The calibration does not fit in the config zone: nothing saved.` Malgré ce message, rien ne garantit que la zone soit intacte : `save()` renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et la zone peut alors être déjà effacée, ou écrite en partie (voir [Le driver en bref](#le-driver-en-bref)). Après ce message, téléverser [show_config](#show_config) pour vérifier l'état de la zone.
 
 Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The config zone could not be read back.` à la place de la vérification.
 
@@ -203,8 +204,9 @@ Le programme s'arrête sans rien écrire dans la zone, après une seule ligne, d
 
 - `The ISM330DL does not answer.` : l'accéléromètre n'a pas répondu ;
 - `No reading from the accelerometer: nothing saved.` : aucune des 100 lectures n'a réussi ;
-- `The calibration does not fit in the config zone: nothing saved.` : avec la nouvelle calibration, le texte de la zone dépasserait sa taille ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
+
+Le programme s'arrête aussi, après une seule ligne, quand `save()` renvoie `false`, avec `The calibration does not fit in the config zone: nothing saved.` Malgré ce message, rien ne garantit que la zone soit intacte : `save()` renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et la zone peut alors être déjà effacée, ou écrite en partie (voir [Le driver en bref](#le-driver-en-bref)). Après ce message, téléverser [show_config](#show_config) pour vérifier l'état de la zone.
 
 Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The calibration could not be read back.` à la place de la vérification.
 
@@ -260,8 +262,9 @@ Le programme ne fait plus rien ensuite. Les boutons autres que **MENU** sont ign
 Le programme s'arrête sans rien écrire dans la zone, après une seule ligne, dans ces cas :
 
 - `The LIS2MDL does not answer.` : le magnétomètre n'a pas répondu ;
-- `The calibration does not fit in the config zone: nothing saved.` : avec la nouvelle calibration, le texte de la zone dépasserait sa taille ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
+
+Le programme s'arrête aussi, après une seule ligne, quand `save()` renvoie `false`, avec `The calibration does not fit in the config zone: nothing saved.` Malgré ce message, rien ne garantit que la zone soit intacte : `save()` renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et la zone peut alors être déjà effacée, ou écrite en partie (voir [Le driver en bref](#le-driver-en-bref)). Après ce message, téléverser [show_config](#show_config) pour vérifier l'état de la zone.
 
 Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The calibration could not be read back.` à la place de la vérification.
 
