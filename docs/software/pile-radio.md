@@ -104,7 +104,7 @@ Ce chemin reste valable pour tous les cas que le bouton ne traite pas, et pour u
 
    ![Onglet Wireless Stack prêt : Wireless Stack sur BLE HCI Layer, Serial port sur /dev/ttyACM0 - STeaMi CMSIS-DAP, avec les boutons Refresh et Start](/img/software/pile-radio-02-pret.png)
 
-5. Appuyer sur **Start**. Le journal s'affiche sous le bouton, et l'installation dure environ une minute. Elle est terminée quand la dernière ligne indique `Wireless stack is now flashed !`. Attendre encore une minute avant de débrancher la carte : le second cœur finit alors d'installer la pile. Pendant tout ce temps, ne pas débrancher la carte et ne pas appuyer sur Reset.
+5. Appuyer sur **Start**. Le journal s'affiche sous le bouton, et l'installation dure environ une minute. La dernière ligne, `Wireless stack is now flashed !`, ne marque pas la fin de l'installation : l'outil l'affiche dès que le FUS a accepté la commande d'installation, sans relire son état. Attendre encore une minute avant de débrancher la carte ou de lui envoyer un nouveau programme : le second cœur finit alors d'installer la pile. Pendant tout ce temps, ne pas débrancher la carte et ne pas appuyer sur Reset.
 
    ![Journal de fin d'installation : écriture de l'image vérifiée (Verified OK), commande UPGRADE envoyée, état FUS_STATE_IDLE sans erreur, puis la ligne « Wireless stack is now flashed ! »](/img/software/pile-radio-03-fin.png)
 

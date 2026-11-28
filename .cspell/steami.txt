@@ -240,3 +240,14 @@ retelecharge
 serie
 daplink
 Zigbee
+# Fabrication : outils de préparation et de qualification
+OpenOCD
+openocd
+pyOCD
+pyocd
+hidraw
+pyyaml
+lsusb
+cmsis
+rfcore
+usermod
