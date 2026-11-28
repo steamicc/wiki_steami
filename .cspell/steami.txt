@@ -218,6 +218,7 @@ televerser
 nullptr
 isnan
 millis
+Minmax
 xpack
 arreter
 banniere
