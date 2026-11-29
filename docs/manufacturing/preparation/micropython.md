@@ -3,6 +3,14 @@ title: 5. Firmware MicroPython
 sidebar_position: 5
 ---
 
+import CodeBlock from '@theme/CodeBlock';
+import micropython from '@site/micropython.json';
+
+export const version = micropython.version;
+export const fichier = `steami-micropython-firmware-${version}.bin`;
+export const release = `https://github.com/steamicc/micropython-steami-lib/releases/tag/${version}`;
+export const lienFichier = `https://github.com/steamicc/micropython-steami-lib/releases/download/${version}/${fichier}`;
+
 # 5. Firmware MicroPython
 
 Le firmware MicroPython s'écrit sur le premier cœur du STM32WB55, à la place de l'opérateur laissé par l'[étape 4](./pile-radio). Il contient tous les drivers de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), compilés dans le firmware (modules _frozen_) : les étapes suivantes n'ont aucun fichier à copier sur la carte.
@@ -11,13 +19,11 @@ Un utilisateur installe MicroPython depuis le navigateur, avec le bouton **Essay
 
 ## Fichier
 
-Le firmware est celui de la release du dépôt micropython-steami-lib retenue par le wiki, aujourd'hui [v0.38.9](https://github.com/steamicc/micropython-steami-lib/releases/tag/v0.38.9) : [`steami-micropython-firmware-v0.38.9.bin`](https://github.com/steamicc/micropython-steami-lib/releases/download/v0.38.9/steami-micropython-firmware-v0.38.9.bin), le fichier dont [`micropython.json`](https://github.com/steamicc/wiki_steami/blob/main/micropython.json) épingle le sha256 et que le bouton **Essayer sur la carte** installe. Le fichier `.hex` de la release n'est pas identique octet pour octet au `.bin` : utiliser le `.bin`. La release contient aussi un fichier `steami-daplink-firmware-v0.38.9` : ne pas le confondre avec le firmware DAPLink de l'[étape 2](./firmware-daplink), qui vient des releases du dépôt DAPLink.
+Le firmware est celui de la release du dépôt micropython-steami-lib retenue par le wiki, aujourd'hui <a href={release}>{version}</a> : <a href={lienFichier}><code>{fichier}</code></a>, le fichier dont [`micropython.json`](https://github.com/steamicc/wiki_steami/blob/main/micropython.json) épingle la version et le sha256 et que le bouton **Essayer sur la carte** installe. Cette page suit `micropython.json` : la version, les liens et les commandes ci-dessous changent avec lui. Le fichier `.hex` de la release n'est pas identique octet pour octet au `.bin` : utiliser le `.bin`. Le firmware DAPLink de l'[étape 2](./firmware-daplink) ne vient pas de cette release, mais des releases du dépôt DAPLink.
 
 Contrôle facultatif du fichier téléchargé, à comparer au champ `sha256` de `micropython.json` :
 
-```bash
-sha256sum steami-micropython-firmware-v0.38.9.bin
-```
+<CodeBlock language="bash">{`sha256sum ${fichier}`}</CodeBlock>
 
 ## Installation
 
@@ -25,9 +31,7 @@ Copier le fichier sur le lecteur **STEAMI** de la carte. Le DAPLink écrit le ST
 
 Depuis un clone de micropython-steami-lib, le script [`deploy_usb.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/scripts/deploy_usb.py) prend le premier lecteur nommé `STeaMi` qu'il trouve, y copie le fichier et, sous Linux et macOS, vide les caches d'écriture :
 
-```bash
-python3 scripts/deploy_usb.py steami-micropython-firmware-v0.38.9.bin
-```
+<CodeBlock language="bash">{`python3 scripts/deploy_usb.py ${fichier}`}</CodeBlock>
 
 L'effacement et l'écriture de la flash du STM32WB55 n'effacent pas la pile radio du second cœur (voir [Pile radio Bluetooth](/docs/software/pile-radio)).
 
@@ -41,6 +45,6 @@ Une fois le lecteur revenu, la version de la bibliothèque compilée dans le fir
 mpremote connect /dev/ttyACM0 exec "from steami.version import VERSION; print(VERSION)"
 ```
 
-La réponse attendue est `v0.38.9`. Un firmware compilé localement répond `dev`.
+La réponse attendue est <code>{version}</code>. Un firmware compilé localement répond `dev`.
 
 Les lectures du FUS et de la pile radio, prévues aux étapes [3](./fus#résultat-attendu) et [4](./pile-radio#résultat-attendu), se font à partir d'ici.
