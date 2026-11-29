@@ -210,7 +210,9 @@ else:
 | ---------------------------------------------------- | ----------------------------------------------- |
 | `SteamiConfig(bridge)`                               | Créer la config sur un pont                     |
 | `load()`                                             | Charger la config depuis la flash               |
-| `save()`                                             | Sauvegarder la config dans la flash             |
+| `load_strict()`                                      | Charger, mais `ValueError` si le JSON est faux  |
+| `is_empty()`                                         | `True` quand la copie en mémoire est vide       |
+| `save()`                                             | Sauvegarder (`SteamiConfigSaveError` si échec)  |
 | `board_revision`                                     | Code de révision (int ou None)                  |
 | `board_name`                                         | Nom de la carte (str ou None)                   |
 | `set_temperature_calibration(sensor, gain, offset)`  | Stocker la calibration température              |
@@ -222,6 +224,10 @@ else:
 | `set_accelerometer_calibration(ox, oy, oz)`          | Stocker les décalages de l'accéléromètre (en g) |
 | `get_accelerometer_calibration()`                    | Lire les décalages de l'accéléromètre           |
 | `apply_accelerometer_calibration(ism330dl_instance)` | Appliquer les décalages à l'ISM330DL            |
+| `set_microphone_calibration(offset)`                 | Stocker le décalage du microphone (en dB)       |
+| `get_microphone_calibration()`                       | Lire le décalage du microphone (dict ou None)   |
+| `clear_microphone_calibration()`                     | Retirer le décalage du microphone               |
+| `apply_microphone_calibration(imp34dt05_instance)`   | Appliquer le décalage à l'IMP34DT05             |
 | `set_boot_count(count)`                              | Fixer le compteur de démarrages                 |
 | `get_boot_count()`                                   | Lire le compteur de démarrages (int ou None)    |
 | `increment_boot_count()`                             | Ajouter 1 au compteur de démarrages             |
@@ -250,6 +256,7 @@ La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom 
   "tc": { "hid": { "g": 1.0, "o": -0.5 }, "pad": { "g": 1.0, "o": -1.73 } },
   "cm": { "hx": 12.3, "hy": -5.1, "hz": 0.8, "sx": 1.01, "sy": 0.98, "sz": 1.0 },
   "ca": { "ox": 0.01, "oy": -0.02, "oz": 0.03 },
+  "mi": { "o": -2.5 },
   "bc": 0
 }
 ```
@@ -261,6 +268,7 @@ La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom 
 | `tc`   | Calibration température par capteur : gain `g`, offset `o`               |
 | `cm`   | Calibration du magnétomètre : hard-iron `hx/hy/hz`, soft-iron `sx/sy/sz` |
 | `ca`   | Décalages de l'accéléromètre en g : `ox/oy/oz`                           |
+| `mi`   | Décalage du niveau sonore du microphone, en dB : `o`                     |
 | `bc`   | Compteur de démarrages                                                   |
 
 ## Mise à jour du firmware

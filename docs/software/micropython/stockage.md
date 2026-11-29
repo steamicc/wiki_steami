@@ -167,7 +167,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 
 - le code de révision de la carte (`rev`), qui dit si c'est une V1a, une V1b ou une V1c (voir [Identifier sa version](/docs/hardware/revisions#identifier-sa-version)) ;
 - le nom de la carte (`name`) ;
-- les [calibrations des capteurs](#les-calibrations-des-capteurs) (`tc`, `cm`, `ca`) ;
+- les [calibrations des capteurs](#les-calibrations-des-capteurs) (`tc`, `cm`, `ca`, `mi`) ;
 - un compteur de démarrages (`bc`).
 
 Le détail du format est donné dans [DAPLink — Format JSON de la config zone](../daplink#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../arduino/carte#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
@@ -276,6 +276,43 @@ Ces programmes écrivent le code d'une carte de série. Un prototype a son propr
 
 Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink — SteamiConfig](../daplink#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
 
+### Quand l'enregistrement échoue
+
+`save()` fait d'abord les vérifications qui ne touchent pas la zone : la présence de la zone sur le firmware DAPLink, et la taille du texte JSON, qui doit rester sous 1024 octets. Elle efface ensuite la zone, puis l'écrit. En cas d'échec, elle lève une erreur `SteamiConfigSaveError` du module `steami_config`, une sorte d'`OSError`. Son attribut `reason` dit pourquoi, et son texte, `str(erreur)`, le dit en une phrase en anglais :
+
+| `reason`                               | Texte de l'erreur                                                       | État de la zone              |
+| -------------------------------------- | ----------------------------------------------------------------------- | ---------------------------- |
+| `SteamiConfigSaveError.NO_CONFIG_ZONE` | `no DAPLink config zone, nothing written`                               | pas touchée                  |
+| `SteamiConfigSaveError.TOO_LARGE`      | `the settings do not fit in the config zone, nothing written`           | pas touchée                  |
+| `SteamiConfigSaveError.ERASE_FAILED`   | `the erase of the config zone failed, the zone may be partly erased`    | peut-être effacée en partie  |
+| `SteamiConfigSaveError.WRITE_FAILED`   | `the write failed after the erase, the config zone is empty or partial` | vide, ou un texte JSON coupé |
+
+L'attribut `zone_may_be_empty` vaut `True` pour les deux dernières : le code de révision, le nom et les calibrations enregistrés peuvent alors être perdus. La copie en mémoire les garde encore : appeler de nouveau `save()` avant la fin du programme peut les réécrire.
+
+```python
+from steami import Steami
+from steami_config import SteamiConfigSaveError
+
+config = Steami.config()
+config.board_name = "STeaMi-07"
+for essai in range(3):
+    try:
+        config.save()
+        print("Enregistré")
+        break
+    except SteamiConfigSaveError as erreur:
+        print("Échec :", erreur)
+        if not erreur.zone_may_be_empty:
+            break  # la zone n'a pas été touchée : inutile de réessayer
+```
+
+Deux méthodes aident à ne pas écrire par-dessus une zone mal lue :
+
+- `load()` relit la zone, mais un texte qui n'est pas du JSON valide lui donne une configuration vide, sans erreur : un `save()` effacerait ensuite tous les réglages. `load_strict()` relit la zone et lève une erreur `ValueError` quand elle ne contient pas un objet JSON valide ; la copie en mémoire reste alors telle qu'elle était. Une zone vide donne une configuration vide, sans erreur.
+- `is_empty()` renvoie `True` quand la copie en mémoire n'a aucune valeur : une zone vide, mais aussi une lecture ratée. La tester avant un `save()`, et relire la zone si elle paraît vide sur une carte qui a des réglages.
+
+Les [outils de calibration](#ce-que-vérifient-les-outils-de-calibration) suivent ces précautions.
+
 ## Les calibrations des capteurs
 
 La zone de configuration peut garder une calibration pour plusieurs capteurs :
@@ -285,12 +322,13 @@ La zone de configuration peut garder une calibration pour plusieurs capteurs :
 | `tc` | gain `g` et décalage `o` de la température, par capteur (`bme`, `hid`, `pad`…) | BME280, WSEN-HIDS, WSEN-PADS, LIS2MDL, ISM330DL | `Temperature`                                                       |
 | `ca` | décalages `ox`, `oy`, `oz` de l'accéléromètre, en g                            | ISM330DL                                        | `Accelerometer`                                                     |
 | `cm` | décalages `hx`, `hy`, `hz` et échelles `sx`, `sy`, `sz` du magnétomètre        | LIS2MDL                                         | `Magnetometer` (décalages seuls), `Compass` (décalages et échelles) |
+| `mi` | décalage `o` du niveau sonore, en dB                                           | IMP34DT05                                       | `Microphone`                                                        |
 
 La température corrigée vaut `mesure × gain + décalage`.
 
 ### Une calibration appliquée sans rien faire
 
-Les classes de la couche `steami` appliquent ces calibrations automatiquement, une fois par capteur, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du capteur, par exemple `BME280 0x76 OK, calibrated`. Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des capteurs.
+Les classes de la couche `steami` appliquent ces calibrations automatiquement, une fois par capteur, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du capteur, par exemple `BME280 0x76 OK, calibrated`. Il n'a pas de ligne pour le microphone, qui n'est pas sur le bus I²C : `Steami.calibrated("IMP34DT05")` indique si la calibration `mi` a été appliquée (voir le programme de [Calibration](./capteurs#calibration)). Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des capteurs.
 
 ```python run
 from steami import Accelerometer, Magnetometer, Steami, Temperature
@@ -301,9 +339,40 @@ print("Champ magnétique :", Magnetometer().read())
 Steami.print_info()
 ```
 
-Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un driver créé dans le programme, comme `BME280(I2C(1))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `config.apply_temperature_calibration(driver)`.
+Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un driver créé dans le programme, comme `BME280(I2C(1))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `config.apply_temperature_calibration(driver)`. Le décalage `mi` du microphone va au pilote partagé, `Steami.imp34dt05()` : tous les objets `Microphone` le lisent, et `Microphone.set_offset()` s'y ajoute.
 
 Les outils de calibration sont dans [lib/steami_config/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config/examples). Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer.
+
+### Ce que vérifient les outils de calibration
+
+Les quatre outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../arduino/exemples/steami-config#le-driver-en-bref)). Avant d'écrire :
+
+1. sans zone de configuration, ils s'arrêtent. `calibrate_accelerometer.py`, `calibrate_magnetometer.py` et `calibrate_microphone.py` affichent `No config zone: update the DAPLink firmware of the board.` ; `calibrate_temperature.py` s'arrête sans rien afficher (voir [plus bas](#un-arrêt-sans-message)) ;
+2. ils relisent la zone avec `load_strict()`, jusqu'à trois fois à 200 ms d'écart tant qu'elle paraît vide. Une zone qui ne contient pas de JSON valide les arrête avec `The config zone does not hold valid JSON: nothing changed.` : ils ne la réécrivent pas tant qu'elle n'a pas été effacée avec [`erase_config.py`](#effacer-la-zone-de-configuration) ;
+3. si la zone paraît toujours vide alors que la carte y a trouvé des réglages au démarrage, ils s'arrêtent sans rien écrire : `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
+4. une zone vide dès le démarrage est acceptée : `The config zone is empty: a new one is written.`
+
+Pour enregistrer, ils appellent `save()`. Après un échec, ils affichent `Save failed:` suivi du texte de l'erreur et d'un point, par exemple `Save failed: the settings do not fit in the config zone, nothing written.` (voir [Quand l'enregistrement échoue](#quand-lenregistrement-échoue)) :
+
+- si la zone n'a pas été touchée, ils ajoutent `The config zone was not changed: nothing saved.` et s'arrêtent ;
+- si elle a pu être effacée, ils attendent 200 ms, affichent `Saving again...` et rappellent `save()`, trois essais en tout. Après trois échecs, ils affichent `The config zone may now be empty: the settings it held (board name, revision, calibrations) are lost and must be saved again. Run this example again; if it reports that the zone does not hold valid JSON, erase the zone first with the erase_config example.`
+
+Chaque outil refuse aussi une mesure ratée, sans rien enregistrer :
+
+| Outil                        | Message                                                                                                                          | Cause                                                                              |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `calibrate_temperature.py`   | aucun : le programme s'arrête sans rien afficher (voir [Un arrêt sans message](#un-arrêt-sans-message))                          | la release n'est pas reconnue, ou le capteur de référence ne répond pas            |
+| `calibrate_accelerometer.py` | `The board is not lying flat, screen up: nothing saved.`, suivi de `It lies screen down: turn it over.` pour une carte retournée | la moyenne s'écarte de plus de 0,15 g de (0, 0, −1 g) sur un axe                   |
+| `calibrate_magnetometer.py`  | `Acquisition failed: a reading of the LIS2MDL failed during the 12 s, …`                                                         | une lecture du LIS2MDL a échoué pendant l'acquisition                              |
+| `calibrate_magnetometer.py`  | `The board was not turned enough on axis X: nothing saved, turn it in every direction. Run the example again.`                   | la plage d'un axe, deux fois son échelle, reste sous 200 LSB (axe `X`, `Y` ou `Z`) |
+| `calibrate_microphone.py`    | `No microphone: no answer`                                                                                                       | le microphone n'envoie aucun son (`no memory` si la mémoire manque)                |
+| `calibrate_microphone.py`    | `No level measured: nothing saved.`                                                                                              | `read()` a renvoyé `nan` pendant les 5 secondes de mesure                          |
+
+Ces contrôles n'écartent que les mesures nettement fausses : une carte penchée de quelques degrés, encore dans la tolérance, ou un son qui change pendant la mesure du microphone, donnent une calibration enregistrée mais fausse.
+
+#### Un arrêt sans message
+
+`calibrate_temperature.py` donne ses trois messages d'arrêt à `raise SystemExit(...)` au lieu de les afficher : `No config zone: update the DAPLink firmware of the board.`, `Unknown board release: call Steami.begin("V1c") (or "V1b", "V1a").` et `The reference sensor bme280 does not answer.` (ou `wsen_hids`). Or le firmware de la carte n'affiche jamais le texte d'un `SystemExit` : dans le fork MicroPython, [`MICROPY_PYEXEC_ENABLE_EXIT_CODE_HANDLING`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/py/mpconfig.h) vaut 0, et [`pyexec.c`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/shared/runtime/pyexec.c) arrête alors le programme sans rien écrire. Dans ces trois cas, l'outil s'arrête donc sans explication : vérifier la zone de configuration, la release reconnue (`Steami.print_info()`), puis le capteur de référence. Les trois autres outils affichent leur message avant de s'arrêter. Le défaut est signalé dans [micropython-steami-lib#550](https://github.com/steamicc/micropython-steami-lib/issues/550).
 
 ### Calibrer la température
 
@@ -342,6 +411,25 @@ L'outil [`calibrate_magnetometer.py`](https://github.com/steamicc/micropython-st
 
 `Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` font la même mesure, mais gardent le résultat en mémoire jusqu'au redémarrage : rien n'est écrit dans la zone de configuration.
 
+### Calibrer le microphone
+
+L'outil [`calibrate_microphone.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_microphone.py) corrige l'[estimation du niveau sonore](./capteurs/microphone#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur (un son pur ou un bruit, pas une voix), et un sonomètre tenu à côté de la carte :
+
+1. lire le niveau du son sur le sonomètre et l'écrire dans le programme, à la ligne `REFERENCE_DB_SPL = 70.0` ;
+2. lancer le programme sans changer le son.
+
+L'outil retire d'abord le décalage enregistré par un essai précédent, puis fait la moyenne de `read()` pendant 5 secondes, une fenêtre de 200 ms à la fois. Il enregistre l'écart entre la référence et cette moyenne, en dB, sous la clé `mi` : `{"mi": {"o": <décalage>}}`. Il relit ensuite la zone, applique le décalage relu et mesure de nouveau pendant 5 secondes : la moyenne affichée doit être proche de la référence.
+
+La carte ne pondère pas le son ; un sonomètre réglé en dB(A) atténue les sons graves (voir [Ce que vaut l'estimation](./capteurs/microphone#ce-que-vaut-lestimation)). Avec un son pur de 1 kHz, les deux pondérations donnent le même niveau : c'est le son le plus sûr pour comparer.
+
+```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_microphone.py norun
+
+```
+
+La carte applique d'elle-même le décalage enregistré au pilote partagé, au premier usage du microphone : il vaut pour tous les objets `Microphone` et pour `Steami.imp34dt05()`. `Microphone.set_offset()` s'y ajoute, en mémoire seulement. Pour écrire un décalage connu sans l'outil, `config.set_microphone_calibration(-2.5)`, puis `config.save()`. `get_microphone_calibration()` renvoie `{"offset": -2.5}`, ou `None` quand la zone n'a pas de décalage `mi` utilisable ; `clear_microphone_calibration()` le retire de la copie en mémoire ; `apply_microphone_calibration(pilote)` l'applique à un pilote `IMP34DT05` et renvoie `False` quand il n'y en a pas.
+
+La bibliothèque Arduino lit la même clé depuis sa version 0.49.0. Une version plus ancienne ne la connaît pas : son `save()` ne réécrit que les champs qu'elle connaît, et un croquis Arduino qui enregistre la zone avec elle, comme un de ses exemples de calibration, efface le décalage `mi`.
+
 ### Programmes à éviter sur une carte calibrée
 
 Ces exemples écrivent dans la zone de configuration sans calibrer :
@@ -351,6 +439,30 @@ Ces exemples écrivent dans la zone de configuration sans calibrer :
 - [`steami_config/examples/boot_counter.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/boot_counter.py) ajoute 1 au compteur de démarrages et réécrit toute la zone à chaque lancement. Enregistré comme `main.py`, il réécrit la zone à chaque démarrage : la flash du STM32F103 ne supporte qu'un nombre limité d'effacements.
 
 Avant de les lancer, noter ce qu'affiche `show_config.py` : les valeurs se réécrivent ensuite avec les méthodes `set_…` de `SteamiConfig`, puis `save()`.
+
+### Effacer la zone de configuration
+
+:::danger Cet outil efface toute la zone de configuration
+
+Après un appui sur le bouton **A**, l'outil [`erase_config.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/erase_config.py) efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, lancer `show_config.py` et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
+
+:::
+
+Il sert quand un outil de calibration refuse la zone avec `The config zone does not hold valid JSON: nothing changed.`, par exemple après un enregistrement interrompu : les outils ne réécrivent pas une telle zone, et une fois la zone effacée, le prochain outil de calibration en écrit une nouvelle.
+
+Le programme décrit d'abord ce qu'il va faire, puis attend un appui pendant 10 secondes :
+
+- **A** : il affiche `Erasing the config zone...`, efface la zone, puis `Config zone erased: it is empty now. Run a calibrate_* example to write a new one.` ;
+- **B**, ou tout autre bouton : `Cancelled: nothing erased.`, et la zone n'est pas touchée ;
+- aucun appui : `No press for 10 s: nothing erased.`, et la zone n'est pas touchée.
+
+Seul un nouvel appui compte : un appui fait avant l'attente est oublié, et un bouton déjà enfoncé doit d'abord être relâché. Sans zone de configuration, le programme s'arrête avec `No config zone: update the DAPLink firmware of the board.` Si l'effacement échoue, il affiche `The erase failed (…): the zone may be partly erased.` puis `Run this example again.`
+
+```python file=.external/micropython-steami-lib/lib/steami_config/examples/erase_config.py norun
+
+```
+
+Une fois la zone vide, la carte ne trouve plus de code de révision ni de calibration au démarrage : les classes de `steami` mesurent sans calibration, et `Steami.begin()` reconnaît la release d'après ses capteurs, ce qui ne distingue pas une V1a d'une V1b. Pour réécrire le code de révision et le nom, voir [Modifier la configuration](#modifier-la-configuration).
 
 ## Ce qui survit à une mise à jour
 

@@ -16,7 +16,7 @@ Matrice détaillée du support de chaque composant de la carte STeaMi selon l'en
 | Humidité/Temp (WSEN-HIDS, V1a et V1b)           |     ✅      |   ✅    |
 | Pression/Humidité/Temp (BME280, V1c)            |     ✅      |   ✅    |
 | Lumière/Geste (APDS-9960, V1a et V1b)           |     ✅      |   ✅    |
-| Microphone (IMP34DT05)                          |     ❌      |   ✅    |
+| Microphone (IMP34DT05)                          |     ✅      |   ✅    |
 | Écran OLED (SSD1327, V1a et V1b)                |     ✅      |   ✅    |
 | Écran TFT couleur (GC9A01, V1c)                 |     ✅      |   ✅    |
 | Boutons (MCP23009)                              |     ✅      |   ✅    |
@@ -48,7 +48,7 @@ Avec les classes par fonction, un même programme tourne sans changement sur V1a
 
 ## Précisions
 
-- **Microphone en MicroPython** : le dossier [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05) de micropython-steami-lib est réservé, mais ne contient pas encore de driver (issue [micropython-steami-lib#45](https://github.com/steamicc/micropython-steami-lib/issues/45)). En Arduino, la classe `SteamiIMP34DT05` le gère depuis la v0.39.0 (voir [Capteurs](./arduino/capteurs/microphone)).
+- **Microphone** : en MicroPython, `steami.Microphone` et le driver [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05) sont dans le firmware depuis la v0.43.0, et la calibration `mi` depuis la v0.44.0 (voir [Microphone](./micropython/capteurs/microphone)). En Arduino, la classe `SteamiIMP34DT05` le gère depuis la v0.39.0 (voir [Capteurs](./arduino/capteurs/microphone)).
 - **Bluetooth** : il demande une pile radio, installée à part sur le second cœur du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio)). En Arduino, il passe par la bibliothèque STM32duinoBLE, en dehors de la bibliothèque STeaMi ; l'exemple BleBeacon lit le WSEN-HIDS et ne fonctionne que sur V1a et V1b. En MicroPython, un scan Bluetooth voit les appareils voisins sur la V1c, mais micropython-steami-lib ne fournit ni driver ni exemple Bluetooth.
 - **Flash externe et config persistante** : elles passent par le firmware DAPLink du STM32F103, le même sur les trois releases ([DAPLink](https://github.com/steamicc/DAPLink), branche `release_letssteam`). Les anciens firmwares DAPLink n'ont pas de config zone : voir [DAPLink](./daplink) pour la mise à jour.
 

@@ -22,12 +22,12 @@ MicroPython est le langage le mieux supporté sur la carte STeaMi, avec 17 drive
 | [bq27441](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bq27441)               | Jauge batterie                                                      | 2        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bq27441/README.md)        |
 | [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) | Pont I2C du DAPLink (config zone)                                   | 0        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/README.md) |
 | [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash)   | Fichier sur le disque USB (flash externe)                           | 6        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_flash/README.md)  |
-| [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config)   | Config persistante                                                  | 6        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md)  |
+| [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config)   | Config persistante                                                  | 8        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md)  |
 | [gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01)                 | Écran rond TFT (V1c), depuis la v0.30.0                             | 1        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md)         |
 | [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen)   | Écran, même programme sur V1a, V1b et V1c (`steami.Screen`)         | 8        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md)  |
 | [bme280](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bme280)                 | Pression/Humidité/Température (V1c)                                 | 2        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bme280/README.md)         |
-| [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)             | Microphone PDM                                                      | 0        | —                                                                                                   |
-| [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)                 | Carte : détection de la release, fonctions communes (V1a, V1b, V1c) | 14       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md)         |
+| [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)             | Microphone PDM, depuis la v0.43.0 (`steami.Microphone`)             | 1        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/im34dt05/README.md)       |
+| [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)                 | Carte : détection de la release, fonctions communes (V1a, V1b, V1c) | 17       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md)         |
 
 ## Conventions API des drivers
 
@@ -44,7 +44,7 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 ## Par fonction
 
 - [**Reconnaître la carte**](./carte) — Comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche
-- [**Capteurs**](./capteurs) — Une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie), avec la couche `steami` puis le pilote du composant
+- [**Capteurs**](./capteurs) — Une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone), avec la couche `steami` puis le pilote du composant
 - [**Écran**](./ecran) — Dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c
 - [**Entrées et sorties**](./io) — Boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM)
 - [**Communication**](./communication) — Bluetooth, bus I2C et SPI, liaisons série (UART)
