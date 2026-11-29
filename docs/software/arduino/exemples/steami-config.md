@@ -20,7 +20,7 @@ Le STM32F103 et son firmware DAPLink sont présents sur les trois releases de la
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte#calibrations)). Ici, les exemples accèdent à la zone directement : avec le driver `SteamiConfig`, ou, pour erase_config, avec le seul driver du pont.
 
-[show_config](#show_config) ne fait que lire la zone. Trois exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer) et [calibrate_magnetometer](#calibrate_magnetometer), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée ou mal faite. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
+[show_config](#show_config) ne fait que lire la zone. Trois exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer) et [calibrate_magnetometer](#calibrate_magnetometer), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
 
 ## Le driver en bref
 
@@ -228,7 +228,7 @@ Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le messag
 - `No reading from the accelerometer: nothing saved.` : aucune des 100 lectures n'a réussi ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
 
-Il s'arrête aussi sans rien écrire, juste après la moyenne mesurée, quand la carte n'est pas à plat, écran vers le haut. La moyenne est acceptée seulement si chaque axe reste à 0,15 g au plus de (0, 0, −1 g) : `ax` et `ay` entre −0,15 et +0,15 g, `az` entre −1,15 et −0,85 g. Sinon, le programme écrit, à la place des décalages :
+Il s'arrête aussi sans rien écrire, juste après la moyenne mesurée, quand la carte n'est pas à plat, écran vers le haut. La moyenne est acceptée seulement si chaque axe reste à 0,15 g au plus de (0, 0, −1 g) : `ax` et `ay` entre −0,15 et +0,15 g, `az` entre −1,15 et −0,85 g. Sinon, le programme écrit, après une ligne vide et à la place des décalages :
 
 ```text
 The board is not lying flat, screen up: nothing saved.
