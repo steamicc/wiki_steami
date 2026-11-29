@@ -102,7 +102,7 @@ Un firmware plus ancien ignore la commande 0x02 : il ne prépare aucune réponse
 
 Un firmware qui met VERSION à 1 a aussi la config zone : `has_config_zone()` en MicroPython et `hasConfigZone()` en Arduino répondent alors sans envoyer la lecture de secteur qui teste les firmwares plus anciens.
 
-### Séquence d'un enregistrement
+### Séquence : version, puis enregistrement
 
 [![Diagramme de séquence sur la STeaMi V1c : le STM32WB55 lit STATUS, qui vaut 0x01 (libre, bit VERSION à 1), envoie GET_VERSION 0x02 et lit les 12 octets de la réponse (STM1, numéro de release, date), puis lit STATUS, envoie SET_FILENAME au STM32F103 et rend la main, lit le BME280 pendant que le STM32F103 écrit le nom dans la W25Q64 par SPI, puis, dans write(), attend que BUSY retombe avant chaque morceau de 30 octets envoyé avec WRITE_DATA, attend encore et lit ERROR](/img/diagrams/daplink-i2c-sequence.svg)](pathname:///img/diagrams/daplink-i2c-sequence.svg)
 

@@ -71,7 +71,7 @@
   </g>
 
   <!-- 2 bis. Réponse de GET_VERSION -->
-  <text class="sch-nom" x="24" y="400">Réponse de GET_VERSION 0x02 : 12 octets</text>
+  <text class="sch-nom" x="24" y="400">2 bis. Réponse de GET_VERSION 0x02 : 12 octets</text>
   <rect class="sch-bloc sch-mem" x="40" y="412" width="160" height="32"/>
   <text class="sch-octet" x="120" y="432">« STM1 » (4 octets)</text>
   <rect class="sch-bloc sch-mem" x="200" y="412" width="200" height="32"/>
