@@ -32,4 +32,6 @@ L'exemple **STeaMi → DAPLINK_FLASH → data_logger** relit aussi le fichier de
 
 La zone de configuration du DAPLink (nom de la carte, calibrations des capteurs) se lit avec le driver `SteamiConfig` : voir l'exemple **STeaMi → STEAMI_CONFIG → show_config**. Sur une carte dont le firmware DAPLink n'a pas de zone de configuration, `SteamiConfig::begin()` renvoie `false` ; là aussi, mettre à jour le firmware.
 
-Exemples à essayer sur la carte : [Exemples DAPLINK_FLASH](./exemples/daplink-flash) et [Exemples STEAMI_CONFIG](./exemples/steami-config).
+La release du firmware DAPLink se lit avec `SteamiDaplinkBridge::firmwareVersion()` et `firmwareReleaseName()`, à partir de la release 2026-11-29.5 du DAPLink : voir l'exemple **STeaMi → DAPLINK_BRIDGE → firmware_version**. Avec un firmware plus ancien, les deux fonctions renvoient `false`.
+
+Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](./exemples/daplink-bridge), [Exemples DAPLINK_FLASH](./exemples/daplink-flash) et [Exemples STEAMI_CONFIG](./exemples/steami-config).

@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 990" width="800" height="990"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1222" width="800" height="1222"
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-  <title id="titre">Enregistrer une mesure dans la flash par le pont DAPLink (STeaMi V1c)</title>
-  <desc id="desc">Diagramme de séquence : avec set_filename(), le STM32WB55 lit STATUS puis choisit
-    le fichier DATA.CSV avec SET_FILENAME et rend la main aussitôt. Il lit le BME280 pendant que le
-    STM32F103 travaille. Dans write(), il attend que le bit BUSY retombe avant chaque morceau de
-    30 octets envoyé avec WRITE_DATA, attend encore, puis lit le registre ERROR. Le STM32F103 écrit
-    dans la flash W25Q64 par SPI.</desc>
+  <title id="titre">Lire la version du DAPLink et enregistrer une mesure dans la flash par le pont DAPLink (STeaMi V1c)</title>
+  <desc id="desc">Diagramme de séquence : avec firmware_version(), le STM32WB55 lit STATUS, qui
+    vaut 0x01 (libre, bit 0 VERSION à 1), puis envoie GET_VERSION (0x02) et lit après un redémarrage
+    les 12 octets de la réponse : la marque STM1, le numéro de release et la date. Avec
+    set_filename(), il lit STATUS puis choisit le fichier DATA.CSV avec SET_FILENAME et rend la main
+    aussitôt. Il lit le BME280 pendant que le STM32F103 travaille. Dans write(), il attend que le bit
+    BUSY retombe avant chaque morceau de 30 octets envoyé avec WRITE_DATA, attend encore, puis lit le
+    registre ERROR. Le STM32F103 écrit dans la flash W25Q64 par SPI.</desc>
   <defs>
     <style>
       .sch-fond { fill: #ffffff; stroke: #d0d7de; }
@@ -40,16 +42,16 @@
     </marker>
   </defs>
 
-  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="989" rx="12"/>
-  <text class="sch-titre" x="24" y="40">Enregistrer une mesure par le pont DAPLink</text>
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="1221" rx="12"/>
+  <text class="sch-titre" x="24" y="40">Lire la version et enregistrer une mesure par le pont DAPLink</text>
   <text class="sch-detail" x="776" y="40" text-anchor="end">STeaMi V1c</text>
-  <text class="sch-detail" x="24" y="62">Exemple : une ligne CSV dans DATA.CSV avec daplink_flash (MicroPython)</text>
+  <text class="sch-detail" x="24" y="62">Exemple : la release du DAPLink avec daplink_bridge, puis une ligne CSV dans DATA.CSV avec daplink_flash (MicroPython)</text>
 
   <!-- Lignes de vie -->
-  <path class="sch-vie" d="M100 136 V890"/>
-  <path class="sch-vie" d="M300 136 V890"/>
-  <path class="sch-vie" d="M520 136 V890"/>
-  <path class="sch-vie" d="M705 136 V890"/>
+  <path class="sch-vie" d="M100 136 V1122"/>
+  <path class="sch-vie" d="M300 136 V1122"/>
+  <path class="sch-vie" d="M520 136 V1122"/>
+  <path class="sch-vie" d="M705 136 V1122"/>
 
   <rect class="sch-bloc sch-capt" x="30" y="84" width="140" height="52" rx="6"/>
   <text class="sch-nom" x="100" y="106" text-anchor="middle">BME280</text>
@@ -65,84 +67,102 @@
   <text class="sch-detail" x="705" y="124" text-anchor="middle">flash SPI, 8 Mo</text>
 
   <!-- Barres d'activité du F103 (BUSY = 1), dessinées sous les flèches -->
-  <rect class="sch-occupe" x="515" y="270" width="10" height="340"/>
-  <rect class="sch-occupe" x="515" y="650" width="10" height="130"/>
+  <rect class="sch-occupe" x="515" y="502" width="10" height="340"/>
+  <rect class="sch-occupe" x="515" y="882" width="10" height="130"/>
 
-  <!-- 1. set_filename() -->
+  <!-- 1. firmware_version() -->
   <rect class="sch-phase" x="24" y="150" width="200" height="24" rx="12"/>
-  <text class="sch-nom" x="40" y="167">1. set_filename()</text>
+  <text class="sch-nom" x="40" y="167">1. firmware_version()</text>
 
   <path class="sch-lien sch-req" d="M300 200 H518" marker-end="url(#fl-i2c)"/>
   <text class="sch-lien-txt sch-txt-i2c" x="410" y="192" text-anchor="middle">STATUS 0x80</text>
   <path class="sch-lien sch-rep" d="M520 230 H302" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="224" text-anchor="middle">0x00 : libre</text>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="224" text-anchor="middle">0x01 : libre</text>
+  <text class="sch-detail" x="410" y="246" text-anchor="middle">bit 0 = VERSION : répond à 0x02</text>
+  <text class="sch-detail" x="292" y="266" text-anchor="end">bit 0 à 0 : 0x02 jamais envoyée</text>
 
-  <path class="sch-lien sch-req" d="M300 270 H513" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="262" text-anchor="middle">SET_FILENAME 0x03</text>
-  <text class="sch-detail" x="410" y="286" text-anchor="middle">« DATA&#160;&#160;&#160;&#160;CSV », 11 octets</text>
-  <text class="sch-detail" x="292" y="300" text-anchor="end">rend la main aussitôt</text>
-  <path class="sch-lien sch-spi" d="M525 314 H703" marker-end="url(#fl-spi)"/>
-  <text class="sch-lien-txt sch-txt-spi" x="614" y="306" text-anchor="middle">efface et écrit le nom</text>
+  <path class="sch-lien sch-req" d="M300 290 H518" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="282" text-anchor="middle">GET_VERSION 0x02</text>
+  <text class="sch-detail" x="410" y="306" text-anchor="middle">redémarrage, puis lecture de 12 octets</text>
+  <path class="sch-lien sch-rep" d="M520 336 H302" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="330" text-anchor="middle">« STM1 », release N, date</text>
+  <text class="sch-detail" x="410" y="352" text-anchor="middle">uint32 little-endian ; 0 et 0 en build local</text>
 
-  <!-- 2. Lire le capteur -->
-  <rect class="sch-phase" x="24" y="344" width="200" height="24" rx="12"/>
-  <text class="sch-nom" x="40" y="361">2. Lire le capteur</text>
+  <!-- 2. set_filename() -->
+  <rect class="sch-phase" x="24" y="382" width="200" height="24" rx="12"/>
+  <text class="sch-nom" x="40" y="399">2. set_filename()</text>
 
-  <path class="sch-lien sch-req" d="M300 402 H102" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="200" y="394" text-anchor="middle">lecture des registres</text>
-  <text class="sch-detail" x="200" y="418" text-anchor="middle">même bus I2C1</text>
-  <path class="sch-lien sch-rep" d="M100 446 H298" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="200" y="438" text-anchor="middle">mesure</text>
+  <path class="sch-lien sch-req" d="M300 432 H518" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="424" text-anchor="middle">STATUS 0x80</text>
+  <path class="sch-lien sch-rep" d="M520 462 H302" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="456" text-anchor="middle">0x01 : libre</text>
 
-  <!-- 3. write() -->
-  <rect class="sch-phase" x="24" y="474" width="200" height="24" rx="12"/>
-  <text class="sch-nom" x="40" y="491">3. write()</text>
+  <path class="sch-lien sch-req" d="M300 502 H513" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="494" text-anchor="middle">SET_FILENAME 0x03</text>
+  <text class="sch-detail" x="410" y="518" text-anchor="middle">« DATA&#160;&#160;&#160;&#160;CSV », 11 octets</text>
+  <text class="sch-detail" x="292" y="532" text-anchor="end">rend la main aussitôt</text>
+  <path class="sch-lien sch-spi" d="M525 546 H703" marker-end="url(#fl-spi)"/>
+  <text class="sch-lien-txt sch-txt-spi" x="614" y="538" text-anchor="middle">efface et écrit le nom</text>
 
-  <rect class="sch-cadre" x="256" y="510" width="520" height="196"/>
-  <rect class="sch-onglet" x="256" y="510" width="232" height="20"/>
-  <text class="sch-detail" x="264" y="524">boucle : morceaux de 30 octets au plus</text>
+  <!-- 3. Lire le capteur -->
+  <rect class="sch-phase" x="24" y="576" width="200" height="24" rx="12"/>
+  <text class="sch-nom" x="40" y="593">3. Lire le capteur</text>
 
-  <rect class="sch-cadre" x="272" y="540" width="292" height="84"/>
-  <rect class="sch-onglet" x="272" y="540" width="214" height="20"/>
-  <text class="sch-detail" x="280" y="554">tant que BUSY = 1, toutes les 5 ms</text>
-  <path class="sch-lien sch-req" d="M300 580 H513" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="574" text-anchor="middle">STATUS 0x80</text>
-  <path class="sch-lien sch-rep" d="M515 610 H302" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="604" text-anchor="middle">bit 7 = BUSY</text>
+  <path class="sch-lien sch-req" d="M300 634 H102" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="200" y="626" text-anchor="middle">lecture des registres</text>
+  <text class="sch-detail" x="200" y="650" text-anchor="middle">même bus I2C1</text>
+  <path class="sch-lien sch-rep" d="M100 678 H298" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="200" y="670" text-anchor="middle">mesure</text>
 
-  <path class="sch-lien sch-req" d="M300 650 H513" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="642" text-anchor="middle">WRITE_DATA 0x11</text>
-  <text class="sch-detail" x="410" y="666" text-anchor="middle">n, puis 30 octets</text>
-  <path class="sch-lien sch-spi" d="M525 688 H703" marker-end="url(#fl-spi)"/>
-  <text class="sch-lien-txt sch-txt-spi" x="614" y="680" text-anchor="middle">ajoute n octets</text>
+  <!-- 4. write() -->
+  <rect class="sch-phase" x="24" y="706" width="200" height="24" rx="12"/>
+  <text class="sch-nom" x="40" y="723">4. write()</text>
 
-  <rect class="sch-cadre" x="272" y="720" width="292" height="84"/>
-  <rect class="sch-onglet" x="272" y="720" width="214" height="20"/>
-  <text class="sch-detail" x="280" y="734">tant que BUSY = 1, toutes les 5 ms</text>
-  <path class="sch-lien sch-req" d="M300 760 H513" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="754" text-anchor="middle">STATUS 0x80</text>
-  <path class="sch-lien sch-rep" d="M520 790 H302" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="784" text-anchor="middle">0x00 : libre</text>
+  <rect class="sch-cadre" x="256" y="742" width="520" height="196"/>
+  <rect class="sch-onglet" x="256" y="742" width="232" height="20"/>
+  <text class="sch-detail" x="264" y="756">boucle : morceaux de 30 octets au plus</text>
 
-  <path class="sch-lien sch-req" d="M300 830 H518" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="822" text-anchor="middle">ERROR 0x81</text>
-  <path class="sch-lien sch-rep" d="M520 866 H302" marker-end="url(#fl-i2c)"/>
-  <text class="sch-lien-txt sch-txt-i2c" x="410" y="858" text-anchor="middle">0x00 : aucune erreur</text>
-  <text class="sch-detail" x="410" y="882" text-anchor="middle">registre remis à 0 après lecture</text>
+  <rect class="sch-cadre" x="272" y="772" width="292" height="84"/>
+  <rect class="sch-onglet" x="272" y="772" width="214" height="20"/>
+  <text class="sch-detail" x="280" y="786">tant que BUSY = 1, toutes les 5 ms</text>
+  <path class="sch-lien sch-req" d="M300 812 H513" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="806" text-anchor="middle">STATUS 0x80</text>
+  <path class="sch-lien sch-rep" d="M515 842 H302" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="836" text-anchor="middle">bit 7 = BUSY</text>
+
+  <path class="sch-lien sch-req" d="M300 882 H513" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="874" text-anchor="middle">WRITE_DATA 0x11</text>
+  <text class="sch-detail" x="410" y="898" text-anchor="middle">n, puis 30 octets</text>
+  <path class="sch-lien sch-spi" d="M525 920 H703" marker-end="url(#fl-spi)"/>
+  <text class="sch-lien-txt sch-txt-spi" x="614" y="912" text-anchor="middle">ajoute n octets</text>
+
+  <rect class="sch-cadre" x="272" y="952" width="292" height="84"/>
+  <rect class="sch-onglet" x="272" y="952" width="214" height="20"/>
+  <text class="sch-detail" x="280" y="966">tant que BUSY = 1, toutes les 5 ms</text>
+  <path class="sch-lien sch-req" d="M300 992 H513" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="986" text-anchor="middle">STATUS 0x80</text>
+  <path class="sch-lien sch-rep" d="M520 1022 H302" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="1016" text-anchor="middle">0x01 : libre</text>
+
+  <path class="sch-lien sch-req" d="M300 1062 H518" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="1054" text-anchor="middle">ERROR 0x81</text>
+  <path class="sch-lien sch-rep" d="M520 1098 H302" marker-end="url(#fl-i2c)"/>
+  <text class="sch-lien-txt sch-txt-i2c" x="410" y="1090" text-anchor="middle">0x00 : aucune erreur</text>
+  <text class="sch-detail" x="410" y="1114" text-anchor="middle">registre remis à 0 après lecture</text>
 
   <!-- Légende -->
-  <rect x="24" y="904" width="752" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
-  <text class="sch-nom" x="40" y="928">Légende</text>
+  <rect x="24" y="1136" width="752" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="sch-nom" x="40" y="1160">Légende</text>
   <g class="sch-detail">
-    <path class="sch-lien sch-req" d="M40 950 H78" marker-end="url(#fl-i2c)"/>
-    <text x="86" y="954">requête I2C</text>
-    <path class="sch-lien sch-rep" d="M184 950 H222" marker-end="url(#fl-i2c)"/>
-    <text x="230" y="954">réponse I2C</text>
-    <path class="sch-lien sch-spi" d="M326 950 H364" marker-end="url(#fl-spi)"/>
-    <text x="372" y="954">SPI</text>
-    <rect class="sch-occupe" x="410" y="942" width="10" height="16"/>
-    <text x="428" y="954">tâche en cours (BUSY = 1)</text>
-    <rect class="sch-cadre" x="604" y="942" width="24" height="16"/>
-    <text x="636" y="954">boucle</text>
+    <path class="sch-lien sch-req" d="M40 1182 H78" marker-end="url(#fl-i2c)"/>
+    <text x="86" y="1186">requête I2C</text>
+    <path class="sch-lien sch-rep" d="M184 1182 H222" marker-end="url(#fl-i2c)"/>
+    <text x="230" y="1186">réponse I2C</text>
+    <path class="sch-lien sch-spi" d="M326 1182 H364" marker-end="url(#fl-spi)"/>
+    <text x="372" y="1186">SPI</text>
+    <rect class="sch-occupe" x="410" y="1174" width="10" height="16"/>
+    <text x="428" y="1186">tâche en cours (BUSY = 1)</text>
+    <rect class="sch-cadre" x="604" y="1174" width="24" height="16"/>
+    <text x="636" y="1186">boucle</text>
   </g>
 </svg>
