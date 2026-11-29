@@ -18,9 +18,9 @@ Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne cha
 
 Le STM32F103 et son firmware DAPLink sont présents sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)). Les exemples accèdent toutefois à la zone par le bus I²C interne, comme l'exemple [DAPLINK_FLASH](./daplink-flash) : le raccordement du STM32F103 à ce bus n'apparaît qu'à l'indice B du circuit imprimé (voir [Indices du circuit imprimé](/docs/hardware/revisions#indices-du-circuit-imprimé)), et sa présence sur la V1a, dont le circuit imprimé est de la série A, n'est donc pas établie. Sur une carte où le STM32F103 ne répond pas sur ce bus, chaque exemple écrit `DAPLink bridge not detected.` La zone de configuration, elle, dépend de la version du firmware DAPLink : les firmwares plus anciens n'en ont pas, et il faut alors [mettre à jour le firmware](/docs/software/daplink#mise-à-jour-du-firmware). Une zone présente ne contient pas forcément tous les champs : d'après la page [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version), les cartes déjà distribuées n'ont pas encore de code de révision.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte#calibrations)). Ici, les exemples lisent la zone directement, avec le driver `SteamiConfig`.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte#calibrations)). Ici, les exemples accèdent à la zone directement : avec le driver `SteamiConfig`, ou, pour erase_config, avec le seul driver du pont.
 
-[show_config](#show_config) ne fait que lire la zone. Les trois autres exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer) et [calibrate_magnetometer](#calibrate_magnetometer), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation.
+[show_config](#show_config) ne fait que lire la zone. Trois exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer) et [calibrate_magnetometer](#calibrate_magnetometer), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
 
 ## Le driver en bref
 
@@ -48,18 +48,40 @@ Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"
 Le driver sait aussi écrire la zone. Les exemples de calibration s'en servent, show_config non :
 
 - `setTemperatureCalibration(capteur, gain, décalage)`, `setAccelerometerCalibration(ox, oy, oz)` et `setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` changent un champ dans la copie gardée en mémoire, en remplaçant la valeur qu'il avait. `clearTemperatureCalibration(capteur)` retire la calibration de température d'un capteur. Rien n'est encore écrit sur la carte.
-- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. Elle renvoie `false`, sans rien effacer, si le texte obtenu atteint 1024 octets, la taille de la zone. Elle renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et ne dit pas lequel de ces cas a eu lieu. Dans ce cas, la zone peut déjà être effacée, ou écrite en partie : le code de révision, le nom et les autres calibrations peuvent être perdus. Enfin, `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît.
+- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. La zone est en mémoire flash, qui ne se réécrit pas sans être effacée : `save()` ne peut pas savoir, avant d'effacer, que l'écriture réussira. Elle fait donc d'abord toutes les vérifications qui ne touchent pas la zone : le pont, la présence de la zone sur le firmware DAPLink, et la taille du texte, qui doit rester sous 1024 octets, la taille de la zone. `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît.
+- `lastSaveError()` dit pourquoi le dernier `save()` a renvoyé `false`, et `SteamiConfig::saveErrorText(erreur)` en donne une courte phrase en anglais, celle qu'affichent les exemples :
+
+  | `lastSaveError()`           | `saveErrorText()`                                                       | État de la zone                                           |
+  | --------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+  | `SaveError::NONE`           | `saved`                                                                 | le dernier `save()` a réussi, ou aucun n'a encore eu lieu |
+  | `SaveError::NO_CONFIG_ZONE` | `no DAPLink config zone, nothing written`                               | pas touchée                                               |
+  | `SaveError::TOO_LARGE`      | `the settings do not fit in the config zone, nothing written`           | pas touchée                                               |
+  | `SaveError::ERASE_FAILED`   | `the erase of the config zone failed, the zone may be partly erased`    | peut-être effacée en partie                               |
+  | `SaveError::WRITE_FAILED`   | `the write failed after the erase, the config zone is empty or partial` | vide, ou un texte JSON coupé                              |
+
+  `SteamiConfig::saveErrorMayHaveEmptiedZone(erreur)` renvoie `true` pour les deux dernières erreurs : le code de révision, le nom et les calibrations enregistrés peuvent alors être perdus. La copie en mémoire les garde : un nouveau `save()`, avant que la carte redémarre, peut les réécrire.
+
 - `isEmpty()` renvoie `true` quand la copie en mémoire n'a aucun champ.
+- `SteamiConfig::unturnedMagnetometerAxis(sx, sy, sz)` reçoit les trois échelles d'une calibration du magnétomètre, en valeurs brutes du capteur (LSB), et renvoie le premier axe, `'X'`, `'Y'` ou `'Z'`, dont la plage de mesure, soit deux fois l'échelle, reste sous `SteamiConfig::MIN_MAGNETOMETER_RANGE_LSB`, qui vaut 200 LSB. Une échelle qui n'est pas un nombre (NaN) est refusée de la même façon. Elle renvoie `'\0'` quand les trois axes sont plausibles. D'après le commentaire du driver, 200 LSB font environ 30 µT ; une carte tournée dans toutes les directions couvre environ 2 × 300 LSB par axe avec le champ terrestre, une carte immobile seulement le bruit du capteur, quelques LSB.
 - `applyTemperatureCalibration(capteur, driver)` et `applyAccelerometerCalibration(driver)` appliquent une calibration de la copie au driver d'un capteur, qui renvoie ensuite des mesures corrigées.
 
 Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone avec `load()`, sinon il efface les autres. Le risque vient d'une lecture ratée : elle ne signale pas d'erreur et laisse une zone qui paraît vide (voir [show_config](#show_config)). Les trois exemples de calibration ouvrent donc la zone avec la même fonction, `openConfig()`, qui prend ses précautions :
 
 1. elle vérifie le pont avec `bridge.begin()`, puis la présence de la zone avec `config.begin()`, et sinon écrit `DAPLink bridge not detected.` ou `No config zone: update the DAPLink firmware of the board.` ;
-2. elle lit la zone avec `load()`, et jusqu'à trois fois, 200 ms d'écart, tant que la zone paraît vide ; un texte qui n'est pas du JSON valide arrête l'exemple avec `The config zone does not hold valid JSON: nothing changed.` ;
+2. elle lit la zone avec `load()`, et jusqu'à trois fois, 200 ms d'écart, tant que la zone paraît vide ; un texte qui n'est pas du JSON valide arrête l'exemple avec `The config zone does not hold valid JSON: nothing changed.` : la zone reste alors telle quelle, et les exemples de calibration ne la réécrivent pas tant qu'elle n'a pas été effacée avec [erase_config](#erase_config) ;
 3. si la zone paraît toujours vide alors que `Steami.begin()` y avait trouvé des champs au démarrage, elle arrête l'exemple, sans rien écrire, avec `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
 4. sinon, une zone vide est acceptée, avec le message `The config zone is empty: a new one is written.`
 
 Ces précautions ne couvrent pas une lecture coupée juste après un `}` intérieur, qui perd les derniers champs sans paraître vide (voir [show_config](#show_config)) : `save()` les effacerait. Sur une carte qui a déjà des réglages, téléverser d'abord show_config et vérifier que tout s'affiche.
+
+Les trois exemples de calibration enregistrent ensuite avec une autre fonction commune, `saveConfig()` :
+
+1. elle appelle `save()` ; en cas d'échec, elle écrit, après une ligne vide, `Save failed:` suivi d'une espace, du texte de `saveErrorText()` et d'un point, par exemple `Save failed: the settings do not fit in the config zone, nothing written.` ;
+2. si la zone n'a pas été touchée (`NO_CONFIG_ZONE` ou `TOO_LARGE`), elle ajoute `The config zone was not changed: nothing saved.` et l'exemple s'arrête ;
+3. si la zone a pu être effacée (`ERASE_FAILED` ou `WRITE_FAILED`), elle attend 200 ms, écrit `Saving again...` et rappelle `save()`, avec la copie toujours en mémoire, trois essais en tout ; dès qu'un essai réussit, l'exemple continue normalement ;
+4. après trois échecs, elle écrit `The config zone may now be empty: the settings it held (board name, revision, calibrations) are lost and must be saved again. Run this sketch again; if it reports that the zone does not hold valid JSON, erase the zone first with the erase_config example.` et l'exemple s'arrête.
+
+D'après le code, relancer l'exemple après ce dernier message n'enregistre que sa propre calibration : le code de révision, le nom et les autres calibrations perdus sont à réécrire par un programme (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)), d'après ce que show_config affichait avant. Couper l'alimentation ou appuyer sur Reset pendant un enregistrement peut aussi laisser la zone vide ou coupée.
 
 Chaque exemple commence par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, il écrit `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne fait rien d'autre. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
 
@@ -140,7 +162,7 @@ Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le messag
 - `The reference sensor bme280 does not answer.` (ou `wsen_hids`) : le capteur de référence n'a pas répondu ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
 
-Le programme s'arrête aussi, après avoir affiché les valeurs mesurées, quand `save()` renvoie `false`, avec `The calibration does not fit in the config zone: nothing saved.` Malgré ce message, rien ne garantit que la zone soit intacte : `save()` renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et la zone peut alors être déjà effacée, ou écrite en partie (voir [Le driver en bref](#le-driver-en-bref)). Après ce message, téléverser [show_config](#show_config) pour vérifier l'état de la zone.
+Le programme s'arrête aussi, après avoir affiché les valeurs mesurées, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
 
 Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The config zone could not be read back.` à la place de la vérification.
 
@@ -162,13 +184,13 @@ Les classes par fonction appliquent les calibrations `bme`, `hid` et `pad` (voir
 
 :::warning Cet exemple écrit dans la zone de configuration
 
-Il **remplace** la calibration de l'accéléromètre déjà enregistrée (clé `ca`). Les autres champs de la zone sont réécrits tels qu'ils ont été lus (voir les réserves de [Le driver en bref](#le-driver-en-bref)). Tant que l'exemple reste sur la carte, chaque démarrage (bouton Reset, rebranchement) refait la mesure et réécrit la zone, quelle que soit la position de la carte à ce moment : une carte tenue en main ou penchée enregistre une calibration fausse. Téléverser ensuite un autre programme.
+Il **remplace** la calibration de l'accéléromètre déjà enregistrée (clé `ca`). Les autres champs de la zone sont réécrits tels qu'ils ont été lus (voir les réserves de [Le driver en bref](#le-driver-en-bref)). Tant que l'exemple reste sur la carte, chaque démarrage (bouton Reset, rebranchement) refait la mesure et réécrit la zone, dès que la carte est à peu près à plat, écran vers le haut. L'exemple refuse une carte nettement penchée, posée sur un bord ou écran vers le bas, mais une carte penchée de quelques degrés ou tenue en main, encore dans la tolérance, enregistre une calibration fausse. Téléverser ensuite un autre programme.
 
 :::
 
 **Avant de le lancer** : poser la carte à plat, écran vers le haut, sur une table, et ne plus la toucher pendant une dizaine de secondes, jusqu'au message `Done!`.
 
-**Ce qu'on observe** : au démarrage, le programme demande de poser la carte à plat, attend 2 secondes, puis mesure l'accélération pendant 2 secondes environ. Il écrit dans la console la moyenne mesurée et les décalages calculés, enregistre ces décalages, relit la zone et affiche les décalages relus. Il termine par cinq mesures corrigées, à une demi-seconde d'écart, qui doivent être proches de (0, 0, −1 g). Par exemple (valeurs données pour l'exemple) :
+**Ce qu'on observe** : au démarrage, le programme demande de poser la carte à plat, attend 2 secondes, puis mesure l'accélération pendant 2 secondes environ. Il écrit dans la console la moyenne mesurée, vérifie qu'elle est celle d'une carte à plat, écran vers le haut, puis écrit les décalages calculés, enregistre ces décalages, relit la zone et affiche les décalages relus. Il termine par cinq mesures corrigées, à une demi-seconde d'écart, qui doivent être proches de (0, 0, −1 g). Par exemple (valeurs données pour l'exemple) :
 
 ```text
 === Accelerometer Calibration ===
@@ -206,7 +228,17 @@ Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le messag
 - `No reading from the accelerometer: nothing saved.` : aucune des 100 lectures n'a réussi ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
 
-Le programme s'arrête aussi, après avoir affiché les valeurs mesurées, quand `save()` renvoie `false`, avec `The calibration does not fit in the config zone: nothing saved.` Malgré ce message, rien ne garantit que la zone soit intacte : `save()` renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et la zone peut alors être déjà effacée, ou écrite en partie (voir [Le driver en bref](#le-driver-en-bref)). Après ce message, téléverser [show_config](#show_config) pour vérifier l'état de la zone.
+Il s'arrête aussi sans rien écrire, juste après la moyenne mesurée, quand la carte n'est pas à plat, écran vers le haut. La moyenne est acceptée seulement si chaque axe reste à 0,15 g au plus de (0, 0, −1 g) : `ax` et `ay` entre −0,15 et +0,15 g, `az` entre −1,15 et −0,85 g. Sinon, le programme écrit, après une ligne vide et à la place des décalages :
+
+```text
+The board is not lying flat, screen up: nothing saved.
+It lies screen down: turn it over.
+Lay the board on a level table, screen up (az close to -1 g, ax and ay close to 0), keep it still, and run the sketch again (reset the board).
+```
+
+La deuxième ligne n'apparaît que si `az` dépasse +0,5 g : la carte est alors écran vers le bas. Pour recommencer, poser la carte comme demandé et appuyer sur Reset.
+
+Le programme s'arrête enfin, après avoir affiché les décalages calculés, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
 
 Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The calibration could not be read back.` à la place de la vérification.
 
@@ -218,7 +250,9 @@ Si la zone a été écrite mais ne peut pas être relue, le programme écrit `Th
 
 Posée à plat, écran vers le haut, la carte doit mesurer (0, 0, −1 g) : seule la pesanteur agit, le long de l'axe Z. Les décalages sont donc l'écart à ces valeurs : `ox` vaut la moyenne sur X, `oy` la moyenne sur Y, et `oz` la moyenne sur Z plus 1 g. Le driver retire ensuite ces décalages de chaque mesure. Le programme les enregistre avec `setAccelerometerCalibration()` puis `save()`, relit la zone avec `load()`, applique la calibration relue au driver avec `applyAccelerometerCalibration()`, et affiche les décalages que le driver utilise (`accelOffset()`) avant les cinq mesures corrigées.
 
-La vérification se fait dans la même position que la mesure : elle ne révèle pas une carte mal posée. Écran vers le bas, par exemple, la moyenne sur Z vaut environ +1 g et `oz` environ 2 g, et les mesures corrigées affichent quand même environ −1 g ; ailleurs, la calibration fausse toutes les mesures. Si `oz` dépasse nettement quelques centièmes de g, poser la carte écran vers le haut et refaire la calibration.
+Avant de calculer ces décalages, le programme vérifie avec `isFlatScreenUp()` que la moyenne est bien celle d'une carte à plat, écran vers le haut, à 0,15 g près sur chaque axe (`FLAT_TOLERANCE_G`). Une carte penchée, posée sur un bord ou retournée donnerait des « décalages » qui contiennent son inclinaison : écran vers le bas, par exemple, la moyenne sur Z vaut environ +1 g et `oz` vaudrait environ 2 g. D'après le code, la tolérance laisse passer une petite inclinaison : 0,15 g sur X ou sur Y correspond à environ 8,6° autour d'un seul axe, et cette inclinaison entre alors dans les décalages.
+
+La vérification se fait dans la même position que la mesure : elle ne révèle pas une carte un peu penchée, puisque les mesures corrigées affichent quand même environ (0, 0, −1 g). Si `ox` ou `oy` dépasse nettement quelques centièmes de g, poser la carte sur une table plane et refaire la calibration.
 
 La classe `SteamiAccelerometer` applique cette calibration au démarrage (voir [Calibrations](../carte#calibrations)).
 
@@ -234,16 +268,16 @@ Il **remplace** la calibration du magnétomètre déjà enregistrée (clé `cm` 
 
 **Avant de le lancer** : s'éloigner des objets métalliques et des aimants, qui faussent le champ mesuré, et garder la carte en main, câble USB branché.
 
-**Ce qu'on observe** : au démarrage, le programme écrit dans la console qu'il attend le bouton **MENU**. Après l'appui, il mesure le champ magnétique pendant 12 secondes environ : pendant ce temps, tourner lentement la carte dans toutes les directions, pour que chaque axe pointe tour à tour vers le haut, vers le bas et sur les côtés. Il affiche les décalages (« hard iron ») et les échelles (« soft iron ») calculés, en valeurs brutes du capteur (LSB), les enregistre, relit la zone et affiche cinq caps, à une demi-seconde d'écart. Cette vérification démarre aussitôt après l'enregistrement, sans pause : poser la carte à plat dès la fin des 12 secondes de mesure, sinon les premiers caps sont pris carte en mouvement. Les cinq caps doivent être proches les uns des autres si la carte ne bouge pas. Par exemple (valeurs données pour l'exemple) :
+**Ce qu'on observe** : au démarrage, le programme écrit dans la console qu'il attend le bouton **MENU**. Après l'appui, il mesure le champ magnétique pendant 12 secondes environ : pendant ce temps, tourner lentement la carte dans toutes les directions, pour que chaque axe pointe tour à tour vers le haut, vers le bas et sur les côtés. Il affiche les décalages (« hard iron ») et les échelles (« soft iron ») calculés, en valeurs brutes du capteur (LSB), vérifie que la carte a assez tourné, les enregistre, relit la zone et affiche cinq caps, à une demi-seconde d'écart. Cette vérification démarre aussitôt après l'enregistrement, sans pause : poser la carte à plat dès la fin des 12 secondes de mesure, sinon les premiers caps sont pris carte en mouvement. Les cinq caps doivent être proches les uns des autres si la carte ne bouge pas. Par exemple (valeurs données pour l'exemple) :
 
 ```text
 === Magnetometer Calibration ===
 
 Press MENU to start, then turn the board in every direction.
 Acquisition for 12 s: keep turning the board...
-Calibration complete!
   hard iron (LSB): -152.00, 87.50, -310.00
   soft iron (LSB): 331.50, 318.00, 342.50
+Calibration complete!
 
 Calibration saved to config zone.
 
@@ -264,7 +298,14 @@ Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le messag
 - `The LIS2MDL does not answer.` : le magnétomètre n'a pas répondu ;
 - les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
 
-Le programme s'arrête aussi, après avoir affiché les valeurs mesurées, quand `save()` renvoie `false`, avec `The calibration does not fit in the config zone: nothing saved.` Malgré ce message, rien ne garantit que la zone soit intacte : `save()` renvoie aussi `false` quand l'effacement ou l'écriture échoue sur le bus I²C, et la zone peut alors être déjà effacée, ou écrite en partie (voir [Le driver en bref](#le-driver-en-bref)). Après ce message, téléverser [show_config](#show_config) pour vérifier l'état de la zone.
+Deux autres cas arrêtent le programme sans rien écrire, après le message `Acquisition for 12 s: keep turning the board...` :
+
+- une lecture du LIS2MDL échoue pendant les 12 secondes : aucune calibration n'est calculée, et le programme écrit, après une ligne vide, `Acquisition failed: a reading of the LIS2MDL failed during the 12 s, so no calibration was computed. The config zone was not changed: nothing saved. Run the sketch again (reset the board).` ;
+- la carte n'a pas assez tourné : sur un axe au moins, la mesure a varié de moins de 200 LSB (voir `unturnedMagnetometerAxis()` dans [Le driver en bref](#le-driver-en-bref)). Le programme affiche quand même les lignes `hard iron` et `soft iron`, puis, après une ligne vide et à la place de `Calibration complete!`, `The board was not turned enough on axis X: nothing saved, turn it in every direction. Run the sketch again (reset the board).`, avec la lettre du premier axe en cause (`X`, `Y` ou `Z`).
+
+Pour recommencer, appuyer sur Reset, puis sur **MENU**, et tourner la carte dans toutes les directions pendant toute l'acquisition.
+
+Le programme s'arrête enfin, après avoir affiché les valeurs calculées, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
 
 Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The calibration could not be read back.` à la place de la vérification.
 
@@ -272,14 +313,61 @@ Si la zone a été écrite mais ne peut pas être relue, le programme écrit `Th
 
 ```
 
-**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Après `Steami.begin()` et `openConfig()`, le programme prend le driver partagé du magnétomètre, `Steami.lis2mdl()`, démarre les boutons avec `SteamiButtons`, et attend **MENU** avec `buttons.waitForPress()`. Il remet la calibration du driver à son état neutre avec `calibrateReset()` (décalages à 0, échelles à 1), puis lance `calibrateMinmax3d(600, 20)` : 600 lectures du champ, à 20 ms d'écart, dont il garde le minimum et le maximum sur chaque axe.
+**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Après `Steami.begin()` et `openConfig()`, le programme prend le driver partagé du magnétomètre, `Steami.lis2mdl()`, démarre les boutons avec `SteamiButtons`, et attend **MENU** avec `buttons.waitForPress()`. Il remet la calibration du driver à son état neutre avec `calibrateReset()` (décalages à 0, échelles à 1), puis lance `calibrateMinmax3d(600, 20)` : 600 lectures du champ, à 20 ms d'écart, dont il garde le minimum et le maximum sur chaque axe. Cette fonction fait tout ou rien : à la première lecture ratée, elle s'arrête, renvoie `false` et laisse la calibration neutre ; l'exemple s'arrête alors, sans rien enregistrer.
 
 Sans perturbation, le champ terrestre mesuré sur un axe va de −B à +B quand la carte tourne : le milieu de cet intervalle vaut 0 et sa demi-largeur B. Les pièces métalliques et les aimants de la carte ajoutent un champ fixe, qui décale le milieu : c'est le **décalage** (« hard iron »), `(min + max) / 2`. L'**échelle** (« soft iron »), `(max − min) / 2`, est la demi-largeur, qui peut différer d'un axe à l'autre ; elle vaut 1 pour un axe dont la mesure n'a pas varié. Un axe qui n'a pas pointé dans les deux sens pendant l'acquisition donne un milieu faux : d'où la consigne de tourner la carte dans toutes les directions.
 
-Le programme enregistre ces six valeurs avec `setMagnetometerCalibration()` puis `save()`, relit la zone, donne au driver la calibration relue avec `setCalibrateStep()`, et affiche cinq caps avec `headingFlatOnly()`. Ce cap, de 0 à 360°, compté dans le sens des aiguilles d'une montre depuis le nord, ne vaut que pour une carte à plat : il n'utilise que les axes X et Y, sans compenser l'inclinaison.
+Une carte laissée immobile donne une calibration sans erreur de lecture mais inutile : des décalages égaux au champ mesuré et des échelles de la taille du bruit, soit un cap au hasard. Le programme passe donc les trois échelles à `SteamiConfig::unturnedMagnetometerAxis()`, qui refuse un axe dont la plage, deux fois l'échelle, reste sous 200 LSB : un axe immobile, d'échelle 1, est toujours refusé. Ce contrôle ne détecte qu'un axe trop peu tourné : une carte tournée assez sur chaque axe, mais pas dans les deux sens, passe le contrôle avec un milieu faux.
 
-Si une lecture échoue pendant l'acquisition, `calibrateMinmax3d()` s'arrête et laisse la calibration neutre, mais l'exemple ne vérifie pas ce cas : il écrit quand même `Calibration complete!`, affiche `0.00, 0.00, 0.00` et `1.00, 1.00, 1.00`, et enregistre cette calibration neutre à la place de l'ancienne. Avec ces valeurs, appuyer sur Reset puis sur **MENU** pour refaire la calibration.
+Le programme enregistre ces six valeurs avec `setMagnetometerCalibration()` puis `save()`, relit la zone, donne au driver la calibration relue avec `setCalibrateStep()`, et affiche cinq caps avec `headingFlatOnly()`. Ce cap, de 0 à 360°, compté dans le sens des aiguilles d'une montre depuis le nord, ne vaut que pour une carte à plat : il n'utilise que les axes X et Y, sans compenser l'inclinaison.
 
 Les classes `SteamiMagnetometer` et `SteamiCompass` appliquent cette calibration au démarrage : la première ne retire que les décalages, la seconde utilise aussi les échelles pour le cap (voir [Calibrations](../carte#calibrations)).
 
 <EssayerExemple id="STEAMI_CONFIG/calibrate_magnetometer" />
+
+## erase_config {#erase_config}
+
+:::danger Cet exemple efface toute la zone de configuration
+
+Après un appui sur le bouton **A**, il efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations enregistrées** (température, accéléromètre, magnétomètre) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, téléverser [show_config](#show_config) et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
+
+:::
+
+**Quand s'en servir** : quand un exemple de calibration refuse la zone avec `The config zone does not hold valid JSON: nothing changed.`, par exemple après un enregistrement interrompu (voir [Le driver en bref](#le-driver-en-bref)). Les exemples de calibration ne réécrivent pas une telle zone ; une fois la zone effacée, le prochain exemple de calibration en écrit une nouvelle.
+
+**Ce qu'on observe** : au démarrage, le programme écrit dans la console ce qu'il va faire, puis attend un appui pendant 10 secondes :
+
+```text
+=== Erase the config zone ===
+
+This erases the whole DAPLink config zone: the board name and revision, the calibrations and the boot counter are lost.
+Press A within 10 s to erase it; B (or no press) cancels.
+```
+
+La suite dépend du bouton :
+
+- **A** : le programme écrit `Erasing the config zone...`, efface la zone, puis écrit `Config zone erased: it is empty now. Run a calibrate_* example to write a new one.` ;
+- **B**, **MENU** ou un bouton du D-PAD : `Cancelled: nothing erased.`, et la zone n'est pas touchée ;
+- aucun appui pendant 10 secondes : `No press for 10 s: nothing erased.`, et la zone n'est pas touchée.
+
+Le programme ne fait plus rien ensuite. Tant que l'exemple reste sur la carte, chaque démarrage (bouton Reset, rebranchement) pose de nouveau la question, et rien n'est effacé sans appui sur **A** : téléverser ensuite un autre programme, par exemple un exemple de calibration.
+
+Le programme s'arrête sans rien effacer dans ces cas, et le message remplace la suite de la sortie :
+
+- `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` : `Steami.begin()` n'a pas reconnu la carte ;
+- `DAPLink bridge not detected.` : le STM32F103 n'a pas répondu sur le bus I²C ;
+- `No config zone: update the DAPLink firmware of the board.`, après la ligne de titre : le firmware DAPLink n'a pas de zone de configuration ; le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware).
+
+Si l'effacement échoue sur le bus I²C, le programme écrit `The erase failed: the zone may be partly erased.` puis `Run this sketch again.` : appuyer sur Reset et confirmer de nouveau avec **A**.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_CONFIG/erase_config/erase_config.ino
+
+```
+
+**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le programme attend la console comme [show_config](#show_config) et appelle `Steami.begin()`. Il n'utilise pas `SteamiConfig` : il n'a rien à lire ni à réécrire, et passe directement par le driver du pont, `SteamiDaplinkBridge`. Il vérifie le pont avec `bridge.begin()`, démarre les boutons avec `SteamiButtons`, puis vérifie la présence de la zone avec `bridge.hasConfigZone()`, le même test que `config.begin()`.
+
+Il attend ensuite un appui avec `buttons.waitForPress(10000)`, qui renvoie le bouton appuyé, ou `SteamiButton::NONE` au bout de 10 secondes. Seul un nouvel appui compte : un appui fait avant cette attente est oublié, et un bouton déjà enfoncé doit d'abord être relâché. Tout autre bouton que **A** annule. Après **A**, `bridge.clearConfig()` efface la zone ; le programme n'y écrit rien d'autre.
+
+Une fois la zone vide, la bibliothèque ne trouve plus de code de révision ni de calibration au démarrage : les classes par fonction mesurent sans calibration (voir [Calibrations](../carte#calibrations)), et `Steami.begin()` reconnaît la carte d'après ses capteurs, ce qui ne distingue pas une V1a d'une V1b (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)). Pour réécrire le code de révision et le nom, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
+
+<EssayerExemple id="STEAMI_CONFIG/erase_config" />
