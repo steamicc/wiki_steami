@@ -9,6 +9,4 @@ IM34DT05/VoiceActivityDetector
 ISM330DL/DigitalLevel
 ISM330DL/TiltMaze
 STEAMI_BOARD/Pads
-STEAMI_BOARD/Microphone
-STEAMI_BOARD/ScreenSoundLevel
 STEAMI_CONFIG/erase_config
