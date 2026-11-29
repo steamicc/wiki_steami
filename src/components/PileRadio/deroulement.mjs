@@ -172,10 +172,23 @@ function texteVersion({ majeur, mineur, sous }) {
   return `${majeur}.${mineur}.${sous}`;
 }
 
+// FUS refusé (decisionFus) : renvoi vers DapLink-EasyFlash seulement pour un
+// FUS que sa v1.4.1 met à jour ('ancien'). Les autres, elle les refuse aussi
+// (src/stackfile_config.rs, abort_message) ; le wiki n'a pas d'autre
+// procédure : carte mise de côté, comme à l'étape « Mise à jour du FUS »
+// (docs/manufacturing/preparation/fus.md).
+const FIN_FUS_REFUSE =
+  "Rien n'a été installé et la pile radio n'a pas été effacée : mettre la carte de côté, son traitement est à définir. Le programme de la carte a été remplacé : téléverser l'exemple pour l'essayer.";
+
 export function texteFusRefuse(fus, avis) {
-  const raison =
-    avis === 'ancien' ? 'est trop ancien pour ce bouton' : "n'est pas reconnu par ce bouton";
-  return `Le FUS de la carte (version ${texteVersion(fus)}) ${raison}. ${RENVOI_EASYFLASH} Téléverser ensuite l'exemple.`;
+  const fusCarte = `Le FUS de la carte (version ${texteVersion(fus)})`;
+  if (avis === 'ancien') {
+    return `${fusCarte} est trop ancien pour ce bouton. ${RENVOI_EASYFLASH} DapLink-EasyFlash met d'abord le FUS à jour vers la version 1.2.0. Téléverser ensuite l'exemple.`;
+  }
+  if (avis === 'recent') {
+    return `${fusCarte} est plus récent que celui que ce bouton sait traiter (1.2). DapLink-EasyFlash v1.4.1 le refuse aussi, et renvoie vers STM32CubeProgrammer par USB, que le wiki ne décrit pas. ${FIN_FUS_REFUSE}`;
+  }
+  return `${fusCarte} n'est pas reconnu par ce bouton, et DapLink-EasyFlash v1.4.1 le refuse aussi. ${FIN_FUS_REFUSE}`;
 }
 
 export function texteAJour({ pile, version }) {

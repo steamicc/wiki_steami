@@ -13,9 +13,16 @@ export function decoderVersion(entier) {
 }
 
 // Le bouton ne met jamais le FUS à jour : seul 1.x avec x >= 2 est accepté.
+// Les refus suivent les classes de fus_action de DapLink-EasyFlash v1.4.1
+// (src/stackfile_config.rs), pour renvoyer vers ce qui traite la carte :
+// - 'ancien' : 0.5, 1.0 ou 1.1, que DapLink-EasyFlash met à jour vers 1.2.0 ;
+// - 'recent' : 2.x, que DapLink-EasyFlash refuse aussi (Newer) ;
+// - 'inconnu' : tout autre FUS, 0.0.0 et les autres 0.x compris, que
+//   DapLink-EasyFlash refuse aussi (Unsupported).
 export function decisionFus({ majeur, mineur }) {
   if (majeur === 1) return mineur >= 2 ? 'ok' : 'ancien';
-  if (majeur === 0) return 'ancien';
+  if (majeur === 0 && mineur === 5) return 'ancien';
+  if (majeur === 2) return 'recent';
   return 'inconnu';
 }
 

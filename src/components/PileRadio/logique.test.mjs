@@ -26,16 +26,27 @@ describe('decoderVersion', () => {
   });
 });
 
+// Classes de fus_action de DapLink-EasyFlash v1.4.1 (src/stackfile_config.rs) :
+// 0.5 et 1.0/1.1 mis à jour vers 1.2.0, 1.2 à jour, 2.x refusé (Newer), le
+// reste refusé (Unsupported, « Unknown FUS version … Abort. »).
 describe('decisionFus', () => {
-  it('juge ancien un FUS 0.x ou 1.1', () => {
-    assert.equal(decisionFus({ majeur: 0, mineur: 5, sous: 0 }), 'ancien');
+  it('juge ancien un FUS 0.5, 1.0 ou 1.1, que DapLink-EasyFlash met à jour', () => {
+    assert.equal(decisionFus({ majeur: 0, mineur: 5, sous: 3 }), 'ancien');
+    assert.equal(decisionFus({ majeur: 1, mineur: 0, sous: 0 }), 'ancien');
     assert.equal(decisionFus({ majeur: 1, mineur: 1, sous: 0 }), 'ancien');
   });
   it('accepte un FUS 1.2', () => {
     assert.equal(decisionFus({ majeur: 1, mineur: 2, sous: 0 }), 'ok');
   });
-  it('juge inconnu un FUS 2.0', () => {
-    assert.equal(decisionFus({ majeur: 2, mineur: 0, sous: 0 }), 'inconnu');
+  it('juge récent un FUS 2.x', () => {
+    assert.equal(decisionFus({ majeur: 2, mineur: 0, sous: 0 }), 'recent');
+    assert.equal(decisionFus({ majeur: 2, mineur: 1, sous: 0 }), 'recent');
+  });
+  it('juge inconnu un autre FUS 0.x, 0.0.0 compris, ou de version majeure 3 et plus', () => {
+    assert.equal(decisionFus({ majeur: 0, mineur: 0, sous: 0 }), 'inconnu');
+    assert.equal(decisionFus({ majeur: 0, mineur: 4, sous: 0 }), 'inconnu');
+    assert.equal(decisionFus({ majeur: 0, mineur: 6, sous: 0 }), 'inconnu');
+    assert.equal(decisionFus({ majeur: 3, mineur: 0, sous: 0 }), 'inconnu');
   });
 });
 

@@ -406,8 +406,8 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
 
   it('chaque fin sans issue porte un lien vers la section « Installer la pile »', () => {
     const textes = [
+      texteFusRefuse({ majeur: 0, mineur: 5, sous: 3 }, 'ancien'),
       texteFusRefuse({ majeur: 1, mineur: 1, sous: 0 }, 'ancien'),
-      texteFusRefuse({ majeur: 2, mineur: 0, sous: 0 }, 'inconnu'),
       TEXTE_PILE_ARRETEE,
       TEXTE_PILE_PEUT_ETRE_EFFACEE,
       TEXTE_PILE_ABSENTE_APRES,
@@ -420,6 +420,37 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
       assert.deepEqual(liens, [{ texte: LIBELLE_RENVOI, lien: CIBLE_RENVOI }], texte);
       assert.equal(morceaux.map((m) => m.texte).join(''), texte);
     }
+  });
+
+  it('un FUS que DapLink-EasyFlash v1.4.1 refuse aussi ne renvoie pas vers EasyFlash', () => {
+    const textes = [
+      texteFusRefuse({ majeur: 0, mineur: 0, sous: 0 }, 'inconnu'),
+      texteFusRefuse({ majeur: 3, mineur: 0, sous: 0 }, 'inconnu'),
+      texteFusRefuse({ majeur: 2, mineur: 0, sous: 0 }, 'recent'),
+    ];
+    for (const texte of textes) {
+      assert.deepEqual(morceauxTexte(texte), [{ texte, lien: null }]);
+    }
+  });
+
+  it('la section « Limites » de la page dit ce que le bouton dit de chaque FUS refusé', () => {
+    const page = readFileSync(
+      new URL('../../../docs/software/pile-radio.md', import.meta.url),
+      'utf8',
+    );
+    const limites = page.split(/^### Limites$/m)[1].split(/^##/m)[0];
+    assert.match(limites, /0\.5, 1\.0 ou 1\.1/);
+    assert.match(limites, /^\| 2\.x /m);
+    assert.match(limites, /met d'abord le FUS à jour vers la version 1\.2\.0/);
+    assert.match(limites, /DapLink-EasyFlash v1\.4\.1 le refuse aussi/);
+    assert.match(limites, /mettre la carte de côté/);
+    assert.match(limites, /STM32CubeProgrammer par USB/);
+    assert.match(
+      limites,
+      /^\| Autre \(0\.0\.0, autre 0\.x, 3\.x et au-delà\) .*le refuse aussi.*de côté/m,
+    );
+    assert.doesNotMatch(limites, /antérieur à la version 1\.2, ou de version majeure 2/);
+    assert.doesNotMatch(page, /tous les cas que le bouton ne traite pas/);
   });
 
   it('le lien cite le titre exact de la page et vise une section qui existe', () => {
