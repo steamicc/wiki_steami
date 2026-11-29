@@ -14,6 +14,8 @@
 steami_config/examples/populate_demo_config.py
 # Écrivent dans la zone de configuration.
 steami_config/examples/calibrate_*.py
+# Efface toute la zone de configuration (après appui sur A).
+steami_config/examples/erase_config.py
 # Réécrit la configuration (compteur de démarrages).
 steami_config/examples/boot_counter.py
 # Efface toute la zone de configuration et y écrit des données de test.
