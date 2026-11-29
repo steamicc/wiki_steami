@@ -40,20 +40,21 @@ Les composants dépendent de la release de la carte (voir [Révisions de la cart
 
 La V1c est la carte diffusée aujourd'hui. Elle a les composants communs aux trois releases, plus le BME280 et l'écran GC9A01.
 
-| Composant                        | Ce que montrent les exemples                                                      | Cartes                                                |
-| -------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [VL53L1X](./vl53l1x)             | distance par temps de vol                                                         | V1a, V1b, V1c                                         |
-| [BME280](./bme280)               | pression, humidité et température                                                 | V1c                                                   |
-| [GC9A01](./gc9a01)               | écran TFT rond, couleur, 240 × 240                                                | V1c                                                   |
-| [STEAMI_BOARD](./steami-board)   | classes par fonction, qui choisissent le composant présent sur la carte           | V1a, V1b, V1c (lumière, couleur et gestes : V1a, V1b) |
-| [ISM330DL](./ism330dl)           | accéléromètre et gyroscope                                                        | V1a, V1b, V1c                                         |
-| [LIS2MDL](./lis2mdl)             | magnétomètre et boussole                                                          | V1a, V1b, V1c                                         |
-| [BQ27441](./bq27441)             | jauge de batterie                                                                 | V1a, V1b, V1c                                         |
-| [MCP23009E](./mcp23009e)         | D-PAD (boutons directionnels)                                                     | V1a, V1b, V1c                                         |
-| [IMP34DT05](./imp34dt05)         | microphone : niveau sonore et fréquence                                           | V1a, V1b, V1c                                         |
-| [BLE](./ble)                     | Bluetooth Low Energy                                                              | V1a, V1b, V1c                                         |
-| [DAPLINK_FLASH](./daplink-flash) | fichier gardé par le DAPLink dans sa mémoire flash, visible sur le lecteur STEAMI | V1c ; V1b non vérifiée ; V1a à confirmer              |
-| [STEAMI_CONFIG](./steami-config) | zone de configuration du DAPLink (révision, calibrations)                         | V1b, V1c ; V1a à confirmer                            |
+| Composant                          | Ce que montrent les exemples                                                      | Cartes                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [VL53L1X](./vl53l1x)               | distance par temps de vol                                                         | V1a, V1b, V1c                                         |
+| [BME280](./bme280)                 | pression, humidité et température                                                 | V1c                                                   |
+| [GC9A01](./gc9a01)                 | écran TFT rond, couleur, 240 × 240                                                | V1c                                                   |
+| [STEAMI_BOARD](./steami-board)     | classes par fonction, qui choisissent le composant présent sur la carte           | V1a, V1b, V1c (lumière, couleur et gestes : V1a, V1b) |
+| [ISM330DL](./ism330dl)             | accéléromètre et gyroscope                                                        | V1a, V1b, V1c                                         |
+| [LIS2MDL](./lis2mdl)               | magnétomètre et boussole                                                          | V1a, V1b, V1c                                         |
+| [BQ27441](./bq27441)               | jauge de batterie                                                                 | V1a, V1b, V1c                                         |
+| [MCP23009E](./mcp23009e)           | D-PAD (boutons directionnels)                                                     | V1a, V1b, V1c                                         |
+| [IMP34DT05](./imp34dt05)           | microphone : niveau sonore et fréquence                                           | V1a, V1b, V1c                                         |
+| [BLE](./ble)                       | Bluetooth Low Energy                                                              | V1a, V1b, V1c                                         |
+| [DAPLINK_BRIDGE](./daplink-bridge) | pont I²C du DAPLink : identifiant, zone de configuration, release du firmware     | V1c ; V1b non vérifiée ; V1a à confirmer              |
+| [DAPLINK_FLASH](./daplink-flash)   | fichier gardé par le DAPLink dans sa mémoire flash, visible sur le lecteur STEAMI | V1c ; V1b non vérifiée ; V1a à confirmer              |
+| [STEAMI_CONFIG](./steami-config)   | zone de configuration du DAPLink (révision, calibrations)                         | V1b, V1c ; V1a à confirmer                            |
 
 ### Sur les V1a et V1b seulement
 

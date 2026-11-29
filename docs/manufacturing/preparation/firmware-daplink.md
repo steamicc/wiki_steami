@@ -45,4 +45,6 @@ python3 tools/steami_version.py
 
 Pour la release 2026-11-25.3, la dernière ligne attendue est `STM1: release 3, date 20261125`. Une release 0 signale un firmware compilé localement.
 
+À partir de la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5), la release se lit aussi depuis un programme de la carte, par la commande I2C GET_VERSION : exemple [`firmware_version.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/examples/firmware_version.py) en MicroPython, exemple [firmware_version](/docs/software/arduino/exemples/daplink-bridge#firmware_version) en Arduino (voir [DAPLink — Commande GET_VERSION](/docs/software/daplink#commande-get_version)). La release 2026-11-25.3 n'a pas cette commande : les deux exemples indiquent alors une version inconnue.
+
 L'effacement complet de l'étape 1 a vidé la config zone : elle sera écrite à l'[étape 6](./configuration-usine).

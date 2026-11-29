@@ -24,7 +24,7 @@ Cet exemple est celui de la bibliothèque STeaMi, dans **Fichier → Exemples �
 
 Le fichier se pilote avec deux classes de la bibliothèque STeaMi, l'une posée sur l'autre :
 
-- `SteamiDaplinkBridge bridge(Steami.wire());` crée le **pont** : la liaison I²C avec le DAPLink, à l'adresse `0x3B`. Il sait envoyer une commande, attendre que le DAPLink ait fini (registre d'état) et lire son registre d'erreur. Il sert aussi au driver `SteamiConfig`, qui lit la zone de configuration du DAPLink.
+- `SteamiDaplinkBridge bridge(Steami.wire());` crée le **pont** : la liaison I²C avec le DAPLink, à l'adresse `0x3B`. Il sait envoyer une commande, attendre que le DAPLink ait fini (registre d'état) et lire son registre d'erreur. Il sert aussi au driver `SteamiConfig`, qui lit la zone de configuration du DAPLink, et lit lui-même la release du firmware DAPLink (voir [Exemples DAPLINK_BRIDGE](./daplink-bridge)).
 - `SteamiDaplinkFlash flash(bridge);` crée le driver du fichier, qui passe par ce pont.
 
 L'exemple utilise cinq fonctions du driver `SteamiDaplinkFlash` :

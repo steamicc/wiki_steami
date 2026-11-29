@@ -1,6 +1,5 @@
 BQ27441/battery_logger
 BQ27441/charging_monitor
-DAPLINK_BRIDGE/bridge_info
 DAPLINK_FLASH/flash_info
 DAPLINK_FLASH/gated_clear_flash
 DAPLINK_FLASH/read_back
@@ -9,4 +8,3 @@ IM34DT05/VoiceActivityDetector
 ISM330DL/DigitalLevel
 ISM330DL/TiltMaze
 STEAMI_BOARD/Pads
-DAPLINK_BRIDGE/firmware_version
