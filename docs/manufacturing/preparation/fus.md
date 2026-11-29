@@ -17,7 +17,7 @@ Une mise à jour du FUS ne peut pas être annulée. Pendant qu'elle a lieu, ne p
 
 ## L'opérateur
 
-DapLink-EasyFlash ne parle pas directement au FUS. Il écrit d'abord sur le premier cœur un programme relais, l'**opérateur** (`wireless_stack/wb55_operator.hex`), par OpenOCD et l'interface CMSIS-DAP du DAPLink de la carte ([`configs/wb5x.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/wb5x.cfg)). L'opérateur reçoit ensuite des commandes texte par le port série du DAPLink, à 115 200 bauds, et répond en JSON. Ce n'est pas un programme officiel de ST ; ses sources sont dans [codal-steami-samples](https://github.com/steamicc/codal-steami-samples/tree/main/samples/Peripherals/FUS_WS_Operator) :
+DapLink-EasyFlash ne parle pas directement au FUS. Il écrit d'abord sur le premier cœur un programme relais, l'**opérateur** (`wireless_stack/wb55_operator.hex`), par OpenOCD et l'interface CMSIS-DAP du DAPLink de la carte ([`configs/wb5x.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/configs/wb5x.cfg)). L'opérateur reçoit ensuite des commandes texte par le port série du DAPLink, à 115 200 bauds, et répond en JSON. Ce n'est pas un programme officiel de ST ; ses sources sont dans le dossier [`fus-operator/`](https://github.com/steamicc/DapLink-EasyFlash/tree/v1.4.1/fus-operator) de DapLink-EasyFlash (voir [Sources de l'opérateur](#sources-de-lopérateur)) :
 
 | Commande  | Effet                                                                          |
 | --------- | ------------------------------------------------------------------------------ |
@@ -29,9 +29,20 @@ DapLink-EasyFlash ne parle pas directement au FUS. Il écrit d'abord sur le prem
 | `RESET`   | Redémarre le STM32WB55                                                         |
 | `HELP`    | Liste les commandes                                                            |
 
+### Sources de l'opérateur
+
+Depuis la v1.4.1 de DapLink-EasyFlash, les sources de l'opérateur sont dans le dépôt de l'outil, dossier [`fus-operator/`](https://github.com/steamicc/DapLink-EasyFlash/tree/v1.4.1/fus-operator) ([steamicc/DapLink-EasyFlash#38](https://github.com/steamicc/DapLink-EasyFlash/pull/38)). Le lien vise le tag v1.4.1, la version décrite sur cette page. Le [README du dossier](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/fus-operator/README.md) donne :
+
+- **la provenance** : les fichiers sont des copies à l'identique de ceux du même chemin dans codal-steami-samples, au commit `47c3b98` (2024-10-30) ; les deux fichiers de l'opérateur, `FUS_WS_Operator.cpp` et `FUS_WS_Operator.h`, sont dans `samples/Peripherals/FUS_WS_Operator/` ;
+- **les deux fichiers hex** livrés dans `wireless_stack/` : `wb55_operator.hex`, écrit seul (ligne `Flash operator`), et `wb55_operator_no_end.hex`, le même sans sa dernière ligne (fin de fichier Intel HEX `:00000001FF`), que l'outil place devant le fichier du FUS ou de la pile radio dans `merge.hex` pour qu'OpenOCD écrive les deux d'un coup ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)). Ces fichiers sont dans le dépôt depuis le commit `535758d` (2025-04-23) ; l'outil ne télécharge rien ;
+- **le lien entre ces sources et le binaire** : `wb55_operator.hex` a été compilé à partir d'une version un peu différente des sources, qui n'a pas été publiée. Il contient en plus le message `Unknown command '%s'`, absent de `FUS_WS_Operator.cpp`. Une compilation du dossier donne les mêmes commandes et les mêmes réponses, sans message pour une commande inconnue, et un fichier hex différent ;
+- **la reconstruction** : avec l'outil de compilation CODAL ([letssteam/codal](https://github.com/letssteam/codal)) et l'image Docker `letssteam/makecode-toolchain:latest`, puis `head -n -1` pour produire `wb55_operator_no_end.hex`. Le README précise que ces étapes n'ont pas été refaites depuis la copie.
+
+Le dépôt [codal-steami-samples](https://github.com/steamicc/codal-steami-samples) est archivé sur GitHub depuis le 2026-11-28 : il reste consultable en lecture seule, avec les fichiers d'origine dans [`samples/Peripherals/FUS_WS_Operator`](https://github.com/steamicc/codal-steami-samples/tree/main/samples/Peripherals/FUS_WS_Operator), mais ne reçoit plus de modifications. Son README renvoie vers `fus-operator/`.
+
 ## Déroulement
 
-Cette étape et la suivante se font dans le même passage de l'onglet **Wireless Stack**, décrit dans [Pile radio](./pile-radio#avec-daplink-easyflash). Après l'écriture de l'opérateur (ligne `Flash operator` du journal), l'outil lit la version du FUS (ligne `FUS update`) et décide ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_wireless_stack.rs)) :
+Cette étape et la suivante se font dans le même passage de l'onglet **Wireless Stack**, décrit dans [Pile radio](./pile-radio#avec-daplink-easyflash). Après l'écriture de l'opérateur (ligne `Flash operator` du journal), l'outil lit la version du FUS (ligne `FUS update`) et décide ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)) :
 
 | FUS lu     | Ce que fait la v1.4.1                                                                                                          |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
