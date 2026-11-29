@@ -53,7 +53,7 @@ Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proc
 
 <EssayerExemple id="CAPTEURS/BoussoleInclinee" source="sample" />
 
-Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la carte dans tous les sens pendant 12 secondes, sauf si une calibration `cm` est enregistrée sur la carte.
+Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la carte dans tous les sens pendant 12 secondes, sauf si une calibration `cm` est enregistrée sur la carte. Le commentaire de `loop()` demande encore de lire les boutons souvent, parce qu'une tape brève dure environ 100 ms : d'après le code de la bibliothèque, depuis la v0.46.7, une tape brève sur MENU faite entre deux lectures est retrouvée à la lecture suivante, comme pour le programme de la boussole.
 
 `headingTiltCompensated()` donne le même cap que `heading()`, corrigé de l'inclinaison de la carte avec l'accéléromètre. Il suit la même convention : 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest, de 0 à moins de 360. Carte à plat, les deux caps sont égaux. Penchée, jusqu'à 60° environ, la carte garde un cap compensé à peu près stable, alors que le cap à plat s'en écarte. Sur une V1c calibrée, le cap compensé est resté à 6° près du cap mesuré à plat en penchant la carte sur le côté, et à 11° près en levant ou baissant le haut de l'écran.
 
