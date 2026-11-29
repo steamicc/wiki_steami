@@ -263,6 +263,10 @@ ATTENDUS_AU_TAG_EPINGLE = {
 class TestDestructifsDuClone(unittest.TestCase):
     """Au tag épinglé : la détection trouve tous les exemples destructifs connus, et la liste est d'accord."""
 
+    def setUp(self):
+        if not (CLONE / "steami_config").is_dir():
+            self.fail(f"clone {CLONE} absent : le prebuild ne l'a pas créé")
+
     def test_detection_sur_le_clone(self):
         self.assertEqual(set(check.exemples_destructifs_detectes(CLONE)), ATTENDUS_AU_TAG_EPINGLE)
 
