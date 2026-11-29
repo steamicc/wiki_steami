@@ -83,35 +83,11 @@ La fenêtre vaut pour le microphone, donc pour tous les objets `SteamiMicrophone
 
 Ce programme compte les claquements de mains, avec une fenêtre de 20 ms :
 
-```cpp sample=CAPTEURS/MicrophoneClaquements
-#include <SteamiMicrophone.h>
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneClaquements/MicrophoneClaquements.ino
 
-SteamiMicrophone micro;
-int claquements = 0;
-bool fort = false;
-
-void setup() {
-  Serial.begin(115200);
-  micro.setWindow(20);                 // une fenêtre courte, pour un son bref
-  if (!micro.begin()) {
-    Serial.print("Pas de microphone : ");
-    Serial.println(micro.error());
-  }
-}
-
-void loop() {
-  if (micro.levelReady()) {
-    bool maintenant = micro.isLoud(70);  // régler le seuil selon le bruit de la pièce
-    if (maintenant && !fort) {
-      claquements++;
-      Serial.print("Claquement ");
-      Serial.println(claquements);
-    }
-    fort = maintenant;
-  }
-  delay(5);
-}
 ```
+
+<EssayerExemple id="CAPTEURS/MicrophoneClaquements" source="sample" />
 
 Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `isLoud(80)`. L'exemple **STeaMi → IM34DT05 → ClapDetector** fait de même avec le driver, et allume ou éteint la LED (voir [ClapDetector](../exemples/imp34dt05#clapdetector)).
 
@@ -137,30 +113,11 @@ Dans ces deux programmes, l'écran est démarré au tout début de `setup()`, av
 
 ## La fréquence dominante
 
-```cpp sample=CAPTEURS/MicrophoneFrequence
-#include <SteamiMicrophone.h>
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneFrequence/MicrophoneFrequence.ino
 
-SteamiMicrophone micro;
-
-void setup() {
-  Serial.begin(115200);
-  if (!micro.begin()) {
-    Serial.print("Pas de microphone : ");
-    Serial.println(micro.error());
-  }
-}
-
-void loop() {
-  float hz = micro.frequency();        // NAN sous 50 dB SPL
-  if (isnan(hz)) {
-    Serial.println("son trop faible");
-  } else {
-    Serial.print(hz, 0);
-    Serial.println(" Hz");
-  }
-  delay(200);
-}
 ```
+
+<EssayerExemple id="CAPTEURS/MicrophoneFrequence" source="sample" />
 
 `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `NAN` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalages compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit l'appel. Le calcul prend environ 5 Ko sur la pile pendant l'appel (les 512 échantillons et deux tableaux de 512 nombres à virgule), puis les rend.
 
@@ -170,38 +127,11 @@ La fréquence est mesurée d'après l'horloge du microphone, tirée de l'oscilla
 
 `readInto(tampon, nombre)` remplit un tableau de `int16_t` avec des échantillons neufs, des entiers de −32 768 à 32 767, à 16 000 par seconde. Elle jette d'abord les échantillons en attente, puis bloque le temps de remplir le tableau, `nombre / 16` millisecondes, et renvoie le nombre d'échantillons copiés : 0 sans microphone, et moins que `nombre` si le son cesse d'arriver en cours de route.
 
-```cpp sample=CAPTEURS/MicrophoneEchantillons
-#include <SteamiMicrophone.h>
+```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneEchantillons/MicrophoneEchantillons.ino
 
-const size_t NOMBRE = 1600;            // 1600 échantillons : 100 ms de son
-SteamiMicrophone micro;
-int16_t tampon[NOMBRE];                // 3200 octets de mémoire vive
-
-void setup() {
-  Serial.begin(115200);
-}
-
-void loop() {
-  size_t n = micro.readInto(tampon, NOMBRE);  // bloque 100 ms
-  if (n == 0) {
-    Serial.print("Pas de microphone : ");
-    Serial.println(micro.error());
-  } else {
-    int16_t mini = tampon[0];
-    int16_t maxi = tampon[0];
-    for (size_t i = 1; i < n; i++) {
-      if (tampon[i] < mini) mini = tampon[i];
-      if (tampon[i] > maxi) maxi = tampon[i];
-    }
-    Serial.print(n);
-    Serial.print(" échantillons, de ");
-    Serial.print(mini);
-    Serial.print(" à ");
-    Serial.println(maxi);
-  }
-  delay(1000);
-}
 ```
+
+<EssayerExemple id="CAPTEURS/MicrophoneEchantillons" source="sample" />
 
 Le programme n'appelle pas `begin()` : la première lecture démarre le microphone. Chaque échantillon prend deux octets : une seconde de son prend 32 000 octets de mémoire vive.
 
