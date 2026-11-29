@@ -74,12 +74,17 @@ L'installation exige que la carte ait le DAPLink proposé par le wiki, car une i
 
 Le bouton n'installe que la pile BLE HCI Layer 1.20.0. Pour une autre pile (Full, extended, Thread, Zigbee…), passer par [DapLink-EasyFlash](#installer-la-pile). Une pile d'un autre type que BLE HCI Layer 1.20.0 est remplacée par celle-ci, mais seulement après confirmation dans la seconde question.
 
-Dans les deux cas suivants, le bouton n'installe rien et renvoie vers DapLink-EasyFlash :
+Le bouton ne met **jamais** le FUS à jour : il n'installe la pile qu'avec un FUS 1.2, ou un FUS 1.x plus récent. Pour tout autre FUS, il n'installe rien et n'efface pas la pile radio. Son message dépend du FUS lu, d'après le code de DapLink-EasyFlash v1.4.1 ([`stackfile_config.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/stackfile_config.rs)) :
 
-- un FUS antérieur à la version 1.2, ou de version majeure 2 et plus : le bouton ne met **jamais** le FUS à jour ;
-- une pile radio arrêtée qui ne redémarre pas.
+| FUS lu par le bouton                     | Message du bouton                                                                                                                                                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.5, 1.0 ou 1.1                          | Le FUS est trop ancien pour le bouton : installer la pile avec [DapLink-EasyFlash](#installer-la-pile), qui met d'abord le FUS à jour vers la version 1.2.0                                                                           |
+| 2.x                                      | Le FUS est plus récent que celui que le bouton sait traiter. DapLink-EasyFlash v1.4.1 le refuse aussi, et renvoie vers STM32CubeProgrammer par USB, que le wiki ne décrit pas : mettre la carte de côté, son traitement est à définir |
+| Autre (0.0.0, autre 0.x, 3.x et au-delà) | Le FUS n'est pas reconnu, et DapLink-EasyFlash v1.4.1 le refuse aussi : mettre la carte de côté, son traitement est à définir                                                                                                         |
 
-Avec un FUS de version majeure 2, DapLink-EasyFlash v1.4.1 refuse aussi d'installer la pile (voir [Installer la pile](#installer-la-pile)).
+Mettre la carte de côté est aussi ce que demande l'étape [Mise à jour du FUS](/docs/manufacturing/preparation/fus#résultat-attendu) pour un FUS 2.x.
+
+Le bouton n'installe rien non plus, et renvoie vers DapLink-EasyFlash, quand la pile radio est arrêtée et ne redémarre pas.
 
 Si l'installation échoue, ou si la pile relue n'est pas celle attendue ou manque, le bouton le signale et renvoie aussi vers DapLink-EasyFlash. Si cela survient après l'effacement de l'ancienne pile, la carte peut se retrouver sans pile radio.
 
@@ -118,7 +123,7 @@ D'après le code de l'outil, la relecture par `VERSION` dure au plus une minute.
 
 Avec la v1.4.0 et les versions antérieures, la dernière ligne, `Wireless stack is now flashed !` (sans numéro de version), s'affiche dès que le FUS a accepté la commande d'installation, avant la fin de l'installation. Attendre alors encore une minute avant de débrancher la carte ou de lui envoyer un nouveau programme.
 
-L'outil installe d'abord son programme d'installation sur le premier cœur. Il met le FUS à jour s'il est antérieur à la version 1.2, puis efface l'ancienne pile et installe la nouvelle. Une mise à jour du FUS ne peut pas être annulée. Un FUS 2.x est refusé : d'après le code de l'outil, la v1.4.1 s'arrête alors avant d'effacer la pile radio (le programme du premier cœur a déjà été remplacé par celui de l'outil), indique que la pile de la carte n'a pas été touchée et renvoie vers STM32CubeProgrammer par USB (voir [Mise à jour du FUS](/docs/manufacturing/preparation/fus#déroulement)).
+L'outil installe d'abord son programme d'installation sur le premier cœur. Il met à jour vers la version 1.2.0 un FUS 0.5, 1.0 ou 1.1, puis efface l'ancienne pile et installe la nouvelle. Une mise à jour du FUS ne peut pas être annulée. Un FUS 2.x est refusé : d'après le code de l'outil, la v1.4.1 s'arrête alors avant d'effacer la pile radio (le programme du premier cœur a déjà été remplacé par celui de l'outil), indique que la pile de la carte n'a pas été touchée et renvoie vers STM32CubeProgrammer par USB. Tout autre FUS est refusé aussi, avec le message `Unknown FUS version v… (0x…). Abort.` (voir [Mise à jour du FUS](/docs/manufacturing/preparation/fus#déroulement)).
 
 La procédure a été vérifiée sur une V1c avec DapLink-EasyFlash v1.3 : pile BLE HCI Layer v1.20.0, FUS 1.2.0. Ensuite, `BLE.begin()` renvoie `1`, et un scan Bluetooth en MicroPython voit les appareils voisins. Avec la v1.4.1, sur trois installations, le Bluetooth a marché juste après `Wireless stack v1.20.0 is now flashed !`, sans autre action, en MicroPython comme en Arduino, et encore après un reset.
 

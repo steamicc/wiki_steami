@@ -455,29 +455,76 @@ describe('pile restée arrêtée', () => {
 });
 
 describe('FUS', () => {
-  it('FUS 1.1 : erreur qui renvoie vers EasyFlash, START, aucun DELETE', async () => {
-    const p = preparer({
-      operateur: {
-        version: [VERSION_SANS_PILE, { ...VERSION_SANS_PILE, fus_version: 0x01010000 }],
-      },
-    });
+  // Refus du FUS : lectures, puis START ; ni DELETE, ni UPGRADE, ni
+  // téléchargement ou écriture de la pile.
+  const LECTURES_PUIS_START = [
+    'daplink',
+    `flash ${URLS.operateur}`,
+    'VERSION',
+    'STATUS',
+    'VERSION',
+    'START',
+  ];
+  const fusRefuse = async (premiere, fus_version) => {
+    const p = preparer({ operateur: { version: [premiere, { ...premiere, fus_version }] } });
     assert.deepEqual(await verifierConfirme(p), { fin: 'fus' });
-    const etat = p.parcours.etat;
-    assert.equal(etat.etape, 'erreur');
-    assert.match(etat.erreur, /EasyFlash/);
-    assert.match(etat.erreur, /1\.1\.0/);
-    assert.equal(p.journal.at(-1), 'START');
-    assert.ok(!p.journal.includes('DELETE'));
-    assert.deepEqual(etat.versions.fus, { majeur: 1, mineur: 1, sous: 0 });
+    assert.equal(p.parcours.etat.etape, 'erreur');
+    assert.deepEqual(p.journal, LECTURES_PUIS_START);
+    assert.equal(p.carte.donnees, null);
+    return p.parcours.etat;
+  };
+  const versionFus = { ...VERSION_SANS_PILE, fus_version: 0x01020000 };
+
+  it('FUS 0.5 : renvoi vers DapLink-EasyFlash, qui le met à jour ; rien d effacé ni envoyé', async () => {
+    const etat = await fusRefuse(versionFus, 0x00050300);
+    assert.deepEqual(etat.versions.fus, { majeur: 0, mineur: 5, sous: 3 });
+    assert.match(etat.erreur, /version 0\.5\.3/);
+    assert.match(etat.erreur, /trop ancien/);
+    assert.match(etat.erreur, /met d'abord le FUS à jour vers la version 1\.2\.0/);
+    assert.ok(etat.erreur.includes(LIBELLE_RENVOI), etat.erreur);
+    assert.doesNotMatch(etat.erreur, /refuse aussi/);
+    assert.doesNotMatch(etat.erreur, /de côté/);
   });
 
-  it('FUS 2.0 : même arrêt prudent', async () => {
-    const p = preparer({
-      operateur: { version: [VERSION_PILE_EN_MARCHE, { ...VERSION_FUS, fus_version: 0x02000000 }] },
-    });
-    assert.deepEqual(await verifierConfirme(p), { fin: 'fus' });
-    assert.match(p.parcours.etat.erreur, /EasyFlash/);
-    assert.equal(p.journal.at(-1), 'START');
+  it('FUS 1.1 : renvoi vers DapLink-EasyFlash, qui le met à jour ; rien d effacé ni envoyé', async () => {
+    const etat = await fusRefuse(versionFus, 0x01010000);
+    assert.deepEqual(etat.versions.fus, { majeur: 1, mineur: 1, sous: 0 });
+    assert.match(etat.erreur, /version 1\.1\.0/);
+    assert.match(etat.erreur, /trop ancien/);
+    assert.match(etat.erreur, /met d'abord le FUS à jour vers la version 1\.2\.0/);
+    assert.ok(etat.erreur.includes(LIBELLE_RENVOI), etat.erreur);
+    assert.doesNotMatch(etat.erreur, /de côté/);
+  });
+
+  it('FUS 0.0.0 : DapLink-EasyFlash v1.4.1 le refuse aussi, carte de côté ; rien d effacé ni envoyé', async () => {
+    const etat = await fusRefuse(VERSION_PILE_EN_MARCHE, 0);
+    assert.deepEqual(etat.versions.fus, { majeur: 0, mineur: 0, sous: 0 });
+    assert.match(etat.erreur, /version 0\.0\.0/);
+    assert.match(etat.erreur, /n'est pas reconnu/);
+    assert.match(etat.erreur, /DapLink-EasyFlash v1\.4\.1 le refuse aussi/);
+    assert.match(etat.erreur, /mettre la carte de côté/);
+    assert.match(etat.erreur, /pile radio n'a pas été effacée/);
+    assert.ok(!etat.erreur.includes(LIBELLE_RENVOI), etat.erreur);
+    assert.doesNotMatch(etat.erreur, /STM32CubeProgrammer/);
+  });
+
+  it('FUS 0.4 : traité comme 0.0.0, pas comme 0.5', async () => {
+    const etat = await fusRefuse(versionFus, 0x00040000);
+    assert.match(etat.erreur, /version 0\.4\.0/);
+    assert.match(etat.erreur, /DapLink-EasyFlash v1\.4\.1 le refuse aussi/);
+    assert.ok(!etat.erreur.includes(LIBELLE_RENVOI), etat.erreur);
+  });
+
+  it('FUS 2.0 : DapLink-EasyFlash v1.4.1 le refuse aussi, carte de côté ; rien d effacé ni envoyé', async () => {
+    const etat = await fusRefuse(VERSION_PILE_EN_MARCHE, 0x02000000);
+    assert.deepEqual(etat.versions.fus, { majeur: 2, mineur: 0, sous: 0 });
+    assert.match(etat.erreur, /version 2\.0\.0/);
+    assert.match(etat.erreur, /plus récent/);
+    assert.match(etat.erreur, /DapLink-EasyFlash v1\.4\.1 le refuse aussi/);
+    assert.match(etat.erreur, /STM32CubeProgrammer par USB/);
+    assert.match(etat.erreur, /mettre la carte de côté/);
+    assert.match(etat.erreur, /pile radio n'a pas été effacée/);
+    assert.ok(!etat.erreur.includes(LIBELLE_RENVOI), etat.erreur);
   });
 
   it('FUS déjà au travail à la lecture : rien n est proposé', async () => {
