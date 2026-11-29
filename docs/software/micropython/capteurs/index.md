@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Capteurs en MicroPython
 
-Les pages de cette section donnent un programme MicroPython pour chaque fonction de la carte : température, humidité, pression, mouvement, boussole, distance, lumière et couleur, batterie. Chaque programme affiche ses mesures avec `print()`, dans la console du bouton **Essayer sur la carte** (voir [Essayer le code sur la carte](../essayer)), dans [Thonny](../outils/thonny) ou dans [mpremote](../outils/mpremote).
+Les pages de cette section donnent un programme MicroPython pour chaque fonction de la carte : température, humidité, pression, mouvement, boussole, distance, lumière et couleur, batterie, microphone. Chaque programme affiche ses mesures avec `print()`, dans la console du bouton **Essayer sur la carte** (voir [Essayer le code sur la carte](../essayer)), dans [Thonny](../outils/thonny) ou dans [mpremote](../outils/mpremote).
 
 Sur cette page :
 
@@ -26,7 +26,7 @@ Ce qu'il faut savoir :
 - **Rien à installer.** La couche `steami` et les pilotes sont inclus dans le firmware MicroPython de la carte (voir [Installation du firmware](../installation)). Le bouton **Essayer sur la carte** propose d'installer ce firmware si la carte ne l'a pas.
 - **Importer les noms un par un.** `from steami import Temperature` charge seulement ce dont la température a besoin : un programme ne dépense de la mémoire que pour les fonctions qu'il importe. `from steami import *` n'importe rien.
 - **La même forme pour toutes les classes.** Créer l'objet ne touche pas à la carte. `begin()` cherche le composant et renvoie `True` s'il répond, `False` sinon ; une lecture faite avant `begin()` l'appelle d'elle-même. Ensuite, `chip()` donne le nom du composant utilisé (par exemple `"BME280"`), `is_available()` dit si la fonction marche et `error()` donne la raison d'un échec : `"not on this board"` (la release n'a pas ce composant), `"no answer"` (le composant ne répond pas)…
-- **Une valeur à la place d'une mesure absente.** Si la fonction manque, les lectures ne lèvent pas d'erreur : elles renvoient une valeur donnée sur chaque page par fonction, le plus souvent `nan` (_not a number_), qui s'affiche `nan`. `math.isnan(valeur)` permet de la reconnaître. Une fonction qui a échoué n'est pas réessayée avant le redémarrage du programme.
+- **Une valeur à la place d'une mesure absente.** Si la fonction manque, les lectures ne lèvent pas d'erreur : elles renvoient une valeur donnée sur chaque page par fonction, le plus souvent `nan` (_not a number_), qui s'affiche `nan`. `math.isnan(valeur)` permet de la reconnaître. Une fonction qui a échoué n'est pas réessayée avant le redémarrage du programme, sauf le microphone quand la mémoire a manqué (voir [Microphone](./microphone#la-mémoire-et-larrêt)).
 - **Des messages codés.** La bibliothèque affiche une fois chaque problème, sur une ligne qui commence par `[STeaMi]` et finit par un code : `E10` quand un composant ne répond pas, `E20` quand la fonction n'existe pas sur cette release. Ce sont les mêmes codes qu'en Arduino (voir [Les messages](../../arduino/carte#les-messages)).
 
 ## Quel composant répond selon la release
@@ -43,6 +43,7 @@ Les capteurs dépendent de la release de la carte (voir [Révisions de la carte]
 | [Distance](./distance)                | `Distance`                   | VL53L1X                    | VL53L1X             |
 | [Lumière, couleur, gestes](./lumiere) | `Light`, `Color`, `Gesture`  | APDS-9960                  | aucun (message E20) |
 | [Batterie](./batterie)                | `Battery`                    | BQ27441                    | BQ27441             |
+| [Microphone](./microphone)            | `Microphone`                 | IMP34DT05                  | IMP34DT05           |
 
 La V1a et la V1b utilisent les mêmes composants. Une classe qui partage un composant avec une autre (`Accelerometer` et `Gyroscope`, par exemple) utilise le même pilote : il n'est créé qu'une fois.
 
@@ -60,23 +61,25 @@ Chaque page donne d'abord le programme de la couche `steami`, puis, dans sa dern
 - [Température, humidité, pression](./environnement) : les trois mesures et l'altitude, avec `Temperature`, `Humidity` et `Pressure`.
 - [Lumière, couleur et gestes](./lumiere) : la lumière, la couleur et les gestes de la main, avec `Light`, `Color` et `Gesture`, sur la V1a et la V1b seulement.
 - [Batterie](./batterie) : la charge, la tension et le courant de la batterie, avec `Battery`.
+- [Microphone](./microphone) : le niveau sonore, la fréquence dominante et les échantillons du son, avec `Microphone`, depuis le firmware v0.44.0.
 
 ## Calibration
 
-Trois calibrations peuvent être enregistrées dans la zone de configuration du DAPLink, une petite mémoire de la carte qui garde aussi son nom et sa révision (voir [SteamiConfig](../../daplink#steamiconfig)) :
+Quatre calibrations peuvent être enregistrées dans la zone de configuration du DAPLink, une petite mémoire de la carte qui garde aussi son nom et sa révision (voir [SteamiConfig](../../daplink#steamiconfig)) :
 
 | Clé  | Calibration                                   | Classes qui l'appliquent  |
 | ---- | --------------------------------------------- | ------------------------- |
 | `tc` | Température : gain et décalage, par composant | `Temperature`             |
 | `cm` | Magnétomètre                                  | `Compass`, `Magnetometer` |
 | `ca` | Décalages de l'accéléromètre, en g            | `Accelerometer`           |
+| `mi` | Décalage du niveau sonore, en dB              | `Microphone`              |
 
 Les classes appliquent ces calibrations d'elles-mêmes, une fois par composant, au premier usage, même quand la release est imposée par `Steami.begin("V1c")`. Il n'y a rien à écrire dans le programme. Celui-ci indique quelles calibrations la carte a reçues :
 
 ```python run
-from steami import Accelerometer, Compass, Steami, Temperature
+from steami import Accelerometer, Compass, Microphone, Steami, Temperature
 
-for fonction in (Temperature(), Accelerometer(), Compass()):
+for fonction in (Temperature(), Accelerometer(), Compass(), Microphone()):
     if fonction.begin():
         if Steami.calibrated(fonction.chip()):
             print(fonction.chip(), ": calibration appliquée")
@@ -89,13 +92,14 @@ for fonction in (Temperature(), Accelerometer(), Compass()):
 Sans calibration enregistrée, les mesures restent celles du composant. Deux réglages s'ajoutent dans le programme, sans rien enregistrer :
 
 - `Compass.calibrate()` et `Magnetometer.calibrate()` (voir [Boussole](./boussole)) ;
-- `Temperature.set_offset()` (voir [Température, humidité, pression](./environnement)).
+- `Temperature.set_offset()` (voir [Température, humidité, pression](./environnement)) ;
+- `Microphone.set_offset()` (voir [Microphone](./microphone#le-décalage-et-la-calibration)).
 
-Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration avec le module `steami_config` : ses exemples [`calibrate_temperature.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_temperature.py), [`calibrate_magnetometer.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_magnetometer.py) et [`calibrate_accelerometer.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_accelerometer.py) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la future page Stockage ([issue #20](https://github.com/steamicc/wiki_steami/issues/20)) décrira cet enregistrement ; en attendant, voir la section [SteamiConfig](../../daplink#steamiconfig) de la page DAPLink.
+Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration avec le module `steami_config` : ses exemples [`calibrate_temperature.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_temperature.py), [`calibrate_magnetometer.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_magnetometer.py), [`calibrate_accelerometer.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_accelerometer.py) et [`calibrate_microphone.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_microphone.py) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage#les-calibrations-des-capteurs) décrit cet enregistrement et ses précautions.
 
 ## Aller plus loin : les pilotes
 
-Chaque composant a son pilote dans micropython-steami-lib, inclus lui aussi dans le firmware. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, proximité, point de rosée… Tous suivent les mêmes [conventions](../conventions) : le constructeur prend le bus I²C interne, `I2C(1)`, puis des méthodes comme `temperature()`, `pressure_hpa()` ou `acceleration_g()`.
+Chaque composant a son pilote dans micropython-steami-lib, inclus lui aussi dans le firmware. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, proximité, point de rosée… Tous suivent les mêmes [conventions](../conventions) : le constructeur prend le bus I²C interne, `I2C(1)`, puis des méthodes comme `temperature()`, `pressure_hpa()` ou `acceleration_g()`. Seul le pilote du microphone, `im34dt05`, n'est pas sur le bus I²C : son constructeur ne prend aucun paramètre.
 
 | Pilote                                                                                  | Composant                           | Releases      | Exemples                                                                                        |
 | --------------------------------------------------------------------------------------- | ----------------------------------- | ------------- | ----------------------------------------------------------------------------------------------- |
@@ -107,6 +111,7 @@ Chaque composant a son pilote dans micropython-steami-lib, inclus lui aussi dans
 | [vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)     | Distance (temps de vol)             | V1a, V1b, V1c | [examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x/examples)   |
 | [apds9960](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/apds9960)   | Lumière, couleur, gestes, proximité | V1a, V1b      | [examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/apds9960/examples)  |
 | [bq27441](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bq27441)     | Jauge de batterie                   | V1a, V1b, V1c | [examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bq27441/examples)   |
+| [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)   | Microphone (IMP34DT05)              | V1a, V1b, V1c | [examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05/examples)  |
 
 Le README de chaque pilote, au lien de son nom, décrit toute son API.
 
@@ -120,13 +125,9 @@ Steami.calibrate(Chip.BME280)  # lui applique la calibration enregistrée, s'il 
 print(bme.dew_point())
 ```
 
-`Steami.wsen_hids()`, `wsen_pads()`, `apds9960()`, `vl53l1x()`, `ism330dl()`, `lis2mdl()` et `bq27441()` donnent de la même façon les autres pilotes partagés.
+`Steami.wsen_hids()`, `wsen_pads()`, `apds9960()`, `vl53l1x()`, `ism330dl()`, `lis2mdl()`, `bq27441()` et `imp34dt05()` donnent de la même façon les autres pilotes partagés. `Steami.imp34dt05()` démarre en plus le microphone et lui applique sa calibration (voir [Microphone](./microphone#avec-le-pilote-imp34dt05)).
 
 Les programmes des pilotes, tirés des exemples de la bibliothèque, sont donnés à la fin de chaque page par fonction.
-
-## Microphone
-
-Le microphone IMP34DT05 n'a pas encore de pilote dans le firmware MicroPython : cette page ne le couvre pas. En Arduino, voir la section [Microphone](../../arduino/capteurs/microphone).
 
 ## Voir aussi
 

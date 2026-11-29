@@ -27,4 +27,6 @@ Microphone MEMS avec sortie numérique PDM (Pulse Density Modulation).
 
 ## Voir aussi
 
+- [Driver MicroPython — im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)
+- [Microphone en MicroPython](/docs/software/micropython/capteurs/microphone) et [en Arduino](/docs/software/arduino/capteurs/microphone)
 - [Tous les capteurs](./)
