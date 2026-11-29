@@ -46,11 +46,11 @@ Le dépôt [codal-stm32](https://github.com/letssteam/codal-stm32), utilisé par
 | Ressource                                                                | Contenu                                     | État                                |
 | ------------------------------------------------------------------------ | ------------------------------------------- | ----------------------------------- |
 | [codal-stm32](https://github.com/letssteam/codal-stm32)                  | Support CODAL du STM32                      | Dernier commit en octobre 2024      |
-| [codal-steami-samples](https://github.com/steamicc/codal-steami-samples) | Exemples CODAL pour la carte STeaMi         | Plus maintenu, archivage prévu      |
-| [makecode-steami](https://github.com/steamicc/makecode-steami)           | Éditeur MakeCode de la STeaMi (blocs et JS) | Plus maintenu, archivage prévu      |
+| [codal-steami-samples](https://github.com/steamicc/codal-steami-samples) | Exemples CODAL pour la carte STeaMi         | Archivé le 2026-11-28               |
+| [makecode-steami](https://github.com/steamicc/makecode-steami)           | Éditeur MakeCode de la STeaMi (blocs et JS) | Archivé le 2026-11-28               |
 | `makecode.steami.cc`                                                     | Éditeur MakeCode en ligne                   | Hors ligne : le site ne répond plus |
 
-Les dépôts des exemples CODAL et de l'éditeur MakeCode ne sont plus maintenus et doivent être archivés sur GitHub. Une fois archivés, ils restent consultables en lecture seule, avec leur code et leur historique, mais ne reçoivent plus de modifications.
+Les dépôts des exemples CODAL et de l'éditeur MakeCode ne sont plus maintenus et sont archivés sur GitHub : ils restent consultables en lecture seule, avec leur code et leur historique, mais ne reçoivent plus de modifications. Les sources de l'opérateur FUS, qui venaient de codal-steami-samples, sont reprises dans DapLink-EasyFlash : voir [Sources de l'opérateur](/docs/manufacturing/preparation/fus#sources-de-lopérateur).
 
 ## Voir aussi
 
