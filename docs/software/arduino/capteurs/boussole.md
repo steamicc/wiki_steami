@@ -23,7 +23,7 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 <EssayerExemple id="CAPTEURS/Boussole" source="sample" />
 
-Au démarrage, sauf si une calibration `cm` est enregistrée sur la carte (voir [Calibrations](../carte#calibrations)), la boussole n'est pas calibrée et le cap affiché est faux : appuyer sur MENU, tourner lentement la carte dans tous les sens pendant les 12 secondes, puis la reposer à plat. Le programme ne s'endort pas une demi-seconde entre deux affichages : il lit les boutons toutes les 5 ms environ, sinon une tape brève sur MENU serait manquée (voir [Boutons et D-PAD](../io#boutons-et-d-pad)).
+Au démarrage, sauf si une calibration `cm` est enregistrée sur la carte (voir [Calibrations](../carte#calibrations)), la boussole n'est pas calibrée et le cap affiché est faux : appuyer sur MENU, tourner lentement la carte dans tous les sens pendant les 12 secondes, puis la reposer à plat. Le programme ne s'endort pas une demi-seconde entre deux affichages : il lit les boutons toutes les 5 ms environ, si bien que la calibration commence dès l'appui. D'après le code de la bibliothèque, une tape brève sur MENU ne serait pas perdue avec une boucle plus lente : la lecture suivante la retrouve (voir [Les appuis brefs entre deux appels](../io#les-appuis-brefs-entre-deux-appels)). Pour la même raison, un appui sur MENU pendant la calibration est gardé : à la fin, le programme lance une seconde calibration de 12 secondes.
 
 `SteamiCompass` donne le cap de la carte tenue à plat, écran vers le haut :
 
