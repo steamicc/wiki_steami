@@ -238,7 +238,7 @@ Microphone: IMP34DT05
 50.4 dB SPL, peak 210, 103 Hz
 ```
 
-Un son de 1 kHz joué par le haut-parleur de l'ordinateur donne alors des lignes comme `68.1 dB SPL, peak 1023, 999 Hz`. Les valeurs en dB SPL sont des **estimations**, non étalonnées : elles ne remplacent pas un sonomètre (voir plus bas). Sous 50 dB SPL, la ligne s'arrête après le pic, sans fréquence. Près de ce seuil, la fréquence change d'une ligne à l'autre : elle suit le bruit de fond, comme ici le ronflement de l'ordinateur, autour de 100 Hz.
+Un son de 1 kHz joué par le haut-parleur de l'ordinateur donne alors des lignes comme `68.1 dB SPL, peak 1023, 999 Hz`. Les valeurs en dB SPL sont des **estimations** : sans étalonnage de la carte, elles ne remplacent pas un sonomètre (voir plus bas). Sous 50 dB SPL, la ligne s'arrête après le pic, sans fréquence. Près de ce seuil, la fréquence change d'une ligne à l'autre : elle suit le bruit de fond, comme ici le ronflement de l'ordinateur, autour de 100 Hz.
 
 Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`, puis `No microphone: no answer`, et plus rien ensuite.
 
@@ -253,7 +253,11 @@ Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophon
 - `read()` donne le niveau de la dernière fenêtre terminée, en dB SPL, et `peak()` le plus fort échantillon de la même fenêtre, en valeur absolue, de 0 à 32768. Le premier appel après `begin()` attend la fin de la première fenêtre ; les suivants n'attendent jamais.
 - `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie la fréquence la plus forte, en hertz. Elle renvoie `NAN` quand ce son reste sous 50 dB SPL ; un argument change ce seuil, par exemple `frequency(60)`. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit.
 
-`read()` part du niveau en dBFS du signal numérique et le convertit en dB SPL avec la sensibilité donnée par la fiche technique (−26 dBFS pour 94 dB SPL) et le volume du driver. Le résultat n'est pas étalonné : la sensibilité varie d'un microphone à l'autre, et un sonomètre pondère les fréquences comme l'oreille, ce que la classe ne fait pas. `setOffset(dB)` ajoute une correction fixe aux lectures de `read()`, par exemple après comparaison avec un vrai sonomètre ; elle n'est gardée qu'en mémoire, jusqu'au redémarrage de la carte. `dbfs()` donne le niveau en dBFS, sans conversion.
+`read()` part du niveau en dBFS du signal numérique et le convertit en dB SPL avec la sensibilité donnée par la fiche technique (−26 dBFS pour 94 dB SPL) et le volume du driver. Ce résultat n'est pas étalonné : la sensibilité varie d'un microphone à l'autre, et un sonomètre pondère les fréquences comme l'oreille, ce que la classe ne fait pas.
+
+Depuis la version 0.49.0 de la bibliothèque, la carte peut garder un décalage d'étalonnage. L'exemple `calibrate_microphone` des [exemples STEAMI_CONFIG](./steami-config) compare le niveau mesuré à celui d'un sonomètre de référence, puis enregistre la différence dans la zone de configuration du DAPLink, sous la clé `mi`. Au premier démarrage du microphone, `begin()` lit ce décalage et l'ajoute ensuite à chaque `read()`. Sans étalonnage enregistré, ou avec une version plus ancienne, `read()` donne l'estimation seule.
+
+`setOffset(dB)` ajoute une correction fixe à `read()`, par-dessus le décalage enregistré. Elle n'est gardée qu'en mémoire, jusqu'au redémarrage de la carte. `dbfs()` donne le niveau en dBFS, sans conversion ni décalage.
 
 Quand `begin()` échoue, `levelReady()` renvoie toujours `false` : la boucle n'écrit rien. `read()` renverrait `NAN`, et `frequency()` aussi.
 
@@ -516,7 +520,7 @@ Pour faire de cette liste un vrai menu, tester `selected` dans le programme quan
 
 **Ce qu'on observe** : un sonomètre sur l'écran. L'anneau de [ScreenGauge](#screengauge) suit le bord de l'écran, de `30` à `100` : il se remplit de gris clair en proportion du niveau sonore, et passe au rouge au-dessus de 85 dB. À l'intérieur, `Sound level` en haut, le niveau en grands chiffres blancs, par exemple `55.3`, avec `dB` en dessous, et `IMP34DT05` en gris foncé en bas. L'image est refaite environ quatre fois par seconde sur une V1c. Une voix près de la carte remplit l'anneau ; dans le silence, il redescend. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, et le rouge y devient un gris.
 
-Comme pour [Microphone](#microphone), le niveau est une estimation en dB SPL, non étalonnée. Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur la V1c des photos, posée à côté d'un ordinateur allumé, le calme donne 50 à 55 dB.
+Comme pour [Microphone](#microphone), le niveau est une estimation en dB SPL, corrigée seulement si la carte a reçu un étalonnage. Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur la V1c des photos, posée à côté d'un ordinateur allumé, le calme donne 50 à 55 dB.
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis le message `E10` de `SteamiMicrophone` si le microphone n'envoie aucun son (voir [Microphone](#microphone)) : l'anneau reste alors vide, l'écran affiche `--` à la place du niveau, sans nom en bas.
 
