@@ -1,4 +1,8 @@
+<!-- cspell:ignore behaviour worktree -->
+
 # Vérifier le DAPLink depuis le bouton « Essayer » — plan de réalisation
+
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -45,6 +49,8 @@
 ---
 
 ### Task 1: Decision and page store (`daplink.mjs`)
+
+**Réalisé par PR** [wiki_steami#258](https://github.com/steamicc/wiki_steami/pull/258).
 
 **Files:**
 
@@ -102,6 +108,8 @@
 
 ### Task 2: Raw `0x9F` reply and serial number in `carte.mjs`
 
+**Réalisé par PR** [wiki_steami#258](https://github.com/steamicc/wiki_steami/pull/258).
+
 **Files:**
 
 - Modify: `src/components/EssayerExemple/carte.mjs`: add next to `lireVersionDaplink` (around l.548-560), and to the exported `carte` object (l.588-602).
@@ -124,6 +132,8 @@
 - [ ] **Step 5: Commit.** `git commit -m "feat(software): réponse brute de la version du DAPLink et numéro de série de la carte"`.
 
 ### Task 3: Box under the Arduino « Essayer » block, and the doc sentence
+
+**Réalisé par PR** [wiki_steami#258](https://github.com/steamicc/wiki_steami/pull/258).
 
 **Files:**
 

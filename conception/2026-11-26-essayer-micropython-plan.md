@@ -1,5 +1,7 @@
 # Essayer le code MicroPython du wiki sur la carte — plan de réalisation
 
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
+
 > **Pour les agents :** sous-skill requis : superpowers:subagent-driven-development
 > (recommandé) ou superpowers:executing-plans, tâche par tâche. Les étapes
 > utilisent des cases à cocher (`- [ ]`).
@@ -61,6 +63,8 @@ plugin remark ajoute le composant sous les blocs exécutables.
 
 ### Task 1: essai jetable sur la carte (porte d'entrée)
 
+**Réalisé sans PR** (essai jetable, rien n'est commité) : conclusion dans le [commentaire du 2026-11-26 de l'issue wiki_steami#233](https://github.com/steamicc/wiki_steami/issues/233#issuecomment-7203762288).
+
 **Fichiers :** scratchpad uniquement (rien n'est commité).
 
 **Interfaces :**
@@ -88,6 +92,8 @@ plugin remark ajoute le composant sous les blocs exécutables.
       s'arrêter et revenir à la conception (approche B).
 
 ### Task 2: la lib grave sa version dans le firmware
+
+**Réalisé par PR** [micropython-steami-lib#453](https://github.com/steamicc/micropython-steami-lib/pull/453).
 
 **Dépôt :** `steamicc/micropython-steami-lib` (issue à créer, commits en anglais,
 fusion squash).
@@ -134,6 +140,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 
 ### Task 3: épingler le firmware MicroPython et le DAPLink dans le wiki
 
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
+
 **Fichiers :**
 
 - Créer : `micropython.json`, `daplink.json`, `scripts/fetch-firmwares.sh`
@@ -174,6 +182,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 - [ ] **Étape 6 :** commit `feat(configs): épingler le firmware MicroPython et le DAPLink` ; PR.
 
 ### Task 4: protocole REPL brut
+
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
 
 **Fichiers :**
 
@@ -220,6 +230,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 
 ### Task 5: décisions (firmware, DAPLink, carte muette)
 
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
+
 **Fichiers :**
 
 - Créer : `src/components/EssayerMicroPython/logique.mjs`
@@ -247,6 +259,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 - [ ] **Étape 5 :** commit `feat(software): décisions de mise à jour pour MicroPython` (même PR que la tâche 6 ou séparée).
 
 ### Task 6: la connexion partagée sait écrire, flasher un firmware et lire le DAPLink
+
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
 
 **Fichiers :**
 
@@ -280,6 +294,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 - [ ] **Étape 5 :** commit `feat(software): écriture série, firmware et version DAPLink dans la connexion partagée` ; PR.
 
 ### Task 7: composant `EssayerMicroPython`
+
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
 
 **Fichiers :**
 
@@ -315,6 +331,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 - [ ] **Étape 5 :** commit `feat(software): composant EssayerMicroPython` ; PR.
 
 ### Task 8: blocs exécutables (plugin remark et CI)
+
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
 
 **Fichiers :**
 
@@ -355,6 +373,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 
 ### Task 9: page d'explication et marquage des pages
 
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
+
 **Fichiers :**
 
 - Créer : `docs/software/micropython/essayer.md`
@@ -371,6 +391,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 
 ### Task 10: robot de suivi des releases
 
+**Réalisé par PR** [wiki_steami#235](https://github.com/steamicc/wiki_steami/pull/235).
+
 **Fichiers :**
 
 - Créer : `.github/workflows/suivre-micropython.yml`
@@ -385,6 +407,8 @@ def test_write_version_rejects_bad_tag(tmp_path):
 - [ ] **Étape 3 :** commit `ci(configs): robot de suivi du firmware MicroPython` ; PR.
 
 ### Task 11: vérification de bout en bout
+
+**Réalisé sans PR** : essai de bout en bout consigné dans le [commentaire du 2026-11-27 de l'issue wiki_steami#233](https://github.com/steamicc/wiki_steami/issues/233#issuecomment-7210036050), corrections qui en découlent par [wiki_steami#245](https://github.com/steamicc/wiki_steami/pull/245). D'après ce commentaire, la mise à jour du DAPLink et le débranchement de la carte en cours de route n'ont pas été essayés.
 
 - [ ] **Étape 1 :** avec l'utilisateur (la fenêtre de choix WebUSB de Chrome
       demande un clic humain), sur la V1c (créneau), avec `npm run serve` :

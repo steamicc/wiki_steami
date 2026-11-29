@@ -1,5 +1,7 @@
 # Exemples Arduino à essayer depuis le wiki — plan d'implémentation
 
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Chaque exemple Arduino du paquet STeaMi est expliqué sur le wiki, avec son code, un bouton Téléverser (WebUSB) et la console série, ou le téléchargement du `.bin` hors Chrome/Edge.
@@ -38,6 +40,8 @@
 
 ### Task 1: Compiler les exemples en `.bin` et construire l'archive
 
+**Réalisé par PR** [arduino-steami-lib#262](https://github.com/steamicc/arduino-steami-lib/pull/262).
+
 **Files:**
 
 - Modify: `scripts/compile-package-examples.sh` (option `--output-dir DIR`)
@@ -60,6 +64,8 @@
 - [ ] **Step 5: Commit** `feat(tooling): build an archive of compiled package examples`
 
 ### Task 2: Workflow d'archive, appelé par la publication et à relancer sur un tag
+
+**Réalisé par PR** [arduino-steami-lib#262](https://github.com/steamicc/arduino-steami-lib/pull/262) ; release de distribution créée en brouillon, pour y joindre l'archive malgré les releases immuables, par [arduino-steami-lib#268](https://github.com/steamicc/arduino-steami-lib/pull/268).
 
 **Files:**
 
@@ -89,6 +95,8 @@ Déroulé du workflow (`workflow_call` input `tag` + `workflow_dispatch` input `
 
 ### Task 3: Épinglage et récupération des exemples
 
+**Réalisé par PR** [wiki_steami#182](https://github.com/steamicc/wiki_steami/pull/182).
+
 **Files:**
 
 - Create: `exemples-arduino.json`, `scripts/fetch-arduino-examples.sh`
@@ -104,6 +112,8 @@ Déroulé du workflow (`workflow_call` input `tag` + `workflow_dispatch` input `
 - [ ] **Step 4: Commit** `ci(software): récupérer les exemples Arduino épinglés au build`
 
 ### Task 4: Contrôle de cohérence explications ↔ exemples
+
+**Réalisé par PR** [wiki_steami#182](https://github.com/steamicc/wiki_steami/pull/182).
 
 **Files:**
 
@@ -124,6 +134,8 @@ Règles (spec §5) : un `<EssayerExemple id="X" />` d'une page doit exister dans
 - [ ] **Step 5: Commit** `ci(software): vérifier que chaque exemple Arduino est expliqué`
 
 ### Task 5: Composant `<EssayerExemple>`
+
+**Réalisé par PR** [wiki_steami#182](https://github.com/steamicc/wiki_steami/pull/182).
 
 **Files:**
 
@@ -146,6 +158,8 @@ Règles (spec §5) : un `<EssayerExemple id="X" />` d'une page doit exister dans
 
 ### Task 6: Pages index et VL53L1X (pilote)
 
+**Réalisé par PR** [wiki_steami#182](https://github.com/steamicc/wiki_steami/pull/182) ; ton neutre de la page pilote repris par [wiki_steami#183](https://github.com/steamicc/wiki_steami/pull/183).
+
 **Files:**
 
 - Create: `docs/software/arduino/exemples/index.md`, `docs/software/arduino/exemples/vl53l1x.md`, `docs/software/arduino/exemples/_category_.json` (ou entrée dans `sidebars.js`, selon le mécanisme déjà utilisé pour `docs/software/arduino/`)
@@ -161,6 +175,8 @@ Règles (spec §5) : un `<EssayerExemple id="X" />` d'une page doit exister dans
 
 ### Task 7: Page d'exemples d'un composant (répétée)
 
+**Réalisé par PR**, une par composant : BME280 [wiki_steami#202](https://github.com/steamicc/wiki_steami/pull/202), GC9A01 [wiki_steami#200](https://github.com/steamicc/wiki_steami/pull/200), STEAMI_BOARD [wiki_steami#203](https://github.com/steamicc/wiki_steami/pull/203), ISM330DL [wiki_steami#204](https://github.com/steamicc/wiki_steami/pull/204), LIS2MDL [wiki_steami#205](https://github.com/steamicc/wiki_steami/pull/205), BQ27441 [wiki_steami#206](https://github.com/steamicc/wiki_steami/pull/206), MCP23009E [wiki_steami#207](https://github.com/steamicc/wiki_steami/pull/207), BLE [wiki_steami#208](https://github.com/steamicc/wiki_steami/pull/208), DAPLINK_FLASH [wiki_steami#209](https://github.com/steamicc/wiki_steami/pull/209), STEAMI_CONFIG [wiki_steami#210](https://github.com/steamicc/wiki_steami/pull/210), SSD1327 [wiki_steami#214](https://github.com/steamicc/wiki_steami/pull/214), APDS9960 [wiki_steami#211](https://github.com/steamicc/wiki_steami/pull/211), WSEN-HIDS [wiki_steami#212](https://github.com/steamicc/wiki_steami/pull/212), WSEN-PADS [wiki_steami#213](https://github.com/steamicc/wiki_steami/pull/213).
+
 Ordre : BME280, GC9A01, STEAMI_BOARD, ISM330DL, LIS2MDL, BQ27441, MCP23009E, BLE, DAPLINK_FLASH, STEAMI_CONFIG (V1c d'abord), puis SSD1327, APDS9960, WSEN-HIDS, WSEN-PADS. Fichier `docs/software/arduino/exemples/<composant-minuscules>.md` (`wsen-hids.md`, `steami-board.md`, `daplink-flash.md`, `steami-config.md`).
 
 - [ ] **Step 1:** Rédiger la page sur le modèle validé de `vl53l1x.md` ; `data_logger` (DAPLINK_FLASH) avec un encart `:::info` sur `LOG.CSV` ; exemples BLE à plusieurs cartes : **Matériel** le dit.
@@ -174,11 +190,15 @@ Ordre : BME280, GC9A01, STEAMI_BOARD, ISM330DL, LIS2MDL, BQ27441, MCP23009E, BLE
 
 ### Task 8: Liens « ▶ Essayer sur la carte »
 
+**Réalisé par PR** [arduino-steami-lib#273](https://github.com/steamicc/arduino-steami-lib/pull/273) (étape 1, README des drivers) et [wiki_steami#220](https://github.com/steamicc/wiki_steami/pull/220) (étape 2, liens du wiki).
+
 - [ ] **Step 1 (bibliothèque, une PR) :** dans le README de chaque driver ayant des exemples (`lib/<driver>/README.md`), une colonne ou un lien « ▶ Try it on the board » par exemple vers `https://wiki.steami.cc/docs/software/arduino/exemples/<composant>#<nom-minuscules>` ; seulement pour les composants dont la page est fusionnée. Commit `docs(<driver>): link examples to the wiki try-it pages` (un commit par driver ou un seul `docs: …`).
 - [ ] **Step 2 (wiki) :** `docs/software/arduino/capteurs.md` : un lien vers la page d'exemples de chaque capteur. Commit `docs(software): liens vers les pages d'exemples`.
 - [ ] **Step 3: Vérifier** chaque URL ajoutée (build du wiki sans lien cassé ; ancres présentes dans `build/`).
 
 ### Task 9: Robot `suivre-exemples-arduino.yml`
+
+**Réalisé par PR** [wiki_steami#221](https://github.com/steamicc/wiki_steami/pull/221) ; jeton de la GitHub App et fusion automatique ajoutés par [wiki_steami#228](https://github.com/steamicc/wiki_steami/pull/228).
 
 **Files:** Create `.github/workflows/suivre-exemples-arduino.yml` (wiki), modèle : `.github/workflows/suivre-paquet.yml` de `steamicc/arduino-steami-devcontainer`.
 

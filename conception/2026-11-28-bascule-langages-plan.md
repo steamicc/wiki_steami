@@ -1,5 +1,7 @@
 # Bascule MicroPython / Arduino et rapport de parité : plan de réalisation
 
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
+
 > **Pour les agents qui exécutent :** compétence requise : superpowers:subagent-driven-development (ou superpowers:executing-plans). Les étapes se cochent (`- [ ]`).
 
 **But :** faire converger les arbres `docs/software/micropython/` et `docs/software/arduino/`, puis afficher un sélecteur « MicroPython | Arduino » sur les pages jumelles et publier un rapport de parité.
@@ -34,6 +36,8 @@
 
 ### Tâche A1 : redirections permanentes
 
+**Réalisé par PR** [wiki_steami#398](https://github.com/steamicc/wiki_steami/pull/398).
+
 **Fichiers :**
 
 - Créer : `redirections.js` (racine du dépôt) : `module.exports = [{ from: '/docs/software/…', to: '/docs/software/…' }, …]`
@@ -49,6 +53,8 @@
 - [ ] **Étape 5 :** commit `build(configs): redirections permanentes des pages déplacées`.
 
 ### Tâche A2 : déplacer les pages et réparer les liens
+
+**Réalisé par PR** [wiki_steami#398](https://github.com/steamicc/wiki_steami/pull/398).
 
 **Fichiers :**
 
@@ -71,6 +77,8 @@
 
 ### Tâche A3 : vérifier les redirections avec l'ancre
 
+**Réalisé par PR** [wiki_steami#398](https://github.com/steamicc/wiki_steami/pull/398) ; test lancé dans la CI après le build par [wiki_steami#400](https://github.com/steamicc/wiki_steami/pull/400).
+
 **Fichiers :** test `scripts/redirections-build.test.mjs` (lancé après un build, ignoré si `build/` manque).
 
 - [ ] **Étape 1 :** test : pour chaque entrée de `redirections.js`, `build/<from>/index.html` existe et son script de redirection ajoute `location.hash` (et `location.search`) à l'adresse cible.
@@ -85,6 +93,8 @@
 ## Partie B : sélecteur et rapport (une PR)
 
 ### Tâche B1 : script de parité
+
+**Réalisé par PR** [wiki_steami#403](https://github.com/steamicc/wiki_steami/pull/403) ; robustesse du script reprise par [wiki_steami#418](https://github.com/steamicc/wiki_steami/pull/418).
 
 **Fichiers :**
 
@@ -114,6 +124,8 @@
 
 ### Tâche B2 : sélecteur
 
+**Réalisé par PR** [wiki_steami#403](https://github.com/steamicc/wiki_steami/pull/403) ; composant ajusté par [wiki_steami#418](https://github.com/steamicc/wiki_steami/pull/418).
+
 **Fichiers :**
 
 - Créer : `src/components/BasculeLangage/index.js`, `src/components/BasculeLangage/logique.mjs`, `src/components/BasculeLangage/logique.test.mjs`, `src/components/BasculeLangage/styles.module.css`
@@ -129,6 +141,8 @@
 
 ### Tâche B3 : annotations et liens vers le rapport
 
+**Réalisé par PR** [wiki_steami#403](https://github.com/steamicc/wiki_steami/pull/403).
+
 **Fichiers :** front matter `jumelle: aucune` de `micropython/essayer.md`, `micropython/avance.md`, `arduino/premiers-programmes.md`, `arduino/contribuer.md` ; `parite_sections_seules` sur les pages où le premier rapport montre une section voulue d'un seul côté (par exemple « De MicroPython à Arduino ») ; un lien « Parité MicroPython / Arduino » en bas de `micropython/index.md` et `arduino/index.md`.
 
 - [ ] **Étape 1 :** poser les annotations, relancer `npm run build`, lire le rapport : plus aucune page « voulue seule » dans la liste des pages sans jumelle.
@@ -143,6 +157,8 @@
 
 ### Tâche C1 : tuteur IA du starter
 
+**Réalisé par PR** [arduino-steami-starter#28](https://github.com/steamicc/arduino-steami-starter/pull/28).
+
 **Fichiers (steamicc/arduino-steami-starter) :** `AGENTS.md`, `.github/copilot-instructions.md` (contenus identiques à garder identiques), `.agents/skills/approfondir-une-notion/SKILL.md`.
 
 - [ ] **Étape 1 :** remplacer les adresses déplacées (premier-essai, installation, outils/codespace…) et ajouter les nouvelles pages Arduino (`capteurs/…`, `io`, `stockage`, `communication`) là où le tuteur liste les pages ; vérifier `diff AGENTS.md .github/copilot-instructions.md` vide.
@@ -150,6 +166,8 @@
 - [ ] **Étape 3 :** issue + PR dans le starter, CI verte, fusion, sessions prévenues.
 
 ### Tâche C2 : lien du flasher du devcontainer
+
+**Réalisé par PR** [arduino-steami-devcontainer#72](https://github.com/steamicc/arduino-steami-devcontainer/pull/72).
 
 Fait par la session « Petites corrections » (`.devcontainer/source/flasher/index.html`, l. 52) une fois la nouvelle adresse de `codespace` fusionnée : lui envoyer l'adresse exacte, ancre comprise.
 
@@ -161,20 +179,28 @@ Voir la section « Partie D » de la conception.
 
 ### Tâche D1 : table des segments (validée par le mainteneur avant toute réalisation)
 
+**Réalisation non retrouvée** : aucune table des segments n'a été trouvée dans le dépôt, ses issues ou ses PR.
+
 - [ ] Lister tous les segments d'adresse des 148 pages (dossiers et noms de fichiers) avec, pour chacun, le nom anglais (source) et le nom français (`slug`). Exemples : `software` / `logiciel`, `hardware` / `materiel`, `overview` / `presentation`, `design` / `conception`, `manufacturing` / `fabrication`, `sensors` / `capteurs`, `tools` / `outils`.
 - [ ] Faire valider la table par le mainteneur.
 
 ### Tâche D2 : infrastructure i18n
+
+**Non réalisé** : sur `main`, `docusaurus.config.js` n'a que la locale `fr` ; le plan place cette tâche après la validation de la table D1.
 
 - [ ] `docusaurus.config.js` : `i18n` (`defaultLocale: 'fr'`, `locales: ['fr', 'en']`), sélecteur de langue dans la barre de navigation ; `npm run write-translations -- --locale en` pour le squelette des textes de l'interface.
 - [ ] Build des deux langues vert. Une page non traduite s'affiche sous `/en/` en français.
 
 ### Tâche D3 : renommage des sources et slugs français
 
+**Non réalisé** : sur `main`, les dossiers de `docs/software/` gardent leurs noms français (`capteurs`, `outils`) et `scripts/i18n-slugs.mjs` n'existe pas.
+
 - [ ] Script `scripts/i18n-slugs.mjs` (avec tests `node --test`) qui applique la table : `git mv` des dossiers et fichiers vers les noms anglais, `slug` français dans le front matter de chaque page, entrées de redirection des adresses actuelles vers les adresses françaises.
 - [ ] Liens internes réparés jusqu'au build vert (`onBrokenLinks` et `onBrokenAnchors` à `throw`) ; robots et scripts qui citent des chemins mis à jour (relecture par la session « Unification CI ») ; parité (partie B) adaptée aux adresses publiées.
 - [ ] Test des redirections avec ancre (comme A3) sur toutes les anciennes adresses.
 
 ### Tâche D4 : liens hors du wiki
+
+**Non réalisé** : les adresses françaises de la tâche D3 n'existent pas encore.
 
 - [ ] Mettre à jour les liens des README des bibliothèques (`Try it`), du starter, du devcontainer et du flasher vers les nouvelles adresses françaises, en coordination avec les sessions qui portent ces dépôts.

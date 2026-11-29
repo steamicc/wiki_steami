@@ -2,6 +2,8 @@
 
 # Croquis Arduino du wiki dans arduino-steami-sample — plan de réalisation
 
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal :** les croquis Arduino des pages du wiki vivent dans `steamicc/arduino-steami-sample`, qui les compile et publie une archive de `.bin` ; le wiki les inclut par `file=` avec le bouton **Téléverser** ; un croquis écrit en ligne et marqué `sample=` est repris par un robot puis converti.
@@ -42,10 +44,14 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 
 ### Task 0: Prérequis (utilisateur et contrôleur)
 
+**Réalisé sans PR** : prérequis de [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6), dont la description dit que le secret `RELEASE_APP_SECRET` est autorisé pour le dépôt et que les croquis de #3 et #4 sont crédités par `Co-authored-by`.
+
 - [ ] **Step 1 :** l'utilisateur autorise `arduino-steami-sample` sur le secret d'organisation `RELEASE_APP_SECRET`.
 - [ ] **Step 2 :** le contrôleur clone le dépôt, crée la branche, et relève l'adresse de commit d'Aline Dumont dans les commits des PR #3 et #4 (`gh pr view 3 --json commits`) pour le `Co-authored-by`.
 
 ### Task 1: Structure, licence, reprise de #3 et #4
+
+**Réalisé par PR** [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6).
 
 **Files :**
 
@@ -61,6 +67,8 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 - [ ] **Step 3 :** commit `feat: Restructure the repository for the wiki sketches.` avec `Co-authored-by: <Aline Dumont>` pour les deux croquis repris (ou un commit par croquis repris).
 
 ### Task 2: Compilation locale et CI
+
+**Réalisé par PR** [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6).
 
 **Files :**
 
@@ -80,6 +88,8 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 
 ### Task 3: Release et archive
 
+**Réalisé par PR** [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6).
+
 **Files :**
 
 - Create : `.releaserc.json`, `.github/workflows/release.yml`, `.github/workflows/examples-archive.yml`, `scripts/build-examples-archive.py`, `scripts/tests/test_build_examples_archive.py`, `package.json` (dépendances semantic-release, versions copiées d'arduino-steami-lib)
@@ -96,6 +106,8 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 
 ### Task 4: Migration des croquis de Capteurs et Écran
 
+**Réalisé par PR** [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6).
+
 **Files :**
 
 - Create : `examples/CAPTEURS/<Nom>/<Nom>.ino` (18 croquis), `examples/ECRAN/<Nom>/<Nom>.ino` (4 croquis)
@@ -110,6 +122,8 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 
 ### Task 5: Mise en service (contrôleur et utilisateur)
 
+**Réalisé par PR** [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6) ; les issues et PR #1 à #4 du sample sont fermées avec un renvoi à #6, le ruleset du dépôt exige la vérification `compile`, et la release `v1.0.0` est publiée avec `steami-exemples-v1.0.0.zip` (relevé par `gh` le 2026-11-29).
+
 - [ ] **Step 1 :** pousser `feat/wiki-sketches`, ouvrir la PR (Closes #5), vérifier la CI `compile` verte.
 - [ ] **Step 2 :** l'utilisateur fusionne (squash) ; le contrôleur commente puis ferme #1, #2, #3, #4 avec un renvoi à la PR et à la reprise créditée.
 - [ ] **Step 3 :** l'utilisateur ajoute un ruleset au dépôt qui exige la vérification `compile` (le contrôleur fournit le nom exact et vérifie par `gh api repos/steamicc/arduino-steami-sample/rules/branches/main`).
@@ -122,6 +136,8 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-sample` partie de `main` (après fusion de la conception).
 
 ### Task 6: Épinglage et récupération du sample
+
+**Réalisé par PR** [wiki_steami#259](https://github.com/steamicc/wiki_steami/pull/259).
 
 **Files :**
 
@@ -140,6 +156,8 @@ Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-
 
 ### Task 7: Bouton à deux sources
 
+**Réalisé par PR** [wiki_steami#259](https://github.com/steamicc/wiki_steami/pull/259).
+
 **Files :**
 
 - Modify : `src/components/EssayerExemple/logique.mjs`, `logique.test.mjs`, `index.js`
@@ -153,6 +171,8 @@ Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-
 - [ ] **Step 5 :** commit `feat(software): bouton Téléverser pour les croquis d'arduino-steami-sample`.
 
 ### Task 8: Lint multi-source
+
+**Réalisé par PR** [wiki_steami#259](https://github.com/steamicc/wiki_steami/pull/259).
 
 **Files :**
 
@@ -169,6 +189,8 @@ Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-
 
 ### Task 9: Robot de suivi du sample
 
+**Réalisé par PR** [wiki_steami#259](https://github.com/steamicc/wiki_steami/pull/259).
+
 **Files :**
 
 - Create : `.github/workflows/suivre-croquis-sample.yml` (jumeau de `suivre-exemples-arduino.yml`, ou matrice si le diff reste lisible)
@@ -182,6 +204,8 @@ Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-
 - [ ] **Step 3 :** commit `ci(configs): robot de suivi des croquis d'arduino-steami-sample`.
 
 ### Task 10: Pages Capteurs et Écran
+
+**Réalisé par PR** [wiki_steami#259](https://github.com/steamicc/wiki_steami/pull/259) ; en-têtes des croquis alignés sur la séparation Capteurs / Écran par [arduino-steami-sample#8](https://github.com/steamicc/arduino-steami-sample/pull/8).
 
 **Files :**
 
@@ -200,6 +224,8 @@ Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-
 
 ### Task 11: Essai sur la V1c (contrôleur)
 
+**Réalisé par PR** [wiki_steami#259](https://github.com/steamicc/wiki_steami/pull/259) (essai sur la V1c décrit dans sa description).
+
 - [ ] **Step 1 :** créneau auprès de wiki-steami-71 ; build et serveur local ; Chrome sous Xvfb.
 - [ ] **Step 2 :** sur les pages Capteurs et Écran : téléverser `CAPTEURS/Distance`, `CAPTEURS/Meteo`, `ECRAN/EcranHumidite`, `ECRAN/EcranDriverGc9a01` ; lire la console et photographier l'écran. Attendu : sorties et affichages conformes au texte des pages.
 - [ ] **Step 3 :** remettre battery_status, rendre la carte. Pousser, PR (Refs #251), l'utilisateur fusionne.
@@ -211,6 +237,8 @@ Worktree : `/home/nedjar/sandbox/wiki_steami-pile-radio`, branche `feat/croquis-
 Branche `feat/croquis-robot` partie de `main` après la livraison 2.
 
 ### Task 12: Marquage et vérification des croquis en ligne
+
+**Réalisé par PR** [wiki_steami#260](https://github.com/steamicc/wiki_steami/pull/260).
 
 **Files :**
 
@@ -229,6 +257,8 @@ Branche `feat/croquis-robot` partie de `main` après la livraison 2.
 
 ### Task 13: Robot page → sample
 
+**Réalisé par PR** [wiki_steami#260](https://github.com/steamicc/wiki_steami/pull/260).
+
 **Files :**
 
 - Create : `.github/workflows/croquis-vers-sample.yml`, `scripts/croquis-vers-sample.py`, tests dans `scripts/tests/test_croquis_en_ligne.py`
@@ -244,6 +274,8 @@ Branche `feat/croquis-robot` partie de `main` après la livraison 2.
 
 ### Task 14: Conversion dans la PR d'épinglage
 
+**Réalisé par PR** [wiki_steami#260](https://github.com/steamicc/wiki_steami/pull/260).
+
 **Files :**
 
 - Create : `scripts/convertir-croquis.py`, tests dans `scripts/tests/test_croquis_en_ligne.py`
@@ -258,6 +290,8 @@ Branche `feat/croquis-robot` partie de `main` après la livraison 2.
 - [ ] **Step 5 :** commit `ci(configs): conversion des croquis en ligne dans la PR d'épinglage`.
 
 ### Task 15: Essai de bout en bout (contrôleur et utilisateur)
+
+**Réalisé par PR** [wiki_steami#260](https://github.com/steamicc/wiki_steami/pull/260), puis [arduino-steami-sample#11](https://github.com/steamicc/arduino-steami-sample/pull/11) (PR du robot, 9 croquis) et [wiki_steami#263](https://github.com/steamicc/wiki_steami/pull/263) (épinglage avec conversion) ; essai de `PREMIERS/ClignoterLed` sur une V1c consigné dans le [commentaire de clôture de l'issue wiki_steami#251](https://github.com/steamicc/wiki_steami/issues/251#issuecomment-7227305390).
 
 - [ ] **Step 1 :** pousser, PR (Closes #251), l'utilisateur fusionne.
 - [ ] **Step 2 :** le robot de la Tâche 13 ouvre la PR du sample avec les 6 croquis PREMIERS et CARTE ; sa CI compile ; l'utilisateur fusionne ; la release suit.
