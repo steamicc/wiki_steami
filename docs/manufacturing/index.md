@@ -4,6 +4,18 @@ sidebar_position: 1
 ---
 
 import TOCInline from '@theme/TOCInline';
+import CodeBlock from '@theme/CodeBlock';
+import daplink from '@site/daplink.json';
+import micropython from '@site/micropython.json';
+
+export const dap = daplink.release;
+export const dapTag = `https://github.com/steamicc/DAPLink/releases/tag/${dap}`;
+export const dapBl = `https://github.com/steamicc/DAPLink/releases/download/${dap}/stm32f103xb_bl.bin`;
+export const dapIf = `https://github.com/steamicc/DAPLink/releases/download/${dap}/stm32f103xb_steami32_if_crc.bin`;
+export const mpy = micropython.version;
+export const mpyTag = `https://github.com/steamicc/micropython-steami-lib/releases/tag/${mpy}`;
+export const mpyFichier = `steami-micropython-firmware-${mpy}.bin`;
+export const mpyBin = `https://github.com/steamicc/micropython-steami-lib/releases/download/${mpy}/${mpyFichier}`;
 
 # Fabrication : préparer et qualifier une carte
 
@@ -39,11 +51,7 @@ Le poste de préparation sert aux étapes 1 à 6 et à la qualification. Les ét
 
 1. Cloner micropython-steami-lib **à la release du firmware MicroPython retenu** (voir [Versions retenues](#versions-retenues)), puis installer ses outils :
 
-   ```bash
-   git clone --branch v0.38.9 https://github.com/steamicc/micropython-steami-lib.git
-   cd micropython-steami-lib
-   make setup
-   ```
+   <CodeBlock language="bash">{`git clone --branch ${mpy} https://github.com/steamicc/micropython-steami-lib.git\ncd micropython-steami-lib\nmake setup`}</CodeBlock>
 
    `make setup` crée un environnement Python `.venv` avec `pytest`, `pyyaml` et `mpremote`, et installe les outils du dépôt (voir [`TESTING.md`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/TESTING.md)). Les tests appellent la commande `mpremote` par son nom ([`mpremote_bridge.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/runner/mpremote_bridge.py)) : activer l'environnement dans chaque terminal, sauf si `mpremote` est déjà installé sur le système.
 
@@ -89,12 +97,12 @@ Les étapes 3 et 4 se font dans un seul passage de DapLink-EasyFlash, comme les 
 
 Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json), [`pile-radio.json`](https://github.com/steamicc/wiki_steami/blob/main/pile-radio.json) et [`micropython.json`](https://github.com/steamicc/wiki_steami/blob/main/micropython.json) de son dépôt : ce sont aussi celles que les boutons du wiki installent ou demandent. Les relire avant une série, car elles suivent les nouvelles releases.
 
-| Programme                      | Version                                                                               | Fichiers                                                                                                                                                                                                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Bootloader et firmware DAPLink | Release [2026-11-25.3](https://github.com/steamicc/DAPLink/releases/tag/2026-11-25.3) | [`stm32f103xb_bl.bin`](https://github.com/steamicc/DAPLink/releases/download/2026-11-25.3/stm32f103xb_bl.bin), [`stm32f103xb_steami32_if_crc.bin`](https://github.com/steamicc/DAPLink/releases/download/2026-11-25.3/stm32f103xb_steami32_if_crc.bin) |
-| FUS du STM32WB55               | 1.2.0                                                                                 | Fourni par DapLink-EasyFlash (`wireless_stack/stm32wb5xxG_FUS_fw.hex`)                                                                                                                                                                                 |
-| Pile radio                     | BLE HCI Layer 1.20.0                                                                  | Fournie par DapLink-EasyFlash v1.3 ou plus récente, v1.4.1 recommandée (`wireless_stack/stm32wb5xxG_BLE_HCILayer_fw.hex`)                                                                                                                              |
-| Firmware MicroPython           | [v0.38.9](https://github.com/steamicc/micropython-steami-lib/releases/tag/v0.38.9)    | [`steami-micropython-firmware-v0.38.9.bin`](https://github.com/steamicc/micropython-steami-lib/releases/download/v0.38.9/steami-micropython-firmware-v0.38.9.bin)                                                                                      |
+| Programme                      | Version                            | Fichiers                                                                                                                  |
+| ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Bootloader et firmware DAPLink | Release <a href={dapTag}>{dap}</a> | <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, <a href={dapIf}><code>stm32f103xb_steami32_if_crc.bin</code></a>     |
+| FUS du STM32WB55               | 1.2.0                              | Fourni par DapLink-EasyFlash (`wireless_stack/stm32wb5xxG_FUS_fw.hex`)                                                    |
+| Pile radio                     | BLE HCI Layer 1.20.0               | Fournie par DapLink-EasyFlash v1.3 ou plus récente, v1.4.1 recommandée (`wireless_stack/stm32wb5xxG_BLE_HCILayer_fw.hex`) |
+| Firmware MicroPython           | <a href={mpyTag}>{mpy}</a>         | <a href={mpyBin}><code>{mpyFichier}</code></a>                                                                            |
 
 ## Ce qui reste à définir
 

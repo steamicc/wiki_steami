@@ -3,13 +3,21 @@ title: 2. Firmware DAPLink
 sidebar_position: 2
 ---
 
+import daplink from '@site/daplink.json';
+
+export const dap = daplink.release;
+export const dapTag = `https://github.com/steamicc/DAPLink/releases/tag/${dap}`;
+export const dapIf = `https://github.com/steamicc/DAPLink/releases/download/${dap}/stm32f103xb_steami32_if_crc.bin`;
+export const dapNumero = dap.slice(dap.indexOf('.') + 1);
+export const dapDate = dap.slice(0, dap.indexOf('.')).replaceAll('-', '');
+
 # 2. Firmware DAPLink
 
 Le firmware DAPLink (firmware d'interface) s'installe par le lecteur **MAINTENANCE** que présente le bootloader de l'[étape 1](./bootloader-daplink). Il s'écrit à 0x0800C000, après la config zone, et donne à la carte toutes ses fonctions USB : lecteur **STEAMI**, port série, CMSIS-DAP et WebUSB (voir [STM32F103 — Interfaces USB](/docs/hardware/main-components/stm32f103#interfaces-usb)). Les étapes suivantes en ont toutes besoin.
 
 ## Fichier
 
-Le fichier est [`stm32f103xb_steami32_if_crc.bin`](https://github.com/steamicc/DAPLink/releases/download/2026-11-25.3/stm32f103xb_steami32_if_crc.bin), de la release 2026-11-25.3. C'est celui que le wiki épingle et que proposent la [mise à jour du DAPLink](/docs/software/daplink#mise-à-jour-du-firmware) et le Codespace. La documentation du DAPLink le désigne comme l'image à utiliser pour les nouvelles cartes, et indique que le fichier sans `_crc`, `stm32f103xb_steami32_if.bin`, ne doit pas servir ([`BUILD_OUTPUT.md`](https://github.com/steamicc/DAPLink/blob/release_letssteam/docs/BUILD_OUTPUT.md)). Le README de DapLink-EasyFlash cite encore ce dernier : choisir quand même la version `_crc`.
+Le fichier est <a href={dapIf}><code>stm32f103xb_steami32_if_crc.bin</code></a>, de la release <a href={dapTag}>{dap}</a>. C'est celui que le wiki épingle dans [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json) (cette page suit ce fichier : la release, les liens et la ligne attendue plus bas changent avec lui) et que proposent la [mise à jour du DAPLink](/docs/software/daplink#mise-à-jour-du-firmware) et le Codespace. La documentation du DAPLink le désigne comme l'image à utiliser pour les nouvelles cartes, et indique que le fichier sans `_crc`, `stm32f103xb_steami32_if.bin`, ne doit pas servir ([`BUILD_OUTPUT.md`](https://github.com/steamicc/DAPLink/blob/release_letssteam/docs/BUILD_OUTPUT.md)). Le README de DapLink-EasyFlash cite encore ce dernier : choisir quand même la version `_crc`.
 
 ## Installation
 
@@ -43,8 +51,8 @@ La release du firmware se lit par la commande CMSIS-DAP 0x9F, propre à la STeaM
 python3 tools/steami_version.py
 ```
 
-Pour la release 2026-11-25.3, la dernière ligne attendue est `STM1: release 3, date 20261125`. Une release 0 signale un firmware compilé localement.
+Pour la release {dap}, la dernière ligne attendue est <code>STM1: release {dapNumero}, date {dapDate}</code>. Une release 0 signale un firmware compilé localement.
 
-À partir de la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5), la release se lit aussi depuis un programme de la carte, par la commande I2C GET_VERSION : exemple [`firmware_version.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/examples/firmware_version.py) en MicroPython, exemple [firmware_version](/docs/software/arduino/exemples/daplink-bridge#firmware_version) en Arduino (voir [DAPLink — Commande GET_VERSION](/docs/software/daplink#commande-get_version)). La release 2026-11-25.3 n'a pas cette commande : les deux exemples indiquent alors une version inconnue.
+À partir de la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5), la release se lit aussi depuis un programme de la carte, par la commande I2C GET_VERSION : exemple [`firmware_version.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/examples/firmware_version.py) en MicroPython, exemple [firmware_version](/docs/software/arduino/exemples/daplink-bridge#firmware_version) en Arduino (voir [DAPLink — Commande GET_VERSION](/docs/software/daplink#commande-get_version)). Une release plus ancienne n'a pas cette commande : les deux exemples indiquent alors une version inconnue.
 
 L'effacement complet de l'étape 1 a vidé la config zone : elle sera écrite à l'[étape 6](./configuration-usine).
