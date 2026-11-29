@@ -16,6 +16,14 @@ Le firmware MicroPython pour la carte STeaMi est basé sur le port STM32WB55 de 
 
 La carte STeaMi apparaît comme un disque USB (STEAMI) grâce au firmware DAPLink.
 
+:::warning Sauvegarder ses fichiers avant d'installer
+
+Chaque fichier déposé sur le disque STEAMI efface toute la mémoire flash de la carte avant d'être écrit, qu'il s'agisse d'un firmware MicroPython ou d'un croquis Arduino. Les fichiers enregistrés sur la carte (`main.py`, `boot.py`, bibliothèques copiées dans `lib/`…) sont donc perdus : MicroPython recrée un système de fichiers vide au premier démarrage.
+
+Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny#gérer-les-fichiers) ou avec [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte) (`mpremote cp :main.py .`).
+
+:::
+
 1. Télécharger le fichier firmware `.hex` depuis les [releases](https://github.com/steamicc/micropython-steami-lib/releases)
 2. Glisser-déposer le fichier `.hex` sur le disque STEAMI
 3. La carte redémarre automatiquement avec MicroPython
