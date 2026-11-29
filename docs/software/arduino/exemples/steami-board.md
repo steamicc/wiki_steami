@@ -6,7 +6,7 @@ sidebar_label: STEAMI_BOARD (classes par fonction)
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore colour vline -->
+<!-- cspell:ignore colour dbfs vline -->
 
 # Exemples STEAMI_BOARD : classes par fonction
 
@@ -16,9 +16,9 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441 et l'extenseur MCP23009E du D-PAD. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les vingt-deux autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
+Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les vingt-quatre autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Tous, sauf **Drawing**, **WeatherStation** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…** et **WeatherStation** utilisent la classe `SteamiScreen`, et demandent une version récente de la bibliothèque : 0.38.0 pour ScreenTemperature, ScreenBattery et ScreenComfort, 0.40.0 pour les widgets ronds de ScreenGauge, ScreenCompass, ScreenWatch et ScreenFaces, 0.41.0 pour le graphe et le menu de ScreenGraph, ScreenMenu et WeatherStation, ou une version plus récente. **Drawing**, qui utilise la classe `SteamiDisplay`, demande la version 0.40.0, pour `textHeight()` (voir l'encart « Version de la bibliothèque » de [Reconnaître la carte](../carte)). Depuis la version 0.40.0, le texte de l'écran de la V1c s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Tous, sauf **Drawing**, **WeatherStation** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…** et **WeatherStation** utilisent la classe `SteamiScreen`, et demandent une version récente de la bibliothèque : 0.38.0 pour ScreenTemperature, ScreenBattery et ScreenComfort, 0.40.0 pour les widgets ronds de ScreenGauge, ScreenCompass, ScreenWatch et ScreenFaces, 0.41.0 pour le graphe et le menu de ScreenGraph, ScreenMenu et WeatherStation, 0.48.0 pour le microphone de ScreenSoundLevel, ou une version plus récente. **Microphone** demande aussi la version 0.48.0. **Drawing**, qui utilise la classe `SteamiDisplay`, demande la version 0.40.0, pour `textHeight()` (voir l'encart « Version de la bibliothèque » de [Reconnaître la carte](../carte)). Depuis la version 0.40.0, le texte de l'écran de la V1c s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
 
 ## Le driver en bref
 
@@ -32,7 +32,7 @@ Ces exemples n'appellent pas le driver d'un composant : ils passent par une clas
 
 Chaque appel de lecture interroge le composant : deux appels à la suite, comme `read()` puis `strength()`, font deux mesures distinctes. Les lignes de démarrage ne s'écrivent qu'une fois : pour les relire, appuyer sur le bouton Reset de la carte.
 
-`SteamiDisplay`, la classe de l'écran, suit le même schéma avec deux différences. Elle n'a pas de `chip()`. Et son `error()` vaut `unknown board` quand la release reste inconnue, `no memory` quand l'image de l'écran ne tient pas en mémoire ; après un échec, ses fonctions de dessin et `show()` ne font rien. L'exemple [Drawing](#drawing) la détaille. `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs, barres et widgets ronds sur l'écran rond : les exemples [ScreenTemperature](#screentemperature), [ScreenBattery](#screenbattery), [ScreenComfort](#screencomfort), [ScreenGauge](#screengauge), [ScreenCompass](#screencompass), [ScreenWatch](#screenwatch), [ScreenFaces](#screenfaces), [ScreenGraph](#screengraph), [ScreenMenu](#screenmenu) et [WeatherStation](#weatherstation) s'en servent.
+`SteamiDisplay`, la classe de l'écran, suit le même schéma avec deux différences. Elle n'a pas de `chip()`. Et son `error()` vaut `unknown board` quand la release reste inconnue, `no memory` quand l'image de l'écran ne tient pas en mémoire ; après un échec, ses fonctions de dessin et `show()` ne font rien. L'exemple [Drawing](#drawing) la détaille. `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs, barres et widgets ronds sur l'écran rond : les exemples [ScreenTemperature](#screentemperature), [ScreenBattery](#screenbattery), [ScreenComfort](#screencomfort), [ScreenGauge](#screengauge), [ScreenCompass](#screencompass), [ScreenWatch](#screenwatch), [ScreenFaces](#screenfaces), [ScreenGraph](#screengraph), [ScreenMenu](#screenmenu), [ScreenSoundLevel](#screensoundlevel) et [WeatherStation](#weatherstation) s'en servent.
 
 ## Temperature {#temperature}
 
@@ -227,6 +227,37 @@ Le driver connaît aussi `NEAR` et `FAR`, que cite le commentaire en tête de l'
 `read(200)` renvoie `NONE` tout de suite s'il n'y a pas de geste en cours, sans attendre qu'un geste commence ; sinon, il suit le geste pendant 200 ms au plus. La boucle l'appelle donc sans pause. Pendant qu'une main est suivie, la lumière et la couleur ne sont plus mesurées. Le décodage des gestes n'a pas encore été vérifié sur une carte (voir [Lumière, couleur et gestes](../capteurs/lumiere)).
 
 <EssayerExemple id="STEAMI_BOARD/Gesture" />
+
+## Microphone {#microphone}
+
+**Ce qu'on observe** : `Microphone: IMP34DT05`, puis cinq lignes par seconde : le niveau sonore estimé, en dB SPL, le plus fort échantillon, et la fréquence la plus forte du son quand il dépasse 50 dB SPL. Par exemple, sur une V1c posée à côté d'un ordinateur allumé :
+
+```text
+Microphone: IMP34DT05
+51.9 dB SPL, peak 234
+50.4 dB SPL, peak 210, 103 Hz
+```
+
+Un son de 1 kHz joué par le haut-parleur de l'ordinateur donne alors des lignes comme `68.1 dB SPL, peak 1023, 999 Hz`. Les valeurs en dB SPL sont des **estimations**, non étalonnées : elles ne remplacent pas un sonomètre (voir plus bas). Sous 50 dB SPL, la ligne s'arrête après le pic, sans fréquence. Près de ce seuil, la fréquence change d'une ligne à l'autre : elle suit le bruit de fond, comme ici le ronflement de l'ordinateur, autour de 100 Hz.
+
+Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`, puis `No microphone: no answer`, et plus rien ensuite.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Microphone/Microphone.ino
+
+```
+
+**Comment ça marche** : `SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](./imp34dt05) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. La classe demande la version 0.48.0 de la bibliothèque ou une version plus récente. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le driver en bref](./imp34dt05#le-driver-en-bref) de la page IMP34DT05).
+
+- `setWindow(200)`, appelé avant `begin()`, règle la **fenêtre** sur laquelle le niveau est mesuré : 100 ms par défaut, de 1 à 4000 ms. Une fenêtre de 200 ms donne un niveau stable, comme un sonomètre ; une fenêtre courte, de 10 ms, attraperait un claquement de mains.
+- `levelReady()` indique qu'une nouvelle fenêtre est terminée depuis la dernière lecture du niveau. La boucle revient tout de suite tant qu'il n'y en a pas : elle écrit donc une ligne toutes les 200 ms.
+- `read()` donne le niveau de la dernière fenêtre terminée, en dB SPL, et `peak()` le plus fort échantillon de la même fenêtre, en valeur absolue, de 0 à 32768. Le premier appel après `begin()` attend la fin de la première fenêtre ; les suivants n'attendent jamais.
+- `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie la fréquence la plus forte, en hertz. Elle renvoie `NAN` quand ce son reste sous 50 dB SPL ; un argument change ce seuil, par exemple `frequency(60)`. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit.
+
+`read()` part du niveau en dBFS du signal numérique et le convertit en dB SPL avec la sensibilité donnée par la fiche technique (−26 dBFS pour 94 dB SPL) et le volume du driver. Le résultat n'est pas étalonné : la sensibilité varie d'un microphone à l'autre, et un sonomètre pondère les fréquences comme l'oreille, ce que la classe ne fait pas. `setOffset(dB)` ajoute une correction fixe aux lectures de `read()`, par exemple après comparaison avec un vrai sonomètre ; elle n'est gardée qu'en mémoire, jusqu'au redémarrage de la carte. `dbfs()` donne le niveau en dBFS, sans conversion.
+
+Quand `begin()` échoue, `levelReady()` renvoie toujours `false` : la boucle n'écrit rien. `read()` renverrait `NAN`, et `frequency()` aussi.
+
+<EssayerExemple id="STEAMI_BOARD/Microphone" />
 
 ## Drawing {#drawing}
 
@@ -480,6 +511,34 @@ La console ne reçoit que les lignes de la bibliothèque. Si l'extenseur du D-PA
 Pour faire de cette liste un vrai menu, tester `selected` dans le programme quand un autre bouton, par exemple A, est appuyé, et afficher alors la page de l'élément choisi.
 
 <EssayerExemple id="STEAMI_BOARD/ScreenMenu" />
+
+## ScreenSoundLevel {#screensoundlevel}
+
+**Ce qu'on observe** : un sonomètre sur l'écran. L'anneau de [ScreenGauge](#screengauge) suit le bord de l'écran, de `30` à `100` : il se remplit de gris clair en proportion du niveau sonore, et passe au rouge au-dessus de 85 dB. À l'intérieur, `Sound level` en haut, le niveau en grands chiffres blancs, par exemple `55.3`, avec `dB` en dessous, et `IMP34DT05` en gris foncé en bas. L'image est refaite environ quatre fois par seconde sur une V1c. Une voix près de la carte remplit l'anneau ; dans le silence, il redescend. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, et le rouge y devient un gris.
+
+Comme pour [Microphone](#microphone), le niveau est une estimation en dB SPL, non étalonnée. Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur la V1c des photos, posée à côté d'un ordinateur allumé, le calme donne 50 à 55 dB.
+
+L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis le message `E10` de `SteamiMicrophone` si le microphone n'envoie aucun son (voir [Microphone](#microphone)) : l'anneau reste alors vide, l'écran affiche `--` à la place du niveau, sans nom en bas.
+
+![Écran rond d'une V1c pendant l'exemple ScreenSoundLevel, dans le calme : Sound level en haut, 55.3 en grands chiffres blancs et dB en dessous ; l'anneau, de 30 en bas à gauche à 100 en bas à droite, est rempli de gris clair sur son premier tiers ; le nom du microphone, en gris foncé en bas, se voit à peine sur la photo](/img/software/arduino/steami-board-screen-sound-level.jpg)
+
+![Le même écran pendant un son de 1 kHz joué fort par le haut-parleur d'un ordinateur : 80.4, et l'anneau rempli jusqu'en haut à droite](/img/software/arduino/steami-board-screen-sound-level-fort.jpg)
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenSoundLevel/ScreenSoundLevel.ino
+
+```
+
+**Comment ça marche** : `screen.begin()` vient au tout début de `setup()`, comme dans [ScreenTemperature](#screentemperature), puis `setWindow(200)` et `begin()` démarrent le microphone, comme dans [Microphone](#microphone). L'exemple ne teste pas ce que renvoient les deux `begin()`.
+
+À chaque tour, le programme lit une seule fois le niveau, dans `db` : l'anneau et le nombre viennent de la même mesure. `read()` n'attend pas : il rend le niveau de la dernière fenêtre de 200 ms terminée. Avec la pause de 200 ms et le temps de dessiner l'écran, chaque image montre en général une nouvelle fenêtre.
+
+- `gauge(db, 30, 100, couleur)` trace l'anneau, comme dans [ScreenGauge](#screengauge), avant le texte, qui s'écrit par-dessus. La couleur se choisit à chaque image : `db > 85.0f ? STEAMI_RED : STEAMI_LIGHT` vaut le rouge au-dessus de 85 dB, le gris clair sinon. Sous 30 dB, l'anneau reste vide ; au-dessus de 100 dB, il reste plein. `NAN` le laisse vide.
+- `value(db, "dB")` écrit le niveau avec un chiffre après le point, et `--` pour `NAN`.
+- `subtitle(microphone.chip())` écrit `IMP34DT05` en bas ; quand le microphone manque, `chip()` renvoie un texte vide, que `subtitle()` n'écrit pas.
+
+La conversion du son tourne en continu pendant que l'écran se dessine : elle ralentit un peu le dessin (voir [Le driver en bref](./imp34dt05#le-driver-en-bref) de la page IMP34DT05).
+
+<EssayerExemple id="STEAMI_BOARD/ScreenSoundLevel" />
 
 ## WeatherStation {#weatherstation}
 
