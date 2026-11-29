@@ -4,6 +4,10 @@ sidebar_position: 1
 ---
 
 import TOCInline from '@theme/TOCInline';
+import daplink from '@site/daplink.json';
+
+export const dap = daplink.release;
+export const dapBl = `https://github.com/steamicc/DAPLink/releases/download/${dap}/stm32f103xb_bl.bin`;
 
 # 1. Bootloader DAPLink
 
@@ -24,7 +28,7 @@ Sur cette page :
 
 ## Fichier
 
-Le fichier du bootloader est [`stm32f103xb_bl.bin`](https://github.com/steamicc/DAPLink/releases/download/2026-11-25.3/stm32f103xb_bl.bin), de la release du DAPLink retenue par le wiki (2026-11-25.3, voir [Versions retenues](../#versions-retenues)). Il fait 48 128 octets, soit 0xBC00 : exactement la zone du bootloader, de 0x08000000 à 0x0800BBFF. Le fichier du firmware de l'[étape 2](./firmware-daplink), `stm32f103xb_steami32_if_crc.bin`, se télécharge en même temps : DapLink-EasyFlash enchaîne les deux étapes.
+Le fichier du bootloader est <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, de la release du DAPLink retenue par le wiki ({dap}, voir [Versions retenues](../#versions-retenues)). Cette page suit [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json) : la release et le lien changent avec lui. Il fait 48 128 octets, soit 0xBC00 : exactement la zone du bootloader, de 0x08000000 à 0x0800BBFF. Le fichier du firmware de l'[étape 2](./firmware-daplink), `stm32f103xb_steami32_if_crc.bin`, se télécharge en même temps : DapLink-EasyFlash enchaîne les deux étapes.
 
 ## Câblage
 
