@@ -1,4 +1,8 @@
+<!-- cspell:ignore rebaser réessai implémenteur -->
+
 # Bouton « Pile radio » sous les exemples BLE — plan de réalisation
+
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé » ou « Réalisation non retrouvée ». Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -37,6 +41,8 @@
 
 ### Task 0: Essai préalable sur la V1c (contrôleur, avec l'utilisateur)
 
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) (résultats de l'essai préalable ajoutés à la conception ; essai mené sur la V1c le 2026-11-27).
+
 **Faite le 2026-11-27** : résultats dans la section « Résultats de l'essai préalable » de la conception. Le flux du DAPLink accepte le .hex, chaque flash efface toute la flash non protégée sauf la pile, `current_ws` ne donne pas le type (la pile se reconnaît à `copro_fw_version` et à sa taille en secteurs), et seul `START` relance la pile après un double STATUS. Les étapes ci-dessous sont gardées pour mémoire ; le SWD a été abandonné (il échoue quand l'operator tourne), et les lectures de flash se sont faites depuis MicroPython.
 
 Cette tâche n'est pas confiée à un sous-agent. Elle demande l'accord explicite de l'utilisateur, car STATUS fait passer le second cœur au FUS, et un créneau sur la carte.
@@ -63,6 +69,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 
 ### Task 1: Fichiers épinglés et prebuild
 
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) ; empreinte de `installation.hex` ajoutée par [wiki_steami#249](https://github.com/steamicc/wiki_steami/pull/249).
+
 **Files :**
 
 - Create : `pile-radio.json`
@@ -83,6 +91,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 - [ ] **Step 5 :** commit `feat(configs): épingler la pile radio BLE HCI Layer d'EasyFlash v1.3`.
 
 ### Task 2: Logique pure de la pile radio
+
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) ; points mineurs repris par [wiki_steami#249](https://github.com/steamicc/wiki_steami/pull/249).
 
 **Files :**
 
@@ -123,6 +133,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 
 ### Task 3: Protocole de l'operator
 
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246).
+
 **Files :**
 
 - Create : `src/components/PileRadio/operateur.mjs`, `src/components/PileRadio/operateur.test.mjs`
@@ -157,6 +169,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 - [ ] **Step 5 :** commit `feat(software): protocole de l'operator d'EasyFlash`.
 
 ### Task 4: Déroulement (vérification et installation)
+
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) ; points mineurs repris par [wiki_steami#249](https://github.com/steamicc/wiki_steami/pull/249).
 
 **Files :**
 
@@ -196,6 +210,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 
 ### Task 5: Bouton et encarts dans EssayerExemple
 
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) ; chargement à la demande et points mineurs repris par [wiki_steami#249](https://github.com/steamicc/wiki_steami/pull/249).
+
 **Files :**
 
 - Create : `src/components/PileRadio/index.js`, le bloc React (bouton, encarts, décompte, messages), et `src/components/EssayerExemple/EtapesDaplink.js`, l'affichage de la mise à jour guidée du DAPLink déplacé depuis `EssayerMicroPython/index.js`, sans changement de rendu.
@@ -218,6 +234,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 
 ### Task 6: Pages
 
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) ; points mineurs de `ble.md` et `pile-radio.md` repris par [wiki_steami#249](https://github.com/steamicc/wiki_steami/pull/249).
+
 **Files :**
 
 - Modify : `docs/software/pile-radio.md`, `docs/software/arduino/exemples/ble.md`, `.cspell/steami.txt` si un mot manque.
@@ -238,6 +256,8 @@ Si le Step 3 ou le Step 5 échoue, ou si le Step 6 montre que la pile n'a pas é
 - [ ] **Step 4 :** commit `docs(software): installer la pile radio depuis le wiki`.
 
 ### Task 7: Essai complet dans Chrome (contrôleur, avec l'utilisateur)
+
+**Réalisé par PR** [wiki_steami#246](https://github.com/steamicc/wiki_steami/pull/246) (captures `pile-radio-wiki-*.png` comprises).
 
 Cette tâche n'est pas confiée à un sous-agent. Elle demande un créneau auprès de wiki-steami-71 et l'accord explicite de l'utilisateur pour la réinstallation.
 
