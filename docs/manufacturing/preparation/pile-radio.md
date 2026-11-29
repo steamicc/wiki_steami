@@ -36,7 +36,7 @@ L'outil laisse l'opérateur sur le premier cœur : l'[étape 5](./micropython) l
 
 ## Pourquoi pas le bouton du wiki
 
-Le bouton **Vérifier la pile radio** installe la même pile depuis Chrome ou Edge, mais il ne met jamais le FUS à jour et refuse un FUS antérieur à la version 1.2 (voir [Limites](/docs/software/pile-radio#limites)). Sur une carte neuve, dont le FUS n'est pas connu, DapLink-EasyFlash fait les deux étapes d'un coup.
+Le bouton **Vérifier la pile radio** installe la même pile depuis Chrome ou Edge, mais il ne met jamais le FUS à jour et n'installe la pile qu'avec un FUS 1.2 ou un 1.x plus récent (voir [Limites](/docs/software/pile-radio#limites)). Sur une carte neuve, dont le FUS n'est pas connu, DapLink-EasyFlash fait les deux étapes d'un coup, sauf pour un FUS qu'il refuse (voir l'[étape 3](./fus)).
 
 ## Résultat attendu
 

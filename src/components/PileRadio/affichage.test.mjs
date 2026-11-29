@@ -445,7 +445,12 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
     assert.match(limites, /DapLink-EasyFlash v1\.4\.1 le refuse aussi/);
     assert.match(limites, /mettre la carte de côté/);
     assert.match(limites, /STM32CubeProgrammer par USB/);
+    assert.match(
+      limites,
+      /^\| Autre \(0\.0\.0, autre 0\.x, 3\.x et au-delà\) .*le refuse aussi.*de côté/m,
+    );
     assert.doesNotMatch(limites, /antérieur à la version 1\.2, ou de version majeure 2/);
+    assert.doesNotMatch(page, /tous les cas que le bouton ne traite pas/);
   });
 
   it('le lien cite le titre exact de la page et vise une section qui existe', () => {
