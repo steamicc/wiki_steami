@@ -20,7 +20,7 @@ Le STM32F103 et son firmware DAPLink sont présents sur les trois releases de la
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte#calibrations)). Ici, les exemples accèdent à la zone directement : avec le driver `SteamiConfig`, ou, pour erase_config, avec le seul driver du pont.
 
-[show_config](#show_config) ne fait que lire la zone. Trois exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer) et [calibrate_magnetometer](#calibrate_magnetometer), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
+[show_config](#show_config) ne fait que lire la zone. Quatre exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer), [calibrate_magnetometer](#calibrate_magnetometer) et [calibrate_microphone](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture, ou aucun niveau sonore pour le microphone), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
 
 ## Le driver en bref
 
@@ -29,8 +29,8 @@ Les exemples utilisent deux drivers : `SteamiDaplinkBridge`, qui parle au STM32F
 - `SteamiDaplinkBridge bridge(Steami.wire());` crée le driver du pont sur le [bus I²C interne](../installation#le-bus-ic-interne) de la carte, où le STM32F103 répond à l'adresse `0x3B`. `SteamiConfig config(bridge);` crée le driver de la zone de configuration, qui passera par ce pont.
 - `bridge.begin()` vérifie que le STM32F103 répond sur le bus, puis lit son identifiant, qui doit valoir `0x4C`. Sinon, il renvoie `false`.
 - `config.begin()` refait ce contrôle, puis vérifie que le firmware DAPLink possède une zone de configuration. Les firmwares qui n'en ont pas se bloquent quand ils reçoivent une commande de configuration accompagnée de paramètres : le driver ne leur en envoie donc jamais. Il leur demande à la place une opération sans risque, la lecture du secteur 0 de la mémoire flash externe, avec un numéro de secteur sur deux octets. Un firmware récent la fait sans erreur ; un firmware sans zone de configuration n'attend qu'un octet pour ce numéro et signale une erreur. Si la réponse n'est pas un « pas d'erreur » net, `config.begin()` renvoie `false`.
-- `config.load()` lit le texte de la zone et le décode. Le STM32F103 envoie la zone par blocs, et le driver s'arrête au premier octet `0xFF`, la valeur d'une mémoire flash effacée, qui marque la fin du texte. Le driver garde ensuite en mémoire, dans l'objet `config`, chaque champ trouvé. Une zone vide n'est pas une erreur : `load()` renvoie `true`, sans aucun champ. `load()` renvoie `false` si le texte ne commence pas par `{` ou ne finit pas par `}`, ou si une calibration de température n'a pas ses deux valeurs.
-- `boardRevision()`, `boardName()`, `bootCount()`, `getTemperatureCalibration()`, `getMagnetometerCalibration()` et `getAccelerometerCalibration()` ne lisent plus rien sur la carte : elles donnent la copie faite par `load()`. Chacune renvoie `true` et remplit la variable passée en paramètre quand le champ est dans la zone, et `false` sinon, sans toucher à cette variable.
+- `config.load()` lit le texte de la zone et le décode. Le STM32F103 envoie la zone par blocs, et le driver s'arrête au premier octet `0xFF`, la valeur d'une mémoire flash effacée, qui marque la fin du texte. Le driver garde ensuite en mémoire, dans l'objet `config`, chaque champ trouvé. Une zone vide n'est pas une erreur : `load()` renvoie `true`, sans aucun champ. `load()` renvoie `false` si le texte ne commence pas par `{` ou ne finit pas par `}`, ou si une calibration de température n'a pas ses deux valeurs. Une entrée `mi` sans décalage `o` numérique est au contraire ignorée, sans erreur : les autres champs sont lus.
+- `boardRevision()`, `boardName()`, `bootCount()`, `getTemperatureCalibration()`, `getMagnetometerCalibration()`, `getAccelerometerCalibration()` et `getMicrophoneCalibration()` ne lisent plus rien sur la carte : elles donnent la copie faite par `load()`. Chacune renvoie `true` et remplit la variable passée en paramètre quand le champ est dans la zone, et `false` sinon, sans toucher à cette variable.
 
 Le texte de la zone est court : chaque champ a une clé de quelques lettres. Dans `tc`, chaque capteur a sa propre clé : `mag` pour le LIS2MDL, `ism` pour l'ISM330DL, `hid` pour le WSEN-HIDS, `pad` pour le WSEN-PADS et `bme` pour le BME280. La clé `hts`, lue et écrite sous le nom `hts221`, est une clé historique : d'anciens outils de calibration y rangeaient la calibration du capteur d'humidité à l'adresse `0x5F`, qui est le WSEN-HIDS. Aucune carte STeaMi ne porte de HTS221. La section [Calibrations](../carte#calibrations) de la page Reconnaître la carte indique quelles calibrations les classes par fonction appliquent.
 
@@ -42,13 +42,16 @@ Le texte de la zone est court : chaque champ a une clé de quelques lettres. Dan
 | `tc`   | calibrations de température, une par capteur : gain `g` et décalage `o`               | `getTemperatureCalibration()`   |
 | `cm`   | calibration du magnétomètre : décalages `hx`, `hy`, `hz` et échelles `sx`, `sy`, `sz` | `getMagnetometerCalibration()`  |
 | `ca`   | calibration de l'accéléromètre : décalages `ox`, `oy`, `oz`, en g                     | `getAccelerometerCalibration()` |
+| `mi`   | calibration du microphone : décalage `o` du niveau, en dB                             | `getMicrophoneCalibration()`    |
+
+La clé `mi` demande la bibliothèque 0.49.0 ou plus récente ; MicroPython l'écrit sous la même forme, par exemple `"mi":{"o":2.5}`.
 
 Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"g":1,"o":-0.5}}}` donne un code de révision, un nom et une calibration de température pour le BME280, et rien d'autre.
 
 Le driver sait aussi écrire la zone. Les exemples de calibration s'en servent, show_config non :
 
-- `setTemperatureCalibration(capteur, gain, décalage)`, `setAccelerometerCalibration(ox, oy, oz)` et `setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` changent un champ dans la copie gardée en mémoire, en remplaçant la valeur qu'il avait. `clearTemperatureCalibration(capteur)` retire la calibration de température d'un capteur. Rien n'est encore écrit sur la carte.
-- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. La zone est en mémoire flash, qui ne se réécrit pas sans être effacée : `save()` ne peut pas savoir, avant d'effacer, que l'écriture réussira. Elle fait donc d'abord toutes les vérifications qui ne touchent pas la zone : le pont, la présence de la zone sur le firmware DAPLink, et la taille du texte, qui doit rester sous 1024 octets, la taille de la zone. `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît.
+- `setTemperatureCalibration(capteur, gain, décalage)`, `setAccelerometerCalibration(ox, oy, oz)`, `setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` et `setMicrophoneCalibration(décalage)` changent un champ dans la copie gardée en mémoire, en remplaçant la valeur qu'il avait. `clearTemperatureCalibration(capteur)` retire la calibration de température d'un capteur, et `clearMicrophoneCalibration()` celle du microphone. Rien n'est encore écrit sur la carte.
+- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. La zone est en mémoire flash, qui ne se réécrit pas sans être effacée : `save()` ne peut pas savoir, avant d'effacer, que l'écriture réussira. Elle fait donc d'abord toutes les vérifications qui ne touchent pas la zone : le pont, la présence de la zone sur le firmware DAPLink, et la taille du texte, qui doit rester sous 1024 octets, la taille de la zone. `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît. Avant la version 0.49.0, le driver ne connaissait pas `mi` : un programme compilé avec une bibliothèque plus ancienne, comme un ancien exemple de calibration, efface la calibration du microphone en enregistrant.
 - `lastSaveError()` dit pourquoi le dernier `save()` a renvoyé `false`, et `SteamiConfig::saveErrorText(erreur)` en donne une courte phrase en anglais, celle qu'affichent les exemples :
 
   | `lastSaveError()`           | `saveErrorText()`                                                       | État de la zone                                           |
@@ -63,9 +66,9 @@ Le driver sait aussi écrire la zone. Les exemples de calibration s'en servent, 
 
 - `isEmpty()` renvoie `true` quand la copie en mémoire n'a aucun champ.
 - `SteamiConfig::unturnedMagnetometerAxis(sx, sy, sz)` reçoit les trois échelles d'une calibration du magnétomètre, en valeurs brutes du capteur (LSB), et renvoie le premier axe, `'X'`, `'Y'` ou `'Z'`, dont la plage de mesure, soit deux fois l'échelle, reste sous `SteamiConfig::MIN_MAGNETOMETER_RANGE_LSB`, qui vaut 200 LSB. Une échelle qui n'est pas un nombre (NaN) est refusée de la même façon. Elle renvoie `'\0'` quand les trois axes sont plausibles. D'après le commentaire du driver, 200 LSB font environ 30 µT ; une carte tournée dans toutes les directions couvre environ 2 × 300 LSB par axe avec le champ terrestre, une carte immobile seulement le bruit du capteur, quelques LSB.
-- `applyTemperatureCalibration(capteur, driver)` et `applyAccelerometerCalibration(driver)` appliquent une calibration de la copie au driver d'un capteur, qui renvoie ensuite des mesures corrigées.
+- `applyTemperatureCalibration(capteur, driver)`, `applyAccelerometerCalibration(driver)` et `applyMicrophoneCalibration(driver)` appliquent une calibration de la copie au driver d'un capteur, qui renvoie ensuite des mesures corrigées. Pour le microphone, le décalage passe à `setLevelOffset()` du driver `SteamiIMP34DT05`. Chacune renvoie `false` quand la copie n'a pas cette calibration.
 
-Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone avec `load()`, sinon il efface les autres. Le risque vient d'une lecture ratée : elle ne signale pas d'erreur et laisse une zone qui paraît vide (voir [show_config](#show_config)). Les trois exemples de calibration ouvrent donc la zone avec la même fonction, `openConfig()`, qui prend ses précautions :
+Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone avec `load()`, sinon il efface les autres. Le risque vient d'une lecture ratée : elle ne signale pas d'erreur et laisse une zone qui paraît vide (voir [show_config](#show_config)). Les quatre exemples de calibration ouvrent donc la zone avec la même fonction, `openConfig()`, qui prend ses précautions :
 
 1. elle vérifie le pont avec `bridge.begin()`, puis la présence de la zone avec `config.begin()`, et sinon écrit `DAPLink bridge not detected.` ou `No config zone: update the DAPLink firmware of the board.` ;
 2. elle lit la zone avec `load()`, et jusqu'à trois fois, 200 ms d'écart, tant que la zone paraît vide ; un texte qui n'est pas du JSON valide arrête l'exemple avec `The config zone does not hold valid JSON: nothing changed.` : la zone reste alors telle quelle, et les exemples de calibration ne la réécrivent pas tant qu'elle n'a pas été effacée avec [erase_config](#erase_config) ;
@@ -74,7 +77,7 @@ Comme `save()` réécrit toute la zone, un programme qui change un seul champ do
 
 Ces précautions ne couvrent pas une lecture coupée juste après un `}` intérieur, qui perd les derniers champs sans paraître vide (voir [show_config](#show_config)) : `save()` les effacerait. Sur une carte qui a déjà des réglages, téléverser d'abord show_config et vérifier que tout s'affiche.
 
-Les trois exemples de calibration enregistrent ensuite avec une autre fonction commune, `saveConfig()` :
+Les quatre exemples de calibration enregistrent ensuite avec une autre fonction commune, `saveConfig()` :
 
 1. elle appelle `save()` ; en cas d'échec, elle écrit, après une ligne vide, `Save failed:` suivi d'une espace, du texte de `saveErrorText()` et d'un point, par exemple `Save failed: the settings do not fit in the config zone, nothing written.` ;
 2. si la zone n'a pas été touchée (`NO_CONFIG_ZONE` ou `TOO_LARGE`), elle ajoute `The config zone was not changed: nothing saved.` et l'exemple s'arrête ;
@@ -83,7 +86,7 @@ Les trois exemples de calibration enregistrent ensuite avec une autre fonction c
 
 D'après le code, relancer l'exemple après ce dernier message n'enregistre que sa propre calibration : le code de révision, le nom et les autres calibrations perdus sont à réécrire par un programme (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)), d'après ce que show_config affichait avant. Couper l'alimentation ou appuyer sur Reset pendant un enregistrement peut aussi laisser la zone vide ou coupée.
 
-Chaque exemple commence par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, il écrit `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne fait rien d'autre. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
+Les exemples calibrate_temperature, calibrate_accelerometer, calibrate_magnetometer et erase_config commencent par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, ils écrivent `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne font rien d'autre. calibrate_microphone appelle aussi `Steami.begin()`, mais continue sur une release inconnue : le microphone est le même sur toutes les releases. show_config, lui, ne l'appelle pas. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
 
 ## show_config {#show_config}
 
@@ -127,6 +130,8 @@ Les décalages du magnétomètre sont en valeurs brutes du capteur et s'affichen
 Une lecture ratée en cours de route, par exemple un bloc qui n'arrive pas, arrête la lecture sans signaler d'erreur. Si rien n'a été lu, la zone paraît vide, et chaque champ affiche `(not set)`. Si la lecture s'arrête au milieu du texte, celui-ci ne finit en général plus par `}` et le message `The config zone does not hold valid JSON.` s'affiche ; mais sur une zone longue, lue en plusieurs blocs, la coupure peut tomber juste après un `}` intérieur, et seuls les derniers champs disparaissent alors, sans message d'erreur. Une zone qui semble vide sur une carte calibrée, ou à laquelle manquent des calibrations attendues, mérite donc une seconde lecture, avec le bouton Reset, avant toute écriture.
 
 Ni la bibliothèque STeaMi ni ses exemples n'écrivent le compteur de démarrages `bc` : il n'apparaît que si un programme l'a écrit, par exemple avec `incrementBootCount()` suivi de `save()`.
+
+À la version 0.49.0, show_config n'a pas de ligne pour la calibration du microphone (`mi`) : elle n'apparaît pas dans sa sortie, même quand la zone la contient. `getMicrophoneCalibration()` la lit dans un programme (voir [calibrate_microphone](#calibrate_microphone)).
 
 <EssayerExemple id="STEAMI_CONFIG/show_config" />
 
@@ -325,11 +330,64 @@ Les classes `SteamiMagnetometer` et `SteamiCompass` appliquent cette calibration
 
 <EssayerExemple id="STEAMI_CONFIG/calibrate_magnetometer" />
 
+## calibrate_microphone {#calibrate_microphone}
+
+:::warning Cet exemple écrit dans la zone de configuration
+
+Il **remplace** la calibration du microphone déjà enregistrée (clé `mi`), le décalage que la classe `SteamiMicrophone` ajoute au niveau estimé. Les autres champs de la zone sont réécrits tels qu'ils ont été lus (voir les réserves de [Le driver en bref](#le-driver-en-bref)). Tant que l'exemple reste sur la carte, chaque démarrage (bouton Reset, rebranchement) refait la mesure et réécrit la zone, quel que soit le son de la pièce. L'exemple ne vérifie pas que le décalage calculé est vraisemblable : sans le son de référence, ou avec une référence fausse, il enregistre une calibration fausse. Téléverser ensuite un autre programme.
+
+:::
+
+**Avant de le lancer** : il faut un **sonomètre de référence** et un son stable, joué par un haut-parleur (un son pur ou un bruit, pas une voix), comme le demande l'en-tête de l'exemple. Tenir le sonomètre à côté de la carte, lire le niveau du son en dB SPL, l'écrire dans la constante `REFERENCE_DB_SPL` en tête du croquis, puis téléverser le croquis sans changer le son. Dans l'exemple, cette constante vaut 70 dB SPL : le bouton **Téléverser** de cette page envoie cette version, qui ne convient qu'à un son mesuré à 70 dB SPL. Pour une autre valeur, modifier le croquis dans l'Arduino IDE avant de le téléverser.
+
+La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves (voir [Ce que vaut l'estimation](../capteurs/microphone#ce-que-vaut-lestimation)). Avec un son pur de 1 kHz, les deux pondérations donnent le même niveau : c'est le son le plus sûr pour comparer.
+
+**Ce qu'on observe** : au démarrage, le programme écrit dans la console la référence, puis mesure le niveau sonore pendant 5 secondes. Il écrit la moyenne mesurée et le décalage calculé, enregistre ce décalage, relit la zone, l'applique et mesure de nouveau pendant 5 secondes : la moyenne affichée après la calibration doit être proche de la référence. Par exemple (valeurs données pour l'exemple) :
+
+```text
+Reference: 70.0 dB SPL. Measuring for 5 s, keep the sound steady...
+  before: 67.3 dB SPL -> offset +2.7 dB
+
+Calibration saved.
+
+Verification (after reload), measuring for 5 s...
+  after: 70.0 dB SPL
+```
+
+Le décalage est écrit avec son signe, `+` ou `-`, et un chiffre après le point. Si aucune fenêtre n'a donné de niveau pendant la vérification, la dernière ligne devient `after: no level measured`. Le programme ne fait plus rien ensuite.
+
+Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le message remplace la suite de la sortie :
+
+- `No microphone: no answer` : le microphone n'envoie aucun son ; la bibliothèque écrit avant ce message `E10` (voir [Microphone](./steami-board#microphone)) ;
+- `The microphone stopped.` : juste après le démarrage, `steamiImp34dt05()` n'a pas rendu le driver partagé, parce que le microphone ne tourne plus et ne redémarre pas ;
+- `No level measured: nothing saved.`, après la ligne `Reference:` : aucune fenêtre n'a donné de niveau pendant les 5 secondes de mesure ;
+- les messages de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
+
+Dans ces cas, l'ancienne calibration du microphone reste dans la zone. Contrairement aux autres exemples de calibration, celui-ci ne s'arrête pas quand `Steami.begin()` ne reconnaît pas la release : le microphone est le même sur toutes les releases.
+
+Le programme s'arrête aussi, après avoir affiché le décalage calculé, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
+
+Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The config zone could not be read back.` à la place de la vérification ; si la zone relue n'a pas de calibration du microphone, `The config zone read back holds no microphone calibration.`
+
+```cpp file=.external/arduino-steami/examples/STEAMI_CONFIG/calibrate_microphone/calibrate_microphone.ino
+
+```
+
+**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le programme attend la console comme [show_config](#show_config), appelle `Steami.begin()`, puis ouvre la zone avec `openConfig()`. Il règle la fenêtre du microphone à 200 ms avec `setWindow()` et le démarre avec `begin()`. Ce démarrage applique la calibration `mi` enregistrée par un essai précédent : le programme prend donc le driver partagé avec `steamiImp34dt05()`, lui retire tout décalage avec `setLevelOffset(0)`, et retire la calibration de la copie en mémoire avec `clearMicrophoneCalibration()`. Rien n'est encore écrit sur la carte.
+
+La fonction `averageLevel()` lit `read()` à chaque fenêtre terminée (`levelReady()`) pendant 5 secondes, soit environ 25 fenêtres de 200 ms, et renvoie la moyenne de ces niveaux en dB SPL, ou `NAN` si aucune n'a donné de niveau. Le décalage vaut `référence − moyenne` : ajouté au niveau estimé, il donne celui du sonomètre. Le programme l'enregistre avec `setMicrophoneCalibration()` puis `saveConfig()`, relit la zone avec `load()`, applique au driver la calibration relue avec `applyMicrophoneCalibration()`, et refait la moyenne.
+
+La vérification se fait avec le même son : elle montre que le décalage a été enregistré et appliqué, pas que la référence était juste. Un son qui change pendant la mesure, une voix ou un bruit de la pièce entrent dans la moyenne, et donc dans le décalage : refaire alors la calibration.
+
+La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](../capteurs/microphone#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme, depuis le firmware v0.44.0 : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
+
+<EssayerExemple id="STEAMI_CONFIG/calibrate_microphone" />
+
 ## erase_config {#erase_config}
 
 :::danger Cet exemple efface toute la zone de configuration
 
-Après un appui sur le bouton **A**, il efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations enregistrées** (température, accéléromètre, magnétomètre) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, téléverser [show_config](#show_config) et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
+Après un appui sur le bouton **A**, il efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations enregistrées** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, téléverser [show_config](#show_config) et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
 
 :::
 

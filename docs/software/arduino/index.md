@@ -13,7 +13,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 - Les autres composants (accéléromètre, magnétomètre, capteurs de distance, de pression, d'humidité et de lumière, microphone, D-PAD, jauge de batterie, écran) se pilotent avec des drivers. Ils sont réunis dans la bibliothèque **STeaMi** du gestionnaire de bibliothèques (développée dans [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)).
 
 :::info Support en cours de développement
-Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge depuis la version 0.39.0 de la bibliothèque STeaMi, avec la classe `SteamiIMP34DT05` : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
+Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge depuis la version 0.39.0 de la bibliothèque STeaMi, avec le driver `SteamiIMP34DT05` ; la classe par fonction `SteamiMicrophone` est arrivée avec la version 0.48.0, et sa calibration `mi` avec la version 0.49.0 : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
 :::
 
 ## Par où commencer
@@ -22,7 +22,7 @@ Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le
    - Sans pouvoir installer de logiciel : [**Programmer sans installation**](./outils/codespace), depuis un navigateur, avec un GitHub Codespace.
 2. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer, sans bibliothèque.
 3. [**Bibliothèques STeaMi**](./installation) : installer la bibliothèque STeaMi depuis le gestionnaire de bibliothèques et comprendre le bus I²C interne.
-4. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant ; le microphone avec son driver.
+4. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant.
 5. [**Écran**](./ecran) : dessiner sur l'écran rond avec la classe `SteamiDisplay`, afficher des mesures, des jauges, une boussole, une montre, des visages, un graphe ou un menu avec `SteamiScreen`, ou utiliser le driver de l'écran.
 6. [**Entrées et sorties**](./io) : les sept boutons et le D-PAD avec la classe `SteamiButtons`, puis avec le driver MCP23009E.
 7. [**Communication**](./communication) : le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE.
