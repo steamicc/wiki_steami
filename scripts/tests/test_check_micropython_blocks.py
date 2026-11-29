@@ -1,6 +1,7 @@
 import contextlib
 import importlib.util
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -253,7 +254,12 @@ ATTENDUS_AU_TAG_EPINGLE = {
 }
 
 
-@unittest.skipUnless((CLONE / "steami_config").is_dir(), "bibliothèque non clonée (npm run prebuild)")
+# Sauté sans le clone du prebuild, sauf avec EXIGER_CLONE=1 (étape « Test des exemples
+# destructifs » de build.yml, après le prebuild) : l'absence du clone y fait échouer.
+@unittest.skipUnless(
+    (CLONE / "steami_config").is_dir() or os.environ.get("EXIGER_CLONE") == "1",
+    "bibliothèque non clonée (npm run prebuild)",
+)
 class TestDestructifsDuClone(unittest.TestCase):
     """Au tag épinglé : la détection trouve tous les exemples destructifs connus, et la liste est d'accord."""
 
