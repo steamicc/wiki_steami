@@ -234,7 +234,7 @@ class TestDestructifs(unittest.TestCase):
 
 
 CLONE = SCRIPTS.parent / LIB
-ATTENDUS_V0_29_0 = {
+ATTENDUS_AU_TAG_EPINGLE = {
     "bme280/examples/weather_station.py",
     "daplink_flash/examples/config_zone.py",
     "daplink_flash/examples/erase_flash.py",
@@ -244,7 +244,9 @@ ATTENDUS_V0_29_0 = {
     "steami_config/examples/boot_counter.py",
     "steami_config/examples/calibrate_accelerometer.py",
     "steami_config/examples/calibrate_magnetometer.py",
+    "steami_config/examples/calibrate_microphone.py",
     "steami_config/examples/calibrate_temperature.py",
+    "steami_config/examples/erase_config.py",
     "steami_config/examples/populate_demo_config.py",
     "wsen-hids/examples/data_logger.py",
     "wsen-pads/examples/weather_station.py",
@@ -256,7 +258,7 @@ class TestDestructifsDuClone(unittest.TestCase):
     """Au tag épinglé : la détection trouve tous les exemples destructifs connus, et la liste est d'accord."""
 
     def test_detection_sur_le_clone(self):
-        self.assertEqual(set(check.exemples_destructifs_detectes(CLONE)), ATTENDUS_V0_29_0)
+        self.assertEqual(set(check.exemples_destructifs_detectes(CLONE)), ATTENDUS_AU_TAG_EPINGLE)
 
     def test_liste_d_accord_avec_la_detection(self):
         motifs = check.lire_destructifs(check.DESTRUCTIFS_DEFAUT)
@@ -265,7 +267,7 @@ class TestDestructifsDuClone(unittest.TestCase):
             for motif in motifs
             for f in CLONE.glob(motif)
         }
-        self.assertEqual(listes, ATTENDUS_V0_29_0)
+        self.assertEqual(listes, ATTENDUS_AU_TAG_EPINGLE)
 
 
 class TestBlocsExecutablesHorsBibliotheque(unittest.TestCase):
