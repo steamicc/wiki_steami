@@ -9,4 +9,3 @@ IM34DT05/VoiceActivityDetector
 ISM330DL/DigitalLevel
 ISM330DL/TiltMaze
 STEAMI_BOARD/Pads
-STEAMI_CONFIG/calibrate_microphone
