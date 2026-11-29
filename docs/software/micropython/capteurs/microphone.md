@@ -55,7 +55,7 @@ C'est une **estimation**, pas une mesure de sonomètre :
 - la sensibilité varie d'un microphone à l'autre : sans [calibration](#le-décalage-et-la-calibration), la valeur absolue peut s'écarter de celle d'un sonomètre ;
 - le niveau n'est **pas pondéré** (pondération Z) : un sonomètre réglé en dB(A) atténue les sons graves comme l'oreille, la classe ne le fait pas. Un grondement grave, comme celui d'une ventilation, lit donc plus fort que sur le sonomètre.
 
-Mesuré sur une V1c, sans étalonnage : une pièce calme, ordinateur allumé, lit entre 50 et 53 dB SPL ; au-dessus du bruit de fond, les variations du niveau ont suivi celles du microphone d'une webcam à 1 dB près environ. Ces chiffres montrent l'ordre de grandeur et la cohérence des lectures, pas leur exactitude.
+Mesuré sur une V1c, sans étalonnage : une pièce calme, ordinateur allumé, lit entre 50 et 53 dB SPL, soit −50 à −47 dBFS au volume par défaut. La [page Arduino](../../arduino/capteurs/microphone) donne environ −60 dBFS, soit 40 dB SPL, pour une pièce calme : le niveau d'une pièce « calme » dépend de ce qui y fonctionne, ici un ordinateur. Toujours sur cette V1c, au-dessus du bruit de fond, les variations du niveau ont suivi celles du microphone d'une webcam à 1 dB près environ. Ces chiffres montrent l'ordre de grandeur et la cohérence des lectures, pas leur exactitude.
 
 ### La fenêtre
 

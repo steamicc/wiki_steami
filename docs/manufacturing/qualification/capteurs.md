@@ -92,4 +92,6 @@ La jauge BQ27441 (`bq27441`) et le test de tension batterie de `steami_board` ne
 
 ## Microphone
 
-Le microphone IMP34DT05 n'a pas de scénario de test, et son driver MicroPython n'a pas d'exemple. Le test du microphone est **à définir**.
+Le microphone IMP34DT05 a son scénario, [`im34dt05`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/scenarios/im34dt05.yaml), commun aux trois releases et sans question à l'opérateur. Il vérifie que `begin()` démarre le microphone, qu'une première fenêtre de 100 ms se termine en moins de 150 ms avec un niveau qui n'est pas `nan`, et qu'aucun tour de DMA n'est perdu en 1 s. Il demande un firmware qui contient le module en C `_im34dt05`, et se lance avec `make test-im34dt05 PORT=/dev/ttyACM0` ; `make test-hardware` le lance aussi.
+
+Ce scénario ne juge pas la valeur du niveau sonore. Le driver a un exemple, [`sound_level.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/im34dt05/examples/sound_level.py), qui affiche ce niveau, mais aucune plage attendue n'est fixée. Ajouter ce scénario à la liste ci-dessus, et vérifier le niveau avec un son de référence, est **à définir**.
