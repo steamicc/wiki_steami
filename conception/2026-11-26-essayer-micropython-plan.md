@@ -1,6 +1,6 @@
 # Essayer le code MicroPython du wiki sur la carte — plan de réalisation
 
-**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé » ou « Réalisation non retrouvée ». Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
 
 > **Pour les agents :** sous-skill requis : superpowers:subagent-driven-development
 > (recommandé) ou superpowers:executing-plans, tâche par tâche. Les étapes

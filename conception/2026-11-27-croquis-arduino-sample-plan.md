@@ -2,7 +2,7 @@
 
 # Croquis Arduino du wiki dans arduino-steami-sample — plan de réalisation
 
-**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé » ou « Réalisation non retrouvée ». Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
+**Suivi de réalisation :** sous le titre de chaque tâche, une ligne donne la ou les PR fusionnées qui l'ont réalisée (« Réalisé par PR … »), ou indique « Non réalisé », « Réalisation non retrouvée » ou « Réalisé sans PR » quand la tâche ne produisait pas de code, avec un lien vers la trace (commentaire d'issue ou description de PR). Relevé du 2026-11-29 ; les cases à cocher n'ont pas été mises à jour.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -44,7 +44,7 @@ Clone de travail : `/home/nedjar/sandbox/arduino-steami-sample`, branche `feat/w
 
 ### Task 0: Prérequis (utilisateur et contrôleur)
 
-**Réalisé sans PR propre** : prérequis de [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6), dont la description dit que le secret `RELEASE_APP_SECRET` est autorisé pour le dépôt et que les croquis de #3 et #4 sont crédités par `Co-authored-by`.
+**Réalisé sans PR** : prérequis de [arduino-steami-sample#6](https://github.com/steamicc/arduino-steami-sample/pull/6), dont la description dit que le secret `RELEASE_APP_SECRET` est autorisé pour le dépôt et que les croquis de #3 et #4 sont crédités par `Co-authored-by`.
 
 - [ ] **Step 1 :** l'utilisateur autorise `arduino-steami-sample` sur le secret d'organisation `RELEASE_APP_SECRET`.
 - [ ] **Step 2 :** le contrôleur clone le dépôt, crée la branche, et relève l'adresse de commit d'Aline Dumont dans les commits des PR #3 et #4 (`gh pr view 3 --json commits`) pour le `Co-authored-by`.
