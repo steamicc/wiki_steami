@@ -10,7 +10,10 @@ Lit l'état simulé dans le fichier JSON $FAUX_GH :
    "depot" (repos/<r>), "regles" (rules/branches/<b>), "rulesets" ({id: ...}),
    "check_runs" (commits/<sha>/check-runs), "jobs" ({id: ...}),
    "comparaison" (compare/<base>...<tête>, {"behind_by": 0} par défaut),
-   "rebase_refuse" (vrai : "pr update-branch" échoue, comme sur un conflit)}
+   "rebase_refuse" (vrai : "pr update-branch" échoue, comme sur un conflit),
+   pour les fichiers lus dans d'autres dépôts (repos/<r>/contents/<f>?ref=<t>) :
+   "contenus" ({chemin complet, requête comprise : texte brut} ; un chemin
+   absent répond comme GitHub à un fichier absent, « HTTP 404 » et sortie 1)}
 et note chaque appel (une ligne JSON par appel) dans $FAUX_GH_LOG.
 "pr create" répond par l'URL de la PR "numero_cree" (99 par défaut).
 """
@@ -65,8 +68,19 @@ def main():
     prs = etat.get("prs", [])
 
     if args[0] == "api":
-        # Le chemin est le premier argument qui n'est pas une option (--paginate avant ou après).
-        chemin = next(a for a in args[1:] if not a.startswith("-"))
+        # Le chemin est le premier argument qui n'est ni une option (--paginate avant
+        # ou après) ni la valeur d'une option (-H "Accept: ...", --jq ...).
+        a_valeur = {"-H", "--header", "--jq", "-q", "-X", "--method", "-f", "-F"}
+        chemin = next(a for i, a in enumerate(args[1:], 1)
+                      if not a.startswith("-") and args[i - 1] not in a_valeur)
+        if "/contents/" in chemin:
+            contenus = etat.get("contenus", {})
+            if chemin not in contenus:
+                sys.stdout.write('{"message":"Not Found","status":"404"}')
+                sys.stderr.write("gh: Not Found (HTTP 404)\n")
+                sys.exit(1)
+            sys.stdout.write(contenus[chemin])
+            return None
         chemin = chemin.split("?")[0]
         morceaux = chemin.split("/")
         if len(morceaux) == 3 and morceaux[0] == "repos":

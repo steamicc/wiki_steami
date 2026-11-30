@@ -5,6 +5,7 @@ sidebar_position: 2.5
 
 import CodeBlock from '@theme/CodeBlock';
 import outils from '@site/outils-arduino.json';
+import carte from '@site/carte-steami.json';
 
 # Programmer avec PlatformIO
 
@@ -52,7 +53,7 @@ board = steami
 framework = arduino
 monitor_speed = 115200
 lib_deps =
-  https://github.com/steamicc/arduino-steami.git#v0.50.1`}</CodeBlock>
+  https://github.com/steamicc/arduino-steami.git#${outils.STeaMi}`}</CodeBlock>
 
 - `platform` et `platform_packages` donnent des versions exactes, les mêmes que le [modèle de projet du Codespace](https://github.com/steamicc/arduino-steami-starter/blob/main/platformio.ini) : sans plage (`^`, `~`), une nouvelle version de la plateforme ne change pas la compilation d'un projet existant.
 - `platform_packages` choisit la version {outils.stm32duino} du core STM32duino, celle qu'installe l'Arduino IDE : un programme se compile de la même façon dans les deux outils.
@@ -64,43 +65,9 @@ lib_deps =
 
 ### boards/steami.json
 
-Ce fichier décrit la carte : microcontrôleur, mémoire, variante du core STM32duino, outils de téléversement. Il est identique à celui du dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/boards/steami.json).
+Ce fichier décrit la carte : microcontrôleur, mémoire, variante du core STM32duino, outils de téléversement. Il est identique au fichier <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${outils.STeaMi}/boards/steami.json`}><code>boards/steami.json</code> de la bibliothèque STeaMi</a>, à la version <code>{outils.STeaMi}</code> indiquée dans `lib_deps`.
 
-```json
-{
-  "build": {
-    "core": "stm32",
-    "cpu": "cortex-m4",
-    "extra_flags": "-DSTM32WB -DSTM32WB55xx",
-    "f_cpu": "64000000L",
-    "mcu": "stm32wb55rg",
-    "product_line": "STM32WB55xx",
-    "variant": "STM32WBxx/WB55R(C-E-G)V",
-    "arduino": {
-      "board": "STEAM32_WB55RG",
-      "variant_h": "variant_STEAM32_WB55RG.h"
-    }
-  },
-  "debug": {
-    "default_tools": ["cmsis-dap"],
-    "onboard_tools": ["cmsis-dap"],
-    "jlink_device": "STM32WB55xx",
-    "openocd_target": "stm32wbx",
-    "svd_path": "STM32WB55_CM4.svd"
-  },
-  "frameworks": ["arduino"],
-  "name": "STeaMi",
-  "platform": "ststm32",
-  "url": "https://www.steami.cc/",
-  "vendor": "STeaMi",
-  "upload": {
-    "maximum_ram_size": 196608,
-    "maximum_size": 524288,
-    "protocol": "cmsis-dap",
-    "protocols": ["cmsis-dap", "blackmagic", "jlink", "stlink"]
-  }
-}
-```
+<CodeBlock language="json">{JSON.stringify(carte, null, 2)}</CodeBlock>
 
 ### src/main.cpp
 

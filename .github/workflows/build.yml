@@ -64,6 +64,13 @@ jobs:
       - name: Test scripts
         run: npm run test:scripts
 
+      # Versions des outils Arduino (ststm32, framework-arduinoststm32,
+      # platformio, STM32duinoBLE) et carte STeaMi (bloc json avec "f_cpu") :
+      # aucune page ne les écrit en dur. Elles viennent de outils-arduino.json et
+      # carte-steami.json, tenus à jour par le robot suivre-outils-arduino.yml.
+      - name: Versions d'outils
+        run: python3 scripts/check-versions-outils.py docs
+
       # npm run build lance le prebuild une fois (hook « prebuild » de npm),
       # puis docusaurus build. PARITE_RESUME=1 : ce prebuild écrit le résumé de
       # parité (scripts/parite.mjs) dans le résumé du job.
