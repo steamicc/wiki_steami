@@ -241,6 +241,9 @@ retelecharge
 serie
 daplink
 Zigbee
+# Versions des outils PlatformIO (outils-arduino.json)
+ststm
+arduinoststm
 # Fabrication : outils de préparation et de qualification
 OpenOCD
 openocd
