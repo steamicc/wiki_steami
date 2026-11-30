@@ -154,7 +154,7 @@ jobs:
           exit 1
 
       # Le jeton de l'App reste dans .git/config : git ls-remote et git push s'en servent.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ steps.app.outputs.token }}
 

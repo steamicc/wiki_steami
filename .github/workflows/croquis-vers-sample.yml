@@ -132,13 +132,13 @@ jobs:
           exit 1
 
       # Le wiki (pages et exemples-arduino-sample.json), lu avec GITHUB_TOKEN.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       # Le sample, avec tout l'historique et les tags (tag épinglé, origin/main,
       # branche du robot) ; le jeton de l'App reste dans sa .git/config pour git push.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: steamicc/arduino-steami-sample
           path: arduino-steami-sample
