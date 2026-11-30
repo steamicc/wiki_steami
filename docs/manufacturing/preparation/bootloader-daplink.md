@@ -28,7 +28,7 @@ Sur cette page :
 
 ![Pince à pointes pogo posée sur une table, vue de côté : un ressort à gauche entre les deux bras noirs, et à droite, au bout des mâchoires, deux plaquettes violettes qui portent les pointes ; celle du premier plan est marquée « 1.27 » et reçoit la nappe de fils de couleur](/img/hardware/swd/pince-pogo.jpg)
 
-Pince à pointes pogo équipée d'une plaquette au pas de 1,27 mm, marquée « 1.27 ».
+Pince à pointes pogo : la plaquette du premier plan, marquée « 1.27 », est au pas de 1,27 mm.
 
 ## Fichier
 
