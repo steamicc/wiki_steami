@@ -3,6 +3,9 @@ title: Programmer avec PlatformIO
 sidebar_position: 2.5
 ---
 
+import CodeBlock from '@theme/CodeBlock';
+import outils from '@site/outils-arduino.json';
+
 # Programmer avec PlatformIO
 
 [PlatformIO](https://platformio.org/) est une extension de Visual Studio Code pour programmer des microcontrôleurs. Elle utilise le même langage et les mêmes bibliothèques que l'Arduino IDE, avec les outils d'un éditeur de code professionnel : complétion, navigation dans le code, plusieurs fichiers par projet, gestion de versions. C'est une bonne suite pour des élèves qui ont pris en main l'[Arduino IDE](./arduino-ide).
@@ -14,6 +17,13 @@ PlatformIO ne connaît pas encore la carte STeaMi : chaque projet contient sa d�
 1. Installer [Visual Studio Code](https://code.visualstudio.com/).
 2. Dans l'onglet **Extensions**, rechercher **PlatformIO IDE** et l'installer.
 3. Redémarrer Visual Studio Code. Une icône de tête de fourmi apparaît dans la barre latérale.
+4. Fixer la version de PlatformIO Core, l'outil en ligne de commande que l'extension installe dans sa dernière version : ouvrir un terminal PlatformIO (icône PlatformIO, puis **Quick Access → Miscellaneous → PlatformIO Core CLI**) et lancer les commandes ci-dessous. La version <code>{outils['platformio-core']}</code> est celle du Codespace et de la CI de la bibliothèque STeaMi : un programme s'y compile de la même façon.
+
+<CodeBlock language="bash">{`python -m pip install "platformio==${outils['platformio-core']}"
+pio settings set check_platformio_interval 36500
+pio --version`}</CodeBlock>
+
+La dernière commande doit afficher <code>PlatformIO Core, version {outils['platformio-core']}</code>. La deuxième empêche PlatformIO de proposer une mise à jour : la refuser si elle s'affiche quand même.
 
 ![Vue Extensions de Visual Studio Code : la recherche « platformio » affiche l'extension PlatformIO IDE, éditée par PlatformIO](/img/software/arduino/platformio-01-extension.png)
 
@@ -34,19 +44,18 @@ mon-projet/
 
 ### platformio.ini
 
-```ini
-[env:steami]
-platform = ststm32@^20
+<CodeBlock language="ini">{`[env:steami]
+platform = ststm32@${outils.ststm32}
 platform_packages =
-  platformio/framework-arduinoststm32@~4.30100.0
+  platformio/framework-arduinoststm32@${outils['framework-arduinoststm32']}
 board = steami
 framework = arduino
 monitor_speed = 115200
 lib_deps =
-  https://github.com/steamicc/arduino-steami.git#v0.50.0
-```
+  https://github.com/steamicc/arduino-steami.git#v0.50.0`}</CodeBlock>
 
-- `platform_packages` choisit la version 3.1.0 du core STM32duino, celle qu'installe l'Arduino IDE : un programme se compile de la même façon dans les deux outils.
+- `platform` et `platform_packages` donnent des versions exactes, les mêmes que le [modèle de projet du Codespace](https://github.com/steamicc/arduino-steami-starter/blob/main/platformio.ini) : sans plage (`^`, `~`), une nouvelle version de la plateforme ne change pas la compilation d'un projet existant.
+- `platform_packages` choisit la version {outils.stm32duino} du core STM32duino, celle qu'installe l'Arduino IDE : un programme se compile de la même façon dans les deux outils.
 - `board = steami` désigne le fichier `boards/steami.json` du projet.
 - `lib_deps` installe la bibliothèque STeaMi, qui contient les drivers de la carte, dans la version indiquée après `#` (voir les [versions publiées](https://github.com/steamicc/arduino-steami/releases)). PlatformIO installe aussi la bibliothèque STM32duinoBLE, dont elle dépend.
 - D'autres bibliothèques s'ajoutent sur des lignes suivantes de `lib_deps`, avec leur nom dans le [registre PlatformIO](https://registry.platformio.org/) (par exemple `adafruit/Adafruit NeoPixel`).
