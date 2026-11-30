@@ -64,7 +64,7 @@ lib_deps =
 
 ### boards/steami.json
 
-Ce fichier décrit la carte : microcontrôleur, mémoire, variante du core STM32duino, outils de téléversement. Il est identique à celui du dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/boards/steami.json).
+Ce fichier décrit la carte : microcontrôleur, mémoire, variante du core STM32duino, outils de téléversement. Il reprend celui du [Codespace](https://github.com/steamicc/arduino-steami-devcontainer/blob/main/.devcontainer/source/boards/steami.json). Celui du dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/boards/steami.json) n'en diffère que par la fréquence du cœur, `f_cpu` : 32 MHz au lieu de 64 MHz.
 
 ```json
 {
