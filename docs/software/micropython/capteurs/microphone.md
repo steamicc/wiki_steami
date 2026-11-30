@@ -153,7 +153,7 @@ while True:
     sleep_ms(200)
 ```
 
-`frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `nan` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalage compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Le calcul emprunte environ 5 Ko de mémoire pendant l'appel, puis les rend.
+`frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `nan` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalage compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Le calcul se fait sur la pile, comme sous Arduino : il n'emprunte plus de mémoire au programme, sauf s'il est appelé très profond, par exemple dans une fonction récursive, où il emprunte environ 5 Ko le temps de l'appel.
 
 Mesuré sur une V1c, sans étalonnage : des sons purs de 500 Hz à 4 kHz ont été reconnus à 0,3 Hz près. Une voix ou un bruit n'a pas de fréquence unique : la valeur saute alors d'une composante à l'autre.
 
@@ -198,9 +198,9 @@ Ce programme écrit dans la flash de la carte : il n'a pas de bouton **Essayer s
 
 ## La mémoire et l'arrêt
 
-Le microphone prend environ **6 600 octets** de mémoire vive : les tampons du DMA, l'anneau des échantillons et le filtre. L'image de l'écran demande au contraire un grand bloc d'un seul tenant, que les tampons du microphone peuvent morceler. Dans un programme qui utilise aussi l'écran, **créer et démarrer l'écran avant le microphone**, comme dans [Afficher le niveau sur l'écran](#afficher-le-niveau-sur-lécran).
+Le microphone prend environ **6 900 octets** de mémoire vive : les tampons du DMA, l'anneau des échantillons et le filtre. L'image de l'écran demande au contraire un grand bloc d'un seul tenant, que les tampons du microphone peuvent morceler. Dans un programme qui utilise aussi l'écran, **créer et démarrer l'écran avant le microphone**, comme dans [Afficher le niveau sur l'écran](#afficher-le-niveau-sur-lécran).
 
-Quand les tampons ne tiennent pas en mémoire, `begin()` renvoie `False`, `error()` renvoie `"no memory"`, et la bibliothèque écrit une fois `[STeaMi] Microphone: not enough RAM for the microphone (about 6600 bytes). Create the Screen before the microphone in the program. (E31)`. Les lectures renvoient alors `nan` ou 0, et le `begin()` suivant essaie de nouveau. Un microphone qui n'envoie aucun son donne au contraire le message `E10` (voir plus haut), et n'est pas réessayé.
+Quand les tampons ne tiennent pas en mémoire, `begin()` renvoie `False`, `error()` renvoie `"no memory"`, et la bibliothèque écrit une fois `[STeaMi] Microphone: not enough RAM for the microphone (about 6900 bytes). Create the Screen before the microphone in the program. (E31)`. Les lectures renvoient alors `nan` ou 0, et le `begin()` suivant essaie de nouveau. Un microphone qui n'envoie aucun son donne au contraire le message `E10` (voir plus haut), et n'est pas réessayé.
 
 `end()` arrête le microphone et libère SAI1, son canal DMA et les tampons. L'objet revient à son état de départ : sa lecture suivante redémarre le microphone et reprend sa mémoire. Pour garder la mémoire libre, ne plus lire après `end()`. Pendant l'arrêt, les autres objets `Microphone` lisent `nan`. `Steami.end()` arrête aussi le microphone.
 
