@@ -1,0 +1,37 @@
+# Dependabot : mises à jour de versions mensuelles, une PR groupée par
+# écosystème, en plus des correctifs de sécurité activés dans les réglages du
+# dépôt. Rien n'est fusionné automatiquement : chaque PR est relue à la main.
+#
+# Commit et titre « chore(deps): bump … » : commitlint les accepte (le scope
+# deps, hors liste, ne donne qu'un avertissement).
+#
+# Les fichiers épinglés par les robots suivre-* (micropython.json,
+# daplink.json, outils-arduino.json…) ne relèvent d'aucun écosystème.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      github-actions:
+        patterns: ['*']
+    ignore:
+      # Une version majeure d'action se monte à la main, une PR par action.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: npm
+    # package.json : Docusaurus, React et l'outillage (lint, tests, commitlint).
+    directory: '/'
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      npm:
+        patterns: ['*']
