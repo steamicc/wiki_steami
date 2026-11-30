@@ -1,7 +1,8 @@
 """PR des robots suivre-exemples-arduino.yml, suivre-croquis-sample.yml,
-suivre-micropython.yml et suivre-daplink.yml : fermeture des PR dépassées,
-reconstruction d'une PR en conflit avec main, et, pour les exemples Arduino,
-liste d'attente complétée et version de la page PlatformIO réécrite.
+suivre-micropython.yml, suivre-daplink.yml et suivre-outils-arduino.yml :
+fermeture des PR dépassées, reconstruction d'une PR en conflit avec main, et,
+pour les exemples Arduino, liste d'attente complétée (la page PlatformIO
+n'est plus réécrite : sa version de bibliothèque vient de outils-arduino.json).
 
 Les étapes sont exécutées pour de vrai (bash), avec un faux `gh`
 (faux_gh.py) qui simule les PR du dépôt et note chaque appel."""
@@ -80,7 +81,42 @@ ROBOTS = {
         "fermeture": "Ferme les PR des releases dépassées",
         "fermeture_a_jour": None,
     },
+    # Pas de release ni de fichier téléchargé : le robot lit l'image du starter,
+    # le Dockerfile du devcontainer et la bibliothèque (faux gh, « contenus »).
+    "suivre-outils-arduino.yml": {
+        "prefixe": "chore/outils-arduino-",
+        "fichier": "outils-arduino.json",
+        "cle": "image",
+        "epinglee": "2026.11.1",
+        "derniere": "2026.11.28",
+        "suffixe": "2026-11-28",
+        # Valeur épinglée par main dans le dépôt en conflit : une image valide.
+        "autre": "2026.11.15",
+        "asset": None,
+        "sortie_asset": None,
+        "comparaison": "Compare l'image du starter à l'image épinglée",
+        "epinglage": "Crée la branche et épingle les outils de l'image",
+        "fermeture": "Ferme les PR des images dépassées",
+        "fermeture_a_jour": None,
+        "titre": "chore(configs): outils Arduino de l'image",
+        "check": "build",
+        "scripts": ["suivre-outils-arduino.py"],
+        "contenus": lambda robot: {
+            "repos/steamicc/arduino-steami-starter/contents/.devcontainer/devcontainer.json":
+                json.dumps({"image": "ghcr.io/steamicc/arduino-steami-devcontainer:"
+                                     + robot["derniere"]}),
+            "repos/steamicc/arduino-steami-devcontainer/contents/.devcontainer/source/Dockerfile"
+            f"?ref=devcontainer-{robot['derniere']}": "ARG STEAMI_PAQUET=v0.50.1\n",
+            "repos/steamicc/arduino-steami-lib/contents/outils.json?ref=v0.50.1": json.dumps({
+                "platformio-core": "6.1.19", "ststm32": "20.0.0",
+                "framework-arduinoststm32": "4.30100.0", "stm32duino": "3.1.0",
+                "STM32duinoBLE": "1.5.0", "arduino-cli": "1.6.0"}),
+            "repos/steamicc/arduino-steami-lib/contents/boards/steami.json?ref=v0.50.1":
+                '{"name": "STeaMi"}\n',
+        },
+    },
 }
+COMPARAISON = "Compare la dernière release à la version épinglée"
 # Le robot du sample clone arduino-steami-sample pendant l'épinglage (réseau) :
 # son étape d'épinglage n'est pas exécutée ici (voir test_croquis_en_ligne).
 SANS_RESEAU = [n for n in ROBOTS if n != "suivre-croquis-sample.yml"]
@@ -195,6 +231,18 @@ def release(robot):
     return {"tag_name": robot["derniere"], "assets": [{"name": robot["asset"], "digest": "sha256:abc"}]}
 
 
+def etat_amont(robot):
+    """Fichiers des autres dépôts lus par le robot (faux gh, « contenus »)."""
+    return {"contenus": robot["contenus"](robot)} if "contenus" in robot else {}
+
+
+def copier_scripts(robot, dossier):
+    """Scripts du wiki que les étapes du robot lancent (python3 scripts/...)."""
+    for script in robot.get("scripts", []):
+        (dossier / "scripts").mkdir(exist_ok=True)
+        shutil.copy(RACINE / "scripts" / script, dossier / "scripts" / script)
+
+
 class TestComparaison(unittest.TestCase):
     """Étape « Compare la dernière release à la version épinglée » : PR déjà ouverte."""
 
@@ -205,8 +253,9 @@ class TestComparaison(unittest.TestCase):
         bac = Bac(self)
         (bac.travail / robot["fichier"]).write_text(
             json.dumps({robot["cle"]: robot["epinglee"], "sha256": "x"}), encoding="utf-8")
-        script = etape(nom, "Compare la dernière release à la version épinglée")["run"]
-        return bac.lancer(script, {}, {"release": release(robot), "prs": prs})
+        copier_scripts(robot, bac.travail)
+        script = etape(nom, robot.get("comparaison", COMPARAISON))["run"]
+        return bac.lancer(script, {}, {"release": release(robot), "prs": prs, **etat_amont(robot)})
 
     def test_pr_du_robot_en_conflit_reconstruite_depuis_main(self):
         for nom, robot in ROBOTS.items():
@@ -223,8 +272,9 @@ class TestComparaison(unittest.TestCase):
                 self.assertEqual(s.get("branche"), branche)
                 self.assertEqual(s.get("derniere"), robot["derniere"])
                 self.assertEqual(s.get("actuel"), robot["epinglee"])
-                self.assertEqual(s.get(robot["sortie_asset"]), robot["asset"])
-                self.assertEqual(s.get("empreinte"), "sha256:abc")
+                if robot["asset"] is not None:
+                    self.assertEqual(s.get(robot["sortie_asset"]), robot["asset"])
+                    self.assertEqual(s.get("empreinte"), "sha256:abc")
                 self.assertIn("::warning::", res.stdout)
 
     def test_pr_en_conflit_avec_un_commit_humain_laissee_aux_humains(self):
@@ -322,6 +372,15 @@ class TestFermeture(unittest.TestCase):
                 self.assertNotIn("--delete-branch", f[2])
                 self.assertIn("::warning::", res.stdout)
 
+    def test_titre_et_check_exige(self):
+        for nom, robot in ROBOTS.items():
+            if "titre" not in robot:
+                continue
+            with self.subTest(nom):
+                self.assertIn(f'--title "{robot["titre"]} $DERNIERE"', etape(nom, "Ouvre la PR")["run"])
+                self.assertTrue(etape(nom, "Active la fusion automatique")["run"].strip()
+                                .endswith(f'"$APP_SLUG" {robot["check"]}'))
+
     def test_conditions_des_etapes(self):
         for nom, robot in ROBOTS.items():
             with self.subTest(nom):
@@ -361,7 +420,7 @@ def page_platformio(version):
             "Texte qui ne change pas : arduino-steami-lib.\n")
 
 
-def graine_exemples(graine, platformio=True, attente="G/Attente\n"):
+def graine_exemples(graine, attente="G/Attente\n"):
     """Fichiers du wiki que lit l'épinglage des exemples Arduino."""
     for script in ("check-arduino-examples.py", "completer-attente-arduino.py"):
         (graine / "scripts").mkdir(exist_ok=True)
@@ -371,9 +430,8 @@ def graine_exemples(graine, platformio=True, attente="G/Attente\n"):
     exemples.mkdir(parents=True)
     (exemples / "g.md").write_text('## Doc {#doc}\n\n<EssayerExemple id="G/Doc" />\n',
                                    encoding="utf-8")
-    if platformio:
-        (graine / PLATFORMIO).parent.mkdir(parents=True, exist_ok=True)
-        (graine / PLATFORMIO).write_text(page_platformio("v0.1.0"), encoding="utf-8")
+    (graine / PLATFORMIO).parent.mkdir(parents=True, exist_ok=True)
+    (graine / PLATFORMIO).write_text(page_platformio("v0.1.0"), encoding="utf-8")
 
 
 def archive_exemples(dossier, ids, version="v0.3.0"):
@@ -400,6 +458,7 @@ class TestReconstruction(unittest.TestCase):
         (graine / fichier).write_text(json.dumps({cle: robot["epinglee"]}) + "\n", encoding="utf-8")
         if nom == "suivre-exemples-arduino.yml":
             graine_exemples(graine)
+        copier_scripts(robot, graine)
         git("add", ".", cwd=graine)
         git("commit", "-qm", "base", cwd=graine)
         git("push", "-q", "origin", "HEAD:main", cwd=graine)
@@ -408,7 +467,8 @@ class TestReconstruction(unittest.TestCase):
         git("commit", "-qam", "robot", cwd=graine)
         git("push", "-q", "origin", branche, cwd=graine)
         git("switch", "-q", "main", cwd=graine)
-        (graine / fichier).write_text(json.dumps({cle: "autre"}) + "\n", encoding="utf-8")
+        (graine / fichier).write_text(json.dumps({cle: robot.get("autre", "autre")}) + "\n",
+                                      encoding="utf-8")
         git("commit", "-qam", "autre epinglage", cwd=graine)
         git("push", "-q", "origin", "main", cwd=graine)
         shutil.rmtree(bac.travail)
@@ -430,8 +490,9 @@ class TestReconstruction(unittest.TestCase):
             env["EMPREINTE"] = "sha256:" + hashlib.sha256(TELECHARGE).hexdigest()
         else:
             env["EMPREINTE"] = ""
-        env[robot["sortie_asset"].upper()] = robot["asset"]
-        res, _, _ = bac.lancer(script, env, {"prs": []})
+        if robot["asset"] is not None:
+            env[robot["sortie_asset"].upper()] = robot["asset"]
+        res, _, _ = bac.lancer(script, env, {"prs": [], **etat_amont(robot)})
         return res, origine, branche, ancienne
 
     def test_branche_reconstruite_sur_main(self):
@@ -523,21 +584,22 @@ class TestReconstruction(unittest.TestCase):
 
 class TestEpinglageExemplesArduino(unittest.TestCase):
     """suivre-exemples-arduino.yml : les nouveaux exemples de l'index sont mis en
-    attente de documentation (défaut 1 de l'audit) et la version de la
-    bibliothèque est réécrite dans la page PlatformIO (défaut 4), dans le commit
-    d'épinglage."""
+    attente de documentation (défaut 1 de l'audit), dans le commit d'épinglage.
+    La page PlatformIO n'est plus touchée : sa version de la bibliothèque vient
+    de outils-arduino.json (robot suivre-outils-arduino.yml)."""
 
     NOM = "suivre-exemples-arduino.yml"
     BRANCHE = "chore/exemples-arduino-v0-3-0"
 
-    def epingler(self, ids, platformio=True):
+    def epingler(self, ids):
         bac = Bac(self)
         origine = bac.dir / "origine.git"
         git("init", "-q", "--bare", "-b", "main", str(origine), cwd=bac.dir)
         graine = bac.dir / "graine"
         git("clone", "-q", str(origine), str(graine), cwd=bac.dir)
         (graine / "exemples-arduino.json").write_text('{"version": "v0.1.0"}\n', encoding="utf-8")
-        graine_exemples(graine, platformio=platformio)
+        # La page PlatformIO est dans la graine : le commit d'épinglage ne la touche pas.
+        graine_exemples(graine)
         git("add", ".", cwd=graine)
         git("commit", "-qm", "base", cwd=graine)
         git("push", "-q", "origin", "HEAD:main", cwd=graine)
@@ -556,18 +618,13 @@ class TestEpinglageExemplesArduino(unittest.TestCase):
         self.assertEqual(s.get("ajoutes"), "A/Autre G/Nouveau")
         self.assertEqual(git("show", f"{self.BRANCHE}:{ATTENTE}", cwd=origine),
                          "G/Attente\nA/Autre\nG/Nouveau")
-        # Un seul commit du robot, qui porte les trois fichiers.
+        # Un seul commit du robot, qui porte les deux fichiers ; la page
+        # PlatformIO n'est pas touchée.
         self.assertEqual(git("rev-parse", f"{self.BRANCHE}^", cwd=origine),
                          git("rev-parse", "main", cwd=origine))
         changes = git("diff", "--name-only", "main", self.BRANCHE, cwd=origine).splitlines()
-        self.assertEqual(sorted(changes), sorted(["exemples-arduino.json", ATTENTE, PLATFORMIO]))
+        self.assertEqual(sorted(changes), sorted(["exemples-arduino.json", ATTENTE]))
         self.assertEqual(git("log", "-1", "--format=%an", self.BRANCHE, cwd=origine), f"{ROBOT}[bot]")
-
-    def test_version_de_la_page_platformio_reecrite(self):
-        res, _, origine = self.epingler(["G/Doc", "G/Attente"])
-        self.assertEqual(res.returncode, 0, res.stderr)
-        page = git("show", f"{self.BRANCHE}:{PLATFORMIO}", cwd=origine)
-        self.assertEqual(page + "\n", page_platformio("v0.3.0"))
 
     def test_rien_de_nouveau_liste_inchangee(self):
         res, s, origine = self.epingler(["G/Doc", "G/Attente"])
@@ -575,13 +632,6 @@ class TestEpinglageExemplesArduino(unittest.TestCase):
         self.assertEqual(s.get("ajoutes"), "")
         changes = git("diff", "--name-only", "main", self.BRANCHE, cwd=origine).splitlines()
         self.assertNotIn(ATTENTE, changes)
-
-    def test_page_platformio_sans_version_signalee(self):
-        res, _, origine = self.epingler(["G/Doc", "G/Attente"], platformio=False)
-        self.assertEqual(res.returncode, 0, res.stderr)
-        self.assertIn("::warning::", res.stdout)
-        self.assertIn(PLATFORMIO, res.stdout)
-        self.assertIn('"v0.3.0"', git("show", f"{self.BRANCHE}:exemples-arduino.json", cwd=origine))
 
     def ouvrir(self, ajoutes, pousse="true"):
         bac = Bac(self)
@@ -601,13 +651,13 @@ class TestEpinglageExemplesArduino(unittest.TestCase):
         creation, corps = self.ouvrir("A/Autre G/Nouveau")
         self.assertIn("`A/Autre`, `G/Nouveau`", corps)
         self.assertIn(f"`{ATTENTE}`", corps)
-        self.assertIn(f"`{PLATFORMIO}`", corps)
+        self.assertNotIn(PLATFORMIO, corps)
         self.assertNotIn("--draft", creation)
 
     def test_corps_sans_nouvel_exemple(self):
         _, corps = self.ouvrir("")
         self.assertNotIn("sont ajoutés à", corps)
-        self.assertIn(f"`{PLATFORMIO}`", corps)
+        self.assertNotIn(PLATFORMIO, corps)
 
     def test_corps_d_une_branche_preparee_par_une_execution_precedente(self):
         _, corps = self.ouvrir("", pousse="false")

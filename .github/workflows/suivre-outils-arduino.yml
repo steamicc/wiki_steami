@@ -1,0 +1,382 @@
+# =====================================================================
+# suivre-outils-arduino.yml : tient à jour les versions des outils Arduino
+# (outils-arduino.json) et la définition de la carte (carte-steami.json) que
+# lit la page docs/software/arduino/outils/platformio.md. Ce sont celles de
+# l'image du Codespace que le modèle de projet (steamicc/arduino-steami-starter)
+# utilise : le bloc platformio.ini de la page affiche ainsi une bibliothèque,
+# des outils et une carte qui vont ensemble.
+#
+# Une fois par jour, à la demande et après chaque release de l'image adoptée
+# par le modèle de projet (déclenché par steamicc/arduino-steami-starter,
+# workflow_dispatch), le workflow lit :
+# 1. le tag V de l'image dans .devcontainer/devcontainer.json du starter (main) ;
+# 2. ARG STEAMI_PAQUET (vX.Y.Z) du Dockerfile de steamicc/arduino-steami-devcontainer
+#    au tag devcontainer-V ;
+# 3. outils.json et boards/steami.json de steamicc/arduino-steami-lib au tag vX.Y.Z.
+# Si V est plus récente que l'image épinglée (clé « image » de
+# outils-arduino.json, AAAA.MM.N comparé numériquement), il écrit
+# outils-arduino.json (toutes les clés de outils.json, plus STeaMi = vX.Y.Z et
+# image = V) et carte-steami.json (copie de la carte), puis ouvre la PR
+# `chore/outils-arduino-<V>` (points remplacés par des tirets). Une image plus
+# ancienne ou égale : rien. Un tag de la bibliothèque sans outils.json
+# (releases antérieures à ce fichier) : les versions des outils ne changent
+# pas, seuls STeaMi, image et la carte suivent. Un outils.json incomplet ou
+# avec une valeur qui n'est pas X.Y.Z : échec, aucune PR
+# (scripts/suivre-outils-arduino.py). Quand stm32duino change, le corps de la
+# PR rappelle de refaire la capture du gestionnaire de cartes de
+# docs/software/arduino/outils/arduino-ide.md.
+#
+# La PR d'un passage précédent pour la même image est réutilisée. Si elle est
+# en conflit avec main et que sa branche ne porte que des commits du robot,
+# la branche est refaite depuis main, poussée avec un bail sur l'ancienne
+# tête, et un commentaire le signale sur la PR ; avec un commit ajouté à la
+# main, un avertissement demande de résoudre le conflit à la main. Les PR
+# `chore/outils-arduino-*` plus anciennes encore ouvertes, ouvertes par l'App
+# dans ce dépôt, sont fermées avec le commentaire « Superseded by #n. » :
+# elles épingleraient une image dépassée. Leur branche est supprimée, sauf si
+# elle porte un commit ajouté à la main. Rien d'autre n'est fermé.
+#
+# Fusion automatique (squash) : seulement si les règles de main exigent le
+# check « build » ; sans check exigé, GitHub fusionnerait tout de suite. Une
+# PR en brouillon n'est pas fusionnée automatiquement. Le check « build »
+# construit la page PlatformIO avec les nouveaux fichiers.
+# Ces contrôles sont ceux de la garde commune .github/scripts/garde-fusion-auto.sh,
+# qui refuse aussi un ruleset que le jeton pourrait contourner. Si un check
+# exigé est rouge sur une PR en retard sur main, la garde rebase d'abord la
+# branche (gh pr update-branch --rebase) et les checks repartent sur la
+# nouvelle tête : d'où la permission Workflows du jeton, sans laquelle GitHub
+# refuse ce push quand main a modifié un fichier de .github/workflows/.
+# Sinon, elle relance une fois le check rouge, puis fait échouer le run s'il
+# le reste.
+#
+# Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET ; App installée sur
+# steamicc/wiki_steami (Contents, Pull requests, Actions et Workflows en
+# écriture) ; « Allow auto-merge » coché ; ruleset sur main exigeant le check
+# « build ». Les dépôts lus (starter, devcontainer, bibliothèque) sont publics.
+#
+# Neutralisé dans les forks.
+# =====================================================================
+name: suivre-outils-arduino
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+# GITHUB_TOKEN ne sert pas : tout passe par le jeton de la GitHub App.
+permissions:
+  contents: read
+
+# Une seule exécution à la fois : deux lancements simultanés créeraient la même branche.
+concurrency:
+  group: suivre-outils-arduino
+  cancel-in-progress: false
+
+jobs:
+  suivre:
+    name: nouvelle image du Codespace ?
+    # Ne pas tourner dans les forks.
+    if: github.repository == 'steamicc/wiki_steami'
+    runs-on: ubuntu-latest
+    steps:
+      # Pas de repli sur GITHUB_TOKEN : ses PR attendent une approbation du CI.
+      - name: Vérifie les secrets de la GitHub App
+        env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_SECRET: ${{ secrets.RELEASE_APP_SECRET }}
+        run: |
+          set -euo pipefail
+          manquants=()
+          [ -n "$APP_ID" ] || manquants+=(RELEASE_APP_ID)
+          [ -n "$APP_SECRET" ] || manquants+=(RELEASE_APP_SECRET)
+          if [ "${#manquants[@]}" -gt 0 ]; then
+            echo "::error::Secret(s) manquant(s) : ${manquants[*]}. Ajouter dans ce dépôt (Settings > Secrets and variables > Actions) les secrets RELEASE_APP_ID et RELEASE_APP_SECRET de la GitHub App de l'organisation (ceux de steamicc/arduino-steami-lib), et installer l'App sur steamicc/wiki_steami."
+            exit 1
+          fi
+
+      - name: Crée le jeton de la GitHub App
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          # Jeton limité à ce dépôt.
+          owner: ${{ github.repository_owner }}
+          repositories: wiki_steami
+          permission-contents: write
+          permission-pull-requests: write
+          # Workflows : la garde rebase une PR en retard sur main dont un check
+          # exigé est rouge (gh pr update-branch --rebase) ; si main a reçu des
+          # changements de .github/workflows/, GitHub refuse ce push sans cette
+          # permission.
+          permission-workflows: write
+          # La garde de fusion automatique relance une fois un check exigé rouge.
+          permission-actions: write
+
+      - name: Explique l'échec du jeton
+        if: failure() && steps.app.outcome == 'failure'
+        run: |
+          echo "::error::Impossible de créer le jeton de la GitHub App : vérifier que l'App est installée sur steamicc/wiki_steami avec les droits Contents, Pull requests et Actions en écriture, et que RELEASE_APP_ID et RELEASE_APP_SECRET sont ceux de cette App."
+          exit 1
+
+      # Le jeton de l'App reste dans .git/config : git ls-remote et git push s'en servent.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Compare l'image du starter à l'image épinglée
+        id: comparaison
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          actuel=$(jq -r '.image // ""' outils-arduino.json)
+          # Tag de l'image du devcontainer.json du starter (format AAAA.MM.N vérifié).
+          derniere=$(python3 scripts/suivre-outils-arduino.py image)
+          echo "Image épinglée : $actuel ; image du starter : $derniere"
+          # Comparaison numérique (AAAA.MM.N) ; un tag invalide fait échouer l'étape.
+          recente=$(python3 scripts/suivre-outils-arduino.py plus-recente "$derniere" "$actuel")
+          if [ "$recente" != "true" ]; then
+            echo "Les outils Arduino épinglés sont à jour."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Points remplacés par des tirets : .validate-branch-namerc.js refuse les points
+          # après chore/, et le hook pre-commit bloquerait les commits faits sur la branche.
+          branche="chore/outils-arduino-${derniere//./-}"
+          # --head filtre sur le seul nom de branche : il trouve aussi les PR venues
+          # d'un fork avec une branche du même nom. On ne garde que les PR dont la
+          # branche est dans ce dépôt (isCrossRepository faux).
+          prs=$(gh pr list --state all --head "$branche" --limit 100 \
+            --json number,state,isCrossRepository,author \
+            --jq '[.[] | select(.isCrossRepository | not)]')
+          # PR déjà ouverte pour cette image : on la réutilise, seulement si c'est
+          # le robot qui l'a ouverte (gh écrit app/<slug>).
+          ouverte=$(jq -c 'first(.[] | select(.state == "OPEN")) // empty' <<<"$prs")
+          if [ -n "$ouverte" ]; then
+            pr=$(jq -r .number <<<"$ouverte")
+            auteur=$(jq -r .author.login <<<"$ouverte")
+            if [ "$auteur" != "app/$APP_SLUG" ] && [ "$auteur" != "${APP_SLUG}[bot]" ]; then
+              echo "::warning::La PR #$pr ($branche) a été ouverte par $auteur, pas par le robot : rien à faire."
+              echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "La PR #$pr est déjà ouverte pour $branche."
+            # PR en conflit avec main (un autre épinglage y a été fusionné
+            # entre-temps) : elle ne fusionnerait jamais. GitHub calcule
+            # « mergeable » en différé (UNKNOWN juste après un changement de
+            # main) : quelques relectures.
+            for _ in 1 2 3 4 5 6; do
+              vue=$(gh pr view "$pr" --json mergeable,headRefOid)
+              mergeable=$(jq -r .mergeable <<<"$vue")
+              if [ "$mergeable" != "UNKNOWN" ]; then
+                break
+              fi
+              sleep 5
+            done
+            reconstruire=false
+            if [ "$mergeable" = "CONFLICTING" ]; then
+              # Seule une branche faite des seuls commits du robot est refaite :
+              # un commit ajouté à la main serait perdu.
+              etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr/commits" --paginate \
+                | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+              if [ -n "$etrangers" ]; then
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main et porte des commits qui ne sont pas du robot : résoudre le conflit à la main."
+              else
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main : sa branche est reconstruite depuis main."
+                reconstruire=true
+              fi
+            fi
+            if [ "$reconstruire" = "true" ]; then
+              tete=$(jq -r .headRefOid <<<"$vue")
+              {
+                echo "nouvelle=true"
+                echo "pousser=true"
+                echo "ouvrir=false"
+                echo "reconstruire=true"
+                echo "tete=$tete"
+                echo "pr=$pr"
+                echo "actuel=$actuel"
+                echo "derniere=$derniere"
+                echo "branche=$branche"
+              } >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Vérification de sa fusion automatique."
+            {
+              echo "nouvelle=true"
+              echo "pousser=false"
+              echo "ouvrir=false"
+              echo "pr=$pr"
+              echo "branche=$branche"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # PR fermée ou fusionnée : on ne recommence pas.
+          if [ "$(jq length <<<"$prs")" -gt 0 ]; then
+            echo "Une PR fermée ou fusionnée existe déjà pour $branche : rien à faire."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Branche sans PR : une exécution précédente a poussé la branche, puis
+          # l'ouverture de la PR a échoué. On garde la branche et on ouvre la PR.
+          pousser=true
+          if git ls-remote --exit-code --heads origin "$branche" >/dev/null 2>&1; then
+            echo "::warning::La branche $branche existe sans PR : ouverture de la PR sur cette branche."
+            pousser=false
+          fi
+          {
+            echo "nouvelle=true"
+            echo "pousser=$pousser"
+            echo "ouvrir=true"
+            echo "actuel=$actuel"
+            echo "derniere=$derniere"
+            echo "branche=$branche"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Crée la branche et épingle les outils de l'image
+        id: epinglage
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # PR en conflit : branche refaite depuis main, poussée avec un bail sur TETE.
+          RECONSTRUIRE: ${{ steps.comparaison.outputs.reconstruire }}
+          TETE: ${{ steps.comparaison.outputs.tete }}
+        run: |
+          set -euo pipefail
+          # Lit le Dockerfile du devcontainer, outils.json et la carte de la
+          # bibliothèque, vérifie tout, puis écrit outils-arduino.json et
+          # carte-steami.json. Sorties : paquet, sans_outils, stm32duino_avant,
+          # stm32duino_apres, carte_changee (citées dans la PR).
+          python3 scripts/suivre-outils-arduino.py ecrire "$DERNIERE" --sortie-github "$GITHUB_OUTPUT"
+          # Commit au nom du compte robot de l'App (<slug>[bot]).
+          bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add outils-arduino.json carte-steami.json
+          git commit -m "chore(configs): outils Arduino de l'image $DERNIERE"
+          if [ "$RECONSTRUIRE" = "true" ]; then
+            # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
+            git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"
+          else
+            git push origin "$BRANCHE"
+          fi
+
+      - name: Ouvre la PR
+        id: ouverture
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.ouvrir == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          ACTUEL: ${{ steps.comparaison.outputs.actuel }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          POUSSE: ${{ steps.comparaison.outputs.pousser }}
+          # Vides si la branche existait déjà (épinglage fait lors d'une exécution précédente).
+          PAQUET: ${{ steps.epinglage.outputs.paquet }}
+          SANS_OUTILS: ${{ steps.epinglage.outputs.sans_outils }}
+          STM32DUINO_AVANT: ${{ steps.epinglage.outputs.stm32duino_avant }}
+          STM32DUINO_APRES: ${{ steps.epinglage.outputs.stm32duino_apres }}
+          CARTE_CHANGEE: ${{ steps.epinglage.outputs.carte_changee }}
+        run: |
+          set -euo pipefail
+          details=""
+          if [ "$POUSSE" != "true" ]; then
+            details="La branche a été préparée par une exécution précédente du robot, qui n'a pas pu ouvrir la PR : les changements se lisent dans le diff. Si \`stm32duino\` change dans \`outils-arduino.json\`, refaire la capture du gestionnaire de cartes de \`docs/software/arduino/outils/arduino-ide.md\` (ligne 38)."
+          else
+            if [ "$SANS_OUTILS" = "true" ]; then
+              details+="Le tag \`$PAQUET\` de la bibliothèque n'a pas de \`outils.json\` : les versions des outils restent inchangées ; seuls \`STeaMi\`, \`image\` et la carte suivent."$'\n\n'
+            fi
+            if [ "$STM32DUINO_AVANT" != "$STM32DUINO_APRES" ]; then
+              details+="Le cœur stm32duino passe de \`$STM32DUINO_AVANT\` à \`$STM32DUINO_APRES\` : refaire la capture du gestionnaire de cartes de \`docs/software/arduino/outils/arduino-ide.md\` (ligne 38, \`arduino-ide-02-paquet-stm32.png\`), qui montre la version installée par l'Arduino IDE."$'\n\n'
+            fi
+            if [ "$CARTE_CHANGEE" = "true" ]; then
+              details+="La définition de la carte change : voir le diff de \`carte-steami.json\` (affiché dans la section boards/steami.json de la page PlatformIO)."
+            fi
+          fi
+          bibliotheque=""
+          if [ -n "$PAQUET" ]; then
+            bibliotheque=" Elle embarque la bibliothèque STeaMi \`$PAQUET\`."
+          fi
+          corps="$RUNNER_TEMP/corps.md"
+          cat > "$corps" <<EOT
+          Le modèle de projet (steamicc/arduino-steami-starter) utilise une nouvelle image du Codespace : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).$bibliotheque
+
+          Cette PR met à jour \`outils-arduino.json\` (versions des outils de la bibliothèque, \`STeaMi\` et \`image\`) et \`carte-steami.json\` (copie de \`boards/steami.json\` de la bibliothèque au même tag), lus par la page \`docs/software/arduino/outils/platformio.md\`.
+
+          $details
+
+          Le check \`build\` construit la page avec ces fichiers et vérifie qu'aucune page n'écrit ces versions en dur (\`scripts/check-versions-outils.py\`).
+
+          La fusion automatique (squash) est activée : la PR est fusionnée dès que le check \`build\` est vert. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant.
+          EOT
+          url=$(gh pr create --base main --head "$BRANCHE" \
+            --title "chore(configs): outils Arduino de l'image $DERNIERE" \
+            --body-file "$corps")
+          echo "PR ouverte : $url"
+          echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      # PR en conflit reconstruite depuis main : un commentaire le dit sur la PR.
+      - name: Signale la reconstruction de la branche
+        if: steps.comparaison.outputs.reconstruire == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.comparaison.outputs.pr }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR" --body "Branche reconstruite depuis main par le robot : la PR était en conflit avec main (un autre épinglage y a été fusionné entre-temps)."
+
+      # Une PR d'une image plus ancienne épinglerait des outils dépassés et
+      # entrerait en conflit avec celle-ci. Seules les PR de l'App, dans ce dépôt,
+      # et dont la branche est chore/outils-arduino-*, sont fermées.
+      - name: Ferme les PR des images dépassées
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$PR" =~ ^[0-9]+$ ]]; then
+            echo "::error::Numéro de PR introuvable (« $PR »)"
+            exit 1
+          fi
+          # Pas de --author (index de recherche en retard) : filtre sur l'auteur en jq.
+          anciennes=$(gh pr list --state open --limit 200 \
+            --json number,headRefName,isCrossRepository,author \
+            | jq -r --arg branche "$BRANCHE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
+              '.[] | select((.isCrossRepository | not)
+                and (.headRefName | startswith("chore/outils-arduino-"))
+                and .headRefName != $branche
+                and (.author.login == $a1 or .author.login == $a2)) | .number')
+          for n in $anciennes; do
+            etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --paginate \
+              | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+            if [ -z "$etrangers" ]; then
+              echo "Fermeture de la PR #$n (image dépassée)."
+              gh pr close "$n" --delete-branch --comment "Superseded by #$PR."
+            else
+              echo "::warning::Fermeture de la PR #$n (image dépassée) : sa branche porte des commits ajoutés à la main, elle est gardée."
+              gh pr close "$n" --comment "Superseded by #$PR. The branch is kept: it has commits not made by the robot."
+            fi
+          done
+
+      # Garde commune .github/scripts/garde-fusion-auto.sh (copiée à l'identique
+      # dans chaque dépôt steamicc qui a un robot) : PR ouverte par le robot dans
+      # ce dépôt, check « build » exigé sur sa branche par défaut sans contournement
+      # possible, ni brouillon ni étiquette « garder-ouverte », puis fusion
+      # automatique (squash). Si elle est déjà activée et qu'un check exigé est
+      # rouge, la garde rebase la branche si elle est en retard sur main, sinon
+      # elle relance le check une fois, puis fait échouer le run du robot.
+      - name: Active la fusion automatique
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+        run: bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build
