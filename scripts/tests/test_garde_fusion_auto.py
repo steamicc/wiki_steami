@@ -23,7 +23,7 @@ GARDE = RACINE / ".github" / "scripts" / "garde-fusion-auto.sh"
 FAUX_GH = Path(__file__).resolve().parent / "faux_gh.py"
 REFERENCE = "35c146bd209a4127ede43aabed5907e6e03c67c7efb0cbc4fa2ffda4cc10515d"
 ROBOT = "semantic-release-updater"
-JETON = "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0"
+JETON = "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0"
 FUSION = "Active la fusion automatique"
 
 # workflow -> (job, dépôt de la PR, appel attendu, condition de l'étape, dépôts du jeton)
