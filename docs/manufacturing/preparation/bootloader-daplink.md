@@ -26,6 +26,10 @@ Sur cette page :
 - un câble USB-C qui transporte les données ;
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases) : l'archive `xpack` de son système (Linux ou Windows), qui contient OpenOCD.
 
+![Pince à pointes pogo posée sur une table, vue de côté : un ressort à gauche entre les deux bras noirs, et à droite, au bout des mâchoires, deux plaquettes violettes qui portent les pointes ; celle du premier plan est marquée « 1.27 » et reçoit la nappe de fils de couleur](/img/hardware/swd/pince-pogo.jpg)
+
+Pince à pointes pogo équipée d'une plaquette au pas de 1,27 mm, marquée « 1.27 ».
+
 ## Fichier
 
 Le fichier du bootloader est <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, de la release du DAPLink retenue par le wiki ({dap}, voir [Versions retenues](../#versions-retenues)). Cette page suit [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json) : la release et le lien changent avec lui. Il fait 48 128 octets, soit 0xBC00 : exactement la zone du bootloader, de 0x08000000 à 0x0800BBFF. Le fichier du firmware de l'[étape 2](./firmware-daplink), `stm32f103xb_steami32_if_crc.bin`, se télécharge en même temps : DapLink-EasyFlash enchaîne les deux étapes.
@@ -43,6 +47,10 @@ Relier la pince pogo à la sonde selon le tableau ci-dessous, puis la poser sur 
 | 5                   | STLINK_SWCLK | SWCLK                                                      |
 
 La pastille carrée est à l'extrémité de la rangée la plus proche du connecteur de bord. Contrôler la continuité entre cette pastille et GND avant le premier branchement.
+
+![Carte STeaMi au circuit imprimé noir vue de dessus, la pince pogo serrée sur son bord gauche : la plaquette violette marquée « 1.27 » couvre J8, au-dessus et à gauche du joystick, et la nappe de cinq fils de couleur part vers la gauche ; juste sous la plaquette, à gauche du joystick, trois petits trous dorés en colonne, ceux de J9](/img/hardware/swd/pince-pogo-sur-j8.jpg)
+
+Pince posée sur J8 d'une V1b : J8 a la même position et le même ordre sur la V1c (voir [Port SWD — Releases](/docs/hardware/main-components/connectors/swd#releases)). La plaquette cache J8. Les trois trous visibles juste en dessous sont ceux de J9, le port série du STM32F103 (voir [Composants non montés](/docs/hardware/components/not-fitted)) : ne pas y poser la pince.
 
 La position 2 de J8 est reliée sans résistance au 3,3 V du STM32F103 (+3V3_STLINK, sortie du régulateur LD3985 par R71 et R111 de 0 Ω, schémas FP11 et FP14). Sur une ST-LINK/V2 officielle, VAPP est une entrée qui mesure cette tension. Sur une clé clone, la broche 3.3V est une sortie : une fois la carte branchée en USB, elle se retrouve en parallèle du LD3985. C'est le câblage photographié dans le README de DapLink-EasyFlash. Comme la carte est alimentée par l'USB pendant toute la procédure, ce fil peut aussi rester débranché avec une clé clone.
 
