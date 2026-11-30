@@ -45,6 +45,10 @@ Pour équiper le port d'une V1b ou d'une V1c, souder une barrette mâle traversa
 
 Aucune release n'offre donc le connecteur Cortex Debug standard (2 × 5 broches) : même en V1a, la colonne paire n'est pas reliée. Relier la sonde fil à fil, ou, sans rien souder, par une pince à pointes pogo au pas de 1,27 mm posée sur les 5 trous (le montage habituel) : GND, SWDIO, SWCLK et, selon la sonde, VREF (référence de tension) et NRST.
 
+![Carte STeaMi V1c vue de biais, posée à plat : la pince pogo noire serre le bord gauche de la carte, ses deux plaquettes violettes de part et d'autre du circuit imprimé ; celle du dessus, marquée « 1.27 », reçoit la nappe de fils de couleur et couvre J8, au-dessus et à gauche du joystick](/img/hardware/swd/pince-pogo-sur-j8-cote.jpg)
+
+Pince pogo au pas de 1,27 mm serrée sur J8 d'une V1c, sans rien souder.
+
 VREF est relié sans résistance au 3,3 V du STM32F103 (+3V3_STLINK, sortie du régulateur LD3985 par R71 et R111 de 0 Ω, schémas FP11 et FP14). Sur une ST-LINK/V2 officielle, la broche VAPP est une entrée qui mesure cette tension. Sur une clé clone « ST-LINK V2 », la broche 3.3V est une sortie : reliée à VREF pendant que la carte est branchée en USB, elle se retrouve en parallèle du LD3985. Avec une clé clone, ce fil peut rester débranché, la carte étant alimentée par l'USB (voir [Fabrication — Bootloader DAPLink](/docs/manufacturing/preparation/bootloader-daplink#câblage)).
 
 ![Clé clone « ST-LINK V2 » au boîtier doré, prise USB à gauche, nappe de cinq fils de couleur branchée sur son connecteur à droite ; le brochage est gravé sur le boîtier : 1 RST, 2 SWCLK, 3 SWIM, 4 SWDIO, 5 et 6 GND, 7 et 8 3.3V, 9 et 10 5.0V](/img/hardware/swd/stlink-v2-clone.jpg)
