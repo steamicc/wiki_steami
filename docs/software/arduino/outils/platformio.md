@@ -52,7 +52,7 @@ board = steami
 framework = arduino
 monitor_speed = 115200
 lib_deps =
-  https://github.com/steamicc/arduino-steami.git#v0.50.0`}</CodeBlock>
+  https://github.com/steamicc/arduino-steami.git#v0.50.1`}</CodeBlock>
 
 - `platform` et `platform_packages` donnent des versions exactes, les mêmes que le [modèle de projet du Codespace](https://github.com/steamicc/arduino-steami-starter/blob/main/platformio.ini) : sans plage (`^`, `~`), une nouvelle version de la plateforme ne change pas la compilation d'un projet existant.
 - `platform_packages` choisit la version {outils.stm32duino} du core STM32duino, celle qu'installe l'Arduino IDE : un programme se compile de la même façon dans les deux outils.
