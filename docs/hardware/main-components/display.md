@@ -140,6 +140,10 @@ Schéma indice B1 :
 </Release>
 <Release releases="v1c">
 
+Schéma indice C :
+
+[![Schéma FP8-Display_LEDs, indice C (V1c)](/img/schematics/FP8-Display_LEDs-V1c.png)](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
+
 - [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 </Release>

@@ -84,19 +84,19 @@ L'expandeur MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1 interne. Il
 
 ## Schémas
 
-Les trois images ci-dessous viennent du schéma de l'indice B1 (V1b). Leur contenu est le même dans le schéma de l'indice C (V1c), publié dans le [reference design](https://github.com/steamicc/steami-reference-design) ; seul le cartouche change.
+Les trois feuilles ci-dessous viennent du schéma de l'indice C (V1c), publié dans le [reference design](https://github.com/steamicc/steami-reference-design). Leur contenu est le même dans le schéma de l'indice B1 (V1b) ; seul le cartouche change.
 
 Feuille FP9, boutons :
 
-[![Schéma FP9-Boutons](/img/schematics/FP9-Boutons.png)](/docs/schematics/FP9-Boutons.pdf)
+[![Schéma FP9-Boutons, indice C (V1c)](/img/schematics/FP9-Boutons-V1c.png)](/docs/schematics/FP9-Boutons-V1c.pdf)
 
 Feuille FP7, expandeur GPIO MCP23009 (U8) :
 
-[![Schéma FP7-Extension_GPIO](/img/schematics/FP7-Extension_GPIO.png)](/docs/schematics/FP7-Extension_GPIO.pdf)
+[![Schéma FP7-Extension_GPIO, indice C (V1c)](/img/schematics/FP7-Extension_GPIO-V1c.png)](/docs/schematics/FP7-Extension_GPIO-V1c.pdf)
 
 Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
-[![Schéma FP10-Sortie_audio](/img/schematics/FP10-Sortie_audio.png)](/docs/schematics/FP10-Sortie_audio.pdf)
+[![Schéma FP10-Sortie_audio, indice C (V1c)](/img/schematics/FP10-Sortie_audio-V1c.png)](/docs/schematics/FP10-Sortie_audio-V1c.pdf)
 
 - [Schéma V1c (PDF) — FP9 Boutons, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 - [Schéma V1c (PDF) — FP10 Audio, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

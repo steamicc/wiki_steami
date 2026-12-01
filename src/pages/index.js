@@ -26,7 +26,7 @@ const features = [
     title: 'Conception',
     description: 'Exigences techniques et justifications des choix de conception.',
     link: '/docs/design',
-    image: '/img/schematics/FP0-Vue_systeme.png',
+    image: '/img/schematics/FP0-Vue_systeme-V1c.png',
   },
 ];
 
