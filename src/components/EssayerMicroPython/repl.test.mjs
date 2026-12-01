@@ -84,7 +84,7 @@ function fausseCarte({
   function emettre(...parties) {
     for (const partie of parties) {
       const octets = typeof partie === 'string' ? encodeur.encode(partie) : Uint8Array.from(partie);
-      for (let i = 0; i < octets.length; ) {
+      for (let i = 0; i < octets.length;) {
         const n = decoupe[iDecoupe++ % decoupe.length];
         livrer(octets.slice(i, i + n));
         i += n;

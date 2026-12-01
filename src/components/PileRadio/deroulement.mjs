@@ -614,7 +614,7 @@ export function creerParcoursPile() {
       }
 
       // 5. Une minute sans rien envoyer, avec un décompte.
-      for (let reste = delais.attenteApresUpgrade; reste > 0; ) {
+      for (let reste = delais.attenteApresUpgrade; reste > 0;) {
         if (!carte.etat.connectee) return perdue();
         poser({ etape: 'attente', decompte: Math.ceil(reste / PAS_DECOMPTE_MS) });
         const pas = Math.min(PAS_DECOMPTE_MS, reste);
