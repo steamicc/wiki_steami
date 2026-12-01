@@ -15,8 +15,8 @@ Le schéma électronique complet de la carte STeaMi est disponible au format PDF
 
 Les schémas Altium sont organisés par bloc fonctionnel :
 
-| Bloc                             | Schéma                                                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bloc                             | Schéma                                                                                                                                                                      |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FP1 — Batterie                   | [STeaMi-FP1-Batterie.SchDoc](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP1-Batterie.SchDoc)                                     |
 | FP2 — Chargeur de batterie       | [STeaMi-FP2-Chargeur_de_batterie.SchDoc](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP2-Chargeur_de_batterie.SchDoc)             |
 | FP3 — Jauge batterie             | [STeaMi-FP3-Jauge_Batterie.SchDoc](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP3-Jauge_Batterie.SchDoc)                         |
