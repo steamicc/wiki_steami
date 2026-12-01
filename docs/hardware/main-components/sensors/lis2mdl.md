@@ -28,7 +28,7 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 
 [![Schéma FP12-Capteurs](/img/schematics/FP12-Capteurs.png)](/docs/schematics/FP12-Capteurs.pdf)
 
-- [Schéma Altium — FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
+- [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 

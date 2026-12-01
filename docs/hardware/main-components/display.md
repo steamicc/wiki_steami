@@ -140,7 +140,7 @@ Schéma indice B1 :
 </Release>
 <Release releases="v1c">
 
-Le schéma indice C (feuille FP8, page 9/16) n'est pas encore publié dans le dépôt [steami-reference-design](https://github.com/steamicc/steami-reference-design).
+- [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 </Release>
 </ReleaseTabs>

@@ -23,7 +23,7 @@ Microphone MEMS avec sortie numérique PDM (Pulse Density Modulation).
 
 [![Schéma FP5-Microphone](/img/schematics/FP5-Microphone.png)](/docs/schematics/FP5-Microphone.pdf)
 
-- [Schéma Altium — FP5](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP5-Microphone.SchDoc)
+- [Schéma V1c (PDF) — FP5, page 6/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 

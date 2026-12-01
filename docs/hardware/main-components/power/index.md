@@ -194,7 +194,7 @@ La capacité de C87 ne change pas entre A1 et B1 : seule sa tension nominale pas
 
 ## Schémas
 
-Les deux feuilles ci-dessous viennent du schéma de l'indice B1 (V1b), publié dans le [reference design](https://github.com/steamicc/steami-reference-design).
+Les deux images ci-dessous viennent du schéma de l'indice B1 (V1b). Le schéma de l'indice C (V1c) est publié dans le [reference design](https://github.com/steamicc/steami-reference-design) ; les liens en fin de section mènent à ses pages.
 
 Feuille FP4, alimentation. Elle comporte l'élévateur LMR62421 (U4) et le rail +14V5 de l'écran OLED, retirés dans le schéma de l'indice C (V1c), ainsi que l'élévateur Jacdac U22 et son rail 5V_JD_PWR@100mA, gardés dans l'indice C :
 
@@ -204,8 +204,8 @@ Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma
 
 [![Schéma FP1-Batterie](/img/schematics/FP1-Batterie.png)](/docs/schematics/FP1-Batterie.pdf)
 
-- [Schéma Altium — FP4](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP4-Alimentation.SchDoc)
-- [Schéma Altium — FP1](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP1-Batterie.SchDoc)
+- [Schéma V1c (PDF) — FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) — FP1, page 2/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
