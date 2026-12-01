@@ -38,6 +38,11 @@ ROBOTS = {
         'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
         "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
     ),
+    "suivre-easyflash.yml": (
+        "suivre", "steamicc/wiki_steami",
+        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
+        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
+    ),
     "suivre-exemples-arduino.yml": (
         "suivre", "steamicc/wiki_steami",
         'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
@@ -67,6 +72,7 @@ AMONT = {
     "suivre-exemples-arduino.yml": "steamicc/arduino-steami-lib",
     "suivre-croquis-sample.yml": "steamicc/arduino-steami-sample",
     "suivre-daplink.yml": "dépôt DAPLink",
+    "suivre-easyflash.yml": "steamicc/DapLink-EasyFlash",
     "suivre-outils-arduino.yml": "steamicc/arduino-steami-starter",
 }
 

@@ -1,0 +1,379 @@
+# =====================================================================
+# suivre-easyflash.yml : suit les releases de DapLink-EasyFlash
+# (steamicc/DapLink-EasyFlash), l'outil qui installe le DAPLink, le FUS et la
+# pile radio. La release est épinglée dans easyflash.json, que lisent les pages
+# qui disent quelle version de l'outil télécharger. Le wiki ne télécharge ni
+# ne sert les archives de l'outil : pas de sha256. Le check `build` vérifie le
+# format de easyflash.json et que ces pages le lisent
+# (scripts/check-easyflash.py, aussi lancé par npm run test:scripts).
+#
+# Une fois par jour, à la demande et après chaque release DapLink-EasyFlash
+# (déclenché par le dépôt steamicc/DapLink-EasyFlash), le workflow lit la
+# dernière release publiée (/releases/latest : ni brouillon ni pré-release). Si
+# elle est plus récente que la release épinglée (comparaison numérique des
+# numéros vX.Y ou vX.Y.Z) et si elle porte les archives
+# easy_flash_daplink-<tag>-xpack-*.zip pour Linux et pour Windows (sinon il
+# attend le passage suivant), il met à jour easyflash.json et ouvre la PR
+# `chore/easyflash-<release>` (points remplacés par des tirets). Toutes les
+# releases sont épinglées, sans validation humaine : seul le check `build`
+# garde la fusion. Les passages qui décrivent le code ou les essais de l'outil
+# restent épinglés à la main sur la version essayée ; pile-radio.json aussi.
+#
+# La PR d'un passage précédent pour la même release est réutilisée. Si elle
+# est en conflit avec main et que sa branche ne porte que des commits du
+# robot, la branche est refaite depuis main, poussée avec un bail sur
+# l'ancienne tête, et un commentaire le signale sur la PR ; avec un commit
+# ajouté à la main, un avertissement demande de résoudre le conflit à la
+# main. Les PR `chore/easyflash-*` plus anciennes encore ouvertes, ouvertes par
+# l'App dans ce dépôt, sont fermées avec le commentaire « Superseded by #n. » :
+# elles épingleraient une release dépassée. Leur branche est supprimée, sauf
+# si elle porte un commit ajouté à la main. Rien d'autre n'est fermé.
+#
+# Fusion automatique (squash) : seulement si les règles de main exigent le
+# check « build » ; sans check exigé, GitHub fusionnerait tout de suite. Une
+# PR en brouillon n'est pas fusionnée automatiquement.
+# Ces contrôles sont ceux de la garde commune .github/scripts/garde-fusion-auto.sh,
+# qui refuse aussi un ruleset que le jeton pourrait contourner. Si un check
+# exigé est rouge sur une PR en retard sur main, la garde rebase d'abord la
+# branche (gh pr update-branch --rebase) et les checks repartent sur la
+# nouvelle tête : d'où la permission Workflows du jeton, sans laquelle GitHub
+# refuse ce push quand main a modifié un fichier de .github/workflows/.
+# Sinon, elle relance une fois le check rouge, puis fait échouer le run s'il
+# le reste.
+#
+# Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET ; App installée sur
+# steamicc/wiki_steami (Contents, Pull requests, Actions et Workflows en
+# écriture) ; « Allow auto-merge » coché ; ruleset sur main exigeant le check
+# « build ».
+#
+# Neutralisé dans les forks.
+# =====================================================================
+name: suivre-easyflash
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+# GITHUB_TOKEN ne sert pas : tout passe par le jeton de la GitHub App.
+permissions:
+  contents: read
+
+# Une seule exécution à la fois : deux lancements simultanés créeraient la même branche.
+concurrency:
+  group: suivre-easyflash
+  cancel-in-progress: false
+
+jobs:
+  suivre:
+    name: nouvelle release DapLink-EasyFlash ?
+    # Ne pas tourner dans les forks.
+    if: github.repository == 'steamicc/wiki_steami'
+    runs-on: ubuntu-latest
+    steps:
+      # Pas de repli sur GITHUB_TOKEN : ses PR attendent une approbation du CI.
+      - name: Vérifie les secrets de la GitHub App
+        env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_SECRET: ${{ secrets.RELEASE_APP_SECRET }}
+        run: |
+          set -euo pipefail
+          manquants=()
+          [ -n "$APP_ID" ] || manquants+=(RELEASE_APP_ID)
+          [ -n "$APP_SECRET" ] || manquants+=(RELEASE_APP_SECRET)
+          if [ "${#manquants[@]}" -gt 0 ]; then
+            echo "::error::Secret(s) manquant(s) : ${manquants[*]}. Ajouter dans ce dépôt (Settings > Secrets and variables > Actions) les secrets RELEASE_APP_ID et RELEASE_APP_SECRET de la GitHub App de l'organisation (ceux de steamicc/arduino-steami-lib), et installer l'App sur steamicc/wiki_steami."
+            exit 1
+          fi
+
+      - name: Crée le jeton de la GitHub App
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          # Jeton limité à ce dépôt.
+          owner: ${{ github.repository_owner }}
+          repositories: wiki_steami
+          permission-contents: write
+          permission-pull-requests: write
+          # Workflows : la garde rebase une PR en retard sur main dont un check
+          # exigé est rouge (gh pr update-branch --rebase) ; si main a reçu des
+          # changements de .github/workflows/, GitHub refuse ce push sans cette
+          # permission.
+          permission-workflows: write
+          # La garde de fusion automatique relance une fois un check exigé rouge.
+          permission-actions: write
+
+      - name: Explique l'échec du jeton
+        if: failure() && steps.app.outcome == 'failure'
+        run: |
+          echo "::error::Impossible de créer le jeton de la GitHub App : vérifier que l'App est installée sur steamicc/wiki_steami avec les droits Contents, Pull requests et Actions en écriture, et que RELEASE_APP_ID et RELEASE_APP_SECRET sont ceux de cette App."
+          exit 1
+
+      # Le jeton de l'App reste dans .git/config : git ls-remote et git push s'en servent.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Compare la dernière release à la version épinglée
+        id: comparaison
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          # Format des tags de DapLink-EasyFlash : v1.3, v1.4.2…
+          format='^v[0-9]+\.[0-9]+(\.[0-9]+)?$'
+          actuel=$(jq -r .release easyflash.json)
+          release=$(gh api repos/steamicc/DapLink-EasyFlash/releases/latest)
+          derniere=$(jq -r .tag_name <<<"$release")
+          for t in "$actuel" "$derniere"; do
+            if ! printf '%s' "$t" | grep -Eq "$format"; then
+              echo "::error::Release « $t » invalide : le format attendu est vX.Y ou vX.Y.Z"
+              exit 1
+            fi
+          done
+          echo "Version épinglée : $actuel ; dernière release DapLink-EasyFlash : $derniere"
+          # Comparaison numérique, pas de chaînes : v1.10 est plus récente que
+          # v1.9, et v1.4 vaut v1.4.0. 10# : un zéro en tête n'est pas de l'octal.
+          version_cle() {
+            local a b c
+            IFS=. read -r a b c <<<"${1#v}"
+            printf '%d %d %d\n' "$((10#$a))" "$((10#$b))" "$((10#${c:-0}))"
+          }
+          read -r a1 a2 a3 <<<"$(version_cle "$actuel")"
+          read -r d1 d2 d3 <<<"$(version_cle "$derniere")"
+          if ! (( d1 > a1 || (d1 == a1 && (d2 > a2 || (d2 == a2 && d3 > a3))) )); then
+            echo "La version épinglée est à jour."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Les pages renvoient vers l'archive xpack de son système : la release
+          # doit porter celle de Linux et celle de Windows.
+          prefixe="easy_flash_daplink-${derniere}-xpack-"
+          manque=()
+          if ! jq -e --arg p "$prefixe" \
+            'any(.assets[].name; (startswith($p + "ubuntu") or startswith($p + "linux")) and endswith(".zip"))' \
+            <<<"$release" >/dev/null; then
+            manque+=("Linux (${prefixe}ubuntu-….zip)")
+          fi
+          if ! jq -e --arg a "${prefixe}windows.zip" 'any(.assets[]; .name == $a)' \
+            <<<"$release" >/dev/null; then
+            manque+=("Windows (${prefixe}windows.zip)")
+          fi
+          if [ "${#manque[@]}" -gt 0 ]; then
+            echo "::notice::La release $derniere n'a pas (encore) l'archive xpack ${manque[*]} : attente du passage suivant."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Points remplacés par des tirets : .validate-branch-namerc.js refuse les points
+          # après chore/, et le hook pre-commit bloquerait les commits faits sur la branche.
+          branche="chore/easyflash-${derniere//./-}"
+          # --head filtre sur le seul nom de branche : il trouve aussi les PR venues
+          # d'un fork avec une branche du même nom. On ne garde que les PR dont la
+          # branche est dans ce dépôt (isCrossRepository faux).
+          prs=$(gh pr list --state all --head "$branche" --limit 100 \
+            --json number,state,isCrossRepository,author \
+            --jq '[.[] | select(.isCrossRepository | not)]')
+          # PR déjà ouverte pour cette release : on la réutilise, seulement si c'est
+          # le robot qui l'a ouverte (gh écrit app/<slug>).
+          ouverte=$(jq -c 'first(.[] | select(.state == "OPEN")) // empty' <<<"$prs")
+          if [ -n "$ouverte" ]; then
+            pr=$(jq -r .number <<<"$ouverte")
+            auteur=$(jq -r .author.login <<<"$ouverte")
+            if [ "$auteur" != "app/$APP_SLUG" ] && [ "$auteur" != "${APP_SLUG}[bot]" ]; then
+              echo "::warning::La PR #$pr ($branche) a été ouverte par $auteur, pas par le robot : rien à faire."
+              echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "La PR #$pr est déjà ouverte pour $branche."
+            # PR en conflit avec main (un autre épinglage y a été fusionné
+            # entre-temps) : elle ne fusionnerait jamais. GitHub calcule
+            # « mergeable » en différé (UNKNOWN juste après un changement de
+            # main) : quelques relectures.
+            for _ in 1 2 3 4 5 6; do
+              vue=$(gh pr view "$pr" --json mergeable,headRefOid)
+              mergeable=$(jq -r .mergeable <<<"$vue")
+              if [ "$mergeable" != "UNKNOWN" ]; then
+                break
+              fi
+              sleep 5
+            done
+            reconstruire=false
+            if [ "$mergeable" = "CONFLICTING" ]; then
+              # Seule une branche faite des seuls commits du robot est refaite :
+              # un commit ajouté à la main serait perdu.
+              etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr/commits" --paginate \
+                | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+              if [ -n "$etrangers" ]; then
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main et porte des commits qui ne sont pas du robot : résoudre le conflit à la main."
+              else
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main : sa branche est reconstruite depuis main."
+                reconstruire=true
+              fi
+            fi
+            if [ "$reconstruire" = "true" ]; then
+              tete=$(jq -r .headRefOid <<<"$vue")
+              {
+                echo "nouvelle=true"
+                echo "pousser=true"
+                echo "ouvrir=false"
+                echo "reconstruire=true"
+                echo "tete=$tete"
+                echo "pr=$pr"
+                echo "actuel=$actuel"
+                echo "derniere=$derniere"
+                echo "branche=$branche"
+              } >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Vérification de sa fusion automatique."
+            {
+              echo "nouvelle=true"
+              echo "pousser=false"
+              echo "ouvrir=false"
+              echo "pr=$pr"
+              echo "branche=$branche"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # PR fermée ou fusionnée : on ne recommence pas.
+          if [ "$(jq length <<<"$prs")" -gt 0 ]; then
+            echo "Une PR fermée ou fusionnée existe déjà pour $branche : rien à faire."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Branche sans PR : une exécution précédente a poussé la branche, puis
+          # l'ouverture de la PR a échoué. On garde la branche et on ouvre la PR.
+          pousser=true
+          if git ls-remote --exit-code --heads origin "$branche" >/dev/null 2>&1; then
+            echo "::warning::La branche $branche existe sans PR : ouverture de la PR sur cette branche."
+            pousser=false
+          fi
+          {
+            echo "nouvelle=true"
+            echo "pousser=$pousser"
+            echo "ouvrir=true"
+            echo "actuel=$actuel"
+            echo "derniere=$derniere"
+            echo "branche=$branche"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Crée la branche et épingle la nouvelle release
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # PR en conflit : branche refaite depuis main, poussée avec un bail sur TETE.
+          RECONSTRUIRE: ${{ steps.comparaison.outputs.reconstruire }}
+          TETE: ${{ steps.comparaison.outputs.tete }}
+        run: |
+          set -euo pipefail
+          # Même forme que le fichier actuel (indentation 2, saut de ligne final) : Prettier l'accepte.
+          jq -n --arg r "$DERNIERE" '{release: $r}' > easyflash.json
+          # Commit au nom du compte robot de l'App (<slug>[bot]).
+          bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add easyflash.json
+          git commit -m "chore(configs): épingler DapLink-EasyFlash $DERNIERE"
+          if [ "$RECONSTRUIRE" = "true" ]; then
+            # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
+            git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"
+          else
+            git push origin "$BRANCHE"
+          fi
+
+      - name: Ouvre la PR
+        id: ouverture
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.ouvrir == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          ACTUEL: ${{ steps.comparaison.outputs.actuel }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          corps="$RUNNER_TEMP/corps.md"
+          cat > "$corps" <<EOT
+          DapLink-EasyFlash a une nouvelle release : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
+          https://github.com/steamicc/DapLink-EasyFlash/releases/tag/$DERNIERE
+
+          Cette PR change seulement \`easyflash.json\`. Les pages qui disent quelle version de l'outil télécharger le lisent : elles donneront \`$DERNIERE\` et son lien. Les passages qui décrivent le code ou les essais de l'outil restent épinglés sur la version essayée, et \`pile-radio.json\` ne change pas.
+
+          La release porte les archives xpack pour Linux et Windows. Le robot ne l'a pas essayée sur une carte : relire ses notes de version.
+
+          Le check \`build\` vérifie le format de \`easyflash.json\` et que ces pages le lisent (\`scripts/check-easyflash.py\`).
+
+          La fusion automatique (squash) est activée : la PR est fusionnée dès que le check \`build\` est vert. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant.
+          EOT
+          url=$(gh pr create --base main --head "$BRANCHE" \
+            --title "chore(configs): épingler DapLink-EasyFlash $DERNIERE" \
+            --body-file "$corps")
+          echo "PR ouverte : $url"
+          echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      # PR en conflit reconstruite depuis main : un commentaire le dit sur la PR.
+      - name: Signale la reconstruction de la branche
+        if: steps.comparaison.outputs.reconstruire == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.comparaison.outputs.pr }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR" --body "Branche reconstruite depuis main par le robot : la PR était en conflit avec main (un autre épinglage y a été fusionné entre-temps)."
+
+      # Une PR d'une release plus ancienne épinglerait une version dépassée et
+      # entrerait en conflit avec celle-ci. Seules les PR de l'App, dans ce dépôt,
+      # et dont la branche est chore/easyflash-*, sont fermées.
+      - name: Ferme les PR des releases dépassées
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$PR" =~ ^[0-9]+$ ]]; then
+            echo "::error::Numéro de PR introuvable (« $PR »)"
+            exit 1
+          fi
+          # Pas de --author (index de recherche en retard) : filtre sur l'auteur en jq.
+          anciennes=$(gh pr list --state open --limit 200 \
+            --json number,headRefName,isCrossRepository,author \
+            | jq -r --arg branche "$BRANCHE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
+              '.[] | select((.isCrossRepository | not)
+                and (.headRefName | startswith("chore/easyflash-"))
+                and .headRefName != $branche
+                and (.author.login == $a1 or .author.login == $a2)) | .number')
+          for n in $anciennes; do
+            etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --paginate \
+              | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+            if [ -z "$etrangers" ]; then
+              echo "Fermeture de la PR #$n (release dépassée)."
+              gh pr close "$n" --delete-branch --comment "Superseded by #$PR."
+            else
+              echo "::warning::Fermeture de la PR #$n (release dépassée) : sa branche porte des commits ajoutés à la main, elle est gardée."
+              gh pr close "$n" --comment "Superseded by #$PR. The branch is kept: it has commits not made by the robot."
+            fi
+          done
+
+      # Garde commune .github/scripts/garde-fusion-auto.sh (copiée à l'identique
+      # dans chaque dépôt steamicc qui a un robot) : PR ouverte par le robot dans
+      # ce dépôt, check « build » exigé sur sa branche par défaut sans contournement
+      # possible, ni brouillon ni étiquette « garder-ouverte », puis fusion
+      # automatique (squash). Si elle est déjà activée et qu'un check exigé est
+      # rouge, la garde rebase la branche si elle est en retard sur main, sinon
+      # elle relance le check une fois, puis fait échouer le run du robot.
+      - name: Active la fusion automatique
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+        run: bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build
