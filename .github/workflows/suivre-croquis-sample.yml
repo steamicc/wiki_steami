@@ -310,7 +310,7 @@ jobs:
           # L'archive n'est pas décompressée ici : seuls son sha256 et son index.json servent.
           dl="$RUNNER_TEMP/croquis-sample"
           mkdir -p "$dl"
-          curl -fL --retry 3 --silent --show-error -o "$dl/$ARCHIVE" \
+          curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$dl/$ARCHIVE" \
             "https://github.com/steamicc/arduino-steami-sample/releases/download/$DERNIERE/$ARCHIVE"
           sha=$(sha256sum "$dl/$ARCHIVE" | cut -d' ' -f1)
           echo "sha256 de $ARCHIVE : $sha"

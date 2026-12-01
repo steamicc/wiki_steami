@@ -288,7 +288,7 @@ jobs:
           # Le sha256 est calculé sur le fichier reçu, pas sur les métadonnées de la release.
           dl="$RUNNER_TEMP/micropython"
           mkdir -p "$dl"
-          curl -fL --retry 3 --silent --show-error -o "$dl/$BINAIRE" \
+          curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$dl/$BINAIRE" \
             "https://github.com/steamicc/micropython-steami-lib/releases/download/$DERNIERE/$BINAIRE"
           sha=$(sha256sum "$dl/$BINAIRE" | cut -d' ' -f1)
           echo "sha256 de $BINAIRE : $sha"

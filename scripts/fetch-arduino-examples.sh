@@ -97,7 +97,7 @@ trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/dl" "$TMP/out"
 
 echo "Téléchargement de l'archive des exemples Arduino ${VERSION}..."
-if ! curl -fL --retry 3 --silent --show-error -o "$TMP/dl/$ZIP" "$URL"; then
+if ! curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$TMP/dl/$ZIP" "$URL"; then
   echo "Erreur : archive introuvable (${URL})" >&2
   exit 1
 fi
