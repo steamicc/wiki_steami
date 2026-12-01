@@ -40,7 +40,7 @@ firmware_a_jour() {
 telecharger() {
   local nom="$1" url="$2" sha="$3" pin="$4" out="$5"
   echo "Téléchargement du firmware ${nom}..."
-  if ! curl -fL --retry 3 --silent --show-error -o "$out" "$url"; then
+  if ! curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$out" "$url"; then
     echo "Erreur : firmware ${nom} introuvable (${url})" >&2
     exit 1
   fi
