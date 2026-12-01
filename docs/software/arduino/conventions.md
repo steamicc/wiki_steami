@@ -25,12 +25,12 @@ SteamiWsenHids sensor(Steami.wire());
 
 Exceptions :
 
-| Driver            | Construction                                                                                                               |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `SteamiMCP23009E` | `SteamiMCP23009E dpad(Steami.wire(), RST_EXPANDER, MCP23009_I2C_ADDR, INT_EXPANDER);` (broches de reset et d'interruption) |
-| `SteamiBQ27441`   | `SteamiBQ27441 batterie(Steami.wire());` accepte en plus la capacité de la batterie en mAh                                 |
-| `SteamiSSD1327`   | `SteamiSSD1327 oled;` : écran SPI des V1a et V1b, aucun paramètre                                                          |
-| `SteamiGC9A01`    | `SteamiGC9A01 affichage;` : écran SPI de la V1c, aucun paramètre                                                           |
+| Driver            | Construction                                                                                                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SteamiMCP23009E` | `SteamiMCP23009E dpad(Steami.wire(), RST_EXPANDER, MCP23009_I2C_ADDR);` (broche de reset ; sans `INT_EXPANDER`, qui partage la ligne EXTI 0 avec le bouton MENU), ou `Steami.mcp23009e()` |
+| `SteamiBQ27441`   | `SteamiBQ27441 batterie(Steami.wire());` accepte en plus la capacité de la batterie en mAh                                                                                                |
+| `SteamiSSD1327`   | `SteamiSSD1327 oled;` : écran SPI des V1a et V1b, aucun paramètre                                                                                                                         |
+| `SteamiGC9A01`    | `SteamiGC9A01 affichage;` : écran SPI de la V1c, aucun paramètre                                                                                                                          |
 
 `begin()` initialise le composant et renvoie `false` s'il ne répond pas (pour l'écran de la V1c, si la mémoire manque pour l'image). `Steami.wire()` démarre le bus à son premier appel : `setup()` n'appelle que le `begin()` du driver.
 
