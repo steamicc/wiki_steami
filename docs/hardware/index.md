@@ -165,15 +165,15 @@ L'écran rond est connecté au processeur applicatif via SPI1 ; son modèle dép
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-| Caractéristique | Détail                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modèle          | Winstar WEO128128BWPP3N00001                                                                                                                                                                            |
-| Contrôleur      | SSD1327                                                                                                                                                                                                 |
-| Technologie     | OLED rond (blanc)                                                                                                                                                                                       |
-| Résolution      | 128 x 128 pixels                                                                                                                                                                                        |
-| Interface       | SPI1 (interne)                                                                                                                                                                                          |
-| Connecteur      | FFC/FPC 24 positions, pas 0.50 mm                                                                                                                                                                       |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
+| Caractéristique | Détail                                                                                                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Modèle          | Winstar WEO128128BWPP3N00001                                                                                                                                                                                       |
+| Contrôleur      | SSD1327                                                                                                                                                                                                            |
+| Technologie     | OLED rond (blanc)                                                                                                                                                                                                  |
+| Résolution      | 128 x 128 pixels                                                                                                                                                                                                   |
+| Interface       | SPI1 (interne)                                                                                                                                                                                                     |
+| Connecteur      | FFC/FPC 24 positions, pas 0.50 mm                                                                                                                                                                                  |
+| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma Altium V1b — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
 
 </Release>
 <Release releases="v1c">

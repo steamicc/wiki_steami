@@ -50,6 +50,8 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
 ## Schémas
 
+L'image ci-dessous vient du schéma de l'indice B1 (V1b). Le lien mène à la même feuille dans le schéma de l'indice C (V1c).
+
 [![Schéma FP8-Display_LEDs](/img/schematics/FP8-Display_LEDs.png)](/docs/schematics/FP8-Display_LEDs.pdf)
 
 - [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

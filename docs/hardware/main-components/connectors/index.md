@@ -17,6 +17,8 @@ La carte STeaMi offre plusieurs options de connectivité pour les capteurs, acti
 
 ## Schémas
 
+L'image ci-dessous vient du schéma de l'indice B1 (V1b). Les liens mènent aux feuilles du schéma de l'indice C (V1c).
+
 [![Schéma FP13-Ports_specifiques](/img/schematics/FP13-Ports_specifiques.png)](/docs/schematics/FP13-Ports_specifiques.pdf)
 
 - [Schéma V1c (PDF) — FP13 Ports spécifiques, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

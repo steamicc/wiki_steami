@@ -22,6 +22,8 @@ Capteur de distance Time-of-Flight (ToF) utilisant un laser infrarouge.
 
 ## Schémas
 
+L'image ci-dessous vient du schéma de l'indice B1 (V1b). Elle montre aussi l'APDS-9960, le WSEN-PADS et le WSEN-HIDS, absents de la feuille FP12 de l'indice C (V1c). Le lien mène à la feuille de l'indice C.
+
 [![Schéma FP12-Capteurs](/img/schematics/FP12-Capteurs.png)](/docs/schematics/FP12-Capteurs.pdf)
 
 - [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
