@@ -84,7 +84,7 @@ L'expandeur MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1 interne. Il
 
 ## Schémas
 
-Les trois feuilles ci-dessous viennent du schéma de l'indice B1 (V1b), publié dans le [reference design](https://github.com/steamicc/steami-reference-design). Leur contenu est le même dans le schéma de l'indice C (V1c) ; seul le cartouche change.
+Les trois images ci-dessous viennent du schéma de l'indice B1 (V1b). Leur contenu est le même dans le schéma de l'indice C (V1c), publié dans le [reference design](https://github.com/steamicc/steami-reference-design) ; seul le cartouche change.
 
 Feuille FP9, boutons :
 
@@ -98,9 +98,9 @@ Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
 [![Schéma FP10-Sortie_audio](/img/schematics/FP10-Sortie_audio.png)](/docs/schematics/FP10-Sortie_audio.pdf)
 
-- [Schéma Altium — FP9 Boutons](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP9-Bouton_de_controle.SchDoc)
-- [Schéma Altium — FP10 Audio](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP10-Sortie_Audio.SchDoc)
-- [Schéma Altium — FP7 Extension GPIO](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP7-Port_extention.SchDoc)
+- [Schéma V1c (PDF) — FP9 Boutons, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) — FP10 Audio, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) — FP7 Extension GPIO, page 8/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 

@@ -13,7 +13,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 ## Référence
 
-La batterie ne figure pas dans la [nomenclature B1 publiée](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/BOM/STeaMi-BOM.csv).
+La batterie ne figure pas dans la [nomenclature de l'indice C publiée](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/BOM/STE01-Carte_Education-VerC-Nomenclature.xls) (V1c), ni dans celle de l'indice B1.
 
 <ReleaseTabs>
 <Release releases="v1b">

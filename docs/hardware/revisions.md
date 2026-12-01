@@ -68,14 +68,14 @@ Le circuit imprimé est vert jusqu'à l'indice B1 du circuit imprimé (cartes V1
 
 Chaque release correspond à une série d'indices du schéma. Les premiers indices de chaque série ont servi à fabriquer quelques prototypes ; l'indice final est celui des cartes diffusées : **A1** pour la V1a, **B1** pour la V1b et **C1** pour la V1c.
 
-| Indice | Release | Rôle      | Cartes fabriquées | Date du cartouche | Description du cartouche                                                   | Fichiers disponibles                                                                     |
-| ------ | ------- | --------- | ----------------- | ----------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| A      | V1a     | Prototype | 5                 | 19/08/2021        | Création                                                                   | Dossier de fabrication (schéma, nomenclature, Gerber, placement)                         |
-| A1     | V1a     | Série     | 50                | 02/02/2022        | Update Power JACDAC                                                        | Schéma                                                                                   |
-| B      | V1b     | Prototype | 5                 | 06/02/2024        | Update I2C1, USART1, RST, SPI1                                             | Aucun fichier propre                                                                     |
-| B1     | V1b     | Série     | 100               | 27/06/2024        | R14 R15 4.7K add R110                                                      | [steami-reference-design](https://github.com/steamicc/steami-reference-design) (complet) |
-| C      | V1c     | Prototype | 5                 | 17/07/2025        | Update Display, J4, J3, USB-C                                              | Dossier de fabrication (schéma, nomenclature, placement)                                 |
-| C1     | V1c     | Série     | 400               | —                 | Variante de nomenclature de l'indice C (même schéma, même circuit imprimé) | Aucun                                                                                    |
+| Indice | Release | Rôle      | Cartes fabriquées | Date du cartouche | Description du cartouche                                                   | Fichiers disponibles                                                                                                                       |
+| ------ | ------- | --------- | ----------------- | ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| A      | V1a     | Prototype | 5                 | 19/08/2021        | Création                                                                   | [Dossier de fabrication](https://github.com/steamicc/steami-reference-design/tree/main/V1a-IndA) (schéma, nomenclature, Gerber, placement) |
+| A1     | V1a     | Série     | 50                | 02/02/2022        | Update Power JACDAC                                                        | [Schéma](https://github.com/steamicc/steami-reference-design/blob/main/V1a-IndA/Schematic/STE01-IndA1-Schematique.pdf)                     |
+| B      | V1b     | Prototype | 5                 | 06/02/2024        | Update I2C1, USART1, RST, SPI1                                             | Aucun fichier propre                                                                                                                       |
+| B1     | V1b     | Série     | 100               | 27/06/2024        | R14 R15 4.7K add R110                                                      | [Dossier complet](https://github.com/steamicc/steami-reference-design/tree/main/V1b-IndB1) (sources Altium, Gerber)                        |
+| C      | V1c     | Prototype | 5                 | 17/07/2025        | Update Display, J4, J3, USB-C                                              | [Dossier de fabrication](https://github.com/steamicc/steami-reference-design/tree/main/V1c-IndC) (schéma, nomenclature, placement)         |
+| C1     | V1c     | Série     | 400               | —                 | Variante de nomenclature de l'indice C (même schéma, même circuit imprimé) | Aucun                                                                                                                                      |
 
 Les dates et descriptions sont celles du cartouche des schémas Altium.
 
@@ -105,7 +105,6 @@ Quand le fichier de l'indice final manque, les tableaux de cette page s'appuient
 :::caution À confirmer
 
 - La nomenclature de l'indice C1 (V1c diffusée) et celle de l'indice A1 (V1a diffusée) n'ont pas été retrouvées.
-- Le dépôt [steami-reference-design](https://github.com/steamicc/steami-reference-design) ne contient que l'indice B1.
 - L'indice du circuit imprimé des 50 cartes V1a de série (A1 ou A2) n'est pas connu.
 - La date de l'indice B du circuit imprimé (12/02/2023) précède celle de l'indice B du schéma (06/02/2024) ; l'une des deux contient peut-être une erreur d'année.
 

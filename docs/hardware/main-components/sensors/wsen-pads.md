@@ -26,9 +26,12 @@ Capteur de pression absolue avec haute résolution 24 bits. Permet de mesurer la
 
 ## Schémas
 
+L'image et les liens ci-dessous viennent du schéma de l'indice B1 (V1b) : ce capteur ne figure pas sur la feuille FP12 de l'indice C (V1c).
+
 [![Schéma FP12-Capteurs](/img/schematics/FP12-Capteurs.png)](/docs/schematics/FP12-Capteurs.pdf)
 
-- [Schéma Altium — FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
+- [Schéma V1b (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Schematic/STeaMi-Schematic.PDF)
+- [Schéma Altium V1b — FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
 
 ## Voir aussi
 
