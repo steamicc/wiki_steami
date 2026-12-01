@@ -18,7 +18,7 @@ La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https
 - **Wireless Stack** : **BLE HCI Layer**. Les v1.4.0 et suivantes la présélectionnent ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
 - **Serial port** : le port série de la carte (`/dev/ttyACM0` sous Linux, `COM…` sous Windows). Ce choix ne détermine que le port des commandes de l'opérateur, pas la carte que l'outil programme : une seule carte branchée.
 
-Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même passage fait l'[étape 3](./fus), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_wireless_stack.rs)) :
+Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même passage fait l'[étape 3](./fus), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)) :
 
 | Ligne du journal                                   | Ce que fait l'outil                                                                                                                                                           |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
