@@ -80,7 +80,7 @@ Le port est identique sur la V1b et la V1c : même feuille FP11 dans les schéma
 
 [![Schéma FP11-Port_JTAG](/img/schematics/FP11-Port_JTAG.png)](/docs/schematics/FP11-Port_JTAG.pdf)
 
-- [Schéma Altium — FP11](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP11-Port_JTAG.SchDoc)
+- [Schéma Altium — FP11](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP11-Port_JTAG.SchDoc)
 
 ## Voir aussi
 

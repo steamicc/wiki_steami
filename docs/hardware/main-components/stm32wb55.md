@@ -112,7 +112,7 @@ Sources : feuilles FP6 et FP14 des schémas ; firmware DAPLink, branche `release
 
 [![Schéma FP6-Microcontroleur_applicatif](/img/schematics/FP6-Microcontroleur_applicatif.png)](/docs/schematics/FP6-Microcontroleur_applicatif.pdf)
 
-- [Schéma Altium — FP6](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP6-Microcontroleur.SchDoc)
+- [Schéma Altium — FP6](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP6-Microcontroleur.SchDoc)
 
 ## Voir aussi
 

@@ -204,8 +204,8 @@ Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma
 
 [![Schéma FP1-Batterie](/img/schematics/FP1-Batterie.png)](/docs/schematics/FP1-Batterie.pdf)
 
-- [Schéma Altium — FP4](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP4-Alimentation.SchDoc)
-- [Schéma Altium — FP1](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP1-Batterie.SchDoc)
+- [Schéma Altium — FP4](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP4-Alimentation.SchDoc)
+- [Schéma Altium — FP1](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP1-Batterie.SchDoc)
 
 ## Voir aussi
 

@@ -52,7 +52,7 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
 [![Schéma FP8-Display_LEDs](/img/schematics/FP8-Display_LEDs.png)](/docs/schematics/FP8-Display_LEDs.pdf)
 
-- [Schéma Altium — FP8](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc)
+- [Schéma Altium — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc)
 
 ## Voir aussi
 
