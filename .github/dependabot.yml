@@ -35,3 +35,9 @@ updates:
     groups:
       npm:
         patterns: ['*']
+    ignore:
+      # Une version majeure casse souvent ses greffons (eslint 10 contre
+      # eslint-plugin-react, #523) et bloque toute la PR groupée : elle se
+      # monte à la main. Les correctifs de sécurité ne sont pas concernés.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
