@@ -1,5 +1,6 @@
 """PR des robots suivre-exemples-arduino.yml, suivre-croquis-sample.yml,
-suivre-micropython.yml, suivre-daplink.yml et suivre-outils-arduino.yml :
+suivre-micropython.yml, suivre-daplink.yml, suivre-easyflash.yml et
+suivre-outils-arduino.yml :
 fermeture des PR dépassées, reconstruction d'une PR en conflit avec main, et,
 pour les exemples Arduino, liste d'attente complétée (la page PlatformIO
 n'est plus réécrite : sa version de bibliothèque vient de outils-arduino.json).
@@ -80,6 +81,26 @@ ROBOTS = {
         "epinglage": "Crée la branche et épingle le nouveau firmware",
         "fermeture": "Ferme les PR des releases dépassées",
         "fermeture_a_jour": None,
+    },
+    # Rien de téléchargé ni d'empreinte : le robot exige seulement les archives
+    # xpack Linux et Windows de la release (« assets »).
+    "suivre-easyflash.yml": {
+        "prefixe": "chore/easyflash-",
+        "fichier": "easyflash.json",
+        "cle": "release",
+        "epinglee": "v1.4.1",
+        "derniere": "v1.4.2",
+        "suffixe": "v1-4-2",
+        "asset": None,
+        "sortie_asset": None,
+        "assets": ["easy_flash_daplink-v1.4.2-xpack-ubuntu-22.04.zip",
+                   "easy_flash_daplink-v1.4.2-xpack-ubuntu-24.04.zip",
+                   "easy_flash_daplink-v1.4.2-xpack-windows.zip"],
+        "epinglage": "Crée la branche et épingle la nouvelle release",
+        "fermeture": "Ferme les PR des releases dépassées",
+        "fermeture_a_jour": None,
+        "titre": "chore(configs): épingler DapLink-EasyFlash",
+        "check": "build",
     },
     # Pas de release ni de fichier téléchargé : le robot lit l'image du starter,
     # le Dockerfile du devcontainer et la bibliothèque (faux gh, « contenus »).
@@ -228,6 +249,8 @@ class Bac:
 
 
 def release(robot):
+    if "assets" in robot:
+        return {"tag_name": robot["derniere"], "assets": [{"name": n} for n in robot["assets"]]}
     return {"tag_name": robot["derniere"], "assets": [{"name": robot["asset"], "digest": "sha256:abc"}]}
 
 

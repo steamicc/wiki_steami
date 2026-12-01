@@ -71,6 +71,12 @@ jobs:
       - name: Versions d'outils
         run: python3 scripts/check-versions-outils.py docs
 
+      # Version de DapLink-EasyFlash à télécharger : easyflash.json a le bon
+      # format et les pages qui la donnent le lisent au lieu de l'écrire en dur.
+      # Le robot suivre-easyflash.yml fait avancer ce fichier.
+      - name: Version de DapLink-EasyFlash
+        run: python3 scripts/check-easyflash.py
+
       # npm run build lance le prebuild une fois (hook « prebuild » de npm),
       # puis docusaurus build. PARITE_RESUME=1 : ce prebuild écrit le résumé de
       # parité (scripts/parite.mjs) dans le résumé du job.

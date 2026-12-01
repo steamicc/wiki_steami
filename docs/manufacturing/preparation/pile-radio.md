@@ -3,18 +3,22 @@ title: 4. Pile radio
 sidebar_position: 4
 ---
 
+import easyflash from '@site/easyflash.json';
+
+export const easyflashTag = `https://github.com/steamicc/DapLink-EasyFlash/releases/tag/${easyflash.release}`;
+
 # 4. Pile radio
 
 La pile radio est le firmware Bluetooth du second cœur du STM32WB55. La STeaMi utilise la pile **BLE HCI Layer**, en version **1.20.0** : c'est celle que demande la bibliothèque Arduino STM32duinoBLE, et elle fonctionne aussi avec le Bluetooth de MicroPython. Le choix de la pile et l'installation pas à pas, avec les captures de l'outil, sont décrits dans [Pile radio Bluetooth](/docs/software/pile-radio) ; cette page ne donne que ce que la fabrication demande en plus.
 
 ## Avec DapLink-EasyFlash
 
-La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), en [v1.4.1](https://github.com/steamicc/DapLink-EasyFlash/releases/tag/v1.4.1) ou plus récente (version recommandée), en suivant [Installer la pile](/docs/software/pile-radio#installer-la-pile). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
+La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), dans sa dernière version, <a href={easyflashTag}>{easyflash.release}</a> (version recommandée), en suivant [Installer la pile](/docs/software/pile-radio#installer-la-pile). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
 
-- **Wireless Stack** : **BLE HCI Layer**. Les v1.4.0 et v1.4.1 la présélectionnent ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
+- **Wireless Stack** : **BLE HCI Layer**. Les v1.4.0 et suivantes la présélectionnent ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
 - **Serial port** : le port série de la carte (`/dev/ttyACM0` sous Linux, `COM…` sous Windows). Ce choix ne détermine que le port des commandes de l'opérateur, pas la carte que l'outil programme : une seule carte branchée.
 
-Le même passage fait l'[étape 3](./fus), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_wireless_stack.rs)) :
+Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même passage fait l'[étape 3](./fus), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)) :
 
 | Ligne du journal                                   | Ce que fait l'outil                                                                                                                                                           |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
