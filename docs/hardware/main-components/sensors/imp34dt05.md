@@ -21,9 +21,7 @@ Microphone MEMS avec sortie numérique PDM (Pulse Density Modulation).
 
 ## Schémas
 
-L'image ci-dessous vient du schéma de l'indice B1 (V1b). Le lien mène à la même feuille dans le schéma de l'indice C (V1c).
-
-[![Schéma FP5-Microphone](/img/schematics/FP5-Microphone.png)](/docs/schematics/FP5-Microphone.pdf)
+[![Schéma FP5-Microphone, indice C (V1c)](/img/schematics/FP5-Microphone-V1c.png)](/docs/schematics/FP5-Microphone-V1c.pdf)
 
 - [Schéma V1c (PDF) — FP5, page 6/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 

@@ -194,15 +194,15 @@ La capacité de C87 ne change pas entre A1 et B1 : seule sa tension nominale pas
 
 ## Schémas
 
-Les deux images ci-dessous viennent du schéma de l'indice B1 (V1b). Le schéma de l'indice C (V1c) est publié dans le [reference design](https://github.com/steamicc/steami-reference-design) ; les liens en fin de section mènent à ses pages.
+Les deux feuilles ci-dessous viennent du schéma de l'indice C (V1c), publié dans le [reference design](https://github.com/steamicc/steami-reference-design).
 
-Feuille FP4, alimentation. Elle comporte l'élévateur LMR62421 (U4) et le rail +14V5 de l'écran OLED, retirés dans le schéma de l'indice C (V1c), ainsi que l'élévateur Jacdac U22 et son rail 5V_JD_PWR@100mA, gardés dans l'indice C :
+Feuille FP4, alimentation. Elle comporte le buck-boost TPS63000 (U3), qui produit +3V3@1200mA à partir de SYST, et l'élévateur Jacdac AP3015 (U22) avec son rail 5V_JD_PWR@100mA. L'élévateur LMR62421 (U4) et le rail +14V5 de l'écran OLED, présents dans les schémas des V1a et V1b, n'y figurent plus :
 
-[![Schéma FP4-Alimentation](/img/schematics/FP4-Alimentation.png)](/docs/schematics/FP4-Alimentation.pdf)
+[![Schéma FP4-Alimentation, indice C (V1c)](/img/schematics/FP4-Alimentation-V1c.png)](/docs/schematics/FP4-Alimentation-V1c.pdf)
 
-Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma de l'indice C (V1c) ; seul le cartouche change :
+Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma de l'indice B1 (V1b) ; seul le cartouche change :
 
-[![Schéma FP1-Batterie](/img/schematics/FP1-Batterie.png)](/docs/schematics/FP1-Batterie.pdf)
+[![Schéma FP1-Batterie, indice C (V1c)](/img/schematics/FP1-Batterie-V1c.png)](/docs/schematics/FP1-Batterie-V1c.pdf)
 
 - [Schéma V1c (PDF) — FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 - [Schéma V1c (PDF) — FP1, page 2/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

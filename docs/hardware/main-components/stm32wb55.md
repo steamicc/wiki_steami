@@ -110,9 +110,7 @@ Sources : feuilles FP6 et FP14 des schémas ; firmware DAPLink, branche `release
 
 ## Schémas
 
-L'image ci-dessous vient du schéma de l'indice B1 (V1b). Le lien mène à la même feuille dans le schéma de l'indice C (V1c).
-
-[![Schéma FP6-Microcontroleur_applicatif](/img/schematics/FP6-Microcontroleur_applicatif.png)](/docs/schematics/FP6-Microcontroleur_applicatif.pdf)
+[![Schéma FP6-Microcontroleur_applicatif, indice C (V1c)](/img/schematics/FP6-Microcontroleur_applicatif-V1c.png)](/docs/schematics/FP6-Microcontroleur_applicatif-V1c.pdf)
 
 - [Schéma V1c (PDF) — FP6, page 7/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
