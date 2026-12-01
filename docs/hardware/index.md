@@ -156,7 +156,7 @@ La V1c n'a pas de capteur de lumière, de couleur ni de geste.
 | Caractéristique | Détail                                                                                                                                                               |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bus I2C         | I2C1 — SCL: PB8, SDA: PB9 (STM32WB55)                                                                                                                                |
-| Plus d'infos    | [Conception — Capteurs](../design/sensors), [Schéma — FP12](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP12-Capteur_interne.SchDoc) |
+| Plus d'infos    | [Conception — Capteurs](../design/sensors), [Schéma — FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc) |
 
 ### Écran
 
@@ -173,7 +173,7 @@ L'écran rond est connecté au processeur applicatif via SPI1 ; son modèle dép
 | Résolution      | 128 x 128 pixels                                                                                                                                                                              |
 | Interface       | SPI1 (interne)                                                                                                                                                                                |
 | Connecteur      | FFC/FPC 24 positions, pas 0.50 mm                                                                                                                                                             |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP8](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
+| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
 
 </Release>
 <Release releases="v1c">
@@ -206,7 +206,7 @@ La carte dispose de plusieurs LEDs pour le retour visuel : une LED RGB programma
 
 | Caractéristique | Détail                                                                                                                                                                                        |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP8](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
+| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
 
 ### Boutons
 
@@ -224,7 +224,7 @@ La carte dispose de 7 boutons utilisateur (4 directions + A + B + Menu) plus un 
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pull-up                    | Résistances pull-up externes sur tous les boutons                                                                                                                                         |
 | Menu — fonction secondaire | Réveil basse consommation, appairage BLE (appui long)                                                                                                                                     |
-| Plus d'infos               | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP9](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP9-Bouton_de_controle.SchDoc) |
+| Plus d'infos               | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP9](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP9-Bouton_de_controle.SchDoc) |
 
 ### Sortie audio
 
@@ -235,7 +235,7 @@ La carte dispose de 7 boutons utilisateur (4 directions + A + B + Menu) plus un 
 | Tension         | 3.6V pic-à-pic                                                                                                                                                                        |
 | Signal          | BEEPER_OUT → PA11 (STM32WB55)                                                                                                                                                         |
 | Alimentation    | +3V3, commandé par le transistor T2                                                                                                                                                   |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP10](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP10-Sortie_Audio.SchDoc) |
+| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma — FP10](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP10-Sortie_Audio.SchDoc) |
 
 ### Connecteurs
 
@@ -252,7 +252,7 @@ La carte offre plusieurs options de connectivité externe pour les capteurs, act
 | Caractéristique | Détail                                                                                                                                                                                                                             |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bus SPI externe | SPI2 — SCK: PB13, MISO: PB14, MOSI: PB15                                                                                                                                                                                           |
-| Plus d'infos    | [Pin Mapping — Edge connector](./pin-mapping/edge-connector), [Conception — Capteurs](../design/sensors), [Schéma — FP13](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP13-Port_Specifique.SchDoc) |
+| Plus d'infos    | [Pin Mapping — Edge connector](./pin-mapping/edge-connector), [Conception — Capteurs](../design/sensors), [Schéma — FP13](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP13-Port_Specifique.SchDoc) |
 
 ### Alimentation
 
@@ -269,7 +269,7 @@ Le système de gestion de l'alimentation fournit les différentes tensions à pa
 | Batterie                | LiPo 3.7V, 1600 mAh                                                                                                                                               |
 | Autonomie standard      | 1 jour                                                                                                                                                            |
 | Autonomie basse conso   | 5-10 jours                                                                                                                                                        |
-| Plus d'infos            | [Conception — Alimentation](../design/power), [Schéma — FP4](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP4-Alimentation.SchDoc) |
+| Plus d'infos            | [Conception — Alimentation](../design/power), [Schéma — FP4](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP4-Alimentation.SchDoc) |
 
 ### Interface USB / DAPLink
 
@@ -288,7 +288,7 @@ Le processeur d'interface (STM32F103) gère les communications USB. Il exécute 
 | Console série   | USART2 (PA2/PA3) relié au LPUART1 du STM32WB55 (TX: PB11, RX: PB10), net `T_UART2` : REPL MicroPython, `Serial` en Arduino                                                                                                                                      |
 | USB MSC         | Stockage de masse (drag-and-drop programming)                                                                                                                                                                                                                   |
 | USB WebUSB      | Interface web directe                                                                                                                                                                                                                                           |
-| Plus d'infos    | [Conception — Service et USB](../design/service-usb), [Schéma — FP14](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP14-Microcontroleur_interface.SchDoc), [Datasheet](https://www.st.com/resource/en/datasheet/stm32f103cb.pdf) |
+| Plus d'infos    | [Conception — Service et USB](../design/service-usb), [Schéma — FP14](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP14-Microcontroleur_interface.SchDoc), [Datasheet](https://www.st.com/resource/en/datasheet/stm32f103cb.pdf) |
 
 Les deux microcontrôleurs sont reliés par le SWD, le reset, la console série, une commande d'alimentation (V1b, V1c) et le pont I2C. Le rôle de chaque liaison et le brochage sont détaillés dans [STM32WB55 — Liaisons avec le STM32F103](./main-components/stm32wb55#liaisons-avec-le-stm32f103).
 
@@ -318,7 +318,7 @@ La mémoire flash externe est connectée au processeur d'interface (STM32F103) p
 | Boîtier         | 8-WSON (6x5)                                                                                                                                                                  |
 | Accès           | USB Mass Storage via DAPLink                                                                                                                                                  |
 | Format données  | CSV                                                                                                                                                                           |
-| Plus d'infos    | [Conception — Communication](../design/communication), [Schéma — FP15](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP15-Memoire_flash.SchDoc) |
+| Plus d'infos    | [Conception — Communication](../design/communication), [Schéma — FP15](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP15-Memoire_flash.SchDoc) |
 
 ### Extension GPIO
 
@@ -332,7 +332,7 @@ L'expandeur GPIO MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1. Il es
 | Utilisation     | GP0-GP3 : pads crocodile (P24, P25, P28, P29) / GP4-GP7 : boutons directionnels                                                                                   |
 | Reset           | RST_EXPANDER → PB1                                                                                                                                                |
 | Interruption    | INT_EXPANDER → PB0                                                                                                                                                |
-| Plus d'infos    | [Conception — Capteurs](../design/sensors), [Schéma — FP7](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP7-Port_extention.SchDoc) |
+| Plus d'infos    | [Conception — Capteurs](../design/sensors), [Schéma — FP7](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP7-Port_extention.SchDoc) |
 
 ## Mécanique
 
@@ -345,10 +345,10 @@ L'expandeur GPIO MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1. Il es
 
 ## Informations complémentaires
 
-- [Schémas de la carte (PDF)](https://github.com/steamicc/steami-reference-design/blob/main/PDF/STeaMi-Schematic.PDF)
+- [Schémas de la carte (PDF)](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Schematic/STeaMi-Schematic.PDF)
 - [Reference design (Altium)](https://github.com/steamicc/steami-reference-design)
-- [Vue 3D (PDF)](https://github.com/steamicc/steami-reference-design/blob/main/3D/STeaMi_3D.pdf)
-- [BOM de fabrication](https://github.com/steamicc/steami-reference-design/blob/main/Manufacturing/BOM/STeaMi-BOM.csv)
+- [Vue 3D (PDF)](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/3D/STeaMi_3D.pdf)
+- [BOM de fabrication](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/BOM/STeaMi-BOM.csv)
 - [Composants (BOM détaillée)](./components/)
 - [Pin Mapping](./pin-mapping/)
 - [Conception et exigences](../design/)

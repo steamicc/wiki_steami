@@ -24,7 +24,7 @@ Capteur de distance Time-of-Flight (ToF) utilisant un laser infrarouge.
 
 [![Schéma FP12-Capteurs](/img/schematics/FP12-Capteurs.png)](/docs/schematics/FP12-Capteurs.pdf)
 
-- [Schéma Altium — FP12](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
+- [Schéma Altium — FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
 
 ## Voir aussi
 

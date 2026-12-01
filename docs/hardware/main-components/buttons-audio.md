@@ -98,9 +98,9 @@ Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
 [![Schéma FP10-Sortie_audio](/img/schematics/FP10-Sortie_audio.png)](/docs/schematics/FP10-Sortie_audio.pdf)
 
-- [Schéma Altium — FP9 Boutons](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP9-Bouton_de_controle.SchDoc)
-- [Schéma Altium — FP10 Audio](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP10-Sortie_Audio.SchDoc)
-- [Schéma Altium — FP7 Extension GPIO](https://github.com/steamicc/steami-reference-design/blob/main/Altium/STeaMi-FP7-Port_extention.SchDoc)
+- [Schéma Altium — FP9 Boutons](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP9-Bouton_de_controle.SchDoc)
+- [Schéma Altium — FP10 Audio](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP10-Sortie_Audio.SchDoc)
+- [Schéma Altium — FP7 Extension GPIO](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP7-Port_extention.SchDoc)
 
 ## Voir aussi
 
