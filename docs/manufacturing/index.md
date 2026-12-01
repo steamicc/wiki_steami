@@ -7,6 +7,7 @@ import TOCInline from '@theme/TOCInline';
 import CodeBlock from '@theme/CodeBlock';
 import daplink from '@site/daplink.json';
 import micropython from '@site/micropython.json';
+import easyflash from '@site/easyflash.json';
 
 export const dap = daplink.release;
 export const dapTag = `https://github.com/steamicc/DAPLink/releases/tag/${dap}`;
@@ -16,6 +17,7 @@ export const mpy = micropython.version;
 export const mpyTag = `https://github.com/steamicc/micropython-steami-lib/releases/tag/${mpy}`;
 export const mpyFichier = `steami-micropython-firmware-${mpy}.bin`;
 export const mpyBin = `https://github.com/steamicc/micropython-steami-lib/releases/download/${mpy}/${mpyFichier}`;
+export const easyflashTag = `https://github.com/steamicc/DapLink-EasyFlash/releases/tag/${easyflash.release}`;
 
 # Fabrication : préparer et qualifier une carte
 
@@ -95,14 +97,14 @@ Les étapes 3 et 4 se font dans un seul passage de DapLink-EasyFlash, comme les 
 
 ## Versions retenues
 
-Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json), [`pile-radio.json`](https://github.com/steamicc/wiki_steami/blob/main/pile-radio.json) et [`micropython.json`](https://github.com/steamicc/wiki_steami/blob/main/micropython.json) de son dépôt : ce sont aussi celles que les boutons du wiki installent ou demandent. Les relire avant une série, car elles suivent les nouvelles releases.
+Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json), [`pile-radio.json`](https://github.com/steamicc/wiki_steami/blob/main/pile-radio.json) et [`micropython.json`](https://github.com/steamicc/wiki_steami/blob/main/micropython.json) de son dépôt : ce sont aussi celles que les boutons du wiki installent ou demandent. La version de DapLink-EasyFlash que proposent les pages de préparation vient de [`easyflash.json`](https://github.com/steamicc/wiki_steami/blob/main/easyflash.json). Les relire avant une série : `daplink.json`, `micropython.json` et `easyflash.json` suivent les nouvelles releases, alors que `pile-radio.json` reste épinglé à la main.
 
-| Programme                      | Version                            | Fichiers                                                                                                                  |
-| ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Bootloader et firmware DAPLink | Release <a href={dapTag}>{dap}</a> | <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, <a href={dapIf}><code>stm32f103xb_steami32_if_crc.bin</code></a>     |
-| FUS du STM32WB55               | 1.2.0                              | Fourni par DapLink-EasyFlash (`wireless_stack/stm32wb5xxG_FUS_fw.hex`)                                                    |
-| Pile radio                     | BLE HCI Layer 1.20.0               | Fournie par DapLink-EasyFlash v1.3 ou plus récente, v1.4.1 recommandée (`wireless_stack/stm32wb5xxG_BLE_HCILayer_fw.hex`) |
-| Firmware MicroPython           | <a href={mpyTag}>{mpy}</a>         | <a href={mpyBin}><code>{mpyFichier}</code></a>                                                                            |
+| Programme                      | Version                            | Fichiers                                                                                                                                          |
+| ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bootloader et firmware DAPLink | Release <a href={dapTag}>{dap}</a> | <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, <a href={dapIf}><code>stm32f103xb_steami32_if_crc.bin</code></a>                             |
+| FUS du STM32WB55               | 1.2.0                              | Fourni par DapLink-EasyFlash (`wireless_stack/stm32wb5xxG_FUS_fw.hex`)                                                                            |
+| Pile radio                     | BLE HCI Layer 1.20.0               | Fournie par DapLink-EasyFlash, dernière version <a href={easyflashTag}>{easyflash.release}</a> (`wireless_stack/stm32wb5xxG_BLE_HCILayer_fw.hex`) |
+| Firmware MicroPython           | <a href={mpyTag}>{mpy}</a>         | <a href={mpyBin}><code>{mpyFichier}</code></a>                                                                                                    |
 
 ## Ce qui reste à définir
 

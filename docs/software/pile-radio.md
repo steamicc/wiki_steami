@@ -4,6 +4,9 @@ sidebar_position: 8
 ---
 
 import TOCInline from '@theme/TOCInline';
+import easyflash from '@site/easyflash.json';
+
+export const easyflashTag = `https://github.com/steamicc/DapLink-EasyFlash/releases/tag/${easyflash.release}`;
 
 # Pile radio Bluetooth
 
@@ -100,7 +103,10 @@ Dans tous les cas, le programme de la carte a été remplacé : téléverser l'e
 
 Ce chemin reste valable pour une autre pile, pour un FUS 0.5, 1.0 ou 1.1, pour les cas où le bouton renvoie vers DapLink-EasyFlash, et pour une carte qui n'est pas branchée à un ordinateur avec Chrome ou Edge. Il ne l'est pas pour un FUS que la v1.4.1 refuse (voir [Limites](#limites) et la fin de cette section). La pile s'installe avec [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash), sous Linux ou Windows. Il suffit du câble USB : l'outil passe par le DAPLink de la carte, sans sonde externe.
 
-1. Télécharger l'archive `xpack` de l'outil pour son système depuis les [releases](https://github.com/steamicc/DapLink-EasyFlash/releases). Prendre la [v1.4.1](https://github.com/steamicc/DapLink-EasyFlash/releases/tag/v1.4.1) ou plus récente : c'est la version recommandée, celle que décrit cette page. Les versions antérieures à la v1.3 n'installent pas de pile radio. L'archive contient OpenOCD.
+1. Télécharger l'archive `xpack` de l'outil pour son système depuis les [releases](https://github.com/steamicc/DapLink-EasyFlash/releases). Prendre la dernière version, <a href={easyflashTag}>{easyflash.release}</a> : c'est la version recommandée. Les versions antérieures à la v1.3 n'installent pas de pile radio. L'archive contient OpenOCD. La v1.4.2 est la première dont l'archive Linux utilise son propre OpenOCD ([DapLink-EasyFlash#71](https://github.com/steamicc/DapLink-EasyFlash/pull/71)).
+
+   Cette section décrit la v1.4.1 : les étapes, le journal et les durées ont été relevés avec elle.
+
 2. Brancher la carte, puis lancer l'outil et ouvrir l'onglet **Wireless Stack**.
 3. Choisir le port série de la carte : `/dev/ttyACM0` sous Linux, `COM…` sous Windows. Le bouton **Refresh** met la liste à jour.
 4. Dans la liste **Wireless Stack**, vérifier que **BLE HCI Layer** est choisie. Les versions v1.4.0 et suivantes la présélectionnent. La v1.3 présélectionne la version extended : choisir alors **BLE HCI Layer**, juste en dessous.
@@ -119,7 +125,7 @@ Ce chemin reste valable pour une autre pile, pour un FUS 0.5, 1.0 ou 1.1, pour l
 
 6. Téléverser ensuite un programme ou le firmware MicroPython : l'outil laisse sur la carte son propre programme d'installation.
 
-D'après le code de l'outil, la relecture par `VERSION` dure au plus une minute. Si le FUS indique alors la nouvelle pile installée mais pas démarrée, l'outil envoie de lui-même la commande `START` (ligne `the FUS reports the new stack but has not started it: sending START.`) et relit la version 30 s de plus. Sinon, le journal se termine par un message d'erreur qui indique que faire, en général recommencer l'installation.
+D'après le code de la v1.4.1, la relecture par `VERSION` dure au plus une minute. Si le FUS indique alors la nouvelle pile installée mais pas démarrée, l'outil envoie de lui-même la commande `START` (ligne `the FUS reports the new stack but has not started it: sending START.`) et relit la version 30 s de plus. Sinon, le journal se termine par un message d'erreur qui indique que faire, en général recommencer l'installation.
 
 Avec la v1.4.0 et les versions antérieures, la dernière ligne, `Wireless stack is now flashed !` (sans numéro de version), s'affiche dès que le FUS a accepté la commande d'installation, avant la fin de l'installation. Attendre alors encore une minute avant de débrancher la carte ou de lui envoyer un nouveau programme.
 

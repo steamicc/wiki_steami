@@ -255,5 +255,7 @@ lsusb
 cmsis
 rfcore
 usermod
+# Version de DapLink-EasyFlash (easyflash.json)
+easyflash
 # Front matter du rapport de parité (parite_sections_seules)
 parite
