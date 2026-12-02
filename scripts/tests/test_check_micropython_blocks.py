@@ -237,7 +237,9 @@ class TestDestructifs(unittest.TestCase):
 CLONE = SCRIPTS.parent / LIB
 ATTENDUS_AU_TAG_EPINGLE = {
     "bme280/examples/weather_station.py",
+    "bq27441/examples/battery_logger.py",
     "daplink_flash/examples/config_zone.py",
+    "daplink_flash/examples/data_logger.py",
     "daplink_flash/examples/erase_flash.py",
     "daplink_flash/examples/sensor_log.py",
     "daplink_flash/examples/write_csv.py",

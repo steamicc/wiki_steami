@@ -29,3 +29,6 @@ bme280/examples/weather_station.py
 wsen-pads/examples/weather_station.py
 lis2mdl/examples/field_logger.py
 wsen-hids/examples/data_logger.py
+bq27441/examples/battery_logger.py
+# Flash externe du DAPLink : un fichier y est écrit (sans effacement préalable).
+daplink_flash/examples/data_logger.py
