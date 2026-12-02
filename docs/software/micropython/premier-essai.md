@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le programme de l'accéléromètre de [Premiers pas](../getting-started#lire-un-capteur) : la carte y mesure son accélération, sa vitesse de rotation et sa température deux fois par seconde. Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**. Compter cinq minutes, une de plus si MicroPython doit être installé.
+Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le programme de l'accéléromètre de [Premiers pas](../getting-started#lire-un-capteur) : la carte y mesure son accélération, sa vitesse de rotation et sa température deux fois par seconde. Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](./exemples/). Compter cinq minutes, une de plus si MicroPython doit être installé.
 
 La page [Essayer le code sur la carte](./essayer) détaille chaque étape et les cas particuliers.
 
@@ -88,7 +88,7 @@ Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton *
 
 ## Programmes qui modifient la carte
 
-Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration. Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
+Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration (voir [Exemples qui modifient la carte](./exemples/#exemples-qui-modifient-la-carte)). Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
 
 ![Encart de confirmation sous un programme (ici sur une page d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.png)
 

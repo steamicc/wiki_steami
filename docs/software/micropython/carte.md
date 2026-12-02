@@ -11,6 +11,8 @@ Ce programme de la bibliothèque affiche la release reconnue, d'où vient la ré
 
 ```
 
+Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board#boardinfo).
+
 La release est cherchée une seule fois, dans cet ordre :
 
 1. une release imposée par le programme, avec `Steami.begin("V1c")` (ou `"V1a"`, `"V1b"`) : rien n'est lu sur la carte ;
