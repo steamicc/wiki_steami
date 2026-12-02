@@ -30,6 +30,35 @@ Sur cette page :
 
 <TOCInline toc={toc} />
 
+## Premier programme
+
+```cpp sample=ecran/premier-programme
+// Affiche un titre, une température fixe et un sous-titre sur l'écran rond.
+
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+
+void setup() {
+  Serial.begin(115200);
+  if (!ecran.begin()) {                          // en premier : l'image prend beaucoup de mémoire
+    Serial.print("Pas d'écran : ");
+    Serial.println(ecran.error());
+    return;
+  }
+
+  ecran.clear();
+  ecran.title("STeaMi");
+  ecran.value(21.5f, "°C", SteamiAt::CENTER, "TEMP");
+  ecran.subtitle("Bonjour !");
+  ecran.show();                                  // envoie l'image à l'écran
+}
+
+void loop() {}
+```
+
+`begin()` reconnaît la release, démarre l'écran et réserve en mémoire vive l'image dans laquelle le programme dessine. `title()`, `value()` et `subtitle()` placent le texte sans coordonnées (voir [Mettre en page avec SteamiScreen](#mettre-en-page-avec-steamiscreen)) : `value(21.5f, "°C", SteamiAt::CENTER, "TEMP")` écrit 21,5 au centre, l'unité en dessous et l'étiquette `TEMP` au-dessus.
+
 ## Dessiner avec SteamiDisplay
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/bonjour/bonjour.ino
@@ -53,6 +82,43 @@ Le dessin se fait dans une image en mémoire, et rien n'apparaît avant l'appel 
 
 L'exemple [Drawing](./exemples/steami-board#drawing) dessine une galerie de formes avec cette classe.
 
+### Les formes
+
+```cpp sample=ecran/formes
+// Dessine des formes placées à partir du centre et du rayon de l'écran,
+// pour que la scène soit la même sur les trois releases.
+
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+
+void setup() {
+  Serial.begin(115200);
+  if (!ecran.begin()) {                          // en premier : l'image prend beaucoup de mémoire
+    Serial.print("Pas d'écran : ");
+    Serial.println(ecran.error());
+    return;
+  }
+  const int16_t cx = ecran.centerX();            // 64 sur une V1a ou une V1b, 120 sur une V1c
+  const int16_t cy = ecran.centerY();
+  const int16_t r = ecran.radius();              // 64 ou 120
+
+  ecran.clear();
+  ecran.circle(cx, cy, r - 1, STEAMI_DARK);                  // le bord de l'écran rond
+  ecran.line(cx - r, cy, cx + r, cy, STEAMI_GREEN);          // diamètre horizontal
+  ecran.line(cx, cy - r, cx, cy + r, STEAMI_GREEN);          // diamètre vertical
+  ecran.rect(cx - r / 2, cy - r / 2, r, r, STEAMI_BLUE);     // carré autour du centre
+  ecran.circle(cx, cy, r / 4, STEAMI_YELLOW, true);          // disque plein au centre
+  ecran.rect(cx + r / 2, cy + r / 4, r / 4, r / 4, STEAMI_WHITE, true);
+  ecran.pixel(cx - r / 2 - 4, cy - r / 2 - 4, STEAMI_WHITE);
+  ecran.show();
+}
+
+void loop() {}
+```
+
+Ce programme place chaque forme à partir de `centerX()`, `centerY()` et `radius()`, et non en pixels écrits en dur : la scène garde les mêmes proportions sur les deux écrans. L'écran est rond : les coins de l'image ne s'affichent pas.
+
 ### Les couleurs
 
 Les couleurs sont des valeurs `SteamiRgb`. Sur une V1c, elles s'affichent telles quelles ; sur une V1a ou une V1b, chacune devient l'un des 16 niveaux de gris de l'écran, de 0 (noir) à 15 (blanc), d'après sa luminosité. La bibliothèque en nomme dix :
@@ -72,6 +138,41 @@ Les couleurs sont des valeurs `SteamiRgb`. Sur une V1c, elles s'affichent telles
 
 Une autre couleur s'écrit avec ses trois composantes, de 0 à 255 : `SteamiRgb orange(255, 128, 0);`, ou `{255, 128, 0}` partout où une couleur est attendue. `SteamiRgb::gray(8)` donne un niveau de gris, de 0 à 15. Un nombre seul n'est pas une couleur : écrire `SteamiRgb::gray(15)`, et non `15`.
 
+Ce programme dessine neuf bandes, dont une orange, qui n'a pas de constante : `SteamiRgb ORANGE(255, 165, 0);`. La hauteur d'une bande, 10 pixels sur l'écran de 128 pixels, est ramenée à l'écran utilisé par `u(10)`, soit 18 pixels sur celui de 240 : `u(v)` convertit une longueur donnée pour l'écran de 128 pixels (`v × width() / 128`, arrondi vers zéro), comme `screen.u()` en MicroPython.
+
+```cpp sample=ecran/couleurs
+// Dessine neuf bandes de couleur, dont l'orange, qui n'a pas de constante.
+
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+
+const SteamiRgb ORANGE(255, 165, 0);   // une couleur de la palette de la V1c
+const SteamiRgb COULEURS[] = {STEAMI_WHITE, STEAMI_LIGHT, STEAMI_GRAY,
+                              STEAMI_DARK,  STEAMI_RED,   STEAMI_GREEN,
+                              STEAMI_BLUE,  STEAMI_YELLOW, ORANGE};
+const int NOMBRE = sizeof(COULEURS) / sizeof(COULEURS[0]);
+
+void setup() {
+  Serial.begin(115200);
+  if (!ecran.begin()) {                          // en premier : l'image prend beaucoup de mémoire
+    Serial.print("Pas d'écran : ");
+    Serial.println(ecran.error());
+    return;
+  }
+  const int16_t bande = ecran.u(10);                // 10 pixels sur l'écran de 128, 18 sur celui de 240
+  const int16_t haut = ecran.centerY() - NOMBRE * bande / 2;
+
+  ecran.clear();
+  for (int i = 0; i < NOMBRE; i++) {
+    ecran.rect(0, haut + i * bande, ecran.width(), bande, COULEURS[i], true);
+  }
+  ecran.show();
+}
+
+void loop() {}
+```
+
 Les fonctions de dessin ne corrigent jamais une couleur : sur l'écran en niveaux de gris, `STEAMI_BLUE` sur `STEAMI_DARK` est invisible, puisque les deux donnent le niveau 6. Les widgets de `SteamiScreen`, eux, éclaircissent au besoin la partie remplie d'une barre ou d'une jauge et l'élément sélectionné d'un menu, pour qu'ils restent au moins 4 niveaux au-dessus de leur fond.
 
 ### Le texte
@@ -83,7 +184,7 @@ Les fonctions de dessin ne corrigent jamais une couleur : sur l'écran en niveau
 
 `°` est dessiné sur les deux écrans. Les lettres accentuées du français (`à`, `â`, `ç`, `é`, `è`, `ê`, `ë`, `î`, `ï`, `ô`, `ù`, `û`, `ü`, `ÿ`, ainsi que `ä` et `ö`) et leurs majuscules sont dessinées sur une V1c et ramenées à la lettre simple sur une V1a ou une V1b. Tout autre caractère s'affiche `?`.
 
-Un dernier argument facultatif, l'échelle (1 par défaut), agrandit le texte autant de fois. `textWidth(texte)` donne la largeur d'un texte en pixels, la même sur les deux écrans : 8 pixels par caractère à l'échelle 1, en comptant les caractères et non les octets (`é` occupe deux octets mais un seul caractère). `textHeight()` donne la hauteur d'une ligne : 8 pixels sur une V1a ou une V1b, 16 sur une V1c, fois l'échelle. Le programme ci-dessus s'en sert pour centrer le texte. Pour empiler des lignes, `textHeight()` remplace une hauteur écrite en dur, qui ne serait juste que sur un des deux écrans :
+Un dernier argument facultatif, l'échelle (1 par défaut), agrandit le texte autant de fois. `textWidth(texte)` donne la largeur d'un texte en pixels, la même sur les deux écrans : 8 pixels par caractère à l'échelle 1, en comptant les caractères et non les octets (`é` occupe deux octets mais un seul caractère). `textHeight()` donne la hauteur d'une ligne : 8 pixels sur une V1a ou une V1b, 16 sur une V1c, fois l'échelle. Le programme « Bonjour ! » de [Dessiner avec SteamiDisplay](#dessiner-avec-steamidisplay) s'en sert pour centrer le texte. Pour empiler des lignes, `textHeight()` remplace une hauteur écrite en dur, qui ne serait juste que sur un des deux écrans :
 
 ```cpp
 const int16_t h = ecran.textHeight();      // 8 sur une V1a ou une V1b, 16 sur une V1c
@@ -92,6 +193,55 @@ ecran.text("Ligne 2", 20, 50 + h);         // juste en dessous, sur les deux éc
 ```
 
 `SteamiDisplay::CHAR_H`, qui vaut 8, ne donne la hauteur d'une ligne que sur l'écran de 128 pixels : depuis la version 0.40.0, utiliser `textHeight()`, qui demande cette version.
+
+Ce programme centre trois lignes, deux à l'échelle 1 et une à l'échelle 2, avec `textWidth()` et `textHeight()`, puis écrit deux textes à des positions cardinales ; il affiche aussi `maxChars()` dans le moniteur série :
+
+```cpp sample=ecran/texte
+// Écrit trois lignes centrées (deux à l'échelle 1, une à l'échelle 2),
+// puis un texte au nord et un au sud de l'écran.
+
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+
+struct Ligne {
+  const char* texte;
+  uint8_t echelle;
+};
+
+const Ligne LIGNES[] = {{"Lundi", 1}, {"Été", 1}, {"23°C", 2}};
+
+void setup() {
+  Serial.begin(115200);
+  if (!ecran.begin()) {                          // en premier : l'image prend beaucoup de mémoire
+    Serial.print("Pas d'écran : ");
+    Serial.println(ecran.error());
+    return;
+  }
+  const int16_t cx = ecran.centerX();
+  const int16_t cy = ecran.centerY();
+  const int16_t h1 = ecran.textHeight();         // 8 sur une V1a ou une V1b, 16 sur une V1c
+  const int16_t h2 = ecran.textHeight(2);        // la hauteur d'une ligne à l'échelle 2
+  int16_t y = cy - (2 * h1 + h2) / 2;            // haut du bloc de trois lignes
+
+  ecran.clear();
+  for (const Ligne& ligne : LIGNES) {
+    const int16_t largeur = ecran.textWidth(ligne.texte, ligne.echelle);
+    ecran.text(ligne.texte, cx - largeur / 2, y, STEAMI_WHITE, ligne.echelle);
+    y += ecran.textHeight(ligne.echelle);
+  }
+  ecran.text("Nord", SteamiAt::N, STEAMI_YELLOW);   // positions cardinales
+  ecran.text("Sud", SteamiAt::S, STEAMI_GRAY);
+  ecran.show();
+
+  Serial.print("Caractères par ligne : ");
+  Serial.println(ecran.maxChars());
+}
+
+void loop() {}
+```
+
+`maxChars()` donne le nombre de caractères qui tiennent dans la largeur à l'échelle 1.
 
 ### Si l'écran ne démarre pas
 
