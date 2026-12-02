@@ -431,7 +431,8 @@ jobs:
           if [ -n "$DESTRUCTIFS" ] && [ -s "$DESTRUCTIFS" ]; then
             { echo; cat "$DESTRUCTIFS"; } >> "$corps"
           fi
-          if cmp -s "$actuel" "$corps"; then
+          # Comparaison sans les sauts de ligne de fin : gh pr view en ajoute un.
+          if [ "$(cat "$actuel")" = "$(cat "$corps")" ]; then
             echo "Corps de la PR #$PR inchangé."
           else
             gh pr edit "$PR" --body-file "$corps"

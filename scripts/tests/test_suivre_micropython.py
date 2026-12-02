@@ -216,6 +216,14 @@ class TestExemplesDestructifs(unittest.TestCase):
     def test_reconstruction_sans_section_corps_inchange(self):
         self.assertIsNone(self.mettre_a_jour("Texte du robot.\n\nFusion automatique.", ""))
 
+    def test_reconstruction_d_un_corps_du_robot_inchange(self):
+        # Corps tel que « Ouvre la PR » l'écrit, relu avec le saut de ligne final de gh pr view.
+        section = f"{DEBUT}\n## Exemples destructifs à vérifier\n\n- `a/examples/b.py` : `f() (ligne 1)`\n{FIN}\n"
+        for avec in (section, ""):
+            with self.subTest(section=bool(avec)):
+                corps = self.ouvrir(avec or None)
+                self.assertIsNone(self.mettre_a_jour(corps, avec))
+
 
 if __name__ == "__main__":
     unittest.main()
