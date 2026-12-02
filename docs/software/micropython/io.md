@@ -126,7 +126,106 @@ Avec plusieurs objets `Buttons` dans un même programme, les appuis brefs faits 
 
 ### Compter les tapes
 
-Le programme [`tap_counter`](https://github.com/steamicc/micropython-steami-sample/tree/main/button/tap_counter) du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton, plus claire dès sa première tape, et les secondes restantes dans le titre. À la fin, il affiche les totaux et `Press MENU` : un appui sur MENU recommence au compte à rebours. La console affiche une ligne à chaque nouvelle tape (`A +1 (total 3)`, ou `+2` quand une même lecture en trouve deux), puis les totaux. Le programme n'utilise ni LED ni buzzer. Son README indique comment le lancer avec `mpremote` ; il demande un firmware v0.38.7 ou plus récent, la première version où `get_presses()` existe.
+Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton (A, B, MENU, UP, DOWN, LEFT et RIGHT), en gris tant que le bouton n'a aucune tape, et les secondes restantes dans le titre. À la fin, le titre devient `Total :` suivi du nombre de tapes, et les lignes gardent les totaux. Un appui sur MENU recommence au compte à rebours ; les autres boutons ne font rien. La console reçoit une ligne à chaque nouvelle tape (`A : 5`, le total du bouton, suivi de `(+2)` quand une même lecture en trouve deux), puis les totaux. Le programme n'utilise ni LED ni buzzer. Il demande un firmware v0.38.7 ou plus récent, la première version où `get_presses()` existe. Une version commentée en anglais est dans le dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/button/tap_counter).
+
+```python run
+from time import sleep_ms, ticks_diff, ticks_ms
+
+from steami import Buttons, Screen
+from steami_screen import GRAY, GREEN, LIGHT, WHITE, YELLOW
+
+NOMS = ("A", "B", "MENU", "UP", "DOWN", "LEFT", "RIGHT")
+DUREE_MS = 20000  # durée du comptage
+COMPTE = 3  # secondes du compte à rebours
+PAUSE_MS = 5  # pause entre deux lectures des boutons
+LARGEUR = 10  # une ligne : "RIGHT" et son compte, "RIGHT   12"
+
+# L'écran d'abord : son image demande un grand bloc de mémoire.
+ecran = Screen()
+ecran.begin()
+
+boutons = Buttons()
+if not boutons.begin():
+    print("D-PAD indisponible :", boutons.error())
+
+
+def afficher_compte(n):
+    ecran.clear()
+    ecran.title("Compteur")
+    ecran.value(n, label="Prêt ?", color=YELLOW, scale=3)  # grand, au centre
+    ecran.subtitle("Tapez sur", "les 7 boutons", color=LIGHT)
+    ecran.show()
+
+
+def afficher_tapes(titre, tapes, bas, couleur_bas):
+    # Une ligne par bouton : son nom à gauche, son compte à droite, en gris
+    # tant qu'il n'a aucune tape.
+    ecran.clear()
+    ecran.title(titre)
+    x = (ecran.width - LARGEUR * 8) // 2  # 8 pixels par caractère, sur les deux écrans
+    y = ecran.u(30)
+    pas = ecran.text_height() + ecran.u(2)
+    for i, nom in enumerate(NOMS):
+        ligne = "{:<6} {:>3}".format(nom, tapes[i])
+        ecran.text(ligne, (x, y + i * pas), WHITE if tapes[i] else GRAY)
+    ecran.subtitle(*bas, color=couleur_bas)
+    ecran.show()
+
+
+def lire_boutons(tapes):
+    # Ajoute les nouvelles tapes de chaque bouton ; vrai si un compte a changé.
+    change = False
+    for i, nom in enumerate(NOMS):
+        n = boutons.get_presses(nom)  # tapes depuis la lecture précédente
+        if n:
+            tapes[i] += n
+            change = True
+            print("{} : {}{}".format(nom, tapes[i], " (+{})".format(n) if n > 1 else ""))
+    return change
+
+
+def compter():
+    tapes = [0] * len(NOMS)
+    for nom in NOMS:
+        boutons.get_presses(nom)  # oublie les tapes faites pendant le compte à rebours
+    print("C'est parti : 20 s")
+    debut = ticks_ms()
+    reste_affiche = None
+    change = True
+    while True:
+        ecoule = ticks_diff(ticks_ms(), debut)
+        if ecoule >= DUREE_MS:
+            lire_boutons(tapes)  # les tapes du dernier dessin comptent
+            return tapes
+        if lire_boutons(tapes):
+            change = True
+        reste = (DUREE_MS - ecoule + 999) // 1000  # secondes entières, arrondies vers le haut
+        # Le dessin est lent : seulement quand un compte change ou une fois par seconde.
+        if change or reste != reste_affiche:
+            afficher_tapes("reste {} s".format(reste), tapes, ("Tapez !",), LIGHT)
+            reste_affiche = reste
+            change = False
+        sleep_ms(PAUSE_MS)
+
+
+print("Compteur de tapes : 20 s pour taper sur les 7 boutons")
+while True:
+    for n in range(COMPTE, 0, -1):
+        t0 = ticks_ms()
+        afficher_compte(n)
+        while ticks_diff(ticks_ms(), t0) < 1000:  # un chiffre par seconde, dessin compris
+            sleep_ms(10)
+    tapes = compter()
+    total = sum(tapes)
+    print("Totaux :")
+    for i, nom in enumerate(NOMS):
+        print("  {} : {}".format(nom, tapes[i]))
+    print("Total :", total)
+    print("MENU pour recommencer")
+    afficher_tapes("Total : {}".format(total), tapes, ("MENU pour", "rejouer"), GREEN)
+    while boutons.wait_for_press() != "MENU":
+        pass  # un autre bouton ne fait rien : les totaux restent à l'écran
+```
 
 Les comptes viennent de `get_presses()` : chaque appel rend les appuis faits sur ce bouton depuis l'appel précédent, si bien que plusieurs tapes entre deux lectures comptent toutes, là où `was_pressed()` n'en rendrait qu'une. Juste avant les 20 secondes, un `get_presses()` par bouton oublie les tapes faites pendant le compte à rebours. Dessiner l'écran prend du temps : le programme ne le redessine que quand un compte change ou que la seconde affichée change, lit les boutons toutes les 5 ms environ entre deux dessins, et une dernière fois après la fin des 20 secondes, pour garder les tapes faites pendant le dernier dessin. Pendant un dessin, A, B et MENU ne perdent aucune tape ; en revanche, deux tapes sur les flèches pendant un même dessin n'en donnent qu'une (voir [Les appuis brefs entre deux appels](#les-appuis-brefs-entre-deux-appels)).
 
