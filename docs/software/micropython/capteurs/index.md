@@ -122,7 +122,7 @@ from steami import Chip, Steami
 
 bme = Steami.bme280()  # le pilote partagé, ou None si le BME280 ne répond pas
 Steami.calibrate(Chip.BME280)  # lui applique la calibration enregistrée, s'il y en a une
-print(bme.dew_point())
+print("Point de rosée : {:.1f} °C".format(bme.dew_point()))
 ```
 
 Ce programme n'a de sens que sur une V1c, seule release avec un BME280 : sur une V1a ou une V1b, `Steami.bme280()` renvoie `None` et le programme s'arrête sur une erreur.

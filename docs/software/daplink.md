@@ -250,8 +250,11 @@ config = SteamiConfig(bridge)
 
 if bridge.has_config_zone():
     config.load()
-    print(f"Board: {config.board_name}")
-    print(f"Revision: {config.board_revision}")
+    if config.is_empty():
+        print("Config zone vide : la carte est reconnue par sondage")
+    else:
+        print(f"Board: {config.board_name}")
+        print(f"Revision: {config.board_revision}")
 else:
     print("DAPLink sans config zone : mettre à jour le firmware")
 ```
