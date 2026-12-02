@@ -10,3 +10,8 @@ ISM330DL/TiltMaze
 STEAMI_BOARD/Pads
 APDS9960/color_lamp
 VL53L1X/RadarScreen
+WSEN-HIDS/DataLogger
+WSEN-HIDS/HeaterDemo
+WSEN-HIDS/HumidityTemperature
+WSEN-HIDS/LowPowerSampling
+WSEN-HIDS/OneShotMode
