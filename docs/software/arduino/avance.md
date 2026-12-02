@@ -35,7 +35,7 @@ Le STM32WB55RG a 256 Ko de SRAM, en trois blocs : SRAM1 (192 Ko), SRAM2a et SRAM
 
 À la fin de la compilation, l'Arduino IDE affiche la mémoire dynamique prise par les variables globales, et PlatformIO la ligne `RAM:`, sur un maximum de 196 608 octets (192 Ko). Compilés avec PlatformIO, les croquis de cette page en prennent environ 1,4 Ko sans la bibliothèque STeaMi, et environ 5,7 Ko avec l'écran. Le reste est partagé entre le tas et la pile, qui grandissent l'un vers l'autre.
 
-Le script d'édition de liens demande au moins 512 octets de tas (`_Min_Heap_Size`) et 1 Ko de pile (`_Min_Stack_Size`) : ce n'est qu'une vérification au moment de la compilation, pas une limite. Pendant l'exécution, la fonction `_sbrk()` du cœur, qui agrandit le tas pour `malloc()`, refuse de dépasser la position actuelle de la pile et ne monte jamais dans le dernier Ko de la RAM (<a href={`https://github.com/stm32duino/Arduino_Core_STM32/blob/${outils.stm32duino}/libraries/SrcWrapper/src/syscalls.c`}>syscalls.c</a>). La pile, elle, n'est pas surveillée : une pile qui descend trop bas (grand tableau local, appels qui s'imbriquent sans fin) écrase le tas, sans message, et le croquis se comporte alors de façon imprévisible.
+Le script d'édition de liens demande au moins 512 octets de tas (`_Min_Heap_Size`) et 1 Ko de pile (`_Min_Stack_Size`) : ce n'est qu'une vérification au moment de la compilation, pas une limite. Pendant l'exécution, la fonction `_sbrk()` du cœur, qui agrandit le tas pour `malloc()`, fait deux vérifications : il refuse de dépasser la position actuelle de la pile, et de monter dans le dernier Ko de la RAM, sous `_estack`, gardé pour la pile par `_Min_Stack_Size` (<a href={`https://github.com/stm32duino/Arduino_Core_STM32/blob/${outils.stm32duino}/libraries/SrcWrapper/src/syscalls.c`}>syscalls.c</a>). La pile, elle, n'est pas surveillée : une pile qui descend trop bas (grand tableau local, appels qui s'imbriquent sans fin) écrase le tas, sans message, et le croquis se comporte alors de façon imprévisible.
 
 Il n'y a pas de ramasse-miettes : `free()` et `delete` rendent un bloc tout de suite. Les variables globales et locales elles-mêmes ne sont pas dans le tas : seuls les blocs réservés pendant l'exécution y vont.
 
@@ -44,7 +44,7 @@ Il n'y a pas de ramasse-miettes : `free()` et `delete` rendent un bloc tout de s
 Le cœur n'a pas de fonction qui donne la mémoire libre, comme `gc.mem_free()` en MicroPython. Ce croquis la calcule avec deux fonctions de la bibliothèque C du compilateur (newlib) et une de CMSIS :
 
 - `mallinfo()` décrit le tas : `arena` est sa taille actuelle, `uordblks` les octets occupés, `fordblks` les octets des blocs libérés qui restent dans le tas ;
-- `sbrk(0)` donne l'adresse du haut du tas, et `__get_MSP()` la position actuelle de la pile. Entre les deux se trouve la place où le tas peut encore grandir : c'est la comparaison que fait `_sbrk()`.
+- `sbrk(0)` donne l'adresse du haut du tas, et `__get_MSP()` la position actuelle de la pile. Le tas peut encore grandir jusqu'à la plus basse de deux limites, celles que vérifie `_sbrk()` : la pile, et le début du dernier Ko de la RAM (`_estack` moins `_Min_Stack_Size`, deux symboles du script d'édition de liens).
 
 La mémoire libre est la somme des deux. Le croquis la mesure avant et après le `begin()` de l'écran, qui réserve son image :
 
@@ -56,13 +56,22 @@ La mémoire libre est la somme des deux. Le croquis la mesure avant et après le
 
 SteamiScreen ecran;
 
-// Mémoire libre : les blocs libérés dans le tas, plus la place entre le haut
-// du tas et la pile, où le tas peut encore grandir.
+// Symboles du script d'édition de liens, comme dans _sbrk() du cœur.
+extern "C" char _estack;          // fin de la RAM
+extern "C" char _Min_Stack_Size;  // 1 Ko gardé pour la pile : son adresse est sa valeur
+
+// Mémoire libre : les blocs libérés dans le tas, plus la place où le tas peut
+// encore grandir. _sbrk() ne le fait monter ni au-delà de la pile, ni dans le
+// dernier Ko de la RAM : la plus basse de ces deux limites compte.
 uint32_t memoireLibre() {
   struct mallinfo infos = mallinfo();
   char* hautDuTas = (char*)sbrk(0);
-  char* pile = (char*)__get_MSP();
-  return infos.fordblks + (pile - hautDuTas);
+  char* limite = (char*)__get_MSP();
+  char* finDuTas = &_estack - (uint32_t)&_Min_Stack_Size;
+  if (finDuTas < limite) {
+    limite = finDuTas;
+  }
+  return infos.fordblks + (limite - hautDuTas);
 }
 
 void setup() {
@@ -139,10 +148,10 @@ En MicroPython, `machine.Timer` est un timer logiciel. Le cœur STM32duino donne
 - `attachInterrupt(f)` donne le callback, appelé à chaque fin de période ;
 - `resume()` lance le timer, `pause()` l'arrête.
 
-Le choix du timer compte : un timer déjà utilisé reçoit de nouveaux réglages, et la fonction qui s'en servait ne marche plus. Sur la carte, `tone()` et la bibliothèque `Servo` utilisent TIM16 et TIM17, et `analogWrite()` le timer relié à la broche : TIM1 ou TIM2 pour les broches du connecteur, TIM16 pour P10. TIM2 ne sert qu'au PWM de P1, P3 et P8 : ce croquis le prend.
+Le choix du timer compte : un timer déjà utilisé reçoit de nouveaux réglages, et la fonction qui s'en servait ne marche plus. Sur la carte, `tone()` utilise TIM17 et la bibliothèque `Servo` TIM16, et `analogWrite()` le timer relié à la broche : TIM1 ou TIM2 pour les broches du connecteur, TIM16 pour P10. TIM2 ne sert qu'au PWM de P1, P3 et P8 : ce croquis le prend.
 
 ```cpp sample=avance/timer
-// TIM2 : tone() et Servo utilisent TIM16 et TIM17 ; TIM2 ne sert par ailleurs
+// TIM2 : tone() utilise TIM17 et Servo TIM16 ; TIM2 ne sert par ailleurs
 // qu'au PWM de P1, P3 et P8, que ce croquis n'utilise pas.
 HardwareTimer timer;
 
@@ -271,9 +280,9 @@ Sans objet en Arduino : le compilateur traduit déjà tout le croquis en code ma
 Pour savoir combien de temps prend un calcul, lire `micros()` avant et après :
 
 ```cpp sample=avance/duree-boucle
-// volatile : le compilateur ne connaît pas n à l'avance et ne peut pas
+// volatile : le compilateur ne connaît pas taille à l'avance et ne peut pas
 // calculer la somme à la compilation.
-volatile uint32_t n = 10000;
+volatile uint32_t taille = 10000;
 
 uint32_t somme32(uint32_t n) {
   uint32_t total = 0;
@@ -298,7 +307,7 @@ void setup() {
   Serial.println(" MHz");
 
   unsigned long debut = micros();
-  uint32_t resultat32 = somme32(n);
+  uint32_t resultat32 = somme32(taille);
   unsigned long duree = micros() - debut;
   Serial.print("32 bits : ");
   Serial.print(resultat32);
@@ -307,7 +316,7 @@ void setup() {
   Serial.println(" µs");
 
   debut = micros();
-  uint64_t resultat64 = somme64(n);
+  uint64_t resultat64 = somme64(taille);
   duree = micros() - debut;
   Serial.print("64 bits : ");
   Serial.print(resultat64);
@@ -326,7 +335,7 @@ void loop() {
 }
 ```
 
-Le croquis affiche la fréquence du processeur, puis la somme des entiers de 0 à 9 999, 49 995 000, calculée sur 32 et sur 64 bits, avec la durée de chaque calcul (valeurs à confirmer sur la carte). Pour `n = 100000`, la somme, 4 999 950 000, dépasse le plus grand `uint32_t` : `somme32()` renvoie 704 982 704, sans erreur, alors que `somme64()` donne le bon résultat. Le mot-clé `volatile` sur `n` force le croquis à lire `n` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
+Le croquis affiche la fréquence du processeur, puis la somme des entiers de 0 à 9 999, 49 995 000, calculée sur 32 et sur 64 bits, avec la durée de chaque calcul (valeurs à confirmer sur la carte). Pour `n = 100000`, la somme, 4 999 950 000, dépasse le plus grand `uint32_t` : `somme32()` renvoie 704 982 704, sans erreur, alors que `somme64()` donne le bon résultat. Le mot-clé `volatile` sur `taille` force le croquis à lire `taille` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
 
 `micros()` compte les microsecondes depuis le démarrage, sur un `unsigned long` de 32 bits : il repasse à 0 après environ 71 minutes. La différence `micros() - debut` reste juste par-dessus ce passage, tant que la durée mesurée est plus courte.
 
