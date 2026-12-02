@@ -199,6 +199,33 @@ Une autre couleur s'affiche comme la couleur la plus proche de la palette, ce qu
 
 Les fonctions de dessin ne corrigent jamais une couleur. Les widgets, eux, éclaircissent au besoin la partie remplie d'une barre ou d'une jauge et l'élément sélectionné d'un menu, pour qu'ils restent visibles sur leur fond en niveaux de gris.
 
+## Mettre en page avec Screen
+
+Pour afficher une mesure sans calculer de coordonnées, `Screen` place elle-même le texte sur l'écran rond. Ce programme affiche l'humidité chaque seconde : le titre en haut, la valeur au centre avec son unité, une barre de 0 à 100, et le nom du capteur en bas.
+
+```python run
+from time import sleep
+
+from steami import Humidity, Screen
+
+screen = Screen()
+screen.begin()  # en premier : l'image demande un grand bloc de mémoire
+humidite = Humidity()
+humidite.begin()
+
+while True:
+    h = humidite.read()  # nan si la mesure manque
+    screen.clear()
+    screen.title("Humidité")  # en haut
+    screen.value(h, unit="%")  # au centre, unité en dessous ; nan s'écrit --
+    screen.bar(h)  # barre remplie de 0 à 100, vide pour nan
+    screen.subtitle(humidite.chip())  # nom du capteur, en bas
+    screen.show()
+    sleep(1)
+```
+
+Chaque tour refait toute l'image : `clear()` la remplit de noir, les widgets dessinent dans l'ordre des appels, puis `show()` l'envoie à l'écran. Les widgets sont détaillés [plus bas](#les-widgets). Sans mesure, `value()` écrit `--` et la barre reste vide.
+
 ## Les widgets
 
 Les widgets calculent leur place à partir de la taille de l'écran : le même appel donne la même image sur les deux écrans. Ils se dessinent eux aussi entre `clear()` et `show()`, dans l'ordre des appels. Chacun accepte une couleur en argument facultatif `color=`.
