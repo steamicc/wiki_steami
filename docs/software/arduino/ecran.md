@@ -140,26 +140,71 @@ Depuis la version 0.40.0 de la bibliothèque, `SteamiScreen` dessine des widgets
 
 <EssayerExemple id="ecran/jauge" source="sample" />
 
+![Écran rond d'une V1c pendant l'exemple ScreenGauge : un anneau gris foncé ouvert en bas, rempli de gris clair sur son premier cinquième depuis le bas à gauche, 0 et 500 aux deux bouts ; Distance en haut, 103 en grands chiffres blancs, mm en dessous et VL53L1X ToF en gris foncé en bas](/img/software/arduino/steami-board-screen-gauge.jpg)
+
+Écran pendant l'exemple ScreenGauge de la bibliothèque.
+
 `gauge(v, min, max)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé (`STEAMI_DARK`). Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min` et `max`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche ; `NAN` laisse l'anneau vide ; avec `min` plus grand que `max`, l'anneau se remplit quand la valeur baisse. La couleur du remplissage, gris clair (`STEAMI_LIGHT`) par défaut, vient en quatrième argument ; un cinquième argument facultatif donne l'épaisseur de l'anneau, en pixels de l'écran utilisé (7 sur l'écran de 128, 13 sur celui de 240 par défaut).
 
 `gauge()` n'écrit ni la valeur ni son unité : appeler `value()` après lui, pour que le texte passe par-dessus l'anneau. Exemple à essayer : [ScreenGauge](./exemples/steami-board#screengauge).
 
 ### Boussole
 
-```cpp
-ecran.clear();
-ecran.compass(boussole.heading());    // boussole est une SteamiCompass
-ecran.show();
+```cpp sample=ecran/boussole
+// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+
+#include <SteamiCompass.h>
+#include <SteamiButtons.h>
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+SteamiCompass boussole;
+SteamiButtons boutons;
+
+void setup() {
+  Serial.begin(115200);
+  ecran.begin();      // d'abord l'écran : son image demande un grand bloc de mémoire
+  boussole.begin();
+  boutons.begin();
+}
+
+void loop() {
+  // une tape brève sur MENU faite pendant le dessin est retrouvée à la lecture suivante
+  if (boutons.wasPressed(SteamiButton::MENU)) {
+    Serial.println("Calibration : tourner la carte dans tous les sens pendant 12 s");
+    boussole.calibrate(12);
+    Serial.println("Calibration terminée");
+  }
+
+  ecran.clear();
+  ecran.compass(boussole.heading());  // l'aiguille montre le nord ; NAN : rose sans aiguille
+  ecran.show();
+}
 ```
+
+![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.jpg)
+
+Écran pendant l'exemple ScreenCompass de la bibliothèque : le haut de l'écran pointe vers l'est, `N` est à gauche.
 
 `compass(cap)` dessine une rose des vents qui remplit l'écran : deux cercles, huit graduations, les lettres `N`, en blanc, `E`, `S` et `W`, en gris, et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran, en degrés comptés depuis le nord dans le sens des aiguilles d'une montre, comme le donne `heading()` de `SteamiCompass` (voir [Boussole](./capteurs/boussole)). Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `NAN`, que `heading()` renvoie quand le capteur manque, dessine la rose sans aiguille. Un second argument change la couleur de la moitié nord de l'aiguille.
 
-Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat (voir [Calibrations](./carte#calibrations)). Exemple à essayer : [ScreenCompass](./exemples/steami-board#screencompass).
+Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat (voir [Calibrations](./carte#calibrations)) : dans le programme, un appui sur MENU lance une calibration de 12 secondes, pendant lesquelles tourner la carte dans tous les sens. Le programme relit le bouton à chaque image, sans longue pause. Exemple à essayer : [ScreenCompass](./exemples/steami-board#screencompass).
 
 ### Montre
 
-```cpp
+```cpp sample=ecran/montre
+// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+
 const uint32_t DEPART = 14 * 3600UL + 30 * 60;   // 14:30:00, l'heure du démarrage
+
+void setup() {
+  Serial.begin(115200);
+  ecran.begin();
+}
 
 void loop() {
   uint32_t s = DEPART + millis() / 1000;          // secondes depuis minuit
@@ -170,20 +215,72 @@ void loop() {
 }
 ```
 
+![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.jpg)
+
+Écran pendant l'exemple ScreenWatch de la bibliothèque, qui part de 10:10:30 : le croquis ci-dessus part de 14:30:00.
+
 `watch(h, m, s)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes, gris clair par défaut, et une trotteuse grise. Les heures vont de 0 à 23, les minutes et les secondes de 0 à 59. La carte n'a pas d'horloge qui garde l'heure : le programme part d'une heure écrite à la main et compte les secondes avec `millis()`, depuis le démarrage de la carte. Exemple à essayer : [ScreenWatch](./exemples/steami-board#screenwatch).
 
 ### Visages
 
-```cpp
+```cpp sample=ecran/visages
+// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+
+#include <SteamiButtons.h>
+#include <SteamiScreen.h>
+
+SteamiScreen ecran;
+SteamiButtons boutons;
+
+// Un dessin personnel : 8 octets, un par ligne de haut en bas, le bit 0x80 à gauche
 const uint8_t SOURIRE[8] = {0x00, 0x24, 0x24, 0x00, 0x00, 0x42, 0x3C, 0x00};
 
-ecran.clear();
-ecran.face(SteamiFace::LOVE, STEAMI_RED);   // un des six visages intégrés, en rouge
-// ou : ecran.face(SOURIRE);                // un dessin personnel
-ecran.show();
+const SteamiFace VISAGES[] = {SteamiFace::HAPPY,    SteamiFace::SAD,   SteamiFace::SURPRISED,
+                              SteamiFace::SLEEPING, SteamiFace::ANGRY, SteamiFace::LOVE};
+const char* const NOMS[] = {"HAPPY", "SAD", "SURPRISED", "SLEEPING", "ANGRY", "LOVE", "SOURIRE"};
+const int NOMBRE = 7;  // les six visages intégrés, puis le dessin personnel
+
+int choix = 0;
+
+void setup() {
+  Serial.begin(115200);
+  ecran.begin();
+  boutons.begin();
+  Serial.println("Bouton A : visage suivant, bouton B : visage précédent");
+}
+
+void loop() {
+  int avant = choix;
+  if (boutons.wasPressed(SteamiButton::A)) {
+    choix = (choix + 1) % NOMBRE;
+  }
+  if (boutons.wasPressed(SteamiButton::B)) {
+    choix = (choix + NOMBRE - 1) % NOMBRE;
+  }
+  if (choix != avant) {
+    Serial.println(NOMS[choix]);
+  }
+
+  ecran.clear();
+  if (choix < 6) {
+    ecran.face(VISAGES[choix]);          // un des six visages intégrés
+  } else {
+    ecran.face(SOURIRE);                 // le dessin personnel
+  }
+  ecran.show();
+  delay(50);
+}
 ```
 
-`face()` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`STEAMI_LIGHT`) par défaut. `SteamiFace` nomme six visages intégrés : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` et `LOVE` (un cœur). Un dessin personnel est un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche : `SOURIRE` ci-dessus est le visage `HAPPY`. Avec `true` en second argument, `face(SteamiFace::HAPPY, true)` dessine un visage plus petit et un peu remonté, qui laisse la place à un titre et à un sous-titre. Exemple à essayer : [ScreenFaces](./exemples/steami-board#screenfaces).
+![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés gris clair au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.jpg)
+
+Écran pendant l'exemple ScreenFaces de la bibliothèque.
+
+![Les six visages de l'exemple ScreenFaces, photographiés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.jpg)
+
+Écran pendant l'exemple ScreenFaces de la bibliothèque, qui montre les six visages l'un après l'autre.
+
+`face()` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`STEAMI_LIGHT`) par défaut. `SteamiFace` nomme six visages intégrés : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` et `LOVE` (un cœur). Un dessin personnel est un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche : `SOURIRE` ci-dessus est le visage `HAPPY`. Dans le programme, A passe au visage suivant, B au précédent, et le dessin `SOURIRE` vient après les six visages intégrés. Avec `true` en second argument, `face(SteamiFace::HAPPY, true)` dessine un visage plus petit et un peu remonté, qui laisse la place à un titre et à un sous-titre. Exemple à essayer : [ScreenFaces](./exemples/steami-board#screenfaces).
 
 ### Graphe et historique
 
@@ -194,6 +291,10 @@ Depuis la version 0.41.0 de la bibliothèque, `graph()` trace la courbe des dern
 ```
 
 <EssayerExemple id="ecran/graphe" source="sample" />
+
+![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 997 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.jpg)
+
+Écran pendant l'exemple ScreenGraph de la bibliothèque.
 
 `SteamiHistory<N>` garde les `N` dernières valeurs dans la mémoire du programme, sans allocation dynamique : 4 octets par valeur, plus 4. `add(v)` ajoute la plus récente ; une fois `N` valeurs gardées, chaque ajout fait oublier la plus ancienne. `size()` donne le nombre de valeurs gardées, `last()` la plus récente, `historique[0]` la plus ancienne, et `clear()` vide l'historique.
 
@@ -210,6 +311,10 @@ Depuis la version 0.41.0 de la bibliothèque, `menu()` affiche une liste dans la
 ```
 
 <EssayerExemple id="ecran/menu" source="sample" />
+
+![Écran rond d'une V1c pendant l'exemple ScreenMenu : Menu en haut, puis Temperature sélectionné en blanc sur une barre gris foncé, précédé d'un chevron, et en dessous Humidity, Distance, Light, Battery et Proximity en gris](/img/software/arduino/steami-board-screen-menu.jpg)
+
+Écran pendant l'exemple ScreenMenu de la bibliothèque.
 
 `menu(ELEMENTS, choix)` écrit les éléments un par ligne, centrés, en gris ; l'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre gris foncé dont les bouts suivent le cercle. L'écran de 128 pixels montre 5 lignes, celui de 240 en montre 6 : une liste plus longue défile pour garder la sélection visible. Un élément trop large est coupé.
 
