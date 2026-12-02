@@ -7,7 +7,8 @@
 // release : la release épinglée du DAPLink ; href : son firmware sur le wiki ;
 // surPlusTard : appelé par « Plus tard » ; derniereEtape : ce qu'il faut
 // faire une fois le DAPLink à jour (par défaut, relancer « Essayer sur la
-// carte »).
+// carte ») ; prendreFocus : faux pour un encart réaffiché sans action du
+// lecteur (retour sur une page, l'état du DAPLink étant celui du module).
 import React, { useEffect, useRef } from 'react';
 import Link from '@docusaurus/Link';
 import { texteMiseAJourDaplink } from '../EssayerMicroPython/logique.mjs';
@@ -23,10 +24,13 @@ export default function EtapesDaplink({
   href,
   surPlusTard,
   derniereEtape = DERNIERE_ETAPE,
+  prendreFocus = true,
 }) {
   const ref = useRef(null);
+  // Seulement au montage : la valeur de prendreFocus à l'affichage compte.
+  const prendreFocusRef = useRef(prendreFocus);
   useEffect(() => {
-    ref.current?.focus();
+    if (prendreFocusRef.current) ref.current?.focus();
   }, []);
   return (
     <div

@@ -14,17 +14,20 @@ export function estSteami(numeroSerie) {
   return typeof numeroSerie === 'string' && numeroSerie.startsWith('0839');
 }
 
-// reponse : DataView de la commande 0x9F, ou null si la lecture a échoué.
+// reponse : DataView de la commande 0x9F, ou null (ou undefined) si la
+// lecture a échoué : une réponse absente n'est pas un DAPLink ancien.
 // epingle : firmware épinglé analysé, ou null. Une réponse sans « STM1 »
 // (DAPLink antérieur à 0x9F) est jugée ancienne par decisionMiseAJour.
 export function decisionEncart({ numeroSerie, reponse, epingle }) {
   const rien = { proposer: false, release: null };
-  if (!estSteami(numeroSerie) || reponse === null || epingle === null) return rien;
+  if (!estSteami(numeroSerie) || reponse == null || epingle === null) return rien;
   if (decisionMiseAJour(lireVersionSteami(reponse), epingle) !== 'ancien') return rien;
   return { proposer: true, release: epingle.release };
 }
 
 // release : la release à proposer, null si rien n'est à proposer.
+// id : l'exemple dont « Connecter la carte » a lancé la vérification ;
+// l'encart reste sous lui (null sans release).
 // reporte : « Plus tard » a été choisi, dans cet encart, ou dans la question
 // ou les étapes du DAPLink de « Vérifier la pile radio ».
 // autreEncart : les étapes du DAPLink de « Vérifier la pile radio » sont
@@ -33,6 +36,7 @@ export function decisionEncart({ numeroSerie, reponse, epingle }) {
 // seul encart d'étapes soit visible.
 export const ETAT_INITIAL_DAPLINK = Object.freeze({
   release: null,
+  id: null,
   reporte: false,
   autreEncart: false,
 });
@@ -42,6 +46,8 @@ export const ETAT_INITIAL_DAPLINK = Object.freeze({
 let etat = ETAT_INITIAL_DAPLINK;
 // Étapes de « Vérifier la pile radio » affichées (voir afficherAutreEncart).
 let autresEncarts = 0;
+// Numéro de la dernière vérification lancée (voir verifier).
+let derniereVerification = 0;
 const abonnes = new Set();
 
 function changer(suivant) {
@@ -49,10 +55,12 @@ function changer(suivant) {
   for (const fn of [...abonnes]) fn();
 }
 
-// L'encart du bouton Essayer sous le bloc cliqué en dernier (clique) : une
-// release à proposer, et pas d'autre encart d'étapes sur la page.
-export function encartVisible(etatDaplink, clique) {
-  return clique && etatDaplink.release !== null && !etatDaplink.autreEncart;
+// L'encart du bouton Essayer sous l'exemple id : celui de la vérification,
+// une release à proposer, et pas d'autre encart d'étapes sur la page. Un
+// clic sur un autre exemple (Téléverser, bloc MicroPython) ne le déplace pas :
+// il ne saute pas d'un bloc à l'autre et ne reprend pas le focus (issue #274).
+export function encartVisible(etatDaplink, id) {
+  return etatDaplink.release !== null && etatDaplink.id === id && !etatDaplink.autreEncart;
 }
 
 export const verificationDaplink = {
@@ -66,7 +74,10 @@ export const verificationDaplink = {
   },
 
   // Ne rejette jamais : toute erreur laisse l'encart masqué.
-  async verifier({ numeroSerie, lireReponse, chargerEpingle }) {
+  async verifier({ id, numeroSerie, lireReponse, chargerEpingle }) {
+    // « Déconnecter » reste actif pendant une vérification : une vérification
+    // lente peut finir après la suivante. Seule la dernière lancée compte.
+    const numero = ++derniereVerification;
     let release = null;
     try {
       const epingle = lireFirmwareEpingle(await chargerEpingle());
@@ -76,13 +87,14 @@ export const verificationDaplink = {
     } catch {
       release = null;
     }
-    changer({ ...etat, release });
+    if (numero !== derniereVerification) return;
+    changer({ ...etat, release, id: release === null ? null : id });
   },
 
   // « Plus tard », dans cet encart, ou dans la question ou les étapes du
   // DAPLink de PileRadio.
   reporter() {
-    changer({ ...etat, release: null, reporte: true });
+    changer({ ...etat, release: null, id: null, reporte: true });
   },
 
   // PileRadio affiche ses étapes du DAPLink (masqueEncartEssayer) : l'encart
