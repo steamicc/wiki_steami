@@ -4,6 +4,7 @@ sidebar_position: 7
 ---
 
 import TOCInline from '@theme/TOCInline';
+import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore dbfs readinto lightsleep -->
 
@@ -17,7 +18,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Ce programme vient des exemples de la couche `steami` ([`microphone.py`](https://github.com/steamicc/micropython-steami-lib/blob/v0.44.0/lib/steami/examples/microphone.py)) : il affiche le niveau sonore cinq fois par seconde.
+Ce programme vient des exemples de la couche `steami` (<a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/examples/microphone.py`}><code>microphone.py</code></a>) : il affiche le niveau sonore cinq fois par seconde.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/microphone.py
 
@@ -25,7 +26,7 @@ Ce programme vient des exemples de la couche `steami` ([`microphone.py`](https:/
 
 Le programme affiche d'abord `Microphone: IMP34DT05`, puis une ligne par fenêtre de 200 ms : le niveau sonore estimé, en dB SPL, et entre parenthèses le plus fort échantillon de la fenêtre. Si le microphone n'envoie aucun son, `begin()` renvoie `False`, le programme affiche `No microphone: no answer`, et la bibliothèque écrit une fois `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `nan`.
 
-Comme les autres classes (voir [Avant de commencer](../capteurs#avant-de-commencer)), créer l'objet ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone en 46 ms environ ; il tourne ensuite en continu, jusqu'à `end()`. Tous les objets `Microphone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](#avec-le-pilote-imp34dt05)). Le [README de la couche `steami`](https://github.com/steamicc/micropython-steami-lib/blob/v0.44.0/lib/steami/README.md#microphone) décrit toute l'API de `Microphone`, en anglais.
+Comme les autres classes (voir [Avant de commencer](../capteurs#avant-de-commencer)), créer l'objet ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone en 46 ms environ ; il tourne ensuite en continu, jusqu'à `end()`. Tous les objets `Microphone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](#avec-le-pilote-imp34dt05)). Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/README.md#microphone`}>README de la couche <code>steami</code></a> décrit toute l'API de `Microphone`, en anglais.
 
 ## Le niveau sonore
 
@@ -214,7 +215,7 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 
 ```
 
-Le pilote garde ses propres noms : `set_level_window_ms()` pour la fenêtre, `level_db_spl()` pour le niveau en dB SPL, `level()` pour la valeur efficace, le plus fort échantillon, le niveau en dBFS et le niveau en dB SPL d'un coup, `dominant_frequency_hz()` pour la fréquence. Son `readinto(tampon)` ne bloque pas : il copie les échantillons en attente, au plus 1024. `available()` donne le nombre d'échantillons en attente, et `overruns()` celui des échantillons perdus parce que l'anneau était plein. Le [README du pilote](https://github.com/steamicc/micropython-steami-lib/blob/v0.44.0/lib/im34dt05/README.md) décrit toute son API.
+Le pilote garde ses propres noms : `set_level_window_ms()` pour la fenêtre, `level_db_spl()` pour le niveau en dB SPL, `level()` pour la valeur efficace, le plus fort échantillon, le niveau en dBFS et le niveau en dB SPL d'un coup, `dominant_frequency_hz()` pour la fréquence. Son `readinto(tampon)` ne bloque pas : il copie les échantillons en attente, au plus 1024. `available()` donne le nombre d'échantillons en attente, et `overruns()` celui des échantillons perdus parce que l'anneau était plein. Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/im34dt05/README.md`}>README du pilote</a> décrit toute son API.
 
 La carte n'a qu'un microphone, et le module `_im34dt05` un seul flot : utiliser soit le pilote, soit la classe `Microphone`, pas les deux. Un pilote créé dans le programme, comme dans l'exemple ci-dessus, ne reçoit pas la calibration `mi`. Pour aller plus loin dans un programme qui utilise la classe, prendre plutôt le **pilote partagé** :
 

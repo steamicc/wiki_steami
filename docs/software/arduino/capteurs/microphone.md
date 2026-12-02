@@ -5,6 +5,7 @@ sidebar_position: 7
 
 import TOCInline from '@theme/TOCInline';
 import EssayerExemple from '@site/src/components/EssayerExemple';
+import exemplesArduino from '@site/exemples-arduino.json';
 
 <!-- cspell:ignore Dbfs dbfs -->
 
@@ -34,7 +35,7 @@ La bibliothèque a aussi son exemple, **STeaMi → STEAMI_BOARD → Microphone**
 
 Comme les autres classes (voir [La forme commune](../carte#la-forme-commune)), déclarer un objet `SteamiMicrophone` ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone ; il tourne ensuite en continu, jusqu'à `end()`. `chip()` renvoie `"IMP34DT05"`. Tous les objets `SteamiMicrophone` d'un programme lisent le même flot, celui du driver partagé (voir [Avec le driver IMP34DT05](#avec-le-driver-imp34dt05)).
 
-Si le microphone n'envoie aucun son, `begin()` renvoie `false`, `error()` renvoie `"no answer"`, et la bibliothèque écrit une fois sur le moniteur série `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `NAN` (affiché `nan`), 0 ou `false`. Le [README de la bibliothèque `steami_board`](https://github.com/steamicc/arduino-steami-lib/blob/v0.49.0/lib/steami_board/README.md) décrit toute l'API de `SteamiMicrophone`, en anglais.
+Si le microphone n'envoie aucun son, `begin()` renvoie `false`, `error()` renvoie `"no answer"`, et la bibliothèque écrit une fois sur le moniteur série `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `NAN` (affiché `nan`), 0 ou `false`. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/steami_board/README.md`}>README de la bibliothèque <code>steami_board</code></a> décrit toute l'API de `SteamiMicrophone`, en anglais.
 
 ## Le niveau sonore
 
@@ -121,7 +122,7 @@ Dans ces deux programmes, l'écran est démarré au tout début de `setup()`, av
 
 `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `NAN` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalages compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit l'appel. Le calcul prend environ 5 Ko sur la pile pendant l'appel (les 512 échantillons et deux tableaux de 512 nombres à virgule), puis les rend.
 
-La fréquence est mesurée d'après l'horloge du microphone, tirée de l'oscillateur interne du STM32WB55 : d'après le [README du driver](https://github.com/steamicc/arduino-steami-lib/blob/v0.49.0/lib/im34dt05/README.md), l'erreur absolue peut atteindre 1 % environ. Une voix ou un bruit n'a pas de fréquence unique : la valeur saute alors d'une composante à l'autre. Pour un son joué sous 2 kHz, le buzzer de la carte fait surtout entendre une harmonique proche de 3 kHz : l'exemple [BuzzerSelfTest](../exemples/imp34dt05#buzzerselftest) joue donc de 2 à 4 kHz.
+La fréquence est mesurée d'après l'horloge du microphone, tirée de l'oscillateur interne du STM32WB55 : d'après le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md`}>README du driver</a>, l'erreur absolue peut atteindre 1 % environ. Une voix ou un bruit n'a pas de fréquence unique : la valeur saute alors d'une composante à l'autre. Pour un son joué sous 2 kHz, le buzzer de la carte fait surtout entendre une harmonique proche de 3 kHz : l'exemple [BuzzerSelfTest](../exemples/imp34dt05#buzzerselftest) joue donc de 2 à 4 kHz.
 
 ## Les échantillons
 
@@ -145,7 +146,7 @@ Un microphone qui n'envoie aucun son donne le message `E10` (voir plus haut) : l
 
 `end()` arrête le microphone et libère SAI1, son canal DMA et les broches. L'objet revient à son état de départ, `SteamiStatus::NOT_STARTED` : sa lecture suivante redémarre le microphone. Pendant l'arrêt, les autres objets `SteamiMicrophone` lisent `NAN`, 0 ou `false`, jusqu'à leur propre `begin()`, ou jusqu'à ce qu'un autre objet, ou `steamiImp34dt05()`, redémarre le microphone : ils lisent alors de nouveau le flot partagé. `Steami.end()` arrête aussi le microphone et remet à 0 le décalage de la calibration `mi` ; `Steami.begin()` ne le redémarre pas : seul `micro.begin()`, ou la lecture d'un objet resté dans l'état `SteamiStatus::NOT_STARTED`, le redémarre.
 
-Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend environ 17 % du processeur tant que le microphone tourne (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La bibliothèque définit `DMA1_Channel1_IRQHandler()` dans tout croquis qui l'utilise : un croquis ou une autre bibliothèque qui définit cette fonction obtient une erreur `multiple definition` à l'édition des liens. Le [README du driver](https://github.com/steamicc/arduino-steami-lib/blob/v0.49.0/lib/im34dt05/README.md#limitations) donne l'option `-DSTEAMI_IMP34DT05_NO_DMA_IRQ_HANDLER` qui retire celle de la bibliothèque.
+Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend environ 17 % du processeur tant que le microphone tourne (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La bibliothèque définit `DMA1_Channel1_IRQHandler()` dans tout croquis qui l'utilise : un croquis ou une autre bibliothèque qui définit cette fonction obtient une erreur `multiple definition` à l'édition des liens. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md#limitations`}>README du driver</a> donne l'option `-DSTEAMI_IMP34DT05_NO_DMA_IRQ_HANDLER` qui retire celle de la bibliothèque.
 
 ## Avec le driver IMP34DT05
 
@@ -159,7 +160,7 @@ Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque ST
 
 Ce programme fait le même sonomètre que celui du haut de la page, mais crée son propre driver, sans `Steami.wire()`. Si aucun son n'arrive, il écrit `IMP34DT05 non détecté` et s'arrête, sans message de la bibliothèque. Sinon, il règle la fenêtre à 200 ms avec `setLevelWindowMs(200)`, et lit le niveau estimé de chaque fenêtre terminée avec `levelDbSpl()`, quand `levelReady()` le permet. Ce niveau ne tient pas compte de la calibration `mi` enregistrée dans la carte.
 
-Le driver garde ses propres noms : `setLevelWindowMs()` pour la fenêtre, `levelDbSpl()` pour le niveau en dB SPL, `levelDbfs()` pour le niveau en dBFS, `level()` pour la valeur efficace (`rms`), le plus fort échantillon (`peak`), le niveau en dBFS (`dbfs`) et le niveau en dB SPL (`dbSpl`) d'un coup, `dominantFrequencyHz()` pour la fréquence. Avant la fin de la première fenêtre, `rms`, `dbfs` et `dbSpl` valent `NAN`, et `peak` vaut 0. Son `read(tampon, nombre)` ne bloque pas : il copie les échantillons en attente, au plus 1024. `available()` donne le nombre d'échantillons en attente, et `overruns()` celui des échantillons perdus parce que l'anneau était plein. Le [README du driver](https://github.com/steamicc/arduino-steami-lib/blob/v0.49.0/lib/im34dt05/README.md) décrit toute son API.
+Le driver garde ses propres noms : `setLevelWindowMs()` pour la fenêtre, `levelDbSpl()` pour le niveau en dB SPL, `levelDbfs()` pour le niveau en dBFS, `level()` pour la valeur efficace (`rms`), le plus fort échantillon (`peak`), le niveau en dBFS (`dbfs`) et le niveau en dB SPL (`dbSpl`) d'un coup, `dominantFrequencyHz()` pour la fréquence. Avant la fin de la première fenêtre, `rms`, `dbfs` et `dbSpl` valent `NAN`, et `peak` vaut 0. Son `read(tampon, nombre)` ne bloque pas : il copie les échantillons en attente, au plus 1024. `available()` donne le nombre d'échantillons en attente, et `overruns()` celui des échantillons perdus parce que l'anneau était plein. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md`}>README du driver</a> décrit toute son API.
 
 La carte n'a qu'un microphone, et le driver occupe SAI1 et le DMA : utiliser soit un driver créé dans le programme, soit la classe `SteamiMicrophone`, pas les deux. Un driver créé dans le programme, comme dans l'exemple ci-dessus, ne reçoit pas la calibration `mi`. Pour aller plus loin dans un programme qui utilise la classe, prendre plutôt le **driver partagé** :
 

@@ -3,6 +3,8 @@ title: Distance
 sidebar_position: 3
 ---
 
+import micropython from '@site/micropython.json';
+
 # Distance : capteur de temps de vol
 
 ```python run
@@ -37,6 +39,6 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 `read()` renvoie la distance en millimètres ; ce programme l'affiche en continu. Les autres exemples du pilote réagissent à cette distance :
 
 - [`proximity_alert.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/vl53l1x/examples/proximity_alert.py) fait sonner le buzzer quand un objet s'approche ;
-- [`parking_sensor.py`](https://github.com/steamicc/micropython-steami-lib/blob/v0.57.9/lib/vl53l1x/examples/parking_sensor.py) bipe de plus en plus vite quand un objet s'approche, comme un radar de recul : une pause de 700 ms entre deux bips à 200 mm, de 10 ms à 10 mm, et le silence au-delà de 200 mm. C'est l'équivalent du croquis Arduino [ParkingSensor](../../arduino/exemples/vl53l1x#parkingsensor) ;
-- [`object_counter.py`](https://github.com/steamicc/micropython-steami-lib/blob/v0.57.9/lib/vl53l1x/examples/object_counter.py) compte les objets qui passent devant le capteur. Il mesure d'abord le fond pendant une seconde environ, champ de vision dégagé, puis compte chaque passage plus proche que ce fond d'au moins 50 mm ; un fond à 50 mm ou moins, ou sans mesure, l'arrête avec un message. C'est l'équivalent du croquis Arduino [ObjectCounter](../../arduino/exemples/vl53l1x#objectcounter) ;
-- [`gesture_detection.py`](https://github.com/steamicc/micropython-steami-lib/blob/v0.57.9/lib/vl53l1x/examples/gesture_detection.py) allume ou éteint la LED bleue quand une main passe vite devant le capteur : plus près que 150 mm, puis au-delà de 250 mm en 600 ms au plus. Une main qui reste devant le capteur ne change rien. C'est l'équivalent du croquis Arduino [GestureDetection](../../arduino/exemples/vl53l1x#gesturedetection).
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/vl53l1x/examples/parking_sensor.py`}><code>parking_sensor.py</code></a> bipe de plus en plus vite quand un objet s'approche, comme un radar de recul : une pause de 700 ms entre deux bips à 200 mm, de 10 ms à 10 mm, et le silence au-delà de 200 mm. C'est l'équivalent du croquis Arduino [ParkingSensor](../../arduino/exemples/vl53l1x#parkingsensor) ;
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/vl53l1x/examples/object_counter.py`}><code>object_counter.py</code></a> compte les objets qui passent devant le capteur. Il mesure d'abord le fond pendant une seconde environ, champ de vision dégagé, puis compte chaque passage plus proche que ce fond d'au moins 50 mm ; un fond à 50 mm ou moins, ou sans mesure, l'arrête avec un message. C'est l'équivalent du croquis Arduino [ObjectCounter](../../arduino/exemples/vl53l1x#objectcounter) ;
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/vl53l1x/examples/gesture_detection.py`}><code>gesture_detection.py</code></a> allume ou éteint la LED bleue quand une main passe vite devant le capteur : plus près que 150 mm, puis au-delà de 250 mm en 600 ms au plus. Une main qui reste devant le capteur ne change rien. C'est l'équivalent du croquis Arduino [GestureDetection](../../arduino/exemples/vl53l1x#gesturedetection).

@@ -3,6 +3,8 @@ title: DAPLink
 sidebar_position: 6
 ---
 
+import micropython from '@site/micropython.json';
+
 # DAPLink : firmware d'interface
 
 Le STM32F103 exécute le firmware [DAPLink](https://github.com/steamicc/DAPLink) (branche `release_letssteam`). Il fait office d'interface entre l'ordinateur et le MCU applicatif (STM32WB55).
@@ -164,7 +166,7 @@ print("Config zone :", bridge.has_config_zone())
 
 Les anciens firmwares DAPLink n'ont pas de config zone et se bloquent sur les commandes de configuration. Appeler `has_config_zone()` avant `read_config()`, `write_config()` ou `clear_config()`. Une fois connu, le résultat est gardé en mémoire et le test ne repasse pas sur le bus ; un pont qui ne répond pas (occupé, pas de réponse) donne False et sera testé de nouveau au prochain appel. `SteamiConfig` ne fait pas ce test lui-même.
 
-L'exemple [`bridge_info.py`](https://github.com/steamicc/micropython-steami-lib/blob/v0.57.9/lib/daplink_bridge/examples/bridge_info.py) de la bibliothèque affiche ce que rapporte le pont : son adresse, WHO_AM_I, l'indicateur d'occupation, le registre d'erreur, la présence de la config zone, puis le texte qu'elle contient (le JSON de `SteamiConfig` sur une carte configurée), avec un point à la place de chaque octet non imprimable. Il ne fait que lire, et ne lit pas la config zone d'un firmware qui ne l'a pas. C'est l'équivalent du croquis Arduino [bridge_info](./arduino/exemples/daplink-bridge#bridge_info).
+L'exemple <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/daplink_bridge/examples/bridge_info.py`}><code>bridge_info.py</code></a> de la bibliothèque affiche ce que rapporte le pont : son adresse, WHO_AM_I, l'indicateur d'occupation, le registre d'erreur, la présence de la config zone, puis le texte qu'elle contient (le JSON de `SteamiConfig` sur une carte configurée), avec un point à la place de chaque octet non imprimable. Il ne fait que lire, et ne lit pas la config zone d'un firmware qui ne l'a pas. C'est l'équivalent du croquis Arduino [bridge_info](./arduino/exemples/daplink-bridge#bridge_info).
 
 #### Lire la version du firmware
 
