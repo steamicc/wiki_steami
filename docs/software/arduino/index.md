@@ -25,7 +25,7 @@ Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le
 4. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant.
 5. [**Écran**](./ecran) : dessiner sur l'écran rond avec la classe `SteamiDisplay`, afficher des mesures, des jauges, une boussole, une montre, des visages, un graphe ou un menu avec `SteamiScreen`, ou utiliser le driver de l'écran.
 6. [**Entrées et sorties**](./io) : les sept boutons et le D-PAD avec la classe `SteamiButtons`, puis avec le driver MCP23009E.
-7. [**Communication**](./communication) : le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE.
+7. [**Communication**](./communication) : Bluetooth Low Energy (bibliothèque STM32duinoBLE), bus I2C et SPI, liaisons série (UART).
 8. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** et lire la zone de configuration du DAPLink.
 9. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer. Pour commencer : [**Premier essai pas à pas**](./premier-essai).
 
