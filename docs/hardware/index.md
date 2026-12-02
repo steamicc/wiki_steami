@@ -100,7 +100,7 @@ Le STM32WB55RG est le processeur principal sur lequel s'exécutent les programme
 | Flash           | 1 Mo                                                                                                                                            |
 | RAM             | 256 Ko SRAM                                                                                                                                     |
 | Radio           | BLE 5.2, OpenThread, ZigBee                                                                                                                     |
-| Antenne         | Interne + filtre [MLPF-WB55-01E3](https://www.st.com/en/emi-filtering-and-signal-conditioning/mlpf-wb55-01e3.html) (passe-bas 2.45 GHz)         |
+| Antenne         | Interne + filtre [MLPF-WB55-01E3](https://www.st.com/en/wireless-connectivity/mlpf-wb55-01e3.html) (passe-bas 2.45 GHz)                         |
 | Horloge         | Quartz 32 MHz + Quartz 32 KHz (RTC)                                                                                                             |
 | Boîtier         | VFQFPN68                                                                                                                                        |
 | Plus d'infos    | [Programmation](../software/), [Conception — MCU](../design/mcu-storage), [Datasheet](https://www.st.com/resource/en/datasheet/stm32wb55rg.pdf) |

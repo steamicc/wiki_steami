@@ -13,20 +13,20 @@ Toutes les cartes diffusées (V1a, V1b et V1c) utilisent un STM32WB55RG ; seuls 
 
 ## Caractéristiques
 
-| Caractéristique        | Détail                                                                                                                 |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Modèle                 | [STM32WB55RG](https://www.st.com/en/microcontrollers-microprocessors/stm32wb55rg.html)                                 |
-| Fabricant              | STMicroelectronics                                                                                                     |
-| Cœur                   | ARM Cortex-M4 @ 64 MHz                                                                                                 |
-| Flash                  | 1 Mo                                                                                                                   |
-| RAM                    | 256 Ko SRAM                                                                                                            |
-| Communication sans fil | Bluetooth BLE 5.2, OpenThread, ZigBee                                                                                  |
-| Antenne                | Interne intégrée sur PCB                                                                                               |
-| Filtre RF              | [MLPF-WB55-01E3](https://www.st.com/en/emi-filtering-and-signal-conditioning/mlpf-wb55-01e3.html) (passe-bas 2.45 GHz) |
-| Horloge principale     | Quartz 32 MHz                                                                                                          |
-| Horloge RTC            | Quartz 32 KHz                                                                                                          |
-| Boîtier                | VFQFPN68                                                                                                               |
-| Datasheet              | [PDF](https://www.st.com/resource/en/datasheet/stm32wb55rg.pdf)                                                        |
+| Caractéristique        | Détail                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Modèle                 | [STM32WB55RG](https://www.st.com/en/microcontrollers-microprocessors/stm32wb55rg.html)                 |
+| Fabricant              | STMicroelectronics                                                                                     |
+| Cœur                   | ARM Cortex-M4 @ 64 MHz                                                                                 |
+| Flash                  | 1 Mo                                                                                                   |
+| RAM                    | 256 Ko SRAM                                                                                            |
+| Communication sans fil | Bluetooth BLE 5.2, OpenThread, ZigBee                                                                  |
+| Antenne                | Interne intégrée sur PCB                                                                               |
+| Filtre RF              | [MLPF-WB55-01E3](https://www.st.com/en/wireless-connectivity/mlpf-wb55-01e3.html) (passe-bas 2.45 GHz) |
+| Horloge principale     | Quartz 32 MHz                                                                                          |
+| Horloge RTC            | Quartz 32 KHz                                                                                          |
+| Boîtier                | VFQFPN68                                                                                               |
+| Datasheet              | [PDF](https://www.st.com/resource/en/datasheet/stm32wb55rg.pdf)                                        |
 
 ## Bus et périphériques
 
