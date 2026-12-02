@@ -85,4 +85,7 @@ La première ligne est l'en-tête, écrite quand le fichier était vide. Chaque 
 
 :::
 
-<EssayerExemple id="DAPLINK_FLASH/data_logger" />
+<EssayerExemple
+  id="DAPLINK_FLASH/data_logger"
+  confirmation="Nomme le fichier du disque USB de la carte LOG.CSV s'il n'a pas encore de nom, puis y ajoute une ligne toutes les 10 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
+/>
