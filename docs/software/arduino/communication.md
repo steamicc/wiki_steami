@@ -6,6 +6,7 @@ sidebar_position: 5.35
 
 import TOCInline from '@theme/TOCInline';
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore STEMMA Qwiic LPUART USART SparkFun Adafruit Jacdac jacdac voisins Uart -->
 
@@ -51,98 +52,11 @@ La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile ra
 
 Ce croquis écoute les annonces Bluetooth pendant 5 secondes, puis affiche chaque appareil trouvé, du plus proche au plus lointain d'après la force du signal (RSSI, en dBm). La recherche recommence toutes les 10 secondes :
 
-```cpp sample=communication/ble-voisins
-// Cherche les appareils Bluetooth voisins pendant 5 secondes, puis les affiche
-// du signal le plus fort au plus faible (RSSI, en dBm), avec leur adresse et
-// leur nom. La recherche recommence toutes les 10 secondes.
+```cpp file=.external/arduino-steami-sample/examples/communication/ble-voisins/ble-voisins.ino
 
-#include <STM32duinoBLE.h>
-
-const unsigned long DUREE_MS = 5000;
-const int MAX_APPAREILS = 32;  // les suivants sont ignorés
-
-struct Appareil {
-  char adresse[18];  // aa:bb:cc:dd:ee:ff
-  char nom[21];      // vide si l'appareil n'annonce pas de nom
-  int rssi;
-};
-
-Appareil appareils[MAX_APPAREILS];
-int nombre = 0;
-
-// Ajoute l'appareil au tableau, ou met à jour son nom et son RSSI
-void noter(BLEDevice& appareil) {
-  char adresse[18];
-  appareil.address().toCharArray(adresse, sizeof(adresse));
-
-  int i = 0;
-  while (i < nombre && strcmp(appareils[i].adresse, adresse) != 0) {
-    i++;
-  }
-  if (i == nombre) {
-    if (nombre == MAX_APPAREILS) {
-      return;
-    }
-    nombre++;
-    strcpy(appareils[i].adresse, adresse);
-    appareils[i].nom[0] = '\0';
-  }
-  // Le nom arrive souvent dans la réponse de scan, pas dans l'annonce
-  if (appareil.hasLocalName()) {
-    appareil.localName().toCharArray(appareils[i].nom, sizeof(appareils[i].nom));
-  }
-  appareils[i].rssi = appareil.rssi();
-}
-
-// Tri par insertion, du signal le plus fort au plus faible
-void trier() {
-  for (int i = 1; i < nombre; i++) {
-    Appareil courant = appareils[i];
-    int j = i - 1;
-    while (j >= 0 && appareils[j].rssi < courant.rssi) {
-      appareils[j + 1] = appareils[j];
-      j--;
-    }
-    appareils[j + 1] = courant;
-  }
-}
-
-void setup() {
-  Serial.begin(115200);
-  if (!BLE.begin()) {
-    Serial.println("Bluetooth indisponible : vérifier la pile radio");
-    while (true) {
-    }
-  }
-}
-
-void loop() {
-  Serial.println("Recherche pendant 5 secondes...");
-  nombre = 0;
-  BLE.scan(true);  // true : chaque annonce reçue est remontée, pas seulement la première
-  unsigned long debut = millis();
-  while (millis() - debut < DUREE_MS) {
-    BLEDevice appareil = BLE.available();
-    if (appareil) {
-      noter(appareil);
-    }
-  }
-  BLE.stopScan();
-
-  trier();
-  for (int i = 0; i < nombre; i++) {
-    Serial.print(appareils[i].adresse);
-    Serial.print(" ");
-    Serial.print(appareils[i].rssi);
-    Serial.print(" dBm ");
-    Serial.println(appareils[i].nom[0] != '\0' ? appareils[i].nom : "?");
-  }
-  Serial.print(nombre);
-  Serial.println(" appareils trouvés");
-  Serial.println();
-  delay(10000);
-}
 ```
+
+<EssayerExemple id="communication/ble-voisins" source="sample" />
 
 Un RSSI proche de −40 dBm signale un appareil tout près ; vers −90 dBm, il est loin ou derrière un obstacle. Un appareil qui n'annonce pas de nom s'affiche avec « ? ». STM32duinoBLE fait toujours une recherche active : elle demande à chaque appareil sa réponse de scan, qui contient souvent le nom. Sur une V1c, la liste arrive 5 secondes après la ligne `Recherche pendant 5 secondes...`, triée du signal le plus fort au plus faible, avec les noms des appareils qui en annoncent un, puis le nombre d'appareils trouvés ; une nouvelle recherche part toutes les 15 secondes environ (5 s de recherche, puis 10 s d'attente). Le tableau garde les 32 premiers appareils.
 
@@ -152,68 +66,11 @@ Ce croquis fait de la carte un thermomètre Bluetooth. Il annonce le nom `STeaMi
 
 La température vient de `SteamiTemperature`, qui choisit le capteur de la carte : le BME280 sur une V1c, le WSEN-HIDS ou le WSEN-PADS sur une V1a ou une V1b. Le même croquis tourne donc sur les trois releases.
 
-```cpp sample=communication/ble-temperature
-// Thermomètre Bluetooth : la carte annonce le nom STeaMi-temp et le service
-// standard Environmental Sensing (0x181A). Sa caractéristique Temperature
-// (0x2A6E) contient la température en centièmes de degré, mise à jour chaque
-// seconde. Une application de test Bluetooth (nRF Connect, LightBlue…) peut la
-// lire ou s'y abonner.
+```cpp file=.external/arduino-steami-sample/examples/communication/ble-temperature/ble-temperature.ino
 
-#include <STM32duinoBLE.h>
-#include <SteamiTemperature.h>
-
-// Service et caractéristique définis par le Bluetooth SIG
-BLEService service("181A");                                          // Environmental Sensing
-BLEShortCharacteristic caracteristique("2A6E", BLERead | BLENotify);  // Temperature
-
-SteamiTemperature temperature;  // BME280 sur V1c, WSEN-HIDS ou WSEN-PADS sur V1a/V1b
-unsigned long derniereMesure = 0;
-
-void connexion(BLEDevice appareil) {
-  Serial.print("Connexion de ");
-  Serial.println(appareil.address());
-}
-
-void deconnexion(BLEDevice appareil) {
-  Serial.println("Déconnexion");
-}
-
-void setup() {
-  Serial.begin(115200);
-  if (!BLE.begin()) {
-    Serial.println("Bluetooth indisponible : vérifier la pile radio");
-    while (true) {
-    }
-  }
-
-  BLE.setLocalName("STeaMi-temp");
-  BLE.setAdvertisedService(service);
-  service.addCharacteristic(caracteristique);
-  BLE.addService(service);
-  BLE.setEventHandler(BLEConnected, connexion);
-  BLE.setEventHandler(BLEDisconnected, deconnexion);
-
-  BLE.setAdvertisingInterval(400);  // 400 × 0,625 ms : une annonce toutes les 250 ms
-  BLE.advertise();                  // l'annonce reprend seule après une déconnexion
-  Serial.println("Annonce de STeaMi-temp");
-}
-
-void loop() {
-  BLE.poll();  // traite les échanges Bluetooth
-
-  if (millis() - derniereMesure >= 1000) {
-    derniereMesure = millis();
-    float t = temperature.read();
-    if (!isnan(t)) {  // NAN si le capteur ne répond pas
-      // Entier signé de 16 bits, en centièmes de degré
-      caracteristique.writeValue((short)lroundf(t * 100));
-      Serial.print("Température : ");
-      Serial.print(t, 2);
-      Serial.println(" °C");
-    }
-  }
-}
 ```
+
+<EssayerExemple id="communication/ble-temperature" source="sample" />
 
 `BLE.poll()` doit être appelé souvent : `loop()` ne contient donc pas de `delay()`, et la mesure part quand une seconde s'est écoulée, d'après `millis()`. Le croquis ne gère qu'un appareil connecté à la fois : d'après le code de STM32duinoBLE, l'annonce reprend d'elle-même après la déconnexion.
 
@@ -237,40 +94,11 @@ Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLin
 
 Ce croquis affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
 
-```cpp sample=communication/i2c-interne
-// Affiche la release de la carte, puis les adresses qui répondent sur le bus
-// I2C interne (I2C1), toutes les 5 secondes.
+```cpp file=.external/arduino-steami-sample/examples/communication/i2c-interne/i2c-interne.ino
 
-#include <SteamiBoard.h>
-
-void setup() {
-  Serial.begin(115200);
-  // L'expandeur MCP23009E (0x20) ne répond qu'une fois sorti de son reset
-  pinMode(RST_EXPANDER, OUTPUT);
-  digitalWrite(RST_EXPANDER, HIGH);
-  delay(10);
-}
-
-void loop() {
-  // La première détection écrit aussi une ligne [STeaMi] Board …
-  const char* release = Steami.releaseName();  // V1c, ou V1a/V1b
-  Serial.print("Carte : ");
-  Serial.println(release);
-
-  TwoWire& bus = Steami.wire();  // le bus I2C1, partagé avec les classes STeaMi
-  Serial.print("Adresses :");
-  for (uint8_t adresse = 1; adresse < 127; adresse++) {
-    bus.beginTransmission(adresse);
-    if (bus.endTransmission() == 0) {  // 0 : le composant a répondu
-      char texte[6];
-      snprintf(texte, sizeof(texte), " 0x%02x", adresse);
-      Serial.print(texte);
-    }
-  }
-  Serial.println();
-  delay(5000);
-}
 ```
+
+<EssayerExemple id="communication/i2c-interne" source="sample" />
 
 `Steami.releaseName()` détecte la release en interrogeant les capteurs (ou en lisant la zone de configuration du DAPLink), et affiche d'abord une ligne `[STeaMi] Board …` qui dit comment elle a été trouvée (voir [Reconnaître la carte](./carte#comment-la-carte-est-reconnue)). Sur une V1c, le moniteur affiche toutes les 5 secondes `Carte : V1c`, puis `Adresses : 0x1e 0x20 0x29 0x3b 0x55 0x6b 0x76` (0x55 seulement avec la batterie branchée). Les adresses attendues dépendent de la release :
 
@@ -330,65 +158,21 @@ La carte n'a pas de résistance de tirage (pull-up) sur l'I2C3, et le cœur STM3
 
 Ce croquis cherche les modules branchés sur l'I2C3 :
 
-```cpp sample=communication/i2c-externe
-// Cherche les modules branchés sur le bus I2C externe (I2C3) : connecteurs
-// STEMMA QT/Qwiic et broches P19 (SCL) et P20 (SDA). Recommence toutes les
-// 2 secondes.
+```cpp file=.external/arduino-steami-sample/examples/communication/i2c-externe/i2c-externe.ino
 
-#include <Wire.h>
-
-void setup() {
-  Serial.begin(115200);
-  Wire.begin();  // Wire est le bus externe I2C3
-}
-
-void loop() {
-  Serial.print("Modules :");
-  for (uint8_t adresse = 1; adresse < 127; adresse++) {
-    Wire.beginTransmission(adresse);
-    if (Wire.endTransmission() == 0) {  // 0 : le module a répondu
-      char texte[6];
-      snprintf(texte, sizeof(texte), " 0x%02x", adresse);
-      Serial.print(texte);
-    }
-  }
-  Serial.println();
-  delay(2000);
-}
 ```
+
+<EssayerExemple id="communication/i2c-externe" source="sample" />
 
 Brancher le module avant de lancer le croquis. Sans module, les lignes ne sont tirées nulle part : sur une V1c, le moniteur affiche alors `Modules :` sans aucune adresse, toutes les 2 secondes, et chaque passage en revue dure une dizaine de millisecondes au plus. Avec un module STEMMA QT ou Qwiic branché, son adresse doit apparaître (à confirmer).
 
 Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventions](./conventions#construction-et-initialisation)) : ils marchent aussi sur l'I2C3, avec `Wire` à la place de `Steami.wire()`. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le driver `SteamiBME280` de la bibliothèque STeaMi :
 
-```cpp sample=communication/bme280-externe
-// Lit un module BME280 STEMMA QT ou Qwiic, branché sur le bus I2C externe
-// (I2C3), à l'adresse 0x77. Une mesure par seconde.
+```cpp file=.external/arduino-steami-sample/examples/communication/bme280-externe/bme280-externe.ino
 
-#include <Wire.h>
-#include <SteamiBME280.h>
-
-SteamiBME280 capteur(Wire, 0x77);  // 0x76 si le module le permet
-
-void setup() {
-  Serial.begin(115200);
-  Wire.begin();  // Wire est le bus externe I2C3
-  if (!capteur.begin()) {
-    Serial.println("BME280 externe non détecté à l'adresse 0x77");
-  }
-}
-
-void loop() {
-  SteamiBME280::ReadResult mesure = capteur.readOneShot();
-  Serial.print(mesure.temperature, 1);
-  Serial.print(" °C  ");
-  Serial.print(mesure.pressure, 1);
-  Serial.print(" hPa  ");
-  Serial.print(mesure.humidity, 0);
-  Serial.println(" %");
-  delay(1000);
-}
 ```
+
+<EssayerExemple id="communication/bme280-externe" source="sample" />
 
 Contrairement à `Steami.wire()`, `Wire` ne démarre pas tout seul : le croquis appelle `Wire.begin()` avant le `begin()` du driver. Sans module, sur une V1c, le croquis écrit `BME280 externe non détecté à l'adresse 0x77` au démarrage, puis `nan °C  nan hPa  nan %` chaque seconde. Lecture avec un module branché : à confirmer.
 
@@ -404,45 +188,11 @@ Le SPI2 sort sur le connecteur edge : P13 (SCK), P14 (MISO) et P15 (MOSI). En Ar
 
 Ce croquis vérifie le bus sans module : relier P14 (MISO) à P15 (MOSI) par un fil, puis le lancer. Chaque octet envoyé revient alors sur MISO :
 
-```cpp sample=communication/spi2
-// Vérifie le bus SPI externe (SPI2) sans module : relier P14 (MISO) à P15
-// (MOSI) par un fil. Chaque octet envoyé revient alors sur MISO. Un échange
-// toutes les 2 secondes.
+```cpp file=.external/arduino-steami-sample/examples/communication/spi2/spi2.ino
 
-#include <SPI.h>
-
-const uint8_t ENVOI[] = {'S', 'T', 'e', 'a', 'M', 'i'};
-const size_t TAILLE = sizeof(ENVOI);
-
-void afficher(const char* titre, const uint8_t* octets) {
-  Serial.print(titre);
-  for (size_t i = 0; i < TAILLE; i++) {
-    // Un octet qui n'est pas une lettre s'affiche « . »
-    Serial.print(isPrintable(octets[i]) ? (char)octets[i] : '.');
-  }
-  Serial.println();
-}
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(P16, OUTPUT);  // CS, active à l'état bas
-  digitalWrite(P16, HIGH);
-  SPI.begin();  // SPI est le bus externe SPI2 : P13 (SCK), P14 (MISO), P15 (MOSI)
-}
-
-void loop() {
-  uint8_t recu[TAILLE];
-  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
-  digitalWrite(P16, LOW);
-  SPI.transfer(ENVOI, recu, TAILLE);  // envoie et reçoit en même temps
-  digitalWrite(P16, HIGH);
-  SPI.endTransaction();
-
-  afficher("Envoyé : ", ENVOI);
-  afficher("Reçu   : ", recu);  // le même texte si P14 est relié à P15
-  delay(2000);
-}
 ```
+
+<EssayerExemple id="communication/spi2" source="sample" />
 
 Sans le fil, les octets reçus n'ont pas de sens : sur une V1c, la ligne `Reçu` affiche six octets non imprimables, remplacés par des points. Le retour du texte par le fil est à confirmer sur la carte. Pour un vrai module, régler la vitesse, l'ordre des bits et le mode de `SPISettings` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.
 
@@ -454,33 +204,11 @@ Le connecteur Jacdac est relié à l'USART1 du STM32WB55. Le cœur STM32 ne cré
 
 Ce croquis envoie un texte sur la ligne et le relit, sans rien brancher :
 
-```cpp sample=communication/jacdac
-// Envoie un texte sur la ligne du connecteur Jacdac (USART1) et le relit, sans
-// rien brancher : TX et RX partagent la ligne. Recommence toutes les 2 secondes.
+```cpp file=.external/arduino-steami-sample/examples/communication/jacdac/jacdac.ino
 
-Uart jacdac(JACDAC_DATA_RX, JACDAC_DATA_TX);  // USART1, connecteur Jacdac
-
-void setup() {
-  Serial.begin(115200);
-  jacdac.begin(9600);
-}
-
-void loop() {
-  while (jacdac.available()) {  // vide ce qui a été reçu avant
-    jacdac.read();
-  }
-  jacdac.print("STeaMi");
-  jacdac.flush();  // attend la fin de l'envoi
-  delay(20);
-
-  Serial.print("Relu : ");
-  while (jacdac.available()) {
-    Serial.write(jacdac.read());
-  }
-  Serial.println();  // STeaMi : TX et RX partagent la ligne
-  delay(2000);
-}
 ```
+
+<EssayerExemple id="communication/jacdac" source="sample" />
 
 Sur une V1c, sans rien brancher, le moniteur affiche `Relu : STeaMi` toutes les 2 secondes : TX et RX sont bien reliés sur la carte. `flush()` attend que le dernier octet soit parti ; les 20 ms suivantes laissent le temps aux octets reçus d'arriver.
 
