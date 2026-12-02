@@ -28,6 +28,7 @@ Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le
 7. [**Communication**](./communication) : Bluetooth Low Energy (bibliothèque STM32duinoBLE), bus I2C et SPI, liaisons série (UART).
 8. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** et lire la zone de configuration du DAPLink.
 9. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer. Pour commencer : [**Premier essai pas à pas**](./premier-essai).
+10. [**Activités**](./activites) : les programmes de micropython-steami-sample portés en Arduino (son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F), à envoyer sur la carte depuis la page.
 
 Pour aller plus loin :
 

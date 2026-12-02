@@ -49,6 +49,7 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 - [**Entrées et sorties**](./io) — Boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM)
 - [**Communication**](./communication) — Bluetooth, bus I2C et SPI, liaisons série (UART)
 - [**Stockage**](./stockage) — Fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
+- [**Activités**](./activites) — Les programmes de micropython-steami-sample : son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F
 
 ## Installation et outils
 
