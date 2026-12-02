@@ -382,7 +382,7 @@ La fonction `average_level()` lit `read()` toutes les 200 ms pendant 5 secondes,
 
 La vérification se fait avec le même son : elle montre que le décalage a été enregistré et appliqué, pas que la référence était juste. Un son qui change pendant la mesure, une voix ou un bruit de la pièce entrent dans la moyenne, et donc dans le décalage : refaire alors la calibration.
 
-La classe `Microphone` de la couche `steami` applique cette calibration au démarrage du microphone, pour tous ses objets ; `set_offset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](/docs/software/micropython/capteurs/microphone#le-décalage-et-la-calibration)). La bibliothèque Arduino lit la même clé, sous la même forme, depuis sa version 0.49.0 : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses croquis, et inversement.
+La classe `Microphone` de la couche `steami` applique cette calibration au démarrage du microphone, pour tous ses objets ; `set_offset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](/docs/software/micropython/capteurs/microphone#le-décalage-et-la-calibration)). La bibliothèque Arduino lit la même clé, sous la même forme : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses croquis, et inversement.
 
 L'exemple [calibrate_microphone](/docs/software/arduino/exemples/steami-config#calibrate_microphone) de la bibliothèque Arduino fait les mêmes étapes, avec les mêmes messages.
 
