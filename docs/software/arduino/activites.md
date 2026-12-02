@@ -154,7 +154,7 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 
 ## Jeux
 
-Trois jeux à l'écran et aux boutons, avec `SteamiScreen` et `SteamiButtons`. Ils calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c : le même jeu tourne sur les trois releases. Les textes à l'écran sont en anglais, comme dans les programmes MicroPython (« Menu to start », « GAME OVER »…). Avec `SteamiButtons`, un appui compte une fois, même si le bouton reste enfoncé.
+Trois jeux à l'écran et aux boutons, avec `SteamiScreen` et `SteamiButtons`. Ils calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c : le même jeu tourne sur les trois releases. Les textes à l'écran sont en anglais, comme dans les programmes MicroPython (« Menu to start », « GAME OVER »…). Avec `SteamiButtons`, un appui compte une fois, même si le bouton reste enfoncé, sauf pour les sauts de Dino Steam, qui lit aussi l'état du bouton : un bouton tenu y enchaîne les sauts.
 
 ### Snake {#snake}
 
@@ -446,7 +446,7 @@ Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s l
 
 ### Chasse au trésor chaud-froid {#ble-hot-cold}
 
-Deux cartes avec le même croquis. UP et DOWN choisissent TREASURE (le trésor) ou SEEKER (le chercheur), RIGHT valide ; LEFT revient au choix à tout moment. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
+Deux cartes avec le même croquis. UP et DOWN choisissent TREASURE (le trésor) ou SEEKER (le chercheur), RIGHT valide ; sans appui sur RIGHT, le choix affiché est validé au bout de 10 s (SEEKER par défaut). LEFT revient au choix à tout moment. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
 
 - COLD (0 à 25) : visage triste, un bip lent toutes les 3 s (440 Hz) ;
 - WARM (25 à 50) : visage endormi, un bip toutes les 1,2 s (660 Hz) ;
@@ -489,7 +489,7 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 <EssayerExemple
   id="activites/ble-room-mapper"
   source="sample"
-  confirmation="En mode SCANNER, renomme le fichier du disque USB de la carte en RSSI_MAP.CSV, efface son contenu dans la mémoire flash externe, puis y ajoute une ligne par balise à chaque point enregistré. Le mode BEACON n'écrit rien."
+  confirmation="En mode SCANNER, renomme le fichier du disque USB de la carte en RSSI_MAP.CSV, efface son contenu dans la mémoire flash externe et y écrit une ligne d'en-tête, puis y ajoute une ligne par balise à chaque point enregistré. Le mode BEACON n'écrit rien."
 />
 
 ### Positionnement par trilatération {#ble-trilateration}
@@ -854,7 +854,7 @@ Le croquis teste les 4 moteurs un par un : chaque moteur tourne 1 s en avant, pu
 
 ### Suivi de ligne {#robot-ks4034f-line-follower}
 
-Le robot suit une ligne noire sur fond blanc avec ses 3 capteurs infrarouges. Il avance si la ligne est au centre, corrige à gauche ou à droite sinon, et s'arrête en faisant clignoter ses LED s'il perd la ligne. Comme dans l'original, « Ligne au centre » est testé en premier : les cas « Virage à gauche » et « Virage à droite » ne sont jamais atteints.
+Le robot suit une ligne noire sur fond blanc avec ses 3 capteurs infrarouges. Il avance si la ligne est au centre, corrige à gauche ou à droite sinon, et s'arrête en faisant clignoter ses LED s'il perd la ligne. S'il voit la ligne à gauche et à droite mais pas au centre (« Intersection ou fin »), il avance tout droit, les deux LED allumées. Comme dans l'original, « Ligne au centre » est testé en premier : les cas « Virage à gauche » et « Virage à droite » ne sont jamais atteints.
 
 **Matériel** : une carte (V1a, V1b ou V1c), le robot KS4034F avec ses piles, et une ligne noire sur fond blanc, par exemple du ruban adhésif noir sur une feuille.
 

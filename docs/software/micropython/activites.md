@@ -15,7 +15,7 @@ Les activités de cette page sont les programmes du dépôt [micropython-steami-
 
 :::note Pas encore essayées sur une carte
 
-Les descriptions de cette page viennent de la lecture du code des programmes au commit `3a7f816`. Aucune de ces activités n'a encore été essayée sur une carte depuis le wiki.
+Les descriptions de cette page viennent de la lecture du code des programmes au commit `3a7f816`. Aucune de ces activités n'a encore été essayée sur une carte.
 
 :::
 
@@ -23,7 +23,7 @@ Chaque programme a un équivalent Arduino dans le dossier `examples/activites` d
 
 Les programmes lisent les capteurs et dessinent à l'écran avec la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui choisit la puce de chaque release (voir [Révisions de la carte](/docs/hardware/revisions)) : ils tournent tels quels sur la V1a, la V1b et la V1c. L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](./ecran)).
 
-Le dépôt compte trois autres programmes, présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`button/tap_counter`](./io#boutons) (Entrées et sorties), [`ble/xiaomi_reference`](./communication#aller-plus-loin) (Communication) et [`button/set_led_on`](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/button/set_led_on), qui allume les LED avec les boutons A, B et MENU, comme le croquis [`io/leds-boutons`](../arduino/io#leds).
+Le dépôt compte trois autres programmes. Deux sont présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`button/tap_counter`](./io#boutons) (Entrées et sorties) et [`ble/xiaomi_reference`](./communication#aller-plus-loin) (Communication). Le troisième, [`button/set_led_on`](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/button/set_led_on), allume les LED avec les boutons A, B et MENU, comme le croquis [`io/leds-boutons`](../arduino/io#leds).
 
 Sur cette page :
 
@@ -219,7 +219,7 @@ Une démo à menus, écrite avec `asyncio`, qui fait le tour de la carte. Le men
 - **SCREEN** : quatre démos graphiques, TEXT, GRAY, ANIM (un cube 3D qui tourne) et STEAMI (un visage qui cligne de l'œil) ;
 - **BLE** : RECEIVE cherche les appareils Bluetooth proches et les montre un par un ; EMIT lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](#ble-steami-adv).
 
-Le programme compte neuf fichiers : `main.py` et un module par menu (`led.py`, `buzzer.py`, `screen.py`, `ble.py`…), à lancer en montant le dossier `demo`.
+Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py`, `button.py`, `buzzer.py`, `sensors.py`, `gesture.py`, `screen.py`, `ble.py`), `pins.py`, qui crée l'écran et les capteurs, et `advertizing.py`, l'échange de distance que lance EMIT. Il se lance en montant le dossier `demo`.
 
 **Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : SENSORS y affiche « Lum: 0 » et GESTURE « No sensor ». BLE demande la pile radio (voir [Bluetooth](#bluetooth)) ; EMIT demande une autre carte STeaMi qui fait tourner cette démo, en MicroPython ou en Arduino, ou l'activité [Réseau de cartes qui partagent leur distance](#ble-steami-adv).
 
@@ -393,7 +393,7 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 
 ### Chasse au trésor chaud-froid {#ble-hot-cold}
 
-Deux cartes avec le même programme. UP et DOWN choisissent TREASURE (le trésor) ou SEEKER (le chercheur), RIGHT valide ; LEFT revient au choix. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
+Deux cartes avec le même programme. UP et DOWN choisissent TREASURE (le trésor) ou SEEKER (le chercheur), RIGHT valide ; sans appui sur RIGHT, le choix affiché est validé au bout de 10 s (SEEKER par défaut). LEFT revient au choix. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
 
 - COLD (0 à 25) : visage triste, un bip lent toutes les 3 s (440 Hz) ;
 - WARM (25 à 50) : visage endormi, un bip toutes les 1,2 s (660 Hz) ;
@@ -701,7 +701,7 @@ Le programme teste les 4 moteurs un par un : chaque moteur tourne 1 s en avant, 
 
 ### Suivi de ligne {#robot-ks4034f-line-follower}
 
-Le robot suit une ligne noire sur fond blanc avec ses 3 capteurs infrarouges. Il avance si la ligne est au centre, corrige à gauche ou à droite sinon, et s'arrête en faisant clignoter ses LED s'il perd la ligne. « Ligne au centre » est testé en premier : les cas « Virage à gauche » et « Virage à droite » ne sont jamais atteints.
+Le robot suit une ligne noire sur fond blanc avec ses 3 capteurs infrarouges. Il avance si la ligne est au centre, corrige à gauche ou à droite sinon, et s'arrête en faisant clignoter ses LED s'il perd la ligne. S'il voit la ligne à gauche et à droite mais pas au centre (« Intersection ou fin »), il avance tout droit, les deux LED allumées. « Ligne au centre » est testé en premier : les cas « Virage à gauche » et « Virage à droite » ne sont jamais atteints.
 
 **Matériel** : une carte (V1a, V1b ou V1c), le robot KS4034F avec ses piles, et une ligne noire sur fond blanc, par exemple du ruban adhésif noir sur une feuille.
 
@@ -737,7 +737,14 @@ Le programme tourne le capteur à ultrason de −90° à +90° (7 angles) avec l
 
 ### Banc de test complet {#robot-ks4034f-complete}
 
-Un module de tests des moteurs, des mouvements, des LED, du servomoteur, des capteurs de ligne et du capteur à ultrason, et deux démonstrations : évitement d'obstacles et suivi de ligne. Lancé, le programme affiche le mode d'emploi, puis exécute `run_all_tests()`, où seul le test du servomoteur est actif, les autres étant en commentaire. Les autres fonctions s'appellent depuis le REPL, robot branché à l'ordinateur :
+Un module de tests des moteurs, des mouvements, des LED, du servomoteur, des capteurs de ligne et du capteur à ultrason, et deux démonstrations : évitement d'obstacles et suivi de ligne. Lancé, le programme affiche le mode d'emploi, puis exécute `run_all_tests()`, où seul le test du servomoteur est actif, les autres étant en commentaire. Les autres fonctions s'appellent depuis le REPL, robot branché à l'ordinateur. Pour que `example_complete` et le pilote `ks4034f` soient importables au REPL, monter le dossier `robot/KS4034F` avant d'ouvrir le REPL, ou copier les deux fichiers sur la carte (`mpremote cp ks4034f.py example_complete.py :`, puis `mpremote repl`) :
+
+```bash
+cd robot/KS4034F
+mpremote mount . repl
+```
+
+Puis, au REPL :
 
 ```text
 >>> from example_complete import *
