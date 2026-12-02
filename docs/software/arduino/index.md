@@ -13,7 +13,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 - Les autres composants (accéléromètre, magnétomètre, capteurs de distance, de pression, d'humidité et de lumière, microphone, D-PAD, jauge de batterie, écran) se pilotent avec des drivers. Ils sont réunis dans la bibliothèque **STeaMi** du gestionnaire de bibliothèques (développée dans [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)).
 
 :::info Support en cours de développement
-Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge depuis la version 0.39.0 de la bibliothèque STeaMi, avec le driver `SteamiIMP34DT05` ; la classe par fonction `SteamiMicrophone` est arrivée avec la version 0.48.0, et sa calibration `mi` avec la version 0.49.0 : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
+Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge avec le driver `SteamiIMP34DT05`, la classe par fonction `SteamiMicrophone` et sa calibration `mi` : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
 :::
 
 ## Par où commencer

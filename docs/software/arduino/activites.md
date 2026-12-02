@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Activités
 
-Les activités de cette page sont les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), portés en croquis Arduino dans le dossier `examples/activites` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (version v1.11.0), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Sauf mention contraire, le moniteur série est à 115200 bauds. Les programmes d'origine sont présentés sur la page [Activités en MicroPython](../micropython/activites).
+Les activités de cette page sont les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), portés en croquis Arduino dans le dossier `examples/activites` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Sauf mention contraire, le moniteur série est à 115200 bauds. Les programmes d'origine sont présentés sur la page [Activités en MicroPython](../micropython/activites).
 
 :::note Pas encore essayées sur une carte
 

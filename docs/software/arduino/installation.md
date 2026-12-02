@@ -32,11 +32,11 @@ Une version précédente de cette page faisait copier des dossiers de drivers (`
 
 De même, ne pas installer en plus l'ancienne bibliothèque **MCP23009E** du gestionnaire : le driver du D-PAD est déjà inclus dans STeaMi.
 
-### Programmes écrits avant la version 0.30.0
+### Programmes écrits avec les anciens noms
 
-Depuis la version 0.30.0 de STeaMi, chaque driver porte le préfixe `Steami`, dans son en-tête comme dans le nom de sa classe. Un programme écrit avec une version antérieure ne compile plus : il suffit de remplacer les noms.
+Chaque driver de STeaMi porte le préfixe `Steami`, dans son en-tête comme dans le nom de sa classe. Un programme écrit avec les anciens noms, sans ce préfixe, ne compile plus : il suffit de remplacer les noms.
 
-| Avant                                                  | Depuis la version 0.30.0                                          |
+| Avant                                                  | Maintenant                                                        |
 | ------------------------------------------------------ | ----------------------------------------------------------------- |
 | `#include <ISM330DL.h>`, `ISM330DL imu(…)`             | `#include <SteamiISM330DL.h>`, `SteamiISM330DL imu(…)`            |
 | `#include <LIS2MDL.h>`, `LIS2MDL mag(…)`               | `#include <SteamiLIS2MDL.h>`, `SteamiLIS2MDL mag(…)`              |
@@ -53,7 +53,7 @@ Les types définis dans une classe suivent son nom (`ISM330DL::Vector3` devient 
 
 Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les drivers de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](./ecran#avec-les-drivers-ssd1327-et-gc9a01)).
 
-Les dépôts d'élèves créés dans un [Codespace](./outils/codespace) gardent la version des drivers de leur création : ceux créés avant le passage à la version 0.30.0 utilisent encore les anciens noms.
+Les dépôts d'élèves créés dans un [Codespace](./outils/codespace) gardent la version des drivers de leur création : les plus anciens utilisent encore les anciens noms.
 
 ## Les drivers des composants
 
@@ -81,7 +81,7 @@ STM32duinoBLE est proposée automatiquement à l'installation de STeaMi.
 
 Un programme peut inclure seulement les drivers dont il a besoin. **Croquis → Inclure une bibliothèque → STeaMi** ajoute `#include <STeaMi.h>`, qui inclut tous les drivers STeaMi d'un coup.
 
-Depuis la version 0.61.1 de la bibliothèque, les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les drivers que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
+Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les drivers que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
 
 Les exemples des drivers STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → DigitalCompass**, ou **STeaMi → BLE → BleHotCold** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
 
@@ -107,11 +107,11 @@ L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de l
 
 <EssayerExemple id="installation/bus-interne" source="sample" />
 
-`Steami.wire()` crée et démarre le bus à son premier appel : le driver peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque driver. `Steami.wire()` demande la version 0.31.0 de la bibliothèque STeaMi ou une version plus récente (voir [Reconnaître la carte](./carte)).
+`Steami.wire()` crée et démarre le bus à son premier appel : le driver peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque driver. Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiBoard.h: No such file or directory`, ou sur une fonction inconnue, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Installer la bibliothèque STeaMi](#installer-la-bibliothèque-steami)).
 
 La même règle vaut pour les bibliothèques tierces : elles reçoivent elles aussi `Steami.wire()` à la place de `Wire` (`&Steami.wire()` pour celles qui attendent un pointeur).
 
-Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les programmes écrits pour une version antérieure de la bibliothèque créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Reconnaître la carte](./carte#utiliser-ses-propres-drivers)).
+Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les anciens programmes créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Reconnaître la carte](./carte#utiliser-ses-propres-drivers)).
 
 ## Étapes suivantes
 
