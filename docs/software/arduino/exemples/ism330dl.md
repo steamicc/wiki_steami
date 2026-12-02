@@ -37,7 +37,7 @@ Toutes ces fonctions de lecture renvoient `true` si la lecture a réussi, et `fa
 
 Deux points du driver comptent pour comprendre les exemples :
 
-- Une lecture n'attend pas de nouvelle mesure : elle lit la dernière que le composant a rangée dans ses registres. À 104 mesures par seconde, il en arrive une nouvelle toutes les 10 ms environ : avec les pauses des exemples, de 20 ms au moins, chaque lecture est récente. En revanche, ce qui se passe entre deux lectures n'est pas vu.
+- Une lecture n'attend pas de nouvelle mesure : elle lit la dernière que le composant a rangée dans ses registres. À 104 mesures par seconde, il en arrive une nouvelle toutes les 10 ms environ : avec les pauses des exemples, chaque lecture est récente. En revanche, ce qui se passe entre deux lectures n'est pas vu.
 - Le driver créé dans le programme garde la plage de ±2 g et ne reçoit pas la calibration `ca` de la zone de configuration du DAPLink. La classe `SteamiAccelerometer`, elle, règle l'accéléromètre sur ±8 g et applique cette calibration (voir [Capteurs](../capteurs/mouvement)).
 
 Le composant peut aussi signaler ses mesures sur une ligne d'interruption reliée au microcontrôleur (`INT_ACC`, broche PC13). Le driver ne s'en sert pas : tout passe par le bus I²C.
