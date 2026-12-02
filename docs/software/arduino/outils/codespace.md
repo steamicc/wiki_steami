@@ -100,9 +100,9 @@ Une vingtaine de secondes plus tard, la compilation se termine par :
 ✅ LIS2MDL/BasicReader compilé : firmware.bin prêt (steami-televerser pour l'envoyer sur la carte)
 ```
 
-La capture montre les deux commandes : la liste des exemples du magnétomètre, puis la compilation, avec la bibliothèque `STeaMi @ 0.30.0` dans le graphe des dépendances, la taille occupée, `[SUCCESS]` et le message final. Le dossier `.steami/` apparaît alors dans l'explorateur ; il contient `firmware.bin`, le programme prêt à être envoyé.
+La capture montre les deux commandes : la liste des exemples du magnétomètre, puis la compilation, avec la bibliothèque `STeaMi` dans le graphe des dépendances, la taille occupée, `[SUCCESS]` et le message final. Le dossier `.steami/` apparaît alors dans l'explorateur ; il contient `firmware.bin`, le programme prêt à être envoyé.
 
-![Terminal zsh : steami-exemples lis2mdl liste LIS2MDL/BasicReader, DigitalCompass, MagneticCalibration et MetalDetector, puis steami-compiler LIS2MDL/BasicReader affiche la dépendance STeaMi @ 0.30.0, la ligne [SUCCESS] et le message « LIS2MDL/BasicReader compilé : firmware.bin prêt »](/img/software/arduino/codespace-07-compilation.png)
+![Terminal zsh : steami-exemples lis2mdl liste LIS2MDL/BasicReader, DigitalCompass, MagneticCalibration et MetalDetector, puis steami-compiler LIS2MDL/BasicReader affiche la dépendance STeaMi, la ligne [SUCCESS] et le message « LIS2MDL/BasicReader compilé : firmware.bin prêt »](/img/software/arduino/codespace-07-compilation.png)
 
 Sans argument, `steami-compiler` compile le programme de votre dossier `src/`. Au départ, c'est le programme du modèle : il fait clignoter la LED verte et écrit `Bonjour STeaMi !`, puis un compteur, sur la liaison série.
 
@@ -161,11 +161,11 @@ Cette méthode envoie le programme directement depuis le navigateur par USB (Web
 
    ![Page Téléverser terminée : barre de progression pleine, message « Programme téléversé. » et console série affichant « Bonjour STeaMi ! » puis 0 et 1](/img/software/arduino/codespace-10-programme-televerse.png)
 
-6. Pour relancer le programme depuis le début sans débrancher la carte, par exemple pour revoir ses premières lignes dans la console, cliquer sur **Redémarrer la carte**. Ce bouton est apparu avec la version 2026.11.7 de l'image : il ne figure pas encore sur les captures de la carte connectée ci-dessus. Si la page répond que le DAPLink est trop ancien, voir [le dépannage](#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
+6. Pour relancer le programme depuis le début sans débrancher la carte, par exemple pour revoir ses premières lignes dans la console, cliquer sur **Redémarrer la carte**. Ce bouton ne figure pas encore sur les captures de la carte connectée ci-dessus. Si la page répond que le DAPLink est trop ancien, voir [le dépannage](#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
 
 ### Mettre à jour le DAPLink depuis la page
 
-Depuis la version 2026.11.8 de l'image, la page Téléverser vérifie à la connexion le DAPLink de la carte (son firmware d'interface USB). S'il est plus ancien que la release que connaît le Codespace, un encart l'annonce, par exemple « Une mise à jour du DAPLink de cette carte est disponible (release 2026-11-25.3). ». Cette mise à jour apporte entre autres le bouton **Redémarrer la carte**. Elle n'est jamais obligatoire : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement reste possible.
+La page Téléverser vérifie à la connexion le DAPLink de la carte (son firmware d'interface USB). S'il est plus ancien que la release que connaît le Codespace, un encart l'annonce, par exemple « Une mise à jour du DAPLink de cette carte est disponible (release 2026-11-25.3). ». Cette mise à jour apporte entre autres le bouton **Redémarrer la carte**. Elle n'est jamais obligatoire : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement reste possible.
 
 Cliquer sur **Mettre à jour…** affiche les étapes :
 
@@ -174,7 +174,7 @@ Cliquer sur **Mettre à jour…** affiche les étapes :
 3. Copier le fichier téléchargé sur le lecteur **MAINTENANCE**, puis attendre que le lecteur de la carte revienne.
 4. Cliquer sur **Connecter la carte** : si la mise à jour a réussi, l'encart disparaît.
 
-Jusqu'à la version 2026.11.11 de l'image, la page propose plutôt à l'étape 2 de créer un fichier vide `START_BL.ACT` : cette méthode fonctionne aussi.
+Dans un Codespace plus ancien, la page propose plutôt à l'étape 2 de créer un fichier vide `START_BL.ACT` : cette méthode fonctionne aussi.
 
 ![Page Téléverser pendant la mise à jour, carte connectée : encart « Une mise à jour du DAPLink de cette carte est disponible » avec le bouton Plus tard, les quatre étapes (Télécharger le firmware, rebrancher le câble en maintenant le bouton Reset et débrancher aussi une batterie, copie sur MAINTENANCE, reconnexion) et le secours START_BL.ACT, aussi pour ne pas débrancher la batterie, suivi du lien « Plus d'aide sur le wiki »](/img/software/arduino/codespace-15-mise-a-jour-daplink.png)
 
@@ -309,7 +309,7 @@ Vérifier le câble (beaucoup de câbles ne transportent que la charge) et que l
 
 La page affiche « Cette carte ne sait pas redémarrer depuis la page : son DAPLink est trop ancien. » Le redémarrage depuis la page demande un DAPLink de la [release 2026-11-25](https://github.com/steamicc/DAPLink/releases/tag/2026-11-25) ou plus récent. En attendant, débrancher puis rebrancher la carte relance le programme.
 
-Avec la version 2026.11.8 de l'image ou une plus récente, la page propose elle-même la mise à jour : voir [Mettre à jour le DAPLink depuis la page](#mettre-à-jour-le-daplink-depuis-la-page). Sinon, à la main :
+La page Téléverser propose elle-même la mise à jour : voir [Mettre à jour le DAPLink depuis la page](#mettre-à-jour-le-daplink-depuis-la-page). Dans un Codespace plus ancien, qui ne la propose pas, la faire à la main :
 
 1. Télécharger [stm32f103xb_steami32_if_crc.bin](https://github.com/steamicc/DAPLink/releases/latest/download/stm32f103xb_steami32_if_crc.bin) (dernière release du DAPLink).
 2. Débrancher le câble USB de la carte, puis le rebrancher en maintenant le bouton **Reset** enfoncé : un lecteur **MAINTENANCE** apparaît à la place du lecteur de la carte (**STEAMI**). Relâcher alors le bouton. Si une batterie est branchée, la débrancher aussi : sinon la carte reste alimentée et le lecteur **MAINTENANCE** n'apparaît pas.

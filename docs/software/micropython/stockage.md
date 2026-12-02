@@ -429,7 +429,7 @@ La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténu
 
 La carte applique d'elle-même le décalage enregistré au pilote partagé, au premier usage du microphone : il vaut pour tous les objets `Microphone` et pour `Steami.imp34dt05()`. `Microphone.set_offset()` s'y ajoute, en mémoire seulement. Pour écrire un décalage connu sans l'outil, `config.set_microphone_calibration(-2.5)`, puis `config.save()`. `get_microphone_calibration()` renvoie `{"offset": -2.5}`, ou `None` quand la zone n'a pas de décalage `mi` utilisable ; `clear_microphone_calibration()` le retire de la copie en mémoire ; `apply_microphone_calibration(pilote)` l'applique à un pilote `IMP34DT05` et renvoie `False` quand il n'y en a pas.
 
-La bibliothèque Arduino lit la même clé depuis sa version 0.49.0. Une version plus ancienne ne la connaît pas : son `save()` ne réécrit que les champs qu'elle connaît, et un croquis Arduino qui enregistre la zone avec elle, comme un de ses exemples de calibration, efface le décalage `mi`.
+La bibliothèque Arduino lit la même clé. Une bibliothèque Arduino trop ancienne ne la connaît pas : son `save()` ne réécrit que les champs qu'elle connaît, et un croquis Arduino qui enregistre la zone avec elle, comme un de ses exemples de calibration, efface le décalage `mi`. La mettre à jour avant d'enregistrer la zone depuis un croquis (voir [Bibliothèques STeaMi](../arduino/installation)).
 
 ### Programmes à éviter sur une carte calibrée
 

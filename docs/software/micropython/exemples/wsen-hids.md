@@ -181,6 +181,6 @@ Pour lire le fichier, le lecteur **STEAMI** ne montre les lignes ajoutées qu'ap
 
 Cette durée comprend surtout l'attente de la mesure par `read_one_shot()`, et aussi la relecture de la calibration d'usine par `power_on()`. Si aucune mesure n'arrive en 200 ms, `read_one_shot()` lève `WSENHIDSTimeoutError` et le programme s'arrête.
 
-`gc.collect()`, au début de chaque tour, libère la mémoire que le programme n'utilise plus ; `gc.mem_free()` donne ensuite le nombre d'octets libres pour les programmes MicroPython. Un nombre stable d'un tour à l'autre montre que la boucle ne garde pas de mémoire. Le commentaire en tête de l'exemple demande un firmware MicroPython v0.1.0 ou plus récent, pour une correction du cycle `power_off()` / `power_on()`.
+`gc.collect()`, au début de chaque tour, libère la mémoire que le programme n'utilise plus ; `gc.mem_free()` donne ensuite le nombre d'octets libres pour les programmes MicroPython. Un nombre stable d'un tour à l'autre montre que la boucle ne garde pas de mémoire.
 
 `read_one_shot()` remet déjà le capteur dans l'état où il l'a trouvé : sans `power_on()` ni `power_off()`, il finirait aussi en veille. Les deux appels rendent le réveil et la mise en veille visibles dans le code. Seul le capteur est mis en veille : pendant `sleep(10)`, le microcontrôleur reste éveillé, et l'exemple ne le met pas en sommeil.

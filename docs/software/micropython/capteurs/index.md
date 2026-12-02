@@ -63,7 +63,7 @@ Chaque page donne d'abord le programme de la couche `steami`, puis, dans sa dern
 - [Température, humidité, pression](./environnement) : les trois mesures et l'altitude, avec `Temperature`, `Humidity` et `Pressure`.
 - [Lumière, couleur et gestes](./lumiere) : la lumière, la couleur et les gestes de la main, avec `Light`, `Color` et `Gesture`, sur la V1a et la V1b seulement.
 - [Batterie](./batterie) : la charge, la tension et le courant de la batterie, avec `Battery`.
-- [Microphone](./microphone) : le niveau sonore, la fréquence dominante et les échantillons du son, avec `Microphone`, depuis le firmware v0.44.0.
+- [Microphone](./microphone) : le niveau sonore, la fréquence dominante et les échantillons du son, avec `Microphone`.
 
 ## Calibration
 

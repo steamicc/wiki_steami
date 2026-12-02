@@ -44,7 +44,7 @@ Le texte de la zone est court : chaque champ a une clé de quelques lettres. Dan
 | `ca`   | calibration de l'accéléromètre : décalages `ox`, `oy`, `oz`, en g                     | `getAccelerometerCalibration()` |
 | `mi`   | calibration du microphone : décalage `o` du niveau, en dB                             | `getMicrophoneCalibration()`    |
 
-La clé `mi` demande la bibliothèque 0.49.0 ou plus récente ; MicroPython l'écrit sous la même forme, par exemple `"mi":{"o":2.5}`.
+MicroPython écrit la clé `mi` sous la même forme, par exemple `"mi":{"o":2.5}`.
 
 Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"g":1,"o":-0.5}}}` donne un code de révision, un nom et une calibration de température pour le BME280, et rien d'autre.
 
@@ -52,7 +52,7 @@ Le driver sait aussi écrire la zone. Les exemples de calibration, boot_counter 
 
 - `setTemperatureCalibration(capteur, gain, décalage)`, `setAccelerometerCalibration(ox, oy, oz)`, `setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` et `setMicrophoneCalibration(décalage)` changent un champ dans la copie gardée en mémoire, en remplaçant la valeur qu'il avait. `clearTemperatureCalibration(capteur)` retire la calibration de température d'un capteur, et `clearMicrophoneCalibration()` celle du microphone. Rien n'est encore écrit sur la carte.
 - `setBoardRevision(code)`, `setBoardName(nom)` et `setBootCount(nombre)` changent de même le code de révision, le nom et le compteur de démarrages. `incrementBootCount()` ajoute 1 au compteur, en le comptant à 0 s'il manque, et renvoie la nouvelle valeur. `clear()` retire tous les champs de la copie, qui est alors celle d'une zone vide. Ces fonctions non plus n'écrivent rien sur la carte.
-- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. La zone est en mémoire flash, qui ne se réécrit pas sans être effacée : `save()` ne peut pas savoir, avant d'effacer, que l'écriture réussira. Elle fait donc d'abord toutes les vérifications qui ne touchent pas la zone : le pont, la présence de la zone sur le firmware DAPLink, et la taille du texte, qui doit rester sous 1024 octets, la taille de la zone. `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît. Avant la version 0.49.0, le driver ne connaissait pas `mi` : un programme compilé avec une bibliothèque plus ancienne, comme un ancien exemple de calibration, efface la calibration du microphone en enregistrant.
+- `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. La zone est en mémoire flash, qui ne se réécrit pas sans être effacée : `save()` ne peut pas savoir, avant d'effacer, que l'écriture réussira. Elle fait donc d'abord toutes les vérifications qui ne touchent pas la zone : le pont, la présence de la zone sur le firmware DAPLink, et la taille du texte, qui doit rester sous 1024 octets, la taille de la zone. `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît. Un programme compilé avec une bibliothèque trop ancienne pour connaître `mi`, comme un ancien exemple de calibration, efface donc la calibration du microphone en enregistrant.
 - `lastSaveError()` dit pourquoi le dernier `save()` a renvoyé `false`, et `SteamiConfig::saveErrorText(erreur)` en donne une courte phrase en anglais, celle qu'affichent les exemples :
 
   | `lastSaveError()`           | `saveErrorText()`                                                       | État de la zone                                           |
@@ -134,7 +134,7 @@ Une lecture ratée en cours de route, par exemple un bloc qui n'arrive pas, arr�
 
 La bibliothèque STeaMi n'écrit pas d'elle-même le compteur de démarrages `bc` : il n'apparaît que si un programme l'a écrit. Parmi les exemples, seuls [boot_counter](#boot_counter), qui l'augmente de 1 avec `incrementBootCount()` puis `save()`, et [populate_demo_config](#populate_demo_config), qui le met à 42, l'écrivent.
 
-À la version 0.49.0, show_config n'a pas de ligne pour la calibration du microphone (`mi`) : elle n'apparaît pas dans sa sortie, même quand la zone la contient. `getMicrophoneCalibration()` la lit dans un programme (voir [calibrate_microphone](#calibrate_microphone)).
+L'exemple show_config n'a pas de ligne pour la calibration du microphone (`mi`) : elle n'apparaît pas dans sa sortie, même quand la zone la contient. `getMicrophoneCalibration()` la lit dans un programme (voir [calibrate_microphone](#calibrate_microphone)).
 
 <EssayerExemple id="STEAMI_CONFIG/show_config" />
 
@@ -391,7 +391,7 @@ La fonction `averageLevel()` lit `read()` à chaque fenêtre terminée (`levelRe
 
 La vérification se fait avec le même son : elle montre que le décalage a été enregistré et appliqué, pas que la référence était juste. Un son qui change pendant la mesure, une voix ou un bruit de la pièce entrent dans la moyenne, et donc dans le décalage : refaire alors la calibration.
 
-La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](../capteurs/microphone#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme, depuis le firmware v0.44.0 : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
+La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](../capteurs/microphone#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
 
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_microphone"

@@ -26,18 +26,18 @@ Sur cette page :
 
 Le STM32WB55RG a 256 Ko de SRAM, en trois blocs : SRAM1 (192 Ko), SRAM2a et SRAM2b (32 Ko chacun). Le cœur radio (Cortex-M0+) se sert de SRAM2 : MicroPython n'y place que les tampons d'échange avec lui, 10 Ko dans chaque bloc. Tout le reste du programme vit dans SRAM1, découpée ainsi par le [script d'édition de liens](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld) de la carte :
 
-| Zone de SRAM1                                    | Taille (v0.38.5) |
-| ------------------------------------------------ | ---------------- |
-| Données du firmware (code C), au début de la RAM | 17 104 octets    |
-| Tas de MicroPython                               | 159 016 octets   |
-| Pile                                             | 16 384 octets    |
-| Cache du système de fichiers, à la fin de la RAM | 4 096 octets     |
-| Réserve au-dessus de la pile                     | 8 octets         |
-| **Total**                                        | 196 608 octets   |
+| Zone de SRAM1                                    | Taille         |
+| ------------------------------------------------ | -------------- |
+| Données du firmware (code C), au début de la RAM | 17 104 octets  |
+| Tas de MicroPython                               | 159 016 octets |
+| Pile                                             | 16 384 octets  |
+| Cache du système de fichiers, à la fin de la RAM | 4 096 octets   |
+| Réserve au-dessus de la pile                     | 8 octets       |
+| **Total**                                        | 196 608 octets |
 
-Le tas reçoit tous les objets Python : variables, listes, chaînes, modules importés, tampons de l'écran. Le ramasse-miettes y garde ses propres tables : il reste **155 328 octets** pour les objets. Ce chiffre est la somme `gc.mem_free() + gc.mem_alloc()` : il est calculé à partir du firmware de la release v0.38.5 (adresses de fin des variables et de la pile lues dans le binaire, puis découpage du tas fait par `gc_init()`). Le même calcul donne la même valeur pour la v0.27.3, le firmware des mesures ci-dessous.
+Le tas reçoit tous les objets Python : variables, listes, chaînes, modules importés, tampons de l'écran. Le ramasse-miettes y garde ses propres tables : il reste **155 328 octets** pour les objets. Ce chiffre est la somme `gc.mem_free() + gc.mem_alloc()` : il est calculé à partir du firmware (adresses de fin des variables et de la pile lues dans le binaire, puis découpage du tas fait par `gc_init()`). Le même calcul donne la même valeur pour le firmware plus ancien des mesures ci-dessous.
 
-Une partie du tas est déjà prise au démarrage, puis chaque import et chaque objet en prend un peu plus. Sur une V1c, la [PR #447](https://github.com/steamicc/micropython-steami-lib/pull/447) de micropython-steami-lib a mesuré ces valeurs de `gc.mem_free()`, après `gc.collect()`. Le firmware était celui de la release **v0.27.3**, qui ne contenait pas encore le paquet `steami` : `steami` et `daplink_bridge` étaient **copiés sur la carte** en fichiers `.py`, donc non gelés.
+Une partie du tas est déjà prise au démarrage, puis chaque import et chaque objet en prend un peu plus. Sur une V1c, la [PR #447](https://github.com/steamicc/micropython-steami-lib/pull/447) de micropython-steami-lib a mesuré ces valeurs de `gc.mem_free()`, après `gc.collect()`. Le firmware de ces mesures, plus ancien, ne contenait pas encore le paquet `steami` : `steami` et `daplink_bridge` étaient **copiés sur la carte** en fichiers `.py`, donc non gelés.
 
 | Situation                                                      | Octets libres   |
 | -------------------------------------------------------------- | --------------- |
@@ -46,7 +46,7 @@ Une partie du tas est déjà prise au démarrage, puis chaque import et chaque o
 | Les 13 classes de `steami` importées                           | 121 984         |
 | Exemple Bluetooth `ble/beacon` en marche, lisant `Temperature` | environ 102 750 |
 
-Seule la première ligne vaut telle quelle pour le firmware actuel. Les trois autres comptent la compilation de `steami` dans la RAM (voir [Le code gelé dans le firmware](#le-code-gelé-dans-le-firmware)) : avec la v0.38.5, où `steami` est gelé, un import coûte moins que ce que montre ce tableau. Le programme de [Mesurer la mémoire libre](#mesurer-la-mémoire-libre) donne la valeur sur la carte.
+Seule la première ligne vaut telle quelle pour le firmware actuel. Les trois autres comptent la compilation de `steami` dans la RAM (voir [Le code gelé dans le firmware](#le-code-gelé-dans-le-firmware)) : maintenant que `steami` est gelé, un import coûte moins que ce que montre ce tableau. Le programme de [Mesurer la mémoire libre](#mesurer-la-mémoire-libre) donne la valeur sur la carte.
 
 La [PR #454](https://github.com/steamicc/micropython-steami-lib/pull/454) a mesuré 91 808 octets libres avec l'exemple `ble/beacon` en marche et l'écran de la V1c démarré par `Screen().begin()`, sur un firmware construit pour l'essai où `gc9a01`, `steami` et `steami_screen` étaient gelés : l'écran et le Bluetooth tiennent ensemble.
 
@@ -77,7 +77,7 @@ print("Libre après Temperature :", gc.mem_free(), "octets")
 micropython.mem_info()
 ```
 
-La première ligne affiche 155 328 octets avec le firmware v0.38.5. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
+La première ligne affiche 155 328 octets. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
 
 Un tas plein donne l'erreur `MemoryError: memory allocation failed, allocating N bytes`. Elle peut arriver alors que `gc.mem_free()` annonce plus que `N` octets libres : un objet a besoin d'un bloc d'un seul tenant, et un tas morcelé par beaucoup de petits objets n'en a plus d'assez grand. `micropython.mem_info()` donne la taille du plus grand bloc libre (`max free sz`, comptée en blocs de 16 octets).
 
@@ -85,7 +85,7 @@ Un tas plein donne l'erreur `MemoryError: memory allocation failed, allocating N
 
 Les drivers de la carte et le paquet `steami` sont **gelés** dans le firmware : compilés en bytecode au moment de la construction du firmware et rangés dans la mémoire flash. Le [manifeste de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/manifest.py) gèle :
 
-- les 17 paquets de micropython-steami-lib, dont `steami`, `steami_screen`, `ssd1327`, `gc9a01` et les drivers des capteurs (la liste est dans le [tableau des drivers](/docs/software/micropython#drivers-disponibles)). Le driver du microphone, `im34dt05`, en fait partie depuis la v0.43.0 (son module en C, `_im34dt05`, est compilé dans le firmware) ; avant, il n'était pas gelé, et seuls 16 paquets l'étaient ;
+- les 17 paquets de micropython-steami-lib, dont `steami`, `steami_screen`, `ssd1327`, `gc9a01` et les drivers des capteurs (la liste est dans le [tableau des drivers](/docs/software/micropython#drivers-disponibles)). Le driver du microphone, `im34dt05`, en fait partie : son module en C, `_im34dt05`, est compilé dans le firmware ;
 - `asyncio` et `aioble` (Bluetooth), et les modules `time`, `dht` et `onewire` de micropython-lib.
 
 Importer un module gelé ne coûte que les objets qu'il crée (fonctions, classes, constantes) : son bytecode reste dans la flash. Un fichier `.py` copié sur la carte, au contraire, est compilé dans la RAM à chaque import, et le compilateur a lui-même besoin de mémoire pendant ce temps. C'est ce qui arrivait dans le problème [#175](https://github.com/steamicc/micropython-steami-lib/issues/175) de micropython-steami-lib : les drivers étaient alors lus depuis l'ordinateur (`mpremote mount`) et compilés dans la RAM de la carte, et l'import de `lis2mdl`, après cinq autres drivers, échouait avec une `MemoryError`. Gelés, ils ne passent plus par cette compilation.
