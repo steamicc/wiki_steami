@@ -9,14 +9,24 @@ scheme = ["https", "http"]
 # En CI : résolu depuis le repo. En Docker local : surchargé par --root-dir
 root_dir = "static"
 
-# User-agent curl pour réduire les blocages anti-bot
-user_agent = "curl/8.0"
+# User-agent et en-têtes d'un navigateur (Chrome stable, Linux).
+# Les sites de fabricants derrière Akamai (st.com, tdk, te, molex, yageo,
+# panasonic, wiki.st.com) bloquent les requêtes « robot » (UA curl, en-têtes
+# absents), pas le HTTP/2 : voir wiki#98.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+
+# Accept-Encoding : gzip seulement (reqwest, le client HTTP de lychee, ne
+# décompresse que gzip).
+header = { "Accept" = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language" = "en-US,en;q=0.9", "Accept-Encoding" = "gzip", "Sec-Fetch-Dest" = "document", "Sec-Fetch-Mode" = "navigate", "Sec-Fetch-Site" = "none", "Sec-Fetch-User" = "?1" }
 
 # Accepter les codes de réponse courants
-# 200/204: OK, 301/302: redirections, 403: accès refusé (anti-bot),
+# 200/204: OK, 301/302: redirections,
 # 406: Not Acceptable (kyocera-avx.com), 429: rate limit,
 # 202: Accepted (infineon.com, réponse asynchrone)
-accept = [200, 202, 204, 301, 302, 403, 406, 429]
+# 403 n'est plus accepté : avec les en-têtes de navigateur, un 403 signale
+# un vrai problème (wiki#98). Les sites qui répondent 403 malgré tout sont
+# exclus nommément ci-dessous.
+accept = [200, 202, 204, 301, 302, 406, 429]
 
 # Timeout par requête
 timeout = 30
@@ -33,15 +43,9 @@ exclude = [
   "127\\.0\\.0\\.1",
   "example\\.com",
 
-  # Sites incompatibles HTTP/2 avec lychee (vérifiés manuellement OK)
-  # TODO: migrer vers linkinator pour supporter HTTP/1.1 — voir issue #98
-  "www\\.st\\.com",
-  "www\\.tdk\\.com",
-  "www\\.te\\.com",
-  "www\\.molex\\.com",
-  "www\\.yageo\\.com",
-  "www\\.smcdiode\\.com",
-  "industrial\\.panasonic\\.com",
+  # SMC Diode (wiki#548) : 403 avec une page Captcha même avec les en-têtes
+  # de navigateur. Lien vérifié à la main.
+  "www\\.smc-diodes\\.com",
 ]
 
 # Exclure les répertoires
@@ -50,3 +54,9 @@ exclude_path = [
   "build",
   ".docusaurus",
 ]
+
+# github.com répond 503 aux rafales de requêtes : une requête à la fois,
+# espacées (le jeton GitHub est déjà passé par lychee-action).
+[hosts."github.com"]
+concurrency = 1
+request_interval = "1s"
