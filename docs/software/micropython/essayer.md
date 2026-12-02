@@ -21,7 +21,7 @@ Sur cette page :
 
 Le bouton apparaît sous les programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware, celui du microphone (`im34dt05`) compris ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs (voir [Marquer un bloc exécutable](#marquer-un-bloc-exécutable)).
 
 Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions du REPL (lignes qui commencent par `>>>`) et les commandes à taper dans un terminal n'ont pas de bouton.
@@ -91,9 +91,9 @@ Quelques exemples modifient la carte de façon durable : ils effacent ou écrive
 
 ## Sur une V1c
 
-Depuis la v0.30.0, le firmware MicroPython gère l'écran rond de la V1c (GC9A01) par `steami.Screen`, comme l'écran SSD1327 des V1a et V1b : le même programme dessine sur les deux écrans, mis à l'échelle. Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
+Le firmware MicroPython gère l'écran rond de la V1c (GC9A01) par `steami.Screen`, comme l'écran SSD1327 des V1a et V1b : le même programme dessine sur les deux écrans, mis à l'échelle. Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
 
-Depuis la v0.31.0, `steami.Screen` écrit le texte de la V1c avec les polices Spleen, les mêmes que la bibliothèque Arduino depuis sa v0.40.0 : `text(s, (x, y), c, scale)` dessine des caractères de 8 × 16 pixels, multipliés par `scale`, contre 8 × 8 sur les V1a et V1b. Un caractère garde donc 8 pixels de large sur les deux écrans. `screen.text_height(scale)` donne la hauteur d'une ligne sur l'écran de la carte, et `screen.max_chars` le nombre de caractères qui tiennent dans la largeur à l'échelle 1 (30 sur la V1c, 16 sur les V1a et V1b). Un programme écrit avant la v0.31.0 qui empile ses lignes avec un pas fixe de 8 à 15 pixels les fait se chevaucher sur la V1c : calculer le pas avec `text_height()`.
+`steami.Screen` écrit le texte de la V1c avec les polices Spleen, les mêmes que la bibliothèque Arduino : `text(s, (x, y), c, scale)` dessine des caractères de 8 × 16 pixels, multipliés par `scale`, contre 8 × 8 sur les V1a et V1b. Un caractère garde donc 8 pixels de large sur les deux écrans. `screen.text_height(scale)` donne la hauteur d'une ligne sur l'écran de la carte, et `screen.max_chars` le nombre de caractères qui tiennent dans la largeur à l'échelle 1 (30 sur la V1c, 16 sur les V1a et V1b). Un programme qui empile ses lignes avec un pas fixe de 8 à 15 pixels les fait se chevaucher sur la V1c : calculer le pas avec `text_height()`.
 
 ```python run
 from steami import Screen

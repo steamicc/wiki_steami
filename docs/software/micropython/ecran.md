@@ -15,7 +15,7 @@ L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte
 
 `steami.Screen` offre toute l'interface de la bibliothèque [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : des formes et du texte en pixels, et des widgets qui se placent seuls sur l'écran rond (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages). Les drivers `ssd1327` et `gc9a01`, présentés [en fin de page](#avec-les-drivers-ssd1327-et-gc9a01), ne servent que pour ce que la classe n'offre pas.
 
-Les programmes de cette page demandent un firmware MicroPython v0.31.0 ou plus récent : avant cette version, `text_height()` n'existe pas et le texte de la V1c n'a pas d'accents. Le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code sur la carte](./essayer)). Ce qui change sur une V1c, en particulier la police du texte, est résumé dans la section [Sur une V1c](./essayer#sur-une-v1c) de la page Essayer : cette page-ci ne le reprend que là où il change un programme.
+Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code sur la carte](./essayer)). Ce qui change sur une V1c, en particulier la police du texte, est résumé dans la section [Sur une V1c](./essayer#sur-une-v1c) de la page Essayer : cette page-ci ne le reprend que là où il change un programme.
 
 Les exemples de la bibliothèque `steami_screen` sont expliqués un par un sur la page [Exemples STEAMI_SCREEN](./exemples/steami-screen), avec un bouton pour les essayer sur la carte.
 

@@ -18,7 +18,7 @@ Sur cette page :
 
 :::note
 
-Les captures ont été prises avec MicroPython v0.29.0, avant une retouche de l'avertissement d'installation, qui disait alors « peut effacer ». Le bouton d'installation affiche la version retenue par le wiki au moment de la lecture.
+Les captures ont été prises avec une version plus ancienne de MicroPython : le numéro affiché et l'avertissement d'installation, qui disait alors « peut effacer », ont changé depuis. Le bouton d'installation affiche la version retenue par le wiki au moment de la lecture.
 
 :::
 

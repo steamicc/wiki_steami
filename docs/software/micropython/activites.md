@@ -31,7 +31,7 @@ Sur cette page :
 
 ## Lancer un programme
 
-Les programmes demandent le firmware MicroPython STeaMi v0.31.0 ou plus récent, et v0.44.0 ou plus récent pour les activités [Son](#son), qui utilisent le microphone (voir [Installation du firmware](./installation)). Les activités Bluetooth demandent aussi la pile radio du second cœur (voir [La pile radio](./communication#la-pile-radio)).
+Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](./installation)). Les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](./communication#la-pile-radio)).
 
 Récupérer le dépôt, par exemple avec git :
 
@@ -107,7 +107,7 @@ Défauts du programme, corrigés dans le croquis Arduino : P11 est aussi la broc
 
 ## Son
 
-Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](./capteurs/microphone)). Elles demandent le firmware v0.44.0 ou plus récent : la partie C du pilote du microphone est gelée dans le firmware. Les textes à l'écran et les messages de la console sont en anglais.
+Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](./capteurs/microphone)). Les textes à l'écran et les messages de la console sont en anglais.
 
 ### Sonomètre {#sound-meter}
 
