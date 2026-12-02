@@ -262,7 +262,9 @@ void loop() {
   }
 
   ecran.clear();
-  if (choix < 6) {
+  if (choix == 5) {
+    ecran.face(VISAGES[choix], STEAMI_RED);  // un cœur rouge : la couleur est le second argument
+  } else if (choix < 5) {
     ecran.face(VISAGES[choix]);          // un des six visages intégrés
   } else {
     ecran.face(SOURIRE);                 // le dessin personnel
@@ -274,13 +276,13 @@ void loop() {
 
 ![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés gris clair au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.jpg)
 
-Écran pendant l'exemple ScreenFaces de la bibliothèque.
+Écran pendant l'exemple ScreenFaces de la bibliothèque, qui affiche un titre et l'humeur selon la distance : le croquis ci-dessus affiche seulement le visage.
 
 ![Les six visages de l'exemple ScreenFaces, photographiés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.jpg)
 
 Écran pendant l'exemple ScreenFaces de la bibliothèque, qui montre les six visages l'un après l'autre.
 
-`face()` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`STEAMI_LIGHT`) par défaut. `SteamiFace` nomme six visages intégrés : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` et `LOVE` (un cœur). Un dessin personnel est un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche : `SOURIRE` ci-dessus est le visage `HAPPY`. Dans le programme, A passe au visage suivant, B au précédent, et le dessin `SOURIRE` vient après les six visages intégrés. Avec `true` en second argument, `face(SteamiFace::HAPPY, true)` dessine un visage plus petit et un peu remonté, qui laisse la place à un titre et à un sous-titre. Exemple à essayer : [ScreenFaces](./exemples/steami-board#screenfaces).
+`face()` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`STEAMI_LIGHT`) par défaut. `SteamiFace` nomme six visages intégrés : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` et `LOVE` (un cœur). Un dessin personnel est un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche : `SOURIRE` ci-dessus est le visage `HAPPY`. Une couleur en second argument remplace le gris clair : le programme dessine le cœur `LOVE` en rouge avec `face(SteamiFace::LOVE, STEAMI_RED)`. Dans le programme, A passe au visage suivant, B au précédent, et le dessin `SOURIRE` vient après les six visages intégrés. Avec `true` en second argument, `face(SteamiFace::HAPPY, true)` dessine un visage plus petit et un peu remonté, qui laisse la place à un titre et à un sous-titre. Exemple à essayer : [ScreenFaces](./exemples/steami-board#screenfaces).
 
 ### Graphe et historique
 
