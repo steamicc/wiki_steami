@@ -24,7 +24,7 @@ config = SteamiConfig(bridge)
 if bridge.has_config_zone():
     config.load()
     if config.is_empty():
-        print("Config zone vide : la carte est reconnue par sondage")
+        print("Config zone empty: the board is detected by probing")
     else:
         print(f"Board: {config.board_name}")
         print(f"Revision: {config.board_revision}")
@@ -32,7 +32,7 @@ else:
     print("DAPLink sans config zone : mettre à jour le firmware")
 ```
 
-`board_name` et `board_revision` valent `None` quand la zone de configuration ne contient pas ces valeurs.
+`board_name` et `board_revision` valent `None` quand la zone de configuration ne contient pas ces valeurs. Une zone vide fait afficher `Config zone empty: the board is detected by probing`.
 
 La révision est un code décimal de trois chiffres, écrit en usine :
 

@@ -251,7 +251,7 @@ config = SteamiConfig(bridge)
 if bridge.has_config_zone():
     config.load()
     if config.is_empty():
-        print("Config zone vide : la carte est reconnue par sondage")
+        print("Config zone empty: the board is detected by probing")
     else:
         print(f"Board: {config.board_name}")
         print(f"Revision: {config.board_revision}")
