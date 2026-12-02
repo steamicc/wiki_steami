@@ -415,14 +415,14 @@ L'outil [`calibrate_magnetometer.py`](https://github.com/steamicc/micropython-st
 
 ### Calibrer le microphone
 
-L'outil [`calibrate_microphone.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_microphone.py) corrige l'[estimation du niveau sonore](./capteurs/microphone#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur (un son pur ou un bruit, pas une voix), et un sonomètre tenu à côté de la carte :
+L'outil [`calibrate_microphone.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_microphone.py) corrige l'[estimation du niveau sonore](./capteurs/microphone#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
 
 1. lire le niveau du son sur le sonomètre et l'écrire dans le programme, à la ligne `REFERENCE_DB_SPL = 70.0` ;
 2. lancer le programme sans changer le son.
 
 L'outil retire d'abord le décalage enregistré par un essai précédent, puis fait la moyenne de `read()` pendant 5 secondes, une fenêtre de 200 ms à la fois. Il enregistre l'écart entre la référence et cette moyenne, en dB, sous la clé `mi` : `{"mi": {"o": <décalage>}}`. Il relit ensuite la zone, applique le décalage relu et mesure de nouveau pendant 5 secondes : la moyenne affichée doit être proche de la référence.
 
-La carte ne pondère pas le son ; un sonomètre réglé en dB(A) atténue les sons graves (voir [Ce que vaut l'estimation](./capteurs/microphone#ce-que-vaut-lestimation)). Avec un son pur de 1 kHz, les deux pondérations donnent le même niveau : c'est le son le plus sûr pour comparer.
+La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](./capteurs/microphone#ce-que-vaut-lestimation).
 
 ```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_microphone.py confirm="Réécrit toute la zone de configuration : décalage du microphone (clé mi) calculé d'après REFERENCE_DB_SPL"
 
