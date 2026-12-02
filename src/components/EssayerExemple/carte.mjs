@@ -39,6 +39,7 @@ import {
   telechargerFirmware,
 } from './logique.mjs';
 import { lireVersionSteami } from '../EssayerMicroPython/logique.mjs';
+import { resynchroniser } from './resynchro.mjs';
 
 const VENDOR_ID_DAPLINK = 0x0d28;
 const BAUDS = 115200;
@@ -416,6 +417,10 @@ async function connecter(id, urlDapjs = URL_DAPJS) {
     // Une libération pas encore finie garde l'interface USB : on l'attend.
     await liberation;
     await chargerDapjs(urlDapjs);
+    // Réponse laissée dans la file du DAPLink par un onglet fermé en pleine
+    // commande : sans cela, DAP.js lirait la réponse de l'échange précédent
+    // (« Bad response for 8 -> 17 ») à chaque connexion (voir resynchro.mjs).
+    await resynchroniser(new window.DAPjs.WebUSB(appareil));
     nouvelle = new window.DAPjs.DAPLink(new window.DAPjs.WebUSB(appareil));
     const connexion = nouvelle;
     // DAP.js émet l'avancement du flash (de 0 à 1) après chaque paquet, puis

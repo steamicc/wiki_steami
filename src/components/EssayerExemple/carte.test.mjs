@@ -176,10 +176,35 @@ const appareil = {
   },
 };
 
+// File du faux DAPLink vue par la resynchronisation (resynchro.mjs) : les
+// réponses orphelines laissées par un onglet fermé, puis la réponse de chaque
+// commande écrite. Hors du journal, que les autres tests comparent en entier.
+let fileDaplink = [];
+let panneOuvertureUsb = null;
+let resynchros = 0;
+// Journal au moment de chaque resynchronisation : elle doit précéder DAP.js.
+let journalAuxResynchros = [];
+
 class FauxWebUSB {
   constructor(device) {
     this.device = device;
   }
+
+  async open() {
+    resynchros += 1;
+    journalAuxResynchros.push([...journal]);
+    if (panneOuvertureUsb) throw panneOuvertureUsb;
+  }
+
+  async write(donnees) {
+    fileDaplink.push(donnees[0]);
+  }
+
+  async read() {
+    return new DataView(new Uint8Array([fileDaplink.shift(), 0]).buffer);
+  }
+
+  async close() {}
 }
 
 globalThis.window = { DAPjs: { DAPLink: FauxDAPLink, WebUSB: FauxWebUSB } };
@@ -243,6 +268,10 @@ afterEach(async (t) => {
     await attendre();
   }
   nouveauNettoyage();
+  fileDaplink = [];
+  panneOuvertureUsb = null;
+  resynchros = 0;
+  journalAuxResynchros = [];
   attenteFlash = null;
   attenteDeconnexion = null;
   attenteLecture = null;
@@ -483,6 +512,46 @@ test('connexion en échec après connect() : la connexion à moitié ouverte est
   assert.equal(carte.etat.connexion, false);
   assert.equal(carte.etat.dernierClic, 'C');
   assert.match(carte.etat.erreur, /^La connexion à la carte a échoué : .*\(Bad response/);
+  desabonner();
+  t.mock.timers.tick(DELAI_LIBERATION_MS);
+  await attendre();
+});
+
+test('connexion : la réponse orpheline d’un onglet fermé est jetée avant DAP.js', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  fileDaplink = [0x83]; // lecture série d'un onglet fermé avant sa réponse
+  const desabonner = await connecterAvec([appareil]);
+  assert.equal(carte.etat.connectee, true);
+  assert.deepEqual(fileDaplink, [], 'réponse orpheline et réponse à DAP_Info lues');
+  assert.equal(resynchros, 1);
+  assert.deepEqual(journalAuxResynchros, [[]], 'avant connect() de DAP.js');
+  await quitter(t, desabonner);
+});
+
+test('connexion : une resynchronisation à chaque connexion', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let desabonner = await connecterAvec([appareil]);
+  await quitter(t, desabonner);
+  desabonner = await connecterAvec([appareil]);
+  assert.equal(resynchros, 2);
+  await quitter(t, desabonner);
+});
+
+test('connexion : carte tenue par un autre onglet, message clair et rien d’ouvert par DAP.js', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  journal = [];
+  panneOuvertureUsb = Object.assign(
+    new Error("Failed to execute 'claimInterface' on 'USBDevice': Unable to claim interface."),
+    {
+      name: 'NetworkError',
+    },
+  );
+  autorises = async () => [appareil];
+  const desabonner = abonner(() => {});
+  await carte.connecter('D');
+  assert.equal(carte.etat.connectee, false);
+  assert.match(carte.etat.erreur, /déjà utilisée par un autre onglet/);
+  assert.equal(journal.includes('connect'), false);
   desabonner();
   t.mock.timers.tick(DELAI_LIBERATION_MS);
   await attendre();
