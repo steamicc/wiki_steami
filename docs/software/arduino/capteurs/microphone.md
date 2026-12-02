@@ -177,6 +177,7 @@ uint32_t luesDepuisLaLigne = 0;
 void setup() {
   Serial.begin(115200);
   pilote = steamiImp34dt05();  // démarré, calibration appliquée, ou nullptr
+  derniereLigne = millis();    // la première ligne couvre une seconde entière
   if (pilote == nullptr) {
     Serial.println("Aucun son : le microphone n'envoie rien (message E10 de la bibliothèque).");
   }
@@ -210,7 +211,7 @@ void loop() {
 }
 ```
 
-Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvoie `nullptr`, il écrit un message et ne fait plus rien. Sinon, `loop()` vide l'anneau avec `read()` toutes les 10 ms environ, et écrit chaque seconde une ligne : les échantillons en attente (`available()`, presque toujours 0 ou quelques centaines après le vidage), ceux perdus depuis le démarrage (`overruns()`, qui doit rester à 0) et ceux lus pendant la seconde (environ 16 000). Pour voir `overruns()` augmenter, ajouter un `delay(100)` dans `loop()` : l'anneau se remplit entre deux lectures.
+Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvoie `nullptr`, il écrit un message et ne fait plus rien. Sinon, `loop()` vide l'anneau avec `read()` toutes les 10 ms environ, et écrit chaque seconde une ligne : les échantillons en attente (`available()`), ceux perdus depuis le démarrage (`overruns()`) et ceux lus pendant la seconde. À 16 000 échantillons par seconde, une seconde en compte environ 16 000, et un bloc du DMA, qui arrive toutes les millisecondes, en apporte 16 : `available()` devrait donc rester à 0 ou à quelques échantillons après le vidage. `overruns()` devrait rester à 0 tant que `loop()` lit l'anneau plus souvent que toutes les 64 ms. Ces valeurs sont à confirmer sur la carte. Pour voir `overruns()` augmenter, ajouter un `delay(100)` dans `loop()` : l'anneau de 1024 échantillons se remplit en 64 ms, avant la lecture suivante.
 
 `steamiImp34dt05()` démarre le microphone et lui applique la calibration enregistrée ; elle renvoie `nullptr` si le microphone n'envoie aucun son. La calibration y est rangée comme décalage du niveau (`setLevelOffset()`) : changer ce décalage change aussi le niveau de tous les objets `SteamiMicrophone`.
 
