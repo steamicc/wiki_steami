@@ -76,7 +76,7 @@ Comme `save()` réécrit toute la zone, un programme qui change un seul champ do
 3. si la zone paraît toujours vide alors que la configuration de la carte, celle que renvoie `Steami.config()`, a des champs, elle arrête l'exemple, sans rien écrire, avec `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
 4. sinon, une zone vide est acceptée, avec le message `The config zone is empty: a new one is written.`
 
-`Steami.config()` lit la zone au premier appel, puis renvoie la même copie. Dans ces exemples, `Steami.begin()` l'a déjà lue pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)) : l'étape 3 compare donc la nouvelle lecture à celle du démarrage. Quand la release est forcée, `Steami.begin()` ne lit pas la zone, et `Steami.config()` la lit à ce moment. `Steami.loadConfig()`, l'ancien nom de cette fonction, est dépréciée.
+`Steami.config()` lit la zone au premier appel, puis renvoie la même copie. Dans ces exemples, `Steami.begin()` l'a déjà lue pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)) : l'étape 3 compare donc la nouvelle lecture à celle du démarrage. Quand la release est forcée, `Steami.begin()` ne lit pas la zone, et `Steami.config()` la lit à ce moment.
 
 Ces précautions ne couvrent pas une lecture coupée juste après un `}` intérieur, qui perd les derniers champs sans paraître vide (voir [show_config](#show_config)) : `save()` les effacerait. Sur une carte qui a déjà des réglages, téléverser d'abord show_config et vérifier que tout s'affiche.
 
