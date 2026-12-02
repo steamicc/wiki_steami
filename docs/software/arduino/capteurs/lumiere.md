@@ -4,6 +4,8 @@ sidebar_label: Lumière, couleur et gestes
 sidebar_position: 5
 ---
 
+import TOCInline from '@theme/TOCInline';
+
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
@@ -17,6 +19,10 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 Ces mesures demandent le capteur APDS-9960, présent sur la V1a et la V1b seulement : la V1c n'a pas de capteur de lumière, de couleur ni de gestes. Sur une V1c, les programmes ci-dessous se téléversent, puis affichent le message `E20` et des mesures à 0 (voir plus bas).
 
+<TOCInline toc={toc} />
+
+## Mesurer la lumière et la couleur
+
 ```cpp file=.external/arduino-steami-sample/examples/lumiere/couleur/couleur.ino
 
 ```
@@ -24,6 +30,8 @@ Ces mesures demandent le capteur APDS-9960, présent sur la V1a et la V1b seulem
 <EssayerExemple id="lumiere/couleur" source="sample" />
 
 `SteamiLight` et `SteamiColor` donnent des nombres bruts du capteur, sans unité, qui augmentent avec la lumière ; pas de lux ni de couleur prête à afficher. `couleur.read(rouge, vert, bleu)` remplit les trois composantes et renvoie `false` si la mesure manque ; `red()`, `green()` et `blue()` en lisent une seule.
+
+## Détecter les gestes
 
 Les gestes de la main se lisent avec `SteamiGesture`. Leur décodage n'a pas encore été vérifié sur une carte.
 

@@ -3,7 +3,13 @@ title: Mouvement
 sidebar_position: 1
 ---
 
+import TOCInline from '@theme/TOCInline';
+
 # Mouvement : accéléromètre et gyroscope
+
+<TOCInline toc={toc} />
+
+## Lire l’accélération et la vitesse de rotation
 
 ```python run
 from time import sleep_ms

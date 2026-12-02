@@ -115,7 +115,7 @@ Quand le fichier de l'indice final manque, les tableaux de cette page s'appuient
 
 ## Différences par fonction
 
-Le tableau suivant liste toutes les fonctions qui diffèrent entre les releases. Tout ce qui n'y figure pas est commun aux trois.
+Les V1a et V1b embarquent les mêmes capteurs. Leurs principales différences concernent l’interface entre le STM32WB55 et le STM32F103, notamment le rôle de PB2 et le circuit de reset. Les tableaux ci-dessous détaillent les différences entre les trois releases.
 
 ### Écran
 
@@ -132,16 +132,16 @@ Le tableau suivant liste toutes les fonctions qui diffèrent entre les releases.
 
 ### Capteurs internes
 
-| Capteur                     | V1a (nomenclature A) | V1b                            | V1c                                                 |
-| --------------------------- | -------------------- | ------------------------------ | --------------------------------------------------- |
-| WSEN-PADS (pression, U12)   | Listé                | Monté                          | Retiré                                              |
-| WSEN-HIDS (humidité, U13)   | Listé                | Monté                          | Retiré                                              |
-| APDS-9960 (lumière, U15)    | Listé                | Monté                          | Retiré                                              |
-| BME280 (U14)                | Listé                | Empreinte au schéma, non monté | Monté, I2C1, adresse 0x76 (« ou BME680 » au schéma) |
-| BNO055 (U16) et quartz X3   | Listés               | Au schéma, non montés          | Retirés du schéma                                   |
-| ISM330DLC, LIS2MDL, VL53L1X | Montés               | Montés                         | Montés                                              |
+| Capteur                     | V1a                             | V1b                            | V1c                                                 |
+| --------------------------- | ------------------------------- | ------------------------------ | --------------------------------------------------- |
+| WSEN-PADS (pression, U12)   | Monté                           | Monté                          | Retiré                                              |
+| WSEN-HIDS (humidité, U13)   | Monté                           | Monté                          | Retiré                                              |
+| APDS-9960 (lumière, U15)    | Monté                           | Monté                          | Retiré                                              |
+| BME280 (U14)                | Variante au schéma, non monté   | Empreinte au schéma, non monté | Monté, I2C1, adresse 0x76 (« ou BME680 » au schéma) |
+| BNO055 (U16) et quartz X3   | Variantes au schéma, non montés | Au schéma, non montés          | Retirés du schéma                                   |
+| ISM330DLC, LIS2MDL, VL53L1X | Montés                          | Montés                         | Montés                                              |
 
-La nomenclature A liste à la fois le BME280, les deux capteurs Wurth et le BNO055, alors que le dossier de conception les présente comme des variantes de nomenclature. Les capteurs réellement montés sur les cartes V1a restent à confirmer.
+La nomenclature de l’indice A liste aussi le BME280 et le BNO055. Ces deux composants sont des variantes du schéma et ne sont pas montés sur les V1a de série.
 
 ### USB
 

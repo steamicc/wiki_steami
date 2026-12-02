@@ -135,7 +135,7 @@ Les capteurs I2C sont reliés au bus I2C1 interne ; certains (VL53L1X, ISM330DLC
 | Lumière/Geste           | [APDS-9960](https://www.broadcom.com/products/optical-sensors/integrated-ambient-light-and-proximity-sensors/apds-9960) | ALS, couleur, proximité, geste |
 | Microphone              | [IMP34DT05](https://www.st.com/en/mems-and-sensors/imp34dt05.html)                                                      | PDM MEMS omnidirectionnel      |
 
-Pour la V1a, les capteurs d'environnement et de lumière réellement montés restent à confirmer (voir [Révisions](./revisions#capteurs-internes)).
+Les V1a et V1b ont les mêmes capteurs. Leurs principales différences concernent la partie interface et le reset (voir [Révisions](./revisions#alimentation-et-microcontrôleurs)).
 
 </Release>
 <Release releases="v1c">
