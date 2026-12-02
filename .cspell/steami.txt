@@ -219,12 +219,10 @@ televerser
 nullptr
 isnan
 millis
-dtostrf
 Minmax
 memcmp
 strcmp
 strtof
-dtostrf
 replug
 xpack
 arreter

@@ -47,13 +47,13 @@ Pour aller plus loin :
 | Buzzer                       | —         | Arduino standard (`tone`)         |         —          |
 | Port série USB               | DAPLink   | Arduino standard (`Serial`)       |         —          |
 | Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi               |         3          |
-| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         4          |
-| Distance                     | VL53L1X   | bibliothèque STeaMi               |         5          |
+| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         11         |
+| Distance                     | VL53L1X   | bibliothèque STeaMi               |         6          |
 | D-PAD                        | MCP23009E | bibliothèque STeaMi               |         5          |
 | Jauge de batterie            | BQ27441   | bibliothèque STeaMi               |         5          |
 | Bluetooth Low Energy         | STM32WB55 | bibliothèque STM32duinoBLE        |         6          |
 | Microphone                   | IMP34DT05 | bibliothèque STeaMi               |         4          |
-| Flash externe, configuration | DAPLink   | bibliothèque STeaMi               |         2          |
+| Flash externe, configuration | DAPLink   | bibliothèque STeaMi               |         9          |
 
 ### Selon la release
 
@@ -62,10 +62,10 @@ Pour aller plus loin :
 
 | Fonction                              | Composant | Comment             | Exemples du driver |
 | ------------------------------------- | --------- | ------------------- | :----------------: |
-| Pression                              | WSEN-PADS | bibliothèque STeaMi |         3          |
-| Humidité et température               | WSEN-HIDS | bibliothèque STeaMi |         4          |
-| Lumière, couleur, proximité et gestes | APDS-9960 | bibliothèque STeaMi |         4          |
-| Écran OLED 128 × 128                  | SSD1327   | bibliothèque STeaMi |         11         |
+| Pression                              | WSEN-PADS | bibliothèque STeaMi |         10         |
+| Humidité et température               | WSEN-HIDS | bibliothèque STeaMi |         9          |
+| Lumière, couleur, proximité et gestes | APDS-9960 | bibliothèque STeaMi |         5          |
+| Écran OLED 128 × 128                  | SSD1327   | bibliothèque STeaMi |         16         |
 
 </Release>
 <Release releases="v1c">
