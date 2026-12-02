@@ -46,7 +46,7 @@ BleHotCold et BleRssiMapper ont besoin de commandes, des caractères envoyés à
 
 ## Le driver en bref
 
-Les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../installation)). Elle fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
+Pour la radio, les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../installation)). Seul BleBeacon inclut aussi la bibliothèque STeaMi, avec `#include <STeaMi.h>` puis `#include <SteamiTemperature.h>`, pour lire la température. Les cinq autres exemples de la bibliothèque n'incluent que `<Arduino.h>` et `<STM32duinoBLE.h>`, plus `<math.h>` pour deux d'entre eux. STM32duinoBLE fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
 
 Pour démarrer la radio :
 
