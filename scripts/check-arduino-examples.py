@@ -23,7 +23,7 @@ Règles du sample : 1, 3, 4 et 5 avec son index et sa liste d'attente ; la
 règle 2 ne s'applique pas (une section peut regrouper plusieurs croquis). À la
 place, le bloc de code juste au-dessus de la balise, dans la même section, doit
 être un bloc `file=.external/arduino-steami-sample/...` qui inclut le même
-croquis (examples/GROUPE/Nom/Nom.ino). Un bloc `file=` hors du sample ou un
+croquis (examples/page/exemple/exemple.ino). Un bloc `file=` hors du sample ou un
 croquis en ligne (cpp, c++, ino, arduino) intercalé le cache ; un bloc de
 sortie (text, etc.) ne compte pas.
 
@@ -212,7 +212,7 @@ def verifier(index_ids, pages, attente):
 
 
 def fichier_sample(ident):
-    """Chemin du croquis GROUPE/Nom dans le clone du sample."""
+    """Chemin du croquis page/exemple dans le clone du sample."""
     groupe, nom = ident.split("/", 1)
     return f"{DOSSIER_SAMPLE}examples/{groupe}/{nom}/{nom}.ino"
 
@@ -235,7 +235,7 @@ def verifier_sample(index_ids, pages, attente):
                 continue
             if "/" not in ident:
                 erreurs.append(
-                    f"{chemin} : l'id « {ident} » n'a pas la forme GROUPE/Nom"
+                    f"{chemin} : l'id « {ident} » n'a pas la forme page/exemple"
                 )
                 continue
             attendu = fichier_sample(ident)

@@ -1,14 +1,14 @@
 # =====================================================================
 # croquis-vers-sample.yml : robot qui ajoute à arduino-steami-sample les
 # croquis Arduino écrits en ligne dans les pages du wiki et marqués
-# `sample=GROUPE/Nom` (voir scripts/check-inline-sketches.py).
+# `sample=page/exemple` (voir scripts/check-inline-sketches.py).
 #
 # Après chaque fusion sur main qui touche docs/ (et à la demande), le
 # workflow clone steamicc/arduino-steami-sample, puis
 # scripts/croquis-vers-sample.py prépare la branche `wiki/croquis` : un
 # commit `feat(<groupe>): Add <Nom> from the wiki.` par croquis en attente
 # (absent du sample au tag épinglé et absent de main du sample), fichier
-# examples/<GROUPE>/<Nom>/<Nom>.ino = en-tête qui nomme la page + code du
+# examples/<page>/<exemple>/<exemple>.ino = en-tête qui nomme la page + code du
 # bloc. Le workflow pousse la branche et ouvre l'unique PR du robot, titrée
 # « feat(examples): Add the wiki sketches. » (fusion squash : c'est ce titre
 # que lit semantic-release). La CI du sample compile les croquis ; le robot

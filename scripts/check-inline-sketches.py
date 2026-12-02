@@ -20,7 +20,11 @@ Erreurs (code de sortie 1) :
 5. page absente de docs/software/arduino/ ;
 6. même id marqué deux fois dans le wiki ;
 7. id déjà présent dans arduino-steami-sample au tag épinglé : le robot ne fait
-   qu'ajouter, il ne remplace jamais un croquis publié.
+   qu'ajouter, il ne remplace jamais un croquis publié ;
+8. croquis du sample inclus (`file=` + <EssayerExemple source="sample" />) qui
+   écrit sur la carte sans `confirmation="…"` ;
+9. bloc `sample=` dont le code commence par l'en-tête « // Croquis de la page
+   du wiki … » : le robot l'ajoute lui-même, il serait en double.
 
 Chaque bloc `sample=` valide est annoncé, sans échec : il attend le robot.
 Sous GitHub Actions, erreurs et annonces sont aussi écrites en annotations.
@@ -45,6 +49,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from croquis_en_ligne import (
+    ENTETE_SAMPLE,
     MOTIF_ID_SAMPLE,
     blocs,
     ecritures_du_code,
@@ -140,6 +145,13 @@ def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
             erreur(
                 f"page « {partie} » inconnue dans `sample={ident}` : prendre le nom d'une page "
                 "de docs/software/arduino/ (dernier segment du chemin, sans .md)"
+            )
+            continue
+        if ENTETE_SAMPLE.match(b.code):
+            erreur(
+                f"le code de `sample={ident}` commence par la ligne « // Croquis de la page du wiki … » : "
+                "la retirer (avec les lignes de commentaire qui la suivent), le robot l'ajoute lui-même "
+                "à arduino-steami-sample"
             )
             continue
         if ident in vus:

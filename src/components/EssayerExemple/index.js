@@ -56,7 +56,7 @@ const PileRadio = lazy(() => import('../PileRadio'));
 
 // confirmation : sans bouton « Téléverser », la question « Lancer quand même »
 // n'existe pas ; ce qui est modifié reste dit avant le lien.
-function Telechargement({ id, href, confirmation }) {
+function Telechargement({ id, source, href, confirmation }) {
   return (
     <>
       {confirmation && (
@@ -65,7 +65,7 @@ function Telechargement({ id, href, confirmation }) {
         </p>
       )}
       <p className={styles.telechargement}>
-        <a href={href} download={nomFichier(id)}>
+        <a href={href} download={nomFichier(id, source)}>
           Télécharger le .bin
         </a>{' '}
         Glisser ce fichier sur le lecteur STEAMI de la carte.
@@ -127,7 +127,7 @@ export function Progression({ progression, libelle = 'Progression du téléverse
   );
 }
 
-function Controles({ id, href, confirmation }) {
+function Controles({ id, source, href, confirmation }) {
   const etat = useSyncExternalStore(
     carte.abonner,
     () => carte.etat,
@@ -360,7 +360,7 @@ function Controles({ id, href, confirmation }) {
       )}
       {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans
           règle udev) : après une erreur, le .bin reste accessible. */}
-      {erreur && <Telechargement id={id} href={href} confirmation={confirmation} />}
+      {erreur && <Telechargement id={id} source={source} href={href} confirmation={confirmation} />}
       {pileRadioVisible(id) && (
         <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
           <Suspense fallback={null}>
@@ -388,10 +388,11 @@ function Controles({ id, href, confirmation }) {
   );
 }
 
-function ControlesOuTelechargement({ id, href, confirmation }) {
+function ControlesOuTelechargement({ id, source, href, confirmation }) {
   const etat = etatWebUSB(navigator, window.top === window.self);
-  if (etat !== 'ok') return <Telechargement id={id} href={href} confirmation={confirmation} />;
-  return <Controles id={id} href={href} confirmation={confirmation} />;
+  if (etat !== 'ok')
+    return <Telechargement id={id} source={source} href={href} confirmation={confirmation} />;
+  return <Controles id={id} source={source} href={href} confirmation={confirmation} />;
 }
 
 // id : « COMPOSANT/NomExemple », par exemple « VL53L1X/GestureDetection »
@@ -411,9 +412,18 @@ export default function EssayerExemple({ id, source = 'bibliotheque', confirmati
   }
   return (
     <div className={styles.essayer}>
-      <BrowserOnly fallback={<Telechargement id={id} href={href} confirmation={confirmation} />}>
+      <BrowserOnly
+        fallback={
+          <Telechargement id={id} source={source} href={href} confirmation={confirmation} />
+        }
+      >
         {() => (
-          <ControlesOuTelechargement id={id} href={href} confirmation={confirmation || undefined} />
+          <ControlesOuTelechargement
+            id={id}
+            source={source}
+            href={href}
+            confirmation={confirmation || undefined}
+          />
         )}
       </BrowserOnly>
     </div>

@@ -143,6 +143,12 @@ test('urlBin : source du dépôt arduino-steami-sample', () => {
   assert.equal(nomFichier('CAPTEURS/Distance'), 'Distance.bin');
 });
 
+test('nomFichier : croquis du sample nommé page-exemple.bin', () => {
+  assert.equal(nomFichier('boussole/cap', 'sample'), 'boussole-cap.bin');
+  assert.equal(nomFichier('ecran/jauge', 'sample'), 'ecran-jauge.bin');
+  assert.equal(nomFichier('VL53L1X/GestureDetection', 'bibliotheque'), 'GestureDetection.bin');
+});
+
 test('urlBin : source par défaut et source explicite identiques', () => {
   assert.equal(urlBin('BLE/BleBeacon'), urlBin('BLE/BleBeacon', 'bibliotheque'));
   assert.equal(urlBin('BLE/BleBeacon', undefined), '/exemples-arduino/BLE/BleBeacon.bin');

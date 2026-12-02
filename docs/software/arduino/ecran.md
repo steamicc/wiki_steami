@@ -142,7 +142,7 @@ Depuis la version 0.40.0 de la bibliothèque, `SteamiScreen` dessine des widgets
 
 ![Écran rond d'une V1c pendant l'exemple ScreenGauge : un anneau gris foncé ouvert en bas, rempli de gris clair sur son premier cinquième depuis le bas à gauche, 0 et 500 aux deux bouts ; Distance en haut, 103 en grands chiffres blancs, mm en dessous et VL53L1X ToF en gris foncé en bas](/img/software/arduino/steami-board-screen-gauge.jpg)
 
-Écran pendant l'exemple ScreenGauge de la bibliothèque.
+Écran pendant l'exemple ScreenGauge de la bibliothèque, qui affiche la distance de 0 à 500 mm en gris clair : le croquis ci-dessus affiche l'humidité de 0 à 100 %, en bleu.
 
 `gauge(v, min, max)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé (`STEAMI_DARK`). Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min` et `max`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche ; `NAN` laisse l'anneau vide ; avec `min` plus grand que `max`, l'anneau se remplit quand la valeur baisse. La couleur du remplissage, gris clair (`STEAMI_LIGHT`) par défaut, vient en quatrième argument ; un cinquième argument facultatif donne l'épaisseur de l'anneau, en pixels de l'écran utilisé (7 sur l'écran de 128, 13 sur celui de 240 par défaut).
 
@@ -208,7 +208,7 @@ Depuis la version 0.41.0 de la bibliothèque, `graph()` trace la courbe des dern
 
 ![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 997 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.jpg)
 
-Écran pendant l'exemple ScreenGraph de la bibliothèque.
+Écran pendant l'exemple ScreenGraph de la bibliothèque, qui trace la pression sous le titre `Pressure` avec la mention `20s window` : le croquis ci-dessus trace les 30 dernières valeurs, sous le titre `Pression`.
 
 `SteamiHistory<N>` garde les `N` dernières valeurs dans la mémoire du programme, sans allocation dynamique : 4 octets par valeur, plus 4. `add(v)` ajoute la plus récente ; une fois `N` valeurs gardées, chaque ajout fait oublier la plus ancienne. `size()` donne le nombre de valeurs gardées, `last()` la plus récente, `historique[0]` la plus ancienne, et `clear()` vide l'historique.
 
@@ -228,7 +228,7 @@ Depuis la version 0.41.0 de la bibliothèque, `menu()` affiche une liste dans la
 
 ![Écran rond d'une V1c pendant l'exemple ScreenMenu : Menu en haut, puis Temperature sélectionné en blanc sur une barre gris foncé, précédé d'un chevron, et en dessous Humidity, Distance, Light, Battery et Proximity en gris](/img/software/arduino/steami-board-screen-menu.jpg)
 
-Écran pendant l'exemple ScreenMenu de la bibliothèque.
+Écran pendant l'exemple ScreenMenu de la bibliothèque, dont le menu a six éléments en anglais : le croquis ci-dessus en a quatre, en français.
 
 `menu(ELEMENTS, choix)` écrit les éléments un par ligne, centrés, en gris ; l'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre gris foncé dont les bouts suivent le cercle. L'écran de 128 pixels montre 5 lignes, celui de 240 en montre 6 : une liste plus longue défile pour garder la sélection visible. Un élément trop large est coupé.
 
