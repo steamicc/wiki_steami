@@ -15,12 +15,12 @@ import TOCInline from '@theme/TOCInline';
 
 L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions](/docs/hardware/revisions)) : un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) sur une V1a ou une V1b, un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) sur une V1c. La bibliothèque STeaMi le pilote avec deux classes, qui choisissent elles-mêmes l'écran de la release : le même programme dessine la même image sur les trois cartes.
 
-- `SteamiDisplay` dessine des formes et du texte, en pixels (version 0.37.0 de la bibliothèque).
-- `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs et barres sur l'écran rond (version 0.38.0). La version 0.40.0 y ajoute les widgets ronds : jauge, boussole, montre et visages ; la version 0.41.0 le graphe, avec `SteamiHistory`, et le menu.
+- `SteamiDisplay` dessine des formes et du texte, en pixels.
+- `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs et barres sur l'écran rond, et dessine des widgets ronds : jauge, boussole, montre, visages, graphe, avec `SteamiHistory`, et menu.
 
-Depuis la version 0.40.0, le texte de l'écran de la V1c s'écrit dans la police Spleen : des caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées.
+Le texte de l'écran de la V1c s'écrit dans la police Spleen : des caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées.
 
-Avant de commencer, installer la bibliothèque **STeaMi**, version 0.41.0 ou plus récente, depuis le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./installation)). Avec une version plus ancienne, la compilation s'arrête sur `SteamiScreen.h: No such file or directory` ou sur `has no member named 'gauge'` (ou le nom d'une autre fonction), ou encore sur `'SteamiHistory' was not declared in this scope` : l'encart « Version de la bibliothèque » de [Reconnaître la carte](./carte) donne la version demandée par chaque fonction et la façon de mettre à jour. Les programmes affichent leurs messages d'erreur dans le moniteur série, à 115200 bauds.
+Avant de commencer, installer la bibliothèque **STeaMi** depuis le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./installation)). Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiScreen.h: No such file or directory`, ou sur une fonction inconnue, par exemple `has no member named 'gauge'` ou `'SteamiHistory' was not declared in this scope`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour depuis le même gestionnaire. Les programmes affichent leurs messages d'erreur dans le moniteur série, à 115200 bauds.
 
 Les exemples de la bibliothèque qui utilisent ces classes sont dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : la page [Exemples STEAMI_BOARD](./exemples/steami-board) les explique un par un, avec une photo de l'écran et un bouton pour les envoyer sur la carte.
 
@@ -107,7 +107,7 @@ Les fonctions de dessin ne corrigent jamais une couleur : sur l'écran en niveau
 `text(texte, x, y, couleur)` écrit un texte dont le coin en haut à gauche du premier caractère est `(x, y)`. Le texte n'est coupé que par les bords de l'écran, pas par le cercle. La police dépend de l'écran :
 
 - sur une V1a ou une V1b, des caractères de 8 × 8 pixels, sans les accents : `é` s'affiche `e` ;
-- sur une V1c, depuis la version 0.40.0, la police Spleen, en caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées.
+- sur une V1c, la police Spleen, en caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées.
 
 `°` est dessiné sur les deux écrans. Les lettres accentuées du français (`à`, `â`, `ç`, `é`, `è`, `ê`, `ë`, `î`, `ï`, `ô`, `ù`, `û`, `ü`, `ÿ`, ainsi que `ä` et `ö`) et leurs majuscules sont dessinées sur une V1c et ramenées à la lettre simple sur une V1a ou une V1b. Tout autre caractère s'affiche `?`.
 
@@ -119,7 +119,7 @@ ecran.text("Ligne 1", 20, 50);
 ecran.text("Ligne 2", 20, 50 + h);         // juste en dessous, sur les deux écrans
 ```
 
-`SteamiDisplay::CHAR_H`, qui vaut 8, ne donne la hauteur d'une ligne que sur l'écran de 128 pixels : depuis la version 0.40.0, utiliser `textHeight()`, qui demande cette version.
+`SteamiDisplay::CHAR_H`, qui vaut 8, ne donne la hauteur d'une ligne que sur l'écran de 128 pixels : utiliser `textHeight()`, qui donne la hauteur sur les deux écrans.
 
 Ce programme centre trois lignes, deux à l'échelle 1 et une à l'échelle 2, avec `textWidth()` et `textHeight()`, puis écrit deux textes à des positions cardinales ; il affiche aussi `maxChars()` dans le moniteur série :
 
@@ -150,7 +150,7 @@ Pour afficher une mesure sans calculer de coordonnées, `SteamiScreen` place ell
 
 <EssayerExemple id="ecran/humidite" source="sample" />
 
-`SteamiScreen` demande la version 0.38.0 de la bibliothèque. C'est une `SteamiDisplay` : `begin()`, `clear()`, `show()`, `error()`, les couleurs, le texte et les fonctions de dessin ci-dessus restent disponibles. Chaque tour de `loop()` refait toute l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, et un dessin plus tardif passe par-dessus les précédents, puis `show()` envoie l'image.
+`SteamiScreen` est une `SteamiDisplay` : `begin()`, `clear()`, `show()`, `error()`, les couleurs, le texte et les fonctions de dessin ci-dessus restent disponibles. Chaque tour de `loop()` refait toute l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, et un dessin plus tardif passe par-dessus les précédents, puis `show()` envoie l'image.
 
 Elle ajoute des fonctions qui calculent leur place à partir de la taille de l'écran :
 
@@ -168,7 +168,7 @@ Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [Sc
 
 ## Les widgets
 
-Depuis la version 0.40.0 de la bibliothèque, `SteamiScreen` dessine des widgets à la mesure de l'écran rond : une jauge, une boussole, une montre et des visages. La version 0.41.0 y ajoute un graphe et un menu. Ils se dessinent eux aussi entre `clear()` et `show()`, dans l'ordre des appels.
+`SteamiScreen` dessine aussi des widgets à la mesure de l'écran rond : une jauge, une boussole, une montre, des visages, un graphe et un menu. Ils se dessinent eux aussi entre `clear()` et `show()`, dans l'ordre des appels.
 
 ### Jauge
 
@@ -236,7 +236,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 ### Graphe et historique
 
-Depuis la version 0.41.0 de la bibliothèque, `graph()` trace la courbe des dernières mesures. Ce programme montre la pression des 30 dernières secondes :
+`graph()` trace la courbe des dernières mesures. Ce programme montre la pression des 30 dernières secondes :
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/graphe/graphe.ino
 
@@ -256,7 +256,7 @@ Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la 
 
 ### Menu
 
-Depuis la version 0.41.0 de la bibliothèque, `menu()` affiche une liste dans laquelle le D-PAD déplace la sélection :
+`menu()` affiche une liste dans laquelle le D-PAD déplace la sélection :
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/menu/menu.ino
 
