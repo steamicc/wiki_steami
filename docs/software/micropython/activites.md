@@ -95,7 +95,7 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 
 Le programme cherche d'abord un timer et un canal PWM qui acceptent la broche du servomoteur, en essayant les timers un par un, puis balaie le servomoteur de −90° à +90° par pas de 10°, revient à −90° et le ramène au centre (0°). Un servomoteur standard attend une impulsion toutes les 20 ms (50 Hz) : 1 ms pour −90°, 1,5 ms pour 0° et 2 ms pour +90°.
 
-**Matériel** : une carte (V1a, V1b ou V1c) et un servomoteur. D'après le README du programme : signal sur P11 (`DEFAULT_PIN` dans `main.py`), alimentation sur le +5V, masse sur GND.
+**Matériel** : une carte (V1a, V1b ou V1c), un servomoteur et une alimentation 5 V externe pour le servomoteur. Signal sur P11 (`DEFAULT_PIN` dans `main.py`) ; la masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. Le README du programme parle d'un +5V que la carte n'a pas sur ce connecteur : le [connecteur edge](/docs/hardware/pin-mapping/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
 
 **Ce qu'on observe** : la console suit la recherche du timer (`Essai: Timer 1 Canal 1...`), puis donne chaque angle et son rapport cyclique (`Angle:  -90° (duty: 5.0%)`) et `✓ Test réussi!`. Le servomoteur tourne d'un bout à l'autre, revient, puis se centre.
 
