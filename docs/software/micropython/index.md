@@ -7,40 +7,6 @@ sidebar_position: 3
 
 MicroPython est le langage le mieux supporté sur la carte STeaMi, avec 17 drivers couvrant tous les capteurs et périphériques.
 
-## Drivers disponibles
-
-| Driver                                                                                            | Composant                                                           | Exemples | Code source                                                                                         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| [ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)             | Accéléromètre/Gyroscope                                             | 6        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ism330dl/README.md)       |
-| [lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)               | Magnétomètre                                                        | 11       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/README.md)        |
-| [vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)               | Distance ToF                                                        | 6        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/vl53l1x/README.md)        |
-| [wsen-pads](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-pads)           | Pression (V1a, V1b)                                                 | 11       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/wsen-pads/README.md)      |
-| [wsen-hids](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-hids)           | Humidité/Température (V1a, V1b)                                     | 9        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/wsen-hids/README.md)      |
-| [apds9960](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/apds9960)             | Lumière/Geste (V1a, V1b)                                            | 5        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/README.md)       |
-| [ssd1327](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327)               | Écran OLED (V1a, V1b)                                               | 16       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ssd1327/README.md)        |
-| [mcp23009e](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e)           | Boutons/GPIO                                                        | 11       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/mcp23009e/README.md)      |
-| [bq27441](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bq27441)               | Jauge batterie                                                      | 5        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bq27441/README.md)        |
-| [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) | Pont I2C du DAPLink (config zone, version du firmware)              | 2        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/README.md) |
-| [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash)   | Fichier sur le disque USB (flash externe)                           | 7        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_flash/README.md)  |
-| [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config)   | Config persistante                                                  | 8        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md)  |
-| [gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01)                 | Écran rond TFT (V1c)                                                | 10       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md)         |
-| [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen)   | Écran, même programme sur V1a, V1b et V1c (`steami.Screen`)         | 12       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md)  |
-| [bme280](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bme280)                 | Pression/Humidité/Température (V1c)                                 | 2        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bme280/README.md)         |
-| [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)             | Microphone PDM (`steami.Microphone`)                                | 1        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/im34dt05/README.md)       |
-| [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)                 | Carte : détection de la release, fonctions communes (V1a, V1b, V1c) | 17       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md)         |
-
-## Conventions API des drivers
-
-Tous les drivers suivent des [**conventions standardisées**](./conventions) (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)) :
-
-- **Initialisation** : `sensor = Driver(i2c)` avec `i2c = I2C(1)`
-- **Méthodes** : `device_id()`, `power_on()`, `power_off()`, `read()`, `data_ready()`
-- **Mesures** : `temperature()`, `pressure_hpa()`, `acceleration_g()`, `<mesure>_raw()`
-- **Réveil automatique** : si le capteur est en power-down, le driver déclenche une mesure one-shot à la lecture
-- **Calibration** : `set_temp_offset()`, `calibrate_temperature()` (deux points)
-
-[**Voir les conventions détaillées →**](./conventions)
-
 ## Par où commencer
 
 Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
@@ -62,6 +28,40 @@ Pour aller plus loin :
 - [**Outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), IDE en ligne avec programmation par blocs.
 - [**Sujets avancés**](./avance) : mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`.
 - [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
+
+## Drivers disponibles
+
+| Driver                                                                                            | Composant                                                           | Exemples                                       | Code source                                                                                         |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)             | Accéléromètre/Gyroscope                                             | [Voir les exemples](./exemples/ism330dl)       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ism330dl/README.md)       |
+| [lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)               | Magnétomètre                                                        | [Voir les exemples](./exemples/lis2mdl)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/README.md)        |
+| [vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)               | Distance ToF                                                        | [Voir les exemples](./exemples/vl53l1x)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/vl53l1x/README.md)        |
+| [wsen-pads](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-pads)           | Pression (V1a, V1b)                                                 | [Voir les exemples](./exemples/wsen-pads)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/wsen-pads/README.md)      |
+| [wsen-hids](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-hids)           | Humidité/Température (V1a, V1b)                                     | [Voir les exemples](./exemples/wsen-hids)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/wsen-hids/README.md)      |
+| [apds9960](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/apds9960)             | Lumière/Geste (V1a, V1b)                                            | [Voir les exemples](./exemples/apds9960)       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/README.md)       |
+| [ssd1327](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327)               | Écran OLED (V1a, V1b)                                               | [Voir les exemples](./exemples/ssd1327)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ssd1327/README.md)        |
+| [mcp23009e](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e)           | Boutons/GPIO                                                        | [Voir les exemples](./exemples/mcp23009e)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/mcp23009e/README.md)      |
+| [bq27441](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bq27441)               | Jauge batterie                                                      | [Voir les exemples](./exemples/bq27441)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bq27441/README.md)        |
+| [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) | Pont I2C du DAPLink (config zone, version du firmware)              | [Voir les exemples](./exemples/daplink-bridge) | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/README.md) |
+| [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash)   | Fichier sur le disque USB (flash externe)                           | [Voir les exemples](./exemples/daplink-flash)  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_flash/README.md)  |
+| [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config)   | Config persistante                                                  | [Voir les exemples](./exemples/steami-config)  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md)  |
+| [gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01)                 | Écran rond TFT (V1c)                                                | [Voir les exemples](./exemples/gc9a01)         | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md)         |
+| [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen)   | Écran, même programme sur V1a, V1b et V1c (`steami.Screen`)         | [Voir les exemples](./exemples/steami-screen)  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md)  |
+| [bme280](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bme280)                 | Pression/Humidité/Température (V1c)                                 | [Voir les exemples](./exemples/bme280)         | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bme280/README.md)         |
+| [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)             | Microphone PDM (`steami.Microphone`)                                | [Voir les exemples](./exemples/imp34dt05)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/im34dt05/README.md)       |
+| [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)                 | Carte : détection de la release, fonctions communes (V1a, V1b, V1c) | [Voir les exemples](./exemples/steami-board)   | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md)         |
+
+## Conventions API des drivers
+
+Tous les drivers suivent des [**conventions standardisées**](./conventions) (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)) :
+
+- **Initialisation** : `sensor = Driver(i2c)` avec `i2c = I2C(1)`
+- **Méthodes** : `device_id()`, `power_on()`, `power_off()`, `read()`, `data_ready()`
+- **Mesures** : `temperature()`, `pressure_hpa()`, `acceleration_g()`, `<mesure>_raw()`
+- **Réveil automatique** : si le capteur est en power-down, le driver déclenche une mesure one-shot à la lecture
+- **Calibration** : `set_temp_offset()`, `calibrate_temperature()` (deux points)
+
+[**Voir les conventions détaillées →**](./conventions)
 
 ## Voir aussi
 

@@ -99,7 +99,7 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 - **Interface** : I2C
 - **Boîtier** : 8-SMD
 
-Pour la V1a, ces capteurs figurent dans la nomenclature de l'indice A, qui liste aussi le BME280 et le BNO055 : les capteurs réellement montés restent à confirmer (voir [Révisions](../hardware/revisions#capteurs-internes)).
+Les V1a et V1b embarquent le WSEN-PADS, le WSEN-HIDS et l'APDS-9960. Le BME280 et le BNO055 figurent dans la nomenclature de l'indice A comme variantes du schéma et ne sont pas montés sur les V1a de série (voir [Révisions](../hardware/revisions#capteurs-internes)).
 
 </Release>
 <Release releases="v1c">

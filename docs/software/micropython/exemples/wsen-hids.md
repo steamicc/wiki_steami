@@ -24,7 +24,7 @@ Le WSEN-HIDS n'est **pas monté sur la V1c** : le BME280 y mesure l'humidité et
 WSENHIDSCommunicationError: Unable to read register 0x0F
 ```
 
-Les exemples de cette page sont donc faits pour les **V1a et V1b** : le WSEN-HIDS équipe la V1b ; pour la V1a, il figure dans la nomenclature, mais son montage reste à confirmer. Les exemples du BME280 en sont les équivalents pour la V1c (voir [Température, humidité, pression](../capteurs/environnement)).
+Le WSEN-HIDS équipe les **V1a et V1b**. Les exemples du BME280 en sont les équivalents pour la V1c (voir [Température, humidité, pression](../capteurs/environnement)).
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-hids/examples`}><code>lib/wsen-hids/examples</code></a>, à la version <code>{micropython.version}</code> que suit ce wiki. Ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire l'humidité et la température, avec les classes `Humidity` et `Temperature` de la couche `steami`, qui marchent sur toutes les releases ; ici, les exemples utilisent directement le driver du composant.
 

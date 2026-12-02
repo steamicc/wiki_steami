@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Sur une **V1c**, la seule release distribuée aujourd'hui, le WSEN-PADS n'est pas monté : la pression y est mesurée par le BME280. Les dix exemples de cette page s'y arrêtent dès la création du driver, sur l'erreur `WSENPADSDeviceNotFound: WSEN-PADS not found at I2C address 0x5D`. Ce n'est pas une panne : le composant est simplement absent. Le WSEN-PADS (repère U12) équipe la **V1b** ; il figure aussi dans la nomenclature de la **V1a**, où son montage reste à confirmer (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Ces exemples ne s'adressent donc qu'à une V1a ou une V1b. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Capteur de pression — WSEN-PADS](/docs/hardware/main-components/sensors/wsen-pads).
+Sur une **V1c**, la seule release distribuée aujourd'hui, le WSEN-PADS n'est pas monté : la pression y est mesurée par le BME280. Les dix exemples de cette page s'y arrêtent dès la création du driver, sur l'erreur `WSENPADSDeviceNotFound: WSEN-PADS not found at I2C address 0x5D`. Ce n'est pas une panne : le composant est simplement absent. Le WSEN-PADS (repère U12) équipe les **V1a et V1b** (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Ces exemples ne s'adressent donc qu'à une V1a ou une V1b. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Capteur de pression — WSEN-PADS](/docs/hardware/main-components/sensors/wsen-pads).
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-pads/examples`}><code>lib/wsen-pads/examples</code></a>. Ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Un seul, [`weather_station.py`](#weather_station), écrit sur la carte : il efface le fichier du disque USB pour y enregistrer ses mesures. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire la pression, avec la classe `Pressure` de la couche `steami`, qui marche aussi sur une V1c ; ici, les exemples utilisent directement le driver du composant.
 
@@ -213,7 +213,7 @@ La référence est mesurée une seule fois, au démarrage. Si la pression extér
 
 ## `weather_station.py` {#weather_station}
 
-Cet exemple combine le capteur et le [fichier du disque USB](../stockage#le-fichier-du-disque-usb) de la carte, celui du lecteur **STEAMI** : il enregistre la température et la pression toutes les 5 secondes dans un fichier CSV. Il demande un WSEN-PADS, donc une V1b (son montage sur la V1a reste à confirmer), et un pont DAPLink qui répond sur le bus I²C interne, ce qui n'est pas garanti sur une V1a (voir [Bus interne (I2C1)](../communication#bus-interne-i2c1)).
+Cet exemple combine le capteur et le [fichier du disque USB](../stockage#le-fichier-du-disque-usb) de la carte, celui du lecteur **STEAMI** : il enregistre la température et la pression toutes les 5 secondes dans un fichier CSV. Il faut une V1a ou une V1b pour le WSEN-PADS. L’enregistrement demande aussi un pont DAPLink qui répond sur le bus I²C interne, dont la compatibilité avec cet exemple reste à vérifier sur ces deux révisions (voir [Exemples DAPLINK_FLASH](./daplink-flash)).
 
 :::warning
 
