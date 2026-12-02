@@ -140,7 +140,7 @@ Le bouton carré rouge de la barre de débogage arrête la session.
 
 ### `Error: unable to find CMSIS-DAP device` sous Linux
 
-Il manque les règles `udev` qui donnent accès à l'interface du DAPLink. La procédure est décrite dans la section [Troubleshooting uploads](https://github.com/steamicc/arduino-steami-lib#troubleshooting-uploads) du dépôt arduino-steami-lib. En attendant, le [téléversement par le disque STEAMI](#téléverser-par-le-disque-steami) fonctionne sans réglage.
+Il manque les règles `udev` qui donnent accès à l'interface du DAPLink. La procédure est décrite sur la page [Linux : accès à la carte](../../linux-udev). En attendant, le [téléversement par le disque STEAMI](#téléverser-par-le-disque-steami) fonctionne sans réglage.
 
 ### `Unknown board ID 'steami'`
 

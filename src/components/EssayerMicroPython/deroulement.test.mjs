@@ -1173,6 +1173,7 @@ test('traduireMessageCarte : les messages des pages Arduino reformulés pour Mic
   assert.equal(traduireMessageCarte(MESSAGE_DEBRANCHEE), TEXTE_CARTE_PERDUE);
   assert.equal(traduireMessageCarte(acces), TEXTE_ACCES_REFUSE_MICROPYTHON);
   assert.match(TEXTE_ACCES_REFUSE_MICROPYTHON, /udev/);
+  assert.match(TEXTE_ACCES_REFUSE_MICROPYTHON, /« Linux : accès à la carte »/);
   assert.match(TEXTE_ACCES_REFUSE_MICROPYTHON, /Thonny/);
   assert.match(traduireMessageCarte(messageFrancais(new Error('Flash error'))), /^L'installation/);
   assert.match(traduireMessageCarte(MESSAGE_FLASH_EN_COURS), /^Installation en cours/);

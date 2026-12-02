@@ -28,7 +28,7 @@ Les captures ont été prises avec MicroPython v0.29.0, avant une retouche de l'
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
 - un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote).
 
-Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Accès à la carte refusé](./essayer#accès-à-la-carte-refusé)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
+Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
 ## 1. Brancher la carte
 
