@@ -34,52 +34,11 @@ Le détail du format est donné dans [DAPLink — Format JSON de la config zone]
 
 `Steami.loadConfig()` renvoie la configuration de la carte, lue au premier appel, ou `nullptr` si le firmware DAPLink n'a pas de zone de configuration (les anciens firmwares) ou si la zone est illisible. D'après la documentation de la bibliothèque, elle marche aussi quand la release a été forcée (à confirmer sur la carte). Ce programme ne modifie rien :
 
-```cpp sample=stockage/lire-configuration
-#include <SteamiBoard.h>
-#include <SteamiConfig.h>
+```cpp file=.external/arduino-steami-sample/examples/stockage/lire-configuration/lire-configuration.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin();  // reconnaît la release, au besoin par la zone de configuration
-
-  SteamiConfig* config = Steami.loadConfig();
-  if (config == nullptr) {
-    Serial.println("Pas de zone de configuration : mettre à jour le DAPLINK");
-    return;
-  }
-
-  String nom;
-  if (config->boardName(nom)) {
-    Serial.print("Nom de la carte : ");
-    Serial.println(nom);
-  } else {
-    Serial.println("Nom de la carte : (aucun)");
-  }
-
-  int32_t revision;
-  if (config->boardRevision(revision)) {
-    Serial.print("Code de révision : ");
-    Serial.println(revision);
-  } else {
-    Serial.println("Code de révision : (aucun)");
-  }
-
-  Serial.print("Release : ");
-  Serial.print(Steami.releaseName());
-  Serial.print(" - trouvée par : ");
-  if (Steami.origin() == SteamiOrigin::CONFIG) {
-    Serial.println("config");
-  } else if (Steami.origin() == SteamiOrigin::PROBE) {
-    Serial.println("probe");
-  } else if (Steami.origin() == SteamiOrigin::NONE) {
-    Serial.println("inconnue");
-  } else {
-    Serial.println("forcée");
-  }
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="stockage/lire-configuration" source="sample" />
 
 `boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](./carte#comment-la-carte-est-reconnue)).
 
@@ -101,111 +60,33 @@ L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : r
 <ReleaseTabs>
 <Release releases="v1a">
 
-```cpp sample=stockage/modifier-configuration-v1a confirm="Réécrit toute la zone de configuration : code de révision 111 (V1a) et nom STeaMi-07"
-#include <SteamiBoard.h>
-#include <SteamiConfig.h>
+```cpp file=.external/arduino-steami-sample/examples/stockage/modifier-configuration-v1a/modifier-configuration-v1a.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin();
-
-  SteamiConfig* config = Steami.loadConfig();
-  if (config == nullptr) {
-    Serial.println("Pas de zone de configuration : mettre à jour le DAPLINK");
-    return;
-  }
-
-  int32_t avant;
-  if (config->boardRevision(avant)) {
-    Serial.print("Avant : ");
-    Serial.println(avant);
-  }
-  config->setBoardRevision(111);  // V1a de série
-  config->setBoardName("STeaMi-07");
-  if (config->save()) {  // réécrit toute la zone
-    Serial.println("Enregistré");
-  } else {
-    Serial.print("Échec : ");
-    Serial.println(SteamiConfig::saveErrorText(config->lastSaveError()));
-  }
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="stockage/modifier-configuration-v1a" source="sample" confirmation="Réécrit toute la zone de configuration : code de révision 111 (V1a) et nom STeaMi-07" />
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1a (read from the board config, revision 111)`.
 
 </Release>
 <Release releases="v1b">
 
-```cpp sample=stockage/modifier-configuration-v1b confirm="Réécrit toute la zone de configuration : code de révision 121 (V1b) et nom STeaMi-07"
-#include <SteamiBoard.h>
-#include <SteamiConfig.h>
+```cpp file=.external/arduino-steami-sample/examples/stockage/modifier-configuration-v1b/modifier-configuration-v1b.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin();
-
-  SteamiConfig* config = Steami.loadConfig();
-  if (config == nullptr) {
-    Serial.println("Pas de zone de configuration : mettre à jour le DAPLINK");
-    return;
-  }
-
-  int32_t avant;
-  if (config->boardRevision(avant)) {
-    Serial.print("Avant : ");
-    Serial.println(avant);
-  }
-  config->setBoardRevision(121);  // V1b de série
-  config->setBoardName("STeaMi-07");
-  if (config->save()) {  // réécrit toute la zone
-    Serial.println("Enregistré");
-  } else {
-    Serial.print("Échec : ");
-    Serial.println(SteamiConfig::saveErrorText(config->lastSaveError()));
-  }
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="stockage/modifier-configuration-v1b" source="sample" confirmation="Réécrit toute la zone de configuration : code de révision 121 (V1b) et nom STeaMi-07" />
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1b (read from the board config, revision 121)`.
 
 </Release>
 <Release releases="v1c">
 
-```cpp sample=stockage/modifier-configuration-v1c confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c de série ; un prototype a le code 130) et nom STeaMi-07"
-#include <SteamiBoard.h>
-#include <SteamiConfig.h>
+```cpp file=.external/arduino-steami-sample/examples/stockage/modifier-configuration-v1c/modifier-configuration-v1c.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin();
-
-  SteamiConfig* config = Steami.loadConfig();
-  if (config == nullptr) {
-    Serial.println("Pas de zone de configuration : mettre à jour le DAPLINK");
-    return;
-  }
-
-  int32_t avant;
-  if (config->boardRevision(avant)) {
-    Serial.print("Avant : ");
-    Serial.println(avant);
-  }
-  config->setBoardRevision(131);  // V1c de série
-  config->setBoardName("STeaMi-07");
-  if (config->save()) {  // réécrit toute la zone
-    Serial.println("Enregistré");
-  } else {
-    Serial.print("Échec : ");
-    Serial.println(SteamiConfig::saveErrorText(config->lastSaveError()));
-  }
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="stockage/modifier-configuration-v1c" source="sample" confirmation="Réécrit toute la zone de configuration : code de révision 131 (V1c de série ; un prototype a le code 130) et nom STeaMi-07" />
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from the board config, revision 131)`.
 
@@ -229,37 +110,11 @@ Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) s
 
 `SteamiConfig::saveErrorMayHaveEmptiedZone()` renvoie `true` pour les deux dernières : le code de révision, le nom et les calibrations enregistrés peuvent alors être perdus. La copie en mémoire les garde encore : appeler de nouveau `save()` avant la fin du programme peut les réécrire. Ce programme essaie jusqu'à trois fois, et s'arrête dès que la zone n'a pas été touchée.
 
-```cpp sample=stockage/echec-enregistrement confirm="Réécrit toute la zone de configuration : nom STeaMi-07"
-#include <SteamiBoard.h>
-#include <SteamiConfig.h>
+```cpp file=.external/arduino-steami-sample/examples/stockage/echec-enregistrement/echec-enregistrement.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin();
-
-  SteamiConfig* config = Steami.loadConfig();
-  if (config == nullptr) {
-    Serial.println("Pas de zone de configuration : mettre à jour le DAPLINK");
-    return;
-  }
-
-  config->setBoardName("STeaMi-07");
-  for (int essai = 1; essai <= 3; essai++) {
-    if (config->save()) {
-      Serial.println("Enregistré");
-      break;
-    }
-    SteamiConfig::SaveError erreur = config->lastSaveError();
-    Serial.print("Échec : ");
-    Serial.println(SteamiConfig::saveErrorText(erreur));
-    if (!SteamiConfig::saveErrorMayHaveEmptiedZone(erreur)) {
-      break;  // la zone n'a pas été touchée : inutile de réessayer
-    }
-  }
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="stockage/echec-enregistrement" source="sample" confirmation="Réécrit toute la zone de configuration : nom STeaMi-07" />
 
 Deux précautions évitent d'écrire par-dessus une zone mal lue :
 
@@ -274,38 +129,11 @@ La zone de configuration peut garder une calibration pour plusieurs capteurs : l
 
 Les classes de mesure (`SteamiTemperature`, `SteamiAccelerometer`, `SteamiMagnetometer`…) appliquent ces calibrations automatiquement, une fois par composant, dans `begin()` ou à la première mesure, même quand la release est forcée : le programme n'a rien à faire. `Steami.printInfo()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Il n'a pas de ligne pour le microphone, qui n'est pas sur le bus I²C : `Steami.calibrated(SteamiChip::IMP34DT05)` indique si la calibration `mi` a été appliquée. Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des composants.
 
-```cpp sample=stockage/calibration-appliquee
-#include <SteamiBoard.h>
-#include <SteamiTemperature.h>
-#include <SteamiAccelerometer.h>
-#include <SteamiMagnetometer.h>
+```cpp file=.external/arduino-steami-sample/examples/stockage/calibration-appliquee/calibration-appliquee.ino
 
-SteamiTemperature temperature;
-SteamiAccelerometer accelerometre;
-SteamiMagnetometer magnetometre;
-
-void afficher(const char* nom, SteamiVector v) {
-  Serial.print(nom);
-  Serial.print(v.x);
-  Serial.print(" ");
-  Serial.print(v.y);
-  Serial.print(" ");
-  Serial.println(v.z);
-}
-
-void setup() {
-  Serial.begin(115200);
-
-  Serial.print("Température : ");
-  Serial.print(temperature.read());
-  Serial.println(" °C");
-  afficher("Accélération : ", accelerometre.read());
-  afficher("Champ magnétique : ", magnetometre.read());
-  Steami.printInfo();
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="stockage/calibration-appliquee" source="sample" />
 
 Sans zone de configuration, ou sans calibration pour un composant, les mesures ne changent pas. Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire())`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de mesure, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
