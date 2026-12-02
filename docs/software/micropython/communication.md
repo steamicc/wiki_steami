@@ -41,11 +41,7 @@ Les noms des UART suivent les nets du schéma, pas les périphériques : `UART("
 
 Le [fichier des broches](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/pins.csv) du firmware donne aussi un nom à chaque broche de ces bus, à passer à `Pin()` : `I2C_EXT_SCL`, `I2C_EXT_SDA`, `SPI_EXT_SCK`, `SPI_EXT_MISO`, `SPI_EXT_MOSI`, `JACDAC_DATA_TX`, `JACDAC_DATA_RX`, ainsi que `P0` à `P16` pour les broches du [connecteur edge](/docs/hardware/pin-mapping/edge-connector).
 
-:::caution P19 et P20
-
-Dans ce fichier, `Pin("P19")` désigne PC1 (SDA) et `Pin("P20")` PC0 (SCL). Le schéma de la carte fait l'inverse : la broche P19 du connecteur edge porte SCL (PC0) et P20 porte SDA (PC1). Pour ces deux broches, utiliser les noms `I2C_EXT_SCL` et `I2C_EXT_SDA`, ou simplement `I2C(3)`.
-
-:::
+Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), comme sur le micro:bit : `Pin("P19")` et `Pin("P20")` désignent ces contacts, et le bus est `I2C(3)` ou `I2C("I2CEXT")`.
 
 ## Bluetooth Low Energy
 

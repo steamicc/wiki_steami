@@ -397,7 +397,7 @@ Le connecteur edge, au format micro:bit, expose les broches `P0` à `P16` du mic
 Quelques broches sont déjà utilisées sur la carte :
 
 - **P5 et P11** sont les broches des boutons A et B (PA7 et PA8), avec leurs résistances de tirage sur la carte : un appui sur le bouton met la broche à 0. Ne pas les utiliser en sortie, ni dans un programme qui utilise `Buttons`.
-- **P13, P14 et P15** portent le bus SPI externe, **P19 et P20** le bus I²C externe : voir [Communication](./communication). Pour P19 et P20, utiliser les noms `I2C_EXT_SCL` et `I2C_EXT_SDA` (voir [P19 et P20](./communication#les-liaisons-de-la-carte)).
+- **P13, P14 et P15** portent le bus SPI externe, **P19 et P20** le bus I²C externe : voir [Communication](./communication).
 
 ### Sortie numérique
 
