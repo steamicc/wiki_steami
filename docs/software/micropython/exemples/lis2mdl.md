@@ -16,13 +16,13 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le LIS2MDL est monté sur les trois releases de la carte, **V1c, V1b et V1a** (voir [Révisions de la carte](/docs/hardware/revisions)) : les onze exemples de cette page mesurent sur toutes les cartes. `tilt_compensated_heading.py` lit aussi l'accéléromètre ISM330DL, monté lui aussi sur les trois releases (voir [Mouvement](../capteurs/mouvement)). `compass_display.py` dessine une boussole sur l'écran avec `steami.Screen`, qui pilote l'écran rond GC9A01 de la V1c comme l'écran SSD1327 des V1a et V1b (voir [Écran](../ecran)). `field_logger.py` enregistre ses mesures dans le fichier du disque USB, par l'intermédiaire du DAPLink, dont le raccordement au bus I²C interne n'est pas établi sur la V1a (voir [Indices du circuit imprimé](/docs/hardware/revisions#indices-du-circuit-imprimé)). Les dix exemples autres que `compass_display.py` n'utilisent pas l'écran : il garde l'image du programme précédent, ce qui n'est pas une panne. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Magnétomètre — LIS2MDL](/docs/hardware/main-components/sensors/lis2mdl).
+Le LIS2MDL est monté sur les trois releases de la carte, **V1c, V1b et V1a** (voir [Révisions de la carte](/docs/hardware/revisions)) : les onze exemples de cette page mesurent sur toutes les cartes. `tilt_compensated_heading.py` lit aussi l'accéléromètre ISM330DL, monté lui aussi sur les trois releases (voir [Mouvement](../capteurs/mouvement)). `compass_display.py` dessine une boussole sur l'écran avec `steami.Screen`, qui pilote l'écran rond GC9A01 de la V1c comme l'écran SSD1327 des V1a et V1b (voir [Écran](../ecran)). `field_logger.py` enregistre ses mesures dans le fichier du disque USB, par l'intermédiaire du DAPLink. Sur la V1a, le bus I²C interne arrive au STM32F103 du DAPLink par d'autres broches que sur les V1b et V1c (voir [Bus I2C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1)) : le fonctionnement de cet exemple sur une V1a n'a pas été vérifié. Les dix exemples autres que `compass_display.py` n'utilisent pas l'écran : il garde l'image du programme précédent, ce qui n'est pas une panne. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Magnétomètre — LIS2MDL](/docs/hardware/main-components/sensors/lis2mdl).
 
 Le capteur mesure tout le champ qui le traverse, pas seulement celui de la Terre : celui des pièces aimantées de la carte elle-même, des aimants, des objets en fer ou en acier et des câbles proches s'y ajoute. Sans calibration, une V1c posée à plat a ainsi lu environ 182 µT au total avec le croquis Arduino [BasicReader](../../arduino/exemples/lis2mdl#basicreader), qui lit le même capteur avec la même conversion. C'est pourquoi les quatre exemples qui calculent un cap, `compass_display.py`, `calibrate_2d.py`, `magnet_compass.py` et `tilt_compensated_heading.py`, commencent par une **calibration**, qui mesure ce champ propre à la carte pour le retirer. `magnet_fieldForce.py` fait la même calibration, sans s'en servir ; les autres exemples affichent ou enregistrent le champ sans calibration.
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/lis2mdl/examples`}><code>lib/lis2mdl/examples</code></a>. Ils écrivent leurs messages en anglais, sauf `magnet_fieldForce.py` et `magnet_compass.py`, qui écrivent `Champ magnétique :` et `Cap:`, et notent les degrés Celsius `C`, sans le signe °. La page [Boussole](../capteurs/boussole) donne la façon la plus simple de lire le cap et le champ, avec les classes `Compass` et `Magnetometer` de la couche `steami`, qui appliquent d'elles-mêmes une calibration enregistrée sur la carte ; ici, les exemples créent leur propre driver, `LIS2MDL(I2C(1))`, qui ne la reçoit pas.
+Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/lis2mdl/examples`}><code>lib/lis2mdl/examples</code></a>. Ils écrivent leurs messages en anglais, sauf `magnet_fieldForce.py` et `magnet_compass.py`, qui écrivent `Champ magnétique :` et `Cap:`. Les exemples qui affichent la température notent les degrés Celsius `C`, sans le signe °. La page [Boussole](../capteurs/boussole) donne la façon la plus simple de lire le cap et le champ, avec les classes `Compass` et `Magnetometer` de la couche `steami`, qui appliquent d'elles-mêmes une calibration enregistrée sur la carte ; ici, les exemples créent leur propre driver, `LIS2MDL(I2C(1))`, qui ne la reçoit pas.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Seul `field_logger.py` s'arrête de lui-même, au bout d'une minute ; les dix autres tournent jusqu'à un clic sur **Arrêter**, qui interrompt le programme comme Ctrl-C, puis redémarre MicroPython. Le message `Press Ctrl+C to stop.` de certains exemples vise Thonny ou `mpremote` : depuis le wiki, cliquer sur **Arrêter**. `field_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
+Seul `field_logger.py` s'arrête de lui-même, au bout d'une minute : c'est le seul exemple de la page qui a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)), et ce bouton demande une confirmation, car le programme écrit dans le fichier du disque USB de la carte. Les dix autres tournent sans fin, jusqu'à un Ctrl-C : ils n'ont pas de bouton. Pour les lancer, copier le programme dans [Thonny](../outils/thonny), ou l'enregistrer dans un fichier et le lancer avec [`mpremote run`](../outils/mpremote) ; Ctrl-C les arrête, comme l'annonce le message `Press Ctrl+C to stop.` de certains d'entre eux.
 
 ## Le driver en bref
 
@@ -50,7 +50,7 @@ Pour la boussole :
 - `calibrate_minmax_2d(samples, delay_ms)` et `calibrate_minmax_3d(samples, delay_ms)` calibrent le capteur pendant que la carte tourne, en relevant le minimum et le maximum de chaque axe. Ils rangent le résultat dans des attributs du driver, `x_off`, `y_off`, `z_off` (le décalage de chaque axe, en unités brutes) et `x_scale`, `y_scale`, `z_scale` (l'échelle de chaque axe) ; la version 2D ne touche pas à ceux de z. La calibration reste en mémoire vive : elle se perd au redémarrage du programme. Sans paramètres, `calibrate_minmax_2d()` lit 300 mesures et `calibrate_minmax_3d()` 600, une toutes les 20 ms. Si une lecture échoue, la calibration lève une `OSError` sans rien changer : la calibration précédente est gardée. [`calibrate_2d.py`](#magneticcalibration) et [`magnet_compass.py`](#magnetcompass) détaillent ce que chacune corrige. `read_calibration()` renvoie les six valeurs, et `set_calibrate_step()` les remplace.
 - `heading_flat_only()` lit le champ, lui applique la calibration et renvoie le **cap** de la carte posée à plat, en degrés : 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord magnétique, puis 90 à l'est, 180 au sud et 270 à l'ouest, jamais 360. D'après un commentaire du driver, cette convention a été mesurée sur une V1c.
 - `direction_label(cap)` renvoie la direction la plus proche parmi huit, `N`, `NE`, `E`, `SE`, `S`, `SW`, `W` et `NW` (W pour _west_, l'ouest). Chacune couvre 45° centrés sur elle : `N` va de 337,5° à 22,5°.
-- `set_heading_filter(alpha)` lisse le cap renvoyé par `heading_flat_only()` : voir [`tilt_compensated_heading.py`](#tiltcompensatedheading).
+- `set_heading_filter(alpha)` lisse le cap renvoyé par `heading_flat_only()` et par `heading_with_tilt_compensation()` : voir [`tilt_compensated_heading.py`](#tiltcompensatedheading).
 - `heading_with_tilt_compensation(lire_accel)` donne le même cap, corrigé de l'inclinaison de la carte, à partir de l'accélération mesurée par l'ISM330DL, en g : `lire_accel` est une fonction qui renvoie cette accélération (voir [`tilt_compensated_heading.py`](#tiltcompensatedheading)).
 - `set_declination(degres)` ajoute au cap la déclinaison magnétique du lieu, pour viser le nord géographique, et `set_heading_offset(degres)` un décalage choisi ; les exemples ne s'en servent pas.
 
@@ -60,7 +60,7 @@ Le capteur peut signaler chaque nouvelle mesure sur une ligne d'interruption rel
 
 **Ce qu'on observe** : la console écrit `LIS2MDL basic read example` et `Press Ctrl+C to stop.`, puis deux lignes par seconde, de la forme `Magnetic field: X=… uT  Y=… uT  Z=… uT  Temp=… C` : le champ sur x, y et z en µT et la température du capteur en °C, chaque nombre avec deux décimales. Quand on tourne la carte, les trois composantes changent ; quand on approche un aimant, elles bondissent.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/basic_read.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/basic_read.py norun
 
 ```
 
@@ -74,7 +74,7 @@ Ces valeurs ne sont pas calibrées : elles contiennent le champ propre de la car
 
 **Matériel** : un aimant.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/magnet_fieldForce.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/magnet_fieldForce.py norun
 
 ```
 
@@ -86,13 +86,13 @@ C'est l'équivalent du croquis Arduino [MagnetFieldForce](../../arduino/exemples
 
 **Ce qu'on observe** : la console écrit `Field map example` et `Move the board around and watch how the field changes.`, puis une ligne de titres soulignée de tirets, et deux lignes par seconde. Chaque ligne donne, en µT, le champ sur x, y et z, son intensité (colonne `|B|(uT)`), puis pour chaque axe l'intervalle `[min, max]` des valeurs vues depuis le lancement (colonnes `X range`, `Y range` et `Z range`). Carte immobile, les intervalles restent étroits. En tournant la carte lentement dans tous les sens, ils s'élargissent, puis cessent de grandir quand chaque axe a vu son minimum et son maximum.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/field_map.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/field_map.py norun
 
 ```
 
 **Comment ça marche** : c'est l'équivalent du croquis Arduino [FieldMap](../../arduino/exemples/lis2mdl#fieldmap). Toutes les 500 ms, le programme lit le champ avec `magnetic_field_ut()` et calcule lui-même l'intensité, √(x² + y² + z²), à partir de ces trois valeurs : contrairement à `magnitude_ut()`, il ne refait pas de lecture. `update_minmax()` renvoie le nouveau minimum et le nouveau maximum d'un axe. Ils partent de 10⁹ et de −10⁹ : la première mesure les remplace tous les deux. Les colonnes sont alignées par les largeurs données à `format()`, comme `{:8.2f}` (8 caractères, 2 décimales). Une lecture qui échoue arrête le programme sur une `OSError`.
 
-Ces minimums et maximums sont ceux que relève `calibrate_minmax_3d()` (voir [`magnet_compass.py`](#magnetcompass)), ici en µT. Une fois la carte tournée dans tous les sens, le milieu de chaque intervalle est le décalage dû au champ propre de la carte sur cet axe, et la moitié de sa largeur est à peu près l'intensité du champ terrestre. Les valeurs n'étant pas calibrées, les intervalles ne sont donc pas centrés sur 0. Pour repartir d'intervalles vides, cliquer sur **Arrêter**, puis relancer le programme.
+Ces minimums et maximums sont ceux que relève `calibrate_minmax_3d()` (voir [`magnet_compass.py`](#magnetcompass)), ici en µT. Une fois la carte tournée dans tous les sens, le milieu de chaque intervalle est le décalage dû au champ propre de la carte sur cet axe, et la moitié de sa largeur est à peu près l'intensité du champ terrestre. Les valeurs n'étant pas calibrées, les intervalles ne sont donc pas centrés sur 0. Pour repartir d'intervalles vides, arrêter le programme avec Ctrl-C, puis le relancer.
 
 ## `field_logger.py` {#fieldlogger}
 
@@ -118,7 +118,7 @@ La constante `ERASE_FLASH_ON_START` vaut `False`. En la passant à `True` dans u
 
 **Ce qu'on observe** : la console écrit `Low-power one-shot example`, `The sensor stays in idle mode between readings.` et `One sample every 10 seconds.`. Dix secondes plus tard, puis toutes les dix secondes environ, elle écrit une ligne `One-shot read:` avec le champ sur x, y et z (`X=`, `Y=`, `Z=`) et son intensité (`|B|=`) en µT, la température du capteur (`Temp=`) en °C, chaque nombre avec deux décimales, puis la mémoire vive libre (`Free mem=`), en octets.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/low_power_one_shot.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/low_power_one_shot.py norun
 
 ```
 
@@ -130,11 +130,11 @@ Entre deux lectures, le capteur ne mesure pas : c'est l'intérêt de ce mode pou
 
 ## `metal_detector.py` {#metaldetector}
 
-**Ce qu'on observe** : la console écrit `LIS2MDL metal detector example` et `Keep the board away from metal during baseline capture.` ; pendant un peu plus de trois secondes, la carte doit rester immobile, loin de tout objet métallique. Elle écrit ensuite le champ de référence, `Baseline magnitude: … uT`, puis `Move a metal object near the sensor.` et `Press Ctrl+C to stop.`. Ensuite, environ cinq fois par seconde, elle écrit une ligne `CLEAR` avec l'intensité du champ (`|B|=`), l'écart à la référence (`delta=`), en µT, et une barre de 20 caractères, par exemple `[--------------------]`. Quand on approche un aimant ou un objet en fer ou en acier (ciseaux, tournevis) tout près de la carte, l'écart grandit ; à partir de 8 µT, les lignes commencent par `ALERT`, la barre se remplit de `#` et le buzzer bipe, d'autant plus aigu et plus long que l'écart est grand.
+**Ce qu'on observe** : la console écrit `LIS2MDL metal detector example` et `Keep the board away from metal during baseline capture.` ; pendant un peu plus de trois secondes, la carte doit rester immobile, loin de tout objet métallique. Elle écrit ensuite le champ de référence, `Baseline magnitude: … uT`, puis `Move a metal object near the sensor.` et `Press Ctrl+C to stop.`. Ensuite, environ cinq fois par seconde, elle écrit une ligne `CLEAR` avec l'intensité du champ (`|B|=`), l'écart à la référence (`delta=`), en µT, et une barre de 20 caractères, par exemple `[--------------------]`, qui se remplit de `#` en proportion de l'écart, un `#` par 3 µT, et qui est pleine à 60 µT. Quand on approche un aimant ou un objet en fer ou en acier (ciseaux, tournevis) tout près de la carte, l'écart grandit ; à partir de 8 µT, les lignes commencent par `ALERT` et le buzzer bipe, d'autant plus aigu et plus long que l'écart est grand.
 
 **Matériel** : un aimant, ou un objet en fer ou en acier (ciseaux, tournevis).
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/metal_detector.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/metal_detector.py norun
 
 ```
 
@@ -142,7 +142,7 @@ Entre deux lectures, le capteur ne mesure pas : c'est l'intérêt de ce mode pou
 
 Au démarrage, le programme fait la moyenne de 30 intensités lues avec `magnitude_ut()`, une toutes les 100 ms : c'est la référence, le champ sans objet. Dans la boucle, il calcule l'écart entre chaque intensité et cette référence, en valeur absolue. `make_bar()` remplit la barre en proportion de cet écart, jusqu'à 60 µT (`MAX_ALERT_DELTA_UT`), où elle est pleine. Le seuil d'alerte est fixe : 8 µT (`MIN_ALERT_DELTA_UT`), là où le croquis Arduino [MetalDetector](../../arduino/exemples/lis2mdl#metaldetector) prend 20 % de la référence, avec un minimum de 15 µT.
 
-Au-delà du seuil, `alert_tone()` joue un bip avec `tone()` de la couche `steami` (voir [Buzzer](../io#buzzer)). Sa fréquence va de 800 Hz, au seuil, à 3000 Hz pour un écart de 60 µT ou plus, et sa durée de 40 à 120 ms. `tone()` arrête le bip tout seul, sans bloquer le programme : `alert_tone()` attend quand même la fin du bip, puis la boucle attend encore 100 ms. Chaque bip est ainsi suivi d'un silence, et les bips ne se fondent jamais en un son continu. Sans alerte, la boucle attend 200 ms avant la mesure suivante.
+À partir du seuil, `alert_tone()` joue un bip avec `tone()` de la couche `steami` (voir [Buzzer](../io#buzzer)). Sa fréquence monte d'environ 1090 Hz au seuil de 8 µT jusqu'à 3000 Hz pour un écart de 60 µT ou plus, et sa durée d'environ 50 ms à 120 ms : la formule part de 800 Hz et 40 ms pour un écart nul, qui ne déclenche pas de bip. `tone()` arrête le bip tout seul, sans bloquer le programme : `alert_tone()` attend quand même la fin du bip, puis la boucle attend encore 100 ms. Chaque bip est ainsi suivi d'un silence, et les bips ne se fondent jamais en un son continu. Sans alerte, la boucle attend 200 ms avant la mesure suivante.
 
 Le champ n'est pas calibré : la référence contient le champ propre de la carte. Comme dans [`basic_read.py`](#basicreader), l'intensité mesurée change avec l'orientation de la carte, puisque ce champ propre n'est pas retiré. Pencher ou retourner la carte, surtout, fait bouger par rapport à elle la forte composante verticale du champ terrestre, et peut suffire à déclencher l'alerte sans aucun objet. Pour que la détection ait un sens, garder la carte dans l'orientation qu'elle avait pendant la mesure de la référence et approcher l'objet d'elle. L'effet d'un objet en fer diminue très vite avec la distance : l'approcher tout près de la carte, en cherchant l'endroit où la réaction est la plus forte.
 
@@ -152,21 +152,21 @@ Le champ n'est pas calibré : la référence contient le champ propre de la cart
 
 **Matériel** : un aimant, fixé sur la partie qui bouge (une porte, un tiroir, le couvercle d'une boîte), et la carte fixée sur la partie fixe, aussi près que possible de l'aimant quand la porte est fermée.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/door_sensor.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/door_sensor.py norun
 
 ```
 
 **Comment ça marche** : c'est l'équivalent du croquis Arduino [DoorSensor](../../arduino/exemples/lis2mdl#doorsensor), avec les mêmes seuils et les mêmes messages. Au démarrage, le programme fait la moyenne de 60 intensités lues avec `magnitude_ut()`, une toutes les 100 ms : c'est la référence, le champ porte fermée, aimant compris. Dans la boucle, toutes les 200 ms, il calcule la **baisse** de l'intensité par rapport à cette référence. Tant que la porte est tenue pour fermée, le programme la déclare ouverte dès que la baisse atteint 10 µT (`OPEN_DROP_UT`) ; une fois ouverte, il la déclare fermée quand la baisse redescend à 6 µT ou moins (`CLOSE_RECOVER_UT`). Entre les deux seuils, l'état ne change pas : quand l'aimant s'arrête près d'une limite, la petite variation des mesures ne fait pas alterner les messages. Un seuil d'entrée différent du seuil de sortie s'appelle une **hystérésis**. Le programme n'écrit une ligne qu'à chaque changement d'état. Une lecture qui échoue l'arrête sur une `OSError`.
 
-Le programme ne guette qu'une baisse : il suppose qu'en s'éloignant, l'aimant fait diminuer l'intensité mesurée. Le champ de l'aimant s'ajoute pourtant à celui que le capteur mesure déjà, en tenant compte des directions : selon le sens de l'aimant, il peut au contraire faire baisser l'intensité quand il est proche. L'ouverture fait alors monter l'intensité, et la console n'écrit rien. Dans ce cas, retourner l'aimant, porte fermée, puis cliquer sur **Arrêter** et relancer le programme pour refaire la mesure de référence.
+Le programme ne guette qu'une baisse : il suppose qu'en s'éloignant, l'aimant fait diminuer l'intensité mesurée. Le champ de l'aimant s'ajoute pourtant à celui que le capteur mesure déjà, en tenant compte des directions : selon le sens de l'aimant, il peut au contraire faire baisser l'intensité quand il est proche. L'ouverture fait alors monter l'intensité, et la console n'écrit rien. Dans ce cas, retourner l'aimant, porte fermée, puis arrêter le programme avec Ctrl-C et le relancer pour refaire la mesure de référence.
 
 Le champ n'est pas calibré : comme pour [`metal_detector.py`](#metaldetector), la référence n'a de sens que si la carte ne bouge pas. Fixée sur la partie fixe, elle garde son orientation.
 
 ## `compass_display.py` {#digitalcompass}
 
-**Ce qu'on observe** : l'écran affiche `COMPASS` en haut, `Calibrating...` au centre et `Move in` et `8-shape` en bas, et la console écrit `Calibrate the magnetometer by moving it in a figure-eight pattern.`. Décrire alors dans l'air des huit avec la carte, en la tournant dans tous les sens, jusqu'au message `Calibration complete.`, qui arrive au bout de 12 secondes de pauses, plus le temps des lectures. Le programme n'annonce pas cette durée. Poser ensuite la carte à plat, écran vers le haut : l'écran affiche une rose des vents, avec les lettres `N`, `E`, `S` et `W` et une aiguille, et la console écrit, à chaque image, une ligne avec le cap arrondi au degré et la direction, sous la forme `Angle: … ° | Direction: …`. Quand on tourne la carte, la rose tourne dans l'autre sens : le `N` et l'aiguille restent tournés vers le nord magnétique.
+**Ce qu'on observe** : l'écran affiche `COMPASS` en haut, `Calibrating...` au centre et `Move in` et `8-shape` en bas, et la console écrit `Calibrate the magnetometer by moving it in a figure-eight pattern.`. Décrire alors dans l'air des huit avec la carte, en la tournant dans tous les sens, jusqu'au message `Calibration complete.`, qui arrive au bout de 12 secondes de pauses, plus le temps des lectures. Le programme n'annonce pas cette durée. Poser ensuite la carte à plat, écran vers le haut : l'écran affiche une rose des vents, avec les lettres `N`, `E`, `S` et `W` et une aiguille, et la console écrit, à chaque image, une ligne avec le cap arrondi au degré et la direction, sous la forme `Angle: …° | Direction: …`. Quand on tourne la carte, la rose tourne dans l'autre sens : le `N` et l'aiguille restent tournés vers le nord magnétique.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/compass_display.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/compass_display.py norun
 
 ```
 
@@ -174,13 +174,13 @@ Le champ n'est pas calibré : comme pour [`metal_detector.py`](#metaldetector), 
 
 Le programme crée l'écran et appelle `screen.begin()` avant tout le reste : son image demande un grand bloc de mémoire vive, plus facile à trouver au début du programme (voir [Écran](../ecran)). Dans la boucle, `heading_flat_only()` donne le cap et `direction_label()` la direction. `screen.compass(cap)` dessine le widget [Boussole](../ecran#boussole) : deux cercles, les quatre lettres et un trait tous les 45°, tournés d'autant que le cap, pour que le `N` montre le nord, et une aiguille claire vers le nord, dont l'autre moitié est sombre. `screen.show()` envoie l'image à l'écran, puis le programme attend 50 ms. Le cap n'est pas filtré : l'aiguille suit tout de suite la carte, mais tremble un peu. Il n'est juste que carte à plat, et compté par rapport au nord magnétique.
 
-Quand le programme est interrompu, l'exception `KeyboardInterrupt` est interceptée, et le bloc `finally` efface l'écran.
+Quand Ctrl-C interrompt le programme, l'exception `KeyboardInterrupt` est interceptée, et le bloc `finally` efface en principe l'écran : un second Ctrl-C tapé pendant cet effacement l'interromprait à son tour, et l'écran garderait la dernière boussole.
 
 ## `calibrate_2d.py` {#magneticcalibration}
 
 **Ce qu'on observe** : la console écrit `2D hard-iron calibration example`, `Keep the board flat on a table.` et `Slowly rotate it through full circles.`, puis aussitôt `Checking heading quality before calibration...`. Le programme ne laisse pas de temps pour se préparer : dès le lancement, faire tourner lentement la carte posée à plat sur une table, sur des tours complets, et continuer sans s'arrêter jusqu'au message `Live heading preview after calibration`, une dizaine de secondes plus tard. Entre-temps, la console écrit les indicateurs de qualité avant la calibration (`Before calibration:`), `Starting 2D calibration now...`, les quatre valeurs de calibration (`Calibration values:`), puis les indicateurs après la calibration (`After calibration:`). Ensuite, cinq fois par seconde, elle écrit le cap et la direction, sous la forme `Heading: … deg  Direction: …`.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/calibrate_2d.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/calibrate_2d.py norun
 
 ```
 
@@ -210,7 +210,7 @@ La calibration reste dans le driver, en mémoire vive, et se perd à l'arrêt du
 
 **Ce qu'on observe** : au démarrage, la console demande `Calibrate the magnetometer by moving it in a figure-eight pattern.`. Décrire alors dans l'air des huit avec la carte, en la tournant dans tous les sens, jusqu'au message `Calibration complete.`, qui arrive au bout de 12 secondes de pauses, plus le temps des lectures. Le programme n'annonce pas cette durée. Poser ensuite la carte à plat, écran vers le haut : environ dix fois par seconde, la console écrit le cap en degrés, avec plusieurs décimales, et la direction, sous la forme `Cap: … ° - …`, par exemple avec `E` pour un cap proche de 90°.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/magnet_compass.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/magnet_compass.py norun
 
 ```
 
@@ -227,7 +227,7 @@ Dans la boucle, toutes les 100 ms, `heading_flat_only()` calcule le cap à parti
 
 **Ce qu'on observe** : la console écrit `Tilt-compensated heading example`, `This example uses LIS2MDL + ISM330DL.` et `Rotate the board in all directions for 3D magnetometer calibration.`. Tourner alors la carte lentement dans tous les sens, comme pour [`magnet_compass.py`](#magnetcompass), jusqu'au message `Calibration done.`, qui arrive au bout de 8 secondes de pauses, plus le temps des lectures. Ensuite, environ cinq fois par seconde, la console écrit le cap (`Heading=`), la direction (`Dir=`), puis le **tangage** (`Pitch=`) et le **roulis** (`Roll=`) de la carte, en degrés avec deux décimales. Carte à plat, le tangage et le roulis restent proches de 0. En penchant la carte, le cap reste à peu près le même, alors que celui de [`magnet_compass.py`](#magnetcompass) s'en écarte.
 
-```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/tilt_compensated_heading.py
+```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/tilt_compensated_heading.py norun
 
 ```
 
