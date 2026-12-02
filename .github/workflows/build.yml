@@ -122,7 +122,10 @@ jobs:
         run: npm run lint:micropython-blocks
 
       # Liste des exemples destructifs (scripts/micropython-exemples-destructifs.txt)
-      # comparée à la bibliothèque au tag épinglé, clonée par le prebuild. Le test
+      # confrontée à la bibliothèque au tag épinglé, clonée par le prebuild : la
+      # détection trouve encore tous les destructifs connus et chaque ligne de la
+      # liste désigne un exemple. Un exemple destructif ajouté par la bibliothèque
+      # ne fait pas échouer (suivre-micropython.yml le signale dans sa PR). Le test
       # est sauté dans test:scripts (clone absent à ce moment-là) ; ici,
       # EXIGER_CLONE=1 refuse qu'il soit sauté.
       - name: Test des exemples destructifs

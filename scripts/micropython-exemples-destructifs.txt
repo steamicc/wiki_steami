@@ -6,8 +6,12 @@
 # Le script détecte aussi ces exemples tout seul (appels qui écrivent ou
 # effacent la flash externe, la zone de configuration ou SteamiConfig) ; cette
 # liste les nomme explicitement et sert à ajouter ce que la détection
-# manquerait. Au tag épinglé, liste et détection sont d'accord (test
-# TestDestructifsDuClone).
+# manquerait. Au tag épinglé (test TestDestructifsDuClone), chaque ligne désigne
+# un exemple et la liste nomme tous les destructifs connus (ATTENDUS_AU_TAG_EPINGLE).
+# Un exemple destructif ajouté par la bibliothèque mais absent d'ici ne bloque
+# pas le build : le robot suivre-micropython.yml le signale dans sa PR
+# (« Exemples destructifs à vérifier » ; à la main : check-micropython-blocks.py
+# --non-listes). L'ajouter ici, avec un commentaire qui dit ce qu'il modifie.
 
 # Zone de configuration (calibrations comprises).
 # Remplace la configuration et les calibrations par des valeurs de démonstration.

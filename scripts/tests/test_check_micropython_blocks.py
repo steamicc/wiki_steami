@@ -235,6 +235,11 @@ class TestDestructifs(unittest.TestCase):
 
 
 CLONE = SCRIPTS.parent / LIB
+# Exemples destructifs connus : la détection doit toujours les trouver, et la liste
+# scripts/micropython-exemples-destructifs.txt les nommer. Un exemple destructif
+# ajouté par la bibliothèque n'y est pas encore : il ne fait pas échouer le build
+# (le robot suivre-micropython.yml le signale dans sa PR, voir --non-listes) ; une
+# fois vérifié, l'ajouter ici et à la liste.
 ATTENDUS_AU_TAG_EPINGLE = {
     "bme280/examples/weather_station.py",
     "bq27441/examples/battery_logger.py",
@@ -256,6 +261,78 @@ ATTENDUS_AU_TAG_EPINGLE = {
 }
 
 
+def connus_non_detectes(lib, attendus):
+    """Exemples connus que la détection ne trouve plus (régression, ou exemple retiré)."""
+    return sorted(set(attendus) - set(check.exemples_destructifs_detectes(lib)))
+
+
+def connus_non_listes(motifs, attendus):
+    """Exemples connus qu'aucune ligne de la liste des destructifs ne désigne."""
+    compiles = [check._motif(glob) for glob in motifs]
+    return sorted(e for e in attendus if not any(m.match(e) for m in compiles))
+
+
+def decrire(lib, exemples):
+    return ", ".join(e if (Path(lib) / e).exists() else f"{e} (absent : renommé ou retiré ?)" for e in exemples)
+
+
+class TestInclusionsDesDestructifs(unittest.TestCase):
+    """Sur une petite bibliothèque : un exemple destructif ajouté ne fait rien échouer,
+    une détection qui régresse ou une ligne de liste orpheline, si."""
+
+    CONNUS = {"steami_config/examples/calibrate_magnetometer.py", "daplink_flash/examples/logger.py"}
+    MOTIFS = ["steami_config/examples/calibrate_*.py", "daplink_flash/examples/logger.py"]
+    ECRIT = "from daplink_flash import DaplinkFlash\nflash = DaplinkFlash(None)\nflash.write_line('x')\n"
+
+    def bibliotheque(self, r):
+        r.ecrire(f"{LIB}/steami_config/examples/calibrate_magnetometer.py",
+                 "from steami import Steami\nSteami().config().save()\n")
+        r.ecrire(f"{LIB}/daplink_flash/examples/logger.py", self.ECRIT)
+        return r.racine / LIB
+
+    def test_exemple_destructif_ajoute_par_la_lib_sans_echec(self):
+        with Racine() as r:
+            lib = self.bibliotheque(r)
+            r.ecrire(f"{LIB}/bme280/examples/nouveau_logger.py", self.ECRIT)
+            self.assertEqual(connus_non_detectes(lib, self.CONNUS), [])
+            self.assertEqual(connus_non_listes(self.MOTIFS, self.CONNUS), [])
+            self.assertEqual(check.destructifs_sans_exemple(self.MOTIFS, lib), [])
+            self.assertEqual(
+                check.destructifs_non_listes(lib, self.MOTIFS),
+                {"bme280/examples/nouveau_logger.py": "flash.write_line() (ligne 3)"},
+            )
+
+    def test_detection_qui_regresse_signalee(self):
+        with Racine() as r:
+            lib = self.bibliotheque(r)
+            r.ecrire(f"{LIB}/daplink_flash/examples/logger.py", "print('plus rien')\n")
+            self.assertEqual(connus_non_detectes(lib, self.CONNUS), ["daplink_flash/examples/logger.py"])
+            self.assertEqual(decrire(lib, ["daplink_flash/examples/logger.py"]), "daplink_flash/examples/logger.py")
+
+    def test_exemple_connu_retire_signale(self):
+        with Racine() as r:
+            lib = self.bibliotheque(r)
+            (lib / "daplink_flash/examples/logger.py").unlink()
+            self.assertEqual(connus_non_detectes(lib, self.CONNUS), ["daplink_flash/examples/logger.py"])
+            self.assertEqual(check.destructifs_sans_exemple(self.MOTIFS, lib), ["daplink_flash/examples/logger.py"])
+            self.assertIn("absent", decrire(lib, ["daplink_flash/examples/logger.py"]))
+
+    def test_exemple_connu_absent_de_la_liste_signale(self):
+        self.assertEqual(
+            connus_non_listes(["steami_config/examples/calibrate_*.py"], self.CONNUS),
+            ["daplink_flash/examples/logger.py"],
+        )
+
+    def test_exemple_liste_mais_non_detecte_n_est_pas_non_liste(self):
+        with Racine() as r:
+            lib = self.bibliotheque(r)
+            # calibrate_temperature.py (de Racine) ne fait aucune écriture détectée :
+            # la liste peut nommer ce que la détection manque.
+            self.assertNotIn("steami_config/examples/calibrate_temperature.py",
+                             check.destructifs_non_listes(lib, self.MOTIFS))
+            self.assertEqual(check.destructifs_non_listes(lib, self.MOTIFS), {})
+
+
 # Sauté sans le clone du prebuild, sauf avec EXIGER_CLONE=1 (étape « Test des exemples
 # destructifs » de build.yml, après le prebuild) : l'absence du clone y fait échouer.
 @unittest.skipUnless(
@@ -263,23 +340,32 @@ ATTENDUS_AU_TAG_EPINGLE = {
     "bibliothèque non clonée (npm run prebuild)",
 )
 class TestDestructifsDuClone(unittest.TestCase):
-    """Au tag épinglé : la détection trouve tous les exemples destructifs connus, et la liste est d'accord."""
+    """Au tag épinglé : la détection trouve encore tous les exemples destructifs connus,
+    la liste les nomme et chacune de ses lignes désigne un exemple. Un exemple destructif
+    que la bibliothèque ajoute ne fait pas échouer : le robot le signale dans sa PR."""
 
     def setUp(self):
         if not (CLONE / "steami_config").is_dir():
             self.fail(f"clone {CLONE} absent : le prebuild ne l'a pas créé")
 
-    def test_detection_sur_le_clone(self):
-        self.assertEqual(set(check.exemples_destructifs_detectes(CLONE)), ATTENDUS_AU_TAG_EPINGLE)
+    def test_detection_trouve_tous_les_destructifs_connus(self):
+        perdus = connus_non_detectes(CLONE, ATTENDUS_AU_TAG_EPINGLE)
+        self.assertEqual(perdus, [], f"destructifs connus que la détection ne trouve plus : {decrire(CLONE, perdus)}")
 
-    def test_liste_d_accord_avec_la_detection(self):
+    def test_liste_nomme_tous_les_destructifs_connus(self):
         motifs = check.lire_destructifs(check.DESTRUCTIFS_DEFAUT)
-        listes = {
-            str(f.relative_to(CLONE))
-            for motif in motifs
-            for f in CLONE.glob(motif)
-        }
-        self.assertEqual(listes, ATTENDUS_AU_TAG_EPINGLE)
+        self.assertEqual(connus_non_listes(motifs, ATTENDUS_AU_TAG_EPINGLE), [])
+
+    def test_chaque_ligne_de_la_liste_designe_un_exemple(self):
+        motifs = check.lire_destructifs(check.DESTRUCTIFS_DEFAUT)
+        self.assertEqual(check.destructifs_sans_exemple(motifs, CLONE), [])
+
+    def test_destructifs_non_listes_signales_sans_echec(self):
+        motifs = check.lire_destructifs(check.DESTRUCTIFS_DEFAUT)
+        nouveaux = check.destructifs_non_listes(CLONE, motifs)
+        for exemple, operation in nouveaux.items():
+            print(f"\nÀ vérifier (destructif, absent de la liste) : {exemple} : {operation}")
+        self.assertIsInstance(nouveaux, dict)
 
 
 class TestBlocsExecutablesHorsBibliotheque(unittest.TestCase):
@@ -362,6 +448,40 @@ class TestMain(unittest.TestCase):
                 code = check.main(["--racine", tmp])
             self.assertEqual(code, 1)
             self.assertIn("npm run prebuild", sortie.getvalue())
+
+    def non_listes(self, *args):
+        sortie = io.StringIO()
+        with contextlib.redirect_stdout(sortie):
+            code = check.main([*args, "--non-listes"])
+        return code, sortie.getvalue()
+
+    def test_non_listes_triees_code_0(self):
+        with Racine() as r:
+            ecrit = "from daplink_flash import DaplinkFlash\nflash = DaplinkFlash(None)\nflash.clear_flash()\n"
+            r.ecrire(f"{LIB}/wsen-hids/examples/zz_logger.py", ecrit)
+            r.ecrire(f"{LIB}/bme280/examples/aa_logger.py", "x = 1\n" + ecrit)
+            r.ecrire(f"{LIB}/daplink_flash/examples/erase_flash.py", ecrit)
+            liste = r.racine / "destructifs.txt"
+            liste.write_text("# commentaire\n" + "\n".join(DESTRUCTIFS) + "\n", encoding="utf-8")
+            attendu = (
+                "bme280/examples/aa_logger.py\tflash.clear_flash() (ligne 4)\n"
+                "wsen-hids/examples/zz_logger.py\tflash.clear_flash() (ligne 3)\n"
+            )
+            self.assertEqual(self.non_listes("--racine", str(r.racine), "--destructifs", str(liste)), (0, attendu))
+            # --lib désigne directement le dossier lib/ d'un autre clone.
+            self.assertEqual(self.non_listes("--lib", str(r.racine / LIB), "--destructifs", str(liste)), (0, attendu))
+
+    def test_non_listes_vide_code_0(self):
+        with Racine() as r:
+            liste = r.racine / "destructifs.txt"
+            liste.write_text("\n".join(DESTRUCTIFS) + "\n", encoding="utf-8")
+            self.assertEqual(self.non_listes("--racine", str(r.racine), "--destructifs", str(liste)), (0, ""))
+
+    def test_non_listes_bibliotheque_absente(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, sortie = self.non_listes("--lib", str(Path(tmp) / "absente"))
+            self.assertEqual(code, 1)
+            self.assertIn("absente", sortie)
 
 
 class TestValidateCodeExamples(unittest.TestCase):
