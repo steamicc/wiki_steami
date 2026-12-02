@@ -19,6 +19,7 @@ import {
 import Encart, { confirmation as questionConfirmation } from './Encart';
 import { ETAT_INITIAL_DAPLINK, encartVisible, verificationDaplink } from './daplink.mjs';
 import EtapesDaplink from './EtapesDaplink';
+import croquisBle from '../../data/croquis-ble.json';
 import { LimiteChargement } from './limite.mjs';
 import {
   ETAT_INITIAL_PILE,
@@ -47,7 +48,8 @@ import {
 import styles from './styles.module.css';
 
 // Bouton « Vérifier la pile radio » : chargé à la demande, seulement sous un
-// exemple BLE/… (pileRadioVisible). Les autres pages n'en chargent ni le
+// exemple Bluetooth (pileRadioVisible : BLE/… de la bibliothèque, croquis du
+// sample qui incluent STM32duinoBLE.h, liste de src/data/croquis-ble.json). Les autres pages n'en chargent ni le
 // code ni les effets de module (retenue de la carte et de l'onglet). Une
 // fois chargé, il branche son parcours sur relaisPile (etat.mjs), que lisent
 // les blocs de la page. S'il ne se charge pas, LimiteChargement le remplace
@@ -370,7 +372,7 @@ function Controles({ id, source, href, confirmation }) {
       {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans
           règle udev) : après une erreur, le .bin reste accessible. */}
       {erreur && <Telechargement id={id} source={source} href={href} confirmation={confirmation} />}
-      {pileRadioVisible(id) && (
+      {pileRadioVisible(id, source, croquisBle) && (
         <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
           <Suspense fallback={null}>
             <PileRadio id={id} />

@@ -5,7 +5,7 @@
 //
 // Module léger, sans import ni effet de bord : PileRadio (index.js et son
 // déroulement) n'est chargé, par un import dynamique, que sous les exemples
-// BLE/… (EssayerExemple/index.js). Tant qu'il ne l'est pas, le relais rend
+// Bluetooth (EssayerExemple/index.js). Tant qu'il ne l'est pas, le relais rend
 // l'état initial : aucune vérification ne peut tourner sur la page.
 
 // Étapes pendant lesquelles la vérification tient la carte (voir
@@ -47,9 +47,14 @@ export const ETAT_INITIAL_PILE = Object.freeze({
   daplink: null,
 });
 
-// Le bouton n'existe que sous les exemples BLE.
-export function pileRadioVisible(id) {
-  return typeof id === 'string' && id.startsWith('BLE/');
+// Le bouton n'existe que sous les exemples Bluetooth : ceux de la
+// bibliothèque (ids BLE/…) et les croquis du sample qui incluent
+// STM32duinoBLE.h, dont la liste (ids « page/exemple ») est générée par
+// scripts/croquis-ble.mjs dans src/data/croquis-ble.json.
+export function pileRadioVisible(id, source = 'bibliotheque', croquisBle = []) {
+  if (typeof id !== 'string') return false;
+  if (source === 'sample') return croquisBle.includes(id);
+  return id.startsWith('BLE/');
 }
 
 // À la place du bouton quand son code n'a pas pu être chargé
