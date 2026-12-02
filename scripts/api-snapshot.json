@@ -84,7 +84,8 @@
   "bme280": {
     "BME280": {
       "__init__": ["i2c", "address"],
-      "altitude": ["pressure_hpa"],
+      "altitude": ["sea_level_hpa", "pressure_hpa"],
+      "calibrate_temperature": ["ref_low", "measured_low", "ref_high", "measured_high"],
       "data_ready": [],
       "device_id": [],
       "dew_point": [],
@@ -102,6 +103,7 @@
       "set_iir_filter": ["coefficient"],
       "set_oversampling": ["temperature", "pressure", "humidity"],
       "set_standby": ["standby"],
+      "set_temp_offset": ["offset_c"],
       "soft_reset": [],
       "temperature": [],
       "temperature_ready": [],
@@ -200,8 +202,11 @@
       "busy": [],
       "clear_config": [],
       "device_id": [],
+      "firmware_release_name": [],
+      "firmware_version": [],
       "has_config_zone": [],
       "read_config": [],
+      "read_error": [],
       "write_config": ["data", "offset"]
     }
   },
@@ -224,39 +229,52 @@
       "fill": ["i"],
       "fill_rect": ["x", "y", "w", "h", "i"],
       "init": [],
+      "invert": ["invert"],
       "line": ["x1", "y1", "x2", "y2", "i"],
       "pixel": ["x", "y", "i"],
       "power_off": [],
       "power_on": [],
       "rect": ["x", "y", "w", "h", "i"],
       "reset": [],
+      "rotate": ["rotate"],
+      "scroll": ["dx", "dy"],
       "show": [],
       "soft_reset": [],
       "text": ["s", "x", "y", "i"]
     }
   },
-  "hts221": {
-    "HTS221": {
-      "__init__": ["i2c", "address"],
-      "calibrate_temperature": ["ref_low", "measured_low", "ref_high", "measured_high"],
+  "im34dt05": {
+    "IMP34DT05": {
+      "__init__": [],
+      "available": [],
+      "begin": ["sample_rate"],
+      "clear": [],
       "data_ready": [],
-      "device_id": [],
-      "get_av": [],
-      "get_odr": [],
-      "humidity": [],
-      "humidity_ready": [],
+      "dominant_frequency_hz": [],
+      "dropped": [],
+      "end": [],
+      "frequency_level": [],
+      "is_alive": [],
+      "is_running": [],
+      "level": [],
+      "level_db_spl": [],
+      "level_dbfs": [],
+      "level_offset": [],
+      "level_ready": [],
+      "level_window_ms": [],
+      "overruns": [],
+      "peak": [],
       "power_off": [],
       "power_on": [],
-      "read": [],
-      "read_one_shot": [],
-      "reboot": [],
-      "set_av": ["av"],
-      "set_continuous": ["odr"],
-      "set_odr": ["odr"],
-      "set_temp_offset": ["offset_c"],
-      "temperature": [],
-      "temperature_ready": [],
-      "trigger_one_shot": []
+      "readinto": ["buf", "block"],
+      "rms": [],
+      "sample_rate": [],
+      "set_level_offset": ["db"],
+      "set_level_window_ms": ["ms"],
+      "set_slot": ["s"],
+      "set_volume": ["v"],
+      "slot": [],
+      "volume": []
     }
   },
   "ism330dl": {
@@ -306,6 +324,7 @@
       "get_mode": [],
       "heading_flat_only": [],
       "heading_from_vectors": ["x", "y", "z", "calibrated"],
+      "heading_from_vectors_tilt": ["x", "y", "z", "ax", "ay", "az", "calibrated"],
       "heading_with_tilt_compensation": ["read_accel"],
       "is_idle": [],
       "magnetic_field": [],
@@ -374,7 +393,7 @@
       "interrupt_event": [],
       "interrupt_on_change": ["gpx", "callback"],
       "interrupt_on_falling": ["gpx", "callback"],
-      "interrupt_on_raising": ["gpx", "callback"],
+      "interrupt_on_rising": ["gpx", "callback"],
       "power_off": [],
       "power_on": [],
       "reset": [],
@@ -388,7 +407,9 @@
       "set_ipol": ["value"],
       "set_level": ["gpx", "level"],
       "set_olat": ["value"],
-      "setup": ["gpx", "direction", "pullup", "polarity"]
+      "setup": ["gpx", "direction", "pullup", "polarity"],
+      "watch_changes": ["mask", "callback"],
+      "watched": []
     },
     "MCP23009Pin": {
       "__init__": ["mcp", "pin_number", "mode", "pull", "value"],
@@ -412,6 +433,7 @@
       "init_display": [],
       "invert": ["invert"],
       "line": ["x1", "y1", "x2", "y2", "col"],
+      "linear_lookup": [],
       "lookup": ["data"],
       "pixel": ["x", "y", "col"],
       "power_off": [],
@@ -462,6 +484,7 @@
     "Buttons": {
       "__init__": [],
       "begin": [],
+      "get_presses": ["name"],
       "is_pressed": ["name"],
       "wait_for_press": ["timeout_ms"],
       "was_pressed": ["name"],
@@ -472,7 +495,8 @@
       "blue": [],
       "green": [],
       "read": [],
-      "red": []
+      "red": [],
+      "rgb": []
     },
     "Compass": {
       "__init__": [],
@@ -480,6 +504,7 @@
       "calibrate": ["seconds"],
       "direction": [],
       "heading": [],
+      "heading_tilt_compensated": [],
       "set_declination": ["deg"]
     },
     "Distance": {
@@ -526,6 +551,24 @@
       "y": [],
       "z": []
     },
+    "Microphone": {
+      "__init__": [],
+      "begin": [],
+      "dbfs": [],
+      "end": [],
+      "frequency": ["min_db"],
+      "is_loud": ["threshold_db"],
+      "level_ready": [],
+      "offset": [],
+      "peak": [],
+      "read": [],
+      "readinto": ["buf"],
+      "set_offset": ["db"],
+      "set_volume": ["v"],
+      "set_window": ["ms"],
+      "volume": [],
+      "window": []
+    },
     "Pressure": {
       "__init__": [],
       "altitude": ["sea_level_hpa"],
@@ -547,15 +590,21 @@
       "__init__": ["bridge"],
       "apply_accelerometer_calibration": ["ism330dl_instance"],
       "apply_magnetometer_calibration": ["lis2mdl_instance"],
+      "apply_microphone_calibration": ["imp34dt05_instance"],
       "apply_temperature_calibration": ["sensor_instance"],
       "board_name": ["value"],
       "board_revision": ["value"],
+      "clear_microphone_calibration": [],
+      "clear_temperature_calibration": ["sensor"],
       "get_accelerometer_calibration": [],
       "get_boot_count": [],
       "get_magnetometer_calibration": [],
+      "get_microphone_calibration": [],
       "get_temperature_calibration": ["sensor"],
       "increment_boot_count": [],
+      "is_empty": [],
       "load": [],
+      "load_strict": [],
       "save": [],
       "set_accelerometer_calibration": ["ox", "oy", "oz"],
       "set_boot_count": ["count"],
@@ -567,7 +616,12 @@
         "soft_iron_y",
         "soft_iron_z"
       ],
-      "set_temperature_calibration": ["sensor", "gain", "offset"]
+      "set_microphone_calibration": ["offset"],
+      "set_temperature_calibration": ["sensor", "gain", "offset"],
+      "unturned_magnetometer_axis": ["soft_iron_x", "soft_iron_y", "soft_iron_z"]
+    },
+    "SteamiConfigSaveError": {
+      "__init__": ["reason"]
     }
   },
   "steami_screen": {
@@ -598,6 +652,7 @@
     },
     "Screen": {
       "__init__": ["display", "width", "height"],
+      "arc": ["cx", "cy", "r", "start_deg", "sweep_deg", "color", "width"],
       "bar": ["val", "max_val", "y_offset", "color"],
       "center": [],
       "circle": ["x", "y", "r", "color", "fill"],
@@ -617,7 +672,9 @@
       "subtitle": ["*lines", "color"],
       "text": ["text", "at", "color", "scale"],
       "text_height": ["scale"],
+      "text_width": ["text", "scale"],
       "title": ["text", "color"],
+      "triangle": ["x0", "y0", "x1", "y1", "x2", "y2", "color", "fill"],
       "u": ["v"],
       "value": ["val", "unit", "at", "label", "color", "scale", "y_offset"],
       "watch": ["hours", "minutes", "seconds", "color"]

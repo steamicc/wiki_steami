@@ -63,7 +63,7 @@ imu = ISM330DL(i2c)
 print(f"Device ID: 0x{imu.device_id():02X}")  # 0x6A
 ```
 
-L'appel est fait automatiquement dans le constructeur. Une exception est levée si le composant n'est pas détecté.
+L'appel est fait automatiquement dans le constructeur. Une `OSError` (ou une sous-classe propre au driver) est levée si le composant n'est pas détecté.
 
 ## Gestion de l'alimentation
 
@@ -168,26 +168,34 @@ Les méthodes internes de communication I2C sont standardisées :
 
 ## Exceptions
 
-Chaque driver définit une hiérarchie d'exceptions :
+Un composant qui ne répond pas, qui renvoie un mauvais identifiant ou qui ne termine pas une conversion à temps lève une `OSError`. Un driver qui définit ses propres classes les place dans `exceptions.py`, sous une classe de base au nom du driver qui dérive de `OSError` :
 
 ```python
-class ISM330DLError(Exception): pass        # base
-class ISM330DLNotFound(ISM330DLError): pass # composant non détecté
-class ISM330DLConfigError(ISM330DLError): pass # configuration invalide
-class ISM330DLIOError(ISM330DLError): pass  # erreur I2C
+class ISM330DLError(OSError): pass              # base, dérive de OSError
+class ISM330DLNotFound(ISM330DLError): pass     # composant non détecté
+class ISM330DLConfigError(ISM330DLError): pass  # configuration invalide
+class ISM330DLIOError(ISM330DLError): pass      # erreur I2C
 ```
 
-Utilisation : `except Exception` (pas de bare `except`), chaînage avec `from exc`.
+Utilisation :
+
+- `except OSError` attrape toute erreur matérielle d'un driver ; un code plus précis attrape la classe du driver (`except ISM330DLNotFound`) ;
+- un dépassement de délai suit la même règle : `OSError` ou une sous-classe de la base du driver, jamais une classe à part hors de `OSError` ;
+- un argument invalide lève une `ValueError` (`ISM330DLConfigError` reste sous `ISM330DLError` pour la compatibilité) ;
+- un `__init__` personnalisé appelle `super().__init__(message)` : MicroPython n'a pas d'attribut `Exception.__init__` ni `OSError.__init__` ;
+- jamais de `except` nu, et chaînage avec `from exc`.
+
+La règle complète figure dans le [CONTRIBUTING.md de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/blob/main/CONTRIBUTING.md#driver-api-conventions).
 
 ## Conventions générales
 
-| Convention    | Détail                                                 |
-| ------------- | ------------------------------------------------------ |
-| Paramètre I2C | Toujours nommé `i2c` (pas `bus`)                       |
-| Nommage       | snake_case partout                                     |
-| Timing        | `from time import sleep_ms` (pas `utime`)              |
-| Exceptions    | `except Exception` (pas bare `except`)                 |
-| Linting       | Enforced par [ruff](https://github.com/astral-sh/ruff) |
+| Convention    | Détail                                                   |
+| ------------- | -------------------------------------------------------- |
+| Paramètre I2C | Toujours nommé `i2c` (pas `bus`)                         |
+| Nommage       | snake_case partout                                       |
+| Timing        | `from time import sleep_ms` (pas `utime`)                |
+| Exceptions    | `except OSError` pour le matériel (pas de bare `except`) |
+| Linting       | Enforced par [ruff](https://github.com/astral-sh/ruff)   |
 
 ## Voir aussi
 
