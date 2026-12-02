@@ -180,7 +180,7 @@ else:
 
 **Enregistrer en mémoire, puis écrire le fichier.** Les échantillons attendent leur lecture dans un anneau de 1024 échantillons, soit 64 ms. Pendant l'écriture d'un fichier, l'effacement d'une page de la flash peut retenir le programme Python plus longtemps : l'anneau déborde et des échantillons se perdent. Enregistrer d'abord le son dans la mémoire vive avec `readinto()`, puis écrire le fichier :
 
-```python
+```python run confirm="Écrit le fichier /flash/son.raw (16 000 octets, 0,5 s de son)"
 from array import array
 
 from steami import Microphone
@@ -194,7 +194,7 @@ with open("/flash/son.raw", "wb") as fichier:  # puis le fichier
 print("Enregistré dans /flash/son.raw")
 ```
 
-Ce programme écrit dans la flash de la carte : il n'a pas de bouton **Essayer sur la carte**. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage — Écrire un fichier](../stockage#écrire-un-fichier).
+Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage — Écrire un fichier](../stockage#écrire-un-fichier).
 
 ## La mémoire et l'arrêt
 
