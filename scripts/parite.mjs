@@ -73,6 +73,7 @@ const SYNONYMES = {
   drivers: 'pilotes',
   extenseur: 'expandeur',
   extenseurs: 'expandeurs',
+  steamiscreen: 'screen',
 };
 
 // Langages des blocs de code dont les fonctions sont comparées.

@@ -248,6 +248,7 @@ ATTENDUS_AU_TAG_EPINGLE = {
     "daplink_flash/examples/erase_flash.py",
     "daplink_flash/examples/sensor_log.py",
     "daplink_flash/examples/write_csv.py",
+    "im34dt05/examples/sound_logger.py",
     "lis2mdl/examples/field_logger.py",
     "steami_config/examples/boot_counter.py",
     "steami_config/examples/calibrate_accelerometer.py",
