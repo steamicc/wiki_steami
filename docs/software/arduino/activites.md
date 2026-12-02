@@ -1,6 +1,6 @@
 ---
 title: Activités
-sidebar_position: 5.6
+sidebar_position: 11
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';

@@ -1,6 +1,6 @@
 ---
 title: Écran
-sidebar_position: 5.2
+sidebar_position: 6
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

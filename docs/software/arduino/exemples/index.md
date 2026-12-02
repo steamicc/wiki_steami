@@ -1,7 +1,7 @@
 ---
 title: Exemples à essayer
 sidebar_label: Exemples
-sidebar_position: 5.5
+sidebar_position: 10
 ---
 
 # Exemples à essayer sur la carte

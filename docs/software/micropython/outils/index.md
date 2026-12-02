@@ -1,6 +1,6 @@
 ---
 title: Outils
-sidebar_position: 7.2
+sidebar_position: 12
 ---
 
 # Outils

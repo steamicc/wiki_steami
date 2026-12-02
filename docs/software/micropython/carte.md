@@ -1,6 +1,6 @@
 ---
 title: Reconnaître la carte
-sidebar_position: 4.5
+sidebar_position: 4
 ---
 
 # Reconnaître la carte

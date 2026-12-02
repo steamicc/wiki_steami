@@ -1,6 +1,7 @@
 ---
 title: Bibliothèques STeaMi
-sidebar_position: 4
+sidebar_label: Installation
+sidebar_position: 1
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';

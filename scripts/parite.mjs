@@ -46,9 +46,6 @@ function dependances() {
 export const LANGAGES = ['micropython', 'arduino'];
 const NOMS_LANGAGES = { micropython: 'MicroPython', arduino: 'Arduino' };
 
-// Dossiers sortis de l'appariement par règle (chemins relatifs au langage).
-const EXCLUS = { micropython: [], arduino: ['exemples/'] };
-
 // Petits mots ignorés pour rapprocher deux titres écrits autrement.
 const MOTS_VIDES = new Set([
   'et',
@@ -270,19 +267,16 @@ function voulueSeule(fichier) {
 
 /**
  * Apparie les pages des deux langages par chemin relatif sous
- * `racineDocs/<langage>/`. Les pages `jumelle: aucune` vont dans `voulues`,
- * celles des dossiers exclus (arduino/exemples/) dans `exclues`.
+ * `racineDocs/<langage>/`, dossier exemples/ compris. Les pages
+ * `jumelle: aucune` vont dans `voulues`.
  */
 export function apparier(racineDocs) {
   const pages = {};
   const voulues = { micropython: [], arduino: [] };
-  const exclues = [];
   for (const langage of LANGAGES) {
     pages[langage] = [];
     for (const relatif of pagesDe(path.join(racineDocs, langage))) {
-      if (EXCLUS[langage].some((dossier) => relatif.startsWith(dossier))) {
-        exclues.push(relatif);
-      } else if (voulueSeule(path.join(racineDocs, langage, relatif))) {
+      if (voulueSeule(path.join(racineDocs, langage, relatif))) {
         voulues[langage].push(relatif);
       } else {
         pages[langage].push(relatif);
@@ -298,7 +292,7 @@ export function apparier(racineDocs) {
     micropython: pages.micropython.filter((relatif) => !arduino.has(relatif)),
     arduino: pages.arduino.filter((relatif) => !micropython.has(relatif)),
   };
-  return { paires, seules, voulues, exclues: exclues.sort() };
+  return { paires, seules, voulues };
 }
 
 // ---------------------------------------------------------------------------
@@ -619,7 +613,6 @@ export function totaux(analyse) {
     seulesMicropython: analyse.seules.micropython.length,
     seulesArduino: analyse.seules.arduino.length,
     voulues: analyse.voulues.micropython.length + analyse.voulues.arduino.length,
-    exclues: analyse.exclues.length,
     sectionsSeules: somme((p) => p.sections.seulementA.length + p.sections.seulementB.length),
     sectionsVoulues: somme((p) => p.sections.voulues.length),
     fonctionsSeules: somme((p) => p.fonctions.seulementA.length + p.fonctions.seulementB.length),
@@ -675,8 +668,6 @@ export function pageRapport(analyse) {
     '## Totaux',
     '',
     ...tableauTotaux(t),
-    '',
-    `Le dossier \`arduino/exemples/\` (${t.exclues} pages) sort de l'appariement par règle.`,
     '',
     '## Pages sans jumelle',
     '',
