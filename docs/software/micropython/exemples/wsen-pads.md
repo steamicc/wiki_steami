@@ -20,7 +20,7 @@ Sur une **V1c**, la seule release distribuée aujourd'hui, le WSEN-PADS n'est pa
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-pads/examples`}><code>lib/wsen-pads/examples</code></a>. Ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Un seul, [`weather_station.py`](#weather_station), écrit sur la carte : il efface le fichier du disque USB pour y enregistrer ses mesures. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire la pression, avec la classe `Pressure` de la couche `steami`, qui marche aussi sur une V1c ; ici, les exemples utilisent directement le driver du composant.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). `basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures ; les six autres tournent jusqu'à un clic sur **Arrêter**. `weather_station.py` demande en plus une confirmation, car il efface le fichier du disque USB de la carte.
+`basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures : ils ont un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Les six autres tournent sans fin et n'ont pas de bouton : les lancer depuis [Thonny](../outils/thonny), qui les arrête avec son bouton **Stop**, ou avec `mpremote run` (voir [mpremote](../outils/mpremote)), qui les arrête avec `Ctrl+C`. Un exemple ne repart au démarrage de la carte que s'il y est enregistré sous le nom `main.py` (voir [Enregistrer un programme sur la carte](../essayer#enregistrer-un-programme-sur-la-carte)).
 
 ## Le driver en bref
 
@@ -39,11 +39,11 @@ Le capteur fonctionne donc de deux façons, et les exemples se partagent entre l
 - **En veille, mesure à la demande** : le capteur ne mesure que quand le programme le lui demande, ce qui économise de l'énergie entre deux lectures. C'est le cas de [`basic_reader.py`](#basic_reader), [`one_shot_reader.py`](#one_shot_reader), [`temp_pressure_display.py`](#temp_pressure_display) et [`altitude.py`](#altitude), qui lisent avec `read()`, et de [`altitude_calibration.py`](#altitude_calibration), qui lit avec `pressure_hpa()`.
 - **En mesure continue** : le capteur mesure à son rythme et le programme vient lire la dernière mesure. C'est le cas des cinq autres exemples, qui appellent `set_continuous()`.
 
-Contrairement aux exemples Arduino, les exemples en mesure continue n'attendent pas explicitement la première mesure après `set_continuous()` : le driver a bien `data_ready()`, qui dit si une nouvelle mesure de pression et de température est prête, mais ils ne s'en servent pas. Or, après une mise sous tension, les registres de mesure du capteur sont vides tant qu'il n'a rien mesuré : juste après le branchement de la carte, la première lecture peut donner 0 hPa et 0 °C. Ensuite, le capteur garde sa dernière mesure tant qu'il reste alimenté : ni **Arrêter**, qui remet MicroPython à zéro, ni le bouton **Reset**, qui redémarre le microcontrôleur, ne redémarrent le capteur. Pour la même raison, un capteur mis en mesure continue continue de mesurer après l'arrêt du programme, jusqu'à ce qu'un autre programme crée le driver, qui le remet en veille.
+Contrairement aux exemples Arduino, les exemples en mesure continue n'attendent pas explicitement la première mesure après `set_continuous()` : le driver a bien `data_ready()`, qui dit si une nouvelle mesure de pression et de température est prête, mais ils ne s'en servent pas. Or, après une mise sous tension, les registres de mesure du capteur sont vides tant qu'il n'a rien mesuré : juste après le branchement de la carte, la première lecture peut donner 0 hPa et 0 °C. Ensuite, le capteur garde sa dernière mesure tant qu'il reste alimenté : ni l'arrêt du programme, ni le bouton **Reset**, qui redémarre le microcontrôleur, ne redémarrent le capteur. Pour la même raison, un capteur mis en mesure continue continue de mesurer après l'arrêt du programme, jusqu'à ce qu'un autre programme crée le driver, qui le remet en veille.
 
 Le driver propose d'autres fonctions que les exemples n'utilisent pas : la pression en pascals ou en kilopascals (`pressure_pa()`, `pressure_kpa()`), un mode à faible bruit et un filtre passe-bas sur la pression (paramètres `low_noise`, `low_pass` et `low_pass_strong` de `set_continuous()`, ou `enable_low_pass()` après lui), la mise en veille (`power_off()`) et le redémarrage du capteur (`soft_reset()`, `reboot()`).
 
-Un driver créé dans le programme n'applique pas la calibration de température enregistrée dans la zone de configuration du DAPLink (voir [Une calibration appliquée sans rien faire](../stockage#une-calibration-appliquée-sans-rien-faire)), contrairement à la classe `Temperature`. Il propose `set_temp_offset()` et `calibrate_temperature()` pour corriger la température, mais les exemples ne s'en servent pas. Le driver partagé `Steami.wsen_pads()` reçoit la calibration après `Steami.calibrate(Chip.WSEN_PADS)` (voir [Aller plus loin : les drivers partagés](../carte#aller-plus-loin--les-drivers-partagés)).
+Un driver créé dans le programme n'applique pas la calibration de température enregistrée dans la zone de configuration du DAPLink (voir [Une calibration appliquée sans rien faire](../stockage#une-calibration-appliquée-sans-rien-faire)). Il propose `set_temp_offset()` et `calibrate_temperature()` pour corriger la température, mais les exemples ne s'en servent pas. Le driver partagé `Steami.wsen_pads()` reçoit la calibration après `Steami.calibrate(Chip.WSEN_PADS)` (voir [Aller plus loin : les drivers partagés](../carte#aller-plus-loin--les-drivers-partagés)).
 
 ## `basic_reader.py` {#basic_reader}
 
@@ -93,9 +93,9 @@ T: 24.3°C [############--------] | P:1008.4hPa [#########-----------]
 
 La barre de température va de 15 °C (vide) à 30 °C (pleine) : chaque `#` vaut 0,75 °C. Celle de pression va de 960 à 1060 hPa : chaque `#` vaut 5 hPa, soit une quarantaine de mètres d'altitude, si bien qu'elle ne bouge presque pas dans une pièce.
 
-Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaque affichage par un retour chariot (`\r`), qui ramène au début de la même ligne. Dans un terminal, par exemple avec [mpremote](../outils/mpremote), la ligne se réécrit donc sur place. La console de cette page, elle, traite le retour chariot comme un saut de ligne : chaque mesure s'y affiche sur une nouvelle ligne.
+Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaque affichage par un retour chariot (`\r`), qui ramène au début de la même ligne. Dans un terminal, par exemple avec [mpremote](../outils/mpremote), la ligne se réécrit donc sur place.
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/temp_pressure_display.py
+```python norun file=.external/micropython-steami-lib/lib/wsen-pads/examples/temp_pressure_display.py
 
 ```
 
@@ -111,7 +111,7 @@ Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaqu
 
 Pour voir l'alerte sans attendre une tempête, copier le programme dans [Thonny](../outils/thonny) et remplacer le seuil `PRESSURE_ALERT_HPA` par le nombre entier juste en dessous de la pression du moment, lue par exemple avec [`basic_reader.py`](#basic_reader). Avec une pression de 1008,42 hPa et un seuil de 1008, monter la carte d'environ 3,5 m, un peu plus d'un étage, suffit à passer sous le seuil (1 hPa correspond à environ 8 m d'altitude).
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/threshold_alert.py
+```python norun file=.external/micropython-steami-lib/lib/wsen-pads/examples/threshold_alert.py
 
 ```
 
@@ -129,7 +129,7 @@ Avec les réglages d'origine, la tendance reste `stable` sur une carte immobile 
 
 Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le driver en bref](#le-driver-en-bref)), la tendance affiche `rising` jusqu'à ce que cette valeur sorte de l'historique, à la onzième ligne, une centaine de secondes après le lancement.
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/pressure_trend.py
+```python norun file=.external/micropython-steami-lib/lib/wsen-pads/examples/pressure_trend.py
 
 ```
 
@@ -171,7 +171,7 @@ Calibration:
 
 Ensuite, elle écrit chaque seconde l'altitude et la pression, par exemple `Altitude:   12.0 m | Pressure: 1008.4 hPa`. Au départ, l'altitude affichée est proche de l'altitude connue, 12 m dans l'exemple ; elle suit ensuite les changements de hauteur de la carte, d'environ 3 m par étage.
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/altitude_calibration.py
+```python norun file=.external/micropython-steami-lib/lib/wsen-pads/examples/altitude_calibration.py
 
 ```
 
@@ -185,9 +185,9 @@ avec _h_ = `KNOWN_ALTITUDE`. Avec 1008,4 hPa mesurés à 12 m, `P0` vaut environ
 
 Le programme n'appelle pas `set_continuous()` : le capteur reste en veille, et chaque appel de `pressure_hpa()` lui demande une mesure unique. Si le capteur ne répond pas à temps, `WSENPADSTimeout` arrête le programme. Les nombres sont mis en forme sur 6 caractères, d'où les espaces devant une altitude courte.
 
-`KNOWN_ALTITUDE` vaut 12 m dans l'exemple : pour une altitude juste, copier le programme dans [Thonny](../outils/thonny) et y mettre l'altitude du lieu où la carte se trouve, donnée par une carte topographique ou un GPS. Lancé depuis cette page, le programme garde 12 m : l'altitude affichée vaut alors 12 m au démarrage, quel que soit le lieu, et seuls ses écarts ont un sens.
+`KNOWN_ALTITUDE` vaut 12 m dans l'exemple : pour une altitude juste, copier le programme dans [Thonny](../outils/thonny) et y mettre l'altitude du lieu où la carte se trouve, donnée par une carte topographique ou un GPS. Sans cette modification, le programme garde 12 m : l'altitude affichée vaut alors 12 m au démarrage, quel que soit le lieu, et seuls ses écarts ont un sens.
 
-La calibration repose sur une seule mesure, faite au démarrage, et suppose que la carte se trouve à ce moment-là à l'altitude `KNOWN_ALTITUDE`. Relancer le programme ailleurs refait la calibration avec la même altitude, donc une calibration fausse. Comme pour [`floor_detector.py`](#floor_detector), la référence ne change plus ensuite : si la météo fait varier la pression, l'altitude dérive d'environ 8 m par hPa. Pour recaler l'altitude, revenir au lieu d'altitude connue, cliquer sur **Arrêter**, puis relancer le programme.
+La calibration repose sur une seule mesure, faite au démarrage, et suppose que la carte se trouve à ce moment-là à l'altitude `KNOWN_ALTITUDE`. Relancer le programme ailleurs refait la calibration avec la même altitude, donc une calibration fausse. Comme pour [`floor_detector.py`](#floor_detector), la référence ne change plus ensuite : si la météo fait varier la pression, l'altitude dérive d'environ 8 m par hPa. Pour recaler l'altitude, revenir au lieu d'altitude connue, arrêter le programme, puis le relancer.
 
 ## `floor_detector.py` {#floor_detector}
 
@@ -199,7 +199,7 @@ Avg Pressure: 1008.401 hPa  Altitude Diff: 0.1855469 m  Floor Change: 0
 
 En emportant la carte un étage plus haut, par l'escalier ou l'ascenseur, `Altitude Diff` passe à environ 3 m et `Floor Change` à `1` ; en redescendant, `Floor Change` revient à `0`. `Floor Change` compte les étages depuis le point de départ, pas depuis la mesure précédente. La docstring en tête de l'exemple annonce des lignes `Floor +1` ou `Floor -1`, mais le programme écrit ces lignes `Avg Pressure`, à chaque mesure, même quand l'étage ne change pas.
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/floor_detector.py
+```python norun file=.external/micropython-steami-lib/lib/wsen-pads/examples/floor_detector.py
 
 ```
 
@@ -209,7 +209,7 @@ L'écart d'altitude se calcule avec la formule de [`altitude.py`](#altitude), en
 
 Contrairement au croquis Arduino [floor_detector](../../arduino/exemples/wsen-pads#floor_detector), l'exemple n'a pas d'**hystérésis** : quand l'écart reste près de la limite entre deux étages, vers 1,5 m, les petites variations de la mesure peuvent faire alterner `Floor Change` entre deux valeurs. Le croquis Arduino compte aussi avec des étages de 2,8 m.
 
-La référence est mesurée une seule fois, au démarrage. Si la pression extérieure change avec la météo, l'écart dérive : une baisse d'environ 0,18 hPa (1,5 m d'écart) suffit à faire « monter » la carte d'un étage sans qu'elle bouge. Le comptage reste donc fiable sur un trajet court, pas sur une journée ; pour repartir de l'étage actuel, cliquer sur **Arrêter**, puis relancer le programme. Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le driver en bref](#le-driver-en-bref)), la référence est trop basse d'un vingtième, environ 50 hPa, et la console affiche des écarts de plusieurs centaines de mètres : relancer alors le programme.
+La référence est mesurée une seule fois, au démarrage. Si la pression extérieure change avec la météo, l'écart dérive : une baisse d'environ 0,18 hPa (1,5 m d'écart) suffit à faire « monter » la carte d'un étage sans qu'elle bouge. Le comptage reste donc fiable sur un trajet court, pas sur une journée ; pour repartir de l'étage actuel, arrêter le programme, puis le relancer. Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le driver en bref](#le-driver-en-bref)), la référence est trop basse d'un vingtième, environ 50 hPa, et la console affiche des écarts de plusieurs centaines de mètres : relancer alors le programme.
 
 ## `weather_station.py` {#weather_station}
 
@@ -221,9 +221,9 @@ Ce programme **modifie la carte** : il nomme `WSTATION.CSV` le fichier du disque
 
 :::
 
-**Ce qu'on observe** : sur une V1b, la console écrit `Flash erased.`, puis, toutes les 5 secondes environ, la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`. Chaque mesure est aussi ajoutée au fichier **WSTATION.CSV**, sous la forme `24.3;1008.4`. Si le fichier était gros, la première ligne peut tarder une vingtaine de secondes : l'effacement continue après le message `Flash erased.`. Sur une V1c, l'exemple s'arrête sur l'erreur `WSENPADSDeviceNotFound` avant de toucher au fichier : rien n'est effacé ni écrit. Si le pont DAPLink ne répond pas, le programme s'arrête sur une `OSError`, là aussi avant d'écrire.
+**Ce qu'on observe** : sur une V1b, la console écrit `Flash erased.`, puis, toutes les 5 secondes environ, la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`. Chaque mesure est aussi ajoutée au fichier **WSTATION.CSV**, sous la forme `24.3;1008.4`. Si le fichier était gros, la première ligne peut tarder une vingtaine de secondes : l'effacement continue après le message `Flash erased.`. Sur une V1c, l'exemple s'arrête sur l'erreur `WSENPADSDeviceNotFound` avant de toucher au fichier : rien n'est effacé ni écrit. Si le pont DAPLink ne répond pas, le programme s'arrête sur une `OSError`, là aussi avant d'écrire ; s'il se dit occupé, cet arrêt peut prendre jusqu'à 30 secondes.
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/weather_station.py confirm="Renomme WSTATION.CSV le fichier du disque USB, efface tout son contenu dans la mémoire flash externe, puis y ajoute une ligne toutes les 5 secondes : le contenu précédent est perdu. Sur une V1c, sans WSEN-PADS, le programme s'arrête avant de toucher au fichier"
+```python norun file=.external/micropython-steami-lib/lib/wsen-pads/examples/weather_station.py
 
 ```
 
@@ -236,7 +236,7 @@ Ce programme **modifie la carte** : il nomme `WSTATION.CSV` le fichier du disque
 
 Ensuite, toutes les 5 secondes, la boucle lit la pression avec `pressure_hpa()` et la température avec `temperature()`, les écrit sur la console, puis `write_line()` ajoute au fichier une ligne avec la température et la pression, arrondies à une décimale par `format()` et séparées par un point-virgule. Une écriture qui échoue lève une `OSError`, qui arrête le programme. Au moment de la première lecture, le capteur mesure déjà depuis plus d'une demi-seconde : la première ligne ne risque pas de valoir 0 hPa.
 
-**Garder les mesures** : le programme ne s'arrête pas de lui-même. Après **Arrêter**, les lignes déjà écrites restent dans le fichier, jusqu'au prochain lancement de l'exemple, qui les efface. Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink : pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Lancé depuis cette page, le programme n'est pas enregistré sur la carte : au rebranchement, il ne repart pas et n'efface rien.
+**Garder les mesures** : le programme ne s'arrête pas de lui-même. Une fois le programme arrêté, les lignes déjà écrites restent dans le fichier, jusqu'au prochain lancement de l'exemple, qui les efface. Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink : pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Au rebranchement, le programme ne repart pas et n'efface rien, sauf s'il a été enregistré sur la carte sous le nom `main.py` : il effacerait alors le relevé à chaque démarrage.
 
 Le fichier s'ouvre avec un éditeur de texte ou un tableur. Il contient une mesure par ligne, la température en °C puis la pression en hPa, séparées par un point-virgule :
 
