@@ -183,7 +183,10 @@ Chaque décalage repose sur une seule mesure de chaque capteur : un écart passa
 
 Les classes par fonction appliquent les calibrations `bme`, `hid` et `pad` (voir [Calibrations](../carte#calibrations)). Aucune n'applique celles de `mag` et `ism` : elles servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `applyTemperatureCalibration()`. Sur une V1c, l'exemple ne change donc pas la température donnée par `SteamiTemperature`, sauf si le BME280 avait déjà une calibration : l'exemple la remplace par la calibration neutre.
 
-<EssayerExemple id="STEAMI_CONFIG/calibrate_temperature" />
+<EssayerExemple
+  id="STEAMI_CONFIG/calibrate_temperature"
+  confirmation="Remplace les calibrations de température enregistrées dans la zone de configuration de la carte, remet celle du capteur de référence à gain 1 et décalage 0, efface l'ancienne calibration du capteur HTS221 et réécrit les autres réglages de la zone. Recommence à chaque démarrage tant que le croquis reste sur la carte."
+/>
 
 ## calibrate_accelerometer {#calibrate_accelerometer}
 
@@ -261,7 +264,10 @@ La vérification se fait dans la même position que la mesure : elle ne révèle
 
 La classe `SteamiAccelerometer` applique cette calibration au démarrage (voir [Calibrations](../carte#calibrations)).
 
-<EssayerExemple id="STEAMI_CONFIG/calibrate_accelerometer" />
+<EssayerExemple
+  id="STEAMI_CONFIG/calibrate_accelerometer"
+  confirmation="Remplace la calibration de l'accéléromètre enregistrée dans la zone de configuration de la carte et réécrit les autres réglages de la zone. Recommence à chaque démarrage, carte à plat, tant que le croquis reste sur la carte."
+/>
 
 ## calibrate_magnetometer {#calibrate_magnetometer}
 
@@ -328,7 +334,10 @@ Le programme enregistre ces six valeurs avec `setMagnetometerCalibration()` puis
 
 Les classes `SteamiMagnetometer` et `SteamiCompass` appliquent cette calibration au démarrage : la première ne retire que les décalages, la seconde utilise aussi les échelles pour le cap (voir [Calibrations](../carte#calibrations)).
 
-<EssayerExemple id="STEAMI_CONFIG/calibrate_magnetometer" />
+<EssayerExemple
+  id="STEAMI_CONFIG/calibrate_magnetometer"
+  confirmation="Après un appui sur MENU, remplace la calibration du magnétomètre (celle de la boussole) enregistrée dans la zone de configuration de la carte et réécrit les autres réglages de la zone. Recommence à chaque démarrage, après un nouvel appui, tant que le croquis reste sur la carte."
+/>
 
 ## calibrate_microphone {#calibrate_microphone}
 
@@ -381,7 +390,10 @@ La vérification se fait avec le même son : elle montre que le décalage a ét�
 
 La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](../capteurs/microphone#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme, depuis le firmware v0.44.0 : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
 
-<EssayerExemple id="STEAMI_CONFIG/calibrate_microphone" />
+<EssayerExemple
+  id="STEAMI_CONFIG/calibrate_microphone"
+  confirmation="Remplace la calibration du microphone enregistrée dans la zone de configuration de la carte par un décalage calculé pour un son de référence de 70 dB SPL, et réécrit les autres réglages de la zone. Recommence à chaque démarrage tant que le croquis reste sur la carte."
+/>
 
 ## erase_config {#erase_config}
 
@@ -428,4 +440,7 @@ Il attend ensuite un appui avec `buttons.waitForPress(10000)`, qui renvoie le bo
 
 Une fois la zone vide, la bibliothèque ne trouve plus de code de révision ni de calibration au démarrage : les classes par fonction mesurent sans calibration (voir [Calibrations](../carte#calibrations)), et `Steami.begin()` reconnaît la carte d'après ses capteurs, ce qui ne distingue pas une V1a d'une V1b (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)). Pour réécrire le code de révision et le nom, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
 
-<EssayerExemple id="STEAMI_CONFIG/erase_config" />
+<EssayerExemple
+  id="STEAMI_CONFIG/erase_config"
+  confirmation="Après un appui sur le bouton A, efface toute la zone de configuration de la carte : code de révision, nom, toutes les calibrations et compteur de démarrages. L'effacement est définitif."
+/>
