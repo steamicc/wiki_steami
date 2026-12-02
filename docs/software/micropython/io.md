@@ -4,6 +4,7 @@ sidebar_position: 5.4
 ---
 
 import TOCInline from '@theme/TOCInline';
+import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore frequence duree deinit -->
 
@@ -275,6 +276,13 @@ Le callback voit les mêmes appuis que `was_pressed()`, mais sans anti-rebond : 
 Les exemples du driver `mcp23009e` qui créent l'expandeur avec `MCP23009E(..., interrupt_pin=Pin("INT_EXPANDER"))` (`reaction_timer.py`, `sleep_on_button.py`) prennent la ligne EXTI 0, celle de MENU. Dans un même programme que `Buttons`, si l'expandeur a pris la ligne en premier, MENU n'est plus lu qu'à chaque appel ; si `Buttons` l'a prise en premier, le `Pin.irq()` suivant lève `OSError`. Pour suivre le D-PAD à côté de `Buttons`, passer par `Steami.mcp23009e()`, comme ci-dessus.
 
 :::
+
+### Autres exemples du driver `mcp23009e`
+
+Deux exemples du driver créent eux-mêmes l'expandeur sur `I2C(1)`, sans la couche `steami` :
+
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/music_player.py`}><code>music_player.py</code></a> fait jouer au buzzer une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/i2c_scan.py`}><code>i2c_scan.py</code></a> remet l'expandeur à zéro, puis cherche les composants qui répondent sur le bus I²C interne, `I2C(1)`, et sur le bus externe du connecteur edge, `I2C(3)` : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
 
 ### Sans la couche `steami`
 
