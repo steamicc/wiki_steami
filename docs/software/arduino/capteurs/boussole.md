@@ -17,11 +17,11 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 <TOCInline toc={toc} />
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Boussole/Boussole.ino
+```cpp file=.external/arduino-steami-sample/examples/boussole/cap/cap.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/Boussole" source="sample" />
+<EssayerExemple id="boussole/cap" source="sample" />
 
 Au démarrage, sauf si une calibration `cm` est enregistrée sur la carte (voir [Calibrations](../carte#calibrations)), la boussole n'est pas calibrée et le cap affiché est faux : appuyer sur MENU, tourner lentement la carte dans tous les sens pendant les 12 secondes, puis la reposer à plat. Le programme ne s'endort pas une demi-seconde entre deux affichages : il lit les boutons toutes les 5 ms environ, si bien que la calibration commence dès l'appui. D'après le code de la bibliothèque, une tape brève sur MENU ne serait pas perdue avec une boucle plus lente : la lecture suivante la retrouve (voir [Les appuis brefs entre deux appels](../io#les-appuis-brefs-entre-deux-appels)). Pour la même raison, un appui sur MENU pendant la calibration est gardé : à la fin, le programme lance une seconde calibration de 12 secondes.
 
@@ -47,11 +47,11 @@ Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proc
 
 `headingTiltCompensated()` demande la bibliothèque STeaMi 0.46.6 ou plus récente.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/BoussoleInclinee/BoussoleInclinee.ino
+```cpp file=.external/arduino-steami-sample/examples/boussole/inclinee/inclinee.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/BoussoleInclinee" source="sample" />
+<EssayerExemple id="boussole/inclinee" source="sample" />
 
 Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la carte dans tous les sens pendant 12 secondes, sauf si une calibration `cm` est enregistrée sur la carte.
 
@@ -71,11 +71,11 @@ Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la c
 
 Composant LIS2MDL, présent sur toutes les releases. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/BoussoleDriverLis2mdl/BoussoleDriverLis2mdl.ino
+```cpp file=.external/arduino-steami-sample/examples/boussole/driver-lis2mdl/driver-lis2mdl.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/BoussoleDriverLis2mdl" source="sample" />
+<EssayerExemple id="boussole/driver-lis2mdl" source="sample" />
 
 Depuis la version 0.34.0 de la bibliothèque, le cap vaut 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, et augmente dans le sens des aiguilles d'une montre : 90° à l'est, 180° au sud, 270° à l'ouest, jamais 360°. `directionLabel()` renvoie l'une des huit directions (`N`, `NE`, `E`…), chacune centrée sur sa valeur : `N` va de 337,5° à 22,5°. Avec une version plus ancienne, le cap et les directions étaient comptés autrement : un programme qui comparait le cap à des valeurs fixes doit être revérifié.
 

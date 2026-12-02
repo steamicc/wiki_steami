@@ -6,7 +6,7 @@ sidebar_label: BLE (Bluetooth)
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore rssi trilaterate pvvx bthome mibeacon humidite Ramenee Ecart -->
+<!-- cspell:ignore rssi trilaterate pvvx bthome mibeacon humidite Ramenee Ecart xiaomi -->
 
 # Exemples BLE : Bluetooth Low Energy
 
@@ -225,7 +225,7 @@ Chaque carte commence par les codes `\033[2J\033[H`, qui, dans un terminal qui l
 
 ## ReferenceXiaomi {#referencexiaomi}
 
-Ce croquis sert à **contrôler les capteurs de la carte** : il compare la température et l'humidité qu'elle mesure à celles d'un thermo-hygromètre du commerce, un Xiaomi **LYWSD03MMC** posé à côté d'elle, qui diffuse ses mesures dans ses annonces BLE. La carte écoute ces annonces, sans se connecter au thermomètre, et affiche les deux mesures et leur écart sur son écran : une photo de la carte suffit ensuite pour garder la trace de la comparaison. Le croquis vient du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/BLE/ReferenceXiaomi), et non de la bibliothèque STeaMi : il n'est pas dans le menu **Fichier → Exemples** de l'Arduino IDE.
+Ce croquis sert à **contrôler les capteurs de la carte** : il compare la température et l'humidité qu'elle mesure à celles d'un thermo-hygromètre du commerce, un Xiaomi **LYWSD03MMC** posé à côté d'elle, qui diffuse ses mesures dans ses annonces BLE. La carte écoute ces annonces, sans se connecter au thermomètre, et affiche les deux mesures et leur écart sur son écran : une photo de la carte suffit ensuite pour garder la trace de la comparaison. Le croquis vient du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/ble/reference-xiaomi), et non de la bibliothèque STeaMi : il n'est pas dans le menu **Fichier → Exemples** de l'Arduino IDE.
 
 **Ce qu'on observe** : l'écran porte le titre `Référence BLE`, puis la ligne `Carte` avec la température et l'humidité de la carte, par exemple `26.1C 25.0%`. L'écran est redessiné chaque seconde. Tant qu'aucun thermomètre n'est reçu, il affiche en dessous `Xiaomi ?` et `recherche...` ; ensuite, il affiche :
 
@@ -246,7 +246,7 @@ La console écrit d'abord l'en-tête d'un tableau CSV, `t_s;adresse;rssi;format;
 
 Poser la carte et le thermomètre côte à côte et attendre une dizaine de minutes avant de comparer : la carte s'échauffe en fonctionnant, et les deux capteurs ne réagissent pas à la même vitesse.
 
-```cpp file=.external/arduino-steami-sample/examples/BLE/ReferenceXiaomi/ReferenceXiaomi.ino
+```cpp file=.external/arduino-steami-sample/examples/ble/reference-xiaomi/reference-xiaomi.ino
 
 ```
 
@@ -276,4 +276,4 @@ Le croquis garde en mémoire jusqu'à 8 thermomètres ; au-delà, un nouveau rem
 
 Le même programme existe en MicroPython, dans le dossier [ble/xiaomi_reference](https://github.com/steamicc/micropython-steami-sample/tree/main/ble/xiaomi_reference) du dépôt micropython-steami-sample.
 
-<EssayerExemple id="BLE/ReferenceXiaomi" source="sample" />
+<EssayerExemple id="ble/reference-xiaomi" source="sample" />

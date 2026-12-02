@@ -13,11 +13,11 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 ## Boutons et D-PAD
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Boutons/Boutons.ino
+```cpp file=.external/arduino-steami-sample/examples/io/boutons/boutons.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/Boutons" source="sample" />
+<EssayerExemple id="io/boutons" source="sample" />
 
 `SteamiButtons` lit les sept boutons de la carte : `SteamiButton::A`, `B` et `MENU`, reliés au microcontrôleur, et les quatre flèches du D-PAD, `UP`, `DOWN`, `LEFT` et `RIGHT`, reliées à l'extenseur MCP23009E.
 
@@ -46,11 +46,11 @@ Un croquis ne lit pas toujours les boutons à temps : il dessine sur l'écran, a
 
 Ce croquis lit les boutons une seule fois par seconde. Pendant chaque seconde, taper plusieurs fois sur A, puis sur UP :
 
-```cpp file=.external/arduino-steami-sample/examples/BOUTONS/AppuisBoucleLente/AppuisBoucleLente.ino
+```cpp file=.external/arduino-steami-sample/examples/io/appuis-boucle-lente/appuis-boucle-lente.ino
 
 ```
 
-<EssayerExemple id="BOUTONS/AppuisBoucleLente" source="sample" />
+<EssayerExemple id="io/appuis-boucle-lente" source="sample" />
 
 Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : un croquis qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme le premier croquis de cette page.
 
@@ -62,11 +62,11 @@ Un croquis qui met sa propre interruption (`attachInterrupt()`) sur `A_BUTTON`, 
 
 Ce croquis compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE et DROITE), en gris tant que le bouton n'a aucune tape, et les secondes restantes en bas. À la fin, le titre devient `Total :` suivi du nombre de tapes, et les lignes gardent les totaux. Un appui sur MENU recommence au compte à rebours ; les autres boutons ne font rien. Le moniteur série reçoit une ligne à chaque nouvelle tape (`A : 5`, le total du bouton, suivi de `(+2)` quand une même lecture en trouve deux), puis les totaux. Le croquis n'utilise ni LED ni buzzer.
 
-```cpp file=.external/arduino-steami-sample/examples/BOUTONS/CompteurDeTapes/CompteurDeTapes.ino
+```cpp file=.external/arduino-steami-sample/examples/io/compteur-de-tapes/compteur-de-tapes.ino
 
 ```
 
-<EssayerExemple id="BOUTONS/CompteurDeTapes" source="sample" />
+<EssayerExemple id="io/compteur-de-tapes" source="sample" />
 
 Les comptes viennent de `getPresses()` : chaque appel rend les appuis faits sur ce bouton depuis l'appel précédent, si bien que plusieurs tapes entre deux lectures comptent toutes, là où `wasPressed()` n'en rendrait qu'une. Juste avant les 20 secondes, un `getPresses()` par bouton oublie les tapes faites pendant le compte à rebours. Dessiner l'écran prend du temps : le croquis ne le redessine que quand un compte change ou que la seconde affichée change, lit les boutons toutes les 5 ms environ entre deux dessins, et une dernière fois après la fin des 20 secondes, pour garder les tapes faites pendant le dernier dessin. Pendant un dessin, A, B et MENU ne perdent aucune tape ; en revanche, deux tapes sur les flèches pendant un même dessin n'en donnent qu'une (voir [Les appuis brefs entre deux appels](#les-appuis-brefs-entre-deux-appels)).
 
@@ -92,11 +92,11 @@ Avant la v0.47.0, `SteamiButtons` suit les flèches avec des callbacks `interrup
 
 Les boutons A, B et MENU se lisent aussi avec `digitalRead()`, sans bibliothèque (voir [Premiers programmes](./premiers-programmes)). Les quatre boutons directionnels passent par le circuit d'extension MCP23009E, présent sur toutes les releases. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/BoutonsDriverMcp23009e/BoutonsDriverMcp23009e.ino
+```cpp file=.external/arduino-steami-sample/examples/io/driver-mcp23009e/driver-mcp23009e.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/BoutonsDriverMcp23009e" source="sample" />
+<EssayerExemple id="io/driver-mcp23009e" source="sample" />
 
 Ce programme lit le niveau des broches : il affiche le nom d'un bouton tant qu'il reste enfoncé, sans anti-rebond. Pour compter chaque appui une seule fois, utiliser `SteamiButtons`.
 

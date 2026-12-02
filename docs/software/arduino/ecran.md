@@ -32,11 +32,11 @@ Sur cette page :
 
 ## Dessiner avec SteamiDisplay
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranBonjour/EcranBonjour.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/bonjour/bonjour.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranBonjour" source="sample" />
+<EssayerExemple id="ecran/bonjour" source="sample" />
 
 `begin()` reconnaît la release, comme les classes des capteurs, puis démarre son écran : le SSD1327 sur une V1a ou une V1b, le GC9A01 sur une V1c. Le même programme dessine la même image sur les deux : `centerX()`, `centerY()` et `radius()` donnent le centre et le rayon de l'écran rond, `(64, 64)` et 64 sur une V1a ou une V1b, `(120, 120)` et 120 sur une V1c ; `width()` et `height()` donnent sa taille en pixels, `(0, 0)` étant le coin en haut à gauche, `x` vers la droite et `y` vers le bas. Placer les formes à partir du centre, avec des fractions du rayon, donne ainsi la même scène sur les deux écrans.
 
@@ -106,11 +106,11 @@ C'est pourquoi `begin()` s'appelle au tout début de `setup()`, tant que la mém
 
 Pour afficher une mesure sans calculer de coordonnées, `SteamiScreen` place elle-même le texte sur l'écran rond :
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranHumidite/EcranHumidite.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/humidite/humidite.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranHumidite" source="sample" />
+<EssayerExemple id="ecran/humidite" source="sample" />
 
 `SteamiScreen` demande la version 0.38.0 de la bibliothèque. C'est une `SteamiDisplay` : `begin()`, `clear()`, `show()`, `error()`, les couleurs, le texte et les fonctions de dessin ci-dessus restent disponibles. Chaque tour de `loop()` refait toute l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, et un dessin plus tardif passe par-dessus les précédents, puis `show()` envoie l'image.
 
@@ -134,11 +134,11 @@ Depuis la version 0.40.0 de la bibliothèque, `SteamiScreen` dessine des widgets
 
 ### Jauge
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranJauge/EcranJauge.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/jauge/jauge.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranJauge" source="sample" />
+<EssayerExemple id="ecran/jauge" source="sample" />
 
 `gauge(v, min, max)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé (`STEAMI_DARK`). Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min` et `max`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche ; `NAN` laisse l'anneau vide ; avec `min` plus grand que `max`, l'anneau se remplit quand la valeur baisse. La couleur du remplissage, gris clair (`STEAMI_LIGHT`) par défaut, vient en quatrième argument ; un cinquième argument facultatif donne l'épaisseur de l'anneau, en pixels de l'écran utilisé (7 sur l'écran de 128, 13 sur celui de 240 par défaut).
 
@@ -189,11 +189,11 @@ ecran.show();
 
 Depuis la version 0.41.0 de la bibliothèque, `graph()` trace la courbe des dernières mesures. Ce programme montre la pression des 30 dernières secondes :
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranGraphe/EcranGraphe.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/graphe/graphe.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranGraphe" source="sample" />
+<EssayerExemple id="ecran/graphe" source="sample" />
 
 `SteamiHistory<N>` garde les `N` dernières valeurs dans la mémoire du programme, sans allocation dynamique : 4 octets par valeur, plus 4. `add(v)` ajoute la plus récente ; une fois `N` valeurs gardées, chaque ajout fait oublier la plus ancienne. `size()` donne le nombre de valeurs gardées, `last()` la plus récente, `historique[0]` la plus ancienne, et `clear()` vide l'historique.
 
@@ -205,11 +205,11 @@ Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la 
 
 Depuis la version 0.41.0 de la bibliothèque, `menu()` affiche une liste dans laquelle le D-PAD déplace la sélection :
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranMenu/EcranMenu.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/menu/menu.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranMenu" source="sample" />
+<EssayerExemple id="ecran/menu" source="sample" />
 
 `menu(ELEMENTS, choix)` écrit les éléments un par ligne, centrés, en gris ; l'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre gris foncé dont les bouts suivent le cercle. L'écran de 128 pixels montre 5 lignes, celui de 240 en montre 6 : une liste plus longue défile pour garder la sélection visible. Un élément trop large est coupé.
 
@@ -244,11 +244,11 @@ Le driver de l'écran de chaque release offre ce que la classe n'a pas, comme le
 
 Écran OLED rond 128 × 128, 16 niveaux de gris (contrôleur SSD1327). Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranDriverSsd1327/EcranDriverSsd1327.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/driver-ssd1327/driver-ssd1327.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranDriverSsd1327" source="sample" />
+<EssayerExemple id="ecran/driver-ssd1327" source="sample" />
 
 Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `fillRect`, `text`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs vont de `0` (noir) à `15` (blanc).
 
@@ -259,11 +259,11 @@ Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327).
 
 Écran TFT rond 240 × 240 en couleur (contrôleur GC9A01). Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/ECRAN/EcranDriverGc9a01/EcranDriverGc9a01.ino
+```cpp file=.external/arduino-steami-sample/examples/ecran/driver-gc9a01/driver-gc9a01.ino
 
 ```
 
-<EssayerExemple id="ECRAN/EcranDriverGc9a01" source="sample" />
+<EssayerExemple id="ecran/driver-gc9a01" source="sample" />
 
 Le dessin se fait en mémoire, avec les mêmes fonctions que l'écran des V1a et V1b (`fill`, `pixel`, `line`, `fillRect`, `text`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont au format RGB565 : constantes `GC9A01_RED`, `GC9A01_BLUE`, `GC9A01_YELLOW`…, ou `SteamiGC9A01::color565(r, g, b)` à partir de valeurs de 0 à 255.
 

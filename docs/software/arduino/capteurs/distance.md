@@ -12,11 +12,11 @@ Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://gi
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Distance/Distance.ino
+```cpp file=.external/arduino-steami-sample/examples/distance/mesure/mesure.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/Distance" source="sample" />
+<EssayerExemple id="distance/mesure" source="sample" />
 
 `read()` donne la distance en millimètres, et `cm()` en centimètres. `read()` renvoie `-1`, et `cm()` renvoie `NAN`, quand le capteur ne répond pas ou ne donne pas de résultat à temps. Le capteur ne signale pas une cible hors de portée : `read()` renvoie quand même un nombre de millimètres, qui n'est pas une mesure fiable. Une vraie distance de 0 mm se lit aussi `-1`.
 
@@ -24,11 +24,11 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 Composant VL53L1X, présent sur toutes les releases. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/DistanceDriverVl53l1x/DistanceDriverVl53l1x.ino
+```cpp file=.external/arduino-steami-sample/examples/distance/driver-vl53l1x/driver-vl53l1x.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/DistanceDriverVl53l1x" source="sample" />
+<EssayerExemple id="distance/driver-vl53l1x" source="sample" />
 
 Les exemples **STeaMi → VL53L1X** montrent aussi un radar de recul (**ParkingSensor**), une alarme de proximité (**ProximityAlarm**), un compteur de passages (**ObjectCounter**) et un geste de la main devant le capteur qui allume ou éteint la LED (**GestureDetection**).
 

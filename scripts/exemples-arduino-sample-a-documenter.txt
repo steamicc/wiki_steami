@@ -1,2 +1,2 @@
-BOUTONS/LedsBoutons
-BUZZER/Melodie
+io/leds-boutons
+io/melodie

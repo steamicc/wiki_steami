@@ -11,11 +11,11 @@ Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://gi
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Batterie/Batterie.ino
+```cpp file=.external/arduino-steami-sample/examples/batterie/niveau/niveau.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/Batterie" source="sample" />
+<EssayerExemple id="batterie/niveau" source="sample" />
 
 `percent()` donne la charge en %, `voltage()` la tension en volts et `current()` le courant en mA. `isCharging()` vaut `true` quand `current()` est positif, c'est-à-dire pendant la charge.
 
@@ -25,11 +25,11 @@ La jauge est alimentée par la batterie : sans batterie (carte alimentée par l'
 
 Composant BQ27441, présent sur toutes les releases. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/BatterieDriverBq27441/BatterieDriverBq27441.ino
+```cpp file=.external/arduino-steami-sample/examples/batterie/driver-bq27441/driver-bq27441.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/BatterieDriverBq27441" source="sample" />
+<EssayerExemple id="batterie/driver-bq27441" source="sample" />
 
 Sans batterie branchée, la jauge ne répond pas et ce programme affiche « BQ27441 non détecté ». Brancher la batterie, puis appuyer sur le bouton Reset de la carte.
 
