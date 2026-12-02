@@ -26,3 +26,15 @@ WSEN-PADS/weather_station
 DAPLINK_FLASH/config_zone
 DAPLINK_FLASH/sensor_log
 DAPLINK_FLASH/write_csv
+LIS2MDL/DoorSensor
+LIS2MDL/FieldLogger
+LIS2MDL/FieldMap
+LIS2MDL/LowPowerOneShot
+LIS2MDL/MagnetCompass
+LIS2MDL/MagnetFieldForce
+LIS2MDL/TiltCompensatedHeading
+SSD1327/bitmap
+SSD1327/blink_animation
+SSD1327/hello_world
+SSD1327/lookup_table
+SSD1327/micropython_logo
