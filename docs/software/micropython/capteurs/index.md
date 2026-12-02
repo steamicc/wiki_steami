@@ -117,13 +117,15 @@ Le README de chaque pilote, au lien de son nom, décrit toute son API.
 
 **Pilote créé ou pilote partagé.** Un pilote créé dans le programme, comme `BME280(I2C(1))`, ne reçoit pas les calibrations de la zone de configuration. Dans un programme qui utilise aussi les classes par fonction, il crée un second objet pour le même composant et peut défaire les réglages des classes : le constructeur de `ISM330DL` remet par exemple l'accéléromètre sur ±2 g, alors que `Accelerometer` l'a réglé sur ±8 g. Dans ce cas, prendre plutôt le **pilote partagé** des classes :
 
-```python
+```python run
 from steami import Chip, Steami
 
 bme = Steami.bme280()  # le pilote partagé, ou None si le BME280 ne répond pas
 Steami.calibrate(Chip.BME280)  # lui applique la calibration enregistrée, s'il y en a une
 print(bme.dew_point())
 ```
+
+Ce programme n'a de sens que sur une V1c, seule release avec un BME280 : sur une V1a ou une V1b, `Steami.bme280()` renvoie `None` et le programme s'arrête sur une erreur.
 
 `Steami.wsen_hids()`, `wsen_pads()`, `apds9960()`, `vl53l1x()`, `ism330dl()`, `lis2mdl()`, `bq27441()` et `imp34dt05()` donnent de la même façon les autres pilotes partagés. `Steami.imp34dt05()` démarre en plus le microphone et lui applique sa calibration (voir [Microphone](./microphone#avec-le-pilote-imp34dt05)).
 

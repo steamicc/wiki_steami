@@ -256,7 +256,7 @@ Brancher le module avant de lancer le programme. Sans module, les lignes ne sont
 
 Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventions](./conventions#initialisation)) : ils marchent aussi sur l'I2C3. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le driver `bme280` du firmware :
 
-```python
+```python run
 from time import sleep
 
 from bme280 import BME280

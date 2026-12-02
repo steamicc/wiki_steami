@@ -218,7 +218,7 @@ Le pilote garde ses propres noms : `set_level_window_ms()` pour la fenêtre, `le
 
 La carte n'a qu'un microphone, et le module `_im34dt05` un seul flot : utiliser soit le pilote, soit la classe `Microphone`, pas les deux. Un pilote créé dans le programme, comme dans l'exemple ci-dessus, ne reçoit pas la calibration `mi`. Pour aller plus loin dans un programme qui utilise la classe, prendre plutôt le **pilote partagé** :
 
-```python
+```python run
 from steami import Steami
 
 pilote = Steami.imp34dt05()  # démarré, calibration appliquée, ou None sans microphone

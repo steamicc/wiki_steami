@@ -181,7 +181,7 @@ Les exemples du driver `mcp23009e` qui créent l'expandeur avec `MCP23009E(..., 
 
 A, B et MENU se lisent aussi avec `machine.Pin`, en entrée avec la résistance de tirage (`Pin.PULL_UP`) : `value()` vaut 0 quand le bouton est enfoncé.
 
-```python
+```python run
 from machine import Pin
 
 bouton_a = Pin("A_BUTTON", Pin.IN, Pin.PULL_UP)

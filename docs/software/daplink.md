@@ -139,7 +139,7 @@ daplink_flash  ──┘
 
 Le pont gère toute la communication I2C avec le STM32F103 : identification, version du firmware, registres d'état et d'erreur, et accès à la config zone (1 Ko).
 
-```python
+```python run
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 
@@ -191,7 +191,7 @@ Avec un firmware compilé localement, les trois lignes donnent `dev`, `0` et `0`
 
 `DaplinkFlash` gère le fichier de la flash externe W25Q64, que l'ordinateur voit sur le disque USB.
 
-```python
+```python run
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 from daplink_flash import DaplinkFlash
@@ -216,7 +216,7 @@ flash = DaplinkFlash(bridge)
 
 ### Exemple : écrire des données CSV
 
-```python
+```python run confirm="Efface le contenu du fichier du disque USB, le renomme DATA.CSV et y écrit 3 lignes"
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 from daplink_flash import DaplinkFlash
@@ -239,7 +239,7 @@ Les données sont ensuite accessibles via USB Mass Storage en branchant la carte
 
 ### SteamiConfig
 
-```python
+```python run
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 from steami_config import SteamiConfig
