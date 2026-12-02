@@ -1584,9 +1584,9 @@ class TestEcritureInclusions(unittest.TestCase):
             (d / f"{nom}.ino").write_text(code, encoding="utf-8")
         self.docs.mkdir()
 
-    def erreurs(self, texte):
+    def erreurs(self, texte, bibliotheque=None):
         (self.docs / "stockage.md").write_text(texte, encoding="utf-8")
-        return check.verifier_inclusions(self.docs, self.sample)
+        return check.verifier_inclusions(self.docs, self.sample, bibliotheque)
 
     def test_included_sketch_that_writes_needs_confirmation(self):
         erreurs = self.erreurs(
@@ -1607,13 +1607,48 @@ class TestEcritureInclusions(unittest.TestCase):
             [],
         )
 
-    def test_read_only_sketch_and_library_examples_are_not_checked(self):
+    def test_read_only_sketch_and_unknown_library_example_are_not_checked(self):
         self.assertEqual(
             self.erreurs(
                 '<EssayerExemple id="distance/distance" source="sample" />\n'
                 '<EssayerExemple id="STEAMI_CONFIG/erase_config" />\n'
                 '<EssayerExemple id="distance/absent" source="sample" />\n'
             ),
+            [],
+        )
+
+    def test_library_example_that_writes_needs_confirmation(self):
+        lib = self.tmp / "lib"
+        for groupe, nom, code in (
+            ("DAPLINK_FLASH", "write_file", CROQUIS_ECRITURE),
+            ("VL53L1X", "read", CROQUIS),
+        ):
+            d = lib / "examples" / groupe / nom
+            d.mkdir(parents=True)
+            (d / f"{nom}.ino").write_text(code, encoding="utf-8")
+        erreurs = self.erreurs(
+            '```cpp file=.external/arduino-steami/examples/DAPLINK_FLASH/write_file/write_file.ino\n```\n'
+            '<EssayerExemple\n  id="DAPLINK_FLASH/write_file"\n  source="bibliotheque"\n/>\n'
+            '<EssayerExemple id="VL53L1X/read" />\n',
+            lib,
+        )
+        self.assertEqual(len(erreurs), 1, erreurs)
+        self.assertIn("stockage.md:3", erreurs[0])
+        self.assertIn("DAPLINK_FLASH/write_file", erreurs[0])
+        self.assertIn("SteamiDaplinkFlash::writeLine", erreurs[0])
+        self.assertIn("confirmation=", erreurs[0])
+        self.assertEqual(
+            self.erreurs(
+                '<EssayerExemple id="DAPLINK_FLASH/write_file"\n'
+                '  confirmation="Écrit dans le fichier du disque USB de la carte." />\n',
+                lib,
+            ),
+            [],
+        )
+
+    def test_library_clone_absent_is_skipped(self):
+        self.assertEqual(
+            self.erreurs('<EssayerExemple id="DAPLINK_FLASH/write_file" />\n', self.tmp / "absent"),
             [],
         )
 
