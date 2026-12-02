@@ -31,7 +31,7 @@ L'objet `Steami` demande la version 0.31.0 de la bibliothèque STeaMi. Ses méth
 
 L'exemple **Fichier → Exemples → STeaMi → STEAMI_BOARD → BoardInfo** affiche la release reconnue et l'état de chaque composant I²C de cette release. Le programme minimal est le suivant :
 
-```cpp norun
+```cpp sample=carte/carte-detectee
 #include <SteamiBoard.h>
 
 void setup() {
@@ -53,15 +53,18 @@ LIS2MDL 0x1E not tried
 VL53L1X 0x29 not tried
 BQ27441 0x55 not tried
 MCP23009E 0x20 not tried
+GC9A01 screen not started
 ```
 
-La première ligne donne la release et la façon dont elle a été trouvée. Si `Serial.begin()` a été appelé avant `Steami.begin()`, c'est `Steami.begin()` qui l'affiche et `printInfo()` ne la répète pas ; sinon, c'est `printInfo()` qui l'affiche. Les lignes suivantes listent les composants I²C de cette release avec leur adresse et leur état :
+La première ligne donne la release et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue)). Sur une carte dont la zone de configuration du DAPLink contient le code de révision, la parenthèse affiche `(read from the board config, revision 131)` au lieu de `(detected: BME280 at 0x76)`. Si `Serial.begin()` a été appelé avant `Steami.begin()`, c'est `Steami.begin()` qui l'affiche et `printInfo()` ne la répète pas ; sinon, c'est `printInfo()` qui l'affiche. Les lignes suivantes listent les composants I²C de cette release avec leur adresse et leur état :
 
 | État             | Signification                                                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `OK`             | le composant a répondu et son driver est prêt                                                                                                                                                                                          |
 | `not responding` | le composant ne répond pas : absent, mal soudé ou non alimenté                                                                                                                                                                         |
 | `not tried`      | aucune classe par fonction, ni `Steami.claim()`, ni l'accesseur de ce composant ne l'a encore demandé (voir [Un programme pour toutes les cartes](#un-programme-pour-toutes-les-cartes)) ; la reconnaissance de la carte ne compte pas |
+
+La dernière ligne donne l'écran de la release, `GC9A01` sur une V1c, `SSD1327` sur une V1a ou une V1b, suivi de son état : `OK`, `not started` tant que le programme n'a pas démarré l'écran, `unknown board` si la release est inconnue, `no memory` si la mémoire manque pour l'image de l'écran couleur, sinon `not available`.
 
 Un composant dont la calibration a été appliquée affiche en plus `, calibrated` (voir [Calibrations](#calibrations)).
 
@@ -249,6 +252,22 @@ Steami.begin(SteamiRelease::V1C);
 ```
 
 Une release forcée ne fait aucun échange sur le bus I²C.
+
+Ce programme complet force la release V1c, puis affiche la carte comme `printInfo()` le fait d'habitude. Sur une V1a ou une V1b, la release forcée est fausse, puisqu'elle indique une V1c :
+
+```cpp sample=carte/forcer-release
+#include <SteamiBoard.h>
+
+void setup() {
+  Serial.begin(115200);
+  Steami.begin(SteamiRelease::V1C);  // force la release V1c
+  Steami.printInfo();                // affiche la release et les composants
+}
+
+void loop() {}
+```
+
+La première ligne affichée est alors `[STeaMi] Board V1c (forced by Steami.begin())`.
 
 Les messages `E01` et `E03` disent de placer le `#define` avant `#include <STeaMi.h>`, l'en-tête qui inclut tous les drivers ; il fonctionne de la même façon avant `#include <SteamiBoard.h>`. Un seul `#define STEAMI_BOARD_…` par programme : deux `#define` différents placés avant l'`#include` arrêtent la compilation sur l'erreur `Define only one of STEAMI_BOARD_V1A, STEAMI_BOARD_V1B, STEAMI_BOARD_V1C.` Un `#define` placé après l'`#include` est ignoré sans message, y compris dans un second onglet `.ino`, que l'IDE ajoute après l'onglet principal.
 
