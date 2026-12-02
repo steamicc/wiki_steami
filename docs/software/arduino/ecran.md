@@ -150,37 +150,11 @@ Depuis la version 0.40.0 de la bibliothèque, `SteamiScreen` dessine des widgets
 
 ### Boussole
 
-```cpp sample=ecran/boussole
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+```cpp file=.external/arduino-steami-sample/examples/ecran/boussole/boussole.ino
 
-#include <SteamiCompass.h>
-#include <SteamiButtons.h>
-#include <SteamiScreen.h>
-
-SteamiScreen ecran;
-SteamiCompass boussole;
-SteamiButtons boutons;
-
-void setup() {
-  Serial.begin(115200);
-  ecran.begin();      // d'abord l'écran : son image demande un grand bloc de mémoire
-  boussole.begin();
-  boutons.begin();
-}
-
-void loop() {
-  // une tape brève sur MENU faite pendant le dessin est retrouvée à la lecture suivante
-  if (boutons.wasPressed(SteamiButton::MENU)) {
-    Serial.println("Calibration : tourner la carte dans tous les sens pendant 12 s");
-    boussole.calibrate(12);
-    Serial.println("Calibration terminée");
-  }
-
-  ecran.clear();
-  ecran.compass(boussole.heading());  // l'aiguille montre le nord ; NAN : rose sans aiguille
-  ecran.show();
-}
 ```
+
+<EssayerExemple id="ecran/boussole" source="sample" />
 
 ![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.jpg)
 
@@ -192,28 +166,11 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 ### Montre
 
-```cpp sample=ecran/montre
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+```cpp file=.external/arduino-steami-sample/examples/ecran/montre/montre.ino
 
-#include <SteamiScreen.h>
-
-SteamiScreen ecran;
-
-const uint32_t DEPART = 14 * 3600UL + 30 * 60;   // 14:30:00, l'heure du démarrage
-
-void setup() {
-  Serial.begin(115200);
-  ecran.begin();
-}
-
-void loop() {
-  uint32_t s = DEPART + millis() / 1000;          // secondes depuis minuit
-  ecran.clear();
-  ecran.watch((s / 3600) % 24, (s / 60) % 60, s % 60);
-  ecran.show();
-  delay(500);
-}
 ```
+
+<EssayerExemple id="ecran/montre" source="sample" />
 
 ![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.jpg)
 
@@ -223,56 +180,11 @@ void loop() {
 
 ### Visages
 
-```cpp sample=ecran/visages
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+```cpp file=.external/arduino-steami-sample/examples/ecran/visages/visages.ino
 
-#include <SteamiButtons.h>
-#include <SteamiScreen.h>
-
-SteamiScreen ecran;
-SteamiButtons boutons;
-
-// Un dessin personnel : 8 octets, un par ligne de haut en bas, le bit 0x80 à gauche
-const uint8_t SOURIRE[8] = {0x00, 0x24, 0x24, 0x00, 0x00, 0x42, 0x3C, 0x00};
-
-const SteamiFace VISAGES[] = {SteamiFace::HAPPY,    SteamiFace::SAD,   SteamiFace::SURPRISED,
-                              SteamiFace::SLEEPING, SteamiFace::ANGRY, SteamiFace::LOVE};
-const char* const NOMS[] = {"HAPPY", "SAD", "SURPRISED", "SLEEPING", "ANGRY", "LOVE", "SOURIRE"};
-const int NOMBRE = 7;  // les six visages intégrés, puis le dessin personnel
-
-int choix = 0;
-
-void setup() {
-  Serial.begin(115200);
-  ecran.begin();
-  boutons.begin();
-  Serial.println("Bouton A : visage suivant, bouton B : visage précédent");
-}
-
-void loop() {
-  int avant = choix;
-  if (boutons.wasPressed(SteamiButton::A)) {
-    choix = (choix + 1) % NOMBRE;
-  }
-  if (boutons.wasPressed(SteamiButton::B)) {
-    choix = (choix + NOMBRE - 1) % NOMBRE;
-  }
-  if (choix != avant) {
-    Serial.println(NOMS[choix]);
-  }
-
-  ecran.clear();
-  if (choix == 5) {
-    ecran.face(VISAGES[choix], STEAMI_RED);  // un cœur rouge : la couleur est le second argument
-  } else if (choix < 5) {
-    ecran.face(VISAGES[choix]);          // un des six visages intégrés
-  } else {
-    ecran.face(SOURIRE);                 // le dessin personnel
-  }
-  ecran.show();
-  delay(50);
-}
 ```
+
+<EssayerExemple id="ecran/visages" source="sample" />
 
 ![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés gris clair au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.jpg)
 
