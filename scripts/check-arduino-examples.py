@@ -87,7 +87,15 @@ def _balises_de_page(texte):
     titre = None
     dernier_sample = None
     cloture = None  # délimiteur du bloc de code ouvert, sinon None
+    balise = None  # début d'une balise <EssayerExemple …> écrite sur plusieurs lignes
     for ligne in texte.splitlines():
+        if balise is not None:
+            # Suite d'une balise ouverte : ses attributs (id, source,
+            # confirmation…) peuvent être sur des lignes à part.
+            balise += " " + ligne.strip()
+            if ">" not in ligne:
+                continue
+            ligne, balise = balise, None
         m = CLOTURE.match(ligne.lstrip())
         if cloture is None:
             # Un délimiteur ``` ouvrant ne peut pas contenir de ` dans son info.
@@ -126,6 +134,10 @@ def _balises_de_page(texte):
             elif niveau == 2:
                 titre = m.group(2)
                 dernier_sample = None
+            continue
+        debut = ligne.rfind("<EssayerExemple")
+        if debut >= 0 and ">" not in ligne[debut:]:
+            balise = ligne
             continue
         for b in BALISE.finditer(ligne):
             s = SOURCE.search(b.group(0))
