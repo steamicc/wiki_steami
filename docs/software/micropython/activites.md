@@ -1,6 +1,6 @@
 ---
 title: Activités
-sidebar_position: 7.1
+sidebar_position: 11
 parite_sections_seules:
   - Lancer un programme
 ---

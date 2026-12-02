@@ -35,7 +35,7 @@ function arbre(fichiers) {
   return racine;
 }
 
-test('apparier : même chemin relatif, jumelle: aucune, dossier exemples', () => {
+test('apparier : même chemin relatif, jumelle: aucune, dossier exemples apparié', () => {
   const racine = arbre({
     'micropython/x.md': '# X\n',
     'arduino/x.md': '# X\n',
@@ -44,17 +44,22 @@ test('apparier : même chemin relatif, jumelle: aucune, dossier exemples', () =>
     'micropython/seule.md': '# Seule\n',
     'arduino/autre.md': '# Autre\n',
     'micropython/essayer.md': '---\njumelle: aucune\n---\n\n# Essayer\n',
-    'arduino/exemples/y.md': '# Y\n',
+    'micropython/exemples/index.md': '# Exemples\n',
     'arduino/exemples/index.md': '# Exemples\n',
+    'micropython/exemples/y.md': '# Y\n',
+    'arduino/exemples/y.md': '# Y\n',
+    'arduino/exemples/z.md': '# Z\n',
+    'micropython/exemples/ecran.md': '---\njumelle: aucune\n---\n\n# Écran\n',
   });
   const r = apparier(racine);
   assert.deepEqual(r.paires, [
     { micropython: 'capteurs/index.md', arduino: 'capteurs/index.md' },
+    { micropython: 'exemples/index.md', arduino: 'exemples/index.md' },
+    { micropython: 'exemples/y.md', arduino: 'exemples/y.md' },
     { micropython: 'x.md', arduino: 'x.md' },
   ]);
-  assert.deepEqual(r.seules, { micropython: ['seule.md'], arduino: ['autre.md'] });
-  assert.deepEqual(r.voulues, { micropython: ['essayer.md'], arduino: [] });
-  assert.deepEqual(r.exclues, ['exemples/index.md', 'exemples/y.md']);
+  assert.deepEqual(r.seules, { micropython: ['seule.md'], arduino: ['autre.md', 'exemples/z.md'] });
+  assert.deepEqual(r.voulues, { micropython: ['essayer.md', 'exemples/ecran.md'], arduino: [] });
 });
 
 test('normaliserTitre retire casse, accents et ponctuation', () => {
@@ -243,6 +248,8 @@ test('le script entier sort en 0 avec des écarts et écrit ses sorties', () => 
   assert.match(page, /^---\n[\s\S]*unlisted: true[\s\S]*\n---\n/);
   assert.match(page, /# Parité MicroPython \/ Arduino/);
   assert.match(page, /\(\.\/micropython\/seule\.md\)/);
+  // Le dossier exemples/ est apparié comme le reste : sans jumelle, sa page est listée.
+  assert.match(page, /\(\.\/arduino\/exemples\/y\.md\)/);
   assert.match(page, /\(\.\/micropython\/capteurs\/boussole\.md#le-champ\)/);
   assert.match(page, /\.external\/absent\.ino/);
 

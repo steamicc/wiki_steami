@@ -1,7 +1,7 @@
 ---
 title: Communication
 sidebar_label: Communication
-sidebar_position: 5.35
+sidebar_position: 8
 ---
 
 import TOCInline from '@theme/TOCInline';

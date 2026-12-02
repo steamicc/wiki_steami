@@ -1,6 +1,6 @@
 ---
 title: Sujets avancés
-sidebar_position: 5.7
+sidebar_position: 13
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

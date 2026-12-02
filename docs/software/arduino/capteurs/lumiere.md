@@ -1,6 +1,6 @@
 ---
 title: Lumière, couleur et gestes
-sidebar_label: Lumière
+sidebar_label: Lumière, couleur et gestes
 sidebar_position: 5
 ---
 

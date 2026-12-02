@@ -1,6 +1,7 @@
 ---
 title: Conventions de l'API
-sidebar_position: 6
+sidebar_label: Conventions API des drivers
+sidebar_position: 14
 ---
 
 # Conventions de l'API Arduino

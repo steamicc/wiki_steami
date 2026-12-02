@@ -104,9 +104,7 @@ test(
   'chaque page de même chemin dans les deux langages a son entrée',
   { skip: sansDonnees },
   () => {
-    const arduino = new Set(
-      pagesDe(path.join(DOCS, 'arduino')).filter((r) => !r.startsWith('exemples/')),
-    );
+    const arduino = new Set(pagesDe(path.join(DOCS, 'arduino')));
     const paires = pagesDe(path.join(DOCS, 'micropython')).filter(
       (r) => arduino.has(r) && !voulueSeule('micropython', r) && !voulueSeule('arduino', r),
     );
