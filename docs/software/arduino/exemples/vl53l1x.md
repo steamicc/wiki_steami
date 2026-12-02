@@ -127,7 +127,7 @@ Comme le capteur voit un cône et non un fin faisceau, un objet peut être compt
 
 Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels. Les trois couleurs de l'anneau s'y distinguent à peine : le gris et le rouge y deviennent le même gris, et le gris clair n'a qu'un niveau de plus, sur 16. La longueur de l'anneau reste alors le seul repère.
 
-La console écrit seulement `VL53L1X radar screen example` au démarrage : les distances ne s'affichent que sur l'écran. Si le capteur ne répond pas, la console écrit `VL53L1X not detected. Check the internal I2C bus.`, l'écran affiche `RADAR`, puis `VL53L1X` et `not detected` en rouge en bas, et l'exemple s'arrête. Cet exemple est dans la bibliothèque depuis sa version 0.52.0.
+La console écrit seulement `VL53L1X radar screen example` au démarrage : les distances ne s'affichent que sur l'écran. Si le capteur ne répond pas, la console écrit `VL53L1X not detected. Check the internal I2C bus.`, l'écran affiche `RADAR`, puis `VL53L1X` et `not detected` en rouge en bas, et l'exemple s'arrête.
 
 ```cpp file=.external/arduino-steami/examples/VL53L1X/RadarScreen/RadarScreen.ino
 
