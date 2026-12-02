@@ -150,7 +150,7 @@ class TestVerifier(unittest.TestCase):
         erreurs, attente = verifier(bloc_md())
         self.assertEqual(len(erreurs), 1)
         self.assertIn(f"{PAGE}:1", erreurs[0])
-        self.assertIn("sample=GROUPE/Nom", erreurs[0])
+        self.assertIn("sample=page/exemple", erreurs[0])
         self.assertIn("norun", erreurs[0])
         self.assertEqual(attente, [])
 
@@ -171,6 +171,39 @@ class TestVerifier(unittest.TestCase):
             with self.subTest(groupe=groupe):
                 erreurs, _ = verifier(bloc_md(meta=f"sample={groupe}/Nom_2"))
                 self.assertEqual(erreurs, [])
+
+    def test_new_format_ids_accepted(self):
+        for ident in ("ecran/boussole", "premier-essai/led-rouge", "ble/scan-2"):
+            with self.subTest(ident=ident):
+                erreurs, attente = verifier(bloc_md(meta=f"sample={ident}"))
+                self.assertEqual(erreurs, [])
+                self.assertEqual(len(attente), 1)
+
+    def test_new_format_malformed_ids(self):
+        for ident in ("ecran/Boussole", "ecran/boussole_2", "Ecran/boussole", "ecran/-a", "ecran/a--b"):
+            with self.subTest(ident=ident):
+                erreurs, attente = verifier(bloc_md(meta=f"sample={ident}"))
+                self.assertEqual(len(erreurs), 1, erreurs)
+                self.assertIn("mal formé", erreurs[0])
+                self.assertEqual(attente, [])
+
+    def test_new_format_unknown_page(self):
+        erreurs, attente = verifier(bloc_md(meta="sample=inconnue/x"))
+        self.assertEqual(len(erreurs), 1)
+        self.assertIn("page « inconnue » inconnue", erreurs[0])
+        self.assertEqual(attente, [])
+
+    def test_pages_arduino_lists_last_segment_of_every_page(self):
+        pages = croquis_en_ligne.pages_arduino(RACINE)
+        self.assertTrue({"ecran", "boussole", "ble", "premier-essai"} <= pages)
+        self.assertNotIn("index.md", pages)
+
+    def test_id_sample_valide_accepts_both_formats(self):
+        v = croquis_en_ligne.id_sample_valide
+        self.assertTrue(v("ecran/jauge"))
+        self.assertTrue(v("ECRAN/EcranJauge"))
+        self.assertFalse(v("ecran/Jauge"))
+        self.assertFalse(v("ecran"))
 
     def test_malformed_ids(self):
         for ident in ("", "PREMIERS", "premiers/Nom", "PREMIERS/Nom-tiret", "PREMIERS/a/b", "PREMIERS/"):
@@ -280,6 +313,16 @@ class TestMain(unittest.TestCase):
         self.assertIn("PREMIERS/Deux", sortie)
         self.assertIn("2 en attente", sortie)
 
+    def test_new_format_page_read_from_the_pages_folder(self):
+        arduino = self.docs / "software" / "arduino"
+        arduino.mkdir(parents=True)
+        (arduino / "ecran.md").write_text("# Écran\n", encoding="utf-8")
+        self.page(bloc_md(meta="sample=ecran/boussole") + "\n" + bloc_md(meta="sample=radio/balise"))
+        code, sortie, erreur = self.lancer()
+        self.assertEqual(code, 1)
+        self.assertIn("page « radio » inconnue", erreur)
+        self.assertNotIn("ecran/boussole", erreur)
+
     def test_github_notice_annotation(self):
         self.page(bloc_md(meta="sample=PREMIERS/Un"))
         code, sortie, _ = self.lancer(env={"GITHUB_ACTIONS": "true"})
@@ -290,7 +333,7 @@ class TestMain(unittest.TestCase):
         self.page(bloc_md())
         code, _, erreur = self.lancer()
         self.assertEqual(code, 1)
-        self.assertIn("sample=GROUPE/Nom", erreur)
+        self.assertIn("sample=page/exemple", erreur)
 
     def test_github_error_annotation(self):
         self.page(bloc_md())
@@ -872,6 +915,22 @@ class TestConversion(unittest.TestCase):
         )
         self.assertEqual(convertis, ["PREMIERS/ClignoterLed"])
 
+    def test_new_format_block_replaced_by_its_inclusion(self):
+        texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=ecran/boussole")
+        nouveau, convertis = self.convertir(texte, {"ecran/boussole"})
+        self.assertEqual(convertis, ["ecran/boussole"])
+        self.assertEqual(
+            nouveau, ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("ecran/boussole")
+        )
+        self.assertIn(
+            "file=.external/arduino-steami-sample/examples/ecran/boussole/boussole.ino", nouveau
+        )
+        self.assertIn('<EssayerExemple id="ecran/boussole" source="sample" />', nouveau)
+
+    def test_new_format_with_unknown_page_left_untouched(self):
+        texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=inconnue/x")
+        self.assertEqual(self.convertir(texte, {"inconnue/x"}), (texte, []))
+
     def test_unpublished_block_left_untouched(self):
         texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=PREMIERS/ClignoterLed") + "\nFin.\n"
         nouveau, convertis = self.convertir(texte, {"PREMIERS/Autre"})
@@ -1011,12 +1070,12 @@ class TestConversion(unittest.TestCase):
 
     def test_norun_unclosed_invalid_and_duplicate_blocks_untouched(self):
         norun = bloc_md("sample=CARTE/A norun")
-        invalide = bloc_md("sample=carte/a")
+        invalide = bloc_md("sample=carte/a_b")
         premier = bloc_md("sample=CARTE/B")
         doublon = bloc_md("sample=CARTE/B", code=CROQUIS_2)
         non_ferme = "```cpp sample=CARTE/C\n" + CROQUIS
         texte = ENTETE_PAGE + "# T\n\n" + norun + "\n" + invalide + "\n" + premier + "\n" + doublon + "\n" + non_ferme
-        nouveau, convertis = self.convertir(texte, {"CARTE/A", "carte/a", "CARTE/B", "CARTE/C"})
+        nouveau, convertis = self.convertir(texte, {"CARTE/A", "carte/a_b", "CARTE/B", "CARTE/C"})
         self.assertEqual(convertis, ["CARTE/B"])
         self.assertEqual(
             nouveau,

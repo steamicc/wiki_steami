@@ -166,6 +166,19 @@ test('idValide', () => {
   assert.equal(idValide('a/b/c'), false);
 });
 
+test('idValide : source sample, nouveau format page/exemple en plus de l’ancien', () => {
+  assert.equal(idValide('ecran/jauge', 'sample'), true);
+  assert.equal(idValide('premier-essai/led-rouge', 'sample'), true);
+  assert.equal(idValide('ECRAN/EcranJauge', 'sample'), true);
+  assert.equal(idValide('ecran/jauge'), false);
+  assert.equal(idValide('ecran/jauge', 'bibliotheque'), false);
+  assert.equal(idValide('VL53L1X/GestureDetection'), true);
+  assert.equal(idValide('ecran/Jauge', 'sample'), false);
+  assert.equal(idValide('ecran/jauge_2', 'sample'), false);
+  assert.equal(idValide('../x', 'sample'), false);
+  assert.equal(idValide(42, 'sample'), false);
+});
+
 test('messageFrancais : garde la traduction de messageErreur', () => {
   const err = { name: 'NetworkError', message: 'Unable to claim interface.' };
   assert.equal(messageFrancais(err), messageErreur(err));

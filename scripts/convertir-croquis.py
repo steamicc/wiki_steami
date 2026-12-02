@@ -61,12 +61,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from croquis_en_ligne import (
     CLOTURE,
-    GROUPES,
-    MOTIF_ID,
     blocs_de_texte,
+    id_sample_connu,
     lister_pages,
     meme_code,
     meta_sans_sample,
+    pages_arduino,
 )
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -93,7 +93,7 @@ def est_vide(ligne):
 
 
 def ids_publies(sample):
-    """Ids GROUPE/Nom des croquis examples/GROUPE/Nom/Nom.ino du clone du sample."""
+    """Ids page/exemple (ou GROUPE/Nom) des croquis examples/<a>/<b>/<b>.ino du clone du sample."""
     exemples = Path(sample) / "examples"
     return {
         f"{groupe.name}/{nom.name}"
@@ -175,20 +175,23 @@ def _ajouter_import(lignes):
     return lignes[:debut] + nouvelles + lignes[debut:]
 
 
-def convertir_texte(texte, publies, deja_convertis=None, avertir=None):
+def convertir_texte(texte, publies, deja_convertis=None, avertir=None, pages=None):
     """(nouveau texte, ids convertis dans l'ordre de la page).
 
     publies : ids publiés dans le sample au nouveau tag ; deja_convertis : ids
-    convertis dans les pages précédentes (doublons), complété par la fonction.
+    convertis dans les pages précédentes (doublons), complété par la fonction ;
+    pages : pages de docs/software/arduino/ (par défaut celles du dépôt).
     """
     deja_convertis = set() if deja_convertis is None else deja_convertis
+    if pages is None:
+        pages = pages_arduino(RACINE)
     lignes = texte.splitlines(keepends=True)
     a_convertir = []
     for b in blocs_de_texte(texte, ""):
         ident = b.id_sample
         if ident is None or ident not in publies:
             continue
-        if b.norun or not MOTIF_ID.match(ident) or ident.split("/", 1)[0] not in GROUPES:
+        if b.norun or not id_sample_connu(ident, pages):
             continue
         if not _ferme(lignes, b):
             if avertir:
@@ -276,7 +279,9 @@ def main(argv=None):
 
         texte = _lire(page)
         avant = {b.id_sample: b for b in reversed(blocs_de_texte(texte, affiche))}
-        nouveau, ids = convertir_texte(texte, publies, deja, avertir)
+        nouveau, ids = convertir_texte(
+            texte, publies, deja, avertir, pages_arduino(args.pages.parent)
+        )
         for ident in ids:
             # Croquis corrigé dans la PR du sample, bloc modifié dans le wiki
             # après la fusion de cette PR, ou nom déjà pris par un autre croquis :
