@@ -82,6 +82,12 @@ Le journal enchaîne alors :
 | `Copy firmware to MAINTENANCE` | Copie le firmware DAPLink : c'est l'[étape 2](./firmware-daplink)                                                       |
 | `No user file. Skip.`          | Aucun programme utilisateur à copier. La copie du firmware est finie, pas son écriture : attendre le lecteur **STEAMI** |
 
+:::caution Carte déjà configurée
+
+`Erase target`, comme la commande `stm32f1x mass_erase 0` de la [ligne de commande](#en-ligne-de-commande), vide la config zone du STM32F103 : nom de la carte, code de révision et calibrations. Sur une carte neuve, elle est vide, et l'[étape 6](./configuration-usine) l'écrit. Pour reprendre par la sonde une carte déjà configurée, sauvegarder la zone avant, tant que le DAPLink répond, puis la réécrire une fois le lecteur **STEAMI** revenu (voir [DAPLink — Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)), ou refaire l'étape 6.
+
+:::
+
 ## En ligne de commande
 
 Les trois premières lignes du journal correspondent à trois appels d'OpenOCD, avec les scripts [`f1x-unlock.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/f1x-unlock.cfg), [`f1x-mass-erase.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/f1x-mass-erase.cfg) et [`f1x-flash.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/f1x-flash.cfg). Les mêmes commandes, sans l'interface graphique :
@@ -103,7 +109,7 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 
 Ces commandes reprennent les scripts de l'outil ; elles n'ont pas encore été lancées telles quelles sur une V1c.
 
-Le dépôt micropython-steami-lib a aussi les cibles `make daplink-deploy-bootloader` (pyOCD) et `make daplink-deploy-bootloader-openocd`, qui compilent le bootloader depuis les sources puis l'écrivent à 0x08000000 avec une sonde externe (voir son [`Makefile`](https://github.com/steamicc/micropython-steami-lib/blob/main/Makefile)). La cible pyOCD, celle par défaut, utilise la définition `stm32f103rc` (`DAPLINK_PYOCD_TARGET` dans [`env.mk`](https://github.com/steamicc/micropython-steami-lib/blob/main/env.mk)), dont les secteurs font 2 Ko, alors que les pages du STM32F103CB font 1 Ko : elle n'est sûre que sur une puce vierge. Préférer la variante OpenOCD, ou le fichier de la release, qui évite aussi de compiler.
+Le dépôt micropython-steami-lib a aussi les cibles `make daplink-deploy-bootloader` (pyOCD) et `make daplink-deploy-bootloader-openocd`, qui compilent le bootloader depuis les sources puis l'écrivent à 0x08000000 avec une sonde externe (voir son [`Makefile`](https://github.com/steamicc/micropython-steami-lib/blob/main/Makefile)). La cible pyOCD, celle par défaut, utilise la définition `stm32f103rc` (`DAPLINK_PYOCD_TARGET` dans [`env.mk`](https://github.com/steamicc/micropython-steami-lib/blob/main/env.mk)), dont les secteurs font 2 Ko, alors que les pages du STM32F103CB font 1 Ko : elle n'est sûre que sur une puce vierge. Sur une carte déjà configurée, la config zone (0x0800BC00) est en jeu : elle partage avec la fin de la zone du bootloader le secteur de 2 Ko de cette définition, de 0x0800B800 à 0x0800BFFF. Ce cas n'a pas été essayé : sauvegarder la zone avant (voir [DAPLink — Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)). Préférer la variante OpenOCD, ou le fichier de la release, qui évite aussi de compiler.
 
 ## Résultat attendu
 
