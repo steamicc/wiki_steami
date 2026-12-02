@@ -27,6 +27,18 @@
 # branche est dans ce dépôt (les PR de forks sont ignorées), et la fusion
 # automatique n'est activée que pour une PR ouverte par l'App.
 #
+# Exemples destructifs : avant de pousser la branche ou d'ouvrir la PR, le
+# workflow clone la bibliothèque au tag visé (clone léger, dans $RUNNER_TEMP)
+# et liste les exemples que scripts/check-micropython-blocks.py détecte comme
+# destructifs (écriture ou effacement de la flash externe, de la zone de
+# configuration ou de SteamiConfig) mais que
+# scripts/micropython-exemples-destructifs.txt ne nomme pas encore (option
+# --non-listes). Ils ne font pas échouer le build : la PR les cite dans une
+# section « Exemples destructifs à vérifier » (absente si la liste est vide),
+# qui dit quoi faire, et la fusion automatique continue. Une page qui lance un
+# exemple destructif sans confirm="…" fait toujours échouer le build. À la
+# reconstruction d'une PR en conflit, la section du corps est recalculée.
+#
 # Les PR `chore/micropython-*` plus anciennes encore ouvertes, ouvertes par
 # l'App dans ce dépôt, sont fermées avec le commentaire « Superseded by #n. »
 # une fois la PR de la version la plus récente ouverte ou reprise : elles
@@ -271,6 +283,54 @@ jobs:
             echo "branche=$branche"
           } >> "$GITHUB_OUTPUT"
 
+      # Exemples de la bibliothèque au tag visé détectés comme destructifs mais
+      # absents de scripts/micropython-exemples-destructifs.txt : section du corps
+      # de la PR (fichier vide si aucun). Avant la poussée : si ce calcul échoue,
+      # rien n'est poussé ni ouvert, et le passage suivant recommence.
+      - name: Liste les exemples destructifs à vérifier
+        id: destructifs
+        if: steps.comparaison.outputs.nouvelle == 'true' && (steps.comparaison.outputs.ouvrir == 'true' || steps.comparaison.outputs.reconstruire == 'true')
+        env:
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          # Dépôt public : aucun jeton n'est nécessaire.
+          DEPOT_LIB: https://github.com/steamicc/micropython-steami-lib.git
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/micropython-steami-lib"
+          rm -rf "$src"
+          git -c advice.detachedHead=false clone --depth 1 --quiet --branch "$DERNIERE" "$DEPOT_LIB" "$src"
+          # Une ligne par exemple : « <driver>/examples/<nom>.py<TAB><première écriture> ».
+          nouveaux=$(python3 scripts/check-micropython-blocks.py --non-listes --lib "$src/lib")
+          section="$RUNNER_TEMP/destructifs.md"
+          : > "$section"
+          if [ -n "$nouveaux" ]; then
+            echo "::warning::Exemples destructifs absents de scripts/micropython-exemples-destructifs.txt, signalés dans la PR : $(cut -f1 <<<"$nouveaux" | paste -sd' ')"
+            {
+              echo "<!-- exemples-destructifs:debut -->"
+              echo "## Exemples destructifs à vérifier"
+              echo
+              echo "Ces exemples de la bibliothèque \`$DERNIERE\` modifient la carte durablement selon la détection de \`scripts/check-micropython-blocks.py\` (écriture ou effacement de la flash externe du DAPLink, de la zone de configuration ou de \`SteamiConfig\`), mais \`scripts/micropython-exemples-destructifs.txt\` ne les nomme pas encore :"
+              echo
+              while IFS=$'\t' read -r exemple operation; do
+                printf -- "- \`%s\` : \`%s\`\n" "$exemple" "$operation"
+              done <<<"$nouveaux"
+              cat <<'EOT'
+
+          Ils ne bloquent pas la fusion à eux seuls : le build n'échoue que si une page lance un exemple destructif (bouton « Essayer sur la carte ») sans `confirm="…"` (`lint:micropython-blocks`). À faire pour chacun, sur cette branche avant la fusion ou dans une PR suivante :
+
+          1. vérifier qu'il modifie bien la carte (sinon, corriger la détection : `ECRITURES` dans `scripts/check-micropython-blocks.py`) ;
+          2. l'ajouter à `scripts/micropython-exemples-destructifs.txt`, avec un commentaire qui dit ce qu'il modifie, et à `ATTENDUS_AU_TAG_EPINGLE` dans `scripts/tests/test_check_micropython_blocks.py`, pour que la détection ne le perde plus ;
+          3. porter `confirm="<ce qui sera modifié>"` sur tout bloc d'une page qui le lance.
+
+          Pour refaire cette liste : `npm run prebuild`, puis `python3 scripts/check-micropython-blocks.py --non-listes`.
+          <!-- exemples-destructifs:fin -->
+          EOT
+            } > "$section"
+          else
+            echo "Aucun exemple destructif hors de scripts/micropython-exemples-destructifs.txt."
+          fi
+          echo "section=$section" >> "$GITHUB_OUTPUT"
+
       - name: Crée la branche et épingle le nouveau firmware
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
         env:
@@ -322,8 +382,14 @@ jobs:
           DERNIERE: ${{ steps.comparaison.outputs.derniere }}
           BINAIRE: ${{ steps.comparaison.outputs.binaire }}
           BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # Section « Exemples destructifs à vérifier » (fichier vide si aucun).
+          DESTRUCTIFS: ${{ steps.destructifs.outputs.section }}
         run: |
           set -euo pipefail
+          destructifs=""
+          if [ -n "$DESTRUCTIFS" ] && [ -s "$DESTRUCTIFS" ]; then
+            destructifs=$(cat "$DESTRUCTIFS")
+          fi
           corps="$RUNNER_TEMP/corps.md"
           cat > "$corps" <<EOT
           La bibliothèque MicroPython STeaMi a une nouvelle release : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
@@ -334,12 +400,42 @@ jobs:
           Le CI (\`build.yml\`) vérifie le build et les blocs MicroPython exécutables des pages contre le nouveau tag \`$DERNIERE\` de la bibliothèque. Un échec indique une page ou un exemple à corriger sur cette branche avant de fusionner.
 
           La fusion automatique (squash) est activée : la PR est fusionnée dès que le CI est vert, y compris après des commits ajoutés sur la branche. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant.
+
+          $destructifs
           EOT
           url=$(gh pr create --base main --head "$BRANCHE" \
             --title "chore(configs): épingler le firmware MicroPython $DERNIERE" \
             --body-file "$corps")
           echo "PR ouverte : $url"
           echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      # PR en conflit reconstruite depuis main : la section « Exemples destructifs
+      # à vérifier » du corps est recalculée (main a pu compléter la liste).
+      # L'ancienne section, entre ses deux marqueurs, est retirée ; la nouvelle,
+      # s'il y en a une, est ajoutée à la fin. Le reste du corps est gardé.
+      - name: Met à jour les exemples destructifs dans le corps de la PR
+        if: steps.comparaison.outputs.reconstruire == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.comparaison.outputs.pr }}
+          DESTRUCTIFS: ${{ steps.destructifs.outputs.section }}
+        run: |
+          set -euo pipefail
+          actuel="$RUNNER_TEMP/corps-actuel.md"
+          corps="$RUNNER_TEMP/corps-maj.md"
+          gh pr view "$PR" --json body --jq .body > "$actuel"
+          # Lignes vides de fin retirées : elles s'accumuleraient d'une reconstruction à l'autre.
+          awk '/^<!-- exemples-destructifs:debut -->/ { saute = 1 }
+               !saute { if ($0 ~ /^[[:space:]]*$/) { vides = vides $0 "\n" } else { printf "%s%s\n", vides, $0; vides = "" } }
+               /^<!-- exemples-destructifs:fin -->/ { saute = 0 }' "$actuel" > "$corps"
+          if [ -n "$DESTRUCTIFS" ] && [ -s "$DESTRUCTIFS" ]; then
+            { echo; cat "$DESTRUCTIFS"; } >> "$corps"
+          fi
+          if cmp -s "$actuel" "$corps"; then
+            echo "Corps de la PR #$PR inchangé."
+          else
+            gh pr edit "$PR" --body-file "$corps"
+          fi
 
       # PR en conflit reconstruite depuis main : un commentaire le dit sur la PR.
       - name: Signale la reconstruction de la branche
