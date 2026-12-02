@@ -15,12 +15,12 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disque USB **STeaMi**, garde un seul fichier dans la mémoire flash externe de 8 Mo. Un programme peut y ajouter des lignes de texte, par exemple un relevé de mesures au format CSV, que l'ordinateur ouvre ensuite comme un fichier ordinaire. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/FichierDisqueUsb/FichierDisqueUsb.ino
+```cpp file=.external/arduino-steami-sample/examples/stockage/fichier-disque-usb/fichier-disque-usb.ino
 
 ```
 
 <EssayerExemple
-  id="CAPTEURS/FichierDisqueUsb"
+  id="stockage/fichier-disque-usb"
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en MESURES.CSV et y ajoute une ligne toutes les 10 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
 />

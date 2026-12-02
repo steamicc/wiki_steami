@@ -533,9 +533,9 @@ class TestListeAttenteSample(unittest.TestCase):
         lignes = [l.strip() for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertTrue(lignes)
         self.assertEqual(len(lignes), len(set(lignes)))
-        groupes = {"CAPTEURS", "ECRAN", "PREMIERS", "CARTE", "BOUTONS", "BUZZER"}
+        groupes = {"batterie", "ble", "boussole", "carte", "distance", "ecran", "environnement", "io", "lumiere", "microphone", "mouvement", "premiers-programmes", "stockage"}
         for ident in lignes:
-            self.assertRegex(ident, r"^[A-Z0-9_-]+/[A-Za-z0-9_]+$")
+            self.assertRegex(ident, r"^[a-z0-9-]+/[a-z0-9-]+$")
             self.assertIn(ident.split("/")[0], groupes)
 
 

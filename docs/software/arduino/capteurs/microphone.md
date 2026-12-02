@@ -22,11 +22,11 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Microphone/Microphone.ino
+```cpp file=.external/arduino-steami-sample/examples/microphone/sonometre/sonometre.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/Microphone" source="sample" />
+<EssayerExemple id="microphone/sonometre" source="sample" />
 
 Ce programme est un sonomètre : à chaque fenêtre de 200 ms, il écrit le niveau sonore estimé sur le moniteur série, dans une ligne comme `Niveau : 52.3 dB SPL`, et l'affiche sur l'écran, en grands chiffres, sous le titre `Son`, avec une jauge ronde de 30 à 100 dB SPL. Sans mesure, l'écran écrit `--` à la place du nombre. L'écran est démarré avant le microphone (voir [Afficher le niveau sur l'écran](#afficher-le-niveau-sur-lécran)). Si le microphone n'envoie aucun son, le programme écrit `Microphone non détecté`, après le message de la bibliothèque décrit plus bas, et s'arrête.
 
@@ -83,11 +83,11 @@ La fenêtre vaut pour le microphone, donc pour tous les objets `SteamiMicrophone
 
 Ce programme compte les claquements de mains, avec une fenêtre de 20 ms :
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneClaquements/MicrophoneClaquements.ino
+```cpp file=.external/arduino-steami-sample/examples/microphone/claquements/claquements.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MicrophoneClaquements" source="sample" />
+<EssayerExemple id="microphone/claquements" source="sample" />
 
 Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `isLoud(80)`. L'exemple **STeaMi → IM34DT05 → ClapDetector** fait de même avec le driver, et allume ou éteint la LED (voir [ClapDetector](../exemples/imp34dt05#clapdetector)).
 
@@ -113,11 +113,11 @@ Dans ces deux programmes, l'écran est démarré au tout début de `setup()`, av
 
 ## La fréquence dominante
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneFrequence/MicrophoneFrequence.ino
+```cpp file=.external/arduino-steami-sample/examples/microphone/frequence/frequence.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MicrophoneFrequence" source="sample" />
+<EssayerExemple id="microphone/frequence" source="sample" />
 
 `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `NAN` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalages compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit l'appel. Le calcul prend environ 5 Ko sur la pile pendant l'appel (les 512 échantillons et deux tableaux de 512 nombres à virgule), puis les rend.
 
@@ -127,11 +127,11 @@ La fréquence est mesurée d'après l'horloge du microphone, tirée de l'oscilla
 
 `readInto(tampon, nombre)` remplit un tableau de `int16_t` avec des échantillons neufs, des entiers de −32 768 à 32 767, à 16 000 par seconde. Elle jette d'abord les échantillons en attente, puis bloque le temps de remplir le tableau, `nombre / 16` millisecondes, et renvoie le nombre d'échantillons copiés : 0 sans microphone, et moins que `nombre` si le son cesse d'arriver en cours de route.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneEchantillons/MicrophoneEchantillons.ino
+```cpp file=.external/arduino-steami-sample/examples/microphone/echantillons/echantillons.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MicrophoneEchantillons" source="sample" />
+<EssayerExemple id="microphone/echantillons" source="sample" />
 
 Le programme n'appelle pas `begin()` : la première lecture démarre le microphone. Chaque échantillon prend deux octets : une seconde de son prend 32 000 octets de mémoire vive.
 
@@ -151,11 +151,11 @@ Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend env
 
 Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque STeaMi, classe `SteamiIMP34DT05`, version 0.39.0 ou plus récente.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MicrophoneDriverImp34dt05/MicrophoneDriverImp34dt05.ino
+```cpp file=.external/arduino-steami-sample/examples/microphone/driver-imp34dt05/driver-imp34dt05.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MicrophoneDriverImp34dt05" source="sample" />
+<EssayerExemple id="microphone/driver-imp34dt05" source="sample" />
 
 Ce programme fait le même sonomètre que celui du haut de la page, mais crée son propre driver, sans `Steami.wire()`. Si aucun son n'arrive, il écrit `IMP34DT05 non détecté` et s'arrête, sans message de la bibliothèque. Sinon, il règle la fenêtre à 200 ms avec `setLevelWindowMs(200)`, et lit le niveau estimé de chaque fenêtre terminée avec `levelDbSpl()`, quand `levelReady()` le permet. Ce niveau ne tient pas compte de la calibration `mi` enregistrée dans la carte.
 

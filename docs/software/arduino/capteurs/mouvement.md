@@ -12,11 +12,11 @@ Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://gi
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MouvementImu/MouvementImu.ino
+```cpp file=.external/arduino-steami-sample/examples/mouvement/imu/imu.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MouvementImu" source="sample" />
+<EssayerExemple id="mouvement/imu" source="sample" />
 
 `SteamiAccelerometer` donne l'accélération en g, et `SteamiGyroscope` la vitesse de rotation autour de chaque axe, en degrés par seconde. `read()` renvoie les trois axes dans un `SteamiVector` (`a.x`, `a.y` et `a.z`), et `x()`, `y()`, `z()` un seul axe. Carte posée à plat, écran vers le haut, z vaut environ −1 g et la rotation reste proche de 0.
 
@@ -26,11 +26,11 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 Composant ISM330DL, présent sur toutes les releases. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MouvementDriverIsm330dl/MouvementDriverIsm330dl.ino
+```cpp file=.external/arduino-steami-sample/examples/mouvement/driver-ism330dl/driver-ism330dl.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MouvementDriverIsm330dl" source="sample" />
+<EssayerExemple id="mouvement/driver-ism330dl" source="sample" />
 
 Carte posée à plat, écran vers le haut, l'axe z mesure environ −1 g (la pesanteur) et les axes x et y environ 0 g. `imu.gyroscopeDps(v)` donne de la même façon la vitesse de rotation en degrés par seconde.
 

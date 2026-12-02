@@ -93,11 +93,11 @@ Un code de révision d'indice 0 ajoute `, prototype` : `(read from the board con
 
 Quatorze classes lisent une fonction de la carte sans qu'il faille choisir le capteur : `SteamiTemperature`, `SteamiHumidity`, `SteamiPressure`, `SteamiDistance`, `SteamiBattery`, `SteamiAccelerometer`, `SteamiGyroscope`, `SteamiMagnetometer`, `SteamiCompass`, `SteamiLight`, `SteamiColor`, `SteamiGesture`, `SteamiButtons` et `SteamiMicrophone`. Chacune prend le composant qui sert cette fonction sur la release de la carte, et partage le driver que `Steami` a déjà créé. `SteamiDisplay` fait de même pour l'écran : elle dessine sur le SSD1327 d'une V1a ou d'une V1b, ou sur le GC9A01 d'une V1c ; `SteamiScreen`, qui en hérite, y place titres, valeurs et widgets (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
 
-```cpp file=.external/arduino-steami-sample/examples/CARTE/ToutesLesCartes/ToutesLesCartes.ino
+```cpp file=.external/arduino-steami-sample/examples/carte/toutes-les-cartes/toutes-les-cartes.ino
 
 ```
 
-<EssayerExemple id="CARTE/ToutesLesCartes" source="sample" />
+<EssayerExemple id="carte/toutes-les-cartes" source="sample" />
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte.
 
@@ -191,11 +191,11 @@ Le microphone IMP34DT05 n'est pas sur le bus I²C : `Steami.claim()` ne le sert 
 
 Ce programme fait à la main ce que fait `SteamiTemperature` : il affiche la température chaque seconde, avec le BME280 sur une V1c et le WSEN-HIDS sur une V1a ou une V1b :
 
-```cpp file=.external/arduino-steami-sample/examples/CARTE/DriversPartages/DriversPartages.ino
+```cpp file=.external/arduino-steami-sample/examples/carte/drivers-partages/drivers-partages.ino
 
 ```
 
-<EssayerExemple id="CARTE/DriversPartages" source="sample" />
+<EssayerExemple id="carte/drivers-partages" source="sample" />
 
 Si le capteur ne répond pas, ou si une lecture échoue, la ligne affiche `nan` au lieu d'une température : l'exemple BoardInfo indique alors quel composant ne répond pas.
 
@@ -256,11 +256,11 @@ Les messages `E01` et `E03` disent de placer le `#define` avant `#include <STeaM
 
 Certains composants ne sont partagés ni par une classe ni par `Steami`, comme le [fichier du disque USB](./stockage#fichier-sur-le-disque-usb). Leur driver se crée dans le programme, sur le bus de la carte, `Steami.wire()`. Ce driver peut être une variable globale : `Steami.wire()` crée et démarre le bus I²C interne à son premier appel. Ce programme affiche chaque seconde le nom du fichier du disque USB, sans le modifier :
 
-```cpp file=.external/arduino-steami-sample/examples/CARTE/MesDrivers/MesDrivers.ino
+```cpp file=.external/arduino-steami-sample/examples/carte/mes-drivers/mes-drivers.ino
 
 ```
 
-<EssayerExemple id="CARTE/MesDrivers" source="sample" />
+<EssayerExemple id="carte/mes-drivers" source="sample" />
 
 Tous les drivers I²C de la bibliothèque se créent de la même façon, et tous ses exemples qui utilisent le bus interne passent par `Steami.wire()` (voir [Le bus I²C interne](./installation#le-bus-ic-interne)).
 

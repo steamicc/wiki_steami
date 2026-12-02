@@ -13,11 +13,11 @@ Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://gi
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Meteo/Meteo.ino
+```cpp file=.external/arduino-steami-sample/examples/environnement/meteo/meteo.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/Meteo" source="sample" />
+<EssayerExemple id="environnement/meteo" source="sample" />
 
 `SteamiTemperature` donne la température en °C, `SteamiHumidity` l'humidité relative en % et `SteamiPressure` la pression en hPa. Sur une V1c, les trois classes utilisent le BME280 ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (sinon du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS. `chip()` indique le composant utilisé, par exemple `"BME280"`. Si le capteur ne répond pas, les lectures renvoient `NAN` (affiché `nan`).
 
@@ -32,11 +32,11 @@ La calibration de la température enregistrée dans la zone de configuration du 
 
 Deux capteurs Würth : WSEN-PADS (pression) et WSEN-HIDS (humidité). Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MeteoDriverWsen/MeteoDriverWsen.ino
+```cpp file=.external/arduino-steami-sample/examples/environnement/driver-wsen/driver-wsen.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MeteoDriverWsen" source="sample" />
+<EssayerExemple id="environnement/driver-wsen" source="sample" />
 
 Exemples à essayer sur la carte : [Exemples WSEN-PADS](../exemples/wsen-pads) et [Exemples WSEN-HIDS](../exemples/wsen-hids).
 
@@ -45,11 +45,11 @@ Exemples à essayer sur la carte : [Exemples WSEN-PADS](../exemples/wsen-pads) e
 
 Un seul capteur, le BME280, à l'adresse `0x76`. Driver : bibliothèque STeaMi.
 
-```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/MeteoDriverBme280/MeteoDriverBme280.ino
+```cpp file=.external/arduino-steami-sample/examples/environnement/driver-bme280/driver-bme280.ino
 
 ```
 
-<EssayerExemple id="CAPTEURS/MeteoDriverBme280" source="sample" />
+<EssayerExemple id="environnement/driver-bme280" source="sample" />
 
 Les exemples **STeaMi → BME280** estiment aussi l'altitude (**Altitude**), le point de rosée (**DewPointMonitor**) et le confort d'une pièce (**ComfortZone**).
 
