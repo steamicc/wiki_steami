@@ -26,7 +26,7 @@ Matrice détaillée du support de chaque composant de la carte STeaMi selon l'en
 | Détection de la release, même programme partout |     ✅      |   ✅    |
 | GPIO de base                                    |     ✅      |   ✅    |
 | I2C / SPI / UART                                |     ✅      |   ✅    |
-| Bluetooth BLE                                   |     🔶      |   🔶    |
+| Bluetooth BLE                                   |     ✅      |   ✅    |
 
 ✅ Complet · 🔶 Partiel · ❌ Non supporté
 
@@ -49,11 +49,11 @@ Avec les classes par fonction, un même programme tourne sans changement sur V1a
 ## Précisions
 
 - **Microphone** : en MicroPython, `steami.Microphone` et le driver [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05) sont dans le firmware depuis la v0.43.0, et la calibration `mi` depuis la v0.44.0 (voir [Microphone](./micropython/capteurs/microphone)). En Arduino, la classe `SteamiIMP34DT05` le gère depuis la v0.39.0 (voir [Capteurs](./arduino/capteurs/microphone)).
-- **Bluetooth** : il demande une pile radio, installée à part sur le second cœur du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio)). En Arduino, il passe par la bibliothèque STM32duinoBLE, en dehors de la bibliothèque STeaMi ; l'exemple BleBeacon diffuse le nom de la carte et sa température (`SteamiTemperature`), sur les trois releases. En MicroPython, un scan Bluetooth voit les appareils voisins sur la V1c, mais micropython-steami-lib ne fournit ni driver ni exemple Bluetooth.
+- **Bluetooth** : il demande une pile radio, installée à part sur le second cœur du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio)) ; sans elle, la radio ne démarre pas. Il passe par des bibliothèques extérieures au paquet STeaMi : le module `bluetooth` et `aioble`, intégrés au firmware, en MicroPython ; la bibliothèque STM32duinoBLE en Arduino. Les deux bibliothèques STeaMi fournissent les mêmes exemples (balise, chaud-froid, proximité par la force du signal…), sur les trois releases : voir Communication en [MicroPython](./micropython/communication#bluetooth-low-energy) et en [Arduino](./arduino/communication#bluetooth-low-energy).
 - **Flash externe et config persistante** : elles passent par le firmware DAPLink du STM32F103, le même sur les trois releases ([DAPLink](https://github.com/steamicc/DAPLink), branche `release_letssteam`). Les anciens firmwares DAPLink n'ont pas de config zone : voir [DAPLink](./daplink) pour la mise à jour.
 
 ## Voir aussi
 
-- [MicroPython](./micropython/) — Langage le plus complet (17 drivers)
-- [Arduino](./arduino/) — Support partiel, en cours de développement
+- [MicroPython](./micropython/) — Bibliothèque micropython-steami-lib, intégrée au firmware
+- [Arduino](./arduino/) — Bibliothèque STeaMi, même API que MicroPython
 - [CODAL et MakeCode](./codal/) — Page historique, environnements plus suivis
