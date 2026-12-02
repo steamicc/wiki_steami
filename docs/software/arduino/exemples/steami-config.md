@@ -20,7 +20,7 @@ Le STM32F103 et son firmware DAPLink sont présents sur les trois releases de la
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte#calibrations)). Ici, les exemples accèdent à la zone directement : avec le driver `SteamiConfig`, ou, pour erase_config, avec le seul driver du pont.
 
-[show_config](#show_config) ne fait que lire la zone. Quatre exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer), [calibrate_magnetometer](#calibrate_magnetometer) et [calibrate_microphone](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture, ou aucun niveau sonore pour le microphone), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
+[show_config](#show_config) ne fait que lire la zone. Quatre exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer), [calibrate_magnetometer](#calibrate_magnetometer) et [calibrate_microphone](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture, ou aucun niveau sonore pour le microphone), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Deux autres exemples écrivent aussi dans la zone : [boot_counter](#boot_counter) ajoute 1 au compteur de démarrages à chaque démarrage de la carte, et [populate_demo_config](#populate_demo_config) **remplace toute la zone** par des valeurs fictives, après une confirmation sur les boutons. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples qui écrivent refusent.
 
 ## Le driver en bref
 
@@ -48,9 +48,10 @@ La clé `mi` demande la bibliothèque 0.49.0 ou plus récente ; MicroPython l'é
 
 Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"g":1,"o":-0.5}}}` donne un code de révision, un nom et une calibration de température pour le BME280, et rien d'autre.
 
-Le driver sait aussi écrire la zone. Les exemples de calibration s'en servent, show_config non :
+Le driver sait aussi écrire la zone. Les exemples de calibration, boot_counter et populate_demo_config s'en servent, show_config non :
 
 - `setTemperatureCalibration(capteur, gain, décalage)`, `setAccelerometerCalibration(ox, oy, oz)`, `setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` et `setMicrophoneCalibration(décalage)` changent un champ dans la copie gardée en mémoire, en remplaçant la valeur qu'il avait. `clearTemperatureCalibration(capteur)` retire la calibration de température d'un capteur, et `clearMicrophoneCalibration()` celle du microphone. Rien n'est encore écrit sur la carte.
+- `setBoardRevision(code)`, `setBoardName(nom)` et `setBootCount(nombre)` changent de même le code de révision, le nom et le compteur de démarrages. `incrementBootCount()` ajoute 1 au compteur, en le comptant à 0 s'il manque, et renvoie la nouvelle valeur. `clear()` retire tous les champs de la copie, qui est alors celle d'une zone vide. Ces fonctions non plus n'écrivent rien sur la carte.
 - `save()` efface toute la zone, puis y réécrit **tous** les champs gardés en mémoire, ceux que `load()` a lus comme ceux qui viennent d'être changés. La zone est en mémoire flash, qui ne se réécrit pas sans être effacée : `save()` ne peut pas savoir, avant d'effacer, que l'écriture réussira. Elle fait donc d'abord toutes les vérifications qui ne touchent pas la zone : le pont, la présence de la zone sur le firmware DAPLink, et la taille du texte, qui doit rester sous 1024 octets, la taille de la zone. `save()` ne réécrit que les champs que le driver connaît (ceux du tableau ci-dessus) : toute autre clé déposée dans la zone par un autre outil disparaît. Avant la version 0.49.0, le driver ne connaissait pas `mi` : un programme compilé avec une bibliothèque plus ancienne, comme un ancien exemple de calibration, efface la calibration du microphone en enregistrant.
 - `lastSaveError()` dit pourquoi le dernier `save()` a renvoyé `false`, et `SteamiConfig::saveErrorText(erreur)` en donne une courte phrase en anglais, celle qu'affichent les exemples :
 
@@ -68,25 +69,27 @@ Le driver sait aussi écrire la zone. Les exemples de calibration s'en servent, 
 - `SteamiConfig::unturnedMagnetometerAxis(sx, sy, sz)` reçoit les trois échelles d'une calibration du magnétomètre, en valeurs brutes du capteur (LSB), et renvoie le premier axe, `'X'`, `'Y'` ou `'Z'`, dont la plage de mesure, soit deux fois l'échelle, reste sous `SteamiConfig::MIN_MAGNETOMETER_RANGE_LSB`, qui vaut 200 LSB. Une échelle qui n'est pas un nombre (NaN) est refusée de la même façon. Elle renvoie `'\0'` quand les trois axes sont plausibles. D'après le commentaire du driver, 200 LSB font environ 30 µT ; une carte tournée dans toutes les directions couvre environ 2 × 300 LSB par axe avec le champ terrestre, une carte immobile seulement le bruit du capteur, quelques LSB.
 - `applyTemperatureCalibration(capteur, driver)`, `applyAccelerometerCalibration(driver)` et `applyMicrophoneCalibration(driver)` appliquent une calibration de la copie au driver d'un capteur, qui renvoie ensuite des mesures corrigées. Pour le microphone, le décalage passe à `setLevelOffset()` du driver `SteamiIMP34DT05`. Chacune renvoie `false` quand la copie n'a pas cette calibration.
 
-Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone avec `load()`, sinon il efface les autres. Le risque vient d'une lecture ratée : elle ne signale pas d'erreur et laisse une zone qui paraît vide (voir [show_config](#show_config)). Les quatre exemples de calibration ouvrent donc la zone avec la même fonction, `openConfig()`, qui prend ses précautions :
+Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone avec `load()`, sinon il efface les autres. Le risque vient d'une lecture ratée : elle ne signale pas d'erreur et laisse une zone qui paraît vide (voir [show_config](#show_config)). Les quatre exemples de calibration, boot_counter et populate_demo_config ouvrent donc la zone avec la même fonction, `openConfig()`, qui prend ses précautions :
 
 1. elle vérifie le pont avec `bridge.begin()`, puis la présence de la zone avec `config.begin()`, et sinon écrit `DAPLink bridge not detected.` ou `No config zone: update the DAPLink firmware of the board.` ;
-2. elle lit la zone avec `load()`, et jusqu'à trois fois, 200 ms d'écart, tant que la zone paraît vide ; un texte qui n'est pas du JSON valide arrête l'exemple avec `The config zone does not hold valid JSON: nothing changed.` : la zone reste alors telle quelle, et les exemples de calibration ne la réécrivent pas tant qu'elle n'a pas été effacée avec [erase_config](#erase_config) ;
-3. si la zone paraît toujours vide alors que `Steami.begin()` y avait trouvé des champs au démarrage, elle arrête l'exemple, sans rien écrire, avec `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
+2. elle lit la zone avec `load()`, et jusqu'à trois fois, 200 ms d'écart, tant que la zone paraît vide ; un texte qui n'est pas du JSON valide arrête l'exemple avec `The config zone does not hold valid JSON: nothing changed.` : la zone reste alors telle quelle, et ces exemples ne la réécrivent pas tant qu'elle n'a pas été effacée avec [erase_config](#erase_config) ;
+3. si la zone paraît toujours vide alors que la configuration de la carte, celle que renvoie `Steami.config()`, a des champs, elle arrête l'exemple, sans rien écrire, avec `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
 4. sinon, une zone vide est acceptée, avec le message `The config zone is empty: a new one is written.`
+
+`Steami.config()` lit la zone au premier appel, puis renvoie la même copie. Dans ces exemples, `Steami.begin()` l'a déjà lue pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)) : l'étape 3 compare donc la nouvelle lecture à celle du démarrage. Quand la release est forcée, `Steami.begin()` ne lit pas la zone, et `Steami.config()` la lit à ce moment. `Steami.loadConfig()`, l'ancien nom de cette fonction, est dépréciée.
 
 Ces précautions ne couvrent pas une lecture coupée juste après un `}` intérieur, qui perd les derniers champs sans paraître vide (voir [show_config](#show_config)) : `save()` les effacerait. Sur une carte qui a déjà des réglages, téléverser d'abord show_config et vérifier que tout s'affiche.
 
-Les quatre exemples de calibration enregistrent ensuite avec une autre fonction commune, `saveConfig()` :
+Ces six exemples enregistrent ensuite avec une autre fonction commune, `saveConfig()` :
 
 1. elle appelle `save()` ; en cas d'échec, elle écrit, après une ligne vide, `Save failed:` suivi d'une espace, du texte de `saveErrorText()` et d'un point, par exemple `Save failed: the settings do not fit in the config zone, nothing written.` ;
 2. si la zone n'a pas été touchée (`NO_CONFIG_ZONE` ou `TOO_LARGE`), elle ajoute `The config zone was not changed: nothing saved.` et l'exemple s'arrête ;
 3. si la zone a pu être effacée (`ERASE_FAILED` ou `WRITE_FAILED`), elle attend 200 ms, écrit `Saving again...` et rappelle `save()`, avec la copie toujours en mémoire, trois essais en tout ; dès qu'un essai réussit, l'exemple continue normalement ;
 4. après trois échecs, elle écrit `The config zone may now be empty: the settings it held (board name, revision, calibrations) are lost and must be saved again. Run this sketch again; if it reports that the zone does not hold valid JSON, erase the zone first with the erase_config example.` et l'exemple s'arrête.
 
-D'après le code, relancer l'exemple après ce dernier message n'enregistre que sa propre calibration : le code de révision, le nom et les autres calibrations perdus sont à réécrire par un programme (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)), d'après ce que show_config affichait avant. Couper l'alimentation ou appuyer sur Reset pendant un enregistrement peut aussi laisser la zone vide ou coupée.
+D'après le code, relancer l'exemple après ce dernier message n'enregistre que ce qu'il écrit lui-même (sa calibration, le compteur de démarrages ou les valeurs de démonstration) : le code de révision, le nom et les autres calibrations perdus sont à réécrire par un programme (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)), d'après ce que show_config affichait avant. Couper l'alimentation ou appuyer sur Reset pendant un enregistrement peut aussi laisser la zone vide ou coupée.
 
-Les exemples calibrate_temperature, calibrate_accelerometer, calibrate_magnetometer et erase_config commencent par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, ils écrivent `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne font rien d'autre. calibrate_microphone appelle aussi `Steami.begin()`, mais continue sur une release inconnue : le microphone est le même sur toutes les releases. show_config, lui, ne l'appelle pas. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
+Les exemples calibrate_temperature, calibrate_accelerometer, calibrate_magnetometer et erase_config commencent par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, ils écrivent `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne font rien d'autre. calibrate_microphone appelle aussi `Steami.begin()`, mais continue sur une release inconnue : le microphone est le même sur toutes les releases. boot_counter et populate_demo_config continuent de même : le compteur et les valeurs de démonstration ne dépendent pas de la release. show_config, lui, ne l'appelle pas. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
 
 ## show_config {#show_config}
 
@@ -129,7 +132,7 @@ Les décalages du magnétomètre sont en valeurs brutes du capteur et s'affichen
 
 Une lecture ratée en cours de route, par exemple un bloc qui n'arrive pas, arrête la lecture sans signaler d'erreur. Si rien n'a été lu, la zone paraît vide, et chaque champ affiche `(not set)`. Si la lecture s'arrête au milieu du texte, celui-ci ne finit en général plus par `}` et le message `The config zone does not hold valid JSON.` s'affiche ; mais sur une zone longue, lue en plusieurs blocs, la coupure peut tomber juste après un `}` intérieur, et seuls les derniers champs disparaissent alors, sans message d'erreur. Une zone qui semble vide sur une carte calibrée, ou à laquelle manquent des calibrations attendues, mérite donc une seconde lecture, avec le bouton Reset, avant toute écriture.
 
-Ni la bibliothèque STeaMi ni ses exemples n'écrivent le compteur de démarrages `bc` : il n'apparaît que si un programme l'a écrit, par exemple avec `incrementBootCount()` suivi de `save()`.
+La bibliothèque STeaMi n'écrit pas d'elle-même le compteur de démarrages `bc` : il n'apparaît que si un programme l'a écrit. Parmi les exemples, seuls [boot_counter](#boot_counter), qui l'augmente de 1 avec `incrementBootCount()` puis `save()`, et [populate_demo_config](#populate_demo_config), qui le met à 42, l'écrivent.
 
 À la version 0.49.0, show_config n'a pas de ligne pour la calibration du microphone (`mi`) : elle n'apparaît pas dans sa sortie, même quand la zone la contient. `getMicrophoneCalibration()` la lit dans un programme (voir [calibrate_microphone](#calibrate_microphone)).
 
@@ -395,6 +398,112 @@ La classe `SteamiMicrophone` applique cette calibration au démarrage du microph
   confirmation="Remplace la calibration du microphone enregistrée dans la zone de configuration de la carte par un décalage calculé pour un son de référence de 70 dB SPL, et réécrit les autres réglages de la zone. Recommence à chaque démarrage tant que le croquis reste sur la carte."
 />
 
+## boot_counter {#boot_counter}
+
+:::warning Cet exemple écrit dans la zone de configuration à chaque démarrage
+
+À chaque démarrage de la carte (après le téléversement, avec le bouton Reset ou au rebranchement), il ajoute 1 au compteur de démarrages (clé `bc`) et **réécrit toute la zone** : les autres champs sont réécrits tels qu'ils ont été lus (voir les réserves de [Le driver en bref](#le-driver-en-bref)). Chaque enregistrement efface la zone avant de l'écrire, et la mémoire flash du STM32F103 ne supporte qu'un nombre limité d'effacements : ne pas laisser l'exemple sur la carte, téléverser ensuite un autre programme, comme le demande l'en-tête de l'exemple.
+
+:::
+
+**Ce qu'on observe** : au démarrage, après la ligne `[STeaMi] Board …` que `Steami.begin()` écrit pour dire quelle release elle a reconnue, le programme écrit le compteur dans la console :
+
+```text
+Boot count: 1
+```
+
+Le nombre augmente de 1 à chaque démarrage : appuyer sur le bouton Reset pour le voir grandir. Sur une zone sans compteur, il vaut 1 ; sur une zone vide, la ligne `The config zone is empty: a new one is written.` le précède. Le compteur ne compte que les démarrages faits pendant que l'exemple est sur la carte. [show_config](#show_config) l'affiche aussi, sur sa ligne `Boot count:`. Le programme ne fait plus rien ensuite.
+
+Le programme s'arrête sans rien écrire dans la zone, et sans la ligne `Boot count:`, sur les messages d'erreur de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref). Comme calibrate_microphone, il ne s'arrête pas quand `Steami.begin()` ne reconnaît pas la release : le compteur n'en dépend pas.
+
+Le programme s'arrête aussi, sans afficher le compteur, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_CONFIG/boot_counter/boot_counter.ino
+
+```
+
+**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le programme attend la console comme [show_config](#show_config), appelle `Steami.begin()` sans tester son résultat, puis ouvre la zone avec `openConfig()`. `incrementBootCount()` ajoute 1 au compteur dans la copie en mémoire, en le comptant à 0 s'il manque, et `saveConfig()` réécrit toute la zone avec cette copie. Le nombre affiché vient de `bootCount()`, qui lit la copie en mémoire : le programme ne relit pas la zone après l'enregistrement.
+
+D'après son en-tête, c'est la version Arduino de l'exemple MicroPython [boot_counter.py](/docs/software/micropython/exemples/steami-config#boot_counter), avec les mêmes étapes et le même message. Il y ajoute les précautions de `openConfig()` et de `saveConfig()`, que l'exemple MicroPython ne prend pas : celui-ci lit une zone sans JSON valide comme une zone vide, et la remplace par le seul compteur. Les deux exemples utilisent la même clé `bc` : sur la même carte, ils augmentent le même compteur.
+
+<EssayerExemple
+  id="STEAMI_CONFIG/boot_counter"
+  confirmation="Ajoute 1 au compteur de démarrages (clé bc) dans la zone de configuration de la carte et réécrit les autres réglages de la zone. Recommence à chaque démarrage tant que le croquis reste sur la carte, et chaque enregistrement efface puis réécrit la mémoire flash du STM32F103."
+/>
+
+## populate_demo_config {#populate_demo_config}
+
+:::danger Cet exemple remplace toute la zone de configuration
+
+Après un appui sur le bouton **A**, il **remplace toute la zone** par des valeurs fictives, réservées aux essais et aux démonstrations : le code de révision, le nom de la carte, **toutes les calibrations enregistrées** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, téléverser [show_config](#show_config) et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
+
+:::
+
+Les valeurs écrites ne sont pas neutres : les classes par fonction les appliquent ensuite comme de vraies calibrations (voir [Calibrations](../carte#calibrations)), et leurs mesures de température, d'accélération et de champ magnétique sont faussées. Le code de révision écrit, `131`, est celui d'une V1c. `Steami.begin()` lit la release dans la zone avant d'interroger les capteurs (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)) : une V1a ou une V1b est ensuite prise pour une V1c, et les classes par fonction y cherchent les composants de la V1c (voir [Quel composant pour quelle fonction](../carte#quel-composant-pour-quelle-fonction)), jusqu'à ce que la zone soit effacée avec [erase_config](#erase_config) ou qu'un bon code de révision y soit écrit (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)).
+
+**Ce qu'on observe** : au démarrage, après la ligne `[STeaMi] Board …` de `Steami.begin()`, le programme lit la zone, puis écrit dans la console ce qu'il va faire et attend un appui pendant 10 secondes :
+
+```text
+=== Populate the config zone with demo values ===
+
+This replaces the whole DAPLink config zone with fictitious values: the board name and revision, the calibrations and the boot counter are lost.
+The board then applies the demo calibrations to its sensors and reads revision 131 (V1c) from the zone.
+Press A within 10 s to write them; B (or no press) cancels.
+```
+
+La suite dépend du bouton :
+
+- **A** : le programme remplace la zone, puis écrit `Demo config written. Run show_config to verify.` ;
+- **B**, **MENU** ou un bouton du D-PAD : `Cancelled: nothing written.`, et la zone n'est pas touchée ;
+- aucun appui pendant 10 secondes : `No press for 10 s: nothing written.`, et la zone n'est pas touchée.
+
+Le programme ne fait plus rien ensuite. Tant que l'exemple reste sur la carte, chaque démarrage (bouton Reset, rebranchement) pose de nouveau la question, et rien n'est écrit sans appui sur **A** : téléverser ensuite un autre programme. Après l'écriture, [show_config](#show_config) affiche les valeurs de démonstration :
+
+```text
+Board revision: 131 (V1c, index 1)
+Board name:     STeaMi Demo Board
+Boot count:     42
+Temperature calibration (gain / offset):
+  hts221: (not set)
+  lis2mdl: 0.9900 / 0.2000
+  ism330dl: 1.0000 / 0.0000
+  wsen_hids: 1.0200 / -0.3000
+  wsen_pads: 0.9800 / 0.4000
+  bme280: 1.0100 / -0.5000
+Magnetometer hard iron: 10.50, -3.20, 1.70
+Magnetometer soft iron: 1.02, 0.97, 1.05
+Accelerometer offsets: 0.0100, -0.0200, 0.0300
+```
+
+Le programme s'arrête sans rien écrire dans la zone, avant de poser la question, sur les messages d'erreur de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref). Il ne s'arrête pas quand `Steami.begin()` ne reconnaît pas la release : les valeurs de démonstration n'en dépendent pas.
+
+Le programme s'arrête aussi, après l'appui sur **A**, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_CONFIG/populate_demo_config/populate_demo_config.ino
+
+```
+
+**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le programme attend la console comme [show_config](#show_config), appelle `Steami.begin()` sans tester son résultat, puis ouvre la zone avec `openConfig()`, comme les exemples de calibration, bien qu'il la remplace ensuite entièrement : une zone sans JSON valide est donc refusée (l'effacer d'abord avec [erase_config](#erase_config)), comme une zone qui paraît vide alors que la carte y avait lu des champs.
+
+Il démarre ensuite les boutons avec `SteamiButtons` ; d'après le commentaire du code, **A**, **B** et **MENU** fonctionnent même si le D-PAD ne répond pas. Il attend un appui avec `buttons.waitForPress(10000)`, comme [erase_config](#erase_config) : seul un nouvel appui compte, et tout autre bouton que **A** annule.
+
+Après **A**, la fonction `setDemoValues()` vide la copie en mémoire avec `clear()` : tous les champs lus par `openConfig()`, calibration du microphone comprise, en disparaissent. Elle y met ensuite les valeurs de démonstration, puis `saveConfig()` remplace toute la zone par cette copie :
+
+- le code de révision `131` et le nom `STeaMi Demo Board` ;
+- une calibration de température (gain / décalage) pour cinq capteurs : BME280 1,01 / −0,5, LIS2MDL 0,99 / +0,2, ISM330DL 1 / 0, WSEN-HIDS 1,02 / −0,3 et WSEN-PADS 0,98 / +0,4 ;
+- une calibration du magnétomètre : décalages 10,5, −3,2 et 1,7, échelles 1,02, 0,97 et 1,05 ;
+- une calibration de l'accéléromètre : décalages 0,01, −0,02 et 0,03 g ;
+- un compteur de démarrages à 42.
+
+L'exemple n'écrit ni calibration du microphone ni clé historique `hts`. Il ne relit pas la zone après l'enregistrement : son dernier message renvoie à show_config.
+
+D'après son en-tête, c'est la version Arduino de l'exemple MicroPython [populate_demo_config.py](/docs/software/micropython/exemples/steami-config#populate_demo_config), avec les mêmes valeurs, la même confirmation et les mêmes messages, et les précautions de `openConfig()` et de `saveConfig()` en plus.
+
+<EssayerExemple
+  id="STEAMI_CONFIG/populate_demo_config"
+  confirmation="Après un appui sur le bouton A, remplace toute la zone de configuration de la carte par des valeurs fictives : code de révision 131 (V1c), nom STeaMi Demo Board, calibrations de démonstration et compteur de démarrages à 42. Les valeurs précédentes, calibration du microphone comprise, sont perdues. La question revient à chaque démarrage tant que le croquis reste sur la carte."
+/>
+
 ## erase_config {#erase_config}
 
 :::danger Cet exemple efface toute la zone de configuration
@@ -403,7 +512,7 @@ Après un appui sur le bouton **A**, il efface **toute** la zone, et l'effacemen
 
 :::
 
-**Quand s'en servir** : quand un exemple de calibration refuse la zone avec `The config zone does not hold valid JSON: nothing changed.`, par exemple après un enregistrement interrompu (voir [Le driver en bref](#le-driver-en-bref)). Les exemples de calibration ne réécrivent pas une telle zone ; une fois la zone effacée, le prochain exemple de calibration en écrit une nouvelle.
+**Quand s'en servir** : quand un exemple qui écrit dans la zone (calibration, boot_counter ou populate_demo_config) la refuse avec `The config zone does not hold valid JSON: nothing changed.`, par exemple après un enregistrement interrompu (voir [Le driver en bref](#le-driver-en-bref)). Ces exemples ne réécrivent pas une telle zone ; une fois la zone effacée, le prochain d'entre eux en écrit une nouvelle.
 
 **Ce qu'on observe** : au démarrage, le programme écrit dans la console ce qu'il va faire, puis attend un appui pendant 10 secondes :
 
