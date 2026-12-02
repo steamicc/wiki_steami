@@ -3,6 +3,8 @@ title: Bibliothèques STeaMi
 sidebar_position: 4
 ---
 
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 # Bibliothèques STeaMi
 
 La LED RGB, les boutons A, B et MENU et le buzzer s'utilisent sans bibliothèque. Tous les autres composants de la carte se pilotent avec un driver : accéléromètre et gyroscope, magnétomètre, capteur de distance, capteurs de pression, d'humidité et de lumière, D-PAD, jauge de batterie, écran et Bluetooth. Ces drivers sont réunis dans une seule bibliothèque Arduino, **STeaMi**, disponible dans le gestionnaire de bibliothèques de l'Arduino IDE, à l'exception du Bluetooth ; le [tableau des drivers](#les-drivers-des-composants) donne l'en-tête de chaque composant. Elle est développée dans le dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) et publiée à chaque version dans [arduino-steami](https://github.com/steamicc/arduino-steami).
@@ -96,21 +98,11 @@ La carte possède **deux bus I²C** :
 
 L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de la carte. Le bus interne est fourni par la bibliothèque STeaMi : `Steami.wire()`, déclaré dans `<SteamiBoard.h>`. Chaque programme qui utilise un capteur interne commence donc ainsi :
 
-```cpp sample=installation/bus-interne
-#include <SteamiBoard.h>
-#include <SteamiISM330DL.h>
+```cpp file=.external/arduino-steami-sample/examples/installation/bus-interne/bus-interne.ino
 
-SteamiISM330DL imu(Steami.wire());  // le driver reçoit le bus interne
-
-void setup() {
-  Serial.begin(115200);
-  if (!imu.begin()) {
-    Serial.println("ISM330DL non détecté");
-  }
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="installation/bus-interne" source="sample" />
 
 `Steami.wire()` crée et démarre le bus à son premier appel : le driver peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque driver. `Steami.wire()` demande la version 0.31.0 de la bibliothèque STeaMi ou une version plus récente (voir [Reconnaître la carte](./carte)).
 
