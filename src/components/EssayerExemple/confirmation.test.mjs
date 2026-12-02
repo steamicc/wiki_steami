@@ -11,6 +11,7 @@ import {
   TITRE_CONFIRMATION,
   clicTeleverser,
   reponseConfirmation,
+  suiteReponse,
 } from './confirmation.mjs';
 
 test('libellés des boutons : « Lancer quand même » puis « Annuler »', () => {
@@ -46,4 +47,28 @@ test("une réponse inattendue n'équivaut jamais à un accord", () => {
   for (const reponse of [undefined, null, '', 'peut-être', true]) {
     assert.deepEqual(reponseConfirmation(reponse), { etape: ETAPE_PRET, televerser: false });
   }
+});
+
+test('suiteReponse : « Lancer quand même » avec une carte libre téléverse', () => {
+  assert.deepEqual(suiteReponse('oui', true), {
+    etape: ETAPE_PRET,
+    televerser: true,
+    focaliserBouton: false,
+  });
+});
+
+test('suiteReponse : « Annuler » ne téléverse pas et rend le focus au bouton', () => {
+  assert.deepEqual(suiteReponse('non', true), {
+    etape: ETAPE_PRET,
+    televerser: false,
+    focaliserBouton: true,
+  });
+});
+
+test('suiteReponse : carte prise pendant la question, rien ne part, focus rendu', () => {
+  assert.deepEqual(suiteReponse('oui', false), {
+    etape: ETAPE_PRET,
+    televerser: false,
+    focaliserBouton: true,
+  });
 });

@@ -14,7 +14,7 @@ import {
   ETAPE_PRET,
   TITRE_CONFIRMATION,
   clicTeleverser,
-  reponseConfirmation,
+  suiteReponse,
 } from './confirmation.mjs';
 import Encart, { confirmation as questionConfirmation } from './Encart';
 import { ETAT_INITIAL_DAPLINK, encartVisible, verificationDaplink } from './daplink.mjs';
@@ -240,11 +240,13 @@ function Controles({ id, href, confirmation }) {
   // ouverte (débranchée, vérification de la pile radio) : le téléversement ne
   // part que si elle est encore libre.
   function surReponse(reponse) {
-    const suite = reponseConfirmation(reponse);
-    setEtape(suite.etape);
-    focaliserApresRef.current = true;
     const libre = carte.etat.connectee && !carte.etat.occupee && !estOccupee(relaisPile.etat);
-    if (suite.televerser && libre) televerser();
+    const suite = suiteReponse(reponse, libre);
+    setEtape(suite.etape);
+    if (suite.televerser) televerser();
+    // Rien ne démarre : aucun changement d'état ne rendra le focus, qui
+    // retomberait sur la page quand l'encart disparaît.
+    else if (suite.focaliserBouton) televerserRef.current?.focus({ preventScroll: true });
   }
 
   function televerser() {

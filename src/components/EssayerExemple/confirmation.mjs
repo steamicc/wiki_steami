@@ -26,3 +26,14 @@ export function clicTeleverser(confirmation) {
 export function reponseConfirmation(reponse) {
   return { etape: ETAPE_PRET, televerser: reponse === 'oui' };
 }
+
+// Suite d'une réponse compte tenu de l'état de la carte (libre : connectée et
+// non occupée). Le téléversement ne part que sur « Lancer quand même » avec une
+// carte libre. Sinon rien ne démarre, donc aucun changement d'état ne rendra le
+// focus : focaliserBouton demande de le remettre tout de suite sur
+// « Téléverser », sans drapeau qui resterait levé.
+export function suiteReponse(reponse, libre) {
+  const { etape, televerser } = reponseConfirmation(reponse);
+  const part = televerser && Boolean(libre);
+  return { etape, televerser: part, focaliserBouton: !part };
+}
