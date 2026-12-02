@@ -18,24 +18,26 @@ Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le
 
 ## Par où commencer
 
-1. [**Installer l'Arduino IDE**](./outils/arduino-ide) : ajouter la carte STeaMi et téléverser un premier programme.
+Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython/).
+
+1. [**Installation**](./installation) : installer l'[Arduino IDE](./outils/arduino-ide) avec la carte STeaMi, puis la bibliothèque STeaMi depuis le gestionnaire de bibliothèques, et comprendre le bus I²C interne.
    - Sans pouvoir installer de logiciel : [**Programmer sans installation**](./outils/codespace), depuis un navigateur, avec un GitHub Codespace.
-2. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer, sans bibliothèque.
-3. [**Bibliothèques STeaMi**](./installation) : installer la bibliothèque STeaMi depuis le gestionnaire de bibliothèques et comprendre le bus I²C interne.
-4. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant.
-5. [**Écran**](./ecran) : dessiner sur l'écran rond avec la classe `SteamiDisplay`, afficher des mesures, des jauges, une boussole, une montre, des visages, un graphe ou un menu avec `SteamiScreen`, ou utiliser le driver de l'écran.
-6. [**Entrées et sorties**](./io) : les sept boutons et le D-PAD avec la classe `SteamiButtons`, puis avec le driver MCP23009E.
-7. [**Communication**](./communication) : Bluetooth Low Energy (bibliothèque STM32duinoBLE), bus I2C et SPI, liaisons série (UART).
-8. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** et lire la zone de configuration du DAPLink.
-9. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer. Pour commencer : [**Premier essai pas à pas**](./premier-essai).
-10. [**Activités**](./activites) : les programmes de micropython-steami-sample portés en Arduino (son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F), à envoyer sur la carte depuis la page.
+2. [**Premier essai pas à pas**](./premier-essai) : envoyer un premier exemple sur la carte depuis une page du wiki, sans rien installer, et lire ce qu'il affiche.
+3. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer, sans bibliothèque.
+4. [**Reconnaître la carte**](./carte) : comment la bibliothèque reconnaît la V1a, la V1b et la V1c, les calibrations et les messages.
+5. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant.
+6. [**Écran**](./ecran) : dessiner sur l'écran rond avec la classe `SteamiDisplay`, afficher des mesures, des jauges, une boussole, une montre, des visages, un graphe ou un menu avec `SteamiScreen`, ou utiliser le driver de l'écran.
+7. [**Entrées et sorties**](./io) : les sept boutons et le D-PAD avec la classe `SteamiButtons`, puis avec le driver MCP23009E.
+8. [**Communication**](./communication) : Bluetooth Low Energy (bibliothèque STM32duinoBLE), bus I2C et SPI, liaisons série (UART).
+9. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** et lire la zone de configuration du DAPLink.
+10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer.
+11. [**Activités**](./activites) : les programmes de micropython-steami-sample portés en Arduino (son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F), à envoyer sur la carte depuis la page.
 
 Pour aller plus loin :
 
-- [**Reconnaître la carte**](./carte) : comment la bibliothèque reconnaît la V1a, la V1b et la V1c, les calibrations et les messages.
-- [**Conventions de l'API**](./conventions) : ce que les drivers ont en commun.
+- [**Outils**](./outils/) : l'[Arduino IDE](./outils/arduino-ide), la [programmation sans installation](./outils/codespace) et [PlatformIO](./outils/platformio), avec Visual Studio Code, pour des projets plus ambitieux.
 - [**Sujets avancés**](./avance) : mémoire, timers et interruptions, attente du processeur (`__WFI()`), chien de garde, plusieurs tâches avec `millis()` (veille et horloge temps réel : non disponibles avec le cœur seul).
-- [**Programmer avec PlatformIO**](./outils/platformio) : Visual Studio Code et PlatformIO, pour des projets plus ambitieux.
+- [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
 - [**Développer les drivers**](./contribuer) : compiler et tester la bibliothèque STeaMi, écrire de nouveaux drivers.
 
 ## État du support

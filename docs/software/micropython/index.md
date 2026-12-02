@@ -41,29 +41,27 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 
 [**Voir les conventions détaillées →**](./conventions)
 
-## Par fonction
+## Par où commencer
 
-- [**Reconnaître la carte**](./carte) — Comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche
-- [**Capteurs**](./capteurs) — Une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone), avec la couche `steami` puis le pilote du composant
-- [**Écran**](./ecran) — Dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c
-- [**Entrées et sorties**](./io) — Boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM)
-- [**Communication**](./communication) — Bluetooth, bus I2C et SPI, liaisons série (UART)
-- [**Stockage**](./stockage) — Fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
-- [**Exemples à essayer**](./exemples/) — Les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer. Pour commencer : [**Premier essai pas à pas**](./premier-essai)
-- [**Activités**](./activites) — Les programmes de micropython-steami-sample : son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F
+Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
 
-## Installation et outils
+1. [**Installation**](./installation) : flasher le firmware MicroPython sur la carte STeaMi ; les drivers de la bibliothèque y sont déjà inclus.
+2. [**Premier essai pas à pas**](./premier-essai) : lancer un premier programme du wiki sur la carte depuis le navigateur, et lire ce qu'il affiche.
+3. [**Essayer sur la carte**](./essayer) : le bouton qui lance un programme du wiki sur la carte depuis la page, sans rien installer.
+4. [**Reconnaître la carte**](./carte) : comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche.
+5. [**Capteurs**](./capteurs) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone), avec la couche `steami` puis le pilote du composant.
+6. [**Écran**](./ecran) : dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c.
+7. [**Entrées et sorties**](./io) : boutons et D-PAD avec `steami.Buttons`, LED RGB, buzzer, pads de l'expandeur et broches du connecteur edge (GPIO, ADC, PWM).
+8. [**Communication**](./communication) : Bluetooth, bus I2C et SPI, liaisons série (UART).
+9. [**Stockage**](./stockage) : fichiers de la carte, fichier du disque USB, zone de configuration et calibrations.
+10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer.
+11. [**Activités**](./activites) : les programmes de micropython-steami-sample (son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F), à lancer sur la carte depuis la page.
 
-- [**Installation du firmware**](./installation) — Flasher MicroPython sur la carte STeaMi
-- [**Essayer sur la carte**](./essayer) — Lancer un programme du wiki sur la carte depuis la page, sans rien installer
-- [**Outils**](./outils/) — Écrire un programme et l'envoyer sur la carte :
-  - [**mpremote**](./outils/mpremote) — Outil en ligne de commande (recommandé)
-  - [**Thonny**](./outils/thonny) — Éditeur graphique avec REPL intégré
-  - [**Vittascience**](./outils/vittascience) — IDE en ligne avec programmation par blocs
+Pour aller plus loin :
 
-## Sujets avancés
-
-- [**Sujets avancés**](./avance) — Mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`
+- [**Outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), IDE en ligne avec programmation par blocs.
+- [**Sujets avancés**](./avance) : mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`.
+- [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
 
 ## Voir aussi
 
