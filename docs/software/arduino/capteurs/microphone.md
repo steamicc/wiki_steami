@@ -73,6 +73,14 @@ C'est une **estimation**, pas une mesure de sonomètre :
 
 Mesuré sur une V1c, sans étalonnage, avec les exemples [Microphone](../exemples/steami-board#microphone) et [ScreenSoundLevel](../exemples/steami-board#screensoundlevel) : une pièce calme, carte posée à côté d'un ordinateur allumé, lit entre 50 et 55 dB SPL, soit −50 à −45 dBFS au volume par défaut. Le niveau d'une pièce « calme » dépend de ce qui y fonctionne. Ces chiffres montrent l'ordre de grandeur des lectures, pas leur exactitude.
 
+Sur une V1c, un étalonnage fait le 2 décembre 2026 a pris pour référence le sonomètre d'un téléphone, réglé en dB(A) et posé à côté du microphone. La source était un bruit blanc filtré en bande de tiers d'octave autour de 1 kHz, joué par un haut-parleur : dans cette bande, la pondération A change le niveau de moins de 1 dB, et les dB(A) du sonomètre se comparent donc aux dB SPL non pondérés de la carte. Avant l'étalonnage, la carte lisait de 86,5 à 86,8 dB SPL pour 82,5 dB(A) au sonomètre : elle surestimait le niveau d'environ 4 dB. Un décalage de −3,95 dB, l'écart entre la référence et la moyenne mesurée pendant l'étalonnage, a été enregistré comme [calibration `mi`](#le-décalage-et-la-calibration). À la vérification, après relecture de la zone de configuration, la carte lisait 82,2 dB SPL pour 82,5 dB(A).
+
+Pour étalonner :
+
+- ne pas prendre de son pur : les réflexions de la pièce font varier son niveau de plusieurs dB d'un point à un autre distant de quelques centimètres, et le sonomètre ne reçoit pas le même niveau que le microphone. Lors de cet étalonnage, un son pur de 1 kHz a donné un écart faux de 9 dB ;
+- avec un sonomètre réglé en dB(A), ne pas prendre de bruit large bande, comme un bruit rose : la pondération A en atténue les graves, que la carte compte en entier. Prendre plutôt un bruit limité à une bande autour de 1 kHz ;
+- jouer la source nettement au-dessus du bruit de la pièce, d'au moins 15 dB.
+
 ### La fenêtre
 
 `setWindow(ms)` règle la durée de la fenêtre, de 1 à 4000 ms : une valeur hors de ces bornes est ramenée à la plus proche. `window()` la renvoie. Une longue fenêtre donne un niveau stable ; une courte fenêtre suit les bruits brefs :
