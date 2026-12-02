@@ -62,7 +62,7 @@ Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'
 
 Approcher la main du capteur, puis l'éloigner : la distance suit. La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, il suffit de la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
-L'écran de la carte ne change pas : les exemples VL53L1X ne s'en servent pas, et il garde l'image laissée par le programme précédent.
+L'écran de la carte ne change pas : BasicDistance ne s'en sert pas, et il garde l'image laissée par le programme précédent.
 
 ## 5. Essayer un autre exemple
 
