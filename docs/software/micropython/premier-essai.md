@@ -1,7 +1,7 @@
 ---
 title: Premier essai pas à pas
 sidebar_label: Premier essai pas à pas
-sidebar_position: 1.6
+sidebar_position: 2
 ---
 
 import TOCInline from '@theme/TOCInline';

@@ -1,6 +1,6 @@
 ---
 title: Stockage
-sidebar_position: 5.4
+sidebar_position: 9
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';

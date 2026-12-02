@@ -1,7 +1,7 @@
 ---
 title: Essayer le code sur la carte
 sidebar_label: Essayer sur la carte
-sidebar_position: 1.5
+sidebar_position: 3
 jumelle: aucune
 ---
 

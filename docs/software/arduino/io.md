@@ -1,6 +1,6 @@
 ---
 title: Entrées et sorties
-sidebar_position: 5.3
+sidebar_position: 7
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';

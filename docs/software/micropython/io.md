@@ -1,6 +1,6 @@
 ---
 title: Entrées et sorties
-sidebar_position: 5.4
+sidebar_position: 7
 ---
 
 import TOCInline from '@theme/TOCInline';

@@ -1,6 +1,6 @@
 ---
 title: Pression, humidité et température
-sidebar_label: Environnement
+sidebar_label: Température, humidité, pression
 sidebar_position: 4
 ---
 
