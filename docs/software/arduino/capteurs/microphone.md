@@ -17,7 +17,7 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `SteamiMicrophone` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Le driver de la bibliothèque convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La classe se crée donc sans `Steami.wire()`.
 
-Les programmes de cette page demandent la bibliothèque STeaMi **0.49.0** ou plus récente : la classe `SteamiMicrophone` est arrivée avec la version 0.48.0, et la [calibration `mi`](#le-décalage-et-la-calibration) avec la version 0.49.0. Avec une version plus ancienne que la 0.48.0, la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory` : mettre à jour la bibliothèque (voir l'encart « Version de la bibliothèque » de [Reconnaître la carte](../carte)).
+Les programmes de cette page demandent la bibliothèque STeaMi **0.49.0** ou plus récente : la classe `SteamiMicrophone` est arrivée avec la version 0.48.0, et la [calibration `mi`](#le-décalage-et-la-calibration) avec la version 0.49.0. Avec une version plus ancienne que la 0.48.0, la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory` : mettre à jour la bibliothèque (voir [Bibliothèques STeaMi](../installation)).
 
 Sur cette page :
 
