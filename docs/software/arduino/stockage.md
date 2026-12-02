@@ -32,7 +32,7 @@ Le détail du format est donné dans [DAPLink — Format JSON de la config zone]
 
 ### Lire la configuration
 
-`Steami.loadConfig()` renvoie la configuration de la carte, lue au premier appel, ou `nullptr` si le firmware DAPLink n'a pas de zone de configuration (les anciens firmwares) ou si la zone est illisible. Elle marche aussi quand la release a été forcée. Ce programme ne modifie rien :
+`Steami.loadConfig()` renvoie la configuration de la carte, lue au premier appel, ou `nullptr` si le firmware DAPLink n'a pas de zone de configuration (les anciens firmwares) ou si la zone est illisible. D'après la documentation de la bibliothèque, elle marche aussi quand la release a été forcée (à confirmer sur la carte). Ce programme ne modifie rien :
 
 ```cpp sample=stockage/lire-configuration
 #include <SteamiBoard.h>
@@ -71,6 +71,8 @@ void setup() {
     Serial.println("config");
   } else if (Steami.origin() == SteamiOrigin::PROBE) {
     Serial.println("probe");
+  } else if (Steami.origin() == SteamiOrigin::NONE) {
+    Serial.println("inconnue");
   } else {
     Serial.println("forcée");
   }
@@ -79,7 +81,7 @@ void setup() {
 void loop() {}
 ```
 
-`boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs (voir [Comment la carte est reconnue](./carte#comment-la-carte-est-reconnue)).
+`boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](./carte#comment-la-carte-est-reconnue)).
 
 L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : révision décodée, nom, calibrations et compteur de démarrages. Il ne modifie rien. Ce programme crée lui-même le pont et la configuration (`SteamiConfig config(bridge)`) ; sans la classe `Steami`, il faut appeler `bridge.hasConfigZone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont. `Steami.loadConfig()` fait ce test.
 
@@ -89,7 +91,7 @@ L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : r
 
 `save()` efface toute la zone de configuration, puis y écrit la copie que le programme a en mémoire : révision, nom, calibrations et compteur de démarrages. Avant un `save()` :
 
-- lancer d'abord le programme de [lecture](#lire-la-configuration), ou **show_config**, et noter ce qu'il affiche. Une lecture ratée ressemble à une zone vide : `save()` effacerait alors les calibrations ;
+- lancer d'abord le programme de [lecture](#lire-la-configuration), ou **show_config**, et noter ce qu'il affiche. Avec `Steami.loadConfig()`, une lecture ratée renvoie `nullptr` et les programmes de cette page s'arrêtent avant `save()`. Avec un `SteamiConfig` créé à la main, comme dans **show_config**, une lecture ratée ressemble à une zone vide : `save()` effacerait alors les calibrations ;
 - ne pas interrompre le programme (bouton **Reset**, câble USB, téléversement) pendant `save()` : entre l'effacement et l'écriture, la zone est vide.
 
 :::
