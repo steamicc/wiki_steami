@@ -9,6 +9,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Port de service pour la programmation et le débogage du STM32F103 (puce d'interface DAPLink). Il porte le repère J8 et la sérigraphie « JTAG ».
 
+Un flash du STM32F103 par ce port avec effacement complet de la puce, comme l'installation du [bootloader DAPLink](/docs/manufacturing/preparation/bootloader-daplink), vide aussi sa config zone : nom de la carte, code de révision et calibrations. Sur une carte déjà configurée, la sauvegarder avant, puis la réécrire (voir [DAPLink — Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)).
+
 ## Caractéristiques
 
 | Caractéristique | Détail                                                                                                                                                |
