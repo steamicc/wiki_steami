@@ -23,6 +23,7 @@
 # s'il écrit ; un croquis qui l'emploie pour écrire se signale à la main).
 
 @acces SteamiConfig config
+@acces SteamiConfig loadConfig
 
 # Zone de configuration : save() efface puis réécrit la zone de 1 Ko du F103.
 SteamiConfig::save
