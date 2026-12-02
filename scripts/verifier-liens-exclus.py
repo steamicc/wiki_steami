@@ -2,8 +2,10 @@
 """Vérifier au curl les liens des sites de fabricants que lychee exclut (wiki#98).
 
 Depuis les runners GitHub, www.st.com, wiki.st.com, www.molex.com, www.tdk.com et
-www.te.com bloquent le HTTP/1.1 (délai ou 403) et rompent le HTTP/2 de lychee
-(« HTTP/2 protocol error »), même avec des en-têtes de navigateur. curl en HTTP/2,
+www.te.com bloquent le HTTP/1.1 (délai ou 403) et lychee y échoue, même avec des
+en-têtes de navigateur : « HTTP/2 protocol error » pour www.st.com, wiki.st.com et
+www.molex.com ; 403 pour www.tdk.com et www.te.com, même sur une page inventée,
+donc sans distinguer un lien cassé. curl en HTTP/2,
 avec les mêmes en-têtes, y obtient les vrais codes (200 sur une page qui existe, 404
 sur une page inventée) : run https://github.com/steamicc/wiki_steami/actions/runs/46846039472.
 
@@ -43,9 +45,14 @@ CONFIG_DEFAUT = RACINE / ".lychee.toml"
 DEBUT = "# >>> vérifiés par scripts/verifier-liens-exclus.py"
 FIN = "# <<< vérifiés par scripts/verifier-liens-exclus.py"
 
-MOTIF_URL = re.compile(r"https?://[^\s<>()\[\]\"'`]+")
+# Une URL peut contenir des parenthèses équilibrées (…/a_(b).html) ; une
+# parenthèse seule la termine, comme dans [texte](https://…).
+MOTIF_URL = re.compile(r"https?://(?:[^\s<>()\[\]\"'`]|\([^\s<>()\[\]\"'`]*\))+")
 PONCTUATION_FINALE = ".,;:!?*_"
-BLOC_DE_CODE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.MULTILINE | re.DOTALL)
+# Blocs de code clôturés, indentés compris (bloc dans une liste).
+BLOC_DE_CODE = re.compile(
+    r"^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[ \t]*$", re.MULTILINE | re.DOTALL
+)
 CODE_EN_LIGNE = re.compile(r"`[^`\n]+`")
 CODES_CASSES = {404, 410}
 
@@ -56,7 +63,12 @@ class ConfigInvalide(Exception):
 
 def lire_config(texte):
     """Motifs vérifiés au curl, en-têtes, délai et nombre de réessais de .lychee.toml."""
-    donnees = tomllib.loads(texte)
+    try:
+        donnees = tomllib.loads(texte)
+    except tomllib.TOMLDecodeError as e:
+        raise ConfigInvalide(f"TOML illisible : {e}") from None
+    if not isinstance(donnees.get("user_agent"), str):
+        raise ConfigInvalide("user_agent absent")
     lignes = texte.splitlines()
     try:
         debut = next(i for i, l in enumerate(lignes) if l.strip() == DEBUT)

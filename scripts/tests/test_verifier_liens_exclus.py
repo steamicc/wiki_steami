@@ -59,6 +59,22 @@ class TestLireConfig(unittest.TestCase):
         with self.assertRaisesRegex(module.ConfigInvalide, "aucun motif"):
             module.lire_config(texte)
 
+    def test_motif_hors_de_exclude(self):
+        # Les marqueurs entourent une autre liste : lychee vérifierait aussi ces
+        # domaines, en double et en échec.
+        texte = CONFIG.replace("exclude = [", "autre = [")
+        with self.assertRaisesRegex(module.ConfigInvalide, "hors de la liste exclude"):
+            module.lire_config(texte)
+
+    def test_toml_illisible(self):
+        with self.assertRaisesRegex(module.ConfigInvalide, "TOML illisible"):
+            module.lire_config(CONFIG + "timeout = \n")
+
+    def test_user_agent_absent(self):
+        texte = CONFIG.replace('user_agent = "Mozilla/5.0 Navigateur"\n', "")
+        with self.assertRaisesRegex(module.ConfigInvalide, "user_agent absent"):
+            module.lire_config(texte)
+
     def test_config_du_depot(self):
         config = module.lire_config(LYCHEE.read_text(encoding="utf-8"))
         motifs = [m.pattern for m in config["motifs"]]
@@ -89,6 +105,27 @@ class TestExtraireUrls(unittest.TestCase):
             "https://www.st.com/texte.html\n"
         )
         self.assertEqual(module.extraire_urls(texte), ["https://www.st.com/texte.html"])
+
+    def test_bloc_de_code_indente_ignore(self):
+        # Bloc de code dans une liste : lychee l'ignore aussi.
+        texte = (
+            "1. Étape :\n\n"
+            "   ```bash\n   curl https://www.st.com/indente.html\n   ```\n\n"
+            "   ~~~~\n   https://www.st.com/tildes.html\n   ~~~~\n"
+            "2. https://www.st.com/texte.html\n"
+        )
+        self.assertEqual(module.extraire_urls(texte), ["https://www.st.com/texte.html"])
+
+    def test_parentheses_dans_l_url(self):
+        texte = (
+            "[lien](https://www.st.com/a_(b).html) "
+            "(voir https://www.st.com/c.html) [d](https://www.st.com/d)\n"
+        )
+        self.assertEqual(
+            module.extraire_urls(texte),
+            ["https://www.st.com/a_(b).html", "https://www.st.com/c.html",
+             "https://www.st.com/d"],
+        )
 
 
 class TestAvecFauxCurl(unittest.TestCase):
@@ -152,6 +189,20 @@ class TestAvecFauxCurl(unittest.TestCase):
         self.assertIn("1 liens vérifiés, 1 en échec.", texte)
         self.assertIn("| <https://www.st.com/disparu.html> | HTTP 404 |", texte)
         self.assertIn(str(self.docs / "a.md"), texte)
+
+    def test_410_en_echec_sans_reessai(self):
+        (self.docs / "a.md").write_text("https://www.st.com/retire.html\n", encoding="utf-8")
+        code, sortie = self.lancer({"https://www.st.com/retire.html": [410]}, str(self.docs))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(self.appels()), 1)
+        self.assertIn("::error::Lien en échec (HTTP 410)", sortie)
+
+    def test_config_illisible_sortie_2(self):
+        (self.dossier / "lychee.toml").write_text(CONFIG + "timeout = \n", encoding="utf-8")
+        code, sortie = self.lancer({}, str(self.docs))
+        self.assertEqual(code, 2)
+        self.assertIn("::error::Configuration invalide : TOML illisible", sortie)
+        self.assertEqual(self.appels(), [])
 
     def test_delai_reessaye_puis_echec(self):
         (self.docs / "a.md").write_text("https://www.st.com/lent.html\n", encoding="utf-8")
