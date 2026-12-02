@@ -22,8 +22,17 @@ Pour chaque bloc exécutable :
 
 Chaque ligne de cette liste doit désigner au moins un exemple de la bibliothèque.
 
+Avec --non-listes, le script ne vérifie pas les pages : il écrit les exemples de
+la bibliothèque détectés comme destructifs mais absents de la liste, un par
+ligne (« <driver>/examples/<nom>.py<TAB><première opération> », triés), et sort
+avec le code 0, liste vide comprise. Le robot suivre-micropython.yml s'en sert
+pour signaler ces exemples dans sa PR : ils ne bloquent pas le build tant
+qu'aucune page ne les lance sans confirm.
+
 Usage :
     python3 scripts/check-micropython-blocks.py [--racine DIR] [--pages DIR]
+                                                [--destructifs PATH]
+    python3 scripts/check-micropython-blocks.py --non-listes [--racine DIR | --lib DIR]
                                                 [--destructifs PATH]
 """
 
@@ -164,6 +173,17 @@ def destructifs_sans_exemple(motifs, lib):
     return [motif for motif in motifs if not any(Path(lib).glob(motif))]
 
 
+def destructifs_non_listes(lib, motifs):
+    """Exemples détectés comme destructifs qu'aucune ligne de la liste ne désigne,
+    {"<driver>/examples/<nom>.py": première opération persistante}, triés par chemin."""
+    compiles = [_motif(glob) for glob in motifs]
+    return {
+        exemple: operation
+        for exemple, operation in sorted(exemples_destructifs_detectes(lib).items())
+        if not any(motif.match(exemple) for motif in compiles)
+    }
+
+
 def lire_destructifs(chemin):
     lignes = Path(chemin).read_text(encoding="utf-8").splitlines()
     return [ligne.strip() for ligne in lignes if ligne.strip() and not ligne.strip().startswith("#")]
@@ -216,13 +236,25 @@ def main(argv=None):
     parser.add_argument("--racine", type=Path, default=RACINE)
     parser.add_argument("--pages", type=Path, default=None, help="dossier des pages (défaut : <racine>/docs)")
     parser.add_argument("--destructifs", type=Path, default=DESTRUCTIFS_DEFAUT)
+    parser.add_argument(
+        "--lib", type=Path, default=None, help=f"dossier lib/ de la bibliothèque (défaut : <racine>/{DOSSIER_LIB})"
+    )
+    parser.add_argument(
+        "--non-listes",
+        action="store_true",
+        help="écrire les exemples détectés comme destructifs mais absents de la liste, sans vérifier les pages",
+    )
     args = parser.parse_args(argv)
 
     racine = args.racine
-    lib = racine / DOSSIER_LIB
+    lib = args.lib or racine / DOSSIER_LIB
     if not lib.is_dir():
         print(f"Bibliothèque absente ({lib}) : lancer « npm run prebuild ».")
         return 1
+    if args.non_listes:
+        for exemple, operation in destructifs_non_listes(lib, lire_destructifs(args.destructifs)).items():
+            print(f"{exemple}\t{operation}")
+        return 0
     pages_dir = args.pages or racine / "docs"
     pages = {
         p.relative_to(racine) if p.is_relative_to(racine) else p: p.read_text(encoding="utf-8")
