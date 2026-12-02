@@ -102,7 +102,7 @@ void loop() {
 }
 ```
 
-L'écran prend au moins la taille de son image, 115 200 octets sur une V1c et 8 192 sur une V1a ou une V1b (voir [Économiser la mémoire](#économiser-la-mémoire)), plus ce que la bibliothèque réserve en démarrant la carte. Les valeurs affichées sur la carte sont à confirmer.
+L'écran prend au moins la taille de son image, 115 200 octets sur une V1c et 8 192 sur une V1a ou une V1b (voir [Économiser la mémoire](#économiser-la-mémoire)), plus ce que la bibliothèque réserve en démarrant la carte. Sur une V1c, le croquis a affiché 189 888 octets libres au départ, 74 356 après le `begin()` de l'écran, soit 115 532 octets pris par l'écran : son image et 332 octets de plus. Le tas faisait alors 115 632 octets, dont 115 532 occupés.
 
 Ce chiffre est un plafond. La pile descend plus bas pendant les appels de fonctions, ce qui réduit d'autant la place du tas. Et un bloc d'un seul tenant ne trouve pas toujours sa place : un tas morcelé par des blocs libérés au milieu peut refuser un gros `malloc()` alors que la mémoire libre annoncée est plus grande. `mallinfo()` ne donne pas la taille du plus grand bloc libre, contrairement à `micropython.mem_info()`. Un `malloc()` qui échoue renvoie `NULL`, sans autre message : le vérifier avant d'utiliser le bloc.
 
@@ -194,7 +194,7 @@ void loop() {
 }
 ```
 
-Le croquis écrit une ligne à chaque appel, toutes les 250 ms, puis le nombre d'appels, environ 12 en 3 secondes (à confirmer sur la carte). Le callback ne fait que compter et lever le drapeau `tic` ; `loop()` voit le drapeau et écrit la ligne. Le timer tourne de lui-même, quoi que fasse `loop()`, jusqu'à `pause()`.
+Le croquis écrit une ligne à chaque appel, toutes les 250 ms, puis le nombre d'appels. Sur une V1c, il a écrit 11 lignes, de `Tic à 250 ms` à `Tic à 2750 ms`, puis `Appels du callback : 11` : le douzième appel tomberait à 3 000 ms, au moment où le croquis arrête le timer. Le callback ne fait que compter et lever le drapeau `tic` ; `loop()` voit le drapeau et écrit la ligne. Le timer tourne de lui-même, quoi que fasse `loop()`, jusqu'à `pause()`.
 
 `millis()`, `micros()` et `delay()` ne prennent aucun de ces timers : ils comptent avec l'interruption système de 1 ms (SysTick), propre au processeur.
 
@@ -235,6 +235,8 @@ void setup() {
 void loop() {
 }
 ```
+
+Sans fil, le croquis écrit au bout de 10 secondes `Fronts descendants : 0` (essai sur une V1c) ; le comptage des contacts avec le fil est à confirmer.
 
 Un seul contact du fil compte souvent plusieurs fois : le contact rebondit pendant quelques millisecondes, et chaque rebond est un front. Pour compter des contacts, ignorer dans le callback les fronts qui suivent le précédent de moins de 20 ms environ (`millis()` se lit dans un callback).
 
@@ -335,7 +337,7 @@ void loop() {
 }
 ```
 
-Le croquis affiche la fréquence du processeur, puis la somme des entiers de 0 à 9 999, 49 995 000, calculée sur 32 et sur 64 bits, avec la durée de chaque calcul (valeurs à confirmer sur la carte). Pour `n = 100000`, la somme, 4 999 950 000, dépasse le plus grand `uint32_t` : `somme32()` renvoie 704 982 704, sans erreur, alors que `somme64()` donne le bon résultat. Le mot-clé `volatile` sur `taille` force le croquis à lire `taille` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
+Le croquis affiche la fréquence du processeur (`SystemCoreClock`), puis la somme des entiers de 0 à 9 999, 49 995 000, calculée sur 32 et sur 64 bits, avec la durée de chaque calcul en microsecondes. Les durées dépendent de la fréquence du processeur, leur rapport non : sur une V1c, la boucle sur 64 bits a pris environ un quart de temps de plus que la boucle sur 32 bits. Pour `n = 100000`, la somme, 4 999 950 000, dépasse le plus grand `uint32_t` : `somme32()` renvoie 704 982 704, sans erreur, alors que `somme64()` donne le bon résultat. Le mot-clé `volatile` sur `taille` force le croquis à lire `taille` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
 
 `micros()` compte les microsecondes depuis le démarrage, sur un `unsigned long` de 32 bits : il repasse à 0 après environ 71 minutes. La différence `micros() - debut` reste juste par-dessus ce passage, tant que la durée mesurée est plus courte.
 
@@ -379,7 +381,7 @@ void loop() {
 }
 ```
 
-Avec `__WFI()`, la boucle fait environ un tour par milliseconde, soit environ 1 000 réveils en une seconde, un par interruption système ; sans, elle tourne sans arrêt et fait bien plus de tours (valeurs à confirmer sur la carte). `Serial.flush()` attend la fin de l'envoi du message : sans lui, les interruptions de la liaison série réveilleraient aussi le processeur.
+Avec `__WFI()`, la boucle fait un tour par milliseconde : sur une V1c, elle a compté 1 000 réveils en une seconde, un par interruption système. Sans `__WFI()`, elle tourne sans arrêt et a fait plus d'un million de tours, un nombre qui dépend de la fréquence du processeur. `Serial.flush()` attend la fin de l'envoi du message : sans lui, les interruptions de la liaison série réveilleraient aussi le processeur.
 
 Seul le microcontrôleur STM32WB55 s'arrête : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `powerOff()` des drivers de capteurs (voir [Alimentation](./conventions#alimentation) dans les conventions des drivers). Le wiki ne donne pas de consommation mesurée.
 
@@ -437,7 +439,7 @@ void loop() {
 }
 ```
 
-Après l'appui sur A, le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre : `Redémarrage par le chien de garde` s'affiche, et le croquis recommence.
+Sans appui, la carte ne redémarre pas : sur une V1c, les `reload()` l'ont gardée en marche 9 secondes, au-delà du délai de 5 s. Après l'appui sur A, le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre : `Redémarrage par le chien de garde` s'affiche, et le croquis recommence (à confirmer sur la carte).
 
 - `IWatchdog.begin(delai)` prend le délai en **microsecondes**, de 125 µs à 32,76 s (la bibliothèque compte l'horloge du chien de garde à 32 kHz). Hors de ces bornes, `begin()` ne fait rien et le chien de garde n'est pas lancé.
 - `IWatchdog.reload()` le recharge pour un nouveau délai.
@@ -524,6 +526,8 @@ void loop() {
   }
 }
 ```
+
+Sur une V1c, le croquis a tourné 30 secondes puis écrit `Fin`, sans message d'erreur. La LED bleue doit s'allumer brièvement une fois par seconde, et l'écran montrer le titre `millis()` et la température, redessinée toutes les 2 secondes : ce qui se voit sur la carte est à confirmer.
 
 Ce qu'il faut savoir :
 
