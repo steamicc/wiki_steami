@@ -1,5 +1,3 @@
-io/leds-boutons
-io/melodie
 activites/ble-beacon
 activites/ble-hot-cold
 activites/ble-room-mapper
