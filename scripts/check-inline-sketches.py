@@ -21,8 +21,9 @@ Erreurs (code de sortie 1) :
 6. même id marqué deux fois dans le wiki ;
 7. id déjà présent dans arduino-steami-sample au tag épinglé : le robot ne fait
    qu'ajouter, il ne remplace jamais un croquis publié ;
-8. croquis du sample inclus (`file=` + <EssayerExemple source="sample" />) qui
-   écrit sur la carte sans `confirmation="…"` ;
+8. croquis inclus (`file=` + <EssayerExemple />) qui écrit sur la carte sans
+   `confirmation="…"` : croquis du sample (source="sample") ou exemple de la
+   bibliothèque (sans source, code lu dans .external/arduino-steami) ;
 9. bloc `sample=` dont le code commence par l'en-tête « // Croquis de la page
    du wiki … » : le robot l'ajoute lui-même, il serait en double.
 
@@ -32,10 +33,11 @@ Sous GitHub Actions, erreurs et annonces sont aussi écrites en annotations.
 Les contrôles 7 et 8 (croquis `file=`) lisent le clone
 .external/arduino-steami-sample, qui doit être au tag épinglé dans
 exemples-arduino-sample.json (npm run prebuild). Tant que le sample n'est pas
-épinglé, ils sont sautés.
+épinglé, ils sont sautés. Le contrôle 8 des exemples de la bibliothèque lit le
+clone .external/arduino-steami ; absent, il est sauté sans bruit.
 
 Usage :
-    python3 scripts/check-inline-sketches.py [--pages DIR] [--sample DIR] [--epingle-sample PATH]
+    python3 scripts/check-inline-sketches.py [--pages DIR] [--sample DIR] [--bibliotheque DIR] [--epingle-sample PATH]
 """
 
 import argparse
@@ -62,6 +64,7 @@ from croquis_en_ligne import (
 RACINE = Path(__file__).resolve().parent.parent
 PAGES_DEFAUT = RACINE / "docs"
 SAMPLE_DEFAUT = RACINE / ".external" / "arduino-steami-sample"
+BIBLIOTHEQUE_DEFAUT = RACINE / ".external" / "arduino-steami"
 EPINGLE_SAMPLE_DEFAUT = RACINE / "exemples-arduino-sample.json"
 DEPOT_SAMPLE = "https://github.com/steamicc/arduino-steami-sample"
 
@@ -182,11 +185,14 @@ def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
     return erreurs, attente
 
 
-def verifier_inclusions(pages_dir, sample):
-    """Erreurs (contrôle 8) des croquis du sample inclus par les pages : un
-    <EssayerExemple … source="sample" /> dont le croquis écrit sur la carte
-    doit avoir `confirmation="…"`. Les exemples de la bibliothèque et les ids
-    absents du clone ne sont pas contrôlés ici."""
+def verifier_inclusions(pages_dir, sample, bibliotheque=None):
+    """Erreurs (contrôle 8) des croquis inclus par les pages : un
+    <EssayerExemple … /> dont le croquis écrit sur la carte doit avoir
+    `confirmation="…"`. Source `sample` : croquis du clone du sample ; sans
+    source (ou `bibliotheque`) : exemple du clone d'arduino-steami,
+    examples/GROUPE/Nom/Nom.ino (le chemin de son `file=`). Les ids absents du
+    clone, et les exemples de la bibliothèque sans clone (`bibliotheque` None
+    ou absent), ne sont pas contrôlés."""
     regles = lire_ecritures()
     erreurs = []
     pages_dir = Path(pages_dir)
@@ -198,10 +204,17 @@ def verifier_inclusions(pages_dir, sample):
                 for cle, a, b in ATTRIBUT.findall(m.group(1))
             }
             ident = attributs.get("id", "")
-            if attributs.get("source") != "sample" or "/" not in ident or attributs.get("confirmation"):
+            source = attributs.get("source", "bibliotheque")
+            if "/" not in ident or attributs.get("confirmation"):
+                continue
+            if source == "sample":
+                racine = Path(sample)
+            elif source == "bibliotheque" and bibliotheque is not None:
+                racine = Path(bibliotheque)
+            else:
                 continue
             groupe, nom = ident.split("/", 1)
-            croquis = Path(sample) / "examples" / groupe / nom / f"{nom}.ino"
+            croquis = racine / "examples" / groupe / nom / f"{nom}.ino"
             if not croquis.is_file():
                 continue
             appels = ecritures_du_code(croquis.read_text(encoding="utf-8"), regles)
@@ -262,6 +275,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     parser.add_argument("--pages", type=Path, default=PAGES_DEFAUT)
     parser.add_argument("--sample", type=Path, default=SAMPLE_DEFAUT)
+    parser.add_argument("--bibliotheque", type=Path, default=BIBLIOTHEQUE_DEFAUT)
     parser.add_argument("--epingle-sample", type=Path, default=EPINGLE_SAMPLE_DEFAUT)
     args = parser.parse_args(argv)
     actions = os.environ.get("GITHUB_ACTIONS") == "true"
@@ -289,7 +303,7 @@ def main(argv=None):
             )
         else:
             ids_au_tag = ids_du_sample(args.sample)
-            erreurs_inclusions = verifier_inclusions(args.pages, args.sample)
+            erreurs_inclusions = verifier_inclusions(args.pages, args.sample, args.bibliotheque)
 
     erreurs, attente = verifier(liste, ids_au_tag, version, pages_arduino(args.pages.parent))
     erreurs += erreurs_inclusions
