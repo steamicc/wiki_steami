@@ -38,3 +38,4 @@ SSD1327/blink_animation
 SSD1327/hello_world
 SSD1327/lookup_table
 SSD1327/micropython_logo
+STEAMI_BOARD/ScreenHelloWorld
