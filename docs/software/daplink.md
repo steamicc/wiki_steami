@@ -121,7 +121,7 @@ Ce diagramme suit `firmware_version()` de [`DaplinkBridge`](#daplinkbridge), pui
 
 Les adresses viennent de [`daplink_addr.h`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/hic_hal/stm32/stm32f103xb/daplink_addr.h) et de [`steami_config.h`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/board/steami/steami_config.h). Elles sont les mêmes sur les trois releases, qui portent toutes un STM32F103CBT6. La flash s'efface par pages de 1 Ko : la config zone et les paramètres DAPLink occupent chacun une page.
 
-La config zone occupe l'intervalle laissé entre le bootloader et le firmware d'interface. Une mise à jour depuis le lecteur **MAINTENANCE** remplace le firmware d'interface sans l'effacer. Le firmware d'interface ne remplace pas le bootloader de lui-même (option `DAPLINK_BOOTLOADER_UPDATE` absente de la configuration STeaMi), mais il accepte un fichier de bootloader copié sur le lecteur **STEAMI** tant que le mode automation est actif, ce qui est le cas par défaut ([`flash_decoder.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_decoder.c), [`settings_rom.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/settings/settings_rom.c)).
+La config zone occupe l'intervalle laissé entre le bootloader et le firmware d'interface. Une mise à jour depuis le lecteur **MAINTENANCE** remplace le firmware d'interface sans l'effacer : le bootloader n'efface que la zone du firmware d'interface, de 0x0800C000 à 0x0801FBFF ([`iap_flash_intf.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/iap_flash_intf.c)). En revanche, un flash du STM32F103 par son port SWD avec effacement complet de la puce (ligne `Erase target` de DapLink-EasyFlash, `stm32f1x mass_erase` d'OpenOCD, `pyocd erase --chip`, `-e all` de STM32CubeProgrammer, **Erase Chip** de ST-LINK Utility) vide la config zone : la sauvegarder avant, puis la réécrire (voir [Sauvegarder et réécrire la config zone](#sauvegarder-et-réécrire-la-config-zone)). Le firmware d'interface ne remplace pas le bootloader de lui-même (option `DAPLINK_BOOTLOADER_UPDATE` absente de la configuration STeaMi), mais il accepte un fichier de bootloader copié sur le lecteur **STEAMI** tant que le mode automation est actif, ce qui est le cas par défaut ([`flash_decoder.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_decoder.c), [`settings_rom.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/settings/settings_rom.c)).
 
 Les paramètres DAPLink gardent les options choisies en copiant un fichier de configuration sur le lecteur **STEAMI** : `AUTO_RST.CFG` ou `HARD_RST.CFG`, `AUTO_ON.CFG` ou `AUTO_OFF.CFG`, `OVFL_ON.CFG` ou `OVFL_OFF.CFG`, `COMP_ON.CFG` ou `COMP_OFF.CFG` ([`settings_rom.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/settings/settings_rom.c), [`vfs_user.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/vfs_user.c)). DAPLink ne prend ces fichiers en compte que si l'automatisation est déjà autorisée ou si le bouton de reset est appuyé pendant la copie.
 
@@ -326,7 +326,7 @@ La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom 
 
 ## Mise à jour du firmware
 
-Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](./arduino/outils/codespace#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface pas le programme de la carte.
+Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](./arduino/outils/codespace#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface ni le programme de la carte ni la config zone (voir [Architecture flash F103](#architecture-flash-f103)).
 
 1. Télécharger [stm32f103xb_steami32_if_crc.bin](https://github.com/steamicc/DAPLink/releases/latest/download/stm32f103xb_steami32_if_crc.bin) (dernière release du DAPLink).
 2. Débrancher le câble USB de la carte, puis le rebrancher en maintenant le bouton **Reset** enfoncé : un lecteur **MAINTENANCE** apparaît à la place du lecteur de la carte (**STEAMI**). Relâcher alors le bouton. Si une batterie est branchée, la débrancher aussi : sinon la carte reste alimentée et le lecteur **MAINTENANCE** n'apparaît pas.
@@ -349,6 +349,8 @@ L'outil effectue automatiquement :
 - Flash du bootloader
 - Flash du firmware DAPLink
 
+L'effacement vide aussi la config zone : nom de la carte, code de révision et calibrations. Pour reprendre par SWD une carte déjà configurée, la sauvegarder d'abord, puis la réécrire une fois le DAPLink réinstallé (voir [Sauvegarder et réécrire la config zone](#sauvegarder-et-réécrire-la-config-zone)).
+
 ### Fichiers firmware
 
 | Composant            | Lien                                                                                                                    |
@@ -357,6 +359,46 @@ L'outil effectue automatiquement :
 | Firmware STeaMi      | [stm32f103xb_steami32_if.bin](https://github.com/steamicc/DAPLink/releases/latest/download/stm32f103xb_steami32_if.bin) |
 
 Voir le [README DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) pour les instructions détaillées et le câblage.
+
+## Sauvegarder et réécrire la config zone
+
+Un flash du STM32F103 par SWD avec effacement complet de la puce vide la config zone (voir [Architecture flash F103](#architecture-flash-f103)). Sur une carte déjà configurée, la sauvegarder avant de poser la sonde, puis la réécrire une fois le DAPLink réinstallé. La mise à jour par le lecteur **MAINTENANCE** n'en a pas besoin : elle garde la zone.
+
+Avant le flash, lire la zone avec ce programme MicroPython. Il ne modifie rien et affiche le texte JSON de la zone (voir [Format JSON de la config zone](#format-json-de-la-config-zone)) : le copier dans un fichier de l'ordinateur.
+
+```python run
+from machine import I2C
+from daplink_bridge import DaplinkBridge
+
+bridge = DaplinkBridge(I2C(1))
+if bridge.has_config_zone():
+    print(bridge.read_config().decode())
+else:
+    print("Pas de config zone, ou pont sans réponse : relancer le programme")
+```
+
+Une ligne vide signale une zone déjà vide : il n'y a rien à sauvegarder. Si `Pas de config zone` revient à chaque essai, le firmware DAPLink est trop ancien pour avoir une config zone, ou le pont I2C ne répond pas : la zone ne peut pas être lue par ce programme.
+
+Après le flash, une fois le lecteur **STEAMI** revenu, réécrire la zone avec ce second programme, en remplaçant le texte de `SAUVEGARDE` par celui copié. Il efface la zone, y écrit la sauvegarde, puis la relit :
+
+```python
+from machine import I2C
+from daplink_bridge import DaplinkBridge
+
+SAUVEGARDE = '{"rev":131,"name":"STeaMi-07"}'  # texte copié avant le flash
+
+bridge = DaplinkBridge(I2C(1))
+if bridge.has_config_zone():
+    bridge.clear_config()
+    bridge.write_config(SAUVEGARDE)
+    print("Relu :", bridge.read_config().decode())
+else:
+    print("Pas de config zone : le firmware DAPLink est-il installé ?")
+```
+
+Ne pas interrompre ce programme (bouton **Reset**, câble USB) entre l'effacement et l'écriture. Le texte relu doit être identique à la sauvegarde.
+
+En Arduino, l'exemple **STeaMi → STEAMI_CONFIG → [show_config](./arduino/exemples/steami-config#show_config)** affiche le contenu de la zone, un champ par ligne : noter ce qu'il affiche avant le flash. Après le flash, réécrire le code de révision et le nom (voir [Corriger le code de révision](./arduino/carte#corriger-le-code-de-révision)), puis les calibrations, avec les valeurs notées ou en les refaisant (voir [Calibrations](./arduino/carte#calibrations)). À la version 0.49.0, show_config n'affiche pas la calibration du microphone (`mi`) : le premier programme MicroPython la sauvegarde avec le reste. Le rôle de chaque valeur est décrit dans [La zone de configuration](./micropython/stockage#la-zone-de-configuration).
 
 ## Pile radio Bluetooth
 
