@@ -185,7 +185,7 @@ Les classes par fonction appliquent les calibrations `bme`, `hid` et `pad` (voir
 
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_temperature"
-  confirmation="Remplace les calibrations de température enregistrées dans la zone de configuration de la carte, celle du capteur de référence remise à gain 1 et décalage 0, retire l'entrée historique hts et réécrit les autres réglages de la zone. Recommence à chaque démarrage tant que le croquis reste sur la carte."
+  confirmation="Remplace les calibrations de température enregistrées dans la zone de configuration de la carte, remet celle du capteur de référence à gain 1 et décalage 0, efface l'ancienne calibration du capteur HTS221 et réécrit les autres réglages de la zone. Recommence à chaque démarrage tant que le croquis reste sur la carte."
 />
 
 ## calibrate_accelerometer {#calibrate_accelerometer}
