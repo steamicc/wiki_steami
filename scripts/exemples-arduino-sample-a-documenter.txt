@@ -1,2 +1,11 @@
 io/leds-boutons
 io/melodie
+activites/ble-beacon
+activites/ble-hot-cold
+activites/ble-room-mapper
+activites/ble-rssi-proximity
+activites/ble-steami-adv
+activites/ble-steami-talk-central
+activites/ble-steami-talk-peripheral
+activites/ble-thermometer-scanner
+activites/ble-trilateration
