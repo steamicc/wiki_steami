@@ -144,7 +144,7 @@ void loop() {
 }
 ```
 
-Un RSSI proche de −40 dBm signale un appareil tout près ; vers −90 dBm, il est loin ou derrière un obstacle. Un appareil qui n'annonce pas de nom s'affiche avec « ? ». D'après son code, STM32duinoBLE fait toujours une recherche active : elle demande à chaque appareil sa réponse de scan, qui contient souvent le nom. Le tableau garde les 32 premiers appareils.
+Un RSSI proche de −40 dBm signale un appareil tout près ; vers −90 dBm, il est loin ou derrière un obstacle. Un appareil qui n'annonce pas de nom s'affiche avec « ? ». STM32duinoBLE fait toujours une recherche active : elle demande à chaque appareil sa réponse de scan, qui contient souvent le nom. Sur une V1c, la liste arrive 5 secondes après la ligne `Recherche pendant 5 secondes...`, triée du signal le plus fort au plus faible, avec les noms des appareils qui en annoncent un, puis le nombre d'appareils trouvés ; une nouvelle recherche part toutes les 15 secondes environ (5 s de recherche, puis 10 s d'attente). Le tableau garde les 32 premiers appareils.
 
 ### Publier une mesure
 
@@ -217,6 +217,8 @@ void loop() {
 
 `BLE.poll()` doit être appelé souvent : `loop()` ne contient donc pas de `delay()`, et la mesure part quand une seconde s'est écoulée, d'après `millis()`. Le croquis ne gère qu'un appareil connecté à la fois : d'après le code de STM32duinoBLE, l'annonce reprend d'elle-même après la déconnexion.
 
+Sur une V1c, le moniteur affiche d'abord `Annonce de STeaMi-temp`, puis, à la première mesure, la ligne `[STeaMi] Board V1c (…)` de la bibliothèque STeaMi, qui reconnaît alors la carte, puis une ligne `Température : … °C` chaque seconde.
+
 ### Aller plus loin
 
 Les exemples de la bibliothèque STeaMi sont dans **Fichier → Exemples → STeaMi → BLE** : jeu du chaud-froid (**BleHotCold**), estimation de distance par la force du signal (**BleRssiProximity**)… L'exemple **BleBeacon** diffuse la mesure du capteur WSEN-HIDS : il ne fonctionne que sur V1a et V1b. Le croquis **ReferenceXiaomi** compare la température et l'humidité de la carte à celles d'un thermomètre Xiaomi LYWSD03MMC reçues dans ses annonces.
@@ -270,7 +272,7 @@ void loop() {
 }
 ```
 
-`Steami.releaseName()` détecte la release en interrogeant les capteurs (ou en lisant la zone de configuration du DAPLink), et affiche d'abord une ligne `[STeaMi] Board …` qui dit comment elle a été trouvée (voir [Reconnaître la carte](./carte#comment-la-carte-est-reconnue)). Les adresses attendues dépendent de la release :
+`Steami.releaseName()` détecte la release en interrogeant les capteurs (ou en lisant la zone de configuration du DAPLink), et affiche d'abord une ligne `[STeaMi] Board …` qui dit comment elle a été trouvée (voir [Reconnaître la carte](./carte#comment-la-carte-est-reconnue)). Sur une V1c, le moniteur affiche toutes les 5 secondes `Carte : V1c`, puis `Adresses : 0x1e 0x20 0x29 0x3b 0x55 0x6b 0x76` (0x55 seulement avec la batterie branchée). Les adresses attendues dépendent de la release :
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -355,7 +357,7 @@ void loop() {
 }
 ```
 
-Brancher le module avant de lancer le croquis. Sans module, les lignes ne sont tirées nulle part et le résultat n'a pas de sens (comportement exact sur la carte à confirmer).
+Brancher le module avant de lancer le croquis. Sans module, les lignes ne sont tirées nulle part : sur une V1c, le moniteur affiche alors `Modules :` sans aucune adresse, toutes les 2 secondes, et chaque passage en revue dure une dizaine de millisecondes au plus. Avec un module STEMMA QT ou Qwiic branché, son adresse doit apparaître (à confirmer).
 
 Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventions](./conventions#construction-et-initialisation)) : ils marchent aussi sur l'I2C3, avec `Wire` à la place de `Steami.wire()`. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le driver `SteamiBME280` de la bibliothèque STeaMi :
 
@@ -388,7 +390,7 @@ void loop() {
 }
 ```
 
-Contrairement à `Steami.wire()`, `Wire` ne démarre pas tout seul : le croquis appelle `Wire.begin()` avant le `begin()` du driver. Sans module, le croquis le signale au démarrage, puis chaque mesure s'affiche `nan`. Lecture avec un module branché : à confirmer.
+Contrairement à `Steami.wire()`, `Wire` ne démarre pas tout seul : le croquis appelle `Wire.begin()` avant le `begin()` du driver. Sans module, sur une V1c, le croquis écrit `BME280 externe non détecté à l'adresse 0x77` au démarrage, puis `nan °C  nan hPa  nan %` chaque seconde. Lecture avec un module branché : à confirmer.
 
 ## Bus SPI
 
@@ -442,7 +444,7 @@ void loop() {
 }
 ```
 
-Sans le fil, les octets reçus n'ont pas de sens. Le retour du texte par le fil est à confirmer sur la carte. Pour un vrai module, régler la vitesse, l'ordre des bits et le mode de `SPISettings` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.
+Sans le fil, les octets reçus n'ont pas de sens : sur une V1c, la ligne `Reçu` affiche six octets non imprimables, remplacés par des points. Le retour du texte par le fil est à confirmer sur la carte. Pour un vrai module, régler la vitesse, l'ordre des bits et le mode de `SPISettings` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.
 
 ## Liaisons série (UART)
 
@@ -480,7 +482,7 @@ void loop() {
 }
 ```
 
-Chaque ligne du moniteur doit afficher `Relu : STeaMi` (à confirmer sur la carte). `flush()` attend que le dernier octet soit parti ; les 20 ms suivantes laissent le temps aux octets reçus d'arriver.
+Sur une V1c, sans rien brancher, le moniteur affiche `Relu : STeaMi` toutes les 2 secondes : TX et RX sont bien reliés sur la carte. `flush()` attend que le dernier octet soit parti ; les 20 ms suivantes laissent le temps aux octets reçus d'arriver.
 
 ### Console série (LPUART1)
 
