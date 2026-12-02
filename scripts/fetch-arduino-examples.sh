@@ -133,10 +133,12 @@ const fs = require("fs");
 const [fichier, dossier, source] = process.argv.slice(1);
 const index = JSON.parse(fs.readFileSync(fichier, "utf8"));
 if (!Array.isArray(index.exemples)) { console.log("exemples n'"'"'est pas une liste"); process.exit(1); }
-// bibliotheque : COMPOSANT/NomExemple ; sample : aussi page/exemple (minuscules et tirets).
-const ancien = /^[A-Z0-9_-]+\/[A-Za-z0-9_]+$/;
-const nouveau = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const conforme = (id) => ancien.test(id) || (source === "sample" && nouveau.test(id));
+// bibliotheque : COMPOSANT/NomExemple ; sample : page/exemple (minuscules et tirets).
+const motifs = {
+  bibliotheque: /^[A-Z0-9_-]+\/[A-Za-z0-9_]+$/,
+  sample: /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/,
+};
+const conforme = (id) => Boolean(motifs[source] && motifs[source].test(id));
 for (const e of index.exemples) {
   const id = e && e.id;
   if (typeof id !== "string" || !conforme(id)) { console.log("id non conforme : " + JSON.stringify(id)); process.exit(1); }

@@ -166,10 +166,12 @@ test('idValide', () => {
   assert.equal(idValide('a/b/c'), false);
 });
 
-test('idValide : source sample, nouveau format page/exemple en plus de l’ancien', () => {
+test('idValide : source sample, seulement le format page/exemple', () => {
   assert.equal(idValide('ecran/jauge', 'sample'), true);
   assert.equal(idValide('premier-essai/led-rouge', 'sample'), true);
-  assert.equal(idValide('ECRAN/EcranJauge', 'sample'), true);
+  assert.equal(idValide('ECRAN/EcranJauge', 'sample'), false);
+  assert.equal(idValide('PREMIERS/ClignoterLed', 'sample'), false);
+  assert.equal(idValide('ECRAN/EcranJauge', 'bibliotheque'), true);
   assert.equal(idValide('ecran/jauge'), false);
   assert.equal(idValide('ecran/jauge', 'bibliotheque'), false);
   assert.equal(idValide('VL53L1X/GestureDetection'), true);

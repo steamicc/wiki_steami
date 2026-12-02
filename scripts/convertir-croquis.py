@@ -292,6 +292,7 @@ def main(argv=None):
     convertis = []
     differents = []
     deja = set()
+    pages_wiki = pages_arduino(args.pages.parent)
     for page in lister_pages(args.pages):
         affiche = _affiche(page)
 
@@ -300,9 +301,7 @@ def main(argv=None):
 
         texte = _lire(page)
         avant = {b.id_sample: b for b in reversed(blocs_de_texte(texte, affiche))}
-        nouveau, ids = convertir_texte(
-            texte, publies, deja, avertir, pages_arduino(args.pages.parent)
-        )
+        nouveau, ids = convertir_texte(texte, publies, deja, avertir, pages_wiki)
         for ident in ids:
             # Croquis corrigé dans la PR du sample, bloc modifié dans le wiki
             # après la fusion de cette PR, ou nom déjà pris par un autre croquis :
