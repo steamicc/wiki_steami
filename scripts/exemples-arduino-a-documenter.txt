@@ -23,3 +23,6 @@ WSEN-PADS/pressure_trend
 WSEN-PADS/temp_pressure_display
 WSEN-PADS/threshold_alert
 WSEN-PADS/weather_station
+DAPLINK_FLASH/config_zone
+DAPLINK_FLASH/sensor_log
+DAPLINK_FLASH/write_csv
