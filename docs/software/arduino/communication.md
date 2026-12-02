@@ -37,11 +37,7 @@ La variante de la carte dans le cœur STM32 (`variant_STEAM32_WB55RG.h`) place l
 
 La variante donne aussi un nom à chaque broche de ces bus, à passer à `pinMode()`, `digitalWrite()` ou à un constructeur : `I2C_INT_SCL`, `I2C_INT_SDA`, `I2C_EXT_SCL`, `I2C_EXT_SDA`, `SPI_EXT_SCK`, `SPI_EXT_MISO`, `SPI_EXT_MOSI`, `JACDAC_DATA_TX`, `JACDAC_DATA_RX`, ainsi que `P0` à `P16` pour les broches du [connecteur edge](/docs/hardware/pin-mapping/edge-connector).
 
-:::caution P19 et P20
-
-D'après le schéma de la carte, la broche P19 du connecteur edge porte SCL (PC0) et P20 porte SDA (PC1), comme sur le micro:bit. Les macros `P19` et `P20` de la variante actuelle du cœur STM32 font l'inverse (`P19` désigne PC1). Pour ces deux broches, utiliser les noms `I2C_EXT_SCL` et `I2C_EXT_SDA`, ou simplement `Wire`.
-
-:::
+Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), comme sur le micro:bit : ce sont les broches du bus `Wire`.
 
 ## Bluetooth Low Energy
 
