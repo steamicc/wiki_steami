@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Sujets avancés
 
-Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, la mise en veille, l'horloge, le chien de garde et plusieurs tâches menées en même temps. Elle reprend, sujet par sujet, la page [Sujets avancés](../micropython/avance) de MicroPython.
+Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, l'attente du processeur (`__WFI()`), le chien de garde et plusieurs tâches menées en même temps. La veille et l'horloge temps réel ne sont pas disponibles avec le cœur seul. Elle reprend, sujet par sujet, la page [Sujets avancés](../micropython/avance) de MicroPython.
 
 Tout ce qui est décrit ici vient du code du cœur STM32duino {outils.stm32duino} (paquet **STM32 MCU based boards**, variante STeaMi), celui qu'installent l'Arduino IDE et PlatformIO pour la carte (voir [Programmer avec PlatformIO](./outils/platformio)). Les croquis n'utilisent que ce cœur et, pour l'écran, la température et les boutons, la bibliothèque STeaMi : ils tournent sur la V1a, la V1b et la V1c. Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
 
@@ -61,7 +61,7 @@ Ce chiffre est un plafond. La pile descend plus bas pendant les appels de foncti
 
 ### Le code gelé dans le firmware
 
-Il n'y a rien à geler en Arduino : pas d'interpréteur ni de bytecode. Le compilateur traduit tout le croquis, avec les bibliothèques et le cœur, en code machine, et le téléversement l'écrit dans la mémoire flash. Le programme a droit à 512 Ko de flash (`maximum_size` du fichier [`boards/steami.json`](https://github.com/steamicc/arduino-steami-lib/blob/main/boards/steami.json) de la bibliothèque STeaMi) ; la fin de la compilation affiche la place prise.
+Il n'y a rien à geler en Arduino : pas d'interpréteur ni de bytecode. Le compilateur traduit tout le croquis, avec les bibliothèques et le cœur, en code machine, et le téléversement l'écrit dans la mémoire flash. Le programme a droit à 512 Ko de flash (`maximum_size` du fichier <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${outils.STeaMi}/boards/steami.json`}>`boards/steami.json`</a> de la bibliothèque STeaMi) ; la fin de la compilation affiche la place prise.
 
 Le code et les constantes restent dans la flash : le script d'édition de liens y range la section `.rodata`, qui contient les chaînes écrites entre guillemets et les tableaux de nombres déclarés `const`. Ils sont lus directement dans la flash, sans copie en RAM : la macro `F("…")` des cartes Arduino à microcontrôleur AVR est acceptée, mais ne change rien ici.
 
