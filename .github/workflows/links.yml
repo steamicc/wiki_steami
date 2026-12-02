@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: '0 8 * * 1' # Chaque lundi à 8h UTC
   workflow_dispatch: # Permet le déclenchement manuel
+  # Test sur un vrai runner des changements de la vérification elle-même
+  pull_request:
+    paths:
+      - '.lychee.toml'
+      - '.github/workflows/links.yml'
+      - '.github/liens-temoins-*.md'
+      - 'scripts/verifier-liens-exclus.py'
 
 permissions:
   contents: read
@@ -15,8 +22,64 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Témoins : des liens réels des sites de fabricants doivent passer et des
+      # pages inventées des mêmes sites doivent échouer. Sinon les en-têtes de
+      # navigateur ne suffisent plus ou la vérification ne voit plus rien
+      # (wiki#98). Rouge dans tous les modes.
+      - name: Témoins de liens valides
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --config .lychee.toml
+            --verbose
+            --no-progress
+            '.github/liens-temoins-ok.md'
+          output: lychee/temoins-ok.md
+          fail: true
+
+      - name: Témoins de liens cassés
+        id: temoins-ko
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --config .lychee.toml
+            --verbose
+            --no-progress
+            '.github/liens-temoins-ko.md'
+          format: json
+          output: lychee/temoins-ko.json
+          checkbox: false
+          jobSummary: false
+          fail: false
+
+      - name: Vérifier que les témoins cassés échouent
+        if: ${{ !cancelled() && steps.temoins-ko.outcome == 'success' }}
+        env:
+          EXIT_CODE: ${{ steps.temoins-ko.outputs.exit_code }}
+        run: |
+          rapport=lychee/temoins-ko.json
+          if [ "$EXIT_CODE" = "0" ]; then
+            echo "::error::lychee n'a signalé aucune erreur sur les témoins cassés."
+            exit 1
+          fi
+          # URL en erreur 404 ou 410 dans le rapport (délais et blocages exclus)
+          jq -r '.error_map[][] | select(.status.code == 404 or .status.code == 410) | .url' \
+            "$rapport" | sort -u > "$RUNNER_TEMP/ko-detectes.txt"
+          grep -oE 'https?://[^>]+' .github/liens-temoins-ko.md | sort -u > "$RUNNER_TEMP/ko-attendus.txt"
+          manquants=$(comm -23 "$RUNNER_TEMP/ko-attendus.txt" "$RUNNER_TEMP/ko-detectes.txt")
+          if [ -n "$manquants" ]; then
+            while IFS= read -r url; do
+              echo "::error::Témoin cassé non détecté en 404/410 : $url"
+            done <<< "$manquants"
+            exit 1
+          fi
+          echo "$(wc -l < "$RUNNER_TEMP/ko-attendus.txt") témoins cassés détectés en 404/410."
+
+      # Scan principal : rouge en pull_request, rapporté dans l'issue sinon
       - name: Check external links
         id: check-links
+        if: ${{ !cancelled() }}
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
@@ -25,12 +88,47 @@ jobs:
             --no-progress
             'docs/**/*.md'
             'README.md'
-          fail: false
+          fail: ${{ github.event_name == 'pull_request' }}
+
+      # Sites de fabricants exclus de lychee (bloqués depuis les runners) :
+      # vérifiés au curl en HTTP/2 avec les mêmes en-têtes (wiki#98). Témoins
+      # rouges dans tous les modes ; liens du wiki rouges en pull_request,
+      # rapportés dans l'issue sinon.
+      - name: Témoins des sites vérifiés au curl
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 scripts/verifier-liens-exclus.py
+          --temoins-ok .github/liens-temoins-curl-ok.md
+          --temoins-ko .github/liens-temoins-curl-ko.md
+
+      - name: Liens des sites vérifiés au curl
+        id: liens-curl
+        if: ${{ !cancelled() }}
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: python3 scripts/verifier-liens-exclus.py --rapport lychee/curl.md docs README.md
+
+      # Réutiliser l'issue ouverte (la plus récente) au lieu d'en créer une à
+      # chaque run
+      - name: Chercher l'issue ouverte des liens cassés
+        id: issue
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && (steps.check-links.outputs.exit_code != '0' || steps.liens-curl.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          numero=$(gh issue list --state open --label liens \
+            --search 'in:title "Liens externes cassés détectés"' \
+            --json number,title \
+            --jq '[.[] | select(.title == "Liens externes cassés détectés")] | max_by(.number).number // empty')
+          echo "numero=$numero" >> "$GITHUB_OUTPUT"
+          # Rapport de lychee puis celui du script curl
+          cat lychee/out.md lychee/curl.md > lychee/issue.md 2>/dev/null || true
 
       - name: Update or create issue on failure
-        if: steps.check-links.outputs.exit_code != '0'
+        if: ${{ !cancelled() && steps.issue.outcome == 'success' }}
         uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
         with:
           title: 'Liens externes cassés détectés'
-          content-filepath: ./lychee/out.md
+          content-filepath: ./lychee/issue.md
           labels: 'bug,liens'
+          issue-number: ${{ steps.issue.outputs.numero }}
