@@ -16,7 +16,10 @@ export function etatWebUSB(nav, estFenetrePrincipale) {
 // La fenêtre de choix a déjà donné l'accès au site : un refus vient du
 // système (Linux sans règle udev) ou d'un autre programme qui tient la carte.
 export const TEXTE_ACCES_REFUSE =
-  "Accès à la carte refusé par le système. Sous Linux, il manque sans doute la règle udev de la carte : l'installer, ou glisser le .bin ci-dessous sur le lecteur STEAMI (voir la page Codespace). Sinon, un autre programme ou onglet utilise la carte (Arduino IDE, Codespace…) : le fermer, puis réessayer.";
+  "Accès à la carte refusé par le système. Sous Linux, il manque sans doute la règle udev de la carte : l'installer (voir la page « Linux : accès à la carte » ci-dessous), ou glisser le .bin ci-dessous sur le lecteur STEAMI. Sinon, un autre programme ou onglet utilise la carte (Arduino IDE, Codespace…) : le fermer, puis réessayer.";
+
+// Page du wiki qui donne la règle udev, en lien sous le message d'accès refusé.
+export const URL_REGLES_UDEV = '/docs/software/linux-udev';
 
 // Messages de la connexion partagée (carte.mjs), écrits pour les pages
 // Arduino. Exportés pour que le composant MicroPython les reformule

@@ -15,7 +15,7 @@ import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
 import { EtatCarte, Progression } from '../EssayerExemple';
 import Encart, { confirmation as questionConfirmation } from '../EssayerExemple/Encart';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
-import { estEnBas, etatWebUSB } from '../EssayerExemple/logique.mjs';
+import { URL_REGLES_UDEV, estEnBas, etatWebUSB } from '../EssayerExemple/logique.mjs';
 import {
   TEXTE_DUREE_INSTALLATION,
   TEXTE_EFFACEMENT,
@@ -31,6 +31,7 @@ import {
 } from '../PileRadio/etat.mjs';
 import {
   SESSION_INITIALE,
+  TEXTE_ACCES_REFUSE_MICROPYTHON,
   TEXTE_AUTRE_CAUSE,
   abandonnerBloc,
   arreter,
@@ -321,6 +322,11 @@ function Controles({ id, code, fichiers, confirmation, urls }) {
         {message && <p className={communs.statut}>{message}</p>}
         {erreur && <p className={communs.erreur}>{erreur}</p>}
         {erreurCarte && <p className={communs.erreur}>{erreurCarte}</p>}
+        {erreurCarte === TEXTE_ACCES_REFUSE_MICROPYTHON && (
+          <p>
+            <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
+          </p>
+        )}
       </div>
       {montrerConsole && <Console sortie={etat.sortie} traceback={etat.traceback} />}
     </div>

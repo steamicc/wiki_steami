@@ -7,6 +7,7 @@ import React, {
   useSyncExternalStore,
 } from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
+import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from './carte.mjs';
@@ -33,6 +34,8 @@ import {
 } from '../PileRadio/etat.mjs';
 import {
   LIBELLES_STATUT,
+  TEXTE_ACCES_REFUSE,
+  URL_REGLES_UDEV,
   affichageProgression,
   estEnBas,
   etatWebUSB,
@@ -360,6 +363,11 @@ function Controles({ id, source, href, confirmation }) {
       <div className={styles.messages} aria-live="polite">
         {statut && <p className={styles.statut}>{statut}</p>}
         {erreur && <p className={styles.erreur}>{erreur}</p>}
+        {erreur === TEXTE_ACCES_REFUSE && (
+          <p>
+            <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
+          </p>
+        )}
       </div>
       {encartVisible(etatDaplink, id) && (
         <EtapesDaplink

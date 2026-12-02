@@ -127,7 +127,7 @@ Vérifier que le câble USB transporte les données (certains câbles ne servent
 
 Le message « Accès à la carte refusé par le système » apparaît après le choix de la carte :
 
-- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite dans la section [Troubleshooting uploads](https://github.com/steamicc/arduino-steami-lib#troubleshooting-uploads) du dépôt arduino-steami-lib ;
+- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite sur la page [Linux : accès à la carte](../linux-udev) ;
 - sinon, un autre onglet ou un autre programme utilise la carte (un autre onglet du wiki, un Codespace) : le fermer, puis réessayer.
 
 ### La carte est déjà utilisée par un autre onglet

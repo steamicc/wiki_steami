@@ -88,6 +88,8 @@ test('messageErreur : accès refusé (Linux sans règle udev, carte tenue par un
   assert.match(texte, /^Accès à la carte refusé/);
   assert.match(texte, /Sous Linux, il manque sans doute la règle udev de la carte/);
   assert.match(texte, /un autre programme ou onglet utilise la carte/);
+  // Renvoie à la page des règles udev, dont le lien suit le message.
+  assert.match(texte, /« Linux : accès à la carte »/);
   // Le site a déjà l'accès par la fenêtre de choix : pas de réglage du site à changer.
   assert.doesNotMatch(texte, /pour ce site/);
 });
