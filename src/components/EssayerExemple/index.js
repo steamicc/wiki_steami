@@ -1,7 +1,22 @@
-import React, { Suspense, lazy, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import React, {
+  Suspense,
+  lazy,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { ETAT_INITIAL, carte } from './carte.mjs';
+import {
+  ETAPE_CONFIRMATION,
+  ETAPE_PRET,
+  TITRE_CONFIRMATION,
+  clicTeleverser,
+  reponseConfirmation,
+} from './confirmation.mjs';
+import Encart, { confirmation as questionConfirmation } from './Encart';
 import { ETAT_INITIAL_DAPLINK, encartVisible, verificationDaplink } from './daplink.mjs';
 import EtapesDaplink from './EtapesDaplink';
 import { LimiteChargement } from './limite.mjs';
@@ -39,14 +54,23 @@ import styles from './styles.module.css';
 // par un message et l'exemple reste utilisable.
 const PileRadio = lazy(() => import('../PileRadio'));
 
-function Telechargement({ id, href }) {
+// confirmation : sans bouton « Téléverser », la question « Lancer quand même »
+// n'existe pas ; ce qui est modifié reste dit avant le lien.
+function Telechargement({ id, href, confirmation }) {
   return (
-    <p className={styles.telechargement}>
-      <a href={href} download={nomFichier(id)}>
-        Télécharger le .bin
-      </a>{' '}
-      Glisser ce fichier sur le lecteur STEAMI de la carte.
-    </p>
+    <>
+      {confirmation && (
+        <p className={styles.telechargement}>
+          <strong>{TITRE_CONFIRMATION}</strong> {confirmation}
+        </p>
+      )}
+      <p className={styles.telechargement}>
+        <a href={href} download={nomFichier(id)}>
+          Télécharger le .bin
+        </a>{' '}
+        Glisser ce fichier sur le lecteur STEAMI de la carte.
+      </p>
+    </>
   );
 }
 
@@ -103,7 +127,7 @@ export function Progression({ progression, libelle = 'Progression du téléverse
   );
 }
 
-function Controles({ id, href }) {
+function Controles({ id, href, confirmation }) {
   const etat = useSyncExternalStore(
     carte.abonner,
     () => carte.etat,
@@ -141,6 +165,8 @@ function Controles({ id, href }) {
   const consoleRef = useRef(null);
   const connecterRef = useRef(null);
   const televerserRef = useRef(null);
+  // Question « Lancer quand même » en attente (exemple avec confirmation).
+  const [etape, setEtape] = useState(ETAPE_PRET);
   // Après « Déconnecter », le bouton cliqué disparaît : le focus passe à
   // « Connecter la carte », qui le remplace, au lieu de retomber sur la page.
   const refocaliserRef = useRef(false);
@@ -202,6 +228,25 @@ function Controles({ id, href }) {
     (etat.connectee ? televerserRef : connecterRef).current?.focus();
   }, [etat.occupee, etat.connectee]);
 
+  // Clic sur « Téléverser » : avec une confirmation, la question s'ouvre et
+  // rien ne part avant « Lancer quand même ».
+  function surClicTeleverser() {
+    const suite = clicTeleverser(confirmation);
+    setEtape(suite.etape);
+    if (suite.televerser) televerser();
+  }
+
+  // Réponse à la question. La carte a pu être prise pendant qu'elle était
+  // ouverte (débranchée, vérification de la pile radio) : le téléversement ne
+  // part que si elle est encore libre.
+  function surReponse(reponse) {
+    const suite = reponseConfirmation(reponse);
+    setEtape(suite.etape);
+    focaliserApresRef.current = true;
+    const libre = carte.etat.connectee && !carte.etat.occupee && !estOccupee(relaisPile.etat);
+    if (suite.televerser && libre) televerser();
+  }
+
   function televerser() {
     focaliserApresRef.current = true;
     // Le programme de lecture de la pile radio va être remplacé. Une
@@ -258,7 +303,7 @@ function Controles({ id, href }) {
               type="button"
               className={styles.bouton}
               disabled={occupee}
-              onClick={televerser}
+              onClick={surClicTeleverser}
             >
               Téléverser
             </button>
@@ -290,6 +335,14 @@ function Controles({ id, href }) {
         <EtatCarte statut={statutEtat} />
         {voyantVisible(etat, id) && <VoyantSerie activite={etat.activite} />}
       </div>
+      {etat.connectee && etape === ETAPE_CONFIRMATION && confirmation && (
+        <Encart
+          {...questionConfirmation(confirmation)}
+          ouverture={etape}
+          blocRef={televerserRef}
+          surReponse={surReponse}
+        />
+      )}
       {televersement && <Progression progression={etat.progression} />}
       <div className={styles.messages} aria-live="polite">
         {statut && <p className={styles.statut}>{statut}</p>}
@@ -305,7 +358,7 @@ function Controles({ id, href }) {
       )}
       {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans
           règle udev) : après une erreur, le .bin reste accessible. */}
-      {erreur && <Telechargement id={id} href={href} />}
+      {erreur && <Telechargement id={id} href={href} confirmation={confirmation} />}
       {pileRadioVisible(id) && (
         <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
           <Suspense fallback={null}>
@@ -333,16 +386,20 @@ function Controles({ id, href }) {
   );
 }
 
-function ControlesOuTelechargement({ id, href }) {
+function ControlesOuTelechargement({ id, href, confirmation }) {
   const etat = etatWebUSB(navigator, window.top === window.self);
-  if (etat !== 'ok') return <Telechargement id={id} href={href} />;
-  return <Controles id={id} href={href} />;
+  if (etat !== 'ok') return <Telechargement id={id} href={href} confirmation={confirmation} />;
+  return <Controles id={id} href={href} confirmation={confirmation} />;
 }
 
 // id : « COMPOSANT/NomExemple », par exemple « VL53L1X/GestureDetection »
 // (bibliothèque) ou « ecran/jauge » (sample).
 // source : 'bibliotheque' (défaut) ou 'sample' (dépôt arduino-steami-sample).
-export default function EssayerExemple({ id, source = 'bibliotheque' }) {
+// confirmation : ce que le croquis modifie durablement sur la carte (facultatif) ;
+// le clic sur « Téléverser » demande alors « Lancer quand même » (comme
+// `python run confirm="…"` dans EssayerMicroPython). Sans WebUSB, seul le .bin
+// est proposé, sans question : le texte s'affiche avant le lien.
+export default function EssayerExemple({ id, source = 'bibliotheque', confirmation }) {
   const href = useBaseUrl(urlBin(String(id), source) ?? '');
   if (!idValide(id, source)) {
     return <p className={styles.erreur}>Exemple inconnu : {String(id)}</p>;
@@ -352,8 +409,10 @@ export default function EssayerExemple({ id, source = 'bibliotheque' }) {
   }
   return (
     <div className={styles.essayer}>
-      <BrowserOnly fallback={<Telechargement id={id} href={href} />}>
-        {() => <ControlesOuTelechargement id={id} href={href} />}
+      <BrowserOnly fallback={<Telechargement id={id} href={href} confirmation={confirmation} />}>
+        {() => (
+          <ControlesOuTelechargement id={id} href={href} confirmation={confirmation || undefined} />
+        )}
       </BrowserOnly>
     </div>
   );
