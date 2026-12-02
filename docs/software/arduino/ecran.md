@@ -117,7 +117,7 @@ void setup() {
 void loop() {}
 ```
 
-Ce programme place chaque forme à partir de `centerX()`, `centerY()` et `radius()`, et non en pixels écrits en dur : la scène garde les mêmes proportions sur les deux écrans. Pour convertir une longueur donnée pour l'écran de 128 pixels, la multiplier par `width()` et la diviser par 128. L'écran est rond : les coins de l'image ne s'affichent pas.
+Ce programme place chaque forme à partir de `centerX()`, `centerY()` et `radius()`, et non en pixels écrits en dur : la scène garde les mêmes proportions sur les deux écrans. L'écran est rond : les coins de l'image ne s'affichent pas.
 
 ### Les couleurs
 
@@ -138,7 +138,7 @@ Les couleurs sont des valeurs `SteamiRgb`. Sur une V1c, elles s'affichent telles
 
 Une autre couleur s'écrit avec ses trois composantes, de 0 à 255 : `SteamiRgb orange(255, 128, 0);`, ou `{255, 128, 0}` partout où une couleur est attendue. `SteamiRgb::gray(8)` donne un niveau de gris, de 0 à 15. Un nombre seul n'est pas une couleur : écrire `SteamiRgb::gray(15)`, et non `15`.
 
-Ce programme dessine neuf bandes, dont une orange, qui n'a pas de constante : `SteamiRgb ORANGE(255, 165, 0);`. La hauteur d'une bande, 10 pixels sur l'écran de 128 pixels, est ramenée à l'écran utilisé par `width() * 10 / 128`, soit 18 pixels sur celui de 240.
+Ce programme dessine neuf bandes, dont une orange, qui n'a pas de constante : `SteamiRgb ORANGE(255, 165, 0);`. La hauteur d'une bande, 10 pixels sur l'écran de 128 pixels, est ramenée à l'écran utilisé par `u(10)`, soit 18 pixels sur celui de 240 : `u(v)` convertit une longueur donnée pour l'écran de 128 pixels (`v × width() / 128`, arrondi vers zéro), comme `screen.u()` en MicroPython.
 
 ```cpp sample=ecran/couleurs
 // Dessine neuf bandes de couleur, dont l'orange, qui n'a pas de constante.
@@ -160,7 +160,7 @@ void setup() {
     Serial.println(ecran.error());
     return;
   }
-  const int16_t bande = ecran.width() * 10 / 128;  // 10 pixels sur l'écran de 128, 18 sur celui de 240
+  const int16_t bande = ecran.u(10);                // 10 pixels sur l'écran de 128, 18 sur celui de 240
   const int16_t haut = ecran.centerY() - NOMBRE * bande / 2;
 
   ecran.clear();
@@ -184,7 +184,7 @@ Les fonctions de dessin ne corrigent jamais une couleur : sur l'écran en niveau
 
 `°` est dessiné sur les deux écrans. Les lettres accentuées du français (`à`, `â`, `ç`, `é`, `è`, `ê`, `ë`, `î`, `ï`, `ô`, `ù`, `û`, `ü`, `ÿ`, ainsi que `ä` et `ö`) et leurs majuscules sont dessinées sur une V1c et ramenées à la lettre simple sur une V1a ou une V1b. Tout autre caractère s'affiche `?`.
 
-Un dernier argument facultatif, l'échelle (1 par défaut), agrandit le texte autant de fois. `textWidth(texte)` donne la largeur d'un texte en pixels, la même sur les deux écrans : 8 pixels par caractère à l'échelle 1, en comptant les caractères et non les octets (`é` occupe deux octets mais un seul caractère). `textHeight()` donne la hauteur d'une ligne : 8 pixels sur une V1a ou une V1b, 16 sur une V1c, fois l'échelle. Le programme ci-dessus s'en sert pour centrer le texte. Pour empiler des lignes, `textHeight()` remplace une hauteur écrite en dur, qui ne serait juste que sur un des deux écrans :
+Un dernier argument facultatif, l'échelle (1 par défaut), agrandit le texte autant de fois. `textWidth(texte)` donne la largeur d'un texte en pixels, la même sur les deux écrans : 8 pixels par caractère à l'échelle 1, en comptant les caractères et non les octets (`é` occupe deux octets mais un seul caractère). `textHeight()` donne la hauteur d'une ligne : 8 pixels sur une V1a ou une V1b, 16 sur une V1c, fois l'échelle. Le programme « Bonjour ! » de [Dessiner avec SteamiDisplay](#dessiner-avec-steamidisplay) s'en sert pour centrer le texte. Pour empiler des lignes, `textHeight()` remplace une hauteur écrite en dur, qui ne serait juste que sur un des deux écrans :
 
 ```cpp
 const int16_t h = ecran.textHeight();      // 8 sur une V1a ou une V1b, 16 sur une V1c
