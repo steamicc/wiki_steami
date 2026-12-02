@@ -19,11 +19,11 @@ Sur cette page :
 
 Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les douze exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki. Ils écrivent leurs messages en anglais. Le code affiché est celui de cette version : `drawing_demo.py`, `battery_demo.py` et `sound_level_demo.py` sont dans la bibliothèque depuis la v0.55.0, et `drawing_demo.py` appelle `text_width()`, arrivée avec cette version. Sur un firmware plus ancien, il s'arrête sur une erreur. Le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)).
+Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki. Ils écrivent leurs messages en anglais. Le code affiché est celui de cette version : `drawing_demo.py`, `battery_demo.py` et `sound_level_demo.py` sont dans la bibliothèque depuis la v0.55.0, et `drawing_demo.py` appelle `text_width()`, arrivée avec cette version. Sur un firmware plus ancien, il s'arrête sur une erreur : installer alors un firmware plus récent (voir [Installation du firmware MicroPython](../installation)).
 
 La bibliothèque Arduino n'a pas de page d'exemples à part pour l'écran : ses exemples d'écran, **Drawing** et ceux dont le nom commence par **Screen**, sont sur la page [STEAMI_BOARD](../../arduino/exemples/steami-board), avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque section ci-dessous renvoie à l'exemple Arduino qui dessine le même écran ou s'en rapproche. La page [Écran](../ecran) présente les mêmes fonctions une à une, avec des programmes plus courts.
 
-Chaque exemple a un bouton **Essayer sur la carte**. Aucun ne modifie la carte : rien n'est écrit dans la mémoire flash ni dans la zone de configuration. Aucun ne s'arrête de lui-même, sauf sur une erreur : ils tournent jusqu'à un clic sur **Arrêter**. Ce bouton interrompt le programme comme un Ctrl-C, par une exception `KeyboardInterrupt`, puis redémarre MicroPython. Les exemples qui ont un bloc `finally`, `drawing_demo.py`, `battery_demo.py`, `station_env.py`, `gauge_demo.py` et `sound_level_demo.py`, y effacent d'abord l'écran ; les autres s'arrêtent sans l'effacer, et leur dernière image peut y rester affichée.
+Aucun exemple ne modifie la carte : rien n'est écrit dans la mémoire flash ni dans la zone de configuration. Aucun ne s'arrête de lui-même, sauf sur une erreur : ils tournent sans fin et n'ont donc pas de bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Pour les lancer, copier leur code dans [Thonny](../outils/thonny), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote). Ils tournent alors jusqu'à un arrêt par Ctrl-C, qui lève une exception `KeyboardInterrupt`. Les exemples qui ont un bloc `finally`, `drawing_demo.py`, `battery_demo.py`, `station_env.py`, `gauge_demo.py` et `sound_level_demo.py`, y effacent d'abord l'écran ; les autres s'arrêtent sans l'effacer, et leur dernière image peut y rester affichée.
 
 ## Le driver en bref
 
@@ -50,7 +50,7 @@ Trois exemples lisent leur composant par son driver plutôt que par une classe d
 
 L'image ne change plus ensuite. Après la ligne de la release, la console écrit toutes les deux secondes le temps mis à envoyer l'image à l'écran, en microsecondes : `show(): <durée> us`, environ 74 000 sur une V1c. Si l'écran ne démarre pas, elle écrit `No screen:` suivi du texte de `error()`, par exemple `No screen: unknown board`, et le programme s'arrête.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/drawing_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/drawing_demo.py norun
 
 ```
 
@@ -70,7 +70,7 @@ Ce qui dépasse de l'écran est coupé, sans erreur. `draw_gallery()` dessine la
 
 La console ne reçoit que les lignes de la bibliothèque. Si aucun capteur de température ne répond, elle reçoit un message de `Temperature` : `E11` quand la release vient de la zone de configuration (le cas habituel), `E10` sinon. L'écran affiche alors `--` à la place de la valeur, sans barre.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/comfort_bar_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/comfort_bar_demo.py norun
 
 ```
 
@@ -88,7 +88,7 @@ L'exemple Arduino [ScreenTemperature](../../arduino/exemples/steami-board#screen
 
 L'exemple n'utilise aucun capteur et n'écrit rien dans la console : seule la bibliothèque y écrit la ligne de la release, puis le message `E30` ou `E31` si l'écran ne démarre pas.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/hello_world.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/hello_world.py norun
 
 ```
 
@@ -106,7 +106,7 @@ La console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jaug
 
 **Matériel** : une batterie branchée sur la carte.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/battery_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/battery_demo.py norun
 
 ```
 
@@ -135,15 +135,15 @@ Le verdict et la couleur de la jauge suivent ces règles, dans cet ordre :
 
 La pression lue est celle du lieu, et non celle ramenée au niveau de la mer : près du niveau de la mer, elle baisse d'environ 1 hPa tous les 8 m. Dès quelques dizaines de mètres d'altitude, elle peut donc rester sous 1000 hPa même par beau temps, et le verdict ne jamais valoir `IDEAL`.
 
-Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé ; l'écran affiche alors `CLIMATE`, `--` au-dessus de `C` et `no sensor value` en bas, sans jauge, et la console n'écrit plus de mesures. Au clic sur **Arrêter**, le programme écrit `Climate station stopped.` et efface l'écran.
+Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé ; l'écran affiche alors `CLIMATE`, `--` au-dessus de `C` et `no sensor value` en bas, sans jauge, et la console n'écrit plus de mesures. À l'arrêt par Ctrl-C, le programme écrit `Climate station stopped.` et efface l'écran.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/station_env.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/station_env.py norun
 
 ```
 
 **Comment ça marche** : `Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../capteurs/environnement)). Chaque `read()` renvoie `nan` quand sa mesure manque : `draw_missing()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `draw_screen()` dessine l'écran :
 
-- `gauge(int(temp), min_val=0, max_val=50, color=color)` trace l'anneau de 270° près du bord, avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts. Le fond de l'anneau est gris foncé ; la partie remplie, dans la couleur du verdict, couvre la fraction `temp / 50` de l'anneau. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
+- `gauge(int(temp), min_val=0, max_val=50, color=color)` trace l'anneau de 270° près du bord, avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts. Le fond de l'anneau est gris foncé ; la partie remplie, dans la couleur du verdict, couvre la fraction `int(temp) / 50` de l'anneau : la température y compte en degrés entiers, tronquée. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
 - `value("{:.1f}".format(temp), unit="C")` écrit un texte déjà formaté, avec un chiffre après le point.
 - `subtitle(…, label)` écrit les deux lignes du bas, en gris foncé (`DARK`) par défaut : seule la jauge prend la couleur du verdict.
 
@@ -163,7 +163,7 @@ L'écran ne change que quand la distance a bougé d'au moins 10 mm. Sur une V1a 
 
 La console ne reçoit que la ligne de la release : l'exemple n'écrit rien. Si le capteur ne répond pas, le programme s'arrête sur une `OSError` dès la création du driver.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/gauge_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/gauge_demo.py norun
 
 ```
 
@@ -185,7 +185,7 @@ Une rose des vents remplit ensuite l'écran : deux cercles gris foncé, huit gra
 
 Si le magnétomètre ne répond pas, le programme s'arrête sur une `OSError` dès la création du driver, avant la calibration.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/compass_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/compass_demo.py norun
 
 ```
 
@@ -204,11 +204,11 @@ La boucle refait l'image toutes les 50 ms, plus le temps de l'envoyer : l'aiguil
 
 Tant que l'horloge interne n'a pas été réglée, elle part de 0 h quand le firmware la démarre, à la mise sous tension de la carte : la montre indique alors le temps écoulé depuis ce démarrage, et non l'heure. La console ne reçoit que la ligne de la release : l'exemple n'utilise aucun capteur.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/watch.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/watch.py norun
 
 ```
 
-**Comment ça marche** : `RTC()` donne l'horloge temps réel du microcontrôleur, cadencée par le quartz de 32 kHz de la carte. `rtc.datetime()` renvoie `(année, mois, jour, jour de la semaine, heures, minutes, secondes, microsecondes)` : le programme n'en garde que les heures, les minutes et les secondes. Une fois réglée, l'horloge garde l'heure à travers un appui sur Reset et le redémarrage de MicroPython qui suit **Arrêter**. Pour la régler depuis l'ordinateur, `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte ; le bouton **Essayer sur la carte**, lui, ne la règle pas (voir [Horloge temps réel (RTC)](../avance#horloge-temps-réel-rtc)).
+**Comment ça marche** : `RTC()` donne l'horloge temps réel du microcontrôleur, cadencée par le quartz de 32 kHz de la carte. `rtc.datetime()` renvoie `(année, mois, jour, jour de la semaine, heures, minutes, secondes, microsecondes)` : le programme n'en garde que les heures, les minutes et les secondes. Une fois réglée, l'horloge garde l'heure à travers un appui sur Reset. Pour la régler depuis l'ordinateur, `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte (voir [Horloge temps réel (RTC)](../avance#horloge-temps-réel-rtc)).
 
 `watch(h, m, s)` dessine le cadran et les trois aiguilles. L'aiguille des heures avance avec les minutes, et celle des minutes avec les secondes : à 10:30, l'aiguille des heures est à mi-chemin entre 10 et 11. Les heures de 0 à 23 de l'horloge donnent le même angle que leur heure sur 12. Un quatrième argument facultatif, `color=`, change la couleur des aiguilles des heures et des minutes, gris clair (`LIGHT`) par défaut.
 
@@ -218,7 +218,7 @@ L'exemple Arduino [ScreenWatch](../../arduino/exemples/steami-board#screenwatch)
 
 **Ce qu'on observe** : les six visages intégrés défilent, un par seconde, seuls sur l'écran, en pixel art gris clair : `HAPPY` (souriant), `SAD` (triste), `SURPRISED` (surpris), `SLEEPING` (endormi), `ANGRY` (en colère) et `LOVE` (un cœur). Le premier tour les montre en grand, au centre ; le tour suivant, plus petits et un peu remontés ; puis les tours alternent. La console écrit le visage affiché et sa taille, par exemple `Showing face: HAPPY Compact: False`. Sur une V1a ou une V1b, les visages s'affichent en niveaux de gris sur l'écran de 128 pixels.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/face_gallery.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/face_gallery.py norun
 
 ```
 
@@ -238,7 +238,7 @@ Au démarrage, avant la deuxième mesure, le cadre s'affiche sans courbe ; ensui
 
 La console ne reçoit que les lignes de la bibliothèque. Si le capteur ne répond pas, elle reçoit le message `E10` de `Distance` : aucune mesure n'est gardée, et l'écran affiche le cadre vide, avec `--` à la place de la dernière valeur.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/graph_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/graph_demo.py norun
 
 ```
 
@@ -258,7 +258,7 @@ Sur une V1c, l'écran de 240 pixels n'affiche que cinq lignes : la liste défile
 
 La console ne reçoit que la ligne de la release. Si l'extenseur ne répond pas, le programme s'arrête sur une `OSError` dès le réglage des boutons.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/ddap_menu.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/ddap_menu.py norun
 
 ```
 
@@ -282,7 +282,7 @@ Le niveau est une estimation en dB SPL, corrigée seulement si la carte a reçu 
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis, si le microphone n'envoie aucun son, `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)` : l'anneau reste alors vide, et l'écran affiche `--` à la place du niveau, sans nom en bas.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/sound_level_demo.py
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/sound_level_demo.py norun
 
 ```
 
@@ -294,4 +294,4 @@ L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la lign
 - `value(round(db, 1), unit="dB")` écrit le niveau avec un chiffre après le point, et `--` pour `nan`.
 - `subtitle(microphone.chip())` écrit `IMP34DT05` en bas ; quand le microphone manque, `chip()` renvoie un texte vide, qui n'affiche rien.
 
-Le microphone tourne en continu, y compris pendant que l'écran se dessine : sa conversion, faite à chaque interruption du DMA, prend un peu de temps au processeur. Au clic sur **Arrêter**, le bloc `finally` efface l'écran.
+Le microphone tourne en continu, y compris pendant que l'écran se dessine : sa conversion, faite à chaque interruption du DMA, prend un peu de temps au processeur. À l'arrêt par Ctrl-C, le bloc `finally` efface l'écran.
