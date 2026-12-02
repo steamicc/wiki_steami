@@ -74,13 +74,53 @@ Les comptes viennent de `getPresses()` : chaque appel rend les appuis faits sur 
 
 À partir de la v0.47.0 de la bibliothèque (PR [#348](https://github.com/steamicc/arduino-steami-lib/pull/348) d'arduino-steami-lib), `SteamiButtons` suit les quatre flèches avec `watchChanges()`, une méthode du driver MCP23009E : un suivi que les callbacks du croquis ne remplacent pas. Le croquis peut donc enregistrer ses propres callbacks sur une flèche, avec `interruptOnFalling()` (appui), `interruptOnRising()` (relâchement) ou `interruptOnChange()` (les deux) de l'extenseur partagé `Steami.mcp23009e()`, sans gêner `SteamiButtons`. Les numéros des flèches sont dans `SteamiMCP23009E_const.h` : `MCP23009_BTN_UP` (GP7), `MCP23009_BTN_DOWN` (GP5), `MCP23009_BTN_LEFT` (GP6) et `MCP23009_BTN_RIGHT` (GP4).
 
-```cpp
-// À partir de la v0.47.0 : un compteur global, et dans setup(), après boutons.begin() :
-uint32_t appuisHaut = 0;
-if (SteamiMCP23009E* e = Steami.mcp23009e()) {  // nullptr si l'extenseur ne répond pas
-  e->interruptOnFalling(MCP23009_BTN_UP, [] { appuisHaut++; });
+```cpp sample=io/callbacks-dpad
+// Callbacks du D-PAD : la flèche HAUT est comptée de deux façons, par un
+// callback interruptOnFalling() de l'extenseur et par wasPressed(). Les deux
+// nombres sont écrits sur le port série (115200 bauds) quand l'un change.
+// Ni LED ni buzzer.
+
+#include <SteamiBoard.h>
+#include <SteamiButtons.h>
+
+SteamiButtons boutons;
+volatile uint32_t appuisCallback = 0;  // modifié dans le callback
+uint32_t appuisWasPressed = 0;
+uint32_t dernierCallback = 0;
+uint32_t dernierWasPressed = 0;
+
+void setup() {
+  Serial.begin(115200);
+  boutons.begin();
+  // L'extenseur partagé uniquement : ne pas créer un second SteamiMCP23009E.
+  SteamiMCP23009E* e = Steami.mcp23009e();  // nullptr si l'extenseur ne répond pas
+  if (e == nullptr) {
+    Serial.println("Extenseur MCP23009E non détecté");
+    while (true) {}
+  }
+  e->interruptOnFalling(MCP23009_BTN_UP, [] { appuisCallback++; });
+  Serial.println("Appuyez sur HAUT (flèche du D-PAD).");
+}
+
+void loop() {
+  // Le callback est appelé pendant cet appel (et celui de wasPressed()).
+  if (boutons.wasPressed(SteamiButton::UP)) {
+    appuisWasPressed++;
+  }
+  uint32_t cb = appuisCallback;
+  if (cb != dernierCallback || appuisWasPressed != dernierWasPressed) {
+    dernierCallback = cb;
+    dernierWasPressed = appuisWasPressed;
+    Serial.print("HAUT : callback ");
+    Serial.print(cb);
+    Serial.print(", wasPressed ");
+    Serial.println(appuisWasPressed);
+  }
+  delay(5);
 }
 ```
+
+Le programme compte les appuis sur HAUT de deux façons : un callback enregistré avec `interruptOnFalling()` sur l'extenseur partagé `Steami.mcp23009e()`, après `boutons.begin()`, et `wasPressed()`. Il écrit les deux nombres à chaque changement. Le callback modifie un compteur `volatile`. Il ne crée pas son propre `SteamiMCP23009E` : l'extenseur partagé suffit.
 
 Sans interruption vers le microcontrôleur, ces callbacks sont appelés pendant les appels de `SteamiButtons` (ou d'un `poll()` de l'extenseur) : la boucle du croquis doit continuer à lire les boutons.
 
