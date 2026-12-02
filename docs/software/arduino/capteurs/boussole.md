@@ -17,6 +17,8 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 <TOCInline toc={toc} />
 
+## Carte tenue à plat
+
 ```cpp file=.external/arduino-steami-sample/examples/boussole/cap/cap.ino
 
 ```
@@ -32,16 +34,18 @@ Au démarrage, sauf si une calibration `cm` est enregistrée sur la carte (voir 
 
 Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux. Pour une carte tenue inclinée, utiliser `headingTiltCompensated()` (voir [Carte tenue inclinée](#carte-tenue-inclinée)). Si le capteur ne répond pas, `heading()` renvoie `NAN` et `direction()` un texte vide (`""`).
 
-**Calibrer.** Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, plus fort que celui de la Terre : sans calibration, une V1c a lu 176 µT au total, champ terrestre compris, alors que le champ terrestre seul vaut 25 à 65 µT. Sans calibration, le cap est donc faux. Deux façons de calibrer :
+### Calibration
+
+Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, plus fort que celui de la Terre : sans calibration, une V1c a lu 176 µT au total, champ terrestre compris, alors que le champ terrestre seul vaut 25 à 65 µT. Sans calibration, le cap est donc faux. Deux façons de calibrer :
 
 - `boussole.calibrate(12)` mesure pendant 12 secondes : tourner lentement la carte dans tous les sens pendant ce temps. La calibration reste en mémoire vive, n'est pas enregistrée et se perd au redémarrage, à chaque Reset et à chaque téléversement. Le programme ci-dessus et l'exemple [**STeaMi → STEAMI_BOARD → Compass**](../exemples/steami-board#compass) la lancent par un appui sur MENU.
 - une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée automatiquement au démarrage (voir [Calibrations](../carte#calibrations)).
 
 Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proche de 359° (`N`) et face à l'est d'environ 70° (`E`) : la boussole indique une direction, pas un cap précis au degré. Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure.
 
-**Nord géographique.** Le cap est mesuré par rapport au nord magnétique. `boussole.setDeclination(2.0)` ajoute la déclinaison magnétique du lieu, en degrés, positive vers l'est, pour viser le nord géographique ; elle ne dépasse pas quelques degrés en France métropolitaine. Cet appel peut se faire avant `begin()`.
+### Nord géographique
 
-**Le magnétomètre.** `SteamiMagnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `SteamiMagnetometer` et `SteamiCompass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [**STeaMi → STEAMI_BOARD → Magnetometer**](../exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, `read()`, `x()`, `y()`, `z()` et `strength()` renvoient `NAN` (affiché `nan`), et `calibrate()` ne fait rien.
+Le cap est mesuré par rapport au nord magnétique. `boussole.setDeclination(2.0)` ajoute la déclinaison magnétique du lieu, en degrés, positive vers l'est, pour viser le nord géographique ; elle ne dépasse pas quelques degrés en France métropolitaine. Cet appel peut se faire avant `begin()`.
 
 ## Carte tenue inclinée
 
@@ -61,9 +65,13 @@ Comme pour le programme de la boussole, appuyer d'abord sur MENU et tourner la c
 
 - Chaque appel lit deux capteurs, le magnétomètre et l'accéléromètre ISM330DL.
 - Le premier appel démarre l'accéléromètre comme `SteamiAccelerometer::begin()` : il règle l'ISM330DL sur ±8 g à 104 Hz, puis attend 20 ms la première mesure à cette plage. Ce réglage vaut pour toute la carte : un croquis qui avait choisi une autre plage avec le driver ISM330DL la perd.
-- Le cap compensé demande une calibration en trois dimensions : celle de `calibrate()`, la calibration `cm` de la zone de configuration ou `Steami.lis2mdl()->calibrateMinmax3d()`, appelée après `boussole.begin()` sur le driver partagé. Un driver créé dans le programme, comme dans la section suivante, ne compte pas : `headingTiltCompensated()` lit le driver partagé. Après `calibrateMinmax2d()` sur ce driver partagé, qui laisse l'axe z sans calibration, le résultat n'a pas de sens.
+- Le cap compensé demande une calibration en trois dimensions : celle de `calibrate()`, la calibration `cm` de la zone de configuration ou `Steami.lis2mdl()->calibrateMinmax3d()`, appelée après `boussole.begin()` sur le driver partagé. Un driver créé dans le programme, comme dans la section [Avec le driver LIS2MDL](#avec-le-driver-lis2mdl), ne compte pas : `headingTiltCompensated()` lit le driver partagé. Après `calibrateMinmax2d()` sur ce driver partagé, qui laisse l'axe z sans calibration, le résultat n'a pas de sens.
 
 `headingTiltCompensated()` renvoie `NAN` si le magnétomètre ou l'accéléromètre manque, ou si une lecture échoue. Un accéléromètre absent est signalé une fois, sous le nom `SteamiAccelerometer` (`E10`) et non `SteamiCompass` ; `heading()` reste alors utilisable. `setDeclination()` s'applique aussi au cap compensé. `direction()`, elle, donne toujours la direction du cap à plat.
+
+## Mesurer le champ magnétique
+
+`SteamiMagnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `SteamiMagnetometer` et `SteamiCompass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [**STeaMi → STEAMI_BOARD → Magnetometer**](../exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, `read()`, `x()`, `y()`, `z()` et `strength()` renvoient `NAN` (affiché `nan`), et `calibrate()` ne fait rien.
 
 ## Avec le driver LIS2MDL
 

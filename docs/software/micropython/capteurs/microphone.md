@@ -18,6 +18,8 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
+## Le niveau sonore
+
 Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exemples/steami-board#microphone)) : il affiche le niveau sonore cinq fois par seconde.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/microphone.py
@@ -27,8 +29,6 @@ Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exem
 Le programme affiche d'abord `Microphone: IMP34DT05`, puis une ligne par fenêtre de 200 ms : le niveau sonore estimé, en dB SPL, et entre parenthèses le plus fort échantillon de la fenêtre. Si le microphone n'envoie aucun son, `begin()` renvoie `False`, le programme affiche `No microphone: no answer`, et la bibliothèque écrit une fois `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `nan`.
 
 Comme les autres classes (voir [Avant de commencer](../capteurs#avant-de-commencer)), créer l'objet ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone en 46 ms environ ; il tourne ensuite en continu, jusqu'à `end()`. Tous les objets `Microphone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](#avec-le-pilote-imp34dt05)). Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/README.md#microphone`}>README de la couche <code>steami</code></a> décrit toute l'API de `Microphone`, en anglais.
-
-## Le niveau sonore
 
 Le microphone mesure le niveau sur une **fenêtre** de temps, 100 ms par défaut, réglée à 200 ms dans le programme ci-dessus. Chaque lecture donne la dernière fenêtre terminée :
 

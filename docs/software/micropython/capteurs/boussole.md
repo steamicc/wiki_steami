@@ -11,7 +11,9 @@ import TOCInline from '@theme/TOCInline';
 
 Sur cette page :
 
-<TOCInline toc={toc} maxHeadingLevel={2} />
+<TOCInline toc={toc} />
+
+## Carte tenue à plat
 
 ```python run
 import math
@@ -47,14 +49,18 @@ Au démarrage, le programme calibre la boussole pendant 12 secondes : pendant ce
 
 Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux. Pour une carte tenue inclinée, utiliser `heading_tilt_compensated()` (voir [Carte tenue inclinée](#carte-tenue-inclinée)). Si le capteur ne répond pas, `heading()` renvoie `nan` et `direction()` un texte vide (`""`).
 
-**Calibrer.** Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Deux façons de calibrer :
+### Calibration
+
+Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Deux façons de calibrer :
 
 - `boussole.calibrate(12)` mesure pendant 12 secondes, comme dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien. L'exemple [`compass.py`](../exemples/steami-board#compass) la lance par un appui sur MENU.
 - une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](../capteurs#calibration)). Sur une carte qui en a une, retirer l'appel à `calibrate()` : il la remplacerait jusqu'au redémarrage.
 
 Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure : la boussole indique une direction, pas un cap précis au degré.
 
-**Nord géographique.** Le cap est mesuré par rapport au nord magnétique. `boussole.set_declination(2.0)` ajoute la déclinaison magnétique du lieu, en degrés, positive vers l'est, pour viser le nord géographique ; elle ne dépasse pas quelques degrés en France métropolitaine. Cet appel peut se faire avant `begin()`.
+### Nord géographique
+
+Le cap est mesuré par rapport au nord magnétique. `boussole.set_declination(2.0)` ajoute la déclinaison magnétique du lieu, en degrés, positive vers l'est, pour viser le nord géographique ; elle ne dépasse pas quelques degrés en France métropolitaine. Cet appel peut se faire avant `begin()`.
 
 ## Carte tenue inclinée
 
