@@ -22,7 +22,7 @@ L'IMP34DT05 est monté sur les trois releases de la carte, **V1c, V1b et V1a** (
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/im34dt05/examples`}><code>lib/im34dt05/examples</code></a>, à la version <code>{micropython.version}</code> que suit ce wiki. Le dossier du driver s'appelle `im34dt05`, sans le P, pour des raisons historiques ; sa classe porte le vrai nom du composant, `IMP34DT05`. Les exemples écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Microphone](../capteurs/microphone) donne la façon la plus simple de lire le son, avec la classe `Microphone` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
 
-Le driver fait partie du firmware MicroPython de la carte, avec son module écrit en C, `_im34dt05`, depuis la v0.43.0 : aucun fichier n'est à copier sur la carte. Seul `buzzer_selftest.py`, qui s'arrête de lui-même, a un bouton **Essayer sur la carte**, qui propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)). Les cinq autres tournent sans fin et n'ont pas de bouton : pour les lancer, copier leur code dans [Thonny](../outils/thonny), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote). Ils tournent alors jusqu'à un arrêt par Ctrl-C, et leur bloc `finally` arrête le microphone. `sound_logger.py`, en plus, écrit dans le fichier du disque USB de la carte.
+Le driver fait partie du firmware MicroPython de la carte, avec son module écrit en C, `_im34dt05`, depuis la v0.43.0 : chaque exemple a un bouton **Essayer sur la carte**, qui propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)). Seul `buzzer_selftest.py` s'arrête de lui-même ; les cinq autres tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. Tous arrêtent alors le microphone dans leur bloc `finally`. `sound_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
 
 ## Le driver en bref
 
@@ -69,19 +69,19 @@ Trois points comptent pour les exemples :
 
 **Ce qu'on observe** : la console écrit une ligne cinq fois par seconde, le niveau sonore estimé, en dB SPL, par exemple `51.3 dB SPL`. Sur une V1c, une pièce calme, ordinateur allumé, lit entre 50 et 53 dB SPL environ (voir [Ce que vaut l'estimation](../capteurs/microphone#ce-que-vaut-lestimation)). Parler, siffler ou claquer des mains près de la carte : la valeur monte, puis redescend dès que le silence revient.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_level.py norun
+```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_level.py
 
 ```
 
 **Comment ça marche** : c'est la version courte du croquis Arduino [SoundLevel](../../arduino/exemples/imp34dt05#soundlevel), qui écrit en plus la valeur efficace, le niveau en dBFS et une barre. `set_level_window_ms(200)` règle la fenêtre de mesure à 200 ms : le driver termine une fenêtre cinq fois par seconde. La boucle regarde toutes les 10 ms si une fenêtre est terminée ; dès que `level_ready()` est vrai, `level_db_spl()` donne le niveau de cette fenêtre et remet l'indicateur à faux jusqu'à la fenêtre suivante. Chaque fenêtre est ainsi écrite une seule fois. Le programme n'a jamais à lire les échantillons lui-même : l'interruption fait le calcul au fil de la conversion.
 
-Le niveau en dB SPL se déduit de la valeur efficace. Avec une valeur efficace de 265, par exemple, le niveau vaut `20 × log10(265 × 1,414 / 32768)`, soit −38,8 dBFS, et l'estimation en dB SPL vaut −38,8 + 100, soit 61 dB SPL environ, le niveau d'une conversation. Le bloc `try` … `finally` arrête le microphone avec `end()`, même quand un Ctrl-C interrompt la boucle.
+Le niveau en dB SPL se déduit de la valeur efficace. Avec une valeur efficace de 265, par exemple, le niveau vaut `20 × log10(265 × 1,414 / 32768)`, soit −38,8 dBFS, et l'estimation en dB SPL vaut −38,8 + 100, soit 61 dB SPL environ, le niveau d'une conversation. Le bloc `try` … `finally` arrête le microphone avec `end()`, même quand **Arrêter** interrompt la boucle.
 
 ## `clap_detector.py` {#clapdetector}
 
-**Ce qu'on observe** : la console écrit `Clap your hands near the board.` Chaque claquement de mains près de la carte allume ou éteint la LED bleue, et la console écrit le numéro du claquement, la valeur du plus fort échantillon (`peak`) et le bruit de fond mesuré juste avant (`background RMS`), sous la forme `Clap #1  peak …  background RMS …`. Sans claquement, rien d'autre ne s'affiche après le premier message. Une voix ou un bruit continu ne déclenche en général rien, une fois le bruit de fond installé ; le début brusque d'un son fort tout près peut compter, comme un claquement de doigts ou un coup sur la table. Un arrêt par Ctrl-C éteint la LED.
+**Ce qu'on observe** : la console écrit `Clap your hands near the board.` Chaque claquement de mains près de la carte allume ou éteint la LED bleue, et la console écrit le numéro du claquement, la valeur du plus fort échantillon (`peak`) et le bruit de fond mesuré juste avant (`background RMS`), sous la forme `Clap #1  peak …  background RMS …`. Sans claquement, rien d'autre ne s'affiche après le premier message. Une voix ou un bruit continu ne déclenche en général rien, une fois le bruit de fond installé ; le début brusque d'un son fort tout près peut compter, comme un claquement de doigts ou un coup sur la table. **Arrêter** éteint la LED.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/clap_detector.py norun
+```python file=.external/micropython-steami-lib/lib/im34dt05/examples/clap_detector.py
 
 ```
 
@@ -98,7 +98,7 @@ Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) 
 
 **Ce qu'on observe** : la console écrit `Make a sound: whistle, sing or play a note.`, puis trois ou quatre lignes par seconde. Quand un son assez fort arrive, une ligne donne sa fréquence dominante, la note la plus proche, l'écart avec cette note et le niveau, comme un accordeur. Pour un son de 440 Hz, le la du diapason, la ligne commence par `440.0 Hz  A4 +0 cents` ; pour un son de 3000 Hz, par `3000.0 Hz  F#7 +23 cents`. Le niveau suit entre parenthèses, par exemple `(-20 dBFS)`. Sous −50 dBFS, ou sans fréquence mesurable, la ligne est `(too quiet)`. Dans une pièce un peu bruyante, le bruit de fond peut dépasser ce seuil : sans son net, la console donne alors des fréquences qui changent d'une ligne à l'autre, sans signification. Siffler, chanter une note, ou en jouer une avec un instrument ou une application de téléphone, près de la carte.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/frequency_meter.py norun
+```python file=.external/micropython-steami-lib/lib/im34dt05/examples/frequency_meter.py
 
 ```
 
@@ -130,9 +130,9 @@ Pourquoi pas de son sous 2000 Hz ? Le buzzer est un petit piézo, qui **résonne
 
 ## `voice_activity_detector.py` {#voiceactivitydetector}
 
-**Ce qu'on observe** : la console écrit `Speak near the board.`, puis, deux fois par seconde, une ligne d'état, sous la forme `level … dBFS  background … dBFS  zero crossings …` : le niveau des 20 dernières millisecondes, le bruit de fond suivi par le programme et le taux de passages par zéro. Parler près de la carte : après un court délai, la LED verte s'allume et la console écrit `Voice`. Quand la parole s'arrête, la LED reste allumée encore 400 ms, puis s'éteint, et la console écrit `Silence (spoke for … ms)` avec la durée de la parole. Un claquement de mains ou un coup sur la table, trop bref, n'allume pas la LED. Un arrêt par Ctrl-C éteint la LED.
+**Ce qu'on observe** : la console écrit `Speak near the board.`, puis, deux fois par seconde, une ligne d'état, sous la forme `level … dBFS  background … dBFS  zero crossings …` : le niveau des 20 dernières millisecondes, le bruit de fond suivi par le programme et le taux de passages par zéro. Parler près de la carte : après un court délai, la LED verte s'allume et la console écrit `Voice`. Quand la parole s'arrête, la LED reste allumée encore 400 ms, puis s'éteint, et la console écrit `Silence (spoke for … ms)` avec la durée de la parole. Un claquement de mains ou un coup sur la table, trop bref, n'allume pas la LED. **Arrêter** éteint la LED.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/voice_activity_detector.py norun
+```python file=.external/micropython-steami-lib/lib/im34dt05/examples/voice_activity_detector.py
 
 ```
 
@@ -149,13 +149,13 @@ Le bruit de fond suit le niveau des trames, à trois vitesses : il descend vite 
 
 ## `sound_logger.py` {#soundlogger}
 
-Cet exemple **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage#le-fichier-du-disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage.
+Cet exemple **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage#le-fichier-du-disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage. Le bouton **Essayer sur la carte** demande d'abord une confirmation.
 
 **Ce qu'on observe** : la console écrit le nom du fichier, par exemple `File: SOUND.CSV`, puis `Logging the sound level every 10 s.` Ensuite, toutes les 10 secondes, la LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, sous la forme `secondes,niveau moyen,niveau le plus fort,plus fort échantillon`. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Button A held: erasing the file...`.
 
-Pour voir les lignes, arrêter le programme par Ctrl-C, puis débrancher et rebrancher la carte : le fichier apparaît sur le disque USB de la carte. Un tableur l'ouvre comme un fichier CSV et peut tracer la courbe du niveau.
+Pour voir les lignes, arrêter le programme, puis débrancher et rebrancher la carte : le fichier apparaît sur le disque USB de la carte. Un tableur l'ouvre comme un fichier CSV et peut tracer la courbe du niveau.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_logger.py norun
+```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_logger.py confirm="Écrit dans le fichier du disque USB de la carte (flash externe du DAPLink) : le nomme SOUND.CSV s'il n'a pas encore de nom, puis y ajoute une ligne toutes les 10 secondes. Bouton A tenu enfoncé au démarrage : efface d'abord tout le contenu du fichier."
 
 ```
 
@@ -174,4 +174,4 @@ Le programme démarre ensuite le microphone avec une fenêtre d'une seconde, et 
 
 Pour convertir ces valeurs efficaces en dB SPL, `to_db_spl()` passe par `rms_to_dbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage du driver. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](#le-driver-en-bref)).
 
-`write_line()` ajoute la ligne à la fin du fichier ; d'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet, pendant lesquelles le microphone continue de mesurer. Si l'écriture échoue, par exemple parce que la flash est pleine, la console écrit `Write failed (flash full?).` Le programme ne s'arrête pas de lui-même : après un arrêt par Ctrl-C, les lignes déjà écrites restent dans le fichier, et la période en cours, pas encore écrite, est perdue.
+`write_line()` ajoute la ligne à la fin du fichier ; d'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet, pendant lesquelles le microphone continue de mesurer. Si l'écriture échoue, par exemple parce que la flash est pleine, la console écrit `Write failed (flash full?).` Le programme ne s'arrête pas de lui-même : après **Arrêter**, les lignes déjà écrites restent dans le fichier, et la période en cours, pas encore écrite, est perdue.

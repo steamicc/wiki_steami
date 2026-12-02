@@ -20,7 +20,7 @@ Le VL53L1X est monté sur la **V1c** comme sur les **V1a et V1b** (voir [Révisi
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/vl53l1x/examples`}><code>lib/vl53l1x/examples</code></a>. Ils écrivent leurs messages en anglais. Seul [`radar_screen.py`](#radarscreen) utilise l'écran ; les autres n'y touchent pas : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Distance](../capteurs/distance) donne la façon la plus simple de lire la distance, avec la classe `Distance` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
 
-Ces exemples tournent sans fin : ils n'ont donc pas de bouton **Essayer sur la carte** et se lancent avec [Thonny](../outils/thonny) ou [mpremote](../outils/mpremote). Aucun ne modifie la carte. Aucun ne s'arrête de lui-même, sauf quand le capteur ne répond pas, sur une erreur ou, pour `object_counter.py`, quand la calibration échoue. Pour les arrêter, il faut les interrompre par un Ctrl-C, qui lève une exception `KeyboardInterrupt` : dans Thonny, c'est ce que fait le bouton **Stop**. Les exemples qui ont un bloc `finally` y coupent d'abord le buzzer, éteignent la LED ou effacent l'écran. Avec `mpremote run`, Ctrl-C ferme seulement mpremote, et le programme continue sur la carte : pour l'arrêter, ouvrir ensuite le REPL avec `mpremote` et y taper Ctrl-C. Le capteur, lui, continue de mesurer tout seul après l'arrêt du programme : c'est la création du driver, au lancement suivant, qui le redémarre.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Aucun ne modifie la carte. Aucun ne s'arrête de lui-même, sauf quand le capteur ne répond pas, sur une erreur ou, pour `object_counter.py`, quand la calibration échoue : ils tournent jusqu'à un clic sur **Arrêter**. Ce bouton interrompt le programme comme un Ctrl-C, par une exception `KeyboardInterrupt` : les exemples qui ont un bloc `finally` y coupent d'abord le buzzer, éteignent la LED ou effacent l'écran. Le capteur, lui, continue de mesurer tout seul : le redémarrage de MicroPython qui suit ne le touche pas, et c'est la création du driver, au lancement suivant, qui le redémarre.
 
 ## Le driver en bref
 
@@ -44,7 +44,7 @@ Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption rel
 
 **Ce qu'on observe** : la console écrit la distance à chaque nouvelle mesure, plusieurs fois par seconde, par exemple `range: 182 mm`. Quand la main s'approche puis s'éloigne du capteur, la valeur suit. Si rien n'est à portée, le nombre affiché n'a pas de sens.
 
-```python norun file=.external/micropython-steami-lib/lib/vl53l1x/examples/distance.py
+```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/distance.py
 
 ```
 
@@ -56,7 +56,7 @@ Le programme n'intercepte aucune erreur : un capteur absent, ou une mesure qui n
 
 **Ce qu'on observe** : la console affiche les distances mesurées, par exemple `Distance: 182 mm`. Quand la main s'approche à moins de 20 cm du capteur, le buzzer sonne en continu, et le son devient plus aigu à mesure que la main se rapproche. Il se tait dès qu'elle repasse au-delà de 20 cm.
 
-```python norun file=.external/micropython-steami-lib/lib/vl53l1x/examples/proximity_alert.py
+```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/proximity_alert.py
 
 ```
 
@@ -64,7 +64,7 @@ Le programme n'intercepte aucune erreur : un capteur absent, ou une mesure qui n
 
 La fréquence vaut `1500 - 5 × distance` hertz : 1500 Hz contre le capteur, 1000 Hz à 100 mm, 505 Hz à 199 mm. `max(500, min(1500, freq))` la garde entre 500 et 1500 Hz. `tone(freq)`, sans durée, fait sonner le buzzer jusqu'au `tone()` ou au `no_tone()` suivant (voir [Buzzer](../io#buzzer)) : chaque mesure change la fréquence, sans interrompre le son.
 
-Comme `distance.py`, le programme lit avec `read()` sans tester `data_ready()` : chaque tour de boucle attend une nouvelle mesure. Il n'intercepte que `KeyboardInterrupt`, c'est-à-dire l'arrêt par Ctrl-C : le bloc `finally` coupe alors le buzzer. Une `OSError`, capteur absent ou mesure qui n'arrive pas, arrête aussi le programme, sur un message d'erreur.
+Comme `distance.py`, le programme lit avec `read()` sans tester `data_ready()` : chaque tour de boucle attend une nouvelle mesure. Il n'intercepte que `KeyboardInterrupt`, c'est-à-dire le clic sur **Arrêter** : le bloc `finally` coupe alors le buzzer. Une `OSError`, capteur absent ou mesure qui n'arrive pas, arrête aussi le programme, sur un message d'erreur.
 
 Attention aux distances extrêmes : ST ne garantit ses mesures qu'à partir de 4 cm environ, et quand rien n'est à portée, le nombre lu n'est pas fiable (voir [Le driver en bref](#le-driver-en-bref)). S'il tombe sous 200, le buzzer sonne alors sans objet devant le capteur.
 
@@ -72,7 +72,7 @@ Attention aux distances extrêmes : ST ne garantit ses mesures qu'à partir de 4
 
 **Ce qu'on observe** : la console écrit `VL53L1X parking sensor example`, puis chaque distance mesurée. Quand la main est à 20 cm ou moins du capteur, le buzzer bipe, de plus en plus vite à mesure que la main se rapproche, comme le radar de recul d'une voiture. Au-delà, il se tait.
 
-```python norun file=.external/micropython-steami-lib/lib/vl53l1x/examples/parking_sensor.py
+```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/parking_sensor.py
 
 ```
 
@@ -80,7 +80,7 @@ Attention aux distances extrêmes : ST ne garantit ses mesures qu'à partir de 4
 
 Le programme ne s'arrête jamais avec `sleep_ms()` pour attendre le bip suivant. Il note l'heure du dernier bip avec `ticks_ms()` et, à chaque mesure, regarde avec `ticks_diff()` si la pause est écoulée. `tone(BEEP_TONE_HZ, BEEP_DURATION_MS)` joue un bip de 20 ms à 1600 Hz qui s'arrête tout seul, sans bloquer le programme (voir [Buzzer](../io#buzzer)) : la lecture du capteur continue pendant le bip et pendant la pause. Au départ, `ticks_add(ticks_ms(), -MAX_BEEP_DELAY_MS)` fait comme si le dernier bip datait de 700 ms : le premier bip part dès la première mesure proche.
 
-Une distance de `0`, ou supérieure à 200 mm, coupe le son avec `no_tone()`. Comme la décision de biper est prise à l'arrivée de chaque mesure, les bips ne peuvent pas être plus rapprochés que les mesures du capteur, environ 200 ms. En dessous de 6 cm environ, la pause calculée devient plus courte que cet intervalle, et le buzzer bipe alors à chaque mesure, environ cinq fois par seconde. Après un Ctrl-C, le bloc `finally` coupe le buzzer.
+Une distance de `0`, ou supérieure à 200 mm, coupe le son avec `no_tone()`. Comme la décision de biper est prise à l'arrivée de chaque mesure, les bips ne peuvent pas être plus rapprochés que les mesures du capteur, environ 200 ms. En dessous de 6 cm environ, la pause calculée devient plus courte que cet intervalle, et le buzzer bipe alors à chaque mesure, environ cinq fois par seconde. Après **Arrêter**, le bloc `finally` coupe le buzzer.
 
 ## `object_counter.py` {#objectcounter}
 
@@ -88,7 +88,7 @@ Une distance de `0`, ou supérieure à 200 mm, coupe le son avec `no_tone()`. Co
 
 Si le fond est trop proche (50 mm ou moins) ou n'a pas pu être mesuré, l'exemple écrit `Background too close or not measured: clear the field of view and reset.` et s'arrête : dégager le champ devant le capteur et relancer l'exemple.
 
-```python norun file=.external/micropython-steami-lib/lib/vl53l1x/examples/object_counter.py
+```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/object_counter.py
 
 ```
 
@@ -96,13 +96,13 @@ Si le fond est trop proche (50 mm ou moins) ou n'a pas pu être mesuré, l'exemp
 
 Un objet est compté quand la distance passe sous `fond - 50 mm` (`ENTER_MARGIN_MM`), et il n'est considéré comme reparti que quand elle remonte au-dessus de `fond - 30 mm` (`LEAVE_MARGIN_MM`). Ces deux seuils différents forment une **hystérésis** : entre les deux, rien ne change. Avec un seul seuil, un objet tout juste à la limite ferait varier la mesure de quelques millimètres d'une lecture à l'autre, et serait compté plusieurs fois. La variable `object_present` fait que l'objet n'est compté qu'à son arrivée, pas à chaque mesure tant qu'il reste devant.
 
-Comme le capteur voit un cône et non un fin faisceau, un objet peut être compté en passant sur le côté, sans couper l'axe du capteur : ce n'est pas une barrière lumineuse précise. Le programme n'a pas de bloc `finally` : un Ctrl-C l'interrompt simplement, et le compte est perdu.
+Comme le capteur voit un cône et non un fin faisceau, un objet peut être compté en passant sur le côté, sans couper l'axe du capteur : ce n'est pas une barrière lumineuse précise. Le programme n'a pas de bloc `finally` : **Arrêter** l'interrompt simplement, et le compte est perdu.
 
 ## `gesture_detection.py` {#gesturedetection}
 
 **Ce qu'on observe** : la console écrit `VL53L1X gesture example: wave a hand to toggle the LED`. Quand la main passe devant le capteur, à moins de 15 cm, et se retire aussitôt, la LED RGB s'allume en bleu et la console écrit `Wave: LED on`. Un deuxième passage l'éteint, `Wave: LED off`. Une main qui reste devant le capteur ne fait rien : il faut la retirer au-delà de 25 cm moins de 0,6 s après l'avoir approchée.
 
-```python norun file=.external/micropython-steami-lib/lib/vl53l1x/examples/gesture_detection.py
+```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/gesture_detection.py
 
 ```
 
@@ -112,7 +112,7 @@ Comme le capteur voit un cône et non un fin faisceau, un objet peut être compt
 - Loin veut dire plus de 250 mm (`FAR_MM`), ou une lecture à `0`, comptée comme une absence de mesure. De 150 à 250 mm, l'état ne change pas : c'est la même hystérésis que dans [`object_counter.py`](#objectcounter).
 - Le passage de proche à loin bascule la LED seulement s'il arrive au plus 600 ms (`WAVE_MAX_MS`) après la première mesure proche. Au-delà, la main est considérée comme posée devant le capteur, pas comme un geste.
 
-À environ cinq mesures par seconde, les deux mesures proches et la mesure loin occupent déjà 0,4 s environ : la fenêtre de 600 ms laisse peu de marge, et un geste trop rapide passe entre deux mesures sans être vu. C'est pourquoi le programme lit chaque mesure dès qu'elle est prête : il n'attend 10 ms que quand aucune mesure n'est disponible. `Pin("LED_BLUE", Pin.OUT)` commande le canal bleu de la LED RGB (voir [LEDs](../io#leds)). Après un Ctrl-C, le bloc `finally` éteint la LED.
+À environ cinq mesures par seconde, les deux mesures proches et la mesure loin occupent déjà 0,4 s environ : la fenêtre de 600 ms laisse peu de marge, et un geste trop rapide passe entre deux mesures sans être vu. C'est pourquoi le programme lit chaque mesure dès qu'elle est prête : il n'attend 10 ms que quand aucune mesure n'est disponible. `Pin("LED_BLUE", Pin.OUT)` commande le canal bleu de la LED RGB (voir [LEDs](../io#leds)). Après **Arrêter**, le bloc `finally` éteint la LED.
 
 ## `radar_screen.py` {#radarscreen}
 
@@ -122,9 +122,9 @@ Comme le capteur voit un cône et non un fin faisceau, un objet peut être compt
 
 Sur une V1c, l'écran est l'écran rond en couleur. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels. Les trois couleurs de l'anneau s'y distinguent à peine : le gris et le rouge y deviennent le même gris, et le gris clair n'a qu'un niveau de plus, sur 16. La longueur de l'anneau reste alors le seul repère.
 
-La console n'écrit rien : les distances ne s'affichent que sur l'écran. Après un Ctrl-C, l'écran est effacé. Si le capteur ne répond pas, le programme s'arrête sur une `OSError` avant son premier dessin.
+La console n'écrit rien : les distances ne s'affichent que sur l'écran. Après **Arrêter**, l'écran est effacé. Si le capteur ne répond pas, le programme s'arrête sur une `OSError` avant son premier dessin.
 
-```python norun file=.external/micropython-steami-lib/lib/vl53l1x/examples/radar_screen.py
+```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/radar_screen.py
 
 ```
 
