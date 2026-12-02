@@ -9,23 +9,17 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Reconnaître la carte
 
-Les releases V1a, V1b et V1c de la STeaMi n'ont pas les mêmes capteurs d'environnement ni le même écran (voir [Révisions de la carte](/docs/hardware/revisions)). Depuis sa version 0.31.0, la bibliothèque STeaMi fournit l'objet `Steami`, qui :
+Les releases V1a, V1b et V1c de la STeaMi n'ont pas les mêmes capteurs d'environnement ni le même écran (voir [Révisions de la carte](/docs/hardware/revisions)). La bibliothèque STeaMi fournit l'objet `Steami`, qui :
 
 - reconnaît la release de la carte sur laquelle tourne le programme ;
 - crée une seule fois, à la première demande, le driver des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les drivers partagés](#aller-plus-loin--les-drivers-partagés)), sur le bus I²C interne, et le partage avec tout le programme ;
 - signale les problèmes par de courts messages codés, comme `E01`.
 
-Depuis la version 0.32.0, des classes par fonction s'appuient sur cet objet : `SteamiTemperature`, par exemple, lit la température avec le capteur de la carte, quelle que soit sa release. La version 0.34.0 ajoute les classes du mouvement, de la boussole, de la lumière et des boutons, la version 0.37.0 la classe de l'écran, `SteamiDisplay`, la version 0.38.0 `SteamiScreen`, qui met en page titres et valeurs sur cet écran, la version 0.40.0 ses widgets ronds (jauge, boussole, montre, visages) et la police Spleen du texte sur la V1c, la version 0.41.0 son graphe, avec `SteamiHistory`, et son menu, et la version 0.48.0 la classe du microphone, `SteamiMicrophone`. Un même programme peut ainsi tourner sur toutes les cartes. Les pages [Capteurs](./capteurs) et [Écran](./ecran) donnent le programme de chaque classe ; cette page-ci décrit ce qu'elles ont en commun, la reconnaissance de la carte, les calibrations et les messages.
+Des classes par fonction s'appuient sur cet objet : `SteamiTemperature`, par exemple, lit la température avec le capteur de la carte, quelle que soit sa release. Il y en a pour les capteurs, le mouvement, la boussole, la lumière, le microphone, les boutons et l'écran (`SteamiDisplay`, et `SteamiScreen` pour mettre en page titres, valeurs et widgets). Un même programme peut ainsi tourner sur toutes les cartes. Les pages [Capteurs](./capteurs) et [Écran](./ecran) donnent le programme de chaque classe ; cette page-ci décrit ce qu'elles ont en commun, la reconnaissance de la carte, les calibrations et les messages.
 
 Les croquis de cette page qui tournent seuls sur la carte sont repris dans le dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), qui les compile pour la STeaMi et les republie sous licence GPL-3.0.
 
-:::note Version de la bibliothèque
-L'objet `Steami` demande la version 0.31.0 de la bibliothèque STeaMi. Ses méthodes `calibrate()` et `calibrated()`, ainsi que les cinq premières classes par fonction (`SteamiTemperature`, `SteamiHumidity`, `SteamiPressure`, `SteamiDistance` et `SteamiBattery`), demandent la version 0.32.0. Les classes du mouvement, de la boussole, de la lumière et des boutons (`SteamiAccelerometer`, `SteamiCompass`, `SteamiButtons`…) demandent la version 0.34.0, `SteamiDisplay` la version 0.37.0, et `SteamiScreen` la version 0.38.0. Les widgets ronds de `SteamiScreen` (`gauge()`, `compass()`, `watch()`, `face()`), ainsi que `textHeight()`, demandent la version 0.40.0 ; `graph()`, `SteamiHistory` et `menu()` la version 0.41.0. `SteamiMicrophone` demande la version 0.48.0, et la calibration du microphone (`mi`) la version 0.49.0. Si la compilation s'arrête sur `SteamiBoard.h: No such file or directory`, sur `SteamiTemperature.h: No such file or directory`, sur `SteamiCompass.h: No such file or directory` (ou l'en-tête d'une autre classe), sur `has no member named 'calibrate'`, sur `has no member named 'gauge'` (ou le nom d'une autre fonction) ou sur `'SteamiHistory' was not declared in this scope`, la bibliothèque STeaMi installée est trop ancienne :
-
-- **Arduino IDE** : mettre à jour STeaMi dans le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./installation)).
-- **PlatformIO** : indiquer la version demandée ci-dessus (`#v0.38.0` pour `SteamiScreen`, `#v0.41.0` pour son graphe et son menu), ou une plus récente, à la fin de la ligne `lib_deps` de `platformio.ini` (voir [Programmer avec PlatformIO](./outils/platformio)).
-- **Codespace** : la version vient de l'image du Codespace et s'affiche dans la sortie de `steami-compiler` (`STeaMi @ x.y.z`). En dessous de la version demandée, les programmes de cette page ne compilent pas dans ce dépôt. Un dépôt garde la version de sa création. Pour en changer, [sauvegarder son travail](./outils/codespace#7-sauvegarder-son-travail), créer un nouveau dépôt à partir du modèle [arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter) et y recopier son dossier `src/`.
-  :::
+Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiBoard.h: No such file or directory`, ou sur une fonction inconnue, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](./installation)).
 
 ## Afficher la carte détectée
 
@@ -220,11 +214,11 @@ Elle peut aussi contenir une calibration de l'accéléromètre, une du magnétom
 | `cm` | décalages `hx`, `hy`, `hz` en valeurs brutes du capteur, et échelles `sx`, `sy`, `sz` | LIS2MDL (`SteamiMagnetometer`, `SteamiCompass`) |
 | `mi` | décalage `o` du niveau sonore, en dB                                                  | IMP34DT05 (`SteamiMicrophone`)                  |
 
-`SteamiMagnetometer` ne retire que les décalages `hx`, `hy` et `hz` ; `SteamiCompass` utilise aussi les échelles `sx`, `sy` et `sz` pour le cap. La clé `mi` demande la version 0.49.0 ; l'exemple [calibrate_microphone](./exemples/steami-config#calibrate_microphone) la mesure d'après un sonomètre.
+`SteamiMagnetometer` ne retire que les décalages `hx`, `hy` et `hz` ; `SteamiCompass` utilise aussi les échelles `sx`, `sy` et `sz` pour le cap. L'exemple [calibrate_microphone](./exemples/steami-config#calibrate_microphone) la mesure d'après un sonomètre.
 
 Les classes par fonction appliquent ces calibrations automatiquement, dans `begin()`, une fois par composant, même quand la release est forcée : le programme n'a rien à faire. `Steami.printInfo()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le microphone reçoit la sienne au démarrage de son driver partagé, par `SteamiMicrophone::begin()` ou `steamiImp34dt05()` ; `printInfo()` n'a pas de ligne pour lui.
 
-`Steami.calibrate(SteamiChip::BME280)` applique la calibration d'un composant sans passer par une classe (`SteamiChip::ISM330DL` pour `ca`, `SteamiChip::LIS2MDL` pour `cm`, depuis la version 0.34.0 : avec une version plus ancienne, l'appel compile mais renvoie `false` sans rien appliquer), et `Steami.calibrated(SteamiChip::BME280)` indique si elle a été appliquée. `Steami.calibrate(SteamiChip::IMP34DT05)`, pour `mi`, renvoie `false` tant que le microphone n'a pas démarré.
+`Steami.calibrate(SteamiChip::BME280)` applique la calibration d'un composant sans passer par une classe (`SteamiChip::ISM330DL` pour `ca`, `SteamiChip::LIS2MDL` pour `cm`), et `Steami.calibrated(SteamiChip::BME280)` indique si elle a été appliquée. `Steami.calibrate(SteamiChip::IMP34DT05)`, pour `mi`, renvoie `false` tant que le microphone n'a pas démarré.
 
 Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire());` dans [Capteurs](./capteurs), ne reçoit pas cette calibration : pour des températures calibrées, utiliser une classe par fonction, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
@@ -271,7 +265,7 @@ Certains composants ne sont partagés ni par une classe ni par `Steami`, comme l
 
 Tous les drivers I²C de la bibliothèque se créent de la même façon, et tous ses exemples qui utilisent le bus interne passent par `Steami.wire()` (voir [Le bus I²C interne](./installation#le-bus-ic-interne)).
 
-Deux objets `TwoWire` sur le bus interne ne fonctionnent pas ensemble : seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Un programme ne doit donc pas créer son propre `TwoWire` sur les broches `I2C_INT_SDA` et `I2C_INT_SCL`, comme le faisaient les programmes écrits pour des versions antérieures de la bibliothèque : il faut le remplacer par `Steami.wire()`.
+Deux objets `TwoWire` sur le bus interne ne fonctionnent pas ensemble : seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Un programme ne doit donc pas créer son propre `TwoWire` sur les broches `I2C_INT_SDA` et `I2C_INT_SCL` : il utilise `Steami.wire()`.
 
 ## Les messages
 
