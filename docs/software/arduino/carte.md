@@ -31,7 +31,7 @@ L'objet `Steami` demande la version 0.31.0 de la bibliothèque STeaMi. Ses méth
 
 L'exemple **Fichier → Exemples → STeaMi → STEAMI_BOARD → BoardInfo** affiche la release reconnue et l'état de chaque composant I²C de cette release. Le programme minimal est le suivant :
 
-```cpp norun
+```cpp sample=carte/carte-detectee
 #include <SteamiBoard.h>
 
 void setup() {
@@ -249,6 +249,20 @@ Steami.begin(SteamiRelease::V1C);
 ```
 
 Une release forcée ne fait aucun échange sur le bus I²C.
+
+Ce programme complet force la release V1c, puis affiche la carte comme `printInfo()` le fait d'habitude. Sur une V1a ou une V1b, la release forcée est fausse, puisqu'elle indique une V1c :
+
+```cpp sample=carte/forcer-release
+#include <SteamiBoard.h>
+
+void setup() {
+  Serial.begin(115200);
+  Steami.begin(SteamiRelease::V1C);  // force la release V1c
+  Steami.printInfo();                // affiche la release et les composants
+}
+
+void loop() {}
+```
 
 Les messages `E01` et `E03` disent de placer le `#define` avant `#include <STeaMi.h>`, l'en-tête qui inclut tous les drivers ; il fonctionne de la même façon avant `#include <SteamiBoard.h>`. Un seul `#define STEAMI_BOARD_…` par programme : deux `#define` différents placés avant l'`#include` arrêtent la compilation sur l'erreur `Define only one of STEAMI_BOARD_V1A, STEAMI_BOARD_V1B, STEAMI_BOARD_V1C.` Un `#define` placé après l'`#include` est ignoré sans message, y compris dans un second onglet `.ino`, que l'IDE ajoute après l'onglet principal.
 
