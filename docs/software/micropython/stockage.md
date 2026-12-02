@@ -12,7 +12,7 @@ Un programme MicroPython peut garder des données d'un démarrage à l'autre à 
 
 | Stockage                                                | Mémoire                                                                                                      | Taille                | Depuis le programme                | Depuis l'ordinateur                                      |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------- | ---------------------------------- | -------------------------------------------------------- |
-| [Fichiers de la carte](#les-fichiers-de-la-carte-flash) | flash interne du [STM32WB55](/docs/hardware/main-components/stm32wb55), qui exécute MicroPython              | 256 Ko                | `open()`, module `os`              | [Thonny](./outils/thonny), [mpremote](./outils/mpremote) |
+| [Fichiers de la carte](#les-fichiers-de-la-carte-flash) | flash interne du [STM32WB55](/docs/hardware/main-components/stm32wb55), qui exécute MicroPython              | 240 Ko                | `open()`, module `os`              | [Thonny](./outils/thonny), [mpremote](./outils/mpremote) |
 | [Fichier du disque USB](#le-fichier-du-disque-usb)      | flash externe [W25Q64](/docs/hardware/main-components/w25q64), gérée par le DAPLink                          | 8 Mo, un seul fichier | `daplink_flash`                    | lecteur **STEAMI**, en lecture (le supprimer le vide)    |
 | [Zone de configuration](#la-zone-de-configuration)      | flash interne du [STM32F103](/docs/hardware/main-components/stm32f103), qui exécute le [DAPLink](../daplink) | 1 Ko                  | `Steami.config()`, `steami_config` | aucun accès direct                                       |
 
@@ -32,7 +32,7 @@ Les trois releases (V1a, V1b, V1c) ont le même STM32WB55, la même flash W25Q64
 
 ## Les fichiers de la carte (/flash)
 
-MicroPython range ses fichiers dans un système de fichiers monté sous `/flash`, dans 256 Ko de la flash interne du STM32WB55 (à partir de l'adresse `0x08084000`, d'après le [script d'édition de liens de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld)). Au démarrage, MicroPython exécute `boot.py` puis `main.py` s'ils s'y trouvent (voir [Enregistrer un programme sur la carte](./essayer#enregistrer-un-programme-sur-la-carte)). Les drivers de la bibliothèque STeaMi ne prennent pas de place dans `/flash` : ils sont intégrés au firmware.
+MicroPython range ses fichiers dans un système de fichiers monté sous `/flash`, dans 240 Ko de la flash interne du STM32WB55 (à partir de l'adresse `0x08088000`, d'après le [script d'édition de liens de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld)). Au démarrage, MicroPython exécute `boot.py` puis `main.py` s'ils s'y trouvent (voir [Enregistrer un programme sur la carte](./essayer#enregistrer-un-programme-sur-la-carte)). Les drivers de la bibliothèque STeaMi ne prennent pas de place dans `/flash` : ils sont intégrés au firmware.
 
 Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](#le-fichier-du-disque-usb). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](./outils/thonny#gérer-les-fichiers)) ou par mpremote ([Lister les fichiers sur la carte](./outils/mpremote#lister-les-fichiers-sur-la-carte)).
 
@@ -51,7 +51,7 @@ libre = infos[1] * infos[3]  # taille d'un bloc × blocs libres
 print("Taille : {} Ko, libre : {} Ko".format(taille // 1024, libre // 1024))
 ```
 
-Le système de fichiers garde pour lui une partie des 256 Ko : la taille affichée est un peu plus petite.
+Le système de fichiers garde pour lui une partie des 240 Ko : la taille affichée est un peu plus petite.
 
 ### Écrire un fichier
 
