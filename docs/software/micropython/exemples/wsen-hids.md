@@ -137,7 +137,7 @@ La différence avec [`continuous_mode.py`](#basicreader) tient à l'état du cap
 
 ## `heater_demo.py` {#heaterdemo}
 
-**Ce qu'on observe** : la console écrit `Before heater:` et une première mesure, puis `Heater ON...` ; une seconde plus tard, `Heater OFF`, puis `After heater:` et la seconde mesure. Elle termine par l'écart entre les deux mesures, sur les lignes `Delta humidity:` (en %RH) et `Delta temperature:` (en °C) : la température devrait monter et l'humidité baisser, l'écart de température est donc positif, celui d'humidité négatif. Le programme s'arrête ensuite.
+**Ce qu'on observe** : la console écrit `Before heater:` et une première mesure, puis `Heater ON...` ; une seconde plus tard, `Heater OFF`, puis `After heater:` et la seconde mesure. Elle termine par l'écart entre les deux mesures, sur les lignes `Delta humidity:` (en %RH) et `Delta temperature:` (en °C) : la température devrait monter et l'humidité baisser, l'écart de température est donc positif, celui d'humidité négatif. L'effet est fort : sur une V1b, la température est passée de 26 °C à 49 °C, et l'humidité est tombée à `0.00 %RH`, la plus petite valeur que renvoie le driver. Le programme s'arrête ensuite.
 
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/heater_demo.py
 
