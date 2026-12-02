@@ -126,7 +126,7 @@ Avec plusieurs objets `Buttons` dans un même programme, les appuis brefs faits 
 
 ### Compter les tapes
 
-Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton (A, B, MENU, UP, DOWN, LEFT et RIGHT), en gris tant que le bouton n'a aucune tape, et les secondes restantes dans le titre. À la fin, le titre devient `Total :` suivi du nombre de tapes, et les lignes gardent les totaux. Un appui sur MENU recommence au compte à rebours ; les autres boutons ne font rien. La console reçoit une ligne à chaque nouvelle tape (`A : 5`, le total du bouton, suivi de `(+2)` quand une même lecture en trouve deux), puis les totaux. Le programme n'utilise ni LED ni buzzer. Il demande un firmware v0.38.7 ou plus récent, la première version où `get_presses()` existe. Une version commentée en anglais est dans le dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/button/tap_counter).
+Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton (A, B, MENU, UP, DOWN, LEFT et RIGHT), en gris tant que le bouton n'a aucune tape, et les secondes restantes dans le titre. À la fin, le titre devient `Total :` suivi du nombre de tapes, et les lignes gardent les totaux. Un appui sur MENU recommence au compte à rebours ; les autres boutons ne font rien. La console reçoit une ligne à chaque nouvelle tape (`A : 5`, le total du bouton, suivi de `(+2)` quand une même lecture en trouve deux), puis les totaux. Le programme n'utilise ni LED ni buzzer. Une version commentée en anglais est dans le dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/button/tap_counter).
 
 ```python run
 from time import sleep_ms, ticks_diff, ticks_ms
@@ -153,7 +153,7 @@ def afficher_compte(n):
     ecran.clear()
     ecran.title("Compteur")
     ecran.value(n, label="Prêt ?", color=YELLOW, scale=3)  # grand, au centre
-    ecran.subtitle("Tapez sur", "les 7 boutons", color=LIGHT)
+    ecran.subtitle("Taper sur", "les 7 boutons", color=LIGHT)
     ecran.show()
 
 
@@ -202,7 +202,7 @@ def compter():
         reste = (DUREE_MS - ecoule + 999) // 1000  # secondes entières, arrondies vers le haut
         # Le dessin est lent : seulement quand un compte change ou une fois par seconde.
         if change or reste != reste_affiche:
-            afficher_tapes("reste {} s".format(reste), tapes, ("Tapez !",), LIGHT)
+            afficher_tapes("reste {} s".format(reste), tapes, ("Taper !",), LIGHT)
             reste_affiche = reste
             change = False
         sleep_ms(PAUSE_MS)
