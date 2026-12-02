@@ -34,6 +34,7 @@ Pour aller plus loin :
 
 - [**Reconnaître la carte**](./carte) : comment la bibliothèque reconnaît la V1a, la V1b et la V1c, les calibrations et les messages.
 - [**Conventions de l'API**](./conventions) : ce que les drivers ont en commun.
+- [**Sujets avancés**](./avance) : mémoire, timers et interruptions, mise en veille, chien de garde, plusieurs tâches avec `millis()`.
 - [**Programmer avec PlatformIO**](./outils/platformio) : Visual Studio Code et PlatformIO, pour des projets plus ambitieux.
 - [**Développer les drivers**](./contribuer) : compiler et tester la bibliothèque STeaMi, écrire de nouveaux drivers.
 
