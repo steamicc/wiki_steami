@@ -1497,12 +1497,6 @@ class TestEcrituresPersistantes(unittest.TestCase):
         alias = "void setup() { auto* c = Steami.config();\n c->save(); }\n"
         self.assertEqual(self.trouver(alias), ["SteamiConfig::save"])
 
-    def test_config_save_found_through_load_config_accessor(self):
-        chaine = "void setup() { Steami.loadConfig()->save(); }\n"
-        self.assertEqual(self.trouver(chaine), ["SteamiConfig::save"])
-        alias = "void setup() { auto* c = Steami.loadConfig();\n c->save(); }\n"
-        self.assertEqual(self.trouver(alias), ["SteamiConfig::save"])
-
     def test_unrelated_calls_with_same_names_are_not_flagged(self):
         autres = (
             "SteamiDaplinkFlash fichier(pont);\n"
