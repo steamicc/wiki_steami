@@ -279,10 +279,10 @@ Les exemples du driver `mcp23009e` qui créent l'expandeur avec `MCP23009E(..., 
 
 ### Autres exemples du driver `mcp23009e`
 
-Deux exemples du driver créent eux-mêmes l'expandeur sur `I2C(1)`, sans la couche `steami` :
+Deux autres exemples du driver :
 
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/music_player.py`}><code>music_player.py</code></a> fait jouer au buzzer une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/i2c_scan.py`}><code>i2c_scan.py</code></a> remet l'expandeur à zéro, puis cherche les composants qui répondent sur le bus I²C interne, `I2C(1)`, et sur le bus externe du connecteur edge, `I2C(3)` : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/music_player.py`}><code>music_player.py</code></a> crée l'expandeur avec `MCP23009E(I2C(1), ...)`, puis fait jouer au buzzer, par `steami.tone()`, une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
+- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/i2c_scan.py`}><code>i2c_scan.py</code></a> remet l'expandeur à zéro par sa broche `RST_EXPANDER`, sans créer de pilote, puis cherche les composants qui répondent sur le bus I²C interne, `I2C(1)`, et sur le bus externe `I2C(3)` (connecteurs STEMMA/Qwiic et broches P19/P20) : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
 
 ### Sans la couche `steami`
 
