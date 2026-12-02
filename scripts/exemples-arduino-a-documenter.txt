@@ -15,3 +15,11 @@ WSEN-HIDS/HeaterDemo
 WSEN-HIDS/HumidityTemperature
 WSEN-HIDS/LowPowerSampling
 WSEN-HIDS/OneShotMode
+BQ27441/tamagotchi
+WSEN-PADS/altitude_calibration
+WSEN-PADS/continuous_reader
+WSEN-PADS/one_shot_reader
+WSEN-PADS/pressure_trend
+WSEN-PADS/temp_pressure_display
+WSEN-PADS/threshold_alert
+WSEN-PADS/weather_station
