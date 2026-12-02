@@ -19,19 +19,15 @@ from pathlib import Path
 
 # Langages d'un bloc de code tenu pour un croquis Arduino.
 LANGAGES_CROQUIS = ("cpp", "c++", "ino", "arduino")
-# Ancien format des ids du sample (examples/<GROUPE>/<Nom>/<Nom>.ino), accepté
-# tant que les croquis ne sont pas tous renommés ; à retirer ensuite.
-GROUPES_ANCIENS = ("CAPTEURS", "ECRAN", "PREMIERS", "CARTE", "BOUTONS", "BUZZER")
-MOTIF_ID_ANCIEN = re.compile(r"^[A-Z0-9_-]+/[A-Za-z0-9_]+$")
-# Nouveau format des ids du sample : page/exemple en minuscules et tirets
+# Format des ids du sample : page/exemple en minuscules et tirets
 # (examples/<page>/<exemple>/<exemple>.ino), `page` étant le dernier segment
 # d'une page de docs/software/arduino/.
 MOTIF_ID_SAMPLE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def id_sample_valide(ident):
-    """L'id a-t-il la forme d'un id de croquis du sample (nouveau ou ancien format) ?"""
-    return bool(MOTIF_ID_SAMPLE.match(ident) or MOTIF_ID_ANCIEN.match(ident))
+    """L'id a-t-il la forme d'un id de croquis du sample (page/exemple) ?"""
+    return bool(MOTIF_ID_SAMPLE.match(ident))
 
 
 def pages_arduino(racine):
@@ -44,11 +40,8 @@ def pages_arduino(racine):
 
 
 def id_sample_connu(ident, pages):
-    """Id de forme valide dont le groupe (ancien format) ou la page (nouveau
-    format, parmi `pages`) existe."""
-    if MOTIF_ID_SAMPLE.match(ident):
-        return ident.split("/", 1)[0] in pages
-    return bool(MOTIF_ID_ANCIEN.match(ident)) and ident.split("/", 1)[0] in GROUPES_ANCIENS
+    """Id de forme valide dont la page existe parmi `pages`."""
+    return bool(MOTIF_ID_SAMPLE.match(ident)) and ident.split("/", 1)[0] in pages
 
 ECRITURES_DEFAUT = Path(__file__).resolve().parent / "arduino-ecritures.txt"
 # Commentaires // et /* */ et chaînes "…" ou '…' d'un code C++ : le plus long

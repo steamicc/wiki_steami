@@ -178,15 +178,14 @@ export class TamponLignes {
 }
 
 // id : « COMPOSANT/NomExemple », par exemple « VL53L1X/GestureDetection »
-// (source bibliotheque). Pour la source sample, l'ancien format
-// « GROUPE/Nom » est encore accepté, ainsi que « page/exemple » en minuscules
+// (source bibliotheque). Pour la source sample : « page/exemple » en minuscules
 // et tirets, par exemple « ecran/jauge ».
-const ID_ANCIEN = /^[A-Z0-9_-]+\/[A-Za-z0-9_]+$/;
+const ID_BIBLIOTHEQUE = /^[A-Z0-9_-]+\/[A-Za-z0-9_]+$/;
 const ID_SAMPLE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function idValide(id, source = 'bibliotheque') {
   if (typeof id !== 'string') return false;
-  return ID_ANCIEN.test(id) || (source === 'sample' && ID_SAMPLE.test(id));
+  return (source === 'sample' ? ID_SAMPLE : ID_BIBLIOTHEQUE).test(id);
 }
 
 // Dossiers des .bin selon la source du croquis : les exemples de la

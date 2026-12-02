@@ -16,10 +16,8 @@ Erreurs (code de sortie 1) :
 1. croquis complet sans `sample=` ni `norun` ;
 2. `sample=` et `norun` sur le même bloc ;
 3. `sample=` sur un bloc qui n'est pas un croquis complet ;
-4. `sample=` mal formé (page/exemple en minuscules, chiffres et tirets, ou
-   l'ancien format GROUPE/Nom, /^[A-Z0-9_-]+\\/[A-Za-z0-9_]+$/, encore accepté) ;
-5. page absente de docs/software/arduino/ (nouveau format) ou groupe hors de la
-   liste CAPTEURS, ECRAN, PREMIERS, CARTE, BOUTONS, BUZZER (ancien format) ;
+4. `sample=` mal formé (page/exemple en minuscules, chiffres et tirets) ;
+5. page absente de docs/software/arduino/ ;
 6. même id marqué deux fois dans le wiki ;
 7. id déjà présent dans arduino-steami-sample au tag épinglé : le robot ne fait
    qu'ajouter, il ne remplace jamais un croquis publié.
@@ -47,7 +45,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from croquis_en_ligne import (
-    GROUPES_ANCIENS,
     MOTIF_ID_SAMPLE,
     blocs,
     ecritures_du_code,
@@ -104,7 +101,6 @@ def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
     erreurs = []
     attente = []
     vus = {}
-    groupes = ", ".join(GROUPES_ANCIENS)
     au_tag = f" ({tag})" if tag else ""
     for b in liste_blocs:
         def erreur(message, b=b):
@@ -136,20 +132,15 @@ def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
         if not id_sample_valide(ident):
             erreur(
                 f"`sample={ident}` mal formé : attendu `sample=page/exemple` (minuscules, chiffres "
-                "et tirets, sans _ ni espace ; par exemple `sample=ecran/jauge`) ou, "
-                f"à l'ancien format, `sample=GROUPE/Nom` (GROUPE parmi {groupes})"
+                "et tirets, sans _ ni espace ; par exemple `sample=ecran/jauge`)"
             )
             continue
         partie = ident.split("/", 1)[0]
-        if MOTIF_ID_SAMPLE.match(ident):
-            if partie not in pages:
-                erreur(
-                    f"page « {partie} » inconnue dans `sample={ident}` : prendre le nom d'une page "
-                    "de docs/software/arduino/ (dernier segment du chemin, sans .md)"
-                )
-                continue
-        elif partie not in GROUPES_ANCIENS:
-            erreur(f"groupe « {partie} » inconnu dans `sample={ident}` : choisir parmi {groupes}")
+        if partie not in pages:
+            erreur(
+                f"page « {partie} » inconnue dans `sample={ident}` : prendre le nom d'une page "
+                "de docs/software/arduino/ (dernier segment du chemin, sans .md)"
+            )
             continue
         if ident in vus:
             erreur(

@@ -2,9 +2,14 @@ import contextlib
 import importlib.util
 import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from croquis_en_ligne import MOTIF_ID_SAMPLE  # noqa: E402
 
 SCRIPT = Path(__file__).resolve().parents[1] / "check-arduino-examples.py"
 spec = importlib.util.spec_from_file_location("check_arduino_examples", SCRIPT)
@@ -533,10 +538,13 @@ class TestListeAttenteSample(unittest.TestCase):
         lignes = [l.strip() for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
         self.assertTrue(lignes)
         self.assertEqual(len(lignes), len(set(lignes)))
-        groupes = {"batterie", "ble", "boussole", "carte", "distance", "ecran", "environnement", "io", "lumiere", "microphone", "mouvement", "premiers-programmes", "stockage"}
         for ident in lignes:
-            self.assertRegex(ident, r"^[a-z0-9-]+/[a-z0-9-]+$")
-            self.assertIn(ident.split("/")[0], groupes)
+            self.assertRegex(ident, MOTIF_ID_SAMPLE.pattern)
+
+    def test_future_group_accepted(self):
+        # Un groupe futur (activites/<nom>) est accepté : seul le format compte.
+        self.assertRegex("activites/snake", MOTIF_ID_SAMPLE.pattern)
+        self.assertNotRegex("ECRAN/EcranJauge", MOTIF_ID_SAMPLE.pattern)
 
 
 if __name__ == "__main__":

@@ -403,11 +403,11 @@ function ControlesOuTelechargement({ id, href, confirmation }) {
 // est proposé, sans question : le texte s'affiche avant le lien.
 export default function EssayerExemple({ id, source = 'bibliotheque', confirmation }) {
   const href = useBaseUrl(urlBin(String(id), source) ?? '');
-  if (!idValide(id, source)) {
-    return <p className={styles.erreur}>Exemple inconnu : {String(id)}</p>;
-  }
   if (!sourceValide(source)) {
     return <p className={styles.erreur}>Source d'exemple inconnue : {String(source)}</p>;
+  }
+  if (!idValide(id, source)) {
+    return <p className={styles.erreur}>Exemple inconnu : {String(id)}</p>;
   }
   return (
     <div className={styles.essayer}>

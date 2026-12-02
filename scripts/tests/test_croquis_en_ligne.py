@@ -29,7 +29,6 @@ spec.loader.exec_module(check)
 
 PAGE = Path("docs/software/arduino/page.md")
 CROQUIS = "void setup() {\n  pinMode(LED_RED, OUTPUT);\n}\n\nvoid loop() {\n  delay(500);\n}\n"
-GROUPES = ("CAPTEURS", "ECRAN", "PREMIERS", "CARTE", "BOUTONS", "BUZZER")
 
 
 def bloc_md(meta="", code=CROQUIS, langage="cpp", indent="", cloture="```"):
@@ -64,7 +63,7 @@ class TestReperage(unittest.TestCase):
         self.assertFalse(b.complet)
 
     def test_file_include_is_not_inline(self):
-        texte = "```cpp file=.external/arduino-steami-sample/examples/CAPTEURS/Distance/Distance.ino\n```\n"
+        texte = "```cpp file=.external/arduino-steami-sample/examples/distance/distance/distance.ino\n```\n"
         self.assertEqual(blocs(texte), [])
 
     def test_other_languages_ignored_even_with_norun(self):
@@ -72,19 +71,19 @@ class TestReperage(unittest.TestCase):
         self.assertEqual(blocs(texte), [])
 
     def test_meta_sample_and_title(self):
-        (b,) = blocs(bloc_md(meta='title="Mon croquis" sample=PREMIERS/ClignoterLed'))
-        self.assertEqual(b.id_sample, "PREMIERS/ClignoterLed")
+        (b,) = blocs(bloc_md(meta='title="Mon croquis" sample=premier-essai/clignoter-led'))
+        self.assertEqual(b.id_sample, "premier-essai/clignoter-led")
         self.assertFalse(b.norun)
-        self.assertEqual(b.meta, 'title="Mon croquis" sample=PREMIERS/ClignoterLed')
+        self.assertEqual(b.meta, 'title="Mon croquis" sample=premier-essai/clignoter-led')
 
     def test_meta_without_sample_keeps_the_rest(self):
         m = croquis_en_ligne.meta_sans_sample
-        self.assertEqual(m("sample=PREMIERS/A"), "")
+        self.assertEqual(m("sample=premier-essai/a"), "")
         self.assertEqual(
-            m('title="Mon croquis" showLineNumbers sample=PREMIERS/A {1-3}'),
+            m('title="Mon croquis" showLineNumbers sample=premier-essai/a {1-3}'),
             'title="Mon croquis" showLineNumbers {1-3}',
         )
-        self.assertEqual(m('sample="PREMIERS/A" title="sample=X/Y"'), 'title="sample=X/Y"')
+        self.assertEqual(m('sample="premier-essai/a" title="sample=X/Y"'), 'title="sample=X/Y"')
         self.assertEqual(m('title="a  b"'), 'title="a  b"')
 
     def test_same_code_ignores_the_sample_header_and_line_endings(self):
@@ -118,9 +117,9 @@ class TestReperage(unittest.TestCase):
         self.assertEqual(b.ligne_debut, 3)
 
     def test_crlf(self):
-        (b,) = blocs(bloc_md(meta="sample=PREMIERS/Nom").replace("\n", "\r\n"))
+        (b,) = blocs(bloc_md(meta="sample=premier-essai/nom").replace("\n", "\r\n"))
         self.assertEqual(b.code, CROQUIS)
-        self.assertEqual(b.id_sample, "PREMIERS/Nom")
+        self.assertEqual(b.id_sample, "premier-essai/nom")
 
     def test_unclosed_block_runs_to_end(self):
         texte = "```cpp\n" + CROQUIS
@@ -161,16 +160,10 @@ class TestVerifier(unittest.TestCase):
         self.assertEqual(verifier(bloc_md(meta="norun")), ([], []))
 
     def test_valid_sample_is_announced(self):
-        erreurs, attente = verifier(bloc_md(meta="sample=PREMIERS/ClignoterLed"))
+        erreurs, attente = verifier(bloc_md(meta="sample=premier-essai/clignoter-led"))
         self.assertEqual(erreurs, [])
         self.assertEqual(len(attente), 1)
-        self.assertEqual(attente[0].id_sample, "PREMIERS/ClignoterLed")
-
-    def test_every_group_accepted(self):
-        for groupe in GROUPES:
-            with self.subTest(groupe=groupe):
-                erreurs, _ = verifier(bloc_md(meta=f"sample={groupe}/Nom_2"))
-                self.assertEqual(erreurs, [])
+        self.assertEqual(attente[0].id_sample, "premier-essai/clignoter-led")
 
     def test_new_format_ids_accepted(self):
         for ident in ("ecran/boussole", "premier-essai/led-rouge", "ble/scan-2"):
@@ -198,41 +191,45 @@ class TestVerifier(unittest.TestCase):
         self.assertTrue({"ecran", "boussole", "ble", "premier-essai"} <= pages)
         self.assertNotIn("index.md", pages)
 
-    def test_id_sample_valide_accepts_both_formats(self):
+    def test_id_sample_valide_refuses_old_format(self):
         v = croquis_en_ligne.id_sample_valide
         self.assertTrue(v("ecran/jauge"))
-        self.assertTrue(v("ECRAN/EcranJauge"))
+        self.assertFalse(v("ECRAN/EcranJauge"))
+        self.assertFalse(v("PREMIERS/ClignoterLed"))
         self.assertFalse(v("ecran/Jauge"))
         self.assertFalse(v("ecran"))
+        self.assertFalse(hasattr(croquis_en_ligne, "GROUPES_ANCIENS"))
+        self.assertFalse(hasattr(croquis_en_ligne, "MOTIF_ID_ANCIEN"))
 
-    def test_malformed_ids(self):
-        for ident in ("", "PREMIERS", "premiers/Nom", "PREMIERS/Nom-tiret", "PREMIERS/a/b", "PREMIERS/"):
+    def test_old_format_sample_refused(self):
+        for ident in ("ECRAN/EcranJauge", "PREMIERS/ClignoterLed", "CARTE/Serie"):
             with self.subTest(ident=ident):
                 erreurs, attente = verifier(bloc_md(meta=f"sample={ident}"))
                 self.assertEqual(len(erreurs), 1, erreurs)
-                self.assertIn("GROUPE/Nom", erreurs[0])
+                self.assertIn("mal formé", erreurs[0])
+                self.assertNotIn("GROUPE", erreurs[0])
                 self.assertEqual(attente, [])
 
-    def test_unknown_group(self):
-        erreurs, attente = verifier(bloc_md(meta="sample=RADIO/Balise"))
-        self.assertEqual(len(erreurs), 1)
-        self.assertIn("RADIO", erreurs[0])
-        for groupe in GROUPES:
-            self.assertIn(groupe, erreurs[0])
-        self.assertEqual(attente, [])
+    def test_malformed_ids(self):
+        for ident in ("", "premier-essai", "premier-essai/Nom", "premier-essai/nom_2", "premier-essai/a/b", "premier-essai/"):
+            with self.subTest(ident=ident):
+                erreurs, attente = verifier(bloc_md(meta=f"sample={ident}"))
+                self.assertEqual(len(erreurs), 1, erreurs)
+                self.assertIn("page/exemple", erreurs[0])
+                self.assertEqual(attente, [])
 
     def test_same_id_twice(self):
-        texte = bloc_md(meta="sample=CARTE/Double") + "\n" + bloc_md(meta="sample=CARTE/Double")
+        texte = bloc_md(meta="sample=carte/double") + "\n" + bloc_md(meta="sample=carte/double")
         erreurs, attente = verifier(texte)
         self.assertEqual(len(erreurs), 1)
-        self.assertIn("CARTE/Double", erreurs[0])
+        self.assertIn("carte/double", erreurs[0])
         self.assertIn(f"{PAGE}:1", erreurs[0])
         self.assertIn(f"{PAGE}:11", erreurs[0])
         self.assertEqual(len(attente), 1)
 
     def test_same_id_on_two_pages(self):
-        b = blocs(bloc_md(meta="sample=CARTE/Double"), Path("docs/a.md")) + blocs(
-            bloc_md(meta="sample=CARTE/Double"), Path("docs/b.md")
+        b = blocs(bloc_md(meta="sample=carte/double"), Path("docs/a.md")) + blocs(
+            bloc_md(meta="sample=carte/double"), Path("docs/b.md")
         )
         erreurs, _ = check.verifier(b, set())
         self.assertEqual(len(erreurs), 1)
@@ -240,21 +237,21 @@ class TestVerifier(unittest.TestCase):
         self.assertIn("docs/b.md:1", erreurs[0])
 
     def test_id_already_in_sample_at_pinned_tag(self):
-        erreurs, attente = verifier(bloc_md(meta="sample=CAPTEURS/Distance"), au_tag={"CAPTEURS/Distance"})
+        erreurs, attente = verifier(bloc_md(meta="sample=distance/distance"), au_tag={"distance/distance"})
         self.assertEqual(len(erreurs), 1)
-        self.assertIn("CAPTEURS/Distance", erreurs[0])
-        self.assertIn("file=.external/arduino-steami-sample/examples/CAPTEURS/Distance/Distance.ino", erreurs[0])
+        self.assertIn("distance/distance", erreurs[0])
+        self.assertIn("file=.external/arduino-steami-sample/examples/distance/distance/distance.ino", erreurs[0])
         self.assertIn("https://github.com/steamicc/arduino-steami-sample", erreurs[0])
         self.assertEqual(attente, [])
 
     def test_sample_and_norun_together(self):
-        erreurs, attente = verifier(bloc_md(meta="sample=PREMIERS/Nom norun"))
+        erreurs, attente = verifier(bloc_md(meta="sample=premier-essai/nom norun"))
         self.assertEqual(len(erreurs), 1)
         self.assertIn("norun", erreurs[0])
         self.assertEqual(attente, [])
 
     def test_sample_on_incomplete_block(self):
-        erreurs, attente = verifier(bloc_md(meta="sample=PREMIERS/Nom", code="Serial.println(1);\n"))
+        erreurs, attente = verifier(bloc_md(meta="sample=premier-essai/nom", code="Serial.println(1);\n"))
         self.assertEqual(len(erreurs), 1)
         self.assertIn("setup(", erreurs[0])
         self.assertEqual(attente, [])
@@ -273,10 +270,12 @@ class TestMain(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.dossier = Path(self._tmp.name)
         self.docs = self.dossier / "docs"
-        self.docs.mkdir()
+        (self.docs / "software" / "arduino").mkdir(parents=True)
+        for page in ("premier-essai", "distance", "carte"):
+            (self.docs / "software" / "arduino" / f"{page}.md").write_text("# P\n", encoding="utf-8")
         self.sample = self.dossier / "sample"
-        (self.sample / "examples" / "CAPTEURS" / "Distance").mkdir(parents=True)
-        (self.sample / "examples" / "CAPTEURS" / "Distance" / "Distance.ino").write_text(
+        (self.sample / "examples" / "distance" / "distance").mkdir(parents=True)
+        (self.sample / "examples" / "distance" / "distance" / "distance.ino").write_text(
             CROQUIS, encoding="utf-8"
         )
         git(self.sample, "init", "-q")
@@ -305,17 +304,16 @@ class TestMain(unittest.TestCase):
         return code, sortie.getvalue(), erreur.getvalue()
 
     def test_ok_and_pending_counted(self):
-        self.page(bloc_md(meta="sample=PREMIERS/Un") + "\n" + bloc_md(meta="sample=PREMIERS/Deux")
+        self.page(bloc_md(meta="sample=premier-essai/un") + "\n" + bloc_md(meta="sample=premier-essai/deux")
                   + "\n" + bloc_md(meta="norun"))
         code, sortie, erreur = self.lancer()
         self.assertEqual(code, 0, erreur)
-        self.assertIn("PREMIERS/Un", sortie)
-        self.assertIn("PREMIERS/Deux", sortie)
+        self.assertIn("premier-essai/un", sortie)
+        self.assertIn("premier-essai/deux", sortie)
         self.assertIn("2 en attente", sortie)
 
     def test_new_format_page_read_from_the_pages_folder(self):
         arduino = self.docs / "software" / "arduino"
-        arduino.mkdir(parents=True)
         (arduino / "ecran.md").write_text("# Écran\n", encoding="utf-8")
         self.page(bloc_md(meta="sample=ecran/boussole") + "\n" + bloc_md(meta="sample=radio/balise"))
         code, sortie, erreur = self.lancer()
@@ -324,7 +322,7 @@ class TestMain(unittest.TestCase):
         self.assertNotIn("ecran/boussole", erreur)
 
     def test_github_notice_annotation(self):
-        self.page(bloc_md(meta="sample=PREMIERS/Un"))
+        self.page(bloc_md(meta="sample=premier-essai/un"))
         code, sortie, _ = self.lancer(env={"GITHUB_ACTIONS": "true"})
         self.assertEqual(code, 0)
         self.assertIn("::notice file=docs/page.md,line=1::", sortie)
@@ -342,7 +340,7 @@ class TestMain(unittest.TestCase):
         self.assertIn("::error file=docs/page.md,line=1::", sortie)
 
     def test_id_present_in_sample_clone_fails(self):
-        self.page(bloc_md(meta="sample=CAPTEURS/Distance"))
+        self.page(bloc_md(meta="sample=distance/distance"))
         code, _, erreur = self.lancer()
         self.assertEqual(code, 1)
         self.assertIn("v1.0.1", erreur)
@@ -361,7 +359,7 @@ class TestMain(unittest.TestCase):
         self.assertIn("npm run prebuild", erreur)
 
     def test_not_pinned_skips_sample(self):
-        self.page(bloc_md(meta="sample=CAPTEURS/Distance"))
+        self.page(bloc_md(meta="sample=distance/distance"))
         code, sortie, erreur = self.lancer("--epingle-sample", str(self.dossier / "absent.json"),
                                            "--sample", str(self.dossier / "absent"))
         self.assertEqual(code, 0, erreur)
@@ -431,7 +429,7 @@ class TestRobotSample(unittest.TestCase):
         git(self.dossier, "init", "-q", "--bare", "-b", "main", str(self.origine))
         graine = self.dossier / "graine"
         git(self.dossier, "clone", "-q", str(self.origine), str(graine))
-        self.ecrire(graine, "examples/CAPTEURS/Distance/Distance.ino", CROQUIS)
+        self.ecrire(graine, "examples/distance/distance/distance.ino", CROQUIS)
         git(graine, "add", ".")
         git(graine, "commit", "-q", "-m", "init")
         git(graine, "tag", "v1.0.1")
@@ -500,24 +498,24 @@ class TestRobotSample(unittest.TestCase):
     # Ajout
 
     def test_one_commit_per_sketch_with_wiki_header(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"), bloc_md("sample=CARTE/Serie", CROQUIS_2))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"), bloc_md("sample=carte/serie", CROQUIS_2))
         clone = self.cloner()
         code, out, err, sorties = self.lancer(clone)
         self.assertEqual(code, 0, err)
         self.assertEqual(git_sortie(clone, "branch", "--show-current").strip(), BRANCHE_ROBOT)
         self.assertEqual(
             self.sujets(clone, "origin/main..HEAD"),
-            ["feat(premiers): Add ClignoterLed from the wiki.", "feat(carte): Add Serie from the wiki."],
+            ["feat(premier-essai): Add clignoter-led from the wiki.", "feat(carte): Add serie from the wiki."],
         )
-        self.assertEqual(self.fichier(clone, "PREMIERS/ClignoterLed"), entete() + CROQUIS)
-        self.assertEqual(self.fichier(clone, "CARTE/Serie"), entete() + CROQUIS_2)
+        self.assertEqual(self.fichier(clone, "premier-essai/clignoter-led"), entete() + CROQUIS)
+        self.assertEqual(self.fichier(clone, "carte/serie"), entete() + CROQUIS_2)
         self.assertEqual(sorties["pousser"], "true")
-        self.assertEqual(sorties["croquis"], "PREMIERS/ClignoterLed CARTE/Serie")
-        self.assertIn("PREMIERS/ClignoterLed", out)
+        self.assertEqual(sorties["croquis"], "premier-essai/clignoter-led carte/serie")
+        self.assertIn("premier-essai/clignoter-led", out)
 
     def test_header_format_matches_published_sketches(self):
         """Même en-tête que les croquis déjà publiés (retiré à l'affichage par remark-code-file)."""
-        publie = (RACINE / ".external/arduino-steami-sample/examples/CAPTEURS/Distance/Distance.ino")
+        publie = (RACINE / ".external/arduino-steami-sample/examples/distance/distance/distance.ino")
         if not publie.is_file():
             self.skipTest("clone du sample absent : lancer npm run prebuild")
         premiere = publie.read_text(encoding="utf-8").split("\n", 2)
@@ -529,23 +527,23 @@ class TestRobotSample(unittest.TestCase):
         )
 
     def test_title_falls_back_to_first_heading(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"), titre=None)
+        self.page(bloc_md("sample=premier-essai/clignoter-led"), titre=None)
         clone = self.cloner()
         code, _, err, _ = self.lancer(clone)
         self.assertEqual(code, 0, err)
-        self.assertEqual(self.fichier(clone, "PREMIERS/ClignoterLed"), entete("Premiers pas") + CROQUIS)
+        self.assertEqual(self.fichier(clone, "premier-essai/clignoter-led"), entete("Premiers pas") + CROQUIS)
 
     def test_quoted_title(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"), titre="title: 'Écran : jauge'")
+        self.page(bloc_md("sample=premier-essai/clignoter-led"), titre="title: 'Écran : jauge'")
         clone = self.cloner()
         self.assertEqual(self.lancer(clone)[0], 0)
-        self.assertEqual(self.fichier(clone, "PREMIERS/ClignoterLed"), entete("Écran : jauge") + CROQUIS)
+        self.assertEqual(self.fichier(clone, "premier-essai/clignoter-led"), entete("Écran : jauge") + CROQUIS)
 
     def test_pr_body_lists_sketches_and_pages(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         clone = self.cloner()
         self.lancer(clone)
-        self.assertIn("`PREMIERS/ClignoterLed`", self.corps)
+        self.assertIn("`premier-essai/clignoter-led`", self.corps)
         self.assertIn(f"https://github.com/steamicc/wiki_steami/blob/main/{PAGE_ROBOT}", self.corps)
         self.assertIn("norun", self.corps)
 
@@ -561,34 +559,34 @@ class TestRobotSample(unittest.TestCase):
 
     def test_sketch_already_on_sample_main_is_ignored(self):
         # Fusionné dans le sample après le tag épinglé : en attente de la release.
-        self.ecrire(self.graine, "examples/PREMIERS/ClignoterLed/ClignoterLed.ino", "// corrigé\n" + CROQUIS)
+        self.ecrire(self.graine, "examples/premier-essai/clignoter-led/clignoter-led.ino", "// corrigé\n" + CROQUIS)
         git(self.graine, "add", ".")
-        git(self.graine, "commit", "-q", "-m", "feat(premiers): Add ClignoterLed from the wiki. (#9)")
+        git(self.graine, "commit", "-q", "-m", "feat(premier-essai): Add clignoter-led from the wiki. (#9)")
         git(self.graine, "push", "-q", "origin", "HEAD:refs/heads/main")
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"), bloc_md("sample=PREMIERS/Serie", CROQUIS_2))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"), bloc_md("sample=premier-essai/serie", CROQUIS_2))
         clone = self.cloner()
         code, out, err, sorties = self.lancer(clone)
         self.assertEqual(code, 0, err)
-        self.assertEqual(self.sujets(clone, "origin/main..HEAD"), ["feat(premiers): Add Serie from the wiki."])
-        self.assertEqual(sorties["croquis"], "PREMIERS/Serie")
+        self.assertEqual(self.sujets(clone, "origin/main..HEAD"), ["feat(premier-essai): Add serie from the wiki."])
+        self.assertEqual(sorties["croquis"], "premier-essai/serie")
         # Le croquis de main n'est pas remplacé.
-        self.assertEqual(self.fichier(clone, "PREMIERS/ClignoterLed"), "// corrigé\n" + CROQUIS)
+        self.assertEqual(self.fichier(clone, "premier-essai/clignoter-led"), "// corrigé\n" + CROQUIS)
 
     def test_block_changed_after_merge_into_sample_main_is_reported(self):
         # PR du robot fusionnée dans le sample, pas encore publiée ; le bloc du
         # wiki change ensuite : le robot ne remplace pas le croquis de main,
         # mais signale l'écart (sinon la PR d'épinglage efface la modification).
-        self.ecrire(self.graine, "examples/PREMIERS/ClignoterLed/ClignoterLed.ino", entete() + CROQUIS)
+        self.ecrire(self.graine, "examples/premier-essai/clignoter-led/clignoter-led.ino", entete() + CROQUIS)
         git(self.graine, "add", ".")
         git(self.graine, "commit", "-q", "-m", "feat(examples): Add the wiki sketches. (#9)")
         git(self.graine, "push", "-q", "origin", "HEAD:refs/heads/main")
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed", CROQUIS.replace("500", "250")))
+        self.page(bloc_md("sample=premier-essai/clignoter-led", CROQUIS.replace("500", "250")))
         clone = self.cloner()
         code, out, err, sorties = self.lancer(clone)
         self.assertEqual(code, 0, err)
         self.assertEqual(sorties["pousser"], "false")
         (avertissement,) = [l for l in out.splitlines() if l.startswith("Attention")]
-        self.assertIn("PREMIERS/ClignoterLed", avertissement)
+        self.assertIn("premier-essai/clignoter-led", avertissement)
         self.assertIn(f"{PAGE_ROBOT}:", avertissement)
         self.assertIn("arduino-steami-sample", avertissement)
         # Sous GitHub Actions : annotation.
@@ -598,42 +596,42 @@ class TestRobotSample(unittest.TestCase):
                 self.robot.main(["--pages", str(self.docs), "--sample", str(self.cloner()),
                                  "--epingle-sample", str(self.epingle)])
         self.assertIn("::warning::", out2.getvalue())
-        self.assertIn("PREMIERS/ClignoterLed", out2.getvalue())
+        self.assertIn("premier-essai/clignoter-led", out2.getvalue())
 
     def test_same_block_on_sample_main_is_not_reported(self):
-        self.ecrire(self.graine, "examples/PREMIERS/ClignoterLed/ClignoterLed.ino", entete() + CROQUIS)
+        self.ecrire(self.graine, "examples/premier-essai/clignoter-led/clignoter-led.ino", entete() + CROQUIS)
         git(self.graine, "add", ".")
         git(self.graine, "commit", "-q", "-m", "x")
         git(self.graine, "push", "-q", "origin", "HEAD:refs/heads/main")
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         code, out, err, _ = self.lancer(self.cloner())
         self.assertEqual(code, 0, err)
         self.assertNotIn("Attention", out)
 
     def test_all_on_main_means_nothing_to_push(self):
-        self.ecrire(self.graine, "examples/PREMIERS/ClignoterLed/ClignoterLed.ino", CROQUIS)
+        self.ecrire(self.graine, "examples/premier-essai/clignoter-led/clignoter-led.ino", CROQUIS)
         git(self.graine, "add", ".")
         git(self.graine, "commit", "-q", "-m", "x")
         git(self.graine, "push", "-q", "origin", "HEAD:refs/heads/main")
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         code, _, err, sorties = self.lancer(self.cloner())
         self.assertEqual(code, 0, err)
         self.assertEqual(sorties["pousser"], "false")
 
     def test_invalid_pages_fail_without_commit(self):
         # Id déjà publié au tag épinglé : le lint du wiki le refuse, le robot aussi.
-        self.page(bloc_md("sample=CAPTEURS/Distance"), bloc_md("sample=PREMIERS/Serie", CROQUIS_2))
+        self.page(bloc_md("sample=distance/distance"), bloc_md("sample=premier-essai/serie", CROQUIS_2))
         clone = self.cloner()
         code, _, err, sorties = self.lancer(clone)
         self.assertEqual(code, 1)
-        self.assertIn("CAPTEURS/Distance", err)
+        self.assertIn("distance/distance", err)
         self.assertIn("lint:inline-sketches", err)
         self.assertNotEqual(sorties.get("pousser"), "true")
         self.assertEqual(git_sortie(clone, "rev-parse", "HEAD"), git_sortie(clone, "rev-parse", "origin/main"))
 
     def test_pinned_tag_missing_from_clone_fails(self):
         self.epingle.write_text(json.dumps({"version": "v9.9.9"}), encoding="utf-8")
-        self.page(bloc_md("sample=PREMIERS/Serie"))
+        self.page(bloc_md("sample=premier-essai/serie"))
         code, _, err, _ = self.lancer(self.cloner())
         self.assertEqual(code, 1)
         self.assertIn("v9.9.9", err)
@@ -641,7 +639,7 @@ class TestRobotSample(unittest.TestCase):
     # Rejeu (Review Focus 5)
 
     def test_replay_with_open_pr_adds_nothing(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         premier = self.cloner()
         self.lancer(premier)
         self.pousser(premier)
@@ -652,18 +650,18 @@ class TestRobotSample(unittest.TestCase):
         self.assertEqual(sorties["pousser"], "false")
         self.assertEqual(git_sortie(second, "rev-parse", "HEAD"), avant)
         self.assertEqual(self.sujets(second, "origin/main..HEAD"),
-                         ["feat(premiers): Add ClignoterLed from the wiki."])
+                         ["feat(premier-essai): Add clignoter-led from the wiki."])
         # Toujours la liste complète pour le corps de la PR.
-        self.assertEqual(sorties["croquis"], "PREMIERS/ClignoterLed")
+        self.assertEqual(sorties["croquis"], "premier-essai/clignoter-led")
 
     def test_open_pr_updated_when_page_changes(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         premier = self.cloner()
         self.lancer(premier)
         self.pousser(premier)
         avant = git_sortie(self.origine, "rev-parse", BRANCHE_ROBOT).strip()
         # La page change pendant que la PR est ouverte, et un croquis s'ajoute.
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed", CROQUIS_2), bloc_md("sample=PREMIERS/Autre"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led", CROQUIS_2), bloc_md("sample=premier-essai/autre"))
         second = self.cloner()
         code, _, err, sorties = self.lancer(second, "--reprendre")
         self.assertEqual(code, 0, err)
@@ -672,80 +670,80 @@ class TestRobotSample(unittest.TestCase):
         self.assertEqual(git_sortie(second, "merge-base", "--is-ancestor", avant, "HEAD"), "")
         self.assertEqual(
             self.sujets(second, f"{avant}..HEAD"),
-            ["feat(premiers): Update ClignoterLed from the wiki.", "feat(premiers): Add Autre from the wiki."],
+            ["feat(premier-essai): Update clignoter-led from the wiki.", "feat(premier-essai): Add autre from the wiki."],
         )
-        self.assertEqual(self.fichier(second, "PREMIERS/ClignoterLed"), entete() + CROQUIS_2)
-        self.assertEqual(sorties["croquis"], "PREMIERS/ClignoterLed PREMIERS/Autre")
+        self.assertEqual(self.fichier(second, "premier-essai/clignoter-led"), entete() + CROQUIS_2)
+        self.assertEqual(sorties["croquis"], "premier-essai/clignoter-led premier-essai/autre")
         # Rejouer encore : rien de plus.
         self.pousser(second)
         troisieme = self.cloner()
         self.assertEqual(self.lancer(troisieme, "--reprendre")[3]["pousser"], "false")
 
     def test_human_fix_on_the_pr_is_kept(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         premier = self.cloner()
         self.lancer(premier)
         corrige = entete() + "// corrigé dans la PR\n" + CROQUIS
-        self.ecrire(premier, "examples/PREMIERS/ClignoterLed/ClignoterLed.ino", corrige)
-        git(premier, "commit", "-q", "-am", "fix(premiers): Compile ClignoterLed.")
+        self.ecrire(premier, "examples/premier-essai/clignoter-led/clignoter-led.ino", corrige)
+        git(premier, "commit", "-q", "-am", "fix(premier-essai): Compile clignoter-led.")
         self.pousser(premier)
         # Autre modification de docs/ : la page de ce croquis n'a pas changé.
         second = self.cloner()
         code, _, err, sorties = self.lancer(second, "--reprendre")
         self.assertEqual(code, 0, err)
         self.assertEqual(sorties["pousser"], "false")
-        self.assertEqual(self.fichier(second, "PREMIERS/ClignoterLed"), corrige)
+        self.assertEqual(self.fichier(second, "premier-essai/clignoter-led"), corrige)
 
     def test_reprendre_needs_the_remote_branch(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         code, _, err, _ = self.lancer(self.cloner(), "--reprendre")
         self.assertEqual(code, 1)
         self.assertIn(BRANCHE_ROBOT, err)
 
     def test_without_open_pr_starts_again_from_main(self):
         # Ancienne branche d'une PR fusionnée (squash) ou fermée : on repart de main.
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"))
         premier = self.cloner()
         self.lancer(premier)
         self.pousser(premier)
-        self.page(bloc_md("sample=PREMIERS/Autre"))
+        self.page(bloc_md("sample=premier-essai/autre"))
         second = self.cloner()
         code, _, err, sorties = self.lancer(second)
         self.assertEqual(code, 0, err)
         self.assertEqual(sorties["pousser"], "true")
         self.assertEqual(git_sortie(second, "merge-base", "HEAD", "origin/main"),
                          git_sortie(second, "rev-parse", "origin/main"))
-        self.assertEqual(self.sujets(second, "origin/main..HEAD"), ["feat(premiers): Add Autre from the wiki."])
+        self.assertEqual(self.sujets(second, "origin/main..HEAD"), ["feat(premier-essai): Add autre from the wiki."])
 
     def test_sketch_no_longer_marked_is_reported(self):
-        self.page(bloc_md("sample=PREMIERS/ClignoterLed"), bloc_md("sample=PREMIERS/Autre", CROQUIS_2))
+        self.page(bloc_md("sample=premier-essai/clignoter-led"), bloc_md("sample=premier-essai/autre", CROQUIS_2))
         premier = self.cloner()
         self.lancer(premier)
         self.pousser(premier)
-        self.page(bloc_md("sample=PREMIERS/Autre", CROQUIS_2), bloc_md("norun"))
+        self.page(bloc_md("sample=premier-essai/autre", CROQUIS_2), bloc_md("norun"))
         code, out, err, sorties = self.lancer(self.cloner(), "--reprendre")
         self.assertEqual(code, 0, err)
-        self.assertIn("PREMIERS/ClignoterLed", out)
+        self.assertIn("premier-essai/clignoter-led", out)
         self.assertIn("plus marqué", out)
-        self.assertEqual(sorties["croquis"], "PREMIERS/ClignoterLed PREMIERS/Autre")
+        self.assertEqual(sorties["croquis"], "premier-essai/clignoter-led premier-essai/autre")
         # Aucun commit, mais le corps change : le workflow doit quand même
         # mettre à jour la PR (voir test_open_pr_body_updated_without_push).
         self.assertEqual(sorties["pousser"], "false")
-        self.assertIn("| `PREMIERS/ClignoterLed` | no longer marked `sample=` in the wiki |", self.corps)
+        self.assertIn("| `premier-essai/clignoter-led` | no longer marked `sample=` in the wiki |", self.corps)
 
     # Boucle wiki -> sample -> wiki
 
     def test_page_converted_by_the_pin_opens_nothing(self):
         # Le croquis est publié au tag v1.0.2 et la page d'épinglage l'inclut :
         # le push de cette page sur main relance le robot, qui ne doit rien ouvrir.
-        self.ecrire(self.graine, "examples/PREMIERS/ClignoterLed/ClignoterLed.ino", entete() + CROQUIS)
+        self.ecrire(self.graine, "examples/premier-essai/clignoter-led/clignoter-led.ino", entete() + CROQUIS)
         git(self.graine, "add", ".")
         git(self.graine, "commit", "-q", "-m", "feat(examples): Add the wiki sketches. (#9)")
         git(self.graine, "tag", "v1.0.2")
         git(self.graine, "push", "-q", "origin", "HEAD:refs/heads/main", "--tags")
         self.epingle.write_text(json.dumps({"version": "v1.0.2"}), encoding="utf-8")
-        texte = ENTETE_PAGE + "# Premiers pas\n\n" + bloc_md("sample=PREMIERS/ClignoterLed")
-        convertie = charger_conversion().convertir_texte(texte, {"PREMIERS/ClignoterLed"})[0]
+        texte = ENTETE_PAGE + "# Premiers pas\n\n" + bloc_md("sample=premier-essai/clignoter-led")
+        convertie = charger_conversion().convertir_texte(texte, {"premier-essai/clignoter-led"})[0]
         (self.dossier / PAGE_ROBOT).write_text(convertie, encoding="utf-8")
         clone = self.cloner()
         code, out, err, sorties = self.lancer(clone)
@@ -907,13 +905,13 @@ class TestConversion(unittest.TestCase):
     def test_block_replaced_and_import_added_after_frontmatter(self):
         avant = "# Premiers programmes\n\nIntro.\n\n## LED\n\nTexte avant.\n\n"
         apres = "\nTexte après.\n"
-        texte = ENTETE_PAGE + avant + bloc_md("sample=PREMIERS/ClignoterLed") + apres
-        nouveau, convertis = self.convertir(texte, {"PREMIERS/ClignoterLed"})
+        texte = ENTETE_PAGE + avant + bloc_md("sample=premier-essai/clignoter-led") + apres
+        nouveau, convertis = self.convertir(texte, {"premier-essai/clignoter-led"})
         self.assertEqual(
             nouveau,
-            ENTETE_PAGE + IMPORT_ESSAYER + "\n\n" + avant + inclusion("PREMIERS/ClignoterLed") + apres,
+            ENTETE_PAGE + IMPORT_ESSAYER + "\n\n" + avant + inclusion("premier-essai/clignoter-led") + apres,
         )
-        self.assertEqual(convertis, ["PREMIERS/ClignoterLed"])
+        self.assertEqual(convertis, ["premier-essai/clignoter-led"])
 
     def test_new_format_block_replaced_by_its_inclusion(self):
         texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=ecran/boussole")
@@ -932,90 +930,90 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(self.convertir(texte, {"inconnue/x"}), (texte, []))
 
     def test_unpublished_block_left_untouched(self):
-        texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=PREMIERS/ClignoterLed") + "\nFin.\n"
-        nouveau, convertis = self.convertir(texte, {"PREMIERS/Autre"})
+        texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=premier-essai/clignoter-led") + "\nFin.\n"
+        nouveau, convertis = self.convertir(texte, {"premier-essai/autre"})
         self.assertEqual(nouveau, texte)
         self.assertEqual(convertis, [])
 
     def test_several_blocks_in_one_section_only_published_ones(self):
-        b1 = bloc_md("sample=CARTE/ToutesLesCartes")
-        b2 = bloc_md("sample=CARTE/PasEncore", code=CROQUIS_2)
-        b3 = bloc_md("sample=CARTE/MesDrivers", code=CROQUIS_2)
+        b1 = bloc_md("sample=carte/toutes-les-cartes")
+        b2 = bloc_md("sample=carte/pas-encore", code=CROQUIS_2)
+        b3 = bloc_md("sample=carte/mes-drivers", code=CROQUIS_2)
         texte = (
             ENTETE_PAGE + "# Carte\n\n## Section\n\nUn.\n\n" + b1 + "\nDeux.\n\n" + b2
             + "\nTrois.\n\n" + b3 + "\nQuatre.\n"
         )
-        nouveau, convertis = self.convertir(texte, {"CARTE/ToutesLesCartes", "CARTE/MesDrivers"})
+        nouveau, convertis = self.convertir(texte, {"carte/toutes-les-cartes", "carte/mes-drivers"})
         self.assertEqual(
             nouveau,
             ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# Carte\n\n## Section\n\nUn.\n\n"
-            + inclusion("CARTE/ToutesLesCartes") + "\nDeux.\n\n" + b2 + "\nTrois.\n\n"
-            + inclusion("CARTE/MesDrivers") + "\nQuatre.\n",
+            + inclusion("carte/toutes-les-cartes") + "\nDeux.\n\n" + b2 + "\nTrois.\n\n"
+            + inclusion("carte/mes-drivers") + "\nQuatre.\n",
         )
-        self.assertEqual(convertis, ["CARTE/ToutesLesCartes", "CARTE/MesDrivers"])
+        self.assertEqual(convertis, ["carte/toutes-les-cartes", "carte/mes-drivers"])
         self.assertEqual(nouveau.count(IMPORT_ESSAYER), 1)
 
     def test_blocks_in_release_tabs_keep_their_indentation(self):
         entete = "---\ntitle: Écran\n---\n\n" + IMPORTS_TABS + IMPORT_TOC + "\n# Écran\n\n## Jauge\n\n"
         onglet_1 = '<ReleaseTabs>\n<Release releases="v1a v1b">\n\nTexte V1a.\n\n'
-        b1 = bloc_md("sample=ECRAN/EcranJauge", indent="  ")
+        b1 = bloc_md("sample=ecran/ecran-jauge", indent="  ")
         onglet_2 = '\n  Suite V1a.\n\n</Release>\n<Release releases="v1c">\n\n'
-        b2 = bloc_md("sample=ECRAN/EcranGraphe", code=CROQUIS_2)
+        b2 = bloc_md("sample=ecran/ecran-graphe", code=CROQUIS_2)
         fin = "\n</Release>\n</ReleaseTabs>\n\nAprès les onglets.\n"
         texte = entete + onglet_1 + b1 + onglet_2 + b2 + fin
-        nouveau, _ = self.convertir(texte, {"ECRAN/EcranJauge", "ECRAN/EcranGraphe"})
+        nouveau, _ = self.convertir(texte, {"ecran/ecran-jauge", "ecran/ecran-graphe"})
         self.assertEqual(
             nouveau,
             "---\ntitle: Écran\n---\n\n" + IMPORTS_TABS + IMPORT_TOC + IMPORT_ESSAYER + "\n"
-            + "\n# Écran\n\n## Jauge\n\n" + onglet_1 + inclusion("ECRAN/EcranJauge", indent="  ")
-            + onglet_2 + inclusion("ECRAN/EcranGraphe") + fin,
+            + "\n# Écran\n\n## Jauge\n\n" + onglet_1 + inclusion("ecran/ecran-jauge", indent="  ")
+            + onglet_2 + inclusion("ecran/ecran-graphe") + fin,
         )
 
     def test_block_directly_followed_by_text_gets_a_blank_line(self):
         # Sans ligne vide, MDX lirait la balise et le texte comme un même paragraphe.
-        texte = ENTETE_PAGE + "# T\n\nTexte collé.\n" + bloc_md("sample=PREMIERS/JouerSon") + "Texte qui suit.\n"
-        nouveau, _ = self.convertir(texte, {"PREMIERS/JouerSon"})
+        texte = ENTETE_PAGE + "# T\n\nTexte collé.\n" + bloc_md("sample=premier-essai/jouer-son") + "Texte qui suit.\n"
+        nouveau, _ = self.convertir(texte, {"premier-essai/jouer-son"})
         self.assertEqual(
             nouveau,
             ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# T\n\nTexte collé.\n"
-            + inclusion("PREMIERS/JouerSon") + "\nTexte qui suit.\n",
+            + inclusion("premier-essai/jouer-son") + "\nTexte qui suit.\n",
         )
 
     def test_block_at_end_of_page_without_final_newline(self):
-        texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=PREMIERS/JouerSon").rstrip("\n")
-        nouveau, _ = self.convertir(texte, {"PREMIERS/JouerSon"})
+        texte = ENTETE_PAGE + "# T\n\n" + bloc_md("sample=premier-essai/jouer-son").rstrip("\n")
+        nouveau, _ = self.convertir(texte, {"premier-essai/jouer-son"})
         self.assertEqual(
             nouveau,
-            ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("PREMIERS/JouerSon").rstrip("\n"),
+            ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("premier-essai/jouer-son").rstrip("\n"),
         )
 
     def test_crlf_page_keeps_crlf_everywhere(self):
-        lf = ENTETE_PAGE + "# T\n\nAvant.\n\n" + bloc_md("sample=PREMIERS/LireBoutons") + "\nAprès.\n"
+        lf = ENTETE_PAGE + "# T\n\nAvant.\n\n" + bloc_md("sample=premier-essai/lire-boutons") + "\nAprès.\n"
         texte = lf.replace("\n", "\r\n")
-        nouveau, convertis = self.convertir(texte, {"PREMIERS/LireBoutons"})
+        nouveau, convertis = self.convertir(texte, {"premier-essai/lire-boutons"})
         attendu = (
             ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# T\n\nAvant.\n\n"
-            + inclusion("PREMIERS/LireBoutons") + "\nAprès.\n"
+            + inclusion("premier-essai/lire-boutons") + "\nAprès.\n"
         ).replace("\n", "\r\n")
         self.assertEqual(nouveau, attendu)
         self.assertEqual(nouveau.count("\n"), nouveau.count("\r\n"))
-        self.assertEqual(convertis, ["PREMIERS/LireBoutons"])
+        self.assertEqual(convertis, ["premier-essai/lire-boutons"])
 
     def test_mixed_line_endings_outside_the_block_are_kept(self):
         texte = (
-            ENTETE_PAGE + "# T\r\n\r\nAvant.\n\n" + bloc_md("sample=PREMIERS/LireBoutons")
+            ENTETE_PAGE + "# T\r\n\r\nAvant.\n\n" + bloc_md("sample=premier-essai/lire-boutons")
             + "\r\nAprès.\r\n"
         )
-        nouveau, _ = self.convertir(texte, {"PREMIERS/LireBoutons"})
-        self.assertTrue(nouveau.endswith("\n" + '<EssayerExemple id="PREMIERS/LireBoutons" source="sample" />\n\r\nAprès.\r\n'))
+        nouveau, _ = self.convertir(texte, {"premier-essai/lire-boutons"})
+        self.assertTrue(nouveau.endswith("\n" + '<EssayerExemple id="premier-essai/lire-boutons" source="sample" />\n\r\nAprès.\r\n'))
         self.assertIn("# T\r\n\r\nAvant.\n\n```cpp file=", nouveau)
 
     def test_import_added_once_with_existing_imports(self):
         texte = (
             "---\ntitle: T\n---\n\n" + IMPORTS_TABS + IMPORT_TOC + "\n<!-- cspell:ignore x -->\n\n# T\n\n"
-            + bloc_md("sample=CARTE/A") + "\n" + bloc_md("sample=CARTE/B", code=CROQUIS_2)
+            + bloc_md("sample=carte/a") + "\n" + bloc_md("sample=carte/b", code=CROQUIS_2)
         )
-        nouveau, _ = self.convertir(texte, {"CARTE/A", "CARTE/B"})
+        nouveau, _ = self.convertir(texte, {"carte/a", "carte/b"})
         self.assertTrue(
             nouveau.startswith(
                 "---\ntitle: T\n---\n\n" + IMPORTS_TABS + IMPORT_TOC + IMPORT_ESSAYER
@@ -1027,91 +1025,91 @@ class TestConversion(unittest.TestCase):
     def test_existing_import_not_duplicated(self):
         texte = (
             "---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n"
-            + bloc_md("sample=CARTE/A") + "\nFin.\n"
+            + bloc_md("sample=carte/a") + "\nFin.\n"
         )
-        nouveau, _ = self.convertir(texte, {"CARTE/A"})
+        nouveau, _ = self.convertir(texte, {"carte/a"})
         self.assertEqual(
             nouveau,
-            "---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("CARTE/A") + "\nFin.\n",
+            "---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("carte/a") + "\nFin.\n",
         )
 
     def test_import_without_frontmatter_goes_first(self):
-        texte = "# T\n\n" + bloc_md("sample=CARTE/A")
-        nouveau, _ = self.convertir(texte, {"CARTE/A"})
-        self.assertEqual(nouveau, IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("CARTE/A"))
+        texte = "# T\n\n" + bloc_md("sample=carte/a")
+        nouveau, _ = self.convertir(texte, {"carte/a"})
+        self.assertEqual(nouveau, IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("carte/a"))
 
     def test_frontmatter_after_byte_order_mark(self):
-        texte = "﻿---\ntitle: T\n---\n\n# T\n\n" + bloc_md("sample=CARTE/A")
-        nouveau, _ = self.convertir(texte, {"CARTE/A"})
+        texte = "﻿---\ntitle: T\n---\n\n# T\n\n" + bloc_md("sample=carte/a")
+        nouveau, _ = self.convertir(texte, {"carte/a"})
         self.assertEqual(
-            nouveau, "﻿---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("CARTE/A")
+            nouveau, "﻿---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("carte/a")
         )
 
     def test_frontmatter_not_followed_by_blank_line(self):
-        texte = "---\ntitle: T\n---\n# T\n\n" + bloc_md("sample=CARTE/A")
-        nouveau, _ = self.convertir(texte, {"CARTE/A"})
+        texte = "---\ntitle: T\n---\n# T\n\n" + bloc_md("sample=carte/a")
+        nouveau, _ = self.convertir(texte, {"carte/a"})
         self.assertEqual(
-            nouveau, "---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("CARTE/A")
+            nouveau, "---\ntitle: T\n---\n\n" + IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("carte/a")
         )
 
     def test_nothing_converted_leaves_page_and_imports_alone(self):
         texte = ENTETE_PAGE + "# T\n\n" + bloc_md("norun") + "\n" + bloc_md()
-        self.assertEqual(self.convertir(texte, {"CARTE/A"}), (texte, []))
+        self.assertEqual(self.convertir(texte, {"carte/a"}), (texte, []))
 
     def test_second_pass_changes_nothing(self):
         texte = (
-            ENTETE_PAGE + "# T\n\n" + bloc_md("sample=CARTE/A") + "\nEntre.\n\n"
-            + bloc_md("sample=CARTE/B", code=CROQUIS_2) + "\nFin.\n"
+            ENTETE_PAGE + "# T\n\n" + bloc_md("sample=carte/a") + "\nEntre.\n\n"
+            + bloc_md("sample=carte/b", code=CROQUIS_2) + "\nFin.\n"
         )
-        une_fois, _ = self.convertir(texte, {"CARTE/A", "CARTE/B"})
-        deux_fois, convertis = self.convertir(une_fois, {"CARTE/A", "CARTE/B"})
+        une_fois, _ = self.convertir(texte, {"carte/a", "carte/b"})
+        deux_fois, convertis = self.convertir(une_fois, {"carte/a", "carte/b"})
         self.assertEqual(deux_fois, une_fois)
         self.assertEqual(convertis, [])
 
     def test_norun_unclosed_invalid_and_duplicate_blocks_untouched(self):
-        norun = bloc_md("sample=CARTE/A norun")
+        norun = bloc_md("sample=carte/a norun")
         invalide = bloc_md("sample=carte/a_b")
-        premier = bloc_md("sample=CARTE/B")
-        doublon = bloc_md("sample=CARTE/B", code=CROQUIS_2)
-        non_ferme = "```cpp sample=CARTE/C\n" + CROQUIS
+        premier = bloc_md("sample=carte/b")
+        doublon = bloc_md("sample=carte/b", code=CROQUIS_2)
+        non_ferme = "```cpp sample=carte/c\n" + CROQUIS
         texte = ENTETE_PAGE + "# T\n\n" + norun + "\n" + invalide + "\n" + premier + "\n" + doublon + "\n" + non_ferme
-        nouveau, convertis = self.convertir(texte, {"CARTE/A", "carte/a_b", "CARTE/B", "CARTE/C"})
-        self.assertEqual(convertis, ["CARTE/B"])
+        nouveau, convertis = self.convertir(texte, {"carte/a", "carte/a_b", "carte/b", "carte/c"})
+        self.assertEqual(convertis, ["carte/b"])
         self.assertEqual(
             nouveau,
             ENTETE_PAGE + IMPORT_ESSAYER + "\n\n# T\n\n" + norun + "\n" + invalide + "\n"
-            + inclusion("CARTE/B") + "\n" + doublon + "\n" + non_ferme,
+            + inclusion("carte/b") + "\n" + doublon + "\n" + non_ferme,
         )
 
     def test_other_meta_and_fence_forms(self):
         # ~~~ et ```` sont des délimiteurs aussi ; le bloc converti prend la forme ```cpp.
-        tilde = bloc_md("sample=CARTE/A", langage="ino", cloture="~~~")
-        quatre = bloc_md('title="Mon croquis" sample=CARTE/B', cloture="````")
+        tilde = bloc_md("sample=carte/a", langage="ino", cloture="~~~")
+        quatre = bloc_md('title="Mon croquis" sample=carte/b', cloture="````")
         texte = "# T\n\n" + tilde + "\n" + quatre
-        nouveau, _ = self.convertir(texte, {"CARTE/A", "CARTE/B"})
+        nouveau, _ = self.convertir(texte, {"carte/a", "carte/b"})
         self.assertEqual(
             nouveau,
-            IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("CARTE/A") + "\n"
-            + inclusion("CARTE/B", meta='title="Mon croquis"'),
+            IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("carte/a") + "\n"
+            + inclusion("carte/b", meta='title="Mon croquis"'),
         )
 
     def test_title_line_numbers_and_highlights_kept_after_file(self):
         # La marque sample= ne change pas l'affichage : la conversion non plus.
         meta = 'title="Clignoter" showLineNumbers {1-3}'
-        texte = "# T\n\n" + bloc_md('title="Clignoter" showLineNumbers sample=PREMIERS/Clignoter {1-3}')
-        nouveau, _ = self.convertir(texte, {"PREMIERS/Clignoter"})
-        self.assertEqual(nouveau, IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("PREMIERS/Clignoter", meta=meta))
+        texte = "# T\n\n" + bloc_md('title="Clignoter" showLineNumbers sample=premier-essai/clignoter {1-3}')
+        nouveau, _ = self.convertir(texte, {"premier-essai/clignoter"})
+        self.assertEqual(nouveau, IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("premier-essai/clignoter", meta=meta))
         # remark-code-file.js lit file= puis garde le reste de la meta.
         (ligne,) = [l for l in nouveau.splitlines() if "file=" in l]
-        self.assertTrue(ligne.startswith("```cpp file=.external/arduino-steami-sample/examples/PREMIERS/"))
+        self.assertTrue(ligne.startswith("```cpp file=.external/arduino-steami-sample/examples/premier-essai/"))
         self.assertTrue(ligne.endswith(" " + meta))
 
     def test_converted_page_passes_both_lints(self):
         texte = (
-            ENTETE_PAGE + "# T\n\n## Clignoter\n\n" + bloc_md("sample=PREMIERS/ClignoterLed")
-            + "\n## Sons\n\n" + bloc_md("sample=PREMIERS/JouerSon", code=CROQUIS_2) + "\nFin.\n"
+            ENTETE_PAGE + "# T\n\n## Clignoter\n\n" + bloc_md("sample=premier-essai/clignoter-led")
+            + "\n## Sons\n\n" + bloc_md("sample=premier-essai/jouer-son", code=CROQUIS_2) + "\nFin.\n"
         )
-        nouveau, _ = self.convertir(texte, {"PREMIERS/ClignoterLed", "PREMIERS/JouerSon"})
+        nouveau, _ = self.convertir(texte, {"premier-essai/clignoter-led", "premier-essai/jouer-son"})
         # Plus aucun croquis en ligne : rien à marquer ni en attente.
         self.assertEqual(blocs(nouveau), [])
         spec_ex = importlib.util.spec_from_file_location(
@@ -1119,7 +1117,7 @@ class TestConversion(unittest.TestCase):
         )
         exemples = importlib.util.module_from_spec(spec_ex)
         spec_ex.loader.exec_module(exemples)
-        ids = {"PREMIERS/ClignoterLed", "PREMIERS/JouerSon"}
+        ids = {"premier-essai/clignoter-led", "premier-essai/jouer-son"}
         self.assertEqual(exemples.verifier_sample(ids, {PAGE: nouveau}, []), [])
 
 
@@ -1136,7 +1134,10 @@ class TestConversionFichiers(unittest.TestCase):
         self.attente = self.tmp / "a-documenter.txt"
         self.sortie = self.tmp / "sortie"
         (self.pages / "arduino").mkdir(parents=True)
-        for ident in ("PREMIERS/ClignoterLed", "CAPTEURS/Distance"):
+        (self.pages / "software" / "arduino").mkdir(parents=True)
+        for page in ("premier-essai", "distance"):
+            (self.pages / "software" / "arduino" / f"{page}.md").write_text("# P\n", encoding="utf-8")
+        for ident in ("premier-essai/clignoter-led", "distance/distance"):
             groupe, nom = ident.split("/")
             dossier = self.sample / "examples" / groupe / nom
             dossier.mkdir(parents=True)
@@ -1153,24 +1154,24 @@ class TestConversionFichiers(unittest.TestCase):
 
     def test_converts_pages_and_cleans_waiting_list(self):
         page = self.pages / "arduino" / "premiers.md"
-        contenu = (ENTETE_PAGE + "# T\r\n\r\n" + bloc_md("sample=PREMIERS/ClignoterLed")).encode("utf-8")
+        contenu = (ENTETE_PAGE + "# T\r\n\r\n" + bloc_md("sample=premier-essai/clignoter-led")).encode("utf-8")
         page.write_bytes(contenu)
         autre = self.pages / "arduino" / "autre.mdx"
-        autre_octets = ("# Autre\r\n\r\n" + bloc_md("sample=PREMIERS/PasEncore")).encode("utf-8")
+        autre_octets = ("# Autre\r\n\r\n" + bloc_md("sample=premier-essai/pas-encore")).encode("utf-8")
         autre.write_bytes(autre_octets)
-        self.attente.write_bytes(b"BOUTONS/LedsBoutons\r\nPREMIERS/ClignoterLed\r\nBUZZER/Melodie\r\n")
+        self.attente.write_bytes(b"io/leds-boutons\r\npremier-essai/clignoter-led\r\nio/melodie\r\n")
         code, sortie = self.lancer()
         self.assertEqual(code, 0, sortie)
-        self.assertIn(inclusion("PREMIERS/ClignoterLed").encode("utf-8"), page.read_bytes())
+        self.assertIn(inclusion("premier-essai/clignoter-led").encode("utf-8"), page.read_bytes())
         self.assertIn(IMPORT_ESSAYER.encode("utf-8"), page.read_bytes())
         # Fins de ligne et page non concernée intactes.
         self.assertTrue(page.read_bytes().startswith(ENTETE_PAGE.encode("utf-8")))
         self.assertEqual(autre.read_bytes(), autre_octets)
-        self.assertEqual(self.attente.read_bytes(), b"BOUTONS/LedsBoutons\r\nBUZZER/Melodie\r\n")
+        self.assertEqual(self.attente.read_bytes(), b"io/leds-boutons\r\nio/melodie\r\n")
         self.assertEqual(
-            self.sortie.read_text(encoding="utf-8"), "convertis=PREMIERS/ClignoterLed\ndifferents=\n"
+            self.sortie.read_text(encoding="utf-8"), "convertis=premier-essai/clignoter-led\ndifferents=\n"
         )
-        self.assertIn("PREMIERS/ClignoterLed", sortie)
+        self.assertIn("premier-essai/clignoter-led", sortie)
         self.assertIn("premiers.md", sortie)
         # Deuxième passage : aucun changement.
         octets = page.read_bytes()
@@ -1181,15 +1182,15 @@ class TestConversionFichiers(unittest.TestCase):
         self.assertEqual(self.sortie.read_text(encoding="utf-8"), "convertis=\ndifferents=\n")
 
     def test_waiting_list_untouched_when_not_listed_or_absent(self):
-        (self.pages / "arduino" / "p.md").write_text("# P\n\n" + bloc_md("sample=CAPTEURS/Distance"), encoding="utf-8")
+        (self.pages / "arduino" / "p.md").write_text("# P\n\n" + bloc_md("sample=distance/distance"), encoding="utf-8")
         code, sortie = self.lancer()
         self.assertEqual(code, 0, sortie)
         self.assertFalse(self.attente.exists())
-        self.attente.write_bytes(b"BUZZER/Melodie")
-        (self.pages / "arduino" / "q.md").write_text("# Q\n\n" + bloc_md("sample=PREMIERS/ClignoterLed"), encoding="utf-8")
+        self.attente.write_bytes(b"io/melodie")
+        (self.pages / "arduino" / "q.md").write_text("# Q\n\n" + bloc_md("sample=premier-essai/clignoter-led"), encoding="utf-8")
         code, sortie = self.lancer()
         self.assertEqual(code, 0, sortie)
-        self.assertEqual(self.attente.read_bytes(), b"BUZZER/Melodie")
+        self.assertEqual(self.attente.read_bytes(), b"io/melodie")
 
     def test_missing_sample_examples_is_an_error(self):
         code, sortie = self.lancer_sur(self.tmp / "absent")
@@ -1202,33 +1203,33 @@ class TestConversionFichiers(unittest.TestCase):
 
     def test_unpublished_block_announced_not_converted(self):
         page = self.pages / "arduino" / "p.md"
-        page.write_text("# P\n\n" + bloc_md("sample=CARTE/PasEncore"), encoding="utf-8")
+        page.write_text("# P\n\n" + bloc_md("sample=carte/pas-encore"), encoding="utf-8")
         avant = page.read_bytes()
         code, sortie = self.lancer()
         self.assertEqual(code, 0, sortie)
         self.assertEqual(page.read_bytes(), avant)
-        self.assertIn("CARTE/PasEncore", sortie)
+        self.assertIn("carte/pas-encore", sortie)
 
     def test_published_sketch_different_from_page_is_announced(self):
         # Croquis corrigé dans la PR du sample (ou nom déjà pris) : converti
         # quand même, mais signalé pour la relecture du diff.
         (self.pages / "arduino" / "p.md").write_text(
-            "# P\n\n" + bloc_md("sample=PREMIERS/ClignoterLed") + "\n"
-            + bloc_md("sample=CAPTEURS/Distance", code=CROQUIS_2),
+            "# P\n\n" + bloc_md("sample=premier-essai/clignoter-led") + "\n"
+            + bloc_md("sample=distance/distance", code=CROQUIS_2),
             encoding="utf-8",
         )
         with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
             code, sortie = self.lancer()
         self.assertEqual(code, 0, sortie)
         self.assertIn("::warning", sortie)
-        self.assertIn("CAPTEURS/Distance", sortie)
+        self.assertIn("distance/distance", sortie)
         avertissements = [l for l in sortie.splitlines() if "diffère" in l]
         self.assertEqual(len(avertissements), 2)  # texte et annotation, pour Distance seulement
-        self.assertTrue(all("CAPTEURS/Distance" in l for l in avertissements))
+        self.assertTrue(all("distance/distance" in l for l in avertissements))
         # Écrit aussi pour le workflow, qui ouvre alors la PR en brouillon.
         self.assertEqual(
             self.sortie.read_text(encoding="utf-8"),
-            "convertis=PREMIERS/ClignoterLed CAPTEURS/Distance\ndifferents=CAPTEURS/Distance\n",
+            "convertis=premier-essai/clignoter-led distance/distance\ndifferents=distance/distance\n",
         )
 
     def test_page_edited_after_the_sample_merge_is_reported(self):
@@ -1236,24 +1237,24 @@ class TestConversionFichiers(unittest.TestCase):
         # sample : la conversion remet le croquis publié, l'écart est nommé.
         page = self.pages / "arduino" / "p.md"
         page.write_text(
-            "# P\n\n" + bloc_md("sample=PREMIERS/ClignoterLed", code="// commentaire corrigé\n" + CROQUIS),
+            "# P\n\n" + bloc_md("sample=premier-essai/clignoter-led", code="// commentaire corrigé\n" + CROQUIS),
             encoding="utf-8",
         )
         code, sortie = self.lancer()
         self.assertEqual(code, 0, sortie)
-        self.assertIn("differents=PREMIERS/ClignoterLed\n", self.sortie.read_text(encoding="utf-8"))
+        self.assertIn("differents=premier-essai/clignoter-led\n", self.sortie.read_text(encoding="utf-8"))
         self.assertNotIn("commentaire corrigé", page.read_text(encoding="utf-8"))
         self.assertIn("perdue", sortie)
 
     def test_command_line_runs(self):
-        (self.pages / "arduino" / "p.md").write_text("# P\n\n" + bloc_md("sample=CAPTEURS/Distance"), encoding="utf-8")
+        (self.pages / "arduino" / "p.md").write_text("# P\n\n" + bloc_md("sample=distance/distance"), encoding="utf-8")
         r = subprocess.run(
             [sys.executable, str(SCRIPTS / "convertir-croquis.py"), str(self.sample),
              "--pages", str(self.pages), "--attente-sample", str(self.attente)],
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('<EssayerExemple id="CAPTEURS/Distance" source="sample" />',
+        self.assertIn('<EssayerExemple id="distance/distance" source="sample" />',
                       (self.pages / "arduino" / "p.md").read_text(encoding="utf-8"))
 
 
@@ -1340,9 +1341,9 @@ class TestFluxConversion(unittest.TestCase):
             return (d / "args").read_text(encoding="utf-8").splitlines(), (d / "corps-pr").read_text(encoding="utf-8")
 
     def test_pr_without_difference_is_not_a_draft(self):
-        args, corps = self.ouvrir_pr(convertis="PREMIERS/LireBoutons")
+        args, corps = self.ouvrir_pr(convertis="premier-essai/lire-boutons")
         self.assertNotIn("--draft", args)
-        self.assertIn("`PREMIERS/LireBoutons`", corps)
+        self.assertIn("`premier-essai/lire-boutons`", corps)
         self.assertNotIn("À vérifier", corps)
         self.assertIn("La fusion automatique (squash) est activée", corps)
 
@@ -1363,11 +1364,11 @@ class TestFluxConversion(unittest.TestCase):
         # Modification faite dans le wiki après la fusion de la PR du sample :
         # la PR la nomme et n'est pas fusionnée automatiquement.
         args, corps = self.ouvrir_pr(
-            convertis="PREMIERS/ClignoterLed PREMIERS/LireBoutons", differents="PREMIERS/LireBoutons"
+            convertis="premier-essai/clignoter-led premier-essai/lire-boutons", differents="premier-essai/lire-boutons"
         )
         self.assertIn("--draft", args)
         (ecart,) = [l for l in corps.splitlines() if l.startswith("**À vérifier")]
-        self.assertIn("`PREMIERS/LireBoutons`", ecart)
+        self.assertIn("`premier-essai/lire-boutons`", ecart)
         self.assertNotIn("ClignoterLed", ecart)
         self.assertIn("modification du wiki est perdue", ecart)
         self.assertIn("n'est pas activée tant que la PR est en brouillon", corps)
@@ -1561,8 +1562,8 @@ class TestEcritureInclusions(unittest.TestCase):
         self.docs = self.tmp / "docs"
         self.sample = self.tmp / "sample"
         for groupe, nom, code in (
-            ("CAPTEURS", "FichierDisqueUsb", CROQUIS_ECRITURE),
-            ("CAPTEURS", "Distance", CROQUIS),
+            ("distance", "fichier-disque-usb", CROQUIS_ECRITURE),
+            ("distance", "distance", CROQUIS),
         ):
             d = self.sample / "examples" / groupe / nom
             d.mkdir(parents=True)
@@ -1575,18 +1576,18 @@ class TestEcritureInclusions(unittest.TestCase):
 
     def test_included_sketch_that_writes_needs_confirmation(self):
         erreurs = self.erreurs(
-            '<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample" />\n'
+            '<EssayerExemple id="distance/fichier-disque-usb" source="sample" />\n'
         )
         self.assertEqual(len(erreurs), 1, erreurs)
         self.assertIn("stockage.md:1", erreurs[0])
-        self.assertIn("CAPTEURS/FichierDisqueUsb", erreurs[0])
+        self.assertIn("distance/fichier-disque-usb", erreurs[0])
         self.assertIn("SteamiDaplinkFlash::writeLine", erreurs[0])
         self.assertIn("confirmation=", erreurs[0])
 
     def test_confirmation_attribute_satisfies_the_control(self):
         self.assertEqual(
             self.erreurs(
-                '<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample"\n'
+                '<EssayerExemple id="distance/fichier-disque-usb" source="sample"\n'
                 '  confirmation="Écrit dans le fichier du disque USB de la carte." />\n'
             ),
             [],
@@ -1595,16 +1596,16 @@ class TestEcritureInclusions(unittest.TestCase):
     def test_read_only_sketch_and_library_examples_are_not_checked(self):
         self.assertEqual(
             self.erreurs(
-                '<EssayerExemple id="CAPTEURS/Distance" source="sample" />\n'
+                '<EssayerExemple id="distance/distance" source="sample" />\n'
                 '<EssayerExemple id="STEAMI_CONFIG/erase_config" />\n'
-                '<EssayerExemple id="CAPTEURS/Absent" source="sample" />\n'
+                '<EssayerExemple id="distance/absent" source="sample" />\n'
             ),
             [],
         )
 
     def test_main_reports_it_and_skips_without_clone(self):
         (self.docs / "stockage.md").write_text(
-            '<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample" />\n', encoding="utf-8"
+            '<EssayerExemple id="distance/fichier-disque-usb" source="sample" />\n', encoding="utf-8"
         )
         git(self.sample, "init", "-q")
         git(self.sample, "add", ".")
@@ -1626,7 +1627,7 @@ class TestEcritureInclusions(unittest.TestCase):
 
         code, erreur = lancer(self.sample, epingle)
         self.assertEqual(code, 1)
-        self.assertIn("CAPTEURS/FichierDisqueUsb", erreur)
+        self.assertIn("distance/fichier-disque-usb", erreur)
         self.assertIn("confirmation=", erreur)
         # Sample non épinglé (pas de clone à lire) : contrôle sauté, comme le contrôle 7.
         code, erreur = lancer(self.tmp / "absent", self.tmp / "non-epingle.json")

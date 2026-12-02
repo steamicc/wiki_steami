@@ -21,6 +21,7 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / "fetch-arduino-examples.sh"
 VERSION = "v9.8.7"
 REPO_URL = "https://github.com/steamicc/arduino-steami.git"
+ID_PAR_SOURCE = {"bibliotheque": "CAPTEURS/Distance", "sample": "distance/distance"}
 SAMPLE_URL = "https://github.com/steamicc/arduino-steami-sample.git"
 REAL_GIT = shutil.which("git")
 
@@ -317,56 +318,60 @@ class TestFetchArduinoExamples(unittest.TestCase):
                 self.verifier_archive_refusee(source, [1, 2], "version")
 
     def test_archive_dont_les_chemins_ne_correspondent_pas_a_index_refusee(self):
-        def entree(id="CAPTEURS/Distance", bin="CAPTEURS/Distance.bin"):
-            return {"version": VERSION, "exemples": [{"id": id, "bin": bin}]}
+        def entree(ident, bin=None):
+            return {"version": VERSION, "exemples": [{"id": ident, "bin": bin or f"{ident}.bin"}]}
 
-        cas = [
-            (
-                "id non conforme",
-                entree("capteurs/distance_2", "capteurs/distance_2.bin"),
-                ("capteurs/distance_2.bin",),
-                "id non conforme",
-            ),
-            (
-                "id avec ..",
-                entree("../X/Y", "../X/Y.bin"),
-                ("X/Y.bin",),
-                "id non conforme",
-            ),
-            (
-                "bin différent de id.bin",
-                entree(bin="CAPTEURS/Distance/Distance.bin"),
-                ("CAPTEURS/Distance/Distance.bin",),
-                "au lieu de CAPTEURS/Distance.bin",
-            ),
-            (
-                "bin absent de l'archive",
-                entree(),
-                ("exemples/CAPTEURS/Distance.bin",),
-                "binaire absent",
-            ),
-            (
-                "exemples pas une liste",
-                {"version": VERSION, "exemples": {}},
-                (),
-                "pas une liste",
-            ),
-        ]
         for source in ("bibliotheque", "sample"):
+            ident = ID_PAR_SOURCE[source]
+            cas = [
+                (
+                    "id non conforme",
+                    entree("capteurs/distance_2"),
+                    ("capteurs/distance_2.bin",),
+                    "id non conforme",
+                ),
+                ("id avec ..", entree("../X/Y"), ("X/Y.bin",), "id non conforme"),
+                (
+                    "bin différent de id.bin",
+                    entree(ident, f"{ident}/x.bin"),
+                    (f"{ident}/x.bin",),
+                    f"au lieu de {ident}.bin",
+                ),
+                (
+                    "bin absent de l'archive",
+                    entree(ident),
+                    (f"exemples/{ident}.bin",),
+                    "binaire absent",
+                ),
+                (
+                    "exemples pas une liste",
+                    {"version": VERSION, "exemples": {}},
+                    (),
+                    "pas une liste",
+                ),
+            ]
             for nom, index, fichiers, message in cas:
                 with self.subTest(source=source, cas=nom):
                     self.verifier_archive_refusee(source, index, message, fichiers)
 
     def test_archive_aux_chemins_conformes_acceptee(self):
+        for source in ("bibliotheque", "sample"):
+            ident = ID_PAR_SOURCE[source]
+            index = {"version": VERSION, "exemples": [{"id": ident, "bin": f"{ident}.bin"}]}
+            with self.subTest(source=source):
+                self.epingler_archive(source, index, (f"{ident}.bin",))
+                code, _, err = self.executer(*([source] if source == "sample" else []))
+                self.assertEqual(code, 0, err)
+
+    def test_ancien_format_refuse_pour_le_sample_seulement(self):
         index = {
             "version": VERSION,
             "exemples": [{"id": "CAPTEURS/Distance", "bin": "CAPTEURS/Distance.bin"}],
         }
-        for source in ("bibliotheque", "sample"):
-            with self.subTest(source=source):
-                self.epingler_archive(source, index, ("CAPTEURS/Distance.bin",))
-                code, _, err = self.executer(*([source] if source == "sample" else []))
-                self.assertEqual(code, 0, err)
+        self.epingler_archive("bibliotheque", index, ("CAPTEURS/Distance.bin",))
+        code, _, err = self.executer()
+        self.assertEqual(code, 0, err)
+        self.verifier_archive_refusee("sample", index, "id non conforme", ("CAPTEURS/Distance.bin",))
 
     def test_id_page_exemple_accepte_pour_le_sample_seulement(self):
         index = {
