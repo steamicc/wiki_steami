@@ -82,6 +82,12 @@ Le journal enchaîne alors :
 | `Copy firmware to MAINTENANCE` | Copie le firmware DAPLink : c'est l'[étape 2](./firmware-daplink)                                                       |
 | `No user file. Skip.`          | Aucun programme utilisateur à copier. La copie du firmware est finie, pas son écriture : attendre le lecteur **STEAMI** |
 
+:::caution Carte déjà configurée
+
+`Erase target`, comme la commande `stm32f1x mass_erase 0` de la [ligne de commande](#en-ligne-de-commande), vide la config zone du STM32F103 : nom de la carte, code de révision et calibrations. Sur une carte neuve, elle est vide, et l'[étape 6](./configuration-usine) l'écrit. Pour reprendre par la sonde une carte déjà configurée, sauvegarder la zone avant, tant que le DAPLink répond, puis la réécrire une fois le lecteur **STEAMI** revenu (voir [DAPLink — Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)), ou refaire l'étape 6.
+
+:::
+
 ## En ligne de commande
 
 Les trois premières lignes du journal correspondent à trois appels d'OpenOCD, avec les scripts [`f1x-unlock.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/f1x-unlock.cfg), [`f1x-mass-erase.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/f1x-mass-erase.cfg) et [`f1x-flash.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/f1x-flash.cfg). Les mêmes commandes, sans l'interface graphique :
