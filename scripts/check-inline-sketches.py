@@ -27,9 +27,10 @@ Erreurs (code de sortie 1) :
 Chaque bloc `sample=` valide est annoncé, sans échec : il attend le robot.
 Sous GitHub Actions, erreurs et annonces sont aussi écrites en annotations.
 
-Le contrôle 7 lit le clone .external/arduino-steami-sample, qui doit être au
-tag épinglé dans exemples-arduino-sample.json (npm run prebuild). Tant que le
-sample n'est pas épinglé, ce contrôle est sauté.
+Les contrôles 7 et 8 (croquis `file=`) lisent le clone
+.external/arduino-steami-sample, qui doit être au tag épinglé dans
+exemples-arduino-sample.json (npm run prebuild). Tant que le sample n'est pas
+épinglé, ils sont sautés.
 
 Usage :
     python3 scripts/check-inline-sketches.py [--pages DIR] [--sample DIR] [--epingle-sample PATH]
@@ -38,6 +39,7 @@ Usage :
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -48,7 +50,10 @@ from croquis_en_ligne import (
     GROUPES_ANCIENS,
     MOTIF_ID_SAMPLE,
     blocs,
+    ecritures_du_code,
     id_sample_valide,
+    lire_ecritures,
+    lister_pages,
     pages_arduino,
 )
 
@@ -74,6 +79,19 @@ def fichier_sample(ident):
     return f".external/arduino-steami-sample/examples/{groupe}/{nom}/{nom}.ino"
 
 
+# <EssayerExemple … /> et ses attributs texte (confirmation="…" compris).
+BALISE_ESSAYER = re.compile(r"<EssayerExemple\b((?:\s+[\w-]+(?:=\"[^\"]*\"|='[^']*')?)*)\s*/?>")
+ATTRIBUT = re.compile(r"""([\w-]+)=(?:"([^"]*)"|'([^']*)')""")
+
+
+def message_ecriture(appels, comment):
+    return (
+        f"le croquis écrit sur la carte ({', '.join(appels)}) sans confirmation : {comment} "
+        "Le texte dit ce qui est modifié, par exemple « Écrit dans le fichier du disque USB "
+        "de la carte. » ; liste des appels : scripts/arduino-ecritures.txt"
+    )
+
+
 def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
     """(erreurs, blocs en attente du robot) pour les blocs donnés.
 
@@ -82,6 +100,7 @@ def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
     """
     if pages is None:
         pages = pages_arduino(RACINE)
+    regles = lire_ecritures()
     erreurs = []
     attente = []
     vus = {}
@@ -148,8 +167,55 @@ def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
                 "(le robot n'ajoute que des croquis nouveaux)"
             )
             continue
+        appels = ecritures_du_code(b.code, regles)
+        if appels and not b.confirm:
+            erreur(
+                message_ecriture(
+                    appels, f"ajouter `confirm=\"…\"` à la ligne ```{b.langage} (à côté de `sample={ident}`)."
+                )
+            )
+            continue
         attente.append(b)
     return erreurs, attente
+
+
+def verifier_inclusions(pages_dir, sample):
+    """Erreurs (contrôle 8) des croquis du sample inclus par les pages : un
+    <EssayerExemple … source="sample" /> dont le croquis écrit sur la carte
+    doit avoir `confirmation="…"`. Les exemples de la bibliothèque et les ids
+    absents du clone ne sont pas contrôlés ici."""
+    regles = lire_ecritures()
+    erreurs = []
+    pages_dir = Path(pages_dir)
+    for page in lister_pages(pages_dir):
+        texte = page.read_text(encoding="utf-8")
+        for m in BALISE_ESSAYER.finditer(texte):
+            attributs = {
+                cle: next(g for g in (a, b) if g is not None)
+                for cle, a, b in ATTRIBUT.findall(m.group(1))
+            }
+            ident = attributs.get("id", "")
+            if attributs.get("source") != "sample" or "/" not in ident or attributs.get("confirmation"):
+                continue
+            groupe, nom = ident.split("/", 1)
+            croquis = Path(sample) / "examples" / groupe / nom / f"{nom}.ino"
+            if not croquis.is_file():
+                continue
+            appels = ecritures_du_code(croquis.read_text(encoding="utf-8"), regles)
+            if appels:
+                ligne = texte.count("\n", 0, m.start()) + 1
+                erreurs.append(
+                    Erreur(
+                        page.relative_to(pages_dir.parent),
+                        ligne,
+                        f"« {ident} » : "
+                        + message_ecriture(
+                            appels,
+                            f'ajouter confirmation="…" à <EssayerExemple id="{ident}" … />.',
+                        ),
+                    )
+                )
+    return erreurs
 
 
 def version_epinglee(chemin):
@@ -201,6 +267,7 @@ def main(argv=None):
     erreurs_globales = []
     bilans = []
     ids_au_tag = set()
+    erreurs_inclusions = []
     version = version_epinglee(args.epingle_sample)
     if version is None:
         bilans.append(
@@ -219,8 +286,10 @@ def main(argv=None):
             )
         else:
             ids_au_tag = ids_du_sample(args.sample)
+            erreurs_inclusions = verifier_inclusions(args.pages, args.sample)
 
     erreurs, attente = verifier(liste, ids_au_tag, version, pages_arduino(args.pages.parent))
+    erreurs += erreurs_inclusions
 
     for b in attente:
         print(f"En attente du robot : {b.fichier}:{b.ligne_debut} sample={b.id_sample}")

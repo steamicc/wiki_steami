@@ -13,6 +13,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
 import { EtatCarte, Progression } from '../EssayerExemple';
+import Encart, { confirmation } from '../EssayerExemple/Encart';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
 import { estEnBas, etatWebUSB } from '../EssayerExemple/logique.mjs';
 import {
@@ -22,7 +23,6 @@ import {
   texteMiseAJourDaplink,
 } from './logique.mjs';
 import { creerRepl } from './repl.mjs';
-import { suivreDefilement } from './defilement.mjs';
 import {
   ETAT_INITIAL_PILE,
   controlesOccupes,
@@ -81,57 +81,15 @@ function SansWebUSB() {
   );
 }
 
-// Élément au moins en partie dans la fenêtre.
-function estALEcran(element) {
-  if (!element) return false;
-  const { top, bottom } = element.getBoundingClientRect();
-  return bottom > 0 && top < window.innerHeight;
-}
-
-// Question en attente sous le bloc : le focus y passe, pour que les lecteurs
-// d'écran la lisent ; jamais sur le bouton d'action, qu'une touche Entrée de
-// trop validerait. surReponse : le bouton cliqué va disparaître, le bloc
-// reprend le focus ensuite. Le focus fait défiler la page pour montrer
-// l'encart : à sa fermeture, la page revient où elle était, sauf si la
-// personne l'a fait défiler entre-temps ou que le bouton « Essayer »
-// (blocRef) n'était pas à l'écran (defilement.mjs). Effet de mise en page : la
-// position revient avant que la page ne s'affiche sans l'encart.
-function Encart({ encart, surReponse, blocRef }) {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const suivi = suivreDefilement(
-      () => window.scrollY,
-      () => estALEcran(blocRef.current),
-    );
-    suivi.ouvrir(() => ref.current?.focus());
-    const surDefilement = () => suivi.surDefilement();
-    window.addEventListener('scroll', surDefilement, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', surDefilement);
-      const position = suivi.fermer();
-      if (position !== null) window.scrollTo(window.scrollX, position);
-    };
-  }, [encart]);
+// Question en attente sous le bloc (encart partagé avec EssayerExemple) :
+// surReponse : le bouton cliqué va disparaître, le bloc reprend le focus
+// ensuite.
+function QuestionSession({ encart, surReponse, blocRef }) {
   const { type, donnees } = encart;
-  const repondre = (valeur) => () => {
-    surReponse();
-    session.repondre(valeur);
-  };
   let contenu;
   let boutons;
   if (type === 'confirmation') {
-    contenu = (
-      <>
-        <p>
-          <strong>Ce programme modifie la carte de façon durable.</strong>
-        </p>
-        <p>{donnees.texte}</p>
-      </>
-    );
-    boutons = [
-      ['oui', 'Lancer quand même'],
-      ['non', 'Annuler'],
-    ];
+    ({ contenu, boutons } = confirmation(donnees.texte));
   } else if (type === 'daplink') {
     contenu = <p>{texteMiseAJourDaplink(donnees.release)}</p>;
     boutons = [
@@ -155,21 +113,16 @@ function Encart({ encart, surReponse, blocRef }) {
     ];
   }
   return (
-    <div ref={ref} className={communs.encart} role="group" aria-label="Question" tabIndex={-1}>
-      {contenu}
-      <div className={communs.boutons}>
-        {boutons.map(([valeur, libelle], i) => (
-          <button
-            key={valeur}
-            type="button"
-            className={i === 0 ? communs.bouton : communs.boutonSecondaire}
-            onClick={repondre(valeur)}
-          >
-            {libelle}
-          </button>
-        ))}
-      </div>
-    </div>
+    <Encart
+      contenu={contenu}
+      boutons={boutons}
+      ouverture={encart}
+      blocRef={blocRef}
+      surReponse={(valeur) => {
+        surReponse();
+        session.repondre(valeur);
+      }}
+    />
   );
 }
 
@@ -348,7 +301,9 @@ function Controles({ id, code, fichiers, confirmation, urls }) {
           libelle={statut === 'televersement' ? 'installation' : undefined}
         />
       </div>
-      {encart && <Encart encart={encart} surReponse={focaliserApres} blocRef={essayerRef} />}
+      {encart && (
+        <QuestionSession encart={encart} surReponse={focaliserApres} blocRef={essayerRef} />
+      )}
       {etapesDaplink && (
         <EtapesDaplink
           release={etat.daplink.release}

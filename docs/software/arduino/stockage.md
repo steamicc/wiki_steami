@@ -19,7 +19,11 @@ Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disqu
 
 ```
 
-<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample" />
+<EssayerExemple
+  id="CAPTEURS/FichierDisqueUsb"
+  source="sample"
+  confirmation="Renomme le fichier du disque USB de la carte en MESURES.CSV et y ajoute une ligne toutes les 10 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
+/>
 
 Ce qu'il faut savoir sur ce fichier :
 

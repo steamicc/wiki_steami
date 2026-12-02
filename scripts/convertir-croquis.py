@@ -18,7 +18,10 @@ devient :
 avec l'indentation du délimiteur ouvrant (bloc dans un onglet <Release>) et les
 fins de ligne de la page (CRLF gardé), suivi d'une ligne vide si du texte
 suivait directement le bloc. Le reste de la meta du bloc (title="…",
-showLineNumbers, {1-3}…) est recopié après `file=`, sans le jeton `sample=`. Une page convertie reçoit, si elle ne l'a pas,
+showLineNumbers, {1-3}…) est recopié après `file=`, sans les jetons `sample=`
+et `confirm=`. Un `confirm="…"` (ce que le croquis modifie durablement) devient
+`confirmation="…"` sur <EssayerExemple> (&, ", < et > en références de
+caractères), qui demande « Lancer quand même » avant de téléverser. Une page convertie reçoit, si elle ne l'a pas,
 l'import d'EssayerExemple : à la fin du groupe d'imports qui suit le
 frontmatter, sinon juste après le frontmatter, sinon en tête de page.
 
@@ -119,22 +122,35 @@ def _ferme(lignes, bloc):
     )
 
 
-def _inclusion(ident, meta, ouvrant, fermant, suivante):
+def _attribut_jsx(valeur):
+    """Valeur d'un attribut JSX entre guillemets : MDX décode les références de
+    caractères (&quot; &lt; &amp;) dans les attributs, pas les antislashs."""
+    return (
+        valeur.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
+def _inclusion(ident, meta, ouvrant, fermant, suivante, confirm=None):
     """Lignes qui remplacent le bloc. `meta` : meta du bloc ; `suivante` :
-    ligne après le bloc, ou None."""
+    ligne après le bloc, ou None ; `confirm` : texte de `confirm="…"`, recopié
+    en `confirmation="…"` sur le bouton."""
     groupe, nom = ident.split("/")
     indent = ouvrant[: len(ouvrant) - len(ouvrant.lstrip())]
     eol = fin_de_ligne(ouvrant)
     # title=, showLineNumbers… : remark-code-file.js les garde après file=.
     reste = meta_sans_sample(meta)
     reste = f" {reste}" if reste else ""
+    confirmation = f' confirmation="{_attribut_jsx(confirm)}"' if confirm else ""
     lignes = [
         f"{indent}```cpp file={DOSSIER_INCLUSION}/{groupe}/{nom}/{nom}.ino{reste}{eol}",
         eol,
         f"{indent}```{eol}",
         eol,
         # Dernière ligne : fin de ligne du délimiteur fermant (aucune en fin de page).
-        f'{indent}<EssayerExemple id="{ident}" source="sample" />{fin_de_ligne(fermant, "")}',
+        f'{indent}<EssayerExemple id="{ident}" source="sample"{confirmation} />{fin_de_ligne(fermant, "")}',
     ]
     if suivante is not None and not est_vide(suivante):
         # Sans ligne vide, MDX lirait la balise et le texte suivant comme un paragraphe.
@@ -209,7 +225,12 @@ def convertir_texte(texte, publies, deja_convertis=None, avertir=None, pages=Non
     for b in reversed(a_convertir):
         suivante = lignes[b.ligne_fin] if b.ligne_fin < len(lignes) else None
         remplacement = _inclusion(
-            b.id_sample, b.meta, lignes[b.ligne_debut - 1], lignes[b.ligne_fin - 1], suivante
+            b.id_sample,
+            b.meta,
+            lignes[b.ligne_debut - 1],
+            lignes[b.ligne_fin - 1],
+            suivante,
+            b.confirm,
         )
         lignes[b.ligne_debut - 1 : b.ligne_fin] = remplacement
     lignes = _ajouter_import(lignes)

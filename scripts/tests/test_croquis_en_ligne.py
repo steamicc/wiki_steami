@@ -1389,3 +1389,245 @@ class TestFluxConversion(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+CROQUIS_ECRITURE = (
+    "#include <SteamiDaplinkBridge.h>\n#include <SteamiDaplinkFlash.h>\n\n"
+    "SteamiDaplinkBridge pont(Steami.wire());\nSteamiDaplinkFlash fichier(pont);\n\n"
+    "void setup() {\n  fichier.begin();\n  fichier.writeLine(\"x\");\n}\n\n"
+    "void loop() {\n  delay(500);\n}\n"
+)
+PAGE_ECRITURE = Path("docs/software/arduino/stockage.md")
+
+
+class TestConfirmMeta(unittest.TestCase):
+    """`confirm="…"` dans la meta d'un bloc `sample=` : lu, retiré de la meta
+    recopiée après file=, et recopié en `confirmation="…"` sur <EssayerExemple>."""
+
+    def test_lire_meta_reads_confirm_in_double_or_single_quotes(self):
+        self.assertEqual(
+            croquis_en_ligne.lire_meta('sample=a/b confirm="Écrit dans le fichier."'),
+            ("a/b", False, False, "Écrit dans le fichier."),
+        )
+        self.assertEqual(
+            croquis_en_ligne.lire_meta("confirm='Écrit \"x\" < y'")[3], 'Écrit "x" < y'
+        )
+        self.assertIsNone(croquis_en_ligne.lire_meta("sample=a/b")[3])
+
+    def test_bloc_keeps_confirm(self):
+        (b,) = blocs(bloc_md(meta='sample=ecran/jauge confirm="Efface le fichier."'))
+        self.assertEqual(b.confirm, "Efface le fichier.")
+        (sans,) = blocs(bloc_md(meta="sample=ecran/jauge"))
+        self.assertIsNone(sans.confirm)
+
+    def test_meta_sans_sample_drops_confirm_too(self):
+        self.assertEqual(
+            croquis_en_ligne.meta_sans_sample('title="T" sample=a/b confirm="Efface." {1-3}'),
+            'title="T" {1-3}',
+        )
+
+    def test_conversion_copies_confirmation_escaped_for_jsx(self):
+        conv = charger_conversion()
+        meta = "sample=ecran/boussole confirm='Écrit \"x\" < y & z'"
+        texte = ENTETE_PAGE + "# T\n\n" + bloc_md(meta)
+        nouveau, convertis = conv.convertir_texte(texte, {"ecran/boussole"})
+        self.assertEqual(convertis, ["ecran/boussole"])
+        self.assertIn(
+            '<EssayerExemple id="ecran/boussole" source="sample" '
+            'confirmation="Écrit &quot;x&quot; &lt; y &amp; z" />',
+            nouveau,
+        )
+        self.assertNotIn("confirm=", nouveau.replace("confirmation=", ""))
+
+    def test_conversion_without_confirm_is_unchanged(self):
+        conv = charger_conversion()
+        nouveau, _ = conv.convertir_texte(
+            ENTETE_PAGE + "# T\n\n" + bloc_md("sample=ecran/boussole"), {"ecran/boussole"}
+        )
+        self.assertIn('<EssayerExemple id="ecran/boussole" source="sample" />', nouveau)
+        self.assertNotIn("confirmation", nouveau)
+
+
+class TestEcrituresPersistantes(unittest.TestCase):
+    """scripts/arduino-ecritures.txt et sa détection dans un croquis."""
+
+    def regles(self):
+        return croquis_en_ligne.lire_ecritures(SCRIPTS / "arduino-ecritures.txt")
+
+    def trouver(self, code):
+        return croquis_en_ligne.ecritures_du_code(code, self.regles())
+
+    def test_file_lists_the_persistent_writers_of_the_three_classes(self):
+        _, appels = self.regles()
+        for attendu in (
+            ("SteamiConfig", "save"),
+            ("SteamiDaplinkFlash", "writeLine"),
+            ("SteamiDaplinkFlash", "clearFlash"),
+            ("SteamiDaplinkBridge", "writeConfig"),
+            ("SteamiDaplinkBridge", "clearConfig"),
+        ):
+            self.assertIn(attendu, appels)
+        # En mémoire seulement, ou lectures : jamais une écriture persistante.
+        for non in ("setBoardName", "load", "getFilename", "readConfig", "begin"):
+            self.assertNotIn(non, {m for _, m in appels})
+
+    def test_flash_write_found(self):
+        self.assertEqual(self.trouver(CROQUIS_ECRITURE), ["SteamiDaplinkFlash::writeLine"])
+
+    def test_config_save_found_through_declared_variable_and_accessor(self):
+        declare = "SteamiConfig cfg(pont);\nvoid setup() { cfg.setBoardName(\"a\"); cfg.save(); }\n"
+        self.assertEqual(self.trouver(declare), ["SteamiConfig::save"])
+        par_carte = "void setup() { Steami.config()->save(); }\n"
+        self.assertEqual(self.trouver(par_carte), ["SteamiConfig::save"])
+        alias = "void setup() { auto* c = Steami.config();\n c->save(); }\n"
+        self.assertEqual(self.trouver(alias), ["SteamiConfig::save"])
+
+    def test_unrelated_calls_with_same_names_are_not_flagged(self):
+        autres = (
+            "SteamiDaplinkFlash fichier(pont);\n"
+            "void setup() { Serial.write(1); Wire.write(2); sd.save(); "
+            "file.writeLine(\"x\"); fichier.begin(); }\n"
+        )
+        self.assertEqual(self.trouver(autres), [])
+        self.assertEqual(self.trouver("void setup() { Serial.write(1); config.save(); }\n"), [])
+
+    def test_comments_and_strings_are_ignored(self):
+        code = (
+            "SteamiDaplinkFlash fichier(pont);\n"
+            '// fichier.writeLine("x");\n/* fichier.clearFlash(); */\n'
+            'void setup() { Serial.println("fichier.clearFlash()"); }\n'
+        )
+        self.assertEqual(self.trouver(code), [])
+
+    def test_read_only_sketch_with_the_classes_is_clean(self):
+        lecture = (
+            "SteamiDaplinkBridge pont(Steami.wire());\nSteamiDaplinkFlash fichier(pont);\n"
+            "void loop() { SteamiDaplinkFlash::Filename nom; fichier.getFilename(nom); }\n"
+        )
+        self.assertEqual(self.trouver(lecture), [])
+
+
+class TestEcritureSansConfirmation(unittest.TestCase):
+    """Contrôle 8 de check-inline-sketches.py."""
+
+    def test_ecriture_sans_confirmation(self):
+        erreurs, _ = check.verifier(
+            blocs(bloc_md(meta="sample=stockage/fichier", code=CROQUIS_ECRITURE), PAGE_ECRITURE),
+            set(),
+            pages={"stockage"},
+        )
+        self.assertEqual(len(erreurs), 1, erreurs)
+        self.assertIn("SteamiDaplinkFlash::writeLine", erreurs[0])
+        self.assertIn("confirm=", erreurs[0])
+        self.assertIn(f"{PAGE_ECRITURE}:1", erreurs[0])
+
+    def test_ecriture_avec_confirmation_ok(self):
+        erreurs, attente = check.verifier(
+            blocs(
+                bloc_md(
+                    meta='sample=stockage/fichier confirm="Écrit dans le fichier."',
+                    code=CROQUIS_ECRITURE,
+                ),
+                PAGE_ECRITURE,
+            ),
+            set(),
+            pages={"stockage"},
+        )
+        self.assertEqual(erreurs, [])
+        self.assertEqual(len(attente), 1)
+
+    def test_empty_confirm_does_not_count(self):
+        erreurs, _ = check.verifier(
+            blocs(bloc_md(meta='sample=stockage/fichier confirm=""', code=CROQUIS_ECRITURE)),
+            set(),
+            pages={"stockage"},
+        )
+        self.assertEqual(len(erreurs), 1)
+
+    def test_sketch_without_write_needs_no_confirmation(self):
+        erreurs, _ = check.verifier(
+            blocs(bloc_md(meta="sample=stockage/fichier")), set(), pages={"stockage"}
+        )
+        self.assertEqual(erreurs, [])
+
+
+class TestEcritureInclusions(unittest.TestCase):
+    """Contrôle 8 sur les croquis `file=` du sample inclus par une page."""
+
+    def setUp(self):
+        dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(dossier.cleanup)
+        self.tmp = Path(dossier.name)
+        self.docs = self.tmp / "docs"
+        self.sample = self.tmp / "sample"
+        for groupe, nom, code in (
+            ("CAPTEURS", "FichierDisqueUsb", CROQUIS_ECRITURE),
+            ("CAPTEURS", "Distance", CROQUIS),
+        ):
+            d = self.sample / "examples" / groupe / nom
+            d.mkdir(parents=True)
+            (d / f"{nom}.ino").write_text(code, encoding="utf-8")
+        self.docs.mkdir()
+
+    def erreurs(self, texte):
+        (self.docs / "stockage.md").write_text(texte, encoding="utf-8")
+        return check.verifier_inclusions(self.docs, self.sample)
+
+    def test_included_sketch_that_writes_needs_confirmation(self):
+        erreurs = self.erreurs(
+            '<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample" />\n'
+        )
+        self.assertEqual(len(erreurs), 1, erreurs)
+        self.assertIn("stockage.md:1", erreurs[0])
+        self.assertIn("CAPTEURS/FichierDisqueUsb", erreurs[0])
+        self.assertIn("SteamiDaplinkFlash::writeLine", erreurs[0])
+        self.assertIn("confirmation=", erreurs[0])
+
+    def test_confirmation_attribute_satisfies_the_control(self):
+        self.assertEqual(
+            self.erreurs(
+                '<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample"\n'
+                '  confirmation="Écrit dans le fichier du disque USB de la carte." />\n'
+            ),
+            [],
+        )
+
+    def test_read_only_sketch_and_library_examples_are_not_checked(self):
+        self.assertEqual(
+            self.erreurs(
+                '<EssayerExemple id="CAPTEURS/Distance" source="sample" />\n'
+                '<EssayerExemple id="STEAMI_CONFIG/erase_config" />\n'
+                '<EssayerExemple id="CAPTEURS/Absent" source="sample" />\n'
+            ),
+            [],
+        )
+
+    def test_main_reports_it_and_skips_without_clone(self):
+        (self.docs / "stockage.md").write_text(
+            '<EssayerExemple id="CAPTEURS/FichierDisqueUsb" source="sample" />\n', encoding="utf-8"
+        )
+        git(self.sample, "init", "-q")
+        git(self.sample, "add", ".")
+        git(self.sample, "commit", "-q", "-m", "init")
+        git(self.sample, "tag", "v1.0.1")
+        epingle = self.tmp / "epingle.json"
+        epingle.write_text(json.dumps({"version": "v1.0.1"}), encoding="utf-8")
+        def lancer(sample, pin):
+            sortie, erreur = io.StringIO(), io.StringIO()
+            with (
+                mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}),
+                contextlib.redirect_stdout(sortie),
+                contextlib.redirect_stderr(erreur),
+            ):
+                code = check.main(
+                    ["--pages", str(self.docs), "--sample", str(sample), "--epingle-sample", str(pin)]
+                )
+            return code, erreur.getvalue()
+
+        code, erreur = lancer(self.sample, epingle)
+        self.assertEqual(code, 1)
+        self.assertIn("CAPTEURS/FichierDisqueUsb", erreur)
+        self.assertIn("confirmation=", erreur)
+        # Sample non épinglé (pas de clone à lire) : contrôle sauté, comme le contrôle 7.
+        code, erreur = lancer(self.tmp / "absent", self.tmp / "non-epingle.json")
+        self.assertEqual(code, 0, erreur)

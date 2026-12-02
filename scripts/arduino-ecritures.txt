@@ -1,0 +1,38 @@
+# Appels de la bibliothèque STeaMi qui écrivent ou effacent un stockage persistant de la
+# carte (zone de configuration du DAPLink, fichier du disque USB en flash externe). Un
+# croquis qui en contient un modifie la carte au-delà de son propre téléversement : sa page
+# doit demander confirmation avant de le téléverser (`confirm="…"` sur le bloc `sample=`,
+# `confirmation="…"` sur <EssayerExemple>). Lu par scripts/check-inline-sketches.py
+# (contrôle 8) ; la liste vient des en-têtes publics au tag v0.50.2 de arduino-steami-lib
+# (lib/steami_config, lib/daplink_flash, lib/daplink_bridge), celui que le sample épingle.
+#
+# Règle de détection (croquis_en_ligne.py, ecritures_du_code), sur le code sans commentaires
+# ni chaînes : l'appel `variable.méthode(` ou `variable->méthode(` compte seulement si
+# `variable` est déclarée avec la classe (`SteamiDaplinkFlash fichier(pont)`,
+# `SteamiConfig& cfg`) ou reçoit le résultat d'un accès déclaré ci-dessous
+# (`Steami.config()->save()`, `auto* c = Steami.config(); c->save()`). `Serial.write(…)`,
+# `Wire.write(…)` ou le `save()` d'une autre classe ne sont donc jamais signalés, même
+# dans un croquis qui utilise la classe pour lire.
+#
+# Syntaxe : `Classe::méthode`, une par ligne ; `@acces Classe accesseur` déclare une méthode
+# de SteamiBoard qui rend un objet de la classe.
+#
+# Exclus : tout ce qui ne touche que la mémoire du programme (SteamiConfig::set* et clear*
+# ne sont écrits dans la flash que par save()), les lectures (load, get*, read*, firmwareVersion)
+# et le protocole brut (SteamiDaplinkBridge::sendCommand, générique : ses octets décident
+# s'il écrit ; un croquis qui l'emploie pour écrire se signale à la main).
+
+@acces SteamiConfig config
+
+# Zone de configuration : save() efface puis réécrit la zone de 1 Ko du F103.
+SteamiConfig::save
+
+# Fichier du disque USB (flash externe W25Q64) et son nom 8.3, gardé en flash.
+SteamiDaplinkFlash::write
+SteamiDaplinkFlash::writeLine
+SteamiDaplinkFlash::clearFlash
+SteamiDaplinkFlash::setFilename
+
+# Zone de configuration, par le pont I2C directement.
+SteamiDaplinkBridge::writeConfig
+SteamiDaplinkBridge::clearConfig

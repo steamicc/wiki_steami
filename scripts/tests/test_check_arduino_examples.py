@@ -78,6 +78,41 @@ class TestVerifier(unittest.TestCase):
         texte = page().replace(f'"{ID}"', f"'{ID}'")
         self.assertEqual(verifier({ID}, {PAGE: texte}, []), [])
 
+    def test_confirmation_attribute_accepted_in_any_position(self):
+        for balise in (
+            f'<EssayerExemple id="{ID}" confirmation="Écrit &quot;x&quot; &lt; y." />',
+            f'<EssayerExemple confirmation="Écrit sur la carte." id="{ID}" />',
+            f'<EssayerExemple id="{ID}" confirmation=\'Écrit.\' source="bibliotheque" />',
+        ):
+            with self.subTest(balise=balise):
+                texte = page().replace(f'<EssayerExemple id="{ID}" />', balise)
+                self.assertEqual(verifier({ID}, {PAGE: texte}, []), [])
+
+    def test_multiline_tag_accepted(self):
+        balise = (
+            f'<EssayerExemple\n  id="{ID}"\n'
+            '  confirmation="Écrit dans le fichier du disque USB."\n/>'
+        )
+        texte = page().replace(f'<EssayerExemple id="{ID}" />', balise)
+        self.assertEqual(verifier({ID}, {PAGE: texte}, []), [])
+        # Le titre qui suit n'est pas avalé par la balise : chaque id garde sa section.
+        texte += "\n## Autre {#autre}\n\n" + balise.replace(ID, "VL53L1X/Autre")
+        self.assertEqual(
+            [(i, t) for i, t, _ in module._ids_de_page(texte)],
+            [(ID, "GestureDetection {#gesturedetection}"), ("VL53L1X/Autre", "Autre {#autre}")],
+        )
+
+    def test_multiline_tag_in_fence_ignored(self):
+        texte = page() + '\n```mdx\n<EssayerExemple\n  id="INCONNU/X"\n```\n'
+        self.assertEqual(verifier({ID}, {PAGE: texte}, []), [])
+
+    def test_multiline_sample_tag_with_confirmation_is_used(self):
+        texte = page_sample().replace(
+            f'<EssayerExemple id="{SID}" source="sample" />',
+            f'<EssayerExemple\n  id="{SID}"\n  source="sample"\n  confirmation="Écrit."\n/>',
+        )
+        self.assertEqual(module._ids_de_page(texte, "sample"), [(SID, "Distance", FICHIER)])
+
     def test_subheading_inside_section_ok(self):
         texte = (
             "## GestureDetection {#gesturedetection}\n\n### Comment ça marche\n\n"

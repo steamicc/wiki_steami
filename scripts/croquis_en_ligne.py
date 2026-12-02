@@ -50,6 +50,55 @@ def id_sample_connu(ident, pages):
         return ident.split("/", 1)[0] in pages
     return bool(MOTIF_ID_ANCIEN.match(ident)) and ident.split("/", 1)[0] in GROUPES_ANCIENS
 
+ECRITURES_DEFAUT = Path(__file__).resolve().parent / "arduino-ecritures.txt"
+# Commentaires // et /* */ et chaînes "…" ou '…' d'un code C++ : le plus long
+# jeton gagne, donc un « // » dans une chaîne ne commence pas un commentaire.
+COMMENTAIRE_OU_CHAINE = re.compile(
+    r"""//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'""", re.DOTALL
+)
+
+
+def lire_ecritures(chemin=ECRITURES_DEFAUT):
+    """(accès, appels) de scripts/arduino-ecritures.txt : `accès` associe une
+    classe aux méthodes de SteamiBoard qui en rendent un objet ; `appels` est
+    la liste des (classe, méthode) qui écrivent un stockage persistant."""
+    acces = {}
+    appels = []
+    for ligne in Path(chemin).read_text(encoding="utf-8").splitlines():
+        ligne = ligne.split("#", 1)[0].strip()
+        if not ligne:
+            continue
+        if ligne.startswith("@acces "):
+            _, classe, accesseur = ligne.split()
+            acces.setdefault(classe, []).append(accesseur)
+        else:
+            classe, _, methode = ligne.partition("::")
+            appels.append((classe, methode))
+    return acces, appels
+
+
+def ecritures_du_code(code, regles):
+    """Appels `Classe::méthode` d'écriture persistante du code d'un croquis, dans
+    l'ordre de la liste. Détection : voir l'en-tête de arduino-ecritures.txt
+    (l'appel doit partir d'une variable de la classe ou de son accesseur)."""
+    acces, appels = regles
+    code = COMMENTAIRE_OU_CHAINE.sub(" ", code)
+    trouves = []
+    for classe in dict.fromkeys(c for c, _ in appels):
+        # Variables déclarées « Classe [&*] nom », ou initialisées par l'accesseur.
+        noms = set(re.findall(rf"\b{classe}\s*[&*]?\s*(\w+)", code))
+        accesseurs = "|".join(re.escape(a) for a in acces.get(classe, []))
+        if accesseurs:
+            noms |= set(re.findall(rf"\b(\w+)\s*=[^;=]*\b(?:{accesseurs})\s*\(\s*\)", code))
+        departs = [rf"\b(?:{'|'.join(map(re.escape, sorted(noms)))})"] if noms else []
+        if accesseurs:
+            departs.append(rf"\b(?:{accesseurs})\s*\(\s*\)")
+        for _, methode in (a for a in appels if a[0] == classe):
+            if any(re.search(rf"{d}\s*(?:\.|->)\s*{methode}\s*\(", code) for d in departs):
+                trouves.append(f"{classe}::{methode}")
+    return trouves
+
+
 # Délimiteur de bloc de code : au moins trois ` ou trois ~ (CommonMark).
 CLOTURE = re.compile(r"^(`{3,}|~{3,})(.*)$")
 # Jetons de la meta : clé=valeur (valeur entre guillemets possible), texte
@@ -73,12 +122,13 @@ def meme_code(publie, code):
 
 
 def meta_sans_sample(meta):
-    """Meta d'un bloc sans ses jetons `sample=…`, le reste (title=, {1-3},
-    showLineNumbers…) tel quel, une seule espace à la place de chaque jeton."""
+    """Meta d'un bloc sans ses jetons `sample=…` et `confirm=…` (qui ne servent
+    qu'à la conversion), le reste (title=, {1-3}, showLineNumbers…) tel quel,
+    une seule espace à la place de chaque jeton."""
     morceaux = []
     debut = 0
     for m in JETON.finditer(meta):
-        if m.group(1) == "sample":
+        if m.group(1) in ("sample", "confirm"):
             morceaux.append(meta[debut : m.start()].strip())
             debut = m.end()
     morceaux.append(meta[debut:].strip())
@@ -96,7 +146,9 @@ class Bloc:
     code : contenu du bloc, indentation du délimiteur retirée, lignes en \\n
     et \\n final ;
     id_sample : valeur de `sample=` (telle quelle, éventuellement vide), sinon None ;
-    norun : marque `norun` présente.
+    norun : marque `norun` présente ;
+    confirm : valeur de `confirm="…"` (ce que le croquis modifie durablement,
+    à recopier en `confirmation=` sur le bouton Téléverser), sinon None.
     """
 
     fichier: Path
@@ -107,6 +159,7 @@ class Bloc:
     id_sample: str | None
     norun: bool
     langage: str = "cpp"
+    confirm: str | None = None
 
     @property
     def complet(self):
@@ -114,19 +167,22 @@ class Bloc:
 
 
 def lire_meta(meta):
-    """(id_sample, norun, file présent) d'une meta de bloc."""
+    """(id_sample, norun, file présent, confirm) d'une meta de bloc."""
     id_sample = None
     norun = False
     fichier = False
+    confirm = None
     for m in JETON.finditer(meta):
         cle, mot = m.group(1), m.group(5)
         if cle == "sample" and id_sample is None:
             id_sample = next((g for g in m.group(2, 3, 4) if g is not None), "")
+        elif cle == "confirm" and confirm is None:
+            confirm = next((g for g in m.group(2, 3, 4) if g is not None), "")
         elif cle == "file":
             fichier = True
         elif mot == "norun":
             norun = True
-    return id_sample, norun, fichier
+    return id_sample, norun, fichier, confirm
 
 
 def _desindenter(ligne, indent):
@@ -172,11 +228,11 @@ def blocs_de_texte(texte, fichier):
 def _ajouter(resultat, fichier, debut, fin, langage, meta, code):
     if langage not in LANGAGES_CROQUIS:
         return
-    id_sample, norun, inclusion = lire_meta(meta)
+    id_sample, norun, inclusion, confirm = lire_meta(meta)
     if inclusion:
         return
     texte = "".join(f"{l}\n" for l in code)
-    resultat.append(Bloc(Path(fichier), debut, fin, meta, texte, id_sample, norun, langage))
+    resultat.append(Bloc(Path(fichier), debut, fin, meta, texte, id_sample, norun, langage, confirm))
 
 
 def lister_pages(dossier):
