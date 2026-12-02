@@ -6,6 +6,7 @@ sidebar_position: 5.7
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import TOCInline from '@theme/TOCInline';
 import outils from '@site/outils-arduino.json';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore newlib mallinfo malloc rodata lightsleep deepsleep delai asyncio -->
 
@@ -48,59 +49,11 @@ Le cœur n'a pas de fonction qui donne la mémoire libre, comme `gc.mem_free()` 
 
 La mémoire libre est la somme des deux. Le croquis la mesure avant et après le `begin()` de l'écran, qui réserve son image :
 
-```cpp sample=avance/memoire-libre
-#include <malloc.h>  // mallinfo()
-#include <unistd.h>  // sbrk()
+```cpp file=.external/arduino-steami-sample/examples/avance/memoire-libre/memoire-libre.ino
 
-#include <SteamiScreen.h>
-
-SteamiScreen ecran;
-
-// Symboles du script d'édition de liens, comme dans _sbrk() du cœur.
-extern "C" char _estack;          // fin de la RAM
-extern "C" char _Min_Stack_Size;  // 1 Ko gardé pour la pile : son adresse est sa valeur
-
-// Mémoire libre : les blocs libérés dans le tas, plus la place où le tas peut
-// encore grandir. _sbrk() ne le fait monter ni au-delà de la pile, ni dans le
-// dernier Ko de la RAM : la plus basse de ces deux limites compte.
-uint32_t memoireLibre() {
-  struct mallinfo infos = mallinfo();
-  char* hautDuTas = (char*)sbrk(0);
-  char* limite = (char*)__get_MSP();
-  char* finDuTas = &_estack - (uint32_t)&_Min_Stack_Size;
-  if (finDuTas < limite) {
-    limite = finDuTas;
-  }
-  return infos.fordblks + (limite - hautDuTas);
-}
-
-void setup() {
-  Serial.begin(115200);
-  uint32_t auDepart = memoireLibre();
-  Serial.print("Libre au départ : ");
-  Serial.print(auDepart);
-  Serial.println(" octets");
-
-  ecran.begin();  // réserve l'image de l'écran dans le tas
-  uint32_t apresEcran = memoireLibre();
-  Serial.print("Libre après ecran.begin() : ");
-  Serial.print(apresEcran);
-  Serial.println(" octets");
-  Serial.print("Pris par l'écran : ");
-  Serial.print(auDepart - apresEcran);
-  Serial.println(" octets");
-
-  struct mallinfo infos = mallinfo();
-  Serial.print("Tas : ");
-  Serial.print(infos.arena);
-  Serial.print(" octets, dont ");
-  Serial.print(infos.uordblks);
-  Serial.println(" occupés");
-}
-
-void loop() {
-}
 ```
+
+<EssayerExemple id="avance/memoire-libre" source="sample" />
 
 L'écran prend au moins la taille de son image, 115 200 octets sur une V1c et 8 192 sur une V1a ou une V1b (voir [Économiser la mémoire](#économiser-la-mémoire)), plus ce que la bibliothèque réserve en démarrant la carte. Sur une V1c, le croquis a affiché 189 888 octets libres au départ, 74 356 après le `begin()` de l'écran, soit 115 532 octets pris par l'écran : son image et 332 octets de plus. Le tas faisait alors 115 632 octets, dont 115 532 occupés.
 
@@ -150,49 +103,11 @@ En MicroPython, `machine.Timer` est un timer logiciel. Le cœur STM32duino donne
 
 Le choix du timer compte : un timer déjà utilisé reçoit de nouveaux réglages, et la fonction qui s'en servait ne marche plus. Sur la carte, `tone()` utilise TIM17 et la bibliothèque `Servo` TIM16, et `analogWrite()` le timer relié à la broche : TIM1 ou TIM2 pour les broches du connecteur, TIM16 pour P10. TIM2 ne sert qu'au PWM de P1, P3 et P8 : ce croquis le prend.
 
-```cpp sample=avance/timer
-// TIM2 : tone() utilise TIM17 et Servo TIM16 ; TIM2 ne sert par ailleurs
-// qu'au PWM de P1, P3 et P8, que ce croquis n'utilise pas.
-HardwareTimer timer;
+```cpp file=.external/arduino-steami-sample/examples/avance/timer/timer.ino
 
-volatile uint32_t appels = 0;  // volatile : modifiées dans l'interruption,
-volatile bool tic = false;     // lues dans loop()
-unsigned long debut;
-bool fini = false;
-
-// Le callback s'exécute dans l'interruption : il ne fait que lever un drapeau.
-void auTic() {
-  appels++;
-  tic = true;
-}
-
-void setup() {
-  Serial.begin(115200);
-  timer.setup(TIM2);
-  timer.setOverflow(4, HERTZ_FORMAT);  // 4 fois par seconde : toutes les 250 ms
-  timer.attachInterrupt(auTic);
-  debut = millis();
-  timer.resume();
-}
-
-void loop() {
-  if (fini) {
-    return;
-  }
-  if (tic) {
-    tic = false;
-    Serial.print("Tic à ");
-    Serial.print(millis() - debut);
-    Serial.println(" ms");
-  }
-  if (millis() - debut >= 3000) {
-    timer.pause();  // arrête le timer : plus d'appels
-    fini = true;
-    Serial.print("Appels du callback : ");
-    Serial.println(appels);
-  }
-}
 ```
+
+<EssayerExemple id="avance/timer" source="sample" />
 
 Le croquis écrit une ligne à chaque appel, toutes les 250 ms, puis le nombre d'appels. Sur une V1c, il a écrit 11 lignes, de `Tic à 250 ms` à `Tic à 2750 ms`, puis `Appels du callback : 11` : le douzième appel tomberait à 3 000 ms, au moment où le croquis arrête le timer. Le callback ne fait que compter et lever le drapeau `tic` ; `loop()` voit le drapeau et écrit la ligne. Le timer tourne de lui-même, quoi que fasse `loop()`, jusqu'à `pause()`.
 
@@ -202,39 +117,11 @@ Le croquis écrit une ligne à chaque appel, toutes les 250 ms, puis le nombre d
 
 `attachInterrupt(digitalPinToInterrupt(P0), f, FALLING)` appelle `f()` à chaque front descendant de la broche (passage à 0) ; `RISING` donne les fronts montants, `CHANGE` les deux. `detachInterrupt(digitalPinToInterrupt(P0))` retire l'interruption. La broche garde le réglage de `pinMode()`, résistance de tirage comprise. Câblage : un fil à pince crocodile sur P0, à toucher au pad GND.
 
-```cpp sample=avance/interruption
-// Câblage : un fil à pince crocodile sur P0, à toucher au pad GND.
-volatile uint32_t fronts = 0;  // volatile : modifié dans l'interruption
+```cpp file=.external/arduino-steami-sample/examples/avance/interruption/interruption.ino
 
-// Appelée à chaque front descendant de P0, dans l'interruption.
-void front() {
-  fronts++;
-}
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(P0, INPUT_PULLUP);  // P0 lit HIGH en l'air, LOW reliée à GND
-  attachInterrupt(digitalPinToInterrupt(P0), front, FALLING);
-  Serial.println("Relier P0 à GND, plusieurs fois, pendant 10 secondes");
-  uint32_t affiches = 0;
-  unsigned long debut = millis();
-  while (millis() - debut < 10000) {
-    uint32_t n = fronts;
-    if (n != affiches) {
-      affiches = n;
-      Serial.print("Fronts : ");
-      Serial.println(n);
-    }
-    delay(50);
-  }
-  detachInterrupt(digitalPinToInterrupt(P0));  // retire l'interruption
-  Serial.print("Fronts descendants : ");
-  Serial.println(fronts);
-}
-
-void loop() {
-}
 ```
+
+<EssayerExemple id="avance/interruption" source="sample" />
 
 Sans fil, le croquis écrit au bout de 10 secondes `Fronts descendants : 0` (essai sur une V1c) ; le comptage des contacts avec le fil est à confirmer.
 
@@ -281,61 +168,11 @@ Sans objet en Arduino : le compilateur traduit déjà tout le croquis en code ma
 
 Pour savoir combien de temps prend un calcul, lire `micros()` avant et après :
 
-```cpp sample=avance/duree-boucle
-// volatile : le compilateur ne connaît pas taille à l'avance et ne peut pas
-// calculer la somme à la compilation.
-volatile uint32_t taille = 10000;
+```cpp file=.external/arduino-steami-sample/examples/avance/duree-boucle/duree-boucle.ino
 
-uint32_t somme32(uint32_t n) {
-  uint32_t total = 0;
-  for (uint32_t i = 0; i < n; i++) {
-    total += i;
-  }
-  return total;
-}
-
-uint64_t somme64(uint32_t n) {
-  uint64_t total = 0;
-  for (uint32_t i = 0; i < n; i++) {
-    total += i;
-  }
-  return total;
-}
-
-void setup() {
-  Serial.begin(115200);
-  Serial.print("Horloge du processeur : ");
-  Serial.print(SystemCoreClock / 1000000);
-  Serial.println(" MHz");
-
-  unsigned long debut = micros();
-  uint32_t resultat32 = somme32(taille);
-  unsigned long duree = micros() - debut;
-  Serial.print("32 bits : ");
-  Serial.print(resultat32);
-  Serial.print(" en ");
-  Serial.print(duree);
-  Serial.println(" µs");
-
-  debut = micros();
-  uint64_t resultat64 = somme64(taille);
-  duree = micros() - debut;
-  Serial.print("64 bits : ");
-  Serial.print(resultat64);
-  Serial.print(" en ");
-  Serial.print(duree);
-  Serial.println(" µs");
-
-  // Un uint32_t s'arrête à 4 294 967 295 : au-delà, le calcul déborde.
-  Serial.print("somme32(100000) : ");
-  Serial.println(somme32(100000));
-  Serial.print("somme64(100000) : ");
-  Serial.println(somme64(100000));
-}
-
-void loop() {
-}
 ```
+
+<EssayerExemple id="avance/duree-boucle" source="sample" />
 
 Le croquis affiche la fréquence du processeur (`SystemCoreClock`), puis la somme des entiers de 0 à 9 999, 49 995 000, calculée sur 32 et sur 64 bits, avec la durée de chaque calcul en microsecondes. Les durées dépendent de la fréquence du processeur, leur rapport non : sur une V1c, la boucle sur 64 bits a pris environ un quart de temps de plus que la boucle sur 32 bits. Pour `n = 100000`, la somme, 4 999 950 000, dépasse le plus grand `uint32_t` : `somme32()` renvoie 704 982 704, sans erreur, alors que `somme64()` donne le bon résultat. Le mot-clé `volatile` sur `taille` force le croquis à lire `taille` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
 
@@ -352,34 +189,11 @@ Le cœur STM32duino n'offre qu'un niveau d'attente :
 
 `__WFI()` (_Wait For Interrupt_) est une instruction du processeur, que le cœur rend disponible par CMSIS : c'est l'équivalent de `machine.idle()`. Le processeur s'arrête, puis repart à la prochaine interruption, au plus tard celle de 1 ms qui fait avancer `millis()`. `delay()`, lui, n'arrête pas le processeur : il relit l'horloge en boucle jusqu'à la fin du délai.
 
-```cpp sample=avance/attente
-void setup() {
-  Serial.begin(115200);
-  Serial.println("Une seconde avec __WFI(), puis une seconde sans");
-  Serial.flush();  // fin de l'envoi : la liaison série ne réveille plus le processeur
+```cpp file=.external/arduino-steami-sample/examples/avance/attente/attente.ino
 
-  uint32_t reveils = 0;
-  unsigned long debut = millis();
-  while (millis() - debut < 1000) {
-    __WFI();  // arrête le processeur jusqu'à la prochaine interruption
-    reveils++;
-  }
-
-  uint32_t tours = 0;
-  debut = millis();
-  while (millis() - debut < 1000) {
-    tours++;  // le processeur tourne sans arrêt
-  }
-
-  Serial.print("Réveils avec __WFI() : ");
-  Serial.println(reveils);
-  Serial.print("Tours sans __WFI() : ");
-  Serial.println(tours);
-}
-
-void loop() {
-}
 ```
+
+<EssayerExemple id="avance/attente" source="sample" />
 
 Avec `__WFI()`, la boucle fait un tour par milliseconde : sur une V1c, elle a compté 1 000 réveils en une seconde, un par interruption système. Sans `__WFI()`, elle tourne sans arrêt et a fait plus d'un million de tours, un nombre qui dépend de la fréquence du processeur. `Serial.flush()` attend la fin de l'envoi du message : sans lui, les interruptions de la liaison série réveilleraient aussi le processeur.
 
@@ -403,41 +217,11 @@ Le chien de garde redémarre la carte si le programme ne le recharge pas à temp
 
 Ce croquis le lance pour 5 secondes et le recharge dans `loop()`. Un appui sur A arrête les recharges : la carte redémarre 5 secondes plus tard, et le croquis l'annonce au démarrage suivant.
 
-```cpp sample=avance/chien-de-garde
-#include <IWatchdog.h>
+```cpp file=.external/arduino-steami-sample/examples/avance/chien-de-garde/chien-de-garde.ino
 
-bool recharge = true;
-unsigned long arret;
-
-void setup() {
-  Serial.begin(115200);
-  if (IWatchdog.isReset(true)) {  // true : efface l'indication pour le prochain démarrage
-    Serial.println("Redémarrage par le chien de garde");
-  } else {
-    Serial.println("Démarrage");
-  }
-  pinMode(A_BUTTON, INPUT_PULLUP);
-  IWatchdog.begin(5000000);  // 5 s, en microsecondes
-  Serial.println("Chien de garde lancé (5 s) : appuyer sur A pour ne plus le recharger");
-}
-
-void loop() {
-  if (recharge) {
-    IWatchdog.reload();  // repart pour 5 s
-    if (digitalRead(A_BUTTON) == LOW) {
-      recharge = false;
-      arret = millis();
-      Serial.println("A : plus de reload(), redémarrage dans 5 s");
-    }
-  } else {
-    Serial.print("Sans reload() depuis ");
-    Serial.print((millis() - arret) / 1000);
-    Serial.println(" s");
-    delay(1000);
-  }
-  delay(10);
-}
 ```
+
+<EssayerExemple id="avance/chien-de-garde" source="sample" />
 
 Sans appui, la carte ne redémarre pas : sur une V1c, les `reload()` l'ont gardée en marche 9 secondes, au-delà du délai de 5 s. Après l'appui sur A, le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre : `Redémarrage par le chien de garde` s'affiche, et le croquis recommence (à confirmer sur la carte).
 
@@ -453,79 +237,11 @@ Le cœur STM32duino n'a ni `asyncio` ni système multitâche. Le modèle Arduino
 
 Le croquis suivant fait trois choses en même temps, pendant 30 secondes : il fait clignoter la LED bleue, affiche la température sur l'écran toutes les deux secondes et compte les appuis sur le bouton A. Il passe par `SteamiScreen`, `SteamiTemperature` et `SteamiButtons` : le même croquis tourne sur V1a, V1b et V1c.
 
-```cpp sample=avance/trois-taches
-#include <SteamiButtons.h>
-#include <SteamiScreen.h>
-#include <SteamiTemperature.h>
+```cpp file=.external/arduino-steami-sample/examples/avance/trois-taches/trois-taches.ino
 
-SteamiScreen ecran;
-SteamiTemperature temperature;
-SteamiButtons boutons;
-
-unsigned long debut;
-unsigned long dernierClignotement;
-unsigned long dernierAffichage;
-bool ledAllumee = false;
-uint32_t appuis = 0;
-bool fini = false;
-
-// Tâche 1 : la LED bleue, allumée 100 ms puis éteinte 900 ms.
-void clignoter(unsigned long maintenant) {
-  unsigned long attente = ledAllumee ? 100 : 900;
-  if (maintenant - dernierClignotement >= attente) {
-    dernierClignotement = maintenant;
-    ledAllumee = !ledAllumee;
-    digitalWrite(LED_BLUE, ledAllumee ? HIGH : LOW);
-  }
-}
-
-// Tâche 2 : la température sur l'écran, toutes les 2 secondes.
-void afficher(unsigned long maintenant) {
-  if (maintenant - dernierAffichage >= 2000) {
-    dernierAffichage = maintenant;
-    ecran.clear();
-    ecran.title("millis()");
-    ecran.value(temperature.read(), "C", SteamiAt::CENTER, "Temp");
-    ecran.show();
-  }
-}
-
-// Tâche 3 : les appuis sur A.
-void compter() {
-  uint8_t n = boutons.getPresses(SteamiButton::A);  // appuis depuis la lecture précédente
-  if (n > 0) {
-    appuis += n;
-    Serial.print("Appuis sur A : ");
-    Serial.println(appuis);
-  }
-}
-
-void setup() {
-  Serial.begin(115200);
-  ecran.begin();  // en premier : l'image de l'écran
-  temperature.begin();
-  boutons.begin();
-  pinMode(LED_BLUE, OUTPUT);
-  debut = millis();
-  dernierClignotement = debut;
-  dernierAffichage = debut - 2000;  // premier affichage tout de suite
-}
-
-void loop() {
-  if (fini) {
-    return;
-  }
-  unsigned long maintenant = millis();
-  clignoter(maintenant);
-  afficher(maintenant);
-  compter();
-  if (maintenant - debut >= 30000) {  // fin du programme après 30 s
-    digitalWrite(LED_BLUE, LOW);
-    fini = true;
-    Serial.println("Fin");
-  }
-}
 ```
+
+<EssayerExemple id="avance/trois-taches" source="sample" />
 
 Sur une V1c, le croquis a tourné 30 secondes puis écrit `Fin`, sans message d'erreur. La LED bleue doit s'allumer brièvement une fois par seconde, et l'écran montrer le titre `millis()` et la température, redessinée toutes les 2 secondes : ce qui se voit sur la carte est à confirmer.
 
