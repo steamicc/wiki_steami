@@ -23,6 +23,8 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
+## Le niveau sonore
+
 ```cpp file=.external/arduino-steami-sample/examples/microphone/sonometre/sonometre.ino
 
 ```
@@ -36,8 +38,6 @@ La bibliothèque a aussi son exemple, **STeaMi → STEAMI_BOARD → Microphone**
 Comme les autres classes (voir [La forme commune](../carte#la-forme-commune)), déclarer un objet `SteamiMicrophone` ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone ; il tourne ensuite en continu, jusqu'à `end()`. `chip()` renvoie `"IMP34DT05"`. Tous les objets `SteamiMicrophone` d'un programme lisent le même flot, celui du driver partagé (voir [Avec le driver IMP34DT05](#avec-le-driver-imp34dt05)).
 
 Si le microphone n'envoie aucun son, `begin()` renvoie `false`, `error()` renvoie `"no answer"`, et la bibliothèque écrit une fois sur le moniteur série `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `NAN` (affiché `nan`), 0 ou `false`. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/steami_board/README.md`}>README de la bibliothèque <code>steami_board</code></a> décrit toute l'API de `SteamiMicrophone`, en anglais.
-
-## Le niveau sonore
 
 Le microphone mesure le niveau sur une **fenêtre** de temps, 100 ms par défaut (voir [La fenêtre](#la-fenêtre)). Chaque lecture donne la dernière fenêtre terminée :
 
