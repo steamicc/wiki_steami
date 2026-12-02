@@ -5,8 +5,8 @@ Vérifie le marquage des croquis Arduino écrits en ligne dans les pages du wiki
 Un bloc de code cpp (ou c++, ino, arduino) sans `file=` qui contient `setup(` et
 `loop(` est un croquis complet. Il doit porter dans sa meta :
 
-- `sample=GROUPE/Nom` : après la fusion de la page, un robot l'ajoute à
-  arduino-steami-sample (examples/GROUPE/Nom/Nom.ino), puis la PR qui épingle
+- `sample=page/exemple` : après la fusion de la page, un robot l'ajoute à
+  arduino-steami-sample (examples/page/exemple/exemple.ino), puis la PR qui épingle
   la version suivante du sample remplace le bloc par l'inclusion du croquis et
   le bouton Téléverser ;
 - ou `norun` : fragment pédagogique, src/main.cpp PlatformIO, croquis
@@ -16,8 +16,10 @@ Erreurs (code de sortie 1) :
 1. croquis complet sans `sample=` ni `norun` ;
 2. `sample=` et `norun` sur le même bloc ;
 3. `sample=` sur un bloc qui n'est pas un croquis complet ;
-4. `sample=` mal formé (GROUPE/Nom, /^[A-Z0-9_-]+\\/[A-Za-z0-9_]+$/) ;
-5. groupe hors de la liste (CAPTEURS, ECRAN, PREMIERS, CARTE, BOUTONS, BUZZER) ;
+4. `sample=` mal formé (page/exemple en minuscules, chiffres et tirets, ou
+   l'ancien format GROUPE/Nom, /^[A-Z0-9_-]+\\/[A-Za-z0-9_]+$/, encore accepté) ;
+5. page absente de docs/software/arduino/ (nouveau format) ou groupe hors de la
+   liste CAPTEURS, ECRAN, PREMIERS, CARTE, BOUTONS, BUZZER (ancien format) ;
 6. même id marqué deux fois dans le wiki ;
 7. id déjà présent dans arduino-steami-sample au tag épinglé : le robot ne fait
    qu'ajouter, il ne remplace jamais un croquis publié.
@@ -42,7 +44,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from croquis_en_ligne import GROUPES, MOTIF_ID, blocs
+from croquis_en_ligne import (
+    GROUPES_ANCIENS,
+    MOTIF_ID_SAMPLE,
+    blocs,
+    id_sample_valide,
+    pages_arduino,
+)
 
 RACINE = Path(__file__).resolve().parent.parent
 PAGES_DEFAUT = RACINE / "docs"
@@ -66,15 +74,18 @@ def fichier_sample(ident):
     return f".external/arduino-steami-sample/examples/{groupe}/{nom}/{nom}.ino"
 
 
-def verifier(liste_blocs, ids_au_tag, tag=None):
+def verifier(liste_blocs, ids_au_tag, tag=None, pages=None):
     """(erreurs, blocs en attente du robot) pour les blocs donnés.
 
-    ids_au_tag : ids GROUPE/Nom des croquis d'arduino-steami-sample au tag épinglé.
+    ids_au_tag : ids des croquis d'arduino-steami-sample au tag épinglé ;
+    pages : pages de docs/software/arduino/ (par défaut celles du dépôt).
     """
+    if pages is None:
+        pages = pages_arduino(RACINE)
     erreurs = []
     attente = []
     vus = {}
-    groupes = ", ".join(GROUPES)
+    groupes = ", ".join(GROUPES_ANCIENS)
     au_tag = f" ({tag})" if tag else ""
     for b in liste_blocs:
         def erreur(message, b=b):
@@ -85,8 +96,8 @@ def verifier(liste_blocs, ids_au_tag, tag=None):
             if b.complet and not b.norun:
                 erreur(
                     "croquis Arduino complet (« setup( » et « loop( ») écrit en ligne sans marque : "
-                    f"ajouter à la ligne ```{b.langage} soit `sample=GROUPE/Nom` "
-                    f"(groupes : {groupes}) pour que le robot le reprenne dans "
+                    f"ajouter à la ligne ```{b.langage} soit `sample=page/exemple` "
+                    "(par exemple `sample=ecran/jauge`) pour que le robot le reprenne dans "
                     "arduino-steami-sample, soit `norun` s'il ne doit pas être repris "
                     "(fragment, src/main.cpp, croquis incomplet)"
                 )
@@ -103,16 +114,23 @@ def verifier(liste_blocs, ids_au_tag, tag=None):
                 "compléter le croquis ou retirer `sample=`"
             )
             continue
-        if not MOTIF_ID.match(ident):
+        if not id_sample_valide(ident):
             erreur(
-                f"`sample={ident}` mal formé : attendu `sample=GROUPE/Nom` (GROUPE parmi {groupes} ; "
-                "Nom en lettres, chiffres et _, sans tiret ni espace ; "
-                "par exemple `sample=PREMIERS/ClignoterLed`)"
+                f"`sample={ident}` mal formé : attendu `sample=page/exemple` (minuscules, chiffres "
+                "et tirets, sans _ ni espace ; par exemple `sample=ecran/jauge`) ou, "
+                f"à l'ancien format, `sample=GROUPE/Nom` (GROUPE parmi {groupes})"
             )
             continue
-        groupe = ident.split("/", 1)[0]
-        if groupe not in GROUPES:
-            erreur(f"groupe « {groupe} » inconnu dans `sample={ident}` : choisir parmi {groupes}")
+        partie = ident.split("/", 1)[0]
+        if MOTIF_ID_SAMPLE.match(ident):
+            if partie not in pages:
+                erreur(
+                    f"page « {partie} » inconnue dans `sample={ident}` : prendre le nom d'une page "
+                    "de docs/software/arduino/ (dernier segment du chemin, sans .md)"
+                )
+                continue
+        elif partie not in GROUPES_ANCIENS:
+            erreur(f"groupe « {partie} » inconnu dans `sample={ident}` : choisir parmi {groupes}")
             continue
         if ident in vus:
             erreur(
@@ -153,7 +171,7 @@ def tag_du_clone(dossier):
 
 
 def ids_du_sample(dossier):
-    """Ids GROUPE/Nom des croquis examples/GROUPE/Nom/Nom.ino du clone."""
+    """Ids <a>/<b> des croquis examples/<a>/<b>/<b>.ino du clone."""
     exemples = dossier / "examples"
     if not exemples.is_dir():
         return set()
@@ -202,7 +220,7 @@ def main(argv=None):
         else:
             ids_au_tag = ids_du_sample(args.sample)
 
-    erreurs, attente = verifier(liste, ids_au_tag, version)
+    erreurs, attente = verifier(liste, ids_au_tag, version, pages_arduino(args.pages.parent))
 
     for b in attente:
         print(f"En attente du robot : {b.fichier}:{b.ligne_debut} sample={b.id_sample}")

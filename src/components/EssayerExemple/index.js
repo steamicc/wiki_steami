@@ -340,11 +340,11 @@ function ControlesOuTelechargement({ id, href }) {
 }
 
 // id : « COMPOSANT/NomExemple », par exemple « VL53L1X/GestureDetection »
-// (bibliothèque) ou « CAPTEURS/Distance » (sample).
+// (bibliothèque) ou « ecran/jauge » (sample).
 // source : 'bibliotheque' (défaut) ou 'sample' (dépôt arduino-steami-sample).
 export default function EssayerExemple({ id, source = 'bibliotheque' }) {
   const href = useBaseUrl(urlBin(String(id), source) ?? '');
-  if (!idValide(id)) {
+  if (!idValide(id, source)) {
     return <p className={styles.erreur}>Exemple inconnu : {String(id)}</p>;
   }
   if (!sourceValide(source)) {

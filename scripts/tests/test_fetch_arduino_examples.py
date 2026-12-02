@@ -323,8 +323,8 @@ class TestFetchArduinoExamples(unittest.TestCase):
         cas = [
             (
                 "id non conforme",
-                entree("capteurs/distance", "capteurs/distance.bin"),
-                ("capteurs/distance.bin",),
+                entree("capteurs/distance_2", "capteurs/distance_2.bin"),
+                ("capteurs/distance_2.bin",),
                 "id non conforme",
             ),
             (
@@ -367,6 +367,16 @@ class TestFetchArduinoExamples(unittest.TestCase):
                 self.epingler_archive(source, index, ("CAPTEURS/Distance.bin",))
                 code, _, err = self.executer(*([source] if source == "sample" else []))
                 self.assertEqual(code, 0, err)
+
+    def test_id_page_exemple_accepte_pour_le_sample_seulement(self):
+        index = {
+            "version": VERSION,
+            "exemples": [{"id": "ecran/jauge", "bin": "ecran/jauge.bin"}],
+        }
+        self.epingler_archive("sample", index, ("ecran/jauge.bin",))
+        code, _, err = self.executer("sample")
+        self.assertEqual(code, 0, err)
+        self.verifier_archive_refusee("bibliotheque", index, "id non conforme", ("ecran/jauge.bin",))
 
     def test_source_inconnue(self):
         code, _, err = self.executer("autre")

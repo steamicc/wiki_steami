@@ -17,7 +17,7 @@ le workflow la pousse et ouvre (ou met à jour) l'unique PR du robot.
    origin/main (aucune PR ouverte : l'ancienne branche, d'une PR fusionnée ou
    fermée, est remplacée).
 3. Pour chaque bloc `sample=` en attente, dans l'ordre des pages, il écrit
-   examples/<GROUPE>/<Nom>/<Nom>.ino = en-tête « // Croquis de la page du
+   examples/<page>/<exemple>/<exemple>.ino = en-tête « // Croquis de la page du
    wiki « <titre> (<page>) ». », ligne vide, code du bloc :
    - croquis déjà sur origin/main du sample (fusionné, en attente de release) :
      ignoré, jamais remplacé ; si son code diffère du bloc (bloc modifié dans
@@ -137,7 +137,7 @@ def chemin_croquis(ident):
 
 
 def ident_de_chemin(chemin):
-    """GROUPE/Nom pour examples/GROUPE/Nom/Nom.ino, None sinon."""
+    """page/exemple pour examples/page/exemple/exemple.ino, None sinon."""
     parties = chemin.split("/")
     if len(parties) == 4 and parties[0] == "examples" and parties[3] == f"{parties[2]}.ino":
         return f"{parties[1]}/{parties[2]}"
