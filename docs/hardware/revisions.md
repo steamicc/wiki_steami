@@ -13,7 +13,7 @@ Cette page est la référence pour savoir ce que contient chaque release. Dans l
 
 La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). Ils peuvent être lus via le module `steami_config` en MicroPython, qui passe par le pont I2C `daplink_bridge` (voir [DAPLink — API MicroPython](../software/daplink#api-micropython)) :
 
-```python
+```python run
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 from steami_config import SteamiConfig
@@ -23,13 +23,16 @@ config = SteamiConfig(bridge)
 
 if bridge.has_config_zone():
     config.load()
-    print(f"Board: {config.board_name}")
-    print(f"Revision: {config.board_revision}")
+    if config.is_empty():
+        print("Config zone empty: the board is detected by probing")
+    else:
+        print(f"Board: {config.board_name}")
+        print(f"Revision: {config.board_revision}")
 else:
     print("DAPLink sans config zone : mettre à jour le firmware")
 ```
 
-`board_name` et `board_revision` valent `None` quand la zone de configuration ne contient pas ces valeurs.
+`board_name` et `board_revision` valent `None` quand la zone de configuration ne contient pas ces valeurs. Une zone vide fait afficher `Config zone empty: the board is detected by probing`.
 
 La révision est un code décimal de trois chiffres, écrit en usine :
 

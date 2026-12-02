@@ -24,7 +24,7 @@ Sur cette page :
 
 :::warning
 
-Les programmes de cette page qui écrivent dans une mémoire flash n'ont pas de bouton **Essayer sur la carte** : ils modifient la carte de façon durable. Les copier dans [Thonny](./outils/thonny) ou dans un fichier lancé avec [`mpremote run`](./outils/mpremote#exécuter-un-script), après avoir lu les mises en garde de leur section. Les programmes qui ne font que lire ont le bouton (voir [Essayer le code sur la carte](./essayer)).
+Les programmes de cette page qui écrivent dans une mémoire flash ont le bouton **Essayer sur la carte**, mais celui-ci demande une confirmation qui dit ce qui sera modifié, car ils modifient la carte de façon durable : lire d'abord les mises en garde de leur section. Les programmes qui ne font que lire le lancent directement (voir [Essayer le code sur la carte](./essayer)).
 
 :::
 
@@ -57,7 +57,7 @@ Le système de fichiers garde pour lui une partie des 256 Ko : la taille affich�
 
 `open()` écrit un fichier comme sous Python sur un ordinateur. Ce programme ajoute dix mesures de température au fichier `/flash/mesures.csv`, une par seconde, avec la classe `Temperature` de la [couche `steami`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami), qui choisit le capteur de la carte (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b) :
 
-```python
+```python run confirm="Ajoute dix lignes au fichier /flash/mesures.csv"
 from time import sleep
 
 from steami import Temperature
@@ -114,7 +114,7 @@ La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un fi
 
 Ce programme ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
 
-```python
+```python run confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
 from time import sleep
 
 from daplink_bridge import DaplinkBridge
@@ -215,7 +215,7 @@ Les méthodes `set_…` et les affectations comme `config.board_name = "…"` ne
 <ReleaseTabs>
 <Release releases="v1a">
 
-```python
+```python run confirm="Réécrit toute la zone de configuration : code de révision 111 (V1a) et nom STeaMi-07"
 from steami import Steami
 
 config = Steami.config()
@@ -234,7 +234,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1a (read from t
 </Release>
 <Release releases="v1b">
 
-```python
+```python run confirm="Réécrit toute la zone de configuration : code de révision 121 (V1b) et nom STeaMi-07"
 from steami import Steami
 
 config = Steami.config()
@@ -253,7 +253,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1b (read from t
 </Release>
 <Release releases="v1c">
 
-```python
+```python run confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c) et nom STeaMi-07"
 from steami import Steami
 
 config = Steami.config()
@@ -289,7 +289,7 @@ Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) s
 
 L'attribut `zone_may_be_empty` vaut `True` pour les deux dernières : le code de révision, le nom et les calibrations enregistrés peuvent alors être perdus. La copie en mémoire les garde encore : appeler de nouveau `save()` avant la fin du programme peut les réécrire.
 
-```python
+```python run confirm="Réécrit toute la zone de configuration : nom STeaMi-07"
 from steami import Steami
 from steami_config import SteamiConfigSaveError
 
@@ -393,7 +393,7 @@ La référence est le BME280 (clé `bme`, gain 1 et décalage 0), seul capteur d
 
 L'outil reconnaît la release avec `Steami.begin()` : le même fichier tourne sur les trois releases. Il s'arrête sans rien écrire si la release est inconnue ou si la carte n'a pas de zone de configuration.
 
-```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_temperature.py norun
+```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_temperature.py confirm="Réécrit toute la zone de configuration : calibrations de température (gain 1 et décalages) des capteurs"
 
 ```
 
@@ -422,7 +422,7 @@ L'outil retire d'abord le décalage enregistré par un essai précédent, puis f
 
 La carte ne pondère pas le son ; un sonomètre réglé en dB(A) atténue les sons graves (voir [Ce que vaut l'estimation](./capteurs/microphone#ce-que-vaut-lestimation)). Avec un son pur de 1 kHz, les deux pondérations donnent le même niveau : c'est le son le plus sûr pour comparer.
 
-```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_microphone.py norun
+```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_microphone.py confirm="Réécrit toute la zone de configuration : décalage du microphone (clé mi) calculé d'après REFERENCE_DB_SPL"
 
 ```
 
@@ -458,7 +458,7 @@ Le programme décrit d'abord ce qu'il va faire, puis attend un appui pendant 10 
 
 Seul un nouvel appui compte : un appui fait avant l'attente est oublié, et un bouton déjà enfoncé doit d'abord être relâché. Sans zone de configuration, le programme s'arrête avec `No config zone: update the DAPLink firmware of the board.` Si l'effacement échoue, il affiche `The erase failed (…): the zone may be partly erased.` puis `Run this example again.`
 
-```python file=.external/micropython-steami-lib/lib/steami_config/examples/erase_config.py norun
+```python file=.external/micropython-steami-lib/lib/steami_config/examples/erase_config.py confirm="Après un appui sur A, efface toute la zone de configuration : code de révision, nom et calibrations perdus"
 
 ```
 

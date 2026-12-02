@@ -391,7 +391,7 @@ Deux limites du firmware actuel :
 
 Ce programme est fait pour être enregistré sous le nom `main.py` : il allume la LED bleue une seconde, compte ses réveils, puis dort 10 secondes, sans fin. Il n'a pas de bouton **Essayer** : la carte redémarre à chaque réveil, et le wiki perd le programme.
 
-```python
+```python norun
 from time import sleep
 
 import machine
@@ -452,7 +452,7 @@ L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette 
 
 Le chien de garde redémarre la carte si le programme ne le « nourrit » pas à temps : il sert à relancer un programme bloqué (bus qui ne répond plus, boucle infinie), par exemple sur une station de mesure laissée seule.
 
-```python
+```python norun
 from time import sleep
 
 from machine import WDT
