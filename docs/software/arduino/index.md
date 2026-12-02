@@ -50,7 +50,7 @@ Pour aller plus loin :
 | Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         4          |
 | Distance                     | VL53L1X   | bibliothèque STeaMi               |         5          |
 | D-PAD                        | MCP23009E | bibliothèque STeaMi               |         5          |
-| Jauge de batterie            | BQ27441   | bibliothèque STeaMi               |         2          |
+| Jauge de batterie            | BQ27441   | bibliothèque STeaMi               |         5          |
 | Bluetooth Low Energy         | STM32WB55 | bibliothèque STM32duinoBLE        |         6          |
 | Microphone                   | IMP34DT05 | bibliothèque STeaMi               |         4          |
 | Flash externe, configuration | DAPLink   | bibliothèque STeaMi               |         2          |
