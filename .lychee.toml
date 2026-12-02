@@ -9,10 +9,10 @@ scheme = ["https", "http"]
 # En CI : résolu depuis le repo. En Docker local : surchargé par --root-dir
 root_dir = "static"
 
-# User-agent et en-têtes d'un navigateur (Chrome stable, Linux).
-# Les sites de fabricants derrière Akamai (st.com, tdk, te, molex, yageo,
-# panasonic, wiki.st.com) bloquent les requêtes « robot » (UA curl, en-têtes
-# absents), pas le HTTP/2 : voir wiki#98.
+# User-agent et en-têtes d'un navigateur (Chrome stable, Linux) : des sites de
+# fabricants (yageo…) bloquent les requêtes « robot » (UA curl, en-têtes
+# absents). scripts/verifier-liens-exclus.py reprend les mêmes en-têtes pour
+# les sites exclus ci-dessous (wiki#98).
 user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
 
 # Accept-Encoding : gzip seulement (reqwest, le client HTTP de lychee, ne
@@ -20,13 +20,13 @@ user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Ge
 header = { "Accept" = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language" = "en-US,en;q=0.9", "Accept-Encoding" = "gzip", "Sec-Fetch-Dest" = "document", "Sec-Fetch-Mode" = "navigate", "Sec-Fetch-Site" = "none", "Sec-Fetch-User" = "?1" }
 
 # Accepter les codes de réponse courants
-# 200/204: OK, 301/302: redirections,
+# 200/204: OK, 301/302: redirections, 403: accès refusé (anti-bot),
 # 406: Not Acceptable (kyocera-avx.com), 429: rate limit,
 # 202: Accepted (infineon.com, réponse asynchrone)
-# 403 n'est plus accepté : avec les en-têtes de navigateur, un 403 signale
-# un vrai problème (wiki#98). Les sites qui répondent 403 malgré tout sont
-# exclus nommément ci-dessous.
-accept = [200, 202, 204, 301, 302, 406, 429]
+# 403 reste accepté : depuis les runners GitHub, des sites répondent 403 même
+# avec les en-têtes de navigateur (microchip, amphenol-cs, torexsemi, gct.co,
+# github.com/signup ; runs 46841341813 et 46846039472, wiki#98).
+accept = [200, 202, 204, 301, 302, 403, 406, 429]
 
 # Timeout par requête
 timeout = 30
@@ -43,9 +43,24 @@ exclude = [
   "127\\.0\\.0\\.1",
   "example\\.com",
 
-  # SMC Diode (wiki#548) : 403 avec une page Captcha même avec les en-têtes
-  # de navigateur. Lien vérifié à la main.
-  "www\\.smc-diodes\\.com",
+  # Sites de fabricants vérifiés au curl par scripts/verifier-liens-exclus.py
+  # (wiki#98), qui lit les motifs entre les deux marqueurs. Depuis les runners
+  # GitHub, ils bloquent le HTTP/1.1 (délai dépassé ou 403) et lychee y échoue
+  # en HTTP/2 (« HTTP/2 protocol error »), même avec les en-têtes de
+  # navigateur ; curl en HTTP/2 avec les mêmes en-têtes obtient les vrais codes
+  # (200 ou 404) : run 46846039472 de la PR #599.
+  # >>> vérifiés par scripts/verifier-liens-exclus.py
+  "www\\.st\\.com",
+  "wiki\\.st\\.com",
+  "www\\.molex\\.com",
+  "www\\.tdk\\.com",
+  "www\\.te\\.com",
+  # <<< vérifiés par scripts/verifier-liens-exclus.py
+
+  # Panasonic : délai dépassé depuis les runners GitHub, en HTTP/1.1 comme en
+  # HTTP/2, même au curl (run 46846039472) ; non vérifié automatiquement,
+  # liens vérifiés à la main (wiki#98).
+  "industrial\\.panasonic\\.com",
 ]
 
 # Exclure les répertoires
@@ -54,6 +69,14 @@ exclude_path = [
   "build",
   ".docusaurus",
 ]
+
+# Fichiers des dépôts GitHub : vérifiés sur raw.githubusercontent.com.
+# Depuis les runners, github.com répond 503 à une partie des pages /blob/
+# (jusqu'à 80 par run, pas toujours les mêmes, petits fichiers compris), même
+# à une requête par seconde (runs 46841341813 et 46846039472, wiki#98). raw
+# répond 200 si le fichier existe dans cette version et 404 sinon : c'est ce
+# que le lien promet. L'ancre (#L12) n'est pas vérifiée, comme avant.
+remap = ['^https://github\.com/([^/]+/[^/]+)/blob/(.+)$ https://raw.githubusercontent.com/$1/$2']
 
 # github.com répond 503 aux rafales de requêtes : une requête à la fois,
 # espacées (le jeton GitHub est déjà passé par lychee-action).

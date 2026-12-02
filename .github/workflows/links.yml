@@ -10,6 +10,7 @@ on:
       - '.lychee.toml'
       - '.github/workflows/links.yml'
       - '.github/liens-temoins-*.md'
+      - 'scripts/verifier-liens-exclus.py'
 
 permissions:
   contents: read
@@ -20,53 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      # DIAGNOSTIC TEMPORAIRE (wiki#98) : curl avec les en-têtes de navigateur de
-      # .lychee.toml, en HTTP/1.1 puis HTTP/2, pour savoir si les runners sont
-      # bloqués par ces sites. Ne fait jamais échouer le job. À retirer.
-      - name: Diagnostic temporaire curl (wiki#98)
-        continue-on-error: true
-        run: |
-          set +e
-          urls=(
-            https://www.st.com/en/mems-and-sensors/lis2mdl.html
-            https://www.st.com/resource/en/datasheet/lis2mdl.pdf
-            https://www.st.com/en/microcontrollers-microprocessors/stm32zz99xx-inexistant.html
-            https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32WB_FUS
-            https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32ZZ99_Inexistant
-            https://www.molex.com/en-us/products/part-detail/524352471
-            https://www.molex.com/en-us/products/part-detail/999999999999
-            https://www.tdk.com/
-            https://www.tdk.com/inexistant-page-steami
-            https://www.te.com/
-            https://www.te.com/en/inexistant-page-steami.html
-            https://industrial.panasonic.com/ww/products/pt/poscap
-            https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors
-            https://industrial.panasonic.com/ww/inexistant-page-steami
-            https://www.yageo.com/
-          )
-          entetes=(
-            -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
-            -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-            -H 'Accept-Language: en-US,en;q=0.9'
-            -H 'Accept-Encoding: gzip'
-            -H 'Sec-Fetch-Dest: document'
-            -H 'Sec-Fetch-Mode: navigate'
-            -H 'Sec-Fetch-Site: none'
-            -H 'Sec-Fetch-User: ?1'
-          )
-          curl --version | head -1
-          for proto in --http1.1 --http2; do
-            for url in "${urls[@]}"; do
-              err=$(mktemp)
-              res=$(curl -sS -o /dev/null --max-time 30 "$proto" "${entetes[@]}" \
-                -w '%{http_code} %{time_total}s http/%{http_version}' "$url" 2>"$err")
-              code=$?
-              echo "DIAG $proto $url -> $res curl_exit=$code $(tr '\n' ' ' < "$err")"
-              rm -f "$err"
-            done
-          done
-          exit 0
 
       # Témoins : des liens réels des sites de fabricants doivent passer et des
       # pages inventées des mêmes sites doivent échouer. Sinon les en-têtes de
@@ -136,11 +90,28 @@ jobs:
             'README.md'
           fail: ${{ github.event_name == 'pull_request' }}
 
+      # Sites de fabricants exclus de lychee (bloqués depuis les runners) :
+      # vérifiés au curl en HTTP/2 avec les mêmes en-têtes (wiki#98). Témoins
+      # rouges dans tous les modes ; liens du wiki rouges en pull_request,
+      # rapportés dans l'issue sinon.
+      - name: Témoins des sites vérifiés au curl
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 scripts/verifier-liens-exclus.py
+          --temoins-ok .github/liens-temoins-curl-ok.md
+          --temoins-ko .github/liens-temoins-curl-ko.md
+
+      - name: Liens des sites vérifiés au curl
+        id: liens-curl
+        if: ${{ !cancelled() }}
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: python3 scripts/verifier-liens-exclus.py --rapport lychee/curl.md docs README.md
+
       # Réutiliser l'issue ouverte (la plus récente) au lieu d'en créer une à
       # chaque run
       - name: Chercher l'issue ouverte des liens cassés
         id: issue
-        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.check-links.outputs.exit_code != '0' }}
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && (steps.check-links.outputs.exit_code != '0' || steps.liens-curl.outcome == 'failure') }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -150,12 +121,14 @@ jobs:
             --json number,title \
             --jq '[.[] | select(.title == "Liens externes cassés détectés")] | max_by(.number).number // empty')
           echo "numero=$numero" >> "$GITHUB_OUTPUT"
+          # Rapport de lychee puis celui du script curl
+          cat lychee/out.md lychee/curl.md > lychee/issue.md 2>/dev/null || true
 
       - name: Update or create issue on failure
         if: ${{ !cancelled() && steps.issue.outcome == 'success' }}
         uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
         with:
           title: 'Liens externes cassés détectés'
-          content-filepath: ./lychee/out.md
+          content-filepath: ./lychee/issue.md
           labels: 'bug,liens'
           issue-number: ${{ steps.issue.outputs.numero }}
