@@ -363,7 +363,7 @@ Défauts du programme, corrigés dans le croquis Arduino : quand la liste raccou
 
 ## Bluetooth
 
-Ces activités utilisent le Bluetooth Low Energy avec le module `aioble`, inclus dans le firmware (voir [Bluetooth Low Energy](./communication#bluetooth-low-energy)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55 : sans elle, l'activation du Bluetooth échoue (voir [La pile radio](./communication#la-pile-radio) et [Pile radio Bluetooth](../pile-radio)).
+Ces activités utilisent le Bluetooth Low Energy avec le module `aioble`, inclus dans le firmware (voir [Bluetooth Low Energy](./communication#bluetooth-low-energy)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55 : sans elle, l'activation du Bluetooth échoue (voir [La pile radio](./communication#la-pile-radio) et [Pile radio Bluetooth](../pile-radio)). Les exemples Bluetooth de la bibliothèque sont présentés sur la page [Exemples BLE](./exemples/ble), avec la façon de vérifier la pile radio.
 
 Les croquis Arduino construisent leurs annonces octet par octet, comme `aioble` : une carte MicroPython et une carte Arduino se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les activités qui choisissent un mode au D-PAD lisent ses boutons avec le pilote `mcp23009e`. Les textes à l'écran et les messages de la console sont en anglais.
 

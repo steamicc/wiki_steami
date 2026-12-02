@@ -377,7 +377,7 @@ print("Réveil par", "le bouton Menu" if reveil[0] else "la fin du délai")
 print("Durée de la veille : {:.1f} s".format(secondes(apres) - secondes(avant)))
 ```
 
-L'exemple [sleep_on_button.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/mcp23009e/examples/sleep_on_button.py) du driver mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
+L'exemple [sleep_on_button.py](./exemples/mcp23009e#sleep_on_button) du driver mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
 
 ### `deepsleep` : veille profonde
 
@@ -441,7 +441,7 @@ Tant qu'elle n'a pas été réglée, l'horloge part du 1er janvier 2015 à 0 h, 
 - depuis l'ordinateur : `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte ;
 - dans un programme : `rtc.datetime((2026, 11, 28, 6, 14, 30, 0, 0))` (samedi 28 novembre 2026, 14 h 30).
 
-L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette horloge, sur l'écran de chaque release :
+L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette horloge, sur l'écran de chaque release (voir [Exemples STEAMI_SCREEN](./exemples/steami-screen#screenwatch)) :
 
 ```python file=.external/micropython-steami-lib/lib/steami_screen/examples/watch.py
 

@@ -68,7 +68,9 @@ La proximité n'a pas de classe par fonction : elle se lit avec ce pilote. Ce pr
 
 ```
 
-`proximity()` donne un nombre brut, de 0 à 255, qui augmente quand un objet s'approche du capteur. Les autres exemples lisent la lumière ([`ambient_light.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/examples/ambient_light.py)) et les gestes ([`gesture.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/examples/gesture.py)).
+`proximity()` donne un nombre brut, de 0 à 255, qui augmente quand un objet s'approche du capteur. Les autres exemples lisent la lumière ([`ambient_light.py`](../exemples/apds9960#ambient_light)) et les gestes ([`gesture.py`](../exemples/apds9960#gesture)).
+
+Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960).
 
 </Release>
 <Release releases="v1c">

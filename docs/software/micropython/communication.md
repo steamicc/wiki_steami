@@ -151,14 +151,16 @@ Le programme tourne jusqu'à l'arrêt (bouton **Arrêter**, ou Ctrl-C dans le RE
 
 Les <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ble/examples`}>exemples Bluetooth de la bibliothèque</a> sont les équivalents des [exemples BLE en Arduino](../arduino/exemples/ble) : mêmes noms annoncés, même format de données, mêmes coordonnées des balises. Ils tournent sur les trois releases et utilisent `aioble` ; sans la pile radio, ils s'arrêtent sur le message `BLE init failed!`.
 
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/beacon.py`}><code>beacon.py</code></a> : balise qui annonce son nom, `STeaMi-Beacon` par défaut, et la température de la carte, lue par `steami.Temperature`. Elle sert aux autres exemples ([BleBeacon](../arduino/exemples/ble#blebeacon) en Arduino) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/rssi_proximity.py`}><code>rssi_proximity.py</code></a> : cherche `STeaMi-Beacon` et affiche dans la console une jauge de proximité, de 0 % à −90 dBm à 100 % à −30 dBm ([BleRssiProximity](../arduino/exemples/ble#blerssiproximity)) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/hot_cold.py`}><code>hot_cold.py</code></a> : chasse au trésor entre deux cartes. Le bouton **A** choisit le rôle de trésor, **B** celui de chercheur, dont le buzzer bipe de plus en plus vite et de plus en plus aigu à l'approche du trésor ([BleHotCold](../arduino/exemples/ble#blehotcold)) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/rssi_mapper.py`}><code>rssi_mapper.py</code></a> : relève le RSSI des balises `Beacon_M1` à `Beacon_M3` en différents points d'une pièce. **A** enregistre un point, **B** arrête et affiche les mesures en CSV ([BleRssiMapper](../arduino/exemples/ble#blerssimapper)) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/trilateration.py`}><code>trilateration.py</code></a> : estime la position de la carte dans la pièce d'après le RSSI des trois balises ([BleTrilateration](../arduino/exemples/ble#bletrilateration)) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/indoor_map.py`}><code>indoor_map.py</code></a> : affiche cette position en temps réel sur un plan de la pièce dessiné en caractères, avec une <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/indoor_map.md`}>fiche d'activité</a> pour une séance en classe, en anglais ([BleIndoorMap](../arduino/exemples/ble#bleindoormap)).
+- [`beacon.py`](./exemples/ble#blebeacon) : balise qui annonce son nom, `STeaMi-Beacon` par défaut, et la température de la carte, lue par `steami.Temperature`. Elle sert aux autres exemples ([BleBeacon](../arduino/exemples/ble#blebeacon) en Arduino) ;
+- [`rssi_proximity.py`](./exemples/ble#blerssiproximity) : cherche `STeaMi-Beacon` et affiche dans la console une jauge de proximité, de 0 % à −90 dBm à 100 % à −30 dBm ([BleRssiProximity](../arduino/exemples/ble#blerssiproximity)) ;
+- [`hot_cold.py`](./exemples/ble#blehotcold) : chasse au trésor entre deux cartes. Le bouton **A** choisit le rôle de trésor, **B** celui de chercheur, dont le buzzer bipe de plus en plus vite et de plus en plus aigu à l'approche du trésor ([BleHotCold](../arduino/exemples/ble#blehotcold)) ;
+- [`rssi_mapper.py`](./exemples/ble#blerssimapper) : relève le RSSI des balises `Beacon_M1` à `Beacon_M3` en différents points d'une pièce. **A** enregistre un point, **B** arrête et affiche les mesures en CSV ([BleRssiMapper](../arduino/exemples/ble#blerssimapper)) ;
+- [`trilateration.py`](./exemples/ble#bletrilateration) : estime la position de la carte dans la pièce d'après le RSSI des trois balises ([BleTrilateration](../arduino/exemples/ble#bletrilateration)) ;
+- [`indoor_map.py`](./exemples/ble#bleindoormap) : affiche cette position en temps réel sur un plan de la pièce dessiné en caractères, avec une <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/indoor_map.md`}>fiche d'activité</a> pour une séance en classe, en anglais ([BleIndoorMap](../arduino/exemples/ble#bleindoormap)).
 
 Pour les trois derniers, lancer `beacon.py` sur trois autres cartes, avec `BEACON_NAME` réglé sur `Beacon_M1`, `Beacon_M2` et `Beacon_M3`. Les boutons de la carte remplacent les commandes au clavier des croquis Arduino : `mpremote run` ne transmet pas les touches à la carte. Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/README.md`}>README du dossier</a> donne le détail, en anglais.
+
+Exemples à essayer sur la carte : [Exemples BLE](./exemples/ble).
 
 Le dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/ble) rassemble d'autres programmes Bluetooth, écrits pour la STeaMi avec `aioble` :
 
@@ -337,6 +339,7 @@ Le LPUART1 relie le STM32WB55 au DAPLink, qui le transmet à l'ordinateur par le
 ## Voir aussi
 
 - [Pile radio Bluetooth](../pile-radio) : installer et vérifier la pile du second cœur
+- [Exemples BLE](./exemples/ble) : les exemples Bluetooth de la bibliothèque
 - [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/pin-mapping/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
 - [Essayer sur la carte](./essayer) : lancer les programmes de cette page depuis le navigateur

@@ -21,7 +21,7 @@ Sur cette page :
 
 Le bouton apparaît sous les programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware, celui du microphone (`im34dt05`) compris ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware, celui du microphone (`im34dt05`) compris ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs (voir [Marquer un bloc exécutable](#marquer-un-bloc-exécutable)).
 
 Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions du REPL (lignes qui commencent par `>>>`) et les commandes à taper dans un terminal n'ont pas de bouton.
@@ -87,7 +87,7 @@ Quand la carte est signalée occupée, ou quand l'encart d'installation apparaî
 
 ## Programmes qui modifient la carte
 
-Quelques exemples modifient la carte de façon durable : ils effacent ou écrivent la mémoire flash externe du DAPLink (les fichiers du lecteur **STEAMI**), ou la zone de configuration de la carte, avec ses calibrations. Ces programmes gardent le bouton, mais le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même** ; **Annuler** l'abandonne sans rien envoyer à la carte.
+Quelques exemples modifient la carte de façon durable : ils effacent ou écrivent la mémoire flash externe du DAPLink (les fichiers du lecteur **STEAMI**), ou la zone de configuration de la carte, avec ses calibrations (voir [Exemples qui modifient la carte](./exemples/#exemples-qui-modifient-la-carte)). Ces programmes gardent le bouton, mais le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même** ; **Annuler** l'abandonne sans rien envoyer à la carte.
 
 ## Sur une V1c
 

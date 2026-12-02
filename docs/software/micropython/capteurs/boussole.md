@@ -49,7 +49,7 @@ Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap fa
 
 **Calibrer.** Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Deux façons de calibrer :
 
-- `boussole.calibrate(12)` mesure pendant 12 secondes, comme dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien.
+- `boussole.calibrate(12)` mesure pendant 12 secondes, comme dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien. L'exemple [`compass.py`](../exemples/steami-board#compass) la lance par un appui sur MENU.
 - une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](../capteurs#calibration)). Sur une carte qui en a une, retirer l'appel à `calibrate()` : il la remplacerait jusqu'au redémarrage.
 
 Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure : la boussole indique une direction, pas un cap précis au degré.
@@ -117,7 +117,7 @@ while True:
     sleep_ms(500)
 ```
 
-`Magnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `Magnetometer` et `Compass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. Si le capteur ne répond pas, les lectures renvoient `nan`.
+`Magnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `Magnetometer` et `Compass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [`magnetometer.py`](../exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, les lectures renvoient `nan`.
 
 ## Avec le pilote LIS2MDL
 
@@ -127,4 +127,6 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 
 ```
 
-`magnetic_field_ut()` donne le champ en µT, sans retirer le champ propre de la carte. Pour un cap, le pilote offre `calibrate_minmax_3d()` (tourner la carte dans tous les sens pendant la mesure), puis `heading_flat_only()`, qui suit la même convention que `Compass.heading()` : 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord. `direction_label(cap)` donne l'une des huit directions. `heading_with_tilt_compensation(lire_accel)` donne le même cap corrigé de l'inclinaison, avec une fonction qui renvoie l'accélération de l'ISM330DL en g ; il demande `calibrate_minmax_3d()`, pas `calibrate_minmax_2d()` (exemple [`tilt_compensated_heading.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/tilt_compensated_heading.py)). Les exemples comprennent un détecteur de métal ([`metal_detector.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/metal_detector.py)) et un capteur d'ouverture de porte avec un aimant ([`door_sensor.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/examples/door_sensor.py)).
+`magnetic_field_ut()` donne le champ en µT, sans retirer le champ propre de la carte. Pour un cap, le pilote offre `calibrate_minmax_3d()` (tourner la carte dans tous les sens pendant la mesure), puis `heading_flat_only()`, qui suit la même convention que `Compass.heading()` : 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord. `direction_label(cap)` donne l'une des huit directions. `heading_with_tilt_compensation(lire_accel)` donne le même cap corrigé de l'inclinaison, avec une fonction qui renvoie l'accélération de l'ISM330DL en g ; il demande `calibrate_minmax_3d()`, pas `calibrate_minmax_2d()` (exemple [`tilt_compensated_heading.py`](../exemples/lis2mdl#tiltcompensatedheading)). Les exemples comprennent un détecteur de métal ([`metal_detector.py`](../exemples/lis2mdl#metaldetector)) et un capteur d'ouverture de porte avec un aimant ([`door_sensor.py`](../exemples/lis2mdl#doorsensor)).
+
+Exemples à essayer sur la carte : [Exemples LIS2MDL](../exemples/lis2mdl).

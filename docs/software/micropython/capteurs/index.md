@@ -29,6 +29,8 @@ Ce qu'il faut savoir :
 - **Une valeur à la place d'une mesure absente.** Si la fonction manque, les lectures ne lèvent pas d'erreur : elles renvoient une valeur donnée sur chaque page par fonction, le plus souvent `nan` (_not a number_), qui s'affiche `nan`. `math.isnan(valeur)` permet de la reconnaître. Une fonction qui a échoué n'est pas réessayée avant le redémarrage du programme, sauf le microphone quand la mémoire a manqué (voir [Microphone](./microphone#la-mémoire-et-larrêt)).
 - **Des messages codés.** La bibliothèque affiche une fois chaque problème, sur une ligne qui commence par `[STeaMi]` et finit par un code : `E10` quand un composant ne répond pas, `E20` quand la fonction n'existe pas sur cette release. Ce sont les mêmes codes qu'en Arduino (voir [Les messages](../../arduino/carte#les-messages)).
 
+Pour aller plus loin, la bibliothèque fournit des exemples plus complets, rangés par composant. La page [Exemples à essayer](../exemples/) les reprend un par un, avec un bouton pour les lancer sur la carte. Les exemples des classes par fonction sont dans [Exemples STEAMI](../exemples/steami-board).
+
 ## Quel composant répond selon la release
 
 Les capteurs dépendent de la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). La V1c, la seule release distribuée aujourd'hui, remplace les deux capteurs Würth (WSEN-HIDS et WSEN-PADS) et l'APDS-9960 par un seul BME280. Chaque classe utilise le composant de ce tableau :
@@ -95,7 +97,7 @@ Sans calibration enregistrée, les mesures restent celles du composant. Deux ré
 - `Temperature.set_offset()` (voir [Température, humidité, pression](./environnement)) ;
 - `Microphone.set_offset()` (voir [Microphone](./microphone#le-décalage-et-la-calibration)).
 
-Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration avec le module `steami_config` : ses exemples [`calibrate_temperature.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_temperature.py), [`calibrate_magnetometer.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_magnetometer.py), [`calibrate_accelerometer.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_accelerometer.py) et [`calibrate_microphone.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/examples/calibrate_microphone.py) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage#les-calibrations-des-capteurs) décrit cet enregistrement et ses précautions.
+Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration avec le module `steami_config` : ses exemples [`calibrate_temperature.py`](../exemples/steami-config#calibrate_temperature), [`calibrate_magnetometer.py`](../exemples/steami-config#calibrate_magnetometer), [`calibrate_accelerometer.py`](../exemples/steami-config#calibrate_accelerometer) et [`calibrate_microphone.py`](../exemples/steami-config#calibrate_microphone) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage#les-calibrations-des-capteurs) décrit cet enregistrement et ses précautions.
 
 ## Aller plus loin : les pilotes
 
