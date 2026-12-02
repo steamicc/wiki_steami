@@ -29,6 +29,7 @@ daplink_flash/examples/config_zone.py
 daplink_flash/examples/erase_flash.py
 daplink_flash/examples/sensor_log.py
 daplink_flash/examples/write_csv.py
+im34dt05/examples/sound_logger.py
 bme280/examples/weather_station.py
 wsen-pads/examples/weather_station.py
 lis2mdl/examples/field_logger.py
