@@ -78,7 +78,9 @@ Le tableau suivant donne, pour chaque composant de la carte, la bibliothèque qu
 
 STM32duinoBLE est proposée automatiquement à l'installation de STeaMi.
 
-Un programme inclut seulement les drivers dont il a besoin. **Croquis → Inclure une bibliothèque → STeaMi** ajoute `#include <STeaMi.h>`, qui inclut tous les drivers STeaMi d'un coup.
+Un programme peut inclure seulement les drivers dont il a besoin. **Croquis → Inclure une bibliothèque → STeaMi** ajoute `#include <STeaMi.h>`, qui inclut tous les drivers STeaMi d'un coup.
+
+Depuis la version 0.61.1 de la bibliothèque, les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les drivers que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
 
 Les exemples des drivers STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → DigitalCompass**, ou **STeaMi → BLE → BleHotCold** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
 
