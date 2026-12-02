@@ -21,6 +21,53 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # DIAGNOSTIC TEMPORAIRE (wiki#98) : curl avec les en-têtes de navigateur de
+      # .lychee.toml, en HTTP/1.1 puis HTTP/2, pour savoir si les runners sont
+      # bloqués par ces sites. Ne fait jamais échouer le job. À retirer.
+      - name: Diagnostic temporaire curl (wiki#98)
+        continue-on-error: true
+        run: |
+          set +e
+          urls=(
+            https://www.st.com/en/mems-and-sensors/lis2mdl.html
+            https://www.st.com/resource/en/datasheet/lis2mdl.pdf
+            https://www.st.com/en/microcontrollers-microprocessors/stm32zz99xx-inexistant.html
+            https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32WB_FUS
+            https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32ZZ99_Inexistant
+            https://www.molex.com/en-us/products/part-detail/524352471
+            https://www.molex.com/en-us/products/part-detail/999999999999
+            https://www.tdk.com/
+            https://www.tdk.com/inexistant-page-steami
+            https://www.te.com/
+            https://www.te.com/en/inexistant-page-steami.html
+            https://industrial.panasonic.com/ww/products/pt/poscap
+            https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors
+            https://industrial.panasonic.com/ww/inexistant-page-steami
+            https://www.yageo.com/
+          )
+          entetes=(
+            -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
+            -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+            -H 'Accept-Language: en-US,en;q=0.9'
+            -H 'Accept-Encoding: gzip'
+            -H 'Sec-Fetch-Dest: document'
+            -H 'Sec-Fetch-Mode: navigate'
+            -H 'Sec-Fetch-Site: none'
+            -H 'Sec-Fetch-User: ?1'
+          )
+          curl --version | head -1
+          for proto in --http1.1 --http2; do
+            for url in "${urls[@]}"; do
+              err=$(mktemp)
+              res=$(curl -sS -o /dev/null --max-time 30 "$proto" "${entetes[@]}" \
+                -w '%{http_code} %{time_total}s http/%{http_version}' "$url" 2>"$err")
+              code=$?
+              echo "DIAG $proto $url -> $res curl_exit=$code $(tr '\n' ' ' < "$err")"
+              rm -f "$err"
+            done
+          done
+          exit 0
+
       # Témoins : des liens réels des sites de fabricants doivent passer et des
       # pages inventées des mêmes sites doivent échouer. Sinon les en-têtes de
       # navigateur ne suffisent plus ou la vérification ne voit plus rien
