@@ -26,3 +26,8 @@ WSEN-PADS/weather_station
 DAPLINK_FLASH/config_zone
 DAPLINK_FLASH/sensor_log
 DAPLINK_FLASH/write_csv
+SSD1327/bitmap
+SSD1327/blink_animation
+SSD1327/hello_world
+SSD1327/lookup_table
+SSD1327/micropython_logo
