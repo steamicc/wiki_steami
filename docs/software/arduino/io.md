@@ -4,12 +4,21 @@ sidebar_position: 5.3
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
+import TOCInline from '@theme/TOCInline';
+
+<!-- cspell:ignore frequence duree melodie -->
 
 # Entrées et sorties
 
 Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
+
+Cette page présente les entrées et les sorties de la carte : les sept boutons, la LED RGB, le buzzer, les pads pour pinces crocodile de l'extenseur et les broches du connecteur edge, en entrée, en sortie, en entrée analogique et en PWM. Les boutons, les LEDs, le buzzer, les pads et le connecteur edge sont câblés de la même façon sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)) : les programmes de cette page tournent tels quels sur la V1a, la V1b et la V1c. Les noms de broches (`P0`, `LED_RED`, `SPEAKER`…) viennent de la variante STeaMi du cœur STM32duino. Le même contenu existe en [MicroPython](../micropython/io).
+
+Sur cette page :
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Boutons et D-PAD
 
@@ -21,13 +30,13 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 `SteamiButtons` lit les sept boutons de la carte : `SteamiButton::A`, `B` et `MENU`, reliés au microcontrôleur, et les quatre flèches du D-PAD, `UP`, `DOWN`, `LEFT` et `RIGHT`, reliées à l'extenseur MCP23009E.
 
-| Méthode               | Rôle                                                                                                                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `isPressed(bouton)`   | `true` tant que le bouton est enfoncé                                                                                                                                                      |
-| `wasPressed(bouton)`  | `true` une fois par appui : l'appui est consommé, l'appel suivant renvoie `false` jusqu'au prochain appui                                                                                  |
-| `wasReleased(bouton)` | de même, `true` une fois par relâchement                                                                                                                                                   |
-| `getPresses(bouton)`  | le nombre d'appuis depuis le `getPresses()` précédent pour ce bouton (ou depuis `begin()`), et remet ce compte à 0 ; il plafonne à 255, comme `get_presses()` sur la carte micro:bit       |
-| `waitForPress()`      | attend, sans limite, un nouvel appui et renvoie le bouton ; `waitForPress(3000)` renvoie `SteamiButton::NONE` après 3 secondes sans appui. Les appuis faits avant l'appel ne comptent pas. |
+| Méthode               | Rôle                                                                                                                                                                                                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isPressed(bouton)`   | `true` tant que le bouton est enfoncé                                                                                                                                                                                               |
+| `wasPressed(bouton)`  | `true` une fois par appui : l'appui est consommé, l'appel suivant renvoie `false` jusqu'au prochain appui                                                                                                                           |
+| `wasReleased(bouton)` | de même, `true` une fois par relâchement                                                                                                                                                                                            |
+| `getPresses(bouton)`  | le nombre d'appuis depuis le `getPresses()` précédent pour ce bouton, et remet ce compte à 0 (un appui fait entre `begin()` et le premier appel n'est pas compté) ; il plafonne à 255, comme `get_presses()` sur la carte micro:bit |
+| `waitForPress()`      | attend, sans limite, un nouvel appui et renvoie le bouton ; `waitForPress(3000)` renvoie `SteamiButton::NONE` après 3 secondes sans appui. Les appuis faits avant l'appel ne comptent pas.                                          |
 
 Si l'extenseur du D-PAD ne répond pas, `begin()` renvoie `false` avec le message `E10`, mais A, B et MENU fonctionnent quand même ; les flèches restent alors relâchées.
 
@@ -36,6 +45,51 @@ Si l'extenseur du D-PAD ne répond pas, `begin()` renvoie `false` avec le messag
 Un contact mécanique rebondit : pendant quelques millisecondes, il s'ouvre et se ferme plusieurs fois. La bibliothèque prend un changement tout de suite, puis ignore les rebonds des 20 ms qui suivent, si bien qu'un appui ne compte qu'une fois.
 
 L'exemple [**STeaMi → STEAMI_BOARD → Buttons**](./exemples/steami-board#buttons) affiche chaque appui et chaque relâchement des sept boutons.
+
+### Attendre un appui
+
+`waitForPress()` attend un nouvel appui sur l'un des sept boutons et renvoie son identifiant. Les appuis faits avant l'appel sont oubliés, et un bouton déjà enfoncé doit d'abord être relâché. Ce programme s'arrête après 10 secondes sans appui, ou sur MENU :
+
+```cpp sample=io/attendre-un-appui
+#include <SteamiButtons.h>
+
+SteamiButtons boutons;
+
+const SteamiButton liste[] = {SteamiButton::A, SteamiButton::B, SteamiButton::MENU,
+                              SteamiButton::UP, SteamiButton::DOWN,
+                              SteamiButton::LEFT, SteamiButton::RIGHT};
+const char* noms[] = {"A", "B", "MENU", "HAUT", "BAS", "GAUCHE", "DROITE"};
+
+void setup() {
+  Serial.begin(115200);
+  boutons.begin();
+  Serial.println("Appuyer sur un bouton (MENU pour finir)");
+}
+
+void loop() {
+  SteamiButton bouton = boutons.waitForPress(10000);
+  if (bouton == SteamiButton::NONE) {
+    Serial.println("Aucun appui depuis 10 s : fin");
+    while (true) {
+      delay(1000);
+    }
+  }
+  for (uint8_t i = 0; i < 7; i++) {
+    if (bouton == liste[i]) {
+      Serial.print("Bouton ");
+      Serial.println(noms[i]);
+    }
+  }
+  if (bouton == SteamiButton::MENU) {
+    Serial.println("MENU : fin");
+    while (true) {
+      delay(1000);
+    }
+  }
+}
+```
+
+Au bout du délai, `waitForPress(10000)` renvoie `SteamiButton::NONE`.
 
 ### Les appuis brefs entre deux appels
 
@@ -103,3 +157,226 @@ Ce programme lit le niveau des broches : il affiche le nom d'un bouton tant qu'i
 La bibliothèque fournit aussi des jeux prêts à téléverser, dans **STeaMi → MCP23009E** : **SimonGame**, **ReactionTimer**, **MorseCode** et **MusicPlayer**.
 
 Exemples à essayer sur la carte : [Exemples MCP23009E](./exemples/mcp23009e).
+
+## LEDs
+
+La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue Bluetooth s'appelle `LED_BLE`. Elles s'utilisent comme n'importe quelle broche, avec `pinMode()` et `digitalWrite()`, et sont actives à l'état haut : `HIGH` allume, `LOW` éteint. Le programme suivant affiche les sept couleurs que donnent les trois canaux, allumés ou éteints, puis éteint la LED :
+
+```cpp sample=io/sept-couleurs
+const char* noms[] = {"rouge", "vert", "bleu", "jaune", "cyan", "magenta", "blanc"};
+const uint8_t canaux[][3] = {
+  {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 0}, {0, 1, 1}, {1, 0, 1}, {1, 1, 1}};
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_RED, OUTPUT);
+  pinMode(LED_GREEN, OUTPUT);
+  pinMode(LED_BLUE, OUTPUT);
+  for (uint8_t i = 0; i < 7; i++) {
+    Serial.println(noms[i]);
+    digitalWrite(LED_RED, canaux[i][0] ? HIGH : LOW);
+    digitalWrite(LED_GREEN, canaux[i][1] ? HIGH : LOW);
+    digitalWrite(LED_BLUE, canaux[i][2] ? HIGH : LOW);
+    delay(800);
+  }
+  digitalWrite(LED_RED, LOW);
+  digitalWrite(LED_GREEN, LOW);
+  digitalWrite(LED_BLUE, LOW);
+  Serial.println("Fin");
+}
+
+void loop() {
+}
+```
+
+Le croquis `io/leds-boutons` allume ou éteint chaque canal avec les boutons A (rouge), B (vert) et MENU (bleu) :
+
+```cpp file=.external/arduino-steami-sample/examples/io/leds-boutons/leds-boutons.ino
+
+```
+
+<EssayerExemple id="io/leds-boutons" source="sample" />
+
+## Buzzer
+
+Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilote avec les fonctions `tone()` et `noTone()` d'Arduino :
+
+- `tone(SPEAKER, frequence)` joue un signal carré à cette fréquence, en hertz, jusqu'au prochain `tone()` ou `noTone()` ;
+- `tone(SPEAKER, frequence, duree_ms)` s'arrête seul au bout de cette durée, en millisecondes, **sans bloquer** : le programme continue pendant le son ;
+- `noTone(SPEAKER)` coupe le son.
+
+Un nouveau `tone()` remplace le son en cours. Pour enchaîner des notes, attendre la fin de chacune avec `delay()` avant la suivante :
+
+```cpp sample=io/au-clair-de-la-lune
+const int DO = 262, RE = 294, MI = 330;  // fréquences en hertz
+const int AIR[] = {DO, DO, DO, RE, MI, RE, DO, MI, RE, RE, DO};  // Au clair de la lune
+const int TEMPS[] = {1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4};  // durées en temps de 300 ms
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Au clair de la lune");
+  for (uint8_t i = 0; i < 11; i++) {
+    tone(SPEAKER, AIR[i], TEMPS[i] * 300 - 50);  // s'arrête seul, 50 ms avant la fin du temps
+    delay(TEMPS[i] * 300);                       // 50 ms de silence entre deux notes
+  }
+  noTone(SPEAKER);
+  Serial.println("Fin");
+}
+
+void loop() {
+}
+```
+
+Le croquis `io/melodie` joue une mélodie joyeuse (bouton A), triste (bouton B) ou épique (bouton MENU) :
+
+```cpp file=.external/arduino-steami-sample/examples/io/melodie/melodie.ino
+
+```
+
+<EssayerExemple id="io/melodie" source="sample" />
+
+## Pads {#pads}
+
+Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E. Ils se pilotent avec l'extenseur partagé `Steami.mcp23009e()`, avec les constantes `STEAMI_PAD_*` de la bibliothèque :
+
+| Pad | Constante        | GPIO de l'extenseur |
+| --- | ---------------- | ------------------- |
+| P28 | `STEAMI_PAD_P28` | GP0                 |
+| P29 | `STEAMI_PAD_P29` | GP1                 |
+| P24 | `STEAMI_PAD_P24` | GP2                 |
+| P25 | `STEAMI_PAD_P25` | GP3                 |
+
+Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse (25 mA au plus par broche) mais n'en fournissent pas. Une LED se branche donc entre le 3V3 et le pad, et s'allume quand le pad est mis à 0. En entrée, `MCP23009_PULLUP` active la résistance de tirage : le pad lit 1 en l'air, 0 relié à la masse.
+
+Cet exemple de la bibliothèque allume une LED branchée sur P28 tant que P24 est relié à la masse, et fait un bip bref (100 ms) à chaque contact. Câblage : une LED en série avec une résistance de 220 Ω, entre le 3V3 (anode) et P28 (cathode), et un fil à pince crocodile entre P24 et un pad GND.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Pads/Pads.ino
+
+```
+
+<EssayerExemple id="STEAMI_BOARD/Pads" />
+
+`Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le programme s'arrête alors avec un message. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais.
+
+## Broches du connecteur edge
+
+Le connecteur edge, au format micro:bit, expose les broches `P0` à `P16` du microcontrôleur, plus P19 et P20 (bus I²C externe). Elles se pilotent par leur nom, `P0`, avec les fonctions habituelles d'Arduino. Leur rôle et la broche du STM32WB55 qui correspond à chacune sont donnés dans [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector). Les anneaux de P0, P1, P2, 3V3 et GND acceptent une pince crocodile ; les autres broches demandent un adaptateur pour connecteur edge.
+
+Quelques broches sont déjà utilisées sur la carte :
+
+- **P5 et P11** sont les broches des boutons A et B (PA7 et PA8), avec leurs résistances de tirage sur la carte : un appui sur le bouton met la broche à 0. Ne pas les utiliser en sortie, ni dans un programme qui utilise `SteamiButtons`.
+- **P13, P14 et P15** portent le bus SPI externe, **P19 et P20** le bus I²C externe : voir [Communication](./communication).
+
+### Sortie numérique
+
+`pinMode(P0, OUTPUT)` met la broche en sortie : `digitalWrite(P0, HIGH)` la met à 3,3 V, `digitalWrite(P0, LOW)` à 0 V. Câblage : une LED en série avec une résistance de 220 Ω, entre P0 (anode) et GND (cathode).
+
+```cpp sample=io/sortie-numerique
+void setup() {
+  Serial.begin(115200);
+  pinMode(P0, OUTPUT);
+  Serial.println("La LED de P0 clignote 10 fois");
+  for (uint8_t i = 0; i < 10; i++) {
+    digitalWrite(P0, HIGH);
+    delay(250);
+    digitalWrite(P0, LOW);
+    delay(250);
+  }
+  Serial.println("Fin");
+}
+
+void loop() {
+}
+```
+
+Une broche du microcontrôleur fournit au plus quelques milliampères : une LED avec sa résistance, oui ; un moteur ou un relais, non (passer par un transistor ou une carte de puissance).
+
+### Entrée numérique
+
+`pinMode(P1, INPUT_PULLUP)` met la broche en entrée avec la résistance de tirage interne : elle lit `HIGH` en l'air et `LOW` reliée à la masse. `INPUT_PULLDOWN` fait l'inverse, et `INPUT` seul la laisse flotter. Câblage : un fil à pince crocodile sur P1, à toucher au pad GND.
+
+```cpp sample=io/entree-numerique
+void setup() {
+  Serial.begin(115200);
+  pinMode(P1, INPUT_PULLUP);
+  Serial.println("Relier P1 à GND, pendant 15 secondes");
+  int dernier = -1;
+  unsigned long debut = millis();
+  while (millis() - debut < 15000) {
+    int niveau = digitalRead(P1);
+    if (niveau != dernier) {
+      Serial.println(niveau == LOW ? "P1 relié à GND" : "P1 en l'air");
+      dernier = niveau;
+    }
+    delay(20);
+  }
+  Serial.println("Fin");
+}
+
+void loop() {
+}
+```
+
+Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`attachInterrupt()`).
+
+### Entrée analogique
+
+`analogRead()` mesure la tension d'une broche analogique : P0 à P4 et P10. Par défaut, elle donne un nombre sur 10 bits (0 à 1023) ; `analogReadResolution(16)` le donne sur 16 bits, comme `read_u16()` en MicroPython, de 0 (0 V) vers 65535 (la tension d'alimentation du microcontrôleur, environ 3,3 V). La valeur maximale réellement lue est à confirmer. Câblage : un potentiomètre, ses deux bornes extrêmes sur 3V3 et GND, son curseur sur P2.
+
+```cpp sample=io/entree-analogique
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(16);
+  for (uint8_t i = 0; i < 20; i++) {
+    int brut = analogRead(P2);
+    Serial.print(brut);
+    Serial.print("  ");
+    Serial.print(brut * 3.3 / 65535, 2);
+    Serial.println(" V");
+    delay(500);
+  }
+  Serial.println("Fin");
+}
+
+void loop() {
+}
+```
+
+La tension sur une broche ne doit jamais dépasser 3,3 V. Une broche en l'air donne une valeur qui dérive : relier P2 à GND donne une valeur proche de 0, et à 3V3 une valeur proche du maximum.
+
+### Sortie PWM
+
+`analogWrite()` produit un signal carré dont le rapport cyclique se règle : de quoi faire varier la luminosité d'une LED. `analogWriteResolution(16)` donne une valeur de 0 à 65535, comme `duty_u16()` en MicroPython, et `analogWriteFrequency(1000)` règle la fréquence à 1000 Hz ; la fréquence réellement obtenue est à confirmer. Seules les broches reliées à un canal de timer du microcontrôleur donnent un PWM, dont P10. P10 a son propre timer : le PWM sur P10 est indépendant du buzzer. Câblage : une LED en série avec une résistance de 220 Ω, entre P10 (anode) et GND (cathode), avec un adaptateur pour connecteur edge.
+
+```cpp sample=io/pwm
+void setup() {
+  Serial.begin(115200);
+  analogWriteResolution(16);
+  analogWriteFrequency(1000);
+  Serial.println("La LED de P10 s'allume et s'éteint peu à peu");
+  for (uint8_t i = 0; i < 3; i++) {
+    for (long niveau = 0; niveau < 65536; niveau += 4096) {  // la LED s'allume peu à peu
+      analogWrite(P10, niveau);
+      delay(30);
+    }
+    for (long niveau = 65535; niveau >= 0; niveau -= 4096) {  // puis s'éteint peu à peu
+      analogWrite(P10, niveau);
+      delay(30);
+    }
+  }
+  analogWrite(P10, 0);
+  Serial.println("Fin");
+}
+
+void loop() {
+}
+```
+
+Pour un servomoteur, utiliser la bibliothèque `Servo` du cœur STM32duino.
+
+## Voir aussi
+
+- [Premiers programmes](./premiers-programmes) : la LED RGB, les boutons et le buzzer
+- [Entrées et sorties en MicroPython](../micropython/io) : la page jumelle
+- [Communication](./communication) : bus I²C et SPI du connecteur edge, liaisons série
+- [Boutons](/docs/hardware/pin-mapping/buttons), [LEDs](/docs/hardware/pin-mapping/leds) et [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector) : le câblage de la carte
