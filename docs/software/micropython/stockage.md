@@ -253,7 +253,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1b (read from t
 </Release>
 <Release releases="v1c">
 
-```python run confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c) et nom STeaMi-07"
+```python run confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c de série ; un prototype a le code 130) et nom STeaMi-07"
 from steami import Steami
 
 config = Steami.config()

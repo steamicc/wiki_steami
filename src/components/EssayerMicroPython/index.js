@@ -13,7 +13,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
 import { EtatCarte, Progression } from '../EssayerExemple';
-import Encart, { confirmation } from '../EssayerExemple/Encart';
+import Encart, { confirmation as questionConfirmation } from '../EssayerExemple/Encart';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
 import { estEnBas, etatWebUSB } from '../EssayerExemple/logique.mjs';
 import {
@@ -89,7 +89,7 @@ function QuestionSession({ encart, surReponse, blocRef }) {
   let contenu;
   let boutons;
   if (type === 'confirmation') {
-    ({ contenu, boutons } = confirmation(donnees.texte));
+    ({ contenu, boutons } = questionConfirmation(donnees.texte));
   } else if (type === 'daplink') {
     contenu = <p>{texteMiseAJourDaplink(donnees.release)}</p>;
     boutons = [

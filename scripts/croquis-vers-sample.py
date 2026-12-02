@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Prépare la branche du robot qui ajoute à arduino-steami-sample les croquis
-Arduino écrits en ligne dans les pages du wiki et marqués `sample=GROUPE/Nom`.
+Arduino écrits en ligne dans les pages du wiki et marqués `sample=page/exemple`.
 
 Lancé par .github/workflows/croquis-vers-sample.yml après une fusion sur main
 qui touche docs/, dans un clone d'arduino-steami-sample (origin/main, la
@@ -167,7 +167,7 @@ def ref_existe(depot, ref):
 
 
 def ids_a(depot, ref):
-    """Ids des croquis examples/GROUPE/Nom/Nom.ino au commit `ref`."""
+    """Ids page/exemple des croquis examples/<page>/<exemple>/<exemple>.ino au commit `ref`."""
     sortie = git(depot, "ls-tree", "-r", "--name-only", ref, "--", "examples").stdout
     return {i for i in map(ident_de_chemin, sortie.splitlines()) if i}
 
@@ -206,7 +206,7 @@ def croquis_de_la_branche(depot):
 def corps_de_pr(croquis, pages):
     lignes = [
         f"Sketches written in the pages of the [STeaMi wiki]({WIKI}) and marked "
-        "`sample=GROUP/Name`, added by the wiki robot "
+        "`sample=page/example`, added by the wiki robot "
         f"([croquis-vers-sample.yml]({WIKI}/blob/main/.github/workflows/croquis-vers-sample.yml)).",
         "",
         "| Sketch | Wiki page |",

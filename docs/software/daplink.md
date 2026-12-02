@@ -199,6 +199,7 @@ from daplink_flash import DaplinkFlash
 i2c = I2C(1)
 bridge = DaplinkBridge(i2c)
 flash = DaplinkFlash(bridge)
+print("Fichier courant :", flash.get_filename())  # lecture seule
 ```
 
 | Méthode                   | Description                       |
@@ -216,7 +217,7 @@ flash = DaplinkFlash(bridge)
 
 ### Exemple : écrire des données CSV
 
-```python run confirm="Efface le contenu du fichier du disque USB, le renomme DATA.CSV et y écrit 3 lignes"
+```python run confirm="Efface le contenu du fichier du disque USB, le renomme DATA.CSV et y écrit 3 lignes : contenu précédent effacé définitivement"
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 from daplink_flash import DaplinkFlash

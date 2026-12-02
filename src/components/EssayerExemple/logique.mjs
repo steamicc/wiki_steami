@@ -207,7 +207,10 @@ export function urlBin(id, source = 'bibliotheque') {
   return `${DOSSIERS_SOURCE[source]}/${id}.bin`;
 }
 
-export function nomFichier(id) {
+// Croquis du sample : page-exemple.bin (deux pages peuvent avoir un exemple du
+// même nom). Exemples de la bibliothèque : le nom seul.
+export function nomFichier(id, source = 'bibliotheque') {
+  if (source === 'sample') return `${id.replace('/', '-')}.bin`;
   return `${id.split('/').pop()}.bin`;
 }
 

@@ -186,6 +186,20 @@ class TestVerifier(unittest.TestCase):
         self.assertIn("page « inconnue » inconnue", erreurs[0])
         self.assertEqual(attente, [])
 
+    def test_sample_block_starting_with_robot_header_fails(self):
+        code = "// Croquis de la page du wiki « Premiers programmes (docs/x.md) ».\n\n" + CROQUIS
+        erreurs, attente = verifier(bloc_md(meta="sample=premier-essai/led", code=code))
+        self.assertEqual(len(erreurs), 1, erreurs)
+        self.assertIn("Croquis de la page du wiki", erreurs[0])
+        self.assertIn("le robot l'ajoute", erreurs[0])
+        self.assertEqual(attente, [])
+
+    def test_header_like_comment_not_at_start_is_fine(self):
+        code = "// autre commentaire\n" + CROQUIS
+        erreurs, attente = verifier(bloc_md(meta="sample=premier-essai/led", code=code))
+        self.assertEqual(erreurs, [])
+        self.assertEqual(len(attente), 1)
+
     def test_pages_arduino_lists_last_segment_of_every_page(self):
         pages = croquis_en_ligne.pages_arduino(RACINE)
         self.assertTrue({"ecran", "boussole", "ble", "premier-essai"} <= pages)

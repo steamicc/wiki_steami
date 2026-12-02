@@ -5,15 +5,15 @@ publiés dans arduino-steami-sample par leur inclusion et le bouton Téléverser
 
 Lancé par .github/workflows/suivre-croquis-sample.yml dans la PR qui épingle
 une nouvelle release du sample, avec un clone du sample à ce tag. Pour chaque
-bloc `sample=GROUPE/Nom` (croquis_en_ligne.py) dont examples/GROUPE/Nom/Nom.ino
+bloc `sample=page/exemple` (croquis_en_ligne.py) dont examples/page/exemple/exemple.ino
 existe dans ce clone, le bloc, du délimiteur ouvrant au délimiteur fermant,
 devient :
 
-    ```cpp file=.external/arduino-steami-sample/examples/GROUPE/Nom/Nom.ino
+    ```cpp file=.external/arduino-steami-sample/examples/page/exemple/exemple.ino
 
     ```
 
-    <EssayerExemple id="GROUPE/Nom" source="sample" />
+    <EssayerExemple id="page/exemple" source="sample" />
 
 avec l'indentation du délimiteur ouvrant (bloc dans un onglet <Release>) et les
 fins de ligne de la page (CRLF gardé), suivi d'une ligne vide si du texte
@@ -96,7 +96,7 @@ def est_vide(ligne):
 
 
 def ids_publies(sample):
-    """Ids page/exemple (ou GROUPE/Nom) des croquis examples/<a>/<b>/<b>.ino du clone du sample."""
+    """Ids page/exemple des croquis examples/<a>/<b>/<b>.ino du clone du sample."""
     exemples = Path(sample) / "examples"
     return {
         f"{groupe.name}/{nom.name}"

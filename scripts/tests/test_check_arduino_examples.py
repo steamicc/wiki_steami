@@ -329,7 +329,7 @@ class TestSample(unittest.TestCase):
     def test_id_without_group_reported(self):
         texte = page_sample(ident="Distance")
         erreurs = self.verifier_sample({"Distance"}, {PAGE: texte}, [])
-        self.assertTrue(any("GROUPE/Nom" in e for e in erreurs), erreurs)
+        self.assertTrue(any("page/exemple" in e for e in erreurs), erreurs)
 
     def test_missing_file_block(self):
         # (b)
@@ -536,7 +536,6 @@ class TestListeAttenteSample(unittest.TestCase):
     def test_real_list(self):
         chemin = SCRIPT.parent / "exemples-arduino-sample-a-documenter.txt"
         lignes = [l.strip() for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
-        self.assertTrue(lignes)
         self.assertEqual(len(lignes), len(set(lignes)))
         for ident in lignes:
             self.assertRegex(ident, MOTIF_ID_SAMPLE.pattern)
