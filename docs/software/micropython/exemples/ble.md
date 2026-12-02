@@ -24,6 +24,8 @@ Le STM32WB55 a deux cœurs : MicroPython tourne sur le premier, le second fait f
 
 Ces exemples sont ceux du dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ble/examples`}>lib/ble/examples</a> de micropython-steami-lib. Ils écrivent leurs messages en anglais et n'utilisent ni l'écran ni la LED Bluetooth. Ce sont les équivalents des [exemples BLE en Arduino](/docs/software/arduino/exemples/ble), avec les mêmes noms de balises, le même format d'annonce, le même modèle de distance et les mêmes positions de balises. La section [Bluetooth Low Energy](../communication#bluetooth-low-energy) de la page Communication présente le Bluetooth de MicroPython ; ici, chaque exemple est détaillé.
 
+## Préparer les cartes
+
 Sauf beacon.py, tous ces exemples demandent **plusieurs cartes** : des balises qui émettent, et une carte qui écoute. Les récepteurs reconnaissent les balises à leur nom :
 
 | Exemple           | Rôle de la carte              | Nom émis ou cherché                    | Cartes en tout                      |
