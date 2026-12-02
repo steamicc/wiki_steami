@@ -31,17 +31,11 @@ L'objet `Steami` demande la version 0.31.0 de la bibliothèque STeaMi. Ses méth
 
 L'exemple **Fichier → Exemples → STeaMi → STEAMI_BOARD → BoardInfo** affiche la release reconnue et l'état de chaque composant I²C de cette release. Le programme minimal est le suivant :
 
-```cpp sample=carte/carte-detectee
-#include <SteamiBoard.h>
+```cpp file=.external/arduino-steami-sample/examples/carte/carte-detectee/carte-detectee.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin();      // reconnaît la carte
-  Steami.printInfo();  // affiche le résultat sur le moniteur série
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="carte/carte-detectee" source="sample" />
 
 Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : le programme n'écrit qu'une fois, au démarrage, et ses lignes partent avant l'ouverture du moniteur. Sur une V1c, le moniteur affiche :
 
@@ -255,17 +249,11 @@ Une release forcée ne fait aucun échange sur le bus I²C.
 
 Ce programme complet force la release V1c, puis affiche la carte comme `printInfo()` le fait d'habitude. Sur une V1a ou une V1b, la release forcée est fausse, puisqu'elle indique une V1c :
 
-```cpp sample=carte/forcer-release
-#include <SteamiBoard.h>
+```cpp file=.external/arduino-steami-sample/examples/carte/forcer-release/forcer-release.ino
 
-void setup() {
-  Serial.begin(115200);
-  Steami.begin(SteamiRelease::V1C);  // force la release V1c
-  Steami.printInfo();                // affiche la release et les composants
-}
-
-void loop() {}
 ```
+
+<EssayerExemple id="carte/forcer-release" source="sample" />
 
 La première ligne affichée est alors `[STeaMi] Board V1c (forced by Steami.begin())`.
 
