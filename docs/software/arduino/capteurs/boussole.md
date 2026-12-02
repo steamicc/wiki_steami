@@ -45,8 +45,6 @@ Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proc
 
 ## Carte tenue inclinée
 
-`headingTiltCompensated()` demande la bibliothèque STeaMi 0.46.6 ou plus récente.
-
 ```cpp file=.external/arduino-steami-sample/examples/boussole/inclinee/inclinee.ino
 
 ```
@@ -77,9 +75,9 @@ Composant LIS2MDL, présent sur toutes les releases. Driver : bibliothèque STea
 
 <EssayerExemple id="boussole/driver-lis2mdl" source="sample" />
 
-Depuis la version 0.34.0 de la bibliothèque, le cap vaut 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, et augmente dans le sens des aiguilles d'une montre : 90° à l'est, 180° au sud, 270° à l'ouest, jamais 360°. `directionLabel()` renvoie l'une des huit directions (`N`, `NE`, `E`…), chacune centrée sur sa valeur : `N` va de 337,5° à 22,5°. Avec une version plus ancienne, le cap et les directions étaient comptés autrement : un programme qui comparait le cap à des valeurs fixes doit être revérifié.
+Le cap vaut 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, et augmente dans le sens des aiguilles d'une montre : 90° à l'est, 180° au sud, 270° à l'ouest, jamais 360°. `directionLabel()` renvoie l'une des huit directions (`N`, `NE`, `E`…), chacune centrée sur sa valeur : `N` va de 337,5° à 22,5°.
 
-Le cap n'est fiable qu'après une calibration et loin des objets métalliques : sans calibration, le capteur mesure aussi le champ magnétique de la carte elle-même. L'exemple **STeaMi → LIS2MDL → MagneticCalibration** montre comment calibrer la boussole. `headingWithTiltCompensation(Vec3f{ax, ay, az})` corrige l'inclinaison avec l'accélération de l'ISM330DL, en g. Depuis la version 0.46.6 de la bibliothèque, il suit la même convention que `headingFlatOnly()` et lui est égal carte à plat ; avec une version plus ancienne, son 0° et son sens de rotation différaient. Il demande `calibrateMinmax3d()`, pas `calibrateMinmax2d()`. `SteamiCompass::headingTiltCompensated()` fait ce calcul avec l'accéléromètre de la carte (voir [Carte tenue inclinée](#carte-tenue-inclinée)).
+Le cap n'est fiable qu'après une calibration et loin des objets métalliques : sans calibration, le capteur mesure aussi le champ magnétique de la carte elle-même. L'exemple **STeaMi → LIS2MDL → MagneticCalibration** montre comment calibrer la boussole. `headingWithTiltCompensation(Vec3f{ax, ay, az})` corrige l'inclinaison avec l'accélération de l'ISM330DL, en g. Il suit la même convention que `headingFlatOnly()` et lui est égal carte à plat. Il demande `calibrateMinmax3d()`, pas `calibrateMinmax2d()`. `SteamiCompass::headingTiltCompensated()` fait ce calcul avec l'accéléromètre de la carte (voir [Carte tenue inclinée](#carte-tenue-inclinée)).
 
 La classe `SteamiCompass` calcule le même cap, avec `headingFlatOnly()` du driver partagé, et lui applique d'elle-même la calibration `cm` de la zone de configuration du DAPLink. Un driver créé dans le programme, comme ci-dessus, ne reçoit pas cette calibration.
 

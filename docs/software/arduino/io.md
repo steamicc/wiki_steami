@@ -60,7 +60,7 @@ Au bout du délai, `waitForPress(10000)` renvoie `SteamiButton::NONE`.
 
 ### Les appuis brefs entre deux appels
 
-Un croquis ne lit pas toujours les boutons à temps : il dessine sur l'écran, attend une mesure, ou fait un `delay()`. Depuis la v0.46.7 de la bibliothèque (PR [#322](https://github.com/steamicc/arduino-steami-lib/pull/322) d'arduino-steami-lib, arrivée en v0.46.0 pour A, B et MENU, puis [#346](https://github.com/steamicc/arduino-steami-lib/pull/346), en v0.46.7, pour `getPresses()` et le D-PAD), `SteamiButtons` retrouve quand même, à l'appel suivant, un appui bref fait entre deux appels, quel que soit le temps écoulé :
+Un croquis ne lit pas toujours les boutons à temps : il dessine sur l'écran, attend une mesure, ou fait un `delay()`. `SteamiButtons` retrouve quand même, à l'appel suivant, un appui bref fait entre deux appels, quel que soit le temps écoulé :
 
 - **A, B et MENU** : `begin()` met une interruption sur les deux fronts de chaque broche, qui fait l'anti-rebond au moment du front. Un appui bref donne, à l'appel suivant, `wasPressed()` et `wasReleased()` à `true`, et `isPressed()` à `false`. `getPresses()` compte chacun des appuis faits entre deux appels.
 - **D-PAD** : l'extenseur n'a pas d'interruption vers le microcontrôleur (sa broche `INT_EXPANDER`, PB0, partage la ligne d'interruption EXTI 0 avec MENU, PA0). Chaque appel lit le registre de capture de l'extenseur, qui garde le premier changement arrivé depuis la lecture précédente. Quand une lecture trouve un changement, l'appel relit l'extenseur 20 ms plus tard et ne garde que le niveau d'alors, pour ignorer les rebonds : cet appel dure 20 ms de plus, 40 ms au plus. Un appui bref sur une flèche donne alors la même chose que sur A. En revanche, **deux appuis sur les flèches entre deux lectures n'en donnent qu'un** : l'extenseur ne garde que le premier changement.
@@ -93,7 +93,7 @@ Les comptes viennent de `getPresses()` : chaque appel rend les appuis faits sur 
 
 ### Le D-PAD et les callbacks de l'extenseur
 
-À partir de la v0.47.0 de la bibliothèque (PR [#348](https://github.com/steamicc/arduino-steami-lib/pull/348) d'arduino-steami-lib), `SteamiButtons` suit les quatre flèches avec `watchChanges()`, une méthode du driver MCP23009E : un suivi que les callbacks du croquis ne remplacent pas. Le croquis peut donc enregistrer ses propres callbacks sur une flèche, avec `interruptOnFalling()` (appui), `interruptOnRising()` (relâchement) ou `interruptOnChange()` (les deux) de l'extenseur partagé `Steami.mcp23009e()`, sans gêner `SteamiButtons`. Les numéros des flèches sont dans `SteamiMCP23009E_const.h` : `MCP23009_BTN_UP` (GP7), `MCP23009_BTN_DOWN` (GP5), `MCP23009_BTN_LEFT` (GP6) et `MCP23009_BTN_RIGHT` (GP4).
+`SteamiButtons` suit les quatre flèches avec `watchChanges()`, une méthode du driver MCP23009E : un suivi que les callbacks du croquis ne remplacent pas. Le croquis peut donc enregistrer ses propres callbacks sur une flèche, avec `interruptOnFalling()` (appui), `interruptOnRising()` (relâchement) ou `interruptOnChange()` (les deux) de l'extenseur partagé `Steami.mcp23009e()`, sans gêner `SteamiButtons`. Les numéros des flèches sont dans `SteamiMCP23009E_const.h` : `MCP23009_BTN_UP` (GP7), `MCP23009_BTN_DOWN` (GP5), `MCP23009_BTN_LEFT` (GP6) et `MCP23009_BTN_RIGHT` (GP4).
 
 ```cpp file=.external/arduino-steami-sample/examples/io/callbacks-dpad/callbacks-dpad.ino
 
@@ -106,8 +106,6 @@ Le programme compte les appuis sur HAUT de deux façons : un callback enregistr�
 Sans interruption vers le microcontrôleur, ces callbacks sont appelés pendant les appels de `SteamiButtons` (ou d'un `poll()` de l'extenseur) : la boucle du croquis doit continuer à lire les boutons.
 
 Le callback voit les mêmes appuis que `wasPressed()`, mais sans anti-rebond : il est appelé à chaque passage à 0 que trouve une lecture de l'extenseur, et un rebond de la flèche peut l'appeler une fois de plus. Le nombre du callback peut donc dépasser celui de `SteamiButtons`. Pour compter les appuis, préférer `wasPressed()` ou `getPresses()`. `disableInterrupt()` retire seulement les callbacks du croquis : `SteamiButtons` continue à suivre la flèche. Après un `reset()` de l'extenseur, ou un `powerOn()` qui suit un `powerOff()`, l'appel suivant de `SteamiButtons` remet en place le suivi des flèches (tant que l'extenseur est éteint, elles sont lues relâchées).
-
-Avant la v0.47.0, `SteamiButtons` suit les flèches avec des callbacks `interruptOnChange()` ordinaires : un `interruptOnChange()` (ou un `MCP23009Pin::irq()`) du croquis sur une flèche les remplace, un `disableInterrupt()` les retire, un `reset()` ou un `powerOff()` de l'extenseur les retire des quatre flèches, et la flèche concernée ne répond plus à `SteamiButtons`.
 
 ### Avec le driver MCP23009E
 

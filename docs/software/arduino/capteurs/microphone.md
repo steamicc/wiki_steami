@@ -17,7 +17,7 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `SteamiMicrophone` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Le driver de la bibliothèque convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La classe se crée donc sans `Steami.wire()`.
 
-Les programmes de cette page demandent la bibliothèque STeaMi **0.49.0** ou plus récente : la classe `SteamiMicrophone` est arrivée avec la version 0.48.0, et la [calibration `mi`](#le-décalage-et-la-calibration) avec la version 0.49.0. Avec une version plus ancienne que la 0.48.0, la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory` : mettre à jour la bibliothèque (voir [Bibliothèques STeaMi](../installation)).
+Si la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)).
 
 Sur cette page :
 
@@ -158,7 +158,7 @@ Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend env
 
 ## Avec le driver IMP34DT05
 
-Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque STeaMi, classe `SteamiIMP34DT05`, version 0.39.0 ou plus récente.
+Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque STeaMi, classe `SteamiIMP34DT05`.
 
 ```cpp file=.external/arduino-steami-sample/examples/microphone/driver-imp34dt05/driver-imp34dt05.ino
 
@@ -178,7 +178,7 @@ La carte n'a qu'un microphone, et le driver occupe SAI1 et le DMA : utiliser soi
 
 <EssayerExemple id="microphone/driver-partage" source="sample" />
 
-Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvoie `nullptr`, il écrit un message et ne fait plus rien. Sinon, `loop()` vide l'anneau avec `read()` toutes les 10 ms environ et écrit chaque seconde une ligne : les échantillons en attente (`available()`), ceux perdus depuis le démarrage du microphone (`overruns()`) et ceux lus pendant la seconde. À 16 000 échantillons par seconde, une seconde en compte environ 16 000, et un bloc du DMA, qui arrive toutes les millisecondes, en apporte 16. Sur une carte V1c, le croquis a lu de 16 016 à 16 096 échantillons par seconde, `available()` est resté à 0 et aucun échantillon ne s'est perdu pendant `loop()`, qui lit l'anneau bien plus souvent que toutes les 64 ms. Depuis la version 0.59.6 de la bibliothèque, `steamiImp34dt05()` lit la calibration avant de démarrer le flot : aucun échantillon ne devrait plus se perdre avant la première lecture (à confirmer sur la carte). Pour voir `overruns()` augmenter, ajouter un `delay(100)` dans `loop()` : l'anneau de 1024 échantillons se remplit en 64 ms, avant la lecture suivante.
+Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvoie `nullptr`, il écrit un message et ne fait plus rien. Sinon, `loop()` vide l'anneau avec `read()` toutes les 10 ms environ et écrit chaque seconde une ligne : les échantillons en attente (`available()`), ceux perdus depuis le démarrage du microphone (`overruns()`) et ceux lus pendant la seconde. À 16 000 échantillons par seconde, une seconde en compte environ 16 000, et un bloc du DMA, qui arrive toutes les millisecondes, en apporte 16. Sur une carte V1c, le croquis a lu de 16 016 à 16 096 échantillons par seconde, `available()` est resté à 0 et aucun échantillon ne s'est perdu pendant `loop()`, qui lit l'anneau bien plus souvent que toutes les 64 ms. `steamiImp34dt05()` lit la calibration avant de démarrer le flot : aucun échantillon ne devrait plus se perdre avant la première lecture (à confirmer sur la carte). Pour voir `overruns()` augmenter, ajouter un `delay(100)` dans `loop()` : l'anneau de 1024 échantillons se remplit en 64 ms, avant la lecture suivante.
 
 `steamiImp34dt05()` démarre le microphone et lui applique la calibration enregistrée ; elle renvoie `nullptr` si le microphone n'envoie aucun son. La calibration y est rangée comme décalage du niveau (`setLevelOffset()`) : changer ce décalage change aussi le niveau de tous les objets `SteamiMicrophone`.
 
