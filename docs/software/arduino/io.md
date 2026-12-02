@@ -50,44 +50,11 @@ L'exemple [**STeaMi → STEAMI_BOARD → Buttons**](./exemples/steami-board#butt
 
 `waitForPress()` attend un nouvel appui sur l'un des sept boutons et renvoie son identifiant. Les appuis faits avant l'appel sont oubliés, et un bouton déjà enfoncé doit d'abord être relâché. Ce programme s'arrête après 10 secondes sans appui, ou sur MENU :
 
-```cpp sample=io/attendre-un-appui
-#include <SteamiButtons.h>
+```cpp file=.external/arduino-steami-sample/examples/io/attendre-un-appui/attendre-un-appui.ino
 
-SteamiButtons boutons;
-
-const SteamiButton liste[] = {SteamiButton::A, SteamiButton::B, SteamiButton::MENU,
-                              SteamiButton::UP, SteamiButton::DOWN,
-                              SteamiButton::LEFT, SteamiButton::RIGHT};
-const char* noms[] = {"A", "B", "MENU", "HAUT", "BAS", "GAUCHE", "DROITE"};
-
-void setup() {
-  Serial.begin(115200);
-  boutons.begin();
-  Serial.println("Appuyer sur un bouton (MENU pour finir)");
-}
-
-void loop() {
-  SteamiButton bouton = boutons.waitForPress(10000);
-  if (bouton == SteamiButton::NONE) {
-    Serial.println("Aucun appui depuis 10 s : fin");
-    while (true) {
-      delay(1000);
-    }
-  }
-  for (uint8_t i = 0; i < 7; i++) {
-    if (bouton == liste[i]) {
-      Serial.print("Bouton ");
-      Serial.println(noms[i]);
-    }
-  }
-  if (bouton == SteamiButton::MENU) {
-    Serial.println("MENU : fin");
-    while (true) {
-      delay(1000);
-    }
-  }
-}
 ```
+
+<EssayerExemple id="io/attendre-un-appui" source="sample" />
 
 Au bout du délai, `waitForPress(10000)` renvoie `SteamiButton::NONE`.
 
@@ -162,32 +129,11 @@ Exemples à essayer sur la carte : [Exemples MCP23009E](./exemples/mcp23009e).
 
 La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue Bluetooth s'appelle `LED_BLE`. Elles s'utilisent comme n'importe quelle broche, avec `pinMode()` et `digitalWrite()`, et sont actives à l'état haut : `HIGH` allume, `LOW` éteint. Le programme suivant affiche les sept couleurs que donnent les trois canaux, allumés ou éteints, puis éteint la LED :
 
-```cpp sample=io/sept-couleurs
-const char* noms[] = {"rouge", "vert", "bleu", "jaune", "cyan", "magenta", "blanc"};
-const uint8_t canaux[][3] = {
-  {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 0}, {0, 1, 1}, {1, 0, 1}, {1, 1, 1}};
+```cpp file=.external/arduino-steami-sample/examples/io/sept-couleurs/sept-couleurs.ino
 
-void setup() {
-  Serial.begin(115200);
-  pinMode(LED_RED, OUTPUT);
-  pinMode(LED_GREEN, OUTPUT);
-  pinMode(LED_BLUE, OUTPUT);
-  for (uint8_t i = 0; i < 7; i++) {
-    Serial.println(noms[i]);
-    digitalWrite(LED_RED, canaux[i][0] ? HIGH : LOW);
-    digitalWrite(LED_GREEN, canaux[i][1] ? HIGH : LOW);
-    digitalWrite(LED_BLUE, canaux[i][2] ? HIGH : LOW);
-    delay(800);
-  }
-  digitalWrite(LED_RED, LOW);
-  digitalWrite(LED_GREEN, LOW);
-  digitalWrite(LED_BLUE, LOW);
-  Serial.println("Fin");
-}
-
-void loop() {
-}
 ```
+
+<EssayerExemple id="io/sept-couleurs" source="sample" />
 
 Le croquis `io/leds-boutons` allume ou éteint chaque canal avec les boutons A (rouge), B (vert) et MENU (bleu) :
 
@@ -207,25 +153,11 @@ Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilot
 
 Un nouveau `tone()` remplace le son en cours. Pour enchaîner des notes, attendre la fin de chacune avec `delay()` avant la suivante :
 
-```cpp sample=io/au-clair-de-la-lune
-const int DO = 262, RE = 294, MI = 330;  // fréquences en hertz
-const int AIR[] = {DO, DO, DO, RE, MI, RE, DO, MI, RE, RE, DO};  // Au clair de la lune
-const int TEMPS[] = {1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4};  // durées en temps de 300 ms
+```cpp file=.external/arduino-steami-sample/examples/io/au-clair-de-la-lune/au-clair-de-la-lune.ino
 
-void setup() {
-  Serial.begin(115200);
-  Serial.println("Au clair de la lune");
-  for (uint8_t i = 0; i < 11; i++) {
-    tone(SPEAKER, AIR[i], TEMPS[i] * 300 - 50);  // s'arrête seul, 50 ms avant la fin du temps
-    delay(TEMPS[i] * 300);                       // 50 ms de silence entre deux notes
-  }
-  noTone(SPEAKER);
-  Serial.println("Fin");
-}
-
-void loop() {
-}
 ```
+
+<EssayerExemple id="io/au-clair-de-la-lune" source="sample" />
 
 Le croquis `io/melodie` joue une mélodie joyeuse (bouton A), triste (bouton B) ou épique (bouton MENU) :
 
@@ -271,23 +203,11 @@ Quelques broches sont déjà utilisées sur la carte :
 
 `pinMode(P0, OUTPUT)` met la broche en sortie : `digitalWrite(P0, HIGH)` la met à 3,3 V, `digitalWrite(P0, LOW)` à 0 V. Câblage : une LED en série avec une résistance de 220 Ω, entre P0 (anode) et GND (cathode).
 
-```cpp sample=io/sortie-numerique
-void setup() {
-  Serial.begin(115200);
-  pinMode(P0, OUTPUT);
-  Serial.println("La LED de P0 clignote 10 fois");
-  for (uint8_t i = 0; i < 10; i++) {
-    digitalWrite(P0, HIGH);
-    delay(250);
-    digitalWrite(P0, LOW);
-    delay(250);
-  }
-  Serial.println("Fin");
-}
+```cpp file=.external/arduino-steami-sample/examples/io/sortie-numerique/sortie-numerique.ino
 
-void loop() {
-}
 ```
+
+<EssayerExemple id="io/sortie-numerique" source="sample" />
 
 Une broche du microcontrôleur fournit au plus quelques milliampères : une LED avec sa résistance, oui ; un moteur ou un relais, non (passer par un transistor ou une carte de puissance).
 
@@ -295,27 +215,11 @@ Une broche du microcontrôleur fournit au plus quelques milliampères : une LED 
 
 `pinMode(P1, INPUT_PULLUP)` met la broche en entrée avec la résistance de tirage interne : elle lit `HIGH` en l'air et `LOW` reliée à la masse. `INPUT_PULLDOWN` fait l'inverse, et `INPUT` seul la laisse flotter. Câblage : un fil à pince crocodile sur P1, à toucher au pad GND.
 
-```cpp sample=io/entree-numerique
-void setup() {
-  Serial.begin(115200);
-  pinMode(P1, INPUT_PULLUP);
-  Serial.println("Relier P1 à GND, pendant 15 secondes");
-  int dernier = -1;
-  unsigned long debut = millis();
-  while (millis() - debut < 15000) {
-    int niveau = digitalRead(P1);
-    if (niveau != dernier) {
-      Serial.println(niveau == LOW ? "P1 relié à GND" : "P1 en l'air");
-      dernier = niveau;
-    }
-    delay(20);
-  }
-  Serial.println("Fin");
-}
+```cpp file=.external/arduino-steami-sample/examples/io/entree-numerique/entree-numerique.ino
 
-void loop() {
-}
 ```
+
+<EssayerExemple id="io/entree-numerique" source="sample" />
 
 Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`attachInterrupt()`).
 
@@ -323,24 +227,11 @@ Pour réagir à un changement sans lire la broche en boucle, utiliser une interr
 
 `analogRead()` mesure la tension d'une broche analogique : P0 à P4 et P10. Par défaut, elle donne un nombre sur 10 bits (0 à 1023) ; `analogReadResolution(16)` le donne sur 16 bits, comme `read_u16()` en MicroPython, de 0 (0 V) vers 65535 (la tension d'alimentation du microcontrôleur, environ 3,3 V). La valeur maximale réellement lue est à confirmer. Câblage : un potentiomètre, ses deux bornes extrêmes sur 3V3 et GND, son curseur sur P2.
 
-```cpp sample=io/entree-analogique
-void setup() {
-  Serial.begin(115200);
-  analogReadResolution(16);
-  for (uint8_t i = 0; i < 20; i++) {
-    int brut = analogRead(P2);
-    Serial.print(brut);
-    Serial.print("  ");
-    Serial.print(brut * 3.3 / 65535, 2);
-    Serial.println(" V");
-    delay(500);
-  }
-  Serial.println("Fin");
-}
+```cpp file=.external/arduino-steami-sample/examples/io/entree-analogique/entree-analogique.ino
 
-void loop() {
-}
 ```
+
+<EssayerExemple id="io/entree-analogique" source="sample" />
 
 La tension sur une broche ne doit jamais dépasser 3,3 V. Une broche en l'air donne une valeur qui dérive : relier P2 à GND donne une valeur proche de 0, et à 3V3 une valeur proche du maximum.
 
@@ -348,29 +239,11 @@ La tension sur une broche ne doit jamais dépasser 3,3 V. Une broche en l'air do
 
 `analogWrite()` produit un signal carré dont le rapport cyclique se règle : de quoi faire varier la luminosité d'une LED. `analogWriteResolution(16)` donne une valeur de 0 à 65535, comme `duty_u16()` en MicroPython, et `analogWriteFrequency(1000)` règle la fréquence à 1000 Hz ; la fréquence réellement obtenue est à confirmer. Seules les broches reliées à un canal de timer du microcontrôleur donnent un PWM, dont P10. P10 a son propre timer : le PWM sur P10 est indépendant du buzzer. Câblage : une LED en série avec une résistance de 220 Ω, entre P10 (anode) et GND (cathode), avec un adaptateur pour connecteur edge.
 
-```cpp sample=io/pwm
-void setup() {
-  Serial.begin(115200);
-  analogWriteResolution(16);
-  analogWriteFrequency(1000);
-  Serial.println("La LED de P10 s'allume et s'éteint peu à peu");
-  for (uint8_t i = 0; i < 3; i++) {
-    for (long niveau = 0; niveau < 65536; niveau += 4096) {  // la LED s'allume peu à peu
-      analogWrite(P10, niveau);
-      delay(30);
-    }
-    for (long niveau = 65535; niveau >= 0; niveau -= 4096) {  // puis s'éteint peu à peu
-      analogWrite(P10, niveau);
-      delay(30);
-    }
-  }
-  analogWrite(P10, 0);
-  Serial.println("Fin");
-}
+```cpp file=.external/arduino-steami-sample/examples/io/pwm/pwm.ino
 
-void loop() {
-}
 ```
+
+<EssayerExemple id="io/pwm" source="sample" />
 
 Pour un servomoteur, utiliser la bibliothèque `Servo` du cœur STM32duino.
 
