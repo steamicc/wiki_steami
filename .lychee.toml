@@ -46,8 +46,10 @@ exclude = [
   # Sites de fabricants vérifiés au curl par scripts/verifier-liens-exclus.py
   # (wiki#98), qui lit les motifs entre les deux marqueurs. Depuis les runners
   # GitHub, ils bloquent le HTTP/1.1 (délai dépassé ou 403) et lychee y échoue
-  # en HTTP/2 (« HTTP/2 protocol error »), même avec les en-têtes de
-  # navigateur ; curl en HTTP/2 avec les mêmes en-têtes obtient les vrais codes
+  # même avec les en-têtes de navigateur : « HTTP/2 protocol error » pour
+  # www.st.com, wiki.st.com et www.molex.com ; 403 pour www.tdk.com et
+  # www.te.com, même sur une page inventée, donc sans distinguer un lien
+  # cassé. curl en HTTP/2 avec les mêmes en-têtes obtient les vrais codes
   # (200 ou 404) : run 46846039472 de la PR #599.
   # >>> vérifiés par scripts/verifier-liens-exclus.py
   "www\\.st\\.com",
