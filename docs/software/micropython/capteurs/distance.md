@@ -3,7 +3,13 @@ title: Distance
 sidebar_position: 3
 ---
 
+import TOCInline from '@theme/TOCInline';
+
 # Distance : capteur de temps de vol
+
+<TOCInline toc={toc} />
+
+## Mesurer la distance
 
 ```python run
 from time import sleep_ms

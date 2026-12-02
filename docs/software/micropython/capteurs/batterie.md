@@ -3,7 +3,13 @@ title: Batterie
 sidebar_position: 6
 ---
 
+import TOCInline from '@theme/TOCInline';
+
 # Batterie
+
+<TOCInline toc={toc} />
+
+## Lire la charge, la tension et le courant
 
 ```python run
 from time import sleep

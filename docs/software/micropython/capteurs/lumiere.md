@@ -3,11 +3,17 @@ title: Lumière, couleur et gestes
 sidebar_position: 5
 ---
 
+import TOCInline from '@theme/TOCInline';
+
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Lumière, couleur et gestes (V1a et V1b)
 
 Ces mesures demandent le capteur APDS-9960, présent sur la V1a et la V1b seulement : la V1c n'a pas de capteur de lumière, de couleur ni de gestes. Sur une V1c, le programme ci-dessous affiche le message `E20`, puis `Pas de capteur de lumière : not on this board`.
+
+<TOCInline toc={toc} />
+
+## Mesurer la lumière et la couleur
 
 ```python run
 from time import sleep_ms
@@ -28,6 +34,8 @@ else:
 ```
 
 `Light` et `Color` donnent des nombres bruts du capteur, sans unité, qui augmentent avec la lumière ; pas de lux. `couleur.read()` renvoie les trois composantes `(rouge, vert, bleu)`, et `red()`, `green()`, `blue()` en lisent une seule. `couleur.rgb()` donne la teinte, la plus forte composante ramenée à 255, prête à passer comme couleur à l'écran.
+
+## Détecter les gestes
 
 Les gestes de la main se lisent avec `Gesture` :
 

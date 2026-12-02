@@ -3,11 +3,17 @@ title: Température, humidité, pression
 sidebar_position: 4
 ---
 
+import TOCInline from '@theme/TOCInline';
+
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore Würth -->
 
 # Température, humidité, pression
+
+<TOCInline toc={toc} />
+
+## Mesurer la température, l’humidité et la pression
 
 ```python run
 from time import sleep

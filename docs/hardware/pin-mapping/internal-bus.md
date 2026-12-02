@@ -27,7 +27,7 @@ Le schéma résume le bus de chaque release : le STM32WB55 en maître, chaque es
 <ReleaseTabs>
 <Release releases="v1a">
 
-[![Schéma du bus I2C1 interne de la STeaMi V1a : le STM32WB55 (PB8, PB9) est maître ; ISM330DLC 0x6B, LIS2MDL 0x1E, VL53L1X 0x29, MCP23009 0x20, BQ27441 0x55 et pont DAPLink du STM32F103 0x3B (PB6, PB7) ; APDS-9960 0x39, WSEN-PADS 0x5D, WSEN-HIDS 0x5F, BME280 0x76 et BNO055 0x28 câblés au schéma, montage à confirmer ; interruptions INT_ACC (PC13), INT_MAG (PD1), INT_DIST (PB12) et INT_EXPANDER (PB0)](/img/diagrams/bus-i2c-v1a.svg)](pathname:///img/diagrams/bus-i2c-v1a.svg)
+[![Schéma du bus I2C1 interne de la STeaMi V1a : le STM32WB55 (PB8, PB9) est maître ; ISM330DLC 0x6B, LIS2MDL 0x1E, VL53L1X 0x29, MCP23009 0x20, BQ27441 0x55 et pont DAPLink du STM32F103 0x3B (PB6, PB7) ; APDS-9960 0x39, WSEN-PADS 0x5D et WSEN-HIDS 0x5F ; variantes du schéma non montées sur les V1a de série : BME280 0x76 et BNO055 0x28 ; interruptions INT_ACC (PC13), INT_MAG (PD1), INT_DIST (PB12) et INT_EXPANDER (PB0)](/img/diagrams/bus-i2c-v1a.svg)](pathname:///img/diagrams/bus-i2c-v1a.svg)
 
 </Release>
 <Release releases="v1b">
@@ -51,46 +51,26 @@ Côté STM32F103, le bus arrive sur PB10/PB11 à partir de l'indice B1 (V1b, V1c
 
 ### Périphériques sur I2C1
 
-| Périphérique                                | Composant                             | Fonction                                        | Releases               |
-| ------------------------------------------- | ------------------------------------- | ----------------------------------------------- | ---------------------- |
-| ISM330DLCTR                                 | Accéléromètre/Gyroscope               | 6 axes + température                            | V1a, V1b, V1c          |
-| LIS2MDLTR                                   | Magnétomètre                          | 3 axes                                          | V1a, V1b, V1c          |
-| VL53L1CXV0FY/1                              | Capteur de distance                   | Time-of-Flight                                  | V1a, V1b, V1c          |
-| APDS-9960                                   | Capteur optique                       | Lumière, couleur, geste, proximité              | V1a (à confirmer), V1b |
-| 2511020213301                               | Capteur de pression                   | Baromètre absolu                                | V1a (à confirmer), V1b |
-| 2525020210001                               | Capteur humidité/température          | Humidité + température                          | V1a (à confirmer), V1b |
-| [BME280](../main-components/sensors/bme280) | Capteur pression/humidité/température | Pression, humidité + température (adresse 0x76) | V1a (à confirmer), V1c |
-| BNO055                                      | Centrale inertielle 9 axes            | Accéléromètre, gyroscope, magnétomètre          | V1a (à confirmer)      |
-| BQ27441DRZR-G1A                             | Jauge de batterie                     | État de charge                                  | V1a, V1b, V1c          |
-| MCP23009-E/MG                               | Expandeur GPIO                        | 8 GPIO supplémentaires                          | V1a, V1b, V1c          |
+| Périphérique                                | Composant                             | Fonction                                        | Releases      |
+| ------------------------------------------- | ------------------------------------- | ----------------------------------------------- | ------------- |
+| ISM330DLCTR                                 | Accéléromètre/Gyroscope               | 6 axes + température                            | V1a, V1b, V1c |
+| LIS2MDLTR                                   | Magnétomètre                          | 3 axes                                          | V1a, V1b, V1c |
+| VL53L1CXV0FY/1                              | Capteur de distance                   | Time-of-Flight                                  | V1a, V1b, V1c |
+| APDS-9960                                   | Capteur optique                       | Lumière, couleur, geste, proximité              | V1a et V1b    |
+| 2511020213301                               | Capteur de pression                   | Baromètre absolu                                | V1a et V1b    |
+| 2525020210001                               | Capteur humidité/température          | Humidité + température                          | V1a et V1b    |
+| [BME280](../main-components/sensors/bme280) | Capteur pression/humidité/température | Pression, humidité + température (adresse 0x76) | V1c           |
+| BQ27441DRZR-G1A                             | Jauge de batterie                     | État de charge                                  | V1a, V1b, V1c |
+| MCP23009-E/MG                               | Expandeur GPIO                        | 8 GPIO supplémentaires                          | V1a, V1b, V1c |
 
-La nomenclature de l'indice A (V1a) liste l'APDS-9960, le WSEN-PADS, le WSEN-HIDS, le BME280 et le BNO055, et les schémas des indices A et A1 les câblent sur le bus. Les capteurs réellement montés sur les cartes V1a restent à confirmer (voir [Révisions](../revisions#capteurs-internes)). Sur la V1a, les résistances de pull-up R15/R16 du bus I2C1 ne sont pas montées ; elles valent 4,7 kΩ à partir de la V1b.
+Les V1a et V1b ont les mêmes capteurs (voir [Révisions](../revisions#capteurs-internes)). Sur la V1a, les résistances de pull-up R15/R16 du bus I2C1 ne sont pas montées ; elles valent 4,7 kΩ à partir de la V1b.
 
 ### Adresses I2C
 
 Les adresses sont données au format 7 bits, celui qu'attendent MicroPython (`I2C.scan()`, `readfrom_mem()`) et Arduino (`Wire.beginTransmission()`). Le format 8 bits, employé par certaines fiches techniques, ajoute le bit de lecture/écriture : il double l'adresse (0x6B devient 0xD6 en écriture et 0xD7 en lecture).
 
 <ReleaseTabs>
-<Release releases="v1a">
-
-| Adresse | Composant                                           | Fonction                             |
-| ------- | --------------------------------------------------- | ------------------------------------ |
-| 0x1E    | [LIS2MDL](../main-components/sensors/lis2mdl)       | Magnétomètre                         |
-| 0x20    | [MCP23009](../main-components/buttons-audio)        | Expandeur GPIO                       |
-| 0x28    | BNO055                                              | Centrale inertielle 9 axes           |
-| 0x29    | [VL53L1X](../main-components/sensors/vl53l1x)       | Distance                             |
-| 0x39    | [APDS-9960](../main-components/sensors/apds9960)    | Lumière, couleur, geste, proximité   |
-| 0x3B    | [STM32F103](../main-components/stm32f103) (DAPLink) | Accès à la flash et à la config zone |
-| 0x55    | [BQ27441](../main-components/power/bq27441)         | Jauge de batterie                    |
-| 0x5D    | [WSEN-PADS](../main-components/sensors/wsen-pads)   | Pression                             |
-| 0x5F    | [WSEN-HIDS](../main-components/sensors/wsen-hids)   | Humidité et température              |
-| 0x6B    | [ISM330DLC](../main-components/sensors/ism330dlc)   | Accéléromètre et gyroscope           |
-| 0x76    | [BME280](../main-components/sensors/bme280)         | Pression, humidité, température      |
-
-La nomenclature de l'indice A liste l'APDS-9960 (0x39), le WSEN-PADS (0x5D, broche SAO reliée au 3V3), le WSEN-HIDS (0x5F), le BNO055 (0x28) et le BME280 (0x76 ; le schéma indique « BME280 ou BME680 », à la même adresse). Les schémas des indices A et A1 (feuille FP12) confirment le câblage de ces adresses. Pour l'APDS-9960, l'annotation 8 bits du schéma (0x38/0x39) est fausse, mais l'adresse 7 bits 0x39 est correcte. Le BNO055 partage INT_ACC (sur sa broche NRESET) et INT_MAG (sur sa broche INT) avec l'ISM330DLC et le LIS2MDL : le BNO055 et le BME280 sont des variantes du schéma. Le montage effectif de ces capteurs sur les cartes V1a reste à confirmer (voir [Révisions](../revisions#capteurs-internes)).
-
-</Release>
-<Release releases="v1b">
+<Release releases="v1a v1b">
 
 | Adresse | Composant                                           | Fonction                             |
 | ------- | --------------------------------------------------- | ------------------------------------ |
@@ -104,7 +84,7 @@ La nomenclature de l'indice A liste l'APDS-9960 (0x39), le WSEN-PADS (0x5D, broc
 | 0x5F    | [WSEN-HIDS](../main-components/sensors/wsen-hids)   | Humidité et température              |
 | 0x6B    | [ISM330DLC](../main-components/sensors/ism330dlc)   | Accéléromètre et gyroscope           |
 
-Le BME280 et le BNO055 sont barrés sur le schéma de l'indice B1 et absents de sa nomenclature : les adresses 0x76 et 0x28 ne figurent donc pas dans cette liste.
+Pour la V1a, la nomenclature de l'indice A liste l'APDS-9960 (0x39), le WSEN-PADS (0x5D, broche SAO reliée au 3V3), le WSEN-HIDS (0x5F), le BNO055 (0x28) et le BME280 (0x76 ; le schéma indique « BME280 ou BME680 », à la même adresse). Les schémas des indices A et A1 (feuille FP12) indiquent ces adresses. Pour l'APDS-9960, l'annotation 8 bits du schéma (0x38/0x39) est fausse, mais l'adresse 7 bits 0x39 est correcte. Le BNO055 partage INT_ACC (sur sa broche NRESET) et INT_MAG (sur sa broche INT) avec l'ISM330DLC et le LIS2MDL : le BNO055 et le BME280 sont des variantes du schéma. Le BNO055 et le BME280 ne sont pas montés sur les V1a de série (voir [Révisions](../revisions#capteurs-internes)). Sur la V1b, ils sont barrés au schéma B1 et absents de sa nomenclature.
 
 </Release>
 <Release releases="v1c">
