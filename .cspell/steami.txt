@@ -130,6 +130,7 @@ apds
 dpad
 Rssi
 oled
+dtostrf
 
 # STeaMi specific
 STeaMi
@@ -219,6 +220,10 @@ nullptr
 isnan
 millis
 Minmax
+memcmp
+strcmp
+strtof
+replug
 xpack
 arreter
 banniere
