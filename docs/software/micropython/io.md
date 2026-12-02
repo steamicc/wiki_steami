@@ -4,7 +4,6 @@ sidebar_position: 7
 ---
 
 import TOCInline from '@theme/TOCInline';
-import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore frequence duree deinit -->
 
@@ -60,6 +59,8 @@ UP released
 Le premier nombre est le nombre d'appuis arrivés depuis le tour de boucle précédent, le second le total pour ce bouton depuis le lancement : chaque bouton a son propre total. Les noms des boutons sont des textes : `"A"`, `"B"`, `"MENU"`, `"UP"`, `"DOWN"`, `"LEFT"` et `"RIGHT"`. Un autre nom lève `ValueError`.
 
 Si l'expandeur ne répond pas, `begin()` renvoie `False` et le programme affiche `D-pad unavailable:` suivi de la raison (`error()`) : A, B et MENU marchent quand même, et les flèches restent lues relâchées. Les appuis comptent à partir du premier appel qui lit les boutons (`is_pressed()`, `was_pressed()`, `get_presses()`…), pas à partir de `begin()` : un appui fait avant cet appel, ou un bouton déjà enfoncé à ce moment, ne compte pas.
+
+L'exemple est détaillé dans [Exemples STEAMI](./exemples/steami-board#buttons).
 
 ### Les méthodes
 
@@ -121,7 +122,7 @@ for _ in range(10):
     print("A : {} appui(s), UP : {} appui(s)".format(a, haut))
 ```
 
-Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : une boucle qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme l'exemple [`buttons.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/examples/buttons.py).
+Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : une boucle qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme l'exemple [`buttons.py`](./exemples/steami-board#buttons).
 
 Avec plusieurs objets `Buttons` dans un même programme, les appuis brefs faits entre deux appels vont à celui qui a été démarré ou appelé en dernier. Un seul objet suffit, partagé par tout le programme.
 
@@ -281,8 +282,10 @@ Les exemples du driver `mcp23009e` qui créent l'expandeur avec `MCP23009E(..., 
 
 Deux autres exemples du driver :
 
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/music_player.py`}><code>music_player.py</code></a> crée l'expandeur avec `MCP23009E(I2C(1), ...)`, puis fait jouer au buzzer, par `steami.tone()`, une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
-- <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/mcp23009e/examples/i2c_scan.py`}><code>i2c_scan.py</code></a> remet l'expandeur à zéro par sa broche `RST_EXPANDER`, sans créer de pilote, puis cherche les composants qui répondent sur le bus I²C interne, `I2C(1)`, et sur le bus externe `I2C(3)` (connecteurs STEMMA/Qwiic et broches P19/P20) : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
+- [`music_player.py`](./exemples/mcp23009e#musicplayer) crée l'expandeur avec `MCP23009E(I2C(1), ...)`, puis fait jouer au buzzer, par `steami.tone()`, une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
+- [`i2c_scan.py`](./exemples/mcp23009e#i2c_scan) remet l'expandeur à zéro par sa broche `RST_EXPANDER`, sans créer de pilote, puis cherche les composants qui répondent sur le bus I²C interne, `I2C(1)`, et sur le bus externe `I2C(3)` (connecteurs STEMMA/Qwiic et broches P19/P20) : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
+
+Exemples à essayer sur la carte : [Exemples MCP23009E](./exemples/mcp23009e).
 
 ### Sans la couche `steami`
 
