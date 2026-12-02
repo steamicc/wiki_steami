@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from './carte.mjs';
 import {
   ETAPE_CONFIRMATION,
@@ -47,8 +48,9 @@ import {
 import styles from './styles.module.css';
 
 // Bouton « Vérifier la pile radio » : chargé à la demande, seulement sous un
-// exemple BLE/… (pileRadioVisible). Les autres pages n'en chargent ni le
-// code ni les effets de module (retenue de la carte et de l'onglet). Une
+// exemple Bluetooth (pileRadioVisible : BLE/… de la bibliothèque, croquis du
+// sample qui incluent STM32duinoBLE.h, liste fournie par plugins/croquis-ble.js).
+// Les autres pages n'en chargent ni le code ni les effets de module (retenue de la carte et de l'onglet). Une
 // fois chargé, il branche son parcours sur relaisPile (etat.mjs), que lisent
 // les blocs de la page. S'il ne se charge pas, LimiteChargement le remplace
 // par un message et l'exemple reste utilisable.
@@ -128,6 +130,7 @@ export function Progression({ progression, libelle = 'Progression du téléverse
 }
 
 function Controles({ id, source, href, confirmation }) {
+  const croquisBle = usePluginData('wiki-croquis-ble');
   const etat = useSyncExternalStore(
     carte.abonner,
     () => carte.etat,
@@ -370,7 +373,7 @@ function Controles({ id, source, href, confirmation }) {
       {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans
           règle udev) : après une erreur, le .bin reste accessible. */}
       {erreur && <Telechargement id={id} source={source} href={href} confirmation={confirmation} />}
-      {pileRadioVisible(id) && (
+      {pileRadioVisible(id, source, croquisBle) && (
         <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
           <Suspense fallback={null}>
             <PileRadio id={id} />

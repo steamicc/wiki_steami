@@ -58,6 +58,7 @@ const config = {
     ],
     // Données du sélecteur MicroPython | Arduino, vides sans le prebuild.
     './plugins/jumelles',
+    './plugins/croquis-ble',
   ],
 
   themeConfig:

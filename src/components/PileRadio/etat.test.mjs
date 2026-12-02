@@ -185,6 +185,18 @@ describe('fonctions déplacées dans etat.mjs', () => {
     assert.equal(pileRadioVisible(undefined), false);
   });
 
+  it('pileRadioVisible : croquis du sample selon la liste générée', () => {
+    const liste = ['ble/reference-xiaomi', 'communication/ble-voisins'];
+    assert.equal(pileRadioVisible('ble/reference-xiaomi', 'sample', liste), true);
+    assert.equal(pileRadioVisible('io/melodie', 'sample', liste), false);
+    assert.equal(pileRadioVisible('inconnu/rien', 'sample', liste), false);
+    assert.equal(pileRadioVisible('ble/reference-xiaomi', 'sample'), false);
+    // Un id de bibliothèque ne passe pas par la liste, et inversement.
+    assert.equal(pileRadioVisible('BLE/BleBeacon', 'bibliotheque', liste), true);
+    assert.equal(pileRadioVisible('ble/reference-xiaomi', 'bibliotheque', liste), false);
+    assert.equal(pileRadioVisible('BLE/BleBeacon', 'sample', liste), false);
+  });
+
   it('controlesOccupes : carte occupée ou parcours occupé', () => {
     const libre = { connectee: true, occupee: false };
     assert.equal(controlesOccupes(libre, ETAT_INITIAL_PILE), false);

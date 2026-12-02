@@ -12,3 +12,5 @@ static/pile-radio/
 # Générés par scripts/parite.mjs (prebuild) : jamais édités à la main.
 docs/software/parite.md
 src/data/jumelles.json
+# Généré par scripts/croquis-ble.mjs (prebuild).
+src/data/croquis-ble.json
