@@ -336,7 +336,7 @@ void setup() {
 void loop() {}
 ```
 
-`Steami.config()` renvoie `nullptr` si le firmware DAPLink n'a pas de zone de configuration (le [mettre à jour](../daplink#mise-à-jour-du-firmware)), si la release est forcée (sauf si une calibration a déjà lu la zone, par une classe de température, d'humidité, de pression, du mouvement, du magnétomètre ou de la boussole, ou par `Steami.calibrate()`) ou si la zone est illisible. `save()` réécrit toute la zone avec les champs que la bibliothèque a lus : révision, nom de la carte, calibrations et compteur de démarrages. Au démarrage suivant, la première ligne affiche `(read from the board config, revision 131)`.
+`Steami.config()` lit la zone au premier appel, même quand la release est forcée. Elle renvoie `nullptr` si le firmware DAPLink n'a pas de zone de configuration (le [mettre à jour](../daplink#mise-à-jour-du-firmware)) ou si la zone est illisible. `save()` réécrit toute la zone avec les champs que la bibliothèque a lus : révision, nom de la carte, calibrations et compteur de démarrages. Au démarrage suivant, la première ligne affiche `(read from the board config, revision 131)`.
 
 ## Étapes suivantes
 
