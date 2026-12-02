@@ -2,7 +2,7 @@
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">Écran sur le bus SPI1 (STeaMi V1c)</title>
-  <desc id="desc">Câblage de l'écran TFT GC9A01 de la STeaMi V1c : le STM32WB55 pilote l'écran par le bus SPI1 (SCK sur PA1, MOSI sur PB5, CS sur PD0) et par deux GPIO (D/C sur PB4, RST sur PA12), à travers le connecteur FPC 18 positions J7. Le rétroéclairage est relié au +3V3 par R57 et à la masse par R62, sans broche du microcontrôleur ; la sortie TE de l'écran n'est pas reliée.</desc>
+  <desc id="desc">Câblage de l'écran TFT GC9A01 de la STeaMi V1c : le STM32WB55 pilote l'écran par le bus SPI1 (SCK sur PA1, MOSI sur PB5, CS sur PD0) et par deux GPIO (D/C sur PB4, RST sur PA12), à travers le connecteur FPC 18 positions J7. Le schéma relie le rétroéclairage au +3V3 par R57 et à la masse par R62, sans commande du microcontrôleur. Le montage des résistances reste à vérifier sur les cartes de série ; la sortie TE de l'écran n'est pas reliée.</desc>
   <defs>
     <style>
       .sch-fond { fill: #ffffff; stroke: #d0d7de; }
@@ -118,7 +118,7 @@
   <text class="sch-lien-txt" x="216" y="512" fill="#c62828">GND</text>
 
   <!-- Notes. -->
-  <text class="sch-detail" x="24" y="572">Rétroéclairage toujours allumé : aucune broche du STM32WB55 ne le commande.</text>
+  <text class="sch-detail" x="24" y="572">Rétroéclairage sans commande du STM32WB55 ; montage de R57 et R62 à vérifier en série.</text>
   <text class="sch-detail" x="24" y="592">R57 et R62 sont marquées non montées (NC) dans la nomenclature C : valeur à confirmer sur les cartes.</text>
 
   <!-- Légende. -->

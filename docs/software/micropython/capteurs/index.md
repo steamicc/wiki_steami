@@ -33,7 +33,7 @@ Pour aller plus loin, la bibliothèque fournit des exemples plus complets, rang�
 
 ## Quel composant répond selon la release
 
-Les capteurs dépendent de la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). La V1c, la seule release distribuée aujourd'hui, remplace les deux capteurs Würth (WSEN-HIDS et WSEN-PADS) et l'APDS-9960 par un seul BME280. Chaque classe utilise le composant de ce tableau :
+Les capteurs dépendent de la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). La V1c remplace les deux capteurs Würth (WSEN-HIDS et WSEN-PADS) et l'APDS-9960 par un seul BME280. Chaque classe utilise le composant de ce tableau :
 
 | Fonction                              | Classes                      | V1a et V1b                 | V1c                 |
 | ------------------------------------- | ---------------------------- | -------------------------- | ------------------- |

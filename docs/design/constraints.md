@@ -33,7 +33,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 
 ### Température de fonctionnement (ENV-01)
 
-La plage -20°C à 85°C couvre les applications éducatives en intérieur et en extérieur. Tous les composants actifs (MCU, capteurs, PMIC) sont sélectionnés en grade industriel pour garantir cette plage.
+La plage -20°C à 85°C couvre les applications éducatives en intérieur et en extérieur. Les composants actifs sont sélectionnés en grade industriel. Sur la V1c, les distributeurs annoncent une limite de 70 °C pour l’écran TFT. La tenue de la carte complète à 85 °C reste à établir.
 
 ### Durée de vie (ENV-02)
 

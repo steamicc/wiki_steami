@@ -194,7 +194,7 @@ Ce croquis vérifie le bus sans module : relier P14 (MISO) à P15 (MOSI) par un 
 
 <EssayerExemple id="communication/spi2" source="sample" />
 
-Sans le fil, les octets reçus n'ont pas de sens : sur une V1c, la ligne `Reçu` affiche six octets non imprimables, remplacés par des points. Le retour du texte par le fil est à confirmer sur la carte. Pour un vrai module, régler la vitesse, l'ordre des bits et le mode de `SPISettings` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.
+Sans le fil, l’entrée MISO peut recevoir des données parasites. Le retour du texte en boucle reste à vérifier sur la carte. Pour un vrai module, régler la vitesse, l'ordre des bits et le mode de `SPISettings` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.
 
 ## Liaisons série (UART)
 

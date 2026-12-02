@@ -152,7 +152,7 @@ Le capteur n'est pas redémarré avec le microcontrôleur : juste après un appu
 
 **Ce qu'on observe** : la console écrit l'en-tête `timestamp,humidity,temperature`, puis, toutes les 5 secondes environ, une ligne de mesure, par exemple `0,45.12,23.48` puis `5,45.20,23.47` : le nombre de secondes depuis le démarrage, l'humidité en % et la température en °C. Chacune de ces lignes est aussi ajoutée au fichier **DATA.CSV** du lecteur **STEAMI**. Si l'écriture dans le fichier échoue, la console écrit en plus `Write failed (flash full?).`.
 
-Cet exemple demande deux composants : le WSEN-HIDS, présent sur la V1b (et peut-être la V1a), et la liaison I²C avec le DAPLink, établie sur la V1c, non vérifiée sur la V1b, pas établie sur la V1a (voir [Exemples DAPLINK_FLASH](./daplink-flash)). Il n'a donc de chances de fonctionner que sur une V1b, sans que cela ait été vérifié. Si le DAPLink ne répond pas, la console écrit `DAPLink bridge not found.` et l'exemple ne fait plus rien. Sur une V1c, l'exemple s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
+Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont DAPLink opérationnel](./daplink-flash). Le fonctionnement de cet exemple reste à vérifier sur ces deux révisions. Si le DAPLink ne répond pas, la console écrit `DAPLink bridge not found.` et l'exemple ne fait plus rien. Sur une V1c, l'exemple s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
 
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/DataLogger/DataLogger.ino
 

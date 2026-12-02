@@ -70,7 +70,7 @@ L'écran ne renvoie aucune donnée : PB4 sert de ligne D/C (donnée ou commande)
 </Release>
 <Release releases="v1c">
 
-[![Schéma du câblage SPI1 de la STeaMi V1c : le STM32WB55 pilote un écran TFT GC9A01 par le bus SPI1 (SCK PA1, MOSI PB5, CS PD0) et les GPIO D/C (PB4) et RST (PA12), à travers les broches 10 à 13 et 15 du connecteur J7 à 18 positions ; rétroéclairage toujours allumé, relié au +3V3 par R57 et à la masse par R62, sans broche du microcontrôleur](/img/diagrams/ecran-spi-v1c.svg)](pathname:///img/diagrams/ecran-spi-v1c.svg)
+[![Schéma du câblage SPI1 de la STeaMi V1c : le STM32WB55 pilote un écran TFT GC9A01 par le bus SPI1 (SCK PA1, MOSI PB5, CS PD0) et les GPIO D/C (PB4) et RST (PA12), à travers les broches 10 à 13 et 15 du connecteur J7 à 18 positions ; rétroéclairage prévu au schéma entre le +3V3 et la masse via R57 et R62, sans commande du microcontrôleur](/img/diagrams/ecran-spi-v1c.svg)](pathname:///img/diagrams/ecran-spi-v1c.svg)
 
 </Release>
 </ReleaseTabs>
@@ -115,7 +115,7 @@ Connecteur F32R-1A7H1-11018, 18 positions. Broches utilisées d'après le schém
 | 15        | RST_OLED              |                              |
 | 16        | +3V3                  |                              |
 
-Aucune broche du STM32WB55 ne commande le rétroéclairage : il est toujours allumé (voir le [README du driver gc9a01](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md)).
+Le schéma ne prévoit aucune commande du rétroéclairage par le STM32WB55. Si R57 et R62 sont montées, le rétroéclairage est alimenté dès que le +3V3 est présent.
 
 :::caution À confirmer
 
