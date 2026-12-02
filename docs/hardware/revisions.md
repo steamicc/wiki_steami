@@ -206,7 +206,7 @@ Le [dossier de conception](../design/) liste les exigences de la carte. Certaine
 
 :::caution À confirmer
 
-- **FCT-19 (V1c)** : le rétroéclairage de l'écran est relié à +3V3 et GND par R57 et R62, marquées non montées dans la nomenclature C.
+- **FCT-19 (V1c)** : le schéma relie le rétroéclairage au +3V3 et à la masse via R57 et R62. La nomenclature C les indique non montées. Leur montage sur les cartes de série reste à confirmer.
 - **ENV-01 (V1c)** : la plage de fonctionnement de l'écran TFT annoncée par les distributeurs (-20 °C à 70 °C) ne couvre pas les 85 °C exigés.
 
 :::

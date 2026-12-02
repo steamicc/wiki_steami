@@ -16,7 +16,7 @@ Sur cette page :
 
 Le protocole et ses commandes sont décrits sur la page [DAPLink](/docs/software/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6 — Microcontrôleur interface](/docs/hardware/main-components/stm32f103).
 
-Le DAPLink (STM32F103) équipe les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)). Les exemples le joignent toutefois par le bus I²C interne, comme ceux de [DAPLINK_FLASH](./daplink-flash) : le raccordement du STM32F103 à ce bus n'apparaît qu'à l'indice B du circuit imprimé (voir [Indices du circuit imprimé](/docs/hardware/revisions#indices-du-circuit-imprimé)), et sa présence sur la V1a, dont le circuit imprimé est de la série A, n'est donc pas établie. Les exemples ont été écrits pour la V1c ; la V1b n'a pas été vérifiée.
+Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples interrogent le pont DAPLink par ce bus. Leur fonctionnement sur V1a et V1b reste à vérifier.
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → DAPLINK_BRIDGE** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Ils ne font que lire : rien n'est écrit dans la flash externe ni dans la zone de configuration.
 

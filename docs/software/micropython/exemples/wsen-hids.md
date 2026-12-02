@@ -153,7 +153,7 @@ Le capteur n'est redémarré ni par **Arrêter** ni par **Reset** : juste après
 
 **Ce qu'on observe** : la console écrit l'en-tête `timestamp,humidity,temperature`, puis, toutes les 5 secondes environ, une ligne de mesure, par exemple `0,45.12,23.48` puis `5,45.20,23.47` : le nombre de secondes depuis le démarrage, l'humidité en % et la température en °C. L'en-tête et chacune de ces lignes sont aussi ajoutés au fichier **DATA.CSV** du lecteur **STEAMI**.
 
-Cet exemple demande deux composants : le WSEN-HIDS, présent sur la V1b (et peut-être la V1a), et la liaison I²C avec le DAPLink, dont la présence sur la V1a n'est pas établie (voir les [exemples DAPLINK_FLASH en Arduino](../../arduino/exemples/daplink-flash)). Il n'a donc de chances de fonctionner que sur une V1b, sans que cela ait été vérifié. Si le DAPLink ne répond pas, le programme s'arrête sur une erreur `OSError` avant d'écrire l'en-tête. Sur une V1c, il s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
+Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont DAPLink opérationnel](./daplink-flash). Le fonctionnement de cet exemple reste à vérifier sur ces deux révisions. Si le DAPLink ne répond pas, le programme s'arrête sur une erreur `OSError` avant d'écrire l'en-tête. Sur une V1c, il s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
 
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/data_logger.py confirm="Renomme DATA.CSV le fichier du disque USB de la carte, puis y ajoute un en-tête et une ligne toutes les 5 secondes dans la mémoire flash externe, jusqu'à l'arrêt du programme ; les lignes déjà écrites restent"
 
