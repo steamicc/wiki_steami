@@ -8,3 +8,5 @@ MCP23009E/DpadCounter
 MCP23009E/DpadPiano
 MCP23009E/I2cScan
 MCP23009E/MenuNavigation
+STEAMI_CONFIG/boot_counter
+STEAMI_CONFIG/populate_demo_config
