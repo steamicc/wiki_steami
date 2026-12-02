@@ -148,7 +148,8 @@ function Controles({ id, source, href, confirmation }) {
     () => null,
   );
   // DAPLink plus ancien que celui du wiki : un seul encart pour la page,
-  // affiché sous l'exemple cliqué en dernier. Il reste après une
+  // affiché sous l'exemple dont « Connecter la carte » a lancé la
+  // vérification, même après un clic sous un autre. Il reste après une
   // déconnexion (redémarrage en MAINTENANCE pendant la mise à jour). Sur une
   // page BLE, il se masque tant que « Vérifier la pile radio » affiche ses
   // propres étapes du DAPLink (encartVisible).
@@ -167,6 +168,11 @@ function Controles({ id, source, href, confirmation }) {
   const televerserRef = useRef(null);
   // Question « Lancer quand même » en attente (exemple avec confirmation).
   const [etape, setEtape] = useState(ETAPE_PRET);
+  // Une vérification du DAPLink a été lancée depuis ce bloc, depuis son
+  // affichage : l'encart qui en sort prend le focus. Au retour sur une page
+  // (navigation sans rechargement), l'encart d'une vérification plus ancienne
+  // se réaffiche sans prendre le focus ni faire défiler la page.
+  const [verifieIci, setVerifieIci] = useState(false);
   // Après « Déconnecter », le bouton cliqué disparaît : le focus passe à
   // « Connecter la carte », qui le remplace, au lieu de retomber sur la page.
   const refocaliserRef = useRef(false);
@@ -266,7 +272,9 @@ function Controles({ id, source, href, confirmation }) {
     relaisPile.oublierErreur();
     await carte.connecter(id, urlDapjs);
     if (!carte.etat.connectee) return;
+    setVerifieIci(true);
     await verificationDaplink.verifier({
+      id,
       numeroSerie: carte.numeroSerie,
       lireReponse: carte.lireReponseVersionDaplink,
       chargerEpingle: () => fetch(urlFirmwareJson).then((r) => r.json()),
@@ -350,11 +358,12 @@ function Controles({ id, source, href, confirmation }) {
         {statut && <p className={styles.statut}>{statut}</p>}
         {erreur && <p className={styles.erreur}>{erreur}</p>}
       </div>
-      {encartVisible(etatDaplink, clique) && (
+      {encartVisible(etatDaplink, id) && (
         <EtapesDaplink
           release={etatDaplink.release}
           href={urlFirmwareBin}
           surPlusTard={reporterDaplink}
+          prendreFocus={verifieIci}
           derniereEtape="Cliquer sur « Connecter la carte », puis sur « Téléverser »."
         />
       )}

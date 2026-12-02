@@ -1153,6 +1153,15 @@ test('version brute : réponse de 0x9F rendue telle quelle', async (t) => {
   await quitter(t, desabonner);
 });
 
+// DAP.js peut résoudre send() sans valeur : null, et non undefined, car
+// decisionEncart ne masque l'encart que pour une réponse absente.
+test('version brute : null si send résout sans valeur', async (t) => {
+  const desabonner = await demarrer(t);
+  reponseVersion = undefined;
+  assert.equal(await carte.lireReponseVersionDaplink(), null);
+  await quitter(t, desabonner);
+});
+
 test('version brute : null sans carte, pendant un flash, ou si send échoue', async (t) => {
   assert.equal(await carte.lireReponseVersionDaplink(), null);
   const desabonner = await demarrer(t);

@@ -24,8 +24,10 @@ function reponse(marque, numero, date) {
   return vue;
 }
 
-async function verifier(vue, chargerEpingle = async () => EPINGLE) {
+// id : l'exemple dont « Connecter la carte » a lancé la vérification.
+async function verifier(vue, chargerEpingle = async () => EPINGLE, id = 'A') {
   await verificationDaplink.verifier({
+    id,
     numeroSerie: SERIE,
     lireReponse: async () => vue,
     chargerEpingle,
@@ -91,6 +93,11 @@ test('decision : lecture en échec ou épinglé absent → rien', () => {
     decisionEncart({ numeroSerie: SERIE, reponse: null, epingle: EPINGLE }).proposer,
     false,
   );
+  // Une réponse undefined (send résolu sans valeur) n'est pas un DAPLink ancien.
+  assert.equal(
+    decisionEncart({ numeroSerie: SERIE, reponse: undefined, epingle: EPINGLE }).proposer,
+    false,
+  );
   assert.equal(
     decisionEncart({ numeroSerie: SERIE, reponse: ancienne, epingle: null }).proposer,
     false,
@@ -119,6 +126,7 @@ test('verifier : épinglé illisible → rien', async () => {
 test('verifier : lecture qui échoue → rien, sans rejet', async () => {
   verificationDaplink.reinitialiser();
   await verificationDaplink.verifier({
+    id: 'A',
     numeroSerie: SERIE,
     lireReponse: async () => {
       throw new Error('USB');
@@ -134,9 +142,58 @@ test('plus tard : vaut pour toute la page', async () => {
   await verifier(ancienne);
   assert.equal(verificationDaplink.etat.release, '2026-11-25.3');
   verificationDaplink.reporter();
-  assert.deepEqual(verificationDaplink.etat, { release: null, reporte: true, autreEncart: false });
+  assert.deepEqual(verificationDaplink.etat, {
+    release: null,
+    id: null,
+    reporte: true,
+    autreEncart: false,
+  });
   await verifier(ancienne);
   assert.equal(verificationDaplink.etat.release, null);
+  assert.equal(verificationDaplink.etat.id, null);
+});
+
+// Une vérification sous B qui ne propose rien (carte qui n'est pas une
+// STeaMi, lecture en échec) retire aussi l'encart de A.
+test('encart : une vérification sans proposition sous B retire celui de A', async () => {
+  verificationDaplink.reinitialiser();
+  await verifier(reponse('STM1', 1, 20200101), undefined, 'A');
+  await verificationDaplink.verifier({
+    id: 'B',
+    numeroSerie: '9904360259',
+    lireReponse: async () => reponse('STM1', 1, 20200101),
+    chargerEpingle: async () => EPINGLE,
+  });
+  assert.equal(verificationDaplink.etat.id, null);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
+  await verifier(reponse('STM1', 1, 20200101), undefined, 'A');
+  await verificationDaplink.verifier({
+    id: 'B',
+    numeroSerie: SERIE,
+    lireReponse: async () => {
+      throw new Error('USB');
+    },
+    chargerEpingle: async () => EPINGLE,
+  });
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
+});
+
+// « Déconnecter » reste actif pendant une vérification : celle de A, lente,
+// peut finir après celle de B, lancée ensuite. Seule la dernière lancée compte.
+test('verifier : le résultat d’une vérification dépassée est ignoré', async () => {
+  verificationDaplink.reinitialiser();
+  let libererA;
+  const epingleA = new Promise((resolve) => {
+    libererA = () => resolve(EPINGLE);
+  });
+  const ancienne = reponse('STM1', 1, 20200101);
+  const verifA = verifier(ancienne, () => epingleA, 'A');
+  await verifier(ancienne, undefined, 'B');
+  assert.equal(verificationDaplink.etat.id, 'B');
+  libererA();
+  await verifA;
+  assert.equal(verificationDaplink.etat.id, 'B');
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
 });
 
 test("déconnexion : l'encart reste", async () => {
@@ -159,26 +216,45 @@ test('abonner : appelé à chaque changement, plus après désabonnement', async
   assert.equal(appels, 2);
 });
 
-test("encartVisible : sous l'exemple cliqué en dernier, avec une release", () => {
-  const aProposer = { ...ETAT_INITIAL_DAPLINK, release: '2026-11-25.3' };
-  assert.equal(encartVisible(aProposer, true), true);
-  assert.equal(encartVisible(aProposer, false), false);
-  assert.equal(encartVisible(ETAT_INITIAL_DAPLINK, true), false);
-  assert.equal(encartVisible({ ...aProposer, autreEncart: true }, true), false);
+test("encartVisible : sous l'exemple de la vérification, avec une release", () => {
+  const aProposer = { ...ETAT_INITIAL_DAPLINK, release: '2026-11-25.3', id: 'A' };
+  assert.equal(encartVisible(aProposer, 'A'), true);
+  assert.equal(encartVisible(aProposer, 'B'), false);
+  assert.equal(encartVisible(ETAT_INITIAL_DAPLINK, 'A'), false);
+  assert.equal(encartVisible(ETAT_INITIAL_DAPLINK, null), false);
+  assert.equal(encartVisible({ ...aProposer, autreEncart: true }, 'A'), false);
+});
+
+// Issue #274 : un clic sur un autre exemple (Téléverser, bloc MicroPython)
+// ne déplace pas l'encart ; seule une nouvelle vérification le fait.
+test("encart : reste sous l'exemple vérifié, suit une nouvelle vérification", async () => {
+  verificationDaplink.reinitialiser();
+  const ancienne = reponse('STM1', 1, 20200101);
+  await verifier(ancienne, undefined, 'A');
+  assert.equal(verificationDaplink.etat.id, 'A');
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), true);
+  assert.equal(encartVisible(verificationDaplink.etat, 'B'), false);
+  await verifier(ancienne, undefined, 'B');
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
+  assert.equal(encartVisible(verificationDaplink.etat, 'B'), true);
+  // DAPLink à jour : plus d'encart, sous aucun exemple.
+  await verifier(reponse('STM1', 3, 20261125), undefined, 'B');
+  assert.equal(verificationDaplink.etat.id, null);
+  assert.equal(encartVisible(verificationDaplink.etat, 'B'), false);
 });
 
 test('un seul encart : masqué tant que la pile radio affiche ses étapes', async () => {
   verificationDaplink.reinitialiser();
   await verifier(reponse('STM1', 1, 20200101));
-  assert.equal(encartVisible(verificationDaplink.etat, true), true);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), true);
   const retirer = verificationDaplink.afficherAutreEncart();
-  assert.equal(encartVisible(verificationDaplink.etat, true), false);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
   // Rien n'est perdu : une reconnexion pendant ce temps garde la release.
   await verifier(reponse('STM1', 1, 20200101));
   assert.equal(verificationDaplink.etat.release, '2026-11-25.3');
-  assert.equal(encartVisible(verificationDaplink.etat, true), false);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
   retirer();
-  assert.equal(encartVisible(verificationDaplink.etat, true), true);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), true);
 });
 
 test("plus tard dans les étapes de la pile radio : vaut pour l'encart du bouton Essayer", async () => {
@@ -188,10 +264,15 @@ test("plus tard dans les étapes de la pile radio : vaut pour l'encart du bouton
   const retirer = verificationDaplink.afficherAutreEncart();
   verificationDaplink.reporter();
   retirer();
-  assert.deepEqual(verificationDaplink.etat, { release: null, reporte: true, autreEncart: false });
-  assert.equal(encartVisible(verificationDaplink.etat, true), false);
+  assert.deepEqual(verificationDaplink.etat, {
+    release: null,
+    id: null,
+    reporte: true,
+    autreEncart: false,
+  });
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
   await verifier(ancienne);
-  assert.equal(encartVisible(verificationDaplink.etat, true), false);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), false);
 });
 
 test('afficherAutreEncart : masqué jusqu’au dernier retrait, retrait unique', async () => {
@@ -204,5 +285,5 @@ test('afficherAutreEncart : masqué jusqu’au dernier retrait, retrait unique',
   assert.equal(verificationDaplink.etat.autreEncart, true);
   second();
   assert.equal(verificationDaplink.etat.autreEncart, false);
-  assert.equal(encartVisible(verificationDaplink.etat, true), true);
+  assert.equal(encartVisible(verificationDaplink.etat, 'A'), true);
 });
