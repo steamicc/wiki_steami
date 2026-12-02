@@ -1,7 +1,6 @@
 ---
 title: Sujets avancés
 sidebar_position: 7.5
-jumelle: aucune
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
