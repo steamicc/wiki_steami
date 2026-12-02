@@ -219,6 +219,7 @@ televerser
 nullptr
 isnan
 millis
+dtostrf
 Minmax
 xpack
 arreter
