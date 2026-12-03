@@ -118,42 +118,15 @@ const config = {
 
       footer: {
         style: 'dark',
-        links: [
-          {
-            title: 'Documentation',
-            items: [
-              { label: "Vue d'ensemble", to: '/docs/overview' },
-              { label: 'Hardware', to: '/docs/hardware' },
-              { label: 'Programmation', to: '/docs/software' },
-              { label: 'Conception', to: '/docs/design' },
-              { label: 'Fabrication', to: '/docs/manufacturing' },
-            ],
-          },
-          {
-            title: 'Ressources',
-            items: [
-              { label: 'Site STeaMi', href: 'https://steami.cc' },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/steamicc/micropython-steami-lib',
-              },
-              {
-                label: 'MicroPython',
-                href: 'https://docs.micropython.org/',
-              },
-            ],
-          },
-        ],
         copyright: `<div class="footer-financeurs">
-  <p class="footer-financeurs__texte">Le développement de ce projet a été financé dans le cadre du projet I-NOVMICRO #2. Opération soutenue par l'État dans le cadre de l'AMI Compétences et Métiers d'Avenir du Programme France 2030, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud.</p>
   <div class="footer-financeurs__logos">
     <a href="https://www.gouvernement.fr/france-2030" target="_blank" rel="noopener noreferrer"><img src="/img/financeurs/france-2030.png" alt="France 2030"></a>
     <a href="https://www.banquedesterritoires.fr" target="_blank" rel="noopener noreferrer"><img src="/img/financeurs/banque-des-territoires.png" alt="Banque des Territoires – Caisse des Dépôts"></a>
     <a href="https://www.maregionsud.fr" target="_blank" rel="noopener noreferrer"><img src="/img/financeurs/region-sud.png" alt="Région Sud"></a>
     <a href="https://campus-industriefutur-sud.com" target="_blank" rel="noopener noreferrer"><img src="/img/financeurs/campus-excellence-industrie-du-futur.png" alt="Campus d'excellence Industrie du Futur Sud"></a>
   </div>
-</div>
-Documentation STeaMi © ${new Date().getFullYear()} — Carte éducative pour l'IoT`,
+  <p class="footer-financeurs__texte">Le développement de ce projet a été financé dans le cadre du projet I-NOVMICRO #2. Opération soutenue par l'État dans le cadre de l'AMI Compétences et Métiers d'Avenir du Programme France 2030, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud.<br>Documentation STeaMi © ${new Date().getFullYear()}</p>
+</div>`,
       },
 
       prism: {
