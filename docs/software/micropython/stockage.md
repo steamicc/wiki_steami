@@ -98,7 +98,37 @@ Le bouton **Essayer sur la carte** dépose les fichiers annexes d'un programme d
 
 ## Le fichier du disque USB
 
-Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. La couche `steami` n'a pas de classe pour ce fichier : le driver se crée sur le bus I²C interne de la carte, `Steami.i2c()`, à travers le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge). Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink — Protocole I2C](../daplink#protocole-i2c).
+Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le driver passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes drivers, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink — Protocole I2C](../daplink#protocole-i2c).
+
+### Écrire avec `UsbFile`
+
+Ce programme ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
+
+```python run confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
+from time import sleep
+
+from steami import Temperature, UsbFile
+
+fichier = UsbFile()
+temperature = Temperature()
+
+if fichier.set_name("TEMP", "CSV"):  # TEMP.CSV sur le lecteur STEAMI
+    fichier.write_line("secondes;temperature")
+    for seconde in range(30):
+        fichier.write_line("{};{:.2f}".format(seconde, temperature.read()))
+        sleep(1)
+    print("30 lignes ajoutées à TEMP.CSV")
+else:
+    print("Pas de fichier :", fichier.error())
+```
+
+`UsbFile` fonctionne sur les trois releases, et ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage.
+
+- `set_name(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut.
+- `write_line(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet.
+- `clear()` efface le contenu du fichier et garde son nom. Il revient tout de suite : le DAPLink efface sa flash pendant ce temps, et l'écriture suivante attend la fin de l'effacement.
+
+Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond pas ou si l'écriture a échoué (fichier plein). `UsbFile` ne lit pas le fichier : la lecture passe par le driver, ci-dessous. Ce qu'il faut savoir sur le fichier, son nom et son effacement est détaillé dans [Écrire dans le fichier](#écrire-dans-le-fichier). L'exemple [`usb_file.py`](./exemples/steami-board#usbfile) ajoute une mesure de température toutes les 10 secondes.
 
 ### Lire le fichier
 
@@ -112,7 +142,7 @@ La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un fi
 
 ### Écrire dans le fichier
 
-Ce programme ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
+Ce programme fait la même chose que celui de [`UsbFile`](#écrire-avec-usbfile), avec le driver `daplink_flash` : il ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
 
 ```python run confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
 from time import sleep
@@ -410,7 +440,7 @@ L'outil [`calibrate_accelerometer.py`](./exemples/steami-config#calibrate_accele
 
 L'outil [`calibrate_magnetometer.py`](./exemples/steami-config#calibrate_magnetometer) guide la calibration du LIS2MDL sur l'écran de la carte (`steami.Screen`, sur les trois releases) : appuyer sur **MENU**, puis tourner la carte dans toutes les directions pendant les 12 secondes d'acquisition. Il enregistre les décalages et les échelles (clé `cm`), puis relit la zone et affiche cinq caps.
 
-`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` font la même mesure, mais gardent le résultat en mémoire jusqu'au redémarrage : rien n'est écrit dans la zone de configuration.
+`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` font la même mesure, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, avec les mêmes vérifications que cet outil : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board#compasscalibration) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole#enregistrer-la-calibration)).
 
 ### Calibrer le microphone
 

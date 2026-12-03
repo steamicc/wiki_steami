@@ -70,7 +70,7 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-La proximité n'a pas de classe par fonction : elle se lit avec ce pilote. Ce programme ne s'adresse qu'à une V1a ou une V1b : une V1c n'a pas d'APDS-9960, et le programme s'y arrête sur une erreur.
+Ce pilote donne la proximité infrarouge de l'APDS-9960, un nombre brut du capteur. La classe `Proximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Mesurer la proximité](./distance#mesurer-la-proximité)). Ce programme ne s'adresse qu'à une V1a ou une V1b : une V1c n'a pas d'APDS-9960, et le programme s'y arrête sur une erreur.
 
 ```python file=.external/micropython-steami-lib/lib/apds9960/examples/proximity.py
 
@@ -83,7 +83,7 @@ Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960).
 </Release>
 <Release releases="v1c">
 
-La V1c n'a pas de capteur de lumière, de couleur, de gestes ni de proximité : l'APDS-9960 a été retiré.
+La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré. La proximité s'y mesure avec la classe `Proximity` et le capteur de distance (voir [Mesurer la proximité](./distance#mesurer-la-proximité)).
 
 </Release>
 </ReleaseTabs>

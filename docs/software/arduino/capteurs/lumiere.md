@@ -62,14 +62,14 @@ Composant APDS-9960. Driver : bibliothèque STeaMi.
 
 La valeur est un nombre brut du capteur, sans unité, qui augmente avec la lumière (pas des lux).
 
-Les exemples **STeaMi → APDS9960** montrent aussi la proximité (**proximity**) et la reconnaissance de gestes (**gesture**). La proximité n'a pas de classe par fonction : elle se lit avec ce driver.
+Les exemples **STeaMi → APDS9960** montrent aussi la proximité infrarouge (**proximity**), un nombre brut de ce capteur, et la reconnaissance de gestes (**gesture**). La classe `SteamiProximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Mesurer la proximité](./distance#mesurer-la-proximité)).
 
 Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960).
 
 </Release>
 <Release releases="v1c">
 
-La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré.
+La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré. La proximité s'y mesure avec la classe `SteamiProximity` et le capteur de distance (voir [Mesurer la proximité](./distance#mesurer-la-proximité)).
 
 </Release>
 </ReleaseTabs>

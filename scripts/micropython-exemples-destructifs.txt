@@ -18,6 +18,8 @@
 steami_config/examples/populate_demo_config.py
 # Écrivent dans la zone de configuration.
 steami_config/examples/calibrate_*.py
+# Écrit la calibration du magnétomètre (clé cm), avec Compass.calibrate(12, save=True).
+steami/examples/compass_calibration.py
 # Efface toute la zone de configuration (après appui sur A).
 steami_config/examples/erase_config.py
 # Réécrit la configuration (compteur de démarrages).
@@ -37,3 +39,6 @@ wsen-hids/examples/data_logger.py
 bq27441/examples/battery_logger.py
 # Flash externe du DAPLink : un fichier y est écrit (sans effacement préalable).
 daplink_flash/examples/data_logger.py
+# Nomme le fichier TEMP.CSV et y ajoute une ligne toutes les 10 s ; l'efface
+# d'abord quand le bouton A est maintenu au démarrage (UsbFile).
+steami/examples/usb_file.py

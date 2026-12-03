@@ -11,7 +11,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Boussole : magnétomètre
 
-Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
+Les croquis de cette page, sauf l'exemple **CompassCalibration**, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
@@ -39,9 +39,21 @@ Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap fa
 Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, plus fort que celui de la Terre : sans calibration, une V1c a lu 176 µT au total, champ terrestre compris, alors que le champ terrestre seul vaut 25 à 65 µT. Sans calibration, le cap est donc faux. Deux façons de calibrer :
 
 - `boussole.calibrate(12)` mesure pendant 12 secondes : tourner lentement la carte dans tous les sens pendant ce temps. La calibration reste en mémoire vive, n'est pas enregistrée et se perd au redémarrage, à chaque Reset et à chaque téléversement. Le programme ci-dessus et l'exemple [**STeaMi → STEAMI_BOARD → Compass**](../exemples/steami-board#compass) la lancent par un appui sur MENU.
-- une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée automatiquement au démarrage (voir [Calibrations](../carte#calibrations)).
+- une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée automatiquement au démarrage (voir [Calibrations](../carte#calibrations)). `calibrate(12, true)` enregistre une telle calibration (voir [Enregistrer la calibration](#enregistrer-la-calibration)).
 
 Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proche de 359° (`N`) et face à l'est d'environ 70° (`E`) : la boussole indique une direction, pas un cap précis au degré. Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure.
+
+### Enregistrer la calibration
+
+Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → CompassCalibration** dans l'Arduino IDE, **modifie la carte** : un appui sur A calibre la boussole pendant 12 secondes, puis écrit la calibration dans la zone de configuration du DAPLink ; un appui sur B calibre sans rien écrire. Le cap s'affiche chaque seconde. Ses messages sont en anglais.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/CompassCalibration/CompassCalibration.ino
+
+```
+
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board#compasscalibration), qui le présente en détail.
+
+`calibrate(12, true)` fait la même mesure que `calibrate(12)`, puis l'enregistre sous la clé `cm` : après un redémarrage, `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'eux-mêmes, sans nouvelle calibration. La zone est relue d'abord, et ses autres réglages (nom de la carte, révision, autres calibrations) sont gardés. `calibrate()` renvoie `true` quand la calibration est mesurée et, avec `true` en second argument, écrite ; `false` si rien n'a été écrit : carte pas assez tournée sur un axe, pas de zone de configuration, ou zone illisible. Les précautions de cet enregistrement sont décrites dans [Stockage](../stockage#modifier-la-configuration).
 
 ### Nord géographique
 

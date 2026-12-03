@@ -19,7 +19,7 @@ Sur cette page :
 
 Les programmes utilisent d'abord la couche [`steami`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami) de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib). Elle reconnaît la release de la carte (V1a, V1b ou V1c) et donne une **classe par fonction**, comme `Temperature` ou `Compass`, qui choisit le composant présent sur la carte. Un même programme tourne donc tel quel sur les trois releases. C'est l'équivalent MicroPython des classes `SteamiTemperature`, `SteamiCompass`… de la bibliothèque Arduino (voir la page [Capteurs](../../arduino/capteurs) en Arduino).
 
-Les pilotes des composants (`bme280`, `ism330dl`…) restent disponibles pour ce que les classes n'offrent pas, comme la proximité de l'APDS-9960 ou un réglage du composant : ils sont décrits plus bas, dans [Aller plus loin : les pilotes](#aller-plus-loin--les-pilotes), puis à la fin de chaque page par fonction.
+Les pilotes des composants (`bme280`, `ism330dl`…) restent disponibles pour ce que les classes n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou un réglage du composant : ils sont décrits plus bas, dans [Aller plus loin : les pilotes](#aller-plus-loin--les-pilotes), puis à la fin de chaque page par fonction.
 
 Ce qu'il faut savoir :
 
@@ -42,12 +42,12 @@ Les capteurs dépendent de la release de la carte (voir [Révisions de la carte]
 | [Pression](./environnement)           | `Pressure`                   | WSEN-PADS                  | BME280              |
 | [Mouvement](./mouvement)              | `Accelerometer`, `Gyroscope` | ISM330DL                   | ISM330DL            |
 | [Boussole](./boussole)                | `Compass`, `Magnetometer`    | LIS2MDL                    | LIS2MDL             |
-| [Distance](./distance)                | `Distance`                   | VL53L1X                    | VL53L1X             |
+| [Distance](./distance)                | `Distance`, `Proximity`      | VL53L1X                    | VL53L1X             |
 | [Lumière, couleur, gestes](./lumiere) | `Light`, `Color`, `Gesture`  | APDS-9960                  | aucun (message E20) |
 | [Batterie](./batterie)                | `Battery`                    | BQ27441                    | BQ27441             |
 | [Microphone](./microphone)            | `Microphone`                 | IMP34DT05                  | IMP34DT05           |
 
-La V1a et la V1b utilisent les mêmes composants. Une classe qui partage un composant avec une autre (`Accelerometer` et `Gyroscope`, par exemple) utilise le même pilote : il n'est créé qu'une fois.
+La V1a et la V1b utilisent les mêmes composants. Une classe qui partage un composant avec une autre (`Accelerometer` et `Gyroscope`, par exemple) utilise le même pilote : il n'est créé qu'une fois. Les boutons, les pads et la LED RGB ont leurs classes, `Buttons`, `Pad` et `Led`, décrites dans [Entrées et sorties](../io) ; le fichier du disque USB a la sienne, `UsbFile`, décrite dans [Stockage](../stockage#le-fichier-du-disque-usb).
 
 ### Reconnaître la carte
 
@@ -57,12 +57,12 @@ Comment la couche `steami` reconnaît la release de la carte, et le programme qu
 
 Chaque page donne d'abord le programme de la couche `steami`, puis, dans sa dernière section, celui du pilote du composant :
 
-- [Mouvement](./mouvement) : l'accélération, la vitesse de rotation et les secousses, avec `Accelerometer` et `Gyroscope`.
-- [Boussole](./boussole) : le cap carte à plat ou tenue inclinée, le champ magnétique et la calibration de la boussole, avec `Compass` et `Magnetometer`.
-- [Distance](./distance) : la distance de l'objet le plus proche, mesurée par le capteur de temps de vol, avec `Distance`.
-- [Température, humidité, pression](./environnement) : les trois mesures et l'altitude, avec `Temperature`, `Humidity` et `Pressure`.
+- [Mouvement](./mouvement) : l'accélération, la vitesse de rotation, les secousses, l'orientation et la chute libre, avec `Accelerometer` et `Gyroscope`.
+- [Boussole](./boussole) : le cap carte à plat ou tenue inclinée, le champ magnétique et la calibration de la boussole, gardée ou non sur la carte, avec `Compass` et `Magnetometer`.
+- [Distance](./distance) : la distance de l'objet le plus proche, mesurée par le capteur de temps de vol, avec `Distance`, et la proximité, avec `Proximity`.
+- [Température, humidité, pression](./environnement) : les trois mesures, l'altitude et le point de rosée, avec `Temperature`, `Humidity` et `Pressure`.
 - [Lumière, couleur et gestes](./lumiere) : la lumière, la couleur et les gestes de la main, avec `Light`, `Color` et `Gesture`, sur la V1a et la V1b seulement.
-- [Batterie](./batterie) : la charge, la tension et le courant de la batterie, avec `Battery`.
+- [Batterie](./batterie) : la charge, la tension, le courant, la capacité, la santé et le temps restant de la batterie, avec `Battery`.
 - [Microphone](./microphone) : le niveau sonore, la fréquence dominante et les échantillons du son, avec `Microphone`.
 
 ## Calibration
@@ -91,13 +91,13 @@ for fonction in (Temperature(), Accelerometer(), Compass(), Microphone()):
         print("Pas de", type(fonction).__name__, ":", fonction.error())
 ```
 
-Sans calibration enregistrée, les mesures restent celles du composant. Deux réglages s'ajoutent dans le programme, sans rien enregistrer :
+Sans calibration enregistrée, les mesures restent celles du composant. Trois réglages s'ajoutent dans le programme, sans rien enregistrer :
 
-- `Compass.calibrate()` et `Magnetometer.calibrate()` (voir [Boussole](./boussole)) ;
+- `Compass.calibrate()` et `Magnetometer.calibrate()`, sans `save=True` (voir [Boussole](./boussole)) ;
 - `Temperature.set_offset()` (voir [Température, humidité, pression](./environnement)) ;
 - `Microphone.set_offset()` (voir [Microphone](./microphone#le-décalage-et-la-calibration)).
 
-Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration avec le module `steami_config` : ses exemples [`calibrate_temperature.py`](../exemples/steami-config#calibrate_temperature), [`calibrate_magnetometer.py`](../exemples/steami-config#calibrate_magnetometer), [`calibrate_accelerometer.py`](../exemples/steami-config#calibrate_accelerometer) et [`calibrate_microphone.py`](../exemples/steami-config#calibrate_microphone) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage#les-calibrations-des-capteurs) décrit cet enregistrement et ses précautions.
+Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration : `calibrate(12, save=True)` le fait pour la boussole (voir [Enregistrer la calibration](./boussole#enregistrer-la-calibration)), et le module `steami_config` pour toutes les calibrations : ses exemples [`calibrate_temperature.py`](../exemples/steami-config#calibrate_temperature), [`calibrate_magnetometer.py`](../exemples/steami-config#calibrate_magnetometer), [`calibrate_accelerometer.py`](../exemples/steami-config#calibrate_accelerometer) et [`calibrate_microphone.py`](../exemples/steami-config#calibrate_microphone) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage#les-calibrations-des-capteurs) décrit cet enregistrement et ses précautions.
 
 ## Aller plus loin : les pilotes
 

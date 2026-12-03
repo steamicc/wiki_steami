@@ -9,7 +9,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Stockage
 
-Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé.
+Les croquis de cette page, sauf l'exemple **UsbFile** de la bibliothèque, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
 
@@ -21,7 +21,29 @@ En MicroPython, la flash interne du microcontrôleur principal garde un petit sy
 
 ## Le fichier du disque USB {#fichier-sur-le-disque-usb}
 
-Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disque USB **STeaMi**, garde un seul fichier dans la mémoire flash externe de 8 Mo. Un programme peut y ajouter des lignes de texte, par exemple un relevé de mesures au format CSV, que l'ordinateur ouvre ensuite comme un fichier ordinaire. Driver : bibliothèque STeaMi.
+Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disque USB **STeaMi**, garde un seul fichier dans la mémoire flash externe de 8 Mo. Un programme peut y ajouter des lignes de texte, par exemple un relevé de mesures au format CSV, que l'ordinateur ouvre ensuite comme un fichier ordinaire. Il y écrit avec la classe `SteamiUsbFile`, ou avec le driver `SteamiDaplinkFlash`.
+
+### Écrire avec `SteamiUsbFile`
+
+Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → UsbFile** dans l'Arduino IDE, **modifie la carte** : il nomme le fichier `TEMP.CSV`, l'efface, puis y écrit une mesure de température toutes les 5 secondes pendant une minute. Ses messages sont en anglais.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/UsbFile/UsbFile.ino
+
+```
+
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/steami-board#usbfile), qui le présente en détail.
+
+`SteamiUsbFile` fonctionne sur les trois releases, par le pont du DAPLink que partage la carte (`Steami.daplinkBridge()`). Ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage et un nouveau téléversement.
+
+- `setName(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut. Elle renvoie `false` pour un nom que le disque refuse (un espace en tête, ou l'un des caractères `"*+,./:;<=>?[\]|`).
+- `writeLine(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet. Elle renvoie `false` quand le texte n'a pas été écrit en entier : fichier plein, par exemple.
+- `clear()` efface le contenu du fichier, garde son nom et vérifie qu'il est vide : environ 0,4 s pour un petit fichier, jusqu'à 20 s pour un fichier plein.
+
+Les trois renvoient `false` si le pont du DAPLink ne répond pas. La zone de configuration, avec le nom de la carte et ses calibrations, n'est pas touchée.
+
+### Écrire avec le driver
+
+Ce croquis fait de même avec le driver `SteamiDaplinkFlash`, sans effacer le fichier. Driver : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/stockage/fichier-disque-usb/fichier-disque-usb.ino
 

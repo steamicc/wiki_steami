@@ -102,11 +102,15 @@ def _motif(glob):
 # (API de la bibliothèque au tag épinglé) :
 # - DaplinkFlash (flash externe du DAPLink) : write, write_line, clear_flash ;
 # - DaplinkBridge (zone de configuration du DAPLink) : write_config, clear_config ;
-# - SteamiConfig : save (les set_* ne modifient que la copie en RAM).
+# - SteamiConfig : save (les set_* ne modifient que la copie en RAM) ;
+# - UsbFile de la couche steami (fichier du disque USB) : set_name, write_line, clear.
+# S'y ajoute calibrate(…, save=True) de Compass et Magnetometer, qui écrit la
+# zone de configuration (voir _calibration_enregistree).
 ECRITURES = {
     "DaplinkFlash": {"write", "write_line", "clear_flash"},
     "DaplinkBridge": {"write_config", "clear_config"},
     "SteamiConfig": {"save"},
+    "UsbFile": {"set_name", "write_line", "clear"},
 }
 # Noms propres à ces opérations : détectés quel que soit l'objet, et aussi
 # comme fonctions (config_zone.py les réécrit en I2C brut).
@@ -124,6 +128,19 @@ def _type_de(expression, types):
             return "SteamiConfig"  # Steami().config() rend la SteamiConfig de la carte
         return nom if nom in ECRITURES else None
     return None
+
+
+def _calibration_enregistree(appel):
+    """`x.calibrate(…, save=True)` ou `x.calibrate(12, True)` : la calibration de
+    Compass ou de Magnetometer est écrite dans la zone de configuration. Seule une
+    constante vraie compte : `save=False`, ou une variable, n'est pas signalée."""
+    fonction = appel.func
+    if not (isinstance(fonction, ast.Attribute) and fonction.attr == "calibrate"):
+        return False
+    valeurs = [mot.value for mot in appel.keywords if mot.arg == "save"]
+    if len(appel.args) >= 2:
+        valeurs.append(appel.args[1])
+    return any(isinstance(v, ast.Constant) and v.value is True for v in valeurs)
 
 
 def operations_persistantes(arbre):
@@ -150,7 +167,7 @@ def operations_persistantes(arbre):
             )
         else:
             trouve = False
-        if trouve:
+        if trouve or _calibration_enregistree(noeud):
             operations.append((noeud.lineno, f"{ast.unparse(fonction)}() (ligne {noeud.lineno})"))
     return [texte for _, texte in sorted(operations)]
 
