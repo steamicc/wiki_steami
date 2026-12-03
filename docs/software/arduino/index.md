@@ -31,7 +31,7 @@ Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython
 8. [**Communication**](./communication) : Bluetooth Low Energy (bibliothèque STM32duinoBLE), bus I2C et SPI, liaisons série (UART).
 9. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** et lire la zone de configuration du DAPLink.
 10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer.
-11. [**Activités**](./activites) : les programmes de micropython-steami-sample portés en Arduino (son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F), à envoyer sur la carte depuis la page.
+11. [**Activités**](./activites/) : les programmes de micropython-steami-sample portés en Arduino (LED et servomoteur, son, jeux, consommation, Bluetooth, scénarios à plusieurs cartes, robot KS4034F), à envoyer sur la carte depuis la page, et les fiches pédagogiques du Wiki@LAB.
 
 Pour aller plus loin :
 

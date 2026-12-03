@@ -21,7 +21,7 @@ Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
 8. [**Communication**](./communication) : Bluetooth, bus I2C et SPI, liaisons série (UART).
 9. [**Stockage**](./stockage) : fichiers de la carte, fichier du disque USB, zone de configuration et calibrations.
 10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer.
-11. [**Activités**](./activites) : les programmes de micropython-steami-sample (son, jeux, consommation, Bluetooth à plusieurs cartes, robot KS4034F), à lancer sur la carte depuis la page.
+11. [**Activités**](./activites/) : les programmes de micropython-steami-sample (LED et servomoteur, son, jeux, consommation, Bluetooth, scénarios à plusieurs cartes, robot KS4034F) et les fiches pédagogiques du Wiki@LAB.
 
 Pour aller plus loin :
 
