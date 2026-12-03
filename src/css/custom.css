@@ -239,29 +239,35 @@
   }
 }
 
-/* Pied de page : mention et logos des financeurs (I-NOVMICRO #2, France 2030) */
-.footer-financeurs {
-  margin: 0 auto 1.5rem;
-  max-width: 60rem;
+/* Pied de page compact : logos et mention des financeurs (I-NOVMICRO #2, France 2030) */
+.footer {
+  padding: 0.75rem 1rem;
 }
 
-.footer-financeurs__texte {
-  font-size: 0.8rem;
-  margin-bottom: 0.75rem;
+.footer-financeurs {
+  margin: 0 auto;
+  max-width: 56rem;
 }
 
 .footer-financeurs__logos {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 1rem 1.5rem;
-  padding: 0.75rem 1rem;
+  gap: 0.5rem 1.25rem;
+  padding: 0.35rem 0.9rem;
   background: #fff;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .footer-financeurs__logos img {
-  height: 48px;
+  height: 32px;
   width: auto;
+}
+
+.footer-financeurs__texte {
+  font-size: 0.7rem;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+  opacity: 0.85;
 }
