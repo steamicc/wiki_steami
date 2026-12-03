@@ -238,3 +238,30 @@
     padding: 2rem 1rem;
   }
 }
+
+/* Pied de page : mention et logos des financeurs (I-NOVMICRO #2, France 2030) */
+.footer-financeurs {
+  margin: 0 auto 1.5rem;
+  max-width: 60rem;
+}
+
+.footer-financeurs__texte {
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-financeurs__logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.footer-financeurs__logos img {
+  height: 48px;
+  width: auto;
+}
