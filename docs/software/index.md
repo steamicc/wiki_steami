@@ -41,3 +41,4 @@ MicroPython et Arduino sont les deux environnements maintenus. CODAL et MakeCode
 - [DAPLink](https://github.com/steamicc/DAPLink) — Firmware du STM32F103 (branche `release_letssteam`)
 - [MicroPython](https://docs.micropython.org/en/latest/) — Documentation officielle MicroPython
 - [stm32python.gitlab.io](https://stm32python.gitlab.io/fr/) — Tutoriels STM32 + MicroPython
+- [Wiki@LAB — Activités STeaMi](https://wiki.labaixbidouille.com/projets/inovmicro-exao) — Fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)

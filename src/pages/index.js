@@ -156,6 +156,12 @@ function Resources() {
         >
           STM32Python
         </Link>
+        <Link
+          className="button button--outline button--primary"
+          href="https://wiki.labaixbidouille.com/projets/inovmicro-exao"
+        >
+          Activités STeaMi (Wiki@LAB)
+        </Link>
       </div>
     </section>
   );

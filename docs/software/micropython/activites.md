@@ -7,7 +7,7 @@ parite_sections_seules:
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore activites aioble asyncio lightsleep rssi xiaomi -->
+<!-- cspell:ignore activites aioble asyncio lightsleep périmentation rssi xiaomi -->
 
 # Activités
 
@@ -24,6 +24,8 @@ Chaque programme a un équivalent Arduino dans le dossier `examples/activites` d
 Les programmes lisent les capteurs et dessinent à l'écran avec la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui choisit la puce de chaque release (voir [Révisions de la carte](/docs/hardware/revisions)) : ils tournent tels quels sur la V1a, la V1b et la V1c. L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](./ecran)).
 
 Le dépôt compte trois autres programmes. Deux sont présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`button/tap_counter`](./io#boutons) (Entrées et sorties) et [`ble/xiaomi_reference`](./communication#aller-plus-loin) (Communication). Le troisième, [`button/set_led_on`](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/button/set_led_on), allume les LED avec les boutons A, B et MENU, comme le croquis [`io/leds-boutons`](../arduino/io#leds).
+
+Des fiches d'activités pédagogiques progressives en MicroPython (prise en main, capteurs, écran, son, servomoteur, collecte de données) sont également disponibles sur le [Wiki@LAB — I-NOVMICRO #2 : Action EXAO](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](#activites-du-lab)).
 
 Sur cette page :
 
@@ -761,3 +763,10 @@ Les fonctions sont `test_motors`, `test_movements`, `test_leds`, `test_servo`, `
 **Programme** : [robot/KS4034F/example_complete.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/robot/KS4034F/example_complete.py).
 
 **En Arduino** : [Banc de test complet](../arduino/activites#robot-ks4034f-complete). Le croquis remplace le REPL par un menu : un chiffre envoyé sur le port série lance un test.
+
+## Activités du Wiki@LAB {#activites-du-lab}
+
+Dans le cadre du projet I-NOVMICRO #2 (Action ExAO), le Laboratoire d'Aix-périmentation et de Bidouille (LAB) publie un parcours de fiches pédagogiques progressives pour la carte STeaMi sur le [Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (licence CC BY-SA 4.0) :
+
+- **Prise en main et dépannage** : découverte de la carte, installation avec Thonny, VS Code ou Vittascience, bases de MicroPython et guide de dépannage ;
+- **Fiches d'activités MicroPython** : LED RGB, premier circuit sur plaque d'essai (_breadboard_), boutons-poussoirs, capteur de lumière, potentiomètre, code Morse, mélodie, thérémine, accéléromètre, affichage sur écran, thermomètre, alarme de mouvement, servomoteur, minuteur électronique et collecte de données en CSV.
