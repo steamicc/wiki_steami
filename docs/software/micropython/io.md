@@ -426,7 +426,7 @@ Les sorties de l'expandeur sont à drain ouvert : elles tirent le courant vers l
 - `set_input()` met le pad en entrée, avec la résistance de tirage de l'expandeur : il lit 1 en l'air, 0 relié à la masse. `set_input(pullup=False)` la retire.
 - `set_output()` met le pad en sortie, relâché (1) : une LED branchée depuis le 3V3 reste éteinte jusqu'au premier `write(0)`.
 - `read()` lit le niveau du pad, 0 ou 1.
-- `write(0)` tire le pad vers la masse, `write(1)` le relâche. Sur un pad en entrée, `write()` ne fait rien.
+- `write(0)` tire le pad vers la masse, `write(1)` le relâche. Sur un pad en entrée, `write()` le met d'abord en sortie : le niveau est écrit avant la direction, et le pad part à ce niveau, sans impulsion.
 
 Si l'expandeur ne répond pas, `begin()` renvoie `False`, `read()` renvoie 0 et les autres méthodes ne font rien.
 

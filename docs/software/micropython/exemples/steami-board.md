@@ -222,7 +222,7 @@ L'exemple Arduino équivalent est [Led](/docs/software/arduino/exemples/steami-b
 
 **Ce qu'on observe** : `Magnetometer: LIS2MDL - press MENU to calibrate (12 s).`, puis deux fois par seconde le champ magnétique sur les trois axes et son intensité, par exemple `x=12.3 y=-40.1 z=-55.6 uT, strength 69.6`. Avant calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre (25 à 65 µT).
 
-Après un appui sur MENU, la console écrit `Calibrating: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes, jusqu'à `Calibration done.`. Loin des aimants et des objets métalliques, l'intensité vaut ensuite environ 25 à 65 µT ; elle change quand un aimant ou un objet en acier s'approche.
+Après un appui sur MENU, la console écrit `Calibrating: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes, jusqu'à `Calibration done.`. Si un axe n'a pas été assez tourné, elle écrit à la place `An axis was not turned enough: press MENU to try again.`. Loin des aimants et des objets métalliques, l'intensité vaut ensuite environ 25 à 65 µT ; elle change quand un aimant ou un objet en acier s'approche.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/magnetometer.py
 
@@ -234,7 +234,7 @@ Ce champ propre tourne avec la carte, alors que le champ terrestre garde sa dire
 
 La boucle ne s'endort pas une demi-seconde : elle lit le bouton toutes les 5 ms environ et n'écrit une ligne que si 500 ms se sont écoulées depuis la précédente, d'après `ticks_ms()` et `ticks_diff()`. La calibration commence donc dès l'appui sur MENU. Un appui sur MENU fait pendant la calibration est gardé par l'interruption : à la fin, la boucle le trouve et lance une seconde calibration de 12 secondes. MENU est relié directement au microcontrôleur : il marche même si l'extenseur du D-PAD ne répond pas, et l'exemple ne teste pas ce que renvoie `buttons.begin()`.
 
-Si le capteur ne répond pas, chaque ligne s'écrit avec `nan`, et un appui sur MENU écrit aussitôt les deux lignes de la calibration, qui ne fait rien.
+Si le capteur ne répond pas, chaque ligne s'écrit avec `nan`, et un appui sur MENU écrit aussitôt `Calibrating: turn the board in every direction...`, puis `An axis was not turned enough: press MENU to try again.` : `calibrate()` ne fait rien et renvoie `False`.
 
 L'exemple Arduino équivalent est [Magnetometer](/docs/software/arduino/exemples/steami-board#magnetometer).
 
@@ -264,7 +264,7 @@ Cet exemple **modifie la carte** : il écrit la calibration de la boussole dans 
 
 **Comment ça marche** : `buttons.wait_for_press()` attend un appui et renvoie le nom du bouton : la boucle `while` attend donc un appui sur A, et ignore les autres boutons. `compass.calibrate(12, save=True)` fait la même calibration que `calibrate(12)` dans [compass](#compass), puis l'enregistre dans la zone de configuration. Après un redémarrage, `Compass` et `Magnetometer` l'appliquent d'eux-mêmes, au premier usage : la boussole est juste sans nouvelle calibration.
 
-Avant d'écrire, la classe vérifie que chaque axe a assez varié pendant la mesure : sinon, rien n'est écrit et `calibrate()` renvoie `False`. Il renvoie aussi `False` sans zone de configuration, ou quand la zone ne se lit pas. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](/docs/software/micropython/capteurs/boussole#enregistrer-la-calibration) et [Calibrer la boussole](/docs/software/micropython/stockage#calibrer-la-boussole).
+La classe vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `False`, avec ou sans `save=True`, et rien n'est écrit. Avec `save=True`, il renvoie aussi `False` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](/docs/software/micropython/capteurs/boussole#enregistrer-la-calibration) et [Calibrer la boussole](/docs/software/micropython/stockage#calibrer-la-boussole).
 
 Si le capteur ne répond pas, l'exemple écrit `No compass: no answer` et s'arrête.
 
@@ -421,7 +421,7 @@ L'exemple Arduino équivalent est [Pads](/docs/software/arduino/exemples/steami-
 
 ## usb_file {#usbfile}
 
-**Ce qu'on observe** : la console écrit toutes les 10 secondes la ligne ajoutée au fichier du disque USB : les secondes écoulées depuis le démarrage, puis la température, séparées par une virgule, par exemple `20,23.45`. Pour effacer d'abord le fichier, maintenir le bouton A enfoncé au lancement : la console écrit `Button A held: erasing the file.`, et le fichier recommence par l'en-tête `seconds,temperature_c`.
+**Ce qu'on observe** : la console écrit toutes les 10 secondes la ligne ajoutée au fichier du disque USB : les secondes écoulées depuis le démarrage, puis la température, séparées par une virgule, par exemple `20,23.45`. Pour effacer d'abord le fichier, maintenir le bouton A enfoncé au lancement : la console écrit `Button A held: erasing the file (up to about 20 s).`, et le fichier recommence par l'en-tête `seconds,temperature_c`. Si l'effacement n'est pas confirmé, elle écrit `Erase failed: the file keeps its content.`, et les lignes s'ajoutent après l'ancien contenu.
 
 Pour lire le fichier, débrancher la carte, et aussi la batterie si elle est branchée, puis la rebrancher : le lecteur **STEAMI** montre alors `TEMP.CSV`, à ouvrir dans un tableur.
 
@@ -435,7 +435,7 @@ Cet exemple **modifie la carte** : il nomme le fichier du disque USB `TEMP.CSV` 
 
 - `usb_file.begin()` vérifie que le pont I²C du DAPLink répond ; sinon, l'exemple écrit `No USB file:` suivi de la raison, et s'arrête.
 - `set_name("TEMP", "CSV")` renomme le fichier, sans toucher à son contenu.
-- `Buttons().is_pressed("A")` lit le bouton A une seule fois, au démarrage. S'il est enfoncé, `clear()` efface le contenu, puis `write_line()` écrit l'en-tête.
+- `Buttons().is_pressed("A")` lit le bouton A une seule fois, au démarrage. S'il est enfoncé, `clear()` efface le contenu, attend la fin de l'effacement et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein. S'il renvoie `True`, `write_line()` écrit l'en-tête.
 - `write_line(line)` ajoute une ligne et renvoie `True`, ou `False` quand l'écriture échoue, par exemple quand le fichier est plein : l'exemple écrit alors `Write failed (flash full?).`
 
 L'écriture prend environ 6 ms par octet. `ticks_diff(ticks_ms(), start_ms) // 1000` compte les secondes écoulées depuis le démarrage. Le lecteur montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](/docs/software/micropython/stockage#le-fichier-du-disque-usb).
