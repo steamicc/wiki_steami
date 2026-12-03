@@ -6,7 +6,7 @@ sidebar_position: 11
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore activites aioble lightsleep rssi xiaomi -->
+<!-- cspell:ignore activites aioble lightsleep périmentation rssi xiaomi -->
 
 # Activités
 
@@ -21,6 +21,8 @@ Les descriptions de cette page viennent de la lecture du code des croquis à la 
 Chaque croquis garde le comportement du programme MicroPython dont il vient : les mêmes boutons, les mêmes seuils, les mêmes textes à l'écran (en anglais quand l'original l'est) et, pour le Bluetooth, les mêmes trames radio, octet pour octet d'après le code. Une carte programmée en Arduino et une carte programmée en MicroPython peuvent donc jouer ensemble une même activité à plusieurs cartes. Quand le programme MicroPython avait un défaut évident, le croquis le corrige et le dit dans son en-tête ; les écarts principaux sont rappelés sous chaque activité.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs. Les activités qui utilisent l'écran tournent sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)) : l'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](./ecran)).
+
+Des fiches d'activités pédagogiques progressives pour la carte STeaMi (en MicroPython) sont également disponibles sur le [Wiki@LAB — I-NOVMICRO #2 : Action EXAO](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](#activites-du-lab)).
 
 Sur cette page :
 
@@ -915,3 +917,7 @@ Un banc de test des moteurs, des mouvements, des LED, du servomoteur, des capteu
 ```
 
 <EssayerExemple id="activites/robot-ks4034f-complete" source="sample" />
+
+## Activités du Wiki@LAB {#activites-du-lab}
+
+Dans le cadre du projet I-NOVMICRO #2 (Action ExAO), le Laboratoire d'Aix-périmentation et de Bidouille (LAB) publie un parcours de fiches pédagogiques progressives pour la carte STeaMi sur le [Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (licence CC BY-SA 4.0). Ces fiches utilisent MicroPython (avec Thonny, VS Code ou Vittascience) et couvrent la prise en main de la carte, les entrées/sorties, les capteurs, l'écran, le son, un servomoteur, un minuteur électronique et la collecte de données en CSV.
