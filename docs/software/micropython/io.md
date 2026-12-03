@@ -445,7 +445,7 @@ Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s
 ```python run
 from time import sleep_ms
 
-from mcp23009e import MCP23009Pin
+from mcp23009e.pin import MCP23009Pin
 from steami import PAD_P24, PAD_P28, Steami
 
 expandeur = Steami.mcp23009e()  # None si l'expandeur ne répond pas
