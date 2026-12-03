@@ -41,9 +41,9 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board#dewpoint), qui le présente en détail.
 
-Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide. `dewPoint()` de `SteamiHumidity` le calcule en °C, avec la formule de Magnus, la même sur les trois releases, à partir de la température et de l'humidité d'une même mesure du capteur d'humidité : le BME280 sur une V1c, le WSEN-HIDS sur une V1a ou une V1b.
+Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide. `dewPoint()` de `SteamiHumidity` le calcule en °C, avec la formule de Magnus, la même sur les trois releases, à partir d'une mesure de l'humidité et de la température de `SteamiTemperature`, calibration `tc` comprise.
 
-`dewPoint()` renvoie `NAN` quand le capteur ne répond pas ou qu'une lecture échoue.
+`dewPoint()` renvoie `NAN` quand l'humidité ou la température manque ; un capteur de température absent est signalé sous le nom `SteamiTemperature`.
 
 ## Avec les drivers WSEN-PADS, WSEN-HIDS et BME280
 

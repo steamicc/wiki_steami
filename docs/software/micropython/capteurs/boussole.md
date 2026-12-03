@@ -66,7 +66,7 @@ Cet exemple de la bibliothèque **modifie la carte** : après un appui sur A, il
 
 ```
 
-`calibrate(12, save=True)` fait la même mesure que `calibrate(12)`, puis l'enregistre sous la clé `cm` : après un redémarrage, `Compass` et `Magnetometer` l'appliquent d'eux-mêmes, sans nouvelle calibration. La zone est relue d'abord, et ses autres réglages (nom de la carte, révision, autres calibrations) sont gardés. `calibrate()` renvoie `True` une fois la calibration écrite, et `False` si rien n'a été écrit : carte pas assez tournée sur un axe, pas de zone de configuration, ou zone illisible. Sans `save=True`, il renvoie toujours `False`. Les précautions de cet enregistrement sont décrites dans [Stockage](../stockage#calibrer-la-boussole). L'exemple est présenté dans [Exemples STEAMI](../exemples/steami-board#compasscalibration).
+`calibrate(12, save=True)` fait la même mesure que `calibrate(12)`, puis l'enregistre sous la clé `cm` : après un redémarrage, `Compass` et `Magnetometer` l'appliquent d'eux-mêmes, sans nouvelle calibration. La zone est relue d'abord, et ses autres réglages (nom de la carte, révision, autres calibrations) sont gardés. `calibrate()` renvoie `True` quand la mesure a réussi, chaque axe assez tourné, avec ou sans `save=True` ; avec `save=True`, il faut aussi que l'écriture dans la zone de configuration ait réussi. Il renvoie `False` pour un axe pas assez tourné, pour `calibrate(0)`, quand le capteur ne répond pas ou qu'une lecture échoue, et, avec `save=True`, sans zone de configuration, avec une zone illisible ou quand l'écriture échoue. Rien n'est écrit quand un axe n'a pas été assez tourné. Les précautions de cet enregistrement sont décrites dans [Stockage](../stockage#calibrer-la-boussole). L'exemple est présenté dans [Exemples STEAMI](../exemples/steami-board#compasscalibration).
 
 ### Nord géographique
 
@@ -133,7 +133,7 @@ while True:
     sleep_ms(500)
 ```
 
-`Magnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `Magnetometer` et `Compass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [`magnetometer.py`](../exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, les lectures renvoient `nan`.
+`Magnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `Magnetometer` et `Compass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [`magnetometer.py`](../exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, les lectures renvoient `nan`, et `calibrate()` ne fait rien et renvoie `False`.
 
 ## Avec le pilote LIS2MDL
 

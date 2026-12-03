@@ -126,7 +126,7 @@ else:
 
 - `set_name(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut.
 - `write_line(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet.
-- `clear()` efface le contenu du fichier et garde son nom. Il revient tout de suite : le DAPLink efface sa flash pendant ce temps, et l'écriture suivante attend la fin de l'effacement.
+- `clear()` efface le contenu du fichier et garde son nom. Il attend la fin de l'effacement, environ 0,4 s pour un petit fichier et jusqu'à 20 s pour un fichier plein (5 min au plus), puis relit le début du fichier : il renvoie `True` seulement si l'effacement est confirmé.
 
 Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond pas ou si l'écriture a échoué (fichier plein). `UsbFile` ne lit pas le fichier : la lecture passe par le driver, ci-dessous. Ce qu'il faut savoir sur le fichier, son nom et son effacement est détaillé dans [Écrire dans le fichier](#écrire-dans-le-fichier). L'exemple [`usb_file.py`](./exemples/steami-board#usbfile) ajoute une mesure de température toutes les 10 secondes.
 

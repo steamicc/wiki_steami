@@ -198,7 +198,7 @@ Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers l
 - `setInput()` met le pad en entrée, avec la résistance de tirage de l'extenseur : il lit 1 en l'air, 0 relié à la masse. `setInput(false)` la retire.
 - `setOutput()` met le pad en sortie, relâché : une LED branchée depuis le 3V3 reste éteinte jusqu'au premier `write(false)`.
 - `read()` lit le niveau du pad, 0 ou 1.
-- `write(false)` tire le pad vers la masse, `write(true)` le relâche. Sur un pad que l'objet n'a pas encore mis en sortie, `write()` le met d'abord en sortie, au bon niveau.
+- `write(false)` tire le pad vers la masse, `write(true)` le relâche. Sur un pad en entrée, `write()` le met d'abord en sortie : le niveau est écrit avant la direction, et le pad part à ce niveau, sans impulsion.
 
 `setInput()`, `setOutput()` et `write()` renvoient `false` si l'extenseur ne répond pas, et `read()` renvoie 0. Comme les autres classes, `SteamiPad` a `begin()`, `isAvailable()` et `error()`.
 

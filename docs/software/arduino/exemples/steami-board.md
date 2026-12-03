@@ -70,7 +70,7 @@ Chaque appel de lecture interroge le composant : deux appels à la suite, comme 
 
 ```
 
-**Comment ça marche** : le **point de rosée** est la température à laquelle la vapeur d'eau de l'air commencerait à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air paraît humide. `dewPoint()` de `SteamiHumidity` le calcule en degrés Celsius, avec la formule de Magnus, à partir de la température et de l'humidité d'une même mesure du capteur d'humidité : le BME280 sur une V1c, le WSEN-HIDS sur une V1a ou une V1b. La formule est la même sur les trois releases.
+**Comment ça marche** : le **point de rosée** est la température à laquelle la vapeur d'eau de l'air commencerait à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air paraît humide. `dewPoint()` de `SteamiHumidity` le calcule en degrés Celsius, avec la formule de Magnus, la même sur les trois releases, à partir d'un nouveau `read()` et de la température de `SteamiTemperature`, calibration `tc` comprise.
 
 `read()` et `dewPoint()` font chacun leur mesure. La boucle teste `isAvailable()` avant d'écrire : sans capteur, elle n'écrit rien ; une lecture manquée s'écrit `nan`. Voir aussi [Le point de rosée](../capteurs/environnement#le-point-de-rosée).
 
@@ -283,7 +283,7 @@ Comme dans [Magnetometer](#magnetometer), la boucle lit le bouton toutes les 5 m
 
 ## CompassCalibration {#compasscalibration}
 
-**Ce qu'on observe** : `Press A to calibrate and save, B to calibrate without saving.`, puis chaque seconde le cap, comme [Compass](#compass), par exemple `273 deg W`. Après un appui sur A ou sur B, la console écrit `Calibrating for 12 s: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes. Elle écrit ensuite, après A, `Calibration saved: it stays after a reset.`, ou `Not saved: the board was not turned enough, or the config zone could not be written.` ; après B, `Calibration done (in RAM only).`
+**Ce qu'on observe** : `Press A to calibrate and save, B to calibrate without saving.`, puis chaque seconde le cap, comme [Compass](#compass), par exemple `273 deg W`. Après un appui sur A ou sur B, la console écrit `Calibrating for 12 s: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes. Elle écrit ensuite, après A, `Calibration saved: it stays after a reset.`, ou `Not saved: the board was not turned enough, a reading failed, or the config zone could not be written.` ; après B, `Calibration done (in RAM only).`, ou `Calibration failed: the board was not turned enough, or a reading failed.`
 
 Cet exemple **modifie la carte** : un appui sur A écrit la calibration de la boussole dans la zone de configuration du DAPLink (clé `cm`). La zone est effacée puis réécrite ; ses autres réglages sont gardés.
 
@@ -293,7 +293,7 @@ Cet exemple **modifie la carte** : un appui sur A écrit la calibration de la bo
 
 **Comment ça marche** : `compass.calibrate(12, save)` fait la même calibration que `calibrate(12)` dans [Compass](#compass). Avec `save` à `true`, il l'enregistre ensuite dans la zone de configuration : après un redémarrage, `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'eux-mêmes dans `begin()`, et la boussole est juste sans nouvelle calibration. Avec `false`, la calibration reste en mémoire vive jusqu'au redémarrage.
 
-Avant d'écrire, la bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, rien n'est écrit et `calibrate()` renvoie `false`. Il renvoie aussi `false` sans zone de configuration, ou quand la zone ne se lit pas. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration).
+La bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `false`, avec ou sans `save`, et rien n'est écrit. Avec `save` à `true`, il renvoie aussi `false` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration).
 
 La boucle lit les boutons toutes les 5 ms environ, et n'écrit le cap que si une seconde s'est écoulée depuis la ligne précédente. Si le capteur ne répond pas, la console écrit `No compass: no answer`, et le cap ne s'écrit pas.
 
@@ -766,7 +766,7 @@ Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du 
 
 - `file.begin()` vérifie que le pont I²C du DAPLink répond.
 - `setName("TEMP", "CSV")` renomme le fichier, sans toucher à son contenu.
-- `clear()` efface le contenu et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein.
+- `clear()` efface le contenu, attend la fin de l'effacement et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein. S'il renvoie `false`, ou si l'en-tête ne s'écrit pas, la console écrit `The file could not be erased or written.`
 - `writeLine(line)` ajoute une ligne et renvoie `false` quand elle n'a pas été écrite en entier, par exemple quand le fichier est plein.
 
 `written` compte les lignes écrites, et vaut `-1` quand le fichier n'est pas prêt : `loop()` ne fait alors rien. `dtostrf()` écrit la température avec deux décimales, que `snprintf()` ne sait pas écrire avec le cœur STM32. L'écriture prend environ 6 ms par octet. Le disque montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../stockage#fichier-sur-le-disque-usb).

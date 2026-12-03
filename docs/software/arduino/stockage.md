@@ -37,7 +37,7 @@ Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/ste
 
 - `setName(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut. Elle renvoie `false` pour un nom que le disque refuse (un espace en tête, ou l'un des caractères `"*+,./:;<=>?[\]|`).
 - `writeLine(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet. Elle renvoie `false` quand le texte n'a pas été écrit en entier : fichier plein, par exemple.
-- `clear()` efface le contenu du fichier, garde son nom et vérifie qu'il est vide : environ 0,4 s pour un petit fichier, jusqu'à 20 s pour un fichier plein.
+- `clear()` efface le contenu du fichier et garde son nom. Il attend la fin de l'effacement, environ 0,4 s pour un petit fichier et jusqu'à 20 s pour un fichier plein (5 min au plus), puis relit le début du fichier : il renvoie `true` seulement si l'effacement est confirmé.
 
 Les trois renvoient `false` si le pont du DAPLink ne répond pas. La zone de configuration, avec le nom de la carte et ses calibrations, n'est pas touchée.
 
