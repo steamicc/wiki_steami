@@ -23,7 +23,7 @@ Sur une V1c, la première ligne affichée ressemble à `[STeaMi] Board V1c (read
 
 ## Un programme pour toutes les cartes
 
-Les classes du paquet `steami` lisent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le driver que `Steami` a déjà créé. `Screen` fait de même pour l'écran (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
+Les classes du paquet `steami` lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Proximity`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons`, `Pad`, `UsbFile` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le driver que `Steami` a déjà créé. `Screen` fait de même pour l'écran (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
 
 ```python run
 from time import sleep
@@ -50,11 +50,11 @@ while True:
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte. Une mesure qui manque s'écrit `nan` (et `-1` pour la distance).
 
-Chaque page de capteur commence par le programme de sa classe, et la page [Entrées et sorties](./io) fait de même pour les boutons.
+Chaque page de capteur commence par le programme de sa classe. La page [Entrées et sorties](./io) fait de même pour les boutons, les pads et la LED RGB, que pilote la classe `Led`, et la page [Stockage](./stockage#le-fichier-du-disque-usb) pour le fichier du disque USB.
 
 ### Aller plus loin : les drivers partagés
 
-Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité de l'APDS-9960, on passe par le driver partagé du composant. `Steami.is_v1c()` et `Steami.is_v1ab()` testent la release. `Steami.claim()` prépare le driver d'un composant à la première demande et indique s'il répond : `Status.OK` ou `Status.NOT_RESPONDING`. Le driver s'obtient par son accesseur (`Steami.bme280()`, `Steami.wsen_hids()`, `Steami.wsen_pads()`, `Steami.apds9960()`, `Steami.vl53l1x()`, `Steami.ism330dl()`, `Steami.lis2mdl()`, `Steami.bq27441()`, `Steami.mcp23009e()`), qui fait lui-même ce `claim()` et renvoie `None` si le composant ne répond pas.
+Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou la plage de mesure du gyroscope, le programme passe par le driver partagé du composant. `Steami.is_v1c()` et `Steami.is_v1ab()` testent la release. `Steami.claim()` prépare le driver d'un composant à la première demande et indique s'il répond : `Status.OK` ou `Status.NOT_RESPONDING`. Le driver s'obtient par son accesseur (`Steami.bme280()`, `Steami.wsen_hids()`, `Steami.wsen_pads()`, `Steami.apds9960()`, `Steami.vl53l1x()`, `Steami.ism330dl()`, `Steami.lis2mdl()`, `Steami.bq27441()`, `Steami.mcp23009e()`, `Steami.daplink_bridge()`), qui fait lui-même ce `claim()` et renvoie `None` si le composant ne répond pas. `Steami.daplink_flash()` donne le driver du fichier du disque USB, sur ce pont.
 
 Ce programme fait à la main ce que fait `Temperature` : il affiche la température chaque seconde, avec le BME280 sur une V1c et le WSEN-HIDS sur une V1a ou une V1b :
 
@@ -85,7 +85,7 @@ Si le capteur ne répond pas, ou si une lecture échoue, la ligne affiche `nan` 
 
 ## Utiliser ses propres drivers
 
-Certains composants ne sont partagés ni par une classe ni par `Steami`, comme le fichier du disque USB. Leur driver se crée dans le programme, sur le bus interne de la carte, que `Steami.i2c()` fournit (c'est `I2C(1)`). Ce programme affiche chaque seconde le nom du fichier du disque USB, sans le modifier :
+Un programme peut aussi créer lui-même le driver d'un composant, sur le bus interne de la carte, que `Steami.i2c()` fournit (c'est `I2C(1)`). Ce programme crée ainsi les drivers du fichier du disque USB, que `UsbFile` et `Steami.daplink_flash()` partagent d'ordinaire, et affiche chaque seconde le nom du fichier, sans le modifier :
 
 ```python run
 from time import sleep

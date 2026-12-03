@@ -33,6 +33,11 @@ SteamiDaplinkFlash::writeLine
 SteamiDaplinkFlash::clearFlash
 SteamiDaplinkFlash::setFilename
 
+# Fichier du disque USB, par la classe par fonction (même flash externe).
+SteamiUsbFile::setName
+SteamiUsbFile::writeLine
+SteamiUsbFile::clear
+
 # Zone de configuration, par le pont I2C directement.
 SteamiDaplinkBridge::writeConfig
 SteamiDaplinkBridge::clearConfig

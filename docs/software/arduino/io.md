@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Entrées et sorties
 
-Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
+Les croquis de cette page, sauf les exemples **Led** et **Pads** de la bibliothèque, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
 
@@ -125,6 +125,22 @@ Exemples à essayer sur la carte : [Exemples MCP23009E](./exemples/mcp23009e).
 
 ## LEDs
 
+La classe `SteamiLed` de la bibliothèque pilote la LED RGB, sur les trois releases. Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → Led** dans l'Arduino IDE, allume le rouge, le vert puis le bleu, puis fait clignoter le bleu ; ses messages sont en anglais :
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Led/Led.ino
+
+```
+
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/steami-board#led), qui le présente en détail.
+
+- `on(couleur)` allume une couleur, et laisse les deux autres comme elles sont : deux couleurs allumées ensemble se mélangent (le rouge et le bleu donnent du magenta, les trois du blanc) ;
+- `off(couleur)` éteint une couleur, et `off()` éteint les trois ;
+- `toggle(couleur)` allume une couleur éteinte, ou éteint une couleur allumée. Il lit l'état de la broche : il suit aussi les changements faits par un autre objet `SteamiLed` ou par `digitalWrite()`.
+
+Les couleurs se nomment `SteamiLed::RED`, `SteamiLed::GREEN` et `SteamiLed::BLUE`. Chaque couleur est allumée ou éteinte, sans intensité. `SteamiLed` n'a pas de `begin()` : sa déclaration ne touche pas à la carte, et le premier appel met les trois broches en sortie. Tous les objets `SteamiLed` pilotent la même LED.
+
+### Avec les broches
+
 La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue Bluetooth s'appelle `LED_BLE`. Elles s'utilisent comme n'importe quelle broche, avec `pinMode()` et `digitalWrite()`, et sont actives à l'état haut : `HIGH` allume, `LOW` éteint. Le programme suivant affiche les sept couleurs que donnent les trois canaux, allumés ou éteints, puis éteint la LED :
 
 ```cpp file=.external/arduino-steami-sample/examples/io/sept-couleurs/sept-couleurs.ino
@@ -167,7 +183,7 @@ Le croquis `io/melodie` joue une mélodie joyeuse (bouton A), triste (bouton B) 
 
 ## Pads {#pads}
 
-Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E. Ils se pilotent avec l'extenseur partagé `Steami.mcp23009e()`, avec les constantes `STEAMI_PAD_*` de la bibliothèque :
+Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E. Ils se pilotent avec la classe `SteamiPad`, qui utilise l'extenseur partagé avec `SteamiButtons`. Chaque pad se désigne par une constante `STEAMI_PAD_*` de la bibliothèque :
 
 | Pad | Constante        | GPIO de l'extenseur |
 | --- | ---------------- | ------------------- |
@@ -176,7 +192,15 @@ Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broch
 | P24 | `STEAMI_PAD_P24` | GP2                 |
 | P25 | `STEAMI_PAD_P25` | GP3                 |
 
-Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse (25 mA au plus par broche) mais n'en fournissent pas. Une LED se branche donc entre le 3V3 et le pad, et s'allume quand le pad est mis à 0. En entrée, `MCP23009_PULLUP` active la résistance de tirage : le pad lit 1 en l'air, 0 relié à la masse.
+Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse (25 mA au plus par broche) mais n'en fournissent pas. Une LED se branche donc entre le 3V3 et le pad, et s'allume quand le pad est mis à 0.
+
+- `SteamiPad contact(STEAMI_PAD_P24);` crée l'objet d'un pad, sans toucher à la carte. Au démarrage de la carte, chaque pad est une entrée.
+- `setInput()` met le pad en entrée, avec la résistance de tirage de l'extenseur : il lit 1 en l'air, 0 relié à la masse. `setInput(false)` la retire.
+- `setOutput()` met le pad en sortie, relâché : une LED branchée depuis le 3V3 reste éteinte jusqu'au premier `write(false)`.
+- `read()` lit le niveau du pad, 0 ou 1.
+- `write(false)` tire le pad vers la masse, `write(true)` le relâche. Sur un pad que l'objet n'a pas encore mis en sortie, `write()` le met d'abord en sortie, au bon niveau.
+
+`setInput()`, `setOutput()` et `write()` renvoient `false` si l'extenseur ne répond pas, et `read()` renvoie 0. Comme les autres classes, `SteamiPad` a `begin()`, `isAvailable()` et `error()`.
 
 Cet exemple de la bibliothèque allume une LED branchée sur P28 tant que P24 est relié à la masse, et fait un bip bref (100 ms) à chaque contact. Câblage : une LED en série avec une résistance de 220 Ω, entre le 3V3 (anode) et P28 (cathode), et un fil à pince crocodile entre P24 et un pad GND.
 
@@ -186,7 +210,11 @@ Cet exemple de la bibliothèque allume une LED branchée sur P28 tant que P24 es
 
 <EssayerExemple id="STEAMI_BOARD/Pads" />
 
-`Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le programme s'arrête alors avec un message. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais.
+Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affiche `No pad expander: no answer` et ne fait plus rien. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais ; il est présenté dans [Exemples STEAMI_BOARD](./exemples/steami-board#pads).
+
+### Les pads avec le driver MCP23009E
+
+L'extenseur partagé `Steami.mcp23009e()` pilote aussi les pads directement, avec les constantes `STEAMI_PAD_*` comme numéros de GPIO : `setup(STEAMI_PAD_P24, MCP23009_DIR_INPUT, MCP23009_PULLUP)` met un pad en entrée avec la résistance de tirage, `getLevel()` le lit et `setLevel()` le pilote. `Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le tester avant de l'utiliser. Le driver est présenté avec les boutons, dans [Avec le driver MCP23009E](#avec-le-driver-mcp23009e).
 
 ## Broches du connecteur edge
 

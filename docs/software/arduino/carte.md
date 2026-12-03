@@ -82,7 +82,7 @@ Un code de révision d'indice 0 ajoute `, prototype` : `(read from the board con
 
 ## Un programme pour toutes les cartes
 
-Quatorze classes lisent une fonction de la carte sans qu'il faille choisir le capteur : `SteamiTemperature`, `SteamiHumidity`, `SteamiPressure`, `SteamiDistance`, `SteamiBattery`, `SteamiAccelerometer`, `SteamiGyroscope`, `SteamiMagnetometer`, `SteamiCompass`, `SteamiLight`, `SteamiColor`, `SteamiGesture`, `SteamiButtons` et `SteamiMicrophone`. Chacune prend le composant qui sert cette fonction sur la release de la carte, et partage le driver que `Steami` a déjà créé. `SteamiDisplay` fait de même pour l'écran : elle dessine sur le SSD1327 d'une V1a ou d'une V1b, ou sur le GC9A01 d'une V1c ; `SteamiScreen`, qui en hérite, y place titres, valeurs et widgets (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
+Dix-sept classes lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `SteamiTemperature`, `SteamiHumidity`, `SteamiPressure`, `SteamiDistance`, `SteamiProximity`, `SteamiBattery`, `SteamiAccelerometer`, `SteamiGyroscope`, `SteamiMagnetometer`, `SteamiCompass`, `SteamiLight`, `SteamiColor`, `SteamiGesture`, `SteamiButtons`, `SteamiPad`, `SteamiUsbFile` et `SteamiMicrophone`. Chacune prend le composant qui sert cette fonction sur la release de la carte, et partage le driver que `Steami` a déjà créé. `SteamiDisplay` fait de même pour l'écran : elle dessine sur le SSD1327 d'une V1a ou d'une V1b, ou sur le GC9A01 d'une V1c ; `SteamiScreen`, qui en hérite, y place titres, valeurs et widgets (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
 
 ```cpp file=.external/arduino-steami-sample/examples/carte/toutes-les-cartes/toutes-les-cartes.ino
 
@@ -92,19 +92,19 @@ Quatorze classes lisent une fonction de la carte sans qu'il faille choisir le ca
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte.
 
-Les autres classes s'utilisent de la même façon. Chaque page de [Capteurs](./capteurs), et la page [Entrées et sorties](./io) pour les boutons, commence par le programme de sa classe : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance](./capteurs/distance), [boutons](./io#boutons-et-d-pad), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere), [microphone](./capteurs/microphone) ; la page [Écran](./ecran) fait de même pour l'écran.
+Les autres classes s'utilisent de la même façon. Chaque page de [Capteurs](./capteurs), et la page [Entrées et sorties](./io) pour les boutons et les pads, commence par le programme de sa classe : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance et proximité](./capteurs/distance), [boutons](./io#boutons-et-d-pad), [pads](./io#pads), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere), [microphone](./capteurs/microphone) ; la page [Écran](./ecran) fait de même pour l'écran, et la page [Stockage](./stockage#fichier-sur-le-disque-usb) pour le fichier du disque USB. La LED RGB a aussi sa classe, `SteamiLed`, sans `begin()` : la LED est sur trois broches du microcontrôleur, et il n'y a pas de composant à chercher (voir [LEDs](./io#leds)).
 
-Chaque classe a aussi un exemple prêt à téléverser, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : **Temperature**, **Humidity**, **Pressure**, **Distance**, **Battery**, **Accelerometer**, **Gyroscope**, **Magnetometer**, **Compass**, **Light**, **Color**, **Gesture**, **Buttons** et **Microphone**.
+Chaque classe a aussi un exemple prêt à téléverser, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : **Temperature**, **Humidity**, **Pressure**, **Distance**, **Proximity**, **Battery**, **Accelerometer**, **Gyroscope**, **Magnetometer**, **Compass**, **Light**, **Color**, **Gesture**, **Buttons**, **Pads**, **UsbFile**, **Microphone** et **Led**.
 
 ### La forme commune
 
-Les quatorze classes ont les mêmes méthodes :
+Les dix-sept classes ont les mêmes méthodes :
 
 | Méthode         | Rôle                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `begin()`       | cherche le composant de la fonction et le démarre ; renvoie `false`, avec un message, s'il ne répond pas. Les appels suivants ne refont rien, sauf pour le microphone : son `begin()` redémarre le driver partagé s'il a été arrêté (voir [Microphone](./capteurs/microphone#la-mémoire-et-larrêt)).                                                                                                             |
 | `isAvailable()` | `true` si `begin()` a réussi                                                                                                                                                                                                                                                                                                                                                                                     |
-| `status()`      | l'état de la fonction : `SteamiStatus::NOT_STARTED` avant `begin()` (et, pour le microphone, après `end()`), puis `OK`, `NOT_RESPONDING`, ou `NOT_ON_THIS_BOARD` quand la release n'a pas la fonction (lumière, couleur et gestes sur une V1c). Le type `SteamiStatus` a d'autres valeurs (`UNKNOWN_BOARD`, `NO_MEMORY`), mais les quatorze classes ne les renvoient jamais, même quand la release est inconnue. |
+| `status()`      | l'état de la fonction : `SteamiStatus::NOT_STARTED` avant `begin()` (et, pour le microphone, après `end()`), puis `OK`, `NOT_RESPONDING`, ou `NOT_ON_THIS_BOARD` quand la release n'a pas la fonction (lumière, couleur et gestes sur une V1c). Le type `SteamiStatus` a d'autres valeurs (`UNKNOWN_BOARD`, `NO_MEMORY`), mais les dix-sept classes ne les renvoient jamais, même quand la release est inconnue. |
 | `error()`       | un court texte en anglais qui explique l'état : `"not started"`, `"no answer"` ou `"not on this board"` ; `""` (texte vide) quand tout va bien                                                                                                                                                                                                                                                                   |
 | `chip()`        | le composant utilisé : `"BME280"`, `"WSEN-HIDS"`… ; `""` si aucun                                                                                                                                                                                                                                                                                                                                                |
 
@@ -112,26 +112,29 @@ Une classe se déclare en variable globale : sa déclaration ne touche pas au ma
 
 ### Quel composant pour quelle fonction
 
-| Classe                | Mesure              | V1a / V1b                                                   | V1c                   |
-| --------------------- | ------------------- | ----------------------------------------------------------- | --------------------- |
-| `SteamiTemperature`   | température         | WSEN-HIDS, sinon WSEN-PADS                                  | BME280                |
-| `SteamiHumidity`      | humidité            | WSEN-HIDS                                                   | BME280                |
-| `SteamiPressure`      | pression, altitude  | WSEN-PADS                                                   | BME280                |
-| `SteamiDistance`      | distance            | VL53L1X                                                     | VL53L1X               |
-| `SteamiBattery`       | batterie            | BQ27441                                                     | BQ27441               |
-| `SteamiAccelerometer` | accélération        | ISM330DL                                                    | ISM330DL              |
-| `SteamiGyroscope`     | vitesse de rotation | ISM330DL                                                    | ISM330DL              |
-| `SteamiMagnetometer`  | champ magnétique    | LIS2MDL                                                     | LIS2MDL               |
-| `SteamiCompass`       | cap                 | LIS2MDL                                                     | LIS2MDL               |
-| `SteamiLight`         | lumière ambiante    | APDS-9960                                                   | aucun (message `E20`) |
-| `SteamiColor`         | couleur             | APDS-9960                                                   | aucun (message `E20`) |
-| `SteamiGesture`       | gestes de la main   | APDS-9960                                                   | aucun (message `E20`) |
-| `SteamiButtons`       | boutons             | A, B et MENU sur le microcontrôleur, D-PAD sur le MCP23009E | idem                  |
-| `SteamiMicrophone`    | son                 | IMP34DT05                                                   | IMP34DT05             |
+| Classe                | Mesure                  | V1a / V1b                                                   | V1c                   |
+| --------------------- | ----------------------- | ----------------------------------------------------------- | --------------------- |
+| `SteamiTemperature`   | température             | WSEN-HIDS, sinon WSEN-PADS                                  | BME280                |
+| `SteamiHumidity`      | humidité                | WSEN-HIDS                                                   | BME280                |
+| `SteamiPressure`      | pression, altitude      | WSEN-PADS                                                   | BME280                |
+| `SteamiDistance`      | distance                | VL53L1X                                                     | VL53L1X               |
+| `SteamiProximity`     | proximité               | VL53L1X                                                     | VL53L1X               |
+| `SteamiBattery`       | batterie                | BQ27441                                                     | BQ27441               |
+| `SteamiAccelerometer` | accélération            | ISM330DL                                                    | ISM330DL              |
+| `SteamiGyroscope`     | vitesse de rotation     | ISM330DL                                                    | ISM330DL              |
+| `SteamiMagnetometer`  | champ magnétique        | LIS2MDL                                                     | LIS2MDL               |
+| `SteamiCompass`       | cap                     | LIS2MDL                                                     | LIS2MDL               |
+| `SteamiLight`         | lumière ambiante        | APDS-9960                                                   | aucun (message `E20`) |
+| `SteamiColor`         | couleur                 | APDS-9960                                                   | aucun (message `E20`) |
+| `SteamiGesture`       | gestes de la main       | APDS-9960                                                   | aucun (message `E20`) |
+| `SteamiButtons`       | boutons                 | A, B et MENU sur le microcontrôleur, D-PAD sur le MCP23009E | idem                  |
+| `SteamiPad`           | pads P24, P25, P28, P29 | MCP23009E                                                   | MCP23009E             |
+| `SteamiUsbFile`       | fichier du disque USB   | pont I²C du DAPLink                                         | pont I²C du DAPLink   |
+| `SteamiMicrophone`    | son                     | IMP34DT05                                                   | IMP34DT05             |
 
 Quand la release est inconnue (message `E01`), la classe essaie chaque composant possible : pour la température, le BME280, puis le WSEN-HIDS, puis le WSEN-PADS ; pour la lumière, la couleur et les gestes, l'APDS-9960.
 
-Plusieurs classes partagent un composant : `SteamiAccelerometer` et `SteamiGyroscope` utilisent le même ISM330DL, `SteamiMagnetometer` et `SteamiCompass` le même LIS2MDL, `SteamiLight`, `SteamiColor` et `SteamiGesture` le même APDS-9960. Le driver de ce composant n'est créé qu'une fois.
+Plusieurs classes partagent un composant : `SteamiAccelerometer` et `SteamiGyroscope` utilisent le même ISM330DL, `SteamiMagnetometer` et `SteamiCompass` le même LIS2MDL, `SteamiDistance` et `SteamiProximity` le même VL53L1X, `SteamiButtons` et `SteamiPad` le même MCP23009E, `SteamiLight`, `SteamiColor` et `SteamiGesture` le même APDS-9960. Le driver de ce composant n'est créé qu'une fois.
 
 ### Quand une fonction manque
 
@@ -140,11 +143,14 @@ Si le composant ne répond pas, ou si la release n'a pas la fonction, `begin()` 
 | Classe                | Lectures                                                                                              | Valeur si la fonction manque                                                          |
 | --------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | `SteamiTemperature`   | `read()` en °C                                                                                        | `NAN`                                                                                 |
-| `SteamiHumidity`      | `read()` en % d'humidité relative                                                                     | `NAN`                                                                                 |
+| `SteamiHumidity`      | `read()` en % d'humidité relative, `dewPoint()` en °C                                                 | `NAN`                                                                                 |
 | `SteamiPressure`      | `read()` en hPa, `altitude()` en mètres                                                               | `NAN`                                                                                 |
 | `SteamiDistance`      | `read()` en mm, `cm()` en cm                                                                          | `-1`, et `NAN` pour `cm()`                                                            |
+| `SteamiProximity`     | `read()`, de 0 à 254, `isNear()`                                                                      | `0`, `false`                                                                          |
 | `SteamiBattery`       | `percent()` en %, `voltage()` en V, `current()` en mA, `isCharging()`                                 | `0`, `NAN`, `0`, `false`                                                              |
-| `SteamiAccelerometer` | `read()` en g (les trois axes), `x()`, `y()`, `z()`, `strength()` en g, `isShaken()`                  | `NAN`, et `false` pour `isShaken()`                                                   |
+|                       | `capacity()` et `fullCapacity()` en mAh, `health()` en %, `temperature()` en °C, `minutesLeft()`      | `0`, `0`, `0`, `NAN`, `-1`                                                            |
+| `SteamiAccelerometer` | `read()` en g (les trois axes), `x()`, `y()`, `z()`, `strength()` en g, `isShaken()`, `isFalling()`   | `NAN`, et `false` pour `isShaken()` et `isFalling()`                                  |
+|                       | `orientation()`                                                                                       | `""`                                                                                  |
 | `SteamiGyroscope`     | `read()` en degrés par seconde (les trois axes), `x()`, `y()`, `z()`                                  | `NAN`                                                                                 |
 | `SteamiMagnetometer`  | `read()` en µT (les trois axes), `x()`, `y()`, `z()`, `strength()` en µT                              | `NAN`                                                                                 |
 | `SteamiCompass`       | `heading()` en degrés, `direction()`                                                                  | `NAN`, `""`                                                                           |
@@ -152,6 +158,8 @@ Si le composant ne répond pas, ou si la release n'a pas la fonction, `begin()` 
 | `SteamiColor`         | `read(r, g, b)`, `red()`, `green()`, `blue()`, nombres bruts                                          | `false` (et trois `0`), `0`                                                           |
 | `SteamiGesture`       | `read()`, le geste vu                                                                                 | `SteamiGesture::NONE`                                                                 |
 | `SteamiButtons`       | `isPressed()`, `wasPressed()`, `wasReleased()`, `waitForPress()`                                      | les flèches du D-PAD restent relâchées (`false`) ; A, B et MENU fonctionnent toujours |
+| `SteamiPad`           | `setInput()`, `setOutput()`, `read()`, `write()`                                                      | `false`, `false`, `0`, `false`                                                        |
+| `SteamiUsbFile`       | `setName()`, `writeLine()`, `clear()`                                                                 | `false`                                                                               |
 | `SteamiMicrophone`    | `read()` en dB SPL, `dbfs()`, `peak()`, `levelReady()`, `isLoud()`, `frequency()` en Hz, `readInto()` | `NAN`, `NAN`, `0`, `false`, `false`, `NAN`, `0`                                       |
 
 `read()` des classes du mouvement et du magnétomètre renvoie un `SteamiVector`, qui regroupe les trois axes : `SteamiVector v = acceleration.read();`, puis `v.x`, `v.y` et `v.z`.
@@ -160,11 +168,11 @@ Si le composant ne répond pas, ou si la release n'a pas la fonction, `begin()` 
 
 Une fonction qui a échoué n'est pas réessayée avant un redémarrage de la carte : ses lectures renvoient aussitôt leur valeur d'absence, sans nouveau message. Seul le microphone fait exception : `end()` remet l'objet à son état de départ, et sa lecture suivante essaie de nouveau (voir [Microphone](./capteurs/microphone#la-mémoire-et-larrêt)). Après avoir branché une batterie, par exemple, appuyer sur le bouton Reset. Si `begin()` a renvoyé `false` sans message visible, ouvrir le moniteur série puis appuyer sur Reset pour lire le message (voir [Les messages](#les-messages)).
 
-Le détail de chaque classe (décalage de `setOffset()`, altitude avec la pression du jour, ±8 g et `isShaken()`, nombres bruts de la lumière et de la couleur, gestes, `E20` sur une V1c, cap et calibration de la boussole, anti-rebond des boutons) est donné dans sa page de [Capteurs](./capteurs), ou d'[Entrées et sorties](./io) pour les boutons : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance](./capteurs/distance), [boutons et D-PAD](./io#boutons-et-d-pad), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere), [microphone](./capteurs/microphone), et celui de l'écran sur la page [Écran](./ecran).
+Le détail de chaque classe (décalage de `setOffset()`, altitude avec la pression du jour, point de rosée, proximité, ±8 g, `isShaken()`, orientation et chute, nombres bruts de la lumière et de la couleur, gestes, `E20` sur une V1c, cap et calibration de la boussole, anti-rebond des boutons) est donné dans sa page de [Capteurs](./capteurs), ou d'[Entrées et sorties](./io) pour les boutons : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance](./capteurs/distance), [boutons et D-PAD](./io#boutons-et-d-pad), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere), [microphone](./capteurs/microphone), et celui de l'écran sur la page [Écran](./ecran).
 
 ### Aller plus loin : les drivers partagés
 
-Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité de l'APDS-9960, on passe par le driver partagé du composant. `Steami.isV1c()` et `Steami.isV1ab()` testent la release. `Steami.claim()` prépare le driver d'un composant à la première demande et indique s'il répond : `SteamiStatus::OK` ou `SteamiStatus::NOT_RESPONDING`. Le driver s'obtient par son accesseur, qui fait lui-même ce `claim()` :
+Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou la plage de mesure du gyroscope, le programme passe par le driver partagé du composant. `Steami.isV1c()` et `Steami.isV1ab()` testent la release. `Steami.claim()` prépare le driver d'un composant à la première demande et indique s'il répond : `SteamiStatus::OK` ou `SteamiStatus::NOT_RESPONDING`. Le driver s'obtient par son accesseur, qui fait lui-même ce `claim()` :
 
 | Composant | Valeur pour `Steami.claim()` | Accesseur            |
 | --------- | ---------------------------- | -------------------- |
@@ -190,7 +198,7 @@ Ce programme fait à la main ce que fait `SteamiTemperature` : il affiche la tem
 
 Si le capteur ne répond pas, ou si une lecture échoue, la ligne affiche `nan` au lieu d'une température : l'exemple BoardInfo indique alors quel composant ne répond pas.
 
-`Steami.has()` indique si la carte possède un composant pour une fonction : `TEMPERATURE`, `HUMIDITY`, `PRESSURE`, `DISTANCE`, `ACCELEROMETER`, `GYROSCOPE`, `MAGNETOMETER`, `COMPASS`, `LIGHT`, `COLOR`, `GESTURE`, `BATTERY`, `BUTTONS`, `SCREEN` ou `MICROPHONE`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
+`Steami.has()` indique si la carte possède un composant pour une fonction : `TEMPERATURE`, `HUMIDITY`, `PRESSURE`, `DISTANCE`, `ACCELEROMETER`, `GYROSCOPE`, `MAGNETOMETER`, `COMPASS`, `LIGHT`, `COLOR`, `GESTURE`, `BATTERY`, `BUTTONS`, `SCREEN`, `MICROPHONE`, `PROXIMITY`, `PADS` ou `USB_FILE`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
 
 Un accesseur renvoie `nullptr`, un pointeur vide, si le composant ne répond pas ; ce résultat est gardé jusqu'au redémarrage. Il faut le tester avant d'utiliser `->`, sinon le programme plante : `SteamiBME280* capteur = Steami.bme280(); if (capteur != nullptr) { … }`. Tester `Steami.claim()` d'abord, comme dans l'exemple ci-dessus, revient au même. Les écrans ne sont pas partagés par `Steami` : ils se pilotent avec leur driver, `SteamiSSD1327` ou `SteamiGC9A01` (voir [Écran](./ecran#avec-les-drivers-ssd1327-et-gc9a01)).
 
@@ -222,7 +230,7 @@ Les classes par fonction appliquent ces calibrations automatiquement, dans `begi
 
 Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire());` dans [Capteurs](./capteurs), ne reçoit pas cette calibration : pour des températures calibrées, utiliser une classe par fonction, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
-Une calibration s'écrit dans la zone de configuration comme le code de révision (voir [Corriger le code de révision](#corriger-le-code-de-révision)), avec `config->setTemperatureCalibration(STEAMI_CONFIG_SENSOR_BME280, gain, offset)` avant `config->save()` : la température corrigée vaut `mesure × gain + offset`. Les calibrations `ca`, `cm` et `mi` s'écrivent de même, avec `config->setAccelerometerCalibration(ox, oy, oz)`, `config->setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` et `config->setMicrophoneCalibration(o)`.
+Une calibration s'écrit dans la zone de configuration comme le code de révision (voir [Corriger le code de révision](#corriger-le-code-de-révision)), avec `config->setTemperatureCalibration(STEAMI_CONFIG_SENSOR_BME280, gain, offset)` avant `config->save()` : la température corrigée vaut `mesure × gain + offset`. Les calibrations `ca`, `cm` et `mi` s'écrivent de même, avec `config->setAccelerometerCalibration(ox, oy, oz)`, `config->setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` et `config->setMicrophoneCalibration(o)`. Pour la boussole, `calibrate(12, true)` de `SteamiCompass` ou de `SteamiMagnetometer` mesure la calibration, puis l'écrit sous la clé `cm` en gardant les autres réglages de la zone (voir [Enregistrer la calibration](./capteurs/boussole#enregistrer-la-calibration)).
 
 ## Forcer la release
 
@@ -255,7 +263,7 @@ Les messages `E01` et `E03` disent de placer le `#define` avant `#include <STeaM
 
 ## Utiliser ses propres drivers
 
-Certains composants ne sont partagés ni par une classe ni par `Steami`, comme le [fichier du disque USB](./stockage#fichier-sur-le-disque-usb). Leur driver se crée dans le programme, sur le bus de la carte, `Steami.wire()`. Ce driver peut être une variable globale : `Steami.wire()` crée et démarre le bus I²C interne à son premier appel. Ce programme affiche chaque seconde le nom du fichier du disque USB, sans le modifier :
+Un programme peut aussi créer lui-même le driver d'un composant, sur le bus de la carte, `Steami.wire()`. Ce driver peut être une variable globale : `Steami.wire()` crée et démarre le bus I²C interne à son premier appel. Ce programme crée ainsi les drivers du [fichier du disque USB](./stockage#fichier-sur-le-disque-usb), que `SteamiUsbFile` et `Steami.daplinkBridge()` partagent d'ordinaire, et affiche chaque seconde le nom du fichier, sans le modifier :
 
 ```cpp file=.external/arduino-steami-sample/examples/carte/mes-drivers/mes-drivers.ino
 

@@ -6,7 +6,7 @@ sidebar_label: STEAMI (couche de la carte)
 import TOCInline from '@theme/TOCInline';
 import micropython from '@site/micropython.json';
 
-<!-- cspell:ignore celsius colour dbfs isnan -->
+<!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
 # Exemples STEAMI : couche de la carte
 
@@ -16,13 +16,15 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la **V1c**, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la **V1a** et la **V1b**. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, et le microphone IMP34DT05. L'écran change lui aussi : un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c, un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b. Seuls `light`, `color` et `gesture` demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les quatorze autres exemples marchent sur toutes les cartes : `weather_station` se sert du capteur de gestes quand la carte en a un, et s'en passe sur une V1c.
+Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la **V1c**, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la **V1a** et la **V1b**. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran change lui aussi : un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c, un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b. Seuls `light`, `color` et `gesture` demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les dix-neuf autres exemples marchent sur toutes les cartes : `weather_station` se sert du capteur de gestes quand la carte en a un, et s'en passe sur une V1c.
 
 Ces exemples sont ceux de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami/examples`}><code>lib/steami/examples/</code></a>, à la version suivie par le wiki. La couche `steami` et les drivers qu'elle utilise sont inclus dans le firmware MicroPython de la carte : chaque exemple se lance avec le bouton **Essayer sur la carte** placé sous son code (voir [Essayer le code sur la carte](/docs/software/micropython/essayer)), ou avec [Thonny](/docs/software/micropython/outils/thonny) et [mpremote](/docs/software/micropython/outils/mpremote). Ils écrivent leurs messages en anglais. Tous, sauf `weather_station`, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne.
 
-Tous ces exemples tournent sans fin, sauf `board_info`, qui s'arrête après sa liste, et `light` et `gesture`, qui s'arrêtent sur une carte sans APDS-9960. Le bouton **Arrêter** de la console les interrompt (Ctrl-C), puis remet MicroPython à zéro ; `weather_station` efface alors l'écran, et `pads` coupe le buzzer et éteint la LED. Un programme lancé par le bouton n'est pas enregistré sur la carte : il disparaît au redémarrage suivant (voir [Un programme lancé sans être enregistré](/docs/software/micropython/essayer#un-programme-lancé-sans-être-enregistré)).
+Tous ces exemples tournent sans fin, sauf `board_info`, qui s'arrête après sa liste, et `light` et `gesture`, qui s'arrêtent sur une carte sans APDS-9960 ; `orientation`, `compass_calibration`, `pads` et `usb_file` s'arrêtent aussi quand leur composant ne répond pas. Le bouton **Arrêter** de la console les interrompt (Ctrl-C), puis remet MicroPython à zéro ; `weather_station` efface alors l'écran, `pads` coupe le buzzer et éteint la LED du pad, et `led` éteint la LED RGB. Un programme lancé par le bouton n'est pas enregistré sur la carte : il disparaît au redémarrage suivant (voir [Un programme lancé sans être enregistré](/docs/software/micropython/essayer#un-programme-lancé-sans-être-enregistré)).
 
-Les pages [Capteurs](/docs/software/micropython/capteurs), [Écran](/docs/software/micropython/ecran) et [Entrées et sorties](/docs/software/micropython/io) détaillent chaque classe, et [Reconnaître la carte](/docs/software/micropython/carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple.
+Deux exemples **modifient la carte** : `compass_calibration` écrit la calibration de la boussole dans la zone de configuration du DAPLink, et `usb_file` écrit dans le fichier du disque USB. Leur bouton **Essayer sur la carte** demande d'abord une confirmation.
+
+Les pages [Capteurs](/docs/software/micropython/capteurs), [Écran](/docs/software/micropython/ecran), [Entrées et sorties](/docs/software/micropython/io) et [Stockage](/docs/software/micropython/stockage) détaillent chaque classe, et [Reconnaître la carte](/docs/software/micropython/carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple.
 
 ## Le driver en bref
 
@@ -56,7 +58,7 @@ L'exemple Arduino équivalent est [Temperature](/docs/software/arduino/exemples/
 
 ## humidity {#humidity}
 
-**Ce qu'on observe** : `Humidity sensor: BME280` sur une V1c, puis l'humidité une fois par seconde, par exemple `45.2 %RH`.
+**Ce qu'on observe** : `Humidity sensor: BME280` sur une V1c, puis l'humidité et le point de rosée une fois par seconde, par exemple `45.2 %RH, dew point 10.8 C`.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/humidity.py
 
@@ -64,7 +66,9 @@ L'exemple Arduino équivalent est [Temperature](/docs/software/arduino/exemples/
 
 **Comment ça marche** : `Humidity` utilise le BME280 sur une V1c et le WSEN-HIDS sur une V1a ou une V1b ; il n'y a pas de second choix, le WSEN-PADS ne mesurant pas l'humidité. `read()` donne l'**humidité relative**, en % (`%RH`) : la quantité de vapeur d'eau dans l'air, rapportée au maximum que l'air peut contenir à sa température. Elle change donc avec la température, même sans apport d'eau. Comme pour la température, une lecture manquée (`nan`) n'écrit rien.
 
-L'exemple Arduino équivalent est [Humidity](/docs/software/arduino/exemples/steami-board#humidity).
+`dew_point()` donne le **point de rosée**, en degrés Celsius : la température à laquelle la vapeur d'eau de l'air commencerait à se déposer, comme la buée sur une vitre froide. La classe le calcule avec la formule de Magnus, la même sur les trois releases, à partir d'un nouveau `read()` et de la température de `Temperature`, calibration `tc` comprise. Quand l'une des deux manque, `dew_point()` renvoie `nan` et la ligne ne donne que l'humidité. Voir aussi [Le point de rosée](/docs/software/micropython/capteurs/environnement#le-point-de-rosée).
+
+Les exemples Arduino équivalents sont [Humidity](/docs/software/arduino/exemples/steami-board#humidity) et [DewPoint](/docs/software/arduino/exemples/steami-board#dewpoint).
 
 ## pressure {#pressure}
 
@@ -94,9 +98,30 @@ Quand rien n'est à portée, `read()` renvoie quand même un nombre, qui n'est p
 
 L'exemple Arduino équivalent est [Distance](/docs/software/arduino/exemples/steami-board#distance).
 
+## proximity {#proximity}
+
+**Ce qu'on observe** : `Proximity sensor: VL53L1X`, puis deux fois par seconde une jauge de 20 caractères et la proximité, de 0 à 254, par exemple `[##############......] 180 near`. La main qui s'approche du capteur remplit la jauge ; `near` s'ajoute sous 100 mm. Sans cible, ou au-delà de 255 mm, la ligne est `[....................]   0`.
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/proximity.py
+
+```
+
+**Comment ça marche** : `Proximity` utilise le même VL53L1X que `Distance`, avec le même pilote partagé, sur les trois releases. `read()` renvoie 255 moins la distance en millimètres, et 0 à 255 mm et au-delà : la valeur augmente quand la main s'approche. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas. `value * GAUGE_WIDTH // 255` donne le nombre de `#` de la jauge.
+
+`is_near()` refait une mesure et vaut `True` sous 100 mm ; `is_near(50)` change ce seuil. Voir aussi [Mesurer la proximité](/docs/software/micropython/capteurs/distance#mesurer-la-proximité).
+
+L'exemple Arduino équivalent est [Proximity](/docs/software/arduino/exemples/steami-board#proximity) ; il écrit la valeur sans jauge, cinq fois par seconde.
+
 ## battery {#battery}
 
-**Ce qu'on observe** : `Battery gauge: BQ27441`, puis chaque seconde la charge, la tension et le courant, par exemple `87 %, 3.95 V, 120 mA (charging)`. Le courant est positif pendant la charge, avec `(charging)` en fin de ligne.
+**Ce qu'on observe** : `Battery gauge: BQ27441`, puis chaque seconde deux lignes. La première donne la charge, la capacité restante sur la capacité de la batterie pleine, la tension et le courant ; la seconde, la santé de la batterie, sa température et le temps restant. Par exemple :
+
+```text
+87 %, 560/640 mAh, 3.95 V, 120 mA (charging)
+  health 98 %, 24.5 C, not discharging
+```
+
+Le courant est positif pendant la charge, avec `(charging)` en fin de ligne. Pendant la décharge, la seconde ligne finit par le temps restant, par exemple `5 h 12 min left`.
 
 Sans batterie, la console écrit `[STeaMi] Battery: the BQ27441 battery gauge (I2C 0x55) did not answer. Plug in a battery, then reset the board. (E10)`, puis `No battery gauge: no answer`, et plus rien ensuite. Brancher la batterie, puis relancer l'exemple.
 
@@ -108,7 +133,9 @@ Sans batterie, la console écrit `[STeaMi] Battery: the BQ27441 battery gauge (I
 
 **Comment ça marche** : `Battery` utilise la [jauge BQ27441](/docs/hardware/main-components/power/bq27441), présente sur les trois releases. La jauge est alimentée par la batterie : sans elle, elle ne répond pas. C'est pourquoi la boucle teste `is_available()` avant d'écrire : sans jauge, elle n'écrit rien.
 
-La jauge mesure elle-même la tension et le courant de la batterie, et en déduit la charge restante. `percent()` lit cette charge estimée, en % ; `voltage()` la tension, en volts ; `current()` le courant moyen, en milliampères. `is_charging()` refait une lecture du courant et renvoie `True` quand il est positif. Voir aussi [Batterie](/docs/software/micropython/capteurs/batterie).
+La jauge mesure elle-même la tension et le courant de la batterie, et en déduit la charge restante. `percent()` lit cette charge estimée, en % ; `voltage()` la tension, en volts ; `current()` le courant moyen, en milliampères. `is_charging()` refait une lecture du courant et renvoie `True` quand il est positif.
+
+`capacity()` donne la capacité restante, en mAh, et `full_capacity()` celle de la batterie pleine, telle que la jauge l'a apprise. `health()` compare la capacité de la batterie à celle d'une batterie neuve, en %, et `temperature()` donne la température mesurée par la jauge, en degrés Celsius. `minutes_left()` estime les minutes avant que la batterie soit vide, au courant moyen du moment, et renvoie `-1` quand elle ne se décharge pas : l'exemple écrit alors `not discharging`, sinon les heures et les minutes, `minutes // 60` et `minutes % 60`. Voir aussi [Batterie](/docs/software/micropython/capteurs/batterie).
 
 L'exemple Arduino équivalent est [Battery](/docs/software/arduino/exemples/steami-board#battery).
 
@@ -125,6 +152,22 @@ L'exemple Arduino équivalent est [Battery](/docs/software/arduino/exemples/stea
 `begin()` règle le capteur sur ±8 g, à 104 mesures par seconde. Sur la plage de ±2 g que le driver choisit seul, chaque axe plafonnerait à 2 g et une forte secousse serait en grande partie masquée : ±8 g laisse la place de la mesurer. `read()` renvoie les trois axes, `x, y, z = accelerometer.read()`, avec la calibration `ca` de la zone de configuration si elle existe. `strength()` refait une mesure et en calcule la norme, `√(x² + y² + z²)` ; `is_shaken()` en refait une troisième et vaut `True` au-dessus de 2 g. `SHAKEN` peut donc apparaître sur une ligne dont la norme affichée est inférieure à 2. Voir aussi [Mouvement](/docs/software/micropython/capteurs/mouvement).
 
 L'exemple Arduino équivalent est [Accelerometer](/docs/software/arduino/exemples/steami-board#accelerometer).
+
+## orientation {#orientation}
+
+**Ce qu'on observe** : `Accelerometer: ISM330DL`, puis une ligne chaque fois que l'orientation de la carte change. Posée à plat, écran vers le haut, la carte écrit `SCREEN_UP` ; retournée, `SCREEN_DOWN` ; dressée sur un bord, `TOP_EDGE_DOWN`, `BOTTOM_EDGE_DOWN`, `LEFT_EDGE_DOWN` ou `RIGHT_EDGE_DOWN`. Entre deux positions, ou secouée, elle écrit `MOVING`. Pendant une chute libre, `Falling!` s'écrit, plusieurs fois pour une même chute : laisser tomber la carte de quelques centimètres sur un coussin.
+
+Si l'accéléromètre ne répond pas, l'exemple écrit `No accelerometer: no answer` et s'arrête.
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/orientation.py
+
+```
+
+**Comment ça marche** : `orientation()` cherche un axe qui mesure plus de 0,75 g, c'est-à-dire la direction de la pesanteur, et renvoie la face ou le bord de la carte tourné vers le sol, sous forme de texte. Aucun axe ne dépasse 0,75 g quand la carte est inclinée entre deux positions ou secouée : `MOVING`. Grâce à `last`, l'exemple n'écrit une ligne que quand le texte change.
+
+`is_falling()` vaut `True` quand `strength()` passe sous 0,3 g : pendant une chute libre, l'accéléromètre ne mesure presque plus la pesanteur. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle mesure toutes les 10 ms pour ne pas la manquer, et une même chute écrit donc plusieurs lignes `Falling!`. `is_falling(0.5)` change le seuil. Voir aussi [Orientation et chute](/docs/software/micropython/capteurs/mouvement#orientation-et-chute).
+
+Les exemples Arduino équivalents sont [Orientation](/docs/software/arduino/exemples/steami-board#orientation) et [FreeFall](/docs/software/arduino/exemples/steami-board#freefall), qui compte les chutes.
 
 ## gyroscope {#gyroscope}
 
@@ -156,6 +199,24 @@ Un appui bref fait entre deux appels n'est pas perdu : A, B et MENU sont suivis 
 Si l'extenseur ne répond pas, la console écrit `[STeaMi] Buttons: the MCP23009E D-PAD expander (I2C 0x20) did not answer. The A, B and MENU buttons still work. (E10)`, puis `D-pad unavailable: no answer` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons](/docs/software/micropython/io#boutons).
 
 L'exemple Arduino équivalent est [Buttons](/docs/software/arduino/exemples/steami-board#buttons) ; il n'écrit pas de compte d'appuis.
+
+## led {#led}
+
+**Ce qu'on observe** : la LED RGB s'allume en rouge, en vert, en bleu, puis en jaune, cyan, magenta et blanc, une demi-seconde chacun, pendant que la console écrit le nom de chaque couleur : `red`, `green`, `blue`, `yellow`… Le bleu clignote ensuite trois fois, puis tout recommence. **Arrêter** éteint la LED.
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/led.py
+
+```
+
+**Comment ça marche** : `Led` pilote les trois broches de la LED RGB, `LED_RED`, `LED_GREEN` et `LED_BLUE`, câblées de la même façon sur les trois releases. Elle n'a pas de `begin()` : le premier appel sur une couleur met sa broche en sortie.
+
+- `on(couleur)` allume une couleur et laisse les autres comme elles sont : deux couleurs allumées ensemble se mélangent, le rouge et le vert donnent du jaune, les trois du blanc. Chaque couleur est allumée ou éteinte, sans intensité.
+- `off()` éteint les trois couleurs, et `off(couleur)` une seule.
+- `toggle(couleur)` inverse une couleur : six appels, séparés de 150 ms, font clignoter le bleu trois fois.
+
+`STEPS` donne chaque étape : son nom et ses couleurs, `Led.RED`, `Led.GREEN` ou `Led.BLUE`. Le bloc `finally` éteint la LED quand le programme est interrompu. Voir aussi [LEDs](/docs/software/micropython/io#leds).
+
+L'exemple Arduino équivalent est [Led](/docs/software/arduino/exemples/steami-board#led) ; il n'allume que les trois couleurs seules.
 
 ## magnetometer {#magnetometer}
 
@@ -190,6 +251,24 @@ L'exemple Arduino équivalent est [Magnetometer](/docs/software/arduino/exemples
 `direction()` refait une mesure et renvoie l'un des huit secteurs de 45° (`N`, `NE`, `E`…) : près d'une limite entre deux secteurs, la direction peut ne pas correspondre au cap écrit juste avant. L'exemple arrondit le cap au degré, puis le ramène sous 360 : 359,6 s'écrit 0. Si le capteur ne répond pas, `heading()` renvoie `nan` et l'exemple écrit `no heading`. La boucle lit le bouton et le temps comme dans [magnetometer](#magnetometer). La déclinaison magnétique et le cap d'une carte tenue inclinée sont décrits dans [Boussole](/docs/software/micropython/capteurs/boussole).
 
 L'exemple Arduino équivalent est [Compass](/docs/software/arduino/exemples/steami-board#compass).
+
+## compass_calibration {#compasscalibration}
+
+**Ce qu'on observe** : `Press A, then turn the board in every direction for 12 s.` Après un appui sur A, la console écrit `Calibrating...` : tourner lentement la carte dans tous les sens pendant 12 secondes. Elle écrit ensuite `Calibration saved: it is applied again after a reset.`, ou `Calibration not saved: turn the board more, or check the config zone.`, puis le cap deux fois par seconde, comme [compass](#compass), par exemple `273 deg W`.
+
+Cet exemple **modifie la carte** : il écrit la calibration de la boussole dans la zone de configuration du DAPLink (clé `cm`). Les autres réglages de la zone sont gardés.
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/compass_calibration.py confirm="Écrit la calibration de la boussole (clé cm) dans la zone de configuration du DAPLink ; les autres réglages de la zone sont gardés"
+
+```
+
+**Comment ça marche** : `buttons.wait_for_press()` attend un appui et renvoie le nom du bouton : la boucle `while` attend donc un appui sur A, et ignore les autres boutons. `compass.calibrate(12, save=True)` fait la même calibration que `calibrate(12)` dans [compass](#compass), puis l'enregistre dans la zone de configuration. Après un redémarrage, `Compass` et `Magnetometer` l'appliquent d'eux-mêmes, au premier usage : la boussole est juste sans nouvelle calibration.
+
+Avant d'écrire, la classe vérifie que chaque axe a assez varié pendant la mesure : sinon, rien n'est écrit et `calibrate()` renvoie `False`. Il renvoie aussi `False` sans zone de configuration, ou quand la zone ne se lit pas. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](/docs/software/micropython/capteurs/boussole#enregistrer-la-calibration) et [Calibrer la boussole](/docs/software/micropython/stockage#calibrer-la-boussole).
+
+Si le capteur ne répond pas, l'exemple écrit `No compass: no answer` et s'arrête.
+
+L'exemple Arduino équivalent est [CompassCalibration](/docs/software/arduino/exemples/steami-board#compasscalibration) ; le bouton B y calibre sans rien écrire.
 
 ## light {#light}
 
@@ -330,11 +409,35 @@ Si l'extenseur ne répond pas, le programme écrit `The MCP23009E expander (I2C 
 
 ```
 
-**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. Le programme prend l'extenseur partagé avec `Steami.mcp23009e()`, qui renvoie `None` s'il ne répond pas, puis crée deux broches avec la classe `MCP23009Pin` du driver `mcp23009e`, qui s'utilise comme `machine.Pin`. Les constantes `PAD_P24` et `PAD_P28` de la couche `steami` donnent le numéro de GPIO de chaque pad (voir [Pads de l'expandeur](/docs/software/micropython/io#pads-de-lexpandeur)).
+**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. La classe `Pad` les pilote à travers l'extenseur partagé de la carte, le même que celui du D-PAD. `Pad(PAD_P24)` et `Pad(PAD_P28)` créent un objet par pad ; les constantes `PAD_P24` et `PAD_P28` de la couche `steami` donnent le numéro de GPIO de chaque pad (voir [Pads de l'expandeur](/docs/software/micropython/io#pads-de-lexpandeur)).
 
-- P24 est une entrée avec résistance de tirage (`PULL_UP`) : il lit 1 en l'air, 0 relié à la masse.
-- P28 est une sortie, mise à 1 au départ. Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse mais n'en fournissent pas. C'est pourquoi la LED va du 3V3 au pad, et s'allume quand le pad est mis à 0.
+- `contact.begin()` vérifie que l'extenseur répond ; sinon, le programme s'arrête avec `raise SystemExit`.
+- `contact.set_input(pullup=True)` met P24 en entrée avec la résistance de tirage : il lit 1 en l'air, 0 relié à la masse.
+- `led.set_output()` met P28 en sortie, relâché (1). Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse mais n'en fournissent pas. C'est pourquoi la LED va du 3V3 au pad, et s'allume quand `led.write(0)` met le pad à 0.
 
 La boucle lit P24 toutes les 20 ms et n'agit que quand son état change, grâce à `last`, qui vaut `None` au départ : d'où la première ligne. `tone(880, 100)` joue un la à 880 Hz pendant 100 ms sans bloquer le programme (voir [Buzzer](/docs/software/micropython/io#buzzer)). Le bloc `try` … `finally` coupe le buzzer et remet P28 à 1, ce qui éteint la LED, quand le programme est interrompu, par Ctrl-C ou par le bouton **Arrêter**.
 
-Les exemples STEAMI_BOARD de la bibliothèque Arduino n'ont pas d'équivalent de cet exemple.
+L'exemple Arduino équivalent est [Pads](/docs/software/arduino/exemples/steami-board#pads).
+
+## usb_file {#usbfile}
+
+**Ce qu'on observe** : la console écrit toutes les 10 secondes la ligne ajoutée au fichier du disque USB : les secondes écoulées depuis le démarrage, puis la température, séparées par une virgule, par exemple `20,23.45`. Pour effacer d'abord le fichier, maintenir le bouton A enfoncé au lancement : la console écrit `Button A held: erasing the file.`, et le fichier recommence par l'en-tête `seconds,temperature_c`.
+
+Pour lire le fichier, débrancher la carte, et aussi la batterie si elle est branchée, puis la rebrancher : le lecteur **STEAMI** montre alors `TEMP.CSV`, à ouvrir dans un tableur.
+
+Cet exemple **modifie la carte** : il nomme le fichier du disque USB `TEMP.CSV` et y ajoute une ligne toutes les 10 secondes, après ce qu'il contient déjà ; bouton A maintenu au démarrage, il en efface d'abord tout le contenu.
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/usb_file.py confirm="Nomme le fichier du disque USB TEMP.CSV et y ajoute une ligne toutes les 10 secondes ; bouton A maintenu au démarrage, efface d'abord tout son contenu"
+
+```
+
+**Comment ça marche** : `UsbFile` écrit dans le fichier que le DAPLink garde dans sa flash externe et montre sur le lecteur **STEAMI**, sur les trois releases. Il n'y a qu'un fichier : ce que les autres programmes y ont écrit reste, et les lignes de l'exemple s'ajoutent après.
+
+- `usb_file.begin()` vérifie que le pont I²C du DAPLink répond ; sinon, l'exemple écrit `No USB file:` suivi de la raison, et s'arrête.
+- `set_name("TEMP", "CSV")` renomme le fichier, sans toucher à son contenu.
+- `Buttons().is_pressed("A")` lit le bouton A une seule fois, au démarrage. S'il est enfoncé, `clear()` efface le contenu, puis `write_line()` écrit l'en-tête.
+- `write_line(line)` ajoute une ligne et renvoie `True`, ou `False` quand l'écriture échoue, par exemple quand le fichier est plein : l'exemple écrit alors `Write failed (flash full?).`
+
+L'écriture prend environ 6 ms par octet. `ticks_diff(ticks_ms(), start_ms) // 1000` compte les secondes écoulées depuis le démarrage. Le lecteur montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](/docs/software/micropython/stockage#le-fichier-du-disque-usb).
+
+L'exemple Arduino équivalent est [UsbFile](/docs/software/arduino/exemples/steami-board#usbfile) ; il efface le fichier à chaque démarrage et s'arrête après une minute.

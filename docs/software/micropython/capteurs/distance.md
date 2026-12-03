@@ -32,6 +32,33 @@ while True:
 
 Le VL53L1X mesure la distance de l'objet le plus proche en face de lui. `read()` donne la distance en millimètres, et `cm()` en centimètres. `read()` renvoie `-1`, et `cm()` renvoie `nan`, quand le capteur ne répond pas ou ne donne pas de résultat. Une vraie distance de 0 mm se lit aussi `-1`. Le capteur ne signale pas toujours une cible hors de portée : `read()` peut alors renvoyer un nombre de millimètres qui n'est pas une mesure fiable.
 
+## Mesurer la proximité
+
+```python run
+from time import sleep_ms
+
+from steami import Proximity
+
+proximite = Proximity()
+
+if not proximite.begin():
+    print("Pas de capteur de distance :", proximite.error())
+
+while True:
+    valeur = proximite.read()
+    if proximite.is_near():
+        print(valeur, "proche")
+    else:
+        print(valeur)
+    sleep_ms(200)
+```
+
+`Proximity` lit le même VL53L1X que `Distance`, avec le même pilote partagé, sur les trois releases. `read()` donne un nombre de 0 à 255 qui augmente quand un objet s'approche : 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254, à 1 mm. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
+
+`is_near()` vaut `True` quand une cible est à moins de 100 mm ; `is_near(50)` change ce seuil, en millimètres. Il vaut `False` quand le capteur ne voit pas de cible ou ne répond pas. Comme pour `Distance`, chaque appel fait sa propre mesure : la valeur affichée et le mot `proche` viennent de deux mesures.
+
+Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son pilote (voir [Lumière, couleur et gestes](./lumiere#avec-le-pilote-apds-9960)). L'exemple [`proximity.py`](../exemples/steami-board#proximity) affiche une jauge de proximité.
+
 ## Avec le pilote VL53L1X
 
 Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)).

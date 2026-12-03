@@ -16,9 +16,11 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les vingt-cinq autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
+Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les trente-trois autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Tous, sauf **Drawing**, **WeatherStation** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…** et **WeatherStation** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
+
+Deux exemples **modifient la carte** : **CompassCalibration** écrit la calibration de la boussole dans la zone de configuration du DAPLink, et **UsbFile** efface puis réécrit le fichier du disque USB. Leur bouton **Téléverser** demande d'abord une confirmation.
 
 ## Le driver en bref
 
@@ -60,6 +62,20 @@ Chaque appel de lecture interroge le composant : deux appels à la suite, comme 
 
 <EssayerExemple id="STEAMI_BOARD/Humidity" />
 
+## DewPoint {#dewpoint}
+
+**Ce qu'on observe** : `Humidity sensor: BME280` sur une V1c, puis chaque seconde l'humidité et le point de rosée, par exemple `45.2 %RH, dew point 10.8 C`.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/DewPoint/DewPoint.ino
+
+```
+
+**Comment ça marche** : le **point de rosée** est la température à laquelle la vapeur d'eau de l'air commencerait à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air paraît humide. `dewPoint()` de `SteamiHumidity` le calcule en degrés Celsius, avec la formule de Magnus, à partir de la température et de l'humidité d'une même mesure du capteur d'humidité : le BME280 sur une V1c, le WSEN-HIDS sur une V1a ou une V1b. La formule est la même sur les trois releases.
+
+`read()` et `dewPoint()` font chacun leur mesure. La boucle teste `isAvailable()` avant d'écrire : sans capteur, elle n'écrit rien ; une lecture manquée s'écrit `nan`. Voir aussi [Le point de rosée](../capteurs/environnement#le-point-de-rosée).
+
+<EssayerExemple id="STEAMI_BOARD/DewPoint" />
+
 ## Pressure {#pressure}
 
 **Ce qu'on observe** : `Pressure sensor: BME280` sur une V1c, puis chaque seconde la pression et l'altitude qu'on en déduit, par exemple `1008.4 hPa, 41 m`.
@@ -88,9 +104,23 @@ Quand rien n'est à portée, `read()` renvoie quand même un nombre, qui n'est p
 
 <EssayerExemple id="STEAMI_BOARD/Distance" />
 
+## Proximity {#proximity}
+
+**Ce qu'on observe** : `Proximity sensor: VL53L1X`, puis cinq fois par seconde la proximité, de 0 à 254, par exemple `proximity 180 near`. La valeur augmente quand la main s'approche du capteur ; `near` s'ajoute sous 100 mm. Sans cible, ou au-delà de 255 mm, la ligne est `proximity 0`.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Proximity/Proximity.ino
+
+```
+
+**Comment ça marche** : `SteamiProximity` utilise le même VL53L1X que `SteamiDistance`, avec le même driver partagé, sur les trois releases. `read()` renvoie 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, comme pour `SteamiDistance`, la plus grande valeur lue est 254. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
+
+`isNear()` refait une mesure et vaut `true` sous 100 mm ; `isNear(50)` change ce seuil. Voir aussi [Mesurer la proximité](../capteurs/distance#mesurer-la-proximité).
+
+<EssayerExemple id="STEAMI_BOARD/Proximity" />
+
 ## Battery {#battery}
 
-**Ce qu'on observe** : `Battery gauge: BQ27441`, puis chaque seconde la charge, la tension et le courant, par exemple `87 %, 3.95 V, 120 mA (charging)`. Le courant est positif pendant la charge, avec `(charging)` en fin de ligne.
+**Ce qu'on observe** : `Battery gauge: BQ27441`, puis chaque seconde une ligne avec la charge, la tension, le courant, la capacité restante sur la capacité de la batterie pleine, la santé de la batterie, sa température et le temps restant, par exemple `87 %, 3.95 V, 120 mA (charging), 560 / 640 mAh, health 98 %, 24.5 C, -1 min left`. Le courant est positif pendant la charge, avec `(charging)` après lui ; le temps restant vaut alors `-1`.
 
 Sans batterie, la console écrit `[STeaMi] SteamiBattery: the BQ27441 battery gauge (I2C 0x55) did not answer. Plug in a battery, then reset the board. (E10)`, puis `No battery gauge: no answer`, et plus rien ensuite. Brancher la batterie, puis appuyer sur le bouton Reset.
 
@@ -102,7 +132,9 @@ Sans batterie, la console écrit `[STeaMi] SteamiBattery: the BQ27441 battery ga
 
 **Comment ça marche** : `SteamiBattery` utilise la [jauge BQ27441](/docs/hardware/main-components/power/bq27441), présente sur les trois releases. La jauge est alimentée par la batterie : sans elle, elle ne répond pas. C'est pourquoi la boucle teste `isAvailable()` avant d'écrire : sans jauge, elle n'écrit rien.
 
-La jauge mesure elle-même la tension et le courant de la batterie, et en déduit la charge restante. `percent()` lit cette charge estimée, en % ; `voltage()` la tension, en volts ; `current()` le courant moyen, en milliampères. `isCharging()` refait une lecture du courant et renvoie `true` quand il est positif. Voir aussi [Batterie](../capteurs/batterie).
+La jauge mesure elle-même la tension et le courant de la batterie, et en déduit la charge restante. `percent()` lit cette charge estimée, en % ; `voltage()` la tension, en volts ; `current()` le courant moyen, en milliampères. `isCharging()` refait une lecture du courant et renvoie `true` quand il est positif.
+
+`capacity()` donne la capacité restante, en mAh, et `fullCapacity()` celle de la batterie pleine, telle que la jauge l'a apprise. `health()` compare `fullCapacity()` à la capacité d'une batterie neuve, en %, et `temperature()` donne la température mesurée par la jauge, en degrés Celsius. `minutesLeft()` estime les minutes avant que la batterie soit vide, au courant moyen du moment, et renvoie `-1` quand elle ne se décharge pas : en charge, ou pleine sur l'USB. Voir aussi [Batterie](../capteurs/batterie).
 
 <EssayerExemple id="STEAMI_BOARD/Battery" />
 
@@ -119,6 +151,34 @@ La jauge mesure elle-même la tension et le courant de la batterie, et en dédui
 `begin()` règle le capteur sur ±8 g, à 104 mesures par seconde. Sur la plage de ±2 g que le driver choisit seul, chaque axe plafonnerait à 2 g et une forte secousse serait en grande partie masquée : ±8 g laisse la place de la mesurer. `read()` renvoie les trois axes dans un `SteamiVector`, avec la calibration `ca` de la zone de configuration si elle existe. `strength()` refait une mesure et en calcule la norme, `√(x² + y² + z²)` ; `isShaken()` en refait une troisième et vaut `true` au-dessus de 2 g. `SHAKEN` peut donc apparaître sur une ligne dont la norme affichée est inférieure à 2. Voir aussi [Mouvement](../capteurs/mouvement).
 
 <EssayerExemple id="STEAMI_BOARD/Accelerometer" />
+
+## Orientation {#orientation}
+
+**Ce qu'on observe** : une ligne chaque fois que l'orientation de la carte change. Posée à plat, écran vers le haut, la carte écrit `SCREEN_UP` ; retournée, `SCREEN_DOWN` ; dressée sur un bord, `TOP_EDGE_DOWN`, `BOTTOM_EDGE_DOWN`, `LEFT_EDGE_DOWN` ou `RIGHT_EDGE_DOWN`. Entre deux positions, ou secouée, elle écrit `MOVING`. Tourner la carte lentement.
+
+Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no answer` après le message `E10`, et plus rien ensuite : `orientation()` renvoie alors un texte vide, égal au texte de départ.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Orientation/Orientation.ino
+
+```
+
+**Comment ça marche** : `orientation()` cherche un axe qui mesure plus de 0,75 g, c'est-à-dire la direction de la pesanteur, et renvoie la face ou le bord de la carte tourné vers le sol, sous forme de texte. Aucun axe ne dépasse 0,75 g quand la carte est inclinée entre deux positions ou secouée : `MOVING`. La boucle compare le texte au précédent avec `strcmp()` et n'écrit une ligne que quand il change. Garder le pointeur `last` est sûr : les textes renvoyés sont des constantes du driver. Voir aussi [Orientation et chute](../capteurs/mouvement#orientation-et-chute).
+
+<EssayerExemple id="STEAMI_BOARD/Orientation" />
+
+## FreeFall {#freefall}
+
+**Ce qu'on observe** : à chaque chute libre de la carte, le buzzer bipe et la console écrit le numéro de la chute : `Fall 1`, `Fall 2`… Laisser tomber la carte de quelques centimètres sur un coussin. Rien ne s'écrit tant que la carte ne tombe pas.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/FreeFall/FreeFall.ino
+
+```
+
+**Comment ça marche** : au repos, l'accéléromètre mesure la pesanteur, 1 g ; pendant une chute libre, il ne mesure presque plus rien. `isFalling()` vaut `true` quand `strength()` passe sous 0,3 g ; `isFalling(0.5)` change ce seuil. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle mesure toutes les 5 ms pour ne pas la manquer. `falling` retient l'état précédent : la chute ne compte qu'une fois, au moment où `isFalling()` passe à `true`. `tone(SPEAKER, 1760, 150)` joue un la aigu pendant 150 ms sans bloquer la boucle.
+
+Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no answer`, et `isFalling()` renvoie toujours `false`.
+
+<EssayerExemple id="STEAMI_BOARD/FreeFall" />
 
 ## Gyroscope {#gyroscope}
 
@@ -147,6 +207,45 @@ La jauge mesure elle-même la tension et le courant de la batterie, et en dédui
 Si l'extenseur ne répond pas, la console écrit `D-PAD unavailable: no answer` après le message `E10` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons et D-PAD](../io#boutons-et-d-pad).
 
 <EssayerExemple id="STEAMI_BOARD/Buttons" />
+
+## Led {#led}
+
+**Ce qu'on observe** : `RGB LED: red, green, blue, then blue blinks.`, puis la LED RGB s'allume en rouge, en vert et en bleu, une demi-seconde chacun, pendant que la console écrit `red`, `green` et `blue`. Le bleu clignote ensuite quatre fois, la LED s'éteint une demi-seconde, puis tout recommence.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Led/Led.ino
+
+```
+
+**Comment ça marche** : `SteamiLed` pilote les trois broches de la LED RGB, `LED_RED`, `LED_GREEN` et `LED_BLUE`, câblées de la même façon sur les trois releases. Elle n'a pas de `begin()` : le premier appel met les trois broches en sortie.
+
+- `on(couleur)` allume une couleur et laisse les autres comme elles sont : deux couleurs allumées ensemble se mélangent, le rouge et le bleu donnent du magenta. Chaque couleur est allumée ou éteinte, sans intensité.
+- `off(couleur)` éteint une couleur, et `off()` les trois.
+- `toggle(couleur)` inverse une couleur : huit appels, séparés de 150 ms, font clignoter le bleu quatre fois.
+
+Les couleurs sont `SteamiLed::RED`, `SteamiLed::GREEN` et `SteamiLed::BLUE`, de type `SteamiLed::Color`. Voir aussi [LEDs](../io#leds).
+
+<EssayerExemple id="STEAMI_BOARD/Led" />
+
+## Pads {#pads}
+
+**Ce qu'on observe** : la console écrit d'abord `P24 open: LED off`. Quand le fil à pince crocodile relie P24 à la masse, la LED branchée sur P28 s'allume, le buzzer fait un bip bref et la console écrit `P24 grounded: LED on` ; quand le contact cesse, la LED s'éteint et la console écrit `P24 open: LED off`. Rien ne s'écrit tant que l'état ne change pas.
+
+Si l'extenseur ne répond pas, la console écrit `No pad expander: no answer` après le message `E10`, et plus rien ensuite.
+
+**Matériel** : une LED en série avec une résistance de 220 Ω, entre le 3V3 (anode) et P28 (cathode), et un fil à pince crocodile qui relie P24 à un pad GND.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Pads/Pads.ino
+
+```
+
+**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. `SteamiPad` les pilote à travers l'extenseur partagé de la carte, le même que celui de `SteamiButtons`. `SteamiPad contact(STEAMI_PAD_P24);` et `SteamiPad light(STEAMI_PAD_P28);` créent un objet par pad (voir [Pads](../io#pads)).
+
+- `contact.setInput(true)` met P24 en entrée avec la résistance de tirage : il lit 1 en l'air, 0 relié à la masse. Il renvoie `false` si l'extenseur ne répond pas : `setup()` s'arrête alors, et `loop()`, qui teste `isAvailable()`, ne fait rien.
+- `light.write(true)` met P28 en sortie, relâché. Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse mais n'en fournissent pas. C'est pourquoi la LED va du 3V3 au pad, et s'allume quand `write(false)` met le pad à 0.
+
+La boucle lit P24 toutes les 20 ms et n'agit que quand son état change, grâce à `last`, qui vaut `-1` au départ : d'où la première ligne. `tone(SPEAKER, 880, 100)` joue un la à 880 Hz pendant 100 ms sans bloquer la boucle.
+
+<EssayerExemple id="STEAMI_BOARD/Pads" />
 
 ## Magnetometer {#magnetometer}
 
@@ -181,6 +280,27 @@ La boucle ne s'endort pas une demi-seconde : elle lit le bouton toutes les 5 ms 
 Comme dans [Magnetometer](#magnetometer), la boucle lit le bouton toutes les 5 ms environ et n'écrit le cap que si 500 ms se sont écoulées depuis la ligne précédente : la calibration commence dès l'appui sur MENU. D'après le code de la bibliothèque, une tape brève faite entre deux lectures est retrouvée à la lecture suivante (voir [Les appuis brefs entre deux appels](../io#les-appuis-brefs-entre-deux-appels)).
 
 <EssayerExemple id="STEAMI_BOARD/Compass" />
+
+## CompassCalibration {#compasscalibration}
+
+**Ce qu'on observe** : `Press A to calibrate and save, B to calibrate without saving.`, puis chaque seconde le cap, comme [Compass](#compass), par exemple `273 deg W`. Après un appui sur A ou sur B, la console écrit `Calibrating for 12 s: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes. Elle écrit ensuite, après A, `Calibration saved: it stays after a reset.`, ou `Not saved: the board was not turned enough, or the config zone could not be written.` ; après B, `Calibration done (in RAM only).`
+
+Cet exemple **modifie la carte** : un appui sur A écrit la calibration de la boussole dans la zone de configuration du DAPLink (clé `cm`). La zone est effacée puis réécrite ; ses autres réglages sont gardés.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/CompassCalibration/CompassCalibration.ino
+
+```
+
+**Comment ça marche** : `compass.calibrate(12, save)` fait la même calibration que `calibrate(12)` dans [Compass](#compass). Avec `save` à `true`, il l'enregistre ensuite dans la zone de configuration : après un redémarrage, `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'eux-mêmes dans `begin()`, et la boussole est juste sans nouvelle calibration. Avec `false`, la calibration reste en mémoire vive jusqu'au redémarrage.
+
+Avant d'écrire, la bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, rien n'est écrit et `calibrate()` renvoie `false`. Il renvoie aussi `false` sans zone de configuration, ou quand la zone ne se lit pas. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration).
+
+La boucle lit les boutons toutes les 5 ms environ, et n'écrit le cap que si une seconde s'est écoulée depuis la ligne précédente. Si le capteur ne répond pas, la console écrit `No compass: no answer`, et le cap ne s'écrit pas.
+
+<EssayerExemple
+  id="STEAMI_BOARD/CompassCalibration"
+  confirmation="Un appui sur A écrit la calibration de la boussole (clé cm) dans la zone de configuration du DAPLink : la zone est effacée puis réécrite, ses autres réglages sont gardés."
+/>
 
 ## Light {#light}
 
@@ -629,3 +749,29 @@ La boucle parcourt ensuite toutes les fonctions de la carte, sauf l'écran. Pour
 Quand une classe répond `no answer`, cet exemple montre quel composant ne répond pas. Le `#define STEAMI_BOARD_V1C`, en commentaire en tête du code, force la release une fois décommenté (voir [Forcer la release](../carte#forcer-la-release)) : le programme téléversé depuis cette page ne le contient pas. Il est placé avant les `#include` : un `#define` placé après `#include <STeaMi.h>` serait ignoré sans message.
 
 <EssayerExemple id="STEAMI_BOARD/BoardInfo" />
+
+## UsbFile {#usbfile}
+
+**Ce qu'on observe** : `Erasing TEMP.CSV...`, puis toutes les 5 secondes, pendant une minute, la ligne ajoutée au fichier du disque USB : les secondes écoulées depuis le démarrage, puis la température, séparées par une virgule, par exemple `7,23.45`. Après douze lignes, la console écrit `Done: unplug and replug the board, then open TEMP.CSV.`, et le programme ne fait plus rien.
+
+Débrancher alors la carte, et aussi la batterie si elle est branchée, puis la rebrancher : le disque USB montre `TEMP.CSV`, à ouvrir dans un tableur. Si le pont du DAPLink ne répond pas, la console écrit `The DAPLink bridge does not answer: nothing written.`
+
+Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du disque USB `TEMP.CSV`, en efface tout le contenu, puis y écrit l'en-tête et douze lignes.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/UsbFile/UsbFile.ino
+
+```
+
+**Comment ça marche** : `SteamiUsbFile` écrit dans le fichier que le DAPLink garde dans sa flash externe et montre sur le disque USB, sur les trois releases. Il n'y a qu'un fichier : l'exemple efface ce que les autres programmes y ont écrit.
+
+- `file.begin()` vérifie que le pont I²C du DAPLink répond.
+- `setName("TEMP", "CSV")` renomme le fichier, sans toucher à son contenu.
+- `clear()` efface le contenu et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein.
+- `writeLine(line)` ajoute une ligne et renvoie `false` quand elle n'a pas été écrite en entier, par exemple quand le fichier est plein.
+
+`written` compte les lignes écrites, et vaut `-1` quand le fichier n'est pas prêt : `loop()` ne fait alors rien. `dtostrf()` écrit la température avec deux décimales, que `snprintf()` ne sait pas écrire avec le cœur STM32. L'écriture prend environ 6 ms par octet. Le disque montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../stockage#fichier-sur-le-disque-usb).
+
+<EssayerExemple
+  id="STEAMI_BOARD/UsbFile"
+  confirmation="Renomme le fichier du disque USB de la carte en TEMP.CSV, efface tout son contenu, puis y écrit 13 lignes dans la mémoire flash externe, à chaque démarrage du programme."
+/>

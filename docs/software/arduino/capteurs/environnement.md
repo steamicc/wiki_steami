@@ -11,7 +11,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Pression, humidité et température
 
-Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
+Les croquis de cette page, sauf l'exemple **DewPoint**, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** sous un croquis envoie sur la carte le programme compilé. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
@@ -30,6 +30,20 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 La calibration de la température enregistrée dans la zone de configuration du DAPLink est appliquée au démarrage (voir [Calibrations](../carte#calibrations)). `temperature.setOffset(-0.5)` ajoute en plus un décalage, en °C, à chaque `read()` de cet objet.
 
 `altitude()` donne l'altitude en mètres avec la pression standard au niveau de la mer, 1013,25 hPa. Pour une meilleure estimation, lui passer la pression du jour, ramenée au niveau de la mer : `pression.altitude(1020.0)`. La formule est la même sur toutes les releases.
+
+## Le point de rosée
+
+Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → DewPoint** dans l'Arduino IDE, écrit ses messages en anglais :
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/DewPoint/DewPoint.ino
+
+```
+
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board#dewpoint), qui le présente en détail.
+
+Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide. `dewPoint()` de `SteamiHumidity` le calcule en °C, avec la formule de Magnus, la même sur les trois releases, à partir de la température et de l'humidité d'une même mesure du capteur d'humidité : le BME280 sur une V1c, le WSEN-HIDS sur une V1a ou une V1b.
+
+`dewPoint()` renvoie `NAN` quand le capteur ne répond pas ou qu'une lecture échoue.
 
 ## Avec les drivers WSEN-PADS, WSEN-HIDS et BME280
 

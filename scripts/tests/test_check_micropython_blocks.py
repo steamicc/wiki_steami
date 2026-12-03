@@ -192,6 +192,12 @@ class TestDestructifs(unittest.TestCase):
             "board = Steami()\ncfg = board.config()\ncfg.save()\n": "cfg.save",
             # config_zone.py : fonctions locales qui parlent au DAPLink en I2C brut.
             "def clear_config():\n    i2c.writeto(0x3B, bytearray([0x32]))\nclear_config()\n": "clear_config",
+            # UsbFile de la couche steami : le fichier du disque USB.
+            'fichier = UsbFile()\nfichier.set_name("TEMP")\n': "fichier.set_name",
+            "fichier = UsbFile()\nfichier.clear()\n": "fichier.clear",
+            # calibrate(…, save=True) de Compass et Magnetometer : la zone de configuration.
+            "Compass().calibrate(12, save=True)\n": "Compass().calibrate",
+            "boussole.calibrate(12, True)\n": "boussole.calibrate",
         }
         for code, appel in cas.items():
             operations = self.detecter(code)
@@ -208,6 +214,9 @@ class TestDestructifs(unittest.TestCase):
             "from machine import UART\n"
             'UART(1).write(b"x")\n'
             "screen.save()\n"
+            "boussole.calibrate(12)\n"
+            "boussole.calibrate(12, save=False)\n"
+            "liste.clear()\n"
         )
         self.assertEqual(self.detecter(code), [])
 
@@ -257,6 +266,8 @@ ATTENDUS_AU_TAG_EPINGLE = {
     "steami_config/examples/calibrate_temperature.py",
     "steami_config/examples/erase_config.py",
     "steami_config/examples/populate_demo_config.py",
+    "steami/examples/compass_calibration.py",
+    "steami/examples/usb_file.py",
     "wsen-hids/examples/data_logger.py",
     "wsen-pads/examples/weather_station.py",
 }

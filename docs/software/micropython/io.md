@@ -5,7 +5,7 @@ sidebar_position: 7
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore frequence duree deinit -->
+<!-- cspell:ignore frequence duree deinit pullup -->
 
 # Entrées et sorties en MicroPython
 
@@ -19,14 +19,14 @@ Sur cette page :
 
 ## Ce qui est sur la carte
 
-| Élément                                          | En MicroPython                                    | Broches                                                                  |
-| ------------------------------------------------ | ------------------------------------------------- | ------------------------------------------------------------------------ |
-| [Boutons A, B et MENU](#boutons)                 | `steami.Buttons`, ou `machine.Pin`                | `A_BUTTON` (PA7), `B_BUTTON` (PA8), `MENU_BUTTON` (PA0)                  |
-| [D-PAD (UP, DOWN, LEFT, RIGHT)](#boutons)        | `steami.Buttons`, ou le driver `mcp23009e`        | GP7, GP5, GP6 et GP4 de l'expandeur MCP23009E                            |
-| [LED RGB et LED Bluetooth](#leds)                | `machine.Pin`                                     | `LED_RED` (PC12), `LED_GREEN` (PC11), `LED_BLUE` (PC10), `LED_BLE` (PH3) |
-| [Buzzer](#buzzer)                                | `steami.tone()` et `steami.no_tone()`             | `SPEAKER` (PA11)                                                         |
-| [Pads P24, P25, P28 et P29](#pads-de-lexpandeur) | `MCP23009Pin` et les constantes `steami.PAD_P24`… | GP2, GP3, GP0 et GP1 de l'expandeur MCP23009E                            |
-| [Connecteur edge](#broches-du-connecteur-edge)   | `machine.Pin`, `machine.ADC`, `machine.PWM`       | `P0` à `P16`                                                             |
+| Élément                                          | En MicroPython                              | Broches                                                                  |
+| ------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------ |
+| [Boutons A, B et MENU](#boutons)                 | `steami.Buttons`, ou `machine.Pin`          | `A_BUTTON` (PA7), `B_BUTTON` (PA8), `MENU_BUTTON` (PA0)                  |
+| [D-PAD (UP, DOWN, LEFT, RIGHT)](#boutons)        | `steami.Buttons`, ou le driver `mcp23009e`  | GP7, GP5, GP6 et GP4 de l'expandeur MCP23009E                            |
+| [LED RGB et LED Bluetooth](#leds)                | `steami.Led` (LED RGB), ou `machine.Pin`    | `LED_RED` (PC12), `LED_GREEN` (PC11), `LED_BLUE` (PC10), `LED_BLE` (PH3) |
+| [Buzzer](#buzzer)                                | `steami.tone()` et `steami.no_tone()`       | `SPEAKER` (PA11)                                                         |
+| [Pads P24, P25, P28 et P29](#pads-de-lexpandeur) | `steami.Pad`, ou le driver `mcp23009e`      | GP2, GP3, GP0 et GP1 de l'expandeur MCP23009E                            |
+| [Connecteur edge](#broches-du-connecteur-edge)   | `machine.Pin`, `machine.ADC`, `machine.PWM` | `P0` à `P16`                                                             |
 
 Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds), celles du connecteur dans [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector).
 
@@ -302,7 +302,36 @@ Ce code lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des 
 
 ## LEDs
 
-La couche `steami` n'a pas de classe pour les LEDs : elles se pilotent avec `machine.Pin`, en sortie. Elles sont actives à l'état haut : `value(1)` ou `on()` allume, `value(0)` ou `off()` éteint.
+La classe `Led` de la couche `steami` pilote la LED RGB, sur les trois releases :
+
+```python run
+from time import sleep_ms
+
+from steami import Led
+
+led = Led()
+
+try:
+    for couleur in (Led.RED, Led.GREEN, Led.BLUE):
+        led.on(couleur)
+        sleep_ms(500)
+        led.off(couleur)
+    for _ in range(6):
+        led.toggle(Led.BLUE)  # trois clignotements
+        sleep_ms(150)
+finally:
+    led.off()
+```
+
+- `on(couleur)` allume une couleur, et laisse les deux autres comme elles sont : deux couleurs allumées ensemble se mélangent (le rouge et le vert donnent du jaune, les trois du blanc) ;
+- `off(couleur)` éteint une couleur, et `off()` éteint les trois ;
+- `toggle(couleur)` allume une couleur éteinte, ou éteint une couleur allumée.
+
+Les couleurs se nomment `Led.RED`, `Led.GREEN` et `Led.BLUE`, qui valent les textes `"RED"`, `"GREEN"` et `"BLUE"` ; un autre nom lève une erreur `ValueError`. Chaque couleur est allumée ou éteinte, sans intensité. `Led` n'a pas de `begin()` : créer l'objet ne touche pas à la carte, et le premier appel sur une couleur met sa broche en sortie. Tous les objets `Led` pilotent les mêmes trois broches. L'exemple [`led.py`](./exemples/steami-board#led) affiche les sept couleurs que donnent les trois canaux.
+
+### Avec les broches
+
+La LED RGB et la LED bleue Bluetooth se pilotent aussi avec `machine.Pin`, en sortie. Elles sont actives à l'état haut : `value(1)` ou `on()` allume, `value(0)` ou `off()` éteint.
 
 | Nom de broche | LED                  | Broche du STM32WB55 |
 | ------------- | -------------------- | ------------------- |
@@ -382,7 +411,7 @@ Le buzzer est piloté en PWM par le canal 4 du timer 1 du microcontrôleur, cré
 
 ## Pads de l'expandeur
 
-Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'expandeur MCP23009E. Ils se pilotent avec la classe `MCP23009Pin` du driver `mcp23009e`, qui s'utilise comme `machine.Pin`, sur l'expandeur partagé `Steami.mcp23009e()`. Les constantes de la couche `steami` donnent le numéro de GPIO de chaque pad ([const.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/steami/const.py)) :
+Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'expandeur MCP23009E. Ils se pilotent avec la classe `Pad` de la couche `steami`, qui utilise l'expandeur partagé avec `Buttons`. Chaque pad se désigne par une constante de la couche `steami`, qui donne son numéro de GPIO ([const.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/steami/const.py)) :
 
 | Pad | Constante | GPIO de l'expandeur |
 | --- | --------- | ------------------- |
@@ -391,7 +420,15 @@ Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broch
 | P24 | `PAD_P24` | GP2                 |
 | P25 | `PAD_P25` | GP3                 |
 
-Les sorties de l'expandeur sont à drain ouvert : elles tirent le courant vers la masse (25 mA au plus par broche) mais n'en fournissent pas. Une LED se branche donc entre le 3V3 et le pad, et s'allume quand le pad est mis à 0. En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage : le pad lit 1 en l'air, 0 relié à la masse.
+Les sorties de l'expandeur sont à drain ouvert : elles tirent le courant vers la masse (25 mA au plus par broche) mais n'en fournissent pas. Une LED se branche donc entre le 3V3 et le pad, et s'allume quand le pad est mis à 0.
+
+- `Pad(PAD_P24)` crée l'objet d'un pad, sans toucher à la carte ; une autre valeur que les quatre constantes lève une erreur `ValueError`. Au démarrage de la carte, chaque pad est une entrée.
+- `set_input()` met le pad en entrée, avec la résistance de tirage de l'expandeur : il lit 1 en l'air, 0 relié à la masse. `set_input(pullup=False)` la retire.
+- `set_output()` met le pad en sortie, relâché (1) : une LED branchée depuis le 3V3 reste éteinte jusqu'au premier `write(0)`.
+- `read()` lit le niveau du pad, 0 ou 1.
+- `write(0)` tire le pad vers la masse, `write(1)` le relâche. Sur un pad en entrée, `write()` ne fait rien.
+
+Si l'expandeur ne répond pas, `begin()` renvoie `False`, `read()` renvoie 0 et les autres méthodes ne font rien.
 
 Ce programme de la bibliothèque allume une LED branchée sur P28 tant que P24 est relié à la masse, et fait un bip bref (100 ms) à chaque contact. Câblage : une LED en série avec une résistance de 220 Ω, entre le 3V3 (anode) et P28 (cathode), et un fil à pince crocodile entre P24 et un pad GND.
 
@@ -399,7 +436,34 @@ Ce programme de la bibliothèque allume une LED branchée sur P28 tant que P24 e
 
 ```
 
-`Steami.mcp23009e()` renvoie `None` si l'expandeur ne répond pas : le programme s'arrête alors avec un message. Sans câblage, il affiche `P24 open: LED off` et attend. Le pad repasse à 1 à la fin (`finally`), ce qui éteint la LED.
+Si l'expandeur ne répond pas, le programme s'arrête avec un message. Sans câblage, il affiche `P24 open: LED off` et attend. Le pad repasse à 1 à la fin (`finally`), ce qui éteint la LED.
+
+### Les pads avec le driver `mcp23009e`
+
+Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s'utilise comme `machine.Pin`, sur l'expandeur partagé `Steami.mcp23009e()`. Ce programme allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage :
+
+```python run
+from time import sleep_ms
+
+from mcp23009e import MCP23009Pin
+from steami import PAD_P24, PAD_P28, Steami
+
+expandeur = Steami.mcp23009e()  # None si l'expandeur ne répond pas
+
+if expandeur is None:
+    print("Pas d'expandeur MCP23009E")
+else:
+    contact = MCP23009Pin(expandeur, PAD_P24, MCP23009Pin.IN, MCP23009Pin.PULL_UP)
+    led = MCP23009Pin(expandeur, PAD_P28, MCP23009Pin.OUT, value=1)
+    try:
+        while True:
+            led.value(contact.value())  # P24 à la masse : P28 à 0, LED allumée
+            sleep_ms(20)
+    finally:
+        led.value(1)
+```
+
+En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage. Le driver donne aussi les interruptions de l'expandeur (voir [Le D-PAD et les callbacks de l'expandeur](#le-d-pad-et-les-callbacks-de-lexpandeur)).
 
 ## Broches du connecteur edge
 

@@ -45,6 +45,30 @@ while True:
 
 La calibration de la température enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même (voir [Calibration](../capteurs#calibration)). `temperature.set_offset(-0.5)` ajoute en plus un décalage, en °C, à chaque `read()` de cet objet.
 
+## Le point de rosée
+
+```python run
+import math
+from time import sleep
+
+from steami import Humidity
+
+humidite = Humidity()
+
+if not humidite.begin():
+    print("Pas de capteur d'humidité :", humidite.error())
+
+while True:
+    rosee = humidite.dew_point()
+    if not math.isnan(rosee):
+        print("point de rosée : {:.1f} °C".format(rosee))
+    sleep(1)
+```
+
+Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide. `dew_point()` le calcule en °C, avec la formule de Magnus, la même sur les trois releases, à partir d'une mesure de l'humidité et de la température de `Temperature`, calibration `tc` comprise.
+
+`dew_point()` renvoie `nan` quand l'humidité ou la température manque ; un capteur de température absent est signalé sous le nom `Temperature`. L'exemple [`humidity.py`](../exemples/steami-board#humidity) affiche l'humidité et le point de rosée chaque seconde.
+
 ## Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS
 
 Les programmes de cette section viennent des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)).

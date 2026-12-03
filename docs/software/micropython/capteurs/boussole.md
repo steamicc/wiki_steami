@@ -54,9 +54,19 @@ Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap fa
 Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Deux façons de calibrer :
 
 - `boussole.calibrate(12)` mesure pendant 12 secondes, comme dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien. L'exemple [`compass.py`](../exemples/steami-board#compass) la lance par un appui sur MENU.
-- une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](../capteurs#calibration)). Sur une carte qui en a une, retirer l'appel à `calibrate()` : il la remplacerait jusqu'au redémarrage.
+- une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](../capteurs#calibration)). Sur une carte qui en a une, retirer l'appel à `calibrate()` : il la remplacerait jusqu'au redémarrage. `calibrate(12, save=True)` enregistre une telle calibration (voir [Enregistrer la calibration](#enregistrer-la-calibration)).
 
 Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure : la boussole indique une direction, pas un cap précis au degré.
+
+### Enregistrer la calibration
+
+Cet exemple de la bibliothèque **modifie la carte** : après un appui sur A, il calibre la boussole pendant 12 secondes, puis écrit la calibration dans la zone de configuration du DAPLink, avant d'afficher le cap deux fois par seconde.
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/compass_calibration.py confirm="Écrit la calibration de la boussole (clé cm) dans la zone de configuration du DAPLink ; les autres réglages de la zone sont gardés"
+
+```
+
+`calibrate(12, save=True)` fait la même mesure que `calibrate(12)`, puis l'enregistre sous la clé `cm` : après un redémarrage, `Compass` et `Magnetometer` l'appliquent d'eux-mêmes, sans nouvelle calibration. La zone est relue d'abord, et ses autres réglages (nom de la carte, révision, autres calibrations) sont gardés. `calibrate()` renvoie `True` une fois la calibration écrite, et `False` si rien n'a été écrit : carte pas assez tournée sur un axe, pas de zone de configuration, ou zone illisible. Sans `save=True`, il renvoie toujours `False`. Les précautions de cet enregistrement sont décrites dans [Stockage](../stockage#calibrer-la-boussole). L'exemple est présenté dans [Exemples STEAMI](../exemples/steami-board#compasscalibration).
 
 ### Nord géographique
 
