@@ -1,1 +1,7 @@
 STEAMI_BOARD/Proximity
+STEAMI_BOARD/CompassCalibration
+STEAMI_BOARD/DewPoint
+STEAMI_BOARD/FreeFall
+STEAMI_BOARD/Led
+STEAMI_BOARD/Orientation
+STEAMI_BOARD/UsbFile
