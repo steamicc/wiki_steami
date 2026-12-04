@@ -226,6 +226,25 @@ async function prepare(programs) {
     const requiredFrames =
       example === 'lookup_table.py' ? 5 : weatherScreen ? 3 : differentFrames ? 2 : 1;
     const readingPatterns = {
+      'sensor-battery': /\d+ % +[\d.]+ V +-?\d+ mA/,
+      'compass-flat': /Calibration terminée[\s\S]*\d+ ° [NSEW]+/,
+      'compass-tilt': /Calibration terminée[\s\S]*à plat : *\d+ ° +compensé : *\d+ °/,
+      'sensor-field': /[\d.]+ µT, intensité [\d.]+ µT/,
+      'sensor-distance': /\d+ mm \([\d.]+ cm\)/,
+      'sensor-environment': /-?[\d.]+ °C +[\d.]+ % +[\d.]+ hPa +-?[\d.]+ m/,
+      'sensor-clap': /Claquement 1(?:\n|$)/,
+      'sensor-gesture': /(?:^|\n)UP(?:\n|$)/,
+      'sensor-rgb': /lumière \d+ +rouge \d+ +vert \d+ +bleu \d+/,
+      'sensor-frequency': /(?:^|\n)\d+ Hz(?:\n|$)/,
+      'sensor-motion': /a = [+-][\d.]+ [+-][\d.]+ [+-][\d.]+ g +rotation = [+-]\d+ [+-]\d+ [+-]\d+ °\/s/,
+      'board-usb-name': /Fichier du disque USB : [\w-]+\.[\w-]+/,
+      'board-readings': /Température : -?[\d.]+ °C +Pression : [\d.]+ hPa +Altitude : -?[\d.]+ m +Distance : \d+ mm/,
+      'board-chip-reading': /Température : -?[\d.]+ °C/,
+      'external-bme-reading': /-?[\d.]+ °C +[\d.]+ hPa +[\d.]+ %/,
+      'apds-gesture': /Gesture=UP/i,
+      'apds-light': /AmbientLight=\d+/,
+      'apds-proximity': /proximity=\d+/,
+      'apds-theremin': /Light: \d+ \| Note: \d+ \| Freq: \d+ Hz/,
       'basic_read.py': /A\[g\]=\([+-]?\d+\.\d+,[+-]?\d+\.\d+,[+-]?\d+\.\d+\).*T=-?\d+\.\d+/,
       'static_orientation.py': /Orientation: (?:SCREEN_(?:UP|DOWN)|MOVING|[A-Z_]+_EDGE_DOWN)/,
       'temperature.py': /Temperature sensor: (BME280|WSEN-HIDS)[\s\S]*\d+\.\d+ C/,
@@ -373,6 +392,7 @@ async function prepare(programs) {
       example &&
       frames.length >= requiredFrames &&
       (example !== 'charging_monitor.py' || /On battery[\s\S]*Charging/.test(output)) &&
+      (example !== 'color_lamp.py' || /Calibration complete/.test(output)) &&
       (example !== 'compass_display.py' || /Calibration complete[\s\S]*Angle:/.test(output));
     const frames = [];
     const drawImage = CanvasRenderingContext2D.prototype.drawImage;
@@ -480,7 +500,7 @@ async function prepare(programs) {
     const ioButtons = {
       'advanced-pin-irq': [[300, 'a']],
       'advanced-schedule': [[300, 'b']],
-      'advanced-sleep': [[300, 'menu']],
+      'advanced-sleep': [[350, 'menu'], [900, 'menu']],
       'io-wait': [
         [300, 'menu'],
         [790, 'menu'],
@@ -521,13 +541,14 @@ async function prepare(programs) {
     }
     if (example === 'pads.py') {
       const contact = $('#steami-pad-p24_slider');
-      input = setTimeout(() => contact.slider('value', 0), 180);
+      contact.slider('value', 1);
+      input = setTimeout(() => contact.slider('value', 0), 350);
       releaseInput = setTimeout(() => {
         padOutputLow = padOutput() === 0;
         contact.slider('value', 1);
-      }, 420);
+      }, 660);
     }
-    if (example === 'gesture.py' && revision !== 'V1c') {
+    if (['gesture.py', 'sensor-gesture', 'apds-gesture'].includes(example) && revision !== 'V1c') {
       input = setTimeout(
         () => $('#steami-optical-gesture_slider').slider('value', 0).slider('value', 3),
         180,
@@ -540,16 +561,16 @@ async function prepare(programs) {
         }
       }, 200);
     }
-    if (['clap_detector.py', 'voice_activity_detector.py'].includes(example)) {
+    if (['clap_detector.py', 'voice_activity_detector.py', 'sensor-clap'].includes(example)) {
       const level = $('#steami-microphone-level_slider');
       level.slider('value', 35);
       input = setTimeout(() => level.slider('value', 100), 200);
       releaseInput = setTimeout(
         () => level.slider('value', 35),
-        example === 'clap_detector.py' ? 270 : 550,
+        example === 'voice_activity_detector.py' ? 550 : 350,
       );
     }
-    if (['frequency_meter.py', 'sound_level.py'].includes(example) || scenario === 'microphone') {
+    if (['frequency_meter.py', 'sound_level.py', 'sensor-frequency'].includes(example) || scenario === 'microphone') {
       $('#steami-microphone-level_slider').slider('value', 70);
       $('#steami-microphone-frequency_slider').slider('value', 440);
     }
@@ -590,6 +611,8 @@ async function prepare(programs) {
     }
     const movingMagnetometer = [
       'compass_demo.py',
+      'compass-flat',
+      'compass-tilt',
       'calibrate_magnetometer.py',
       'calibrate_2d.py',
       'compass_display.py',
@@ -1133,7 +1156,40 @@ try {
         };
         advancedExample = Object.entries(markers).find(([marker]) => code.includes(marker))?.[1];
       }
+      const sourceExamples = {
+        'ism330dl/examples/basic_read.py': 'basic_read.py',
+        'bq27441/examples/fuel_gauge.py': 'fuel_gauge.py',
+        'steami/examples/microphone.py': 'microphone.py',
+        'im34dt05/examples/sound_level.py': 'sound_level.py',
+        'steami_screen/examples/watch.py': 'watch.py',
+        'apds9960/examples/color_lamp.py': 'color_lamp.py',
+        'apds9960/examples/gesture.py': 'apds-gesture',
+        'apds9960/examples/ambient_light.py': 'apds-light',
+        'apds9960/examples/proximity.py': 'apds-proximity',
+        'apds9960/examples/light_theremin.py': 'apds-theremin',
+      };
+      const inlineReadings = [
+        ['/capteurs/batterie.md', '.current()', 'sensor-battery'],
+        ['/capteurs/boussole.md', 'Calibration terminée. Poser', 'compass-flat'],
+        ['/capteurs/boussole.md', 'Calibration terminée. Pencher', 'compass-tilt'],
+        ['/capteurs/boussole.md', 'µT, intensité', 'sensor-field'],
+        ['/capteurs/distance.md', 'mm ({:.1f} cm)', 'sensor-distance'],
+        ['/capteurs/environnement.md', '.altitude()', 'sensor-environment'],
+        ['/capteurs/lumiere.md', 'couleur.read()', 'sensor-rgb'],
+        ['/capteurs/lumiere.md', 'Passer la main', 'sensor-gesture'],
+        ['/capteurs/microphone.md', 'claquements += 1', 'sensor-clap'],
+        ['/capteurs/microphone.md', 'ecran.gauge(', 'screen-inline'],
+        ['/capteurs/microphone.md', '.frequency()', 'sensor-frequency'],
+        ['/capteurs/mouvement.md', 'rotation =', 'sensor-motion'],
+        ['/micropython/carte.md', 'Pression :', 'board-readings'],
+        ['/micropython/carte.md', 'fichier.get_filename()', 'board-usb-name'],
+        ['/micropython/carte.md', 'Chip.', 'board-chip-reading'],
+        ['/micropython/communication.md', 'address=0x77', 'external-bme-reading'],
+      ];
+      const readingExample = source ? sourceExamples[source.split('/').slice(-3).join('/')]
+        : inlineReadings.find(([suffix, marker]) => page.endsWith(suffix) && code.includes(marker))?.[2];
       const screenExample =
+        readingExample ??
         advancedExample ??
         ioExample ??
         storageExample ??
@@ -1178,7 +1234,11 @@ try {
         'advanced-timer': 4500,
         'advanced-pin-irq': 12000,
         'advanced-schedule': 1250,
-        'advanced-sleep': 1800,
+        'advanced-sleep': 2500,
+        'compass-flat': 14000,
+        'compass-tilt': 14000,
+        'color_lamp.py': 5000,
+        'pads.py': 1150,
         'buttons.py': 1100,
         'io-wait': 1600,
         'io-presses': 1700,
