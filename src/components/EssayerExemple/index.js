@@ -310,9 +310,17 @@ function Controles({ id, source, href, confirmation, children }) {
   const televersement = clique && statutEtat === 'televersement';
   const statut = operateur || (pileOccupee && etatPile.id === id) ? null : messageStatut(etat, id);
 
+  const afficherConfirmation =
+    etat.connectee && etape === ETAPE_CONFIRMATION && Boolean(confirmation);
+  const afficherDaplink = encartVisible(etatDaplink, id);
+  const afficherPile = pileRadioVisible(id, source, croquisBle);
+  const aDesDetails = Boolean(
+    afficherConfirmation || televersement || statut || erreur || afficherDaplink || afficherPile,
+  );
+
   return (
     <>
-      <div className={styles.controles}>
+      <div className={styles.barreCommandes}>
         <div className={styles.boutons}>
           {etat.connectee ? (
             <>
@@ -354,7 +362,9 @@ function Controles({ id, source, href, confirmation, children }) {
           <EtatCarte statut={statutEtat} />
           {voyantVisible(etat, id) && <VoyantSerie activite={etat.activite} />}
         </div>
-        {etat.connectee && etape === ETAPE_CONFIRMATION && confirmation && (
+      </div>
+      <div className={aDesDetails ? styles.details : styles.detailsVide}>
+        {afficherConfirmation && (
           <Encart
             {...questionConfirmation(confirmation)}
             ouverture={etape}
@@ -372,7 +382,7 @@ function Controles({ id, source, href, confirmation, children }) {
             </p>
           )}
         </div>
-        {encartVisible(etatDaplink, id) && (
+        {afficherDaplink && (
           <EtapesDaplink
             release={etatDaplink.release}
             href={urlFirmwareBin}
@@ -386,7 +396,7 @@ function Controles({ id, source, href, confirmation, children }) {
         {erreur && (
           <Telechargement id={id} source={source} href={href} confirmation={confirmation} />
         )}
-        {pileRadioVisible(id, source, croquisBle) && (
+        {afficherPile && (
           <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
             <Suspense fallback={null}>
               <PileRadio id={id} />

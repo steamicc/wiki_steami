@@ -12,8 +12,10 @@ export function AccesConsole({ consoleRef }) {
       className={styles.accesConsole}
       onClick={() => {
         const console = consoleRef.current;
-        console?.focus({ preventScroll: true });
-        console?.scrollIntoView({ block: 'nearest' });
+        if (!console) return;
+        const reduire = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        console.focus({ preventScroll: true });
+        console.scrollIntoView({ block: 'center', behavior: reduire ? 'auto' : 'smooth' });
       }}
     >
       Voir la console

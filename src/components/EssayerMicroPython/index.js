@@ -258,9 +258,14 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
   const montrerConsole =
     actif && (etat.sortie !== '' || etat.traceback !== null || etat.etape === 'programme');
 
+  const afficherProgression = installation && etatCarte.occupee;
+  const aDesDetails = Boolean(
+    encart || etapesDaplink || afficherProgression || message || erreur || erreurCarte,
+  );
+
   return (
     <>
-      <div className={communs.controles}>
+      <div className={communs.barreCommandes}>
         <div className={communs.boutons}>
           <button
             ref={essayerRef}
@@ -305,6 +310,8 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
             libelle={statut === 'televersement' ? 'installation' : undefined}
           />
         </div>
+      </div>
+      <div className={aDesDetails ? communs.details : communs.detailsVide}>
         {encart && (
           <QuestionSession encart={encart} surReponse={focaliserApres} blocRef={essayerRef} />
         )}
@@ -318,7 +325,7 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
             }}
           />
         )}
-        {installation && etatCarte.occupee && (
+        {afficherProgression && (
           <Progression
             progression={etatCarte.progression}
             libelle="Progression de l'installation"
