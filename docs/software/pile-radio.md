@@ -41,31 +41,31 @@ Une pile radio en `(0, 0, 0, 0, 0)` signifie qu'aucune pile n'est installée.
 
 Au-dessus du code de chaque [exemple BLE Arduino](/docs/software/arduino/exemples/ble), le bouton **Vérifier la pile radio** lit la pile installée sur la carte et, si besoin, installe la pile BLE HCI Layer 1.20.0, sans autre outil que le navigateur. Il apparaît sous le bouton **Connecter la carte** (remplacé par **Téléverser** et **Déconnecter** une fois la carte connectée), dans un navigateur compatible WebUSB (Chrome ou Edge). Il reste grisé tant que la carte n'est pas connectée.
 
-![Encadré sous un exemple BLE, carte déconnectée : bouton orange « Connecter la carte », état « Carte : déconnectée », et le bouton grisé « Vérifier la pile radio »](/img/software/pile-radio-wiki-01-bouton.png)
+![Encadré d'un exemple BLE, carte déconnectée : bouton orange « Connecter la carte », état « Carte : déconnectée » et bouton grisé « Vérifier la pile radio » au-dessus du code](/img/software/pile-radio-wiki-01-bouton.png)
 
 1. Cliquer sur **Vérifier la pile radio**. Une première question prévient que la vérification remplace le programme de la carte par un programme de lecture, et qu'elle efface toute la mémoire du programme : MicroPython et ses fichiers compris. La pile radio, elle, n'est pas touchée. Cliquer sur **Continuer**, ou sur **Annuler** pour ne rien changer.
 
-   ![Première question sous le bouton : la vérification remplace le programme de la carte par un programme de lecture et efface toute la mémoire du programme, la pile radio n'est pas touchée ; boutons « Continuer » et « Annuler »](/img/software/pile-radio-wiki-02-confirmation.png)
+   ![Première question au-dessus du code : la vérification remplace le programme de la carte par un programme de lecture et efface toute la mémoire du programme, la pile radio n'est pas touchée ; boutons « Continuer » et « Annuler »](/img/software/pile-radio-wiki-02-confirmation.png)
 
-2. Le bouton écrit le programme de lecture sur la carte, puis lit les versions du FUS et de la pile radio : une vingtaine de secondes en tout. Si la pile installée est celle du wiki, le message « La pile radio est à jour » s'affiche, et il reste à téléverser l'exemple. La console, sous le message, montre les réponses du programme de lecture. Ces lignes servent au dépannage : seul le message au-dessus de la console donne le résultat, même si une ligne contient le mot `error`.
+2. Le bouton écrit le programme de lecture sur la carte, puis lit les versions du FUS et de la pile radio : une vingtaine de secondes en tout. Si la pile installée est celle du wiki, le message « La pile radio est à jour » s'affiche, et il reste à téléverser l'exemple. La console, sous le code, montre les réponses du programme de lecture (le lien **Voir la console** y mène depuis les commandes). Ces lignes servent au dépannage : seul le message au-dessus du code donne le résultat, même si une ligne contient le mot `error`.
 
-   ![Fin de la vérification : « La pile radio est à jour (BLE HCI Layer 1.20.0). Téléverser l'exemple pour l'essayer. », suivi des réponses du programme de lecture dans la console](/img/software/pile-radio-wiki-03-a-jour.png)
+   ![Fin de la vérification : lien « Voir la console » et message « La pile radio est à jour (BLE HCI Layer 1.20.0). Téléverser l'exemple pour l'essayer. » au-dessus du code, puis les réponses du programme de lecture dans la console sous le code](/img/software/pile-radio-wiki-03-a-jour.png)
 
 3. Si la pile manque, est plus ancienne ou est d'un autre type, une seconde question indique la pile trouvée et celle qui sera installée, en effaçant l'ancienne, s'il y en a une. Cliquer sur **Installer la pile radio** pour lancer l'installation, ou sur **Annuler**. **Annuler** n'installe rien et ne change pas la pile radio, mais le programme de lecture occupe encore la carte : téléverser l'exemple pour l'essayer.
 
-   ![Seconde question : la pile BLE HCI Layer 1.20.0 sera installée à la place de l'ancienne, qui sera effacée ; l'installation dure environ une minute et demie ; consigne de ne pas débrancher la carte, de ne pas appuyer sur Reset et de ne pas fermer la page ; boutons « Installer la pile radio » et « Annuler »](/img/software/pile-radio-wiki-04-proposition.png)
+   ![Seconde question au-dessus du code : la pile BLE HCI Layer 1.20.0 sera installée à la place de l'ancienne, qui sera effacée ; l'installation dure environ une minute et demie ; consigne de ne pas débrancher la carte, de ne pas appuyer sur Reset et de ne pas fermer la page ; boutons « Installer la pile radio » et « Annuler »](/img/software/pile-radio-wiki-04-proposition.png)
 
    L'installation dure une minute et demie (94 secondes sur une V1c). Le bouton télécharge d'abord la nouvelle pile depuis le wiki et vérifie son empreinte : si elle ne correspond pas, rien n'est effacé. Il efface ensuite l'ancienne pile, écrit la nouvelle sur la carte (une barre de progression suit l'écriture), puis le FUS l'installe. Pendant tout ce temps, ne pas débrancher la carte, ne pas appuyer sur Reset et ne pas fermer la page.
 
-   ![Écriture de la nouvelle pile : état « Carte : téléversement », barre de progression et message « Écriture de la nouvelle pile radio sur la carte… »](/img/software/pile-radio-wiki-05-ecriture.png)
+   ![Écriture de la nouvelle pile : état « Carte : téléversement », barre de progression à 42 % et message « Écriture de la nouvelle pile radio sur la carte… » au-dessus du code](/img/software/pile-radio-wiki-05-ecriture.png)
 
    Pendant que le FUS installe la pile, un décompte d'une minute indique le temps restant.
 
-   ![Attente de la fin de l'installation : « Le FUS installe la pile radio. Pendant l'installation, ne pas débrancher la carte, ne pas appuyer sur Reset et ne pas fermer la page. », puis « Temps restant : 60 s »](/img/software/pile-radio-wiki-06-attente.png)
+   ![Attente de la fin de l'installation : « Le FUS installe la pile radio. Pendant l'installation, ne pas débrancher la carte, ne pas appuyer sur Reset et ne pas fermer la page. », puis « Temps restant : 60 s » au-dessus du code, et réponse Upgrade dans la console sous le code](/img/software/pile-radio-wiki-06-attente.png)
 
 4. Une fois la pile relue, le bouton affiche qu'elle est installée. Cliquer ensuite sur **Téléverser** dans l’encadré de l’exemple : le programme de lecture occupe encore la carte, et l'exemple le remplace.
 
-   ![Fin de l'installation : « Pile radio BLE HCI Layer 1.20.0 installée. Téléverser l'exemple pour l'essayer. », suivi des réponses du programme de lecture dans la console](/img/software/pile-radio-wiki-07-fin.png)
+   ![Fin de l'installation : lien « Voir la console » et message « Pile radio BLE HCI Layer 1.20.0 installée. Téléverser l'exemple pour l'essayer. » au-dessus du code, puis les réponses du programme de lecture dans la console sous le code](/img/software/pile-radio-wiki-07-fin.png)
 
 Si la carte a déjà une pile plus récente que celle du wiki, la seconde question le signale et met en avant **Annuler** : le FUS peut refuser de revenir à une version plus ancienne.
 
