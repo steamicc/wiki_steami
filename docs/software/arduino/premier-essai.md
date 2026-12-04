@@ -32,9 +32,7 @@ Le capteur de distance VL53L1X est le petit boîtier noir à deux fenêtres marq
 
 ## 2. Connecter la carte
 
-Ouvrir la page [Exemples VL53L1X](./exemples/vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Sous son code, cliquer sur **Connecter la carte**.
-
-![Encadré sous le code de l'exemple, avec le bouton orange « Connecter la carte »](/img/software/arduino/essayer-exemple-01-connecter.png)
+Ouvrir la page [Exemples VL53L1X](./exemples/vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Au-dessus de son code, cliquer sur **Connecter la carte**.
 
 Le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
@@ -56,7 +54,7 @@ L'exemple remplace le programme qui était sur la carte, MicroPython compris : p
 
 ## 4. Lire la console
 
-Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'état devient « Carte : programme en cours » sous cet exemple, et reste « Carte : connectée » sous les autres. La console série s'ouvre sous le bouton et affiche ce que le programme écrit : ici, une distance environ cinq fois par seconde. Le voyant « Réception série » clignote à chaque arrivée de données, au plus dix fois par seconde ; si le système demande de réduire les animations, il reste allumé.
+Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'état devient « Carte : programme en cours » sous cet exemple, et reste « Carte : connectée » sous les autres. La console série s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit : ici, une distance environ cinq fois par seconde. Le voyant « Réception série » clignote à chaque arrivée de données, au plus dix fois par seconde ; si le système demande de réduire les animations, il reste allumé.
 
 ![Console sous l'exemple BasicDistance après le message « Programme téléversé. » : une suite de lignes « Distance: 104 mm », « Distance: 105 mm », « Distance: 106 mm »…](/img/software/arduino/essayer-exemple-04-console.png)
 

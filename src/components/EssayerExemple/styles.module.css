@@ -210,3 +210,48 @@
 .etapes {
   margin: 0 0 0.5rem;
 }
+
+.exempleAvecCode {
+  composes: essayer;
+  padding: 0;
+}
+
+.exempleAvecCode > .controles {
+  padding: 0.75rem 1rem;
+}
+
+.codeExemple {
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.codeExemple > :global(.theme-code-block) {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.codeExemple:last-child,
+.codeExemple:last-child > :global(.theme-code-block) {
+  border-radius: 0 0 var(--ifm-global-radius) var(--ifm-global-radius);
+}
+
+.exempleAvecCode > .console {
+  border-width: 1px 0 0;
+  border-radius: 0 0 var(--ifm-global-radius) var(--ifm-global-radius);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.consoleSeule {
+  composes: console;
+  margin-top: 0.5rem;
+}
+
+.accesConsole {
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ifm-link-color);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

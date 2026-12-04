@@ -36,9 +36,7 @@ Brancher le câble USB sur la carte, puis sur l'ordinateur. La carte s'allume, e
 
 ## 2. Lancer l'essai
 
-Ouvrir [Premiers pas](../getting-started#lire-un-capteur) et descendre jusqu'à **Lire un capteur**. Sous le programme, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
-
-![Fin du programme de l'accéléromètre, puis l'encadré avec le bouton orange « Essayer sur la carte » et l'état « Carte : déconnectée »](/img/software/micropython/essayer-micropython-01-bouton.png)
+Ouvrir [Premiers pas](../getting-started#lire-un-capteur) et descendre jusqu'à **Lire un capteur**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
@@ -70,7 +68,7 @@ Après le clic, une barre de progression suit l'envoi du firmware. L'installatio
 
 ## 4. Lire la console
 
-Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le bouton. Elle affiche ce que le programme écrit avec `print()` : ici, une ligne de mesures toutes les demi-secondes. Bouger la carte fait changer les valeurs de `A[g]` et de `G[dps]`.
+Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit avec `print()` : ici, une ligne de mesures toutes les demi-secondes. Bouger la carte fait changer les valeurs de `A[g]` et de `G[dps]`.
 
 ![Console sous l'exemple : état « Carte : programme en cours », message « Programme en cours. » et des lignes « A[g]=(-0.03,-0.01,-1.00) G[dps]=(+1.0,-1.8,+0.2) T=20.6°C »](/img/software/micropython/essayer-micropython-05-console.png)
 

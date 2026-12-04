@@ -39,7 +39,7 @@ Une pile radio en `(0, 0, 0, 0, 0)` signifie qu'aucune pile n'est installée.
 
 ## Depuis le wiki
 
-Sous chaque [exemple BLE Arduino](/docs/software/arduino/exemples/ble), le bouton **Vérifier la pile radio** lit la pile installée sur la carte et, si besoin, installe la pile BLE HCI Layer 1.20.0, sans autre outil que le navigateur. Il apparaît sous le bouton **Connecter la carte** (remplacé par **Téléverser** et **Déconnecter** une fois la carte connectée), dans un navigateur compatible WebUSB (Chrome ou Edge). Il reste grisé tant que la carte n'est pas connectée.
+Au-dessus du code de chaque [exemple BLE Arduino](/docs/software/arduino/exemples/ble), le bouton **Vérifier la pile radio** lit la pile installée sur la carte et, si besoin, installe la pile BLE HCI Layer 1.20.0, sans autre outil que le navigateur. Il apparaît sous le bouton **Connecter la carte** (remplacé par **Téléverser** et **Déconnecter** une fois la carte connectée), dans un navigateur compatible WebUSB (Chrome ou Edge). Il reste grisé tant que la carte n'est pas connectée.
 
 ![Encadré sous un exemple BLE, carte déconnectée : bouton orange « Connecter la carte », état « Carte : déconnectée », et le bouton grisé « Vérifier la pile radio »](/img/software/pile-radio-wiki-01-bouton.png)
 
@@ -63,7 +63,7 @@ Sous chaque [exemple BLE Arduino](/docs/software/arduino/exemples/ble), le bouto
 
    ![Attente de la fin de l'installation : « Le FUS installe la pile radio. Pendant l'installation, ne pas débrancher la carte, ne pas appuyer sur Reset et ne pas fermer la page. », puis « Temps restant : 60 s »](/img/software/pile-radio-wiki-06-attente.png)
 
-4. Une fois la pile relue, le bouton affiche qu'elle est installée. Cliquer ensuite sur **Téléverser** sous l'exemple : le programme de lecture occupe encore la carte, et l'exemple le remplace.
+4. Une fois la pile relue, le bouton affiche qu'elle est installée. Cliquer ensuite sur **Téléverser** dans l’encadré de l’exemple : le programme de lecture occupe encore la carte, et l'exemple le remplace.
 
    ![Fin de l'installation : « Pile radio BLE HCI Layer 1.20.0 installée. Téléverser l'exemple pour l'essayer. », suivi des réponses du programme de lecture dans la console](/img/software/pile-radio-wiki-07-fin.png)
 

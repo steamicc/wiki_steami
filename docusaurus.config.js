@@ -40,6 +40,7 @@ const config = {
           remarkPlugins: [
             require('./plugins/remark-code-file'),
             require('./plugins/remark-micropython-run'),
+            require('./plugins/remark-exemple-encadre'),
           ],
         },
         blog: false,
