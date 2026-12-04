@@ -28,7 +28,7 @@ export const TEXTE_CONSIGNES_PILE =
 // Dernière étape de la mise à jour guidée du DAPLink : la carte redémarre
 // avec son nouveau DAPLink, la connexion est perdue.
 export const TEXTE_DERNIERE_ETAPE_DAPLINK =
-  "Cliquer sur « Connecter la carte », choisir la carte si la fenêtre de connexion s'ouvre, puis cliquer de nouveau sur « Vérifier la pile radio ».";
+  "Cliquer de nouveau sur « Vérifier la pile radio », et choisir la carte si la fenêtre de connexion s'ouvre.";
 
 const MESSAGES_ETAPES = Object.freeze({
   operateur: 'Écriture du programme de lecture sur la carte…',
@@ -149,14 +149,14 @@ export function texteDecompte(secondes) {
 
 // --- État du bouton ---------------------------------------------------------
 
-// Actif carte connectée et libre, hors parcours. Pendant la première
-// question, rien n'est envoyé mais une autre vérification serait refusée.
-// microPythonOccupe : un essai MicroPython se prépare dans un bloc de la page
-// (estOccupee de sessionMicroPython) ; il tient la carte entre deux
-// commandes sans que etatCarte.occupee le dise.
+// Actif quand la carte n'est pas occupée, hors parcours — même carte
+// déconnectée (elle se connecte à la volée après la première confirmation).
+// Pendant la première question, rien n'est envoyé mais une autre vérification
+// serait refusée. microPythonOccupe : un essai MicroPython se prépare dans un
+// bloc de la page (estOccupee de sessionMicroPython) ; il tient la carte entre
+// deux commandes sans que etatCarte.occupee le dise.
 export function boutonPileActif(etatCarte, etatPile, microPythonOccupe = false) {
   return (
-    etatCarte.connectee &&
     !etatCarte.occupee &&
     !microPythonOccupe &&
     !estOccupee(etatPile) &&

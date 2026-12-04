@@ -805,7 +805,7 @@ test('déconnexion : progression et activité remises à zéro, données suivant
 });
 
 const MESSAGE_DEBRANCHEE =
-  'La carte a été débranchée : la rebrancher, puis cliquer sur « Connecter la carte ».';
+  'La carte a été débranchée : la rebrancher, puis cliquer sur « Essayer sur la carte ».';
 
 // Fin d'un test où la carte a été perdue : rien à libérer, l'erreur reste affichée.
 async function finir(t, desabonner) {
@@ -984,7 +984,7 @@ test('carte déjà autorisée : sans getDevices, la fenêtre de choix s’ouvre'
 
 // --- Lecture série brute, écriture, firmware, version du DAPLink ------------
 
-const MESSAGE_SANS_CARTE = 'Aucune carte connectée : cliquer sur « Connecter la carte ».';
+const MESSAGE_SANS_CARTE = 'Aucune carte connectée : cliquer sur « Essayer sur la carte ».';
 const MESSAGE_FLASH_EN_COURS = 'Téléversement en cours : attendre la fin, puis réessayer.';
 
 // Concatène des Uint8Array.

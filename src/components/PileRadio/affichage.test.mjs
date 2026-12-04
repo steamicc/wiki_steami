@@ -97,9 +97,16 @@ describe('boutonPileActif', () => {
     assert.equal(boutonPileActif(CARTE_LIBRE, pile({})), true);
   });
 
-  it('inactif sans carte, pendant un flash ou une connexion', () => {
-    assert.equal(boutonPileActif({ ...CARTE_LIBRE, connectee: false }, pile({})), false);
+  it('actif même sans carte tant que rien ne tourne', () => {
+    assert.equal(boutonPileActif({ ...CARTE_LIBRE, connectee: false }, pile({})), true);
+  });
+
+  it('inactif pendant un flash ou une connexion', () => {
     assert.equal(boutonPileActif({ ...CARTE_LIBRE, occupee: true }, pile({})), false);
+    assert.equal(
+      boutonPileActif({ ...CARTE_LIBRE, connectee: false, occupee: true }, pile({})),
+      false,
+    );
   });
 
   it('inactif pendant le parcours, première question comprise', () => {

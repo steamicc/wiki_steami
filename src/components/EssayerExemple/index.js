@@ -171,8 +171,7 @@ function Controles({ id, source, href, confirmation, children }) {
   const urlFirmwareJson = useBaseUrl('/daplink/firmware.json');
   const urlFirmwareBin = useBaseUrl('/daplink/firmware.bin');
   const consoleRef = useRef(null);
-  const connecterRef = useRef(null);
-  const televerserRef = useRef(null);
+  const essayerRef = useRef(null);
   // Question « Lancer quand même » en attente (exemple avec confirmation).
   const [etape, setEtape] = useState(ETAPE_PRET);
   // Une vérification du DAPLink a été lancée depuis ce bloc, depuis son
@@ -181,11 +180,11 @@ function Controles({ id, source, href, confirmation, children }) {
   // se réaffiche sans prendre le focus ni faire défiler la page.
   const [verifieIci, setVerifieIci] = useState(false);
   // Après « Déconnecter », le bouton cliqué disparaît : le focus passe à
-  // « Connecter la carte », qui le remplace, au lieu de retomber sur la page.
+  // « Essayer sur la carte » au lieu de retomber sur la page.
   const refocaliserRef = useRef(false);
   // Pendant une connexion ou un téléversement lancé depuis cet exemple, le
-  // bouton cliqué est grisé, voire remplacé : il perd le focus. À la fin de
-  // l'opération, le focus revient sur le bouton suivant de cet exemple.
+  // bouton cliqué est grisé : il perd le focus. À la fin de l'opération, le
+  // focus revient sur « Essayer sur la carte » de cet exemple.
   const focaliserApresRef = useRef(false);
   // Le lecteur était-il en bas de la console à son dernier défilement ?
   const colleRef = useRef(true);
@@ -217,82 +216,80 @@ function Controles({ id, source, href, confirmation, children }) {
     if (etat.connectee) return;
     if (refocaliserRef.current) {
       refocaliserRef.current = false;
-      connecterRef.current?.focus();
+      essayerRef.current?.focus();
       return;
     }
-    // Carte débranchée hors de toute opération : « Téléverser » et
-    // « Déconnecter » disparaissent. Si le focus est retombé sur la page, il
-    // passe à « Connecter la carte » de l'exemple cliqué en dernier.
+    // Carte débranchée hors de toute opération : « Déconnecter » disparaît.
+    // Si le focus est retombé sur la page, il passe à « Essayer sur la carte »
+    // de l'exemple cliqué en dernier.
     // Comportement non couvert par les tests (pas de rendu du composant).
     if (!vientDeSeDeconnecter || !clique) return;
     const actif = document.activeElement;
     if (actif && actif !== document.body) return;
-    connecterRef.current?.focus();
+    essayerRef.current?.focus();
   }, [etat.connectee, clique]);
 
-  // Opération finie : « Téléverser » si la carte est connectée, sinon
-  // « Connecter la carte » (connexion échouée). Seulement si le focus est
-  // perdu (retombé sur la page) : s'il est ailleurs, le lecteur l'y a mis.
+  // Opération finie : le focus revient sur « Essayer sur la carte », seulement
+  // si le focus est perdu (retombé sur la page) : s'il est ailleurs, le
+  // lecteur l'y a mis.
   useLayoutEffect(() => {
     if (etat.occupee || !focaliserApresRef.current) return;
     focaliserApresRef.current = false;
     const actif = document.activeElement;
     if (actif && actif !== document.body) return;
-    (etat.connectee ? televerserRef : connecterRef).current?.focus();
+    essayerRef.current?.focus();
   }, [etat.occupee, etat.connectee]);
 
-  // Clic sur « Téléverser » : avec une confirmation, la question s'ouvre et
-  // rien ne part avant « Lancer quand même ».
-  function surClicTeleverser() {
+  // Clic sur « Essayer sur la carte » : avec une confirmation, la question
+  // s'ouvre et rien ne part (ni connexion ni envoi) avant « Lancer quand même ».
+  function surClicEssayer() {
     const suite = clicTeleverser(confirmation);
     setEtape(suite.etape);
-    if (suite.televerser) televerser();
+    if (suite.televerser) void essayer();
   }
 
   // Réponse à la question. La carte a pu être prise pendant qu'elle était
-  // ouverte (débranchée, vérification de la pile radio) : le téléversement ne
-  // part que si elle est encore libre.
+  // ouverte (autre exemple, vérification de la pile radio) : l'essai ne part
+  // que si aucun transfert n'est en cours.
   function surReponse(reponse) {
-    const libre = carte.etat.connectee && !carte.etat.occupee && !estOccupee(relaisPile.etat);
+    const libre = !carte.etat.occupee && !estOccupee(relaisPile.etat);
     const suite = suiteReponse(reponse, libre);
     setEtape(suite.etape);
-    if (suite.televerser) televerser();
+    if (suite.televerser) void essayer();
     // Rien ne démarre : aucun changement d'état ne rendra le focus, qui
     // retomberait sur la page quand l'encart disparaît.
-    else if (suite.focaliserBouton) televerserRef.current?.focus({ preventScroll: true });
+    else if (suite.focaliserBouton) essayerRef.current?.focus({ preventScroll: true });
   }
 
-  function televerser() {
+  // Connecte la carte si besoin, vérifie le DAPLink (sans bloquer l'essai),
+  // puis téléverse l'exemple.
+  async function essayer() {
     focaliserApresRef.current = true;
     // Le programme de lecture de la pile radio va être remplacé. Une
-    // vérification finie en erreur s'efface : l'erreur éventuelle du
-    // téléversement doit se voir.
+    // vérification finie en erreur s'efface : l'erreur éventuelle de l'essai
+    // doit se voir.
     relaisPile.oublierOperateur();
     relaisPile.oublierErreur();
-    carte.televerser(id, () => telechargerExemple(href));
+    if (!carte.etat.connectee) {
+      await carte.connecter(id, urlDapjs);
+      if (!carte.etat.connectee) return;
+      setVerifieIci(true);
+      await verificationDaplink.verifier({
+        id,
+        numeroSerie: carte.numeroSerie,
+        lireReponse: carte.lireReponseVersionDaplink,
+        chargerEpingle: () => fetch(urlFirmwareJson).then((r) => r.json()),
+      });
+      if (!carte.etat.connectee) return;
+    }
+    await carte.televerser(id, () => telechargerExemple(href));
   }
 
-  // Une fois connectée, la version du DAPLink est comparée à celle épinglée
-  // par le wiki. verifier ne rejette jamais : un échec laisse l'encart masqué.
-  async function connecter() {
-    focaliserApresRef.current = true;
-    relaisPile.oublierErreur();
-    await carte.connecter(id, urlDapjs);
-    if (!carte.etat.connectee) return;
-    setVerifieIci(true);
-    await verificationDaplink.verifier({
-      id,
-      numeroSerie: carte.numeroSerie,
-      lireReponse: carte.lireReponseVersionDaplink,
-      chargerEpingle: () => fetch(urlFirmwareJson).then((r) => r.json()),
-    });
-  }
-
-  // « Plus tard » retire l'encart, qui avait le focus : il revient sur le
-  // bouton principal (Téléverser, ou Connecter la carte), comme pour PileRadio.
+  // « Plus tard » retire l'encart, qui avait le focus : il revient sur
+  // « Essayer sur la carte », comme pour PileRadio.
   function reporterDaplink() {
     verificationDaplink.reporter();
-    (carte.etat.connectee ? televerserRef : connecterRef).current?.focus();
+    essayerRef.current?.focus();
   }
 
   function deconnecter() {
@@ -310,8 +307,7 @@ function Controles({ id, source, href, confirmation, children }) {
   const televersement = clique && statutEtat === 'televersement';
   const statut = operateur || (pileOccupee && etatPile.id === id) ? null : messageStatut(etat, id);
 
-  const afficherConfirmation =
-    etat.connectee && etape === ETAPE_CONFIRMATION && Boolean(confirmation);
+  const afficherConfirmation = etape === ETAPE_CONFIRMATION && Boolean(confirmation);
   const afficherDaplink = encartVisible(etatDaplink, id);
   const afficherPile = pileRadioVisible(id, source, croquisBle);
   const aDesDetails = Boolean(
@@ -322,38 +318,26 @@ function Controles({ id, source, href, confirmation, children }) {
     <>
       <div className={styles.barreCommandes}>
         <div className={styles.boutons}>
-          {etat.connectee ? (
-            <>
-              <button
-                ref={televerserRef}
-                type="button"
-                className={styles.bouton}
-                disabled={occupee}
-                onClick={surClicTeleverser}
-              >
-                Téléverser
-              </button>
-              {/* Libère la carte tout de suite, pour un Codespace ou l'Arduino
-                IDE ; grisé pendant un téléversement ou une vérification de la
-                pile radio, qu'il ne faut pas couper. */}
-              <button
-                type="button"
-                className={styles.boutonSecondaire}
-                disabled={occupee}
-                onClick={deconnecter}
-              >
-                Déconnecter
-              </button>
-            </>
-          ) : (
+          <button
+            ref={essayerRef}
+            type="button"
+            className={styles.bouton}
+            disabled={occupee}
+            onClick={surClicEssayer}
+          >
+            Essayer sur la carte
+          </button>
+          {etat.connectee && (
+            /* Libère la carte tout de suite, pour un Codespace ou l'Arduino
+              IDE ; grisé pendant un téléversement ou une vérification de la
+              pile radio, qu'il ne faut pas couper. */
             <button
-              ref={connecterRef}
               type="button"
-              className={styles.bouton}
-              disabled={etat.occupee}
-              onClick={connecter}
+              className={styles.boutonSecondaire}
+              disabled={occupee}
+              onClick={deconnecter}
             >
-              Connecter la carte
+              Déconnecter
             </button>
           )}
           {children && montrerConsole && <AccesConsole consoleRef={consoleRef} />}
@@ -368,7 +352,7 @@ function Controles({ id, source, href, confirmation, children }) {
           <Encart
             {...questionConfirmation(confirmation)}
             ouverture={etape}
-            blocRef={televerserRef}
+            blocRef={essayerRef}
             surReponse={surReponse}
           />
         )}
@@ -388,7 +372,7 @@ function Controles({ id, source, href, confirmation, children }) {
             href={urlFirmwareBin}
             surPlusTard={reporterDaplink}
             prendreFocus={verifieIci}
-            derniereEtape="Cliquer sur « Connecter la carte », puis sur « Téléverser »."
+            derniereEtape="Cliquer sur « Essayer sur la carte »."
           />
         )}
         {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans

@@ -1544,18 +1544,14 @@ describe('carte perdue pendant une question', () => {
     assert.equal(p.parcours.etat.message, TEXTE_ANNULE);
   });
 
-  it('TEXTE_CARTE_PERDUE_PILE : rebrancher, « Connecter la carte », puis vérifier', () => {
-    assert.match(
-      TEXTE_CARTE_PERDUE_PILE,
-      /rebrancher.*« Connecter la carte ».*« Vérifier la pile radio »/,
-    );
+  it('TEXTE_CARTE_PERDUE_PILE : rebrancher, puis vérifier', () => {
+    assert.match(TEXTE_CARTE_PERDUE_PILE, /rebrancher.*« Vérifier la pile radio »/);
+    assert.doesNotMatch(TEXTE_CARTE_PERDUE_PILE, /Connecter la carte/);
   });
 
-  it('TEXTE_OPERATEUR_MUET : rebrancher, « Connecter la carte », puis vérifier', () => {
-    assert.match(
-      TEXTE_OPERATEUR_MUET,
-      /rebrancher.*« Connecter la carte ».*« Vérifier la pile radio »/,
-    );
+  it('TEXTE_OPERATEUR_MUET : rebrancher, puis vérifier', () => {
+    assert.match(TEXTE_OPERATEUR_MUET, /rebrancher.*« Vérifier la pile radio »/);
+    assert.doesNotMatch(TEXTE_OPERATEUR_MUET, /Connecter la carte/);
   });
 });
 
@@ -1639,13 +1635,57 @@ describe('occupation', () => {
     assert.equal(p.parcours.etat.erreur, TEXTE_MICROPYTHON_OCCUPE);
   });
 
-  it('refusée aussi quand la carte est occupée ou absente', async () => {
+  it('refusée quand la carte est occupée', async () => {
     const p = preparer();
     p.carte.etat = { connectee: true, occupee: true };
     assert.deepEqual(await p.parcours.verifier(ID, p.deps), { fin: 'occupe' });
-    p.carte.etat = { connectee: false, occupee: false };
-    assert.deepEqual(await p.parcours.verifier(ID, p.deps), { fin: 'deconnectee' });
     assert.equal(p.parcours.etat.etape, 'repos');
+  });
+
+  it('carte déconnectée : confirmation d abord, annulation propre sans connexion', async () => {
+    const p = preparer();
+    let appelsConnexion = 0;
+    p.carte.etat = { connectee: false, occupee: false, erreur: null };
+    p.carte.connecter = async () => {
+      appelsConnexion += 1;
+    };
+    const fin = p.parcours.verifier(ID, p.deps);
+    await etape(p.parcours, 'confirmation-verification');
+    assert.equal(appelsConnexion, 0);
+    p.parcours.confirmer('annuler');
+    assert.deepEqual(await fin, { fin: 'annule' });
+    assert.equal(appelsConnexion, 0);
+    assert.equal(p.parcours.etat.etape, 'repos');
+    assert.equal(p.parcours.etat.erreur, null);
+  });
+
+  it('carte déconnectée : connexion à la volée après Continuer puis vérification', async () => {
+    const p = preparer();
+    let appelsConnexion = 0;
+    p.carte.etat = { connectee: false, occupee: false, erreur: null };
+    p.carte.connecter = async () => {
+      appelsConnexion += 1;
+      p.carte.etat = { connectee: true, occupee: false, erreur: null };
+    };
+    const fin = p.parcours.verifier(ID, p.deps);
+    await etape(p.parcours, 'confirmation-verification');
+    p.parcours.confirmer('continuer');
+    assert.deepEqual(await fin, { fin: 'a-jour' });
+    assert.equal(appelsConnexion, 1);
+  });
+
+  it('carte déconnectée : connexion annulée renvoie erreur sans flasher l operator', async () => {
+    const p = preparer();
+    p.carte.etat = { connectee: false, occupee: false, erreur: null };
+    p.carte.connecter = async () => {
+      p.carte.etat = { connectee: false, occupee: false, erreur: 'Aucune carte choisie.' };
+    };
+    const fin = p.parcours.verifier(ID, p.deps);
+    await etape(p.parcours, 'confirmation-verification');
+    p.parcours.confirmer('continuer');
+    assert.deepEqual(await fin, { fin: 'erreur' });
+    assert.equal(p.parcours.etat.erreur, 'Aucune carte choisie.');
+    assert.deepEqual(p.journal, []);
   });
 
   it('estOccupee : de operateur à relecture, hors confirmation et fins', () => {

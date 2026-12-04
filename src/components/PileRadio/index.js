@@ -113,6 +113,7 @@ export default function PileRadio({ id }) {
     () => ETAT_INITIAL_PILE,
   );
   const urls = {
+    dapjs: useBaseUrl('/vendor/dapjs-2.3.0/dap.umd.js'),
     operateur: useBaseUrl('/pile-radio/operateur.hex'),
     installation: useBaseUrl('/pile-radio/installation.hex'),
     index: useBaseUrl('/pile-radio/index.json'),
@@ -156,9 +157,14 @@ export default function PileRadio({ id }) {
   );
 
   // Carte perdue pendant une question : le parcours s'arrête avec un message,
-  // au lieu d'attendre une réponse qui ne servirait plus.
+  // au lieu d'attendre une réponse qui ne servirait plus. On ne réagit qu'au
+  // passage de connectée à déconnectée (la première question peut s'ouvrir
+  // carte déconnectée, avant la connexion à la volée).
+  const connecteeAvantRef = useRef(etatCarte.connectee);
   useEffect(() => {
-    if (!etatCarte.connectee && questionEnAttente(etat, id)) parcoursPile.annuler();
+    const vientDeSeDeconnecter = connecteeAvantRef.current && !etatCarte.connectee;
+    connecteeAvantRef.current = etatCarte.connectee;
+    if (vientDeSeDeconnecter && questionEnAttente(etat, id)) parcoursPile.annuler();
   }, [etatCarte.connectee, etat, id]);
 
   // Un seul encart d'étapes du DAPLink par page : tant que celles-ci sont

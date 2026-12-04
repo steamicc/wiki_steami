@@ -105,7 +105,7 @@ export const TEXTE_EPINGLAGE_PILE_ILLISIBLE =
   'Impossible de lire la version de la pile radio proposée par le wiki : vérifier la connexion à Internet, puis recharger la page.';
 
 export const TEXTE_CARTE_PERDUE_PILE =
-  'La carte a été déconnectée : la rebrancher, cliquer sur « Connecter la carte », puis de nouveau sur « Vérifier la pile radio ».';
+  'La carte a été déconnectée : la rebrancher, puis cliquer de nouveau sur « Vérifier la pile radio ».';
 
 export const TEXTE_MICROPYTHON_OCCUPE =
   'Un programme MicroPython se prépare sur la carte depuis cette page : attendre la fin de sa préparation, puis cliquer de nouveau sur « Vérifier la pile radio ».';
@@ -114,7 +114,7 @@ export const TEXTE_ECHEC_OPERATEUR =
   "Le programme de lecture de la pile radio n'a pas pu être écrit sur la carte : cliquer de nouveau sur « Vérifier la pile radio ».";
 
 export const TEXTE_OPERATEUR_MUET =
-  'Le programme de lecture de la pile radio ne répond pas : débrancher puis rebrancher la carte, cliquer sur « Connecter la carte », puis de nouveau sur « Vérifier la pile radio ».';
+  'Le programme de lecture de la pile radio ne répond pas : débrancher puis rebrancher la carte, puis cliquer de nouveau sur « Vérifier la pile radio ».';
 
 export const TEXTE_TELECHARGEMENT_PILE =
   "Impossible de télécharger la pile radio depuis le wiki : rien n'a été effacé sur la carte. Vérifier la connexion à Internet, puis cliquer de nouveau sur « Vérifier la pile radio ».";
@@ -393,20 +393,24 @@ export function creerParcoursPile() {
       return { fin };
     };
 
-    // 1. Première confirmation : rien ne part vers la carte avant.
+    // 1. Première confirmation : rien ne part vers la carte (ni connexion
+    // WebUSB) avant « Continuer ».
+    const connecteeAuDepart = carte.etat.connectee;
     const choix = await demander('confirmation-verification', {
       id,
       texte: TEXTE_CONFIRMATION_VERIFICATION,
     });
-    if (choix !== 'continuer' || annulation) return annuleeAvantOperateur();
-
-    // 2. Épinglages, version du DAPLink (illisible pendant un flash), puis
-    // flash de l'operator.
-    poser({ etape: 'operateur' });
-    if (!carte.etat.connectee) {
-      poser({ etape: 'erreur', erreur: TEXTE_CARTE_PERDUE_PILE });
-      return { fin: 'erreur' };
+    if (choix !== 'continuer' || annulation) {
+      if (!connecteeAuDepart) {
+        poser({ ...ETAT_INITIAL_PILE });
+        return { fin: 'annule' };
+      }
+      return annuleeAvantOperateur();
     }
+
+    // 2. Connexion à la volée si la carte n'est pas encore connectée, puis
+    // épinglages, version du DAPLink (illisible pendant un flash) et flash de
+    // l'operator.
     if (carte.etat.occupee) {
       poser({ etape: 'erreur', erreur: MESSAGE_FLASH_EN_COURS });
       return { fin: 'erreur' };
@@ -415,6 +419,19 @@ export function creerParcoursPile() {
       poser({ etape: 'erreur', erreur: TEXTE_MICROPYTHON_OCCUPE });
       return { fin: 'erreur' };
     }
+    if (!carte.etat.connectee) {
+      if (typeof carte.connecter !== 'function') {
+        poser({ etape: 'erreur', erreur: TEXTE_CARTE_PERDUE_PILE });
+        return { fin: 'erreur' };
+      }
+      await carte.connecter(id, urls.dapjs);
+      if (annulation) return annuleeAvantOperateur();
+      if (!carte.etat.connectee) {
+        poser({ etape: 'erreur', erreur: carte.etat.erreur || TEXTE_CARTE_PERDUE_PILE });
+        return { fin: 'erreur' };
+      }
+    }
+    poser({ etape: 'operateur' });
     const epinglee = lirePileEpinglee(await lireJson(urls.index, recuperer));
     if (!epinglee) {
       poser({ etape: 'erreur', erreur: TEXTE_EPINGLAGE_PILE_ILLISIBLE });
@@ -727,7 +744,6 @@ export function creerParcoursPile() {
       if (enCours || deps.carte.etat.occupee || deps.microPythonOccupe?.()) {
         return { fin: 'occupe' };
       }
-      if (!deps.carte.etat.connectee) return { fin: 'deconnectee' };
       enCours = true;
       annulation = false;
       supprimee = false;
