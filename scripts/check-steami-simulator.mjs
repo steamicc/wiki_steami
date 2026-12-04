@@ -236,9 +236,11 @@ async function prepare(programs) {
       'sensor-gesture': /(?:^|\n)UP(?:\n|$)/,
       'sensor-rgb': /lumière \d+ +rouge \d+ +vert \d+ +bleu \d+/,
       'sensor-frequency': /(?:^|\n)\d+ Hz(?:\n|$)/,
-      'sensor-motion': /a = [+-][\d.]+ [+-][\d.]+ [+-][\d.]+ g +rotation = [+-]\d+ [+-]\d+ [+-]\d+ °\/s/,
+      'sensor-motion':
+        /a = [+-][\d.]+ [+-][\d.]+ [+-][\d.]+ g +rotation = [+-]\d+ [+-]\d+ [+-]\d+ °\/s/,
       'board-usb-name': /Fichier du disque USB : [\w-]+\.[\w-]+/,
-      'board-readings': /Température : -?[\d.]+ °C +Pression : [\d.]+ hPa +Altitude : -?[\d.]+ m +Distance : \d+ mm/,
+      'board-readings':
+        /Température : -?[\d.]+ °C +Pression : [\d.]+ hPa +Altitude : -?[\d.]+ m +Distance : \d+ mm/,
       'board-chip-reading': /Température : -?[\d.]+ °C/,
       'external-bme-reading': /-?[\d.]+ °C +[\d.]+ hPa +[\d.]+ %/,
       'apds-gesture': /Gesture=UP/i,
@@ -500,7 +502,10 @@ async function prepare(programs) {
     const ioButtons = {
       'advanced-pin-irq': [[300, 'a']],
       'advanced-schedule': [[300, 'b']],
-      'advanced-sleep': [[350, 'menu'], [900, 'menu']],
+      'advanced-sleep': [
+        [350, 'menu'],
+        [900, 'menu'],
+      ],
       'io-wait': [
         [300, 'menu'],
         [790, 'menu'],
@@ -570,7 +575,10 @@ async function prepare(programs) {
         example === 'voice_activity_detector.py' ? 550 : 350,
       );
     }
-    if (['frequency_meter.py', 'sound_level.py', 'sensor-frequency'].includes(example) || scenario === 'microphone') {
+    if (
+      ['frequency_meter.py', 'sound_level.py', 'sensor-frequency'].includes(example) ||
+      scenario === 'microphone'
+    ) {
       $('#steami-microphone-level_slider').slider('value', 70);
       $('#steami-microphone-frequency_slider').slider('value', 440);
     }
@@ -1186,8 +1194,11 @@ try {
         ['/micropython/carte.md', 'Chip.', 'board-chip-reading'],
         ['/micropython/communication.md', 'address=0x77', 'external-bme-reading'],
       ];
-      const readingExample = source ? sourceExamples[source.split('/').slice(-3).join('/')]
-        : inlineReadings.find(([suffix, marker]) => page.endsWith(suffix) && code.includes(marker))?.[2];
+      const readingExample = source
+        ? sourceExamples[source.split('/').slice(-3).join('/')]
+        : inlineReadings.find(
+            ([suffix, marker]) => page.endsWith(suffix) && code.includes(marker),
+          )?.[2];
       const screenExample =
         readingExample ??
         advancedExample ??
