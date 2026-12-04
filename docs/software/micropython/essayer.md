@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Essayer le code MicroPython sur la carte
 
-Sous certains programmes MicroPython du wiki, un bouton **Essayer sur la carte** lance le programme sur une carte STeaMi branchée à l'ordinateur, sans rien installer : ni Thonny, ni `mpremote`, ni firmware à télécharger à la main. Une console s'ouvre sous le programme et affiche ce qu'il écrit.
+Pour les exemples MicroPython exécutables du wiki, le bouton **Essayer sur la carte** lance le programme sur une carte STeaMi branchée à l'ordinateur, sans rien installer : ni Thonny, ni `mpremote`, ni firmware à télécharger à la main. Une console s'ouvre sous le programme et affiche ce qu'il écrit.
 
 Pour un premier essai, le guide [Premier essai pas à pas](./premier-essai) montre le parcours écran par écran.
 
@@ -19,7 +19,7 @@ Sur cette page :
 
 ## Où trouver le bouton
 
-Le bouton apparaît sous les programmes MicroPython complets, qui peuvent tourner seuls :
+Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
 - les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs (voir [Marquer un bloc exécutable](#marquer-un-bloc-exécutable)).
@@ -32,8 +32,8 @@ Le bouton passe par WebUSB : il est prévu pour **Chrome** ou **Edge** sur un or
 
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données (certains câbles ne servent qu'à la charge).
 2. Fermer Thonny ou `mpremote` s'ils sont ouverts : ils occupent la carte.
-3. Sous le programme, cliquer sur **Essayer sur la carte**. Le navigateur ouvre une fenêtre de connexion : choisir **STeaMi CMSIS-DAP**, puis cliquer sur **Connexion**. La carte n'est choisie qu'une fois : ensuite, même après un clic sur **Déconnecter** ou un rechargement de la page, la carte déjà autorisée est reprise sans cette fenêtre, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci. La connexion redémarre la carte : le programme qu'elle exécutait, par exemple son `main.py`, repart de zéro, puis le wiki l'interrompt.
-4. Le wiki vérifie la carte (voir [Vérifications avant le lancement](#vérifications-avant-le-lancement)), puis lance le programme. La console s'ouvre sous le programme et affiche ce qu'il écrit avec `print()`. Une erreur Python (_traceback_) y est mise en évidence.
+3. Au-dessus du code, cliquer sur **Essayer sur la carte**. Le navigateur ouvre une fenêtre de connexion : choisir **STeaMi CMSIS-DAP**, puis cliquer sur **Connexion**. La carte n'est choisie qu'une fois : ensuite, même après un clic sur **Déconnecter** ou un rechargement de la page, la carte déjà autorisée est reprise sans cette fenêtre, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci. La connexion redémarre la carte : le programme qu'elle exécutait, par exemple son `main.py`, repart de zéro, puis le wiki l'interrompt.
+4. Le wiki vérifie la carte (voir [Vérifications avant le lancement](#vérifications-avant-le-lancement)), puis lance le programme. La console s'ouvre sous le programme et affiche ce qu'il écrit avec `print()`. Le bouton **Voir la console** y mène depuis les commandes. Une erreur Python (_traceback_) y est mise en évidence.
 5. Cliquer sur **Arrêter** pour interrompre le programme. Lancer un autre programme de la page arrête d'abord celui qui tourne.
 
 Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.

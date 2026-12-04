@@ -24,7 +24,7 @@ Avant de commencer, installer la bibliothèque **STeaMi** depuis le gestionnaire
 
 Les exemples de la bibliothèque qui utilisent ces classes sont dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : la page [Exemples STEAMI_BOARD](./exemples/steami-board) les explique un par un, avec une photo de l'écran et un bouton pour les envoyer sur la carte.
 
-Les croquis suivis d'un bouton **Téléverser** viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton envoie sur la carte le programme compilé.
+Les croquis accompagnés d'un bouton **Téléverser** viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton envoie sur la carte le programme compilé.
 
 Sur cette page :
 

@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Bluetooth
 
-Ces activités utilisent le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE (voir [Communication](../communication)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55. Quand `BLE.begin()` échoue, les croquis le disent sur le moniteur série (`BLE unavailable: check the radio stack of the board`, ou un message proche selon l'activité) : vérifier la pile et l'installer au besoin, avec le bouton **Vérifier la pile radio** sous un exemple de la page [Exemples BLE](../exemples/ble) (Chrome ou Edge) ou avec DapLink-EasyFlash (voir [Pile radio Bluetooth](../../pile-radio)).
+Ces activités utilisent le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE (voir [Communication](../communication)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55. Quand `BLE.begin()` échoue, les croquis le disent sur le moniteur série (`BLE unavailable: check the radio stack of the board`, ou un message proche selon l'activité) : vérifier la pile et l'installer au besoin, avec le bouton **Vérifier la pile radio** au-dessus du code de la page [Exemples BLE](../exemples/ble) (Chrome ou Edge) ou avec DapLink-EasyFlash (voir [Pile radio Bluetooth](../../pile-radio)).
 
 Les annonces sont construites octet par octet, comme celles du module `aioble` en MicroPython : une carte Arduino et une carte MicroPython se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les textes à l'écran et les messages du moniteur série sont en anglais, comme dans les programmes MicroPython.
 

@@ -1,4 +1,4 @@
-// Bouton « Essayer sur la carte » sous un bloc de code MicroPython : lance le
+// Bouton « Essayer sur la carte » pour un bloc de code MicroPython : lance le
 // programme en RAM par le REPL brut, sans l'enregistrer. Le déroulement
 // (confirmation, DAPLink, sondage, installation, fichiers, lancement, arrêt)
 // est dans deroulement.mjs ; ce fichier ne fait que l'afficher.
@@ -13,6 +13,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
 import { EtatCarte, Progression } from '../EssayerExemple';
+import BlocCode, { AccesConsole } from '../EssayerExemple/BlocCode';
 import Encart, { confirmation as questionConfirmation } from '../EssayerExemple/Encart';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
 import { URL_REGLES_UDEV, estEnBas, etatWebUSB } from '../EssayerExemple/logique.mjs';
@@ -129,19 +130,18 @@ function QuestionSession({ encart, surReponse, blocRef }) {
 
 // Sortie du programme ; l'erreur Python (traceback) est mise en évidence. La
 // console suit la sortie, sauf si le lecteur est remonté pour relire.
-function Console({ sortie, traceback }) {
-  const ref = useRef(null);
+function Console({ sortie, traceback, consoleRef, avecCode }) {
   const colleRef = useRef(true);
   useLayoutEffect(() => {
-    const pre = ref.current;
+    const pre = consoleRef.current;
     if (pre && colleRef.current) pre.scrollTop = pre.scrollHeight;
-  }, [sortie, traceback]);
+  }, [consoleRef, sortie, traceback]);
   return (
     // Région nommée et accessible au clavier pour défiler ; pas role="log",
     // qui ferait lire chaque ligne d'un programme bavard.
     <pre
-      ref={ref}
-      className={communs.console}
+      ref={consoleRef}
+      className={avecCode ? communs.console : communs.consoleSeule}
       role="region"
       aria-label="Console MicroPython"
       tabIndex={0}
@@ -155,7 +155,7 @@ function Console({ sortie, traceback }) {
   );
 }
 
-function Controles({ id, code, fichiers, confirmation, urls }) {
+function Controles({ id, code, fichiers, confirmation, urls, children }) {
   const etatCarte = useSyncExternalStore(
     carte.abonner,
     () => carte.etat,
@@ -177,6 +177,7 @@ function Controles({ id, code, fichiers, confirmation, urls }) {
   );
   const actif = etat.actif === id;
   const essayerRef = useRef(null);
+  const consoleRef = useRef(null);
   // Le bouton cliqué (Essayer grisé, réponse d'un encart, Arrêter,
   // Déconnecter, Plus tard) disparaît ou se grise : le focus retombe sur la
   // page. Quand le bloc est de nouveau libre, il revient sur « Essayer sur la
@@ -257,91 +258,125 @@ function Controles({ id, code, fichiers, confirmation, urls }) {
   const montrerConsole =
     actif && (etat.sortie !== '' || etat.traceback !== null || etat.etape === 'programme');
 
+  const afficherProgression = installation && etatCarte.occupee;
+  const aDesDetails = Boolean(
+    encart || etapesDaplink || afficherProgression || message || erreur || erreurCarte,
+  );
+
   return (
-    <div className={communs.controles}>
-      <div className={communs.boutons}>
-        <button
-          ref={essayerRef}
-          type="button"
-          className={communs.bouton}
-          disabled={occupee}
-          onClick={lancer}
-        >
-          Essayer sur la carte
-        </button>
-        {actif && peutArreter(etat) && (
+    <>
+      <div className={communs.barreCommandes}>
+        <div className={communs.boutons}>
           <button
+            ref={essayerRef}
             type="button"
-            className={communs.boutonSecondaire}
-            onClick={() => {
-              focaliserApres();
-              void arreter({ session });
-            }}
-          >
-            Arrêter
-          </button>
-        )}
-        {etatCarte.connectee && (
-          // Libère la carte pour Thonny, mpremote ou un Codespace.
-          <button
-            type="button"
-            className={communs.boutonSecondaire}
+            className={communs.bouton}
             disabled={occupee}
-            onClick={() => {
-              focaliserApres();
-              void carte.deconnecter();
-            }}
+            onClick={lancer}
           >
-            Déconnecter
+            Essayer sur la carte
           </button>
+          {actif && peutArreter(etat) && (
+            <button
+              type="button"
+              className={communs.boutonSecondaire}
+              onClick={() => {
+                focaliserApres();
+                void arreter({ session });
+              }}
+            >
+              Arrêter
+            </button>
+          )}
+          {etatCarte.connectee && (
+            // Libère la carte pour Thonny, mpremote ou un Codespace.
+            <button
+              type="button"
+              className={communs.boutonSecondaire}
+              disabled={occupee}
+              onClick={() => {
+                focaliserApres();
+                void carte.deconnecter();
+              }}
+            >
+              Déconnecter
+            </button>
+          )}
+          {children && montrerConsole && <AccesConsole consoleRef={consoleRef} />}
+        </div>
+        <div className={communs.indicateurs}>
+          <EtatCarte
+            statut={statut}
+            libelle={statut === 'televersement' ? 'installation' : undefined}
+          />
+        </div>
+      </div>
+      <div className={aDesDetails ? communs.details : communs.detailsVide}>
+        {encart && (
+          <QuestionSession encart={encart} surReponse={focaliserApres} blocRef={essayerRef} />
         )}
-      </div>
-      <div className={communs.indicateurs}>
-        <EtatCarte
-          statut={statut}
-          libelle={statut === 'televersement' ? 'installation' : undefined}
-        />
-      </div>
-      {encart && (
-        <QuestionSession encart={encart} surReponse={focaliserApres} blocRef={essayerRef} />
-      )}
-      {etapesDaplink && (
-        <EtapesDaplink
-          release={etat.daplink.release}
-          href={urls.daplinkBin}
-          surPlusTard={() => {
-            focaliserApres();
-            session.reporterDaplink();
-          }}
-        />
-      )}
-      {installation && etatCarte.occupee && (
-        <Progression progression={etatCarte.progression} libelle="Progression de l'installation" />
-      )}
-      <div className={communs.messages} aria-live="polite">
-        {message && <p className={communs.statut}>{message}</p>}
-        {erreur && <p className={communs.erreur}>{erreur}</p>}
-        {erreurCarte && <p className={communs.erreur}>{erreurCarte}</p>}
-        {erreurCarte === TEXTE_ACCES_REFUSE_MICROPYTHON && (
-          <p>
-            <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
-          </p>
+        {etapesDaplink && (
+          <EtapesDaplink
+            release={etat.daplink.release}
+            href={urls.daplinkBin}
+            surPlusTard={() => {
+              focaliserApres();
+              session.reporterDaplink();
+            }}
+          />
         )}
+        {afficherProgression && (
+          <Progression
+            progression={etatCarte.progression}
+            libelle="Progression de l'installation"
+          />
+        )}
+        <div className={communs.messages} aria-live="polite">
+          {message && <p className={communs.statut}>{message}</p>}
+          {erreur && <p className={communs.erreur}>{erreur}</p>}
+          {erreurCarte && <p className={communs.erreur}>{erreurCarte}</p>}
+          {erreurCarte === TEXTE_ACCES_REFUSE_MICROPYTHON && (
+            <p>
+              <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
+            </p>
+          )}
+        </div>
       </div>
-      {montrerConsole && <Console sortie={etat.sortie} traceback={etat.traceback} />}
-    </div>
+      <BlocCode>{children}</BlocCode>
+      {montrerConsole && (
+        <Console
+          sortie={etat.sortie}
+          traceback={etat.traceback}
+          consoleRef={consoleRef}
+          avecCode={Boolean(children)}
+        />
+      )}
+    </>
+  );
+}
+
+function Secours({ children }) {
+  return (
+    <>
+      <div className={communs.controles}>
+        <SansWebUSB />
+      </div>
+      <BlocCode>{children}</BlocCode>
+    </>
   );
 }
 
 function ControlesOuRenvoi(props) {
-  if (etatWebUSB(navigator, window.top === window.self) !== 'ok') return <SansWebUSB />;
+  if (etatWebUSB(navigator, window.top === window.self) !== 'ok') {
+    return <Secours>{props.children}</Secours>;
+  }
   return <Controles {...props} />;
 }
 
 // id : identifiant du bloc dans la page ; code : le programme ; fichiers :
 // JSON des fichiers annexes (facultatif) ; confirmation : ce que le programme
 // modifie durablement (facultatif, demande « Lancer quand même »).
-export default function EssayerMicroPython({ id, code, fichiers, confirmation }) {
+export default function EssayerMicroPython({ id, code, fichiers, confirmation, children }) {
   const urls = {
     dapjs: useBaseUrl('/vendor/dapjs-2.3.0/dap.umd.js'),
     firmware: useBaseUrl('/micropython/firmware.bin'),
@@ -358,8 +393,8 @@ export default function EssayerMicroPython({ id, code, fichiers, confirmation })
     );
   }
   return (
-    <div className={communs.essayer}>
-      <BrowserOnly fallback={<SansWebUSB />}>
+    <div className={children ? communs.exempleAvecCode : communs.essayer}>
+      <BrowserOnly fallback={<Secours>{children}</Secours>}>
         {() => (
           <ControlesOuRenvoi
             id={id}
@@ -367,7 +402,9 @@ export default function EssayerMicroPython({ id, code, fichiers, confirmation })
             fichiers={liste}
             confirmation={confirmation || undefined}
             urls={urls}
-          />
+          >
+            {children}
+          </ControlesOuRenvoi>
         )}
       </BrowserOnly>
     </div>

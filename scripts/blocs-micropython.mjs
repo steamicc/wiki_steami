@@ -81,14 +81,21 @@ export async function listerBlocs(pages, racine) {
           source: noeud.data?.sourceFile ?? null,
         });
       });
-    // Après : le composant inséré juste après le bloc.
+    // Après : le composant qui encadre le bloc (ou le suit si non encadré).
     const relever = () => (arbre) =>
       enfantsCode(arbre, (noeud, parent, i) => {
         const bloc = blocs.find((b) => b.noeud === noeud);
-        const suivant = parent.children[i + 1];
-        if (!bloc || suivant?.type !== 'mdxJsxFlowElement' || suivant.name !== 'EssayerMicroPython')
+        const composant =
+          parent.type === 'mdxJsxFlowElement' && parent.name === 'EssayerMicroPython'
+            ? parent
+            : parent.children[i + 1];
+        if (
+          !bloc ||
+          composant?.type !== 'mdxJsxFlowElement' ||
+          composant.name !== 'EssayerMicroPython'
+        )
           return;
-        const attributs = Object.fromEntries(suivant.attributes.map((a) => [a.name, a.value]));
+        const attributs = Object.fromEntries(composant.attributes.map((a) => [a.name, a.value]));
         bloc.bouton = true;
         bloc.id = attributs.id;
         bloc.confirmation = attributs.confirmation ?? null;

@@ -18,7 +18,7 @@ Sur cette page :
 
 :::note
 
-Les captures ont été prises avec une version plus ancienne de MicroPython : le numéro affiché et l'avertissement d'installation, qui disait alors « peut effacer », ont changé depuis. Le bouton d'installation affiche la version retenue par le wiki au moment de la lecture.
+Le bouton d'installation affiche la version de MicroPython retenue par le wiki au moment de la lecture (ici `v0.63.0` sur les captures).
 
 :::
 
@@ -36,9 +36,9 @@ Brancher le câble USB sur la carte, puis sur l'ordinateur. La carte s'allume, e
 
 ## 2. Lancer l'essai
 
-Ouvrir [Premiers pas](../getting-started#lire-un-capteur) et descendre jusqu'à **Lire un capteur**. Sous le programme, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir [Premiers pas](../getting-started#lire-un-capteur) et descendre jusqu'à **Lire un capteur**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
-![Fin du programme de l'accéléromètre, puis l'encadré avec le bouton orange « Essayer sur la carte » et l'état « Carte : déconnectée »](/img/software/micropython/essayer-micropython-01-bouton.png)
+![Encadré du programme de l'accéléromètre : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.png)
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
@@ -52,7 +52,7 @@ L'état passe à « Carte : connexion… », puis à « Carte : connectée ». L
 
 Une carte qui a déjà la bonne version de MicroPython passe directement à l'étape 4. Sinon (carte neuve, programme Arduino, version plus ancienne), un encart propose d'installer MicroPython.
 
-![Encart d'installation sous le bouton : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.29.0 pour essayer cet exemple. », la durée, l'avertissement sur les fichiers de la carte, puis les boutons « Installer MicroPython v0.29.0 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.png)
+![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.63.0 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.63.0 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.png)
 
 :::warning
 
@@ -64,15 +64,15 @@ Rien n'est installé sans un clic sur **Installer MicroPython**. Si MicroPython 
 
 Après le clic, une barre de progression suit l'envoi du firmware. L'installation prend moins d'une minute (37 secondes sur une V1c). Pendant ce temps, ne pas débrancher la carte ni fermer la page.
 
-![Encadré pendant l'installation : état « Carte : installation », barre de progression à 45 %, et le message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… »](/img/software/micropython/essayer-micropython-04-installation.png)
+![Encadré pendant l'installation : état « Carte : installation », barre de progression à 45 % et message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… » au-dessus du code](/img/software/micropython/essayer-micropython-04-installation.png)
 
 À la fin, la carte redémarre et le programme est lancé.
 
 ## 4. Lire la console
 
-Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le bouton. Elle affiche ce que le programme écrit avec `print()` : ici, une ligne de mesures toutes les demi-secondes. Bouger la carte fait changer les valeurs de `A[g]` et de `G[dps]`.
+Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit avec `print()` : ici, une ligne de mesures toutes les demi-secondes. Bouger la carte fait changer les valeurs de `A[g]` et de `G[dps]`.
 
-![Console sous l'exemple : état « Carte : programme en cours », message « Programme en cours. » et des lignes « A[g]=(-0.03,-0.01,-1.00) G[dps]=(+1.0,-1.8,+0.2) T=20.6°C »](/img/software/micropython/essayer-micropython-05-console.png)
+![Encadré pendant l'exécution : boutons « Essayer sur la carte », « Arrêter », « Déconnecter » et lien « Voir la console », état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec des lignes « A[g]=(-0.03,-0.01,-1.00) G[dps]=(+1.0,-1.8,+0.2) T=20.6°C »](/img/software/micropython/essayer-micropython-05-console.png)
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
@@ -82,7 +82,7 @@ Le programme tourne dans la mémoire vive de la carte, sans être enregistré : 
 
 Ce programme ne s'arrête pas seul. Cliquer sur **Arrêter** : le message devient « Programme arrêté. » et la console garde ce qu'elle a reçu.
 
-![Encadré après un clic sur Arrêter : état « Carte : connectée », message « Programme arrêté. » et la console avec les dernières mesures](/img/software/micropython/essayer-micropython-06-arret.png)
+![Encadré après un clic sur Arrêter : lien « Voir la console », état « Carte : connectée », message « Programme arrêté. », le code, puis la console avec les dernières mesures](/img/software/micropython/essayer-micropython-06-arret.png)
 
 Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.
 
@@ -90,13 +90,13 @@ Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton *
 
 Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration (voir [Exemples qui modifient la carte](./exemples/#exemples-qui-modifient-la-carte)). Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
 
-![Encart de confirmation sous un programme (ici sur une page d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.png)
+![Encadré avec encart de confirmation au-dessus du code (ici sur un programme d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.png)
 
 ## Quand le programme s'arrête sur une erreur
 
 Une erreur Python arrête le programme. Le message « Le programme s'est arrêté sur une erreur : lire le message dans la console. » s'affiche, et la console montre le message d'erreur (_traceback_) en rouge, sous les lignes écrites par le programme avant l'erreur.
 
-![Programme d'essai qui lit valeurs[10] dans une liste de trois éléments : la console affiche « avant l'erreur », puis en rouge « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range »](/img/software/micropython/essayer-micropython-08-erreur.png)
+![Encadré d'un programme d'essai qui lit valeurs[10] dans une liste de trois éléments : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge de « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range »](/img/software/micropython/essayer-micropython-08-erreur.png)
 
 La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où l'erreur s'est produite.
 

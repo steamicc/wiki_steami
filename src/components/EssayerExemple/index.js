@@ -48,6 +48,7 @@ import {
   urlBin,
   voyantVisible,
 } from './logique.mjs';
+import BlocCode, { AccesConsole } from './BlocCode';
 import styles from './styles.module.css';
 
 // Bouton « Vérifier la pile radio » : chargé à la demande, seulement sous un
@@ -132,7 +133,7 @@ export function Progression({ progression, libelle = 'Progression du téléverse
   );
 }
 
-function Controles({ id, source, href, confirmation }) {
+function Controles({ id, source, href, confirmation, children }) {
   const croquisBle = usePluginData('wiki-croquis-ble');
   const etat = useSyncExternalStore(
     carte.abonner,
@@ -309,91 +310,107 @@ function Controles({ id, source, href, confirmation }) {
   const televersement = clique && statutEtat === 'televersement';
   const statut = operateur || (pileOccupee && etatPile.id === id) ? null : messageStatut(etat, id);
 
+  const afficherConfirmation =
+    etat.connectee && etape === ETAPE_CONFIRMATION && Boolean(confirmation);
+  const afficherDaplink = encartVisible(etatDaplink, id);
+  const afficherPile = pileRadioVisible(id, source, croquisBle);
+  const aDesDetails = Boolean(
+    afficherConfirmation || televersement || statut || erreur || afficherDaplink || afficherPile,
+  );
+
   return (
-    <div className={styles.controles}>
-      <div className={styles.boutons}>
-        {etat.connectee ? (
-          <>
-            <button
-              ref={televerserRef}
-              type="button"
-              className={styles.bouton}
-              disabled={occupee}
-              onClick={surClicTeleverser}
-            >
-              Téléverser
-            </button>
-            {/* Libère la carte tout de suite, pour un Codespace ou l'Arduino
+    <>
+      <div className={styles.barreCommandes}>
+        <div className={styles.boutons}>
+          {etat.connectee ? (
+            <>
+              <button
+                ref={televerserRef}
+                type="button"
+                className={styles.bouton}
+                disabled={occupee}
+                onClick={surClicTeleverser}
+              >
+                Téléverser
+              </button>
+              {/* Libère la carte tout de suite, pour un Codespace ou l'Arduino
                 IDE ; grisé pendant un téléversement ou une vérification de la
                 pile radio, qu'il ne faut pas couper. */}
+              <button
+                type="button"
+                className={styles.boutonSecondaire}
+                disabled={occupee}
+                onClick={deconnecter}
+              >
+                Déconnecter
+              </button>
+            </>
+          ) : (
             <button
+              ref={connecterRef}
               type="button"
-              className={styles.boutonSecondaire}
-              disabled={occupee}
-              onClick={deconnecter}
+              className={styles.bouton}
+              disabled={etat.occupee}
+              onClick={connecter}
             >
-              Déconnecter
+              Connecter la carte
             </button>
-          </>
-        ) : (
-          <button
-            ref={connecterRef}
-            type="button"
-            className={styles.bouton}
-            disabled={etat.occupee}
-            onClick={connecter}
-          >
-            Connecter la carte
-          </button>
+          )}
+          {children && montrerConsole && <AccesConsole consoleRef={consoleRef} />}
+        </div>
+        <div className={styles.indicateurs}>
+          <EtatCarte statut={statutEtat} />
+          {voyantVisible(etat, id) && <VoyantSerie activite={etat.activite} />}
+        </div>
+      </div>
+      <div className={aDesDetails ? styles.details : styles.detailsVide}>
+        {afficherConfirmation && (
+          <Encart
+            {...questionConfirmation(confirmation)}
+            ouverture={etape}
+            blocRef={televerserRef}
+            surReponse={surReponse}
+          />
         )}
-      </div>
-      <div className={styles.indicateurs}>
-        <EtatCarte statut={statutEtat} />
-        {voyantVisible(etat, id) && <VoyantSerie activite={etat.activite} />}
-      </div>
-      {etat.connectee && etape === ETAPE_CONFIRMATION && confirmation && (
-        <Encart
-          {...questionConfirmation(confirmation)}
-          ouverture={etape}
-          blocRef={televerserRef}
-          surReponse={surReponse}
-        />
-      )}
-      {televersement && <Progression progression={etat.progression} />}
-      <div className={styles.messages} aria-live="polite">
-        {statut && <p className={styles.statut}>{statut}</p>}
-        {erreur && <p className={styles.erreur}>{erreur}</p>}
-        {erreur === TEXTE_ACCES_REFUSE && (
-          <p>
-            <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
-          </p>
+        {televersement && <Progression progression={etat.progression} />}
+        <div className={styles.messages} aria-live="polite">
+          {statut && <p className={styles.statut}>{statut}</p>}
+          {erreur && <p className={styles.erreur}>{erreur}</p>}
+          {erreur === TEXTE_ACCES_REFUSE && (
+            <p>
+              <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
+            </p>
+          )}
+        </div>
+        {afficherDaplink && (
+          <EtapesDaplink
+            release={etatDaplink.release}
+            href={urlFirmwareBin}
+            surPlusTard={reporterDaplink}
+            prendreFocus={verifieIci}
+            derniereEtape="Cliquer sur « Connecter la carte », puis sur « Téléverser »."
+          />
         )}
-      </div>
-      {encartVisible(etatDaplink, id) && (
-        <EtapesDaplink
-          release={etatDaplink.release}
-          href={urlFirmwareBin}
-          surPlusTard={reporterDaplink}
-          prendreFocus={verifieIci}
-          derniereEtape="Cliquer sur « Connecter la carte », puis sur « Téléverser »."
-        />
-      )}
-      {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans
+        {/* WebUSB peut exister mais être inutilisable (poste géré, Linux sans
           règle udev) : après une erreur, le .bin reste accessible. */}
-      {erreur && <Telechargement id={id} source={source} href={href} confirmation={confirmation} />}
-      {pileRadioVisible(id, source, croquisBle) && (
-        <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
-          <Suspense fallback={null}>
-            <PileRadio id={id} />
-          </Suspense>
-        </LimiteChargement>
-      )}
+        {erreur && (
+          <Telechargement id={id} source={source} href={href} confirmation={confirmation} />
+        )}
+        {afficherPile && (
+          <LimiteChargement message={TEXTE_PILE_INDISPONIBLE} className={styles.erreur}>
+            <Suspense fallback={null}>
+              <PileRadio id={id} />
+            </Suspense>
+          </LimiteChargement>
+        )}
+      </div>
+      <BlocCode>{children}</BlocCode>
       {montrerConsole && (
         // Région nommée et accessible au clavier pour défiler ; pas role="log",
         // qui ferait lire cinq lignes par seconde.
         <pre
           ref={consoleRef}
-          className={styles.console}
+          className={children ? styles.console : styles.consoleSeule}
           role="region"
           aria-label="Console série"
           tabIndex={0}
@@ -404,15 +421,24 @@ function Controles({ id, source, href, confirmation }) {
           {etat.lignes.join('\n')}
         </pre>
       )}
-    </div>
+    </>
   );
 }
 
-function ControlesOuTelechargement({ id, source, href, confirmation }) {
+function Secours({ children, ...props }) {
+  return (
+    <>
+      <div className={styles.controles}>
+        <Telechargement {...props} />
+      </div>
+      <BlocCode>{children}</BlocCode>
+    </>
+  );
+}
+
+function ControlesOuTelechargement(props) {
   const etat = etatWebUSB(navigator, window.top === window.self);
-  if (etat !== 'ok')
-    return <Telechargement id={id} source={source} href={href} confirmation={confirmation} />;
-  return <Controles id={id} source={source} href={href} confirmation={confirmation} />;
+  return etat === 'ok' ? <Controles {...props} /> : <Secours {...props} />;
 }
 
 // id : « COMPOSANT/NomExemple », par exemple « VL53L1X/GestureDetection »
@@ -422,7 +448,7 @@ function ControlesOuTelechargement({ id, source, href, confirmation }) {
 // le clic sur « Téléverser » demande alors « Lancer quand même » (comme
 // `python run confirm="…"` dans EssayerMicroPython). Sans WebUSB, seul le .bin
 // est proposé, sans question : le texte s'affiche avant le lien.
-export default function EssayerExemple({ id, source = 'bibliotheque', confirmation }) {
+export default function EssayerExemple({ id, source = 'bibliotheque', confirmation, children }) {
   const href = useBaseUrl(urlBin(String(id), source) ?? '');
   if (!sourceValide(source)) {
     return <p className={styles.erreur}>Source d'exemple inconnue : {String(source)}</p>;
@@ -431,10 +457,12 @@ export default function EssayerExemple({ id, source = 'bibliotheque', confirmati
     return <p className={styles.erreur}>Exemple inconnu : {String(id)}</p>;
   }
   return (
-    <div className={styles.essayer}>
+    <div className={children ? styles.exempleAvecCode : styles.essayer}>
       <BrowserOnly
         fallback={
-          <Telechargement id={id} source={source} href={href} confirmation={confirmation} />
+          <Secours id={id} source={source} href={href} confirmation={confirmation}>
+            {children}
+          </Secours>
         }
       >
         {() => (
@@ -443,7 +471,9 @@ export default function EssayerExemple({ id, source = 'bibliotheque', confirmati
             source={source}
             href={href}
             confirmation={confirmation || undefined}
-          />
+          >
+            {children}
+          </ControlesOuTelechargement>
         )}
       </BrowserOnly>
     </div>

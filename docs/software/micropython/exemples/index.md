@@ -24,7 +24,7 @@ Pour un premier essai, le guide [Premier essai pas à pas](../premier-essai) mon
 
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données (certains câbles ne servent qu'à la charge).
 2. Fermer Thonny ou `mpremote` s'ils sont ouverts : ils occupent la carte.
-3. Sous un exemple, cliquer sur **Essayer sur la carte**. Le navigateur ouvre une fenêtre de connexion : choisir **STeaMi CMSIS-DAP**, puis cliquer sur **Connexion**. La carte n'est choisie qu'une fois : tous les exemples de la page s'essaient ensuite sans recommencer et, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée.
+3. Au-dessus du code d'un exemple, cliquer sur **Essayer sur la carte**. Le navigateur ouvre une fenêtre de connexion : choisir **STeaMi CMSIS-DAP**, puis cliquer sur **Connexion**. La carte n'est choisie qu'une fois : tous les exemples de la page s'essaient ensuite sans recommencer et, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée.
 4. Le wiki vérifie la carte, propose d'installer MicroPython s'il manque ou s'il est trop ancien (voir [Installation de MicroPython](../essayer#installation-de-micropython)), puis lance l'exemple. La console s'ouvre sous l'exemple et affiche ce qu'il écrit avec `print()`.
 5. Cliquer sur **Arrêter** pour interrompre l'exemple. Lancer un autre exemple de la page arrête d'abord celui qui tourne. Le bouton **Déconnecter** libère la carte : Thonny, `mpremote` ou un Codespace peut alors s'en servir.
 
