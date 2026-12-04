@@ -16,7 +16,7 @@ Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RA
 
 Tout ce qui est décrit ici vient du code du cœur STM32duino {outils.stm32duino} (paquet **STM32 MCU based boards**, variante STeaMi), celui qu'installent l'Arduino IDE et PlatformIO pour la carte (voir [Programmer avec PlatformIO](./outils/platformio)). Les croquis n'utilisent que ce cœur et, pour l'écran, la température et les boutons, la bibliothèque STeaMi : ils tournent sur la V1a, la V1b et la V1c. Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
 
-Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Téléverser** au-dessus du croquis envoie sur la carte le programme compilé. Chaque programme affiche ses messages dans le moniteur série, à 115200 bauds.
+Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé. Chaque programme affiche ses messages dans le moniteur série, à 115200 bauds.
 
 Sur cette page :
 

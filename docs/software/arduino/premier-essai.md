@@ -24,27 +24,27 @@ Brancher le câble USB sur le connecteur de la carte, à gauche de l'écran sur 
 
 Le capteur de distance VL53L1X est le petit boîtier noir à deux fenêtres marqué **U11**, sur le bord de la partie ronde. C'est devant lui qu'il faudra approcher la main. Sur la photo, prise avec une webcam, son émetteur infrarouge brille en rouge ; à l'œil nu, il reste invisible.
 
-## 2. Connecter la carte
+## 2. Lancer l'essai
 
-Ouvrir la page [Exemples VL53L1X](./exemples/vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Au-dessus de son code, cliquer sur **Connecter la carte**.
+Ouvrir la page [Exemples VL53L1X](./exemples/vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
-![Encadré de l'exemple BasicDistance : bouton orange « Connecter la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.png)
+![Encadré de l'exemple BasicDistance : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.png)
 
-Le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
+Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
 ![Fenêtre du navigateur « … souhaite se connecter » (ici pendant un essai en local) : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/arduino/essayer-exemple-02-choix-carte.png)
 
-Une fois la carte connectée, chaque bouton **Connecter la carte** de la page devient **Téléverser**, à côté d'un bouton **Déconnecter**. La carte n'est choisie qu'une fois : ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Téléverser** remplacerait le programme de la carte reprise.
+La carte n'est choisie qu'une fois : ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Essayer sur la carte** remplacerait le programme de la carte reprise. Une fois la carte connectée, un bouton **Déconnecter** apparaît à côté de **Essayer sur la carte**.
 
-Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que celui retenu par le wiki, un encart sous les boutons propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./outils/codespace#mettre-à-jour-le-daplink-depuis-la-page) ; cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et **Téléverser** reste possible.
+Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que celui retenu par le wiki, un encart sous la barre de commandes propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./outils/codespace#mettre-à-jour-le-daplink-depuis-la-page) ; cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement de l'exemple se lance tout de même.
 
-Sous les boutons de chaque exemple, une pastille de couleur et son libellé indiquent l'état de la carte : « Carte : déconnectée » (pastille creuse) avant la connexion, « Carte : connexion… » (pastille grise) tant que la fenêtre de choix est ouverte et que la page se connecte, puis « Carte : connectée ». Dans l'encadré qui a servi à connecter la carte, le message « Carte connectée. » s'affiche, et le voyant « Réception série » s'allume brièvement chaque fois que la carte envoie des données ; son libellé passe de « en attente » à « données reçues » dès les premières données. Ce voyant n'apparaît que dans un seul encadré : celui dont le programme tourne, ou, avant le premier téléversement, celui qui a servi à connecter la carte.
+À droite de la barre de commandes de chaque exemple, une pastille de couleur et son libellé indiquent l'état de la carte : « Carte : déconnectée » (pastille creuse) avant la connexion, « Carte : connexion… » (pastille grise) tant que la fenêtre de choix est ouverte et que la page se connecte, puis « Carte : connectée ». Le voyant « Réception série » s'allume brièvement chaque fois que la carte envoie des données ; son libellé passe de « en attente » à « données reçues » dès les premières données. Ce voyant n'apparaît que dans un seul encadré : celui dont le programme tourne, ou, avant le premier téléversement, celui qui a servi à connecter la carte.
 
-## 3. Téléverser l'exemple
+## 3. Téléversement de l'exemple
 
-Cliquer sur **Téléverser**. Le message « Téléversement en cours… » s'affiche et les boutons restent grisés pendant l'envoi, qui dure moins de dix secondes. Dans chaque encadré, l'état passe à « Carte : téléversement ». Dans l'encadré choisi, une barre de progression apparaît. Pendant les premières secondes, la carte se prépare (téléchargement de l'exemple, effacement de la mémoire) : la barre défile sans valeur, avec le texte « Préparation de la carte… ». Dès que l'écriture du programme commence, un pourcentage la remplace ; la barre disparaît à la fin de l'envoi, qu'il ait réussi ou non.
+Une fois la carte connectée, le téléversement démarre aussitôt. Le message « Téléversement en cours… » s'affiche et les boutons restent grisés pendant l'envoi, qui dure moins de dix secondes. Dans chaque encadré, l'état passe à « Carte : téléversement ». Dans l'encadré choisi, une barre de progression apparaît. Pendant les premières secondes, la carte se prépare (téléchargement de l'exemple, effacement de la mémoire) : la barre défile sans valeur, avec le texte « Préparation de la carte… ». Dès que l'écriture du programme commence, un pourcentage la remplace ; la barre disparaît à la fin de l'envoi, qu'il ait réussi ou non.
 
-![Encadré de l'exemple BasicDistance pendant l'envoi : boutons Téléverser et Déconnecter grisés, état « Carte : téléversement », barre de progression à 62 % et message « Téléversement en cours… » au-dessus du code](/img/software/arduino/essayer-exemple-03-televersement.png)
+![Encadré de l'exemple BasicDistance pendant l'envoi : boutons Essayer sur la carte et Déconnecter grisés, état « Carte : téléversement », barre de progression à 62 % et message « Téléversement en cours… » au-dessus du code](/img/software/arduino/essayer-exemple-03-televersement.png)
 
 L'exemple remplace le programme qui était sur la carte, MicroPython compris : pour revenir à MicroPython, réinstaller son firmware (voir [Installation du firmware MicroPython](/docs/software/micropython/installation)).
 
@@ -52,7 +52,7 @@ L'exemple remplace le programme qui était sur la carte, MicroPython compris : p
 
 Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'état devient « Carte : programme en cours » dans cet encadré, et reste « Carte : connectée » dans les autres. La console série s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit : ici, une distance environ cinq fois par seconde. Le voyant « Réception série » clignote à chaque arrivée de données, au plus dix fois par seconde ; si le système demande de réduire les animations, il reste allumé.
 
-![Encadré de l'exemple BasicDistance après le téléversement : boutons Téléverser, Déconnecter et lien « Voir la console », état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », puis le code et la console avec une suite de lignes « Distance: 104 mm », « Distance: 105 mm », « Distance: 106 mm »…](/img/software/arduino/essayer-exemple-04-console.png)
+![Encadré de l'exemple BasicDistance après le téléversement : boutons Essayer sur la carte, Déconnecter et lien « Voir la console », état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », puis le code et la console avec une suite de lignes « Distance: 104 mm », « Distance: 105 mm », « Distance: 106 mm »…](/img/software/arduino/essayer-exemple-04-console.png)
 
 Approcher la main du capteur, puis l'éloigner : la distance suit. La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, il suffit de la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
@@ -60,9 +60,9 @@ L'écran de la carte ne change pas : BasicDistance ne s'en sert pas, et il garde
 
 ## 5. Essayer un autre exemple
 
-Les autres exemples de la page se téléversent directement avec leur bouton **Téléverser**, sans reconnecter la carte. La console de l'exemple précédent disparaît, et celle du nouvel exemple s'ouvre sous lui.
+Les autres exemples de la page se téléversent directement avec leur bouton **Essayer sur la carte**, sans reconnecter la carte. La console de l'exemple précédent disparaît, et celle du nouvel exemple s'ouvre sous lui.
 
-En quittant les pages d'exemples, la carte est libérée au bout d'une seconde environ. Pour la libérer tout de suite, cliquer sur **Déconnecter**, grisé pendant un téléversement pour ne pas l'interrompre : chaque bouton de la page redevient **Connecter la carte**, et l'état « Carte : déconnectée ». Une fois la carte libérée, un [Codespace](./outils/codespace) ou l'[Arduino IDE](./outils/arduino-ide) peut s'en servir, sans fermer l'onglet du wiki. Pour essayer de nouveau un exemple, cliquer sur **Connecter la carte** : la carte déjà autorisée est reprise directement si elle est la seule STeaMi autorisée qui est branchée, sinon la fenêtre de l'étape 2 s'ouvre pour la choisir.
+En quittant les pages d'exemples, la carte est libérée au bout d'une seconde environ. Pour la libérer tout de suite, cliquer sur **Déconnecter**, grisé pendant un téléversement pour ne pas l'interrompre : le bouton **Déconnecter** disparaît et l'état repasse à « Carte : déconnectée ». Une fois la carte libérée, un [Codespace](./outils/codespace) ou l'[Arduino IDE](./outils/arduino-ide) peut s'en servir, sans fermer l'onglet du wiki. Pour essayer de nouveau un exemple, cliquer sur **Essayer sur la carte** : la carte déjà autorisée est reprise directement si elle est la seule STeaMi autorisée qui est branchée, sinon la fenêtre de l'étape 2 s'ouvre pour la choisir.
 
 ## En cas d'erreur
 

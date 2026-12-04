@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Linux : accès à la carte (règles udev)
 
-Sous Linux, seul l'administrateur peut ouvrir un périphérique USB, sauf si une **règle udev** donne cet accès à l'utilisateur. Sans elle, Chrome et Edge refusent l'accès à la carte après la fenêtre de choix : les boutons **Connecter la carte** et **Essayer sur la carte** du wiki, comme la page **Téléverser** du Codespace, affichent alors « Accès à la carte refusé par le système ». Les outils de téléversement de PlatformIO (OpenOCD, pyOCD) échouent de la même façon, avec un message comme `unable to find CMSIS-DAP device`.
+Sous Linux, seul l'administrateur peut ouvrir un périphérique USB, sauf si une **règle udev** donne cet accès à l'utilisateur. Sans elle, Chrome et Edge refusent l'accès à la carte après la fenêtre de choix : le bouton **Essayer sur la carte** du wiki, comme la page **Téléverser** du Codespace, affiche alors « Accès à la carte refusé par le système ». Les outils de téléversement de PlatformIO (OpenOCD, pyOCD) échouent de la même façon, avec un message comme `unable to find CMSIS-DAP device`.
 
 Une règle suffit, à installer une fois par ordinateur. Windows et macOS n'en ont pas besoin. Sans règle, il reste possible de glisser le fichier `.bin` sur le lecteur **STEAMI** de la carte : la copie de fichiers ne demande aucun droit particulier.
 
@@ -45,7 +45,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-Débrancher puis rebrancher la carte, puis recharger la page du wiki et cliquer de nouveau sur **Connecter la carte** ou **Essayer sur la carte**.
+Débrancher puis rebrancher la carte, puis recharger la page du wiki et cliquer de nouveau sur **Essayer sur la carte**.
 
 Ce que fait chaque partie de la règle :
 

@@ -7,7 +7,7 @@ sidebar_position: 5
 
 Ces pages donnent un programme minimal pour chaque fonction de la carte. Chaque programme affiche ses mesures dans le moniteur série, à 115200 bauds.
 
-Les croquis de ces pages viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Quelques sections montrent à la place un exemple de la bibliothèque STeaMi, de **Fichier → Exemples → STeaMi → STEAMI_BOARD**. Le bouton **Téléverser** au-dessus du croquis envoie sur la carte le programme compilé.
+Les croquis de ces pages viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Quelques sections montrent à la place un exemple de la bibliothèque STeaMi, de **Fichier → Exemples → STeaMi → STEAMI_BOARD**. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé.
 
 ## Avant de commencer
 

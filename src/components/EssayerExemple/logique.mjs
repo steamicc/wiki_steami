@@ -23,11 +23,11 @@ export const URL_REGLES_UDEV = '/docs/software/linux-udev';
 
 // Messages de la connexion partagée (carte.mjs), écrits pour les pages
 // Arduino. Exportés pour que le composant MicroPython les reformule
-// (traduireMessageCarte) : il n'a ni bouton « Connecter la carte » ni .bin.
-export const MESSAGE_SANS_CARTE = 'Aucune carte connectée : cliquer sur « Connecter la carte ».';
+// (traduireMessageCarte) : il n'a pas de .bin.
+export const MESSAGE_SANS_CARTE = 'Aucune carte connectée : cliquer sur « Essayer sur la carte ».';
 export const MESSAGE_FLASH_EN_COURS = 'Téléversement en cours : attendre la fin, puis réessayer.';
 export const MESSAGE_DEBRANCHEE =
-  'La carte a été débranchée : la rebrancher, puis cliquer sur « Connecter la carte ».';
+  'La carte a été débranchée : la rebrancher, puis cliquer sur « Essayer sur la carte ».';
 export const MESSAGE_DAPJS_INTROUVABLE =
   'Impossible de charger la bibliothèque de téléversement : vérifier la connexion à Internet, puis réessayer.';
 
