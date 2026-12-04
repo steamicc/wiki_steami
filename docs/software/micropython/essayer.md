@@ -19,7 +19,7 @@ Sur cette page :
 
 ## Où trouver le bouton
 
-Le bouton apparaît sous les programmes MicroPython complets, qui peuvent tourner seuls :
+Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
 - les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs (voir [Marquer un bloc exécutable](#marquer-un-bloc-exécutable)).
