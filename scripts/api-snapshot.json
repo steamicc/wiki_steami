@@ -89,6 +89,7 @@
       "data_ready": [],
       "device_id": [],
       "dew_point": [],
+      "dew_point_from": ["temperature_c", "humidity_pct"],
       "humidity": [],
       "humidity_ready": [],
       "measurement_time_ms": [],
@@ -358,6 +359,7 @@
       "soft_reset": ["wait_ms"],
       "temperature": [],
       "trigger_one_shot": [],
+      "unturned_axis": ["flat"],
       "use_spi_4wire": ["enable"]
     }
   },
@@ -467,7 +469,9 @@
     "Accelerometer": {
       "__init__": [],
       "begin": [],
+      "is_falling": ["threshold_g"],
       "is_shaken": ["threshold_g"],
+      "orientation": [],
       "read": [],
       "strength": [],
       "x": [],
@@ -476,9 +480,14 @@
     },
     "Battery": {
       "__init__": [],
+      "capacity": [],
       "current": [],
+      "full_capacity": [],
+      "health": [],
       "is_charging": [],
+      "minutes_left": [],
       "percent": [],
+      "temperature": [],
       "voltage": []
     },
     "Buttons": {
@@ -501,7 +510,7 @@
     "Compass": {
       "__init__": [],
       "begin": [],
-      "calibrate": ["seconds"],
+      "calibrate": ["seconds", "save"],
       "direction": [],
       "heading": [],
       "heading_tilt_compensated": [],
@@ -509,7 +518,6 @@
     },
     "Distance": {
       "__init__": [],
-      "begin": [],
       "cm": [],
       "read": []
     },
@@ -536,7 +544,14 @@
     },
     "Humidity": {
       "__init__": [],
+      "dew_point": [],
       "read": []
+    },
+    "Led": {
+      "__init__": [],
+      "off": ["color"],
+      "on": ["color"],
+      "toggle": ["color"]
     },
     "Light": {
       "__init__": [],
@@ -544,7 +559,7 @@
     },
     "Magnetometer": {
       "__init__": [],
-      "calibrate": ["seconds"],
+      "calibrate": ["seconds", "save"],
       "read": [],
       "strength": [],
       "x": [],
@@ -569,9 +584,21 @@
       "volume": [],
       "window": []
     },
+    "Pad": {
+      "__init__": ["pad"],
+      "read": [],
+      "set_input": ["pullup"],
+      "set_output": [],
+      "write": ["value"]
+    },
     "Pressure": {
       "__init__": [],
       "altitude": ["sea_level_hpa"],
+      "read": []
+    },
+    "Proximity": {
+      "__init__": [],
+      "is_near": ["threshold_mm"],
       "read": []
     },
     "Screen": {
@@ -583,6 +610,12 @@
       "__init__": [],
       "read": [],
       "set_offset": ["offset_c"]
+    },
+    "UsbFile": {
+      "__init__": [],
+      "clear": [],
+      "set_name": ["name", "ext"],
+      "write_line": ["text"]
     }
   },
   "steami_config": {
