@@ -4,6 +4,7 @@ sidebar_position: 7
 ---
 
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore frequence duree deinit pullup -->
 
@@ -107,6 +108,21 @@ Avec plusieurs objets `Buttons` dans un même programme, les appuis brefs faits 
 ### Compter les tapes
 
 Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE et DROITE), en gris tant que le bouton n'a aucune tape, et les secondes restantes dans le titre (« reste 12 s »). Les tapes faites pendant le compte à rebours ne sont pas comptées. À la fin, le titre devient `TOTAL` suivi du nombre de tapes, et les lignes gardent les totaux. Un appui sur MENU recommence au compte à rebours ; les autres boutons ne font rien. La console reçoit une ligne à chaque nouvelle tape (`A +2 (total 5)`, le nombre de tapes lues d'un coup, puis le total du bouton), puis les totaux. Le programme n'utilise ni LED ni buzzer.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : reste 17 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : reste 17 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/io/compteur-de-tapes/main.py
 

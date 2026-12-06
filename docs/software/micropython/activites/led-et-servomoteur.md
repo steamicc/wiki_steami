@@ -4,6 +4,7 @@ sidebar_position: 1
 ---
 
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
@@ -40,6 +41,21 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 **Matériel** : une carte, V1a, V1b ou V1c.
 
 **Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : LED Allumee(s) au centre et, en dessous, - LED Rouge](/img/software/micropython/activites/led-blink-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/micropython/activites/led-blink-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/led-blink/main.py
 

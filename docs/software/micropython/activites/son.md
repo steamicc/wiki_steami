@@ -4,6 +4,7 @@ sidebar_position: 2
 ---
 
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
@@ -23,6 +24,21 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 
 **Ce qu'on observe** : la jauge suit le bruit ambiant et change de couleur avec lui ; le niveau maximal reste affiché. La console donne les deux valeurs à chaque fenêtre.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : SOUND en haut d'une jauge en arc graduée de 30 à 100, le niveau 55 en grands chiffres, dB SPL en dessous et max 59 en bas](/img/software/micropython/activites/sound-meter-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : SOUND en haut d'une jauge en arc graduée de 30 à 100, remplie en vert sur son premier tiers, le niveau 55 en grands chiffres, dB SPL en dessous et max 56 en bas](/img/software/micropython/activites/sound-meter-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/sound-meter/main.py
 
 ```
@@ -39,6 +55,21 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Ce qu'on observe** : un claquement de mains près de la carte allume la LED bleue, le suivant l'éteint. L'écran montre ON ou OFF et le nombre de claquements. Dans une pièce bruyante, monter `CLAP_DB` ; pour un claquement lointain, le baisser.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : CLAP SWITCH en haut, OFF en grands caractères gris, puis Claps: 0 et Clap your hands](/img/software/micropython/activites/clap-led-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : CLAP SWITCH en haut, OFF en grands caractères gris, puis Claps: 0 et Clap your hands](/img/software/micropython/activites/clap-led-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/clap-led/main.py
 
 ```
@@ -54,6 +85,21 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 **Matériel** : une carte, V1a, V1b ou V1c, et une source de son : siffler, chanter ou jouer une note près de la carte.
 
 **Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents. La note est verte à moins de 5 cents de la hauteur exacte, jaune sinon. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : `frequency()` renvoie `nan` et l'écran montre « -- ». Le programme ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard (32 ms).
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : TUNER en haut, -- au centre et Play a note en gris en bas](/img/software/micropython/activites/tuner-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : TUNER en haut, -- au centre et Play a note en gris en bas](/img/software/micropython/activites/tuner-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/tuner/main.py
 

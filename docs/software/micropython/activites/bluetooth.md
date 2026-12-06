@@ -4,6 +4,7 @@ sidebar_position: 5
 ---
 
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore aioble pvvx rssi thermo xiaomi activites -->
 
@@ -25,6 +26,21 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **Ce qu'on observe** : l'écran montre « BLE BEACON », la température et le nom annoncé. Dans l'application, la carte apparaît sous ce nom, avec ses données fabricant.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : BLE BEACON en haut, la température de la carte en grands chiffres, puis le nom STeaMi- de la carte et Advertising en gris](/img/software/micropython/activites/ble-beacon-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : BLE BEACON en haut, la température de la carte en grands chiffres, puis le nom STeaMi- de la carte et Advertising en gris](/img/software/micropython/activites/ble-beacon-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-beacon/main.py
 
 ```
@@ -40,6 +56,21 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 **Matériel** : deux cartes, V1a, V1b ou V1c. La balise peut aussi venir d'une autre activité de cette section, ou d'une carte en Arduino.
 
 **Ce qu'on observe** : l'écran affiche « SELECT MODE » pendant le compte à rebours. Le programme ne lit le bouton qu'une fois par seconde, à la fin de chaque pas du compte : le tenir au moins une seconde. La balise affiche « BEACON » ; le scanner affiche « PROXIMITY » et une jauge qui monte quand les deux cartes se rapprochent.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : SELECT MODE en haut, puis UP: BEACON, else: SCANNER et le compte à rebours du choix en gris](/img/software/micropython/activites/ble-rssi-proximity-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, puis UP: BEACON, else: SCANNER et le compte à rebours du choix en gris](/img/software/micropython/activites/ble-rssi-proximity-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/ble-rssi-proximity/main.py
 
@@ -64,6 +95,21 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de 
 
 **Ce qu'on observe** : le trésor affiche « TREASURE » et « Find me! ». Le chercheur affiche « SEEKER », une jauge et un visage, et bipe ; tant qu'il n'entend pas le trésor, il affiche « SEARCHING... » avec un visage surpris et bipe brièvement chaque seconde.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : SELECT MODE en haut, TREASURE et SEEKER, sélectionné sur une barre grise, puis U/D:select, RIGHT:OK et le compte à rebours en gris](/img/software/micropython/activites/ble-hot-cold-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, TREASURE et SEEKER, sélectionné sur une barre grise, puis U/D:select, RIGHT:OK et le compte à rebours en gris](/img/software/micropython/activites/ble-hot-cold-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-hot-cold/main.py
 
 ```
@@ -84,6 +130,21 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
 
 **Ce qu'on observe** : le scanner affiche une ligne par balise et le numéro du point ; chaque appui sur RIGHT confirme le point (« Point N OK »). Après LEFT, l'écran affiche « SAVED! » et le nombre de points. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : SELECT MODE en haut, SCANNER sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK en gris](/img/software/micropython/activites/ble-room-mapper-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, SCANNER sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK en gris](/img/software/micropython/activites/ble-room-mapper-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/ble-room-mapper/main.py confirm="Efface le fichier du disque USB STeaMi (flash externe du DAPLink) et y écrit le relevé RSSI_MAP.CSV."
 
@@ -106,6 +167,21 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 **Ce qu'on observe** : la carte mobile affiche les balises, sa position et les distances.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : SELECT MODE en haut, MOBILE sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK en gris](/img/software/micropython/activites/ble-trilateration-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, MOBILE sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK en gris](/img/software/micropython/activites/ble-trilateration-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-trilateration/main.py
 
 ```
@@ -121,6 +197,21 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 **Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode EMIT de la [Démo à menus](./jeux-et-demo#demo) parle le même format.
 
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. La console suit les distances reçues, en mm. L'écran montre les quatre cartes entendues le plus récemment.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : le nom STeaMi- de la carte en haut et, en dessous, Me: suivi de la distance mesurée par la carte](/img/software/micropython/activites/ble-steami-adv-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : le nom STeaMi- de la carte en haut et, en dessous, Me: suivi de la distance mesurée par la carte](/img/software/micropython/activites/ble-steami-adv-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/ble-steami-adv/main.py
 
@@ -140,6 +231,21 @@ La carte, serveur GATT, s'annonce sous le nom `STeaMi-` suivi des deux derniers 
 
 Un seul central se connecte à la fois : la liste des clients compte au plus un nom, et A et B ne font que changer de ligne dans cette liste ; MENU ne fait rien.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : le nom STeaMi- de la carte en haut, No device au centre et la distance mesurée en bas](/img/software/micropython/activites/ble-steami-talk-peripheral-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : le nom STeaMi- de la carte en haut et un compteur en bas, sans central connecté](/img/software/micropython/activites/ble-steami-talk-peripheral-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-steami-talk-peripheral/main.py
 
 ```
@@ -156,6 +262,21 @@ La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` et l
 
 **Ce qu'on observe** : A (vers le bas) et B (vers le haut) choisissent une carte de la liste, MENU s'y connecte ; l'écran affiche alors la distance lue, et MENU se déconnecte et relance la recherche.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : Client- suivi de l'identifiant de la carte en haut et No device au centre](/img/software/micropython/activites/ble-steami-talk-central-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Client- suivi de l'identifiant de la carte en haut, sans périphérique trouvé](/img/software/micropython/activites/ble-steami-talk-central-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-steami-talk-central/main.py
 
 ```
@@ -171,6 +292,21 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 **Matériel** : une carte, V1a, V1b ou V1c, et un ou plusieurs thermomètres Xiaomi LYWSD03MMC avec le micrologiciel [pvvx](https://github.com/pvvx/ATC_MiThermometer), dans l'un de ses formats : « custom » (pvvx), « atc1441 » ou BTHome v2 non chiffré. Le micrologiciel Xiaomi d'origine chiffre ses données : il est ignoré.
 
 **Ce qu'on observe** : « Scanning ... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Un appui fait un seul pas, même tenu.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : le rang du thermomètre et son nom ATC_ en haut, une courbe encore plate, puis les températures minimale et maximale, T: la dernière température et l'âge de la mesure en secondes](/img/software/micropython/activites/ble-thermometer-scanner-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : le rang du thermomètre et son nom ATC_ en haut, une courbe encore plate, puis les températures minimale et maximale, T: la dernière température et l'âge de la mesure en secondes](/img/software/micropython/activites/ble-thermometer-scanner-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/ble-thermometer-scanner/main.py
 
