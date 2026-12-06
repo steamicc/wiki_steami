@@ -111,11 +111,11 @@ Le servomoteur tourne le capteur à ultrason de −90° à +90° (7 angles). Le 
 
 ## Banc de test complet {#robot-ks4034f-complete}
 
-Un banc de test des moteurs, des mouvements, des LED, du servomoteur, des capteurs de ligne et du capteur à ultrason, et deux démonstrations de 20 s chacune : évitement d'obstacles et suivi de ligne. Au démarrage, le croquis lance tous les tests de base ; comme en MicroPython, seul le test du servomoteur y est actif, les autres sont en commentaire. Il attend ensuite un chiffre sur le port série : 1 à 6 lancent un test (`testMotors`, `testMovements`, `testLeds`, `testServo`, `testLineTracking`, `testUltrasonic`), 7 et 8 les démonstrations, 0 tous les tests de base. En MicroPython, ces fonctions s'appellent depuis le REPL.
+Un banc de test des moteurs, des mouvements, des LED, du servomoteur, des capteurs de ligne et du capteur à ultrason, et deux démonstrations de 20 s chacune : évitement d'obstacles et suivi de ligne. Au démarrage, le croquis enchaîne les six tests de base, comme en MicroPython : environ 45 s, robot à l'arrêt entre deux tests. Il attend ensuite un chiffre sur le port série : 1 à 6 lancent un test (`testMotors`, `testMovements`, `testLeds`, `testServo`, `testLineTracking`, `testUltrasonic`), 7 et 8 les démonstrations, 0 tous les tests de base. En MicroPython, ces fonctions s'appellent depuis le REPL.
 
 **Matériel** : une carte (V1a, V1b ou V1c), le robot KS4034F avec ses piles, et un terminal série qui envoie des caractères, comme le moniteur série de l'Arduino IDE.
 
-**Ce qu'on observe** : au démarrage, seule la tourelle bouge ; le moniteur série affiche le menu des tests. MENU arrête le test ou la démonstration en cours : le croquis écrit `Interruption par l'utilisateur`, arrête le robot et réaffiche le menu.
+**Ce qu'on observe** : au démarrage, chaque roue tourne dans un sens puis dans l'autre, le robot enchaîne avance, recul et virages, les LED clignotent, la tourelle balaie, puis le moniteur série donne les capteurs de ligne et la distance ; il affiche ensuite le menu des tests. Laisser de la place autour du robot : il roule pendant le test des mouvements. MENU arrête le test ou la démonstration en cours : le croquis écrit `Interruption par l'utilisateur`, arrête le robot et réaffiche le menu.
 
 **En MicroPython** : <LienSample id="activites/robot-ks4034f-complete" />.
 

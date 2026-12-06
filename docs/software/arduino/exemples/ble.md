@@ -115,7 +115,7 @@ L'exemple MicroPython équivalent est [Chasse au trésor chaud-froid](../../micr
 
 ## BleRssiMapper {#blerssimapper}
 
-Le relevé du RSSI est un croquis des activités Bluetooth, dans le dossier [activites/ble-room-mapper](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-room-mapper) du dépôt arduino-steami-sample. Les cartes téléversent le même croquis : UP et DOWN parcourent le menu, RIGHT valide. Une carte BEACON s'annonce sous le nom `Beacon_M1`, `Beacon_M2` ou `Beacon_M3` ; la carte SCANNER affiche le RSSI de chaque balise, RIGHT enregistre un point et LEFT arrête. Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB de la carte, au format `point_id,beacon_name,rssi`. Chaque entrée dans le mode SCANNER **efface le fichier précédent**.
+Le relevé du RSSI est un croquis des activités Bluetooth, dans le dossier [activites/ble-room-mapper](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-room-mapper) du dépôt arduino-steami-sample. Les cartes téléversent le même croquis : UP et DOWN parcourent le menu, RIGHT valide. Une carte BEACON s'annonce sous le nom `Beacon_M1`, `Beacon_M2` ou `Beacon_M3` ; la carte SCANNER affiche le RSSI de chaque balise, RIGHT enregistre un point et LEFT arrête. Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB de la carte, au format `point_id,beacon_name,rssi`. Chaque entrée dans le mode SCANNER **efface le fichier précédent**, après une question (KEEP FILE ou ERASE IT) quand la flash contient déjà un fichier.
 
 **Matériel** : trois ou quatre cartes, de n'importe quelle release : deux ou trois balises et un scanner.
 

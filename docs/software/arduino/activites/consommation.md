@@ -6,13 +6,13 @@ sidebar_position: 4
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore activites lightsleep -->
+<!-- cspell:ignore activites -->
 
 # Consommation électrique
 
 Ces activités mesurent le courant que la carte tire de sa batterie, avec la jauge BQ27441 (classe `SteamiBattery`, voir [Batterie](../capteurs/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, capteur, écran, radio. Chaque activité compare un témoin, la carte au repos, aux autres cas.
 
-Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, le courant est négatif. Téléverser le croquis, puis débrancher le câble USB et lire les résultats à l'écran. La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
+Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, la jauge donne un courant négatif ; le croquis change son signe et affiche une consommation positive. Téléverser le croquis, puis débrancher le câble USB et lire les résultats à l'écran. La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
 
 Le moniteur série donne aussi les résultats, quand le câble USB est branché. Les textes sont en français, comme dans les programmes MicroPython.
 
@@ -106,13 +106,13 @@ Le croquis mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au 
 
 ## Consommation des annonces BLE {#battery-ble-mode}
 
-Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s, après 1 s de stabilisation) dans trois cas : T, le témoin, radio au repos ; ADV R, une annonce Bluetooth rapide, toutes les 100 ms, sous le nom `STM32WB55_FAST` ; ADV L, une annonce lente, toutes les secondes, sous le nom `STM32WB55_SLOW`, suivie d'une seconde de sommeil léger. Chaque annonce, non connectable, dure 5 s et porte une valeur aléatoire de 0 à 255.
+Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s, après 1 s de stabilisation) dans trois cas : T, le témoin, radio allumée mais sans annonce ; ADV R, une annonce Bluetooth rapide, toutes les 100 ms, sous le nom `STM32WB55_FAST` ; ADV L, une annonce lente, toutes les secondes, sous le nom `STM32WB55_SLOW`. Chaque annonce, non connectable, dure 10 s, plus longtemps que la série (environ 6 s), s'arrête à la fin de la série et porte une valeur aléatoire de 0 à 255.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). Une application comme nRF Connect, sur un téléphone, voit passer les deux annonces.
 
 **Ce qu'on observe** : l'écran affiche les trois moyennes.
 
-L'annonce est émise pendant la série, comme dans le programme MicroPython. Écart avec le programme MicroPython : l'annonce lente est suivie d'une seconde de sommeil léger, que le programme MicroPython n'a pas. C'est le mode Sleep du STM32, moins profond que le mode Stop de `machine.lightsleep()`.
+L'annonce est émise pendant la série, comme dans le programme MicroPython.
 
 **En MicroPython** : <LienSample id="activites/battery-ble-mode" />.
 
@@ -124,7 +124,7 @@ L'annonce est émise pendant la série, comme dans le programme MicroPython. Éc
 
 ## Consommation du scan et des annonces BLE {#battery-ble-scan-adv}
 
-Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, radio au repos ; S, pendant une écoute (scan actif) de 20 s ; A, pendant une annonce non connectable, toutes les 150 ms, qui envoie une valeur aléatoire de 0 à 100. S et A commencent par 2 s de stabilisation. L'annonce porte le nom complet de la carte, puis une donnée fabricant de 2 octets, comme en MicroPython.
+Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, radio au repos ; S, pendant une écoute (scan actif), arrêtée à la fin de la série ; A, pendant une annonce non connectable, toutes les 150 ms, qui envoie une valeur aléatoire de 0 à 100. S et A commencent par 2 s de stabilisation. L'annonce porte le nom complet de la carte, puis une donnée fabricant de 2 octets, comme en MicroPython.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). Pour que l'écoute reçoive quelque chose, d'autres cartes qui font tourner cette activité, en Arduino ou en MicroPython.
 
