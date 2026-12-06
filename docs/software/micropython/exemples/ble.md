@@ -22,25 +22,21 @@ La radio est intégrée au microcontrôleur principal, le [STM32WB55](/docs/hard
 
 Le STM32WB55 a deux cœurs : MicroPython tourne sur le premier, le second fait fonctionner la radio avec son propre firmware, la **pile radio** (_wireless stack_). Les exemples ont donc besoin d'une pile Bluetooth installée sur la carte : la pile **BLE HCI Layer** (voir [Pile radio Bluetooth](/docs/software/pile-radio)). Changer de firmware MicroPython ou l'installer depuis le wiki n'efface pas la pile radio. Chaque exemple démarre la radio avec `bluetooth.BLE().active(True)` ; si une erreur `OSError` survient, il écrit `BLE init failed!` suivi de l'erreur, puis `Check that the BLE HCI Layer radio stack is installed.`, et s'arrête. D'après le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/README.md`}>README du dossier</a>, c'est ce qui arrive sans pile radio.
 
-Ces exemples sont ceux du dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ble/examples`}>lib/ble/examples</a> de micropython-steami-lib. Ils écrivent leurs messages en anglais et n'utilisent ni l'écran ni la LED Bluetooth. Ce sont les équivalents des [exemples BLE en Arduino](/docs/software/arduino/exemples/ble), avec les mêmes noms de balises, le même format d'annonce, le même modèle de distance et les mêmes positions de balises. La section [Bluetooth Low Energy](../communication#bluetooth-low-energy) de la page Communication présente le Bluetooth de MicroPython ; ici, chaque exemple est détaillé.
+Les exemples **beacon.py** et **rssi_proximity.py** sont ceux du dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ble/examples`}>lib/ble/examples</a> de micropython-steami-lib. Ils écrivent leurs messages en anglais et n'utilisent ni l'écran ni la LED Bluetooth. Les quatre autres, **hot_cold**, **rssi_mapper**, **trilateration** et **indoor_map**, sont des programmes des [activités Bluetooth](../activites/bluetooth), dans le dépôt micropython-steami-sample : ils se pilotent au D-PAD et utilisent l'écran, et leurs sections ci-dessous renvoient à cette page. Tous sont les équivalents des [exemples BLE en Arduino](/docs/software/arduino/exemples/ble), avec les mêmes noms de balises, le même format d'annonce, le même modèle de distance et les mêmes positions de balises. La section [Bluetooth Low Energy](../communication#bluetooth-low-energy) de la page Communication présente le Bluetooth de MicroPython ; ici, chaque exemple est détaillé.
 
 ## Préparer les cartes
 
-Sauf beacon.py, tous ces exemples demandent **plusieurs cartes** : des balises qui émettent, et une carte qui écoute. Les récepteurs reconnaissent les balises à leur nom :
+Sauf beacon.py, ces exemples demandent **plusieurs cartes** : des balises qui émettent, et une carte qui écoute. Les récepteurs reconnaissent les balises à leur nom :
 
-| Exemple           | Rôle de la carte              | Nom émis ou cherché                    | Cartes en tout                      |
-| ----------------- | ----------------------------- | -------------------------------------- | ----------------------------------- |
-| beacon.py         | balise                        | émet `STeaMi-Beacon`, ou le nom choisi | 1 par balise                        |
-| rssi_proximity.py | récepteur                     | cherche `STeaMi-Beacon`                | 2 : une balise beacon.py + celle-ci |
-| hot_cold.py       | balise ou récepteur, au choix | émet ou cherche `STeaMi-Treasure`      | 2, avec le même programme           |
-| rssi_mapper.py    | récepteur                     | cherche `Beacon_M1` à `Beacon_M3`      | 3 ou 4 : 2 ou 3 balises + celle-ci  |
-| trilateration.py  | récepteur                     | cherche `Beacon_M1` à `Beacon_M3`      | 4 : 3 balises + celle-ci            |
-| indoor_map.py     | récepteur                     | cherche `Beacon_M1` à `Beacon_M3`      | 4 : 3 balises + celle-ci            |
-| xiaomi_reference  | récepteur                     | cherche un thermomètre Xiaomi          | 1, avec un Xiaomi LYWSD03MMC        |
+| Exemple           | Rôle de la carte | Nom émis ou cherché                    | Cartes en tout                      |
+| ----------------- | ---------------- | -------------------------------------- | ----------------------------------- |
+| beacon.py         | balise           | émet `STeaMi-Beacon`, ou le nom choisi | 1 par balise                        |
+| rssi_proximity.py | récepteur        | cherche `STeaMi-Beacon`                | 2 : une balise beacon.py + celle-ci |
+| xiaomi_reference  | récepteur        | cherche un thermomètre Xiaomi          | 1, avec un Xiaomi LYWSD03MMC        |
 
-Le nom émis par beacon.py est la constante `BEACON_NAME`, en tête du programme : `STeaMi-Beacon`, celui que cherche rssi_proximity.py. Pour rssi_mapper.py, trilateration.py et indoor_map.py, les balises exécutent beacon.py avec un autre nom : donner à `BEACON_NAME` la valeur `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, un nom par balise. Le programme lancé depuis cette page garde le nom `STeaMi-Beacon` : pour changer le nom, enregistrer le programme sur l'ordinateur et le modifier, dans [Thonny](../outils/thonny) ou dans un éditeur de texte. D'après le code d'[aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), le nom va dans l'annonce elle-même tant qu'il y tient, sinon dans la réponse au scan, que les récepteurs de ces exemples ne demandent pas (voir [Le driver en bref](#le-driver-en-bref)) : garder un nom court, comme ceux des exemples.
+Le nom émis par beacon.py est la constante `BEACON_NAME`, en tête du programme : `STeaMi-Beacon`, celui que cherche rssi_proximity.py. Le programme lancé depuis cette page garde ce nom : pour le changer, enregistrer le programme sur l'ordinateur et le modifier, dans [Thonny](../outils/thonny) ou dans un éditeur de texte. D'après le code d'[aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), le nom va dans l'annonce elle-même tant qu'il y tient, sinon dans la réponse au scan, que les récepteurs de ces exemples ne demandent pas (voir [Le driver en bref](#le-driver-en-bref)) : garder un nom court, comme ceux des exemples. Les programmes des activités qui cherchent `Beacon_M1` à `Beacon_M3` n'ont pas besoin de beacon.py : chaque carte choisit son rôle et son nom dans un menu au D-PAD.
 
-Dans une salle où plusieurs groupes travaillent en même temps, toutes les balises d'un même exemple émettent le même nom, et un récepteur mélange alors leurs signaux dans une seule moyenne. Donner à chaque groupe ses propres noms, à la fois dans ses balises (`BEACON_NAME`) et dans son récepteur (`BEACON_NAME` ou `BEACON_NAMES`) : les programmes lancés depuis cette page gardent les noms d'origine.
+Dans une salle où plusieurs groupes travaillent en même temps, toutes les balises d'un même exemple émettent le même nom, et un récepteur mélange alors leurs signaux dans une seule moyenne. Donner à chaque groupe ses propres noms, à la fois dans la balise (`BEACON_NAME` de beacon.py) et dans le récepteur (`BEACON_NAME` de rssi_proximity.py) : les programmes lancés depuis cette page gardent les noms d'origine.
 
 Le bouton **Essayer sur la carte** lance le programme dans la mémoire vive de la carte, sans l'enregistrer : il disparaît au redémarrage de la carte (voir [Essayer sur la carte](../essayer)). Le bouton ne pilote qu'une carte à la fois : pour essayer une autre carte, débrancher d'abord celle-ci. Pour une balise qui doit tourner loin de l'ordinateur, enregistrer plutôt le programme sur la carte sous le nom `main.py`, que la carte exécute à chaque démarrage. Avec [mpremote](../outils/mpremote), après avoir cliqué sur **Déconnecter** au-dessus d'un exemple si la page tient la carte, depuis le dossier où se trouve le fichier `beacon.py` modifié :
 
@@ -52,16 +48,6 @@ mpremote reset
 Une carte ainsi programmée garde son programme : il suffit ensuite de l'alimenter, par sa batterie ou par un câble USB. La dernière carte, le récepteur, peut alors être branchée à l'ordinateur et lancer son exemple depuis cette page.
 
 Tous ces exemples tournent sans fin : cliquer sur **Arrêter** pour les interrompre. **Arrêter** redémarre MicroPython ; d'après le code de MicroPython, ce redémarrage éteint aussi la radio : une balise lancée depuis cette page cesse alors d'émettre.
-
-Les exemples Arduino lisent des commandes d'une lettre envoyées par le moniteur série. En MicroPython, les boutons de la carte font la même chose, et les mêmes touches fonctionnent aussi quand la console les transmet à la carte :
-
-| Exemple        | Boutons                                                                         | Touches       |
-| -------------- | ------------------------------------------------------------------------------- | ------------- |
-| hot_cold.py    | **A** : trésor, **B** : chercheur                                               | `1`, `2`      |
-| rssi_mapper.py | **A** : enregistrer un point, **B** : arrêter et écrire le CSV, **MENU** : aide | `r`, `s`, `h` |
-| indoor_map.py  | **A** : effacer la trace, **MENU** : aide                                       | `c`, `h`      |
-
-La console de cette page ne fait qu'afficher ce que la carte écrit, comme `mpremote run` : avec l'une ou l'autre, utiliser les boutons. Les touches arrivent à la carte dans [Thonny](../outils/thonny), ou avec le programme enregistré sous le nom `main.py` et `mpremote repl` (ou un autre terminal série).
 
 ## Le driver en bref
 
@@ -129,115 +115,43 @@ Le RSSI varie beaucoup d'un paquet à l'autre, même quand rien ne bouge : le si
 
 ## hot_cold.py {#blehotcold}
 
-**Ce qu'on observe** : au démarrage, la console affiche un menu, `=== BLE Hot/Cold ===`, `1 - TREASURE (beacon)`, `2 - SEEKER  (scanner)`, `Enter your choice (or press A for TREASURE, B for SEEKER):`. Le menu n'apparaît qu'une fois la radio démarrée. Appuyer sur **A** fait d'une carte le trésor : elle écrit `TREASURE mode — advertising as: STeaMi-Treasure`, puis `Broadcasting... (reset to change mode)` toutes les 2 s. Appuyer sur **B** fait de l'autre le chercheur : `SEEKER mode — scanning for: STeaMi-Treasure`. Dès qu'il reçoit le trésor, le buzzer du chercheur bipe, plus aigu et plus vite à mesure qu'il s'en approche, et sa console écrit quatre fois par seconde la zone, le RSSI moyen et la jauge : `HOT | RSSI: -52 dBm | [===========>        ] 63%`.
+La chasse au trésor est un programme des activités Bluetooth, dans le dossier <LienSample id="activites/ble-hot-cold" /> du dépôt micropython-steami-sample. Deux cartes lancent le même programme : UP et DOWN choisissent le trésor (TREASURE) ou le chercheur (SEEKER), RIGHT valide, LEFT revient au choix. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit le RSSI lissé en zone de proximité (COLD, WARM, HOT, BURNING), l'affiche avec une jauge et un visage sur l'écran, et bipe de plus en plus vite : `steami.tone()` joue les bips sans bloquer l'écoute.
 
-| Zone       | Proximité     | RSSI moyen       | Son                                       |
-| ---------- | ------------- | ---------------- | ----------------------------------------- |
-| `COLD`     | moins de 25 % | -76 dBm et moins | 440 Hz, un bip de 80 ms toutes les 880 ms |
-| `WARM`     | 25 à 49 %     | de -75 à -61 dBm | 600 Hz, un bip toutes les 480 ms          |
-| `HOT`      | 50 à 74 %     | de -60 à -46 dBm | 800 Hz, un bip toutes les 280 ms          |
-| `BURNING!` | 75 % et plus  | -45 dBm et plus  | 1200 Hz, un bip toutes les 160 ms         |
+**Matériel** : deux cartes, de n'importe quelle release, avec le même programme.
 
-Les touches `1` et `2` font la même chose que **A** et **B**, quand la console les transmet à la carte. Un autre caractère fait écrire `Invalid choice.` et réafficher le menu ; les fins de ligne sont ignorées. Le rôle ne se choisit qu'une fois : pour en changer, appuyer sur le bouton Reset de la carte, ou, depuis cette page, cliquer sur **Arrêter** puis de nouveau sur **Essayer sur la carte**.
+La description, ce qu'on observe et le code se trouvent sur la page [Chasse au trésor chaud-froid](../activites/bluetooth#ble-hot-cold).
 
-Si le trésor s'éteint ou s'éloigne trop, le chercheur garde la dernière zone : il continue de biper et d'afficher la dernière valeur reçue.
-
-**Matériel** : deux cartes, de n'importe quelle release, avec le même programme hot_cold.py. Depuis cette page, une seule carte est connectée à la fois : enregistrer le programme sur l'autre carte sous le nom `main.py` (voir en tête de page), puis appuyer sur **A** au démarrage pour en faire le trésor.
-
-Équivalent Arduino : [BleHotCold](/docs/software/arduino/exemples/ble#blehotcold).
-
-```python file=.external/micropython-steami-lib/lib/ble/examples/hot_cold.py
-
-```
-
-**Comment ça marche** : un seul programme, deux rôles. `choose_role()` attend un appui sur **A** ou **B** avec `Buttons.was_pressed()`, qui signale une fois chaque appui, ou une touche lue sur la console : `select.poll()` regarde, sans attendre, si un caractère est arrivé sur `sys.stdin`.
-
-Le trésor, `run_treasure()`, est une balise comme [beacon.py](#blebeacon), sans données : le nom `STeaMi-Treasure`, une annonce toutes les 62,5 ms (`TREASURE_INTERVAL_US`), pas de connexion. Sans `timeout_ms`, `aioble.advertise()` diffuse jusqu'à l'arrêt du programme ; `asyncio.gather()` fait tourner en même temps la tâche `heartbeat()`, qui écrit son message toutes les 2 s.
-
-Le chercheur, `run_seeker()`, reprend [rssi_proximity.py](#blerssiproximity) : même filtre sur le nom, même moyenne des 5 dernières valeurs, même conversion de -90 dBm à -30 dBm en pourcentage. `zone_for()` choisit ensuite la zone et son son. Trois tâches tournent ensemble : `scan_task()` écoute et met à jour la zone, `buzzer_task()` bipe et `print_task()` écrit une ligne toutes les 250 ms (`PRINT_PERIOD_MS`), pour ne pas noyer la console.
-
-La difficulté est de biper sans cesser d'écouter. `tone(fréquence, durée)`, de la couche `steami`, lance le son et l'arrête tout seul au bout de la durée, sans bloquer le programme (voir [Buzzer](../io#buzzer)). `buzzer_task()` joue donc un bip de la zone courante, puis attend avec `await asyncio.sleep_ms()` la fin du bip et de la pause : pendant ce temps, l'écoute continue. Si la zone change, le bip suivant prend la nouvelle fréquence. À l'arrêt du chercheur, le bloc `finally` appelle `no_tone()`, pour qu'aucun son ne reste allumé.
+Équivalent Arduino : [Chasse au trésor chaud-froid](../../arduino/activites/bluetooth#ble-hot-cold).
 
 ## rssi_mapper.py {#blerssimapper}
 
-**Ce qu'on observe** : la console affiche l'aide (`=== BLE RSSI Room Mapper ===`, `r (or A) → record current point`, `s (or B) → stop and print CSV`, `h (or MENU) → help`), puis `Scanning for beacons...`. Toutes les 2 s, elle donne le RSSI moyen de chaque balise entendue, par exemple `Point #1 | Beacons: Beacon_M1=-67dBm  Beacon_M3=-80dBm`, où `#1` est le numéro du prochain point. Tant qu'aucune balise n'a été entendue, la ligne s'arrête après `Beacons:`.
+Le relevé du RSSI est un programme des activités Bluetooth, dans le dossier <LienSample id="activites/ble-room-mapper" /> du dépôt micropython-steami-sample. Les cartes lancent le même programme : UP et DOWN parcourent le menu, RIGHT valide. Une carte BEACON s'annonce sous le nom `Beacon_M1`, `Beacon_M2` ou `Beacon_M3` ; la carte SCANNER affiche le RSSI de chaque balise, RIGHT enregistre un point et LEFT arrête. Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB de la carte, au format `point_id,beacon_name,rssi`. Chaque entrée dans le mode SCANNER **efface le fichier précédent**.
 
-En chaque endroit de la pièce où une mesure est voulue, appuyer sur **A** : le programme enregistre un point, `Recording point #1 (2 beacons)`, suivi d'une ligne par balise, `Beacon_M1, -67`. Si aucune balise n'a encore été entendue, il écrit `No beacon seen — move closer and retry.`. Appuyer sur **B** termine : l'écoute s'arrête et la console écrit toutes les mesures au format CSV, entre `=== CSV OUTPUT — copy and save as rssi_map.csv ===` et `=== END OF CSV ===`, puis le total, par exemple `Total: 5 points, 12 rows.`. **MENU** réaffiche l'aide. Les touches `r`, `s` et `h` font la même chose, quand la console les transmet ; tout autre caractère fait écrire `Unknown command. Send 'h' for help.`.
+**Matériel** : trois ou quatre cartes, de n'importe quelle release : deux ou trois balises et un scanner.
 
-Après **B**, **A** n'enregistre plus rien : la console répond `Recording stopped. Reset the board to map again.`, et **B** réécrit le CSV. Les mesures sont gardées en mémoire vive : le bouton Reset, comme **Arrêter**, repart de zéro, et les efface.
+La description, ce qu'on observe et le code se trouvent sur la page [Relevé du RSSI dans une salle](../activites/bluetooth#ble-room-mapper). Ces relevés servent aussi à régler les constantes de [trilateration.py](#bletrilateration) : le RSSI mesuré à 1 m d'une balise, et la vitesse à laquelle il baisse avec la distance.
 
-**Matériel** : trois ou quatre cartes. Deux ou trois balises nommées `Beacon_M1`, `Beacon_M2` et `Beacon_M3` ([beacon.py](#blebeacon) avec `BEACON_NAME` changé, voir en tête de page), posées dans la pièce, et cette carte, déplacée d'un point à l'autre, branchée à un ordinateur portable pour lire la console.
-
-Équivalent Arduino : [BleRssiMapper](/docs/software/arduino/exemples/ble#blerssimapper).
-
-```python file=.external/micropython-steami-lib/lib/ble/examples/rssi_mapper.py
-
-```
-
-**Comment ça marche** : le programme ne calcule rien, il relève. Deux tâches tournent ensemble. `scan_task()` reconnaît chaque balise à son nom, dans `BEACON_NAMES`, et chacune a sa propre moyenne glissante des 5 dernières valeurs. `command_task()` lit les boutons et la console toutes les 50 ms et écrit la ligne d'état toutes les 2 s. À chaque **A**, le programme ajoute, pour chaque balise entendue, une ligne `point_id,beacon_name,rssi` à une liste de 150 lignes au plus (50 points de 3 balises) ; une fois la liste pleine, plus rien n'est ajouté. **B** passe `recording` à `False`, ce qui termine `scan_task()`.
-
-Le programme ne connaît pas la position des points : noter, pour chaque numéro, l'endroit de la pièce où il a été pris. Le CSV, copié depuis la console et ouvert dans un tableur, montre alors comment le signal de chaque balise baisse avec la distance et derrière les obstacles. Ces relevés servent aussi à régler les constantes de [trilateration.py](#bletrilateration) : le RSSI mesuré à 1 m d'une balise, et la vitesse à laquelle il baisse avec la distance.
-
-Une balise entendue une fois reste comptée, avec sa dernière moyenne, même quand elle n'est plus reçue : la ligne d'état et les points enregistrés réutilisent alors cette ancienne valeur.
+Équivalent Arduino : [Relevé du RSSI dans une salle](../../arduino/activites/bluetooth#ble-room-mapper).
 
 ## trilateration.py {#bletrilateration}
 
-**Ce qu'on observe** : au démarrage, la console écrit `BLE Trilateration Indoor Positioning` et la position des balises en centimètres, sous `Beacon layout (cm):` : `Beacon_M1 = (0, 0)`, `Beacon_M2 = (420, 0)`, `Beacon_M3 = (330, 278)`, puis `Scanning...`. Ensuite, toutes les demi-secondes :
+La trilatération est un programme des activités Bluetooth, dans le dossier <LienSample id="activites/ble-trilateration" /> du dépôt micropython-steami-sample. Trois cartes balises fixes (`Beacon_M1`, `Beacon_M2` et `Beacon_M3`, choisies dans le menu au D-PAD) et une carte mobile lancent le même programme. La carte mobile moyenne le RSSI de chaque balise, le convertit en distance avec le modèle d'affaiblissement logarithmique, calcule sa position par trilatération, la lisse, et la dessine sur l'écran : les balises en carrés, la position estimée en point, les distances en bas. Une balise muette depuis 3 s est ignorée.
 
-- tant que les trois balises n'ont pas été entendues : `Waiting for beacons (2/3 seen)...`, avec le nombre de balises déjà entendues ; une carte seule, sans balise à portée, écrit `Waiting for beacons (0/3 seen)...` deux fois par seconde ;
-- puis la distance estimée de chaque balise, par exemple `Distances: Beacon_M1=185cm  Beacon_M2=310cm  Beacon_M3=220cm`, et la position estimée de la carte, `Position: X=210cm  Y=140cm` ;
-- environ toutes les deux secondes, après une position valide, une carte de la pièce en caractères, sous le titre `=== Position Map (1 char = 10cm) ===` : 42 × 28 points `.`, un caractère pour 10 cm, avec les balises `1`, `2` et `3` et la position estimée `X`. Un point hors de la carte est ramené contre son bord : la balise M2, à 420 cm, apparaît dans la dernière colonne.
+**Matériel** : quatre cartes, de n'importe quelle release, et un mètre ruban pour placer les balises aux positions du programme (`Beacon_M1` en (0, 0), `Beacon_M2` à (420, 0) et `Beacon_M3` à (330, 278), en centimètres) ; pour d'autres positions, modifier les constantes du programme, enregistré sur l'ordinateur.
 
-Quand une balise est trop faible (estimée à plus de 4,30 m), sa distance s'affiche `n/a` (non disponible) et la console écrit `At least one beacon signal too weak — skipping trilateration.`. Quand la position calculée est aberrante, la console écrit `Trilateration failed — aberrant result rejected.`.
+La description, l'étalonnage et le code se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth#ble-trilateration).
 
-**Matériel** : quatre cartes et un mètre ruban. Trois balises nommées `Beacon_M1`, `Beacon_M2` et `Beacon_M3` ([beacon.py](#blebeacon) avec `BEACON_NAME` changé, voir en tête de page), posées aux positions du code : M1 dans un coin, M2 à 4,20 m de M1 le long d'un mur, M3 à 3,30 m le long de ce mur et 2,78 m vers l'intérieur de la pièce. La quatrième carte exécute trilateration.py et se déplace entre les balises. Pour d'autres positions, ou pour d'autres réglages, modifier les constantes du programme, enregistré sur l'ordinateur.
-
-Équivalent Arduino : [BleTrilateration](/docs/software/arduino/exemples/ble#bletrilateration).
-
-```python file=.external/micropython-steami-lib/lib/ble/examples/trilateration.py
-
-```
-
-**Comment ça marche** : le programme passe du RSSI à une position en trois étapes.
-
-**Du RSSI à la distance.** `rssi_to_distance()` utilise le modèle d'affaiblissement en fonction de la distance (_log-distance path loss_) : distance en mètres = 10 ^ ((RSSI à 1 m − RSSI) / (10 × n)). Le RSSI à 1 m (`RSSI_REF`) est celui reçu à un mètre de la balise. L'exposant `n` (`PATH_LOSS_N`) dit à quelle vitesse le signal baisse : 2 en champ libre, davantage à l'intérieur, à cause des murs et des obstacles. Chaque balise a ses deux valeurs ; d'après le commentaire du code, elles ont été mesurées sur place, avec un téléphone. Pour M1 (-75 dBm et n = 3,99), -75 dBm donne 100 cm et -87 dBm environ 200 cm. Au-delà de 430 cm (`MAX_DIST_CM`), la distance est jugée peu fiable et la fonction renvoie `None`. Le RSSI est d'abord lissé, sur les 8 dernières valeurs de chaque balise.
-
-**De trois distances à une position.** Chaque distance place la carte sur un cercle autour d'une balise ; la carte est là où les trois cercles se croisent. `trilaterate()` écrit l'équation des trois cercles, puis soustrait la première aux deux autres : les termes en x² et y² disparaissent, et il reste deux équations du premier degré en x et y (coefficients `a` à `f`), résolues par les formules de Cramer. Comme les distances sont bruitées, les trois cercles ne se croisent presque jamais en un seul point : ce calcul donne quand même un point de compromis. Le résultat est rejeté si les balises sont alignées (le dénominateur est presque nul, sous `EPSILON`) ou s'il tombe à plus de 550 cm (`MAX_VALID_CM`) du centre du triangle des balises.
-
-**Le lissage de la position.** `apply_filter()` mélange chaque nouvelle estimation à la position précédente : 15 % de la nouvelle (`ALPHA`), 85 % de l'ancienne. Il ignore en plus les déplacements de moins de 15 cm (`MIN_MOVE_CM`). Comme le déplacement vaut 15 % de l'écart, la position affichée ne bouge que quand la nouvelle estimation s'en écarte d'au moins 1 m : le `X` est stable, mais suit lentement.
-
-L'absence de position est marquée par `None` (`filtered` vaut `None` au départ) : contrairement à l'exemple Arduino, une position à gauche de M1 (x négatif) est une position comme une autre, lissée et placée sur la carte, contre son bord gauche.
-
-Deux tâches tournent ensemble : `scan_task()` écoute les balises, et `update_task()` refait le calcul toutes les 500 ms (`UPDATE_MS`). Une balise entendue une fois reste comptée, avec son dernier RSSI : si elle s'éteint, le calcul continue avec cette ancienne valeur. [indoor_map.py](#bleindoormap) corrige ce point.
+Équivalent Arduino : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
 
 ## indoor_map.py {#bleindoormap}
 
-**Ce qu'on observe** : au démarrage, la console écrit l'aide, `=== BLE Indoor Map ===`, `c (or A) → clear trail and reset position`, `h (or MENU) → help`, puis la position des balises en centimètres, `Beacon layout (cm):`, `M1 = (0, 0)`, `M2 = (420, 0)`, `M3 = (330, 278)`, et enfin `Scanning for beacons...`. Vient ensuite le même calcul que [trilateration.py](#bletrilateration), présenté sous forme de carte, redessinée toutes les demi-secondes, sous le titre `+------ BLE Indoor Map ------+` :
+La carte de la pièce fait partie de [trilateration.py](#bletrilateration) : le programme de trilatération la dessine sur l'écran de la carte mobile, avec les balises, la position estimée et les distances, sans programme à part.
 
-- un cadre de 44 × 30 caractères, un caractère pour 10 cm, avec les balises `1`, `2` et `3`, la position estimée `X` et, en `.`, les cinq positions précédentes ;
-- la position, `Position: X=210cm  Y=140cm`, ou `Position: waiting for all 3 beacons...` tant qu'il n'y en a pas, par exemple au départ ou juste après **A** ;
-- sous `--- Beacons ---`, l'état de chaque balise, par exemple `Beacon_M1: OK  RSSI=-86dBm  dist=188cm  age=0s`, ou `NOT SEEN` ; `dist=n/a` signale une balise trop faible pour donner une distance ;
-- le rappel des commandes : `Commands: c=clear trail  h=help  (buttons: A=clear  MENU=help)`. **A** (ou `c`) efface la trace et la position (`Trail cleared.`), **MENU** (ou `h`) réaffiche l'aide et la position des balises.
+**Matériel** : le même que pour [trilateration.py](#bletrilateration).
 
-Une carte seule, sans balise à portée, dessine un cadre vide, avec seulement les balises `1`, `2` et `3`, et écrit `Position: waiting for all 3 beacons...` puis `Beacon_M1: NOT SEEN` et de même pour les deux autres balises.
+Le programme et sa description se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth#ble-trilateration), dans le dossier <LienSample id="activites/ble-trilateration" /> du dépôt micropython-steami-sample.
 
-Chaque carte commence par les codes `\033[2J\033[H`, qui, dans un terminal qui les comprend (codes ANSI), effacent l'écran et ramènent le curseur en haut : la carte reste alors en place et s'anime. La console de cette page n'interprète pas ces codes : les cartes s'y affichent les unes sous les autres. Pour une carte animée, utiliser un terminal qui comprend les codes ANSI, comme `mpremote`, `screen` ou PuTTY, ainsi que le conseille le commentaire du programme.
-
-**Matériel** : comme pour [trilateration.py](#bletrilateration), trois balises `Beacon_M1` à `Beacon_M3` aux positions du code et cette carte, avec un terminal pour voir la carte animée. La bibliothèque fournit une fiche d'activité en anglais, <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/examples/indoor_map.md`}>indoor_map.md</a>, version MicroPython de celle de l'exemple Arduino : installation des balises, étalonnage et déroulé d'une séance en classe.
-
-Équivalent Arduino : [BleIndoorMap](/docs/software/arduino/exemples/ble#bleindoormap).
-
-```python file=.external/micropython-steami-lib/lib/ble/examples/indoor_map.py
-
-```
-
-**Comment ça marche** : le calcul est celui de trilateration.py, avec les mêmes constantes : moyenne glissante, conversion du RSSI en distance, trilatération, lissage de la position. Les différences portent sur la façon de suivre les balises et sur l'affichage :
-
-- Une balise qui n'a pas été reçue depuis 5 s (`BEACON_TIMEOUT_MS`) passe à `NOT SEEN`, qu'elle soit éteinte ou simplement hors de portée, et la position n'est plus recalculée tant qu'elle n'est pas revenue : le `X` reste à sa dernière place.
-- Les échecs (balise trop faible, position aberrante) ne sont pas signalés : la carte garde simplement la dernière position.
-- À chaque déplacement du `X`, l'ancienne position est ajoutée à la liste `trail`, qui garde les 5 dernières : c'est la trace. Un `.` n'est dessiné que sur une case vide.
-- La colonne d'un point vaut 1 + x / 10 et sa ligne est comptée à partir du bas ; un point hors du cadre est ramené contre son bord.
-- `display_task()` lit les boutons et la console toutes les 50 ms, et redessine la carte toutes les 500 ms (`UPDATE_MS`).
+Équivalent Arduino : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
 
 ## xiaomi_reference {#referencexiaomi}
 
