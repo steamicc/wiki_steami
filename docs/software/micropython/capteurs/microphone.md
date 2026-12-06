@@ -77,27 +77,11 @@ La fenêtre vaut pour le microphone, donc pour tous les objets `Microphone` du p
 
 Ce programme compte les claquements de mains, avec une fenêtre de 20 ms :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/microphone/claquements/main.py
 
-from steami import Microphone
-
-micro = Microphone()
-if not micro.begin():
-    print("Pas de microphone :", micro.error())
-micro.set_window(20)
-
-claquements = 0
-fort = False
-while True:
-    if micro.level_ready():
-        maintenant = micro.is_loud(70)  # régler le seuil selon le bruit de la pièce
-        if maintenant and not fort:
-            claquements += 1
-            print("Claquement", claquements)
-        fort = maintenant
-    sleep_ms(5)
 ```
+
+**Dossier** : <LienSample id="microphone/claquements" />.
 
 Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `is_loud(80)`. L'exemple [`clap_detector.py`](../exemples/imp34dt05#clapdetector) du pilote compte aussi les claquements, et allume ou éteint la LED bleue.
 
@@ -123,24 +107,11 @@ L'exemple lit le niveau sur une fenêtre de 200 ms et rafraîchit l'écran cinq 
 
 ## La fréquence dominante
 
-```python run
-import math
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/microphone/frequence/main.py
 
-from steami import Microphone
-
-micro = Microphone()
-if not micro.begin():
-    print("Pas de microphone :", micro.error())
-
-while True:
-    hz = micro.frequency()  # nan sous 50 dB SPL
-    if math.isnan(hz):
-        print("son trop faible")
-    else:
-        print("{:.0f} Hz".format(hz))
-    sleep_ms(200)
 ```
+
+**Dossier** : <LienSample id="microphone/frequence" />.
 
 `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `nan` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalage compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Le calcul se fait sur la pile, comme sous Arduino : il n'emprunte plus de mémoire au programme, sauf s'il est appelé très profond, par exemple dans une fonction récursive, où il emprunte environ 5 Ko le temps de l'appel.
 
@@ -150,20 +121,11 @@ Mesuré sur une V1c, sans étalonnage : des sons purs de 500 Hz à 4 kHz ont ét
 
 `readinto(tampon)` remplit un tableau `array('h')` d'échantillons neufs, des entiers de −32 768 à 32 767, à 16 000 par seconde. Elle jette d'abord les échantillons en attente, puis bloque le temps de remplir le tableau, `len(tampon) / 16` millisecondes, et renvoie le nombre d'échantillons copiés, 0 sans microphone. Un autre type de tableau lève une erreur `TypeError`.
 
-```python run
-from array import array
+```python file=.external/micropython-steami-sample/examples/microphone/echantillons/main.py
 
-from steami import Microphone
-
-micro = Microphone()
-tampon = array("h", bytes(2 * 1600))  # 1600 échantillons à zéro : 100 ms de son
-
-n = micro.readinto(tampon)  # bloque 100 ms
-if n == 0:
-    print("Pas de microphone :", micro.error())
-else:
-    print(n, "échantillons, de", min(tampon), "à", max(tampon))
 ```
+
+**Dossier** : <LienSample id="microphone/echantillons" />.
 
 `array("h", bytes(2 * n))` crée un tableau de `n` échantillons à zéro, chacun sur deux octets : cette écriture est propre à MicroPython. Une seconde de son prend 32 000 octets.
 

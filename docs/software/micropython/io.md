@@ -79,22 +79,11 @@ L'exemple est détaillé dans [Exemples STEAMI](./exemples/steami-board#buttons)
 
 `wait_for_press()` attend un nouvel appui sur l'un des sept boutons et renvoie son nom. Les appuis faits avant l'appel sont oubliés, et un bouton déjà enfoncé doit d'abord être relâché. Ce programme s'arrête après 10 secondes sans appui, ou sur MENU :
 
-```python run
-from steami import Buttons
+```python file=.external/micropython-steami-sample/examples/io/attendre-un-appui/main.py
 
-boutons = Buttons()
-boutons.begin()
-
-print("Appuyer sur un bouton (MENU pour finir)")
-while True:
-    nom = boutons.wait_for_press(10000)
-    if nom is None:
-        print("Aucun appui depuis 10 s : fin")
-        break
-    print("Bouton", nom)
-    if nom == "MENU":
-        break
 ```
+
+**Dossier** : <LienSample id="io/attendre-un-appui" />.
 
 ### Les appuis brefs entre deux appels
 
@@ -105,22 +94,11 @@ Un programme ne lit pas toujours les boutons à temps : il dessine sur l'écran,
 
 Ce programme lit les boutons une seule fois par seconde. Pendant chaque seconde, taper plusieurs fois sur A, puis sur UP :
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/io/appuis-boucle-lente/main.py
 
-from steami import Buttons
-
-boutons = Buttons()
-boutons.begin()
-boutons.get_presses("A")  # premier appel : les appuis comptent à partir d'ici
-
-print("Taper plusieurs fois sur A ou sur UP, pendant 10 secondes")
-for _ in range(10):
-    sleep(1)  # une boucle lente : la carte fait autre chose pendant ce temps
-    a = boutons.get_presses("A")
-    haut = boutons.get_presses("UP")
-    print("A : {} appui(s), UP : {} appui(s)".format(a, haut))
 ```
+
+**Dossier** : <LienSample id="io/appuis-boucle-lente" />.
 
 Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : une boucle qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme l'exemple [`buttons.py`](./exemples/steami-board#buttons).
 
@@ -144,39 +122,11 @@ Les comptes viennent de `get_presses()` : chaque appel rend les appuis faits sur
 
 Sans interruption vers le microcontrôleur, ces callbacks sont appelés pendant les appels de `Buttons` : la boucle du programme doit continuer à lire les boutons. Une exception levée par un callback est affichée et n'arrête pas l'appel.
 
-```python run
-from time import sleep_ms, ticks_diff, ticks_ms
+```python file=.external/micropython-steami-sample/examples/io/callbacks-dpad/main.py
 
-from mcp23009e.const import MCP23009_BTN_UP
-from steami import Buttons, Steami
-
-boutons = Buttons()
-if not boutons.begin():
-    print("D-PAD absent :", boutons.error())  # un SystemExit n'afficherait rien
-    raise SystemExit
-
-appuis_callback = 0
-
-
-def haut_appuye():
-    # Appelé pendant un appel de boutons, à chaque passage à 0 de UP
-    # (rebonds compris, sans anti-rebond).
-    global appuis_callback
-    appuis_callback += 1
-
-
-Steami.mcp23009e().interrupt_on_falling(MCP23009_BTN_UP, haut_appuye)
-
-print("Appuyer sur UP pendant 15 secondes")
-appuis_buttons = 0
-debut = ticks_ms()
-while ticks_diff(ticks_ms(), debut) < 15000:
-    if boutons.was_pressed("UP"):
-        appuis_buttons += 1
-        print("UP : callback {}, Buttons {}".format(appuis_callback, appuis_buttons))
-    sleep_ms(5)
-Steami.mcp23009e().disable_interrupt(MCP23009_BTN_UP)
 ```
+
+**Dossier** : <LienSample id="io/callbacks-dpad" />.
 
 Le callback voit les mêmes appuis que `was_pressed()`, mais sans anti-rebond : il est appelé à chaque passage à 0 que trouve une lecture de l'expandeur, et un rebond de la flèche peut l'appeler une fois de plus. Le nombre du callback peut donc dépasser celui de `Buttons`. Pour compter les appuis, préférer `was_pressed()` ou `get_presses()`. `disable_interrupt()` retire seulement les callbacks du programme : `Buttons` continue à suivre la flèche. Après un `reset()` de l'expandeur, ou un `power_on()` qui suit un `power_off()`, l'appel suivant de `Buttons` remet en place le suivi des flèches (tant que l'expandeur est éteint, elles sont lues relâchées).
 
@@ -239,37 +189,11 @@ La LED RGB et la LED bleue Bluetooth se pilotent aussi avec `machine.Pin`, en so
 
 Le programme suivant affiche les sept couleurs que donnent les trois canaux de la LED RGB, allumés ou éteints :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/io/sept-couleurs/main.py
 
-from machine import Pin
-
-rouge = Pin("LED_RED", Pin.OUT)
-vert = Pin("LED_GREEN", Pin.OUT)
-bleu = Pin("LED_BLUE", Pin.OUT)
-
-COULEURS = (
-    ("rouge", 1, 0, 0),
-    ("vert", 0, 1, 0),
-    ("bleu", 0, 0, 1),
-    ("jaune", 1, 1, 0),
-    ("cyan", 0, 1, 1),
-    ("magenta", 1, 0, 1),
-    ("blanc", 1, 1, 1),
-)
-
-try:
-    for nom, r, v, b in COULEURS:
-        print(nom)
-        rouge.value(r)
-        vert.value(v)
-        bleu.value(b)
-        sleep_ms(800)
-finally:
-    rouge.off()
-    vert.off()
-    bleu.off()
 ```
+
+**Dossier** : <LienSample id="io/sept-couleurs" />.
 
 Les broches des LEDs ne sont reliées à aucun canal de timer du STM32WB55 : `machine.PWM` les refuse, et l'intensité de chaque canal ne se règle pas. Le firmware nomme aussi les trois canaux `LED1` (rouge), `LED2` (vert) et `LED3` (bleu) : ce sont les LEDs du module `pyb`, `pyb.LED(1)` à `pyb.LED(3)`, avec `on()`, `off()` et `toggle()`.
 
@@ -285,22 +209,11 @@ Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilot
 
 Un nouveau `tone()` remplace le son en cours et sa durée. Pour enchaîner des notes, attendre la fin de chacune avec `sleep_ms()` avant la suivante :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/io/au-clair-de-la-lune/main.py
 
-from steami import no_tone, tone
-
-DO, RE, MI = 262, 294, 330  # fréquences en hertz
-AIR = (DO, DO, DO, RE, MI, RE, DO, MI, RE, RE, DO)  # Au clair de la lune
-TEMPS = (1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4)  # durées en temps de 300 ms
-
-try:
-    for note, temps in zip(AIR, TEMPS):
-        tone(note, temps * 300 - 50)  # s'arrête seul, 50 ms avant la fin du temps
-        sleep_ms(temps * 300)  # 50 ms de silence entre deux notes
-finally:
-    no_tone()
 ```
+
+**Dossier** : <LienSample id="io/au-clair-de-la-lune" />.
 
 Le bloc `try` … `finally` coupe le buzzer même si le programme est interrompu par Ctrl-C ou par **Arrêter**. Depuis la PR [#506](https://github.com/steamicc/micropython-steami-lib/pull/506) de micropython-steami-lib, l'arrêt d'une note jouée avec une durée ne coupe jamais la note suivante, même s'il arrive en retard (voir [Les règles des callbacks](./avance#les-règles-des-callbacks)).
 
@@ -375,22 +288,11 @@ Quelques broches sont déjà utilisées sur la carte :
 
 `Pin("P0", Pin.OUT)` met la broche en sortie : `value(1)` ou `on()` la met à 3,3 V, `value(0)` ou `off()` à 0 V. Câblage : une LED en série avec une résistance de 220 Ω, entre P0 (anode) et GND (cathode).
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/io/sortie-numerique/main.py
 
-from machine import Pin
-
-led = Pin("P0", Pin.OUT)
-
-try:
-    for _ in range(10):
-        led.on()
-        sleep_ms(250)
-        led.off()
-        sleep_ms(250)
-finally:
-    led.off()
 ```
+
+**Dossier** : <LienSample id="io/sortie-numerique" />.
 
 Une broche du microcontrôleur fournit au plus quelques milliampères : une LED avec sa résistance, oui ; un moteur ou un relais, non (passer par un transistor ou une carte de puissance).
 
@@ -398,23 +300,11 @@ Une broche du microcontrôleur fournit au plus quelques milliampères : une LED 
 
 `Pin("P1", Pin.IN, Pin.PULL_UP)` met la broche en entrée avec la résistance de tirage interne : elle lit 1 en l'air et 0 reliée à la masse. `Pin.PULL_DOWN` fait l'inverse, et `Pin.IN` seul la laisse flotter. Câblage : un fil à pince crocodile sur P1, à toucher au pad GND.
 
-```python run
-from time import sleep_ms, ticks_diff, ticks_ms
+```python file=.external/micropython-steami-sample/examples/io/entree-numerique/main.py
 
-from machine import Pin
-
-contact = Pin("P1", Pin.IN, Pin.PULL_UP)
-
-print("Relier P1 à GND, pendant 15 secondes")
-dernier = None
-debut = ticks_ms()
-while ticks_diff(ticks_ms(), debut) < 15000:
-    niveau = contact.value()
-    if niveau != dernier:
-        print("P1 relié à GND" if niveau == 0 else "P1 en l'air")
-        dernier = niveau
-    sleep_ms(20)
 ```
+
+**Dossier** : <LienSample id="io/entree-numerique" />.
 
 Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`Pin.irq()`, voir [Sujets avancés](./avance#pinirq--interruption-sur-une-broche)).
 
@@ -422,18 +312,11 @@ Pour réagir à un changement sans lire la broche en boucle, utiliser une interr
 
 `machine.ADC` mesure la tension d'une broche analogique : P0 à P4 et P10. `read_u16()` donne un nombre de 0 (0 V) à 65535 (la tension d'alimentation du microcontrôleur, environ 3,3 V). Câblage : un potentiomètre, ses deux bornes extrêmes sur 3V3 et GND, son curseur sur P2.
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/io/entree-analogique/main.py
 
-from machine import ADC, Pin
-
-capteur = ADC(Pin("P2"))
-
-for _ in range(20):
-    brut = capteur.read_u16()
-    print("{:5d}  {:.2f} V".format(brut, brut * 3.3 / 65535))
-    sleep_ms(500)
 ```
+
+**Dossier** : <LienSample id="io/entree-analogique" />.
 
 La tension sur une broche ne doit jamais dépasser 3,3 V. Une broche en l'air donne une valeur qui dérive : relier P2 à GND donne une valeur proche de 0, et à 3V3 une valeur proche de 65535.
 
@@ -452,24 +335,11 @@ La tension sur une broche ne doit jamais dépasser 3,3 V. Une broche en l'air do
 
 Les autres broches du connecteur n'ont pas de canal de timer : `PWM(Pin("P0"))` lève `ValueError`. Câblage : une LED en série avec une résistance de 220 Ω, entre P10 (anode) et GND (cathode), avec un adaptateur pour connecteur edge.
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/io/pwm/main.py
 
-from machine import PWM, Pin
-
-led = PWM(Pin("P10"), freq=1000, duty_u16=0)
-
-try:
-    for _ in range(3):
-        for niveau in range(0, 65536, 4096):  # la LED s'allume peu à peu
-            led.duty_u16(niveau)
-            sleep_ms(30)
-        for niveau in range(65535, -1, -4096):  # puis s'éteint peu à peu
-            led.duty_u16(niveau)
-            sleep_ms(30)
-finally:
-    led.deinit()
 ```
+
+**Dossier** : <LienSample id="io/pwm" />.
 
 `deinit()` arrête le signal et libère le canal. Pour un servomoteur, régler `freq=50` et une impulsion de 1 à 2 ms avec `duty_ns()` (en nanosecondes : `led.duty_ns(1500000)` pour 1,5 ms).
 
