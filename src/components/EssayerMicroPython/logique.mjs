@@ -102,7 +102,8 @@ export function texteMiseAJourDaplink(release) {
 
 // --- Vittascience -----------------------------------------------------------
 
-// Interface STeaMi de Vittascience en cours de développement, en mode code.
+// Interface STeaMi de Vittascience en cours de développement. Le programme y est
+// importé en mode code, puis traduit en blocs (mode mixte).
 // Chemin /steami/ : à la racine du site, l'interface ne reconnaît pas son nom.
 export const URL_VITTASCIENCE = 'https://vittascience.steami.cc/steami/?mode=code';
 
