@@ -42,7 +42,7 @@ Le dessin se fait dans cette image, et rien n'apparaît avant l'appel à `show()
 - `E30`, quand la release reste inconnue : `error()` vaut `"unknown board"`. Forcer alors la release au début du programme avec `Steami.begin("V1c")` (ou `"V1b"`), après `from steami import Steami`.
 - `E31`, quand l'image ne trouve pas assez de mémoire vive d'un seul bloc : 28 800 octets sur une V1c, 8 192 sur une V1a ou une V1b. `error()` vaut `"no memory"`.
 
-C'est pourquoi `begin()` s'appelle au tout début du programme, avant que la mémoire ne soit morcelée par d'autres objets.
+C'est pourquoi `begin()` s'appelle au tout début du programme, avant que la mémoire ne soit morcelée par d'autres objets. Le premier programme et ceux des formes, du texte et des couleurs testent ce retour : sans écran, ils écrivent « Pas d'écran : » suivi de la cause et ne dessinent rien.
 
 ```python run
 from steami import Screen
@@ -202,7 +202,9 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 
 `graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : `pop(0)` fait oublier la plus ancienne.
 
-`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un `title()` chevauche cette valeur : mettre la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
+Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, avec le titre « Pression » et le nom du capteur en sous-titre.
+
+`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un titre court comme « Pression » reste au-dessus de cette valeur, mais un titre plus long descend pour tenir dans le cercle et la chevauche : mettre alors la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
 
 ### Menu
 
@@ -214,7 +216,7 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 
 `menu(liste, selected=i)` écrit les éléments un par ligne, en gris ; l'élément d'indice `i` s'écrit en blanc, précédé de `>`, sur une barre gris foncé. L'écran de 128 pixels montre 6 lignes, celui de 240 en montre 5 : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
 
-Ce programme fait défiler la sélection tout seul. Pour la déplacer avec le D-PAD de la carte, voir l'exemple [ddap_menu.py](./exemples/steami-screen#screenmenu).
+Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus par `was_pressed()` de `steami.Buttons` ; au-dessus du premier élément, elle revient au dernier. L'exemple [ddap_menu.py](./exemples/steami-screen#screenmenu) fait de même en lisant le D-PAD avec le driver `MCP23009E`.
 
 ### Boussole
 
@@ -226,7 +228,7 @@ Ce programme fait défiler la sélection tout seul. Pour la déplacer avec le D-
 
 `compass(cap)` dessine une rose des vents qui remplit l'écran, avec les lettres `N`, `E`, `S` et `W` et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB), en degrés comptés depuis le nord dans le sens des aiguilles d'une montre : 0° quand le haut de l'écran pointe vers le nord. C'est ce que donne `heading()` de `steami.Compass`. Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `nan` dessine la rose sans aiguille.
 
-Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré. La calibration enregistrée dans la carte est appliquée d'elle-même ; sinon, `boussole.calibrate()` en fait une pendant 12 secondes, à appeler avant la boucle en tournant la carte dans toutes les directions. Elle reste dans le driver jusqu'au prochain redémarrage, sans rien écrire dans la carte. Exemple à essayer : [compass_demo.py](./exemples/steami-screen#screencompass).
+Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré. La calibration enregistrée dans la carte est appliquée d'elle-même ; sinon, `boussole.calibrate()` en fait une pendant 12 secondes, en tournant la carte dans toutes les directions. Dans ce programme, un appui sur MENU la lance : la console écrit « Calibration : tourner la carte dans tous les sens pendant 12 s », l'écran ne change plus pendant ce temps, puis « Calibration terminée ». Elle reste dans le driver jusqu'au prochain redémarrage, sans rien écrire dans la carte. Exemple à essayer : [compass_demo.py](./exemples/steami-screen#screencompass).
 
 ### Montre
 
@@ -246,7 +248,7 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 
 `face(nom)` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`LIGHT`) par défaut. Six visages sont intégrés : `"happy"`, `"sad"`, `"surprised"`, `"sleeping"`, `"angry"` et `"love"` (un cœur). Avec `compact=True`, le visage est plus petit et un peu remonté, pour laisser la place à un titre et à un sous-titre. Le programme ci-dessus est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen#screenfaces).
 
-Un dessin personnel est une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche :
+Un dessin personnel est une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche. Ce programme fait défiler les six visages intégrés, le cœur en rouge, puis un dessin personnel, `SOURIRE` : le bouton A passe au suivant, le bouton B au précédent, et la console écrit le nom de chaque visage affiché.
 
 ```python file=.external/micropython-steami-sample/examples/ecran/visages/main.py
 

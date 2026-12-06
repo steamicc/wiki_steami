@@ -59,4 +59,4 @@ Un programme peut aussi créer lui-même le driver d'un composant, sur le bus in
 
 **Dossier** : <LienSample id="carte/mes-drivers" />.
 
-Tous les drivers I²C de la bibliothèque se créent de la même façon. Le bus interne est unique : un programme ne crée pas un second `I2C` sur les mêmes broches, il passe par `Steami.i2c()`.
+Si le pont ne répond pas au démarrage, le programme écrit une fois « DAPLink non détecté » et s'arrête ; une lecture qui échoue ensuite n'écrit rien. Tous les drivers I²C de la bibliothèque se créent de la même façon. Le bus interne est unique : un programme ne crée pas un second `I2C` sur les mêmes broches, il passe par `Steami.i2c()`.
