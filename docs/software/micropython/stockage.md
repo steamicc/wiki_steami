@@ -130,24 +130,11 @@ La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un fi
 
 Ce programme écrit dans le même fichier que celui de [`UsbFile`](#écrire-avec-usbfile), mais avec le driver `daplink_flash`, et s'arrête au bout de 30 secondes : il ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
 
-```python run confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/stockage/fichier-disque-usb/main.py confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
 
-from daplink_bridge import DaplinkBridge
-from daplink_flash import DaplinkFlash
-from steami import Steami, Temperature
-
-fichier = DaplinkFlash(DaplinkBridge(Steami.i2c()))
-fichier.set_filename("TEMP", "CSV")  # TEMP.CSV sur le lecteur STEAMI
-
-temperature = Temperature()
-fichier.write_line("secondes;temperature")
-for seconde in range(30):
-    fichier.write_line("{};{:.2f}".format(seconde, temperature.read()))
-    sleep(1)
-
-print("30 lignes ajoutées à TEMP.CSV")
 ```
+
+**Dossier** : <LienSample id="stockage/fichier-disque-usb" />.
 
 Ce qu'il faut savoir sur ce fichier :
 
@@ -193,18 +180,11 @@ Le détail du format est donné dans [DAPLink — Format JSON de la config zone]
 
 `Steami.config()` renvoie la configuration de la carte, chargée au premier appel, ou `None` si le firmware DAPLink n'a pas de zone de configuration (les anciens firmwares) ou si la zone est illisible. Ce programme ne modifie rien :
 
-```python run
-from steami import Steami
+```python file=.external/micropython-steami-sample/examples/stockage/lire-configuration/main.py
 
-Steami.begin()  # reconnaît la release, au besoin par la zone de configuration
-config = Steami.config()
-if config is None:
-    print("Pas de zone de configuration : mettre à jour le DAPLink")
-else:
-    print("Nom de la carte :", config.board_name)
-    print("Code de révision :", config.board_revision)
-    print("Release :", Steami.release_name(), "- trouvée par :", Steami.origin())
 ```
+
+**Dossier** : <LienSample id="stockage/lire-configuration" />.
 
 `board_name` et `board_revision` valent `None` quand la zone ne contient pas ces valeurs. `Steami.origin()` vaut `config` quand la release vient du code de révision, `probe` quand elle a été reconnue à ses capteurs (voir le [README de `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md#release)).
 
@@ -232,108 +212,33 @@ Les méthodes `set_…` et les affectations comme `config.board_name = "…"` ne
 <ReleaseTabs>
 <Release releases="v1a">
 
-```python run confirm="Réécrit toute la zone de configuration : code de révision 111 (V1a) et nom STeaMi-07"
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/stockage/modifier-configuration-v1a/main.py confirm="Réécrit toute la zone de configuration : code de révision 111 (V1a) et nom STeaMi-07"
 
-from steami import Steami
-
-config = Steami.config()
-if config is None:
-    print("Pas de zone de configuration : mettre à jour le DAPLink")
-else:
-    reglages_au_demarrage = not config.is_empty()  # lus par la carte au démarrage
-    try:
-        # Une lecture ratée ressemble à une zone vide : relire avant d'écrire.
-        for essai in range(3):
-            if essai:
-                sleep_ms(200)
-            config.load_strict()  # refuse un contenu qui n'est pas du JSON valide
-            if not config.is_empty():
-                break
-    except ValueError:
-        print("La zone ne contient pas de JSON valide : rien changé")
-    else:
-        if reglages_au_demarrage and config.is_empty():
-            print("La zone paraît vide alors qu'elle avait des réglages : rien écrit")
-        else:
-            print("Avant :", config.board_revision, config.board_name)
-            config.board_revision = 111  # V1a de série
-            config.board_name = "STeaMi-07"
-            config.save()  # réécrit toute la zone
-            print("Enregistré")
 ```
+
+**Dossier** : <LienSample id="stockage/modifier-configuration-v1a" />.
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1a (read from the board config, revision 111)`.
 
 </Release>
 <Release releases="v1b">
 
-```python run confirm="Réécrit toute la zone de configuration : code de révision 121 (V1b) et nom STeaMi-07"
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/stockage/modifier-configuration-v1b/main.py confirm="Réécrit toute la zone de configuration : code de révision 121 (V1b) et nom STeaMi-07"
 
-from steami import Steami
-
-config = Steami.config()
-if config is None:
-    print("Pas de zone de configuration : mettre à jour le DAPLink")
-else:
-    reglages_au_demarrage = not config.is_empty()  # lus par la carte au démarrage
-    try:
-        # Une lecture ratée ressemble à une zone vide : relire avant d'écrire.
-        for essai in range(3):
-            if essai:
-                sleep_ms(200)
-            config.load_strict()  # refuse un contenu qui n'est pas du JSON valide
-            if not config.is_empty():
-                break
-    except ValueError:
-        print("La zone ne contient pas de JSON valide : rien changé")
-    else:
-        if reglages_au_demarrage and config.is_empty():
-            print("La zone paraît vide alors qu'elle avait des réglages : rien écrit")
-        else:
-            print("Avant :", config.board_revision, config.board_name)
-            config.board_revision = 121  # V1b de série
-            config.board_name = "STeaMi-07"
-            config.save()  # réécrit toute la zone
-            print("Enregistré")
 ```
+
+**Dossier** : <LienSample id="stockage/modifier-configuration-v1b" />.
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1b (read from the board config, revision 121)`.
 
 </Release>
 <Release releases="v1c">
 
-```python run confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c de série ; un prototype a le code 130) et nom STeaMi-07"
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/stockage/modifier-configuration-v1c/main.py confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c de série ; un prototype a le code 130) et nom STeaMi-07"
 
-from steami import Steami
-
-config = Steami.config()
-if config is None:
-    print("Pas de zone de configuration : mettre à jour le DAPLink")
-else:
-    reglages_au_demarrage = not config.is_empty()  # lus par la carte au démarrage
-    try:
-        # Une lecture ratée ressemble à une zone vide : relire avant d'écrire.
-        for essai in range(3):
-            if essai:
-                sleep_ms(200)
-            config.load_strict()  # refuse un contenu qui n'est pas du JSON valide
-            if not config.is_empty():
-                break
-    except ValueError:
-        print("La zone ne contient pas de JSON valide : rien changé")
-    else:
-        if reglages_au_demarrage and config.is_empty():
-            print("La zone paraît vide alors qu'elle avait des réglages : rien écrit")
-        else:
-            print("Avant :", config.board_revision, config.board_name)
-            config.board_revision = 131  # V1c de série
-            config.board_name = "STeaMi-07"
-            config.save()  # réécrit toute la zone
-            print("Enregistré")
 ```
+
+**Dossier** : <LienSample id="stockage/modifier-configuration-v1c" />.
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from the board config, revision 131)`.
 
@@ -357,25 +262,11 @@ Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) s
 
 L'attribut `zone_may_be_empty` vaut `True` pour les deux dernières : le code de révision, le nom et les calibrations enregistrés peuvent alors être perdus. La copie en mémoire les garde encore : appeler de nouveau `save()` avant la fin du programme peut les réécrire.
 
-```python run confirm="Réécrit toute la zone de configuration : nom STeaMi-07"
-from steami import Steami
-from steami_config import SteamiConfigSaveError
+```python file=.external/micropython-steami-sample/examples/stockage/echec-enregistrement/main.py confirm="Réécrit toute la zone de configuration : nom STeaMi-07"
 
-config = Steami.config()
-if config is None:
-    print("Pas de zone de configuration : mettre à jour le DAPLink")
-else:
-    config.board_name = "STeaMi-07"
-    for essai in range(3):
-        try:
-            config.save()
-            print("Enregistré")
-            break
-        except SteamiConfigSaveError as erreur:
-            print("Échec :", erreur)
-            if not erreur.zone_may_be_empty:
-                break  # la zone n'a pas été touchée : inutile de réessayer
 ```
+
+**Dossier** : <LienSample id="stockage/echec-enregistrement" />.
 
 Deux méthodes aident à ne pas écrire par-dessus une zone mal lue :
 
@@ -401,14 +292,11 @@ La température corrigée vaut `mesure × gain + décalage`.
 
 Les classes de la couche `steami` appliquent ces calibrations automatiquement, une fois par capteur, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du capteur, par exemple `BME280 0x76 OK, calibrated`. Il n'a pas de ligne pour le microphone, qui n'est pas sur le bus I²C : `Steami.calibrated("IMP34DT05")` indique si la calibration `mi` a été appliquée (voir le programme de [Calibration](./capteurs#calibration)). Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des capteurs.
 
-```python run
-from steami import Accelerometer, Magnetometer, Steami, Temperature
+```python file=.external/micropython-steami-sample/examples/stockage/calibration-appliquee/main.py
 
-print("Température :", Temperature().read(), "°C")
-print("Accélération :", Accelerometer().read())
-print("Champ magnétique :", Magnetometer().read())
-Steami.print_info()
 ```
+
+**Dossier** : <LienSample id="stockage/calibration-appliquee" />.
 
 Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un driver créé dans le programme, comme `BME280(I2C("I2CINT"))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `config.apply_temperature_calibration(driver)`. Le décalage `mi` du microphone va au pilote partagé, `Steami.imp34dt05()` : tous les objets `Microphone` le lisent, et `Microphone.set_offset()` s'y ajoute.
 
