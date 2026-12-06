@@ -6,6 +6,8 @@ sidebar_label: DAPLINK_FLASH (fichier sur le lecteur USB)
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore humidite -->
+
 # Exemples DAPLINK_FLASH : fichier sur le lecteur USB
 
 Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal. Il garde aussi **un fichier** dans une mémoire flash externe de 8 Mo, la W25Q64, et le montre sur le lecteur **STEAMI** comme un fichier ordinaire. Un programme Arduino peut écrire dans ce fichier et le relire : c'est un moyen simple d'enregistrer des mesures et de les récupérer ensuite sur l'ordinateur, sans câble série ni carte SD.
@@ -16,11 +18,11 @@ Sur cette page :
 
 Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../installation#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [DAPLink](/docs/software/daplink), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
-Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)), et config_zone un firmware qui a la zone de configuration.
+Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)),.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → DAPLINK_FLASH** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La section [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb) de la page Stockage donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → DAPLINK_FLASH** de l'Arduino IDE, sauf [sensor_log](#sensor_log), qui vient du dépôt des croquis du wiki, [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample). Ils écrivent leurs messages en anglais, `sensor_log` en français, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La section [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb) de la page Stockage donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
 
-[flash_info](#flash_info) ne fait que lire : il affiche ce que le DAPLink dit du fichier. Deux exemples **ajoutent des lignes** au fichier sans effacer les précédentes : [data_logger](#data_logger), qui enregistre une mesure toutes les 10 secondes, et [read_back](#read_back), qui ajoute chaque ligne envoyée par le moniteur série et la relit pour la vérifier. Deux exemples **renomment le fichier et l'effacent à chaque démarrage** avant d'y écrire : [write_csv](#write_csv), quatre lignes fixes dans **DATA.CSV**, et [sensor_log](#sensor_log), 200 lignes de mesures simulées dans **SENSORS.CSV**, dont il calcule ensuite les statistiques. [gated_clear_flash](#gated_clear_flash) **efface le fichier**, mais seulement après l'envoi du mot `ERASE`. Le dernier, [config_zone](#config_zone), teste les commandes de la zone de configuration du DAPLink : il **efface cette zone**, où sont gardées les informations de la carte et les calibrations de ses capteurs, y laisse des données de test, et efface aussi le fichier.
+[flash_info](#flash_info) ne fait que lire : il affiche ce que le DAPLink dit du fichier. Deux exemples **ajoutent des lignes** au fichier sans effacer les précédentes : [data_logger](#data_logger), qui enregistre une mesure toutes les 10 secondes, et [read_back](#read_back), qui ajoute chaque ligne envoyée par le moniteur série et la relit pour la vérifier. Deux exemples **renomment le fichier et l'effacent à chaque démarrage** avant d'y écrire : [write_csv](#write_csv), quatre lignes fixes dans **DATA.CSV**, et [sensor_log](#sensor_log), 200 lignes de mesures simulées dans **SENSORS.CSV**, dont il calcule ensuite les statistiques. Le dernier, [gated_clear_flash](#gated_clear_flash), **efface le fichier**, mais seulement après l'envoi du mot `ERASE`.
 
 ## Le driver en bref
 
@@ -43,7 +45,6 @@ Les autres exemples se servent aussi de ces fonctions :
 - `clearFlash()` efface le contenu du fichier et garde son nom. Le DAPLink efface la mémoire par blocs de 64 Ko jusqu'à la fin du fichier, et ne fait rien d'autre pendant ce temps : de moins d'une seconde pour un petit fichier à une vingtaine de secondes pour une mémoire pleine. Le driver attend la fin, 5 minutes au plus, puis relit le premier secteur : `clearFlash()` ne renvoie `true` que si ce secteur commence par `0xFF`, c'est-à-dire si le fichier est vide. Avec un firmware trop ancien pour relire le fichier (voir [data_logger](#data_logger)), elle renvoie donc `false`, même quand l'effacement a eu lieu.
 - `readSector(n, sector)` lit le secteur numéro `n` du fichier, 256 octets, avec la même attente de 100 ms que `read()`. Elle renvoie `false` si le DAPLink ne répond pas ou refuse la lecture, comme le font les anciens firmwares. Contrairement à `read()`, elle ne s'arrête pas à la fin du fichier : les exemples qui l'appellent cherchent eux-mêmes le premier `0xFF`.
 - `deviceId()`, `busy()`, `readError(error)` et `hasConfigZone()` appartiennent au pont : elles lisent l'identifiant du DAPLink, son bit BUSY, son registre d'erreur (ce qui le remet à 0) et la présence de la zone de configuration. Elles sont décrites avec les [exemples DAPLINK_BRIDGE](./daplink-bridge#le-driver-en-bref).
-- config_zone appelle aussi les fonctions brutes du pont : `waitReady(ms)` attend que le DAPLink ne soit plus occupé, `ms` millisecondes au plus ; `sendCommand(commande, arguments, nombre)` envoie une commande suivie de ses octets d'arguments ; `readResponse(tableau, nombre)` lit la réponse qu'une commande de lecture a préparée. Ces fonctions ne vérifient rien d'autre : c'est au programme d'envoyer les bons octets.
 
 Deux propriétés de la mémoire expliquent le fonctionnement du fichier :
 
@@ -236,28 +237,31 @@ Les colonnes sont séparées par des points-virgules, et non par des virgules co
 **Ce qu'on observe** : d'après le code de l'exemple, la console écrit d'abord :
 
 ```text
-DAPLink Flash WHO_AM_I: 0x4C
-Writing 200 rows to SENSORS.CSV ...
+WHO_AM_I du DAPLink Flash : 0x4C
+Écriture de 200 lignes dans SENSORS.CSV ...
 ```
 
-puis plus rien pendant une minute environ : le programme efface le fichier, puis y écrit une ligne d'en-tête et 200 lignes de mesures simulées. Chaque ajout prend environ 0,2 seconde, un peu plus à mesure que le fichier grandit, car le DAPLink cherche la fin du fichier avant chaque ajout. Viennent ensuite `Write complete.` et `Reading back...`, puis, quelques secondes plus tard, `Read 200 data rows.` et le tableau `=== Statistics (200 rows) ===` : pour la température (`Temp (C)`), l'humidité (`Hum (%)`) et la pression (`Pres (hPa)`), la plus petite valeur, la moyenne et la plus grande, avec une décimale. La dernière ligne donne la taille du fichier, `File size: 4095 bytes` d'après le code. Le programme ne fait plus rien ensuite.
+puis plus rien pendant une minute environ : le programme efface le fichier, puis y écrit une ligne d'en-tête et 200 lignes de mesures simulées. Chaque ajout prend environ 0,2 seconde, un peu plus à mesure que le fichier grandit, car le DAPLink cherche la fin du fichier avant chaque ajout. Viennent ensuite `Écriture terminée.` et `Relecture...`, puis, quelques secondes plus tard, `200 lignes de données lues.` et le tableau `=== Statistiques (200 lignes) ===` : pour la température (`Temp (°C)`), l'humidité (`Hum (%)`) et la pression (`Pres (hPa)`), la plus petite valeur, la moyenne et la plus grande, avec une décimale. La dernière ligne donne la taille du fichier, `Taille du fichier : 4094 octets` d'après le code. Le programme ne fait plus rien ensuite.
 
-Les valeurs ne viennent d'aucun capteur : un générateur pseudo-aléatoire les tire entre 20 et 30 °C pour la température, 30 et 70 % pour l'humidité, 990 et 1040 hPa pour la pression. Comme il part toujours de la même valeur, chaque démarrage écrit les mêmes lignes et affiche les mêmes statistiques. Après un débranchement puis un rebranchement de la carte, le fichier **SENSORS.CSV** apparaît sur le lecteur **STEAMI** : l'en-tête `row;temperature;humidity;pressure`, puis une ligne par mesure, avec son numéro (de 0 à 199) et les trois valeurs, séparés par des points-virgules. Le rebranchement relance l'exemple, qui efface le fichier et le réécrit.
+Les valeurs ne viennent d'aucun capteur : un générateur pseudo-aléatoire les tire entre 20 et 30 °C pour la température, 30 et 70 % pour l'humidité, 990 et 1040 hPa pour la pression. Comme il part toujours de la même valeur, chaque démarrage écrit les mêmes lignes et affiche les mêmes statistiques. Après un débranchement puis un rebranchement de la carte, le fichier **SENSORS.CSV** apparaît sur le lecteur **STEAMI** : l'en-tête `id;temperature;humidite;pression`, puis une ligne par mesure, avec son numéro (de 0 à 199) et les trois valeurs, séparés par des points-virgules. Le rebranchement relance l'exemple, qui efface le fichier et le réécrit.
 
-Les messages `DAPLink bridge not found.`, `Could not name the file.`, `Erase failed: the file does not read empty.` et `Write failed (flash full?).` ont le même sens que pour [write_csv](#write_csv), et le programme s'arrête de même. `No data row to compute statistics on.` signifie qu'aucune ligne de mesure n'a pu être relue.
+Les messages `Pont DAPLink introuvable.`, `Nom de fichier refusé.`, `Échec de l'effacement : le fichier n'est pas vide.` et `Échec de l'écriture (flash pleine ?).` ont le même sens que pour [write_csv](#write_csv), et le programme s'arrête de même. `Aucune ligne de données pour calculer les statistiques.` signifie qu'aucune ligne de mesure n'a pu être relue.
 
-```cpp file=.external/arduino-steami/examples/DAPLINK_FLASH/sensor_log/sensor_log.ino
+```cpp file=.external/arduino-steami-sample/examples/daplink-flash/sensor-log/sensor-log.ino
 
 ```
 
-**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le nom vient des constantes `FILENAME` et `EXT`, le nombre de lignes de `NUM_ROWS`. Après `setFilename()` et `clearFlash()`, comme [write_csv](#write_csv), le programme écrit l'en-tête avec `writeLine()`.
+**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le nom vient des constantes `NOM_FICHIER` et `EXTENSION`, le nombre de lignes de `NB_LIGNES`. Après `setFilename()` et `clearFlash()`, comme [write_csv](#write_csv), le programme écrit l'en-tête avec `writeLine()`.
 
-Pour chaque ligne, la fonction `nextSeed()` de l'exemple donne trois nombres pseudo-aléatoires : un générateur congruentiel linéaire, `seed = (seed × 1103515245 + 12345)` gardé sur 31 bits, qui part de 12345. Le reste de la division par 1000, 4000 ou 5000, divisé par 100, s'ajoute à 20, 30 ou 990. Avec la bibliothèque C par défaut (Newlib Nano), `snprintf()` n'écrit pas les nombres à virgule : `dtostrf()` les met en texte avec une décimale, puis `snprintf()` assemble la ligne, retour à la ligne compris. Le programme l'envoie avec `write()`, en une seule commande, alors que `writeLine()` en aurait envoyé deux.
+Pour chaque ligne, la fonction `graineSuivante()` de l'exemple donne trois nombres pseudo-aléatoires : un générateur congruentiel linéaire, `graine = (graine × 1103515245 + 12345)` gardé sur 31 bits, qui part de 12345. Le reste de la division par 1000, 4000 ou 5000, divisé par 100, s'ajoute à 20, 30 ou 990. Avec la bibliothèque C par défaut (Newlib Nano), `snprintf()` n'écrit pas les nombres à virgule : `dtostrf()` les met en texte avec une décimale, puis `snprintf()` assemble la ligne, retour à la ligne compris. Le programme l'envoie avec `write()`, en une seule commande, alors que `writeLine()` en aurait envoyé deux.
 
-`read(content, sizeof(content) - 1)` relit ensuite tout le fichier dans le tableau `content` de 5120 octets, qui garde une place pour le caractère nul de fin : 4095 octets, en 16 secteurs. Le programme découpe ce texte aux retours à la ligne, saute l'en-tête, et la fonction `parseRow()` découpe chaque ligne aux points-virgules. Elle refuse une ligne qui n'a pas exactement quatre champs et convertit les trois valeurs avec `strtof()`. Le programme garde pour chaque colonne la plus petite valeur, la plus grande et la somme, d'où la moyenne. La fonction `printStatLine()` écrit chaque ligne du tableau avec `dtostrf()`, sur 7 caractères et une décimale.
+`read(contenu, sizeof(contenu) - 1)` relit ensuite tout le fichier dans le tableau `contenu` de 5120 octets, qui garde une place pour le caractère nul de fin : 4094 octets, en 16 secteurs. Le programme découpe ce texte aux retours à la ligne, saute l'en-tête, et la fonction `lireLigne()` découpe chaque ligne aux points-virgules. Elle refuse une ligne qui n'a pas exactement quatre champs et convertit les trois valeurs avec `strtof()`. Le programme garde pour chaque colonne la plus petite valeur, la plus grande et la somme, d'où la moyenne. La fonction `ecrireStatistique()` écrit chaque ligne du tableau avec `dtostrf()`, sur 7 caractères et une décimale.
+
+L'exemple MicroPython équivalent est [sensor_log.py](../../micropython/exemples/daplink-flash#sensor_log), avec les mêmes messages.
 
 <EssayerExemple
-  id="DAPLINK_FLASH/sensor_log"
+  id="daplink-flash/sensor-log"
+  source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en SENSORS.CSV, efface tout son contenu dans la mémoire flash externe puis y écrit 201 lignes de valeurs simulées, à chaque démarrage du programme. L'ancien contenu est perdu."
 />
 
@@ -308,65 +312,4 @@ La fonction `erase()` de l'exemple appelle `flash.clearFlash()` et mesure sa dur
 <EssayerExemple
   id="DAPLINK_FLASH/gated_clear_flash"
   confirmation="Après l'envoi du mot ERASE par le moniteur série, efface tout le contenu du fichier du disque USB de la carte, dans la mémoire flash externe ; son nom reste. L'effacement est définitif."
-/>
-
-## config_zone {#config_zone}
-
-:::danger Cet exemple efface la zone de configuration et le fichier
-
-À chaque démarrage, sans rien demander, il **efface la zone de configuration** du DAPLink, où le driver `SteamiConfig` garde le code de révision de la carte, son nom, les calibrations de ses capteurs et le compteur de démarrages, et y laisse des données de test. Son test 5 **efface aussi tout le contenu du fichier** du lecteur **STEAMI**. Rien ne permet de retrouver ensuite ces données. Avant de le lancer, sauvegarder la zone (voir [Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)) et copier le fichier sur l'ordinateur. Cet exemple sert à vérifier le firmware DAPLink, pas à utiliser la carte.
-
-:::
-
-La zone de configuration fait 1 Ko, dans la flash interne du STM32F103, entre le bootloader et le firmware d'interface du DAPLink, à l'adresse `0x0800BC00` (voir [Architecture flash F103](/docs/software/daplink#architecture-flash-f103)). Elle reste en place quand le firmware d'interface est mis à jour ou quand le fichier est effacé ; son contenu est décrit avec les [exemples STEAMI_CONFIG](./steami-config).
-
-**Ce qu'on observe** : d'après le code de l'exemple, sur une carte dont le firmware DAPLink a la zone de configuration, le programme écrit `WHO_AM_I: 0x4C`, puis passe dix tests. Chacun écrit son titre, par exemple `--- Test 1: Clear config ---`, puis une ligne par vérification, qui commence par `PASS:` si elle réussit et par `FAIL:` sinon, après deux espaces. Un résumé termine la série ; quand tout réussit :
-
-```text
-========================================
-Results: 21 passed, 0 failed
-ALL TESTS PASSED
-```
-
-Avec au moins un échec, la dernière ligne devient `SOME TESTS FAILED` : le firmware ne se comporte pas comme prévu. Le programme ne fait plus rien ensuite. Les dix tests :
-
-| Test                               | Ce qu'il fait                                                                                     | Vérifications                                                          |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 1. `Clear config`                  | efface la zone                                                                                    | aucune erreur ; les 256 premiers octets valent `0xFF`                  |
-| 2. `Write and read back`           | écrit `{"rev":3,"name":"STeaMi-01"}` au début de la zone                                          | aucune erreur ; le texte relu est le même, et s'arrête là              |
-| 3. `Write at offset`               | efface la zone, puis écrit `HELLO` à la position 100                                              | octets 0 à 99 effacés, `HELLO` aux octets 100 à 104, octet 105 effacé  |
-| 4. `Write preserves existing data` | efface la zone, puis écrit `FIRST` à la position 0 et `SECOND` à la position 10                   | les deux textes sont là, les octets 5 à 9 restent effacés              |
-| 5. `Clear flash preserves config`  | efface la zone, écrit `PERSIST`, puis **efface le fichier** du lecteur USB (commande CLEAR_FLASH) | `PERSIST` est toujours dans la zone                                    |
-| 6. `Read second page`              | efface la zone, puis écrit `PAGE2` à la position 256                                              | le premier bloc de 256 octets est vide, le second commence par `PAGE2` |
-| 7. `Large write`                   | efface la zone, puis écrit 28 `A`, le plus long texte d'une seule commande                        | les 28 `A` sont là, l'octet suivant est effacé                         |
-| 8. `Multiple sequential writes`    | efface la zone, puis écrit cinq fois 10 lettres (`A` à `E`), tous les 20 octets                   | la première, la troisième et la cinquième série sont là                |
-| 9. `Flash operations still work`   | lit le premier secteur du fichier (commande READ_SECTOR)                                          | la réponse fait 256 octets ; l'identifiant vaut toujours `0x4C`        |
-| 10. `USB stability`                | écrit dix fois au début de la zone, de `STRESS0` à `STRESS9`, en relisant après chaque écriture   | chaque texte relu est celui qui vient d'être écrit                     |
-
-Le programme s'arrête sans résumé dans ces cas :
-
-- `DAPLink bridge not found.` : le STM32F103 n'a pas répondu sur le bus I²C ; rien n'est modifié ;
-- `This DAPLink firmware has no config zone: nothing was run.` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test ; aucune commande n'est envoyée, car ces firmwares se bloquent sur les commandes de configuration. Le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware) ;
-- `Stopped: busy timeout` : le DAPLink est resté occupé plus de 2 secondes. Cela arrive au test 5 quand le fichier est gros : son effacement dure alors plus que la pause d'une seconde et les 2 secondes d'attente du programme. Le DAPLink termine quand même l'effacement ; au démarrage suivant, le fichier est vide et son effacement est court ;
-- `Stopped: I2C write failed` ou `Stopped: I2C read failed` : un échange sur le bus I²C a échoué.
-
-Dans tous les cas, la zone garde ce que le dernier test y a laissé.
-
-```cpp file=.external/arduino-steami/examples/DAPLINK_FLASH/config_zone/config_zone.ino
-
-```
-
-**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le programme vérifie le pont avec `bridge.begin()`, puis la présence de la zone avec `bridge.hasConfigZone()`. Il n'utilise ni le driver `SteamiDaplinkFlash`, dont il ne prend que des constantes, ni les fonctions `clearConfig()`, `writeConfig()` et `readConfig()` du pont : il envoie lui-même les commandes du protocole avec `sendCommand()`, pour vérifier le firmware et non le driver. Ses propres fonctions `clearConfig()`, `writeConfig()` et `readConfig()` envoient CLEAR_CONFIG (`0x32`), WRITE_CONFIG (`0x30`) et READ_CONFIG (`0x31`), et `clearFlash()` envoie CLEAR_FLASH (`0x10`), sans vérifier le fichier ensuite. Le protocole est décrit sur la page [DAPLink](/docs/software/daplink#protocole-i2c).
-
-- Une écriture part en une trame de 32 octets : la commande, la position sur deux octets, le nombre d'octets, puis 28 octets au plus, complétés par des zéros. Le firmware n'exécute la commande qu'une fois la trame complète reçue.
-- Une lecture envoie la position sur deux octets, attend 100 ms, puis lit avec `readResponse()` les 256 octets que le DAPLink a préparés à partir de cette position.
-- Avant chaque commande, `waitBusy()` attend que le DAPLink ne soit plus occupé, 2 secondes au plus (`BUSY_TIMEOUT_MS`). Après la première erreur, la variable `stopped` passe à `true` et les fonctions suivantes ne font plus rien.
-
-La fonction `check()` écrit `PASS` ou `FAIL` et compte les résultats. `allErased()` vérifie qu'une partie du bloc lu ne contient que des `0xFF`, et `holds()` qu'un texte s'y trouve à une position donnée.
-
-**Après une série complète** : la zone ne contient plus que des données de test, qui commencent par `STRESS9` et ne sont pas du texte JSON. `SteamiConfig` ne peut plus la lire, les exemples de calibration la refusent, et la bibliothèque ne trouve plus de code de révision ni de calibration au démarrage (voir [Calibrations](../carte#calibrations)). Téléverser d'abord un autre programme, sinon chaque démarrage recommence les tests, puis [erase_config](./steami-config#erase_config) pour vider la zone. Réécrire ensuite le code de révision (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)) et refaire les calibrations, ou réécrire la sauvegarde de la zone.
-
-<EssayerExemple
-  id="DAPLINK_FLASH/config_zone"
-  confirmation="Efface la zone de configuration de la carte (code de révision, nom, calibrations, compteur de démarrages) et y laisse des données de test, puis efface tout le contenu du fichier du disque USB, à chaque démarrage du programme et sans rien demander. L'effacement est définitif."
 />

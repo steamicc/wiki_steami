@@ -182,6 +182,6 @@ Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvo
 
 `steamiImp34dt05()` démarre le microphone et lui applique la calibration enregistrée ; elle renvoie `nullptr` si le microphone n'envoie aucun son. La calibration y est rangée comme décalage du niveau (`setLevelOffset()`) : changer ce décalage change aussi le niveau de tous les objets `SteamiMicrophone`.
 
-Dans l'Arduino IDE, les exemples du driver sont rangés dans **STeaMi → IM34DT05**, sans le P, pour des raisons historiques : un indicateur de niveau sonore (**SoundLevel**), un détecteur de claquements de mains qui allume ou éteint la LED (**ClapDetector**), un accordeur (**FrequencyMeter**), un test où la carte écoute son propre buzzer (**BuzzerSelfTest**), un relevé du niveau dans un fichier du disque USB (**SoundLogger**) et un détecteur de voix (**VoiceActivityDetector**).
+Dans l'Arduino IDE, les exemples du driver sont rangés dans **STeaMi → IM34DT05**, sans le P, pour des raisons historiques : un indicateur de niveau sonore (**SoundLevel**), un détecteur de claquements de mains qui allume ou éteint la LED (**ClapDetector**) et un accordeur (**FrequencyMeter**). Trois autres croquis viennent du dépôt arduino-steami-sample : un test où la carte écoute son propre buzzer (**BuzzerSelfTest**), un relevé du niveau dans un fichier du disque USB (**SoundLogger**) et un détecteur de voix (**VoiceActivityDetector**).
 
 Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05), qui expliquent aussi la conversion du son et son coût pour le processeur.

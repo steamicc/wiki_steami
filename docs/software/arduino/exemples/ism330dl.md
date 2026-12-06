@@ -18,7 +18,7 @@ Un accéléromètre immobile ne mesure pas 0 : il ressent le support qui l'empê
 
 Le composant monté sur la carte est l'ISM330DLC de STMicroelectronics (référence ISM330DLCTR) ; la bibliothèque l'appelle ISM330DL. Il est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les six exemples de cette page marchent sur toutes les cartes. Les trois derniers dessinent sur l'écran avec la classe `SteamiScreen` (voir [Écran](../ecran)), qui choisit l'écran de la release : l'écran rond GC9A01 de 240 × 240 pixels, en couleurs, sur la V1c, l'écran SSD1327 de 128 × 128 pixels, en 16 niveaux de gris, sur les V1a et V1b. Les caractéristiques du composant, sa fiche technique et son schéma sont sur la page [Accéléromètre / Gyroscope — ISM330DLC](/docs/hardware/main-components/sensors/ism330dlc).
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → ISM330DL** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Les trois premiers, BasicReader, Orientation et Motion, n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Capteurs](../capteurs/mouvement) donne la façon la plus simple de lire le mouvement, avec les classes `SteamiAccelerometer` et `SteamiGyroscope` ; ici, les exemples utilisent directement le driver du composant.
+Cette page présente deux familles d'exemples. Les trois premiers, BasicReader, Orientation et Motion, sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → ISM330DL** de l'Arduino IDE ; ils écrivent leurs messages en anglais. Les trois derniers, DigitalLevel, TiltMaze et FallingBlocks, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) et écrivent les leurs en français. Les trois premiers n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Capteurs](../capteurs/mouvement) donne la façon la plus simple de lire le mouvement, avec les classes `SteamiAccelerometer` et `SteamiGyroscope` ; ici, les exemples utilisent directement le driver du composant.
 
 ## Le driver en bref
 
@@ -132,17 +132,17 @@ Le programme lit le gyroscope toutes les 100 ms et n'écrit une ligne que quand 
 
 ## DigitalLevel {#digitallevel}
 
-**Ce qu'on observe** : un niveau à bulle sur l'écran. Au démarrage, la console écrit une ligne de la bibliothèque qui donne la release de la carte et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), puis `Tilt the board. A: zero the level, B: drop the zero.` L'écran montre le titre `Level` en haut, un anneau gris foncé traversé d'une croix, un petit cercle gris au centre et une bulle ronde, pleine. Sous l'anneau, l'angle de la carte avec l'horizontale est écrit au dixième de degré, par exemple `2.4 deg`. Carte posée écran vers le haut, la pencher déplace la bulle vers le côté le plus haut, comme la bulle d'air d'un niveau. Quand l'angle passe sous 1°, la bulle et le texte passent au vert, le texte devient `LEVEL` et la console écrit `Level.` ; quand il repasse au-dessus de 1,5°, la bulle redevient blanche, l'angle revient et la console écrit `Not level.`
+**Ce qu'on observe** : un niveau à bulle sur l'écran. Au démarrage, la console écrit une ligne de la bibliothèque qui donne la release de la carte et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), puis `Incliner la carte. A : mettre le niveau à zéro, B : annuler le zéro.` L'écran montre le titre `Niveau` en haut, un anneau gris foncé traversé d'une croix, un petit cercle gris au centre et une bulle ronde, pleine. Sous l'anneau, l'angle de la carte avec l'horizontale est écrit au dixième de degré, par exemple `2.4 deg`. Carte posée écran vers le haut, la pencher déplace la bulle vers le côté le plus haut, comme la bulle d'air d'un niveau. Quand l'angle passe sous 1°, la bulle et le texte passent au vert, le texte devient `A PLAT` et la console écrit `A plat.` ; quand il repasse au-dessus de 1,5°, la bulle redevient blanche, l'angle revient et la console écrit `Pas à plat.`
 
-Un appui sur A fait le zéro du niveau sur la surface où la carte est posée : l'écran affiche `Zeroing...` et `keep still` pendant la mesure, moins d'une demi-seconde, puis la console écrit le décalage retenu sur x et y, en g, après `Zero offsets (g):`. Tant que la carte reste à sa place, la bulle revient alors au centre. Un appui sur B oublie ce zéro, et la console écrit `Zero dropped.`
+Un appui sur A fait le zéro du niveau sur la surface où la carte est posée : l'écran affiche `Mise a zero` et `ne pas bouger` pendant la mesure, moins d'une demi-seconde, puis la console écrit le décalage retenu sur x et y, en g, après `Décalages du zéro (g) :`. Tant que la carte reste à sa place, la bulle revient alors au centre. Un appui sur B oublie ce zéro, et la console écrit `Zéro annulé.`
 
 Sur les V1a et V1b, l'écran est en niveaux de gris : le vert y devient un gris clair, le niveau 12 sur 15, un peu plus sombre que le blanc de la bulle.
 
-```cpp file=.external/arduino-steami/examples/ISM330DL/DigitalLevel/DigitalLevel.ino
+```cpp file=.external/arduino-steami-sample/examples/ism330dl/spirit-level/spirit-level.ino
 
 ```
 
-**Comment ça marche** : `screen.begin()` vient en premier dans `setup()`, tant que la mémoire est encore libre (voir [Écran](../ecran)) : l'image de l'écran occupe 8 192 octets sur une V1a ou une V1b, et 115 200 octets d'un seul bloc sur une V1c. Pour choisir l'écran, `screen.begin()` reconnaît la release de la carte : c'est ce qui écrit la première ligne de la console. `buttons.begin()` prépare ensuite la lecture des boutons, puis le programme vérifie l'ISM330DL avec `begin()`. S'il ne répond pas, il écrit `ISM330DL not detected.` dans la console, le titre `Level` et, en rouge, `ISM330DL` et `not detected` en bas de l'écran, puis s'arrête.
+**Comment ça marche** : `screen.begin()` vient en premier dans `setup()`, tant que la mémoire est encore libre (voir [Écran](../ecran)) : l'image de l'écran occupe 8 192 octets sur une V1a ou une V1b, et 115 200 octets d'un seul bloc sur une V1c. Pour choisir l'écran, `screen.begin()` reconnaît la release de la carte : c'est ce qui écrit la première ligne de la console. `buttons.begin()` prépare ensuite la lecture des boutons, puis le programme vérifie l'ISM330DL avec `begin()`. S'il ne répond pas, il écrit `ISM330DL absent.` dans la console, le titre `Niveau` et, en rouge, `ISM330DL` et `absent` en bas de l'écran, puis s'arrête.
 
 Le programme ne dessine pas chaque lecture telle quelle : il la lisse. Chaque nouvelle lecture ne compte que pour 30 % (`SMOOTHING`), le reste vient des lectures précédentes. Les petites secousses sont ainsi amorties, et la bulle suit un mouvement avec un léger retard : après un changement de position, elle a fait presque tout le chemin au bout d'une dizaine d'images. Les valeurs lissées partent de la lecture faite juste après `begin()`, qui peut tomber avant une mesure stable (voir [BasicReader](#basicreader)) : la bulle rejoint alors sa place en quelques images.
 
@@ -156,21 +156,21 @@ Les boutons sont lus par `SteamiButtons`, avec `wasPressed()` : un appui bref fa
 
 La page MicroPython décrit un niveau voisin, [`spirit_level.py`](../../micropython/exemples/ism330dl#spiritlevel) : il fait son zéro tout seul au démarrage, au lieu d'attendre un appui sur A, et juge la carte à plat d'après l'accélération, à moins de 0,05 g sur x et sur y, plutôt que d'après un angle.
 
-<EssayerExemple id="ISM330DL/DigitalLevel" />
+<EssayerExemple id="ism330dl/spirit-level" source="sample" />
 
 ## TiltMaze {#tiltmaze}
 
-**Ce qu'on observe** : un jeu de labyrinthe. Au démarrage, la console écrit la ligne de la bibliothèque qui donne la release de la carte, puis `New maze, shortest path:` suivi de la longueur du plus court chemin, en pas, et de `steps.` Pendant deux secondes, l'écran affiche le titre `Tilt Maze`, un visage souriant et `Tilt to play!`. Il montre ensuite un labyrinthe de 11 × 11 cases : les murs en bleu, la bille en disque blanc dans le coin en haut à gauche, l'arrivée en disque vert dans le coin opposé. Pencher la carte fait rouler la bille d'une case vers le côté le plus bas, puis d'une autre tant que la carte reste penchée, jusqu'à un mur.
+**Ce qu'on observe** : un jeu de labyrinthe. Au démarrage, la console écrit la ligne de la bibliothèque qui donne la release de la carte, puis `Nouveau labyrinthe, chemin le plus court :` suivi de la longueur du plus court chemin, en pas, et de `pas.` Pendant deux secondes, l'écran affiche le titre `LABYRINTHE`, un visage souriant et `Incliner !`. Il montre ensuite un labyrinthe de 11 × 11 cases : les murs en bleu, la bille en disque blanc dans le coin en haut à gauche, l'arrivée en disque vert dans le coin opposé. Pencher la carte fait rouler la bille d'une case vers le côté le plus bas, puis d'une autre tant que la carte reste penchée, jusqu'à un mur.
 
-À l'arrivée, la console écrit `Goal in`, le nombre de pas, puis `steps, score` et le score. Pendant quatre secondes, l'écran affiche `You win!` en vert, le score en grand avec l'unité `pts`, puis `Steps:` et `Best:`, suivis du nombre de pas joués et du plus court chemin. Une nouvelle partie commence ensuite, avec un autre labyrinthe, par le même écran de départ. Le jeu ne s'arrête pas de lui-même.
+À l'arrivée, la console écrit `Arrivée en`, le nombre de pas, puis `pas, score` et le score. Pendant quatre secondes, l'écran affiche `GAGNE !` en vert, le score en grand avec l'unité `pts`, puis `Pas :` et `Meilleur :`, suivis du nombre de pas joués et du plus court chemin. Une nouvelle partie commence ensuite, avec un autre labyrinthe, par le même écran de départ. Le jeu ne s'arrête pas de lui-même.
 
 Sur les V1a et V1b, l'écran est en niveaux de gris : les murs y sont gris moyen (niveau 6 sur 15), l'arrivée gris clair (niveau 12) et la bille blanche.
 
-```cpp file=.external/arduino-steami/examples/ISM330DL/TiltMaze/TiltMaze.ino
+```cpp file=.external/arduino-steami-sample/examples/ism330dl/maze-game/maze-game.ino
 
 ```
 
-**Comment ça marche** : comme dans [DigitalLevel](#digitallevel), `screen.begin()` vient en premier dans `setup()`. La fonction `layout()` calcule ensuite la place du labyrinthe, puis le programme vérifie l'ISM330DL avec `begin()`. S'il ne répond pas, il écrit `ISM330DL not detected.` dans la console, le titre `Tilt Maze` et, en rouge, `ISM330DL` et `not detected` sur l'écran, puis s'arrête.
+**Comment ça marche** : comme dans [DigitalLevel](#digitallevel), `screen.begin()` vient en premier dans `setup()`. La fonction `layout()` calcule ensuite la place du labyrinthe, puis le programme vérifie l'ISM330DL avec `begin()`. S'il ne répond pas, il écrit `ISM330DL absent.` dans la console, le titre `LABYRINTHE` et, en rouge, `ISM330DL` et `absent` sur l'écran, puis s'arrête.
 
 Pour que chaque démarrage donne d'autres labyrinthes, le programme prépare le tirage au hasard avec `randomSeed()` : il mélange le compteur de microsecondes du microcontrôleur, `micros()`, avec huit lectures brutes de l'accéléromètre, à 10 ms d'intervalle, dont les plus petites variations ne se répètent pas d'un démarrage à l'autre.
 
@@ -184,19 +184,21 @@ Le labyrinthe tient dans le plus grand carré qui rentre dans l'écran rond, de 
 
 La page MicroPython décrit le même jeu, [`maze_game.py`](../../micropython/exemples/ism330dl#mazegame) : même labyrinthe de 11 × 11 cases, même seuil de 0,3 g et même score sur 1000 points ; le joueur y avance toutes les 200 ms.
 
-<EssayerExemple id="ISM330DL/TiltMaze" />
+<EssayerExemple id="ism330dl/maze-game" source="sample" />
 
 ## FallingBlocks {#fallingblocks}
 
-**Ce qu'on observe** : un jeu de pièces qui tombent. L'écran affiche `FALLING BLOCKS` et les commandes : `Tilt=move` (pencher pour déplacer), `Shake=rot` (secouer pour tourner), `B=rot`, `A=drop`, puis `A to start`. Un appui sur le bouton A lance la partie. Des pièces de quatre carrés tombent dans une grille de 10 × 20 cases ; pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Une silhouette gris foncé montre où la pièce va se poser. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score (`SCR`), le niveau (`LVL`), le nombre de lignes (`LNS`) et la pièce suivante (`NXT`). Quand une nouvelle pièce n'a plus la place d'entrer, l'écran affiche `GAME`, `OVER`, le score après `SCR:` et `B=restart` : B relance une partie.
+<!-- cspell:disable-next-line -->
+
+**Ce qu'on observe** : un jeu de pièces qui tombent. L'écran affiche `BLOCS TOMBANTS` et les commandes : `Pencher=bouger`, `Secouer=tourner`, `B=tourner`, `A=lacher` (lâcher), puis `A pour jouer`. Un appui sur le bouton A lance la partie. Des pièces de quatre carrés tombent dans une grille de 10 × 20 cases ; pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Une silhouette gris foncé montre où la pièce va se poser. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score (`PTS`), le niveau (`NIV`), le nombre de lignes (`LIG`) et la pièce suivante (`SUI`). Quand une nouvelle pièce n'a plus la place d'entrer, l'écran affiche `FIN DE`, `PARTIE`, le score après `PTS:` et `B=rejouer` : B relance une partie.
 
 Après la ligne de la bibliothèque qui donne la release de la carte, le programme n'écrit rien dans la console, sauf si l'ISM330DL ne répond pas.
 
-```cpp file=.external/arduino-steami/examples/ISM330DL/FallingBlocks/FallingBlocks.ino
+```cpp file=.external/arduino-steami-sample/examples/ism330dl/falling-blocks/falling-blocks.ino
 
 ```
 
-**Comment ça marche** : comme dans [DigitalLevel](#digitallevel), `screen.begin()` vient en premier dans `setup()`. Si l'ISM330DL ne répond pas, le programme écrit `ISM330DL not detected.` dans la console, le titre `Falling Blocks` et, en rouge, `ISM330DL` et `not detected` sur l'écran, puis s'arrête.
+**Comment ça marche** : comme dans [DigitalLevel](#digitallevel), `screen.begin()` vient en premier dans `setup()`. Si l'ISM330DL ne répond pas, le programme écrit `ISM330DL absent.` dans la console, le titre `Blocs tombants` et, en rouge, `ISM330DL` et `absent` sur l'écran, puis s'arrête.
 
 Les boutons A et B sont lus directement sur leurs broches, `A_BUTTON` et `B_BUTTON`, avec `digitalRead()` : ils sont actifs à l'état bas, avec la résistance de tirage interne (`INPUT_PULLUP`). Sans `SteamiButtons`, un appui ne compte que si le bouton est encore enfoncé au moment de la lecture. Sur l'écran de départ, le programme lit A toutes les 50 ms, puis attend encore 200 ms après l'appui, pour ne pas le compter deux fois. Il prépare le tirage des pièces avec `randomSeed(micros())` à l'instant de cet appui, qui change à chaque fois : les pièces ne sont pas les mêmes d'une partie à l'autre.
 
@@ -213,4 +215,4 @@ Chaque tour refait toute l'image, puis `show()` l'envoie d'un coup. Les dimensio
 
 Le jumeau MicroPython de ce croquis, [`falling_blocks.py`](../../micropython/exemples/ism330dl#fallingblocks), a la même grille, les mêmes seuils et les mêmes couleurs.
 
-<EssayerExemple id="ISM330DL/FallingBlocks" />
+<EssayerExemple id="ism330dl/falling-blocks" source="sample" />
