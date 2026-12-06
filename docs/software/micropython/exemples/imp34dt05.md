@@ -6,7 +6,7 @@ sidebar_label: IMP34DT05 (microphone)
 import TOCInline from '@theme/TOCInline';
 import micropython from '@site/micropython.json';
 
-<!-- cspell:ignore dbfs sinc readinto memoryview selftest recognised leq -->
+<!-- cspell:ignore dbfs sinc readinto memoryview selftest recognised leq passages  activites mediane -->
 
 # Exemples IMP34DT05 : microphone
 
@@ -20,9 +20,9 @@ Le microphone est omnidirectionnel : il capte le son de toutes les directions. S
 
 L'IMP34DT05 est monté sur les trois releases de la carte, **V1c, V1b et V1a** (voir [Révisions de la carte](/docs/hardware/revisions)) : les six exemples de cette page marchent sur toutes les cartes.
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/im34dt05/examples`}><code>lib/im34dt05/examples</code></a>, à la version <code>{micropython.version}</code> que suit ce wiki. Le dossier du driver s'appelle `im34dt05`, sans le P, pour des raisons historiques ; sa classe porte le vrai nom du composant, `IMP34DT05`. Les exemples écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Microphone](../capteurs/microphone) donne la façon la plus simple de lire le son, avec la classe `Microphone` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
+Ces exemples viennent de deux dépôts. `sound_level.py`, `clap_detector.py` et `frequency_meter.py` sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/im34dt05/examples`}><code>lib/im34dt05/examples</code></a>, à la version <code>{micropython.version}</code> que suit ce wiki. `buzzer_selftest.py`, `voice_activity_detector.py` et `sound_logger.py` sont des programmes du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), chacun dans son dossier, que le lien **Dossier** sous son code ouvre (les dossiers portent les mêmes noms avec des tirets, par exemple `voice-activity-detector`). Le dossier du driver s'appelle `im34dt05`, sans le P, pour des raisons historiques ; sa classe porte le vrai nom du composant, `IMP34DT05`. Les exemples de la bibliothèque écrivent leurs messages en anglais, ceux du sample en français, sauf `buzzer_selftest.py`, dont les messages restent en anglais. Seul `buzzer_selftest.py` utilise l'écran ; les autres le laissent sur l'image du programme précédent, ce n'est pas une panne. La page [Microphone](../capteurs/microphone) donne la façon la plus simple de lire le son, avec la classe `Microphone` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
 
-Le driver fait partie du firmware MicroPython de la carte, avec son module écrit en C, `_im34dt05` : chaque exemple a un bouton **Essayer sur la carte**, qui propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)). Seul `buzzer_selftest.py` s'arrête de lui-même ; les cinq autres tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. Tous arrêtent alors le microphone dans leur bloc `finally`. `sound_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
+Le driver fait partie du firmware MicroPython de la carte, avec son module écrit en C, `_im34dt05` : chaque exemple a un bouton **Essayer sur la carte**, qui propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)). Seul `buzzer_selftest.py` s'arrête de lui-même ; les cinq autres tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. Tous, sauf `buzzer_selftest.py`, arrêtent alors le microphone dans leur bloc `finally`. `sound_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
 
 ## Le driver en bref
 
@@ -41,7 +41,7 @@ Il faut donc 8 × 10 = 80 bits pour un échantillon : 1,28 MHz / 80 = 16 kHz. É
 
 Les exemples n'utilisent que quelques fonctions du driver :
 
-- `begin()` configure SAI1 et le DMA, démarre l'horloge et attend les premiers échantillons, en 46 ms environ. L'interface lit deux microphones par fil de données, un sur chaque front de l'horloge : `begin()` cherche lequel des deux porte celui de la carte. Si aucun flot de bits n'arrive, `begin()` renvoie `False` ; les exemples écrivent alors `Microphone not detected` (suivi, sauf dans `sound_level.py`, de `- check that this is a STeaMi board.`) puis s'arrêtent avec `raise SystemExit`.
+- `begin()` configure SAI1 et le DMA, démarre l'horloge et attend les premiers échantillons, en 46 ms environ. L'interface lit deux microphones par fil de données, un sur chaque front de l'horloge : `begin()` cherche lequel des deux porte celui de la carte. Si aucun flot de bits n'arrive, `begin()` renvoie `False` ; les exemples de la bibliothèque écrivent alors `Microphone not detected` (suivi, sauf dans `sound_level.py`, de `- check that this is a STeaMi board.`) puis s'arrêtent avec `raise SystemExit` ; `voice_activity_detector.py` et `sound_logger.py` écrivent `Microphone absent : vérifier qu'il s'agit d'une carte STeaMi.`.
 - `end()` arrête le microphone et libère SAI1, son canal DMA et la mémoire du driver.
 - `set_level_window_ms(ms)` règle la durée de la **fenêtre** sur laquelle le driver mesure le niveau sonore, de 1 à 4000 ms, 100 ms par défaut : une fenêtre courte (10 ms) attrape un claquement de mains, une fenêtre longue (200 ms ou plus) donne un niveau plus stable.
 - `level_ready()` indique qu'une fenêtre s'est terminée depuis la dernière lecture du niveau par cet objet.
@@ -112,66 +112,72 @@ Pour essayer avec le buzzer de la carte, ajouter `from steami import tone` en t�
 
 ## `buzzer_selftest.py` {#buzzerselftest}
 
-**Ce qu'on observe** : la carte s'écoute elle-même. La console écrit le niveau du bruit de fond (`Background level: … dBFS`), puis le buzzer joue cinq sons, de 2000 à 4000 Hz par pas de 500 Hz, et pour chacun la console écrit la fréquence jouée, la fréquence entendue par le microphone, le niveau et le verdict, sous la forme `Played 2500 Hz, heard … Hz (… dBFS): PASS`. La dernière ligne donne le bilan, par exemple `Result: 5/5 tones recognised - SELF-TEST PASSED`, ou `SELF-TEST FAILED` si un son n'a pas été reconnu.
+Cet exemple est l'activité [Auto-test du buzzer](../activites/son#buzzer-self-test) : le programme `activites/buzzer-self-test` du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample).
 
-Le test se joue une seule fois, en deux secondes environ, puis le programme s'arrête de lui-même : cliquer de nouveau sur **Essayer sur la carte** pour le relancer.
+**Ce qu'on observe** : la carte s'écoute elle-même. La console écrit le niveau du bruit de fond (`Background level: … dB SPL`), puis le buzzer joue trois sons, 2000, 3000 et 4000 Hz, et pour chacun la console écrit la fréquence jouée, la fréquence entendue par le microphone, le niveau et le verdict, sous la forme `Played 3000 Hz, heard … Hz (… dB SPL): PASS`. La dernière ligne donne le bilan, par exemple `Result: 3/3 tones recognised - SELF-TEST PASSED`, ou `SELF-TEST FAILED` si un son n'a pas été reconnu. L'écran montre le son joué, puis `PASS` ou `FAIL` avec le nombre de sons reconnus. Un son raté dit pourquoi : `FAIL (too quiet)` quand toutes les mesures sont sous 50 dB SPL, `FAIL (harmonic xN)` quand le microphone entend un multiple de la fréquence jouée, `FAIL` pour une autre fréquence.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/buzzer_selftest.py
+Le test se joue une seule fois, en quelques secondes, puis le programme s'arrête de lui-même : appuyer sur RESET, ou cliquer de nouveau sur **Essayer sur la carte**, pour le relancer.
+
+```python file=.external/micropython-steami-sample/examples/activites/buzzer-self-test/main.py
 
 ```
 
-**Comment ça marche** : c'est le portage du croquis Arduino [BuzzerSelfTest](../../arduino/exemples/imp34dt05#buzzerselftest). Le programme attend 200 ms que la première fenêtre de 50 ms soit terminée, puis écrit le niveau du bruit de fond. Pour chaque fréquence, `tone(played)` de la couche `steami` fait sonner le buzzer (voir [Buzzer](../io#buzzer)), le programme attend 100 ms que le son et les filtres se stabilisent, puis mesure trois fois la fréquence dominante avec `dominant_frequency_hz()` et lit le niveau, avant de couper le buzzer avec `no_tone()`. `median3()` garde la valeur du milieu des trois : une mesure aberrante est écartée. Le son passe le test si la fréquence entendue est à moins de 2 % de la fréquence jouée (`TOLERANCE`). Ce test vérifie d'un coup que le buzzer et le microphone fonctionnent, et que la conversion du flot de bits donne la bonne fréquence. Le bloc `finally` coupe le buzzer et arrête le microphone, même si le programme est interrompu.
+**Dossier** : <LienSample id="activites/buzzer-self-test" />.
 
-La marge de 2 % est large : d'après le commentaire en tête de l'exemple, sur une V1c, 2000, 2500, 3000 et 4000 Hz ont été entendus à moins de 0,1 % près.
+**Comment ça marche** : le programme crée l'écran en premier, puis le microphone avec la classe `Microphone` de la couche `steami` (voir [Microphone](../capteurs/microphone)), et non avec le driver `IMP34DT05` des autres exemples de cette page. Il attend 200 ms que la première fenêtre de 50 ms soit terminée, puis écrit le niveau du bruit de fond. Pour chaque fréquence, `tone()` de la couche `steami` fait sonner le buzzer (voir [Buzzer](../io#buzzer)), le programme attend 100 ms que le son et les filtres se stabilisent, puis mesure trois fois la fréquence dominante avec `frequency()` et lit le niveau, avant de couper le buzzer avec `no_tone()`. `mediane()` garde la valeur du milieu des mesures : une mesure aberrante est écartée, et une mesure `nan`, trop faible, ne compte pas. Le son passe le test si la fréquence entendue est à moins de 1 % de la fréquence jouée (`TOLERANCE`). Ce test vérifie d'un coup que le buzzer et le microphone fonctionnent, et que la conversion du flot de bits donne la bonne fréquence.
 
-Collé au microphone, le buzzer peut saturer le signal au volume par défaut : un niveau proche de 0 dBFS, voire au-dessus, indique que les échantillons atteignent leur maximum. Un signal écrêté, presque carré, a une valeur efficace plus grande que la sinusoïde qui sert de référence à 0 dBFS, d'où une valeur qui peut être positive. La fréquence reste juste : l'écrêtage déforme l'onde sans changer sa période.
+Collé au microphone, le buzzer peut saturer le signal au volume par défaut. La fréquence reste juste : l'écrêtage déforme l'onde sans changer sa période.
 
-Pourquoi pas de son sous 2000 Hz ? Le buzzer est un petit piézo, qui **résonne** vers 3 kHz : il y vibre beaucoup plus fort qu'aux autres fréquences. `tone()` le commande avec un signal carré, qui contient, en plus de la fréquence jouée, ses multiples impairs (les **harmoniques** 3, 5…), et le piézo ajoute lui-même les multiples pairs. Pour un son grave, l'harmonique qui tombe près de 3 kHz sort plus fort que le son lui-même, et c'est elle que le microphone entend le plus. D'après le commentaire de l'exemple, sur une V1c, 1000 Hz est entendu à 3000 Hz (harmonique 3) et 1500 Hz à 3000 Hz (harmonique 2). Si une fréquence entendue est un multiple de la fréquence jouée, le programme l'indique, par exemple `FAIL (harmonic x2)`.
+Pourquoi pas de son sous 2000 Hz ? Le buzzer est un petit piézo, qui **résonne** vers 3 kHz : il y vibre beaucoup plus fort qu'aux autres fréquences. `tone()` le commande avec un signal carré, qui contient, en plus de la fréquence jouée, ses multiples impairs (les **harmoniques** 3, 5…), et le piézo ajoute lui-même les multiples pairs. Pour un son grave, l'harmonique qui tombe près de 3 kHz sort plus fort que le son lui-même, et c'est elle que le microphone entend le plus. D'après le commentaire du programme, 1000 Hz est entendu à 3000 Hz. Si une fréquence entendue est un multiple de la fréquence jouée, le programme l'indique, par exemple `FAIL (harmonic x2)`.
 
 ## `voice_activity_detector.py` {#voiceactivitydetector}
 
-**Ce qu'on observe** : la console écrit `Speak near the board.`, puis, deux fois par seconde, une ligne d'état, sous la forme `level … dBFS  background … dBFS  zero crossings …` : le niveau des 20 dernières millisecondes, le bruit de fond suivi par le programme et le taux de passages par zéro. Parler près de la carte : après un court délai, la LED verte s'allume et la console écrit `Voice`. Quand la parole s'arrête, la LED reste allumée encore 400 ms, puis s'éteint, et la console écrit `Silence (spoke for … ms)` avec la durée de la parole. Un claquement de mains ou un coup sur la table, trop bref, n'allume pas la LED. **Arrêter** éteint la LED.
+**Ce qu'on observe** : la console écrit `Parler près de la carte.`, puis, deux fois par seconde, une ligne d'état, sous la forme `niveau … dBFS  fond … dBFS  passages par zéro …` : le niveau des 20 dernières millisecondes, le bruit de fond suivi par le programme et le taux de passages par zéro. Parler près de la carte : après un court délai, la LED verte s'allume et la console écrit `Voix`. Quand la parole s'arrête, la LED reste allumée encore 400 ms, puis s'éteint, et la console écrit `Silence (parole de … ms)` avec la durée de la parole. Un claquement de mains ou un coup sur la table, trop bref, n'allume pas la LED. **Arrêter** éteint la LED.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/voice_activity_detector.py
+```python file=.external/micropython-steami-sample/examples/imp34dt05/voice-activity-detector/main.py
 
 ```
 
-**Comment ça marche** : contrairement aux autres exemples, celui-ci lit lui-même les échantillons. Il les range par **trames** de 320 échantillons, soit 20 ms de son, dans un tableau `array('h')`. `readinto(view[filled:], True)` remplit la fin de la trame et attend qu'elle soit pleine, 20 ms au plus : le `memoryview` permet d'écrire dans une partie du tableau sans le copier. L'anneau du driver ne garde que 64 ms d'échantillons : le calcul fait sur une trame doit rester nettement plus court, sinon des échantillons se perdent (`overruns()` les compte).
+**Dossier** : <LienSample id="imp34dt05/voice-activity-detector" />.
 
-Pour chaque trame, `compute_rms()` puis `rms_to_dbfs()` donnent son niveau, et `zero_crossing_rate()` la part des échantillons consécutifs qui changent de signe. Une trame compte comme de la voix à deux conditions :
+**Comment ça marche** : contrairement aux autres exemples, celui-ci lit lui-même les échantillons. Il les range par **trames** de 320 échantillons, soit 20 ms de son, dans un tableau `array('h')`. `readinto(vue[remplis:], True)` remplit la fin de la trame et attend qu'elle soit pleine, 20 ms au plus : le `memoryview` permet d'écrire dans une partie du tableau sans le copier. L'anneau du driver ne garde que 64 ms d'échantillons : le calcul fait sur une trame doit rester nettement plus court, sinon des échantillons se perdent (`overruns()` les compte).
 
-- **assez forte** : son niveau dépasse le bruit de fond d'au moins 10 dB (`MARGIN_DB`), et vaut au moins −55 dBFS (`MIN_VOICE_DBFS`) ;
-- **voisée** : le taux de passages par zéro ne dépasse pas 0,25 (`MAX_CROSSING_RATE`). Une sinusoïde de fréquence f donne un taux de 2 × f / 16 000 : 0,25 correspond à 2000 Hz. Les voyelles portent l'essentiel de leur énergie sous 1 kHz et changent peu de signe ; un souffle ou un froissement change de signe bien plus souvent.
+Pour chaque trame, `compute_rms()` puis `rms_to_dbfs()` donnent son niveau, et `taux_passages_par_zero()` la part des échantillons consécutifs qui changent de signe. Une trame compte comme de la voix à deux conditions :
 
-La LED ne s'allume qu'après 4 trames de voix de suite (`ATTACK_FRAMES`), soit 80 ms : un claquement ou un coup, trop bref, ne compte pas. Elle reste allumée 400 ms après la dernière trame de voix (`HANGOVER_MS`), pour passer les courtes pauses entre les mots. La durée écrite par `Silence (spoke for … ms)` va du moment où la LED s'allume à la dernière trame de voix, sans ces 400 ms.
+- **assez forte** : son niveau dépasse le bruit de fond d'au moins 10 dB (`MARGE_DB`), et vaut au moins −55 dBFS (`VOIX_MIN_DBFS`) ;
+- **voisée** : le taux de passages par zéro ne dépasse pas 0,25 (`TAUX_PASSAGES_MAX`). Une sinusoïde de fréquence f donne un taux de 2 × f / 16 000 : 0,25 correspond à 2000 Hz. Les voyelles portent l'essentiel de leur énergie sous 1 kHz et changent peu de signe ; un souffle ou un froissement change de signe bien plus souvent.
 
-Le bruit de fond suit le niveau des trames, à trois vitesses : il descend vite quand la pièce devient plus calme (`FLOOR_DOWN`), monte lentement quand elle devient plus bruyante, en 2 secondes environ (`FLOOR_UP`), et encore plus lentement pendant la voix, en 20 secondes environ (`FLOOR_UP_VOICE`). Un long discours n'est ainsi pas pris pour du bruit de fond, alors qu'un nouveau bruit continu, comme un ventilateur, finit par y entrer. Les lignes d'état servent à régler ces constantes pour la pièce : par exemple, relever `MARGIN_DB` si la LED s'allume sans parole.
+La LED ne s'allume qu'après 4 trames de voix de suite (`TRAMES_ATTAQUE`), soit 80 ms : un claquement ou un coup, trop bref, ne compte pas. Elle reste allumée 400 ms après la dernière trame de voix (`MAINTIEN_MS`), pour passer les courtes pauses entre les mots. La durée écrite par `Silence (parole de … ms)` va du moment où la LED s'allume à la dernière trame de voix, sans ces 400 ms.
+
+Le bruit de fond suit le niveau des trames, à trois vitesses : il descend vite quand la pièce devient plus calme (`FOND_BAISSE`), monte lentement quand elle devient plus bruyante, en 2 secondes environ (`FOND_MONTE`), et encore plus lentement pendant la voix, en 20 secondes environ (`FOND_MONTE_VOIX`). Un long discours n'est ainsi pas pris pour du bruit de fond, alors qu'un nouveau bruit continu, comme un ventilateur, finit par y entrer. Les lignes d'état servent à régler ces constantes pour la pièce : par exemple, relever `MARGE_DB` si la LED s'allume sans parole.
 
 ## `sound_logger.py` {#soundlogger}
 
 Cet exemple **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage#le-fichier-du-disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage. Le bouton **Essayer sur la carte** demande d'abord une confirmation.
 
-**Ce qu'on observe** : la console écrit le nom du fichier, par exemple `File: SOUND.CSV`, puis `Logging the sound level every 10 s.` Ensuite, toutes les 10 secondes, la LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, sous la forme `secondes,niveau moyen,niveau le plus fort,plus fort échantillon`. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Button A held: erasing the file...`.
+**Ce qu'on observe** : la console écrit le nom du fichier, par exemple `Fichier : SOUND.CSV`, puis `Journal du niveau sonore toutes les 10 s.` Ensuite, toutes les 10 secondes, la LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, sous la forme `secondes,niveau moyen,niveau le plus fort,plus fort échantillon`. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Bouton A tenu : effacement du fichier...`.
 
 Pour voir les lignes, arrêter le programme, puis débrancher et rebrancher la carte : le fichier apparaît sur le disque USB de la carte. Un tableur l'ouvre comme un fichier CSV et peut tracer la courbe du niveau.
 
-```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_logger.py confirm="Écrit dans le fichier du disque USB de la carte (flash externe du DAPLink) : le nomme SOUND.CSV s'il n'a pas encore de nom, puis y ajoute une ligne toutes les 10 secondes. Bouton A tenu enfoncé au démarrage : efface d'abord tout le contenu du fichier."
+```python file=.external/micropython-steami-sample/examples/imp34dt05/sound-logger/main.py confirm="Écrit dans le fichier du disque USB de la carte (flash externe du DAPLink) : le nomme SOUND.CSV s'il n'a pas encore de nom, puis y ajoute une ligne toutes les 10 secondes. Bouton A tenu enfoncé au démarrage : efface d'abord tout le contenu du fichier."
 
 ```
 
-**Comment ça marche** : le programme vérifie d'abord que le pont I²C du DAPLink répond, sur le [bus I²C interne](../communication#bus-interne-i2c1) ; sinon, il écrit `DAPLink bridge not found.` et s'arrête. La puce DAPLink ne garde qu'un fichier, partagé avec les autres exemples qui enregistrent des mesures :
+**Dossier** : <LienSample id="imp34dt05/sound-logger" />.
+
+**Comment ça marche** : le programme vérifie d'abord que le pont I²C du DAPLink répond, sur le [bus I²C interne](../communication#bus-interne-i2c1) ; sinon, il écrit `Pont DAPLink introuvable.` et s'arrête. La puce DAPLink ne garde qu'un fichier, partagé avec les autres exemples qui enregistrent des mesures :
 
 - un fichier qui n'a jamais été nommé n'a pas de nom lisible, et `get_filename()` lève alors une erreur : le programme le nomme `SOUND.CSV` avec `set_filename()`. Un fichier qui a déjà un nom le garde, même s'il a été donné par un autre exemple : les lignes du niveau sonore s'ajoutent alors à son contenu ;
 - bouton A enfoncé au démarrage, `clear_flash()` efface tout le contenu du fichier ; le nom reste ;
 - un fichier vide, dont le premier octet vaut `0xFF`, reçoit d'abord la ligne d'en-tête `seconds,leq_db_spl,max_db_spl,peak`. Sinon, les nouvelles lignes s'ajoutent à la suite des anciennes.
 
-Le programme démarre ensuite le microphone avec une fenêtre d'une seconde, et accumule 10 fenêtres (`LOG_PERIOD_S`) avant d'écrire une ligne. Chaque ligne donne :
+Le programme démarre ensuite le microphone avec une fenêtre d'une seconde, et accumule 10 fenêtres (`PERIODE_JOURNAL_S`) avant d'écrire une ligne. Chaque ligne donne :
 
 - `seconds` : le temps écoulé depuis le lancement du programme, en secondes ;
 - `leq_db_spl` : le **niveau équivalent** de la période, celui que calcule un sonomètre. Le programme fait la moyenne des carrés des valeurs efficaces des fenêtres, l'énergie du son, puis en prend la racine : la moyenne des valeurs en dB serait plus basse, car un bruit fort et bref compte plus en énergie qu'en dB ;
 - `max_db_spl` : le niveau de la fenêtre d'une seconde la plus forte de la période ;
 - `peak` : le plus fort échantillon de la période, de 0 à 32 768 ; vers 32 767, le signal sature.
 
-Pour convertir ces valeurs efficaces en dB SPL, `to_db_spl()` passe par `rms_to_dbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage du driver. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](#le-driver-en-bref)).
+Pour convertir ces valeurs efficaces en dB SPL, `en_db_spl()` passe par `rms_to_dbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage du driver. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](#le-driver-en-bref)).
 
-`write_line()` ajoute la ligne à la fin du fichier ; d'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet, pendant lesquelles le microphone continue de mesurer. Si l'écriture échoue, par exemple parce que la flash est pleine, la console écrit `Write failed (flash full?).` Le programme ne s'arrête pas de lui-même : après **Arrêter**, les lignes déjà écrites restent dans le fichier, et la période en cours, pas encore écrite, est perdue.
+`write_line()` ajoute la ligne à la fin du fichier ; d'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet, pendant lesquelles le microphone continue de mesurer. Si l'écriture échoue, par exemple parce que la flash est pleine, la console écrit `Écriture impossible (flash pleine ?).` Le programme ne s'arrête pas de lui-même : après **Arrêter**, les lignes déjà écrites restent dans le fichier, et la période en cours, pas encore écrite, est perdue.
