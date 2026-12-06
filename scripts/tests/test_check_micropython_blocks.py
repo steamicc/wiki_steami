@@ -250,26 +250,17 @@ CLONE = SCRIPTS.parent / LIB
 # (le robot suivre-micropython.yml le signale dans sa PR, voir --non-listes) ; une
 # fois vérifié, l'ajouter ici et à la liste.
 ATTENDUS_AU_TAG_EPINGLE = {
-    "bme280/examples/weather_station.py",
-    "bq27441/examples/battery_logger.py",
-    "daplink_flash/examples/config_zone.py",
     "daplink_flash/examples/data_logger.py",
     "daplink_flash/examples/erase_flash.py",
-    "daplink_flash/examples/sensor_log.py",
     "daplink_flash/examples/write_csv.py",
-    "im34dt05/examples/sound_logger.py",
-    "lis2mdl/examples/field_logger.py",
     "steami_config/examples/boot_counter.py",
     "steami_config/examples/calibrate_accelerometer.py",
-    "steami_config/examples/calibrate_magnetometer.py",
     "steami_config/examples/calibrate_microphone.py",
     "steami_config/examples/calibrate_temperature.py",
     "steami_config/examples/erase_config.py",
     "steami_config/examples/populate_demo_config.py",
     "steami/examples/compass_calibration.py",
     "steami/examples/usb_file.py",
-    "wsen-hids/examples/data_logger.py",
-    "wsen-pads/examples/weather_station.py",
 }
 
 

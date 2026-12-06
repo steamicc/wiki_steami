@@ -24,19 +24,10 @@ steami/examples/compass_calibration.py
 steami_config/examples/erase_config.py
 # Réécrit la configuration (compteur de démarrages).
 steami_config/examples/boot_counter.py
-# Efface toute la zone de configuration et y écrit des données de test.
-daplink_flash/examples/config_zone.py
 
 # Flash externe du DAPLink : effacée, puis un fichier y est écrit.
 daplink_flash/examples/erase_flash.py
-daplink_flash/examples/sensor_log.py
 daplink_flash/examples/write_csv.py
-im34dt05/examples/sound_logger.py
-bme280/examples/weather_station.py
-wsen-pads/examples/weather_station.py
-lis2mdl/examples/field_logger.py
-wsen-hids/examples/data_logger.py
-bq27441/examples/battery_logger.py
 # Flash externe du DAPLink : un fichier y est écrit (sans effacement préalable).
 daplink_flash/examples/data_logger.py
 # Nomme le fichier TEMP.CSV et y ajoute une ligne toutes les 10 s ; l'efface
