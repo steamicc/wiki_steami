@@ -26,7 +26,7 @@ Le croquis allume les trois LED de la carte l'une après l'autre, une seule fois
 
 Les LED se désignent toujours par leur nom, `LED_RED`, `LED_GREEN` et `LED_BLUE` : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue.
 
-**En MicroPython** : [led/basic_toggle](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/led/basic_toggle).
+**En MicroPython** : <LienSample id="activites/led-basic-toggle" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/led-basic-toggle/led-basic-toggle.ino
 
@@ -42,7 +42,7 @@ Le croquis fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis
 
 **Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Le texte est centré ligne par ligne et passe à la ligne entre deux mots quand il est trop large. Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
 
-**En MicroPython** : [led/blink](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/led/blink).
+**En MicroPython** : <LienSample id="activites/led-blink" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/led-blink/led-blink.ino
 
@@ -58,9 +58,9 @@ Le croquis balaie un servomoteur de −90° à +90° par pas de 10°, revient à
 
 **Ce qu'on observe** : le servomoteur tourne d'un bout à l'autre, revient, puis se centre. Le moniteur série donne chaque angle et son rapport cyclique (`Angle:  -90° (duty: 5.0%)`), puis `✓ Test réussi!` et `Test terminé`.
 
-Écarts avec le programme MicroPython : le signal sort sur P0 et non sur P11, qui est aussi la broche du bouton B ; l'impulsion est réglée à la microseconde, alors que le programme MicroPython arrondit le rapport cyclique à un pourcentage entier, ce qui ne laisse que 6 positions et place le centre à 1,4 ms ; la bibliothèque `Servo` n'a pas besoin de la recherche d'un timer et d'un canal PWM pour la broche.
+Comme dans le programme MicroPython, le signal sort sur P0 et l'impulsion est réglée à la microseconde. Écart avec le programme MicroPython : P0 n'a pas de canal de timer, et le programme MicroPython produit les impulsions en logiciel, par interruptions du Timer 2 (module `servo.py`) ; la bibliothèque `Servo` n'a pas besoin de cette recherche d'un timer et d'un canal PWM pour la broche.
 
-**En MicroPython** : [basic/PWM/Servo_Sweep](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/basic/PWM/Servo_Sweep).
+**En MicroPython** : <LienSample id="activites/pwm-servo-sweep" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/pwm-servo-sweep/pwm-servo-sweep.ino
 

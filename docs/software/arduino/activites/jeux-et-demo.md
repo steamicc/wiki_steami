@@ -28,9 +28,9 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 
 **Ce qu'on observe** : MENU démarre la partie et la relance après le game over. A fait tourner le serpent à droite, B à gauche, une fois par appui.
 
-Écarts avec le programme MicroPython : l'original tournait à chaque image tant que le bouton restait enfoncé ; le serpent peut entrer dans la case que sa queue quitte au même moment ; la première pomme n'apparaît jamais sous la tête ; la partie s'arrête si le serpent remplit le cercle ; le hasard part de `micros()` au premier appui sur MENU, pour ne pas rejouer toujours la même partie.
+Comme dans le programme MicroPython : le serpent peut entrer dans la case que sa queue quitte au même moment, la première pomme n'apparaît jamais sous la tête et la partie s'arrête si le serpent remplit le cercle. Le hasard part de `micros()` au premier appui sur MENU, pour ne pas rejouer toujours la même partie.
 
-**En MicroPython** : [game/snake](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/game/snake).
+**En MicroPython** : <LienSample id="activites/snake" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/snake/snake.ino
 
@@ -44,11 +44,11 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 
 **Matériel** : une carte, V1a, V1b ou V1c. Un pixel du personnage fait 1 pixel sur l'écran de 128 pixels et 2 sur celui de 240 pixels.
 
-**Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après le game over. A fait un petit saut, B un grand saut ; un bouton tenu enchaîne les sauts. La collision reste celle de l'original : le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
+**Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après le game over. A fait un petit saut, B un grand saut ; un bouton tenu enchaîne les sauts. La collision reste celle du programme MicroPython : le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
 
-Écarts avec le programme MicroPython : « Pause » s'affiche dès l'appui sur MENU et la partie reprend à l'appui suivant ; l'appui qui démarre la partie ne la met plus aussitôt en pause ; un appui bref sur A ou B entre deux images n'est plus perdu.
+Comme dans le programme MicroPython : « Pause » s'affiche dès l'appui sur MENU et la partie reprend à l'appui suivant ; l'appui qui démarre la partie ne la met pas aussitôt en pause ; un appui bref sur A ou B entre deux images n'est pas perdu.
 
-**En MicroPython** : [game/dinoSteam](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/game/dinoSteam).
+**En MicroPython** : <LienSample id="activites/dino-steam" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/dino-steam/dino-steam.ino
 
@@ -64,9 +64,9 @@ Malgré son nom, `tic-tac-toe` est un Puissance 4 pour deux joueurs : Croix (rou
 
 **Ce qu'on observe** : MENU démarre la partie. A déplace le curseur de colonne vers la droite, B vers la gauche, MENU lâche le jeton. L'écran annonce le vainqueur (« Cross Wins! » ou « Circle Wins! »), ou « Draw! » quand le plateau est plein ; MENU relance une partie.
 
-Écarts avec le programme MicroPython : MENU sur une colonne pleine ne pose rien et laisse la main au même joueur (l'original passait le tour) ; un plateau plein sans vainqueur finit la partie (l'original restait bloqué) ; l'appui qui démarre la partie ne lâche plus de jeton.
+Comme dans le programme MicroPython : MENU sur une colonne pleine ne pose rien et laisse la main au même joueur ; un plateau plein sans vainqueur finit la partie ; l'appui qui démarre la partie ne lâche pas de jeton.
 
-**En MicroPython** : [game/ticTacToe](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/game/ticTacToe).
+**En MicroPython** : <LienSample id="activites/tic-tac-toe" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/tic-tac-toe/tic-tac-toe.ino
 
@@ -92,11 +92,11 @@ Le croquis compte plusieurs fichiers : `demo.ino`, ci-dessous, et un fichier `.c
 
 **Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : SENSORS y affiche « Lum: 0 » et GESTURE « No sensor ». BLE demande la pile radio (voir [Bluetooth](./bluetooth)) ; EMIT demande une autre carte STeaMi qui fait tourner cette démo, en Arduino ou en MicroPython, ou l'activité [Réseau de cartes qui partagent leur distance](./bluetooth#ble-steami-adv).
 
-**Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ; dans un sous-menu, MENU choisit l'élément et EXIT revient au menu ; dans une démo, MENU revient au menu. Les textes à l'écran et les messages du moniteur série sont en anglais, comme dans l'original.
+**Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ; dans un sous-menu, MENU choisit l'élément et EXIT revient au menu ; dans une démo, MENU revient au menu. Les textes à l'écran et les messages du moniteur série sont en anglais, comme dans le programme MicroPython.
 
-Écarts avec le programme MicroPython : toutes les notes d'une mélodie sont jouées (l'original coupait les dernières) ; une recherche BLE qui ne trouve rien affiche « No results » au lieu de s'arrêter sur une erreur ; « MENU » reste affiché une demi-seconde dans BUTTON ; une démo ne se quitte que sur un nouvel appui de MENU. La recherche BLE de STM32duinoBLE est active : elle lit aussi les noms envoyés en réponse de scan, que la recherche passive de l'original ne voyait pas.
+Comme dans le programme MicroPython : toutes les notes d'une mélodie sont jouées ; une recherche BLE qui ne trouve rien affiche « No results » ; « MENU » reste affiché une demi-seconde dans BUTTON ; une démo ne se quitte que sur un nouvel appui de MENU. La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
 
-**En MicroPython** : [demo](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/demo).
+**En MicroPython** : <LienSample id="activites/demo" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/demo/demo.ino
 
