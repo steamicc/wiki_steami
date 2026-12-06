@@ -22,6 +22,8 @@ lib/<driver_name>/
     └── *.py            # Exemples d'utilisation
 ```
 
+Les exemples de cette page utilisent surtout le WSEN-PADS et l'ISM330DL. Le WSEN-PADS n'est pas monté sur la V1c, qui a un BME280 à la place : sur cette release, le même code s'écrit avec `BME280` (`from bme280 import BME280`), dont les conventions sont les mêmes, à l'ordre de `read()` près.
+
 ## Initialisation
 
 Le constructeur prend toujours `i2c` comme premier paramètre et `address` comme paramètre optionnel :
@@ -70,7 +72,9 @@ L'appel est fait automatiquement dans le constructeur. Une `OSError` (ou une sou
 Tous les drivers implémentent `power_on()` et `power_off()` :
 
 ```python
-sensor = WSENPads(i2c)
+from wsen_pads import WSEN_PADS
+
+sensor = WSEN_PADS(i2c)
 sensor.power_off()     # mode basse consommation
 sensor.power_on()      # reprise des mesures
 ```
@@ -87,6 +91,8 @@ sensor.power_on()      # reprise des mesures
 | `humidity()`         | Humidité relative en %      | Unité SI → pas de suffixe   |
 | `read()`             | Tuple de toutes les mesures | `read()` → (pression, temp) |
 
+L'ordre des valeurs de `read()` dépend du driver : `(pression, température)` pour le WSEN-PADS, mais `(température, pression, humidité)` pour le BME280.
+
 **Règle** : pas de suffixe d'unité quand c'est l'unité SI (°C, %). Suffixe obligatoire pour les unités non-SI (`_hpa`, `_g`, `_dps`, `_ut`).
 
 ### Exemples concrets
@@ -100,7 +106,7 @@ temp = imu.temperature()                # en °C
 # Pression
 pressure = sensor.pressure_hpa()         # en hPa
 temp = sensor.temperature()              # en °C
-pressure, temp = sensor.read()           # tuple
+pressure, temp = sensor.read()           # tuple (WSEN-PADS)
 
 # Magnétomètre
 x, y, z = mag.magnetic_field_ut()        # en µT

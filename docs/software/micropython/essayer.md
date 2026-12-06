@@ -103,9 +103,9 @@ cx, cy = screen.center
 h = screen.text_height()  # 16 sur une V1c, 8 sur une V1a ou une V1b
 
 screen.clear()
-# 8 pixels par caractère sur les deux écrans : 44 = 11 caractères × 8 / 2
-screen.text("Température", at=(cx - 44, cy - h))
-screen.text("23°C", at=(cx - 16, cy))  # 16 = 4 caractères × 8 / 2
+# 8 pixels par caractère sur les deux écrans, que text_width() compte
+for texte, y in (("Température", cy - h), ("23°C", cy)):
+    screen.text(texte, at=(cx - screen.text_width(texte) // 2, y))
 screen.show()
 ```
 

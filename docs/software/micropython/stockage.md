@@ -236,7 +236,7 @@ Ce programme crée lui-même le pont et la configuration : `SteamiConfig(Daplink
 
 `save()` efface toute la zone de configuration, puis y écrit la copie que le programme a en mémoire : révision, nom, calibrations et compteur de démarrages. Avant un `save()` :
 
-- lancer d'abord `show_config.py` et noter ce qu'il affiche. Une lecture ratée ressemble à une zone vide : `save()` effacerait alors les calibrations ;
+- lancer d'abord `show_config.py` et noter ce qu'il affiche. Une lecture ratée ressemble à une zone vide : `save()` effacerait alors les calibrations. Les programmes de cette page relisent donc la zone avec `load_strict()`, jusqu'à trois fois si elle paraît vide, et s'arrêtent avant `save()` quand elle est invalide ou qu'elle paraît vide alors que la carte y avait lu des réglages au démarrage. Une zone réellement vide est écrite : il n'y a rien à perdre (voir [Quand l'enregistrement échoue](#quand-lenregistrement-échoue)) ;
 - ne pas interrompre le programme (bouton **Reset**, câble USB, **Arrêter**) pendant `save()` : entre l'effacement et l'écriture, la zone est vide.
 
 :::
@@ -247,17 +247,34 @@ Les méthodes `set_…` et les affectations comme `config.board_name = "…"` ne
 <Release releases="v1a">
 
 ```python run confirm="Réécrit toute la zone de configuration : code de révision 111 (V1a) et nom STeaMi-07"
+from time import sleep_ms
+
 from steami import Steami
 
 config = Steami.config()
 if config is None:
     print("Pas de zone de configuration : mettre à jour le DAPLink")
 else:
-    print("Avant :", config.board_revision, config.board_name)
-    config.board_revision = 111  # V1a de série
-    config.board_name = "STeaMi-07"
-    config.save()  # réécrit toute la zone
-    print("Enregistré")
+    reglages_au_demarrage = not config.is_empty()  # lus par la carte au démarrage
+    try:
+        # Une lecture ratée ressemble à une zone vide : relire avant d'écrire.
+        for essai in range(3):
+            if essai:
+                sleep_ms(200)
+            config.load_strict()  # refuse un contenu qui n'est pas du JSON valide
+            if not config.is_empty():
+                break
+    except ValueError:
+        print("La zone ne contient pas de JSON valide : rien changé")
+    else:
+        if reglages_au_demarrage and config.is_empty():
+            print("La zone paraît vide alors qu'elle avait des réglages : rien écrit")
+        else:
+            print("Avant :", config.board_revision, config.board_name)
+            config.board_revision = 111  # V1a de série
+            config.board_name = "STeaMi-07"
+            config.save()  # réécrit toute la zone
+            print("Enregistré")
 ```
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1a (read from the board config, revision 111)`.
@@ -266,17 +283,34 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1a (read from t
 <Release releases="v1b">
 
 ```python run confirm="Réécrit toute la zone de configuration : code de révision 121 (V1b) et nom STeaMi-07"
+from time import sleep_ms
+
 from steami import Steami
 
 config = Steami.config()
 if config is None:
     print("Pas de zone de configuration : mettre à jour le DAPLink")
 else:
-    print("Avant :", config.board_revision, config.board_name)
-    config.board_revision = 121  # V1b de série
-    config.board_name = "STeaMi-07"
-    config.save()  # réécrit toute la zone
-    print("Enregistré")
+    reglages_au_demarrage = not config.is_empty()  # lus par la carte au démarrage
+    try:
+        # Une lecture ratée ressemble à une zone vide : relire avant d'écrire.
+        for essai in range(3):
+            if essai:
+                sleep_ms(200)
+            config.load_strict()  # refuse un contenu qui n'est pas du JSON valide
+            if not config.is_empty():
+                break
+    except ValueError:
+        print("La zone ne contient pas de JSON valide : rien changé")
+    else:
+        if reglages_au_demarrage and config.is_empty():
+            print("La zone paraît vide alors qu'elle avait des réglages : rien écrit")
+        else:
+            print("Avant :", config.board_revision, config.board_name)
+            config.board_revision = 121  # V1b de série
+            config.board_name = "STeaMi-07"
+            config.save()  # réécrit toute la zone
+            print("Enregistré")
 ```
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1b (read from the board config, revision 121)`.
@@ -285,17 +319,34 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1b (read from t
 <Release releases="v1c">
 
 ```python run confirm="Réécrit toute la zone de configuration : code de révision 131 (V1c de série ; un prototype a le code 130) et nom STeaMi-07"
+from time import sleep_ms
+
 from steami import Steami
 
 config = Steami.config()
 if config is None:
     print("Pas de zone de configuration : mettre à jour le DAPLink")
 else:
-    print("Avant :", config.board_revision, config.board_name)
-    config.board_revision = 131  # V1c de série
-    config.board_name = "STeaMi-07"
-    config.save()  # réécrit toute la zone
-    print("Enregistré")
+    reglages_au_demarrage = not config.is_empty()  # lus par la carte au démarrage
+    try:
+        # Une lecture ratée ressemble à une zone vide : relire avant d'écrire.
+        for essai in range(3):
+            if essai:
+                sleep_ms(200)
+            config.load_strict()  # refuse un contenu qui n'est pas du JSON valide
+            if not config.is_empty():
+                break
+    except ValueError:
+        print("La zone ne contient pas de JSON valide : rien changé")
+    else:
+        if reglages_au_demarrage and config.is_empty():
+            print("La zone paraît vide alors qu'elle avait des réglages : rien écrit")
+        else:
+            print("Avant :", config.board_revision, config.board_name)
+            config.board_revision = 131  # V1c de série
+            config.board_name = "STeaMi-07"
+            config.save()  # réécrit toute la zone
+            print("Enregistré")
 ```
 
 Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from the board config, revision 131)`.
@@ -325,16 +376,19 @@ from steami import Steami
 from steami_config import SteamiConfigSaveError
 
 config = Steami.config()
-config.board_name = "STeaMi-07"
-for essai in range(3):
-    try:
-        config.save()
-        print("Enregistré")
-        break
-    except SteamiConfigSaveError as erreur:
-        print("Échec :", erreur)
-        if not erreur.zone_may_be_empty:
-            break  # la zone n'a pas été touchée : inutile de réessayer
+if config is None:
+    print("Pas de zone de configuration : mettre à jour le DAPLink")
+else:
+    config.board_name = "STeaMi-07"
+    for essai in range(3):
+        try:
+            config.save()
+            print("Enregistré")
+            break
+        except SteamiConfigSaveError as erreur:
+            print("Échec :", erreur)
+            if not erreur.zone_may_be_empty:
+                break  # la zone n'a pas été touchée : inutile de réessayer
 ```
 
 Deux méthodes aident à ne pas écrire par-dessus une zone mal lue :
