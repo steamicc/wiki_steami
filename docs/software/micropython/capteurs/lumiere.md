@@ -15,23 +15,11 @@ Ces mesures demandent le capteur APDS-9960, présent sur la V1a et la V1b seulem
 
 ## Mesurer la lumière et la couleur
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/lumiere/couleur/main.py
 
-from steami import Color, Light
-
-lumiere = Light()
-couleur = Color()
-
-if lumiere.begin():
-    couleur.begin()
-    while True:
-        rouge, vert, bleu = couleur.read()
-        print("lumière", lumiere.read(), " rouge", rouge, " vert", vert, " bleu", bleu)
-        sleep_ms(500)
-else:
-    print("Pas de capteur de lumière :", lumiere.error())
 ```
+
+**Dossier** : <LienSample id="lumiere/couleur" />.
 
 `Light` et `Color` donnent des nombres bruts du capteur, sans unité, qui augmentent avec la lumière ; pas de lux. `couleur.read()` renvoie les trois composantes `(rouge, vert, bleu)`, et `red()`, `green()`, `blue()` en lisent une seule. `couleur.rgb()` donne la teinte, la plus forte composante ramenée à 255, prête à passer comme couleur à l'écran.
 

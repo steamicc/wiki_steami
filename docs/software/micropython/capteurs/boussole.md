@@ -55,38 +55,11 @@ Le cap est mesuré par rapport au nord magnétique. `boussole.set_declination(2.
 
 ## Carte tenue inclinée
 
-```python run
-import math
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/boussole/inclinee/main.py
 
-from steami import Buttons, Compass
-
-boussole = Compass()
-boutons = Buttons()
-
-
-def degres(cap):
-    return "nan" if math.isnan(cap) else "{} °".format(round(cap) % 360)
-
-
-if boussole.begin():
-    print("Boussole prête. MENU pour calibrer (12 s).")
-else:
-    print("Pas de boussole :", boussole.error())
-boutons.begin()
-
-while True:
-    if boutons.was_pressed("MENU"):
-        print("Calibration : tourner lentement la carte dans tous les sens...")
-        if boussole.calibrate(12):
-            print("Calibration terminée. Pencher la carte sans la tourner.")
-        else:
-            print("Un axe n'a pas assez tourné : MENU pour recommencer.")
-    a_plat = boussole.heading()
-    compense = boussole.heading_tilt_compensated()
-    print("à plat :", degres(a_plat), "  compensé :", degres(compense))
-    sleep_ms(500)
 ```
+
+**Dossier** : <LienSample id="boussole/inclinee" />.
 
 Comme le programme de la boussole, celui-ci calibre sur un appui sur MENU, pendant 12 secondes : tourner lentement la carte dans tous les sens. Sans appui, la calibration `cm` enregistrée, s'il y en a une, reste appliquée.
 

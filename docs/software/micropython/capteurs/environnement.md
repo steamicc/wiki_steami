@@ -15,29 +15,11 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 ## Mesurer la température, l’humidité et la pression
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py
 
-from steami import Humidity, Pressure, Temperature
-
-temperature = Temperature()
-humidite = Humidity()
-pression = Pressure()
-
-for fonction in (temperature, humidite, pression):
-    if fonction.begin():
-        print("Composant :", fonction.chip())
-    else:
-        print("Pas de mesure :", fonction.error())
-
-while True:
-    print(
-        "{:.1f} °C  {:.0f} %  {:.1f} hPa  {:.0f} m".format(
-            temperature.read(), humidite.read(), pression.read(), pression.altitude()
-        )
-    )
-    sleep(1)
 ```
+
+**Dossier** : <LienSample id="environnement/meteo" />.
 
 `Temperature` donne la température en °C, `Humidity` l'humidité relative en % et `Pressure` la pression en hPa. Sur une V1c, les trois classes utilisent le BME280 et le programme affiche trois fois `Composant : BME280` ; sur une V1a ou une V1b, il affiche `WSEN-HIDS` pour la température et l'humidité, `WSEN-PADS` pour la pression. Si le capteur ne répond pas, les lectures renvoient `nan`.
 

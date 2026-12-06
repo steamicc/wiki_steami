@@ -58,26 +58,13 @@ Le module `gc` donne l'état du tas :
 - `gc.mem_free()` donne le nombre d'octets libres du tas, `gc.mem_alloc()` le nombre d'octets occupés ;
 - `micropython.mem_info()` affiche un résumé : pile utilisée, tas occupé et libre, plus grand bloc libre d'un seul tenant.
 
-```python run
-import gc
+```python file=.external/micropython-steami-sample/examples/avance/memoire-libre/main.py
 
-import micropython
-
-gc.collect()
-print("Tas pour les objets :", gc.mem_free() + gc.mem_alloc(), "octets")
-print("Libre au départ :", gc.mem_free(), "octets")
-
-from steami import Temperature  # noqa: E402
-
-temperature = Temperature()
-print("Température :", temperature.read(), "°C")
-gc.collect()
-print("Libre après Temperature :", gc.mem_free(), "octets")
-
-micropython.mem_info()
 ```
 
-La première ligne affiche 155 328 octets. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
+**Dossier** : <LienSample id="avance/memoire-libre" />.
+
+La première ligne affiche 155 328 octets. Le programme démarre l'écran juste après la première mesure, comme le conseille [Économiser la mémoire](#économiser-la-mémoire) : son image est le plus gros objet du programme. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
 
 Un tas plein donne l'erreur `MemoryError: memory allocation failed, allocating N bytes`. Elle peut arriver alors que `gc.mem_free()` annonce plus que `N` octets libres : un objet a besoin d'un bloc d'un seul tenant, et un tas morcelé par beaucoup de petits objets n'en a plus d'assez grand. `micropython.mem_info()` donne la taille du plus grand bloc libre (`max free sz`, comptée en blocs de 16 octets).
 
@@ -125,18 +112,7 @@ La taille de l'image de l'écran dépend de la release :
 </Release>
 </ReleaseTabs>
 
-```python run
-import gc
-
-from steami import Screen
-
-screen = Screen()
-screen.begin()  # réserve l'image de l'écran avant le reste du programme
-gc.collect()
-print("Écran :", screen.chip(), screen.width, "x", screen.height)
-print("État :", screen.error() or "OK")
-print("Libre après l'écran :", gc.mem_free(), "octets")
-```
+Le programme de [Mesurer la mémoire libre](#mesurer-la-mémoire-libre) démarre l'écran de cette façon, juste après la première mesure, et affiche la mémoire libre qui reste ensuite (`Libre après l'écran`).
 
 ## Timers et interruptions
 
@@ -152,29 +128,11 @@ Sur la carte, `machine.Timer` est un timer logiciel ([machine_timer.c](https://g
 - `timer.deinit()` arrête le timer ; `timer.init(...)` le relance avec d'autres réglages ;
 - `hard=False` (par défaut) : le callback est mis en file d'attente puis exécuté par l'interpréteur ; `hard=True` : il est exécuté dans l'interruption elle-même.
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/avance/timer/main.py
 
-from machine import Pin, Timer
-
-led = Pin("LED_GREEN", Pin.OUT)
-appels = 0
-
-
-def clignoter(timer):
-    global appels
-    appels += 1
-    led.value(not led.value())
-
-
-timer = Timer(period=250, callback=clignoter)
-try:
-    sleep(3)  # le programme principal attend, le timer fait clignoter la LED
-finally:
-    timer.deinit()
-    led.off()
-print("Appels du callback :", appels)
 ```
+
+**Dossier** : <LienSample id="avance/timer" />.
 
 La LED verte clignote pendant 3 secondes, puis le programme affiche le nombre d'appels, environ 12. Le bloc `try` … `finally` arrête le timer même si le programme est interrompu par Ctrl-C : sans lui, un timer continue de tourner après un Ctrl-C, jusqu'au redémarrage logiciel suivant (Ctrl-D, ou **Arrêter** sur le wiki).
 
@@ -184,28 +142,11 @@ Les timers matériels du microcontrôleur servent à d'autres usages : le buzzer
 
 `Pin.irq(handler, trigger, hard=False)` appelle `handler(pin)` à chaque front de la broche : `Pin.IRQ_FALLING` (passage à 0), `Pin.IRQ_RISING` (passage à 1), ou les deux, par défaut. Les boutons A, B et Menu sont reliés directement au microcontrôleur (voir [Boutons](/docs/hardware/pin-mapping/buttons)), avec les mêmes broches sur les trois releases ; ils sont actifs à l'état bas : l'appui donne un front descendant.
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/avance/interruption/main.py
 
-from machine import Pin
-
-bouton_a = Pin("A_BUTTON", Pin.IN, Pin.PULL_UP)
-fronts = 0
-
-
-def appui(pin):
-    global fronts
-    fronts += 1
-
-
-bouton_a.irq(appui, Pin.IRQ_FALLING)
-print("Appuyer sur A pendant 10 secondes")
-try:
-    sleep(10)
-finally:
-    bouton_a.irq(None)  # retire l'interruption
-print("Fronts descendants :", fronts)
 ```
+
+**Dossier** : <LienSample id="avance/interruption" />.
 
 Un appui peut compter plusieurs fois : le contact du bouton rebondit pendant quelques millisecondes et chaque rebond est un front. Pour compter les appuis, ignorer les fronts qui suivent le précédent de moins de 20 ms environ (`time.ticks_ms()` et `time.ticks_diff()`).
 
@@ -277,45 +218,11 @@ L'interpréteur exécute le bytecode instruction par instruction. Le firmware de
 - `@micropython.viper` : un code machine plus direct, pour les calculs sur des entiers et les tampons. Les variables entières sont des mots machine de 32 bits, et les annotations `ptr8`, `ptr16` et `ptr32` donnent un accès direct aux octets ou aux mots d'un `bytearray` ;
 - `@micropython.asm_thumb` existe aussi, pour écrire une fonction directement en assembleur.
 
-```python run
-import time
+```python file=.external/micropython-steami-sample/examples/avance/duree-boucle/main.py
 
-import micropython
-
-
-def somme(n):
-    total = 0
-    for i in range(n):
-        total += i
-    return total
-
-
-@micropython.native
-def somme_native(n):
-    total = 0
-    for i in range(n):
-        total += i
-    return total
-
-
-@micropython.viper
-def somme_viper(n: int) -> int:
-    total = 0
-    for i in range(n):
-        total += i
-    return total
-
-
-for nom, fonction in (("bytecode", somme), ("native", somme_native), ("viper", somme_viper)):
-    debut = time.ticks_us()
-    resultat = fonction(10000)
-    duree = time.ticks_diff(time.ticks_us(), debut)
-    print(nom, ":", resultat, "en", duree, "µs")
-
-# Les entiers de viper font 32 bits : au-delà, le calcul déborde.
-print("somme(100000) :", somme(100000))
-print("somme_viper(100000) :", somme_viper(100000))
 ```
+
+**Dossier** : <LienSample id="avance/duree-boucle" />.
 
 Les trois fonctions donnent 49 995 000 pour `n = 10000` ; les durées s'affichent sur la console. Pour `n = 100000`, la somme (4 999 950 000) dépasse ce que tient un entier de 32 bits : `somme_viper()` renvoie un résultat faux, alors que `somme()` donne le bon.
 
@@ -476,62 +383,11 @@ Le firmware utilise le chien de garde indépendant (IWDG) du microcontrôleur ([
 
 Le programme suivant fait trois choses en même temps, pendant 30 secondes : il fait clignoter la LED bleue, affiche la température sur l'écran toutes les deux secondes et compte les appuis sur le bouton A. Il passe par `steami.Screen` et `steami.Temperature` : le même programme tourne sur V1a, V1b et V1c.
 
-```python run
-import asyncio
+```python file=.external/micropython-steami-sample/examples/avance/trois-taches/main.py
 
-from machine import Pin
-from steami import Screen, Temperature
-
-screen = Screen()
-screen.begin()
-temperature = Temperature()
-led = Pin("LED_BLUE", Pin.OUT)
-bouton_a = Pin("A_BUTTON", Pin.IN, Pin.PULL_UP)
-
-# Un ThreadSafeFlag peut être levé depuis une interruption.
-appui = asyncio.ThreadSafeFlag()
-bouton_a.irq(lambda pin: appui.set(), Pin.IRQ_FALLING, hard=True)
-
-
-async def clignoter():
-    while True:
-        led.on()
-        await asyncio.sleep_ms(100)
-        led.off()
-        await asyncio.sleep_ms(900)
-
-
-async def afficher():
-    while True:
-        screen.clear()
-        screen.title("asyncio")
-        screen.value(temperature.read(), label="Temp", unit="C")
-        screen.show()
-        await asyncio.sleep(2)
-
-
-async def compter():
-    appuis = 0
-    while True:
-        await appui.wait()
-        appuis += 1
-        print("Appuis sur A :", appuis)
-
-
-async def main():
-    asyncio.create_task(clignoter())
-    asyncio.create_task(afficher())
-    asyncio.create_task(compter())
-    await asyncio.sleep(30)  # fin du programme après 30 s
-
-
-try:
-    asyncio.run(main())
-finally:
-    bouton_a.irq(None)
-    led.off()
-    asyncio.new_event_loop()  # efface les tâches restantes
 ```
+
+**Dossier** : <LienSample id="avance/trois-taches" />.
 
 Ce qu'il faut savoir :
 
