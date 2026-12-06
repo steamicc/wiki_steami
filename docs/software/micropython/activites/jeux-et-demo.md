@@ -4,6 +4,7 @@ sidebar_position: 3
 ---
 
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore asyncio activites -->
 
@@ -27,6 +28,21 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 
 **Ce qu'on observe** : MENU démarre la partie et la relance après le game over. A fait tourner le serpent à droite, B à gauche. Le score s'affiche en bas. La première pomme n'apparaît jamais sous la tête, le serpent peut entrer dans la case que sa queue quitte au même moment, et la partie s'arrête s'il remplit tout le cercle. Il n'y a pas de pause.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : SNAKE CIRCLE au centre, puis Menu to start et A/B to move en gris](/img/software/micropython/activites/snake-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : SNAKE CIRCLE au centre, puis Menu to start et A/B to move en gris](/img/software/micropython/activites/snake-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/snake/main.py
 
 ```
@@ -43,6 +59,21 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 
 **Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après le game over. A fait un petit saut, B un grand saut. « Pause » s'affiche dès l'appui sur MENU. Le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : Dino Steam au centre, puis Menu to start et A/B to jump en gris](/img/software/micropython/activites/dino-steam-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Dino Steam au centre, puis Menu to start et A/B to jump en gris](/img/software/micropython/activites/dino-steam-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```python file=.external/micropython-steami-sample/examples/activites/dino-steam/main.py
 
 ```
@@ -58,6 +89,21 @@ Malgré le nom de son dossier, `tic-tac-toe`, le programme est un Puissance 4 po
 **Matériel** : une carte, V1a, V1b ou V1c, et deux joueurs. Sur une V1a ou une V1b, le rouge et le jaune deviennent deux niveaux de gris.
 
 **Ce qu'on observe** : MENU démarre la partie. A déplace le curseur de colonne vers la droite, B vers la gauche, MENU lâche le jeton ; la Croix commence. MENU sur une colonne pleine ne pose rien et laisse la main au même joueur. L'écran annonce le vainqueur (« Cross Wins! » ou « Circle Wins! »), ou « Draw! » quand le plateau est plein sans vainqueur ; MENU relance une partie.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : Puissance 4 au centre et MENU to start en bas](/img/software/micropython/activites/tic-tac-toe-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Puissance 4 au centre et MENU to start en bas](/img/software/micropython/activites/tic-tac-toe-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/tic-tac-toe/main.py
 
@@ -86,6 +132,21 @@ Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py
 **Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : SENSORS y affiche « Lum: 0 » et GESTURE « No sensor ». BLE demande la pile radio (voir [Bluetooth](./bluetooth)) ; EMIT demande une autre carte STeaMi qui fait tourner cette démo, en MicroPython ou en Arduino, ou l'activité [Réseau de cartes qui partagent leur distance](./bluetooth#ble-steami-adv).
 
 **Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ou en sort. Les textes à l'écran et les messages de la console sont en anglais. Toutes les notes d'une mélodie sont jouées. Une recherche BLE qui ne trouve rien affiche « No results ». La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran de 128 pixels d'une V1b : MENU en haut, puis LED, sélectionné sur une barre grise, BUTTON, BUZZER, SENSORS, GESTURE et SCREEN](/img/software/micropython/activites/demo-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : MENU en haut, puis LED, sélectionné sur une barre grise, BUTTON, BUZZER, SENSORS et GESTURE](/img/software/micropython/activites/demo-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```python file=.external/micropython-steami-sample/examples/activites/demo/main.py norun
 
