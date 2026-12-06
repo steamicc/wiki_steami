@@ -15,43 +15,13 @@ Sur cette page :
 
 ## Carte tenue à plat
 
-```python run
-import math
-from time import sleep_ms, ticks_diff, ticks_ms
+```python file=.external/micropython-steami-lib/lib/steami/examples/compass.py
 
-from steami import Buttons, Compass
-
-boussole = Compass()
-boutons = Buttons()
-
-if boussole.begin():
-    print("Boussole prête. MENU pour calibrer (12 s).")
-else:
-    print("Pas de boussole :", boussole.error())
-boutons.begin()
-
-dernier = ticks_ms()
-while True:
-    if boutons.was_pressed("MENU"):
-        print("Calibration : tourner lentement la carte dans tous les sens...")
-        if boussole.calibrate(12):
-            print("Calibration terminée. Poser la carte à plat, écran vers le haut.")
-        else:
-            print("Un axe n'a pas assez tourné : MENU pour recommencer.")
-        dernier = ticks_ms()
-    if ticks_diff(ticks_ms(), dernier) < 500:
-        sleep_ms(5)
-        continue
-    dernier = ticks_ms()
-    cap = boussole.heading()
-    if math.isnan(cap):
-        print("pas de cap")
-    else:
-        # Arrondir puis ramener entre 0 et 359 : 359,6 s'affiche 0, jamais 360.
-        print(round(cap) % 360, "°", boussole.direction())
 ```
 
-Un appui sur MENU calibre la boussole pendant 12 secondes : pendant ce temps, tourner lentement la carte dans tous les sens, puis la reposer à plat. Sans appui, la calibration enregistrée dans la carte, s'il y en a une, reste appliquée.
+Au démarrage, la console affiche `Compass ready. Press MENU to calibrate (12 s).`, ou `No compass:` suivi de la cause quand le capteur ne répond pas. Le cap s'affiche ensuite deux fois par seconde, par exemple `90 deg E`, ou `no heading` quand la mesure échoue.
+
+Un appui sur MENU calibre la boussole pendant 12 secondes : la console affiche `Calibrating: turn the board in every direction...`, puis `Calibration done.` ; pendant ce temps, tourner lentement la carte dans tous les sens, puis la reposer à plat. Si un axe n'a pas assez tourné, la console affiche `An axis was not turned enough: press MENU to try again.`. Un appui bref sur MENU, fait entre deux mesures, est pris en compte à la mesure suivante. Sans appui, la calibration enregistrée dans la carte, s'il y en a une, reste appliquée.
 
 `Compass` donne le cap de la carte tenue à plat, écran vers le haut :
 
@@ -134,23 +104,11 @@ Comme le programme de la boussole, celui-ci calibre sur un appui sur MENU, penda
 
 ## Le champ magnétique
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/steami/examples/magnetometer.py
 
-from steami import Magnetometer
-
-champ = Magnetometer()
-
-if not champ.begin():
-    print("Pas de magnétomètre :", champ.error())
-
-while True:
-    x, y, z = champ.read()
-    print("{:.1f} {:.1f} {:.1f} µT, intensité {:.1f} µT".format(x, y, z, champ.strength()))
-    sleep_ms(500)
 ```
 
-`Magnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `Magnetometer` et `Compass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. L'exemple [`magnetometer.py`](../exemples/steami-board#magnetometer) affiche le champ et se calibre, lui aussi, par un appui sur MENU. Si le capteur ne répond pas, les lectures renvoient `nan`, et `calibrate()` ne fait rien et renvoie `False`.
+`Magnetometer` donne le champ magnétique sur les trois axes, en µT, et `strength()` son intensité. L'exemple les affiche deux fois par seconde, par exemple `x=12.3 y=-4.5 z=30.1 uT, strength 33.0`. Avant toute calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre. Après une calibration (`cm` dans la zone de configuration, ou `calibrate()` comme pour la boussole), ce décalage est retiré : loin des aimants et du métal, `strength()` vaut alors environ 25 à 65 µT. `Magnetometer` et `Compass` partagent le même LIS2MDL : une calibration faite par l'une sert à l'autre. Comme la boussole, l'exemple [`magnetometer.py`](../exemples/steami-board#magnetometer) se calibre par un appui sur MENU, pendant 12 secondes, avec les mêmes messages en anglais (`Calibrating: turn the board in every direction...`, `Calibration done.`) ; la calibration reste en mémoire vive et se perd au redémarrage. Au démarrage, il affiche `Magnetometer:` suivi du nom de la puce, ou `No magnetometer:` suivi de la cause. Si le capteur ne répond pas, les lectures renvoient `nan`, et `calibrate()` ne fait rien et renvoie `False`.
 
 ## Avec le pilote LIS2MDL
 

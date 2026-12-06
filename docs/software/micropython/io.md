@@ -212,30 +212,19 @@ Ce code lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des 
 
 La classe `Led` de la couche `steami` pilote la LED RGB, sur les trois releases :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/steami/examples/led.py
 
-from steami import Led
-
-led = Led()
-
-try:
-    for couleur in (Led.RED, Led.GREEN, Led.BLUE):
-        led.on(couleur)
-        sleep_ms(500)
-        led.off(couleur)
-    for _ in range(6):
-        led.toggle(Led.BLUE)  # trois clignotements
-        sleep_ms(150)
-finally:
-    led.off()
 ```
+
+L'exemple allume chaque étape pendant 500 ms et affiche son nom dans la console : `red`, `green`, `blue`, puis les mélanges `yellow` (rouge et vert), `cyan` (vert et bleu), `magenta` (rouge et bleu) et `white` (les trois). Il fait ensuite clignoter la LED bleue trois fois avec `toggle()`, puis recommence sans fin. Ctrl+C l'arrête et éteint la LED.
+
+Trois méthodes pilotent les couleurs :
 
 - `on(couleur)` allume une couleur, et laisse les deux autres comme elles sont : deux couleurs allumées ensemble se mélangent (le rouge et le vert donnent du jaune, les trois du blanc) ;
 - `off(couleur)` éteint une couleur, et `off()` éteint les trois ;
 - `toggle(couleur)` allume une couleur éteinte, ou éteint une couleur allumée.
 
-Les couleurs se nomment `Led.RED`, `Led.GREEN` et `Led.BLUE`, qui valent les textes `"RED"`, `"GREEN"` et `"BLUE"` ; un autre nom lève une erreur `ValueError`. Chaque couleur est allumée ou éteinte, sans intensité. `Led` n'a pas de `begin()` : créer l'objet ne touche pas à la carte, et le premier appel sur une couleur met sa broche en sortie. Tous les objets `Led` pilotent les mêmes trois broches. L'exemple [`led.py`](./exemples/steami-board#led) affiche les sept couleurs que donnent les trois canaux.
+Les couleurs se nomment `Led.RED`, `Led.GREEN` et `Led.BLUE`, qui valent les textes `"RED"`, `"GREEN"` et `"BLUE"` ; un autre nom lève une erreur `ValueError`. Chaque couleur est allumée ou éteinte, sans intensité. `Led` n'a pas de `begin()` : créer l'objet ne touche pas à la carte, et le premier appel sur une couleur met sa broche en sortie. Tous les objets `Led` pilotent les mêmes trois broches.
 
 ### Avec les broches
 

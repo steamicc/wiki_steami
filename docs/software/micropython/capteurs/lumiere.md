@@ -39,25 +39,13 @@ else:
 
 Les gestes de la main se lisent avec `Gesture` :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/steami/examples/gesture.py
 
-from steami import Gesture
-
-geste = Gesture()
-
-if geste.begin():
-    print("Passer la main au-dessus du capteur.")
-    while True:
-        direction = geste.read(200)
-        if direction != Gesture.NONE:
-            print(direction)
-        sleep_ms(10)
-else:
-    print("Pas de capteur de gestes :", geste.error())
 ```
 
-`read()` renvoie `Gesture.LEFT`, `RIGHT`, `UP`, `DOWN`, `NEAR`, `FAR` ou `Gesture.NONE`, qui sont des textes (`Gesture.LEFT == "LEFT"`). `read(200)` lit le geste en cours pendant 200 ms au plus. S'il n'y a pas de main au-dessus du capteur, `read()` renvoie `Gesture.NONE` tout de suite : il n'attend pas qu'un geste commence. L'appeler donc à chaque tour de boucle. Sans délai, `read()` ne lit que ce que le capteur a déjà enregistré et peut couper un geste en cours.
+Au démarrage, l'exemple écrit `Gesture sensor:` suivi du nom de la puce, ou `No gesture sensor:` suivi de la cause. Il affiche ensuite le nom de chaque geste détecté (`LEFT`, `RIGHT`, `UP`, `DOWN`, `NEAR` ou `FAR`) et rien tant qu'aucun geste n'a lieu : passer la main au-dessus du capteur.
+
+`read()` renvoie `Gesture.LEFT`, `RIGHT`, `UP`, `DOWN`, `NEAR`, `FAR` ou `Gesture.NONE`, qui sont des textes (`Gesture.LEFT == "LEFT"`) ; `Gesture.name(direction)` donne le nom d'une direction à afficher. `read(200)` lit le geste en cours pendant 200 ms au plus. S'il n'y a pas de main au-dessus du capteur, `read()` renvoie `Gesture.NONE` tout de suite : il n'attend pas qu'un geste commence. L'appeler donc à chaque tour de boucle. Sans délai, `read()` ne lit que ce que le capteur a déjà enregistré et peut couper un geste en cours.
 
 `Gesture` met le capteur en détection de gestes : pendant qu'une main passe au-dessus, la lumière et la couleur ne sont plus mesurées, puis reprennent.
 

@@ -41,26 +41,11 @@ while True:
 
 ## Orientation et chute
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/steami/examples/orientation.py
 
-from steami import Accelerometer
-
-accelerometre = Accelerometer()
-
-if not accelerometre.begin():
-    print("Pas d'accéléromètre :", accelerometre.error())
-
-derniere = None
-while True:
-    if accelerometre.is_falling():
-        print("Chute !")
-    position = accelerometre.orientation()
-    if position != derniere:
-        print(position)
-        derniere = position
-    sleep_ms(10)
 ```
+
+Au démarrage, l'exemple écrit `Accelerometer:` suivi du nom de la puce ; si l'accéléromètre ne répond pas, il écrit `No accelerometer:` suivi de la cause et s'arrête. Il affiche ensuite le nom de l'orientation à chaque changement, et `Falling!` pendant une chute.
 
 `orientation()` dit quelle face de la carte est tournée vers le sol, sous forme de texte, d'après l'axe qui mesure plus de 0,75 g :
 
@@ -71,7 +56,7 @@ while True:
 
 `is_falling()` vaut `True` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `is_falling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 10 ms. Pour essayer, laisser tomber la carte de quelques centimètres sur un coussin.
 
-Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `is_falling()` renvoie `False`. L'exemple [`orientation.py`](../exemples/steami-board#orientation) fait la même chose que ce programme.
+Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `is_falling()` renvoie `False`. L'exemple [`orientation.py`](../exemples/steami-board#orientation) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote ISM330DL
 

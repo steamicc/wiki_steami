@@ -102,24 +102,10 @@ Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur 
 
 ### Écrire avec `UsbFile`
 
-Ce programme ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
+Cet exemple de la bibliothèque nomme le fichier `TEMP.CSV` et y ajoute une mesure de température toutes les 10 secondes, sans fin. Les lignes s'ajoutent à la suite du contenu existant, au format `secondes,température`, séparées par une virgule : par exemple `20,24.31`. Pour effacer le fichier et repartir avec l'en-tête `seconds,temperature_c`, maintenir le bouton A pendant le démarrage du programme : la console affiche alors `Button A held: erasing the file (up to about 20 s).`, puis `Erase failed: the file keeps its content.` si l'effacement échoue. Chaque ligne écrite est aussi affichée dans la console ; `Write failed (flash full?).` signale un échec d'écriture, et `No USB file:` suivi de la cause un pont qui ne répond pas, ce qui arrête le programme. Pour voir `TEMP.CSV` sur le lecteur, débrancher puis rebrancher la carte, puis l'ouvrir dans un tableur.
 
-```python run confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
-from time import sleep
+```python file=.external/micropython-steami-lib/lib/steami/examples/usb_file.py confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute une ligne toutes les 10 s sans fin ; avec le bouton A tenu au démarrage, efface d'abord son contenu (jusqu'à 20 s)"
 
-from steami import Temperature, UsbFile
-
-fichier = UsbFile()
-temperature = Temperature()
-
-if fichier.set_name("TEMP", "CSV"):  # TEMP.CSV sur le lecteur STEAMI
-    fichier.write_line("secondes;temperature")
-    for seconde in range(30):
-        fichier.write_line("{};{:.2f}".format(seconde, temperature.read()))
-        sleep(1)
-    print("30 lignes ajoutées à TEMP.CSV")
-else:
-    print("Pas de fichier :", fichier.error())
 ```
 
 `UsbFile` fonctionne sur les trois releases, et ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage.
@@ -128,7 +114,7 @@ else:
 - `write_line(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet.
 - `clear()` efface le contenu du fichier et garde son nom. Il attend la fin de l'effacement, environ 0,4 s pour un petit fichier et jusqu'à 20 s pour un fichier plein (5 min au plus), puis relit le début du fichier : il renvoie `True` seulement si l'effacement est confirmé.
 
-Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond pas ou si l'écriture a échoué (fichier plein). `UsbFile` ne lit pas le fichier : la lecture passe par le driver, ci-dessous. Ce qu'il faut savoir sur le fichier, son nom et son effacement est détaillé dans [Écrire dans le fichier](#écrire-dans-le-fichier). L'exemple [`usb_file.py`](./exemples/steami-board#usbfile) ajoute une mesure de température toutes les 10 secondes.
+Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond pas ou si l'écriture a échoué (fichier plein). `UsbFile` ne lit pas le fichier : la lecture passe par le driver, ci-dessous. Ce qu'il faut savoir sur le fichier, son nom et son effacement est détaillé dans [Écrire dans le fichier](#écrire-dans-le-fichier).
 
 ### Lire le fichier
 
@@ -142,7 +128,7 @@ La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un fi
 
 ### Écrire dans le fichier
 
-Ce programme fait la même chose que celui de [`UsbFile`](#écrire-avec-usbfile), avec le driver `daplink_flash` : il ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
+Ce programme écrit dans le même fichier que celui de [`UsbFile`](#écrire-avec-usbfile), mais avec le driver `daplink_flash`, et s'arrête au bout de 30 secondes : il ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
 
 ```python run confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
 from time import sleep
