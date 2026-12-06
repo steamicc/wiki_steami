@@ -56,6 +56,19 @@ ROBOTS = {
         "fermeture": "Ferme les PR des releases dépassées",
         "fermeture_a_jour": "Ferme les PR des releases dépassées (release déjà épinglée)",
     },
+    "suivre-programmes-sample.yml": {
+        "prefixe": "chore/programmes-sample-",
+        "fichier": "exemples-micropython-sample.json",
+        "cle": "version",
+        "epinglee": "v0.1.0",
+        "derniere": "v0.3.0",
+        "suffixe": "v0-3-0",
+        "asset": "steami-micropython-exemples-v0.3.0.zip",
+        "sortie_asset": "archive",
+        "epinglage": "Crée la branche et épingle la nouvelle archive",
+        "fermeture": "Ferme les PR des releases dépassées",
+        "fermeture_a_jour": "Ferme les PR des releases dépassées (release déjà épinglée)",
+    },
     "suivre-micropython.yml": {
         "prefixe": "chore/micropython-",
         "fichier": "micropython.json",
@@ -685,6 +698,38 @@ class TestEpinglageExemplesArduino(unittest.TestCase):
     def test_corps_d_une_branche_preparee_par_une_execution_precedente(self):
         _, corps = self.ouvrir("", pousse="false")
         self.assertIn("exécution précédente", corps)
+
+
+class TestProgrammesSampleSansEpinglage(unittest.TestCase):
+    """suivre-programmes-sample.yml : exemples-micropython-sample.json absent au départ."""
+
+    NOM = "suivre-programmes-sample.yml"
+
+    def comparer(self, prs):
+        robot = ROBOTS[self.NOM]
+        bac = Bac(self)
+        script = etape(self.NOM, COMPARAISON)["run"]
+        return bac.lancer(script, {}, {"release": release(robot), "prs": prs})
+
+    def test_fichier_absent_la_derniere_release_est_a_epingler(self):
+        robot = ROBOTS[self.NOM]
+        res, s, _ = self.comparer([])
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(s.get("nouvelle"), "true")
+        self.assertEqual(s.get("pousser"), "true")
+        self.assertEqual(s.get("ouvrir"), "true")
+        self.assertEqual(s.get("actuel"), "")
+        self.assertEqual(s.get("derniere"), robot["derniere"])
+        self.assertEqual(s.get("archive"), robot["asset"])
+        self.assertEqual(s.get("branche"), robot["prefixe"] + robot["suffixe"])
+        self.assertNotEqual(s.get("a_jour"), "true")
+
+    def test_fichier_absent_pr_deja_ouverte_reprise(self):
+        robot = ROBOTS[self.NOM]
+        res, s, _ = self.comparer([pr(20, robot["prefixe"] + robot["suffixe"])])
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(s.get("pousser"), "false")
+        self.assertEqual(s.get("pr"), "20")
 
 
 if __name__ == "__main__":
