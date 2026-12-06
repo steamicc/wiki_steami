@@ -18,9 +18,14 @@ Sur cette page :
 
 Sur une **V1c**, le WSEN-PADS n'est pas monté : la pression y est mesurée par le BME280. Les dix exemples de cette page s'y arrêtent dès la création du driver, sur l'erreur `WSENPADSDeviceNotFound: WSEN-PADS not found at I2C address 0x5D`. Ce n'est pas une panne : le composant est simplement absent. Le WSEN-PADS (repère U12) équipe les **V1a et V1b** (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Ces exemples ne s'adressent donc qu'à une V1a ou une V1b. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Capteur de pression — WSEN-PADS](/docs/hardware/main-components/sensors/wsen-pads).
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-pads/examples`}><code>lib/wsen-pads/examples</code></a>. Ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Un seul, [`weather_station.py`](#weather_station), écrit sur la carte : il efface le fichier du disque USB pour y enregistrer ses mesures. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire la pression, avec la classe `Pressure` de la couche `steami`, qui marche aussi sur une V1c ; ici, les exemples utilisent directement le driver du composant.
+Cette page présente deux familles d'exemples :
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). `basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures ; les six autres tournent jusqu'à un clic sur **Arrêter**. `weather_station.py` demande en plus une confirmation, car il efface le fichier du disque USB de la carte.
+- neuf exemples du driver `wsen_pads`, ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-pads/examples`}><code>lib/wsen-pads/examples</code></a> ; ils écrivent leurs messages en anglais ;
+- un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), dans son dossier, que le lien **Dossier** sous son code ouvre : [`weather_station.py`](#weather_station) (le dossier porte le même nom avec un tiret, `weather-station`) ; il écrit ses messages en français.
+
+Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Un seul, [`weather_station.py`](#weather_station), écrit sur la carte : il ajoute ses mesures au fichier du disque USB. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire la pression, avec la classe `Pressure` de la couche `steami`, qui marche aussi sur une V1c ; ici, les exemples utilisent directement le driver du composant.
+
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). `basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures ; les six autres tournent jusqu'à un clic sur **Arrêter**. `weather_station.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
 
 ## Le driver en bref
 
@@ -217,31 +222,33 @@ Cet exemple combine le capteur et le [fichier du disque USB](../stockage#le-fich
 
 :::warning
 
-Ce programme **modifie la carte** : il nomme `WSTATION.CSV` le fichier du disque USB et en **efface tout le contenu** à chaque lancement, quel que soit son nom : un relevé enregistré par un autre programme est perdu. Copier d'abord le fichier sur l'ordinateur s'il compte.
+Ce programme **modifie la carte** : il nomme `WSTATION.CSV` le fichier du disque USB, quel que soit son nom d'avant, et y ajoute ses lignes à la suite de celles qui existent. Il ne l'efface jamais : à chaque lancement, il ajoute des lignes, et un nouveau lancement continue le même fichier. Pour repartir d'un fichier vide, voir plus bas.
 
 :::
 
-**Ce qu'on observe** : sur une V1b, la console écrit `Flash erased.`, puis, toutes les 5 secondes environ, la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`. Chaque mesure est aussi ajoutée au fichier **WSTATION.CSV**, sous la forme `24.3;1008.4`. Si le fichier était gros, la première ligne peut tarder une vingtaine de secondes : l'effacement continue après le message `Flash erased.`. Sur une V1c, l'exemple s'arrête sur l'erreur `WSENPADSDeviceNotFound` avant de toucher au fichier : rien n'est effacé ni écrit. Si le pont DAPLink ne répond pas, le programme s'arrête sur une `OSError`, là aussi avant d'écrire ; s'il se dit occupé, cet arrêt peut prendre jusqu'à 30 secondes.
+**Ce qu'on observe** : sur une V1b, la console écrit, toutes les 5 secondes environ, la pression et la température, de la forme `P : 1008.423 hPa  T : 24.31 °C`. Chaque mesure est aussi ajoutée au fichier **WSTATION.CSV**, sous la forme `24.3;1008.4`, après la ligne de titres `temperature;pression`, écrite seulement si le fichier est vide. Sur une V1c, l'exemple s'arrête sur l'erreur `WSENPADSDeviceNotFound` avant de toucher au fichier : rien n'est écrit. Si le pont DAPLink ne répond pas, le programme s'arrête sur une `OSError`, là aussi avant d'écrire ; s'il se dit occupé, cet arrêt peut prendre jusqu'à 30 secondes.
 
-```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/weather_station.py confirm="Renomme WSTATION.CSV le fichier du disque USB, efface tout son contenu dans la mémoire flash externe, puis y ajoute une ligne toutes les 5 secondes : le contenu précédent est perdu. Sur une V1c, sans WSEN-PADS, le programme s'arrête avant de toucher au fichier"
+```python file=.external/micropython-steami-sample/examples/wsen-pads/weather-station/main.py confirm="Renomme WSTATION.CSV le fichier du disque USB, puis y ajoute une ligne toutes les 5 secondes dans la mémoire flash externe, jusqu'à l'arrêt du programme ; les lignes déjà écrites restent. Sur une V1c, sans WSEN-PADS, le programme s'arrête avant de toucher au fichier"
 
 ```
 
-**Comment ça marche** : c'est l'équivalent du croquis Arduino [weather_station](../../arduino/exemples/wsen-pads#weather_station), sans son réglage `ERASE_ON_START` : ici, l'effacement a lieu à chaque lancement. Malgré la docstring en tête de l'exemple, le programme ne calcule pas d'altitude.
+**Dossier** : <LienSample id="wsen-pads/weather-station" />.
 
-1. **Le capteur.** La création du driver vérifie le WSEN-PADS ; sur une V1c, l'exemple s'arrête là. Le programme crée ensuite le pont DAPLink (`DaplinkBridge`) et le fichier (`DaplinkFlash`), puis `set_continuous(odr=ODR_10_HZ)` met le capteur en mesure continue.
+**Comment ça marche** : c'est l'équivalent du croquis Arduino [weather_station](../../arduino/exemples/wsen-pads#weather_station), qui écrit les mêmes titres, mais qui efface le fichier à chaque démarrage tant que son réglage `ERASE_ON_START` vaut `true` (sa valeur par défaut) : ici, le fichier n'est jamais effacé. Malgré le nom du fichier, le programme ne calcule pas d'altitude.
+
+1. **Le capteur.** La création du driver vérifie le WSEN-PADS ; sur une V1c, l'exemple s'arrête là. Le programme crée ensuite le pont DAPLink (`DaplinkBridge`) et le fichier (`DaplinkFlash`), sur le bus I²C interne, `Steami.i2c()`, puis `set_continuous(odr=ODR_10_HZ)` met le capteur en mesure continue.
 2. **Le nom.** `set_filename("WSTATION", "CSV")` nomme le fichier **WSTATION.CSV**, sans effacer son contenu.
-3. **L'effacement.** `clear_flash()` lance l'effacement du fichier, qui garde son nom, sans attendre sa fin. Le programme attend une demi-seconde et écrit `Flash erased.`, même si l'effacement n'est pas fini.
-4. **L'en-tête.** `write_line("temperature;pressure")` écrit les noms des deux colonnes. Comme chaque écriture, elle attend d'abord que le DAPLink ait fini sa tâche en cours, ici l'effacement : de moins d'une seconde à une vingtaine de secondes selon la taille du fichier.
+3. **Le fichier vide.** `read_sector(0)` lit le premier secteur du fichier, en octets bruts : un fichier vide commence par l'octet `0xFF`. Si la lecture échoue (`OSError`), le programme prend le fichier pour vide.
+4. **L'en-tête.** Seulement si le fichier est vide, `write_line("temperature;pression")` écrit les noms des deux colonnes.
 
 Ensuite, toutes les 5 secondes, la boucle lit la pression avec `pressure_hpa()` et la température avec `temperature()`, les écrit sur la console, puis `write_line()` ajoute au fichier une ligne avec la température et la pression, arrondies à une décimale par `format()` et séparées par un point-virgule. Une écriture qui échoue lève une `OSError`, qui arrête le programme. Au moment de la première lecture, le capteur mesure déjà depuis plus d'une demi-seconde : la première ligne ne risque pas de valoir 0 hPa.
 
-**Garder les mesures** : le programme ne s'arrête pas de lui-même. Après **Arrêter**, les lignes déjà écrites restent dans le fichier, jusqu'au prochain lancement de l'exemple, qui les efface. Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink : pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Lancé depuis cette page, le programme n'est pas enregistré sur la carte : au rebranchement, il ne repart pas et n'efface rien.
+**Garder les mesures** : le programme ne s'arrête pas de lui-même. Après **Arrêter**, les lignes déjà écrites restent dans le fichier, et un nouveau lancement ajoute les siennes à la suite, sans nouvel en-tête. Pour repartir d'un fichier vide, appeler une fois `fichier.clear_flash()` dans une copie du programme, puis `fichier.read_sector(0)`, qui attend la fin de l'effacement. Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink : pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Lancé depuis cette page, le programme n'est pas enregistré sur la carte : au rebranchement, il ne repart pas.
 
 Le fichier s'ouvre avec un éditeur de texte ou un tableur. Il contient une mesure par ligne, la température en °C puis la pression en hPa, séparées par un point-virgule :
 
 ```text
-temperature;pressure
+temperature;pression
 24.3;1008.4
 24.3;1008.5
 24.4;1008.4
