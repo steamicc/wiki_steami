@@ -98,18 +98,26 @@ Le firmware MicroPython gère l'écran rond de la V1c (GC9A01) par `steami.Scree
 
 `steami.Screen` écrit le texte de la V1c avec les polices Spleen, les mêmes que la bibliothèque Arduino : `text(s, (x, y), c, scale)` dessine des caractères de 8 × 16 pixels, multipliés par `scale`, contre 8 × 8 sur les V1a et V1b. Un caractère garde donc 8 pixels de large sur les deux écrans. `screen.text_height(scale)` donne la hauteur d'une ligne sur l'écran de la carte, et `screen.max_chars` le nombre de caractères qui tiennent dans la largeur à l'échelle 1 (30 sur la V1c, 16 sur les V1a et V1b). Un programme qui empile ses lignes avec un pas fixe de 8 à 15 pixels les fait se chevaucher sur la V1c : calculer le pas avec `text_height()`.
 
+Ce programme affiche chaque seconde la température de la carte sur deux lignes, centrées sur la V1c : la seconde ligne est placée `h` pixels sous la première, `h` étant la hauteur d'une ligne que donne `text_height()`.
+
 ```python run
-from steami import Screen
+from time import sleep
+
+from steami import Screen, Temperature
 
 screen = Screen()
-cx, cy = screen.center
-h = screen.text_height()  # 16 sur une V1c, 8 sur une V1a ou une V1b
+temperature = Temperature()
+h = screen.text_height()  # hauteur d'une ligne : 16 sur une V1c, 8 sur une V1a ou une V1b
+milieu = round(7.5 * h)  # 15 lignes de haut sur une V1c : 120, le milieu exact (60 sur une V1a)
+x = milieu - 44  # « Température » centré : 11 caractères de 8 pixels sur les deux écrans
 
-screen.clear()
-# 8 pixels par caractère sur les deux écrans, que text_width() compte
-for texte, y in (("Température", cy - h), ("23°C", cy)):
-    screen.text(texte, at=(cx - screen.text_width(texte) // 2, y))
-screen.show()
+while True:
+    t = round(temperature.read(), 1)  # nan quand le capteur ne répond pas
+    screen.clear()
+    screen.text("Température", at=(x, milieu - h))  # une ligne au-dessus du milieu
+    screen.text(str(t) + " °C", at=(x, milieu))  # la ligne suivante, h pixels plus bas
+    screen.show()
+    sleep(1)
 ```
 
 Les lettres accentuées du français et le signe « ° » s'affichent sur la V1c ; tout autre caractère, comme « € », s'y affiche « ? ». Sur les V1a et V1b, une lettre accentuée s'affiche comme sa lettre de base (« Temperature ») et « ° » comme un petit rond, comme en Arduino.
