@@ -5,6 +5,7 @@ sidebar_position: 2
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
@@ -26,6 +27,16 @@ Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre, l'�
 
 **En MicroPython** : <LienSample id="activites/sound-meter" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : SOUND en haut d'une jauge en arc graduée de 30 à 100, le niveau 55 en grands chiffres, dB SPL en dessous et max 73 en bas](/img/software/arduino/activites/sound-meter-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/sound-meter/sound-meter.ino
 
 ```
@@ -42,6 +53,16 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **En MicroPython** : <LienSample id="activites/clap-led" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : CLAP SWITCH en haut, ON en grands caractères sur fond bleu après un bruit, puis Claps: 1 et Clap your hands](/img/software/arduino/activites/clap-led-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/clap-led/clap-led.ino
 
 ```
@@ -57,6 +78,16 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 **Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents ; la note passe au vert quand l'écart est de 5 cents au plus. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : l'écran montre « -- ». Le croquis ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard.
 
 **En MicroPython** : <LienSample id="activites/tuner" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : TUNER en haut, -- au centre et Play a note en bas](/img/software/arduino/activites/tuner-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/tuner/tuner.ino
 
@@ -75,6 +106,16 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 Écart avec le programme MicroPython : la tolérance est de 2 % au lieu de 1 %. Avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne de 16 MHz, précis à environ 1 %, et non du quartz de la carte.
 
 **En MicroPython** : <LienSample id="activites/buzzer-self-test" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : BUZZER TEST en haut, PASS en grands caractères verts, puis 3/3 tones et RESET: again](/img/software/arduino/activites/buzzer-self-test-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/buzzer-self-test/buzzer-self-test.ino
 
