@@ -58,12 +58,12 @@ make list-examples DRIVER=lis2mdl   # filtrer par driver
 Chaque ligne affichée est une cible prête à l'emploi, par exemple :
 
 ```text
-flash-lis2mdl/DigitalCompass
+flash-lis2mdl/MagnetCompass
 flash-wsen-pads/altitude
 ```
 
 ```bash
-make flash-lis2mdl/DigitalCompass
+make flash-lis2mdl/MagnetCompass
 ```
 
 La commande compile l'exemple, le téléverse, puis ouvre le moniteur série à 115200 bauds (quitter avec `Ctrl+C`).
@@ -71,7 +71,7 @@ La commande compile l'exemple, le téléverse, puis ouvre le moniteur série à 
 Le moniteur interactif manque souvent les premières lignes affichées au démarrage. Pour les capturer, remplacer `flash-` par `capture-` : la sortie est lue pendant 10 secondes, ou pendant la durée fixée par `DURATION` (en secondes) :
 
 ```bash
-make capture-lis2mdl/DigitalCompass DURATION=30
+make capture-lis2mdl/MagnetCompass DURATION=30
 ```
 
 Pour utiliser `pio` directement, activer d'abord l'environnement :

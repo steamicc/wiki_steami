@@ -84,7 +84,7 @@ const DONNEES = {
 describe('pileRadioVisible', () => {
   it('seulement pour les ids BLE/…', () => {
     assert.equal(pileRadioVisible('BLE/BleBeacon'), true);
-    assert.equal(pileRadioVisible('BLE/BleIndoorMap'), true);
+    assert.equal(pileRadioVisible('BLE/BleRssiProximity'), true);
     assert.equal(pileRadioVisible('VL53L1X/GestureDetection'), false);
     assert.equal(pileRadioVisible('BLEX/Truc'), false);
     assert.equal(pileRadioVisible('ble/BleBeacon'), false);
