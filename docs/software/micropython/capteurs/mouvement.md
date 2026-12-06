@@ -11,29 +11,11 @@ import TOCInline from '@theme/TOCInline';
 
 ## Lire l’accélération et la vitesse de rotation
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/mouvement/imu/main.py
 
-from steami import Accelerometer, Gyroscope
-
-accelerometre = Accelerometer()
-gyroscope = Gyroscope()
-
-if not accelerometre.begin():
-    print("Pas d'accéléromètre :", accelerometre.error())
-
-while True:
-    a = accelerometre.read()
-    r = gyroscope.read()
-    print(
-        "a = {:+.2f} {:+.2f} {:+.2f} g   rotation = {:+.0f} {:+.0f} {:+.0f} °/s".format(
-            a.x, a.y, a.z, r.x, r.y, r.z
-        )
-    )
-    if accelerometre.is_shaken():
-        print("Secousse !")
-    sleep_ms(200)
 ```
+
+**Dossier** : <LienSample id="mouvement/imu" />.
 
 `Accelerometer` donne l'accélération en g, et `Gyroscope` la vitesse de rotation autour de chaque axe, en degrés par seconde. `read()` renvoie les trois axes dans un `Vector` (`a.x`, `a.y` et `a.z`, ou `x, y, z = a`), et `x()`, `y()`, `z()` un seul axe. Carte posée à plat, écran vers le haut, z vaut environ −1 g et la rotation reste proche de 0.
 

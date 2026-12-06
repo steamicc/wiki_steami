@@ -11,27 +11,11 @@ import TOCInline from '@theme/TOCInline';
 
 ## Lire la charge, la tension et le courant
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/batterie/niveau/main.py
 
-from steami import Battery
-
-batterie = Battery()
-
-if batterie.begin():
-    while True:
-        print(
-            "{} %  {:.2f} V  {} mA{}".format(
-                batterie.percent(),
-                batterie.voltage(),
-                batterie.current(),
-                "  (en charge)" if batterie.is_charging() else "",
-            )
-        )
-        sleep(2)
-else:
-    print("Pas de jauge :", batterie.error())
 ```
+
+**Dossier** : <LienSample id="batterie/niveau" />.
 
 `percent()` donne la charge en %, `voltage()` la tension en volts et `current()` le courant moyen en mA, positif pendant la charge et négatif pendant la décharge. `is_charging()` vaut `True` quand le courant est positif.
 
