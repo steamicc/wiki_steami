@@ -136,9 +136,10 @@ function codeDuLien(lien) {
   return Buffer.from(valeur, 'base64url').toString('utf8');
 }
 
-test('lienVittascience : ouvre le mode code de vittascience.steami.cc', () => {
+test('lienVittascience : ouvre le mode code de l’interface STeaMi de vittascience.steami.cc', () => {
   const url = new URL(lienVittascience('print(1)\n'));
   assert.equal(url.origin, 'https://vittascience.steami.cc');
+  assert.equal(url.pathname, '/steami/');
   assert.equal(url.searchParams.get('mode'), 'code');
   assert.equal(`${url.origin}${url.pathname}${url.search}`, URL_VITTASCIENCE);
 });
