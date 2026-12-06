@@ -30,7 +30,7 @@ Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code Micro
 
 Le fichier se pilote avec deux classes de la bibliothèque, l'une posée sur l'autre :
 
-- `bridge = DaplinkBridge(I2C(1))` crée le **pont** : la liaison I²C avec le DAPLink, à l'adresse `0x3B`, sur le bus interne de la carte, `I2C(1)`. Il sait envoyer une commande, attendre que le DAPLink ait fini (registre d'état) et lire son registre d'erreur. Il sert aussi à `SteamiConfig`, qui lit la zone de configuration, et lit lui-même la release du firmware DAPLink. Ses fonctions sont décrites dans [DAPLink — DaplinkBridge](/docs/software/daplink#daplinkbridge).
+- `bridge = DaplinkBridge(I2C("I2CINT"))` crée le **pont** : la liaison I²C avec le DAPLink, à l'adresse `0x3B`, sur le bus interne de la carte, `I2C("I2CINT")`. Il sait envoyer une commande, attendre que le DAPLink ait fini (registre d'état) et lire son registre d'erreur. Il sert aussi à `SteamiConfig`, qui lit la zone de configuration, et lit lui-même la release du firmware DAPLink. Ses fonctions sont décrites dans [DAPLink — DaplinkBridge](/docs/software/daplink#daplinkbridge).
 - `flash = DaplinkFlash(bridge)` crée le driver du fichier, qui passe par ce pont. Sa création n'envoie rien au DAPLink : c'est la première commande qui révèle un pont absent, par une `OSError`.
 
 Les exemples utilisent ces fonctions du driver `DaplinkFlash` :
@@ -317,7 +317,7 @@ Dans tous les cas, la zone garde ce que le dernier test y a laissé.
 
 ```
 
-**Comment ça marche** : c'est l'équivalent du croquis Arduino [config_zone](../../arduino/exemples/daplink-flash#config_zone), avec les mêmes tests. Le programme n'utilise ni le driver `DaplinkFlash` ni les fonctions `clear_config()`, `write_config()` et `read_config()` du pont : il parle lui-même au DAPLink avec les fonctions `readfrom_mem()`, `writeto_mem()`, `writeto()` et `readfrom()` de `I2C(1)`, pour vérifier le firmware et non le driver. Ses propres fonctions `clear_config()`, `write_config()` et `read_config()` envoient CLEAR_CONFIG (`0x32`), WRITE_CONFIG (`0x30`) et READ_CONFIG (`0x31`), et `clear_flash()` envoie CLEAR_FLASH (`0x10`), sans vérifier le fichier ensuite. Le protocole est décrit sur la page [DAPLink](/docs/software/daplink#protocole-i2c).
+**Comment ça marche** : c'est l'équivalent du croquis Arduino [config_zone](../../arduino/exemples/daplink-flash#config_zone), avec les mêmes tests. Le programme n'utilise ni le driver `DaplinkFlash` ni les fonctions `clear_config()`, `write_config()` et `read_config()` du pont : il parle lui-même au DAPLink avec les fonctions `readfrom_mem()`, `writeto_mem()`, `writeto()` et `readfrom()` de `I2C("I2CINT")`, pour vérifier le firmware et non le driver. Ses propres fonctions `clear_config()`, `write_config()` et `read_config()` envoient CLEAR_CONFIG (`0x32`), WRITE_CONFIG (`0x30`) et READ_CONFIG (`0x31`), et `clear_flash()` envoie CLEAR_FLASH (`0x10`), sans vérifier le fichier ensuite. Le protocole est décrit sur la page [DAPLink](/docs/software/daplink#protocole-i2c).
 
 - Une écriture part en une trame de 32 octets : la commande, la position sur deux octets, le nombre d'octets, puis 28 octets au plus, complétés par des zéros. Plus de 28 octets lèvent une `ValueError` avant tout envoi.
 - Une lecture envoie la position sur deux octets, attend 100 ms, puis lit les 256 octets que le DAPLink a préparés à partir de cette position.

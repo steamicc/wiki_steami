@@ -101,7 +101,7 @@ Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur 
 
 ## Aller plus loin : les pilotes
 
-Chaque composant a son pilote dans micropython-steami-lib, inclus lui aussi dans le firmware. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, proximité, point de rosée… Tous suivent les mêmes [conventions](../conventions) : le constructeur prend le bus I²C interne, `I2C(1)`, puis des méthodes comme `temperature()`, `pressure_hpa()` ou `acceleration_g()`. Seul le pilote du microphone, `im34dt05`, n'est pas sur le bus I²C : son constructeur ne prend aucun paramètre.
+Chaque composant a son pilote dans micropython-steami-lib, inclus lui aussi dans le firmware. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, proximité, point de rosée… Tous suivent les mêmes [conventions](../conventions) : le constructeur prend le bus I²C interne, `I2C("I2CINT")`, puis des méthodes comme `temperature()`, `pressure_hpa()` ou `acceleration_g()`. Seul le pilote du microphone, `im34dt05`, n'est pas sur le bus I²C : son constructeur ne prend aucun paramètre.
 
 | Pilote                                                                                  | Composant                           | Releases      | Exemples                                                                                        |
 | --------------------------------------------------------------------------------------- | ----------------------------------- | ------------- | ----------------------------------------------------------------------------------------------- |
@@ -117,7 +117,7 @@ Chaque composant a son pilote dans micropython-steami-lib, inclus lui aussi dans
 
 Le README de chaque pilote, au lien de son nom, décrit toute son API.
 
-**Pilote créé ou pilote partagé.** Un pilote créé dans le programme, comme `BME280(I2C(1))`, ne reçoit pas les calibrations de la zone de configuration. Dans un programme qui utilise aussi les classes par fonction, il crée un second objet pour le même composant et peut défaire les réglages des classes : le constructeur de `ISM330DL` remet par exemple l'accéléromètre sur ±2 g, alors que `Accelerometer` l'a réglé sur ±8 g. Dans ce cas, prendre plutôt le **pilote partagé** des classes :
+**Pilote créé ou pilote partagé.** Un pilote créé dans le programme, comme `BME280(I2C("I2CINT"))`, ne reçoit pas les calibrations de la zone de configuration. Dans un programme qui utilise aussi les classes par fonction, il crée un second objet pour le même composant et peut défaire les réglages des classes : le constructeur de `ISM330DL` remet par exemple l'accéléromètre sur ±2 g, alors que `Accelerometer` l'a réglé sur ±8 g. Dans ce cas, prendre plutôt le **pilote partagé** des classes :
 
 ```python run
 from steami import Chip, Steami

@@ -154,7 +154,7 @@ Cette section s'adresse aux auteurs du wiki. Un bloc de code Python d'une page r
 ```python run
 from machine import I2C
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 print(i2c.scan())
 ```
 ````

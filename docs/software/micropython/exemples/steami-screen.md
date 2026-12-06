@@ -167,7 +167,7 @@ La console ne reçoit que la ligne de la release : l'exemple n'écrit rien. Si l
 
 ```
 
-**Comment ça marche** : le programme crée lui-même le driver `VL53L1X` sur le bus I²C interne, `I2C(1)`, sans passer par la classe `Distance` (voir [Distance](../capteurs/distance)). `sensor.read()` renvoie la distance en millimètres ; le driver attend au besoin la mesure suivante du capteur, si bien que l'écran change au rythme des mesures plutôt qu'au rythme de la pause de 30 ms. Quand le capteur ne donne pas de mesure à temps, `read()` lève une `OSError` : le programme s'arrête, après avoir effacé l'écran dans son bloc `finally`.
+**Comment ça marche** : le programme crée lui-même le driver `VL53L1X` sur le bus I²C interne, `I2C("I2CINT")`, sans passer par la classe `Distance` (voir [Distance](../capteurs/distance)). `sensor.read()` renvoie la distance en millimètres ; le driver attend au besoin la mesure suivante du capteur, si bien que l'écran change au rythme des mesures plutôt qu'au rythme de la pause de 30 ms. Quand le capteur ne donne pas de mesure à temps, `read()` lève une `OSError` : le programme s'arrête, après avoir effacé l'écran dans son bloc `finally`.
 
 - `dist_to_color()` choisit la couleur selon la distance, et `dist_to_arc_width()` l'épaisseur : `screen.u(5 + ratio * 12)`, avec `ratio` qui va de 1 tout contre le capteur à 0 à 500 mm et au-delà. L'anneau fait ainsi de 5 à 17 pixels d'épaisseur sur l'écran de 128, de 9 à 31 sur celui de 240.
 - `gauge(dist, min_val=0, max_val=500, color=…, arc_width=…)` trace l'anneau et ses deux bornes. La partie remplie couvre la fraction `dist / 500` de l'anneau, ramenée entre 0 et 1.
@@ -189,7 +189,7 @@ Si le magnétomètre ne répond pas, le programme s'arrête sur une `OSError` d�
 
 ```
 
-**Comment ça marche** : le programme crée lui-même le driver `LIS2MDL` sur le bus I²C interne, `I2C(1)`, sans passer par la classe `Compass`. Le driver mesure le champ magnétique 10 fois par seconde, son réglage par défaut.
+**Comment ça marche** : le programme crée lui-même le driver `LIS2MDL` sur le bus I²C interne, `I2C("I2CINT")`, sans passer par la classe `Compass`. Le driver mesure le champ magnétique 10 fois par seconde, son réglage par défaut.
 
 - `calibrate_minmax_2d()` fait 300 mesures, séparées par une pause de 20 ms, et retient le minimum et le maximum des axes X et Y, ceux du plan de la carte. Leur milieu est le décalage dû au champ propre de la carte, qui tourne avec elle alors que le champ terrestre garde sa direction ; les deux axes reçoivent la même échelle, la moyenne de leurs deux demi-écarts. Pendant ce temps, le programme est bloqué. La calibration reste dans le driver, en mémoire vive, et se perd à l'arrêt du programme : rien n'est écrit dans la carte, et la calibration `cm` enregistrée dans la zone de configuration n'est pas appliquée, puisque le programme n'utilise pas la couche `steami`.
 - `set_heading_filter(0.2)` lisse le cap : chaque nouvelle lecture compte pour 20 % dans le cap affiché, ce qui calme l'aiguille d'une carte immobile mais la fait suivre une rotation avec un peu de retard.

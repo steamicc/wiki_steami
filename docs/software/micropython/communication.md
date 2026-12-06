@@ -177,7 +177,7 @@ La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la ca
 
 ### Bus interne (I2C1)
 
-Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la couche `steami` l'ouvrent elles-mêmes, et `Steami.i2c()` renvoie ce même bus : un programme qui crée aussi un driver doit lui passer `Steami.i2c()`, plutôt qu'un second `I2C(1)`.
+Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la couche `steami` l'ouvrent elles-mêmes, et `Steami.i2c()` renvoie ce même bus : un programme qui crée aussi un driver doit lui passer `Steami.i2c()`, plutôt qu'un second `I2C("I2CINT")`.
 
 Ce programme affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
 
@@ -257,7 +257,7 @@ Ce programme cherche les modules branchés sur l'I2C3 :
 ```python run
 from machine import I2C
 
-i2c = I2C(3)  # ou I2C("I2CEXT")
+i2c = I2C("I2CEXT")  # ou I2C(3)
 addresses = i2c.scan()
 print("Modules :", [hex(address) for address in addresses])
 ```
@@ -272,7 +272,7 @@ from time import sleep
 from bme280 import BME280
 from machine import I2C
 
-sensor = BME280(I2C(3), address=0x77)  # 0x76 si le module le permet
+sensor = BME280(I2C("I2CEXT"), address=0x77)  # 0x76 si le module le permet
 
 while True:
     temperature, pressure, humidity = sensor.read_one_shot()

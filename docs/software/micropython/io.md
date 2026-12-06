@@ -282,8 +282,8 @@ Les exemples du driver `mcp23009e` qui créent l'expandeur avec `MCP23009E(..., 
 
 Deux autres exemples du driver :
 
-- [`music_player.py`](./exemples/mcp23009e#musicplayer) crée l'expandeur avec `MCP23009E(I2C(1), ...)`, puis fait jouer au buzzer, par `steami.tone()`, une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
-- [`i2c_scan.py`](./exemples/mcp23009e#i2c_scan) remet l'expandeur à zéro par sa broche `RST_EXPANDER`, sans créer de pilote, puis cherche les composants qui répondent sur le bus I²C interne, `I2C(1)`, et sur le bus externe `I2C(3)` (connecteurs STEMMA/Qwiic et broches P19/P20) : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
+- [`music_player.py`](./exemples/mcp23009e#musicplayer) crée l'expandeur avec `MCP23009E(I2C("I2CINT"), ...)`, puis fait jouer au buzzer, par `steami.tone()`, une courte mélodie de jeu vidéo à chaque appui sur une flèche du D-PAD : UP pour Tetris, DOWN pour Mario, LEFT pour Zelda, RIGHT pour Pokémon ([MusicPlayer](../arduino/exemples/mcp23009e#musicplayer) en Arduino) ;
+- [`i2c_scan.py`](./exemples/mcp23009e#i2c_scan) remet l'expandeur à zéro par sa broche `RST_EXPANDER`, sans créer de pilote, puis cherche les composants qui répondent sur le bus I²C interne, `I2C("I2CINT")`, et sur le bus externe `I2C("I2CEXT")` (connecteurs STEMMA/Qwiic et broches P19/P20) : la console donne l'adresse de chacun, en hexadécimal et en décimal, et signale 0x20, l'adresse de l'expandeur MCP23009E.
 
 Exemples à essayer sur la carte : [Exemples MCP23009E](./exemples/mcp23009e).
 
