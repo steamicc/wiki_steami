@@ -242,3 +242,109 @@ test('compilé par MDX : le bloc coloré puis <EssayerMicroPython>', async () =>
   assert.match(sortie, /code: "print\(\\"é\\"\)"/);
   assert.match(sortie, /confirmation: "Remplace l’heure"/);
 });
+
+// --- Programmes de micropython-steami-sample ---------------------------------
+
+const SAMPLE = '.external/micropython-steami-sample/examples';
+const MAIN = `"""Fait clignoter la LED.\n\nDescription.\n"""\n\nimport led\nled.on()\n`;
+
+function racineSample() {
+  const racine = creerRacine();
+  const ecrire = (relatif, contenu) => {
+    const absolu = path.join(racine, relatif);
+    fs.mkdirSync(path.dirname(absolu), { recursive: true });
+    fs.writeFileSync(absolu, contenu);
+  };
+  ecrire(`${SAMPLE}/activites/seul/main.py`, MAIN);
+  ecrire(`${SAMPLE}/activites/avec-annexes/main.py`, MAIN);
+  ecrire(`${SAMPLE}/activites/avec-annexes/zeta.py`, 'Z = 1\n');
+  ecrire(`${SAMPLE}/activites/avec-annexes/alpha.py`, 'A = "é"\n');
+  ecrire(`${SAMPLE}/activites/avec-annexes/README.md`, '# pas du Python\n');
+  ecrire(`${SAMPLE}/activites/gros/main.py`, 'x = 1\n');
+  // 4 annexes de 6 144 octets (12 blocs) + main.py (1 bloc) : 25 088 octets > seuil.
+  for (const n of [1, 2, 3, 4])
+    ecrire(`${SAMPLE}/activites/gros/m${n}.py`, `# ${'a'.repeat(6000)}\n`);
+  return racine;
+}
+
+function pageSample(racine, id, meta) {
+  const bloc = {
+    lang: 'python',
+    meta: `file=${SAMPLE}/${id}/main.py${meta ? ` ${meta}` : ''}`,
+    value: '',
+  };
+  return page(racine, bloc);
+}
+
+test('sample : bouton sans run, docstring retirée, pas de fichiers sans annexe', () => {
+  const racine = racineSample();
+  const enfants = transformer(pageSample(racine, 'activites/seul'));
+  assert.equal(enfants.length, 2);
+  assert.equal(enfants[0].value, 'import led\nled.on()');
+  const a = attributs(enfants[1]);
+  assert.equal(a.code, 'import led\nled.on()');
+  assert.equal(a.fichiers, undefined);
+  assert.equal(enfants[0].meta, undefined);
+});
+
+test('sample : annexes automatiques, .py triés par nom, main.py et autres fichiers exclus, annexes entières', () => {
+  const racine = racineSample();
+  const enfants = transformer(pageSample(racine, 'activites/avec-annexes'));
+  assert.deepEqual(JSON.parse(attributs(enfants[1]).fichiers), [
+    { nom: 'alpha.py', contenu: 'A = "é"\n' },
+    { nom: 'zeta.py', contenu: 'Z = 1\n' },
+  ]);
+});
+
+test('sample : confirm= garde son fonctionnement', () => {
+  const racine = racineSample();
+  const enfants = transformer(pageSample(racine, 'activites/seul', 'confirm="Efface tout"'));
+  assert.equal(attributs(enfants[1]).confirmation, 'Efface tout');
+});
+
+test('sample : norun → pas de bouton, docstring tout de même retirée', () => {
+  const racine = racineSample();
+  const enfants = transformer(pageSample(racine, 'activites/seul', 'norun'));
+  assert.equal(enfants.length, 1);
+  assert.equal(enfants[0].value, 'import led\nled.on()');
+});
+
+test('sample : files= explicite → erreur, même avec norun', () => {
+  const racine = racineSample();
+  for (const meta of ['files=.external/samples/pins.py', 'norun files=.external/samples/pins.py']) {
+    assert.throws(
+      () => transformer(pageSample(racine, 'activites/seul', meta)),
+      /files= est interdit/,
+    );
+  }
+});
+
+test('sample : au-delà du seuil sur /ram → erreur claire ; norun passe', () => {
+  const racine = racineSample();
+  assert.throws(
+    () => transformer(pageSample(racine, 'activites/gros')),
+    (e) =>
+      e.message.includes('activites/gros/main.py') &&
+      e.message.includes('25088') &&
+      e.message.includes('norun'),
+  );
+  assert.equal(transformer(pageSample(racine, 'activites/gros', 'norun')).length, 1);
+});
+
+test('sample : dossier absent → erreur invitant au prebuild', () => {
+  const racine = racineSample();
+  assert.throws(
+    () => transformer(pageSample(racine, 'activites/absent')),
+    /introuvable|not found/i,
+  );
+});
+
+test('placeSurRam : blocs de 512 octets par fichier, taille en UTF-8', () => {
+  const { placeSurRam, SEUIL_RAM_OCTETS } = remarkMicropythonRun;
+  assert.equal(placeSurRam('', []), 0);
+  assert.equal(placeSurRam('a'.repeat(512), []), 512);
+  assert.equal(placeSurRam('a'.repeat(513), [{ contenu: 'b' }]), 1536);
+  assert.equal(placeSurRam('é'.repeat(256), []), 512);
+  assert.equal(placeSurRam('é'.repeat(257), []), 1024);
+  assert.equal(SEUIL_RAM_OCTETS, 24576);
+});
