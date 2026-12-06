@@ -1,0 +1,9 @@
+bq27441/battery-logger
+bq27441/charging-monitor
+bq27441/low-battery-alert
+bq27441/tamagotchi
+imp34dt05/sound-logger
+imp34dt05/voice-activity-detector
+vl53l1x/parking-sensor
+vl53l1x/proximity-alert
+vl53l1x/radar-screen
