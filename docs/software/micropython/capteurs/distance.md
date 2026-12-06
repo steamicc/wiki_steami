@@ -39,7 +39,7 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 
 ```
 
-`read()` renvoie la distance en millimètres ; ce programme l'affiche en continu. Les autres exemples du pilote réagissent à cette distance :
+`read()` renvoie la distance en millimètres ; ce programme l'affiche en continu. Les autres exemples, ceux du pilote et ceux du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), réagissent à cette distance :
 
 - [`proximity_alert.py`](../exemples/vl53l1x#proximityalarm) fait sonner le buzzer quand un objet s'approche ;
 - [`parking_sensor.py`](../exemples/vl53l1x#parkingsensor) bipe de plus en plus vite quand un objet s'approche, comme un radar de recul : une pause de 700 ms entre deux bips à 200 mm, de 10 ms à 10 mm, et le silence au-delà de 200 mm. C'est l'équivalent du croquis Arduino [ParkingSensor](../../arduino/exemples/vl53l1x#parkingsensor) ;
