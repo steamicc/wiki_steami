@@ -124,7 +124,7 @@ L'annonce est émise pendant la série, comme dans le programme MicroPython.
 
 ## Consommation du scan et des annonces BLE {#battery-ble-scan-adv}
 
-Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, radio au repos ; S, pendant une écoute (scan actif) de 20 s ; A, pendant une annonce non connectable, toutes les 150 ms, qui envoie une valeur aléatoire de 0 à 100. S et A commencent par 2 s de stabilisation. L'annonce porte le nom complet de la carte, puis une donnée fabricant de 2 octets, comme en MicroPython.
+Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, radio au repos ; S, pendant une écoute (scan actif), arrêtée à la fin de la série ; A, pendant une annonce non connectable, toutes les 150 ms, qui envoie une valeur aléatoire de 0 à 100. S et A commencent par 2 s de stabilisation. L'annonce porte le nom complet de la carte, puis une donnée fabricant de 2 octets, comme en MicroPython.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). Pour que l'écoute reçoive quelque chose, d'autres cartes qui font tourner cette activité, en Arduino ou en MicroPython.
 

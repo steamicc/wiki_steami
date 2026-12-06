@@ -108,7 +108,7 @@ Le programme tourne le capteur à ultrason de −90° à +90° (7 angles) avec l
 
 ## Banc de test complet {#robot-ks4034f-complete}
 
-Un module de tests des moteurs, des mouvements, des LED, du servomoteur, des capteurs de ligne et du capteur à ultrason, et deux démonstrations de 20 s chacune : évitement d'obstacles et suivi de ligne. Lancé, le programme affiche le mode d'emploi, puis exécute `run_all_tests(robot)`, où seul le test du servomoteur est actif, les autres étant en commentaire. Les autres fonctions s'appellent depuis le REPL, robot branché à l'ordinateur. Pour que `main` et le pilote `ks4034f` soient importables au REPL, monter le dossier de l'exemple avant d'ouvrir le REPL, ou copier les fichiers sur la carte (`mpremote cp main.py ks4034f.py servo.py :`, puis `mpremote repl`) :
+Un module de tests des moteurs, des mouvements, des LED, du servomoteur, des capteurs de ligne et du capteur à ultrason, et deux démonstrations de 20 s chacune : évitement d'obstacles et suivi de ligne. Lancé, le programme affiche le mode d'emploi, puis exécute `run_all_tests(robot)`, qui enchaîne les six tests (environ 45 s, robot à l'arrêt entre deux tests). Les autres fonctions s'appellent depuis le REPL, robot branché à l'ordinateur. Pour que `main` et le pilote `ks4034f` soient importables au REPL, monter le dossier de l'exemple avant d'ouvrir le REPL, ou copier les fichiers sur la carte (`mpremote cp main.py ks4034f.py servo.py :`, puis `mpremote repl`) :
 
 ```bash
 cd examples/activites/robot-ks4034f-complete
@@ -128,7 +128,7 @@ Les fonctions sont `tester_moteurs`, `tester_mouvements`, `tester_leds`, `tester
 
 **Matériel** : une carte (V1a, V1b ou V1c) et le robot KS4034F avec ses piles, branché à l'ordinateur par le câble USB.
 
-**Ce qu'on observe** : au lancement, la console affiche le mode d'emploi, puis le test du servomoteur. Ctrl+C interrompt un test ou une démonstration (`Interruption par l'utilisateur`).
+**Ce qu'on observe** : au lancement, la console affiche le mode d'emploi, puis les six tests : chaque roue tourne dans un sens puis dans l'autre, le robot enchaîne avance, recul et virages, les LED clignotent, la tourelle balaie, puis la console donne les capteurs de ligne et la distance. Laisser de la place autour du robot : il roule pendant le test des mouvements. Ctrl+C interrompt un test ou une démonstration (`Interruption par l'utilisateur`).
 
 ```python file=.external/micropython-steami-sample/examples/activites/robot-ks4034f-complete/main.py
 
