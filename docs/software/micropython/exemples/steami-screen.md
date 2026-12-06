@@ -19,7 +19,7 @@ Sur cette page :
 
 Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les douze exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki. Ils écrivent leurs messages en anglais. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)).
+Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki, sauf `station_env.py`, un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), que le lien **Dossier** sous son code ouvre. Ils écrivent leurs messages en anglais, sauf ce dernier, écrit en français. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Essayer le code MicroPython sur la carte](../essayer)).
 
 La bibliothèque Arduino n'a pas de page d'exemples à part pour l'écran : ses exemples d'écran, **Drawing** et ceux dont le nom commence par **Screen**, sont sur la page [STEAMI_BOARD](../../arduino/exemples/steami-board), avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque section ci-dessous renvoie à l'exemple Arduino qui dessine le même écran ou s'en rapproche. La page [Écran](../ecran) présente les mêmes fonctions une à une, avec des programmes plus courts.
 
@@ -120,34 +120,36 @@ Le programme lit la charge une seule fois par tour : le nombre et la barre vienn
 
 ## `station_env.py` {#screencomfort}
 
-**Ce qu'on observe** : une station de confort sur un seul écran. Une jauge en anneau, ouverte en bas, suit le bord de l'écran, de `0` à `50` : elle se remplit en proportion de la température, dans une couleur qui dépend du confort. À l'intérieur, `CLIMATE` en gris en haut, la température au centre, par exemple `23.4`, avec `C` en dessous, puis deux lignes en gris foncé en bas : l'humidité et la pression, par exemple `H:45%  P:1008hPa`, et le verdict du confort. L'image est refaite chaque seconde. La console écrit au démarrage `Climate station started` et `Press Ctrl+C to exit.`, puis chaque seconde les trois mesures, par exemple `T:23.4C  H:45.2%  P:1008hPa`.
+**Ce qu'on observe** : une station de confort sur un seul écran. Une jauge en anneau, ouverte en bas, suit le bord de l'écran, de `0` à `50` : elle se remplit en proportion de la température, dans une couleur qui dépend du confort. À l'intérieur, `CLIMAT` en gris en haut, la température au centre, par exemple `23.4`, avec `C` en dessous, puis deux lignes en gris foncé en bas : l'humidité et la pression, par exemple `H:45%  P:1008hPa`, et le verdict du confort. L'image est refaite chaque seconde. La console écrit au démarrage `Station climat démarrée` et `Ctrl-C pour arrêter.`, puis chaque seconde les trois mesures, par exemple `T:23.4C  H:45.2%  P:1008hPa`.
 
 Le verdict et la couleur de la jauge suivent ces règles, dans cet ordre :
 
-| Verdict  | Couleur de la jauge | Condition                                                                       |
-| -------- | ------------------- | ------------------------------------------------------------------------------- |
-| `IDEAL`  | vert                | température de 18 à 26 °C, humidité de 40 à 60 % et pression de 1000 à 1025 hPa |
-| `HOT`    | rouge               | sinon, température au-dessus de 30 °C ou humidité au-dessus de 75 %             |
-| `COLD`   | gris                | sinon, température sous 15 °C ou humidité sous 25 %                             |
-| `LOW P`  | gris                | sinon, pression sous 1000 hPa                                                   |
-| `HIGH P` | gris clair          | sinon, pression au-dessus de 1025 hPa                                           |
-| `OK`     | blanc               | dans les autres cas                                                             |
+| Verdict   | Couleur de la jauge | Condition                                                                       |
+| --------- | ------------------- | ------------------------------------------------------------------------------- |
+| `IDEAL`   | vert                | température de 18 à 26 °C, humidité de 40 à 60 % et pression de 1000 à 1025 hPa |
+| `CHAUD`   | rouge               | sinon, température au-dessus de 30 °C ou humidité au-dessus de 75 %             |
+| `FROID`   | gris                | sinon, température sous 15 °C ou humidité sous 25 %                             |
+| `P BASSE` | gris                | sinon, pression sous 1000 hPa                                                   |
+| `P HAUTE` | gris clair          | sinon, pression au-dessus de 1025 hPa                                           |
+| `OK`      | blanc               | dans les autres cas                                                             |
 
 La pression lue est celle du lieu, et non celle ramenée au niveau de la mer : près du niveau de la mer, elle baisse d'environ 1 hPa tous les 8 m. Dès quelques dizaines de mètres d'altitude, elle peut donc rester sous 1000 hPa même par beau temps, et le verdict ne jamais valoir `IDEAL`.
 
-Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé ; l'écran affiche alors `CLIMATE`, `--` au-dessus de `C` et `no sensor value` en bas, sans jauge, et la console n'écrit plus de mesures. Au clic sur **Arrêter**, le programme écrit `Climate station stopped.` et efface l'écran.
+Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé ; l'écran affiche alors `CLIMAT`, `--` au-dessus de `C` et `pas de mesure` en bas, sans jauge, et la console n'écrit plus de mesures. Au clic sur **Arrêter**, le programme écrit `Station climat arrêtée.` et efface l'écran.
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/station_env.py
+```python file=.external/micropython-steami-sample/examples/steami-screen/station-env/main.py
 
 ```
 
-**Comment ça marche** : `Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../capteurs/environnement)). Chaque `read()` renvoie `nan` quand sa mesure manque : `draw_missing()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `draw_screen()` dessine l'écran :
+**Dossier** : <LienSample id="steami-screen/station-env" />.
+
+**Comment ça marche** : `Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../capteurs/environnement)). Chaque `read()` renvoie `nan` quand sa mesure manque : `dessiner_absence()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `dessiner()` dessine l'écran :
 
 - `gauge(int(temp), min_val=0, max_val=50, color=color)` trace l'anneau de 270° près du bord, avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts. Le fond de l'anneau est gris foncé ; la partie remplie, dans la couleur du verdict, couvre la fraction `int(temp) / 50` de l'anneau : la température y compte en degrés entiers, tronquée. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
 - `value("{:.1f}".format(temp), unit="C")` écrit un texte déjà formaté, avec un chiffre après le point.
 - `subtitle(…, label)` écrit les deux lignes du bas, en gris foncé (`DARK`) par défaut : seule la jauge prend la couleur du verdict.
 
-`comfort_label()` renvoie le verdict et sa couleur, en testant les règles du tableau dans l'ordre : `HOT` ne s'affiche que si les conditions d'`IDEAL` ne sont pas toutes remplies. Sur une V1a ou une V1b, la partie remplie de la jauge est éclaircie au besoin pour rester visible sur le fond gris foncé.
+`verdict_confort()` renvoie le verdict et sa couleur, en testant les règles du tableau dans l'ordre : `HOT` ne s'affiche que si les conditions d'`IDEAL` ne sont pas toutes remplies. Sur une V1a ou une V1b, la partie remplie de la jauge est éclaircie au besoin pour rester visible sur le fond gris foncé.
 
 L'exemple Arduino le plus proche est [ScreenComfort](../../arduino/exemples/steami-board#screencomfort), qui affiche la température et l'humidité côte à côte et un verdict `Comfortable` ou `Uncomfortable`. [WeatherStation](../../arduino/exemples/steami-board#weatherstation) montre aussi la température, l'humidité et la pression, chacune sur sa page.
 

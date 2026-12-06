@@ -18,7 +18,12 @@ Un accéléromètre immobile ne mesure pas 0 : il ressent le support qui l'empê
 
 Le composant monté sur la carte est l'ISM330DLC de STMicroelectronics (référence ISM330DLCTR) ; la bibliothèque l'appelle ISM330DL. Il est monté sur les trois releases de la carte, la **V1c** comme les **V1a et V1b** (voir [Révisions de la carte](/docs/hardware/revisions)) : les six exemples de cette page marchent sur toutes les cartes. Trois d'entre eux dessinent sur l'écran avec `steami.Screen`, qui choisit l'écran de la release : l'écran rond GC9A01 de 240 × 240 pixels, en couleurs, sur la V1c, l'écran SSD1327 de 128 × 128 pixels, en niveaux de gris, sur les V1a et V1b. Les caractéristiques du composant, sa fiche technique et son schéma sont sur la page [Accéléromètre / Gyroscope — ISM330DLC](/docs/hardware/main-components/sensors/ism330dlc).
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ism330dl/examples`}><code>lib/ism330dl/examples</code></a>. Ils écrivent leurs messages en anglais. Les trois premiers n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Mouvement](../capteurs/mouvement) donne la façon la plus simple de lire le mouvement, avec les classes `Accelerometer` et `Gyroscope` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
+Cette page présente deux familles d'exemples :
+
+- les trois premiers, `basic_read.py`, `static_orientation.py` et `motion_orientation.py`, sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ism330dl/examples`}><code>lib/ism330dl/examples</code></a>. Ils écrivent leurs messages en anglais et n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne ;
+- les trois jeux et le niveau à bulle, `spirit_level.py`, `maze_game.py` et `falling_blocks.py`, sont des programmes du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), chacun dans son dossier, que le lien **Dossier** sous son code ouvre. Ils sont écrits en français, avec la couche `steami` pour l'écran et les boutons.
+
+La page [Mouvement](../capteurs/mouvement) donne la façon la plus simple de lire le mouvement, avec les classes `Accelerometer` et `Gyroscope` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
 
 Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Aucun ne modifie la carte de façon durable, et aucun ne s'arrête de lui-même : tous tournent jusqu'à un clic sur **Arrêter**.
 
@@ -110,53 +115,69 @@ Le programme lit le gyroscope toutes les 200 ms et écrit une ligne à chaque le
 
 ## `spirit_level.py` {#spiritlevel}
 
-**Ce qu'on observe** : un niveau à bulle numérique. La console écrit un titre, `Spirit Level`, puis `Calibrating... keep the board flat and still.` : pendant une seconde, la carte doit rester posée à plat, immobile. La console écrit ensuite le décalage mesuré, sous la forme `Offset: ax=-0.031g, ay=-0.012g`, puis les deux lignes `Tilt the board to move the bubble.` et `Press Ctrl+C to exit.` L'écran montre une croix au centre, un carré autour du centre et une bulle ronde. Pencher la carte déplace la bulle ; d'après le commentaire de l'exemple, elle va vers le côté le plus haut, comme la bulle d'air d'un niveau. Quand la carte revient à plat, la bulle se place dans le carré et le fond passe du noir au gris foncé.
+**Ce qu'on observe** : un niveau à bulle numérique. La console écrit un titre, `Niveau à bulle`, puis `Calibration... garder la carte à plat et immobile.` : pendant une seconde, la carte doit rester posée à plat, immobile. La console écrit ensuite le décalage mesuré, sous la forme `Décalage : ax=-0.031 g, ay=-0.012 g`, puis les deux lignes `Incliner la carte pour déplacer la bulle.` et `Ctrl-C pour arrêter.` L'écran montre une croix au centre, un carré autour du centre et une bulle ronde. Pencher la carte déplace la bulle ; d'après le commentaire de l'exemple, elle va vers le côté le plus haut, comme la bulle d'air d'un niveau. Quand la carte revient à plat, la bulle se place dans le carré et le fond passe du noir au gris foncé.
 
-```python file=.external/micropython-steami-lib/lib/ism330dl/examples/spirit_level.py
+```python file=.external/micropython-steami-sample/examples/ism330dl/spirit-level/main.py
 
 ```
+
+**Dossier** : <LienSample id="ism330dl/spirit-level" />.
 
 **Comment ça marche** : au démarrage, le programme fait la moyenne de 20 lectures de l'accélération, à 50 ms d'intervalle, sur les axes x et y. Cette moyenne est le décalage de la carte au repos ; chaque lecture suivante le retranche. Le « à plat » du niveau est donc la position de la carte au démarrage : sur une table penchée, la bulle se centre sur la pente de la table. C'est une calibration propre au programme, oubliée à son arrêt ; elle n'a rien à voir avec celle de la zone de configuration.
 
-La carte est jugée à plat quand x et y restent tous deux à moins de 0,05 g, soit une pente de 3° environ. La bulle s'écarte du centre en proportion de l'accélération, limitée à ±1 g : 1 g la porte à 50 pixels du centre sur l'écran de 128 pixels. Le programme échange les axes x et y et change le signe de y pour que la bulle suive l'orientation de l'écran. Toutes les distances sont écrites pour un écran de 128 pixels et mises à l'échelle par `screen.u()` : sur l'écran de 240 pixels de la V1c, la bulle mesure 15 pixels de rayon et s'écarte de 93 pixels au plus, et `screen.k` double l'épaisseur des traits. Le gris du fond est `(68, 68, 68)`, le niveau 4 sur 15 de l'écran SSD1327 des V1a et V1b.
+<!-- cspell:disable-next-line -->
 
-L'écran est redessiné en entier toutes les 20 ms environ, plus le temps du dessin : effacé, puis la croix, le carré et la bulle. `screen.begin()`, appelé tout au début, réserve la mémoire de l'image avant que le reste du programme n'en occupe.
+La carte est jugée à plat quand x et y restent tous deux à moins de 0,05 g, soit une pente de 3° environ. La bulle s'écarte du centre en proportion de l'accélération, limitée à ±1 g : 1 g la porte à 50 pixels du centre sur l'écran de 128 pixels. Le programme échange les axes x et y et change le signe de y pour que la bulle suive l'orientation de l'écran. Toutes les distances sont écrites pour un écran de 128 pixels et mises à l'échelle par `ecran.u()` : sur l'écran de 240 pixels de la V1c, la bulle mesure 15 pixels de rayon et s'écarte de 93 pixels au plus, et `ecran.k` double l'épaisseur des traits. Le gris du fond est `(68, 68, 68)`, le niveau 4 sur 15 de l'écran SSD1327 des V1a et V1b.
 
-À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Spirit level stopped.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille avec `power_off()`.
+<!-- cspell:disable-next-line -->
+
+L'écran est redessiné en entier toutes les 20 ms environ, plus le temps du dessin : effacé, puis la croix, le carré et la bulle. `ecran.begin()`, appelé tout au début, réserve la mémoire de l'image avant que le reste du programme n'en occupe.
+
+À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Niveau à bulle arrêté.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille avec `power_off()`.
 
 ## `maze_game.py` {#mazegame}
 
-**Ce qu'on observe** : un jeu de labyrinthe. La console écrit `Maze game starting...`. L'écran affiche `MAZE GAME`, un visage souriant et `Tilt to play!` pendant deux secondes, puis un labyrinthe de 11 × 11 cases : les murs en gris clair, le joueur en cercle blanc dans le coin en haut à gauche, l'arrivée en cercle gris dans le coin opposé. Pencher la carte déplace le joueur d'une case à la fois, tant qu'aucun mur ne bloque. Le titre en haut de l'écran compte les pas, `S:` suivi du nombre de pas joués, et donne le plus court chemin, `B:` suivi de sa longueur. À l'arrivée, l'écran affiche `YOU WIN!`, le score en points, le nombre de pas et le meilleur possible, pendant cinq secondes ; un nouveau labyrinthe commence ensuite.
+**Ce qu'on observe** : un jeu de labyrinthe. La console écrit `Le labyrinthe démarre...`. L'écran affiche `LABYRINTHE`, un visage souriant et `Incliner !` pendant deux secondes, puis un labyrinthe de 11 × 11 cases : les murs en gris clair, le joueur en cercle blanc dans le coin en haut à gauche, l'arrivée en cercle gris dans le coin opposé. Pencher la carte déplace le joueur d'une case à la fois, tant qu'aucun mur ne bloque. Le titre en haut de l'écran compte les pas, `P:` suivi du nombre de pas joués, et donne le plus court chemin, `M:` suivi de sa longueur. À l'arrivée, l'écran affiche `GAGNE !`, le score en points, `Pas :` suivi du nombre de pas et `Meilleur :` suivi du meilleur nombre possible, pendant cinq secondes ; un nouveau labyrinthe commence ensuite.
 
-```python file=.external/micropython-steami-lib/lib/ism330dl/examples/maze_game.py
+```python file=.external/micropython-steami-sample/examples/ism330dl/maze-game/main.py
 
 ```
 
-**Comment ça marche** : le labyrinthe est tiré au hasard à chaque partie par un **parcours en profondeur** (_recursive backtracker_) : partant d'une case, le programme creuse un passage vers une case voisine pas encore visitée, choisie au hasard, et revient en arrière quand il n'y en a plus. Le labyrinthe obtenu est parfait : entre deux cases, il existe un seul chemin sans détour. L'algorithme de **Dijkstra** en calcule ensuite la longueur, du départ à l'arrivée : c'est le nombre affiché après `B:`.
+**Dossier** : <LienSample id="ism330dl/maze-game" />.
+
+**Comment ça marche** : le labyrinthe est tiré au hasard à chaque partie par un **parcours en profondeur** (_recursive backtracker_) : partant d'une case, le programme creuse un passage vers une case voisine pas encore visitée, choisie au hasard, et revient en arrière quand il n'y en a plus. Le labyrinthe obtenu est parfait : entre deux cases, il existe un seul chemin sans détour. L'algorithme de **Dijkstra** en calcule ensuite la longueur, du départ à l'arrivée : c'est le nombre affiché après `M:`.
 
 Toutes les 200 ms, `read_direction()` lit l'accélération et retient l'axe le plus penché, x ou y, s'il dépasse 0,3 g, soit une pente de 17° environ ; en dessous, le joueur ne bouge pas. Le signe de x est inversé, pour que pencher la carte vers le bord que le driver appelle haut (`TOP_EDGE_DOWN`) fasse monter le joueur. Chaque pas réussi compte, retours en arrière compris. Le score vaut 1000 points si le joueur n'a pas fait plus de pas que le plus court chemin, sinon 1000 × (plus court chemin / pas joués) : deux fois plus de pas que nécessaire donnent 500 points.
 
-La taille des cases est calculée pour que les quatre coins du labyrinthe restent dans l'écran rond : 7 pixels sur l'écran de 128 pixels, 14 pixels sur celui de la V1c. Le titre est écrit par `screen.title()`, l'écran de départ et celui de la victoire par `screen.face()`, `screen.value()` et `screen.subtitle()` (voir [Écran](../ecran)).
+<!-- cspell:disable-next-line -->
 
-À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Maze game stopped.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille.
+La taille des cases est calculée pour que les quatre coins du labyrinthe restent dans l'écran rond : 7 pixels sur l'écran de 128 pixels, 14 pixels sur celui de la V1c. Le titre est écrit par `ecran.title()`, l'écran de départ et celui de la victoire par `ecran.face()`, `ecran.value()` et `ecran.subtitle()` (voir [Écran](../ecran)).
+
+À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Labyrinthe arrêté.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille.
 
 ## `falling_blocks.py` {#fallingblocks}
 
-**Ce qu'on observe** : un jeu de pièces qui tombent. L'écran affiche `FALLING BLOCKS` et les commandes : `Tilt=move` (pencher pour déplacer), `Shake=rot` (secouer pour tourner), `B=rot`, `A=drop`, puis `A to start`. Un appui sur le bouton A lance la partie. Des pièces de quatre carrés tombent dans une grille de 10 × 20 cases ; pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Une silhouette grise montre où la pièce va se poser. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score (`SCR`), le niveau (`LVL`), le nombre de lignes (`LNS`) et la pièce suivante (`NXT`). Quand une nouvelle pièce n'a plus la place d'entrer, l'écran affiche `GAME`, `OVER`, le score et `B=restart` : B relance une partie. Ce programme n'écrit rien dans la console.
+<!-- cspell:disable-next-line -->
 
-```python file=.external/micropython-steami-lib/lib/ism330dl/examples/falling_blocks.py
+**Ce qu'on observe** : un jeu de pièces qui tombent. L'écran affiche `BLOCS TOMBANTS` et les commandes : `Pencher=bouger` (pencher pour déplacer), `Secouer=tourner` (secouer pour tourner), `B=tourner`, `A=lacher`, puis `A pour jouer`. Un appui sur le bouton A lance la partie. Des pièces de quatre carrés tombent dans une grille de 10 × 20 cases ; pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Une silhouette grise montre où la pièce va se poser. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score (`PTS`), le niveau (`NIV`), le nombre de lignes (`LIG`) et la pièce suivante (`SUI`). Quand une nouvelle pièce n'a plus la place d'entrer, l'écran affiche `FIN DE`, `PARTIE`, le score (`PTS:`) et `B=rejouer` : B relance une partie. Ce programme n'écrit rien dans la console.
+
+```python file=.external/micropython-steami-sample/examples/ism330dl/falling-blocks/main.py
 
 ```
+
+**Dossier** : <LienSample id="ism330dl/falling-blocks" />.
 
 **Comment ça marche** : à chaque tour de boucle, environ toutes les 30 ms plus le temps du dessin, le programme lit l'accélération une fois et s'en sert de deux façons :
 
 - **Pencher** : si l'axe y dépasse +0,35 g, soit une pente de 20° environ, la pièce va d'une colonne à droite, et en dessous de −0,35 g d'une colonne à gauche. Un déplacement au plus toutes les 180 ms : en gardant la carte penchée, la pièce avance de colonne en colonne.
 - **Secouer** : si la longueur du vecteur accélération, √(x² + y² + z²), dépasse 1,8 g, la pièce tourne d'un quart de tour. Au repos, cette longueur vaut environ 1 g : seule une secousse franche la fait monter au-dessus de 1,8 g, sous le plafond de 2 g par axe de la plage du driver. Une rotation au plus toutes les 400 ms, et le bouton B partage ce délai.
 
-Les boutons A et B sont lus directement sur leurs broches, `A_BUTTON` et `B_BUTTON`, actives à l'état bas. Une rotation qui ferait sortir la pièce de la grille ou chevaucher une case occupée est refusée : la pièce garde sa position.
+Les boutons A et B sont lus avec `Buttons.is_pressed()`, de la couche `steami`. Une rotation qui ferait sortir la pièce de la grille ou chevaucher une case occupée est refusée : la pièce garde sa position.
 
 La pièce descend d'une case toutes les 600 ms. Quand elle ne peut plus descendre, elle se fixe, les lignes complètes disparaissent, et une nouvelle pièce, tirée au hasard, apparaît en haut. Une ligne rapporte 100 points, deux lignes d'un coup 300, trois 500 et quatre 800, multipliés par le niveau. Le niveau monte de 1 toutes les 10 lignes, et chaque niveau accélère la chute de 50 ms, jusqu'à une case toutes les 100 ms. Le panneau n'affiche que les cinq premiers chiffres du score.
 
-Les couleurs des pièces sont celles de la palette de 16 couleurs de la V1c, comme dans le croquis Arduino du même jeu ; l'écran SSD1327 des V1a et V1b les montre en niveaux de gris. Les dimensions sont écrites pour l'écran de 128 pixels et mises à l'échelle par `screen.u()` : une case mesure 5 pixels sur les V1a et V1b, 9 pixels sur la V1c.
+<!-- cspell:disable-next-line -->
+
+Les couleurs des pièces sont celles de la palette de 16 couleurs de la V1c, comme dans le croquis Arduino du même jeu ; l'écran SSD1327 des V1a et V1b les montre en niveaux de gris. Les dimensions sont écrites pour l'écran de 128 pixels et mises à l'échelle par `ecran.u()` : une case mesure 5 pixels sur les V1a et V1b, 9 pixels sur la V1c.
 
 Ce programme n'a pas de bloc `finally` : après **Arrêter**, l'écran garde la dernière image du jeu.

@@ -18,11 +18,11 @@ Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne cha
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples accèdent à la zone de configuration par ce bus. Leur fonctionnement sur V1a reste à vérifier. La zone de configuration dépend aussi de la version du firmware DAPLink : les firmwares plus anciens n'en ont pas, et il faut alors [mettre à jour le firmware](/docs/software/daplink#mise-à-jour-du-firmware). Une zone présente ne contient pas forcément tous les champs : d'après la page [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version), les cartes déjà distribuées n'ont pas encore de code de révision.
 
-Ces exemples sont ceux de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_config/examples`}><code>lib/steami_config/examples</code></a>, à la version suivie par le wiki. Chacun se lance depuis cette page avec le bouton **Essayer sur la carte** placé au-dessus de son code (voir [Essayer sur la carte](/docs/software/micropython/essayer)) : la console s'ouvre sous le programme. Ils écrivent leurs messages en anglais, puis s'arrêtent d'eux-mêmes. Seul calibrate_magnetometer.py se sert de l'écran ; les autres laissent l'image du programme précédent, ce n'est pas une panne. calibrate_temperature.py, calibrate_magnetometer.py, calibrate_microphone.py, populate_demo_config.py et erase_config.py passent par la couche `steami`, qui écrit d'abord une ligne pour dire quelle release elle a reconnue, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`.
+Ces exemples sont ceux de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_config/examples`}><code>lib/steami_config/examples</code></a>, à la version suivie par le wiki. Chacun se lance depuis cette page avec le bouton **Essayer sur la carte** placé au-dessus de son code (voir [Essayer sur la carte](/docs/software/micropython/essayer)) : la console s'ouvre sous le programme. Ils écrivent leurs messages en anglais, puis s'arrêtent d'eux-mêmes. Ils n'utilisent pas l'écran : il garde l'image du programme précédent, ce n'est pas une panne. calibrate_temperature.py, calibrate_microphone.py, populate_demo_config.py et erase_config.py passent par la couche `steami`, qui écrit d'abord une ligne pour dire quelle release elle a reconnue, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`.
 
 [show_config.py](#show_config) ne fait que lire la zone : son bouton le lance sans rien demander. Tous les autres **écrivent dans la zone de configuration**, et leur bouton ouvre d'abord un encart qui dit ce qui sera modifié ; l'exemple n'est lancé qu'après **Lancer quand même** (voir [Programmes qui modifient la carte](/docs/software/micropython/essayer#programmes-qui-modifient-la-carte)) :
 
-- quatre exemples, [calibrate_temperature.py](#calibrate_temperature), [calibrate_accelerometer.py](#calibrate_accelerometer), [calibrate_magnetometer.py](#calibrate_magnetometer) et [calibrate_microphone.py](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un redémarrage ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée, ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple ;
+- trois exemples, [calibrate_temperature.py](#calibrate_temperature), [calibrate_accelerometer.py](#calibrate_accelerometer) et [calibrate_microphone.py](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un redémarrage ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée, ni, pour l'accéléromètre, d'une carte nettement mal posée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. La calibration du magnétomètre (la boussole) s'enregistre avec l'exemple [compass_calibration.py](/docs/software/micropython/exemples/steami-board#compasscalibration) de la couche `steami` ;
 - [boot_counter.py](#boot_counter) ajoute 1 au compteur de démarrages et réécrit la zone ;
 - [populate_demo_config.py](#populate_demo_config) **remplace toute la zone** par des valeurs fictives, après une confirmation sur les boutons ;
 - le dernier, [erase_config.py](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples de calibration refusent.
@@ -274,64 +274,6 @@ La vérification se fait dans la même position que la mesure : elle ne révèle
 La classe `Accelerometer` de la couche `steami` applique cette calibration à son démarrage (voir [Les calibrations des capteurs](/docs/software/micropython/stockage#les-calibrations-des-capteurs)).
 
 L'exemple [calibrate_accelerometer](/docs/software/arduino/exemples/steami-config#calibrate_accelerometer) de la bibliothèque Arduino fait les mêmes contrôles. Il affiche chaque mesure corrigée sur trois lignes, et un message à lui quand l'accéléromètre ne répond pas.
-
-## calibrate_magnetometer.py {#calibrate_magnetometer}
-
-:::warning Cet exemple écrit dans la zone de configuration
-
-Il **remplace** la calibration du magnétomètre déjà enregistrée (clé `cm` : décalages et échelles), celle dont se servent la boussole et le magnétomètre. Les autres champs de la zone sont réécrits tels qu'ils ont été lus (voir les réserves de [Le driver en bref](#le-driver-en-bref)). Rien n'est écrit avant un appui sur le bouton **MENU**.
-
-:::
-
-**Avant de le lancer** : s'éloigner des objets métalliques et des aimants, qui faussent le champ mesuré, et garder la carte en main, câble USB branché.
-
-**Ce qu'on observe** : l'écran affiche « COMPAS », la consigne « Tournez la carte dans toutes les directions » et « MENU pour demarrer », et la console écrit que le programme attend le bouton **MENU**. Le programme attend sans limite de temps : le bouton **Arrêter** de la page l'interrompt sans rien écrire. Après l'appui, il mesure le champ magnétique pendant 12 secondes environ, et l'écran compte les secondes qui restent : pendant ce temps, tourner lentement la carte dans toutes les directions, pour que chaque axe pointe tour à tour vers le haut, vers le bas et sur les côtés. Le programme vérifie que la carte a assez tourné, enregistre la calibration, relit la zone et affiche cinq caps, à une demi-seconde d'écart, sur l'écran et dans la console. Cette vérification démarre une demi-seconde après l'enregistrement : poser la carte à plat dès la fin des 12 secondes de mesure, sinon les premiers caps sont pris carte en mouvement. Les cinq caps doivent être proches les uns des autres si la carte ne bouge pas. Par exemple (valeurs données pour l'exemple) :
-
-```text
-[STeaMi] Board V1c (read from the board config, revision 131)
-=== Magnetometer Calibration ===
-
-Press MENU to start, then turn the board in every direction.
-Acquisition for 12 s: keep turning the board...
-Calibration complete!
-Verification (5 readings, board flat):
-  Reading 1: 87.3 deg
-  Reading 2: 87.5 deg
-  Reading 3: 87.1 deg
-  Reading 4: 87.4 deg
-  Reading 5: 87.2 deg
-
-Done! Calibration stored.
-```
-
-L'écran affiche à la fin les cinq caps, en degrés entiers, et « Termine ! ». Le programme s'arrête ensuite. Contrairement à l'exemple Arduino, il n'écrit pas dans la console les décalages et les échelles calculés : [show_config.py](#show_config) les affiche.
-
-Le programme s'arrête sans rien écrire dans la zone dans ces cas :
-
-- les messages de `open_config()`, décrits dans [Le driver en bref](#le-driver-en-bref) ;
-- une erreur Python quand le magnétomètre ne répond pas au démarrage ;
-- une lecture du LIS2MDL échoue pendant les 12 secondes : aucune calibration n'est calculée, l'écran affiche « Echec de la mesure, Rien sauve », et le programme écrit, après une ligne vide, `Acquisition failed: a reading of the LIS2MDL failed during the 12 s, so no calibration was computed. The config zone was not changed: nothing saved. Run the example again.` ;
-- la carte n'a pas assez tourné : sur un axe au moins, la mesure a varié de moins de 200 LSB (voir `unturned_magnetometer_axis()` dans [Le driver en bref](#le-driver-en-bref)). L'écran affiche « Axe X pas assez tourne, Rien sauve », et le programme écrit, après une ligne vide et à la place de `Calibration complete!`, `The board was not turned enough on axis X: nothing saved, turn it in every direction. Run the example again.`, avec la lettre du premier axe en cause (`X`, `Y` ou `Z`).
-
-Pour recommencer, cliquer de nouveau sur **Essayer sur la carte**, appuyer sur **MENU**, et tourner la carte dans toutes les directions pendant toute l'acquisition.
-
-Le programme s'arrête enfin, après `Calibration complete!`, quand l'enregistrement échoue : l'écran affiche « Echec de la sauvegarde », et `save_config()` écrit la raison dans la console, et si la zone est intacte ou si elle a pu être effacée. Après un échec qui a pu effacer la zone, lancer [show_config.py](#show_config) pour vérifier son état.
-
-```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_magnetometer.py confirm="Après un appui sur MENU, remplace la calibration du magnétomètre (celle de la boussole) enregistrée dans la zone de configuration de la carte et réécrit les autres réglages de la zone"
-
-```
-
-**Comment ça marche** : le programme démarre d'abord l'écran de la carte avec `Screen().begin()`, qui réserve tôt la mémoire de l'image (voir [Écran](/docs/software/micropython/ecran)) : le SSD1327 sur une V1a ou une V1b, le GC9A01 rond sur une V1c. Il ouvre la zone avec `open_config()`, crée son propre driver du magnétomètre, `LIS2MDL(i2c)`, et lit le bouton **MENU** directement par sa broche, `Pin("MENU_BUTTON")` : la fonction `wait_menu()` attend que le bouton soit enfoncé, puis relâché. Il fait ensuite 600 lectures du champ avec `magnetic_field()`, en valeurs brutes, à 20 ms d'écart, et garde le minimum et le maximum sur chaque axe. Toutes les 50 lectures, il redessine le compte à rebours. L'acquisition fait tout ou rien : à la première lecture ratée, elle s'arrête, et l'exemple n'enregistre rien.
-
-Sans perturbation, le champ terrestre mesuré sur un axe va de −B à +B quand la carte tourne : le milieu de cet intervalle vaut 0 et sa demi-largeur B. Les pièces métalliques et les aimants de la carte ajoutent un champ fixe, qui décale le milieu : c'est le **décalage** (« hard iron »), `(min + max) / 2`. L'**échelle** (« soft iron »), `(max − min) / 2`, est la demi-largeur, qui peut différer d'un axe à l'autre ; elle vaut 1 pour un axe dont la mesure n'a pas varié. Un axe qui n'a pas pointé dans les deux sens pendant l'acquisition donne un milieu faux : d'où la consigne de tourner la carte dans toutes les directions.
-
-Une carte laissée immobile donne une calibration sans erreur de lecture mais inutile : des décalages égaux au champ mesuré et des échelles de la taille du bruit, soit un cap au hasard. Le programme passe donc les trois échelles à `SteamiConfig.unturned_magnetometer_axis()`, qui refuse un axe dont la plage, deux fois l'échelle, reste sous 200 LSB : un axe immobile, d'échelle 1, est toujours refusé. Ce contrôle ne détecte qu'un axe trop peu tourné : une carte tournée assez sur chaque axe, mais pas dans les deux sens, passe le contrôle avec un milieu faux.
-
-Le programme enregistre ces six valeurs avec `set_magnetometer_calibration()` puis `save_config()`, relit la zone dans une nouvelle `SteamiConfig`, crée un second driver, lui applique la calibration relue avec `apply_magnetometer_calibration()`, et affiche cinq caps avec `heading_flat_only()`. Ce cap, de 0 à 360°, compté dans le sens des aiguilles d'une montre depuis le nord, ne vaut que pour une carte à plat : il n'utilise que les axes X et Y, sans compenser l'inclinaison.
-
-Les classes `Magnetometer` et `Compass` de la couche `steami` appliquent cette calibration à leur démarrage : la première ne retire que les décalages, la seconde utilise aussi les échelles pour le cap (voir [Les calibrations des capteurs](/docs/software/micropython/stockage#les-calibrations-des-capteurs)).
-
-L'exemple [calibrate_magnetometer](/docs/software/arduino/exemples/steami-config#calibrate_magnetometer) de la bibliothèque Arduino fait les mêmes contrôles, sans se servir de l'écran.
 
 ## calibrate_microphone.py {#calibrate_microphone}
 

@@ -304,9 +304,9 @@ Les outils de calibration sont dans [lib/steami_config/examples](https://github.
 
 ### Ce que vérifient les outils de calibration
 
-Les quatre outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../arduino/exemples/steami-config#le-driver-en-bref)). Avant d'écrire :
+Les trois outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../arduino/exemples/steami-config#le-driver-en-bref)). Avant d'écrire :
 
-1. sans zone de configuration, ils s'arrêtent. `calibrate_accelerometer.py`, `calibrate_magnetometer.py` et `calibrate_microphone.py` affichent `No config zone: update the DAPLink firmware of the board.` ; `calibrate_temperature.py` s'arrête sans rien afficher (voir [plus bas](#un-arrêt-sans-message)) ;
+1. sans zone de configuration, ils s'arrêtent. `calibrate_accelerometer.py` et `calibrate_microphone.py` affichent `No config zone: update the DAPLink firmware of the board.` ; `calibrate_temperature.py` s'arrête sans rien afficher (voir [plus bas](#un-arrêt-sans-message)) ;
 2. ils relisent la zone avec `load_strict()`, jusqu'à trois fois à 200 ms d'écart tant qu'elle paraît vide. Une zone qui ne contient pas de JSON valide les arrête avec `The config zone does not hold valid JSON: nothing changed.` : ils ne la réécrivent pas tant qu'elle n'a pas été effacée avec [`erase_config.py`](#effacer-la-zone-de-configuration) ;
 3. si la zone paraît toujours vide alors que la carte y a trouvé des réglages au démarrage, ils s'arrêtent sans rien écrire : `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
 4. une zone vide dès le démarrage est acceptée : `The config zone is empty: a new one is written.`
@@ -318,14 +318,12 @@ Pour enregistrer, ils appellent `save()`. Après un échec, ils affichent `Save 
 
 Chaque outil refuse aussi une mesure ratée, sans rien enregistrer :
 
-| Outil                        | Message                                                                                                                          | Cause                                                                              |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `calibrate_temperature.py`   | aucun : le programme s'arrête sans rien afficher (voir [Un arrêt sans message](#un-arrêt-sans-message))                          | la release n'est pas reconnue, ou le capteur de référence ne répond pas            |
-| `calibrate_accelerometer.py` | `The board is not lying flat, screen up: nothing saved.`, suivi de `It lies screen down: turn it over.` pour une carte retournée | la moyenne s'écarte de plus de 0,15 g de (0, 0, −1 g) sur un axe                   |
-| `calibrate_magnetometer.py`  | `Acquisition failed: a reading of the LIS2MDL failed during the 12 s, …`                                                         | une lecture du LIS2MDL a échoué pendant l'acquisition                              |
-| `calibrate_magnetometer.py`  | `The board was not turned enough on axis X: nothing saved, turn it in every direction. Run the example again.`                   | la plage d'un axe, deux fois son échelle, reste sous 200 LSB (axe `X`, `Y` ou `Z`) |
-| `calibrate_microphone.py`    | `No microphone: no answer`                                                                                                       | le microphone n'envoie aucun son (`no memory` si la mémoire manque)                |
-| `calibrate_microphone.py`    | `No level measured: nothing saved.`                                                                                              | `read()` a renvoyé `nan` pendant les 5 secondes de mesure                          |
+| Outil                        | Message                                                                                                                          | Cause                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `calibrate_temperature.py`   | aucun : le programme s'arrête sans rien afficher (voir [Un arrêt sans message](#un-arrêt-sans-message))                          | la release n'est pas reconnue, ou le capteur de référence ne répond pas |
+| `calibrate_accelerometer.py` | `The board is not lying flat, screen up: nothing saved.`, suivi de `It lies screen down: turn it over.` pour une carte retournée | la moyenne s'écarte de plus de 0,15 g de (0, 0, −1 g) sur un axe        |
+| `calibrate_microphone.py`    | `No microphone: no answer`                                                                                                       | le microphone n'envoie aucun son (`no memory` si la mémoire manque)     |
+| `calibrate_microphone.py`    | `No level measured: nothing saved.`                                                                                              | `read()` a renvoyé `nan` pendant les 5 secondes de mesure               |
 
 Ces contrôles n'écartent que les mesures nettement fausses : une carte penchée de quelques degrés, encore dans la tolérance, ou un son qui change pendant la mesure du microphone, donnent une calibration enregistrée mais fausse.
 
@@ -366,9 +364,7 @@ L'outil [`calibrate_accelerometer.py`](./exemples/steami-config#calibrate_accele
 
 ### Calibrer la boussole
 
-L'outil [`calibrate_magnetometer.py`](./exemples/steami-config#calibrate_magnetometer) guide la calibration du LIS2MDL sur l'écran de la carte (`steami.Screen`, sur les trois releases) : appuyer sur **MENU**, puis tourner la carte dans toutes les directions pendant les 12 secondes d'acquisition. Il enregistre les décalages et les échelles (clé `cm`), puis relit la zone et affiche cinq caps.
-
-`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` font la même mesure, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, avec les mêmes vérifications que cet outil : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board#compasscalibration) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole#enregistrer-la-calibration)).
+`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board#compasscalibration) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole#enregistrer-la-calibration)).
 
 ### Calibrer le microphone
 
