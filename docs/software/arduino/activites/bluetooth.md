@@ -5,6 +5,7 @@ sidebar_position: 5
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites aioble pvvx rssi thermo xiaomi -->
 
@@ -28,6 +29,16 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **En MicroPython** : <LienSample id="activites/ble-beacon" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : BLE BEACON en haut, la température de la carte en grands chiffres et C, puis le nom STeaMi- de la carte et Advertising](/img/software/arduino/activites/ble-beacon-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-beacon/ble-beacon.ino
 
 ```
@@ -43,6 +54,16 @@ Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s l
 **Ce qu'on observe** : l'écran affiche « SELECT MODE » et « UP: BEACON » pendant le compte à rebours. La balise affiche « BEACON » ; le scanner affiche « PROXIMITY » et une jauge qui monte quand les deux cartes se rapprochent. Le moniteur série du scanner écrit chaque RSSI et sa moyenne.
 
 **En MicroPython** : <LienSample id="activites/ble-rssi-proximity" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : SCANNER MODE en haut et Starting... en bas, une fois le délai de choix du mode écoulé sans appui](/img/software/arduino/activites/ble-rssi-proximity-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-rssi-proximity/ble-rssi-proximity.ino
 
@@ -67,6 +88,16 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 
 **En MicroPython** : <LienSample id="activites/ble-hot-cold" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : SEARCHING... en haut, un visage en gros pixels au centre, puis Looking for et Beacon_A1 en bas, en partie recouverts par le visage](/img/software/arduino/activites/ble-hot-cold-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-hot-cold/ble-hot-cold.ino
 
 ```
@@ -87,6 +118,16 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 **Ce qu'on observe** : le scanner affiche « ROOM MAPPER », une ligne par balise (`M1: -67 dBm`) et le numéro du point ; chaque point enregistré affiche « Point 3 OK » et le nombre de balises. Après LEFT, l'écran affiche « SAVED! », le nombre de points et `RSSI_MAP.CSV`. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte (voir [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb)).
 
 **En MicroPython** : <LienSample id="activites/ble-room-mapper" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : SELECT MODE en haut, SCANNER sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK](/img/software/arduino/activites/ble-room-mapper-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-room-mapper/ble-room-mapper.ino
 
@@ -113,6 +154,16 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 **En MicroPython** : <LienSample id="activites/ble-trilateration" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : SELECT MODE en haut, MOBILE sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK](/img/software/arduino/activites/ble-trilateration-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-trilateration/ble-trilateration.ino
 
 ```
@@ -128,6 +179,16 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. Le moniteur série suit les phases (`BLE Task: Scanning...`, `BLE Task: Advertising...`) et les distances reçues (`Received from STeaMi-…: … mm`).
 
 **En MicroPython** : <LienSample id="activites/ble-steami-adv" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : le nom STeaMi- de la carte en haut et, en dessous, Me: suivi de la distance mesurée par la carte](/img/software/arduino/activites/ble-steami-adv-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv/ble-steami-adv.ino
 
@@ -147,6 +208,16 @@ Comme dans le programme MicroPython : A et B ne font rien sans client, un client
 
 **En MicroPython** : <LienSample id="activites/ble-steami-talk-peripheral" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : le nom STeaMi- de la carte en haut, No device au centre et la distance mesurée en bas](/img/software/arduino/activites/ble-steami-talk-peripheral-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-talk-peripheral/ble-steami-talk-peripheral.ino
 
 ```
@@ -165,6 +236,16 @@ Comme dans le programme MicroPython : la sélection reste dans la liste quand ce
 
 **En MicroPython** : <LienSample id="activites/ble-steami-talk-central" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Client- suivi de l'identifiant de la carte en haut et No device au centre](/img/software/arduino/activites/ble-steami-talk-central-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-talk-central/ble-steami-talk-central.ino
 
 ```
@@ -182,6 +263,16 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée : jusqu'à
 Comme dans le programme MicroPython : un appui tenu sur A ou B ne fait pas défiler toutes les 100 ms ; un appui fait un pas.
 
 **En MicroPython** : <LienSample id="activites/ble-thermometer-scanner" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : le rang du thermomètre et son nom ATC_ en haut, une courbe encore plate, puis les températures minimale et maximale, T: la dernière température et l'âge de la mesure en secondes](/img/software/arduino/activites/ble-thermometer-scanner-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-thermometer-scanner/ble-thermometer-scanner.ino
 

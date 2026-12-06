@@ -5,6 +5,7 @@ sidebar_position: 6
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites réannonce -->
 
@@ -28,6 +29,16 @@ Le scénario 1 compte trois cartes : le capteur `STeaMi-S`, le relais `STeaMi-R`
 
 **En MicroPython** : <LienSample id="activites/scenario-1-peripheral-1" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-S, puis Me: suivi de la distance mesurée et I: suivi du courant de la batterie](/img/software/arduino/activites/scenario-1-peripheral-1-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-peripheral-1/scenario-1-peripheral-1.ino
 
 ```
@@ -43,6 +54,16 @@ Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent
 **Ce qu'on observe** : la LED verte s'allume pour la commande 1 (présence proche), la rouge pour la commande 0. L'écran montre les 3 dernières cartes entendues et le courant de la batterie ; le moniteur série suit l'écoute et les annonces.
 
 **En MicroPython** : <LienSample id="activites/scenario-1-relay" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-R en haut et I: suivi du courant de la batterie](/img/software/arduino/activites/scenario-1-relay-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-relay/scenario-1-relay.ino
 
@@ -60,6 +81,16 @@ L'actionneur `STeaMi-A` écoute 500 ms. Quand un `STeaMi-R` annonce une commande
 
 **En MicroPython** : <LienSample id="activites/scenario-1-peripheral-2" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-A en haut et I: suivi du courant de la batterie](/img/software/arduino/activites/scenario-1-peripheral-2-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-peripheral-2/scenario-1-peripheral-2.ino
 
 ```
@@ -75,6 +106,16 @@ Le scénario 2 compte quatre cartes : le capteur `STeaMi-S`, le premier relais `
 **Ce qu'on observe** : l'écran montre le nom, la distance et le courant de la batterie ; le moniteur série suit les annonces.
 
 **En MicroPython** : <LienSample id="activites/scenario-2-peripheral-1" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-S, puis Me: suivi de la distance mesurée et I: suivi du courant de la batterie](/img/software/arduino/activites/scenario-2-peripheral-1-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-peripheral-1/scenario-2-peripheral-1.ino
 
@@ -92,6 +133,16 @@ Le premier relais `STeaMi-R1` écoute 500 ms les cartes `STeaMi` qui portent une
 
 **En MicroPython** : <LienSample id="activites/scenario-2-relay-1" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-R1 en haut et I: suivi du courant de la batterie](/img/software/arduino/activites/scenario-2-relay-1-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-1/scenario-2-relay-1.ino
 
 ```
@@ -108,6 +159,16 @@ Le second relais `STeaMi-R2` écoute 500 ms le code d'un octet d'un `STeaMi-R` (
 
 **En MicroPython** : <LienSample id="activites/scenario-2-relay-2" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-R2 en haut et E: suivi de l'écart de courant](/img/software/arduino/activites/scenario-2-relay-2-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-2/scenario-2-relay-2.ino
 
 ```
@@ -123,6 +184,16 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 **Ce qu'on observe** : la couleur de la LED suit la distance mesurée par le capteur, avec le retard des deux relais. L'écran montre les 4 dernières cartes entendues et le courant de la batterie.
 
 **En MicroPython** : <LienSample id="activites/scenario-2-peripheral-2" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-A en haut et I: suivi du courant de la batterie](/img/software/arduino/activites/scenario-2-peripheral-2-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-peripheral-2/scenario-2-peripheral-2.ino
 
@@ -142,6 +213,16 @@ Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de 
 
 **En MicroPython** : <LienSample id="activites/scenario-3-peripheral-1" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Peripheral node et STeaMi-P1 au centre](/img/software/arduino/activites/scenario-3-peripheral-1-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-3-peripheral-1/scenario-3-peripheral-1.ino
 
 ```
@@ -158,6 +239,16 @@ Le périphérique P2 reçoit la distance de P1 et envoie la sienne à P3. Sa LED
 
 **En MicroPython** : <LienSample id="activites/scenario-3-peripheral-2" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Peripheral node et STeaMi-P2 au centre](/img/software/arduino/activites/scenario-3-peripheral-2-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-3-peripheral-2/scenario-3-peripheral-2.ino
 
 ```
@@ -173,6 +264,16 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 **Ce qu'on observe** : la LED bleue de P3 s'allume quand un objet est à moins de 300 mm du capteur de P2. L'écran montre « Peripheral node » et le nom de la carte.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-peripheral-3" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Peripheral node et STeaMi-P3 au centre](/img/software/arduino/activites/scenario-3-peripheral-3-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-3-peripheral-3/scenario-3-peripheral-3.ino
 
@@ -192,6 +293,16 @@ Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 
 
 **En MicroPython** : <LienSample id="activites/scenario-3-relay-1" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-R1 en haut et Relay mesh node au centre](/img/software/arduino/activites/scenario-3-relay-1-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-3-relay-1/scenario-3-relay-1.ino
 
 ```
@@ -208,6 +319,16 @@ Le relais `STeaMi-R2` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 
 **En MicroPython** : <LienSample id="activites/scenario-3-relay-2" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-R2 en haut et Relay mesh node au centre](/img/software/arduino/activites/scenario-3-relay-2-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-3-relay-2/scenario-3-relay-2.ino
 
 ```
@@ -223,6 +344,16 @@ Le relais `STeaMi-R3` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 **Ce qu'on observe** : l'écran montre le nom de la carte et « Relay mesh node » ; le moniteur série suit les messages relayés.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-relay-3" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi-R3 en haut et Relay mesh node au centre](/img/software/arduino/activites/scenario-3-relay-3-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-3-relay-3/scenario-3-relay-3.ino
 

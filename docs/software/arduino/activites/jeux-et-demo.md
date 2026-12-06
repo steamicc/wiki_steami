@@ -5,6 +5,7 @@ sidebar_position: 3
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
@@ -32,6 +33,16 @@ Comme dans le programme MicroPython : le serpent peut entrer dans la case que sa
 
 **En MicroPython** : <LienSample id="activites/snake" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : SNAKE CIRCLE au centre, puis Menu to start et A/B to move](/img/software/arduino/activites/snake-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/snake/snake.ino
 
 ```
@@ -50,6 +61,16 @@ Comme dans le programme MicroPython : « Pause » s'affiche dès l'appui sur MEN
 
 **En MicroPython** : <LienSample id="activites/dino-steam" />.
 
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Dino Steam au centre, puis Menu to start et A/B to jump](/img/software/arduino/activites/dino-steam-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/dino-steam/dino-steam.ino
 
 ```
@@ -67,6 +88,16 @@ Malgré son nom, `tic-tac-toe` est un Puissance 4 pour deux joueurs : Croix (rou
 Comme dans le programme MicroPython : MENU sur une colonne pleine ne pose rien et laisse la main au même joueur ; un plateau plein sans vainqueur finit la partie ; l'appui qui démarre la partie ne lâche pas de jeton.
 
 **En MicroPython** : <LienSample id="activites/tic-tac-toe" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Puissance 4 au centre et MENU to start en bas](/img/software/arduino/activites/tic-tac-toe-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/tic-tac-toe/tic-tac-toe.ino
 
@@ -97,6 +128,16 @@ Le croquis compte plusieurs fichiers : `demo.ino`, ci-dessous, et un fichier `.c
 Comme dans le programme MicroPython : toutes les notes d'une mélodie sont jouées ; une recherche BLE qui ne trouve rien affiche « No results » ; « MENU » reste affiché une demi-seconde dans BUTTON ; une démo ne se quitte que sur un nouvel appui de MENU. La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
 
 **En MicroPython** : <LienSample id="activites/demo" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : MENU en haut, puis LED, sélectionné sur une barre grise, BUTTON, BUZZER, SENSORS, GESTURE et SCREEN](/img/software/arduino/activites/demo-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/demo/demo.ino
 

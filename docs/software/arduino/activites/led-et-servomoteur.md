@@ -5,6 +5,7 @@ sidebar_position: 1
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
@@ -43,6 +44,16 @@ Le croquis fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis
 **Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Le texte est centré ligne par ligne et passe à la ligne entre deux mots quand il est trop large. Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
 
 **En MicroPython** : <LienSample id="activites/led-blink" />.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/arduino/activites/led-blink-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/led-blink/led-blink.ino
 
