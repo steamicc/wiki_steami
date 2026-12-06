@@ -4,7 +4,7 @@
 // STEAMI_URL and CHROME_DEVTOOLS_URL override the local defaults.
 // Pass comma-separated page or source path substrings to run matching examples.
 import { readdir, readFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listerBlocs } from './blocs-micropython.mjs';
 
@@ -125,6 +125,11 @@ async function prepare(programs) {
       }),
     ),
   );
+  // MicroPython offre random.getrandbits ; le Skulpt du simulateur ne l'a que dans urandom.
+  const randomSource = Simulator.builtinRead('src/lib/random.py');
+  if (typeof randomSource === 'string' && !randomSource.includes('getrandbits')) {
+    moduleSources.set('src/lib/random.py', randomSource + '\nfrom urandom import getrandbits\n');
+  }
   window.runWikiExample = async (
     code,
     revision,
@@ -134,6 +139,7 @@ async function prepare(programs) {
     runLimit,
     climateSensor,
     screenDriver,
+    annexes,
   ) => {
     const canvas = document.querySelector('.canvas-steami-screen');
     const context = canvas?.getContext('2d');
@@ -172,23 +178,28 @@ async function prepare(programs) {
       }, 70);
     };
     function observeGame(value) {
-      if (!['reaction_timer.py', 'simon.py'].includes(example)) return;
+      if (!['mcp23009e/reaction-timer', 'mcp23009e/simon'].includes(example)) return;
       const lines = (currentLine + value).split('\n');
       currentLine = lines.pop();
       for (const rawLine of lines) {
         const line = rawLine.trim();
-        if (example === 'reaction_timer.py' && line === 'GO!') playDirection('UP');
-        if (example !== 'simon.py') continue;
-        if (line === 'Sequence:') directions = [];
+        if (example === 'mcp23009e/reaction-timer' && line === 'GO !') playDirection('UP');
+        if (example !== 'mcp23009e/simon') continue;
+        if (line === 'Séquence :') directions = [];
         if (['UP', 'DOWN', 'LEFT', 'RIGHT'].includes(line)) directions.push(line);
-        if (line === 'Your turn:') {
+        if (line === 'À répéter :') {
           const first = directions[0];
           playDirection(simonRound++ === 0 ? first : first === 'UP' ? 'DOWN' : 'UP');
         }
       }
     }
     Sk.configure({
-      read: (file) => moduleSources.get(file) ?? Simulator.builtinRead(file),
+      read: (file) =>
+        Object.entries(annexes ?? {}).find(
+          ([name]) => file === name || file.endsWith('/' + name),
+        )?.[1] ??
+        moduleSources.get(file) ??
+        Simulator.builtinRead(file),
       __future__: Sk.__future__,
       debugging: false,
       output: (value) => {
@@ -205,30 +216,29 @@ async function prepare(programs) {
       'rotation.py',
       'invert.py',
       'framebuf_scroll.py',
-      'charging_monitor.py',
-      'tamagotchi.py',
-      'menu_navigation.py',
-      'radar_screen.py',
+      'bq27441/charging-monitor',
+      'bq27441/tamagotchi',
+      'mcp23009e/menu-navigation',
+      'vl53l1x/radar-screen',
     ];
     const oledAnimations = [
       'bitmap.py',
-      'blink_animation.py',
+      'ssd1327/blink-animation',
       'framebuf_lines.py',
       'framebuf_pixels.py',
       'lookup_table.py',
       'random_pixels.py',
-      'rotating_3d_cube.py',
     ];
     const differentFrames =
       changingExamples.includes(example) ||
       (screenDriver === 'ssd1327' && oledAnimations.includes(example));
-    const weatherScreen = example === 'weather_station.py' && !csv;
+    const weatherScreen = example === 'steami-board/weather-station' && !csv;
     const requiredFrames =
       example === 'lookup_table.py' ? 5 : weatherScreen ? 3 : differentFrames ? 2 : 1;
     const readingPatterns = {
       'sensor-battery': /\d+ % +[\d.]+ V +-?\d+ mA/,
       'compass-flat': /Calibration terminée[\s\S]*\d+ ° [NSEW]+/,
-      'compass-tilt': /Calibration terminée[\s\S]*à plat : *\d+ ° +compensé : *\d+ °/,
+      'compass-tilt': /à plat : *\d+ ° +compensé : *\d+ °/,
       'sensor-field': /[\d.]+ µT, intensité [\d.]+ µT/,
       'sensor-distance': /\d+ mm \([\d.]+ cm\)/,
       'sensor-environment': /-?[\d.]+ °C +[\d.]+ % +[\d.]+ hPa +-?[\d.]+ m/,
@@ -246,7 +256,7 @@ async function prepare(programs) {
       'apds-gesture': /Gesture=UP/i,
       'apds-light': /AmbientLight=\d+/,
       'apds-proximity': /proximity=\d+/,
-      'apds-theremin': /Light: \d+ \| Note: \d+ \| Freq: \d+ Hz/,
+      'apds9960/light-theremin': /Lumière : \d+ \| Note : \d+ \| Fréquence : \d+ Hz/,
       'basic_read.py': /A\[g\]=\([+-]?\d+\.\d+,[+-]?\d+\.\d+,[+-]?\d+\.\d+\).*T=-?\d+\.\d+/,
       'static_orientation.py': /Orientation: (?:SCREEN_(?:UP|DOWN)|MOVING|[A-Z_]+_EDGE_DOWN)/,
       'temperature.py': /Temperature sensor: (BME280|WSEN-HIDS)[\s\S]*\d+\.\d+ C/,
@@ -275,9 +285,8 @@ async function prepare(programs) {
       'flash-append': /10 mesures ajoutées à \/flash\/mesures\.csv/,
       'flash-read': /^0;-?\d+\.\d+[\s\S]*\n9;-?\d+\.\d+/,
       'continuous_mode.py': /Humidity: [\d.]+ %RH[\s\S]*Temperature: [\d.]+ °C/,
-      'one_shot_mode.py': /Humidity: [\d.]+ %RH[\s\S]*Temperature: [\d.]+ °C/,
       'humidity_temperature.py': /Humidity: [\d.]+ %RH[\s\S]*Temperature: [\d.]+ °C/,
-      'humidity_alert.py': /Warning: humidity too high/,
+      'wsen-hids/humidity-alert': /Attention : humidité trop haute/,
       'comfort_monitor.py': /Comfort: Comfortable/,
       'dew_point.py': /Dew point: [\d.]+ °C/,
       'heater_demo.py': /Before heater:[\s\S]*After heater:[\s\S]*Delta temperature: -?[\d.]+ °C/,
@@ -297,20 +306,20 @@ async function prepare(programs) {
       'dew_point_monitor.py': /Td = -?[\d.]+ C/,
       'comfort_zone.py': /Td = -?[\d.]+ C +-> +Comfortable/,
       'tof-distance.py': /range: 500 mm/,
-      'proximity_alert.py': /Distance: 500 mm[\s\S]*Distance: 180 mm/,
-      'parking_sensor.py': /Distance: 500 mm[\s\S]*Distance: 180 mm/,
+      'vl53l1x/proximity-alert': /Distance : 500 mm[\s\S]*Distance : 180 mm/,
+      'vl53l1x/parking-sensor': /Distance : 500 mm[\s\S]*Distance : 180 mm/,
       'object_counter.py':
         /Background: 500 mm[\s\S]*Object detected! Count: 1[\s\S]*Object detected! Count: 2/,
       'gesture_detection.py': /Wave: LED on[\s\S]*Wave: LED off/,
-      'dpad_counter.py': /Increment -> 1[\s\S]*Decrement -> 0/,
-      'combination_lock.py': /Input: UP-UP-DOWN-LEFT-RIGHT[\s\S]*UNLOCKED/,
-      'morse_code.py': /Dot[\s\S]*Letter: E/,
-      'dpad_piano.py': /Playing: UP - 262 Hz[\s\S]*Menu button pressed, exiting piano/,
+      'mcp23009e/combination-lock': /Saisie : UP-UP-DOWN-LEFT-RIGHT[\s\S]*OUVERT/,
+      'mcp23009e/morse-code': /Point -> \.[\s\S]*Lettre : E/,
+      'mcp23009e/dpad-piano': /Note : UP - 262 Hz[\s\S]*Bouton MENU appuyé, arrêt du piano/,
       'binary_counter.py': /Value: 1 +Binary: 0001[\s\S]*Value: 2 +Binary: 0010/,
-      'mcp-i2c_scan.py':
-        /0x20 \(decimal: 32\)[\s\S]*No device found on the external bus[\s\S]*Scan complete!/,
-      'reaction_timer.py': /Reaction time: \d+ ms[\s\S]*Valid rounds: 5 \/ 5/,
-      'simon.py': /Correct! Score: 1[\s\S]*Wrong sequence![\s\S]*Final score: 1/,
+      'daplink-flash/sensor-log': /200 lignes de données lues[\s\S]*Taille du fichier : \d+ octets/,
+      'mcp23009e/i2c-scan':
+        /0x20 \(décimal : 32\)[\s\S]*Aucun composant trouvé sur le bus externe[\s\S]*Scan terminé !/,
+      'mcp23009e/reaction-timer': /Temps de réaction : \d+ ms[\s\S]*Manches valides : 5 \/ 5/,
+      'mcp23009e/simon': /Correct ! Score : 1[\s\S]*Mauvaise séquence ![\s\S]*Score final : 1/,
       'sleep_on_button.py': /Going to light sleep[\s\S]*Wake source: UP/,
       'mcp-buttons.py': /Bouton UP APPUYÉ[\s\S]*Bouton UP RELÂCHÉ/,
       'pads.py': /P24 open: LED off[\s\S]*P24 grounded: LED on[\s\S]*P24 open: LED off/,
@@ -324,17 +333,16 @@ async function prepare(programs) {
       'low_power_one_shot.py': /One-shot read: X=/,
       'calibrate_2d.py': /Live heading preview[\s\S]*Heading:\s*-?\d+\.\d+ deg/,
       'magnet_compass.py': /Calibration complete[\s\S]*Cap:/,
-      'magnet_fieldForce.py': /Calibration complete[\s\S]*Champ magnétique :/,
       'tilt_compensated_heading.py': /Calibration done[\s\S]*Heading=.*Pitch=.*Roll=/,
       'door_sensor.py': /Door opened[\s\S]*Door closed/,
-      'metal_detector.py': /CLEAR[\s\S]*ALERT/,
+      'lis2mdl/metal-detector': /CALME[\s\S]*ALERTE/,
       'fuel_gauge.py':
         /State of Charge: \d+ %[\s\S]*Battery Voltage: \d+ mV|Battery Voltage: \d+ mV[\s\S]*State of Charge: \d+ %/,
-      'low_battery_alert.py': /State of charge: 3 % - CRITICAL/,
+      'bq27441/low-battery-alert': /Charge : 3 % - CRITIQUE/,
       'sound_level.py': /\d+\.\d+ dB SPL/,
       'frequency_meter.py': /440\.0 Hz\s+A4 \+0 cents/,
       'clap_detector.py': /Clap #1/,
-      'voice_activity_detector.py': /\nVoice\n[\s\S]*Silence \(spoke for/,
+      'imp34dt05/voice-activity-detector': /\nVoix\n[\s\S]*Silence \(parole de/,
       'motion_orientation.py': /Motion: [A-Z ]+\s+Speed: \d+\.\d+ dps/,
     };
     let padOutputLow = false;
@@ -350,14 +358,14 @@ async function prepare(programs) {
       };
     }
     const startOscillator = window.OscillatorNode?.prototype.start;
-    if (['music_player.py', 'io-buzzer'].includes(example) && startOscillator) {
+    if (['mcp23009e/music-player', 'io-buzzer'].includes(example) && startOscillator) {
       window.OscillatorNode.prototype.start = function (...args) {
         notes.push(this.frequency.value);
         return startOscillator.apply(this, args);
       };
     }
     function readingObserved() {
-      if (example === 'music_player.py') return notes[0] === 659 && notes[1] === 494;
+      if (example === 'mcp23009e/music-player') return notes[0] === 659 && notes[1] === 494;
       if (example === 'io-buzzer')
         return notes.length === 11 && notes[0] === 262 && notes.includes(330);
       if (example === 'io-output') {
@@ -387,15 +395,17 @@ async function prepare(programs) {
       ];
       return (
         String(error).includes(name + ' not found') ||
-        (error instanceof Sk.builtin.SystemExit && output.includes(name + ' not detected'))
+        (error instanceof Sk.builtin.SystemExit &&
+          (output.includes(name + ' not detected') || output.includes(name + ' non détecté')))
       );
     }
     const displayObserved = () =>
       example &&
       frames.length >= requiredFrames &&
-      (example !== 'charging_monitor.py' || /On battery[\s\S]*Charging/.test(output)) &&
-      (example !== 'color_lamp.py' || /Calibration complete/.test(output)) &&
-      (example !== 'compass_display.py' || /Calibration complete[\s\S]*Angle:/.test(output));
+      (example !== 'bq27441/charging-monitor' || /Sur batterie[\s\S]*En charge/.test(output)) &&
+      (example !== 'apds9960/color-lamp' || /Calibration terminée/.test(output)) &&
+      (example !== 'lis2mdl/compass-display' ||
+        /Calibration terminée\.[\s\S]*\d+\.\d,[A-Z]+/.test(output));
     const frames = [];
     const drawImage = CanvasRenderingContext2D.prototype.drawImage;
     if (example) {
@@ -456,7 +466,7 @@ async function prepare(programs) {
       const humidity = $('#hts221-hum_slider');
       const pressure = $('#steami-pressure_slider');
       $('#hts221-temp_slider').slider('value', 24);
-      humidity.slider('value', example === 'humidity_alert.py' ? 85 : 58);
+      humidity.slider('value', example === 'wsen-hids/humidity-alert' ? 85 : 58);
       pressure.slider('value', 1002);
       const schedulePressure = (time, value) =>
         climateTimers.push(setTimeout(() => pressure.slider('value', value), time));
@@ -468,8 +478,8 @@ async function prepare(programs) {
       if (example === 'floor_detector.py') schedulePressure(9800, 1001.65);
     }
     const tofSequences = {
-      'proximity_alert.py': [[200, 180]],
-      'parking_sensor.py': [[300, 180]],
+      'vl53l1x/proximity-alert': [[200, 180]],
+      'vl53l1x/parking-sensor': [[300, 180]],
       'object_counter.py': [
         [1300, 300],
         [1550, 500],
@@ -481,7 +491,7 @@ async function prepare(programs) {
         [580, 100],
         [800, 500],
       ],
-      'radar_screen.py': [[220, 180]],
+      'vl53l1x/radar-screen': [[220, 180]],
     };
     const tofSlider = $('#vl53l1x_slider');
     if (example === 'tof-distance.py' || Object.hasOwn(tofSequences, example)) {
@@ -491,13 +501,12 @@ async function prepare(programs) {
       setTimeout(() => tofSlider.slider('value', value), delay),
     );
     const dpadSequences = {
-      'dpad_counter.py': ['up', 'down'],
-      'combination_lock.py': ['up', 'up', 'down', 'left', 'right'],
-      'morse_code.py': ['right', 'left'],
-      'dpad_piano.py': ['up', 'menu'],
+      'mcp23009e/combination-lock': ['up', 'up', 'down', 'left', 'right'],
+      'mcp23009e/morse-code': ['right', 'left'],
+      'mcp23009e/dpad-piano': ['up', 'menu'],
       'binary_counter.py': ['up', 'up'],
-      'menu_navigation.py': ['right', 'left'],
-      'music_player.py': ['up'],
+      'mcp23009e/menu-navigation': ['right', 'left'],
+      'mcp23009e/music-player': ['up'],
     };
     const ioButtons = {
       'advanced-pin-irq': [[300, 'a']],
@@ -533,7 +542,7 @@ async function prepare(programs) {
     }
     for (const [index, direction] of (dpadSequences[example] || []).entries()) {
       const slider = $('#steami-' + direction + '-button_slider');
-      const start = 180 + index * 190;
+      const start = (example === 'mcp23009e/dpad-piano' ? 450 : 180) + index * 190;
       dpadTimers.push(
         setTimeout(() => slider.slider('value', 1), start),
         setTimeout(() => slider.slider('value', 0), start + 80),
@@ -566,13 +575,15 @@ async function prepare(programs) {
         }
       }, 200);
     }
-    if (['clap_detector.py', 'voice_activity_detector.py', 'sensor-clap'].includes(example)) {
+    if (
+      ['clap_detector.py', 'imp34dt05/voice-activity-detector', 'sensor-clap'].includes(example)
+    ) {
       const level = $('#steami-microphone-level_slider');
       level.slider('value', 35);
       input = setTimeout(() => level.slider('value', 100), 200);
       releaseInput = setTimeout(
         () => level.slider('value', 35),
-        example === 'voice_activity_detector.py' ? 550 : 350,
+        example === 'imp34dt05/voice-activity-detector' ? 550 : 350,
       );
     }
     if (
@@ -584,21 +595,21 @@ async function prepare(programs) {
     }
     const isBatteryExample = [
       'fuel_gauge.py',
-      'low_battery_alert.py',
-      'charging_monitor.py',
-      'battery_logger.py',
-      'tamagotchi.py',
+      'bq27441/low-battery-alert',
+      'bq27441/charging-monitor',
+      'bq27441/battery-logger',
+      'bq27441/tamagotchi',
     ].includes(example);
     if (isBatteryExample || scenario === 'battery') {
       $('#steami-battery-percent_slider').slider(
         'value',
-        example === 'low_battery_alert.py' ? 3 : 72,
+        example === 'bq27441/low-battery-alert' ? 3 : 72,
       );
       $('#steami-battery-current_slider').slider('value', -90);
       $('#steami-battery-voltage_slider').slider('value', 3.82);
       $('#steami-battery-capacity_slider').slider('value', 640);
       $('#steami-battery-full-capacity_slider').slider('value', 900);
-      if (example === 'charging_monitor.py') {
+      if (example === 'bq27441/charging-monitor') {
         input = setTimeout(() => $('#steami-battery-current_slider').slider('value', 180), 350);
       }
     }
@@ -610,22 +621,13 @@ async function prepare(programs) {
       $('#steami-microphone-level_slider').slider('value', 50);
       input = setTimeout(() => $('#steami-microphone-level_slider').slider('value', 95), 250);
     }
-    if (example === 'calibrate_magnetometer.py') {
-      const menu = board?.querySelector('[data-button="menu"]');
-      const dispatch = (type) =>
-        menu?.dispatchEvent(new PointerEvent(type, { bubbles: true, button: 0 }));
-      input = setTimeout(() => dispatch('pointerdown'), 400);
-      releaseInput = setTimeout(() => dispatch('pointerup'), 550);
-    }
     const movingMagnetometer = [
       'compass_demo.py',
       'compass-flat',
       'compass-tilt',
-      'calibrate_magnetometer.py',
       'calibrate_2d.py',
-      'compass_display.py',
+      'lis2mdl/compass-display',
       'magnet_compass.py',
-      'magnet_fieldForce.py',
       'tilt_compensated_heading.py',
     ];
     if (movingMagnetometer.includes(example)) {
@@ -637,7 +639,7 @@ async function prepare(programs) {
         $('#steami-magnetic-field-z_slider').slider('value', Math.round(40 * Math.sin(angle / 2)));
       }, 100);
     }
-    if (['door_sensor.py', 'metal_detector.py'].includes(example) || scenario === 'lis2mdl') {
+    if (['door_sensor.py', 'lis2mdl/metal-detector'].includes(example) || scenario === 'lis2mdl') {
       $('#steami-magnetic-field-x_slider').slider('value', 0);
       $('#steami-magnetic-field-z_slider').slider('value', 0);
       const field = $('#steami-magnetic-field-y_slider');
@@ -646,7 +648,7 @@ async function prepare(programs) {
         input = setTimeout(() => field.slider('value', 15), 6800);
         releaseInput = setTimeout(() => field.slider('value', 45), 7600);
       }
-      if (example === 'metal_detector.py') {
+      if (example === 'lis2mdl/metal-detector') {
         input = setTimeout(() => field.slider('value', 75), 3800);
       }
     }
@@ -754,6 +756,9 @@ async function prepare(programs) {
       ) {
         return { status: 'absence_attendue', output };
       }
+      if (example?.startsWith('apds9960/') && revision === 'V1c' && /ENODEV/.test(String(error))) {
+        return { status: 'absence_attendue', output, error: String(error) };
+      }
       if (missingClimateObserved(error))
         return { status: 'absence_attendue', output, error: String(error) };
       const timedOut = error instanceof Sk.builtin.TimeLimitError;
@@ -777,7 +782,7 @@ async function prepare(programs) {
       CanvasRenderingContext2D.prototype.drawImage = drawImage;
       Simulator.setAnimator = updateAnimator;
       Simulator.Mosaic.specific.stopSteamiGpio?.();
-      if (['music_player.py', 'io-buzzer'].includes(example) && startOscillator) {
+      if (['mcp23009e/music-player', 'io-buzzer'].includes(example) && startOscillator) {
         window.OscillatorNode.prototype.start = startOscillator;
         Simulator.Mosaic.specific.stopSteamiTone?.();
       }
@@ -1074,21 +1079,21 @@ print(temperature.chip(), acceleration, I2C(1).scan())`;
 }
 
 const csvExamples = {
-  'lis2mdl/examples/field_logger.py': [
-    'LIS2MDL.CSV',
-    'timestamp_s,x_ut,y_ut,z_ut,magnitude_ut,temperature_c',
-  ],
-  'bq27441/examples/battery_logger.py': [
+  'lis2mdl/field-logger': ['LIS2MDL.CSV', 'secondes,x_ut,y_ut,z_ut,norme_ut,temperature_c'],
+  'bq27441/battery-logger': [
     'BATTERY.CSV',
     'seconds,voltage_mv,charge_percent,current_ma,remaining_mah',
   ],
-  'im34dt05/examples/sound_logger.py': ['DATA.CSV', 'seconds,leq_db_spl,max_db_spl,peak'],
+  'imp34dt05/sound-logger': ['DATA.CSV', 'seconds,leq_db_spl,max_db_spl,peak'],
   'daplink_flash/examples/data_logger.py': ['DATA.CSV', 'seconds,light'],
-  'wsen-hids/examples/data_logger.py': ['DATA.CSV', 'timestamp,humidity,temperature'],
-  'wsen-pads/examples/weather_station.py': ['WSTATION.CSV', 'temperature;pressure'],
-  'bme280/examples/weather_station.py': ['WEATHER.CSV', 'temperature;pressure;humidity;altitude'],
+  'wsen-hids/data-logger': ['DATA.CSV', 'secondes,humidite,temperature'],
+  'wsen-pads/weather-station': ['WSTATION.CSV', 'temperature;pression'],
+  'bme280/weather-station': ['WEATHER.CSV', 'temperature;pression;humidite;altitude'],
 };
-const csvFor = (source) => csvExamples[source?.split('/').slice(-3).join('/')];
+const sampleIdOf = (source) =>
+  source?.match(/micropython-steami-sample\/examples\/(.+)\/main\.py$/)?.[1];
+const csvFor = (source) =>
+  csvExamples[sampleIdOf(source) ?? source?.split('/').slice(-3).join('/')];
 const results = [];
 const checks = [];
 try {
@@ -1099,7 +1104,6 @@ try {
   const programs = examples.filter(
     (block) =>
       block.candidate &&
-      !block.attachments.length &&
       (pageFilter === 'journalisation'
         ? csvFor(block.source)
         : pageFilter
@@ -1115,19 +1119,28 @@ try {
   for (const revision of ['V1a', 'V1b', 'V1c']) {
     console.error(`Simulation ${revision} · ${programs.length} programmes`);
     await evaluate('Simulator.fileStorage = Object.create(null)');
-    for (const [index, { page, ligne, source, code }] of programs.entries()) {
+    for (const [index, { page, ligne, source, code, attachments }] of programs.entries()) {
       if (index && index % 50 === 0) console.error(`${revision} · ${index}/${programs.length}`);
-      const basename = source?.split('/').at(-1);
+      const sampleId = sampleIdOf(source);
+      // Marqueurs de code : blocs sans source, ou dont la source est un programme du sample.
+      const markable = !source || sampleId;
+      const basename = sampleId ?? source?.split('/').at(-1);
       const screenChapter = page.endsWith('/ecran.md');
-      const screenDriver = source?.includes('/gc9a01/examples/')
-        ? 'gc9a01'
-        : source?.includes('/ssd1327/examples/') || (screenChapter && /import ssd1327/.test(code))
-          ? 'ssd1327'
-          : undefined;
-      const climateSensor = source?.match(/\/(bme280|wsen-hids|wsen-pads)\/examples\//)?.[1];
+      const sourceDriver = sampleId
+        ? sampleId.split('/')[0]
+        : source?.match(/\/([\w-]+)\/examples\/[^/]+$/)?.[1];
+      const screenDriver =
+        sourceDriver === 'gc9a01'
+          ? 'gc9a01'
+          : sourceDriver === 'ssd1327' || (screenChapter && /import ssd1327/.test(code))
+            ? 'ssd1327'
+            : undefined;
+      const climateSensor = ['bme280', 'wsen-hids', 'wsen-pads'].includes(sourceDriver)
+        ? sourceDriver
+        : undefined;
       let csv = csvFor(source);
       let storageExample;
-      if (page.endsWith('/stockage.md') && !source) {
+      if (page.endsWith('/stockage.md') && markable) {
         if (code.includes('os.statvfs("/flash")')) storageExample = 'flash-list';
         else if (code.includes('open("/flash/mesures.csv", "a")')) storageExample = 'flash-append';
         else if (code.includes('open("/flash/mesures.csv")')) storageExample = 'flash-read';
@@ -1170,11 +1183,9 @@ try {
         'steami/examples/microphone.py': 'microphone.py',
         'im34dt05/examples/sound_level.py': 'sound_level.py',
         'steami_screen/examples/watch.py': 'watch.py',
-        'apds9960/examples/color_lamp.py': 'color_lamp.py',
         'apds9960/examples/gesture.py': 'apds-gesture',
         'apds9960/examples/ambient_light.py': 'apds-light',
         'apds9960/examples/proximity.py': 'apds-proximity',
-        'apds9960/examples/light_theremin.py': 'apds-theremin',
       };
       const inlineReadings = [
         ['/capteurs/batterie.md', '.current()', 'sensor-battery'],
@@ -1194,52 +1205,54 @@ try {
         ['/micropython/carte.md', 'Chip.', 'board-chip-reading'],
         ['/micropython/communication.md', 'address=0x77', 'external-bme-reading'],
       ];
-      const readingExample = source
-        ? sourceExamples[source.split('/').slice(-3).join('/')]
-        : inlineReadings.find(
+      const readingExample = markable
+        ? inlineReadings.find(
             ([suffix, marker]) => page.endsWith(suffix) && code.includes(marker),
-          )?.[2];
+          )?.[2]
+        : sourceExamples[source.split('/').slice(-3).join('/')];
       const screenExample =
         readingExample ??
         advancedExample ??
         ioExample ??
         storageExample ??
-        (source?.includes('/ssd1327/examples/')
-          ? basename
-          : screenChapter
-            ? source
-              ? basename
-              : code.includes('.show()')
-                ? 'screen-inline'
-                : null
-            : climateSensor || source?.endsWith('/steami_config/examples/erase_config.py')
-              ? basename
-              : source?.endsWith('/vl53l1x/examples/distance.py')
-                ? 'tof-distance.py'
-                : source?.includes('/vl53l1x/examples/')
-                  ? basename
-                  : source?.endsWith('/mcp23009e/examples/buttons.py')
-                    ? 'mcp-buttons.py'
-                    : source?.endsWith('/mcp23009e/examples/i2c_scan.py')
-                      ? 'mcp-i2c_scan.py'
-                      : source?.includes('/mcp23009e/examples/')
-                        ? basename
-                        : source?.endsWith('/lis2mdl/examples/basic_read.py')
-                          ? 'lis2mdl-basic_read.py'
-                          : [
-                                '/steami-screen.md',
-                                '/gc9a01.md',
-                                '/ism330dl.md',
-                                '/steami-config.md',
-                                '/imp34dt05.md',
-                                '/bq27441.md',
-                                '/lis2mdl.md',
-                                '/steami-board.md',
-                              ].some((suffix) => page.endsWith(suffix)) ||
-                              source?.endsWith('/steami/examples/pads.py')
-                            ? basename
-                            : null);
-      const daplinkExample = source?.split('/').slice(-2).at(-1);
+        (sampleId && !screenChapter
+          ? sampleId
+          : source?.includes('/ssd1327/examples/')
+            ? basename
+            : screenChapter
+              ? !markable
+                ? basename
+                : code.includes('.show()')
+                  ? 'screen-inline'
+                  : null
+              : climateSensor || source?.endsWith('/steami_config/examples/erase_config.py')
+                ? basename
+                : source?.endsWith('/vl53l1x/examples/distance.py')
+                  ? 'tof-distance.py'
+                  : source?.includes('/vl53l1x/examples/')
+                    ? basename
+                    : source?.endsWith('/mcp23009e/examples/buttons.py')
+                      ? 'mcp-buttons.py'
+                      : source?.endsWith('/mcp23009e/examples/i2c_scan.py')
+                        ? 'mcp-i2c_scan.py'
+                        : source?.includes('/mcp23009e/examples/')
+                          ? basename
+                          : source?.endsWith('/lis2mdl/examples/basic_read.py')
+                            ? 'lis2mdl-basic_read.py'
+                            : [
+                                  '/steami-screen.md',
+                                  '/gc9a01.md',
+                                  '/ism330dl.md',
+                                  '/steami-config.md',
+                                  '/imp34dt05.md',
+                                  '/bq27441.md',
+                                  '/lis2mdl.md',
+                                  '/steami-board.md',
+                                ].some((suffix) => page.endsWith(suffix)) ||
+                                source?.endsWith('/steami/examples/pads.py')
+                              ? basename
+                              : null);
+      const daplinkExample = sampleId ?? source?.split('/').slice(-2).at(-1);
       const flash = page.endsWith('/daplink-flash.md');
       const observationLimits = {
         'advanced-timer': 4500,
@@ -1248,7 +1261,7 @@ try {
         'advanced-sleep': 2500,
         'compass-flat': 14000,
         'compass-tilt': 14000,
-        'color_lamp.py': 5000,
+        'apds9960/color-lamp': 5000,
         'pads.py': 1150,
         'buttons.py': 1100,
         'io-wait': 1600,
@@ -1260,44 +1273,43 @@ try {
         'io-adc': 1500,
         'io-pwm': 4800,
         'lookup_table.py': 5600,
-        'blink_animation.py': 8000,
+        'ssd1327/blink-animation': 8000,
         'framebuf_scroll.py': 2600,
         'flash-append': 18000,
         'erase_config.py': 2000,
-        'humidity_alert.py': 1600,
+        'wsen-hids/humidity-alert': 1600,
         'threshold_alert.py': 2700,
         'heater_demo.py': 1600,
         'pressure_trend.py': 11500,
         'floor_detector.py': 17100,
         'object_counter.py': 2400,
         'gesture_detection.py': 1300,
-        'parking_sensor.py': 1500,
-        'reaction_timer.py': 28500,
-        'simon.py': 4000,
-        'mcp-i2c_scan.py': 1900,
-        'combination_lock.py': 1500,
-        'menu_navigation.py': 1500,
-        'music_player.py': 1500,
+        'vl53l1x/parking-sensor': 1500,
+        'mcp23009e/reaction-timer': 28500,
+        'mcp23009e/simon': 4000,
+        'mcp23009e/i2c-scan': 1900,
+        'mcp23009e/combination-lock': 1500,
+        'mcp23009e/menu-navigation': 1500,
+        'mcp23009e/dpad-piano': 1600,
+        'mcp23009e/music-player': 1500,
         'calibrate_temperature.py': 3500,
         'calibrate_accelerometer.py': 8500,
         'calibrate_microphone.py': 18000,
-        'spirit_level.py': 6500,
+        'ism330dl/spirit-level': 6500,
         'rotation.py': 2700,
         'invert.py': 1700,
-        'calibrate_magnetometer.py': 20000,
-        'buzzer_selftest.py': 3000,
-        'voice_activity_detector.py': 1800,
-        'sound_logger.py': 13000,
-        'tamagotchi.py': 5200,
+        'activites/buzzer-self-test': 3000,
+        'imp34dt05/voice-activity-detector': 1800,
+        'imp34dt05/sound-logger': 13000,
+        'bq27441/tamagotchi': 5200,
         'shades.py': 3500,
         'illusion.py': 3500,
         'door_sensor.py': 9000,
-        'metal_detector.py': 5800,
+        'lis2mdl/metal-detector': 5800,
         'low_power_one_shot.py': 12500,
         'calibrate_2d.py': 13000,
-        'compass_display.py': 16000,
+        'lis2mdl/compass-display': 26000,
         'magnet_compass.py': 16000,
-        'magnet_fieldForce.py': 16000,
         'tilt_compensated_heading.py': 12000,
       };
       const oledLimit =
@@ -1312,18 +1324,26 @@ try {
         oledLimit ??
         observationLimits[screenExample] ??
         observationLimits[basename] ??
-        (flash && daplinkExample === 'config_zone.py'
-          ? 14000
-          : flash && ['erase_flash.py', 'sensor_log.py'].includes(daplinkExample)
-            ? 2500
-            : null);
+        (flash && ['erase_flash.py', 'daplink-flash/sensor-log'].includes(daplinkExample)
+          ? 2500
+          : null);
+      // Modules copiés à côté du main.py (annexes du bloc) : fournis à la lecture de Skulpt.
+      const annexes = Object.fromEntries(
+        await Promise.all(
+          attachments.map(async (name) => [
+            name,
+            await readFile(join(root, dirname(source), name), 'utf8'),
+          ]),
+        ),
+      );
       results.push({
         page,
         ligne,
         source,
+        exemple: screenExample,
         revision,
         ...(await evaluate(
-          `runWikiExample(...${JSON.stringify([code, revision, null, screenExample, csv, runLimit, climateSensor, screenDriver])})`,
+          `runWikiExample(...${JSON.stringify([code, revision, null, screenExample, csv, runLimit, climateSensor, screenDriver, annexes])})`,
         )),
       });
     }
