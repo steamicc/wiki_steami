@@ -245,7 +245,8 @@ from steami import Buttons, Steami
 
 boutons = Buttons()
 if not boutons.begin():
-    raise SystemExit("D-PAD absent : " + boutons.error())
+    print("D-PAD absent :", boutons.error())  # un SystemExit n'afficherait rien
+    raise SystemExit
 
 appuis_callback = 0
 

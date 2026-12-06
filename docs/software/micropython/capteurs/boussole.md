@@ -17,30 +17,41 @@ Sur cette page :
 
 ```python run
 import math
-from time import sleep_ms
+from time import sleep_ms, ticks_diff, ticks_ms
 
-from steami import Compass
+from steami import Buttons, Compass
 
 boussole = Compass()
+boutons = Buttons()
 
 if boussole.begin():
-    print("Calibration : tourner lentement la carte dans tous les sens pendant 12 s...")
-    boussole.calibrate(12)
-    print("Calibration terminée. Poser la carte à plat, écran vers le haut.")
+    print("Boussole prête. MENU pour calibrer (12 s).")
 else:
     print("Pas de boussole :", boussole.error())
+boutons.begin()
 
+dernier = ticks_ms()
 while True:
+    if boutons.was_pressed("MENU"):
+        print("Calibration : tourner lentement la carte dans tous les sens...")
+        if boussole.calibrate(12):
+            print("Calibration terminée. Poser la carte à plat, écran vers le haut.")
+        else:
+            print("Un axe n'a pas assez tourné : MENU pour recommencer.")
+        dernier = ticks_ms()
+    if ticks_diff(ticks_ms(), dernier) < 500:
+        sleep_ms(5)
+        continue
+    dernier = ticks_ms()
     cap = boussole.heading()
     if math.isnan(cap):
         print("pas de cap")
     else:
         # Arrondir puis ramener entre 0 et 359 : 359,6 s'affiche 0, jamais 360.
         print(round(cap) % 360, "°", boussole.direction())
-    sleep_ms(500)
 ```
 
-Au démarrage, le programme calibre la boussole pendant 12 secondes : pendant ce temps, tourner lentement la carte dans tous les sens, puis la reposer à plat.
+Un appui sur MENU calibre la boussole pendant 12 secondes : pendant ce temps, tourner lentement la carte dans tous les sens, puis la reposer à plat. Sans appui, la calibration enregistrée dans la carte, s'il y en a une, reste appliquée.
 
 `Compass` donne le cap de la carte tenue à plat, écran vers le haut :
 
@@ -53,8 +64,8 @@ Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap fa
 
 Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Deux façons de calibrer :
 
-- `boussole.calibrate(12)` mesure pendant 12 secondes, comme dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien. L'exemple [`compass.py`](../exemples/steami-board#compass) la lance par un appui sur MENU.
-- une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](../capteurs#calibration)). Sur une carte qui en a une, retirer l'appel à `calibrate()` : il la remplacerait jusqu'au redémarrage. `calibrate(12, save=True)` enregistre une telle calibration (voir [Enregistrer la calibration](#enregistrer-la-calibration)).
+- `boussole.calibrate(12)` mesure pendant 12 secondes, lancée par un appui sur MENU dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien. L'exemple [`compass.py`](../exemples/steami-board#compass) la lance par un appui sur MENU.
+- une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](../capteurs#calibration)). Sur une carte qui en a une, ne calibrer qu'au besoin : `calibrate()` la remplace jusqu'au redémarrage. `calibrate(12, save=True)` enregistre une telle calibration (voir [Enregistrer la calibration](#enregistrer-la-calibration)).
 
 Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure : la boussole indique une direction, pas un cap précis au degré.
 
@@ -78,9 +89,10 @@ Le cap est mesuré par rapport au nord magnétique. `boussole.set_declination(2.
 import math
 from time import sleep_ms
 
-from steami import Compass
+from steami import Buttons, Compass
 
 boussole = Compass()
+boutons = Buttons()
 
 
 def degres(cap):
@@ -88,20 +100,25 @@ def degres(cap):
 
 
 if boussole.begin():
-    print("Calibration : tourner lentement la carte dans tous les sens pendant 12 s...")
-    boussole.calibrate(12)
-    print("Calibration terminée. Pencher la carte sans la tourner.")
+    print("Boussole prête. MENU pour calibrer (12 s).")
 else:
     print("Pas de boussole :", boussole.error())
+boutons.begin()
 
 while True:
+    if boutons.was_pressed("MENU"):
+        print("Calibration : tourner lentement la carte dans tous les sens...")
+        if boussole.calibrate(12):
+            print("Calibration terminée. Pencher la carte sans la tourner.")
+        else:
+            print("Un axe n'a pas assez tourné : MENU pour recommencer.")
     a_plat = boussole.heading()
     compense = boussole.heading_tilt_compensated()
     print("à plat :", degres(a_plat), "  compensé :", degres(compense))
     sleep_ms(500)
 ```
 
-Comme le programme de la boussole, celui-ci calibre d'abord pendant 12 secondes : tourner lentement la carte dans tous les sens. Sur une carte qui a une calibration `cm`, retirer l'appel à `calibrate()`.
+Comme le programme de la boussole, celui-ci calibre sur un appui sur MENU, pendant 12 secondes : tourner lentement la carte dans tous les sens. Sans appui, la calibration `cm` enregistrée, s'il y en a une, reste appliquée.
 
 `heading_tilt_compensated()` donne le même cap que `heading()`, corrigé de l'inclinaison de la carte avec l'accéléromètre. Il suit la même convention : 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest, de 0 à moins de 360. Carte à plat, les deux caps sont égaux. Penchée, jusqu'à 60° environ, la carte garde un cap compensé à peu près stable, alors que le cap à plat s'en écarte. Sur une V1c calibrée, le cap compensé est resté à 6° près du cap mesuré à plat en penchant la carte sur le côté, et à 11° près en levant ou baissant le haut de l'écran.
 

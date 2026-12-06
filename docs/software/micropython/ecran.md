@@ -126,7 +126,7 @@ y = cy - (2 * h1 + h2) // 2
 
 screen.clear()
 for ligne, echelle in lignes:
-    largeur = len(ligne) * 8 * echelle  # 8 pixels par caractère et par échelle
+    largeur = screen.text_width(ligne, echelle)  # 8 pixels par caractère et par échelle
     screen.text(ligne, at=(cx - largeur // 2, y), scale=echelle)
     y += screen.text_height(echelle)
 screen.text("Nord", at="N", color=YELLOW)  # positions cardinales
@@ -142,7 +142,7 @@ print("Caractères par ligne :", screen.max_chars)
 
 La police dépend de l'écran : des caractères de 8 × 8 pixels sur une V1a ou une V1b, la police Spleen de 8 × 16 pixels sur une V1c, chacun multiplié par `scale`. Un caractère garde donc 8 pixels de large sur les deux écrans, mais pas la même hauteur :
 
-- `len(texte) * 8 * scale` donne la largeur d'un texte, la même sur les deux écrans : la bibliothèque n'a pas de fonction pour la calculer ;
+- `screen.text_width(texte, scale)` donne la largeur d'un texte en pixels, la même sur les deux écrans : 8 pixels par caractère et par échelle, en comptant les caractères et non les octets (`é` occupe deux octets mais un seul caractère) ;
 - `screen.text_height(scale)` donne la hauteur d'une ligne : 8 × `scale` sur une V1a ou une V1b, 16 × `scale` sur une V1c. Pour empiler des lignes, s'en servir plutôt que d'un pas écrit en dur, qui ne serait juste que sur un des deux écrans ;
 - `screen.max_chars` donne le nombre de caractères qui tiennent dans la largeur à l'échelle 1 : 16 sur une V1a ou une V1b, 30 sur une V1c. Sur l'écran rond, seule la ligne du milieu est aussi large.
 
