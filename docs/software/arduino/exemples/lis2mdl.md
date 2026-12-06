@@ -6,7 +6,7 @@ sidebar_label: LIS2MDL (magnétomètre)
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Minmax dtostrf -->
+<!-- cspell:ignore Minmax dtostrf ecart Demarrage -->
 
 # Exemples LIS2MDL : magnétomètre et boussole
 
@@ -16,18 +16,18 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le LIS2MDL est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les onze exemples de cette page mesurent sur toutes les cartes. TiltCompensatedHeading lit aussi l'accéléromètre ISM330DL, monté lui aussi sur les trois releases (voir [Exemples ISM330DL](./ism330dl)). FieldLogger enregistre en plus ses mesures dans le fichier du disque USB, par l'intermédiaire du DAPLink : l'exemple [data_logger](./daplink-flash#data_logger), qui écrit dans ce même fichier, a été essayé sur une V1c, mais le raccordement du DAPLink au bus I²C n'est pas établi sur la V1a (voir [Exemples DAPLINK_FLASH](./daplink-flash)). Seul DigitalCompass se sert aussi de l'écran, et seulement de celui des V1a et V1b. Les dix autres exemples n'y touchent pas : l'écran garde l'image du programme précédent, ce qui n'est pas une panne. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Magnétomètre — LIS2MDL](/docs/hardware/main-components/sensors/lis2mdl).
+Le LIS2MDL est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les dix exemples de cette page mesurent sur toutes les cartes. TiltCompensatedHeading lit aussi l'accéléromètre ISM330DL, monté lui aussi sur les trois releases (voir [Exemples ISM330DL](./ism330dl)). FieldLogger enregistre en plus ses mesures dans le fichier du disque USB, par l'intermédiaire du DAPLink : l'exemple [data_logger](./daplink-flash#data_logger), qui écrit dans ce même fichier, a été essayé sur une V1c, mais le raccordement du DAPLink au bus I²C n'est pas établi sur la V1a (voir [Exemples DAPLINK_FLASH](./daplink-flash)). Seul DigitalCompass se sert aussi de l'écran, et seulement de celui des V1a et V1b. Les neuf autres exemples n'y touchent pas : l'écran garde l'image du programme précédent, ce qui n'est pas une panne. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Magnétomètre — LIS2MDL](/docs/hardware/main-components/sensors/lis2mdl).
 
 Le capteur mesure tout le champ qui le traverse, pas seulement celui de la Terre : celui des pièces aimantées de la carte elle-même, des aimants, des objets en fer ou en acier et des câbles proches s'y ajoute. Sans calibration, une V1c posée à plat sur une table a ainsi lu environ 182 µT au total. C'est pourquoi les quatre exemples qui calculent un cap, DigitalCompass, MagneticCalibration, MagnetCompass et TiltCompensatedHeading, commencent par une **calibration**, qui mesure ce champ propre à la carte pour le retirer, puis vérifient qu'elle a réussi. Les autres exemples affichent ou enregistrent le champ sans calibration.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → LIS2MDL** de l'Arduino IDE. Ils écrivent leurs messages en anglais. La page [Capteurs](../capteurs/boussole) donne la façon la plus simple de lire le cap et le champ, avec les classes `SteamiCompass` et `SteamiMagnetometer`, qui appliquent d'elles-mêmes une calibration enregistrée sur la carte ; ici, les exemples créent leur propre driver, `SteamiLIS2MDL magnetometer(Steami.wire())`, qui ne la reçoit pas.
+Sept de ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → LIS2MDL** de l'Arduino IDE ; ils écrivent leurs messages en anglais. FieldLogger, MetalDetector et DigitalCompass sont des croquis du dépôt d'exemples [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), qui écrivent leurs messages en français. La page [Capteurs](../capteurs/boussole) donne la façon la plus simple de lire le cap et le champ, avec les classes `SteamiCompass` et `SteamiMagnetometer`, qui appliquent d'elles-mêmes une calibration enregistrée sur la carte ; ici, les exemples créent leur propre driver, `SteamiLIS2MDL magnetometer(Steami.wire())`, qui ne la reçoit pas.
 
 ## Le driver en bref
 
 Les exemples créent tous le driver de la même façon et vérifient qu'il répond :
 
 - `SteamiLIS2MDL magnetometer(Steami.wire());` crée le driver sur le [bus I²C interne](../installation#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x1E`.
-- `begin()` lit l'identifiant du capteur (`0x40`) et renvoie `false` s'il ne le trouve pas : les exemples écrivent alors `LIS2MDL not detected. Check the internal I2C bus.` et s'arrêtent. Sinon, il redémarre le capteur et le règle en **mode continu** à 10 mesures par seconde, avec la compensation en température du capteur activée. Après `begin()`, le capteur mesure déjà, tout seul.
+- `begin()` lit l'identifiant du capteur (`0x40`) et renvoie `false` s'il ne le trouve pas : les exemples écrivent alors `LIS2MDL not detected. Check the internal I2C bus.` (`LIS2MDL non détecté. Vérifier le bus I2C interne.` pour FieldLogger, MetalDetector et DigitalCompass) et s'arrêtent. Sinon, il redémarre le capteur et le règle en **mode continu** à 10 mesures par seconde, avec la compensation en température du capteur activée. Après `begin()`, le capteur mesure déjà, tout seul.
 - `setContinuous(hz)` choisit le nombre de mesures par seconde (10, 20, 50 ou 100 ; toute autre valeur donne 10) et laisse le capteur en mode continu.
 
 Pour lire les mesures :
@@ -72,22 +72,6 @@ Ces valeurs ne sont pas calibrées : elles contiennent le champ propre de la car
 
 <EssayerExemple id="LIS2MDL/BasicReader" />
 
-## MagnetFieldForce {#magnetfieldforce}
-
-**Ce qu'on observe** : sans message de départ, la console écrit environ dix lignes par seconde, chacune avec l'intensité du champ en µT et deux décimales, sous la forme `Magnetic field: … uT`. Quand on approche un aimant tout près de la carte, l'intensité change nettement ; quand on l'éloigne, elle revient à sa valeur de départ.
-
-**Matériel** : un aimant.
-
-```cpp file=.external/arduino-steami/examples/LIS2MDL/MagnetFieldForce/MagnetFieldForce.ino
-
-```
-
-**Comment ça marche** : c'est la version la plus courte de [BasicReader](#basicreader). Le programme garde le réglage de `begin()`, 10 mesures par seconde, et lit toutes les 100 ms l'intensité du champ avec `magnitudeUt()`. Il n'attend pas `dataReady()` : la lecture renvoie la dernière mesure du capteur.
-
-Le commentaire de l'exemple annonce 25 à 65 µT pour le champ terrestre seul. La valeur affichée n'est pourtant pas calibrée : elle contient aussi le champ propre de la carte, et peut dépasser de loin ces valeurs, comme les 182 µT relevés sur une V1c avec [BasicReader](#basicreader). Pour la même raison, elle change quand on tourne la carte. Le champ d'un aimant s'ajoute à celui que le capteur mesure déjà, en tenant compte des directions : selon le sens de l'aimant, l'intensité peut d'abord baisser avant de monter quand il arrive tout près.
-
-<EssayerExemple id="LIS2MDL/MagnetFieldForce" />
-
 ## FieldMap {#fieldmap}
 
 **Ce qu'on observe** : la console écrit `Field map example` et `Move the board around and watch how the field changes.`, puis une ligne de titres soulignée de tirets, et deux lignes par seconde. Chaque ligne donne, en µT, le champ sur x, y et z, son intensité (colonne `|B|(uT)`), puis pour chaque axe l'intervalle `[min, max]` des valeurs vues depuis le démarrage (colonnes `X range`, `Y range` et `Z range`). Carte immobile, les intervalles restent étroits. En tournant la carte lentement dans tous les sens, ils s'élargissent, puis cessent de grandir quand chaque axe a vu son minimum et son maximum.
@@ -106,26 +90,27 @@ Ces minimums et maximums sont ceux que relève `calibrateMinmax3d()` (voir [Magn
 
 ## FieldLogger {#fieldlogger}
 
-**Ce qu'on observe** : la console écrit la ligne de titres `timestamp_s,x_ut,y_ut,z_ut,magnitude_ut,temperature_c`, puis une ligne par seconde environ avec six nombres séparés par des virgules : les secondes depuis le démarrage de l'enregistrement, le champ sur x, y et z en µT, son intensité en µT et la température du capteur en °C. Chaque ligne est aussi ajoutée au fichier **LIS2MDL.CSV** du lecteur **STEAMI**. Après 60 secondes, la console écrit `Logging complete.` et `The CSV file is available from the DAPLink USB mass storage.`, puis plus rien.
+**Ce qu'on observe** : la console écrit la ligne de titres `secondes,x_ut,y_ut,z_ut,norme_ut,temperature_c`, puis une ligne par seconde environ avec six nombres séparés par des virgules : les secondes depuis le démarrage de l'enregistrement, le champ sur x, y et z en µT, son intensité en µT et la température du capteur en °C. Chaque ligne est aussi ajoutée au fichier **LIS2MDL.CSV** du lecteur **STEAMI**. Après 60 secondes, la console écrit `Enregistrement terminé.` et `Le fichier CSV est disponible sur le disque USB du DAPLink.`, puis plus rien.
 
-```cpp file=.external/arduino-steami/examples/LIS2MDL/FieldLogger/FieldLogger.ino
+```cpp file=.external/arduino-steami-sample/examples/lis2mdl/field-logger/field-logger.ino
 
 ```
 
-**Comment ça marche** : le programme crée trois drivers sur le [bus I²C interne](../installation#le-bus-ic-interne) : celui du LIS2MDL, le pont vers le DAPLink, `SteamiDaplinkBridge`, et le driver du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](./daplink-flash)). Si le DAPLink ne répond pas, il écrit `DAPLink bridge not found.` et s'arrête.
+**Comment ça marche** : le programme crée trois drivers sur le [bus I²C interne](../installation#le-bus-ic-interne) : celui du LIS2MDL, le pont vers le DAPLink, `SteamiDaplinkBridge`, et le driver du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](./daplink-flash)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête.
 
-Dans `setup()`, `setFilename("LIS2MDL", "CSV")` nomme le fichier **LIS2MDL.CSV**, à chaque démarrage. Le disque USB n'a qu'un fichier : contrairement à [data_logger](./daplink-flash#data_logger), qui garde un nom déjà donné, cet exemple renomme le fichier, sans effacer les lignes qu'il contient. Si le nommage échoue, le programme écrit `Could not name the file.` et s'arrête. Il ajoute ensuite la ligne de titres au fichier, elle aussi à chaque démarrage : dans le fichier, chaque série commence par elle.
+Dans `setup()`, `setFilename("LIS2MDL", "CSV")` nomme le fichier **LIS2MDL.CSV**, à chaque démarrage. Le disque USB n'a qu'un fichier : contrairement à [data_logger](./daplink-flash#data_logger), qui garde un nom déjà donné, cet exemple renomme le fichier, sans effacer les lignes qu'il contient. Si le nommage échoue, le programme écrit `Nommage du fichier impossible.` et s'arrête. Il ajoute ensuite la ligne de titres au fichier, elle aussi à chaque démarrage : dans le fichier, chaque série commence par elle.
 
-Dans `loop()`, le programme lit le champ, l'intensité (par une seconde lecture, avec `magnitudeUt()`) et la température, les écrit avec `dtostrf()` (voir [FieldMap](#fieldmap)), puis assemble la ligne avec `snprintf()`. `logLine()` l'écrit sur la console et l'ajoute à la fin du fichier avec `writeLine()`. Si le nombre d'octets écrits ne vaut pas la longueur de la ligne plus un (le retour à la ligne), il écrit `Write failed (flash full?).`. Le programme attend ensuite une seconde. Comme chaque écriture attend que le DAPLink ait fini, l'intervalle entre deux lignes est un peu plus long qu'une seconde, et la première colonne, le nombre entier de secondes écoulées, peut sauter une valeur de temps en temps. Quand ce nombre atteint 60, le programme arrête l'enregistrement : `loop()` ne fait plus rien jusqu'au prochain démarrage.
+Dans `loop()`, le programme lit le champ, l'intensité (par une seconde lecture, avec `magnitudeUt()`) et la température, les écrit avec `dtostrf()` (voir [FieldMap](#fieldmap)), puis assemble la ligne avec `snprintf()`. `logLine()` l'écrit sur la console et l'ajoute à la fin du fichier avec `writeLine()`. Si le nombre d'octets écrits ne vaut pas la longueur de la ligne plus un (le retour à la ligne), il écrit `Écriture impossible (flash pleine ?).`. Le programme attend ensuite une seconde. Comme chaque écriture attend que le DAPLink ait fini, l'intervalle entre deux lignes est un peu plus long qu'une seconde, et la première colonne, le nombre entier de secondes écoulées, peut sauter une valeur de temps en temps. Quand ce nombre atteint 60, le programme arrête l'enregistrement : `loop()` ne fait plus rien jusqu'au prochain démarrage.
 
 Les valeurs ne sont pas calibrées, comme dans [BasicReader](#basicreader).
 
 Le fichier se lit comme celui de [data_logger](./daplink-flash#data_logger) : le lecteur **STEAMI** le montre tel qu'il était au démarrage du DAPLink. Pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton Reset ne suffit pas. Le rebranchement redémarre aussi l'exemple, qui ajoute une nouvelle série. Le fichier s'ouvre ensuite avec un tableur, où chaque série commence par sa ligne de titres et repart de 0 seconde.
 
-La constante `ERASE_FLASH_ON_START` vaut `false`. En la passant à `true`, le programme efface tout le fichier avec `clearFlash()` à chaque démarrage, avant de le nommer, et écrit `Flash erased.`, ou `Could not erase the flash.` avant de s'arrêter si l'effacement échoue : l'effacement prend jusqu'à une vingtaine de secondes selon la taille du fichier, et les mesures précédentes sont perdues. La section [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb) de la page Stockage donne les règles de ce fichier.
+La constante `ERASE_FLASH_ON_START` vaut `false`. En la passant à `true`, le programme efface tout le fichier avec `clearFlash()` à chaque démarrage, avant de le nommer, et écrit `Flash effacée.`, ou `Effacement de la flash impossible.` avant de s'arrêter si l'effacement échoue : l'effacement prend jusqu'à une vingtaine de secondes selon la taille du fichier, et les mesures précédentes sont perdues. La section [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb) de la page Stockage donne les règles de ce fichier.
 
 <EssayerExemple
-  id="LIS2MDL/FieldLogger"
+  id="lis2mdl/field-logger"
+  source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en LIS2MDL.CSV, puis y ajoute une ligne de titres et une ligne par seconde pendant 60 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
 />
 
@@ -145,11 +130,11 @@ Entre deux lectures, le capteur ne mesure pas : c'est l'intérêt de ce mode pou
 
 ## MetalDetector {#metaldetector}
 
-**Ce qu'on observe** : la console écrit `LIS2MDL metal detector example` et `Keep the board away from metal during baseline capture.` ; pendant un peu plus de trois secondes, la carte doit rester immobile, loin de tout objet métallique. Elle écrit ensuite le champ de référence, `Baseline magnitude: … uT`, puis `Move a metal object near the sensor.`. Ensuite, environ cinq fois par seconde, elle écrit une ligne `CLEAR` avec l'intensité du champ (`|B|=`), l'écart à la référence (`delta=`), en µT, et une barre de 20 caractères, par exemple `[--------------------]`, qui se remplit de `#` en proportion de l'écart, un `#` par 3 µT, et qui est pleine à 60 µT. Quand on approche un aimant ou un objet en fer ou en acier (ciseaux, tournevis) tout près de la carte, l'écart grandit ; à partir de 8 µT, les lignes commencent par `ALERT` et le buzzer bipe, d'autant plus aigu et plus long que l'écart est grand.
+**Ce qu'on observe** : la console écrit `Exemple de détecteur de métaux LIS2MDL` et `Garder la carte loin de tout métal pendant la mesure de référence.` ; pendant un peu plus de trois secondes, la carte doit rester immobile, loin de tout objet métallique. Elle écrit ensuite le champ de référence, `Intensité de référence : … uT`, puis `Approcher un objet métallique du capteur.`. Ensuite, environ cinq fois par seconde, elle écrit une ligne `CALME` avec l'intensité du champ (`|B|=`), l'écart à la référence (`ecart=`), en µT, et une barre de 20 caractères, par exemple `[--------------------]`, qui se remplit de `#` en proportion de l'écart, un `#` par 3 µT, et qui est pleine à 60 µT. Quand on approche un aimant ou un objet en fer ou en acier (ciseaux, tournevis) tout près de la carte, l'écart grandit ; à partir de 8 µT, les lignes commencent par `ALERTE` et le buzzer bipe, d'autant plus aigu et plus long que l'écart est grand.
 
 **Matériel** : un aimant, ou un objet en fer ou en acier (ciseaux, tournevis).
 
-```cpp file=.external/arduino-steami/examples/LIS2MDL/MetalDetector/MetalDetector.ino
+```cpp file=.external/arduino-steami-sample/examples/lis2mdl/metal-detector/metal-detector.ino
 
 ```
 
@@ -161,7 +146,7 @@ Au démarrage, le programme fait la moyenne de 30 intensités lues avec `magnitu
 
 Le champ n'est pas calibré : la référence contient le champ propre de la carte. Comme dans [BasicReader](#basicreader), l'intensité mesurée change avec l'orientation de la carte, puisque ce champ propre n'est pas retiré. Pencher ou retourner la carte, surtout, fait bouger par rapport à elle la forte composante verticale du champ terrestre, et peut suffire à déclencher l'alerte sans aucun objet. Pour que la détection ait un sens, garder la carte dans l'orientation qu'elle avait pendant la mesure de la référence et approcher l'objet d'elle. L'effet d'un objet en fer diminue très vite avec la distance : l'approcher tout près de la carte, en cherchant l'endroit où la réaction est la plus forte.
 
-<EssayerExemple id="LIS2MDL/MetalDetector" />
+<EssayerExemple id="lis2mdl/metal-detector" source="sample" />
 
 ## DoorSensor {#doorsensor}
 
@@ -183,11 +168,11 @@ Le champ n'est pas calibré : comme pour [MetalDetector](#metaldetector), la ré
 
 ## DigitalCompass {#digitalcompass}
 
-**Ce qu'on observe** : une seconde après le démarrage, la console demande `Rotate the board flat in a full circle for calibration for about 25 seconds...`. Il faut alors faire tourner la carte posée à plat, écran vers le haut, sur plusieurs tours complets, jusqu'au message `Calibration done.`. Pendant la calibration, la console n'écrit rien d'autre. Si la carte n'a pas assez tourné, la console écrit `An axis was not turned enough: reset the board and try again.` à la place de `Calibration done.`, et `Read error: calibration not changed.` si une lecture a échoué. Elle rappelle ensuite `Rotate the board flat in a full circle for best results.`, écrit la ligne de titres `heading_deg,direction`, puis environ quatre lignes par seconde avec le cap en degrés et la direction, par exemple `92.4,E`. Sur une V1c, le premier message est bien la demande de calibration : `SSD1327 display not found, serial output only.` n'apparaît pas (voir plus bas).
+**Ce qu'on observe** : une seconde après le démarrage, la console demande `Faire tourner la carte à plat sur un tour complet pour la calibration, pendant environ 25 secondes...`. Il faut alors faire tourner la carte posée à plat, écran vers le haut, sur plusieurs tours complets, jusqu'au message `Calibration terminée.`. Pendant la calibration, la console n'écrit rien d'autre. Si la carte n'a pas assez tourné, la console écrit `Un axe n'a pas assez tourné : réinitialiser la carte et recommencer.` à la place de `Calibration terminée.`, et `Erreur de lecture : calibration inchangée.` si une lecture a échoué. Elle rappelle ensuite `Faire tourner la carte à plat sur un tour complet pour un meilleur résultat.`, écrit la ligne de titres `cap_deg,direction`, puis environ quatre lignes par seconde avec le cap en degrés et la direction, par exemple `92.4,E`. Sur une V1c, le premier message est bien la demande de calibration : `Écran SSD1327 introuvable, sortie série seulement.` n'apparaît pas (voir plus bas).
 
-Sur une V1a ou une V1b, l'écran OLED affiche aussi le démarrage et la calibration (`Calibrating`, `rotate flat`), puis `Compass`, le cap (par exemple `92.4 deg`) et la direction. Sur une V1c, l'écran n'est pas le même : lire le cap dans la console.
+Sur une V1a ou une V1b, l'écran OLED affiche aussi le démarrage et la calibration (`Demarrage`, `boussole...`, puis `Calibration`, `a plat`), puis `Boussole`, le cap (par exemple `92.4 deg`) et la direction. Sur une V1c, l'écran n'est pas le même : lire le cap dans la console.
 
-```cpp file=.external/arduino-steami/examples/LIS2MDL/DigitalCompass/DigitalCompass.ino
+```cpp file=.external/arduino-steami-sample/examples/lis2mdl/compass-display/compass-display.ino
 
 ```
 
@@ -199,9 +184,9 @@ Ensuite, toutes les 250 ms, `headingFlatOnly()` retire le décalage, puis calcul
 
 `setHeadingFilter(0.2f)` lisse le cap : chaque nouvel angle ne compte que pour 20 % dans le cap renvoyé, le reste vient des précédents. Le cap affiché tremble moins, mais il met quelques secondes à rattraper un changement d'orientation. Le driver ne fait pas la moyenne des angles eux-mêmes, mais des directions qu'ils représentent : une moyenne de 359° et de 1° donnerait 180°, le sud, alors que le filtre donne un cap proche de 0°, autour du nord.
 
-L'écran OLED rond des V1a et V1b est un SSD1327, piloté par le driver `SteamiSSD1327`. La V1c a un écran couleur GC9A01, que cet exemple ne pilote pas. Le driver SSD1327 ne vérifie pas la présence de son écran : `begin()` renvoie toujours `true`, et le message `SSD1327 display not found, serial output only.` ne s'affiche jamais. Sur une V1c, le programme envoie donc quand même ses commandes, prévues pour un SSD1327 ; ce que montre alors l'écran couleur n'a pas été vérifié.
+L'écran OLED rond des V1a et V1b est un SSD1327, piloté par le driver `SteamiSSD1327`. La V1c a un écran couleur GC9A01, que cet exemple ne pilote pas. Le driver SSD1327 ne vérifie pas la présence de son écran : `begin()` renvoie toujours `true`, et le message `Écran SSD1327 introuvable, sortie série seulement.` ne s'affiche jamais. Sur une V1c, le programme envoie donc quand même ses commandes, prévues pour un SSD1327 ; ce que montre alors l'écran couleur n'a pas été vérifié.
 
-<EssayerExemple id="LIS2MDL/DigitalCompass" />
+<EssayerExemple id="lis2mdl/compass-display" source="sample" />
 
 ## MagneticCalibration {#magneticcalibration}
 
@@ -229,7 +214,7 @@ Pour recommencer la calibration, appuyer sur le bouton Reset de la carte.
 
 Ensuite, toutes les 200 ms, `headingFlatOnly()` calcule le cap avec cette calibration, et `directionLabel()` le traduit en direction. `printAngle()` écrit le cap sur 7 caractères, avec deux décimales, grâce à `dtostrf()` (voir [FieldMap](#fieldmap)). Le cap n'est pas filtré : il suit tout de suite la carte. Il n'est juste que carte à plat, et compté par rapport au nord magnétique.
 
-La calibration reste dans le driver, en mémoire vive, et se perd au redémarrage de la carte. Les valeurs écrites peuvent être recopiées dans un autre programme et passées à `setCalibrateStep(xOff, yOff, 0, xScale, yScale, 1)` après `begin()`, pour la réutiliser sans la refaire. Pour une calibration enregistrée sur la carte, l'exemple [calibrate_magnetometer](./steami-config#calibrate_magnetometer) mesure une calibration en trois dimensions et l'écrit dans la zone de configuration, sous la clé `cm` (voir [Calibrations](../carte#calibrations)) ; `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'elles-mêmes au démarrage.
+La calibration reste dans le driver, en mémoire vive, et se perd au redémarrage de la carte. Les valeurs écrites peuvent être recopiées dans un autre programme et passées à `setCalibrateStep(xOff, yOff, 0, xScale, yScale, 1)` après `begin()`, pour la réutiliser sans la refaire. Pour une calibration enregistrée sur la carte, `calibrate(12, true)` de `SteamiCompass` mesure une calibration en trois dimensions et l'écrit dans la zone de configuration, sous la clé `cm` (voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration)) ; `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'elles-mêmes au démarrage.
 
 <EssayerExemple id="LIS2MDL/MagneticCalibration" />
 

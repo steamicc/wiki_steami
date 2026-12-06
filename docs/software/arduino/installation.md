@@ -83,7 +83,7 @@ Un programme peut inclure seulement les drivers dont il a besoin. **Croquis → 
 
 Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les drivers que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
 
-Les exemples des drivers STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → DigitalCompass**, ou **STeaMi → BLE → BleHotCold** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
+Les exemples des drivers STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → DigitalCompass**, ou **STeaMi → BLE → BleBeacon** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
 
 ![Menu Fichier → Exemples de l'Arduino IDE : sous « Exemples des librairies personnalisées », le sous-menu STeaMi liste les composants, et LIS2MDL ses exemples BasicReader, DigitalCompass, MagneticCalibration et MetalDetector](/img/software/arduino/bibliotheques-03-exemples.png)
 Les pages [Capteurs](./capteurs) et [Écran](./ecran) donnent un programme minimal pour chaque fonction de la carte, avec sa classe par fonction puis avec le driver du composant.

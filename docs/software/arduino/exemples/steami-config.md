@@ -20,7 +20,7 @@ Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/p
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte#calibrations)). Ici, les exemples accèdent à la zone directement : avec le driver `SteamiConfig`, ou, pour erase_config, avec le seul driver du pont.
 
-[show_config](#show_config) ne fait que lire la zone. Quatre exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer), [calibrate_magnetometer](#calibrate_magnetometer) et [calibrate_microphone](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture, ou aucun niveau sonore pour le microphone), ni, pour l'accéléromètre et le magnétomètre, d'une carte nettement mal posée ou trop peu tournée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. Deux autres exemples écrivent aussi dans la zone : [boot_counter](#boot_counter) ajoute 1 au compteur de démarrages à chaque démarrage de la carte, et [populate_demo_config](#populate_demo_config) **remplace toute la zone** par des valeurs fictives, après une confirmation sur les boutons. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples qui écrivent refusent.
+[show_config](#show_config) ne fait que lire la zone. Trois exemples, [calibrate_temperature](#calibrate_temperature), [calibrate_accelerometer](#calibrate_accelerometer) et [calibrate_microphone](#calibrate_microphone), mesurent un capteur puis **écrivent sa calibration dans la zone** : elle remplace celle qui y était enregistrée, et reste sur la carte après un nouveau téléversement ou une coupure de l'alimentation. Ils n'enregistrent rien d'une mesure ratée (erreur de lecture, ou aucun niveau sonore pour le microphone), ni, pour l'accéléromètre, d'une carte nettement mal posée. Une mesure seulement faussée peut en revanche être enregistrée : les limites de ces contrôles sont données avec chaque exemple. La calibration du magnétomètre (la boussole) s'enregistre avec l'exemple [CompassCalibration](/docs/software/arduino/exemples/steami-board#compasscalibration) de la classe `SteamiCompass`. Deux autres exemples écrivent aussi dans la zone : [boot_counter](#boot_counter) ajoute 1 au compteur de démarrages à chaque démarrage de la carte, et [populate_demo_config](#populate_demo_config) **remplace toute la zone** par des valeurs fictives, après une confirmation sur les boutons. Le dernier, [erase_config](#erase_config), **efface toute la zone** après une confirmation sur les boutons : c'est le moyen de repartir d'une zone que les exemples qui écrivent refusent.
 
 ## Le driver en bref
 
@@ -89,7 +89,7 @@ Ces six exemples enregistrent ensuite avec une autre fonction commune, `saveConf
 
 D'après le code, relancer l'exemple après ce dernier message n'enregistre que ce qu'il écrit lui-même (sa calibration, le compteur de démarrages ou les valeurs de démonstration) : le code de révision, le nom et les autres calibrations perdus sont à réécrire par un programme (voir [Corriger le code de révision](../carte#corriger-le-code-de-révision)), d'après ce que show_config affichait avant. Couper l'alimentation ou appuyer sur Reset pendant un enregistrement peut aussi laisser la zone vide ou coupée.
 
-Les exemples calibrate_temperature, calibrate_accelerometer, calibrate_magnetometer et erase_config commencent par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, ils écrivent `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne font rien d'autre. calibrate_microphone appelle aussi `Steami.begin()`, mais continue sur une release inconnue : le microphone est le même sur toutes les releases. boot_counter et populate_demo_config continuent de même : le compteur et les valeurs de démonstration ne dépendent pas de la release. show_config, lui, ne l'appelle pas. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
+Les exemples calibrate_temperature, calibrate_accelerometer et erase_config commencent par `Steami.begin()`, qui reconnaît la release de la carte. S'il n'y arrive pas, ils écrivent `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` et ne font rien d'autre. calibrate_microphone appelle aussi `Steami.begin()`, mais continue sur une release inconnue : le microphone est le même sur toutes les releases. boot_counter et populate_demo_config continuent de même : le compteur et les valeurs de démonstration ne dépendent pas de la release. show_config, lui, ne l'appelle pas. Pour écrire un code de révision ou une calibration par son propre programme, voir [Corriger le code de révision](../carte#corriger-le-code-de-révision).
 
 ## show_config {#show_config}
 
@@ -270,76 +270,6 @@ La classe `SteamiAccelerometer` applique cette calibration au démarrage (voir [
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_accelerometer"
   confirmation="Remplace la calibration de l'accéléromètre enregistrée dans la zone de configuration de la carte et réécrit les autres réglages de la zone. Recommence à chaque démarrage, carte à plat, tant que le croquis reste sur la carte."
-/>
-
-## calibrate_magnetometer {#calibrate_magnetometer}
-
-:::warning Cet exemple écrit dans la zone de configuration
-
-Il **remplace** la calibration du magnétomètre déjà enregistrée (clé `cm` : décalages et échelles), celle dont se servent la boussole et le magnétomètre. Les autres champs de la zone sont réécrits tels qu'ils ont été lus (voir les réserves de [Le driver en bref](#le-driver-en-bref)). Rien n'est écrit avant un appui sur le bouton **MENU**, mais tant que l'exemple reste sur la carte, chaque démarrage attend cet appui, qui refait la calibration et réécrit la zone : téléverser ensuite un autre programme.
-
-:::
-
-**Avant de le lancer** : s'éloigner des objets métalliques et des aimants, qui faussent le champ mesuré, et garder la carte en main, câble USB branché.
-
-**Ce qu'on observe** : au démarrage, le programme écrit dans la console qu'il attend le bouton **MENU**. Après l'appui, il mesure le champ magnétique pendant 12 secondes environ : pendant ce temps, tourner lentement la carte dans toutes les directions, pour que chaque axe pointe tour à tour vers le haut, vers le bas et sur les côtés. Il affiche les décalages (« hard iron ») et les échelles (« soft iron ») calculés, en valeurs brutes du capteur (LSB), vérifie que la carte a assez tourné, les enregistre, relit la zone et affiche cinq caps, à une demi-seconde d'écart. Cette vérification démarre aussitôt après l'enregistrement, sans pause : poser la carte à plat dès la fin des 12 secondes de mesure, sinon les premiers caps sont pris carte en mouvement. Les cinq caps doivent être proches les uns des autres si la carte ne bouge pas. Par exemple (valeurs données pour l'exemple) :
-
-```text
-=== Magnetometer Calibration ===
-
-Press MENU to start, then turn the board in every direction.
-Acquisition for 12 s: keep turning the board...
-  hard iron (LSB): -152.00, 87.50, -310.00
-  soft iron (LSB): 331.50, 318.00, 342.50
-Calibration complete!
-
-Calibration saved to config zone.
-
-Verification (5 readings, board flat):
-  Reading 1: 87.3 deg
-  Reading 2: 87.5 deg
-  Reading 3: 87.1 deg
-  Reading 4: 87.4 deg
-  Reading 5: 87.2 deg
-
-Done! Calibration stored.
-```
-
-Le programme ne fait plus rien ensuite. Les boutons autres que **MENU** sont ignorés pendant l'attente.
-
-Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le message remplace la suite de la sortie :
-
-- `The LIS2MDL does not answer.` : le magnétomètre n'a pas répondu ;
-- les messages de `Steami.begin()` et de `openConfig()`, décrits dans [Le driver en bref](#le-driver-en-bref).
-
-Deux autres cas arrêtent le programme sans rien écrire, après le message `Acquisition for 12 s: keep turning the board...` :
-
-- une lecture du LIS2MDL échoue pendant les 12 secondes : aucune calibration n'est calculée, et le programme écrit, après une ligne vide, `Acquisition failed: a reading of the LIS2MDL failed during the 12 s, so no calibration was computed. The config zone was not changed: nothing saved. Run the sketch again (reset the board).` ;
-- la carte n'a pas assez tourné : sur un axe au moins, la mesure a varié de moins de 200 LSB (voir `unturnedMagnetometerAxis()` dans [Le driver en bref](#le-driver-en-bref)). Le programme affiche quand même les lignes `hard iron` et `soft iron`, puis, après une ligne vide et à la place de `Calibration complete!`, `The board was not turned enough on axis X: nothing saved, turn it in every direction. Run the sketch again (reset the board).`, avec la lettre du premier axe en cause (`X`, `Y` ou `Z`).
-
-Pour recommencer, appuyer sur Reset, puis sur **MENU**, et tourner la carte dans toutes les directions pendant toute l'acquisition.
-
-Le programme s'arrête enfin, après avoir affiché les valeurs calculées, quand l'enregistrement échoue : `saveConfig()` affiche alors la raison, et dit si la zone est intacte ou si elle a pu être effacée (voir [Le driver en bref](#le-driver-en-bref)). Après un échec qui a pu effacer la zone, téléverser [show_config](#show_config) pour vérifier son état.
-
-Si la zone a été écrite mais ne peut pas être relue, le programme écrit `The calibration could not be read back.` à la place de la vérification.
-
-```cpp file=.external/arduino-steami/examples/STEAMI_CONFIG/calibrate_magnetometer/calibrate_magnetometer.ino
-
-```
-
-**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Après `Steami.begin()` et `openConfig()`, le programme prend le driver partagé du magnétomètre, `Steami.lis2mdl()`, démarre les boutons avec `SteamiButtons`, et attend **MENU** avec `buttons.waitForPress()`. Il remet la calibration du driver à son état neutre avec `calibrateReset()` (décalages à 0, échelles à 1), puis lance `calibrateMinmax3d(600, 20)` : 600 lectures du champ, à 20 ms d'écart, dont il garde le minimum et le maximum sur chaque axe. Cette fonction fait tout ou rien : à la première lecture ratée, elle s'arrête, renvoie `false` et laisse la calibration neutre ; l'exemple s'arrête alors, sans rien enregistrer.
-
-Sans perturbation, le champ terrestre mesuré sur un axe va de −B à +B quand la carte tourne : le milieu de cet intervalle vaut 0 et sa demi-largeur B. Les pièces métalliques et les aimants de la carte ajoutent un champ fixe, qui décale le milieu : c'est le **décalage** (« hard iron »), `(min + max) / 2`. L'**échelle** (« soft iron »), `(max − min) / 2`, est la demi-largeur, qui peut différer d'un axe à l'autre ; elle vaut 1 pour un axe dont la mesure n'a pas varié. Un axe qui n'a pas pointé dans les deux sens pendant l'acquisition donne un milieu faux : d'où la consigne de tourner la carte dans toutes les directions.
-
-Une carte laissée immobile donne une calibration sans erreur de lecture mais inutile : des décalages égaux au champ mesuré et des échelles de la taille du bruit, soit un cap au hasard. Le programme passe donc les trois échelles à `SteamiConfig::unturnedMagnetometerAxis()`, qui refuse un axe dont la plage, deux fois l'échelle, reste sous 200 LSB : un axe immobile, d'échelle 1, est toujours refusé. Ce contrôle ne détecte qu'un axe trop peu tourné : une carte tournée assez sur chaque axe, mais pas dans les deux sens, passe le contrôle avec un milieu faux.
-
-Le programme enregistre ces six valeurs avec `setMagnetometerCalibration()` puis `save()`, relit la zone, donne au driver la calibration relue avec `setCalibrateStep()`, et affiche cinq caps avec `headingFlatOnly()`. Ce cap, de 0 à 360°, compté dans le sens des aiguilles d'une montre depuis le nord, ne vaut que pour une carte à plat : il n'utilise que les axes X et Y, sans compenser l'inclinaison.
-
-Les classes `SteamiMagnetometer` et `SteamiCompass` appliquent cette calibration au démarrage : la première ne retire que les décalages, la seconde utilise aussi les échelles pour le cap (voir [Calibrations](../carte#calibrations)).
-
-<EssayerExemple
-  id="STEAMI_CONFIG/calibrate_magnetometer"
-  confirmation="Après un appui sur MENU, remplace la calibration du magnétomètre (celle de la boussole) enregistrée dans la zone de configuration de la carte et réécrit les autres réglages de la zone. Recommence à chaque démarrage, après un nouvel appui, tant que le croquis reste sur la carte."
 />
 
 ## calibrate_microphone {#calibrate_microphone}

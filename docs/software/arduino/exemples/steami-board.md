@@ -18,7 +18,7 @@ Sur cette page :
 
 Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les trente-trois autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Tous, sauf **Drawing**, **WeatherStation** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…** et **WeatherStation** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation**, un croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrit les siens en français. Tous, sauf **Drawing**, **WeatherStation** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…** et **WeatherStation** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
 
 Deux exemples **modifient la carte** : **CompassCalibration** écrit la calibration de la boussole dans la zone de configuration du DAPLink, et **UsbFile** efface puis réécrit le fichier du disque USB. Leur bouton **Essayer sur la carte** demande d'abord une confirmation.
 
@@ -685,16 +685,16 @@ La conversion du son tourne en continu pendant que l'écran se dessine : elle ra
 
 ## WeatherStation {#weatherstation}
 
-**Ce qu'on observe** : une station météo sur quatre pages, en commençant par la première :
+**Ce qu'on observe** : une station météo sur quatre pages, en commençant par la première. Ce croquis vient du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), sous le nom `weather-station`, et écrit ses titres en français :
 
-- **Temperature** : `Temperature` en haut, la température au centre, par exemple `27.0`, et `°C` en dessous ;
-- **Humidity** : une jauge bleue autour de l'écran, de `0` à `100`, avec `Humidity` en haut, l'humidité, par exemple `28.5`, et `%` en dessous ;
-- **Pressure** : `Pressure` en haut, la dernière pression, par exemple `997`, puis le graphe des dernières pressions entre 950 et 1050 hPa, avec une courbe rouge, et `hPa` en bas ;
-- **Compass** : la rose des vents de [ScreenCompass](#screencompass), seule, sans texte.
+- **Température** : `Température` en haut, la température au centre, par exemple `27.0`, et `°C` en dessous ;
+- **Humidité** : une jauge bleue autour de l'écran, de `0` à `100`, avec `Humidité` en haut, l'humidité, par exemple `28.5`, et `%` en dessous ;
+- **Pression** : `Pression` en haut, la dernière pression, par exemple `997`, puis le graphe des dernières pressions entre 950 et 1050 hPa, avec une courbe rouge, et `hPa` en bas ;
+- **Boussole** : la rose des vents de [ScreenCompass](#screencompass), seule, sans texte.
 
 Le bouton RIGHT du D-PAD ou le bouton A passe à la page suivante, et revient à la première après la dernière. LEFT ou B revient à la page précédente. Sur une V1a ou une V1b, une main qui balaie le capteur de gestes vers la droite passe aussi à la page suivante. La boucle ne lit les boutons qu'une fois par image, toutes les 200 ms au moins, et environ 260 ms sur une V1c. D'après le code de la bibliothèque, un appui bref fait entre deux lectures suffit : la lecture suivante le retrouve, et la page change à l'image suivante. En revanche, deux appuis sur le même bouton pendant une image ne changent la page qu'une fois. Pour le D-PAD, la limite vaut aussi pour deux flèches différentes : l'extenseur ne garde que le premier changement, si bien qu'une tape sur RIGHT puis une tape sur LEFT pendant la même image font avancer la page au lieu de la laisser en place. A et B, eux, gardent chacun leur appui : une tape sur A puis une tape sur B pendant une image laissent la page en place (voir [Les appuis brefs entre deux appels](../io#les-appuis-brefs-entre-deux-appels)). Sur une V1a ou une V1b, les pages s'affichent en niveaux de gris sur l'écran de 128 pixels ; la jauge bleue y devient un gris plus clair que son fond, pour s'en distinguer.
 
-La pression est mesurée à chaque tour de la boucle, quelle que soit la page affichée : en arrivant sur la page Pressure, la courbe montre déjà les 40 dernières mesures, soit environ les 8 dernières secondes sur une V1a ou une V1b, et une dizaine sur une V1c, dont l'écran met plus de temps à s'afficher.
+La pression est mesurée à chaque tour de la boucle, quelle que soit la page affichée : en arrivant sur la page Pression, la courbe montre déjà les 40 dernières mesures, soit environ les 8 dernières secondes sur une V1a ou une V1b, et une dizaine sur une V1c, dont l'écran met plus de temps à s'afficher.
 
 Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STeaMi is a V1c, it has no gesture sensor (APDS-9960 is on V1a/V1b only). read() will return NONE. (E20)` : le programme continue avec les boutons seuls. Elle reçoit ensuite la liste des composants de la carte, comme dans [BoardInfo](#boardinfo) : `OK` pour ceux que l'exemple utilise, `not tried` pour les autres (mouvement, distance, batterie), `, calibrated` après un composant qui a reçu une calibration de la zone de configuration, et `GC9A01 screen OK` (`SSD1327 screen OK` sur une V1a ou une V1b). Si un capteur ne répond pas, sa page affiche `--` à la place de la valeur, la courbe de la pression a des trous, et la rose n'a pas d'aiguille.
 
@@ -706,7 +706,7 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STe
 
 ![Page Compass : la rose des vents seule, avec son aiguille, sans autre texte que les lettres N, E, S et W](/img/software/arduino/steami-board-screen-weather-compass.jpg)
 
-```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/WeatherStation/WeatherStation.ino
+```cpp file=.external/arduino-steami-sample/examples/steami-board/weather-station/weather-station.ino
 
 ```
 
@@ -719,7 +719,9 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STe
 
 `gesture.begin()` renvoie `false` sur une V1c, où l'APDS-9960 manque : `hasGesture` vaut alors `false`, et la boucle ne lit pas les gestes. `Steami.printInfo()`, appelé à la fin de `setup()`, écrit la liste des composants dans la console (voir [Afficher la carte détectée](../carte#afficher-la-carte-détectée)).
 
-<EssayerExemple id="STEAMI_BOARD/WeatherStation" />
+L'exemple MicroPython équivalent est [weather_station](/docs/software/micropython/exemples/steami-board#weatherstation).
+
+<EssayerExemple id="steami-board/weather-station" source="sample" />
 
 ## BoardInfo {#boardinfo}
 

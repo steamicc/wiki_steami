@@ -252,7 +252,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 `graph(historique, min, max)` dessine un cadre, avec un axe à gauche et un axe en bas, les bornes `max` en haut et `min` en bas, à l'intérieur du cadre, et une ligne pointillée au milieu. La courbe va de la plus ancienne valeur, à gauche, à la plus récente, à droite : elle avance vers la gauche à chaque mesure. Une valeur `NAN` laisse un trou, et une valeur hors des bornes reste sur le bord du cadre. Tant que l'historique n'est pas plein, la courbe s'étale déjà sur toute la largeur ; avec moins de 2 valeurs, le cadre s'affiche sans courbe. `graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand elle manque) : il ne faut pas y ajouter de `value()`. Un quatrième argument change la couleur de la courbe, et `graph(tableau, n, min, max)` trace de la même façon les `n` valeurs d'un tableau de `float`, la plus ancienne en premier.
 
-Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la page Pressure de [WeatherStation](./exemples/steami-board#weatherstation).
+Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la page Pression de [WeatherStation](./exemples/steami-board#weatherstation).
 
 ### Menu
 
@@ -330,7 +330,7 @@ L'écran est rond : les coins de l'image ne s'affichent pas. Le plus grand carr�
 
 L'image occupe 115 200 octets de mémoire vive, plus de la moitié de celle disponible pour un programme. Cette mémoire est réservée par `begin()` pendant l'exécution : le rapport de compilation de l'IDE ne la compte pas. Si l'écran reste noir dans un programme plus gros, c'est que la mémoire manque.
 
-Les exemples **STeaMi → GC9A01** reprennent ceux de l'écran des V1a et V1b, en couleur (**color_palette**, **rotating_3d_cube**…).
+Les exemples **STeaMi → GC9A01** reprennent ceux de l'écran des V1a et V1b, en couleur (**color_palette**…).
 
 Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
 
