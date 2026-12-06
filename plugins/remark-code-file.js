@@ -67,6 +67,39 @@ function stripSampleHeader(content, normalizedPath) {
   return content.replace(/^\/\/ Croquis de la page du wiki[^\n]*\n(?:\/\/[^\n]*\n)*\n*/, '');
 }
 
+/**
+ * Programme principal d'un exemple de micropython-steami-sample :
+ * `.external/micropython-steami-sample/examples/<page>/<exemple>/main.py`.
+ * (L'archive v1.0.2 n'a pas de sous-dossier par carte : seul ce niveau existe.)
+ */
+const PROGRAMME_SAMPLE =
+  /^\.external\/micropython-steami-sample\/examples\/[^/]+\/[^/]+\/main\.py$/;
+
+/**
+ * Retire la docstring de tête d'un programme du sample, ainsi que les lignes
+ * vides qui la suivent : elle décrit l'exemple pour le dépôt, la page du wiki
+ * le décrit déjà. Règle sûre : seul un fichier qui COMMENCE (premier octet) par
+ * une chaîne entre triples guillemets, dont la fin est seule sur sa ligne, est
+ * modifié. Un shebang, un commentaire ou un `r"""` avant, du code après les
+ * guillemets fermants, une docstring non fermée ou un fichier qui n'aurait plus
+ * rien ensuite : rien n'est retiré.
+ */
+function stripSampleDocstring(content, normalizedPath) {
+  if (!PROGRAMME_SAMPLE.test(normalizedPath.split(path.sep).join('/'))) return content;
+  const debut = content.slice(0, 3);
+  if (debut !== '"' + '""' && debut !== "'" + "''") return content;
+  let i = 3;
+  while (i < content.length && !content.startsWith(debut, i)) {
+    i += content[i] === '\\' ? 2 : 1;
+  }
+  if (i >= content.length) return content;
+  const fin = i + 3;
+  const finLigne = content.indexOf('\n', fin);
+  if (finLigne === -1 || content.slice(fin, finLigne).trim() !== '') return content;
+  const suite = content.slice(finLigne + 1).replace(/^(?:[ \t]*\r?\n)+/, '');
+  return suite.trim() === '' ? content : suite;
+}
+
 function remarkCodeFile() {
   return (tree, file) => {
     visit(tree, 'code', (node) => {
@@ -82,8 +115,8 @@ function remarkCodeFile() {
       const normalized = path.normalize(filePath);
 
       try {
-        const content = stripSampleHeader(
-          fs.readFileSync(absolutePath, 'utf-8'),
+        const content = stripSampleDocstring(
+          stripSampleHeader(fs.readFileSync(absolutePath, 'utf-8'), normalized),
           normalized,
         ).trimEnd();
         node.value = content;
@@ -111,3 +144,5 @@ function remarkCodeFile() {
 module.exports = remarkCodeFile;
 module.exports.resolveAllowedPath = resolveAllowedPath;
 module.exports.stripSampleHeader = stripSampleHeader;
+module.exports.stripSampleDocstring = stripSampleDocstring;
+module.exports.PROGRAMME_SAMPLE = PROGRAMME_SAMPLE;

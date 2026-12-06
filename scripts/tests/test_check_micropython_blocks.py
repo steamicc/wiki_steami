@@ -407,6 +407,138 @@ class TestBlocsExecutablesHorsBibliotheque(unittest.TestCase):
             self.assertEqual(r.verifier(bloc("", "flash.clear_flash()\n")), [])
 
 
+SAMPLE = ".external/micropython-steami-sample/examples"
+
+
+class RacineSample(Racine):
+    """Racine avec des programmes du sample (fixtures)."""
+
+    def __enter__(self):
+        super().__enter__()
+        self.ecrire(f"{SAMPLE}/activites/seul/main.py", '"""Doc."""\n\nprint(1)\n')
+        self.ecrire(
+            f"{SAMPLE}/activites/avec-annexe/main.py",
+            '"""Doc."""\n\nimport led\nfrom ism330dl import ISM330DL\nled.on()\n',
+        )
+        self.ecrire(f"{SAMPLE}/activites/avec-annexe/led.py", "def on():\n    pass\n")
+        self.ecrire(f"{SAMPLE}/activites/annexe-cassee/main.py", "import led\n")
+        self.ecrire(f"{SAMPLE}/activites/annexe-cassee/led.py", "def on(:\n")
+        self.ecrire(f"{SAMPLE}/activites/annexe-driver/main.py", "import led\n")
+        self.ecrire(f"{SAMPLE}/activites/annexe-driver/led.py", "from hts221 import HTS221\n")
+        self.ecrire(f"{SAMPLE}/activites/main-driver/main.py", "from hts221 import HTS221\n")
+        self.ecrire(f"{SAMPLE}/activites/annexe-fournit-hts221/main.py", "import hts221\n")
+        self.ecrire(f"{SAMPLE}/activites/annexe-fournit-hts221/hts221.py", "class HTS221: pass\n")
+        self.ecrire(f"{SAMPLE}/activites/destructif/main.py", "import outils\n")
+        self.ecrire(
+            f"{SAMPLE}/activites/destructif/outils.py",
+            "def vider(flash):\n    flash.clear_flash()\n",
+        )
+        self.ecrire(f"{SAMPLE}/activites/main-destructif/main.py", "import config\nfrom steami_config import SteamiConfig\nc = SteamiConfig()\nc.save()\n")
+        self.ecrire(f"{SAMPLE}/activites/main-destructif/config.py", "x = 1\n")
+        return self
+
+
+class TestProgrammesDuSample(unittest.TestCase):
+    def fichier(self, id_, extra=""):
+        return bloc(f"file={SAMPLE}/{id_}/main.py{extra}")
+
+    def test_programme_sans_annexe_ok(self):
+        with RacineSample() as r:
+            self.assertEqual(r.verifier(self.fichier("activites/seul")), [])
+
+    def test_bouton_sans_run_donc_verifie(self):
+        with RacineSample() as r:
+            erreurs = r.verifier(self.fichier("activites/main-driver"))
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("hts221", erreurs[0])
+            self.assertIn("norun", erreurs[0])
+
+    def test_norun_ignore(self):
+        with RacineSample() as r:
+            self.assertEqual(r.verifier(self.fichier("activites/main-driver", " norun")), [])
+            self.assertEqual(r.verifier(self.fichier("activites/annexe-cassee", " norun")), [])
+
+    def test_import_d_un_module_gele_et_d_une_annexe_accepte(self):
+        with RacineSample() as r:
+            self.assertEqual(r.verifier(self.fichier("activites/avec-annexe")), [])
+
+    def test_annexe_qui_fournit_un_module_du_meme_nom_qu_un_driver_accepte(self):
+        with RacineSample() as r:
+            self.assertEqual(r.verifier(self.fichier("activites/annexe-fournit-hts221")), [])
+
+    def test_annexe_de_syntaxe_invalide_signalee(self):
+        with RacineSample() as r:
+            erreurs = r.verifier(self.fichier("activites/annexe-cassee"))
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("annexe led.py", erreurs[0])
+            self.assertIn("syntaxe", erreurs[0])
+
+    def test_annexe_qui_importe_un_driver_non_gele_signalee(self):
+        with RacineSample() as r:
+            erreurs = r.verifier(self.fichier("activites/annexe-driver"))
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("annexe led.py", erreurs[0])
+            self.assertIn("hts221", erreurs[0])
+
+    def test_annexe_destructive_sans_confirm_signalee(self):
+        with RacineSample() as r:
+            erreurs = r.verifier(self.fichier("activites/destructif"))
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("confirm", erreurs[0])
+            self.assertIn("annexe outils.py", erreurs[0])
+
+    def test_annexe_destructive_avec_confirm_ok(self):
+        with RacineSample() as r:
+            self.assertEqual(
+                r.verifier(self.fichier("activites/destructif", ' confirm="Efface la flash"')), []
+            )
+
+    def test_programme_destructif_sans_confirm_signale(self):
+        with RacineSample() as r:
+            erreurs = r.verifier(self.fichier("activites/main-destructif"))
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("save()", erreurs[0])
+
+    def test_files_explicite_est_une_erreur_de_build(self):
+        with RacineSample() as r:
+            erreurs = r.verifier(self.fichier("activites/seul", " files=.external/samples/pins.py"))
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("files=", erreurs[0])
+
+
+class TestLienSample(unittest.TestCase):
+    def verifier(self, r, texte):
+        return r.verifier(f"Texte.\n\n{texte}\n")
+
+    def test_id_existant_ok(self):
+        with RacineSample() as r:
+            self.assertEqual(self.verifier(r, '<LienSample id="activites/seul" />'), [])
+            self.assertEqual(self.verifier(r, "<LienSample id='activites/seul'>Le programme</LienSample>"), [])
+
+    def test_id_inconnu_signale(self):
+        with RacineSample() as r:
+            erreurs = self.verifier(r, '<LienSample id="activites/inconnu" />')
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("essai.md:3", erreurs[0])
+            self.assertIn("activites/inconnu", erreurs[0])
+
+    def test_id_mal_forme_signale(self):
+        with RacineSample() as r:
+            for id_ in ("activites", "../x/y", "A/b", "a/b/c", ""):
+                erreurs = self.verifier(r, f'<LienSample id="{id_}" />')
+                self.assertEqual(len(erreurs), 1, id_)
+
+    def test_sample_absent_signale(self):
+        with Racine() as r:
+            erreurs = self.verifier(r, '<LienSample id="activites/seul" />')
+            self.assertEqual(len(erreurs), 1)
+            self.assertIn("prebuild", erreurs[0])
+
+    def test_page_sans_lien_ne_demande_pas_le_sample(self):
+        with Racine() as r:
+            self.assertEqual(self.verifier(r, "Rien."), [])
+
+
 class TestMemesBlocsQueLePlugin(unittest.TestCase):
     """Le CI voit les blocs que le plugin munit d'un bouton, où qu'ils soient dans la page."""
 

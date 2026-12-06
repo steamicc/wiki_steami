@@ -13,6 +13,11 @@
  *   ```python file=.external/micropython-steami-lib/lib/<driver>/examples/<nom>.py
  *                                               → bouton si aucun import ne vise
  *                                                 un driver marqué .not-frozen
+ *   ```python file=.external/micropython-steami-sample/examples/<page>/<exemple>/main.py
+ *                                               → bouton sauf `norun` ; les autres .py
+ *                                                 du dossier sont les annexes (files=
+ *                                                 interdit) ; refus au-delà de
+ *                                                 SEUIL_RAM_OCTETS sur /ram
  *   ```python run confirm="Efface la flash"    → demande « Lancer quand même »
  *   ```python run files=.external/a.py,.external/b/c.py
  *                                               → fichiers déposés avant le lancement
@@ -24,11 +29,19 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { resolveAllowedPath } = require('./remark-code-file');
+const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file');
 
 const NOM = 'remark-micropython-run';
 const DOSSIER_LIB = '.external/micropython-steami-lib/lib';
 const EXEMPLE_LIB = /^\.external\/micropython-steami-lib\/lib\/[^/]+\/examples\/[^/]+\.py$/;
+
+/**
+ * Place maximale prise sur le disque /ram par un programme du sample et ses
+ * annexes, sans `norun` (voir placeSurRam). PROVISOIRE : valeur de départ
+ * (24 ko), à ajuster après un essai sur la carte.
+ */
+const SEUIL_RAM_OCTETS = 24576;
+const BLOC_RAM = 512;
 
 // Jetons du meta : clé=valeur (valeur entre guillemets possible) ou mot seul.
 const JETON = /([A-Za-z_][\w-]*)=(?:"([^"]*)"|'([^']*)'|(\S+))|\S+/g;
@@ -156,6 +169,35 @@ function lireFichiersAnnexes(chemins, racine) {
   });
 }
 
+/**
+ * Annexes automatiques d'un programme du sample : les autres .py de son dossier,
+ * triés par nom (main.py exclu), jointes comme avec `run files=`.
+ */
+function annexesDuSample(source, racine) {
+  const dossier = resolveAllowedPath(path.posix.dirname(source), racine, NOM);
+  let entrees;
+  try {
+    entrees = fs.readdirSync(dossier, { withFileTypes: true });
+  } catch {
+    throw new Error(
+      `[${NOM}] Dossier du programme introuvable : ${source}. Lancer "npm run prebuild".`,
+    );
+  }
+  return entrees
+    .filter((e) => e.isFile() && e.name.endsWith('.py') && e.name !== 'main.py')
+    .map((e) => e.name)
+    .sort()
+    .map((nom) => ({ nom, contenu: fs.readFileSync(path.join(dossier, nom), 'utf-8') }));
+}
+
+/** Place prise sur /ram : chaque fichier occupe un nombre entier de blocs de 512 octets. */
+function placeSurRam(code, annexes) {
+  return [code, ...annexes.map((a) => a.contenu)].reduce(
+    (total, texte) => total + Math.ceil(Buffer.byteLength(texte, 'utf-8') / BLOC_RAM) * BLOC_RAM,
+    0,
+  );
+}
+
 function cheminPage(file, racine) {
   if (!file.path) return 'page';
   const docs = path.join(racine, 'docs');
@@ -181,11 +223,18 @@ function remarkMicropythonRun() {
       const meta = lireMeta(noeud.meta);
       const source = noeud.data?.sourceFile;
       const exempleLib = typeof source === 'string' && EXEMPLE_LIB.test(source);
+      const programmeSample = typeof source === 'string' && PROGRAMME_SAMPLE.test(source);
       if (meta.reste.length > 0) noeud.meta = meta.reste.join(' ');
       else delete noeud.meta;
 
+      if (programmeSample && meta.files) {
+        throw new Error(
+          `[${NOM}] files= est interdit sur un programme du sample (${source}) : ` +
+            'les autres .py de son dossier sont joints automatiquement.',
+        );
+      }
       if (meta.norun) return null;
-      if (!meta.run) {
+      if (!meta.run && !programmeSample) {
         if (!exempleLib) return null;
         nonGeles = nonGeles || modulesNonGeles(racine);
         const imports = modulesImportes(noeud.value);
@@ -193,10 +242,21 @@ function remarkMicropythonRun() {
       }
 
       const attributs = [attribut('id', `${page}#${rang}`), attribut('code', noeud.value)];
-      if (meta.files && meta.files.length > 0) {
-        const fichiers = lireFichiersAnnexes(meta.files, racine);
-        attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
+      let fichiers = [];
+      if (programmeSample) {
+        fichiers = annexesDuSample(source, racine);
+        const place = placeSurRam(noeud.value, fichiers);
+        if (place > SEUIL_RAM_OCTETS) {
+          throw new Error(
+            `[${NOM}] ${source} prendrait ${place} octets sur /ram (${fichiers.length} annexe(s), ` +
+              `blocs de ${BLOC_RAM} octets), au-delà de ${SEUIL_RAM_OCTETS} : ` +
+              'ajouter `norun` au bloc (pas de bouton « Essayer »).',
+          );
+        }
+      } else if (meta.files && meta.files.length > 0) {
+        fichiers = lireFichiersAnnexes(meta.files, racine);
       }
+      if (fichiers.length > 0) attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
       return {
         type: 'mdxJsxFlowElement',
@@ -229,3 +289,5 @@ module.exports = remarkMicropythonRun;
 module.exports.lireMeta = lireMeta;
 module.exports.modulesImportes = modulesImportes;
 module.exports.modulesNonGeles = modulesNonGeles;
+module.exports.placeSurRam = placeSurRam;
+module.exports.SEUIL_RAM_OCTETS = SEUIL_RAM_OCTETS;
