@@ -119,7 +119,7 @@ Les boutons A, B et MENU se lisent aussi avec `digitalRead()`, sans bibliothèqu
 
 Ce programme lit le niveau des broches : il affiche le nom d'un bouton tant qu'il reste enfoncé, sans anti-rebond. Pour compter chaque appui une seule fois, utiliser `SteamiButtons`.
 
-La bibliothèque fournit aussi des jeux prêts à téléverser, dans **STeaMi → MCP23009E** : **SimonGame**, **ReactionTimer**, **MorseCode** et **MusicPlayer**.
+Des jeux prêts à téléverser, tirés du dépôt arduino-steami-sample, utilisent aussi le D-PAD : [SimonGame](./exemples/mcp23009e#simongame), [ReactionTimer](./exemples/mcp23009e#reactiontimer), [MorseCode](./exemples/mcp23009e#morsecode) et [MusicPlayer](./exemples/mcp23009e#musicplayer).
 
 Exemples à essayer sur la carte : [Exemples MCP23009E](./exemples/mcp23009e).
 
