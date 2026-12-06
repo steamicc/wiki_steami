@@ -266,28 +266,13 @@ Si l'expandeur ne répond pas, le programme s'arrête avec un message. Sans câb
 
 ### Les pads avec le driver `mcp23009e`
 
-Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s'utilise comme `machine.Pin`, sur l'expandeur partagé `Steami.mcp23009e()`. Ce programme allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage :
+Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s'utilise comme `machine.Pin`, sur l'expandeur partagé `Steami.mcp23009e()`. L'exemple `pads_pins` du driver allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/mcp23009e/examples/pads_pins.py
 
-from mcp23009e.pin import MCP23009Pin
-from steami import PAD_P24, PAD_P28, Steami
-
-expandeur = Steami.mcp23009e()  # None si l'expandeur ne répond pas
-
-if expandeur is None:
-    print("Pas d'expandeur MCP23009E")
-else:
-    contact = MCP23009Pin(expandeur, PAD_P24, MCP23009Pin.IN, MCP23009Pin.PULL_UP)
-    led = MCP23009Pin(expandeur, PAD_P28, MCP23009Pin.OUT, value=1)
-    try:
-        while True:
-            led.value(contact.value())  # P24 à la masse : P28 à 0, LED allumée
-            sleep_ms(20)
-    finally:
-        led.value(1)
 ```
+
+Si l'expandeur ne répond pas, le programme affiche `No MCP23009E expander` et s'arrête. Le pad P28 repasse à 1 à la fin (`finally`), ce qui éteint la LED.
 
 En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage. Le driver donne aussi les interruptions de l'expandeur (voir [Le D-PAD et les callbacks de l'expandeur](#le-d-pad-et-les-callbacks-de-lexpandeur)).
 
