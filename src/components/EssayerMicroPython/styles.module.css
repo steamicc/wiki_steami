@@ -16,3 +16,11 @@
 [data-theme='dark'] .traceback {
   color: var(--ifm-color-danger-lighter);
 }
+
+/* Lien « Tester sur Vittascience » présenté comme un bouton secondaire. */
+.lien,
+.lien:hover {
+  display: inline-block;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}

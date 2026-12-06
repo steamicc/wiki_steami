@@ -11,10 +11,12 @@ import {
   decisionFirmware,
   decisionMiseAJour,
   diagnosticSansInvite,
+  lienVittascience,
   lireFirmwareEpingle,
   lireVersionSteami,
   texteInstallation,
   texteMiseAJourDaplink,
+  URL_VITTASCIENCE,
 } from './logique.mjs';
 
 const EPINGLEE = 'v0.29.0';
@@ -123,4 +125,31 @@ test('texteInstallation : MicroPython plus ancien que celui du wiki', () => {
 test('TEXTE_DUREE_INSTALLATION : moins d’une minute', () => {
   assert.match(TEXTE_DUREE_INSTALLATION, /moins d'une minute/);
   assert.doesNotMatch(TEXTE_DUREE_INSTALLATION, /environ/);
+});
+
+// --- Vittascience -------------------------------------------------------------
+
+function codeDuLien(lien) {
+  const url = new URL(lien);
+  const valeur = new URLSearchParams(url.hash.slice(1)).get('code');
+  assert.match(valeur, /^[A-Za-z0-9_-]*$/);
+  return Buffer.from(valeur, 'base64url').toString('utf8');
+}
+
+test('lienVittascience : ouvre le mode code de vittascience.steami.cc', () => {
+  const url = new URL(lienVittascience('print(1)\n'));
+  assert.equal(url.origin, 'https://vittascience.steami.cc');
+  assert.equal(url.searchParams.get('mode'), 'code');
+  assert.equal(`${url.origin}${url.pathname}${url.search}`, URL_VITTASCIENCE);
+});
+
+test('lienVittascience : le programme est retrouvé à l’identique, accents compris', () => {
+  const programme = '# Température en °C\nprint("été ✓ 🌡")\n\tx = 1 + 2 / 3\n';
+  assert.equal(codeDuLien(lienVittascience(programme)), programme);
+});
+
+test('lienVittascience : toutes les longueurs (sans remplissage =)', () => {
+  for (const programme of ['', 'a', 'ab', 'abc', 'abcd', '>>>???']) {
+    assert.equal(codeDuLien(lienVittascience(programme)), programme);
+  }
 });

@@ -20,6 +20,7 @@ import { URL_REGLES_UDEV, estEnBas, etatWebUSB } from '../EssayerExemple/logique
 import {
   TEXTE_DUREE_INSTALLATION,
   TEXTE_EFFACEMENT,
+  lienVittascience,
   texteInstallation,
   texteMiseAJourDaplink,
 } from './logique.mjs';
@@ -80,6 +81,23 @@ function SansWebUSB() {
       <Link to="/docs/software/micropython/outils/mpremote">mpremote</Link> (le bouton « Essayer sur
       la carte » demande Chrome ou Edge).
     </p>
+  );
+}
+
+// Ouvre le programme dans l'éditeur de Vittascience (nouvel onglet), avec son
+// simulateur : utilisable sans carte et sans WebUSB. Pas pour un programme
+// accompagné de fichiers annexes, que Vittascience ne recevrait pas.
+function TesterVittascience({ code }) {
+  return (
+    <a
+      className={`${communs.boutonSecondaire} ${styles.lien}`}
+      href={lienVittascience(code)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Tester sur Vittascience (nouvel onglet)"
+    >
+      Tester sur Vittascience
+    </a>
   );
 }
 
@@ -276,6 +294,7 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
           >
             Essayer sur la carte
           </button>
+          {fichiers.length === 0 && <TesterVittascience code={code} />}
           {actif && peutArreter(etat) && (
             <button
               type="button"
@@ -355,10 +374,11 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
   );
 }
 
-function Secours({ children }) {
+function Secours({ code, fichiers, children }) {
   return (
     <>
       <div className={communs.controles}>
+        {fichiers.length === 0 && <TesterVittascience code={code} />}
         <SansWebUSB />
       </div>
       <BlocCode>{children}</BlocCode>
@@ -368,7 +388,11 @@ function Secours({ children }) {
 
 function ControlesOuRenvoi(props) {
   if (etatWebUSB(navigator, window.top === window.self) !== 'ok') {
-    return <Secours>{props.children}</Secours>;
+    return (
+      <Secours code={props.code} fichiers={props.fichiers}>
+        {props.children}
+      </Secours>
+    );
   }
   return <Controles {...props} />;
 }
@@ -394,7 +418,13 @@ export default function EssayerMicroPython({ id, code, fichiers, confirmation, c
   }
   return (
     <div className={children ? communs.exempleAvecCode : communs.essayer}>
-      <BrowserOnly fallback={<Secours>{children}</Secours>}>
+      <BrowserOnly
+        fallback={
+          <Secours code={code} fichiers={liste}>
+            {children}
+          </Secours>
+        }
+      >
         {() => (
           <ControlesOuRenvoi
             id={id}

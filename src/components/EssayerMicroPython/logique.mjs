@@ -99,3 +99,18 @@ export const TEXTE_CARTE_OCCUPEE =
 export function texteMiseAJourDaplink(release) {
   return `Une mise à jour du DAPLink de cette carte est disponible (release ${release}).`;
 }
+
+// --- Vittascience -----------------------------------------------------------
+
+// Interface STeaMi de Vittascience en cours de développement, en mode code.
+export const URL_VITTASCIENCE = 'https://vittascience.steami.cc/?mode=code';
+
+// Lien qui ouvre le programme dans l'éditeur de Vittascience : le code voyage
+// dans le fragment #code=<base64url de l'UTF-8>, jamais envoyé au serveur.
+// Pas de Buffer : la fonction tourne aussi dans le navigateur.
+export function lienVittascience(code) {
+  let binaire = '';
+  for (const octet of new TextEncoder().encode(code)) binaire += String.fromCharCode(octet);
+  const base64url = btoa(binaire).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${URL_VITTASCIENCE}#code=${base64url}`;
+}
