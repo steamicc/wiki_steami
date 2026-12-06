@@ -275,13 +275,32 @@ while True:
 
 ### Graphe
 
-```python file=.external/micropython-steami-lib/lib/steami_screen/examples/graph_demo.py
+```python run
+from time import sleep_ms
 
+from steami import Distance, Screen
+
+screen = Screen()
+screen.begin()
+distance = Distance()
+mesures = []
+
+while True:
+    mm = distance.read()  # -1 quand aucune cible n'est vue
+    if mm >= 0:
+        mesures.append(mm)
+        if len(mesures) > 30:
+            mesures.pop(0)  # garde les 30 dernières mesures
+    screen.clear()
+    screen.graph(mesures, min_val=0, max_val=1000)
+    screen.subtitle("Distance")
+    screen.show()
+    sleep_ms(500)
 ```
 
-`graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : dans l'exemple, `pop(0)` fait oublier la plus ancienne dès qu'il y en a plus de 20 (`MAX_POINTS`). L'exemple mesure la distance toutes les secondes, affiche le titre `Distance (mm)` en haut, la courbe de 0 à 1000 mm, puis en bas deux lignes de légende, `VL53L1X` et `20s window`. Une mesure absente (`-1`) n'est pas ajoutée.
+`graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : `pop(0)` fait oublier la plus ancienne.
 
-`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un `title()` chevauche cette valeur, comme celui de l'exemple : pour l'éviter, mettre la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
+`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un `title()` chevauche cette valeur : mettre la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
 
 ### Menu
 
