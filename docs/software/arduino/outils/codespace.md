@@ -81,12 +81,15 @@ steami-exemples lis2mdl
 
 ```text
 LIS2MDL/BasicReader
-LIS2MDL/DigitalCompass
+LIS2MDL/DoorSensor
+LIS2MDL/FieldMap
+LIS2MDL/LowPowerOneShot
+LIS2MDL/MagnetCompass
 LIS2MDL/MagneticCalibration
-LIS2MDL/MetalDetector
+LIS2MDL/TiltCompensatedHeading
 ```
 
-Le filtre ignore la casse : `lis2mdl` et `LIS2MDL` donnent le même résultat. Tous ces exemples compilent, y compris `LIS2MDL/DigitalCompass`, la boussole numérique.
+Le filtre ignore la casse : `lis2mdl` et `LIS2MDL` donnent le même résultat. Tous ces exemples compilent, y compris `LIS2MDL/MagnetCompass`, la boussole.
 
 Pour compiler l'exemple `LIS2MDL/BasicReader` tel quel, sans toucher à vos fichiers :
 
@@ -102,7 +105,7 @@ Une vingtaine de secondes plus tard, la compilation se termine par :
 
 La capture montre les deux commandes : la liste des exemples du magnétomètre, puis la compilation, avec la bibliothèque `STeaMi` dans le graphe des dépendances, la taille occupée, `[SUCCESS]` et le message final. Le dossier `.steami/` apparaît alors dans l'explorateur ; il contient `firmware.bin`, le programme prêt à être envoyé.
 
-![Terminal zsh : steami-exemples lis2mdl liste LIS2MDL/BasicReader, DigitalCompass, MagneticCalibration et MetalDetector, puis steami-compiler LIS2MDL/BasicReader affiche la dépendance STeaMi, la ligne [SUCCESS] et le message « LIS2MDL/BasicReader compilé : firmware.bin prêt »](/img/software/arduino/codespace-07-compilation.png)
+![Terminal zsh : steami-exemples lis2mdl liste les sept exemples du magnétomètre, de LIS2MDL/BasicReader à LIS2MDL/TiltCompensatedHeading, puis steami-compiler LIS2MDL/BasicReader affiche la dépendance STeaMi, la ligne [SUCCESS] et le message « LIS2MDL/BasicReader compilé : firmware.bin prêt »](/img/software/arduino/codespace-07-compilation.png)
 
 Sans argument, `steami-compiler` compile le programme de votre dossier `src/`. Au départ, c'est le programme du modèle : il fait clignoter la LED verte et écrit `Bonjour STeaMi !`, puis un compteur, sur la liaison série.
 
