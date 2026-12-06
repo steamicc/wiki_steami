@@ -107,12 +107,31 @@ export function texteMiseAJourDaplink(release) {
 // Chemin /steami/ : à la racine du site, l'interface ne reconnaît pas son nom.
 export const URL_VITTASCIENCE = 'https://vittascience.steami.cc/steami/?mode=code';
 
-// Lien qui ouvre le programme dans l'éditeur de Vittascience : le code voyage
-// dans le fragment #code=<base64url de l'UTF-8>, jamais envoyé au serveur.
-// Pas de Buffer : la fonction tourne aussi dans le navigateur.
-export function lienVittascience(code) {
+// base64url de l'UTF-8, sans remplissage. Pas de Buffer : la fonction tourne
+// aussi dans le navigateur.
+function base64url(texte) {
   let binaire = '';
-  for (const octet of new TextEncoder().encode(code)) binaire += String.fromCharCode(octet);
-  const base64url = btoa(binaire).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return `${URL_VITTASCIENCE}#code=${base64url}`;
+  for (const octet of new TextEncoder().encode(texte)) binaire += String.fromCharCode(octet);
+  return btoa(binaire).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// Fichiers annexes que Vittascience sait recevoir : des modules Python à plat
+// (« show_lines.py »). Il les envoie sur la carte avec le programme quand celui-ci
+// les importe, et son simulateur peut les importer.
+const MODULE_ANNEXE = /^[A-Za-z_][A-Za-z0-9_]*\.py$/;
+
+export function annexesPourVittascience(fichiers) {
+  return fichiers.every((f) => MODULE_ANNEXE.test(f.nom));
+}
+
+// Lien qui ouvre le programme dans l'éditeur de Vittascience : le code voyage
+// dans le fragment #code=<base64url de l'UTF-8>, jamais envoyé au serveur, et les
+// fichiers annexes dans &files=<base64url du JSON {"nom.py": "contenu"}>.
+export function lienVittascience(code, fichiers = []) {
+  let lien = `${URL_VITTASCIENCE}#code=${base64url(code)}`;
+  if (fichiers.length > 0) {
+    const annexes = Object.fromEntries(fichiers.map((f) => [f.nom, f.contenu]));
+    lien += `&files=${base64url(JSON.stringify(annexes))}`;
+  }
+  return lien;
 }

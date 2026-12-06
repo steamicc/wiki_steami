@@ -20,6 +20,7 @@ import { URL_REGLES_UDEV, estEnBas, etatWebUSB } from '../EssayerExemple/logique
 import {
   TEXTE_DUREE_INSTALLATION,
   TEXTE_EFFACEMENT,
+  annexesPourVittascience,
   lienVittascience,
   texteInstallation,
   texteMiseAJourDaplink,
@@ -85,13 +86,14 @@ function SansWebUSB() {
 }
 
 // Ouvre le programme dans l'éditeur de Vittascience (nouvel onglet), avec son
-// simulateur : utilisable sans carte et sans WebUSB. Pas pour un programme
-// accompagné de fichiers annexes, que Vittascience ne recevrait pas.
-function TesterVittascience({ code }) {
+// simulateur : utilisable sans carte et sans WebUSB. Les fichiers annexes
+// l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton.
+function TesterVittascience({ code, fichiers }) {
+  if (!annexesPourVittascience(fichiers)) return null;
   return (
     <a
       className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={lienVittascience(code)}
+      href={lienVittascience(code, fichiers)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Tester sur Vittascience (nouvel onglet)"
@@ -294,7 +296,7 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
           >
             Essayer sur la carte
           </button>
-          {fichiers.length === 0 && <TesterVittascience code={code} />}
+          <TesterVittascience code={code} fichiers={fichiers} />
           {actif && peutArreter(etat) && (
             <button
               type="button"
@@ -378,7 +380,7 @@ function Secours({ code, fichiers, children }) {
   return (
     <>
       <div className={communs.controles}>
-        {fichiers.length === 0 && <TesterVittascience code={code} />}
+        <TesterVittascience code={code} fichiers={fichiers} />
         <SansWebUSB />
       </div>
       <BlocCode>{children}</BlocCode>
