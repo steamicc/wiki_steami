@@ -5,6 +5,8 @@ sidebar_position: 1
 
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore activites -->
+
 # LED et servomoteur
 
 Trois petits programmes sans bibliothèque de capteur : les LED de la carte et un servomoteur branché sur le connecteur edge.
@@ -15,15 +17,19 @@ Sur cette page :
 
 ## Allumer les LED une fois {#led-basic-toggle}
 
-Le programme allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune, avec `pyb.LED`. Pour revoir la séquence, relancer le programme, ou appuyer sur RESET quand il est installé sur la carte.
+Le programme allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune, avec `steami.Led`. Les trois LED sont éteintes à la fin, même si le programme est interrompu. Pour revoir la séquence, relancer le programme, ou appuyer sur RESET quand il est installé sur la carte.
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
 **Ce qu'on observe** : les LED bleue, rouge et verte s'allument chacune une demi-seconde, puis tout reste éteint. Rien ne s'affiche à l'écran ni dans la console.
 
-En MicroPython, `pyb.LED(1)` est la rouge, `pyb.LED(2)` la verte et `pyb.LED(3)` la bleue ; en Arduino, `LED1` est la bleue. Désigner les LED par leur nom évite la confusion (voir [LEDs](../io#leds)).
+`steami.Led` désigne les LED par leur nom (`Led.RED`, `Led.GREEN`, `Led.BLUE`) : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et le nom évite la confusion (voir [LEDs](../io#leds)).
 
-**Programme** : [led/basic_toggle](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/led/basic_toggle).
+```python file=.external/micropython-steami-sample/examples/activites/led-basic-toggle/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/led-basic-toggle" />.
 
 **En Arduino** : [Allumer les LED une fois](../../arduino/activites/led-et-servomoteur#led-basic-toggle).
 
@@ -35,20 +41,28 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 
 **Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
 
-**Programme** : [led/blink](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/led/blink).
+```python file=.external/micropython-steami-sample/examples/activites/led-blink/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/led-blink" />.
 
 **En Arduino** : [Faire clignoter les LED](../../arduino/activites/led-et-servomoteur#led-blink).
 
 ## Balayage d'un servomoteur {#pwm-servo-sweep}
 
-Le programme cherche d'abord un timer et un canal PWM qui acceptent la broche du servomoteur, en essayant les timers un par un, puis balaie le servomoteur de −90° à +90° par pas de 10°, revient à −90° et le ramène au centre (0°). Un servomoteur standard attend une impulsion toutes les 20 ms (50 Hz) : 1 ms pour −90°, 1,5 ms pour 0° et 2 ms pour +90°.
+Le programme balaie le servomoteur de −90° à +90° par pas de 10° (0,3 s entre deux angles), revient à −90° et le ramène au centre (0°). Un servomoteur standard attend une impulsion toutes les 20 ms (50 Hz) : 1 ms pour −90°, 1,5 ms pour 0° et 2 ms pour +90°. P0 n'a pas de canal de timer, et le Timer 1 sert au buzzer : le module `servo.py`, à côté de `main.py`, produit les impulsions par interruptions du Timer 2, sur n'importe quelle broche, comme la bibliothèque `Servo` d'Arduino. Le servomoteur est relâché à la fin, même si le programme est interrompu. Le test tourne une fois : relancer le programme, ou appuyer sur RESET, pour le rejouer.
 
-**Matériel** : une carte (V1a, V1b ou V1c), un servomoteur et une alimentation 5 V externe pour le servomoteur. Signal sur P11 (`DEFAULT_PIN` dans `main.py`) ; la masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. Le README du programme parle d'un +5V que la carte n'a pas sur ce connecteur : le [connecteur edge](/docs/hardware/pin-mapping/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
+**Matériel** : une carte (V1a, V1b ou V1c), un servomoteur et une alimentation 5 V externe pour le servomoteur. Signal sur P0 (`SERVO_BROCHE` dans `main.py`) ; la masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. Le [connecteur edge](/docs/hardware/pin-mapping/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
 
-**Ce qu'on observe** : la console suit la recherche du timer (`Essai: Timer 1 Canal 1...`), puis donne chaque angle et son rapport cyclique (`Angle:  -90° (duty: 5.0%)`) et `✓ Test réussi!`. Le servomoteur tourne d'un bout à l'autre, revient, puis se centre.
+**Ce qu'on observe** : la console donne chaque angle et son rapport cyclique (`Angle:  -90° (duty: 5.0%)`, de 5,0 % à 10,0 %), puis `✓ Test réussi!`. Le servomoteur tourne d'un bout à l'autre, revient, puis se centre.
 
-Défauts du programme, corrigés dans le croquis Arduino : P11 est aussi la broche du bouton B ; le rapport cyclique est arrondi à un pourcentage entier (`pulse_width_percent(int(duty))`), ce qui ne laisse que 6 positions et place le centre à 1,4 ms.
+En cas de servomoteur immobile ou tremblant, vérifier l'alimentation 5 V (un servomoteur tire des pointes de courant), la masse commune et le câblage du signal.
 
-**Programme** : [basic/PWM/Servo_Sweep](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/basic/PWM/Servo_Sweep).
+```python file=.external/micropython-steami-sample/examples/activites/pwm-servo-sweep/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/pwm-servo-sweep" />.
 
 **En Arduino** : [Balayage d'un servomoteur](../../arduino/activites/led-et-servomoteur#pwm-servo-sweep).

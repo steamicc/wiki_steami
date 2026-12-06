@@ -7,6 +7,8 @@ jumelle: aucune
 
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore activites -->
+
 # Essayer le code MicroPython sur la carte
 
 Pour les exemples MicroPython exécutables du wiki, le bouton **Essayer sur la carte** lance le programme sur une carte STeaMi branchée à l'ordinateur, sans rien installer : ni Thonny, ni `mpremote`, ni firmware à télécharger à la main. Une console s'ouvre sous le programme et affiche ce qu'il écrit.
@@ -22,6 +24,7 @@ Sur cette page :
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
 - les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
+- les programmes des [Activités](./activites/), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide (voir [Programmes du dépôt micropython-steami-sample](#programmes-du-dépôt-micropython-steami-sample)), sauf la démo à menus, trop grosse ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs (voir [Marquer un bloc exécutable](#marquer-un-bloc-exécutable)).
 
 Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions du REPL (lignes qui commencent par `>>>`) et les commandes à taper dans un terminal n'ont pas de bouton.
@@ -42,7 +45,7 @@ Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un C
 
 Le programme tourne dans la mémoire vive (RAM) de la carte, sans être enregistré : il disparaît quand la carte redémarre. Le `main.py` de la carte et les fichiers qu'elle contient ne sont pas touchés : au prochain démarrage, la carte exécute de nouveau son propre `main.py`.
 
-Certains programmes ont besoin de fichiers annexes, par exemple un `pins.py` qui décrit les broches utilisées. Ces fichiers sont écrits dans un disque en RAM (`/ram`), jamais dans la mémoire flash de la carte : ils disparaissent avec le programme.
+Certains programmes ont besoin de fichiers annexes, par exemple un module d'aide (`servo.py`, `show_lines.py`…) placé à côté de leur `main.py`. Ces fichiers sont écrits dans un disque en RAM (`/ram`), jamais dans la mémoire flash de la carte : ils disparaissent avec le programme.
 
 **Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.
 
@@ -177,11 +180,32 @@ Les autres marques possibles, après `python` :
 
 Un exemple de la bibliothèque inclus avec `file=.external/micropython-steami-lib/lib/<driver>/examples/<nom>.py` reçoit le bouton sans marque `run`, sauf s'il importe un driver absent du firmware. S'il modifie la carte de façon durable, il porte aussi `confirm="…"`.
 
-Le CI vérifie les blocs qui reçoivent le bouton : programme Python valide, aucun driver absent du firmware, fichiers annexes présents, `confirm` sur les programmes qui modifient la carte. Pour lancer la vérification avant de proposer une modification :
+Le CI vérifie les blocs qui reçoivent le bouton : programme Python valide, aucun driver absent du firmware, fichiers annexes présents, `confirm` sur les programmes qui modifient la carte, et les `<LienSample>`, qui doivent désigner un dossier existant du dépôt. Pour lancer la vérification avant de proposer une modification :
 
 ```bash
 npm run lint:micropython-blocks
 ```
+
+### Programmes du dépôt micropython-steami-sample
+
+Les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) sont des dossiers `examples/<page>/<exemple>/` qui contiennent un `main.py` et ses modules d'aide. Le programme s'inclut avec `file=`, suivi d'un lien vers son dossier :
+
+````markdown
+```python file=.external/micropython-steami-sample/examples/activites/led-blink/main.py
+
+```
+
+<LienSample id="activites/led-blink" />
+````
+
+Ce bloc :
+
+- reçoit le bouton sans marque `run`, sauf avec `norun` ;
+- dépose avec le programme les autres fichiers `.py` du dossier, qui deviennent ses annexes : `files=` est interdit sur ce bloc ;
+- n'affiche pas la docstring de tête du programme ;
+- est refusé au-delà de 24 ko sur `/ram` (programme et annexes, en blocs de 512 octets), sauf avec `norun` : la démo à menus (`activites/demo`) porte `norun`, et la page explique qu'il faut copier ses fichiers sur la carte avec `mpremote`.
+
+La balise `LienSample`, avec l'attribut `id` de la forme `<page>/<exemple>`, disponible dans toutes les pages sans import, fait un lien vers le dossier du programme, à la version du dépôt suivie par le wiki, pour montrer les fichiers annexes. Son texte par défaut est le chemin `examples/<page>/<exemple>` ; un texte entre les deux balises le remplace. `confirm="…"` s'ajoute aux marques du bloc quand le programme modifie la carte de façon durable, comme pour les exemples de la bibliothèque.
 
 ## Voir aussi
 

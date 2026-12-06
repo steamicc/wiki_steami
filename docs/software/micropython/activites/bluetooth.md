@@ -5,7 +5,7 @@ sidebar_position: 5
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore aioble pvvx rssi thermo xiaomi -->
+<!-- cspell:ignore aioble pvvx rssi thermo xiaomi activites -->
 
 # Bluetooth
 
@@ -25,7 +25,11 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **Ce qu'on observe** : l'écran montre « BLE BEACON », la température et le nom annoncé. Dans l'application, la carte apparaît sous ce nom, avec ses données fabricant.
 
-**Programme** : [ble/beacon](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/beacon).
+```python file=.external/micropython-steami-sample/examples/activites/ble-beacon/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-beacon" />.
 
 **En Arduino** : [Balise BLE](../../arduino/activites/bluetooth#ble-beacon).
 
@@ -37,7 +41,11 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 
 **Ce qu'on observe** : l'écran affiche « SELECT MODE » pendant le compte à rebours. Le programme ne lit le bouton qu'une fois par seconde, à la fin de chaque pas du compte : le tenir au moins une seconde. La balise affiche « BEACON » ; le scanner affiche « PROXIMITY » et une jauge qui monte quand les deux cartes se rapprochent.
 
-**Programme** : [ble/rssi_proximity](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/rssi_proximity).
+```python file=.external/micropython-steami-sample/examples/activites/ble-rssi-proximity/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-rssi-proximity" />.
 
 **En Arduino** : [Détecteur de proximité](../../arduino/activites/bluetooth#ble-rssi-proximity).
 
@@ -50,13 +58,17 @@ Deux cartes avec le même programme. UP et DOWN choisissent TREASURE (le trésor
 - HOT (50 à 75) : visage content, deux bips toutes les 500 ms (880 Hz) ;
 - BURNING (75 à 100) : visage amoureux, trois bips rapides toutes les 150 ms (1200 Hz).
 
-Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de changer de zone sans cesse près d'un seuil. Le buzzer est piloté en PWM par un timer (`pyb.Timer`).
+Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de changer de zone sans cesse près d'un seuil. Le buzzer est piloté par `steami.tone()`, qui utilise un timer matériel : les bips ne bloquent ni le scan ni l'écran.
 
 **Matériel** : deux cartes, V1a, V1b ou V1c, ou une carte et la balise `Beacon_M1` d'une autre activité.
 
-**Ce qu'on observe** : le trésor affiche « TREASURE » et « Find me! ». Le chercheur affiche « SEEKER », une jauge et un visage, et bipe ; il affiche « SEARCHING... » tant qu'il n'entend pas le trésor.
+**Ce qu'on observe** : le trésor affiche « TREASURE » et « Find me! ». Le chercheur affiche « SEEKER », une jauge et un visage, et bipe ; tant qu'il n'entend pas le trésor, il affiche « SEARCHING... » avec un visage surpris et bipe brièvement chaque seconde.
 
-**Programme** : [ble/hot_cold](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/hot_cold).
+```python file=.external/micropython-steami-sample/examples/activites/ble-hot-cold/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-hot-cold" />.
 
 **En Arduino** : [Chasse au trésor chaud-froid](../../arduino/activites/bluetooth#ble-hot-cold).
 
@@ -67,13 +79,17 @@ Une carte scanner et deux ou trois cartes balises, toutes avec le même programm
 - BEACON : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
 - SCANNER : la carte affiche le RSSI de chaque balise. En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, avec le pilote `daplink_flash`, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu (`clear_flash()`) et écrit la ligne d'en-tête : le relevé précédent est perdu.
+Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (KEEP FILE, retour au menu) ou de l'effacer (ERASE IT) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
 
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
 
-**Ce qu'on observe** : le scanner affiche une ligne par balise et le numéro du point. Après LEFT, l'écran confirme l'enregistrement. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte.
+**Ce qu'on observe** : le scanner affiche une ligne par balise et le numéro du point ; chaque appui sur RIGHT confirme le point (« Point N OK »). Après LEFT, l'écran affiche « SAVED! » et le nombre de points. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte.
 
-**Programme** : [ble/room_mapper](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/room_mapper).
+```python file=.external/micropython-steami-sample/examples/activites/ble-room-mapper/main.py confirm="Efface le fichier du disque USB STeaMi (flash externe du DAPLink) et y écrit le relevé RSSI_MAP.CSV."
+
+```
+
+**Dossier** : <LienSample id="activites/ble-room-mapper" />.
 
 **En Arduino** : [Relevé du RSSI dans une salle](../../arduino/activites/bluetooth#ble-room-mapper).
 
@@ -90,7 +106,11 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 **Ce qu'on observe** : la carte mobile affiche les balises, sa position et les distances.
 
-**Programme** : [ble/trilateration](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/trilateration).
+```python file=.external/micropython-steami-sample/examples/activites/ble-trilateration/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-trilateration" />.
 
 **En Arduino** : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
 
@@ -100,9 +120,13 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 
 **Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode EMIT de la [Démo à menus](./jeux-et-demo#demo) parle le même format.
 
-**Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. La console suit les distances reçues ; elle les écrit en « cm », alors que la valeur est en mm.
+**Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. La console suit les distances reçues, en mm. L'écran montre les quatre cartes entendues le plus récemment.
 
-**Programme** : [ble/STeaMi_adv](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/STeaMi_adv).
+```python file=.external/micropython-steami-sample/examples/activites/ble-steami-adv/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-steami-adv" />.
 
 **En Arduino** : [Réseau de cartes qui partagent leur distance](../../arduino/activites/bluetooth#ble-steami-adv).
 
@@ -114,9 +138,13 @@ La carte, serveur GATT, s'annonce sous le nom `STeaMi-` suivi des deux derniers 
 
 **Ce qu'on observe** : l'écran montre le nom de la carte, la distance et la liste des clients connectés (« No device » sans client) ; A et B parcourent cette liste.
 
-Défauts du programme, corrigés dans le croquis Arduino : A ou B sans client arrêtent le programme sur une division par zéro ; un client parti sans avoir donné son nom retire un autre nom de la liste ; la sélection peut sortir de la liste après une déconnexion.
+Un seul central se connecte à la fois : la liste des clients compte au plus un nom, et A et B ne font que changer de ligne dans cette liste ; MENU ne fait rien.
 
-**Programme** : [ble/STeaMi_talk/peripheral](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/STeaMi_talk/peripheral).
+```python file=.external/micropython-steami-sample/examples/activites/ble-steami-talk-peripheral/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-steami-talk-peripheral" />.
 
 **En Arduino** : [Dialogue BLE, côté périphérique](../../arduino/activites/bluetooth#ble-steami-talk-peripheral).
 
@@ -126,11 +154,13 @@ La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` et l
 
 **Matériel** : deux cartes, V1a, V1b ou V1c. L'autre carte fait tourner [Dialogue BLE, côté périphérique](#ble-steami-talk-peripheral), ou le croquis Arduino périphérique.
 
-**Ce qu'on observe** : A et B choisissent une carte de la liste, MENU s'y connecte ; l'écran affiche alors la distance lue, et MENU se déconnecte et relance la recherche.
+**Ce qu'on observe** : A (vers le bas) et B (vers le haut) choisissent une carte de la liste, MENU s'y connecte ; l'écran affiche alors la distance lue, et MENU se déconnecte et relance la recherche.
 
-Défaut du programme, corrigé dans le croquis Arduino : quand la liste raccourcit, la sélection peut pointer hors de la liste et arrêter le programme.
+```python file=.external/micropython-steami-sample/examples/activites/ble-steami-talk-central/main.py
 
-**Programme** : [ble/STeaMi_talk/central](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/STeaMi_talk/central).
+```
+
+**Dossier** : <LienSample id="activites/ble-steami-talk-central" />.
 
 **En Arduino** : [Dialogue BLE, côté central](../../arduino/activites/bluetooth#ble-steami-talk-central).
 
@@ -140,8 +170,12 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 
 **Matériel** : une carte, V1a, V1b ou V1c, et un ou plusieurs thermomètres Xiaomi LYWSD03MMC avec le micrologiciel [pvvx](https://github.com/pvvx/ATC_MiThermometer), dans l'un de ses formats : « custom » (pvvx), « atc1441 » ou BTHome v2 non chiffré. Le micrologiciel Xiaomi d'origine chiffre ses données : il est ignoré.
 
-**Ce qu'on observe** : « Scanning ... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Les boutons sont lus toutes les 100 ms, sans détection de front : un appui tenu fait défiler les choix. Le croquis Arduino fait un pas par appui.
+**Ce qu'on observe** : « Scanning ... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Un appui fait un seul pas, même tenu.
 
-**Programme** : [ble/Thermometer_Scanner](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/Thermometer_Scanner).
+```python file=.external/micropython-steami-sample/examples/activites/ble-thermometer-scanner/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/ble-thermometer-scanner" />.
 
 **En Arduino** : [Relevé de thermomètres Xiaomi](../../arduino/activites/bluetooth#ble-thermometer-scanner).

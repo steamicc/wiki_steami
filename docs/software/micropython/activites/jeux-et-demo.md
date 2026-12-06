@@ -5,7 +5,7 @@ sidebar_position: 3
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore asyncio -->
+<!-- cspell:ignore asyncio activites -->
 
 # Jeux et démo de la carte
 
@@ -17,7 +17,7 @@ Sur cette page :
 
 ## Jeux
 
-Trois jeux à l'écran et aux boutons, avec `steami.Screen` et les boutons A, B et MENU lus par `pyb.Pin`. Ils calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c (`SCREEN.u()` et `SCREEN.k`) : le même jeu tourne sur les trois releases. Les textes à l'écran sont en anglais (« Menu to start », « GAME OVER »…). Les boutons sont lus sans détection de front : un bouton tenu compte à chaque tour de boucle.
+Trois jeux à l'écran et aux boutons, avec `steami.Screen` et les boutons A, B et MENU lus par `steami.Buttons`. Ils calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c (`SCREEN.u()` et `SCREEN.k`) : le même jeu tourne sur les trois releases. Les textes à l'écran sont en anglais (« Menu to start », « GAME OVER »…). Un appui compte une seule fois, même si le bouton reste enfoncé.
 
 ### Snake {#snake}
 
@@ -25,11 +25,13 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 
 **Matériel** : une carte, V1a, V1b ou V1c. Une case fait 4 pixels sur l'écran de 128 pixels et 7 sur celui de 240 pixels.
 
-**Ce qu'on observe** : MENU démarre la partie et la relance après le game over. A fait tourner le serpent à droite, B à gauche. Le README du programme annonce l'inverse, et une pause avec MENU absente du code.
+**Ce qu'on observe** : MENU démarre la partie et la relance après le game over. A fait tourner le serpent à droite, B à gauche. Le score s'affiche en bas. La première pomme n'apparaît jamais sous la tête, le serpent peut entrer dans la case que sa queue quitte au même moment, et la partie s'arrête s'il remplit tout le cercle. Il n'y a pas de pause.
 
-Défauts du programme, corrigés dans le croquis Arduino : un bouton tenu fait tourner le serpent à chaque image de 150 ms ; le serpent meurt s'il entre dans la case que sa queue quitte au même moment.
+```python file=.external/micropython-steami-sample/examples/activites/snake/main.py
 
-**Programme** : [game/snake](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/game/snake).
+```
+
+**Dossier** : <LienSample id="activites/snake" />.
 
 **En Arduino** : [Snake](../../arduino/activites/jeux-et-demo#snake).
 
@@ -39,25 +41,29 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après le game over. A fait un petit saut, B un grand saut. Le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
+**Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après le game over. A fait un petit saut, B un grand saut. « Pause » s'affiche dès l'appui sur MENU. Le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
 
-Défauts du programme, corrigés dans le croquis Arduino : un appui sur MENU tenu au démarrage met aussitôt la partie en pause ; « Pause » s'affiche par-dessus la scène ; un appui bref sur A ou B entre deux images peut être perdu.
+```python file=.external/micropython-steami-sample/examples/activites/dino-steam/main.py
 
-**Programme** : [game/dinoSteam](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/game/dinoSteam).
+```
+
+**Dossier** : <LienSample id="activites/dino-steam" />.
 
 **En Arduino** : [Dino Steam](../../arduino/activites/jeux-et-demo#dino-steam).
 
 ### Puissance 4 {#tic-tac-toe}
 
-Malgré son nom, `ticTacToe` est un Puissance 4 pour deux joueurs : Croix (rouge) contre Rond (jaune), sur un plateau de 7 colonnes et 6 lignes. Le premier qui aligne 4 jetons, en ligne, en colonne ou en diagonale, gagne.
+Malgré le nom de son dossier, `tic-tac-toe`, le programme est un Puissance 4 pour deux joueurs : Croix (rouge) contre Rond (jaune), sur un plateau de 7 colonnes et 6 lignes. Le premier qui aligne 4 jetons, en ligne, en colonne ou en diagonale, gagne.
 
 **Matériel** : une carte, V1a, V1b ou V1c, et deux joueurs. Sur une V1a ou une V1b, le rouge et le jaune deviennent deux niveaux de gris.
 
-**Ce qu'on observe** : MENU démarre la partie. A déplace le curseur de colonne vers la droite, B vers la gauche, MENU lâche le jeton. L'écran annonce le vainqueur (« Cross Wins! » ou « Circle Wins! ») ; MENU relance une partie.
+**Ce qu'on observe** : MENU démarre la partie. A déplace le curseur de colonne vers la droite, B vers la gauche, MENU lâche le jeton ; la Croix commence. MENU sur une colonne pleine ne pose rien et laisse la main au même joueur. L'écran annonce le vainqueur (« Cross Wins! » ou « Circle Wins! »), ou « Draw! » quand le plateau est plein sans vainqueur ; MENU relance une partie.
 
-Défauts du programme, corrigés dans le croquis Arduino : MENU sur une colonne pleine ne pose rien mais passe le tour à l'autre joueur ; un plateau plein sans vainqueur bloque la partie, et seul un redémarrage de la carte la relance ; un appui long sur MENU pour démarrer lâche aussitôt un jeton.
+```python file=.external/micropython-steami-sample/examples/activites/tic-tac-toe/main.py
 
-**Programme** : [game/ticTacToe](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/game/ticTacToe).
+```
+
+**Dossier** : <LienSample id="activites/tic-tac-toe" />.
 
 **En Arduino** : [Puissance 4](../../arduino/activites/jeux-et-demo#tic-tac-toe).
 
@@ -75,14 +81,16 @@ Une démo à menus, écrite avec `asyncio`, qui fait le tour de la carte. Le men
 - **SCREEN** : quatre démos graphiques, TEXT, GRAY, ANIM (un cube 3D qui tourne) et STEAMI (un visage qui cligne de l'œil) ;
 - **BLE** : RECEIVE cherche les appareils Bluetooth proches et les montre un par un ; EMIT lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](./bluetooth#ble-steami-adv).
 
-Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py`, `button.py`, `buzzer.py`, `sensors.py`, `gesture.py`, `screen.py`, `ble.py`), `pins.py`, qui crée l'écran et les capteurs, et `advertizing.py`, l'échange de distance que lance EMIT. Il se lance en montant le dossier `demo`.
+Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py`, `button.py`, `buzzer.py`, `sensors.py`, `gesture.py`, `screen.py`, `ble.py`), `pins.py`, qui crée l'écran et les capteurs, et `advertizing.py`, l'échange de distance que lance EMIT. Les dix fichiers vont tous sur la carte. Le programme est trop gros pour le bouton **Essayer sur la carte** (disque en RAM trop petit pour tous ses fichiers) : le copier sur la carte avec `mpremote cp *.py :` depuis le dossier de l'exemple, ou le lancer sans rien copier avec `mpremote mount . run main.py` (voir [Lancer un programme](./#lancer-un-programme)).
 
 **Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : SENSORS y affiche « Lum: 0 » et GESTURE « No sensor ». BLE demande la pile radio (voir [Bluetooth](./bluetooth)) ; EMIT demande une autre carte STeaMi qui fait tourner cette démo, en MicroPython ou en Arduino, ou l'activité [Réseau de cartes qui partagent leur distance](./bluetooth#ble-steami-adv).
 
-**Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ou en sort. Les textes à l'écran et les messages de la console sont en anglais.
+**Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ou en sort. Les textes à l'écran et les messages de la console sont en anglais. Toutes les notes d'une mélodie sont jouées. Une recherche BLE qui ne trouve rien affiche « No results ». La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
 
-Défauts du programme, corrigés dans le croquis Arduino : les dernières notes d'une mélodie sont coupées ; une recherche BLE qui ne trouve rien s'arrête sur une erreur au lieu d'afficher « No results ». La recherche BLE est passive : elle ne voit pas les noms envoyés en réponse de scan.
+```python file=.external/micropython-steami-sample/examples/activites/demo/main.py norun
 
-**Programme** : [demo](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/demo).
+```
+
+**Dossier** : <LienSample id="activites/demo" />.
 
 **En Arduino** : [Démo à menus](../../arduino/activites/jeux-et-demo#demo).

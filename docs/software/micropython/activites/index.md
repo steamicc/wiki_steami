@@ -9,19 +9,19 @@ parite_sections_seules:
 
 # Activités
 
-Les activités de cette section sont les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988) (commit `3a7f816`), sous licence GPL-3.0 : son, jeux, démo de la carte, consommation électrique, Bluetooth à plusieurs cartes et robot KS4034F. Chaque programme est un dossier qui contient un `main.py` et ses modules d'aide. Ces programmes ne font pas partie du firmware MicroPython de la carte : ces pages n'ont pas de bouton **Essayer sur la carte**, seulement des liens vers le dépôt. La section [Lancer un programme](#lancer-un-programme) explique comment les envoyer sur la carte avec [mpremote](../outils/mpremote).
+Les activités de cette section sont les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), sous licence GPL-3.0 : son, jeux, démo de la carte, consommation électrique, Bluetooth à plusieurs cartes et robot KS4034F. Chaque programme est un dossier `examples/activites/<exemple>` qui contient un `main.py` et ses modules d'aide : le code s'affiche sur la page, sous un bouton **Essayer sur la carte**, avec un lien vers le dossier dans le dépôt. Ces programmes ne font pas partie du firmware MicroPython de la carte. La section [Lancer un programme](#lancer-un-programme) explique comment les envoyer sur la carte, avec le bouton ou avec [mpremote](../outils/mpremote).
 
 :::note Pas encore essayées sur une carte
 
-Les descriptions de cette section viennent de la lecture du code des programmes au commit `3a7f816`. Aucune de ces activités n'a encore été essayée sur une carte.
+Les descriptions de cette section viennent de la lecture du code des programmes. Aucune de ces activités n'a encore été essayée sur une carte.
 
 :::
 
-Chaque programme a un équivalent Arduino dans le dossier `examples/activites` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (voir [Activités en Arduino](../../arduino/activites/)). Le croquis garde les mêmes boutons, les mêmes seuils, les mêmes textes à l'écran et, pour le Bluetooth, les mêmes trames radio : une carte programmée en MicroPython et une carte programmée en Arduino peuvent jouer ensemble une même activité à plusieurs cartes. Quand le programme MicroPython a un défaut visible, le croquis Arduino le corrige ; ces défauts sont rappelés sous chaque activité.
+Chaque programme a un équivalent Arduino dans le dossier `examples/activites` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (voir [Activités en Arduino](../../arduino/activites/)). Le croquis garde les mêmes boutons, les mêmes seuils, les mêmes textes à l'écran et, pour le Bluetooth, les mêmes trames radio : une carte programmée en MicroPython et une carte programmée en Arduino peuvent jouer ensemble une même activité à plusieurs cartes.
 
 Les programmes lisent les capteurs et dessinent à l'écran avec la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui choisit la puce de chaque release (voir [Révisions de la carte](/docs/hardware/revisions)) : ils tournent tels quels sur la V1a, la V1b et la V1c. L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
 
-Le dépôt compte trois autres programmes. Deux sont présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`io/compteur-de-tapes`](../io#boutons) (Entrées et sorties) et [`ble/reference-xiaomi`](../communication#aller-plus-loin) (Communication). Le troisième, [`io/leds-boutons`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/io/leds-boutons), allume les LED avec les boutons A, B et MENU, comme son jumeau, le croquis [`io/leds-boutons`](../../arduino/io#leds).
+Le dépôt compte trois autres programmes. Deux sont présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`io/compteur-de-tapes`](../io#boutons) (Entrées et sorties) et [`ble/reference-xiaomi`](../communication#aller-plus-loin) (Communication). Le troisième, <LienSample id="io/leds-boutons" />, allume les LED avec les boutons A, B et MENU, comme son jumeau, le croquis [`io/leds-boutons`](../../arduino/io#leds).
 
 Des fiches d'activités pédagogiques progressives en MicroPython (prise en main, capteurs, écran, son, servomoteur, collecte de données) sont également disponibles sur le [Wiki@LAB — I-NOVMICRO #2 : Action EXAO](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
 
@@ -40,30 +40,28 @@ Des fiches d'activités pédagogiques progressives en MicroPython (prise en main
 
 Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](../installation)). Les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](../communication#la-pile-radio)).
 
-Récupérer le dépôt, par exemple avec git :
+Sous le code d'une activité, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Essayer le code sur la carte](../essayer)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
+
+Avec `mpremote`, récupérer le dépôt, par exemple avec git :
 
 ```bash
 git clone https://github.com/steamicc/micropython-steami-sample.git
 cd micropython-steami-sample
 ```
 
-Pour essayer un programme, carte branchée, monter son dossier et lancer `main.py` : les modules d'aide du dossier (`pins.py`…) deviennent importables, sans rien copier sur la carte (voir [Monter un dossier local](../outils/mpremote#monter-un-dossier-local)). La console de mpremote affiche les messages du programme ; Ctrl+C l'arrête.
+Chaque exemple est un dossier autonome, qui contient tous les modules dont il a besoin. Pour essayer un programme, carte branchée, monter son dossier et lancer `main.py` : les modules d'aide du dossier deviennent importables, sans rien copier sur la carte (voir [Monter un dossier local](../outils/mpremote#monter-un-dossier-local)). La console de mpremote affiche les messages du programme ; Ctrl+C l'arrête.
 
 ```bash
-cd game/snake
+cd examples/activites/snake
 mpremote mount . run main.py
 ```
 
-Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copié à la racine, `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. Les fichiers copiés restent sur la carte : `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote#copier-des-fichiers-sur-la-carte)).
+Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote#copier-des-fichiers-sur-la-carte)).
 
 ```bash
-cd game/snake
+cd examples/activites/snake
 mpremote cp *.py :
 mpremote reset
 ```
 
-Trois groupes de programmes importent des modules placés dans le dossier parent. Les monter depuis ce dossier, ou copier ces modules avec le programme :
-
-- `battery/` : les programmes de consommation, sauf ceux de `print_BLE_talk_consumption`, qui ont leur propre `pins.py`, importent `battery/pins.py`. Pour essayer : `cd battery` puis `mpremote mount . run print_LED_consumption/main.py`. Pour installer : `cd battery/print_LED_consumption` puis `mpremote cp ../pins.py main.py :`.
-- `scenario/scenario_3/` : les six programmes importent `pins.py`, `mesh.py` et `peripheral_base.py` ou `relay_base.py`, placés dans `scenario/scenario_3/`. Pour essayer : `cd scenario/scenario_3` puis `mpremote mount . run peripheral_1/main.py`. Pour installer un périphérique : `mpremote cp pins.py mesh.py peripheral_base.py :` puis `mpremote cp peripheral_1/main.py :main.py` ; un relais prend `relay_base.py` à la place de `peripheral_base.py`.
-- `robot/KS4034F/` : les programmes importent le pilote `ks4034f.py`. Pour essayer : `cd robot/KS4034F` puis `mpremote mount . run example_simple.py` (ou `control_motors/main.py`). Pour installer : `mpremote cp ks4034f.py :` puis `mpremote cp example_simple.py :main.py`.
+Les modules d'aide d'un exemple (`show_lines.py`, `ks4034f.py`, `servo.py`, `mesh.py`…) sont copiés dans chaque dossier : un exemple ne dépend d'aucun fichier d'un autre dossier. Seule la démo à menus a un `pins.py`, qui crée l'écran et les capteurs de ses dix fichiers.
