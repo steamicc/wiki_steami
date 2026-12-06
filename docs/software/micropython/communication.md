@@ -61,30 +61,11 @@ La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile ra
 
 Ce programme écoute les annonces Bluetooth pendant 5 secondes, puis affiche chaque appareil trouvé, du plus proche au plus lointain d'après la force du signal (RSSI, en dBm) :
 
-```python run
-import asyncio
+```python file=.external/micropython-steami-sample/examples/communication/ble-voisins/main.py
 
-import aioble
-
-
-async def scan(duration_ms=5000):
-    found = {}  # adresse -> (nom, RSSI)
-    # active=True demande aussi la réponse de scan, qui contient souvent le nom
-    async with aioble.scan(
-        duration_ms, interval_us=30000, window_us=30000, active=True
-    ) as scanner:
-        async for result in scanner:
-            name = result.name() or found.get(result.device.addr_hex(), ("?",))[0]
-            found[result.device.addr_hex()] = (name, result.rssi)
-
-    # Du signal le plus fort au plus faible
-    for address, (name, rssi) in sorted(found.items(), key=lambda e: -e[1][1]):
-        print(address, rssi, "dBm", name)
-    print(len(found), "appareils trouvés")
-
-
-asyncio.run(scan())
 ```
+
+**Dossier** : <LienSample id="communication/ble-voisins" />.
 
 Un RSSI proche de −40 dBm signale un appareil tout près ; vers −90 dBm, il est loin ou derrière un obstacle. Un appareil qui n'annonce pas de nom s'affiche avec « ? ».
 
@@ -94,56 +75,11 @@ Ce programme fait de la carte un thermomètre Bluetooth. Il annonce le nom `STea
 
 La température vient de `steami.Temperature`, qui choisit le capteur de la carte : le BME280 sur une V1c, le WSEN-HIDS ou le WSEN-PADS sur une V1a ou une V1b. Le même programme tourne donc sur les trois releases.
 
-```python run
-import asyncio
-import struct
+```python file=.external/micropython-steami-sample/examples/communication/ble-temperature/main.py
 
-import aioble
-import bluetooth
-from steami import Temperature
-
-# Service et caractéristique définis par le Bluetooth SIG
-ENV_SENSE_UUID = bluetooth.UUID(0x181A)  # Environmental Sensing
-TEMPERATURE_UUID = bluetooth.UUID(0x2A6E)  # Temperature
-
-service = aioble.Service(ENV_SENSE_UUID)
-characteristic = aioble.Characteristic(
-    service, TEMPERATURE_UUID, read=True, notify=True
-)
-aioble.register_services(service)
-
-temperature = Temperature()
-
-
-async def measure():
-    while True:
-        t = temperature.read()
-        if t == t:  # nan (différent de lui-même) si le capteur ne répond pas
-            # Entier signé de 16 bits, en centièmes de degré
-            characteristic.write(struct.pack("<h", int(t * 100)), send_update=True)
-            print("Température :", round(t, 2), "°C")
-        await asyncio.sleep_ms(1000)
-
-
-async def advertise():
-    while True:
-        # Annonce toutes les 250 ms, jusqu'à la connexion d'un appareil
-        async with await aioble.advertise(
-            250_000, name="STeaMi-temp", services=[ENV_SENSE_UUID]
-        ) as connection:
-            print("Connexion de", connection.device)
-            await connection.disconnected(timeout_ms=None)
-            print("Déconnexion")
-
-
-async def main():
-    await asyncio.gather(
-        asyncio.create_task(measure()), asyncio.create_task(advertise())
-    )
-
-
-asyncio.run(main())
 ```
+
+**Dossier** : <LienSample id="communication/ble-temperature" />.
 
 Le programme tourne jusqu'à l'arrêt (bouton **Arrêter**, ou Ctrl-C dans le REPL). Il ne gère qu'un appareil connecté à la fois : l'annonce reprend après la déconnexion.
 
@@ -181,20 +117,11 @@ Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLin
 
 Ce programme affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/communication/i2c-interne/main.py
 
-from machine import Pin
-from steami import Steami
-
-# L'expandeur MCP23009E (0x20) ne répond qu'une fois sorti de son reset
-Pin("RST_EXPANDER", Pin.OUT).on()
-sleep_ms(10)
-
-print("Carte :", Steami.release_name())  # V1c, ou V1a/V1b
-i2c = Steami.i2c()  # le bus I2C1, partagé avec les classes steami
-print("Adresses :", [hex(address) for address in i2c.scan()])
 ```
+
+**Dossier** : <LienSample id="communication/i2c-interne" />.
 
 `Steami.release_name()` détecte la release en interrogeant les capteurs (ou en lisant la zone de configuration du DAPLink), et affiche d'abord une ligne `[STeaMi] Board …` qui dit comment elle a été trouvée. Les adresses attendues dépendent de la release :
 
@@ -254,33 +181,21 @@ La carte n'a pas de résistance de tirage (pull-up) sur l'I2C3, et le firmware n
 
 Ce programme cherche les modules branchés sur l'I2C3 :
 
-```python run
-from machine import I2C
+```python file=.external/micropython-steami-sample/examples/communication/i2c-externe/main.py
 
-i2c = I2C("I2CEXT")  # ou I2C(3)
-addresses = i2c.scan()
-print("Modules :", [hex(address) for address in addresses])
 ```
+
+**Dossier** : <LienSample id="communication/i2c-externe" />.
 
 Brancher le module avant de lancer le programme. Sans module, les lignes ne sont tirées nulle part et le résultat n'a pas de sens : une liste vide, ou des adresses qui n'existent pas.
 
 Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventions](./conventions#initialisation)) : ils marchent aussi sur l'I2C3. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le driver `bme280` du firmware :
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/communication/bme280-externe/main.py
 
-from bme280 import BME280
-from machine import I2C
-
-sensor = BME280(I2C("I2CEXT"), address=0x77)  # 0x76 si le module le permet
-
-while True:
-    temperature, pressure, humidity = sensor.read_one_shot()
-    print(
-        "{:.1f} °C  {:.1f} hPa  {:.0f} %".format(temperature, pressure, humidity)
-    )
-    sleep(1)
 ```
+
+**Dossier** : <LienSample id="communication/bme280-externe" />.
 
 ## Bus SPI
 
@@ -294,21 +209,11 @@ Le SPI2 sort sur le connecteur edge : P13 (SCK), P14 (MISO) et P15 (MOSI). Le fi
 
 Ce programme vérifie le bus sans module : relier P14 (MISO) à P15 (MOSI) par un fil, puis le lancer. Chaque octet envoyé revient alors sur MISO :
 
-```python run
-from machine import SPI, Pin
+```python file=.external/micropython-steami-sample/examples/communication/spi2/main.py
 
-cs = Pin("P16", Pin.OUT, value=1)  # CS, active à l'état bas
-spi = SPI(2, baudrate=1_000_000, polarity=0, phase=0)  # ou SPI("SPIEXT")
-
-sent = b"STeaMi"
-received = bytearray(len(sent))
-cs.off()
-spi.write_readinto(sent, received)  # envoie et reçoit en même temps
-cs.on()
-
-print("Envoyé :", sent)
-print("Reçu   :", bytes(received))  # le même texte si P14 est relié à P15
 ```
+
+**Dossier** : <LienSample id="communication/spi2" />.
 
 Sans le fil, les octets reçus n'ont pas de sens. Pour un vrai module, régler `baudrate`, `polarity` et `phase` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.
 
@@ -320,17 +225,11 @@ Le connecteur Jacdac est relié à l'USART1 du STM32WB55, ouvert par `UART(1)`. 
 
 Ce programme envoie un texte sur la ligne et le relit, sans rien brancher :
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/communication/jacdac/main.py
 
-from machine import UART
-
-uart = UART(1, 9600, timeout=100)  # USART1, connecteur Jacdac
-uart.read()  # vide ce qui a été reçu avant
-uart.write(b"STeaMi")
-sleep_ms(20)
-print("Relu :", uart.read())  # b'STeaMi' : TX et RX partagent la ligne
 ```
+
+**Dossier** : <LienSample id="communication/jacdac" />.
 
 ### Console série (LPUART1)
 
