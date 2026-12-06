@@ -5,7 +5,7 @@ sidebar_position: 4
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore lightsleep -->
+<!-- cspell:ignore lightsleep activites -->
 
 # Consommation électrique
 
@@ -13,7 +13,7 @@ Ces activités mesurent le courant que la carte tire de sa batterie, avec la jau
 
 Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, le courant est négatif. Installer le programme sur la carte (voir [Lancer un programme](./#lancer-un-programme)), redémarrer la carte, puis débrancher le câble USB et lire les résultats à l'écran. La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
 
-Les textes de l'écran et de la console sont en français. Plusieurs programmes mesurent un autre état que celui annoncé, ce que le croquis Arduino corrige : leurs résultats sont à lire avec cette limite, rappelée sous chaque activité.
+Les textes de l'écran et de la console sont un mélange de français et d'anglais. Sans jauge de batterie (BQ27441 absente, erreur E10), le programme le dit sur la console et à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance). Chaque programme est accompagné d'un petit module d'affichage, `show_lines.py`, déposé avec lui.
 
 Sur cette page :
 
@@ -25,37 +25,45 @@ Le programme mesure le courant moyen (10 mesures, une par seconde, après 2 s de
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : les LED s'allument tour à tour ; l'écran affiche les 8 moyennes, puis le programme recommence. La console donne les écarts au témoin.
+**Ce qu'on observe** : les LED s'allument tour à tour ; l'écran affiche les 8 moyennes, puis le programme recommence 10 s plus tard. La console donne les écarts au témoin. Les LED sont éteintes à la fin de chaque essai et à l'arrêt du programme.
 
-**Programme** : [battery/print_LED_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_LED_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```python file=.external/micropython-steami-sample/examples/activites/battery-led/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/battery-led" />.
 
 **En Arduino** : [Consommation des LED](../../arduino/activites/consommation#battery-led).
 
 ## Consommation du buzzer {#battery-buzzer}
 
-Le programme mesure un témoin, buzzer muet, puis, pour 5 fréquences (de 200 à 4000 Hz) et 3 durées (200, 500 et 1000 ms), le courant moyen et l'écart au témoin (10 mesures, une toutes les 0,5 s, après 2 s de stabilisation). Le son est produit à la main, en basculant la broche `SPEAKER`.
+Le programme mesure un témoin, buzzer muet, puis, pour 5 fréquences (de 200 à 4000 Hz) et 3 durées (200, 500 et 1000 ms), le courant moyen et l'écart au témoin (10 mesures, une toutes les 0,5 s, après 2 s de stabilisation). Pendant tout un essai, le buzzer joue des bips de la durée choisie, séparés d'autant de silence ; `steami.tone()` joue le son avec un timer matériel sans bloquer, et le programme mesure pendant que le son joue, stabilisation comprise.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : une série de bips de hauteurs et de durées différentes ; chaque résultat reste 2 s à l'écran et part sur la console.
+**Ce qu'on observe** : une série de bips de hauteurs et de durées différentes ; chaque résultat reste 2 s à l'écran et part sur la console. Un seul passage dure environ 2 min 45.
 
-Limite du programme : le bip est joué avant la mesure, pendant laquelle le buzzer se tait ; les 15 séries mesurent donc le repos. Le croquis Arduino joue le son pendant la mesure.
+```python file=.external/micropython-steami-sample/examples/activites/battery-buzzer/main.py
 
-**Programme** : [battery/print_buzzer_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_buzzer_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```
+
+**Dossier** : <LienSample id="activites/battery-buzzer" />.
 
 **En Arduino** : [Consommation du buzzer](../../arduino/activites/consommation#battery-buzzer).
 
 ## Consommation du capteur de distance {#battery-distance}
 
-Le programme compare le courant moyen capteur de distance VL53L1X au repos (OFF) et en mesure (ON), 10 mesures chacune, une par seconde.
+Le programme compare le courant moyen capteur de distance VL53L1X arrêté (OFF) et en mesure (ON), 10 mesures chacune, une par seconde.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : l'écran affiche les deux moyennes, l'écart et la distance lue, puis le programme recommence.
+**Ce qu'on observe** : l'écran affiche les deux moyennes, l'écart et la distance lue, puis le programme recommence ; un tour dure environ 26 s. La série OFF arrête vraiment la mesure continue du capteur (`stop_ranging()`) ; la série ON lit la distance à chaque mesure du courant.
 
-Limite du programme : le capteur tourne pendant les deux séries, qui mesurent le même état. Le croquis Arduino arrête vraiment la mesure continue pour la série OFF.
+```python file=.external/micropython-steami-sample/examples/activites/battery-distance/main.py
 
-**Programme** : [battery/print_distance_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_distance_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```
+
+**Dossier** : <LienSample id="activites/battery-distance" />.
 
 **En Arduino** : [Consommation du capteur de distance](../../arduino/activites/consommation#battery-distance).
 
@@ -65,9 +73,13 @@ Le programme mesure le courant moyen avec l'écran vide (noir), avec un texte ce
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c. Sur l'écran OLED de la V1a et de la V1b, un pixel noir est éteint : l'écart entre vide et blanc est net. Sur l'écran rétroéclairé de la V1c, la couleur change peu la consommation.
 
-**Ce qu'on observe** : l'écran passe par les trois états, affiche les trois moyennes, puis le programme recommence.
+**Ce qu'on observe** : l'écran passe par les trois états, affiche les trois moyennes, puis le programme recommence 15 s plus tard.
 
-**Programme** : [battery/print_screen_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_screen_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```python file=.external/micropython-steami-sample/examples/activites/battery-screen/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/battery-screen" />.
 
 **En Arduino** : [Consommation de l'écran](../../arduino/activites/consommation#battery-screen).
 
@@ -77,66 +89,76 @@ Le programme mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur a
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c. Température et humidité viennent de la même puce : le WSEN-HIDS sur une V1a ou une V1b, le BME280 sur une V1c.
 
-**Ce qu'on observe** : l'écran affiche les moyennes et les dernières valeurs lues, puis le programme recommence.
+**Ce qu'on observe** : l'écran affiche les moyennes et les dernières valeurs lues, puis le programme recommence ; un tour dure environ 25 s. Pendant les séries TEMP, HUM et BOTH, le capteur est lu en boucle, sans pause, de la stabilisation à la dernière mesure.
 
-Limite du programme : le capteur n'est lu qu'une fois, avant la stabilisation ; les quatre séries mesurent donc le même repos. Le croquis Arduino lit le capteur en boucle pendant les séries TEMP, HUM et BOTH.
+```python file=.external/micropython-steami-sample/examples/activites/battery-temp-humidity/main.py
 
-**Programme** : [battery/print_temp_humidity_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_temp_humidity_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```
+
+**Dossier** : <LienSample id="activites/battery-temp-humidity" />.
 
 **En Arduino** : [Consommation du capteur de température et d'humidité](../../arduino/activites/consommation#battery-temp-humidity).
 
 ## Consommation des annonces BLE {#battery-ble-mode}
 
-Le programme mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, radio au repos ; ADV R, une annonce Bluetooth rapide, toutes les 100 ms, sous le nom `STM32WB55_FAST` ; ADV L, une annonce lente, toutes les secondes, sous le nom `STM32WB55_SLOW`, suivie d'un sommeil léger (`machine.lightsleep()`).
+Le programme mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s, après 1 s de stabilisation) dans trois cas : T, le témoin, radio allumée mais sans annonce ; ADV R, une annonce Bluetooth rapide, toutes les 100 ms, sous le nom `STM32WB55_FAST` ; ADV L, une annonce lente, toutes les secondes, sous le nom `STM32WB55_SLOW`. Chaque annonce, non connectable, porte une valeur aléatoire (0 à 255) en donnée fabricant, sur 2 octets petit-boutistes sans identifiant de fabricant.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)).
 
-**Ce qu'on observe** : l'écran affiche les trois moyennes.
+**Ce qu'on observe** : l'écran affiche les trois moyennes, puis la série recommence 5 s plus tard. Les annonces tournent pendant les mesures et s'arrêtent à la fin de chaque série : chaque mesure commence sans l'annonce précédente.
 
-Limite du programme : les tâches qui lancent les annonces ne tournent jamais, et les séries ADV ne mesurent que la radio allumée. Le croquis Arduino émet l'annonce pendant la série ; son sommeil léger, le mode Sleep du STM32, est moins profond que celui de `machine.lightsleep()`.
+```python file=.external/micropython-steami-sample/examples/activites/battery-ble-mode/main.py
 
-**Programme** : [battery/print_BLE_Mode_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_Mode_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```
+
+**Dossier** : <LienSample id="activites/battery-ble-mode" />.
 
 **En Arduino** : [Consommation des annonces BLE](../../arduino/activites/consommation#battery-ble-mode).
 
 ## Consommation du scan et des annonces BLE {#battery-ble-scan-adv}
 
-Le programme mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, radio au repos ; S, une écoute (scan actif) ; A, une annonce non connectable qui envoie une valeur aléatoire de 0 à 100. L'annonce porte le nom complet de la carte, `STeaMi-` suivi des 2 derniers octets de son adresse, puis une donnée fabricant de 2 octets.
+Le programme mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) dans trois cas : T, le témoin, sans scan ni annonce ; S, une écoute (scan actif), qui écrit sur la console la valeur reçue des autres cartes `STeaMi-xxxx` ; A, une annonce non connectable, toutes les 150 ms, qui envoie une valeur aléatoire de 0 à 100. S et A commencent par 2 s de stabilisation. L'annonce porte le nom complet de la carte, `STeaMi-` suivi des 2 derniers octets de son adresse, puis une donnée fabricant de 2 octets.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). Pour que l'écoute reçoive quelque chose, d'autres cartes qui font tourner cette activité, en MicroPython ou en Arduino.
 
-**Ce qu'on observe** : l'écran affiche le nom de la carte et les trois moyennes.
+**Ce qu'on observe** : l'écran affiche le nom de la carte et les trois moyennes, puis la série recommence 5 s plus tard. L'écoute et l'annonce tournent pendant les mesures et s'arrêtent à la fin de la série : S et A sont bien prises pendant l'écoute et pendant l'annonce.
 
-Limite du programme : les mesures sont prises avant le lancement de l'écoute et de l'annonce ; les colonnes S et A mesurent donc le repos. Le croquis Arduino les prend pendant l'écoute et pendant l'annonce.
+```python file=.external/micropython-steami-sample/examples/activites/battery-ble-scan-adv/main.py
 
-**Programme** : [battery/print_BLE_scan_adv_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_scan_adv_consumption), avec [battery/pins.py](https://github.com/steamicc/micropython-steami-sample/blob/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/pins.py).
+```
+
+**Dossier** : <LienSample id="activites/battery-ble-scan-adv" />.
 
 **En Arduino** : [Consommation du scan et des annonces BLE](../../arduino/activites/consommation#battery-ble-scan-adv).
 
 ## Consommation d'une connexion BLE, côté périphérique {#battery-ble-talk-peripheral}
 
-La carte, nommée `STeaMi-` suivi des 2 derniers octets de son adresse, s'annonce avec un service Environmental Sensing (0x181A) à deux caractéristiques : 0x2A6E, la distance du capteur VL53L1X en mm, mise à jour chaque seconde (lecture et notification), et `12345678-1234-5678-1234-56789abcdef0`, où le central écrit son nom. Le programme mesure le courant moyen pendant l'annonce et pendant l'attente du nom du client.
+La carte, nommée `STeaMi-` suivi des 2 derniers octets de son adresse, s'annonce avec un service Environmental Sensing (0x181A) à deux caractéristiques : 0x2A6E, la distance du capteur VL53L1X en mm, mise à jour chaque seconde (lecture et notification), et `12345678-1234-5678-1234-56789abcdef0`, où le central écrit son nom. Le programme mesure le courant moyen pendant l'annonce (0,25 s) et pendant l'attente du nom du client (1 s), une mesure toutes les 0,25 s.
 
 **Matériel** : deux cartes avec leur batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). L'autre carte fait tourner [Consommation d'une connexion BLE, côté central](#battery-ble-talk-central), ou le croquis Arduino central.
 
-**Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « No device ») et la distance. La console donne les moyennes. A et B changent de ligne dans la liste des clients.
+**Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « No device ») et la distance. La console donne les moyennes. Un seul central se connecte à la fois : la liste des clients compte au plus un nom, A et B ne font que changer de ligne dans cette liste, et MENU ne fait rien.
 
-Défauts du programme, corrigés dans le croquis Arduino : A ou B sans client, ou un client parti sans donner son nom, arrêtent le programme.
+```python file=.external/micropython-steami-sample/examples/activites/battery-ble-talk-peripheral/main.py
 
-**Programme** : [battery/print_BLE_talk_consumption/peripheral](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_talk_consumption/peripheral), avec son propre `pins.py`.
+```
+
+**Dossier** : <LienSample id="activites/battery-ble-talk-peripheral" />.
 
 **En Arduino** : [Consommation d'une connexion BLE, côté périphérique](../../arduino/activites/consommation#battery-ble-talk-peripheral).
 
 ## Consommation d'une connexion BLE, côté central {#battery-ble-talk-central}
 
-La carte, nommée `Client-` suivi des 2 derniers octets de son adresse, cherche en boucle les cartes `STeaMi-` et les liste dans un menu. Connectée, elle écrit son nom chez le périphérique, puis lit chaque seconde la distance qu'il mesure. Le programme mesure le courant moyen pendant les écoutes, pendant la connexion et pendant les lectures.
+La carte, nommée `Client-` suivi des 2 derniers octets de son adresse, cherche en boucle les cartes `STeaMi-` et les liste dans un menu. Connectée, elle écrit son nom chez le périphérique, puis lit chaque seconde la distance qu'il mesure. Le programme mesure le courant moyen (une mesure toutes les 0,25 s) pendant chaque scan (1 s), pendant la connexion (5 s) et, une fois connecté, pendant chaque seconde de lecture. Une série ne démarre pas tant que la précédente du même nom n'est pas terminée.
 
 **Matériel** : deux cartes avec leur batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). L'autre carte fait tourner [Consommation d'une connexion BLE, côté périphérique](#battery-ble-talk-peripheral), ou le croquis Arduino périphérique.
 
 **Ce qu'on observe** : A descend dans la liste des cartes trouvées, B remonte, MENU se connecte à la carte choisie ; connectée, l'écran affiche la distance lue, et MENU se déconnecte et relance la recherche. La console donne les moyennes.
 
-Défauts du programme, corrigés dans le croquis Arduino : quand la liste raccourcit, le choix peut sortir de la liste et MENU arrête alors le programme ; une nouvelle série de mesures peut partir avant la fin de la précédente.
+```python file=.external/micropython-steami-sample/examples/activites/battery-ble-talk-central/main.py
 
-**Programme** : [battery/print_BLE_talk_consumption/central](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_talk_consumption/central), avec son propre `pins.py`.
+```
+
+**Dossier** : <LienSample id="activites/battery-ble-talk-central" />.
 
 **En Arduino** : [Consommation d'une connexion BLE, côté central](../../arduino/activites/consommation#battery-ble-talk-central).

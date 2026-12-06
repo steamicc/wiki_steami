@@ -5,6 +5,8 @@ sidebar_position: 2
 
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore activites -->
+
 # Son
 
 Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages de la console sont en anglais.
@@ -21,7 +23,11 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 
 **Ce qu'on observe** : la jauge suit le bruit ambiant et change de couleur avec lui ; le niveau maximal reste affiché. La console donne les deux valeurs à chaque fenêtre.
 
-**Programme** : [sound/sound_meter](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/sound_meter).
+```python file=.external/micropython-steami-sample/examples/activites/sound-meter/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/sound-meter" />.
 
 **En Arduino** : [Sonomètre](../../arduino/activites/son#sound-meter).
 
@@ -33,7 +39,11 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Ce qu'on observe** : un claquement de mains près de la carte allume la LED bleue, le suivant l'éteint. L'écran montre ON ou OFF et le nombre de claquements. Dans une pièce bruyante, monter `CLAP_DB` ; pour un claquement lointain, le baisser.
 
-**Programme** : [sound/clap_led](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/clap_led).
+```python file=.external/micropython-steami-sample/examples/activites/clap-led/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/clap-led" />.
 
 **En Arduino** : [Interrupteur à claquement](../../arduino/activites/son#clap-led).
 
@@ -43,9 +53,13 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Matériel** : une carte, V1a, V1b ou V1c, et une source de son : siffler, chanter ou jouer une note près de la carte.
 
-**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents. Sous 50 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : `frequency()` renvoie `nan` et l'écran montre « -- ».
+**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents. La note est verte à moins de 5 cents de la hauteur exacte, jaune sinon. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : `frequency()` renvoie `nan` et l'écran montre « -- ». Le programme ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard (32 ms).
 
-**Programme** : [sound/tuner](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/tuner).
+```python file=.external/micropython-steami-sample/examples/activites/tuner/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/tuner" />.
 
 **En Arduino** : [Accordeur](../../arduino/activites/son#tuner).
 
@@ -59,6 +73,10 @@ La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec
 
 Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne, moins précis que le quartz.
 
-**Programme** : [sound/buzzer_self_test](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/buzzer_self_test).
+```python file=.external/micropython-steami-sample/examples/activites/buzzer-self-test/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/buzzer-self-test" />.
 
 **En Arduino** : [Auto-test du buzzer](../../arduino/activites/son#buzzer-self-test).

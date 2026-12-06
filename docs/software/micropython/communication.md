@@ -162,12 +162,12 @@ Pour les trois derniers, lancer `beacon.py` sur trois autres cartes, avec `BEACO
 
 Exemples à essayer sur la carte : [Exemples BLE](./exemples/ble).
 
-Le dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples) rassemble d'autres programmes Bluetooth, écrits pour la STeaMi avec `aioble` :
+Le dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) rassemble d'autres programmes Bluetooth, écrits pour la STeaMi avec `aioble` :
 
-- [`ble-beacon`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/activites/ble-beacon) : balise qui diffuse son nom et la température dans ses annonces, sans connexion ;
-- [`ble-rssi-proximity`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/activites/ble-rssi-proximity) et [`ble-hot-cold`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/activites/ble-hot-cold) : estimer la distance entre deux cartes par la force du signal ;
-- [`reference-xiaomi`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/ble/reference-xiaomi) : comparer la température et l'humidité de la carte à celles d'un thermomètre Xiaomi LYWSD03MMC reçues dans ses annonces, l'équivalent du croquis Arduino [ReferenceXiaomi](../arduino/exemples/ble#referencexiaomi) ;
-- [`ble-steami-talk-central`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/activites/ble-steami-talk-central) et [`ble-steami-talk-peripheral`](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/activites/ble-steami-talk-peripheral) : deux cartes qui échangent des données par une connexion, l'une centrale, l'autre périphérique.
+- <LienSample id="activites/ble-beacon" /> : balise qui diffuse son nom et la température dans ses annonces, sans connexion ;
+- <LienSample id="activites/ble-rssi-proximity" /> et <LienSample id="activites/ble-hot-cold" /> : estimer la distance entre deux cartes par la force du signal ;
+- <LienSample id="ble/reference-xiaomi" /> : comparer la température et l'humidité de la carte à celles d'un thermomètre Xiaomi LYWSD03MMC reçues dans ses annonces, l'équivalent du croquis Arduino [ReferenceXiaomi](../arduino/exemples/ble#referencexiaomi) ;
+- <LienSample id="activites/ble-steami-talk-central" /> et <LienSample id="activites/ble-steami-talk-peripheral" /> : deux cartes qui échangent des données par une connexion, l'une centrale, l'autre périphérique.
 
 Les [exemples d'aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble/examples) montrent aussi le côté central : se connecter à un appareil et lire ses caractéristiques.
 
