@@ -22,6 +22,14 @@ Pour chaque bloc exécutable :
 
 Chaque ligne de cette liste doit désigner au moins un exemple de la bibliothèque.
 
+Un bloc `file=` vers un main.py de micropython-steami-sample
+(.external/micropython-steami-sample/examples/<page>/<exemple>/main.py) est
+vérifié avec ses annexes, les autres .py de son dossier : chacun doit être du
+Python valide, n'importer aucun driver non gelé (un module fourni par une
+annexe est accepté), et le programme entier porte `confirm=` s'il est
+destructif. Les balises <LienSample id="…" /> des pages doivent désigner un
+dossier examples/<id> de ce dépôt.
+
 Avec --non-listes, le script ne vérifie pas les pages : il écrit les exemples de
 la bibliothèque détectés comme destructifs mais absents de la liste, un par
 ligne (« <driver>/examples/<nom>.py<TAB><première opération> », triés), et sort
@@ -49,6 +57,12 @@ DESTRUCTIFS_DEFAUT = Path(__file__).resolve().parent / "micropython-exemples-des
 LISTEUR = Path(__file__).resolve().parent / "blocs-micropython.mjs"
 DOSSIER_LIB = ".external/micropython-steami-lib/lib"
 EXEMPLE_LIB = re.compile(r"^\.external/micropython-steami-lib/lib/([^/]+/examples/[^/]+\.py)$")
+DOSSIER_SAMPLE = ".external/micropython-steami-sample"
+PROGRAMME_SAMPLE = re.compile(
+    r"^\.external/micropython-steami-sample/examples/[^/]+/[^/]+/main\.py$"
+)
+LIEN_SAMPLE = re.compile(r"<LienSample\b[^>]*?\bid=(?:\"([^\"]*)\"|'([^']*)'|\{\"([^\"]*)\"\})", re.S)
+ID_SAMPLE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 def blocs_publies(pages, racine):
     """Blocs python des pages, avec la décision du plugin (voir scripts/blocs-micropython.mjs)."""
@@ -206,6 +220,35 @@ def lire_destructifs(chemin):
     return [ligne.strip() for ligne in lignes if ligne.strip() and not ligne.strip().startswith("#")]
 
 
+def annexes_du_sample(source, racine):
+    """{nom: texte} des .py du dossier d'un main.py du sample, hors main.py, triés par nom."""
+    dossier = Path(racine) / Path(source).parent
+    return {
+        f.name: f.read_text(encoding="utf-8")
+        for f in sorted(dossier.glob("*.py"))
+        if f.name != "main.py"
+    }
+
+
+def liens_sample_invalides(pages, racine):
+    """Erreurs des <LienSample id="…" /> des pages : id mal formé ou dossier absent du sample."""
+    exemples = Path(racine) / DOSSIER_SAMPLE / "examples"
+    erreurs = []
+    for page, texte in pages.items():
+        for m in LIEN_SAMPLE.finditer(texte):
+            id_ = next(g for g in m.groups() if g is not None)
+            ou = f"{page}:{texte.count(chr(10), 0, m.start()) + 1}"
+            if not ID_SAMPLE.match(id_):
+                erreurs.append(f"{ou} : <LienSample id=\"{id_}\"> : id attendu <page>/<exemple> (minuscules et tirets)")
+            elif not exemples.is_dir():
+                erreurs.append(f"{ou} : <LienSample id=\"{id_}\"> : {DOSSIER_SAMPLE} absent, lancer « npm run prebuild »")
+            elif not (exemples / id_).is_dir():
+                erreurs.append(
+                    f"{ou} : <LienSample id=\"{id_}\"> : aucun dossier examples/{id_} dans micropython-steami-sample"
+                )
+    return erreurs
+
+
 def verifier(pages, racine, non_geles, destructifs, executables=None):
     """Erreurs des blocs exécutables ; `executables` (liste) reçoit leur position."""
     motifs = [(glob, _motif(glob)) for glob in destructifs]
@@ -227,15 +270,31 @@ def verifier(pages, racine, non_geles, destructifs, executables=None):
             erreurs.append(f"{ou} : erreur de syntaxe Python ligne {e.lineno} du bloc : {e.msg}")
             continue
 
-        non_gele = sorted(modules_importes(arbre) & non_geles)
-        if non_gele:
-            erreurs.append(
-                f"{ou} : bloc exécutable qui importe un driver non gelé dans le firmware "
-                f"({', '.join(non_gele)}) : retirer `run`"
-            )
+        # Programme du sample : ses annexes sont analysées comme lui ; un module
+        # qu'une annexe fournit n'est pas un driver du firmware.
+        annexes = {}
+        sample = bool(PROGRAMME_SAMPLE.match(bloc["source"] or ""))
+        if sample:
+            for nom, texte in annexes_du_sample(bloc["source"], racine).items():
+                try:
+                    annexes[nom] = ast.parse(texte)
+                except SyntaxError as e:
+                    erreurs.append(f"{ou} : annexe {nom} : erreur de syntaxe Python ligne {e.lineno} : {e.msg}")
+        fournis = {Path(nom).stem for nom in annexes}
+        for nom, source in [("", arbre), *annexes.items()]:
+            non_gele = sorted((modules_importes(source) & non_geles) - fournis)
+            if non_gele:
+                de = f"annexe {nom} d'un bloc" if nom else "bloc"
+                conseil = "ajouter `norun`" if sample else "retirer `run`"
+                erreurs.append(
+                    f"{ou} : {de} exécutable qui importe un driver non gelé dans le firmware "
+                    f"({', '.join(non_gele)}) : {conseil}"
+                )
 
         if not bloc["confirmation"]:
             operations = operations_persistantes(arbre)
+            for nom, source in annexes.items():
+                operations += [f"{op} dans l'annexe {nom}" for op in operations_persistantes(source)]
             raison = f"appelle {operations[0]}" if operations else None
             if raison is None and exemple:
                 raison = next((f"liste : {glob}" for glob, motif in motifs if motif.match(exemple)), None)
@@ -245,6 +304,7 @@ def verifier(pages, racine, non_geles, destructifs, executables=None):
                     f"{ou} : {nom} modifie la carte durablement ({raison}) : "
                     'porter confirm="<ce qui sera modifié>" (ou norun)'
                 )
+    erreurs += liens_sample_invalides(pages, racine)
     return erreurs
 
 
