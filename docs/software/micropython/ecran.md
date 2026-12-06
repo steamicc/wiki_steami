@@ -275,32 +275,13 @@ while True:
 
 ### Graphe
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/graph_demo.py
 
-from steami import Distance, Screen
-
-screen = Screen()
-screen.begin()
-distance = Distance()
-mesures = []
-
-while True:
-    mm = distance.read()  # -1 quand aucune cible n'est vue
-    if mm >= 0:
-        mesures.append(mm)
-        if len(mesures) > 30:
-            mesures.pop(0)  # garde les 30 dernières mesures
-    screen.clear()
-    screen.graph(mesures, min_val=0, max_val=1000)
-    screen.subtitle("Distance")
-    screen.show()
-    sleep_ms(500)
 ```
 
-`graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : `pop(0)` fait oublier la plus ancienne.
+`graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : dans l'exemple, `pop(0)` fait oublier la plus ancienne dès qu'il y en a plus de 20 (`MAX_POINTS`). L'exemple mesure la distance toutes les secondes, affiche le titre `Distance (mm)` en haut, la courbe de 0 à 1000 mm, puis en bas deux lignes de légende, `VL53L1X` et `20s window`. Une mesure absente (`-1`) n'est pas ajoutée.
 
-`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un `title()` chevauche cette valeur : mettre la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
+`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un `title()` chevauche cette valeur, comme celui de l'exemple : pour l'éviter, mettre la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
 
 ### Menu
 
@@ -434,23 +415,11 @@ Le driver de l'écran de chaque release offre ce que `steami.Screen` n'a pas, co
 
 Écran OLED rond 128 × 128, 16 niveaux de gris (contrôleur SSD1327). Driver : [`ssd1327`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327). Ce programme ne s'adresse qu'à une V1a ou une V1b : l'écran d'une V1c a un autre contrôleur, et sur une V1c le programme s'arrête sans erreur et sans effet durable, mais n'affiche rien d'utile : cet écran est un GC9A01.
 
-```python run
-import ssd1327
-from machine import SPI, Pin
+```python file=.external/micropython-steami-lib/lib/ssd1327/examples/hello_world.py
 
-spi = SPI(1)
-dc = Pin("DATA_COMMAND_DISPLAY")
-res = Pin("RST_DISPLAY")
-cs = Pin("CS_DISPLAY")
-display = ssd1327.WS_OLED_128X128_SPI(spi, dc, res, cs)  # dc, res, cs : dans cet ordre
-
-display.fill(0)
-display.text("Hello World !", 12, 60, 15)
-display.framebuf.ellipse(64, 64, 60, 60, 8)  # les autres méthodes de framebuf
-display.show()
 ```
 
-Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `fill_rect`, `text`, `scroll`, et toutes les méthodes de `display.framebuf`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont les niveaux de gris, de `0` (noir) à `15` (blanc). `contrast(0…255)`, `invert(True)` et `rotate(True)` règlent l'affichage, `power_off()` et `power_on()` éteignent et rallument l'écran.
+Le programme crée l'écran, écrit `Hello World !` en blanc (couleur `15`) à partir du point (17, 60), puis appelle `show()`. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `fill_rect`, `text`, `scroll`, et toutes les méthodes de `display.framebuf`, comme `ellipse`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont les niveaux de gris, de `0` (noir) à `15` (blanc). `contrast(0…255)`, `invert(True)` et `rotate(True)` règlent l'affichage, `power_off()` et `power_on()` éteignent et rallument l'écran.
 
 Les [16 exemples du driver](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327/examples) (texte, formes, défilement, image, cube en 3D…) ne tournent que sur une V1a ou une V1b.
 

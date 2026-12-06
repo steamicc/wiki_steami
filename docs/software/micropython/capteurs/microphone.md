@@ -115,31 +115,11 @@ Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous 
 
 ## Afficher le niveau sur l'écran
 
-```python run
-import math
-from time import sleep_ms
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/sound_level_demo.py
 
-from steami import Microphone, Screen
-
-ecran = Screen()
-ecran.begin()  # l'écran d'abord : son image demande un grand bloc de mémoire
-micro = Microphone()
-if not micro.begin():
-    print("Pas de microphone :", micro.error())
-micro.set_window(200)
-
-while True:
-    if micro.level_ready():
-        db = micro.read()
-        ecran.clear()
-        ecran.gauge(db, min_val=30, max_val=100)  # la plage de lecture au volume 5
-        ecran.value("--" if math.isnan(db) else round(db), unit="dB")
-        ecran.title("Son")
-        ecran.show()
-    sleep_ms(10)
 ```
 
-La jauge va de 30 à 100 dB SPL, la plage de lecture au volume par défaut. L'écran est créé et démarré **avant** le microphone : voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt). Les fonctions de dessin sont décrites sur la page [Écran](../ecran).
+L'exemple lit le niveau sur une fenêtre de 200 ms et rafraîchit l'écran cinq fois par seconde : une jauge ronde de 30 à 100 dB SPL, la plage de lecture au volume par défaut, le titre `Sound level`, le niveau en grands chiffres avec une décimale et l'unité `dB`, puis le nom de la puce du microphone en dessous. La jauge devient rouge au-dessus de 85 dB. Le niveau est une estimation sans étalonnage : une pièce calme donne environ 30 à 50 dB, une voix près de la carte 70 dB ou plus. Quand le microphone ne donne aucun son, `read()` renvoie `nan` : la jauge reste vide et l'écran affiche `--`. À l'arrêt du programme (Ctrl+C), l'écran est effacé. L'écran est créé et démarré **avant** le microphone : voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt). Les fonctions de dessin sont décrites sur la page [Écran](../ecran).
 
 ## La fréquence dominante
 

@@ -39,38 +39,18 @@ La jauge BQ27441 est alimentée par la batterie : sans batterie (carte alimenté
 
 ## Capacité, santé et temps restant
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-lib/lib/steami/examples/battery.py
 
-from steami import Battery
-
-batterie = Battery()
-
-if batterie.begin():
-    while True:
-        minutes = batterie.minutes_left()
-        print(
-            "{}/{} mAh  santé {} %  {:.1f} °C  {}".format(
-                batterie.capacity(),
-                batterie.full_capacity(),
-                batterie.health(),
-                batterie.temperature(),
-                "{} min restantes".format(minutes) if minutes >= 0 else "pas en décharge",
-            )
-        )
-        sleep(2)
-else:
-    print("Pas de jauge :", batterie.error())
 ```
 
-La jauge estime aussi ce qui reste dans la batterie et son usure :
+L'exemple affiche chaque seconde, sur deux lignes en anglais, la charge, la capacité, la tension et le courant (avec « (charging) » pendant la charge), puis la santé, la température et le temps restant (« not discharging » quand la batterie ne se décharge pas). Au démarrage, il écrit « Battery gauge: » suivi du nom de la puce, ou « No battery gauge: » suivi de la cause quand la jauge ne répond pas ; dans ce cas, rien d'autre n'est affiché. La jauge estime aussi ce qui reste dans la batterie et son usure :
 
 - `capacity()` donne la capacité restante, en mAh, et `full_capacity()` la capacité de la batterie pleine, telle que la jauge l'a apprise ;
 - `health()` donne l'état de santé, en % : la capacité de la batterie comparée à celle d'une batterie neuve ;
 - `temperature()` donne la température de la batterie, en °C, mesurée par la jauge ;
 - `minutes_left()` estime le nombre de minutes avant que la batterie soit vide, au courant moyen du moment : `capacity()` divisée par le courant, fois 60. Il vaut `-1` quand la batterie ne se décharge pas : en charge, pleine sur l'USB, ou sans jauge.
 
-Sans jauge, `capacity()`, `full_capacity()` et `health()` renvoient `0`, et `temperature()` renvoie `nan`. L'exemple [`battery.py`](../exemples/steami-board#battery) affiche toutes ces valeurs chaque seconde.
+Sans jauge, `capacity()`, `full_capacity()` et `health()` renvoient `0`, et `temperature()` renvoie `nan`. L'exemple [`battery.py`](../exemples/steami-board#battery) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote BQ27441
 

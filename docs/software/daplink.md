@@ -221,24 +221,11 @@ print("Fichier courant :", flash.get_filename())  # lecture seule
 
 ### Exemple : écrire des données CSV
 
-```python run confirm="Efface le contenu du fichier du disque USB, le renomme DATA.CSV et y écrit 3 lignes : contenu précédent effacé définitivement"
-from machine import I2C
-from daplink_bridge import DaplinkBridge
-from daplink_flash import DaplinkFlash
+```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/write_csv.py confirm="Efface le contenu du fichier du disque USB, le renomme DATA.CSV et y écrit 4 lignes : contenu précédent effacé définitivement"
 
-i2c = I2C("I2CINT")
-bridge = DaplinkBridge(i2c)
-flash = DaplinkFlash(bridge)
-
-flash.set_filename("DATA", "CSV")
-flash.clear_flash()
-flash.write_line("temperature;humidity")
-flash.write_line("25.3;48.2")
-flash.write_line("26.1;45.7")
-
-content = flash.read()
-print(content)
 ```
+
+L'exemple lit l'identifiant du pont (`WHO_AM_I`), nomme le fichier `DATA.CSV`, l'efface, attend 500 ms, puis y écrit un en-tête et trois lignes de mesures (`temperature`, `humidity`, `pressure`, séparées par des points-virgules). Il relit ensuite le fichier et affiche son contenu en anglais dans la console. Les valeurs sont des exemples fixes, sans lecture de capteur.
 
 Les données sont ensuite accessibles via USB Mass Storage en branchant la carte à un ordinateur.
 
