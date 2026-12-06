@@ -178,7 +178,7 @@ Ce programme affiche la température de la carte, lue par `steami.Temperature` (
 - `value(v, unit=…, label=…)` écrit une valeur en grands chiffres blancs, avec son unité en dessous et une étiquette en petites lettres au-dessus. Un `float` qui vaut `nan` ou qui est trop grand s'écrit `--`. `at="W"` ou `at="E"` place la valeur à gauche ou à droite, pour en afficher deux côte à côte ; `scale` (2 par défaut) règle la taille des chiffres ; sur une V1c, elle diminue d'elle-même quand la valeur est trop large ;
 - `bar(v, max_val=100)` trace une barre horizontale sous le centre, remplie de la gauche en proportion de `v / max_val`, vide pour `nan` ou une valeur négative. `y_offset`, en pixels de l'écran de 128, la déplace vers le bas, ou vers le haut s'il est négatif.
 
-D'autres exemples de la bibliothèque utilisent ces widgets : [hello_world.py](./exemples/steami-screen#screenhelloworld), un compteur, [station_env.py](./exemples/steami-screen#screencomfort), une station de température, d'humidité et de pression, et [battery_demo.py](./exemples/steami-screen#screenbattery), la charge de la batterie en % avec une barre verte et la tension en mV, lues par `steami.Battery`.
+D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-screen#screenhelloworld), un compteur, [station_env.py](./exemples/steami-screen#screencomfort), une station de température, d'humidité et de pression, et [battery_demo.py](./exemples/steami-screen#screenbattery), la charge de la batterie en % avec une barre verte et la tension en mV, lues par `steami.Battery`.
 
 ### Jauge
 
@@ -322,7 +322,7 @@ Les neuf autres <a href={`https://github.com/steamicc/micropython-steami-lib/tre
 - [rotation.py](./exemples/gc9a01#rotation) retourne l'image de 180° toutes les deux secondes avec `rotate()`, qui envoie lui-même l'image à l'écran ([rotation](../arduino/exemples/gc9a01#rotation)) ;
 - [random_pixels.py](./exemples/gc9a01#random_pixels) ajoute à chaque image 50 pixels, de place et de couleur tirées au hasard ([random_pixels](../arduino/exemples/gc9a01#random_pixels)) ;
 - [framebuf_scroll.py](./exemples/gc9a01#framebuf_scroll) fait monter des lignes de texte sans fin avec `scroll()` ([framebuf_scroll](../arduino/exemples/gc9a01#framebuf_scroll)) ;
-- [rotating_3d_cube.py](./exemples/gc9a01#rotating_3d_cube) fait tourner un cube en 3D, en perspective, sur deux axes ([rotating_3d_cube](../arduino/exemples/gc9a01#rotating_3d_cube)).
+- [cube-3d](./exemples/gc9a01#rotating_3d_cube) fait tourner un cube en 3D, en perspective, sur deux axes ([rotating_3d_cube](../arduino/exemples/gc9a01#rotating_3d_cube)).
 
 Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
 

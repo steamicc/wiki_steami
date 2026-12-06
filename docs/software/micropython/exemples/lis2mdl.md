@@ -209,7 +209,7 @@ Pour recommencer la calibration, cliquer sur **Arrêter**, puis relancer le prog
 
 Ensuite, toutes les 200 ms, `heading_flat_only()` calcule le cap avec cette calibration, et `direction_label()` le traduit en direction. Le format `{:7.2f}` écrit le cap sur 7 caractères, avec deux décimales. Le cap n'est pas filtré : il suit tout de suite la carte. Il n'est juste que carte à plat, et compté par rapport au nord magnétique.
 
-La calibration reste dans le driver, en mémoire vive, et se perd à l'arrêt du programme. Les valeurs écrites peuvent être recopiées dans un autre programme et passées à `set_calibrate_step(x_off, y_off, 0, x_scale, y_scale, 1)` après la création du driver, pour la réutiliser sans la refaire. Pour une calibration enregistrée sur la carte, l'outil `calibrate_magnetometer.py` mesure une calibration en trois dimensions et l'écrit dans la zone de configuration (voir [Calibrer la boussole](../stockage#calibrer-la-boussole)) ; `Compass` et `Magnetometer` l'appliquent d'elles-mêmes.
+La calibration reste dans le driver, en mémoire vive, et se perd à l'arrêt du programme. Les valeurs écrites peuvent être recopiées dans un autre programme et passées à `set_calibrate_step(x_off, y_off, 0, x_scale, y_scale, 1)` après la création du driver, pour la réutiliser sans la refaire. Pour une calibration enregistrée sur la carte, `calibrate(12, save=True)` mesure une calibration en trois dimensions et l'écrit dans la zone de configuration (voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration)) ; `Compass` et `Magnetometer` l'appliquent d'elles-mêmes.
 
 ## `magnet_compass.py` {#magnetcompass}
 
