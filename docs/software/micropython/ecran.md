@@ -25,18 +25,11 @@ Sur cette page :
 
 ## Premier programme
 
-```python run
-from steami import Screen
+```python file=.external/micropython-steami-sample/examples/ecran/premier-programme/main.py
 
-screen = Screen()
-screen.begin()  # réserve l'image en mémoire, au début du programme
-
-screen.clear()
-screen.title("STeaMi")
-screen.value(21.5, unit="°C", label="TEMP")
-screen.subtitle("Bonjour !")
-screen.show()
 ```
+
+**Dossier** : <LienSample id="ecran/premier-programme" />.
 
 `Screen()` ne touche pas au matériel. `begin()` reconnaît la release, démarre l'écran et réserve en mémoire vive l'image dans laquelle le programme dessine ; si le programme ne l'appelle pas, le premier dessin le fait. Toutes les instances de `Screen` dessinent sur le même écran.
 
@@ -76,25 +69,11 @@ Les widgets et le texte placé à une position cardinale sont conçus pour l'éc
 
 ### Les formes
 
-```python run
-from steami import Screen
-from steami_screen import BLUE, DARK, GREEN, WHITE, YELLOW
+```python file=.external/micropython-steami-sample/examples/ecran/formes/main.py
 
-screen = Screen()
-screen.begin()
-cx, cy = screen.center  # (64, 64) sur une V1a ou une V1b, (120, 120) sur une V1c
-r = screen.radius  # 64 ou 120
-
-screen.clear()
-screen.circle(cx, cy, r - 1, DARK)  # le bord de l'écran rond
-screen.line(cx - r, cy, cx + r, cy, GREEN)  # diamètre horizontal
-screen.line(cx, cy - r, cx, cy + r, GREEN)  # diamètre vertical
-screen.rect(cx - r // 2, cy - r // 2, r, r, BLUE)  # carré autour du centre
-screen.circle(cx, cy, r // 4, YELLOW, fill=True)  # disque plein au centre
-screen.rect(cx + r // 2, cy + r // 4, r // 4, r // 4, WHITE, fill=True)
-screen.pixel(cx - r // 2 - 4, cy - r // 2 - 4, WHITE)
-screen.show()
 ```
+
+**Dossier** : <LienSample id="ecran/formes" />.
 
 Les fonctions de dessin, en pixels réels :
 
@@ -110,30 +89,11 @@ L'exemple [drawing_demo.py](./exemples/steami-screen#drawing) dessine la même s
 
 ## Le texte
 
-```python run
-from steami import Screen
-from steami_screen import GRAY, YELLOW
+```python file=.external/micropython-steami-sample/examples/ecran/texte/main.py
 
-screen = Screen()
-screen.begin()
-cx, cy = screen.center
-h1 = screen.text_height()  # 8 sur une V1a ou une V1b, 16 sur une V1c
-h2 = screen.text_height(2)  # la hauteur d'une ligne à l'échelle 2
-
-# Trois lignes centrées : deux à l'échelle 1, une à l'échelle 2
-lignes = [("Lundi", 1), ("Été", 1), ("23°C", 2)]
-y = cy - (2 * h1 + h2) // 2
-
-screen.clear()
-for ligne, echelle in lignes:
-    largeur = screen.text_width(ligne, echelle)  # 8 pixels par caractère et par échelle
-    screen.text(ligne, at=(cx - largeur // 2, y), scale=echelle)
-    y += screen.text_height(echelle)
-screen.text("Nord", at="N", color=YELLOW)  # positions cardinales
-screen.text("Sud", at="S", color=GRAY)
-screen.show()
-print("Caractères par ligne :", screen.max_chars)
 ```
+
+**Dossier** : <LienSample id="ecran/texte" />.
 
 `text(texte, at, color, scale)` écrit un texte, blanc à l'échelle 1 par défaut. `at` prend deux formes :
 
@@ -150,24 +110,11 @@ Les lettres accentuées du français et le signe `°` s'affichent sur une V1c ; 
 
 ## Les couleurs
 
-```python run
-from steami import Screen
-from steami_screen import BLUE, DARK, GRAY, GREEN, LIGHT, RED, WHITE, YELLOW
+```python file=.external/micropython-steami-sample/examples/ecran/couleurs/main.py
 
-ORANGE = (255, 165, 0)  # une couleur de la palette de la V1c, sans constante
-couleurs = [WHITE, LIGHT, GRAY, DARK, RED, GREEN, BLUE, YELLOW, ORANGE]
-
-screen = Screen()
-screen.begin()
-cx, cy = screen.center
-bande = screen.u(10)  # 10 pixels sur l'écran de 128, 18 sur celui de 240
-haut = cy - len(couleurs) * bande // 2
-
-screen.clear()
-for i, couleur in enumerate(couleurs):
-    screen.rect(0, haut + i * bande, screen.width, bande, couleur, fill=True)
-screen.show()
 ```
+
+**Dossier** : <LienSample id="ecran/couleurs" />.
 
 Une couleur est un triplet `(rouge, vert, bleu)` de valeurs de 0 à 255. `steami_screen` en nomme neuf :
 
@@ -206,26 +153,11 @@ Les fonctions de dessin ne corrigent jamais une couleur. Les widgets, eux, écla
 
 Pour afficher une mesure sans calculer de coordonnées, `Screen` place elle-même le texte sur l'écran rond. Ce programme affiche l'humidité chaque seconde : le titre en haut, la valeur au centre avec son unité, une barre de 0 à 100, et le nom du capteur en bas.
 
-```python run
-from time import sleep
+```python file=.external/micropython-steami-sample/examples/ecran/humidite/main.py
 
-from steami import Humidity, Screen
-
-screen = Screen()
-screen.begin()  # en premier : l'image demande un grand bloc de mémoire
-humidite = Humidity()
-humidite.begin()
-
-while True:
-    h = humidite.read()  # nan si la mesure manque
-    screen.clear()
-    screen.title("Humidité")  # en haut
-    screen.value(h, unit="%")  # au centre, unité en dessous ; nan s'écrit --
-    screen.bar(h)  # barre remplie de 0 à 100, vide pour nan
-    screen.subtitle(humidite.chip())  # nom du capteur, en bas
-    screen.show()
-    sleep(1)
 ```
+
+**Dossier** : <LienSample id="ecran/humidite" />.
 
 Chaque tour refait toute l'image : `clear()` la remplit de noir, les widgets dessinent dans l'ordre des appels, puis `show()` l'envoie à l'écran. Les widgets sont détaillés [plus bas](#les-widgets). Sans mesure, `value()` écrit `--` et la barre reste vide.
 
@@ -250,24 +182,11 @@ D'autres exemples de la bibliothèque utilisent ces widgets : [hello_world.py](.
 
 ### Jauge
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/ecran/jauge/main.py
 
-from steami import Distance, Screen
-
-screen = Screen()
-screen.begin()
-distance = Distance()
-
-while True:
-    mm = distance.read()  # -1 quand aucune cible n'est vue
-    screen.clear()
-    screen.gauge(mm, min_val=0, max_val=1000)  # d'abord la jauge...
-    screen.value(mm if mm >= 0 else "--", unit="mm")  # ... puis le texte par-dessus
-    screen.title("Distance")
-    screen.show()
-    sleep_ms(100)
 ```
+
+**Dossier** : <LienSample id="ecran/jauge" />.
 
 `gauge(v, min_val=0, max_val=100)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé. Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min_val` et `max_val`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche, et `nan` laisse l'anneau vide. `arc_width` règle l'épaisseur de l'anneau, en pixels réels.
 
@@ -275,28 +194,11 @@ while True:
 
 ### Graphe
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/ecran/graphe/main.py
 
-from steami import Distance, Screen
-
-screen = Screen()
-screen.begin()
-distance = Distance()
-mesures = []
-
-while True:
-    mm = distance.read()  # -1 quand aucune cible n'est vue
-    if mm >= 0:
-        mesures.append(mm)
-        if len(mesures) > 30:
-            mesures.pop(0)  # garde les 30 dernières mesures
-    screen.clear()
-    screen.graph(mesures, min_val=0, max_val=1000)
-    screen.subtitle("Distance")
-    screen.show()
-    sleep_ms(500)
 ```
+
+**Dossier** : <LienSample id="ecran/graphe" />.
 
 `graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : `pop(0)` fait oublier la plus ancienne.
 
@@ -304,24 +206,11 @@ while True:
 
 ### Menu
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/ecran/menu/main.py
 
-from steami import Screen
-
-screen = Screen()
-screen.begin()
-
-elements = ["Accueil", "Mesures", "Graphe", "Boussole", "Montre", "Réglages", "À propos"]
-choix = 0
-
-while True:
-    screen.clear()
-    screen.menu(elements, selected=choix)
-    screen.show()
-    choix = (choix + 1) % len(elements)  # l'indice reste dans la liste
-    sleep_ms(800)
 ```
+
+**Dossier** : <LienSample id="ecran/menu" />.
 
 `menu(liste, selected=i)` écrit les éléments un par ligne, en gris ; l'élément d'indice `i` s'écrit en blanc, précédé de `>`, sur une barre gris foncé. L'écran de 128 pixels montre 6 lignes, celui de 240 en montre 5 : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
 
@@ -329,22 +218,11 @@ Ce programme fait défiler la sélection tout seul. Pour la déplacer avec le D-
 
 ### Boussole
 
-```python run
-from time import sleep_ms
+```python file=.external/micropython-steami-sample/examples/ecran/boussole/main.py
 
-from steami import Compass, Screen
-
-screen = Screen()
-screen.begin()
-boussole = Compass()
-
-while True:
-    cap = boussole.heading()  # nan quand le magnétomètre ne répond pas
-    screen.clear()
-    screen.compass(cap)
-    screen.show()
-    sleep_ms(100)
 ```
+
+**Dossier** : <LienSample id="ecran/boussole" />.
 
 `compass(cap)` dessine une rose des vents qui remplit l'écran, avec les lettres `N`, `E`, `S` et `W` et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB), en degrés comptés depuis le nord dans le sens des aiguilles d'une montre : 0° quand le haut de l'écran pointe vers le nord. C'est ce que donne `heading()` de `steami.Compass`. Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `nan` dessine la rose sans aiguille.
 
@@ -352,24 +230,11 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 
 ### Montre
 
-```python run
-import time
+```python file=.external/micropython-steami-sample/examples/ecran/montre/main.py
 
-from steami import Screen
-
-DEPART = 14 * 3600 + 30 * 60  # 14:30:00, l'heure affichée au démarrage
-
-screen = Screen()
-screen.begin()
-debut = time.ticks_ms()
-
-while True:
-    s = DEPART + time.ticks_diff(time.ticks_ms(), debut) // 1000
-    screen.clear()
-    screen.watch(s // 3600 % 24, s // 60 % 60, s % 60)
-    screen.show()
-    time.sleep_ms(500)
 ```
+
+**Dossier** : <LienSample id="ecran/montre" />.
 
 `watch(heures, minutes, secondes)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes et une trotteuse. Ce programme part d'une heure écrite à la main et compte les secondes depuis son démarrage. L'exemple [watch.py](./exemples/steami-screen#screenwatch) lit à la place l'horloge interne de la carte (`machine.RTC`), qui doit avoir été mise à l'heure.
 
@@ -383,19 +248,11 @@ while True:
 
 Un dessin personnel est une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche :
 
-```python run
-from steami import Screen
-from steami_screen import RED
+```python file=.external/micropython-steami-sample/examples/ecran/visages/main.py
 
-CLIN_D_OEIL = (0x00, 0x04, 0x64, 0x00, 0x00, 0x42, 0x3C, 0x00)
-
-screen = Screen()
-screen.begin()
-screen.clear()
-screen.face(CLIN_D_OEIL, compact=True)
-screen.title("Salut", color=RED)
-screen.show()
 ```
+
+**Dossier** : <LienSample id="ecran/visages" />.
 
 ## Rafraîchir l'écran
 
