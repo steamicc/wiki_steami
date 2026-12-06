@@ -113,9 +113,15 @@ Les lettres accentuées du français et le signe « ° » s'affichent sur la V1c
 
 Les capteurs WSEN-PADS, WSEN-HIDS et APDS-9960 ne sont pas montés sur la V1c : leurs exemples s'y arrêtent sur une erreur (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)).
 
+## Tester sur Vittascience
+
+À côté de **Essayer sur la carte**, le bouton **Tester sur Vittascience** ouvre le programme dans un nouvel onglet, dans l'éditeur en ligne [Vittascience](./outils/vittascience), en mode code. Son simulateur permet d'essayer le programme sans carte, dans n'importe quel navigateur ; il ne reproduit pas forcément tous les composants de la carte.
+
+Le programme s'ouvre dans la version de l'interface STeaMi de Vittascience en cours de développement, en attendant sa publication sur le site de Vittascience. Les modifications faites dans Vittascience ne changent pas le wiki. Les programmes qui demandent des fichiers annexes n'ont pas ce bouton.
+
 ## Sans Chrome ni Edge
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`.
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible.
 
 ## Dépannage
 
