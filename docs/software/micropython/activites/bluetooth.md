@@ -6,7 +6,7 @@ sidebar_position: 5
 import TOCInline from '@theme/TOCInline';
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
-<!-- cspell:ignore aioble pvvx rssi thermo xiaomi activites -->
+<!-- cspell:ignore aioble pvvx rssi thermo xiaomi activites activite -->
 
 # Bluetooth
 
@@ -187,6 +187,8 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 ```
 
 **Dossier** : <LienSample id="activites/ble-trilateration" />.
+
+**Fiche d'activité** : la fiche pour la classe (objectifs, mise en place de la salle, étalonnage, déroulé de 2 h, notions mathématiques) est le fichier `fiche-activite.md` du <LienSample id="activites/ble-trilateration">dossier du programme</LienSample>.
 
 **En Arduino** : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
 

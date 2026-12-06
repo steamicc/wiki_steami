@@ -11,7 +11,7 @@ import TOCInline from '@theme/TOCInline';
 
 Ces activités mesurent le courant que la carte tire de sa batterie, avec la jauge BQ27441 (`BATTERY.current()`, classe `steami.Battery`, voir [Batterie](../capteurs/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, capteur, écran, radio. Chaque activité compare un témoin, la carte au repos, aux autres cas.
 
-Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, le courant est négatif. Installer le programme sur la carte (voir [Lancer un programme](./#lancer-un-programme)), redémarrer la carte, puis débrancher le câble USB et lire les résultats à l'écran. La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
+Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, la jauge donne un courant négatif ; le programme change son signe et affiche une consommation positive. Installer le programme sur la carte (voir [Lancer un programme](./#lancer-un-programme)), redémarrer la carte, puis débrancher le câble USB et lire les résultats à l'écran. La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
 
 Les textes de l'écran et de la console sont un mélange de français et d'anglais. Sans jauge de batterie (BQ27441 absente, erreur E10), le programme le dit sur la console et à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance). Chaque programme est accompagné d'un petit module d'affichage, `show_lines.py`, déposé avec lui.
 
