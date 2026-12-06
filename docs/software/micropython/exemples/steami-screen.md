@@ -118,7 +118,7 @@ La console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jaug
 
 Le programme lit la charge une seule fois par tour : le nombre et la barre viennent de la même lecture. L'exemple Arduino, lui, appelle `percent()` deux fois, une pour le nombre et une pour la barre.
 
-## `station_env.py` {#screencomfort}
+## `station_env.py` {#station-env}
 
 **Ce qu'on observe** : une station de confort sur un seul écran. Une jauge en anneau, ouverte en bas, suit le bord de l'écran, de `0` à `50` : elle se remplit en proportion de la température, dans une couleur qui dépend du confort. À l'intérieur, `CLIMAT` en gris en haut, la température au centre, par exemple `23.4`, avec `C` en dessous, puis deux lignes en gris foncé en bas : l'humidité et la pression, par exemple `H:45%  P:1008hPa`, et le verdict du confort. L'image est refaite chaque seconde. La console écrit au démarrage `Station climat démarrée` et `Ctrl-C pour arrêter.`, puis chaque seconde les trois mesures, par exemple `T:23.4C  H:45.2%  P:1008hPa`.
 
@@ -149,9 +149,9 @@ Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé
 - `value("{:.1f}".format(temp), unit="C")` écrit un texte déjà formaté, avec un chiffre après le point.
 - `subtitle(…, label)` écrit les deux lignes du bas, en gris foncé (`DARK`) par défaut : seule la jauge prend la couleur du verdict.
 
-`verdict_confort()` renvoie le verdict et sa couleur, en testant les règles du tableau dans l'ordre : `HOT` ne s'affiche que si les conditions d'`IDEAL` ne sont pas toutes remplies. Sur une V1a ou une V1b, la partie remplie de la jauge est éclaircie au besoin pour rester visible sur le fond gris foncé.
+`verdict_confort()` renvoie le verdict et sa couleur, en testant les règles du tableau dans l'ordre : `CHAUD` ne s'affiche que si les conditions d'`IDEAL` ne sont pas toutes remplies. Sur une V1a ou une V1b, la partie remplie de la jauge est éclaircie au besoin pour rester visible sur le fond gris foncé.
 
-L'exemple Arduino le plus proche est [ScreenComfort](../../arduino/exemples/steami-board#screencomfort), qui affiche la température et l'humidité côte à côte et un verdict `Comfortable` ou `Uncomfortable`. [WeatherStation](../../arduino/exemples/steami-board#weatherstation) montre aussi la température, l'humidité et la pression, chacune sur sa page.
+Le croquis Arduino équivalent est [station-env](../../arduino/exemples/steami-board#station-env).
 
 ## `gauge_demo.py` {#screengauge}
 

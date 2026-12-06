@@ -6,7 +6,7 @@ sidebar_label: STEAMI_BOARD (classes par fonction)
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore colour dbfs vline -->
+<!-- cspell:ignore colour dbfs lroundf vline -->
 
 # Exemples STEAMI_BOARD : classes par fonction
 
@@ -18,7 +18,7 @@ Sur cette page :
 
 Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les trente-trois autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation**, un croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrit les siens en français. Tous, sauf **Drawing**, **WeatherStation** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…** et **WeatherStation** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation** et **station-env**, deux croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrivent les leurs en français. Tous, sauf **Drawing**, **WeatherStation**, **station-env** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…**, **WeatherStation** et **station-env** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
 
 Deux exemples **modifient la carte** : **CompassCalibration** écrit la calibration de la boussole dans la zone de configuration du DAPLink, et **UsbFile** efface puis réécrit le fichier du disque USB. Leur bouton **Essayer sur la carte** demande d'abord une confirmation.
 
@@ -777,3 +777,39 @@ Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du 
   id="STEAMI_BOARD/UsbFile"
   confirmation="Renomme le fichier du disque USB de la carte en TEMP.CSV, efface tout son contenu, puis y écrit 13 lignes dans la mémoire flash externe, à chaque démarrage du programme."
 />
+
+## station-env {#station-env}
+
+**Ce qu'on observe** : une station de confort sur un seul écran. Ce croquis vient du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), sous le nom `station-env`, et écrit ses textes en français. Une jauge en anneau, ouverte en bas, suit le bord de l'écran, de `0` à `50` : elle se remplit en proportion de la température, dans une couleur qui dépend du confort. À l'intérieur, `CLIMAT` en gris en haut, la température au centre, par exemple `23.4`, avec `C` en dessous, puis deux lignes en gris foncé en bas : l'humidité et la pression, par exemple `H:45%  P:1008hPa`, et le verdict du confort. L'image est refaite chaque seconde. La console écrit au démarrage `Station climat démarrée`, puis chaque seconde les trois mesures, par exemple `T:23.4C  H:45.2%  P:1008hPa`.
+
+Le verdict et la couleur de la jauge suivent ces règles, dans cet ordre :
+
+| Verdict   | Couleur de la jauge | Condition                                                                       |
+| --------- | ------------------- | ------------------------------------------------------------------------------- |
+| `IDEAL`   | vert                | température de 18 à 26 °C, humidité de 40 à 60 % et pression de 1000 à 1025 hPa |
+| `CHAUD`   | rouge               | sinon, température au-dessus de 30 °C ou humidité au-dessus de 75 %             |
+| `FROID`   | gris                | sinon, température sous 15 °C ou humidité sous 25 %                             |
+| `P BASSE` | gris                | sinon, pression sous 1000 hPa                                                   |
+| `P HAUTE` | gris clair          | sinon, pression au-dessus de 1025 hPa                                           |
+| `OK`      | blanc               | dans les autres cas                                                             |
+
+La pression lue est celle du lieu, et non celle ramenée au niveau de la mer : près du niveau de la mer, elle baisse d'environ 1 hPa tous les 8 m. Dès quelques dizaines de mètres d'altitude, elle peut donc rester sous 1000 hPa même par beau temps, et le verdict ne jamais valoir `IDEAL`.
+
+Si un capteur ne répond pas, la console reçoit le message codé de sa classe, comme pour [ScreenTemperature](#screentemperature) ; l'écran affiche alors `CLIMAT`, `--` au-dessus de `C` et `pas de mesure` en bas, sans jauge, et la console n'écrit plus de mesures.
+
+```cpp file=.external/arduino-steami-sample/examples/steami-screen/station-env/station-env.ino
+
+```
+
+**Comment ça marche** : `SteamiTemperature`, `SteamiHumidity` et `SteamiPressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS. Chaque `read()` renvoie `NAN` quand sa mesure manque, et `isnan()` le détecte : `dessinerAbsence()` dessine alors l'écran d'absence. Sinon, `constrain()` ramène l'humidité entre 0 et 100 %, puis `dessiner()` dessine l'écran :
+
+- `verdictConfort()` teste les règles du tableau dans l'ordre et renvoie le texte du verdict ; elle écrit sa couleur dans `couleur`, passée par référence (`SteamiRgb&`). `CHAUD` ne s'affiche donc que si les conditions d'`IDEAL` ne sont pas toutes remplies.
+- `gauge((int)temp, 0, 50, couleur)` trace l'anneau de [ScreenGauge](#screengauge), avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts. La partie remplie couvre la fraction `(int)temp / 50` de l'anneau : la température y compte en degrés entiers, tronquée. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
+- `value(temp, "C")` écrit la température avec un chiffre après le point, le réglage par défaut de `setDecimals()`.
+- `snprintf()` prépare la ligne de l'humidité et de la pression, arrondies à l'unité par `lroundf()` ; `subtitle(ligne, texte)` écrit les deux lignes du bas en gris foncé, la couleur par défaut : seule la jauge prend la couleur du verdict.
+
+`Serial.print(temp, 1)` écrit un nombre à virgule avec un chiffre après le point, et `Serial.print(pres, 0)` sans chiffre après le point.
+
+L'exemple MicroPython équivalent est [station_env.py](/docs/software/micropython/exemples/steami-screen#station-env).
+
+<EssayerExemple id="steami-screen/station-env" source="sample" />
