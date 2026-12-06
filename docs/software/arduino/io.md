@@ -214,7 +214,7 @@ Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affic
 
 ### Les pads avec le driver MCP23009E
 
-L'extenseur partagé `Steami.mcp23009e()` pilote aussi les pads directement, avec les constantes `STEAMI_PAD_*` comme numéros de GPIO : `setup(STEAMI_PAD_P24, MCP23009_DIR_INPUT, MCP23009_PULLUP)` met un pad en entrée avec la résistance de tirage, `getLevel()` le lit et `setLevel()` le pilote. `Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le tester avant de l'utiliser. Le driver est présenté avec les boutons, dans [Avec le driver MCP23009E](#avec-le-driver-mcp23009e).
+L'extenseur partagé `Steami.mcp23009e()` pilote aussi les pads directement, avec les constantes `STEAMI_PAD_*` comme numéros de GPIO : `setup(STEAMI_PAD_P24, MCP23009_DIR_INPUT, MCP23009_PULLUP)` met un pad en entrée avec la résistance de tirage, `getLevel()` le lit et `setLevel()` le pilote. `Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le tester avant de l'utiliser. Le driver est présenté avec les boutons, dans [Avec le driver MCP23009E](#avec-le-driver-mcp23009e). Sa classe `MCP23009Pin` règle une broche de l'extenseur et s'utilise comme une broche ordinaire : l'exemple [PadsPins](./exemples/mcp23009e#padspins) allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage.
 
 ## Broches du connecteur edge
 
