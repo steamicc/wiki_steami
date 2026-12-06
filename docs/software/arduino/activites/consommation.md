@@ -28,7 +28,7 @@ Le croquis mesure le courant moyen (10 mesures, une par seconde, après 2 s de s
 
 **Ce qu'on observe** : les LED s'allument tour à tour ; l'écran affiche les 8 moyennes, puis le croquis recommence 10 s plus tard. Le moniteur série donne les écarts au témoin.
 
-**En MicroPython** : [battery/print_LED_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_LED_consumption).
+**En MicroPython** : <LienSample id="activites/battery-led" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-led/battery-led.ino
 
@@ -44,9 +44,9 @@ Le croquis mesure un témoin, buzzer muet, puis, pour 5 fréquences (de 200 à 4
 
 **Ce qu'on observe** : une série de bips de hauteurs et de durées différentes ; chaque résultat reste 2 s à l'écran et part sur le moniteur série. Un seul passage, d'environ 2 min 45.
 
-Écart avec le programme MicroPython : le programme MicroPython jouait son bip avant la mesure et ne mesurait donc que le repos ; `tone()` joue le son avec un timer, sans bloquer la mesure.
+Comme dans le programme MicroPython : `tone()` joue le son avec un timer, sans bloquer la mesure, qui a donc lieu pendant le bip.
 
-**En MicroPython** : [battery/print_buzzer_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_buzzer_consumption).
+**En MicroPython** : <LienSample id="activites/battery-buzzer" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-buzzer/battery-buzzer.ino
 
@@ -62,9 +62,9 @@ Le croquis compare le courant moyen capteur de distance VL53L1X arrêté (OFF) e
 
 **Ce qu'on observe** : l'écran affiche les deux moyennes, l'écart et la distance lue, puis le croquis recommence. Un tour dure environ 26 s.
 
-Écart avec le programme MicroPython : OFF arrête vraiment la mesure continue du capteur, et ON lit la distance à chaque mesure du courant ; le programme MicroPython laissait le capteur tourner, et ses deux séries mesuraient le même état.
+Comme dans le programme MicroPython : OFF arrête vraiment la mesure continue du capteur, et ON lit la distance à chaque mesure du courant.
 
-**En MicroPython** : [battery/print_distance_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_distance_consumption).
+**En MicroPython** : <LienSample id="activites/battery-distance" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-distance/battery-distance.ino
 
@@ -80,7 +80,7 @@ Le croquis mesure le courant moyen avec l'écran vide (noir), avec un texte cent
 
 **Ce qu'on observe** : l'écran passe par les trois états, affiche les trois moyennes, puis le croquis recommence 15 s plus tard.
 
-**En MicroPython** : [battery/print_screen_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_screen_consumption).
+**En MicroPython** : <LienSample id="activites/battery-screen" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-screen/battery-screen.ino
 
@@ -96,9 +96,7 @@ Le croquis mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au 
 
 **Ce qu'on observe** : l'écran affiche les moyennes et les dernières valeurs lues, puis le croquis recommence. Un tour dure environ 25 s.
 
-Écart avec le programme MicroPython : le programme MicroPython lisait le capteur une seule fois, avant la stabilisation, et ses quatre séries mesuraient le même repos.
-
-**En MicroPython** : [battery/print_temp_humidity_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_temp_humidity_consumption).
+**En MicroPython** : <LienSample id="activites/battery-temp-humidity" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-temp-humidity/battery-temp-humidity.ino
 
@@ -114,9 +112,9 @@ Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s, 
 
 **Ce qu'on observe** : l'écran affiche les trois moyennes.
 
-Écarts avec le programme MicroPython : les tâches qui lançaient les annonces ne tournaient jamais, et ses séries ADV ne mesuraient que la radio allumée ; ici, l'annonce est émise pendant la série. Le sommeil léger est le mode Sleep du STM32, moins profond que le mode Stop de `machine.lightsleep()` : l'écart mesuré sera plus faible qu'en MicroPython.
+L'annonce est émise pendant la série, comme dans le programme MicroPython. Écart avec le programme MicroPython : l'annonce lente est suivie d'une seconde de sommeil léger, que le programme MicroPython n'a pas. C'est le mode Sleep du STM32, moins profond que le mode Stop de `machine.lightsleep()`.
 
-**En MicroPython** : [battery/print_BLE_Mode_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_Mode_consumption).
+**En MicroPython** : <LienSample id="activites/battery-ble-mode" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-mode/battery-ble-mode.ino
 
@@ -132,9 +130,9 @@ Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) 
 
 **Ce qu'on observe** : l'écran affiche le nom de la carte, `STeaMi-` suivi des 2 derniers octets de son adresse, et les trois moyennes. Pendant l'écoute, le moniteur série écrit la valeur reçue des autres cartes `STeaMi-`.
 
-Écart avec le programme MicroPython : le programme MicroPython mesurait avant de lancer l'écoute et l'annonce, et ses colonnes S et A mesuraient le repos ; ici, elles sont prises pendant l'écoute et pendant l'annonce.
+Comme dans le programme MicroPython, les colonnes S et A sont prises pendant l'écoute et pendant l'annonce.
 
-**En MicroPython** : [battery/print_BLE_scan_adv_consumption](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_scan_adv_consumption).
+**En MicroPython** : <LienSample id="activites/battery-ble-scan-adv" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-scan-adv/battery-ble-scan-adv.ino
 
@@ -150,9 +148,9 @@ La carte, nommée `STeaMi-` suivi des 2 derniers octets de son adresse, s'annonc
 
 **Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « No device ») et la distance. Le moniteur série donne le courant moyen pendant l'annonce (0,25 s) et pendant l'attente du nom du client (1 s), une mesure toutes les 0,25 s. A et B changent de ligne dans la liste des clients ; MENU ne fait rien.
 
-Écarts avec le programme MicroPython : A ou B sans client, ou un client parti sans donner son nom, arrêtaient le programme MicroPython.
+Comme dans le programme MicroPython : A ou B sans client, ou un client parti sans donner son nom, ne font rien.
 
-**En MicroPython** : [battery/print_BLE_talk_consumption/peripheral](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_talk_consumption/peripheral).
+**En MicroPython** : <LienSample id="activites/battery-ble-talk-peripheral" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-talk-peripheral/battery-ble-talk-peripheral.ino
 
@@ -168,9 +166,9 @@ La carte, nommée `Client-` suivi des 2 derniers octets de son adresse, cherche 
 
 **Ce qu'on observe** : A descend dans la liste des cartes trouvées, B remonte, MENU se connecte à la carte choisie ; connectée, l'écran affiche la distance lue, et MENU se déconnecte et relance la recherche. Le moniteur série donne le courant moyen (une mesure toutes les 0,25 s) pendant chaque écoute, pendant la connexion (5 s) et, connectée, pendant chaque seconde de lecture. La connexion et la découverte des services bloquent le croquis : la série « Connexion » ne lit le courant qu'avant et après elles.
 
-Écarts avec le programme MicroPython : le choix du menu reste dans la liste quand elle raccourcit (MENU arrêtait alors le programme MicroPython), et une nouvelle série de mesures ne part plus avant la fin de la précédente.
+Comme dans le programme MicroPython : le choix du menu reste dans la liste quand elle raccourcit, et une nouvelle série de mesures ne part pas avant la fin de la précédente.
 
-**En MicroPython** : [battery/print_BLE_talk_consumption/central](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/battery/print_BLE_talk_consumption/central).
+**En MicroPython** : <LienSample id="activites/battery-ble-talk-central" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-talk-central/battery-ble-talk-central.ino
 

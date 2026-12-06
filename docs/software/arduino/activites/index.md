@@ -15,7 +15,7 @@ Les descriptions de cette section viennent de la lecture du code des croquis à 
 
 :::
 
-Chaque croquis garde le comportement du programme MicroPython dont il vient : les mêmes boutons, les mêmes seuils, les mêmes textes à l'écran (en anglais quand l'original l'est) et, pour le Bluetooth, les mêmes trames radio, octet pour octet d'après le code. Une carte programmée en Arduino et une carte programmée en MicroPython peuvent donc jouer ensemble une même activité à plusieurs cartes. Quand le programme MicroPython avait un défaut évident, le croquis le corrige et le dit dans son en-tête ; les écarts principaux sont rappelés sous chaque activité.
+Chaque croquis reprend le comportement du programme MicroPython dont il vient : les mêmes boutons, les mêmes seuils, les mêmes textes à l'écran (en anglais quand le programme MicroPython l'est) et, pour le Bluetooth, les mêmes trames radio, octet pour octet d'après le code. Une carte programmée en Arduino et une carte programmée en MicroPython peuvent donc jouer ensemble une même activité à plusieurs cartes. Les écarts qui restent sont rappelés sous chaque activité.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](../capteurs#avant-de-commencer) sur la page Capteurs. Les activités qui utilisent l'écran tournent sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)) : l'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
 

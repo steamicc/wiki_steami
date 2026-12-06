@@ -272,6 +272,6 @@ Le croquis garde en mémoire jusqu'à 8 thermomètres ; au-delà, un nouveau rem
 - Le thermomètre a lui aussi sa propre erreur de mesure : il sert de **référence** pour repérer un décalage de la carte, pas d'étalon. Pour corriger la température de la carte, voir [Calibrations](../carte#calibrations).
 - L'écran n'affiche pas le symbole °, et `Ecart` est écrit sans accent : seules les lignes `Référence BLE` et `HR à Tc` en portent.
 
-Le même programme existe en MicroPython, dans le dossier [examples/ble/reference-xiaomi](https://github.com/steamicc/micropython-steami-sample/tree/v1.0.0/examples/ble/reference-xiaomi) du dépôt micropython-steami-sample.
+Le même programme existe en MicroPython, dans le dossier <LienSample id="ble/reference-xiaomi" /> du dépôt micropython-steami-sample.
 
 <EssayerExemple id="ble/reference-xiaomi" source="sample" />

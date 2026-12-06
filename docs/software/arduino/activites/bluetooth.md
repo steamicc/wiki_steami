@@ -26,7 +26,7 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **Ce qu'on observe** : l'écran montre « BLE BEACON », la température et le nom annoncé. Dans l'application, la carte apparaît sous ce nom, avec ses données fabricant.
 
-**En MicroPython** : [ble/beacon](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/beacon).
+**En MicroPython** : <LienSample id="activites/ble-beacon" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-beacon/ble-beacon.ino
 
@@ -42,7 +42,7 @@ Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s l
 
 **Ce qu'on observe** : l'écran affiche « SELECT MODE » et « UP: BEACON » pendant le compte à rebours. La balise affiche « BEACON » ; le scanner affiche « PROXIMITY » et une jauge qui monte quand les deux cartes se rapprochent. Le moniteur série du scanner écrit chaque RSSI et sa moyenne.
 
-**En MicroPython** : [ble/rssi_proximity](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/rssi_proximity).
+**En MicroPython** : <LienSample id="activites/ble-rssi-proximity" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-rssi-proximity/ble-rssi-proximity.ino
 
@@ -65,7 +65,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 
 **Ce qu'on observe** : le trésor affiche « TREASURE » et « Find me! ». Le chercheur affiche « SEEKER », une jauge et un visage, et bipe ; il affiche « SEARCHING... » tant qu'il n'entend pas le trésor, et le moniteur série écrit `Signal lost` après 3 s sans annonce.
 
-**En MicroPython** : [ble/hot_cold](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/hot_cold).
+**En MicroPython** : <LienSample id="activites/ble-hot-cold" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-hot-cold/ble-hot-cold.ino
 
@@ -86,7 +86,7 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 
 **Ce qu'on observe** : le scanner affiche « ROOM MAPPER », une ligne par balise (`M1: -67 dBm`) et le numéro du point ; chaque point enregistré affiche « Point 3 OK » et le nombre de balises. Après LEFT, l'écran affiche « SAVED! », le nombre de points et `RSSI_MAP.CSV`. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte (voir [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb)).
 
-**En MicroPython** : [ble/room_mapper](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/room_mapper).
+**En MicroPython** : <LienSample id="activites/ble-room-mapper" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-room-mapper/ble-room-mapper.ino
 
@@ -111,7 +111,7 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 **Ce qu'on observe** : la carte mobile affiche les balises en carrés, sa position en point et les distances en bas de l'écran.
 
-**En MicroPython** : [ble/trilateration](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/trilateration).
+**En MicroPython** : <LienSample id="activites/ble-trilateration" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-trilateration/ble-trilateration.ino
 
@@ -127,9 +127,7 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. Le moniteur série suit les phases (`BLE Task: Scanning...`, `BLE Task: Advertising...`) et les distances reçues (`Received from STeaMi-…: … mm`).
 
-Écart avec le programme MicroPython : la console MicroPython disait « cm » pour une distance en mm.
-
-**En MicroPython** : [ble/STeaMi_adv](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/STeaMi_adv).
+**En MicroPython** : <LienSample id="activites/ble-steami-adv" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv/ble-steami-adv.ino
 
@@ -139,15 +137,15 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 
 ## Dialogue BLE, côté périphérique {#ble-steami-talk-peripheral}
 
-La carte, serveur GATT, s'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse et met à disposition la distance mesurée par son capteur, en mm : lecture et notification chaque seconde. Le central qui se connecte écrit son nom (`Client-XXXX`) dans une seconde caractéristique. Les identifiants sont ceux du programme MicroPython : service 0x181A (Environmental Sensing), apparence 768 (thermomètre), caractéristique 0x2A6E pour la distance, comme l'original qui passe la distance par l'identifiant de la température, et `12345678-1234-5678-1234-56789abcdef0` pour le nom du client.
+La carte, serveur GATT, s'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse et met à disposition la distance mesurée par son capteur, en mm : lecture et notification chaque seconde. Le central qui se connecte écrit son nom (`Client-XXXX`) dans une seconde caractéristique. Les identifiants sont ceux du programme MicroPython : service 0x181A (Environmental Sensing), apparence 768 (thermomètre), caractéristique 0x2A6E pour la distance, comme le programme MicroPython, qui passe la distance par l'identifiant de la température, et `12345678-1234-5678-1234-56789abcdef0` pour le nom du client.
 
 **Matériel** : deux cartes, V1a, V1b ou V1c. L'autre carte fait tourner [Dialogue BLE, côté central](#ble-steami-talk-central), ou le programme MicroPython central.
 
 **Ce qu'on observe** : l'écran montre le nom de la carte, la distance et la liste des clients connectés (« No device » sans client) ; A et B parcourent cette liste, MENU ne fait rien. Le moniteur série écrit chaque connexion et le nom reçu.
 
-Écarts avec le programme MicroPython : A et B ne font rien sans client (l'original s'arrêtait sur une division par zéro), un client parti sans avoir donné son nom ne retire plus rien de la liste, et la sélection reste dans la liste après une déconnexion.
+Comme dans le programme MicroPython : A et B ne font rien sans client, un client parti sans avoir donné son nom ne retire rien de la liste, et la sélection reste dans la liste après une déconnexion.
 
-**En MicroPython** : [ble/STeaMi_talk/peripheral](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/STeaMi_talk/peripheral).
+**En MicroPython** : <LienSample id="activites/ble-steami-talk-peripheral" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-talk-peripheral/ble-steami-talk-peripheral.ino
 
@@ -163,9 +161,9 @@ La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` pend
 
 **Ce qu'on observe** : A et B choisissent une carte de la liste, MENU s'y connecte ; l'écran affiche alors la distance lue, et MENU se déconnecte et relance la recherche. Une carte qui n'accepte pas de connexion, comme une balise, échoue au bout de 5 s (`Connection timeout`). Sans carte trouvée, l'écran affiche « No device ».
 
-Écart avec le programme MicroPython : la sélection reste dans la liste quand celle-ci raccourcit ; l'original pouvait s'arrêter sur un indice hors de la liste.
+Comme dans le programme MicroPython : la sélection reste dans la liste quand celle-ci raccourcit.
 
-**En MicroPython** : [ble/STeaMi_talk/central](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/STeaMi_talk/central).
+**En MicroPython** : <LienSample id="activites/ble-steami-talk-central" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-talk-central/ble-steami-talk-central.ino
 
@@ -181,9 +179,9 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée : jusqu'à
 
 **Ce qu'on observe** : « Scanning ... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Le moniteur série écrit chaque mesure reçue.
 
-Écart avec le programme MicroPython : un appui tenu sur A ou B ne fait plus défiler toutes les 100 ms ; un appui fait un pas.
+Comme dans le programme MicroPython : un appui tenu sur A ou B ne fait pas défiler toutes les 100 ms ; un appui fait un pas.
 
-**En MicroPython** : [ble/Thermometer_Scanner](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/ble/Thermometer_Scanner).
+**En MicroPython** : <LienSample id="activites/ble-thermometer-scanner" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-thermometer-scanner/ble-thermometer-scanner.ino
 

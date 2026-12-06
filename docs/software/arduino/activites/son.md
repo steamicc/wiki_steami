@@ -24,7 +24,7 @@ Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre, l'�
 
 **Ce qu'on observe** : la jauge suit le bruit ambiant et change de couleur avec lui ; le niveau maximal reste affiché. Le moniteur série donne les deux valeurs à chaque fenêtre. Sans microphone, l'écran l'indique.
 
-**En MicroPython** : [sound/sound_meter](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/sound_meter).
+**En MicroPython** : <LienSample id="activites/sound-meter" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/sound-meter/sound-meter.ino
 
@@ -40,7 +40,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Ce qu'on observe** : un claquement de mains près de la carte allume la LED bleue, le suivant l'éteint. L'écran montre ON ou OFF et le nombre de claquements. Il n'est redessiné qu'après un claquement, pendant la pause de 300 ms : dessiner une image prend plus longtemps qu'une fenêtre, et un claquement fait pendant le dessin serait manqué. Dans une pièce bruyante, monter `CLAP_DB` ; pour un claquement lointain, le baisser.
 
-**En MicroPython** : [sound/clap_led](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/clap_led).
+**En MicroPython** : <LienSample id="activites/clap-led" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/clap-led/clap-led.ino
 
@@ -54,9 +54,9 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Matériel** : une carte, V1a, V1b ou V1c, et une source de son : siffler, chanter ou jouer une note près de la carte.
 
-**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents ; la note passe au vert quand l'écart est de 5 cents au plus. Sous 50 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : l'écran montre « -- ».
+**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents ; la note passe au vert quand l'écart est de 5 cents au plus. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : l'écran montre « -- ». Le croquis ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard.
 
-**En MicroPython** : [sound/tuner](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/tuner).
+**En MicroPython** : <LienSample id="activites/tuner" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/tuner/tuner.ino
 
@@ -74,7 +74,7 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 
 Écart avec le programme MicroPython : la tolérance est de 2 % au lieu de 1 %. Avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne de 16 MHz, précis à environ 1 %, et non du quartz de la carte.
 
-**En MicroPython** : [sound/buzzer_self_test](https://github.com/steamicc/micropython-steami-sample/tree/3a7f8161f6ffbf1ab6bb5575cf3838d9c948d988/sound/buzzer_self_test).
+**En MicroPython** : <LienSample id="activites/buzzer-self-test" />.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/buzzer-self-test/buzzer-self-test.ino
 
