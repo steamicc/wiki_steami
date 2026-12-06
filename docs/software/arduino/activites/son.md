@@ -54,9 +54,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Matériel** : une carte, V1a, V1b ou V1c, et une source de son : siffler, chanter ou jouer une note près de la carte.
 
-**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents ; la note passe au vert quand l'écart est de 5 cents au plus. Sous 50 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : l'écran montre « -- ».
-
-Écarts avec le programme MicroPython : le programme MicroPython a un seuil de 60 dB SPL au lieu de 50, ignore les fréquences sous 100 Hz et n'affiche une note que si deux mesures consécutives donnent la même ; le croquis n'a que le seuil de 50 dB SPL.
+**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents ; la note passe au vert quand l'écart est de 5 cents au plus. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : l'écran montre « -- ». Le croquis ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard.
 
 **En MicroPython** : <LienSample id="activites/tuner" />.
 
