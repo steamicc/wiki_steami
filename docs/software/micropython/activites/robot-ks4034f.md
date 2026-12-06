@@ -13,7 +13,7 @@ Ces activités pilotent le robot Keyestudio KS4034F, une voiture à quatre roues
 
 D'après le code du pilote :
 
-- les moteurs et les deux LED du robot sont commandés par un contrôleur STC15 à l'adresse I²C 0x30, sur le bus I²C externe du connecteur (`I2C(3)`) ;
+- les moteurs et les deux LED du robot sont commandés par un contrôleur STC15 à l'adresse I²C 0x30, sur le bus I²C externe du connecteur (`I2C("I2CEXT")`) ;
 - le servomoteur de la tourelle est sur P0 ; la docstring et la documentation MakeCode parlent de la broche 14, à vérifier sur le robot ;
 - le capteur à ultrason a son TRIG sur P15 et son ECHO sur P16 ;
 - les capteurs de suivi de ligne sont sur P3 (gauche), P4 (centre) et P10 (droite).

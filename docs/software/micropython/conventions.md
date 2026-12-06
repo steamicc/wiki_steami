@@ -30,7 +30,7 @@ Le constructeur prend toujours `i2c` comme premier paramètre et `address` comme
 from machine import I2C
 from ism330dl import ISM330DL
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 imu = ISM330DL(i2c)                    # adresse par défaut
 imu = ISM330DL(i2c, address=0x6A)      # adresse alternative
 ```

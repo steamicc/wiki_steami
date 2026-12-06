@@ -46,7 +46,7 @@ Taper du code Python directement :
 
 ```python
 from machine import I2C
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 print(i2c.scan())
 ```
 
@@ -61,7 +61,7 @@ Créer un fichier `hello.py` :
 ```python run
 from machine import I2C
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 devices = i2c.scan()
 print(f"Périphériques I2C détectés : {len(devices)}")
 for addr in devices:

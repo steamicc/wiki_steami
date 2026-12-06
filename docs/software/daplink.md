@@ -61,7 +61,7 @@ Le STM32F103 est accessible via le bus I2C1 à l'adresse **0x3B**.
 
 [![Trames I2C du pont DAPLink 0x3B sur la STeaMi V1c : commande suivie de 0 à 31 octets, lecture de registre après un redémarrage, réponse de 12 octets de GET_VERSION 0x02 (marque STM1, numéro de release et date en entiers de 32 bits little-endian), lecture de bloc de 256 octets dans une seconde transaction, bits BUSY et VERSION du registre STATUS](/img/diagrams/daplink-i2c-trames.svg)](pathname:///img/diagrams/daplink-i2c-trames.svg)
 
-Le STM32WB55 est le maître du bus et fixe donc sa vitesse. Le fork MicroPython n'a pas de pilote I2C matériel pour le STM32WB55 : `I2C(1)` y est un I2C logiciel, réglé par défaut à `freq=400000` ([`machine_i2c.c`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/machine_i2c.c)), et la bibliothèque l'ouvre sans préciser `freq`. Côté STM32F103, l'esclave est le périphérique I2C2 (PB10/PB11). Chaque échange commence par l'octet de commande ; le nombre d'octets qui le suivent est fixé par la commande ([`steami_i2c.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/board/steami/steami_i2c.c)).
+Le STM32WB55 est le maître du bus et fixe donc sa vitesse. Le fork MicroPython n'a pas de pilote I2C matériel pour le STM32WB55 : `I2C("I2CINT")` y est un I2C logiciel, réglé par défaut à `freq=400000` ([`machine_i2c.c`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/machine_i2c.c)), et la bibliothèque l'ouvre sans préciser `freq`. Côté STM32F103, l'esclave est le périphérique I2C2 (PB10/PB11). Chaque échange commence par l'octet de commande ; le nombre d'octets qui le suivent est fixé par la commande ([`steami_i2c.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/board/steami/steami_i2c.c)).
 
 | Trame                                                  | Commandes et octets envoyés après le code                                                                                                                                                                   | Réponse                                                                                                                                                                                                 |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -145,7 +145,7 @@ Le pont gère toute la communication I2C avec le STM32F103 : identification, ver
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 bridge = DaplinkBridge(i2c)
 
 print("WHO_AM_I:", hex(bridge.device_id()))
@@ -200,7 +200,7 @@ from machine import I2C
 from daplink_bridge import DaplinkBridge
 from daplink_flash import DaplinkFlash
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 bridge = DaplinkBridge(i2c)
 flash = DaplinkFlash(bridge)
 print("Fichier courant :", flash.get_filename())  # lecture seule
@@ -226,7 +226,7 @@ from machine import I2C
 from daplink_bridge import DaplinkBridge
 from daplink_flash import DaplinkFlash
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 bridge = DaplinkBridge(i2c)
 flash = DaplinkFlash(bridge)
 
@@ -249,7 +249,7 @@ from machine import I2C
 from daplink_bridge import DaplinkBridge
 from steami_config import SteamiConfig
 
-i2c = I2C(1)
+i2c = I2C("I2CINT")
 bridge = DaplinkBridge(i2c)
 config = SteamiConfig(bridge)
 
@@ -375,7 +375,7 @@ Avant le flash, lire la zone avec ce programme MicroPython. Il ne modifie rien e
 from machine import I2C
 from daplink_bridge import DaplinkBridge
 
-bridge = DaplinkBridge(I2C(1))
+bridge = DaplinkBridge(I2C("I2CINT"))
 if bridge.has_config_zone():
     print(bridge.read_config().decode())
 else:
@@ -392,7 +392,7 @@ from daplink_bridge import DaplinkBridge
 
 SAUVEGARDE = '{"rev":131,"name":"STeaMi-07"}'  # texte copié avant le flash
 
-bridge = DaplinkBridge(I2C(1))
+bridge = DaplinkBridge(I2C("I2CINT"))
 if bridge.has_config_zone():
     bridge.clear_config()
     bridge.write_config(SAUVEGARDE)

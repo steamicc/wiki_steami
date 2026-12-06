@@ -55,7 +55,7 @@ Pour aller plus loin :
 
 Tous les drivers suivent des [**conventions standardisées**](./conventions) (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)) :
 
-- **Initialisation** : `sensor = Driver(i2c)` avec `i2c = I2C(1)`
+- **Initialisation** : `sensor = Driver(i2c)` avec `i2c = I2C("I2CINT")`
 - **Méthodes** : `device_id()`, `power_on()`, `power_off()`, `read()`, `data_ready()`
 - **Mesures** : `temperature()`, `pressure_hpa()`, `acceleration_g()`, `<mesure>_raw()`
 - **Réveil automatique** : si le capteur est en power-down, le driver déclenche une mesure one-shot à la lecture

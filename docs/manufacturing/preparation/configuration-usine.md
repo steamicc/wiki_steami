@@ -38,7 +38,7 @@ NOM = globals().get("NOM")  # donné par exec "NOM = '...'" avant run
 if not NOM:
     raise RuntimeError("nom de la carte absent : lancer avec exec \"NOM = '...'\" avant run")
 
-bridge = DaplinkBridge(I2C(1))
+bridge = DaplinkBridge(I2C("I2CINT"))
 if not bridge.has_config_zone():
     raise RuntimeError("DAPLink sans config zone (ou pont sans réponse) : relancer, puis refaire l'étape 2 si le message revient")
 

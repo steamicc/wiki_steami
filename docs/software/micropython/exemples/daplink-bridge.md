@@ -8,7 +8,7 @@ import micropython from '@site/micropython.json';
 
 # Exemples DAPLINK_BRIDGE : pont I²C du DAPLink
 
-Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal, le STM32WB55. Un programme MicroPython lui parle par le [bus I²C interne](/docs/software/micropython/communication#bus-interne-i2c1) de la carte, `I2C(1)`, à l'adresse `0x3B`, avec la classe `DaplinkBridge` du driver `daplink_bridge` : le **pont**. Les drivers du fichier du lecteur USB (`daplink_flash`) et de la zone de configuration (`steami_config`) passent par lui (voir [Stockage](/docs/software/micropython/stockage)). Les deux exemples de cette page se servent du pont seul, pour interroger le DAPLink : ce qu'il répond sur le bus, puis la release de son firmware.
+Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal, le STM32WB55. Un programme MicroPython lui parle par le [bus I²C interne](/docs/software/micropython/communication#bus-interne-i2c1) de la carte, `I2C("I2CINT")`, à l'adresse `0x3B`, avec la classe `DaplinkBridge` du driver `daplink_bridge` : le **pont**. Les drivers du fichier du lecteur USB (`daplink_flash`) et de la zone de configuration (`steami_config`) passent par lui (voir [Stockage](/docs/software/micropython/stockage)). Les deux exemples de cette page se servent du pont seul, pour interroger le DAPLink : ce qu'il répond sur le bus, puis la release de son firmware.
 
 Sur cette page :
 
@@ -22,7 +22,7 @@ Ces exemples sont ceux de la bibliothèque [micropython-steami-lib](https://gith
 
 ## Le driver en bref
 
-`DaplinkBridge(I2C(1))` crée le pont sur le bus I²C interne de la carte, où le STM32F103 répond à l'adresse `0x3B`, la valeur par défaut du paramètre `address`. Les exemples créent eux-mêmes ce bus avec `I2C(1)` ; un programme qui se sert aussi des classes de la couche `steami` passe plutôt au pont `Steami.i2c()`, qui renvoie ce même bus (voir [Bus interne (I2C1)](/docs/software/micropython/communication#bus-interne-i2c1)). Les exemples appellent ensuite ces méthodes :
+`DaplinkBridge(I2C("I2CINT"))` crée le pont sur le bus I²C interne de la carte, où le STM32F103 répond à l'adresse `0x3B`, la valeur par défaut du paramètre `address`. Les exemples créent eux-mêmes ce bus avec `I2C("I2CINT")` ; un programme qui se sert aussi des classes de la couche `steami` passe plutôt au pont `Steami.i2c()`, qui renvoie ce même bus (voir [Bus interne (I2C1)](/docs/software/micropython/communication#bus-interne-i2c1)). Les exemples appellent ensuite ces méthodes :
 
 - `device_id()` lit l'identifiant du STM32F103 (registre WHO_AM_I), qui vaut `0x4C` : c'est la constante `DAPLINK_BRIDGE_WHO_AM_I_VAL` du module `daplink_bridge.const`. Le driver n'a pas de méthode `begin()` : si le STM32F103 ne répond pas sur le bus, `device_id()` lève `OSError`.
 - `busy()` lit le bit BUSY du registre d'état : `True` pendant que le DAPLink exécute une commande, par exemple une écriture dans la flash. Elle lève `OSError` si le DAPLink ne répond pas sur le bus.
@@ -61,7 +61,7 @@ Les autres messages possibles :
 
 ```
 
-**Comment ça marche** : le programme crée le pont sur `I2C(1)`, puis lit l'identifiant avec `device_id()` dans un bloc `try` : une `OSError`, le STM32F103 muet sur le bus, donne `None`. Si l'identifiant n'est pas `0x4C`, le programme écrit le message d'absence et s'arrête par `raise SystemExit`, qui termine le programme sans message d'erreur. L'adresse affichée est l'attribut `address` du pont, la valeur donnée à sa création (ici celle par défaut), et non une valeur lue sur la carte.
+**Comment ça marche** : le programme crée le pont sur `I2C("I2CINT")`, puis lit l'identifiant avec `device_id()` dans un bloc `try` : une `OSError`, le STM32F103 muet sur le bus, donne `None`. Si l'identifiant n'est pas `0x4C`, le programme écrit le message d'absence et s'arrête par `raise SystemExit`, qui termine le programme sans message d'erreur. L'adresse affichée est l'attribut `address` du pont, la valeur donnée à sa création (ici celle par défaut), et non une valeur lue sur la carte.
 
 Les lectures suivantes ont chacune leur bloc `try` : un DAPLink qui ne répond plus donne `(no answer)` au lieu d'arrêter le programme sur une erreur. `read_error()` lit le registre d'erreur, ce qui le remet à 0. Le programme ajoute `bad-parameter` si le bit 0 est à 1 et `command-failed` si le bit 7 est à 1. Le firmware efface aussi ce bit 7 à chaque nouvelle commande, lectures de registre comprises : la ligne affiche donc en général `0x00`.
 
@@ -95,7 +95,7 @@ Ces trois lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pe
 
 ```
 
-**Comment ça marche** : le programme crée le pont sur `I2C(1)`, puis appelle `firmware_version()`. Si elle renvoie `None`, la version est inconnue : il écrit les lignes de la version inconnue. Sinon, il range le tuple dans `release` et `date`, puis écrit le nom donné par `firmware_release_name()`, le numéro et la date. `print()` sépare ses arguments par une espace, qui s'ajoute à celles de l'étiquette : la valeur commence ainsi dans la même colonne sur les trois lignes.
+**Comment ça marche** : le programme crée le pont sur `I2C("I2CINT")`, puis appelle `firmware_version()`. Si elle renvoie `None`, la version est inconnue : il écrit les lignes de la version inconnue. Sinon, il range le tuple dans `release` et `date`, puis écrit le nom donné par `firmware_release_name()`, le numéro et la date. `print()` sépare ses arguments par une espace, qui s'ajoute à celles de l'étiquette : la valeur commence ainsi dans la même colonne sur les trois lignes.
 
 `firmware_version()` lit le registre d'état au premier appel, et n'envoie GET_VERSION que si le bit VERSION est à 1 : avec un firmware ancien, le programme n'envoie donc rien d'autre que cette lecture. Le résultat est gardé en mémoire : `firmware_release_name()` appelle de nouveau `firmware_version()`, qui rend la version déjà lue sans repasser par le bus. La commande GET_VERSION n'est donc envoyée qu'une fois, alors que le croquis Arduino [firmware_version](/docs/software/arduino/exemples/daplink-bridge#firmware_version), son équivalent, l'envoie deux fois.
 
