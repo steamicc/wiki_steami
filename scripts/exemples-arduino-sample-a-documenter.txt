@@ -1,0 +1,5 @@
+activites/calibration-accelerometre
+activites/calibration-boussole
+activites/calibration-microphone
+activites/calibration-temperature
+activites/calibration-temperature-reference
