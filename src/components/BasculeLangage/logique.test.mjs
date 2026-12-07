@@ -1,86 +1,141 @@
-// Tests de la logique du sélecteur MicroPython | Arduino (BasculeLangage).
+// Tests de la logique du sélecteur MicroPython | Arduino | Blocs (BasculeLangage).
 // Lancer : npm run test:js
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { cible, langageDe, normaliserChemin } from './logique.mjs';
+import { LANGAGES, cibles, langageDe, normaliserChemin } from './logique.mjs';
 
 const donnees = {
   '/docs/software/micropython/capteurs/boussole': {
-    jumelle: '/docs/software/arduino/capteurs/boussole',
-    ancres: ['carte-tenue-inclinée', 'avec-le-driver-lis2mdl'],
+    arduino: {
+      url: '/docs/software/arduino/capteurs/boussole',
+      ancres: ['carte-tenue-inclinée', 'le-champ-magnétique'],
+    },
+    blocs: { url: '/docs/software/blocs/capteurs/boussole', ancres: ['carte-tenue-inclinée'] },
   },
   '/docs/software/arduino/capteurs/boussole': {
-    jumelle: '/docs/software/micropython/capteurs/boussole',
-    ancres: ['carte-tenue-inclinée', 'le-champ-magnétique'],
+    micropython: {
+      url: '/docs/software/micropython/capteurs/boussole',
+      ancres: ['carte-tenue-inclinée', 'avec-le-driver-lis2mdl'],
+    },
+    blocs: { url: '/docs/software/blocs/capteurs/boussole', ancres: ['carte-tenue-inclinée'] },
+  },
+  '/docs/software/blocs/capteurs/boussole': {
+    micropython: {
+      url: '/docs/software/micropython/capteurs/boussole',
+      ancres: ['carte-tenue-inclinée', 'avec-le-driver-lis2mdl'],
+    },
+    arduino: {
+      url: '/docs/software/arduino/capteurs/boussole',
+      ancres: ['carte-tenue-inclinée', 'le-champ-magnétique'],
+    },
   },
   '/docs/software/micropython/capteurs': {
-    jumelle: '/docs/software/arduino/capteurs',
-    ancres: [],
+    arduino: { url: '/docs/software/arduino/capteurs', ancres: [] },
+  },
+  '/docs/software/micropython/essayer': {
+    blocs: { url: '/docs/software/blocs/essayer', ancres: [] },
   },
 };
 
-test('garde l’ancre quand la jumelle l’a', () => {
+// Raccourci : l'adresse proposée pour un langage (null si grisé).
+const url = (resultat, langage) => resultat.find((c) => c.langage === langage).url;
+
+test('trois langages, dans l’ordre MicroPython, Arduino, Blocs', () => {
   assert.deepEqual(
-    cible('/docs/software/micropython/capteurs/boussole', '#carte-tenue-inclinée', donnees),
-    { langage: 'arduino', url: '/docs/software/arduino/capteurs/boussole#carte-tenue-inclinée' },
+    LANGAGES.map((l) => l.id),
+    ['micropython', 'arduino', 'blocs'],
   );
+  assert.equal(LANGAGES[2].libelle, 'Blocs');
 });
 
-test('lit l’ancre encodée de window.location.hash', () => {
-  assert.equal(
-    cible('/docs/software/micropython/capteurs/boussole', '#carte-tenue-inclin%C3%A9e', donnees)
-      .url,
-    '/docs/software/arduino/capteurs/boussole#carte-tenue-inclinée',
+test('reconnaît les trois arbres et rien d’autre', () => {
+  assert.equal(langageDe('/docs/software/micropython/io'), 'micropython');
+  assert.equal(langageDe('/docs/software/arduino'), 'arduino');
+  assert.equal(langageDe('/docs/software/blocs/capteurs/distance/'), 'blocs');
+  assert.equal(langageDe('/docs/software/blocsx/io'), null);
+  assert.equal(langageDe('/docs/software/daplink'), null);
+});
+
+test('une entrée par langage, la page courante marquée sans adresse', () => {
+  const r = cibles('/docs/software/micropython/capteurs/boussole', '', donnees);
+  assert.deepEqual(
+    r.map((c) => [c.langage, c.courant]),
+    [
+      ['micropython', true],
+      ['arduino', false],
+      ['blocs', false],
+    ],
   );
+  assert.equal(url(r, 'micropython'), null);
+});
+
+test('garde l’ancre quand la jumelle l’a, pour chaque langage', () => {
+  const r = cibles('/docs/software/arduino/capteurs/boussole', '#carte-tenue-inclinée', donnees);
+  assert.equal(
+    url(r, 'micropython'),
+    '/docs/software/micropython/capteurs/boussole#carte-tenue-inclinée',
+  );
+  assert.equal(url(r, 'blocs'), '/docs/software/blocs/capteurs/boussole#carte-tenue-inclinée');
 });
 
 test('mène en haut de la jumelle quand l’ancre lui manque', () => {
-  assert.deepEqual(
-    cible('/docs/software/arduino/capteurs/boussole', '#avec-le-driver-lis2mdl', donnees),
-    { langage: 'micropython', url: '/docs/software/micropython/capteurs/boussole' },
-  );
+  const r = cibles('/docs/software/micropython/capteurs/boussole', '#le-champ-magnétique', donnees);
+  assert.equal(url(r, 'arduino'), '/docs/software/arduino/capteurs/boussole#le-champ-magnétique');
+  assert.equal(url(r, 'blocs'), '/docs/software/blocs/capteurs/boussole');
 });
 
-test('sans ancre, mène en haut de la jumelle', () => {
-  assert.equal(
-    cible('/docs/software/micropython/capteurs/boussole', '', donnees).url,
-    '/docs/software/arduino/capteurs/boussole',
-  );
-  assert.equal(
-    cible('/docs/software/micropython/capteurs/boussole', '#', donnees).url,
-    '/docs/software/arduino/capteurs/boussole',
-  );
+test('lit l’ancre encodée de window.location.hash', () => {
+  const r = cibles('/docs/software/blocs/capteurs/boussole', '#carte-tenue-inclin%C3%A9e', donnees);
+  assert.equal(url(r, 'arduino'), '/docs/software/arduino/capteurs/boussole#carte-tenue-inclinée');
+});
+
+test('sans ancre ou ancre vide, mène en haut de la jumelle', () => {
+  for (const ancre of ['', '#', undefined]) {
+    const r = cibles('/docs/software/micropython/capteurs/boussole', ancre, donnees);
+    assert.equal(url(r, 'arduino'), '/docs/software/arduino/capteurs/boussole');
+  }
 });
 
 test('une ancre mal encodée ne lève pas d’exception', () => {
+  const r = cibles('/docs/software/micropython/capteurs/boussole', '#%E0%A4%A', donnees);
+  assert.equal(url(r, 'arduino'), '/docs/software/arduino/capteurs/boussole');
+});
+
+test('un langage sans jumelle est grisé (adresse null), les autres restent', () => {
+  const r = cibles('/docs/software/micropython/capteurs', '', donnees);
+  assert.equal(url(r, 'arduino'), '/docs/software/arduino/capteurs');
+  assert.equal(url(r, 'blocs'), null);
+  const s = cibles('/docs/software/micropython/essayer', '', donnees);
+  assert.equal(url(s, 'arduino'), null);
+  assert.equal(url(s, 'blocs'), '/docs/software/blocs/essayer');
+});
+
+test('null pour une page sans aucune jumelle ou hors des trois langages', () => {
+  assert.equal(cibles('/docs/software/micropython/conventions', '', donnees), null);
+  assert.equal(cibles('/docs/software/daplink', '', donnees), null);
+  assert.equal(cibles('/docs/software/micropython/capteurs/boussole', '', null), null);
   assert.equal(
-    cible('/docs/software/micropython/capteurs/boussole', '#%E0%A4%A', donnees).url,
-    '/docs/software/arduino/capteurs/boussole',
+    cibles('/docs/software/micropython/capteurs/boussole', '', {
+      '/docs/software/micropython/capteurs/boussole': {},
+    }),
+    null,
   );
 });
 
-test('null pour une page sans jumelle ou hors des deux langages', () => {
-  assert.equal(cible('/docs/software/micropython/essayer', '', donnees), null);
-  assert.equal(cible('/docs/software/daplink', '', donnees), null);
-  assert.equal(cible('/docs/software/micropython/capteurs/boussole', '', null), null);
+test('ignore une jumelle qui pointe hors des trois arbres', () => {
+  const r = cibles('/docs/software/micropython/capteurs', '', {
+    '/docs/software/micropython/capteurs': {
+      arduino: { url: '/docs/software/daplink', ancres: [] },
+    },
+  });
+  assert.equal(r, null);
 });
 
 test('tolère la barre finale', () => {
   assert.equal(
-    cible('/docs/software/micropython/capteurs/', '', donnees).url,
-    '/docs/software/arduino/capteurs',
-  );
-  assert.equal(
-    cible('/docs/software/micropython/capteurs', '', donnees).url,
+    url(cibles('/docs/software/micropython/capteurs/', '', donnees), 'arduino'),
     '/docs/software/arduino/capteurs',
   );
   assert.equal(normaliserChemin('/'), '/');
-});
-
-test('langageDe reconnaît les deux arbres', () => {
-  assert.equal(langageDe('/docs/software/micropython'), 'micropython');
-  assert.equal(langageDe('/docs/software/arduino/capteurs/boussole'), 'arduino');
-  assert.equal(langageDe('/docs/software/micropythonique'), null);
-  assert.equal(langageDe('/docs/software/daplink'), null);
 });

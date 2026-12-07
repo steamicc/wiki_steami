@@ -2,10 +2,11 @@
 //
 // Apparie les pages de docs/software/micropython/ et docs/software/arduino/
 // par chemin relatif, compare pour chaque paire les sections (titres ## et ###)
-// et les fonctions appelées dans le code, puis écrit :
+// et les fonctions appelées dans le code. Les pages de docs/software/blocs/
+// (Vittascience) sont seulement reliées à leurs jumelles. Écrit ensuite :
 //   - docs/software/parite.md, page du wiki hors menu (générée, ignorée par git) ;
 //   - src/data/jumelles.json, lu par le sélecteur BasculeLangage : pour chaque
-//     page, l'adresse de sa jumelle et les ancres sûres de cette jumelle ;
+//     page, l'adresse de ses jumelles dans les autres langages et leurs ancres sûres ;
 //   - un résumé dans $GITHUB_STEP_SUMMARY, seulement avec PARITE_RESUME=1
 //     (étape « Build site » de build.yml) et une seule fois par étape.
 //
@@ -44,7 +45,10 @@ function dependances() {
 }
 
 export const LANGAGES = ['micropython', 'arduino'];
-const NOMS_LANGAGES = { micropython: 'MicroPython', arduino: 'Arduino' };
+// Langages du sélecteur : les deux du rapport, plus les blocs (Vittascience),
+// dont les pages n'ont pas de code à comparer mais ont des jumelles.
+export const LANGAGES_SELECTEUR = ['micropython', 'arduino', 'blocs'];
+const NOMS_LANGAGES = { micropython: 'MicroPython', arduino: 'Arduino', blocs: 'Blocs' };
 
 // Petits mots ignorés pour rapprocher deux titres écrits autrement.
 const MOTS_VIDES = new Set([
@@ -293,6 +297,18 @@ export function apparier(racineDocs) {
     arduino: pages.arduino.filter((relatif) => !micropython.has(relatif)),
   };
   return { paires, seules, voulues };
+}
+
+/**
+ * Pages de chaque langage du sélecteur (chemin relatif sous
+ * `racineDocs/<langage>/`). `jumelle: aucune` ne vaut que pour la paire
+ * MicroPython / Arduino du rapport : une telle page garde sa jumelle en blocs.
+ */
+export function pagesSelecteur(racineDocs) {
+  const pages = {};
+  for (const langage of LANGAGES_SELECTEUR)
+    pages[langage] = pagesDe(path.join(racineDocs, langage));
+  return pages;
 }
 
 // ---------------------------------------------------------------------------
@@ -588,7 +604,14 @@ function analyser(site) {
       nonLus: { micropython: codeA.nonLus, arduino: codeB.nonLus },
     };
   });
-  return { ...appariement, paires };
+  const pages = pagesSelecteur(racineDocs);
+  const ancres = {};
+  for (const langage of LANGAGES_SELECTEUR) {
+    ancres[langage] = {};
+    for (const relatif of pages[langage])
+      ancres[langage][relatif] = ancresPage(lire(langage, relatif));
+  }
+  return { ...appariement, paires, selecteur: { pages, ancres } };
 }
 
 function avecEcart(p) {
@@ -742,6 +765,8 @@ export function pageRapport(analyse) {
     }
   if (voulues.length) l.push('');
 
+  l.push(...sectionBlocs(analyse));
+
   const sansEcart = analyse.paires.filter((p) => !avecEcart(p));
   l.push('## Paires sans écart', '');
   l.push(
@@ -756,20 +781,72 @@ export function pageRapport(analyse) {
   return l.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
-/** Données du sélecteur : chaque page vers sa jumelle et les ancres sûres de celle-ci. */
+/**
+ * Données du sélecteur : pour chaque page qui a au moins une jumelle (même
+ * chemin relatif dans un autre langage), l'adresse de chaque jumelle et ses
+ * ancres sûres : { "<page>": { "<langage>": { url, ancres } } }.
+ */
 export function donneesJumelles(analyse) {
   const donnees = {};
   // Le titre de niveau 1 devient le titre de la page, sans identifiant dans le HTML.
   const sures = (ancres) => [
-    ...new Set(ancres.filter((a) => a.sure && a.niveau > 1).map((a) => a.id)),
+    ...new Set((ancres || []).filter((a) => a.sure && a.niveau > 1).map((a) => a.id)),
   ];
-  for (const p of analyse.paires) {
-    const a = adressePage('micropython', p.micropython);
-    const b = adressePage('arduino', p.arduino);
-    donnees[a] = { jumelle: b, ancres: sures(p.ancresB) };
-    donnees[b] = { jumelle: a, ancres: sures(p.ancresA) };
+  const { pages, ancres } = analyse.selecteur;
+  const relatifs = new Set(LANGAGES_SELECTEUR.flatMap((langage) => pages[langage] || []));
+  for (const relatif of [...relatifs].sort()) {
+    const presents = LANGAGES_SELECTEUR.filter((langage) =>
+      (pages[langage] || []).includes(relatif),
+    );
+    if (presents.length < 2) continue;
+    for (const langage of presents) {
+      const entree = {};
+      for (const autre of presents) {
+        if (autre === langage) continue;
+        entree[autre] = { url: adressePage(autre, relatif), ancres: sures(ancres[autre][relatif]) };
+      }
+      donnees[adressePage(langage, relatif)] = entree;
+    }
   }
   return donnees;
+}
+
+/** Pages MicroPython et Arduino avec ou sans jumelle en blocs. */
+export function couvertureBlocs(analyse) {
+  const { pages } = analyse.selecteur;
+  const blocs = new Set(pages.blocs || []);
+  const reference = [...new Set([...(pages.micropython || []), ...(pages.arduino || [])])].sort();
+  return {
+    avec: reference.filter((r) => blocs.has(r)),
+    sans: reference.filter((r) => !blocs.has(r)),
+    seules: [...blocs].filter((r) => !reference.includes(r)).sort(),
+  };
+}
+
+function sectionBlocs(analyse) {
+  const c = couvertureBlocs(analyse);
+  const lien = (r) => {
+    const langage = analyse.selecteur.pages.micropython.includes(r) ? 'micropython' : 'arduino';
+    return `- ${lienPage(langage, r)}`;
+  };
+  return [
+    '## Blocs',
+    '',
+    'Les pages de `blocs/` (Vittascience) ne sont pas comparées section par section : ' +
+      'le sélecteur les relie aux pages MicroPython et Arduino de même chemin.',
+    '',
+    `Pages MicroPython ou Arduino avec une jumelle en blocs : ${c.avec.length} sur ` +
+      `${c.avec.length + c.sans.length}.`,
+    '',
+    '### Sans jumelle en blocs',
+    '',
+    ...(c.sans.length ? c.sans.map(lien) : ['Aucune.']),
+    '',
+    '### Seulement en blocs',
+    '',
+    ...(c.seules.length ? c.seules.map((r) => `- ${lienPage('blocs', r)}`) : ['Aucune.']),
+    '',
+  ];
 }
 
 // Repère du résumé : si le prebuild tourne plusieurs fois dans la même étape

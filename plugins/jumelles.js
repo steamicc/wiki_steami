@@ -1,4 +1,4 @@
-// Données du sélecteur « MicroPython | Arduino » (src/components/BasculeLangage) :
+// Données du sélecteur « MicroPython | Arduino | Blocs » (src/components/BasculeLangage) :
 // lit src/data/jumelles.json, écrit par scripts/parite.mjs dans le prebuild, et
 // le publie en données globales (usePluginData('wiki-jumelles')). Sans ce
 // fichier, par exemple avec docusaurus start lancé sans le prebuild, les

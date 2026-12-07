@@ -1,5 +1,5 @@
-// Après un build, les données du sélecteur (src/data/jumelles.json, écrites
-// par scripts/parite.mjs) ne mènent qu'à des pages et des ancres de titre qui
+// Après un build, les données du sélecteur MicroPython | Arduino | Blocs
+// (src/data/jumelles.json, écrites par scripts/parite.mjs) ne mènent qu'à des pages et des ancres de titre qui
 // existent dans le site construit, couvrent chaque paire de pages de même
 // chemin, et la page du rapport existe hors de la barre latérale.
 // Ignoré si build/ ou jumelles.json manque, sauf avec EXIGER_BUILD=1 (étape
@@ -112,20 +112,30 @@ test(
     for (const relatif of paires) {
       const mp = adresse('micropython', relatif);
       const ard = adresse('arduino', relatif);
-      assert.equal(jumelles[mp]?.jumelle, ard, `entrée absente ou fausse : ${mp}`);
-      assert.equal(jumelles[ard]?.jumelle, mp, `entrée absente ou fausse : ${ard}`);
+      assert.equal(jumelles[mp]?.arduino?.url, ard, `entrée absente ou fausse : ${mp}`);
+      assert.equal(jumelles[ard]?.micropython?.url, mp, `entrée absente ou fausse : ${ard}`);
     }
   },
 );
 
-for (const [page, { jumelle, ancres }] of Object.entries(jumelles)) {
-  test(`${page} : la jumelle ${jumelle} existe avec ses ancres`, { skip: sansHtml }, () => {
-    assert.equal(jumelles[jumelle]?.jumelle, page, `appariement non réciproque : ${jumelle}`);
-    const contenu = html(jumelle);
-    for (const ancre of ancres) {
-      assert.ok(titreAvecId(ancre).test(contenu), `titre absent de ${jumelle} : #${ancre}`);
-    }
-  });
+// Langage d'une adresse /docs/software/<langage>/… du sélecteur.
+const langageDe = (adresseJumelle) => adresseJumelle.split('/')[3];
+
+for (const [page, entree] of Object.entries(jumelles)) {
+  for (const [langage, { url: jumelle, ancres }] of Object.entries(entree)) {
+    test(`${page} : la jumelle ${jumelle} existe avec ses ancres`, { skip: sansHtml }, () => {
+      assert.equal(langageDe(jumelle), langage, `langage faux pour ${jumelle}`);
+      assert.equal(
+        jumelles[jumelle]?.[langageDe(page)]?.url,
+        page,
+        `appariement non réciproque : ${jumelle}`,
+      );
+      const contenu = html(jumelle);
+      for (const ancre of ancres) {
+        assert.ok(titreAvecId(ancre).test(contenu), `titre absent de ${jumelle} : #${ancre}`);
+      }
+    });
+  }
 }
 
 test('la page du rapport existe et reste hors de la barre latérale', { skip: sansHtml }, () => {
