@@ -69,11 +69,11 @@ Le site garde une copie du firmware MicroPython qu'il recommande. Pour l'install
 
 ## Ce que la carte garde
 
-| Où                              | Quoi                                                                                                        | Effacé par                                                                                                         |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Fichiers de la carte (`/flash`) | `main.py`, `boot.py`, les modules copiés avec le programme                                                  | l'installation de MicroPython                                                                                      |
+| Où                              | Quoi                                                                                                         | Effacé par                                                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Fichiers de la carte (`/flash`) | `main.py`, `boot.py`, les modules copiés avec le programme                                                   | l'installation de MicroPython                                                                                      |
 | Fichier du disque USB           | les lignes des blocs d'**Enregistrement de données** (voir [Stockage](../stockage#le-fichier-du-disque-usb)) | le bloc **effacer le fichier USB**                                                                                 |
-| Zone de configuration           | nom de la carte, calibrations                                                                               | seulement ce qui l'écrit : l'étalonnage de la boussole enregistré sur la carte, ou un outil MicroPython ou Arduino |
+| Zone de configuration           | nom de la carte, calibrations                                                                                | seulement ce qui l'écrit : l'étalonnage de la boussole enregistré sur la carte, ou un outil MicroPython ou Arduino |
 
 Le projet en blocs, lui, reste dans le navigateur : la carte ne reçoit que le MicroPython.
 
