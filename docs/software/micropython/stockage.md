@@ -98,7 +98,7 @@ Le bouton **Essayer sur la carte** dépose les fichiers annexes d'un programme d
 
 ## Le fichier du disque USB
 
-Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le driver passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes drivers, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink — Protocole I2C](../daplink#protocole-i2c).
+Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le driver passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes drivers, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink : Protocole I2C](../daplink#protocole-i2c).
 
 ### Écrire avec `UsbFile`
 
@@ -173,7 +173,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](#les-calibrations-des-capteurs) (`tc`, `cm`, `ca`, `mi`) ;
 - un compteur de démarrages (`bc`).
 
-Le détail du format est donné dans [DAPLink — Format JSON de la config zone](../daplink#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../arduino/carte#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../daplink#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../arduino/carte#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
 
 ### Lire la configuration
 
@@ -246,7 +246,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
-Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink — SteamiConfig](../daplink#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
+Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../daplink#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
 
 ### Quand l'enregistrement échoue
 
@@ -429,15 +429,15 @@ Chaque mémoire a son propre microcontrôleur : une mise à jour n'efface que la
 | [Pile radio Bluetooth](../pile-radio)     | gardée                      | gardée                                   | gardée                                         | gardée                                                    |
 
 - **Installation de MicroPython** (par le bouton du wiki, voir [Installation de MicroPython](./essayer#installation-de-micropython), ou en déposant le fichier `.hex` sur le lecteur **STEAMI**, voir [Installation du firmware](./installation)). Elle efface toute la flash du STM32WB55 avant d'écrire le firmware, sauf la pile radio : `main.py` et les autres fichiers de `/flash` disparaissent, et MicroPython crée un système de fichiers neuf au démarrage suivant. Le DAPLink fait cet effacement complet pour tout fichier déposé sur le lecteur ([`flash_manager.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_manager.c) : la STeaMi n'active pas l'effacement page par page). Il en va de même quand un programme Arduino remplace MicroPython, ou pour la [vérification de la pile radio](../pile-radio) depuis le wiki. Copier d'abord les fichiers sur l'ordinateur, par exemple avec `mpremote cp :main.py .` ou avec [Thonny](./outils/thonny#gérer-les-fichiers).
-- **Mise à jour du DAPLink** depuis le lecteur **MAINTENANCE** (voir [DAPLink — Mise à jour du firmware](../daplink#mise-à-jour-du-firmware)). Elle remplace le firmware d'interface du STM32F103 sans effacer la zone de configuration, placée hors de cette partie de la flash (voir [Architecture flash F103](../daplink#architecture-flash-f103)). Elle ne touche ni la flash du STM32WB55 ni la W25Q64.
-- **Flash du STM32F103 par son port SWD**, avec effacement complet de la puce : installation initiale avec DapLink-EasyFlash (voir [DAPLink — Installation initiale](../daplink#installation-initiale-daplink-easyflash)), ou `mass_erase` d'OpenOCD, `pyocd erase --chip`, STM32CubeProgrammer, ST-LINK Utility. Parmi les mises à jour, seul ce flash vide la zone de configuration : le code de révision, le nom et les calibrations sont perdus. La sauvegarder d'abord, puis la réécrire une fois le DAPLink réinstallé (voir [DAPLink — Sauvegarder et réécrire la config zone](../daplink#sauvegarder-et-réécrire-la-config-zone)). Ce flash ne touche ni la flash du STM32WB55 ni la W25Q64.
+- **Mise à jour du DAPLink** depuis le lecteur **MAINTENANCE** (voir [DAPLink : Mise à jour du firmware](../daplink#mise-à-jour-du-firmware)). Elle remplace le firmware d'interface du STM32F103 sans effacer la zone de configuration, placée hors de cette partie de la flash (voir [Architecture flash F103](../daplink#architecture-flash-f103)). Elle ne touche ni la flash du STM32WB55 ni la W25Q64.
+- **Flash du STM32F103 par son port SWD**, avec effacement complet de la puce : installation initiale avec DapLink-EasyFlash (voir [DAPLink : Installation initiale](../daplink#installation-initiale-daplink-easyflash)), ou `mass_erase` d'OpenOCD, `pyocd erase --chip`, STM32CubeProgrammer, ST-LINK Utility. Parmi les mises à jour, seul ce flash vide la zone de configuration : le code de révision, le nom et les calibrations sont perdus. La sauvegarder d'abord, puis la réécrire une fois le DAPLink réinstallé (voir [DAPLink : Sauvegarder et réécrire la config zone](../daplink#sauvegarder-et-réécrire-la-config-zone)). Ce flash ne touche ni la flash du STM32WB55 ni la W25Q64.
 - **Fichier supprimé du lecteur STEAMI** (ou mis à la corbeille). Le DAPLink efface alors le contenu du fichier dans la W25Q64, comme `clear_flash()` (voir [Écrire dans le fichier](#écrire-dans-le-fichier)). Copier d'abord le fichier sur l'ordinateur.
 
 ## Voir aussi
 
 - [DAPLink](../daplink) : protocole I2C du pont, API de `daplink_bridge`, `daplink_flash` et `steami_config`, format de la zone de configuration
-- [Arduino — Fichier sur le disque USB](../arduino/stockage#fichier-sur-le-disque-usb) et [Arduino — Calibrations](../arduino/carte#calibrations) : les mêmes mémoires en Arduino
-- [Hardware — STM32F103](/docs/hardware/main-components/stm32f103) et [Flash W25Q64](/docs/hardware/main-components/w25q64)
+- [Fichier sur le disque USB](../arduino/stockage#fichier-sur-le-disque-usb) et [Calibrations](../arduino/carte#calibrations) : les mêmes mémoires en Arduino
+- [Hardware : STM32F103](/docs/hardware/main-components/stm32f103) et [Flash W25Q64](/docs/hardware/main-components/w25q64)
 - [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version) : codes de révision
 - Code source : [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config), [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)
 

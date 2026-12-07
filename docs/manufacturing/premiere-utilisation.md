@@ -30,4 +30,4 @@ Dernières vérifications, faites sur une carte déjà qualifiée :
 
 1. La configuration d'usine a été réécrite après la qualification, et sa relecture donne la révision `131` et le nom attendu (voir [Après la qualification](./preparation/configuration-usine#après-la-qualification)).
 2. La carte branchée sur un ordinateur présente le lecteur **STEAMI**.
-3. La version de MicroPython est celle du wiki (voir [Firmware MicroPython — Résultat attendu](./preparation/micropython#résultat-attendu)).
+3. La version de MicroPython est celle du wiki (voir [Firmware MicroPython : Résultat attendu](./preparation/micropython#résultat-attendu)).

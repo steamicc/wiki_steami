@@ -30,5 +30,5 @@ Les exigences sont regroupées par domaine fonctionnel. Chaque domaine présente
 
 ## Voir aussi
 
-- [Hardware](../hardware/) — Description du matériel
-- [Schémas](../hardware/schematic) — Fichiers Altium et PDF
+- [Hardware](../hardware/) : description du matériel
+- [Schémas](../hardware/schematic) : fichiers Altium et PDF

@@ -91,7 +91,7 @@ Les commandes des pages suivantes utilisent le port `/dev/ttyACM0`. Le remplacer
 | 5    | [Firmware MicroPython](./preparation/micropython)          | Copie sur le lecteur                     | USB, lecteur **STEAMI**                  |
 | 6    | [Configuration d'usine](./preparation/configuration-usine) | `mpremote`                               | USB, port série (REPL)                   |
 | 7–16 | [Qualification](./qualification/)                          | `make test-…` de micropython-steami-lib  | USB, port série (REPL)                   |
-| 17   | [Première utilisation](./premiere-utilisation)             | —                                        | —                                        |
+| 17   | [Première utilisation](./premiere-utilisation)             | (aucun)                                  | (aucune)                                 |
 
 Les étapes 3 et 4 se font dans un seul passage de DapLink-EasyFlash, comme les étapes 1 et 2. Plusieurs scénarios de qualification effacent la zone de configuration du STM32F103 : l'étape 6 est donc à refaire après la qualification (voir [Configuration d'usine](./preparation/configuration-usine#après-la-qualification)).
 
@@ -122,8 +122,8 @@ Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`]
 
 ## Voir aussi
 
-- [DAPLink](/docs/software/daplink) — firmware d'interface, config zone, mise à jour
-- [Pile radio Bluetooth](/docs/software/pile-radio) — choix et installation de la pile
-- [STM32F103 — Chaîne de démarrage](/docs/hardware/main-components/stm32f103#chaîne-de-démarrage)
+- [DAPLink](/docs/software/daplink) : firmware d'interface, config zone, mise à jour
+- [Pile radio Bluetooth](/docs/software/pile-radio) : choix et installation de la pile
+- [STM32F103 : Chaîne de démarrage](/docs/hardware/main-components/stm32f103#chaîne-de-démarrage)
 - [Points de test](/docs/hardware/pin-mapping/test-points)
 - [Tests de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/TESTING.md)

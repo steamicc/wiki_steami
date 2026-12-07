@@ -27,4 +27,4 @@ Chaque question attend une réponse positive. Avant le premier test et avant cel
 
 ## LEDs d'état
 
-Les autres LEDs ne sont pas reliées au STM32WB55 : `LED_CHG` dépend du chargeur de batterie, et `LED_DAP`, `LED_COM` et `LED_STATUS` sont pilotées par le STM32F103 (voir [Révisions — LEDs](/docs/hardware/revisions#leds)). Aucun scénario ne les teste. Leur contrôle visuel pendant la préparation (activité du DAPLink pendant les copies, LED de charge avec une batterie) est **à définir**.
+Les autres LEDs ne sont pas reliées au STM32WB55 : `LED_CHG` dépend du chargeur de batterie, et `LED_DAP`, `LED_COM` et `LED_STATUS` sont pilotées par le STM32F103 (voir [Révisions : LEDs](/docs/hardware/revisions#leds)). Aucun scénario ne les teste. Leur contrôle visuel pendant la préparation (activité du DAPLink pendant les copies, LED de charge avec une batterie) est **à définir**.

@@ -44,7 +44,7 @@ Le C&K PTS636 SM25J SMTR LFS des nomenclatures est le bouton Reset SW1, monté e
 
 Tous les boutons sont connectés avec des résistances de pull-up.
 
-## Expandeur GPIO — MCP23009
+## Expandeur GPIO : MCP23009
 
 L'expandeur MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1 interne. Il est utilisé pour les boutons directionnels et les pads crocodile.
 
@@ -98,12 +98,12 @@ Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
 [![Schéma FP10-Sortie_audio, indice C (V1c)](/img/schematics/FP10-Sortie_audio-V1c.png)](/docs/schematics/FP10-Sortie_audio-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP9 Boutons, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
-- [Schéma V1c (PDF) — FP10 Audio, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
-- [Schéma V1c (PDF) — FP7 Extension GPIO, page 8/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP9 Boutons, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP10 Audio, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP7 Extension GPIO, page 8/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Conception — Interface utilisateur](../../design/user-interface)
-- [Pin Mapping — Boutons](../pin-mapping/buttons)
+- [Conception : Interface utilisateur](../../design/user-interface)
+- [Pin Mapping : Boutons](../pin-mapping/buttons)
 - [Vue d'ensemble du matériel](../)

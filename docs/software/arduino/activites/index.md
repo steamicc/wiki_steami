@@ -19,7 +19,7 @@ Chaque croquis reprend le comportement du programme MicroPython dont il vient : 
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](../capteurs#avant-de-commencer) sur la page Capteurs. Les activités qui utilisent l'écran tournent sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)) : l'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
 
-Des fiches d'activités pédagogiques progressives pour la carte STeaMi (en MicroPython) sont également disponibles sur le [Wiki@LAB — I-NOVMICRO #2 : Action EXAO](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
+Des fiches d'activités pédagogiques progressives pour la carte STeaMi (en MicroPython) sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2 : Action EXAO)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
 
 ## Les pages de la section
 

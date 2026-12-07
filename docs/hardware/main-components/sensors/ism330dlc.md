@@ -3,7 +3,7 @@ sidebar_position: 1
 title: 'ISM330DLC'
 ---
 
-# Accéléromètre / Gyroscope — ISM330DLC
+# Accéléromètre / Gyroscope ISM330DLC
 
 IMU 6 axes mesurant accélération, rotation et température. L'orientation de l'IMU doit être alignée avec le magnétomètre LIS2MDL pour la fusion de données.
 
@@ -24,10 +24,10 @@ IMU 6 axes mesurant accélération, rotation et température. L'orientation de l
 
 [![Schéma FP12-Capteurs, indice C (V1c)](/img/schematics/FP12-Capteurs-V1c.png)](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Driver MicroPython — ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)
-- [Magnétomètre LIS2MDL](./lis2mdl) — alignement IMU requis
+- [Driver MicroPython : ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)
+- [Magnétomètre LIS2MDL](./lis2mdl) : alignement IMU requis
 - [Tous les capteurs](./)

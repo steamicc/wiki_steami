@@ -3,7 +3,7 @@ sidebar_position: 2
 title: 'LIS2MDL'
 ---
 
-# Magnétomètre — LIS2MDL
+# Magnétomètre LIS2MDL
 
 Magnétomètre 3 axes magnétorésistif pour la mesure du champ magnétique et le calcul de cap (boussole).
 
@@ -28,10 +28,10 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 
 [![Schéma FP12-Capteurs, indice C (V1c)](/img/schematics/FP12-Capteurs-V1c.png)](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Driver MicroPython — lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)
-- [Accéléromètre ISM330DLC](./ism330dlc) — alignement IMU requis
+- [Driver MicroPython : lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)
+- [Accéléromètre ISM330DLC](./ism330dlc) : alignement IMU requis
 - [Tous les capteurs](./)

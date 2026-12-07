@@ -80,14 +80,14 @@ Le système de gestion de l'alimentation fournit les différentes tensions et co
 </Release>
 </ReleaseTabs>
 
-La lecture du schéma et les différences entre releases sont détaillées dans [Composants principaux — Alimentation](../hardware/main-components/power/#architecture).
+La lecture du schéma et les différences entre releases sont détaillées dans [Composants principaux : Alimentation](../hardware/main-components/power/#architecture).
 
 - **Entrée** : 5V via USB ou batterie LiPo 3.7V
-- **Convertisseur principal** : TPS63000DRCT (buck-boost) — fournit 3.3V @ 1200 mA
-- **Régulateur linéaire** : LD3985M33R — 3.3V @ 150 mA
-- **Convertisseur boost** : LMR62421 — 14.5V @ 100 mA (pour l'écran OLED, sur la V1a et la V1b uniquement)
-- **Alimentation Jacdac** : élévateur AP3015 (U22) — 5V, ajouté à l'indice A1
-- **Switch d'alimentation** : DIO7003LEST5 — distribution de puissance basse perte
+- **Convertisseur principal** : TPS63000DRCT (buck-boost), fournit 3.3V @ 1200 mA
+- **Régulateur linéaire** : LD3985M33R, 3.3V @ 150 mA
+- **Convertisseur boost** : LMR62421, 14.5V @ 100 mA (pour l'écran OLED, sur la V1a et la V1b uniquement)
+- **Alimentation Jacdac** : élévateur AP3015 (U22) en 5V, ajouté à l'indice A1
+- **Switch d'alimentation** : DIO7003LEST5, distribution de puissance basse perte
 
 #### Pourquoi un buck-boost ?
 
@@ -104,6 +104,6 @@ L'entrée peut être 3.7V (batterie) ou 5V (USB). Le TPS63000 peut monter ET des
 
 ## Voir aussi
 
-- [Hardware — Vue d'ensemble](../hardware/)
-- [Composants — Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping — Alimentation](../hardware/pin-mapping/power-pins)
+- [Hardware : Vue d'ensemble](../hardware/)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
+- [Pin Mapping : Alimentation](../hardware/pin-mapping/power-pins)

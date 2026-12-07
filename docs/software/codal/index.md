@@ -54,6 +54,6 @@ Les dépôts des exemples CODAL et de l'éditeur MakeCode ne sont plus maintenus
 
 ## Voir aussi
 
-- [MicroPython](../micropython/) — Environnement maintenu, le plus complet
-- [Arduino](../arduino/) — Environnement maintenu, en C++ avec l'Arduino IDE
-- [Hardware](../../hardware/) — Description du matériel
+- [MicroPython](../micropython/) : environnement maintenu, le plus complet
+- [Arduino](../arduino/) : environnement maintenu, en C++ avec l'Arduino IDE
+- [Hardware](../../hardware/) : description du matériel

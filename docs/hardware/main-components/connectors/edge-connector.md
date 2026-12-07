@@ -36,5 +36,5 @@ Ces deux broches ne sortent pas sur le connecteur edge : elles relient le STM32W
 
 ## Voir aussi
 
-- [Pin Mapping — Edge connector](../../pin-mapping/edge-connector)
+- [Pin Mapping : Edge connector](../../pin-mapping/edge-connector)
 - [Tous les connecteurs](./)

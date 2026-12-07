@@ -5,7 +5,7 @@ title: 'STM32WB55RG'
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
-# STM32WB55RG — Microcontrôleur applicatif
+# STM32WB55RG, microcontrôleur applicatif
 
 Le STM32WB55RG est le processeur principal de la carte STeaMi. C'est sur ce microcontrôleur que s'exécutent les programmes utilisateur (MicroPython, Arduino). Il intègre un transceiver radio 2.4 GHz pour les communications Bluetooth, OpenThread et ZigBee.
 
@@ -112,11 +112,11 @@ Sources : feuilles FP6 et FP14 des schémas ; firmware DAPLink, branche `release
 
 [![Schéma FP6-Microcontroleur_applicatif, indice C (V1c)](/img/schematics/FP6-Microcontroleur_applicatif-V1c.png)](/docs/schematics/FP6-Microcontroleur_applicatif-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP6, page 7/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP6, page 7/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [STM32F103 — MCU interface](./stm32f103)
-- [Conception — MCU et stockage](../../design/mcu-storage)
-- [Conception — Communication](../../design/communication)
+- [STM32F103 : MCU interface](./stm32f103)
+- [Conception : MCU et stockage](../../design/mcu-storage)
+- [Conception : Communication](../../design/communication)
 - [Programmation](../../software/)

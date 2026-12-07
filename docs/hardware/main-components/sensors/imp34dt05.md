@@ -3,7 +3,7 @@ sidebar_position: 7
 title: 'IMP34DT05'
 ---
 
-# Microphone — IMP34DT05
+# Microphone IMP34DT05
 
 Microphone MEMS avec sortie numérique PDM (Pulse Density Modulation).
 
@@ -23,10 +23,10 @@ Microphone MEMS avec sortie numérique PDM (Pulse Density Modulation).
 
 [![Schéma FP5-Microphone, indice C (V1c)](/img/schematics/FP5-Microphone-V1c.png)](/docs/schematics/FP5-Microphone-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP5, page 6/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP5, page 6/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Driver MicroPython — im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)
+- [Driver MicroPython : im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)
 - [Microphone en MicroPython](/docs/software/micropython/capteurs/microphone) et [en Arduino](/docs/software/arduino/capteurs/microphone)
 - [Tous les capteurs](./)

@@ -46,10 +46,10 @@ Pour aller plus loin :
 
 | Fonction                     | Composant | Comment                           | Exemples du driver |
 | ---------------------------- | --------- | --------------------------------- | :----------------: |
-| LED RGB, LED Bluetooth       | —         | Arduino standard (`digitalWrite`) |         —          |
-| Boutons A, B et MENU         | —         | Arduino standard (`digitalRead`)  |         —          |
-| Buzzer                       | —         | Arduino standard (`tone`)         |         —          |
-| Port série USB               | DAPLink   | Arduino standard (`Serial`)       |         —          |
+| LED RGB, LED Bluetooth       | (aucun)   | Arduino standard (`digitalWrite`) |      (aucun)       |
+| Boutons A, B et MENU         | (aucun)   | Arduino standard (`digitalRead`)  |      (aucun)       |
+| Buzzer                       | (aucun)   | Arduino standard (`tone`)         |      (aucun)       |
+| Port série USB               | DAPLink   | Arduino standard (`Serial`)       |      (aucun)       |
 | Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi               |         3          |
 | Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         11         |
 | Distance                     | VL53L1X   | bibliothèque STeaMi               |         6          |
@@ -78,7 +78,7 @@ Pour aller plus loin :
 | --------------------------------- | --------- | ------------------- | :----------------: |
 | Pression, humidité et température | BME280    | bibliothèque STeaMi |         5          |
 | Écran TFT couleur 240 × 240       | GC9A01    | bibliothèque STeaMi |         10         |
-| Lumière, couleur et gestes        | —         | absent de la V1c    |         —          |
+| Lumière, couleur et gestes        | (aucun)   | absent de la V1c    |      (aucun)       |
 
 </Release>
 </ReleaseTabs>

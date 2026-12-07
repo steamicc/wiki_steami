@@ -61,15 +61,15 @@ Les scénarios `daplink_bridge`, `daplink_flash` et `steami_config` effacent la 
 
 | N°  | Test                         | Scénarios (`make test-…`)                                                                             | Sans scénario (à définir)                                            |
 | --- | ---------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 7   | [Bus I2C](./i2c)             | `board_i2c_scan`                                                                                      | —                                                                    |
+| 7   | [Bus I2C](./i2c)             | `board_i2c_scan`                                                                                      | (aucun)                                                              |
 | 8   | [Capteurs](./capteurs)       | `bme280`, `ism330dl`, `lis2mdl`, `vl53l1x`, `bq27441`, `steami_board`, `board_temperature_comparison` | Microphone IMP34DT05                                                 |
 | 9   | [LEDs](./leds)               | `board_leds`                                                                                          | LEDs pilotées par le DAPLink et le chargeur                          |
 | 10  | [Boutons](./boutons)         | `board_buttons`, `mcp23009e`, `steami_board`                                                          | Bouton Reset                                                         |
-| 11  | [Buzzer](./buzzer)           | `board_buzzer`                                                                                        | —                                                                    |
+| 11  | [Buzzer](./buzzer)           | `board_buzzer`                                                                                        | (aucun)                                                              |
 | 12  | [Écran](./ecran)             | `steami_screen_v1c`                                                                                   | Contrôle visuel sur la V1c                                           |
-| 13  | [USB](./usb)                 | —                                                                                                     | Liste des interfaces ; les étapes de préparation en utilisent quatre |
-| 14  | [Flash W25Q64](./flash)      | `daplink_flash`, `daplink_bridge`, `steami_config`                                                    | —                                                                    |
-| 15  | [Bluetooth](./bluetooth)     | —                                                                                                     | Scan Bluetooth                                                       |
+| 13  | [USB](./usb)                 | (aucun)                                                                                               | Liste des interfaces ; les étapes de préparation en utilisent quatre |
+| 14  | [Flash W25Q64](./flash)      | `daplink_flash`, `daplink_bridge`, `steami_config`                                                    | (aucun)                                                              |
+| 15  | [Bluetooth](./bluetooth)     | (aucun)                                                                                               | Scan Bluetooth                                                       |
 | 16  | [Connecteurs](./connecteurs) | `board_pins`                                                                                          | Continuité, STEMMA/Qwiic, Jacdac                                     |
 
 Les scénarios des capteurs des V1a et V1b (`wsen_hids`, `wsen_pads`, `apds9960`) et de leur écran (`ssd1327`) sont sautés sur une V1c.

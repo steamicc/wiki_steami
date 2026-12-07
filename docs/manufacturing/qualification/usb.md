@@ -5,7 +5,7 @@ sidebar_position: 7
 
 # 13. USB
 
-**Ce que le test vérifie** : la carte se présente à l'ordinateur comme le périphérique USB composite que déclare le firmware DAPLink, et chacune de ses fonctions répond. Ce périphérique (VID 0x0D28, PID 0x0204, produit « STeaMi CMSIS-DAP ») regroupe quatre fonctions sur cinq interfaces, décrites dans [STM32F103 — Interfaces USB](/docs/hardware/main-components/stm32f103#interfaces-usb). Aucun scénario de micropython-steami-lib ne teste l'USB.
+**Ce que le test vérifie** : la carte se présente à l'ordinateur comme le périphérique USB composite que déclare le firmware DAPLink, et chacune de ses fonctions répond. Ce périphérique (VID 0x0D28, PID 0x0204, produit « STeaMi CMSIS-DAP ») regroupe quatre fonctions sur cinq interfaces, décrites dans [STM32F103 : Interfaces USB](/docs/hardware/main-components/stm32f103#interfaces-usb). Aucun scénario de micropython-steami-lib ne teste l'USB.
 
 ## Interfaces déclarées
 

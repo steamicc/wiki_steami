@@ -35,10 +35,10 @@ Les adresses I2C des capteurs, release par release, sont regroupées dans [Capte
 
 [![Schéma FP12-Capteurs, indice C (V1c)](/img/schematics/FP12-Capteurs-V1c.png)](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Conception — Capteurs](../../../design/sensors)
-- [Pin Mapping — Bus internes](../../pin-mapping/internal-bus)
+- [Conception : Capteurs](../../../design/sensors)
+- [Pin Mapping : Bus internes](../../pin-mapping/internal-bus)
 - [Vue d'ensemble du matériel](../../)

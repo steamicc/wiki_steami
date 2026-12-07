@@ -54,6 +54,6 @@ Avec les classes par fonction, un même programme tourne sans changement sur V1a
 
 ## Voir aussi
 
-- [MicroPython](./micropython/) — Bibliothèque micropython-steami-lib, intégrée au firmware
-- [Arduino](./arduino/) — Bibliothèque STeaMi, même API que MicroPython
-- [CODAL et MakeCode](./codal/) — Page historique, environnements plus suivis
+- [MicroPython](./micropython/) : bibliothèque micropython-steami-lib, intégrée au firmware
+- [Arduino](./arduino/) : bibliothèque STeaMi, même API que MicroPython
+- [CODAL et MakeCode](./codal/) : page historique, environnements plus suivis

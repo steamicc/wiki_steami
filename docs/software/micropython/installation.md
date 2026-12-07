@@ -49,6 +49,6 @@ print(sys.platform)
 
 ## Voir aussi
 
-- [Premiers pas](../getting-started) — Guide de démarrage rapide
-- [mpremote](./outils/mpremote) — Outil en ligne de commande
-- [DAPLink](../daplink) — Firmware interface et mise à jour
+- [Premiers pas](../getting-started) : guide de démarrage rapide
+- [mpremote](./outils/mpremote) : outil en ligne de commande
+- [DAPLink](../daplink) : firmware interface et mise à jour

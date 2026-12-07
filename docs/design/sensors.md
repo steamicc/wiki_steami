@@ -11,7 +11,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 
 <ReleaseSelector />
 
-## Exigences — Capteurs internes
+## Exigences : capteurs internes
 
 | ID     | Nom                                  | Description                                                                            | Implémentation                                                                                                                                                                                                                                                                                                                                           |
 | ------ | ------------------------------------ | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 | FCT-47 | Accel/Gyro (LSM6DS33)                | Le système doit intégrer un accéléromètre/gyroscope (LSM6DS33 / ISM330DLC).            | ISM330DLCTR (I2C, INT_ACC → PC13)                                                                                                                                                                                                                                                                                                                        |
 | FCT-48 | IMU alignment                        | L'orientation des deux capteurs de l'IMU doit être alignée.                            | Alignement ISM330DLC + LIS2MDL sur PCB                                                                                                                                                                                                                                                                                                                   |
 
-## Exigences — Capteurs et connecteurs externes
+## Exigences : capteurs et connecteurs externes
 
 | ID        | Nom                                 | Description                                                                                                                                                                                                                                                                                     | Implémentation                                                                                                                                                                                                      |
 | --------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ La carte intègre des capteurs embarqués couvrant distance, mouvement et enviro
 
 Les capteurs de distance et de mouvement sont les mêmes sur les trois releases. Les capteurs d'environnement et de lumière diffèrent (voir [Capteurs d'environnement](#capteurs-denvironnement)).
 
-#### Capteur de distance — VL53L1X
+#### Capteur de distance VL53L1X
 
 - **Composant** : STMicroelectronics VL53L1CXV0FY/1
 - **Type** : Time-of-Flight (ToF)
@@ -53,14 +53,14 @@ Les capteurs de distance et de mouvement sont les mêmes sur les trois releases.
 - **Interface** : I2C
 - **Interruption** : INT_DIST → PB12
 
-#### Accéléromètre / Gyroscope — ISM330DLC
+#### Accéléromètre / Gyroscope ISM330DLC
 
 - **Composant** : STMicroelectronics ISM330DLCTR
 - **Axes** : 6 axes (accéléromètre + gyroscope + température)
 - **Interface** : I2C, SPI
 - **Interruption** : INT_ACC → PC13
 
-#### Magnétomètre — LIS2MDL
+#### Magnétomètre LIS2MDL
 
 - **Composant** : STMicroelectronics LIS2MDLTR
 - **Axes** : X, Y, Z
@@ -78,7 +78,7 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-##### Capteur de pression — WSEN-PADS
+##### Capteur de pression WSEN-PADS
 
 - **Composant** : Wurth Elektronik 2511020213301
 - **Plage** : 26 kPa à 126 kPa (absolu)
@@ -86,13 +86,13 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 - **Interface** : I2C, SPI
 - **Boîtier** : 10-WFLGA
 
-##### Capteur d'humidité et température — WSEN-HIDS
+##### Capteur d'humidité et température WSEN-HIDS
 
 - **Composant** : Wurth Elektronik 2525020210001
 - **Mesures** : Humidité + Température
 - **Interface** : I2C, SPI
 
-##### Capteur de luminosité, couleur et geste — APDS-9960
+##### Capteur de luminosité, couleur et geste APDS-9960
 
 - **Composant** : Broadcom APDS-9960
 - **Fonctions** : Lumière ambiante (560 nm), couleur, détection de geste, proximité
@@ -104,7 +104,7 @@ Les V1a et V1b embarquent le WSEN-PADS, le WSEN-HIDS et l'APDS-9960. Le BME280 e
 </Release>
 <Release releases="v1c">
 
-##### Capteur de pression, humidité et température — BME280
+##### Capteur de pression, humidité et température BME280
 
 - **Composant** : Bosch BME280 (U14) ; le schéma indique « BME280 ou BME680 »
 - **Mesures** : Pression + Humidité + Température
@@ -227,7 +227,7 @@ Ces deux broches ne sortent pas sur le connecteur edge : elles relient le STM32W
 
 - [Hardware](../hardware/)
 - [Révisions de la carte](../hardware/revisions)
-- [Composants — Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping — Bus internes](../hardware/pin-mapping/internal-bus)
-- [Pin Mapping — Edge connector](../hardware/pin-mapping/edge-connector)
-- [Pin Mapping — Connecteurs externes](../hardware/pin-mapping/external-connectors)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
+- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)
+- [Pin Mapping : Edge connector](../hardware/pin-mapping/edge-connector)
+- [Pin Mapping : Connecteurs externes](../hardware/pin-mapping/external-connectors)

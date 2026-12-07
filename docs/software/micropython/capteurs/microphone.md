@@ -145,7 +145,7 @@ with open("/flash/son.raw", "wb") as fichier:  # puis le fichier
 print("Enregistré dans /flash/son.raw")
 ```
 
-Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage — Écrire un fichier](../stockage#écrire-un-fichier).
+Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage : Écrire un fichier](../stockage#écrire-un-fichier).
 
 ## La mémoire et l'arrêt
 

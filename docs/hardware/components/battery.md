@@ -48,5 +48,5 @@ La référence de la batterie n'est pas documentée pour cette release. Pour la 
 
 ## Voir aussi
 
-- [Alimentation](../main-components/power/) — chaîne d'alimentation complète
-- [Conception — Alimentation](../../design/power)
+- [Alimentation](../main-components/power/) : chaîne d'alimentation complète
+- [Conception : Alimentation](../../design/power)

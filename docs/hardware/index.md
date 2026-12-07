@@ -103,7 +103,7 @@ Le STM32WB55RG est le processeur principal sur lequel s'exécutent les programme
 | Antenne         | Interne + filtre [MLPF-WB55-01E3](https://www.st.com/en/wireless-connectivity/mlpf-wb55-01e3.html) (passe-bas 2.45 GHz)                         |
 | Horloge         | Quartz 32 MHz + Quartz 32 KHz (RTC)                                                                                                             |
 | Boîtier         | VFQFPN68                                                                                                                                        |
-| Plus d'infos    | [Programmation](../software/), [Conception — MCU](../design/mcu-storage), [Datasheet](https://www.st.com/resource/en/datasheet/stm32wb55rg.pdf) |
+| Plus d'infos    | [Programmation](../software/), [Conception : MCU](../design/mcu-storage), [Datasheet](https://www.st.com/resource/en/datasheet/stm32wb55rg.pdf) |
 
 ### Communication Bluetooth
 
@@ -116,7 +116,7 @@ Le transceiver 2.4 GHz intégré au STM32WB55 prend en charge les communications
 | Protocoles      | BLE, OpenThread, ZigBee                               |
 | Antenne         | Intégrée sur PCB                                      |
 | Filtre RF       | MLPF-WB55-01E3                                        |
-| Plus d'infos    | [Conception — Communication](../design/communication) |
+| Plus d'infos    | [Conception : Communication](../design/communication) |
 
 ### Capteurs internes
 
@@ -155,8 +155,8 @@ La V1c n'a pas de capteur de lumière, de couleur ni de geste.
 
 | Caractéristique | Détail                                                                                                                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bus I2C         | I2C1 — SCL: PB8, SDA: PB9 (STM32WB55)                                                                                                                                                                               |
-| Plus d'infos    | [Conception — Capteurs](../design/sensors), [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Bus I2C         | I2C1, SCL: PB8, SDA: PB9 (STM32WB55)                                                                                                                                                                                |
+| Plus d'infos    | [Conception : Capteurs](../design/sensors), [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Écran
 
@@ -173,7 +173,7 @@ L'écran rond est connecté au processeur applicatif via SPI1 ; son modèle dép
 | Résolution      | 128 x 128 pixels                                                                                                                                                                                                   |
 | Interface       | SPI1 (interne)                                                                                                                                                                                                     |
 | Connecteur      | FFC/FPC 24 positions, pas 0.50 mm                                                                                                                                                                                  |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma Altium V1b — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
+| Plus d'infos    | [Conception : Interface utilisateur](../design/user-interface), [Schéma Altium V1b : FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc) |
 
 </Release>
 <Release releases="v1c">
@@ -186,7 +186,7 @@ L'écran rond est connecté au processeur applicatif via SPI1 ; son modèle dép
 | Résolution      | 240 x 240 pixels, couleur                                                                                                                                                                                                             |
 | Interface       | SPI1 (interne)                                                                                                                                                                                                                        |
 | Connecteur      | FFC/FPC 18 positions                                                                                                                                                                                                                  |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos    | [Conception : Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 </Release>
 </ReleaseTabs>
@@ -202,11 +202,11 @@ La carte dispose de plusieurs LEDs pour le retour visuel : une LED RGB programma
 | Status          | LED_STLINK_STATUS   | PA9 (F103)                   |
 | Flash           | LED_COM_GRN         | PB1 (F103)                   |
 | DAPLink         | LED_DAP_BLUE        | PA6 (F103)                   |
-| Charge          | LED_CHG_RED         | —                            |
+| Charge          | LED_CHG_RED         | (aucune)                     |
 
 | Caractéristique | Détail                                                                                                                                                                                                                                |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos    | [Conception : Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Boutons
 
@@ -220,11 +220,11 @@ La carte dispose de 7 boutons utilisateur (4 directions + A + B + Menu) plus un 
 | Menu                              | C&K PTS647SM38SMTR2LFS (SW3)                  | PA0 (broche wake)      |
 | Reset                             | C&K PTS636 SM25J SMTR LFS (SW1), face arrière | NRST                   |
 
-| Caractéristique            | Détail                                                                                                                                                                                                                                 |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pull-up                    | Résistances pull-up externes sur tous les boutons                                                                                                                                                                                      |
-| Menu — fonction secondaire | Réveil basse consommation, appairage BLE (appui long)                                                                                                                                                                                  |
-| Plus d'infos               | [Conception — Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) — FP9, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Caractéristique           | Détail                                                                                                                                                                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pull-up                   | Résistances pull-up externes sur tous les boutons                                                                                                                                                                                      |
+| Menu, fonction secondaire | Réveil basse consommation, appairage BLE (appui long)                                                                                                                                                                                  |
+| Plus d'infos              | [Conception : Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) : FP9, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Sortie audio
 
@@ -235,7 +235,7 @@ La carte dispose de 7 boutons utilisateur (4 directions + A + B + Menu) plus un 
 | Tension         | 3.6V pic-à-pic                                                                                                                                                                                                                          |
 | Signal          | BEEPER_OUT → PA11 (STM32WB55)                                                                                                                                                                                                           |
 | Alimentation    | +3V3, commandé par le transistor T2                                                                                                                                                                                                     |
-| Plus d'infos    | [Conception — Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) — FP10, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos    | [Conception : Interface utilisateur](../design/user-interface), [Schéma V1c (PDF) : FP10, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Connecteurs
 
@@ -251,8 +251,8 @@ La carte offre plusieurs options de connectivité externe pour les capteurs, act
 
 | Caractéristique | Détail                                                                                                                                                                                                                                                                            |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bus SPI externe | SPI2 — SCK: PB13, MISO: PB14, MOSI: PB15                                                                                                                                                                                                                                          |
-| Plus d'infos    | [Pin Mapping — Edge connector](./pin-mapping/edge-connector), [Conception — Capteurs](../design/sensors), [Schéma V1c (PDF) — FP13, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Bus SPI externe | SPI2, SCK: PB13, MISO: PB14, MOSI: PB15                                                                                                                                                                                                                                           |
+| Plus d'infos    | [Pin Mapping : Edge connector](./pin-mapping/edge-connector), [Conception : Capteurs](../design/sensors), [Schéma V1c (PDF) : FP13, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Alimentation
 
@@ -260,16 +260,16 @@ Le système de gestion de l'alimentation fournit les différentes tensions à pa
 
 | Caractéristique         | Détail                                                                                                                                                                                                              |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Convertisseur principal | [TPS63000DRCT](https://www.ti.com/product/TPS63000) (buck-boost) — 3.3V @ 1200 mA                                                                                                                                   |
-| Régulateur linéaire     | LD3985M33R — 3.3V @ 150 mA                                                                                                                                                                                          |
-| Boost écran OLED        | [LMR62421](https://www.ti.com/product/LMR62421) — 14.5V @ 100 mA (V1a et V1b ; retiré sur la V1c)                                                                                                                   |
-| Switch alimentation     | DIO7003LEST5 — basse perte                                                                                                                                                                                          |
-| Chargeur batterie       | [BQ24075RGT](https://www.ti.com/product/BQ24075) — 500 mA, PowerPath                                                                                                                                                |
-| Jauge batterie          | [BQ27441](https://www.ti.com/product/BQ27441-G1) — I2C, SON-12                                                                                                                                                      |
+| Convertisseur principal | [TPS63000DRCT](https://www.ti.com/product/TPS63000) (buck-boost), 3.3V @ 1200 mA                                                                                                                                    |
+| Régulateur linéaire     | LD3985M33R, 3.3V @ 150 mA                                                                                                                                                                                           |
+| Boost écran OLED        | [LMR62421](https://www.ti.com/product/LMR62421), 14.5V @ 100 mA (V1a et V1b ; retiré sur la V1c)                                                                                                                    |
+| Switch alimentation     | DIO7003LEST5, basse perte                                                                                                                                                                                           |
+| Chargeur batterie       | [BQ24075RGT](https://www.ti.com/product/BQ24075), 500 mA, PowerPath                                                                                                                                                 |
+| Jauge batterie          | [BQ27441](https://www.ti.com/product/BQ27441-G1), I2C, SON-12                                                                                                                                                       |
 | Batterie                | LiPo 3.7V, 1600 mAh                                                                                                                                                                                                 |
 | Autonomie standard      | 1 jour                                                                                                                                                                                                              |
 | Autonomie basse conso   | 5-10 jours                                                                                                                                                                                                          |
-| Plus d'infos            | [Conception — Alimentation](../design/power), [Schéma V1c (PDF) — FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos            | [Conception : Alimentation](../design/power), [Schéma V1c (PDF) : FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Interface USB / DAPLink
 
@@ -288,9 +288,9 @@ Le processeur d'interface (STM32F103) gère les communications USB. Il exécute 
 | Console série   | USART2 (PA2/PA3) relié au LPUART1 du STM32WB55 (TX: PB11, RX: PB10), net `T_UART2` : REPL MicroPython, `Serial` en Arduino                                                                                                                                                                           |
 | USB MSC         | Stockage de masse (drag-and-drop programming)                                                                                                                                                                                                                                                        |
 | USB WebUSB      | Interface web directe                                                                                                                                                                                                                                                                                |
-| Plus d'infos    | [Conception — Service et USB](../design/service-usb), [Schéma V1c (PDF) — FP14, page 15/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF), [Datasheet](https://www.st.com/resource/en/datasheet/stm32f103cb.pdf) |
+| Plus d'infos    | [Conception : Service et USB](../design/service-usb), [Schéma V1c (PDF) : FP14, page 15/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF), [Datasheet](https://www.st.com/resource/en/datasheet/stm32f103cb.pdf) |
 
-Les deux microcontrôleurs sont reliés par le SWD, le reset, la console série, une commande d'alimentation (V1b, V1c) et le pont I2C. Le rôle de chaque liaison et le brochage sont détaillés dans [STM32WB55 — Liaisons avec le STM32F103](./main-components/stm32wb55#liaisons-avec-le-stm32f103).
+Les deux microcontrôleurs sont reliés par le SWD, le reset, la console série, une commande d'alimentation (V1b, V1c) et le pont I2C. Le rôle de chaque liaison et le brochage sont détaillés dans [STM32WB55 : Liaisons avec le STM32F103](./main-components/stm32wb55#liaisons-avec-le-stm32f103).
 
 <ReleaseTabs>
 <Release releases="v1b v1c">
@@ -318,7 +318,7 @@ La mémoire flash externe est connectée au processeur d'interface (STM32F103) p
 | Boîtier         | 8-WSON (6x5)                                                                                                                                                                                                                   |
 | Accès           | USB Mass Storage via DAPLink                                                                                                                                                                                                   |
 | Format données  | CSV                                                                                                                                                                                                                            |
-| Plus d'infos    | [Conception — Communication](../design/communication), [Schéma V1c (PDF) — FP15, page 16/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos    | [Conception : Communication](../design/communication), [Schéma V1c (PDF) : FP15, page 16/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Extension GPIO
 
@@ -332,7 +332,7 @@ L'expandeur GPIO MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1. Il es
 | Utilisation     | GP0-GP3 : pads crocodile (P24, P25, P28, P29) / GP4-GP7 : boutons directionnels                                                                                                                                   |
 | Reset           | RST_EXPANDER → PB1                                                                                                                                                                                                |
 | Interruption    | INT_EXPANDER → PB0                                                                                                                                                                                                |
-| Plus d'infos    | [Conception — Capteurs](../design/sensors), [Schéma V1c (PDF) — FP7, page 8/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos    | [Conception : Capteurs](../design/sensors), [Schéma V1c (PDF) : FP7, page 8/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ## Mécanique
 

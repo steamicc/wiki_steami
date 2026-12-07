@@ -26,7 +26,7 @@ Le firmware MicroPython de la STeaMi (le fork [micropython-steami](https://githu
 
 | Liaison       | Périphérique du STM32WB55 | Usage                                                 | Broches                        | En MicroPython                              |
 | ------------- | ------------------------- | ----------------------------------------------------- | ------------------------------ | ------------------------------------------- |
-| Bluetooth LE  | Radio du second cœur      | Échanges avec un téléphone ou une autre carte         | —                              | `bluetooth`, `aioble`                       |
+| Bluetooth LE  | Radio du second cœur      | Échanges avec un téléphone ou une autre carte         | (aucune)                       | `bluetooth`, `aioble`                       |
 | I2C interne   | I2C1                      | Capteurs, expandeur, jauge de batterie, pont DAPLink  | SCL PB8, SDA PB9               | `I2C(1)` ou `I2C("I2CINT")`                 |
 | I2C externe   | I2C3                      | Connecteurs STEMMA/Qwiic J3 et J4, broches P19 et P20 | SCL PC0, SDA PC1               | `I2C(3)` ou `I2C("I2CEXT")`                 |
 | SPI interne   | SPI1                      | Écran (réservé)                                       | SCK PA1, MOSI PB5              | `SPI(1)` ou `SPI("SPIINT")`                 |

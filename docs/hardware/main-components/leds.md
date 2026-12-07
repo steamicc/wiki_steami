@@ -34,7 +34,7 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
 | LED         | Signal            | Pin STM32F103 | Fonction                    |
 | ----------- | ----------------- | ------------- | --------------------------- |
-| LED_CHG     | LED_CHG_RED       | —             | Charge de la batterie       |
+| LED_CHG     | LED_CHG_RED       | (aucune)      | Charge de la batterie       |
 | LED_STATUS  | LED_STLINK_STATUS | PA9           | Status système (verte)      |
 | LED_FLASH   | LED_COM_GRN       | PB1           | Communication flash (verte) |
 | LED_DAPLINK | LED_DAP_BLUE      | PA6           | Activité DAPLink (bleue)    |
@@ -52,10 +52,10 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
 [![Schéma FP8-Display_LEDs, indice C (V1c)](/img/schematics/FP8-Display_LEDs-V1c.png)](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Conception — Interface utilisateur](../../design/user-interface)
-- [Pin Mapping — LEDs](../pin-mapping/leds)
+- [Conception : Interface utilisateur](../../design/user-interface)
+- [Pin Mapping : LEDs](../pin-mapping/leds)
 - [Vue d'ensemble du matériel](../)

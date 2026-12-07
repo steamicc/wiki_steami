@@ -23,7 +23,7 @@ Les programmes lisent les capteurs et dessinent à l'écran avec la couche `stea
 
 Le dépôt compte trois autres programmes. Deux sont présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`io/compteur-de-tapes`](../io#boutons) (Entrées et sorties) et [`ble/reference-xiaomi`](../communication#aller-plus-loin) (Communication). Le troisième, <LienSample id="io/leds-boutons" />, allume les LED avec les boutons A, B et MENU, comme son jumeau, le croquis [`io/leds-boutons`](../../arduino/io#leds).
 
-Des fiches d'activités pédagogiques progressives en MicroPython (prise en main, capteurs, écran, son, servomoteur, collecte de données) sont également disponibles sur le [Wiki@LAB — I-NOVMICRO #2 : Action EXAO](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
+Des fiches d'activités pédagogiques progressives en MicroPython (prise en main, capteurs, écran, son, servomoteur, collecte de données) sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2 : Action EXAO)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
 
 ## Les pages de la section
 

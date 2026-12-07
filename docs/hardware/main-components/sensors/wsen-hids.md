@@ -3,7 +3,7 @@ sidebar_position: 5
 title: 'WSEN-HIDS'
 ---
 
-# Capteur d'humidité et température — WSEN-HIDS
+# Capteur d'humidité et température WSEN-HIDS
 
 :::info Release
 Ce capteur équipe les **V1a et V1b**. Il est retiré sur la **V1c**, où le [BME280](./bme280) mesure la pression, l'humidité et la température (voir [Révisions](../../revisions#capteurs-internes)).
@@ -32,10 +32,10 @@ L'image et les liens ci-dessous viennent du schéma de l'indice B1 (V1b) : ce ca
 
 [![Schéma FP12-Capteurs](/img/schematics/FP12-Capteurs.png)](/docs/schematics/FP12-Capteurs.pdf)
 
-- [Schéma V1b (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Schematic/STeaMi-Schematic.PDF)
-- [Schéma Altium V1b — FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
+- [Schéma V1b (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Schematic/STeaMi-Schematic.PDF)
+- [Schéma Altium V1b : FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
 
 ## Voir aussi
 
-- [Driver MicroPython — wsen-hids](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-hids)
+- [Driver MicroPython : wsen-hids](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-hids)
 - [Tous les capteurs](./)

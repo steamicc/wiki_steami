@@ -37,7 +37,7 @@ Le STM32WB55RG a été sélectionné pour ses capacités multiprotocoles sans fi
 
 Le MCU organise ses périphériques sur plusieurs bus pour séparer les usages internes et externes :
 
-- **I2C1** (interne) : capteurs, jauge batterie — partagé avec le STM32F103
+- **I2C1** (interne) : capteurs, jauge batterie ; bus partagé avec le STM32F103
 - **I2C3** (externe) : connecteur edge, STEMMA/Qwiic
 - **SPI1** (interne) : écran (OLED sur la V1a et la V1b, TFT sur la V1c)
 - **SPI2** (externe) : connecteur edge
@@ -50,6 +50,6 @@ Regrouper tous les capteurs internes sur I2C1 simplifie le routage PCB et permet
 ## Voir aussi
 
 - [Hardware](../hardware/)
-- [Composants — Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping — Bus internes](../hardware/pin-mapping/internal-bus)
-- [Conception — Communication](./communication)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
+- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)
+- [Conception : Communication](./communication)
