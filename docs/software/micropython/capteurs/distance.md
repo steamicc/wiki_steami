@@ -15,7 +15,7 @@ import TOCInline from '@theme/TOCInline';
 
 ```
 
-Le VL53L1X mesure la distance de l'objet le plus proche en face de lui. `read()` donne la distance en millimètres, et `cm()` en centimètres. `read()` renvoie `-1`, et `cm()` renvoie `nan`, quand le capteur ne répond pas ou ne donne pas de résultat. L'exemple affiche chaque seconde la distance, par exemple `250 mm (25.0 cm)`, ou `no result` quand `read()` renvoie `-1` ; au démarrage, il écrit `Distance sensor:` suivi du nom de la puce, ou `No distance sensor:` suivi de la cause. Une vraie distance de 0 mm se lit aussi `-1`. Le capteur ne signale pas toujours une cible hors de portée : `read()` peut alors renvoyer un nombre de millimètres qui n'est pas une mesure fiable.
+Le VL53L1X mesure la distance de l'objet le plus proche en face de lui. `read()` donne la distance en millimètres, et `cm()` en centimètres. `read()` renvoie `-1`, et `cm()` renvoie `nan`, quand le capteur ne répond pas, ne donne pas de résultat ou déclare la mesure non valable, en particulier quand rien n'est à portée. L'exemple affiche chaque seconde la distance, par exemple `250 mm (25.0 cm)`, ou `no result` quand `read()` renvoie `-1` ; au démarrage, il écrit `Distance sensor:` suivi du nom de la puce, ou `No distance sensor:` suivi de la cause. Une vraie distance de 0 mm se lit aussi `-1`.
 
 ## Mesurer la proximité
 

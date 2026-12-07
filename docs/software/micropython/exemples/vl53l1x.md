@@ -35,16 +35,15 @@ Les six exemples suivent le même schéma et n'utilisent que quelques fonctions 
 
 Le driver propose aussi `stop_ranging()`, `device_id()`, `reset()`, `power_off()` et `power_on()`, que les exemples n'utilisent pas.
 
-Deux limites du driver comptent pour comprendre les exemples :
+Avec chaque distance, le capteur fournit un état de la mesure, qui dit si elle est valable. `distance_mm()` lit cet état avec la distance et renvoie `0` quand la mesure n'est pas valable, par exemple quand rien n'est à portée ou que le signal renvoyé est trop faible. `range_status()` donne l'état de la dernière mesure, numéroté comme dans le driver de STMicroelectronics : `0` pour une mesure valable, `1` quand l'incertitude estimée de la mesure est trop grande, `2` quand le signal renvoyé est trop faible, `7` quand la cible est trop loin pour que la distance soit certaine, `255` avant toute mesure ou quand l'attente expire (`distance_mm()` lève alors une `OSError`). Les exemples traitent tout `0` comme une absence de mesure, et `read()` de la classe `Distance` le renvoie sous la forme −1.
 
-- Avec chaque distance, le capteur fournit un état de la mesure, qui dit si elle est valable. Le driver lit cet état avec la distance, mais n'en tient pas compte : quand rien n'est à portée, `distance_mm()` renvoie quand même un nombre, qui n'est pas fiable. Une distance de `0` vient donc du capteur lui-même : plusieurs exemples la traitent comme une absence de mesure.
-- Le driver ne permet pas de changer le mode de distance, la durée de chaque mesure ni la partie du récepteur utilisée : il garde les réglages de la configuration par défaut.
+Une limite du driver compte aussi pour comprendre les exemples : il ne permet pas de changer le mode de distance, la durée de chaque mesure ni la partie du récepteur utilisée, et garde les réglages de la configuration par défaut.
 
 Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption reliée au microcontrôleur (broche PB12). Le driver ne s'en sert pas : `data_ready()` lit l'état de cette ligne dans un registre du capteur, par le bus I²C.
 
 ## `distance.py` {#basicdistance}
 
-**Ce qu'on observe** : la console écrit la distance à chaque nouvelle mesure, plusieurs fois par seconde, par exemple `range: 182 mm`. Quand la main s'approche puis s'éloigne du capteur, la valeur suit. Si rien n'est à portée, le nombre affiché n'a pas de sens.
+**Ce qu'on observe** : la console écrit la distance à chaque nouvelle mesure, plusieurs fois par seconde, par exemple `range: 182 mm`. Quand la main s'approche puis s'éloigne du capteur, la valeur suit. Si rien n'est à portée, la mesure n'est pas valable et la console écrit `range: 0 mm`.
 
 ```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/distance.py
 
@@ -70,7 +69,7 @@ La fréquence vaut `1500 - 5 × mesure` hertz : 1500 Hz contre le capteur, 1000 
 
 Le programme lit avec `read()` de la classe `Distance`, qui ne laisse pas tester `data_ready()` : chaque tour de boucle attend une nouvelle mesure. `Distance.read()` renvoie −1 quand le capteur ne voit rien (mesure de 0) : le test `0 < mesure < SEUIL_MM` laisse alors le buzzer muet. Il n'intercepte que `KeyboardInterrupt`, c'est-à-dire le clic sur **Arrêter** : le bloc `finally` coupe alors le buzzer. Une `OSError`, capteur absent ou mesure qui n'arrive pas, arrête aussi le programme, sur un message d'erreur.
 
-Attention aux distances extrêmes : ST ne garantit ses mesures qu'à partir de 4 cm environ, et quand rien n'est à portée, le nombre lu n'est pas fiable (voir [Le driver en bref](#le-driver-en-bref)). S'il tombe sous 200 sans valoir 0, le buzzer sonne alors sans objet devant le capteur.
+Attention aux distances extrêmes : ST ne garantit ses mesures qu'à partir de 4 cm environ.
 
 ## `parking_sensor.py` {#parkingsensor}
 
@@ -143,4 +142,4 @@ La console n'écrit rien : les distances ne s'affichent que sur l'écran. Après
 - Hors de portée, l'anneau est tracé avec une valeur de 0 : il reste vide, et sa couleur, `DARK`, ne se voit pas. `value("----", unit="mm")` écrit le texte tel quel à la place du nombre ; `value(str(mesure), unit="mm")` écrit la distance, un entier, sans décimale.
 - La jauge vient juste après `clear()` : le titre, la valeur et le sous-titre s'écrivent ensuite par-dessus l'anneau.
 
-Une distance de `0`, donnée par le capteur, veut dire que rien n'est à portée : `Distance.read()` la renvoie sous la forme −1, et le programme affiche alors `----` et `Hors de portée`, comme le croquis Arduino. Comme le driver ne tient pas compte de l'état de la mesure (voir [Le driver en bref](#le-driver-en-bref)), une mesure sans rien à portée peut aussi donner un nombre inférieur à 1000 : l'écran affiche alors une distance et remplit un peu l'anneau.
+Quand rien n'est à portée, la mesure n'est pas valable et le driver donne une distance de `0` (voir [Le driver en bref](#le-driver-en-bref)) : `Distance.read()` la renvoie sous la forme −1, et le programme affiche alors `----` et `Hors de portée`, comme le croquis Arduino.

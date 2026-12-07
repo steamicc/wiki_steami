@@ -24,7 +24,7 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 <EssayerExemple id="distance/mesure" source="sample" />
 
-`read()` donne la distance en millimètres, et `cm()` en centimètres. `read()` renvoie `-1`, et `cm()` renvoie `NAN`, quand le capteur ne répond pas ou ne donne pas de résultat à temps. Le capteur ne signale pas une cible hors de portée : `read()` renvoie quand même un nombre de millimètres, qui n'est pas une mesure fiable. Une vraie distance de 0 mm se lit aussi `-1`.
+`read()` donne la distance en millimètres, et `cm()` en centimètres. `read()` renvoie `-1`, et `cm()` renvoie `NAN`, quand le capteur ne répond pas, ne donne pas de résultat à temps ou déclare la mesure non valable, en particulier quand rien n'est à portée. Une vraie distance de 0 mm se lit aussi `-1`.
 
 ## Mesurer la proximité
 
