@@ -10,8 +10,6 @@ import TOCInline from '@theme/TOCInline';
 
 Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le premier programme de la page [Température, humidité, pression](./capteurs/environnement) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en Arduino](../arduino/premier-essai) et [en blocs](../blocs/premier-essai). Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](./exemples/). Compter cinq minutes, une de plus si MicroPython doit être installé.
 
-La page [Essayer le code sur la carte](./essayer) détaille chaque étape et les cas particuliers.
-
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
@@ -48,25 +46,25 @@ Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une
 
 ![Fenêtre du navigateur « … souhaite se connecter » (ici pendant un essai en local) : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/micropython/essayer-micropython-02-choix-carte.png)
 
-La carte n'est choisie qu'une fois. Ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans cette fenêtre, tant qu'elle est la seule STeaMi autorisée qui est branchée.
+La carte n'est choisie qu'une fois. Ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans cette fenêtre, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci. La connexion redémarre la carte : le programme qu'elle exécutait, par exemple son `main.py`, repart de zéro, puis le wiki l'interrompt.
 
 L'état passe à « Carte : connexion… », puis à « Carte : connectée ». Le wiki vérifie alors la carte : son interface USB (le DAPLink), puis sa version de MicroPython.
 
 ## 3. Installer MicroPython, si la carte le demande
 
-Une carte qui a déjà la bonne version de MicroPython passe directement à l'étape 4. Sinon (carte neuve, programme Arduino, version plus ancienne), un encart propose d'installer MicroPython.
+Le wiki affiche le code d'une version précise de la bibliothèque MicroPython STeaMi, celle du firmware qu'il propose d'installer. Une carte qui a cette version de MicroPython, ou une plus récente, passe directement à l'étape 4. Sinon (carte neuve, programme Arduino, version plus ancienne), un encart propose d'installer MicroPython.
 
 ![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.63.11 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.63.11 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.png)
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris. Les copier avant sur l'ordinateur, avec [Thonny](./outils/thonny#gérer-les-fichiers) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../pile-radio) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny#gérer-les-fichiers) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
 
 :::
 
 Rien n'est installé sans un clic sur **Installer MicroPython**. Si MicroPython est déjà installé sur la carte mais qu'un autre outil la tient, ne pas installer : fermer l'outil, ou appuyer sur **Reset**, puis réessayer.
 
-Après le clic, une barre de progression suit l'envoi du firmware. L'installation prend moins d'une minute (37 secondes sur une V1c). Pendant ce temps, ne pas débrancher la carte ni fermer la page.
+Après le clic, une barre de progression suit l'envoi du firmware. L'installation prend moins d'une minute (37 secondes sur une V1c). Pendant ce temps, ne pas débrancher la carte ni fermer la page, sinon la carte reste sans firmware. Après une installation interrompue, débrancher la carte (et sa batterie, s'il y en a une), la rebrancher, puis relancer l'installation.
 
 ![Encadré pendant l'installation : état « Carte : installation », barre de progression à 35 % et message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… » au-dessus du code](/img/software/micropython/essayer-micropython-04-installation.png)
 
@@ -80,7 +78,7 @@ Quand le programme tourne, l'état devient « Carte : programme en cours » et l
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
-Le programme tourne dans la mémoire vive de la carte, sans être enregistré : le `main.py` de la carte n'est pas touché.
+Le programme tourne dans la mémoire vive de la carte, sans être enregistré : le `main.py` de la carte n'est pas touché (voir [Un programme lancé sans être enregistré](#un-programme-lancé-sans-être-enregistré)).
 
 ## 5. Arrêter le programme
 
@@ -89,6 +87,26 @@ Ce programme ne s'arrête pas seul. Cliquer sur **Arrêter** : le message devien
 ![Encadré après un clic sur Arrêter : lien « Voir la console », état « Carte : connectée », message « Programme arrêté. », le code, puis la console avec les dernières mesures](/img/software/micropython/essayer-micropython-06-arret.png)
 
 Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.
+
+## Où trouver le bouton
+
+Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
+
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
+- les programmes des [Activités](./activites/), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
+- les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs.
+
+Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions du REPL (lignes qui commencent par `>>>`) et les commandes à taper dans un terminal n'ont pas de bouton.
+
+## Un programme lancé sans être enregistré
+
+Le programme tourne dans la mémoire vive (RAM) de la carte, sans être enregistré : il disparaît quand la carte redémarre. Le `main.py` de la carte et les fichiers qu'elle contient ne sont pas touchés : au prochain démarrage, la carte exécute de nouveau son propre `main.py`.
+
+Certains programmes ont besoin de fichiers annexes, par exemple un module d'aide (`servo.py`, `show_lines.py`…) placé à côté de leur `main.py`. Ces fichiers sont écrits dans un disque en RAM (`/ram`), jamais dans la mémoire flash de la carte : ils disparaissent avec le programme.
+
+**Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.
+
+Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
 
 ## Programmes qui modifient la carte
 
@@ -104,19 +122,53 @@ Une erreur Python arrête le programme. Le message « Le programme s'est arrêt�
 
 La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où l'erreur s'est produite.
 
-## En cas de problème
+## Dépannage
 
-- **La fenêtre de connexion ne liste pas la carte** : vérifier le câble (un câble de charge seule ne suffit pas), puis rebrancher la carte.
-- **« Accès à la carte refusé par le système »** : sous Linux, ajouter la règle `udev` ; sinon, fermer l'autre onglet ou le Codespace qui tient la carte. Voir [Accès à la carte refusé](./essayer#accès-à-la-carte-refusé).
-- **« La carte ne répond pas »** : fermer Thonny ou `mpremote`, ou appuyer sur le bouton **Reset** de la carte, puis réessayer.
-- **Un encart propose de mettre à jour le DAPLink** : suivre les étapes affichées, ou cliquer sur **Plus tard**. Voir [Mise à jour du DAPLink](./essayer#mise-à-jour-du-daplink).
+### La carte n'apparaît pas dans la fenêtre de connexion
 
-Les autres cas sont décrits dans [Essayer le code sur la carte](./essayer#dépannage).
+Vérifier que le câble USB transporte les données (certains câbles ne servent qu'à la charge), puis débrancher et rebrancher la carte, au besoin sur un autre port. Le lecteur **STEAMI** doit apparaître sur l'ordinateur.
+
+### Accès à la carte refusé
+
+Le message « Accès à la carte refusé par le système » apparaît après le choix de la carte :
+
+- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite sur la page [Linux : accès à la carte](../linux-udev) ;
+- sinon, un autre onglet ou un autre programme utilise la carte (un autre onglet du wiki, un Codespace) : le fermer, puis réessayer.
+
+### La carte ne répond pas
+
+Si un autre outil utilise déjà la carte (Thonny, `mpremote`) ou si un programme en cours ignore l'interruption (Ctrl-C), MicroPython ne répond pas au wiki. Le wiki redémarre alors la carte une fois (à la connexion, c'est déjà fait) et lui laisse quelques secondes pour démarrer, en renvoyant l'interruption :
+
+- si MicroPython répond, le programme est lancé ;
+- si MicroPython démarre sans répondre, le wiki signale que la carte est occupée, sans proposer d'installation ;
+- avec un DAPLink trop ancien, ce redémarrage n'est pas possible : l'encart d'installation peut alors apparaître même si MicroPython est installé, et il le rappelle (« Si MicroPython est déjà installé… »).
+
+Quand la carte est signalée occupée, ou quand l'encart d'installation apparaît alors que MicroPython est déjà installé, ne pas installer : fermer l'outil, ou appuyer sur **Reset**, puis réessayer.
+
+### La carte est déjà utilisée par un autre onglet
+
+Une seule page à la fois peut se connecter à la carte. Cliquer sur **Déconnecter** dans l'autre onglet, ou le fermer, puis réessayer.
+
+### La carte a été déconnectée
+
+La carte a été débranchée, ou elle a redémarré sur son lecteur **MAINTENANCE** (mise à jour du DAPLink). La rebrancher si besoin, puis cliquer de nouveau sur **Essayer sur la carte** : si la fenêtre de connexion s'ouvre, choisir la carte une nouvelle fois.
+
+### Mise à jour du DAPLink
+
+Si le DAPLink de la carte (son interface USB) est plus ancien que la version retenue par le wiki, un encart propose de le mettre à jour. Cette mise à jour n'est pas obligatoire : dans cet encart, **Plus tard** le masque jusqu'au rechargement de la page, et le programme est lancé.
+
+Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, celles de la page [Interface USB (DAPLink)](../daplink#mise-à-jour-du-firmware). Dès le débranchement de la carte, la page indique que la carte a été déconnectée : c'est normal, les étapes restent affichées. Une fois la carte revenue, cliquer de nouveau sur **Essayer sur la carte**. Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme.
+
+### En dernier recours
+
+Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote) : ils passent par le port série de la carte, sans WebUSB.
 
 ## Sans Chrome ni Edge
 
-Firefox et Safari ne savent pas parler à la carte par USB. Le bouton **Essayer sur la carte** est alors remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote), qui envoient le programme à la carte depuis l'ordinateur. Voir [Sans Chrome ni Edge](./essayer#sans-chrome-ni-edge).
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible (voir [Tester sur Vittascience](./outils/vittascience#tester-sur-vittascience)).
 
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/premier-essai) et [en blocs](../blocs/premier-essai).
+- [Installation du firmware](./installation) : installer MicroPython à la main.
+- [Exemples Arduino à essayer](/docs/software/arduino/exemples) : le bouton équivalent pour les programmes Arduino.

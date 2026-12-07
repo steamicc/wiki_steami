@@ -27,7 +27,7 @@ Cette page présente deux familles d'exemples :
 
 Les exemples qui affichent la température notent les degrés Celsius `C`, sans le signe °. La page [Boussole](../capteurs/boussole) donne la façon la plus simple de lire le cap et le champ, avec les classes `Compass` et `Magnetometer` de la couche `steami`, qui appliquent d'elles-mêmes une calibration enregistrée sur la carte ; ici, les exemples créent leur propre driver, `LIS2MDL(I2C("I2CINT"))` (`LIS2MDL(Steami.i2c())` dans les trois programmes du sample), qui ne la reçoit pas.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Seul `field_logger.py` s'arrête de lui-même, au bout d'une minute ; les neuf autres tournent jusqu'à un clic sur **Arrêter**, qui interrompt le programme comme Ctrl-C, puis redémarre MicroPython. Le message `Press Ctrl+C to stop.` (`Ctrl-C pour arrêter.` dans `metal_detector.py`) de certains exemples vise Thonny ou `mpremote` : depuis le wiki, cliquer sur **Arrêter**. `field_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai)). Seul `field_logger.py` s'arrête de lui-même, au bout d'une minute ; les neuf autres tournent jusqu'à un clic sur **Arrêter**, qui interrompt le programme comme Ctrl-C, puis redémarre MicroPython. Le message `Press Ctrl+C to stop.` (`Ctrl-C pour arrêter.` dans `metal_detector.py`) de certains exemples vise Thonny ou `mpremote` : depuis le wiki, cliquer sur **Arrêter**. `field_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
 
 ## Le driver en bref
 

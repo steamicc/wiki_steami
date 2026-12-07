@@ -22,7 +22,7 @@ Cette page décrit l'état d'une carte préparée et qualifiée, tel que l'utili
 
 Pour son premier programme, l'utilisateur suit [Premier essai pas à pas](/docs/software/micropython/premier-essai) : il branche la carte, ouvre une page du wiki dans Chrome ou Edge et clique sur **Essayer sur la carte**. Comme la carte a déjà la bonne version de MicroPython, l'étape « Installer MicroPython, si la carte le demande » n'apparaît pas : la console s'ouvre directement. Avec un autre navigateur, le guide renvoie vers [Thonny](/docs/software/micropython/outils/thonny) et [mpremote](/docs/software/micropython/outils/mpremote).
 
-Si le wiki est passé entre-temps à une version plus récente de MicroPython ou du DAPLink, le bouton propose la mise à jour, comme pour toute carte (voir [Essayer le code sur la carte](/docs/software/micropython/essayer#vérifications-avant-le-lancement)).
+Si le wiki est passé entre-temps à une version plus récente de MicroPython ou du DAPLink, le bouton propose la mise à jour, comme pour toute carte (voir [Premier essai pas à pas](/docs/software/micropython/premier-essai#3-installer-micropython-si-la-carte-le-demande)).
 
 ## Avant l'envoi
 

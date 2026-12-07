@@ -33,7 +33,7 @@ Cette page présente deux familles d'exemples :
 
 Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire l'humidité et la température, avec les classes `Humidity` et `Temperature` de la couche `steami`, qui marchent sur toutes les releases ; ici, les exemples utilisent directement le driver du composant.
 
-Le driver fait partie du firmware MicroPython de la carte : chaque exemple a un bouton **Essayer sur la carte**, qui le lance sans rien installer (voir [Essayer le code MicroPython sur la carte](../essayer)). Quatre exemples s'arrêtent d'eux-mêmes ; [`humidity_alert.py`](#humidityalert), [`comfort_monitor.py`](#comfort_monitor), [`data_logger.py`](#datalogger) et [`low_power_sampling.py`](#lowpowersampling) tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. `data_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
+Le driver fait partie du firmware MicroPython de la carte : chaque exemple a un bouton **Essayer sur la carte**, qui le lance sans rien installer (voir [Premier essai pas à pas](../premier-essai)). Quatre exemples s'arrêtent d'eux-mêmes ; [`humidity_alert.py`](#humidityalert), [`comfort_monitor.py`](#comfort_monitor), [`data_logger.py`](#datalogger) et [`low_power_sampling.py`](#lowpowersampling) tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. `data_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
 
 ## Le driver en bref
 

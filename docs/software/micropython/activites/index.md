@@ -41,7 +41,7 @@ Des fiches d'activités pédagogiques progressives en MicroPython (prise en main
 
 Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](../installation)). Les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](../communication#la-pile-radio)).
 
-Sous le code d'une activité, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Essayer le code sur la carte](../essayer)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
+Sous le code d'une activité, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Premier essai pas à pas](../premier-essai)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
 
 Avec `mpremote`, récupérer le dépôt, par exemple avec git :
 

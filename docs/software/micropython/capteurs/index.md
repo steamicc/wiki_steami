@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Capteurs en MicroPython
 
-Les pages de cette section donnent un programme MicroPython pour chaque fonction de la carte : température, humidité, pression, mouvement, boussole, distance, lumière et couleur, batterie, microphone. Chaque programme affiche ses mesures avec `print()`, dans la console du bouton **Essayer sur la carte** (voir [Essayer le code sur la carte](../essayer)), dans [Thonny](../outils/thonny) ou dans [mpremote](../outils/mpremote).
+Les pages de cette section donnent un programme MicroPython pour chaque fonction de la carte : température, humidité, pression, mouvement, boussole, distance, lumière et couleur, batterie, microphone. Chaque programme affiche ses mesures avec `print()`, dans la console du bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai)), dans [Thonny](../outils/thonny) ou dans [mpremote](../outils/mpremote).
 
 Sur cette page :
 

@@ -54,7 +54,7 @@ Cela affiche la liste des adresses I2C des périphériques connectés sur le bus
 
 ### Méthode 2 : Exécuter un script
 
-Quitter d'abord le REPL de la méthode 1 (`Ctrl+]`) : tant que `mpremote repl` est ouvert, il occupe la carte. Avec Chrome ou Edge, le bouton **Essayer sur la carte** au-dessus du code ci-dessous le lance aussi depuis la page, sans fichier ni terminal (voir [Essayer le code sur la carte](./micropython/essayer)).
+Quitter d'abord le REPL de la méthode 1 (`Ctrl+]`) : tant que `mpremote repl` est ouvert, il occupe la carte. Avec Chrome ou Edge, le bouton **Essayer sur la carte** au-dessus du code ci-dessous le lance aussi depuis la page, sans fichier ni terminal (voir [Premier essai pas à pas](./micropython/premier-essai)).
 
 Créer un fichier `hello.py` :
 

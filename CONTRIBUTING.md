@@ -116,6 +116,60 @@ chore: remove old requirements section
 7. **Attendre la review** : 1 approbation requise
 8. **Merge** : squash merge sur main (historique linéaire)
 
+## Rendre un programme MicroPython exécutable
+
+<!-- cspell:ignore activites -->
+
+Le bouton **Essayer sur la carte** lance un programme MicroPython d'une page sur la carte branchée (voir [Premier essai pas à pas](https://wiki.steami.cc/docs/software/micropython/premier-essai)). Un bloc de code Python d'une page reçoit le bouton s'il est marqué `run` après le nom du langage :
+
+````markdown
+```python run
+from machine import I2C
+
+i2c = I2C("I2CINT")
+print(i2c.scan())
+```
+````
+
+Ne marquer que des programmes complets, qui tournent seuls sur la carte : pas d'extrait, pas de session du REPL (`>>>`). Juste après une étape qui ouvre `mpremote repl`, prévenir le lecteur de quitter `mpremote` avant d'utiliser le bouton, ou ne pas marquer le bloc.
+
+Les autres marques possibles, après `python` :
+
+| Marque            | Effet                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run confirm="…"` | Le clic ouvre d'abord un encart avec ce texte, et le programme n'est lancé qu'après **Lancer quand même**. Obligatoire pour un programme qui modifie la carte de façon durable. Le texte dit précisément ce qui sera modifié, par exemple `confirm="Efface toute la flash externe de la carte."`.                                                                                                                                     |
+| `run files=…`     | Fichiers annexes déposés dans `/ram` avant le lancement, séparés par des virgules, sans espace, par exemple `files=.external/micropython-steami-lib/lib/a.py,.external/b/pins.py`. Chemins sous `.external/` uniquement ; deux fichiers ne peuvent pas avoir le même nom. Taille totale limitée par le disque en RAM de la carte (32 ko, moins la place du système de fichiers) : le CI ne la vérifie pas. Se combine avec `confirm`. |
+| `norun`           | Jamais de bouton, même pour un exemple inclus avec `file=` : l'emporte sur tout le reste.                                                                                                                                                                                                                                                                                                                                             |
+
+Un exemple de la bibliothèque inclus avec `file=.external/micropython-steami-lib/lib/<driver>/examples/<nom>.py` reçoit le bouton sans marque `run`, sauf s'il importe un driver absent du firmware. S'il modifie la carte de façon durable, il porte aussi `confirm="…"`.
+
+Le CI vérifie les blocs qui reçoivent le bouton : programme Python valide, aucun driver absent du firmware, fichiers annexes présents, `confirm` sur les programmes qui modifient la carte, et les `<LienSample>`, qui doivent désigner un dossier existant du dépôt. Pour lancer la vérification avant de proposer une modification :
+
+```bash
+npm run lint:micropython-blocks
+```
+
+### Programmes du dépôt micropython-steami-sample
+
+Les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) sont des dossiers `examples/<page>/<exemple>/` qui contiennent un `main.py` et ses modules d'aide. Le programme s'inclut avec `file=`, suivi d'un lien vers son dossier :
+
+````markdown
+```python file=.external/micropython-steami-sample/examples/activites/led-blink/main.py
+
+```
+
+<LienSample id="activites/led-blink" />
+````
+
+Ce bloc :
+
+- reçoit le bouton sans marque `run`, sauf avec `norun` ;
+- dépose avec le programme les autres fichiers `.py` du dossier, qui deviennent ses annexes : `files=` est interdit sur ce bloc ;
+- n'affiche pas la docstring de tête du programme ;
+- est refusé au-delà de 24 ko sur `/ram` (programme et annexes, en blocs de 512 octets), sauf avec `norun` : la démo à menus (`activites/demo`) porte `norun`, et la page explique qu'il faut copier ses fichiers sur la carte avec `mpremote`.
+
+La balise `LienSample`, avec l'attribut `id` de la forme `<page>/<exemple>`, disponible dans toutes les pages sans import, fait un lien vers le dossier du programme, à la version du dépôt suivie par le wiki, pour montrer les fichiers annexes. Son texte par défaut est le chemin `examples/<page>/<exemple>` ; un texte entre les deux balises le remplace. `confirm="…"` s'ajoute aux marques du bloc quand le programme modifie la carte de façon durable, comme pour les exemples de la bibliothèque.
+
 ## Taille des fichiers
 
 La CI refuse, dans une PR, un fichier ajouté ou modifié trop volumineux (`scripts/check-file-sizes.py`, 1 Ko = 1024 octets) :

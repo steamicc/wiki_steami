@@ -20,21 +20,21 @@ Il n'y a rien à installer à la main : les pilotes sont déjà dans le firmware
 
 ## Essayer un exemple
 
-Pour un premier essai, le guide [Premier essai pas à pas](../premier-essai) montre chaque étape en images, et la page [Essayer le code sur la carte](../essayer) décrit le bouton en détail. En résumé, avec **Chrome** ou **Edge** sur un ordinateur :
+Pour un premier essai, le guide [Premier essai pas à pas](../premier-essai) montre chaque étape en images, et la page [Premier essai pas à pas](../premier-essai) décrit le bouton en détail. En résumé, avec **Chrome** ou **Edge** sur un ordinateur :
 
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données (certains câbles ne servent qu'à la charge).
 2. Fermer Thonny ou `mpremote` s'ils sont ouverts : ils occupent la carte.
 3. Au-dessus du code d'un exemple, cliquer sur **Essayer sur la carte**. Le navigateur ouvre une fenêtre de connexion : choisir **STeaMi CMSIS-DAP**, puis cliquer sur **Connexion**. La carte n'est choisie qu'une fois : tous les exemples de la page s'essaient ensuite sans recommencer et, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée.
-4. Le wiki vérifie la carte, propose d'installer MicroPython s'il manque ou s'il est trop ancien (voir [Installation de MicroPython](../essayer#installation-de-micropython)), puis lance l'exemple. La console s'ouvre sous l'exemple et affiche ce qu'il écrit avec `print()`.
+4. Le wiki vérifie la carte, propose d'installer MicroPython s'il manque ou s'il est trop ancien (voir [Installer MicroPython, si la carte le demande](../premier-essai#3-installer-micropython-si-la-carte-le-demande)), puis lance l'exemple. La console s'ouvre sous l'exemple et affiche ce qu'il écrit avec `print()`.
 5. Cliquer sur **Arrêter** pour interrompre l'exemple. Lancer un autre exemple de la page arrête d'abord celui qui tourne. Le bouton **Déconnecter** libère la carte : Thonny, `mpremote` ou un Codespace peut alors s'en servir.
 
-L'exemple tourne dans la mémoire vive de la carte, sans être enregistré : le `main.py` de la carte et ses fichiers ne sont pas touchés, et la carte retrouve son propre programme au prochain démarrage (voir [Un programme lancé sans être enregistré](../essayer#un-programme-lancé-sans-être-enregistré)). Seuls quelques exemples modifient la carte de façon durable : ils demandent une confirmation (voir [Exemples qui modifient la carte](#exemples-qui-modifient-la-carte)).
+L'exemple tourne dans la mémoire vive de la carte, sans être enregistré : le `main.py` de la carte et ses fichiers ne sont pas touchés, et la carte retrouve son propre programme au prochain démarrage (voir [Un programme lancé sans être enregistré](../premier-essai#un-programme-lancé-sans-être-enregistré)). Seuls quelques exemples modifient la carte de façon durable : ils demandent une confirmation (voir [Exemples qui modifient la carte](#exemples-qui-modifient-la-carte)).
 
 Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un renvoi vers [Thonny](../outils/thonny) et [mpremote](../outils/mpremote) : copier l'exemple dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Un exemple sans bouton se lance de la même façon.
 
-Si le bouton ne fonctionne pas, la page [Essayer le code sur la carte](../essayer#dépannage) donne les causes connues : carte absente de la fenêtre de connexion, accès refusé sous Linux sans règle `udev`, carte occupée par un autre onglet ou par un autre outil.
+Si le bouton ne fonctionne pas, la page [Dépannage du bouton Essayer sur la carte](../premier-essai#dépannage) donne les causes connues : carte absente de la fenêtre de connexion, accès refusé sous Linux sans règle `udev`, carte occupée par un autre onglet ou par un autre outil.
 
-Pour modifier un exemple, le copier dans [Thonny](../outils/thonny#écrire-et-exécuter-du-code), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote#exécuter-un-script). Pour qu'il démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py` (voir [Enregistrer un programme sur la carte](../essayer#enregistrer-un-programme-sur-la-carte)).
+Pour modifier un exemple, le copier dans [Thonny](../outils/thonny#écrire-et-exécuter-du-code), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote#exécuter-un-script). Pour qu'il démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py` (voir [Un programme lancé sans être enregistré](../premier-essai#un-programme-lancé-sans-être-enregistré)).
 
 ## Les composants
 

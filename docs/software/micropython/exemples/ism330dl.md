@@ -25,7 +25,7 @@ Cette page présente deux familles d'exemples :
 
 La page [Mouvement](../capteurs/mouvement) donne la façon la plus simple de lire le mouvement, avec les classes `Accelerometer` et `Gyroscope` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Aucun ne modifie la carte de façon durable, et aucun ne s'arrête de lui-même : tous tournent jusqu'à un clic sur **Arrêter**.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai)). Aucun ne modifie la carte de façon durable, et aucun ne s'arrête de lui-même : tous tournent jusqu'à un clic sur **Arrêter**.
 
 ## Le driver en bref
 

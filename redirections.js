@@ -29,4 +29,9 @@ module.exports = [
     from: '/docs/software/blocs/fonctionnement',
     to: '/docs/software/blocs/outils/fonctionnement',
   },
+  // Essayer le code sur la carte, fondu dans Premier essai pas à pas.
+  {
+    from: '/docs/software/micropython/essayer',
+    to: '/docs/software/micropython/premier-essai',
+  },
 ];

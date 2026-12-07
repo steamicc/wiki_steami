@@ -11,4 +11,4 @@ Trois outils permettent d'écrire un programme MicroPython et de l'envoyer sur l
 - [**Thonny**](./thonny) : éditeur graphique avec REPL intégré.
 - [**Vittascience**](./vittascience) : éditeur en ligne, en MicroPython ou en blocs (voir la section [Blocs](../../blocs/)).
 
-Pour lancer un programme du wiki sur la carte sans rien installer, voir [Essayer le code sur la carte](../essayer). Les exemples de la bibliothèque sont réunis dans [Exemples à essayer](../exemples/).
+Pour lancer un programme du wiki sur la carte sans rien installer, voir [Premier essai pas à pas](../premier-essai). Les exemples de la bibliothèque sont réunis dans [Exemples à essayer](../exemples/).
