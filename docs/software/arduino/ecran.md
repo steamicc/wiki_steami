@@ -38,6 +38,16 @@ Sur cette page :
 
 <EssayerExemple id="ecran/premier-programme" source="sample" />
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/arduino/jumelles/ecran-premier-programme-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 `begin()` reconnaît la release, démarre l'écran et réserve en mémoire vive l'image dans laquelle le programme dessine. `title()`, `value()` et `subtitle()` placent le texte sans coordonnées (voir [Mettre en page avec SteamiScreen](#mettre-en-page-avec-steamiscreen)) : `value(21.5f, "°C", SteamiAt::CENTER, "TEMP")` écrit 21,5 au centre, l'unité en dessous et l'étiquette `TEMP` au-dessus.
 
 ## Dessiner avec SteamiDisplay
@@ -47,6 +57,16 @@ Sur cette page :
 ```
 
 <EssayerExemple id="ecran/bonjour" source="sample" />
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un cercle vert le long du bord et Bonjour ! au centre](/img/software/arduino/jumelles/ecran-bonjour-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `begin()` reconnaît la release, comme les classes des capteurs, puis démarre son écran : le SSD1327 sur une V1a ou une V1b, le GC9A01 sur une V1c. Le même programme dessine la même image sur les deux : `centerX()`, `centerY()` et `radius()` donnent le centre et le rayon de l'écran rond, `(64, 64)` et 64 sur une V1a ou une V1b, `(120, 120)` et 120 sur une V1c ; `width()` et `height()` donnent sa taille en pixels, `(0, 0)` étant le coin en haut à gauche, `x` vers la droite et `y` vers le bas. Placer les formes à partir du centre, avec des fractions du rayon, donne ainsi la même scène sur les deux écrans.
 
@@ -70,6 +90,16 @@ L'exemple [Drawing](./exemples/steami-board#drawing) dessine une galerie de form
 ```
 
 <EssayerExemple id="ecran/formes" source="sample" />
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque blanc plein et un petit carré blanc plein en bas à droite](/img/software/arduino/jumelles/ecran-formes-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 Ce programme place chaque forme à partir de `centerX()`, `centerY()` et `radius()`, et non en pixels écrits en dur : la scène garde les mêmes proportions sur les deux écrans. L'écran est rond : les coins de l'image ne s'affichent pas.
 
@@ -100,6 +130,16 @@ Ce programme dessine neuf bandes, dont une orange, qui n'a pas de constante : `S
 
 <EssayerExemple id="ecran/couleurs" source="sample" />
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : des bandes horizontales de couleurs pâles, blanc, gris, jaune, bleu clair et vert](/img/software/arduino/jumelles/ecran-couleurs-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 Les fonctions de dessin ne corrigent jamais une couleur : sur l'écran en niveaux de gris, `STEAMI_BLUE` sur `STEAMI_DARK` est invisible, puisque les deux donnent le niveau 6. Les widgets de `SteamiScreen`, eux, éclaircissent au besoin la partie remplie d'une barre ou d'une jauge et l'élément sélectionné d'un menu, pour qu'ils restent au moins 4 niveaux au-dessus de leur fond.
 
 ### Le texte
@@ -129,6 +169,16 @@ Ce programme centre trois lignes, deux à l'échelle 1 et une à l'échelle 2, a
 
 <EssayerExemple id="ecran/texte" source="sample" />
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en bas](/img/software/arduino/jumelles/ecran-texte-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 `maxChars()` donne le nombre de caractères qui tiennent dans la largeur à l'échelle 1.
 
 ### Si l'écran ne démarre pas
@@ -149,6 +199,16 @@ Pour afficher une mesure sans calculer de coordonnées, `SteamiScreen` place ell
 ```
 
 <EssayerExemple id="ecran/humidite" source="sample" />
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Humidité en titre, 25.2 % au centre, une barre remplie au quart et BME280 en bas](/img/software/arduino/jumelles/ecran-humidite-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `SteamiScreen` est une `SteamiDisplay` : `begin()`, `clear()`, `show()`, `error()`, les couleurs, le texte et les fonctions de dessin ci-dessus restent disponibles. Chaque tour de `loop()` refait toute l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, et un dessin plus tardif passe par-dessus les précédents, puis `show()` envoie l'image.
 
@@ -178,9 +238,15 @@ Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [Sc
 
 <EssayerExemple id="ecran/jauge" source="sample" />
 
-![Écran rond d'une V1c pendant l'exemple ScreenGauge : un anneau gris foncé ouvert en bas, rempli de gris clair sur son premier cinquième depuis le bas à gauche, 0 et 500 aux deux bouts ; Distance en haut, 103 en grands chiffres blancs, mm en dessous et VL53L1X ToF en gris foncé en bas](/img/software/arduino/steami-board-screen-gauge.jpg)
+**À l'écran**, sur une V1c :
 
-Écran pendant l'exemple ScreenGauge de la bibliothèque, qui affiche la distance de 0 à 500 mm en gris clair : le croquis ci-dessus affiche l'humidité de 0 à 100 %, en bleu.
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 25.2 % au centre](/img/software/arduino/jumelles/ecran-jauge-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `gauge(v, min, max)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé (`STEAMI_DARK`). Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min` et `max`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche ; `NAN` laisse l'anneau vide ; avec `min` plus grand que `max`, l'anneau se remplit quand la valeur baisse. La couleur du remplissage, gris clair (`STEAMI_LIGHT`) par défaut, vient en quatrième argument ; un cinquième argument facultatif donne l'épaisseur de l'anneau, en pixels de l'écran utilisé (7 sur l'écran de 128, 13 sur celui de 240 par défaut).
 
@@ -194,9 +260,15 @@ Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [Sc
 
 <EssayerExemple id="ecran/boussole" source="sample" />
 
-![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.jpg)
+**À l'écran**, sur une V1c :
 
-Écran pendant l'exemple ScreenCompass de la bibliothèque : le haut de l'écran pointe vers l'est, `N` est à gauche.
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/arduino/jumelles/ecran-boussole-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `compass(cap)` dessine une rose des vents qui remplit l'écran : deux cercles, huit graduations, les lettres `N`, en blanc, `E`, `S` et `W`, en gris, et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran, en degrés comptés depuis le nord dans le sens des aiguilles d'une montre, comme le donne `heading()` de `SteamiCompass` (voir [Boussole](./capteurs/boussole)). Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `NAN`, que `heading()` renvoie quand le capteur manque, dessine la rose sans aiguille. Un second argument change la couleur de la moitié nord de l'aiguille.
 
@@ -210,9 +282,15 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 <EssayerExemple id="ecran/montre" source="sample" />
 
-![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.jpg)
+**À l'écran**, sur une V1c :
 
-Écran pendant l'exemple ScreenWatch de la bibliothèque, qui part de 10:10:30 : le croquis ci-dessus part de 14:30:00.
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles vers 14 h 30](/img/software/arduino/jumelles/ecran-montre-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `watch(h, m, s)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes, gris clair par défaut, et une trotteuse grise. Les heures vont de 0 à 23, les minutes et les secondes de 0 à 59. La carte n'a pas d'horloge qui garde l'heure : le programme part d'une heure écrite à la main et compte les secondes avec `millis()`, depuis le démarrage de la carte. Exemple à essayer : [ScreenWatch](./exemples/steami-board#screenwatch).
 
@@ -224,9 +302,15 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 <EssayerExemple id="ecran/visages" source="sample" />
 
-![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés gris clair au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.jpg)
+**À l'écran**, sur une V1c :
 
-Écran pendant l'exemple ScreenFaces de la bibliothèque, qui affiche un titre et l'humeur selon la distance : le croquis ci-dessus affiche seulement le visage.
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un visage souriant en gros carrés blancs](/img/software/arduino/jumelles/ecran-visages-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 ![Les six visages de l'exemple ScreenFaces, photographiés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.jpg)
 
@@ -244,9 +328,15 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 <EssayerExemple id="ecran/graphe" source="sample" />
 
-![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 997 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.jpg)
+**À l'écran**, sur une V1c :
 
-Écran pendant l'exemple ScreenGraph de la bibliothèque, qui trace la pression sous le titre `Pressure` avec la mention `20s window` : le croquis ci-dessus trace les 30 dernières valeurs, sous le titre `Pression`.
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Pression en titre, 1016 au-dessus d'un graphe gradué de 950 à 1050 avec une courbe plate, BME280 en bas](/img/software/arduino/jumelles/ecran-graphe-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `SteamiHistory<N>` garde les `N` dernières valeurs dans la mémoire du programme, sans allocation dynamique : 4 octets par valeur, plus 4. `add(v)` ajoute la plus récente ; une fois `N` valeurs gardées, chaque ajout fait oublier la plus ancienne. `size()` donne le nombre de valeurs gardées, `last()` la plus récente, `historique[0]` la plus ancienne, et `clear()` vide l'historique.
 
@@ -264,9 +354,15 @@ Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la 
 
 <EssayerExemple id="ecran/menu" source="sample" />
 
-![Écran rond d'une V1c pendant l'exemple ScreenMenu : Menu en haut, puis Temperature sélectionné en blanc sur une barre gris foncé, précédé d'un chevron, et en dessous Humidity, Distance, Light, Battery et Proximity en gris](/img/software/arduino/steami-board-screen-menu.jpg)
+**À l'écran**, sur une V1c :
 
-Écran pendant l'exemple ScreenMenu de la bibliothèque, dont le menu a six éléments en anglais : le croquis ci-dessus en a quatre, en français.
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/arduino/jumelles/ecran-menu-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `menu(ELEMENTS, choix)` écrit les éléments un par ligne, centrés, en gris ; l'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre gris foncé dont les bouts suivent le cercle. L'écran de 128 pixels montre 5 lignes, celui de 240 en montre 6 : une liste plus longue défile pour garder la sélection visible. Un élément trop large est coupé.
 

@@ -3,6 +3,8 @@ title: Microphone
 sidebar_position: 7
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 import TOCInline from '@theme/TOCInline';
 import micropython from '@site/micropython.json';
 
@@ -102,6 +104,16 @@ Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous 
 ```python file=.external/micropython-steami-lib/lib/steami_screen/examples/sound_level_demo.py
 
 ```
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Sound level en titre, une jauge en arc de 30 à 100, 56.8 dB au centre, IMP34DT05 en bas](/img/software/micropython/jumelles/microphone-sound-level-demo-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 L'exemple lit le niveau sur une fenêtre de 200 ms et rafraîchit l'écran cinq fois par seconde : une jauge ronde de 30 à 100 dB SPL, la plage de lecture au volume par défaut, le titre `Sound level`, le niveau en grands chiffres avec une décimale et l'unité `dB`, puis le nom de la puce du microphone en dessous. La jauge devient rouge au-dessus de 85 dB. Le niveau est une estimation sans étalonnage : une pièce calme donne environ 30 à 50 dB, une voix près de la carte 70 dB ou plus. Quand le microphone ne donne aucun son, `read()` renvoie `nan` : la jauge reste vide et l'écran affiche `--`. À l'arrêt du programme (Ctrl+C), l'écran est effacé. L'écran est créé et démarré **avant** le microphone : voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt). Les fonctions de dessin sont décrites sur la page [Écran](../ecran).
 
