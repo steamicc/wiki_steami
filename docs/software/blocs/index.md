@@ -18,17 +18,17 @@ Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython
 
 1. [**Installation**](./installation) : le site installe lui-même MicroPython sur la carte au premier téléversement, puis le met à jour.
 2. [**Premier essai pas à pas**](./premier-essai) : assembler un premier programme, le téléverser et lire la console.
-3. [**Reconnaître la carte**](./carte) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels capteurs elle porte.
-4. [**Capteurs**](./capteurs/) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone).
-5. [**Écran**](./ecran) : formes, texte et widgets (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages).
-6. [**Entrées et sorties**](./io) : boutons, LED, buzzer, pads et broches du connecteur.
-7. [**Communication**](./communication) : console, graphique, son sur l'ordinateur et Bluetooth.
-8. [**Stockage**](./stockage) : le fichier du disque USB, à ouvrir sur l'ordinateur.
+3. [**Utiliser Vittascience**](./outils/) : le tour de l'interface en captures annotées, puis l'éditeur de blocs, les modes, le simulateur, la console, le graphique, le son, les fichiers et le téléversement.
+4. [**Reconnaître la carte**](./carte) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels capteurs elle porte.
+5. [**Capteurs**](./capteurs/) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone).
+6. [**Écran**](./ecran) : formes, texte et widgets (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages).
+7. [**Entrées et sorties**](./io) : boutons, LED, buzzer, pads et broches du connecteur.
+8. [**Communication**](./communication) : console, graphique, son sur l'ordinateur et Bluetooth.
+9. [**Stockage**](./stockage) : le fichier du disque USB, à ouvrir sur l'ordinateur.
 
 Pour aller plus loin :
 
-- [**Comment fonctionne le site**](./fonctionnement) : des blocs au MicroPython, du câble USB à `main.py`.
-- [**Outils du site**](./outils/) : le tour de l'interface en captures annotées, l'éditeur de blocs, les modes, le simulateur, la console, le graphique, le son, les fichiers et le téléversement.
+- [**Comment fonctionne Vittascience**](./fonctionnement) : des blocs au MicroPython, du câble USB à `main.py`.
 - [**Des blocs au code**](./avance) : lire le MicroPython produit par les blocs et passer au code.
 
 ## Ce qu'il faut

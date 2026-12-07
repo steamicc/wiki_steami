@@ -1,12 +1,12 @@
 ---
-title: Comment fonctionne le site
+title: Comment fonctionne Vittascience
 sidebar_position: 11
 description: Ce qui se passe entre un clic sur vittascience.steami.cc et la carte STeaMi, des blocs au MicroPython, du câble USB à main.py.
 ---
 
 import TOCInline from '@theme/TOCInline';
 
-# Comment fonctionne le site
+# Comment fonctionne Vittascience
 
 Cette page explique ce qui se passe entre un clic sur [vittascience.steami.cc](https://vittascience.steami.cc/steami/) et la carte : comment les blocs deviennent un programme, comment le navigateur parle à la carte, et ce que la carte garde.
 
@@ -24,7 +24,7 @@ Trois acteurs travaillent ensemble :
 
 ## Des blocs au MicroPython
 
-Chaque bloc correspond à une ou deux lignes de MicroPython. Le site assemble ces lignes au fur et à mesure que les blocs sont posés : le mode mixte montre le résultat à côté des blocs (voir [Outils du site](./outils/#les-modes-blocs-mixte-et-code)). Le programme envoyé à la carte est ce texte, et non les blocs : la carte ne connaît que MicroPython.
+Chaque bloc correspond à une ou deux lignes de MicroPython. Le site assemble ces lignes au fur et à mesure que les blocs sont posés : le mode mixte montre le résultat à côté des blocs (voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code)). Le programme envoyé à la carte est ce texte, et non les blocs : la carte ne connaît que MicroPython.
 
 Le code produit utilise la bibliothèque `steami`, déjà présente dans le firmware MicroPython de la carte. **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Le détail est dans [Des blocs au code](./avance).
 
@@ -79,6 +79,6 @@ Le projet en blocs, lui, reste dans le navigateur : la carte ne reçoit que le M
 
 ## Voir aussi
 
-- [Outils du site](./outils/) : console, graphique, variables, REPL et fichiers.
+- [Utiliser Vittascience](./outils/) : console, graphique, variables, REPL et fichiers.
 - [Des blocs au code](./avance) : lire le MicroPython produit.
 - [Prendre en main la STeaMi sur l'éditeur Vittascience](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/t05-vittascience) : fiche pédagogique du Wiki@LAB (projet I-NOVMICRO #2).

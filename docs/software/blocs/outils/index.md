@@ -1,14 +1,12 @@
 ---
-title: Outils du site
-sidebar_position: 12
-description: Découvrir l'interface de vittascience.steami.cc, élément par élément, avec des captures annotées.
+title: Utiliser Vittascience
+sidebar_position: 3
+description: Apprendre à utiliser l'interface de vittascience.steami.cc, élément par élément, avec des captures annotées.
 ---
 
-import TOCInline from '@theme/TOCInline';
+# Utiliser Vittascience
 
-# Découvrir l'interface du site
-
-Cette page fait le tour de [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Chaque partie de l'écran porte un numéro, expliqué dans le tableau. Les pages suivantes détaillent chaque outil, avec des exemples :
+Cette page fait le tour de l'interface de [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Chaque partie de l'écran porte un numéro, expliqué dans le tableau. Les pages suivantes détaillent chaque outil, avec des exemples :
 
 1. [L'éditeur de blocs](./editeur) : les palettes, la recherche et la construction d'un programme ;
 2. [Blocs, mixte et code](./modes) : voir et modifier le MicroPython ;
@@ -16,8 +14,6 @@ Cette page fait le tour de [vittascience.steami.cc](https://vittascience.steami.
 4. [Console, graphique et son](./console) : lire ce que la carte écrit ;
 5. [Les fichiers de la carte](./fichiers) : ouvrir, modifier et importer des fichiers ;
 6. [Téléverser et installer MicroPython](./televerser) : envoyer le programme et préparer la carte.
-
-<TOCInline toc={toc} />
 
 ## Vue d'ensemble
 
@@ -73,5 +69,5 @@ Le bouton **Fichiers** liste les fichiers de la carte et la place occupée. Voir
 
 ## Voir aussi
 
-- [Comment fonctionne le site](../fonctionnement) : ce qui se passe entre un clic et la carte.
+- [Comment fonctionne Vittascience](../fonctionnement) : ce qui se passe entre un clic et la carte.
 - [Outils en MicroPython](../../micropython/outils/) : mpremote et Thonny, pour programmer en texte.

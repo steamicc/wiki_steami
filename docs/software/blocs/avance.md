@@ -10,7 +10,7 @@ Chaque programme en blocs est un programme MicroPython. Le lire aide à passer d
 
 ## Lire le code produit
 
-Le mode mixte (voir [Outils du site](./outils/#les-modes-blocs-mixte-et-code)) montre le code à côté des blocs. Le code produit par le [premier programme](./premier-essai) a trois parties :
+Le mode mixte (voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code)) montre le code à côté des blocs. Le code produit par le [premier programme](./premier-essai) a trois parties :
 
 ```python run
 import machine

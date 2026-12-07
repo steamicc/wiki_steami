@@ -77,7 +77,7 @@ Le connecteur Jacdac n'a pas de bloc : voir [Connecteur Jacdac (USART1)](../micr
 
 **écrire dans la console** envoie un texte ou une valeur à l'ordinateur, qui l'affiche dans la console du site, sous l'espace de travail. Le bouton **+** du bloc ajoute des valeurs à la même ligne.
 
-**tracer le graphe** envoie des valeurs nommées que le site dessine en courbes, avec le bouton **Graphique** à droite de la console (voir [Outils du site](./outils/#le-graphique)) :
+**tracer le graphe** envoie des valeurs nommées que le site dessine en courbes, avec le bouton **Graphique** à droite de la console (voir [Utiliser Vittascience](./outils/#le-graphique)) :
 
 ![Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur température (°C), attendre 1 seconde](/img/software/blocs/communication-console.png)
 
