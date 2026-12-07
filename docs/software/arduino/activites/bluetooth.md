@@ -93,7 +93,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SEARCHING... en haut, un visage en gros pixels au centre, puis Looking for et Beacon_A1 en bas, en partie recouverts par le visage](/img/software/arduino/activites/ble-hot-cold-v1c.png)
+![Photo de l'écran rond d'une V1c : SEARCHING... en haut, un visage en gros pixels au centre, puis Looking for et Beacon_M1 en bas](/img/software/arduino/activites/ble-hot-cold-v1c.png)
 
 </Release>
 </ReleaseTabs>
