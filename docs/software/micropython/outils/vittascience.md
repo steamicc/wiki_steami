@@ -32,6 +32,6 @@ Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre le pro
 
 ## Voir aussi
 
-- [Outils du site](../../blocs/outils/) : console, graphique, REPL et fichiers de la carte.
+- [Utiliser Vittascience](../../blocs/outils/) : console, graphique, REPL et fichiers de la carte.
 - [mpremote](./mpremote) : outil en ligne de commande.
 - [Thonny](./thonny) : éditeur graphique local.

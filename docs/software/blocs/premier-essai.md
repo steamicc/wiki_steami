@@ -84,7 +84,7 @@ while True:
   utime.sleep(1)
 ```
 
-Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Outils du site](./outils/#les-modes-blocs-mixte-et-code).
+Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code).
 
 ## 5. Arrêter le programme
 
@@ -110,7 +110,7 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 
 ## Sans Chrome ni Edge
 
-Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Outils du site](./outils/#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny) ou [mpremote](../micropython/outils/mpremote).
+Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny) ou [mpremote](../micropython/outils/mpremote).
 
 ## Voir aussi
 

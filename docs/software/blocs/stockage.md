@@ -12,7 +12,7 @@ Le site enregistre le programme dans le fichier `main.py` de la carte, exécuté
 
 ### Lister les fichiers et la place libre
 
-Le panneau **Fichiers** du site liste les fichiers de la carte et la place occupée : voir [Outils du site](./outils/#les-fichiers-de-la-carte).
+Le panneau **Fichiers** du site liste les fichiers de la carte et la place occupée : voir [Utiliser Vittascience](./outils/#les-fichiers-de-la-carte).
 
 ### Écrire un fichier
 
