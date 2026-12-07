@@ -35,8 +35,8 @@ Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython
 
 Pour aller plus loin :
 
-- [**Outils**](./outils/) : l'[Arduino IDE](./outils/arduino-ide), la [programmation sans installation](./outils/codespace) et [PlatformIO](./outils/platformio), avec Visual Studio Code, pour des projets plus ambitieux.
-- [**Sujets avancés**](./avance) : mémoire, timers et interruptions, attente du processeur (`__WFI()`), chien de garde, plusieurs tâches avec `millis()` (veille et horloge temps réel : non disponibles avec le cœur seul).
+- [**Éditeurs et outils**](./outils/) : l'[Arduino IDE](./outils/arduino-ide), la [programmation sans installation](./outils/codespace) et [PlatformIO](./outils/platformio), avec Visual Studio Code, pour des projets plus ambitieux.
+- [**Mémoire, timers et veille**](./avance) : mémoire, timers et interruptions, attente du processeur (`__WFI()`), chien de garde, plusieurs tâches avec `millis()` (veille et horloge temps réel : non disponibles avec le cœur seul).
 - [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
 - [**Développer les drivers**](./contribuer) : compiler et tester la bibliothèque STeaMi, écrire de nouveaux drivers.
 
@@ -88,7 +88,7 @@ Le détail de chaque composant par langage est dans la [matrice de compatibilit�
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/) et [en blocs](../blocs/).
-- [Premiers pas](../getting-started) : découverte de la carte
+- [Premiers pas avec mpremote](../getting-started) : découverte de la carte
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino
 - [Documentation Arduino](https://docs.arduino.cc/) : référence du langage et de l'IDE

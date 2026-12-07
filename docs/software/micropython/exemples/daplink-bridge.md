@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le protocole et ses commandes sont décrits sur la page [DAPLink](/docs/software/daplink#protocole-i2c), avec l'API complète du pont ([DaplinkBridge](/docs/software/daplink#daplinkbridge)), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
+Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/daplink#protocole-i2c), avec l'API complète du pont ([DaplinkBridge](/docs/software/daplink#daplinkbridge)), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples interrogent le pont DAPLink par ce bus. Leur fonctionnement sur V1a et V1b reste à vérifier.
 
@@ -89,7 +89,7 @@ I2C version command (GET_VERSION), or the bridge did not answer.
 Update the DAPLink firmware to read its release here.
 ```
 
-Ces trois lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. Contrairement à [bridge_info.py](#bridge_info), le programme ne vérifie pas l'identifiant du STM32F103 : s'il ne répond pas du tout sur le bus I²C, ce sont aussi ces trois lignes qui s'affichent. La page [DAPLink](/docs/software/daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour.
+Ces trois lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. Contrairement à [bridge_info.py](#bridge_info), le programme ne vérifie pas l'identifiant du STM32F103 : s'il ne répond pas du tout sur le bus I²C, ce sont aussi ces trois lignes qui s'affichent. La page [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_bridge/examples/firmware_version.py
 

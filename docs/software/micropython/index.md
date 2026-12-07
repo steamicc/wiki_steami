@@ -25,8 +25,8 @@ Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
 
 Pour aller plus loin :
 
-- [**Outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), éditeur en ligne en MicroPython ou en blocs (voir aussi la section [Blocs](../blocs/)).
-- [**Sujets avancés**](./avance) : mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`.
+- [**Éditeurs et outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), éditeur en ligne en MicroPython ou en blocs (voir aussi la section [Blocs](../blocs/)).
+- [**Mémoire, timers et veille**](./avance) : mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`.
 - [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
 
 ## Drivers disponibles
@@ -66,8 +66,8 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/) et [en blocs](../blocs/).
-- [Premiers pas](../getting-started) : premier programme
-- [DAPLink](../daplink) : flash externe et config persistante
+- [Premiers pas avec mpremote](../getting-started) : premier programme
+- [Interface USB (DAPLink)](../daplink) : flash externe et config persistante
 - [Stockage](./stockage) : fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
 - [Activités STeaMi sur le Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)

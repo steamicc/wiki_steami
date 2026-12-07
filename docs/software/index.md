@@ -11,7 +11,7 @@ La carte STeaMi se programme en MicroPython, en Arduino (C++) ou en blocs, avec 
 
 Nouveau sur la carte STeaMi ? Commencez ici :
 
-- [**Premiers pas**](./getting-started) : connecter la carte, installer mpremote, lancer un premier programme, lire un capteur
+- [**Premiers pas avec mpremote**](./getting-started) : connecter la carte, installer mpremote, lancer un premier programme, lire un capteur
 
 ## Langages
 

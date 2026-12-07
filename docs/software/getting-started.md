@@ -1,9 +1,9 @@
 ---
-title: Premiers pas
+title: Premiers pas avec mpremote
 sidebar_position: 2
 ---
 
-# Premiers pas
+# Premiers pas avec mpremote
 
 Guide de démarrage rapide pour la carte STeaMi avec MicroPython.
 
@@ -123,5 +123,5 @@ Voir [issue #175](https://github.com/steamicc/micropython-steami-lib/issues/175)
 ## Étapes suivantes
 
 - [MicroPython](./micropython/) : installation du firmware, conventions API, tutoriels par composant
-- [DAPLink](./daplink) : firmware interface, protocole I2C, flash externe
+- [Interface USB (DAPLink)](./daplink) : firmware interface, protocole I2C, flash externe
 - [Hardware](../hardware/) : description détaillée du matériel

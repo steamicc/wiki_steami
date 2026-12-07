@@ -23,7 +23,7 @@ Sur cette page :
 
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](../getting-started#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
 - les programmes des [Activités](./activites/), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide (voir [Programmes du dépôt micropython-steami-sample](#programmes-du-dépôt-micropython-steami-sample)), sauf la démo à menus, trop grosse ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs (voir [Marquer un bloc exécutable](#marquer-un-bloc-exécutable)).
 
@@ -219,7 +219,7 @@ La balise `LienSample`, avec l'attribut `id` de la forme `<page>/<exemple>`, dis
 
 ## Voir aussi
 
-- [Premiers pas](../getting-started) : premier programme avec `mpremote`
+- [Premiers pas avec mpremote](../getting-started) : premier programme
 - [Installation du firmware](./installation) : installer MicroPython à la main
 - [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : écrire, lancer et enregistrer des programmes
 - [Exemples Arduino à essayer](/docs/software/arduino/exemples) : le bouton équivalent pour les programmes Arduino

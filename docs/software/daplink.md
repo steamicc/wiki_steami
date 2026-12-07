@@ -1,11 +1,11 @@
 ---
-title: DAPLink
+title: Interface USB (DAPLink)
 sidebar_position: 6
 ---
 
 import micropython from '@site/micropython.json';
 
-# DAPLink : firmware d'interface
+# Interface USB (DAPLink)
 
 Le STM32F103 exécute le firmware [DAPLink](https://github.com/steamicc/DAPLink) (branche `release_letssteam`). Il fait office d'interface entre l'ordinateur et le MCU applicatif (STM32WB55).
 

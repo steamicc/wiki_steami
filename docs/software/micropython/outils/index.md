@@ -1,9 +1,9 @@
 ---
-title: Outils
+title: Éditeurs et outils
 sidebar_position: 12
 ---
 
-# Outils
+# Éditeurs et outils
 
 Trois outils permettent d'écrire un programme MicroPython et de l'envoyer sur la carte STeaMi :
 

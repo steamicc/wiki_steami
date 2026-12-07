@@ -1,5 +1,5 @@
 ---
-title: Sujets avancés
+title: Mémoire, timers et veille
 sidebar_position: 13
 ---
 
@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore asyncio aioble onewire bytearray readinto readfrom memoryview deinit etat blit lightsleep deepsleep powerctrl delai -->
 
-# Sujets avancés
+# Mémoire, timers et veille
 
 Cette page rassemble ce qui sert quand un programme MicroPython grossit : la mémoire vive (RAM) disponible et le code gelé dans le firmware, les timers et les interruptions, le code natif pour aller plus vite, la mise en veille, l'horloge temps réel, le chien de garde et `asyncio`.
 

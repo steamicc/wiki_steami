@@ -1,5 +1,5 @@
 ---
-title: Sujets avancés
+title: Mémoire, timers et veille
 sidebar_position: 13
 ---
 
@@ -10,9 +10,9 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore newlib mallinfo malloc rodata lightsleep deepsleep delai asyncio -->
 
-# Sujets avancés
+# Mémoire, timers et veille
 
-Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, l'attente du processeur (`__WFI()`), le chien de garde et plusieurs tâches menées en même temps. La veille et l'horloge temps réel ne sont pas disponibles avec le cœur seul. Elle reprend, sujet par sujet, la page [Sujets avancés](../micropython/avance) de MicroPython.
+Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, l'attente du processeur (`__WFI()`), le chien de garde et plusieurs tâches menées en même temps. La veille et l'horloge temps réel ne sont pas disponibles avec le cœur seul. Elle reprend, sujet par sujet, la page [Mémoire, timers et veille](../micropython/avance) de MicroPython.
 
 Tout ce qui est décrit ici vient du code du cœur STM32duino {outils.stm32duino} (paquet **STM32 MCU based boards**, variante STeaMi), celui qu'installent l'Arduino IDE et PlatformIO pour la carte (voir [Programmer avec PlatformIO](./outils/platformio)). Les croquis n'utilisent que ce cœur et, pour l'écran, la température et les boutons, la bibliothèque STeaMi : ils tournent sur la V1a, la V1b et la V1c. Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
 
@@ -255,7 +255,7 @@ Ce qu'il faut savoir :
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/avance) et [en blocs](../blocs/avance).
-- [Sujets avancés en MicroPython](../micropython/avance) : la page jumelle
+- [Mémoire, timers et veille en MicroPython](../micropython/avance) : la page jumelle
 - [Entrées et sorties](./io) : les boutons, la LED, les broches du connecteur edge
 - [Écran](./ecran) : `SteamiScreen` et la montre
 - [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples

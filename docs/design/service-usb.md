@@ -92,7 +92,7 @@ Le microcontrôleur d'interface fournit une interface série pour la communicati
 
 #### Mise à jour du DAPLink
 
-Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader DAPLink du STM32F103. Ce bootloader n'est pas une interface USB DFU : il se présente comme un disque de stockage de masse, sur lequel copier le nouveau firmware. La procédure est décrite dans [DAPLink](../software/daplink#mise-à-jour-du-firmware).
+Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader DAPLink du STM32F103. Ce bootloader n'est pas une interface USB DFU : il se présente comme un disque de stockage de masse, sur lequel copier le nouveau firmware. La procédure est décrite dans [Interface USB (DAPLink)](../software/daplink#mise-à-jour-du-firmware).
 
 #### Système de fichiers virtuel
 
