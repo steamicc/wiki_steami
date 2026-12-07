@@ -182,7 +182,7 @@ bouton_a = Pin("A_BUTTON", Pin.IN, Pin.PULL_UP)
 print("A enfoncé" if bouton_a.value() == 0 else "A relâché")
 ```
 
-Ce code lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des appuis brefs. Les interruptions de broche (`Pin.irq()`) et leurs règles sont décrites dans [Sujets avancés](./avance#timers-et-interruptions). Ne pas mélanger `Buttons` et un `Pin.irq()` sur ces trois boutons : `Buttons` prend déjà leurs lignes d'interruption (EXTI 7, 8 et 0).
+Ce code lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des appuis brefs. Les interruptions de broche (`Pin.irq()`) et leurs règles sont décrites dans [Mémoire, timers et veille](./avance#timers-et-interruptions). Ne pas mélanger `Buttons` et un `Pin.irq()` sur ces trois boutons : `Buttons` prend déjà leurs lignes d'interruption (EXTI 7, 8 et 0).
 
 ## LEDs
 
@@ -317,7 +317,7 @@ Une broche du microcontrôleur fournit au plus quelques milliampères : une LED 
 
 **Dossier** : <LienSample id="io/entree-numerique" />.
 
-Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`Pin.irq()`, voir [Sujets avancés](./avance#pinirq--interruption-sur-une-broche)).
+Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`Pin.irq()`, voir [Mémoire, timers et veille](./avance#pinirq--interruption-sur-une-broche)).
 
 ### Entrée analogique
 
@@ -358,7 +358,7 @@ Les autres broches du connecteur n'ont pas de canal de timer : `PWM(Pin("P0"))` 
 
 - La même page [en Arduino](../arduino/io) et [en blocs](../blocs/io).
 - [Premiers programmes](../arduino/premiers-programmes) : la LED RGB, les boutons et le buzzer en Arduino
-- [Sujets avancés](./avance#timers-et-interruptions) : timers, interruptions de broche et règles des callbacks
+- [Mémoire, timers et veille](./avance#timers-et-interruptions) : timers, interruptions de broche et règles des callbacks
 - [Écran](./ecran) : afficher l'état des boutons ou une mesure
 - [Communication](./communication) : bus I²C et SPI du connecteur edge, liaisons série
 - [Boutons](/docs/hardware/pin-mapping/buttons), [LEDs](/docs/hardware/pin-mapping/leds) et [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector) : le câblage de la carte

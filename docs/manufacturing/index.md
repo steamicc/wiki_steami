@@ -25,7 +25,7 @@ Une carte qui sort de l'assemblage n'a aucun programme : ni DAPLink sur le STM32
 
 Elle vise la série de 400 cartes **V1c** (indice C1, voir [Révisions](/docs/hardware/revisions#releases-et-indices-du-schéma)), seule release en cours de diffusion. Les mêmes étapes valent pour une V1a ou une V1b ; les tests qui diffèrent sont présentés par release.
 
-Elle s'adresse à la personne qui prépare les cartes, et à celle qui doit remettre en état une carte dont le DAPLink ne démarre plus. Pour un utilisateur qui veut seulement mettre à jour sa carte, les pages [DAPLink](/docs/software/daplink#mise-à-jour-du-firmware), [Pile radio Bluetooth](/docs/software/pile-radio) et [Premier essai pas à pas](/docs/software/micropython/premier-essai) suffisent.
+Elle s'adresse à la personne qui prépare les cartes, et à celle qui doit remettre en état une carte dont le DAPLink ne démarre plus. Pour un utilisateur qui veut seulement mettre à jour sa carte, les pages [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware), [Pile radio Bluetooth](/docs/software/pile-radio) et [Premier essai pas à pas](/docs/software/micropython/premier-essai) suffisent.
 
 Sur cette page :
 
@@ -122,7 +122,7 @@ Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`]
 
 ## Voir aussi
 
-- [DAPLink](/docs/software/daplink) : firmware d'interface, config zone, mise à jour
+- [Interface USB (DAPLink)](/docs/software/daplink) : firmware d'interface, config zone, mise à jour
 - [Pile radio Bluetooth](/docs/software/pile-radio) : choix et installation de la pile
 - [STM32F103 : Chaîne de démarrage](/docs/hardware/main-components/stm32f103#chaîne-de-démarrage)
 - [Points de test](/docs/hardware/pin-mapping/test-points)

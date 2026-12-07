@@ -50,7 +50,7 @@ Avec les classes par fonction, un même programme tourne sans changement sur V1a
 
 - **Microphone** : en MicroPython, `steami.Microphone`, le driver [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05) et la calibration `mi` sont intégrés au firmware (voir [Microphone](./micropython/capteurs/microphone)). En Arduino, la classe `SteamiIMP34DT05` le gère (voir [Capteurs](./arduino/capteurs/microphone)).
 - **Bluetooth** : il demande une pile radio, installée à part sur le second cœur du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio)) ; sans elle, la radio ne démarre pas. Il passe par des bibliothèques extérieures au paquet STeaMi : le module `bluetooth` et `aioble`, intégrés au firmware, en MicroPython ; la bibliothèque STM32duinoBLE en Arduino. Les deux bibliothèques STeaMi fournissent les mêmes exemples (balise, chaud-froid, proximité par la force du signal…), sur les trois releases : voir Communication en [MicroPython](./micropython/communication#bluetooth-low-energy) et en [Arduino](./arduino/communication#bluetooth-low-energy).
-- **Flash externe et config persistante** : elles passent par le firmware DAPLink du STM32F103, le même sur les trois releases ([DAPLink](https://github.com/steamicc/DAPLink), branche `release_letssteam`). Les anciens firmwares DAPLink n'ont pas de config zone : voir [DAPLink](./daplink) pour la mise à jour.
+- **Flash externe et config persistante** : elles passent par le firmware DAPLink du STM32F103, le même sur les trois releases ([DAPLink](https://github.com/steamicc/DAPLink), branche `release_letssteam`). Les anciens firmwares DAPLink n'ont pas de config zone : voir [Interface USB (DAPLink)](./daplink) pour la mise à jour.
 
 ## Voir aussi
 

@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le protocole et ses commandes sont décrits sur la page [DAPLink](/docs/software/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
+Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples interrogent le pont DAPLink par ce bus. Leur fonctionnement sur V1a et V1b reste à vérifier.
 
@@ -89,7 +89,7 @@ Release: unknown (DAPLink firmware too old to report it).
 Update the DAPLink firmware to read its release.
 ```
 
-Ces deux lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. La page [DAPLink](/docs/software/daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour. Si le STM32F103 ne répond pas du tout sur le bus I²C, ou pas avec l'identifiant `0x4C`, le programme écrit seulement `DAPLink bridge not found.`.
+Ces deux lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. La page [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour. Si le STM32F103 ne répond pas du tout sur le bus I²C, ou pas avec l'identifiant `0x4C`, le programme écrit seulement `DAPLink bridge not found.`.
 
 L'exemple a été essayé sur une V1c lors de son écriture : avec un firmware DAPLink compilé localement, la console a écrit `Release: dev` ; avec la release 2026-11-25.3, `Release: unknown (DAPLink firmware too old to report it).`.
 

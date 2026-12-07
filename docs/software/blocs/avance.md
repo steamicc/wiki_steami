@@ -45,7 +45,7 @@ Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre leur p
 
 ## Aller plus loin en MicroPython
 
-Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du site ou avec [mpremote](../micropython/outils/mpremote) : les bus I2C et SPI, les timers et les interruptions, la mise en veille, plusieurs tâches à la fois. Voir [Sujets avancés](../micropython/avance).
+Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du site ou avec [mpremote](../micropython/outils/mpremote) : les bus I2C et SPI, les timers et les interruptions, la mise en veille, plusieurs tâches à la fois. Voir [Mémoire, timers et veille](../micropython/avance).
 
 ## Voir aussi
 
