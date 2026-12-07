@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le programme de l'accéléromètre de [Premiers pas](../getting-started#lire-un-capteur) : la carte y mesure son accélération, sa vitesse de rotation et sa température deux fois par seconde. Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](./exemples/). Compter cinq minutes, une de plus si MicroPython doit être installé.
+Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le premier programme de la page [Température, humidité, pression](./capteurs/environnement) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en Arduino](../arduino/premier-essai) et [en blocs](../blocs/premier-essai). Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](./exemples/). Compter cinq minutes, une de plus si MicroPython doit être installé.
 
 La page [Essayer le code sur la carte](./essayer) détaille chaque étape et les cas particuliers.
 
@@ -18,7 +18,7 @@ Sur cette page :
 
 :::note
 
-Le bouton d'installation affiche la version de MicroPython retenue par le wiki au moment de la lecture (ici `v0.63.0` sur les captures).
+Le bouton d'installation affiche la version de MicroPython retenue par le wiki au moment de la lecture (ici `v0.63.11` sur les captures).
 
 :::
 
@@ -32,15 +32,17 @@ Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au
 
 ## 1. Brancher la carte
 
-Brancher le câble USB sur le connecteur de la carte, à gauche de l'écran sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
+Brancher le câble USB sur le connecteur de la carte, en haut de la partie ronde sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
 
-![Carte STeaMi V1c vue de dessus, branchée en USB : le câble arrive sur la gauche de la partie ronde](/img/software/arduino/essayer-exemple-00-carte.jpg)
+![Carte STeaMi V1c vue de dessus, partie ronde en haut et connecteur doré en bas, branchée en USB : le câble arrive en haut de la partie ronde ; à droite de l'écran, le petit capteur de température BME280 (U14) est entouré](/img/software/carte-v1c-branchee.jpg)
+
+Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le petit boîtier carré métallique à droite de l'écran, entre les repères U12 et U15. Il mesure aussi l'humidité et la pression. Sur une V1a ou une V1b, ces mesures viennent d'autres composants (WSEN-HIDS et WSEN-PADS), et le programme marche de la même façon.
 
 ## 2. Lancer l'essai
 
-Ouvrir [Premiers pas](../getting-started#lire-un-capteur) et descendre jusqu'à **Lire un capteur**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir la page [Température, humidité, pression](./capteurs/environnement). Le premier programme est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
-![Encadré du programme de l'accéléromètre : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.png)
+![Encadré du programme de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.png)
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
@@ -54,7 +56,7 @@ L'état passe à « Carte : connexion… », puis à « Carte : connectée ». L
 
 Une carte qui a déjà la bonne version de MicroPython passe directement à l'étape 4. Sinon (carte neuve, programme Arduino, version plus ancienne), un encart propose d'installer MicroPython.
 
-![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.63.0 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.63.0 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.png)
+![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.63.11 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.63.11 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.png)
 
 :::warning
 
@@ -66,15 +68,15 @@ Rien n'est installé sans un clic sur **Installer MicroPython**. Si MicroPython 
 
 Après le clic, une barre de progression suit l'envoi du firmware. L'installation prend moins d'une minute (37 secondes sur une V1c). Pendant ce temps, ne pas débrancher la carte ni fermer la page.
 
-![Encadré pendant l'installation : état « Carte : installation », barre de progression à 45 % et message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… » au-dessus du code](/img/software/micropython/essayer-micropython-04-installation.png)
+![Encadré pendant l'installation : état « Carte : installation », barre de progression à 35 % et message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… » au-dessus du code](/img/software/micropython/essayer-micropython-04-installation.png)
 
 À la fin, la carte redémarre et le programme est lancé.
 
 ## 4. Lire la console
 
-Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit avec `print()` : ici, une ligne de mesures toutes les demi-secondes. Bouger la carte fait changer les valeurs de `A[g]` et de `G[dps]`.
+Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit avec `print()` : d'abord le composant de chaque mesure, `BME280` trois fois sur une V1c, puis une ligne de mesures chaque seconde.
 
-![Encadré pendant l'exécution : boutons « Essayer sur la carte », « Arrêter », « Déconnecter » et lien « Voir la console », état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec des lignes « A[g]=(-0.03,-0.01,-1.00) G[dps]=(+1.0,-1.8,+0.2) T=20.6°C »](/img/software/micropython/essayer-micropython-05-console.png)
+![Encadré pendant l'exécution : boutons « Essayer sur la carte », « Arrêter », « Déconnecter » et lien « Voir la console », état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec trois lignes « Composant : BME280 » et des lignes « 25.4 °C  26 %  1016.2 hPa  -24 m »](/img/software/micropython/essayer-micropython-05-console.png)
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 

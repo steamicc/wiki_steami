@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple **BasicDistance**, le premier exemple de la page [VL53L1X](./exemples/vl53l1x) : la carte y mesure la distance de ce qui se trouve devant son capteur. Le même parcours vaut pour tous les exemples. Compter cinq minutes.
+Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple le premier croquis de la page [Température, humidité, pression](./capteurs/environnement) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en MicroPython](../micropython/premier-essai) et [en blocs](../blocs/premier-essai). Le même parcours vaut pour tous les exemples. Compter cinq minutes.
 
 ## Ce qu'il faut
 
@@ -18,17 +18,17 @@ Rien à installer : l'exemple est déjà compilé.
 
 ## 1. Brancher la carte
 
-Brancher le câble USB sur le connecteur de la carte, à gauche de l'écran sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
+Brancher le câble USB sur le connecteur de la carte, en haut de la partie ronde sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
 
-![Carte STeaMi V1c vue de dessus, branchée en USB : le câble arrive sur la gauche de la partie ronde ; en haut de la partie ronde, le petit capteur VL53L1X marqué U11 laisse voir une lueur rouge, son émetteur infrarouge vu par l'appareil photo](/img/software/arduino/essayer-exemple-00-carte.jpg)
+![Carte STeaMi V1c vue de dessus, partie ronde en haut et connecteur doré en bas, branchée en USB : le câble arrive en haut de la partie ronde ; à droite de l'écran, le petit capteur de température BME280 (U14) est entouré](/img/software/carte-v1c-branchee.jpg)
 
-Le capteur de distance VL53L1X est le petit boîtier noir à deux fenêtres marqué **U11**, sur le bord de la partie ronde. C'est devant lui qu'il faudra approcher la main. Sur la photo, prise avec une webcam, son émetteur infrarouge brille en rouge ; à l'œil nu, il reste invisible.
+Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le petit boîtier carré métallique à droite de l'écran, entre les repères U12 et U15. Il mesure aussi l'humidité et la pression. Sur une V1a ou une V1b, ces mesures viennent d'autres composants (WSEN-HIDS et WSEN-PADS), et le programme marche de la même façon.
 
 ## 2. Lancer l'essai
 
-Ouvrir la page [Exemples VL53L1X](./exemples/vl53l1x) et descendre jusqu'à l'exemple **BasicDistance**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir la page [Température, humidité, pression](./capteurs/environnement). Le premier croquis est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
-![Encadré de l'exemple BasicDistance : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.png)
+![Encadré du croquis de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.png)
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
@@ -44,19 +44,19 @@ Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que cel
 
 Une fois la carte connectée, le téléversement démarre aussitôt. Le message « Téléversement en cours… » s'affiche et les boutons restent grisés pendant l'envoi, qui dure moins de dix secondes. Dans chaque encadré, l'état passe à « Carte : téléversement ». Dans l'encadré choisi, une barre de progression apparaît. Pendant les premières secondes, la carte se prépare (téléchargement de l'exemple, effacement de la mémoire) : la barre défile sans valeur, avec le texte « Préparation de la carte… ». Dès que l'écriture du programme commence, un pourcentage la remplace ; la barre disparaît à la fin de l'envoi, qu'il ait réussi ou non.
 
-![Encadré de l'exemple BasicDistance pendant l'envoi : boutons Essayer sur la carte et Déconnecter grisés, état « Carte : téléversement », barre de progression à 62 % et message « Téléversement en cours… » au-dessus du code](/img/software/arduino/essayer-exemple-03-televersement.png)
+![Encadré du croquis de la température pendant l'envoi : boutons Essayer sur la carte et Déconnecter grisés, état « Carte : téléversement », barre de progression à 42 % et message « Téléversement en cours… » au-dessus du code](/img/software/arduino/essayer-exemple-03-televersement.png)
 
 L'exemple remplace le programme qui était sur la carte, MicroPython compris : pour revenir à MicroPython, réinstaller son firmware (voir [Installation du firmware MicroPython](/docs/software/micropython/installation)).
 
 ## 4. Lire la console
 
-Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'état devient « Carte : programme en cours » dans cet encadré, et reste « Carte : connectée » dans les autres. La console série s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit : ici, une distance environ cinq fois par seconde. Le voyant « Réception série » clignote à chaque arrivée de données, au plus dix fois par seconde ; si le système demande de réduire les animations, il reste allumé.
+Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'état devient « Carte : programme en cours » dans cet encadré, et reste « Carte : connectée » dans les autres. La console série s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit : ici, une ligne de mesures chaque seconde. Le voyant « Réception série » clignote à chaque arrivée de données, au plus dix fois par seconde ; si le système demande de réduire les animations, il reste allumé.
 
-![Encadré de l'exemple BasicDistance après le téléversement : boutons Essayer sur la carte, Déconnecter et lien « Voir la console », état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », puis le code et la console avec une suite de lignes « Distance: 104 mm », « Distance: 105 mm », « Distance: 106 mm »…](/img/software/arduino/essayer-exemple-04-console.png)
+![Encadré du croquis de la température après le téléversement : boutons Essayer sur la carte, Déconnecter et lien « Voir la console », état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », puis le code et la console avec des lignes « Température : 25.46 °C  Humidité : 26.11 %  Pression : 1016.19 hPa  Altitude : -23.79 m »](/img/software/arduino/essayer-exemple-04-console.png)
 
-Approcher la main du capteur, puis l'éloigner : la distance suit. La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, il suffit de la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
+La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, il suffit de la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
-L'écran de la carte ne change pas : BasicDistance ne s'en sert pas, et il garde l'image laissée par le programme précédent.
+L'écran de la carte ne change pas : ce croquis ne s'en sert pas, et il garde l'image laissée par le programme précédent.
 
 ## 5. Essayer un autre exemple
 
