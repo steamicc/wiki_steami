@@ -6,7 +6,7 @@ description: Assembler un premier programme en blocs, le téléverser sur la car
 
 # Premier essai pas à pas
 
-Ce premier programme affiche la température sur l'écran de la carte et l'écrit dans la console, une fois par seconde.
+Ce premier programme affiche la température sur l'écran de la carte et l'écrit dans la console, une fois par seconde. Le premier essai [en MicroPython](../micropython/premier-essai) et [en Arduino](../arduino/premier-essai) mesure lui aussi la température, avec le même capteur.
 
 ## Ce qu'il faut
 
@@ -18,9 +18,11 @@ Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au
 
 ## 1. Brancher la carte
 
-Brancher le câble USB sur le connecteur de la carte, à gauche de l'écran sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
+Brancher le câble USB sur le connecteur de la carte, en haut de la partie ronde sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
 
-![Carte STeaMi V1c vue de dessus, branchée en USB : le câble arrive sur la gauche de la partie ronde](/img/software/arduino/essayer-exemple-00-carte.jpg)
+![Carte STeaMi V1c vue de dessus, partie ronde en haut et connecteur doré en bas, branchée en USB : le câble arrive en haut de la partie ronde ; à droite de l'écran, le petit capteur de température BME280 (U14) est entouré](/img/software/carte-v1c-branchee.jpg)
+
+Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le petit boîtier carré métallique à droite de l'écran, entre les repères U12 et U15. Il mesure aussi l'humidité et la pression. Sur une V1a ou une V1b, ces mesures viennent d'autres composants (WSEN-HIDS et WSEN-PADS), et le programme marche de la même façon.
 
 ## 2. Assembler le programme
 
