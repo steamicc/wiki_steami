@@ -22,6 +22,12 @@ import TOCInline from '@theme/TOCInline';
 
 ## Boutons
 
+### Lire les sept boutons
+
+Les blocs de boutons ont un menu qui choisit le bouton : A, B, Menu, et les quatre flèches Haut, Bas, Gauche et Droite.
+
+### Les méthodes
+
 | Bloc                                | Ce qu'il donne                                                              |
 | ----------------------------------- | --------------------------------------------------------------------------- |
 | **bouton … appuyé ?**               | vrai tant que le bouton est enfoncé                                         |
@@ -30,6 +36,18 @@ import TOCInline from '@theme/TOCInline';
 | **nombre d'appuis sur le bouton …** | le nombre d'appuis depuis la dernière question                              |
 | **attendre l'appui sur un bouton**  | arrête le programme jusqu'à un appui                                        |
 | **si le bouton … appuyé alors**     | exécute les blocs qu'il contient quand le bouton est appuyé                 |
+
+### Attendre un appui
+
+**attendre l'appui sur un bouton** arrête le programme jusqu'au prochain appui sur l'un des sept boutons. Les appuis faits avant ne comptent pas.
+
+### Les appuis brefs entre deux appels
+
+Un programme ne lit pas toujours les boutons au bon moment : il dessine, attend une mesure ou dort. **a été appuyé ?** retrouve quand même, à la question suivante, un appui bref fait entre-temps. **bouton … appuyé ?** le manquerait, puisqu'il ne dit que si le bouton est enfoncé au moment de la question.
+
+### Compter les tapes
+
+**nombre d'appuis sur le bouton …** compte chaque appui depuis la question précédente, même rapide : plusieurs tapes entre deux questions comptent toutes, là où **a été appuyé ?** n'en voit qu'une.
 
 Ce programme change l'état de la LED verte à chaque appui sur A et écrit le nombre d'appuis :
 
@@ -58,7 +76,9 @@ while True:
   utime.sleep_ms(50)
 ```
 
-**a été appuyé ?** ne perd pas un appui bref fait pendant que le programme attendait : c'est le bloc à préférer dans une boucle qui fait autre chose.
+### Le D-PAD et les callbacks de l'expandeur
+
+Les quatre flèches passent par l'expandeur de la carte, que la bibliothèque surveille elle-même. Les blocs les lisent comme A, B et Menu. Les callbacks, qui appellent une fonction à chaque changement, n'ont pas de bloc : voir [Le D-PAD et les callbacks de l'expandeur](../micropython/io#le-d-pad-et-les-callbacks-de-lexpandeur).
 
 ## LEDs
 
@@ -79,6 +99,10 @@ while True:
 ```
 
 Le bloc **éteindre la LED** a aussi le choix **toutes couleurs**.
+
+### Avec les broches
+
+La LED RGB et la LED bleue du Bluetooth se pilotent aussi par leurs broches du microcontrôleur, sans bloc : voir [Avec les broches](../micropython/io#avec-les-broches).
 
 ## Buzzer
 
@@ -123,6 +147,10 @@ while True:
   utime.sleep(1)
 ```
 
+### Les pads avec le driver `mcp23009e`
+
+Le pilote de l'expandeur pilote les mêmes pads comme des broches, sans bloc : voir [Les pads avec le driver `mcp23009e`](../micropython/io#les-pads-avec-le-driver-mcp23009e).
+
 ## Broches du connecteur edge
 
 Les blocs de **Entrées/Sorties › Broches** lisent et écrivent les broches du connecteur, pour un montage branché sur la carte.
@@ -154,6 +182,18 @@ while True:
 ```
 
 Une broche qui n'est reliée à rien donne une valeur qui flotte, autour de 1 V sur la carte d'essai.
+
+### Sortie PWM
+
+Trois blocs produisent un signal carré sur les broches P7, P10 et P11 : de quoi faire varier la luminosité d'une LED ou piloter un servomoteur.
+
+| Bloc                                                              | Ce qu'il fait                   |
+| ----------------------------------------------------------------- | ------------------------------- |
+| **appliquer un signal carré de fréquence … (Hz) sur la broche …** | règle la fréquence du signal    |
+| **écrire la valeur … sur la broche PWM …**                        | règle la largeur des impulsions |
+| **arrêter le signal PWM de la broche …**                          | coupe le signal                 |
+
+Le buzzer utilise le même timer que P7 et P11 : ne pas jouer de son pendant un signal sur ces broches. Le détail est dans [Sortie PWM](../micropython/io#sortie-pwm).
 
 **Entrées/Sorties › Entrées externes** et **Actionneurs** lisent des modules Grove (bouton, potentiomètre, joystick) et commandent un servomoteur ou un relais branchés sur ces broches.
 

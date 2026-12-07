@@ -64,6 +64,10 @@ while True:
     tone(int(880), int(300))
 ```
 
+## Avec le pilote ISM330DL
+
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote ISM330DL donne accès à ce qu'elle ne propose pas, comme les plages de mesure, les jeux qui se pilotent en penchant la carte. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote ISM330DL](../../micropython/capteurs/mouvement#avec-le-pilote-ism330dl).
+
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/capteurs/mouvement) et [en Arduino](../../arduino/capteurs/mouvement).

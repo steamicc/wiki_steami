@@ -52,6 +52,10 @@ while True:
   steami_screen.show()
 ```
 
+## Avec le pilote APDS-9960
+
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote APDS-9960 donne accès à ce qu'elle ne propose pas, comme la proximité infrarouge et les réglages du capteur. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote APDS-9960](../../micropython/capteurs/lumiere#avec-le-pilote-apds-9960).
+
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/capteurs/lumiere) et [en Arduino](../../arduino/capteurs/lumiere).

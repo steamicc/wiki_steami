@@ -1,7 +1,7 @@
 ---
 title: Outils du site
 sidebar_position: 12
-description: La console, le graphique, le REPL, les fichiers de la carte et les modes blocs, mixte et code de vittascience.steami.cc.
+description: La console, le graphique, les variables, le REPL, les fichiers de la carte et les modes blocs, mixte et code de vittascience.steami.cc.
 ---
 
 # Outils du site
@@ -28,7 +28,15 @@ La console, sous l'espace de travail, affiche ce que la carte écrit : les blocs
 
 ## Le graphique
 
-Le bouton **Graphique**, à droite de la console, dessine les valeurs envoyées par **tracer le graphe** (voir [Communication](../communication#console-série)). Le bouton **Exporter** enregistre ces valeurs dans un fichier.
+Le bouton **Graphique**, à droite de la console, dessine les valeurs envoyées par **tracer le graphe** (voir [Communication](../communication#console-série-lpuart1)). Le bouton **Exporter** enregistre ces valeurs dans un fichier.
+
+## Le panneau des variables
+
+Le bouton **Variables**, sous la console, affiche les variables globales du programme qui tourne sur la carte : leur nom, leur valeur, coupée après 17 caractères, et leur type. Le tableau se met à jour environ une fois par seconde. Pour lire les variables, le site relance le programme depuis le début.
+
+![Le panneau des variables : un tableau Nom de la variable, Valeur et Type, avec compteur 8 int, temperature 25.47 float et texte tour 9 str](/img/software/blocs/ui-variables.png)
+
+Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête. Ouvert, le panneau le reste d'un téléversement à l'autre : il se vide au téléversement, puis montre les variables du nouveau programme.
 
 ## Le REPL
 

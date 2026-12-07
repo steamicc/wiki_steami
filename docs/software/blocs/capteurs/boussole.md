@@ -49,9 +49,21 @@ Un aimant, un câble ou une pièce métallique proche fausse le cap. L'étalonna
 
 Avec le choix **enregistrer sur la carte**, la correction est écrite dans la zone de configuration de la carte et appliquée à chaque démarrage, sans refaire l'étalonnage. Le bloc **étalonner la boussole pendant 12 s … et vérifier le résultat** renvoie vrai si l'étalonnage a réussi.
 
+### Nord géographique
+
+Le cap est compté depuis le nord magnétique. Le nord géographique s'en écarte de la déclinaison magnétique du lieu, quelques degrés au plus en France métropolitaine. Aucun bloc ne la règle : pour viser le nord géographique, ajouter la déclinaison au cap avec un bloc de calcul, ou voir [Nord géographique](../../micropython/capteurs/boussole#nord-géographique) en MicroPython.
+
+## Carte tenue inclinée
+
+Le bloc **cap de la boussole** suppose la carte tenue à plat. Penchée, elle donne un cap faux : en France, une inclinaison de 20° suffit à le fausser d'une trentaine de degrés. MicroPython a un cap corrigé de l'inclinaison avec l'accéléromètre, sans bloc équivalent : voir [Carte tenue inclinée](../../micropython/capteurs/boussole#carte-tenue-inclinée).
+
 ## Le champ magnétique
 
 Le bloc **champ magnétique** donne la mesure en microteslas. Le champ terrestre vaut de 25 à 65 µT, mais la carte elle-même ajoute le sien, souvent plus fort : c'est ce que corrige l'étalonnage. Approcher un aimant de la carte fait monter l'intensité.
+
+## Avec le pilote LIS2MDL
+
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote LIS2MDL donne accès à ce qu'elle ne propose pas, comme la calibration en deux dimensions et le champ brut. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote LIS2MDL](../../micropython/capteurs/boussole#avec-le-pilote-lis2mdl).
 
 ## Voir aussi
 

@@ -14,7 +14,7 @@ La programmation en blocs a sa propre section : [Blocs (Vittascience)](../../blo
 - Éditeur MicroPython (mode code), blocs seuls, ou les deux côte à côte (mode mixte).
 - Téléversement du programme dans `main.py` de la carte, en un clic.
 - Installation et mise à jour de MicroPython depuis le site.
-- Console série, graphique des valeurs, REPL et accès aux fichiers de la carte.
+- Console série, graphique des valeurs, panneau des variables, REPL et accès aux fichiers de la carte.
 
 ## Prérequis
 

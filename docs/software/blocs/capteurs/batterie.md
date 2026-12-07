@@ -59,6 +59,10 @@ while True:
 
 Les autres choix du bloc **batterie** se lisent de la même façon. L'autonomie restante n'a de sens que câble USB débranché, quand la carte vit sur sa batterie : branchée et pleine, elle vaut -1.
 
+## Avec le pilote BQ27441
+
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote BQ27441 donne accès à ce qu'elle ne propose pas, comme le suivi détaillé de la charge et de la décharge. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote BQ27441](../../micropython/capteurs/batterie#avec-le-pilote-bq27441).
+
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/capteurs/batterie) et [en Arduino](../../arduino/capteurs/batterie).

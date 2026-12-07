@@ -16,6 +16,10 @@ Les blocs d'écran sont dans **Affichage › STeaMi**. Le même programme foncti
 
 Les blocs qui dessinent (**tracer un cercle**, **dessiner le titre**…) préparent l'image en mémoire. **actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **afficher le texte**, **effacer l'écran**, **remplir l'écran**, **tracer une ligne** et **mettre le pixel**.
 
+### Si l'écran ne démarre pas
+
+Le code produit par les blocs démarre l'écran au début du programme (`steami_screen.begin()`). Si l'écran ne répond pas, la bibliothèque écrit un message codé dans la console, et les blocs de dessin ne font plus rien, sans arrêter le programme. Les messages sont expliqués dans [Si l'écran ne démarre pas](../micropython/ecran#si-lécran-ne-démarre-pas).
+
 ### Si l'écran ne change pas
 
 - Il manque **actualiser l'écran** après les blocs qui dessinent.
@@ -71,6 +75,14 @@ steami_screen.show()
 ```
 
 Les blocs **largeur du texte** et **hauteur du texte** donnent la place que prend un texte, pour le centrer. **centre de l'écran** et **largeur de l'écran** donnent les dimensions de l'écran.
+
+## Les couleurs
+
+Les blocs dessinent en blanc sur fond noir. **remplir l'écran** choisit un fond blanc ou noir, et **mettre le pixel** allume (blanc) ou éteint (noir) un point. L'écran de la V1c affiche aussi des couleurs, et ceux des V1a et V1b des niveaux de gris, mais seulement en MicroPython : voir [Les couleurs](../micropython/ecran#les-couleurs).
+
+## Mettre en page avec Screen
+
+Les blocs **dessiner le titre**, **dessiner la valeur**, **dessiner le sous-titre** et les widgets placent eux-mêmes le texte sur l'écran, sans coordonnées à calculer : le titre en haut, la valeur au centre, le sous-titre en bas. Ils s'adaptent à l'écran rond de la V1c comme à l'écran carré des V1a et V1b.
 
 ## Les widgets
 
@@ -208,6 +220,18 @@ steami_screen.clear()
 steami_screen.face("happy", compact=False)
 steami_screen.show()
 ```
+
+## Rafraîchir l'écran
+
+**actualiser l'écran** envoie toute l'image à l'écran, même si un seul point a changé. Dans **Répéter indéfiniment**, le plus simple est de refaire toute l'image à chaque tour : **effacer l'écran**, les blocs de dessin, puis **actualiser l'écran**, comme dans les programmes de cette page.
+
+## Performances
+
+L'image de l'écran occupe 28 800 octets de mémoire vive sur une V1c, et 8 192 sur une V1a ou une V1b. Le code produit la réserve au début du programme, avec `begin()`, ce qui évite de manquer de mémoire plus tard. Le détail est dans [Performances](../micropython/ecran#performances).
+
+## Avec les drivers SSD1327 et GC9A01
+
+Les pilotes des écrans (SSD1327 sur les V1a et V1b, GC9A01 sur la V1c) offrent ce que les blocs n'ont pas, comme le réglage du contraste. Ils n'ont pas de bloc : voir [Avec les drivers SSD1327 et GC9A01](../micropython/ecran#avec-les-drivers-ssd1327-et-gc9a01).
 
 ## Voir aussi
 
