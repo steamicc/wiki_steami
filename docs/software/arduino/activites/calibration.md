@@ -142,7 +142,7 @@ Pour l'enseignant, deux opérations distinctes :
 
 ```
 
-<EssayerExemple id="activites/calibration-temperature-reference" source="sample" />
+<EssayerExemple id="activites/calibration-temperature-reference" source="sample" confirmation="Écrit la correction du capteur de température de référence (clé tc) dans la zone de configuration du DAPLink, après un appui sur A ; les autres réglages de la zone sont gardés" />
 
 Le croquis ne laisse rien écrit quand la release n'est pas reconnue, quand le capteur ne répond pas, ou quand la zone de configuration est absente ou illisible : il en donne la raison sur le moniteur série, avec les messages de l'exemple `calibrate_temperature`.
 
