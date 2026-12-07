@@ -264,3 +264,7 @@ usermod
 easyflash
 # Front matter du rapport de parité (parite_sections_seules)
 parite
+# Section Blocs : domaine vittascience.steami.cc, variable bluetoothData et module stm32_ble_uart
+vittascience
+bluetooth
+uart

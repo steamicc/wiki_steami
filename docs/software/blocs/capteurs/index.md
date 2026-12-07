@@ -1,0 +1,45 @@
+---
+title: Capteurs
+sidebar_position: 5
+description: Les blocs des capteurs de la carte STeaMi, rangés par fonction.
+---
+
+# Capteurs en blocs
+
+Les blocs des capteurs de la carte sont dans **Capteurs › STeaMi**. Chacun donne une mesure, à brancher dans un autre bloc : **dessiner la valeur**, **écrire dans la console**, une condition **si**, un calcul.
+
+## Avant de commencer
+
+Une mesure est lue au moment où le bloc s'exécute. Pour suivre une mesure qui change, placer les blocs dans **Répéter indéfiniment**, avec un bloc **attendre** pour régler le rythme.
+
+## Quel composant répond selon la release
+
+Les blocs ne nomment pas les composants : le même bloc **température (°C)** lit le bon capteur sur une V1a, une V1b ou une V1c. Le tableau des composants de chaque révision est dans [Capteurs en MicroPython](../../micropython/capteurs/#quel-composant-répond-selon-la-release).
+
+### Reconnaître la carte
+
+Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b. Sur une V1c, ses blocs renvoient 0 : voir [Reconnaître la carte](../carte).
+
+## Les pages par fonction
+
+| Page                                               | Blocs                                                                    |
+| -------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Mouvement](./mouvement)                           | accélération, vitesse angulaire, orientation, carte secouée, chute libre |
+| [Boussole](./boussole)                             | cap, direction, champ magnétique, étalonnage                             |
+| [Distance](./distance)                             | distance, proximité, objet proche                                        |
+| [Température, humidité, pression](./environnement) | température, humidité, pression et altitude, point de rosée              |
+| [Lumière, couleur et gestes](./lumiere)            | lumière ambiante, couleur, geste (V1a et V1b)                            |
+| [Batterie](./batterie)                             | charge, tension, courant, capacité, santé, autonomie, charge en cours    |
+| [Microphone](./microphone)                         | niveau sonore, son fort, fréquence dominante                             |
+
+## Calibration
+
+Les calibrations enregistrées dans la carte (température, accéléromètre, boussole) sont appliquées sans rien faire. La boussole a ses propres blocs d'étalonnage : voir [Boussole](./boussole#calibration).
+
+## Les capteurs Grove
+
+Les autres sous-catégories de **Capteurs** (Gaz, Météo, Son et lumière, Distance et mouvement) lisent des modules à brancher sur la carte, par exemple un capteur de CO2 SCD30 ou un capteur d'humidité du sol. Ces blocs ne sont pas décrits dans ce wiki.
+
+## Voir aussi
+
+- [Capteurs en MicroPython](../../micropython/capteurs/) et [en Arduino](../../arduino/capteurs/).

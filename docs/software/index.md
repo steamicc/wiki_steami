@@ -5,7 +5,7 @@ sidebar_position: 1
 
 # Programmation
 
-La carte STeaMi se programme en MicroPython ou en Arduino (C++). Cette section documente les environnements de développement, les drivers et les exemples d'utilisation pour chaque composant.
+La carte STeaMi se programme en MicroPython, en Arduino (C++) ou en blocs, avec Vittascience. Cette section documente les environnements de développement, les drivers et les exemples d'utilisation pour chaque composant.
 
 ## Premiers pas
 
@@ -15,18 +15,19 @@ Nouveau sur la carte STeaMi ? Commencez ici :
 
 ## Langages
 
-| Langage                           | Maturité  | Description                                 |
-| --------------------------------- | --------- | ------------------------------------------- |
-| [**MicroPython**](./micropython/) | Complète  | 18 drivers, 111 exemples, framework de test |
-| [**Arduino**](./arduino/)         | Partielle | Arduino IDE (STM32duino), 15 drivers STeaMi |
+| Langage                           | Maturité  | Description                                             |
+| --------------------------------- | --------- | ------------------------------------------------------- |
+| [**MicroPython**](./micropython/) | Complète  | 18 drivers, 111 exemples, framework de test             |
+| [**Arduino**](./arduino/)         | Partielle | Arduino IDE (STM32duino), 15 drivers STeaMi             |
+| [**Blocs**](./blocs/)             | Partielle | Vittascience dans le navigateur, produit du MicroPython |
 
-MicroPython et Arduino sont les deux environnements maintenus. CODAL et MakeCode ne sont plus suivis pour la STeaMi : leur page [CODAL et MakeCode](./codal/) est conservée à titre historique.
+MicroPython, Arduino et les blocs sont les environnements maintenus. CODAL et MakeCode ne sont plus suivis pour la STeaMi : leur page [CODAL et MakeCode](./codal/) est conservée à titre historique.
 
 ## Outils et éditeurs
 
 - [**mpremote**](./micropython/outils/mpremote) : outil en ligne de commande officiel MicroPython
 - [**Thonny**](./micropython/outils/thonny) : éditeur graphique avec REPL intégré
-- [**Vittascience**](./micropython/outils/vittascience) : IDE en ligne avec programmation par blocs
+- [**Vittascience**](./blocs/) : éditeur en ligne, en blocs ou en MicroPython
 - [**Arduino IDE**](./arduino/outils/arduino-ide) : programmation en C++ avec l'environnement Arduino
 
 ## Firmware et infrastructure
