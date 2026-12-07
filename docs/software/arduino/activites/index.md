@@ -30,4 +30,5 @@ Des fiches d'activités pédagogiques progressives pour la carte STeaMi (en Micr
 - [**Bluetooth**](./bluetooth) : balise, détection de proximité, chasse au trésor chaud-froid, relevé RSSI, trilatération, réseau de distances, dialogue GATT et thermomètres Xiaomi.
 - [**Scénarios à plusieurs cartes**](./scenarios) : trois scénarios Bluetooth où capteurs, relais et actionneurs échangent des mesures.
 - [**Robot KS4034F**](./robot-ks4034f) : six croquis pour piloter le robot Keyestudio KS4034F (moteurs, suivi de ligne, évitement d'obstacles, radar à ultrason et banc de test).
+- [**Calibrer les capteurs**](./calibration) : la démarche de calibration, capteur par capteur (accéléromètre, température, boussole, microphone), pour les élèves et pour l'enseignant.
 - [**Activités du Wiki@LAB**](./wiki-lab) : parcours de 21 fiches pédagogiques progressives du LAB (en MicroPython : prise en main, dépannage et activités).

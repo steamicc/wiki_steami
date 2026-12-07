@@ -34,7 +34,7 @@ Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b.
 
 ## Calibration
 
-Les calibrations enregistrées dans la carte (température, accéléromètre, boussole) sont appliquées sans rien faire. La boussole a ses propres blocs d'étalonnage : voir [Boussole](./boussole#calibration).
+Les calibrations enregistrées dans la carte (température, accéléromètre, boussole) sont appliquées sans rien faire. La boussole a ses propres blocs d'étalonnage : voir [Boussole](./boussole#calibration). L'activité [Calibrer les capteurs](../activites/calibration) explique la démarche capteur par capteur, pour la classe.
 
 ## Aller plus loin : les pilotes
 
