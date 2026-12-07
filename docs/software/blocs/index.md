@@ -27,6 +27,7 @@ Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython
 
 Pour aller plus loin :
 
+- [**Comment fonctionne le site**](./fonctionnement) : des blocs au MicroPython, du câble USB à `main.py`.
 - [**Outils du site**](./outils/) : console, graphique, REPL, fichiers de la carte et modes blocs, mixte et code.
 - [**Des blocs au code**](./avance) : lire le MicroPython produit par les blocs et passer au code.
 
