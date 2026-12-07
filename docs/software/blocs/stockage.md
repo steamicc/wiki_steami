@@ -87,7 +87,7 @@ Seuls les blocs d'étalonnage de la boussole et du magnétomètre écrivent dans
 
 ### Une calibration appliquée sans rien faire
 
-Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Les outils qui mesurent et enregistrent ces calibrations sont décrits dans [Les calibrations des capteurs](../micropython/stockage#les-calibrations-des-capteurs).
+Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Les outils qui mesurent et enregistrent ces calibrations sont décrits dans [Les calibrations des capteurs](../micropython/stockage#les-calibrations-des-capteurs). L'activité [Calibrer les capteurs](./activites/calibration) explique la démarche, capteur par capteur.
 
 ## Voir aussi
 

@@ -170,7 +170,7 @@ Deux précautions évitent d'écrire par-dessus une zone mal lue :
 
 ## Les calibrations des capteurs
 
-La zone de configuration peut garder une calibration pour plusieurs capteurs : la température (`tc`, gain et décalage par capteur), l'accéléromètre (`ca`), la boussole (`cm`) et le microphone (`mi`). Les clés et leur sens sont les mêmes qu'en [MicroPython](../micropython/stockage#les-calibrations-des-capteurs). Écrire une calibration et les outils pour la mesurer : voir [Reconnaître la carte](./carte#calibrations) et les exemples **STeaMi → STEAMI_CONFIG**. Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer.
+La zone de configuration peut garder une calibration pour plusieurs capteurs : la température (`tc`, gain et décalage par capteur), l'accéléromètre (`ca`), la boussole (`cm`) et le microphone (`mi`). Les clés et leur sens sont les mêmes qu'en [MicroPython](../micropython/stockage#les-calibrations-des-capteurs). Écrire une calibration et les outils pour la mesurer : voir [Reconnaître la carte](./carte#calibrations) et les exemples **STeaMi → STEAMI_CONFIG**. Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer. L'activité [Calibrer les capteurs](./activites/calibration) explique la démarche, capteur par capteur.
 
 ### Une calibration appliquée sans rien faire
 

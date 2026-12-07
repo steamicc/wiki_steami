@@ -287,6 +287,8 @@ La zone de configuration peut garder une calibration pour plusieurs capteurs :
 
 La température corrigée vaut `mesure × gain + décalage`.
 
+L'activité [Calibrer les capteurs](./activites/calibration) explique la démarche capteur par capteur, pour la classe, et comment mesurer chacune de ces calibrations.
+
 ### Une calibration appliquée sans rien faire
 
 Les classes de la couche `steami` appliquent ces calibrations automatiquement, une fois par capteur, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du capteur, par exemple `BME280 0x76 OK, calibrated`. Il n'a pas de ligne pour le microphone, qui n'est pas sur le bus I²C : `Steami.calibrated("IMP34DT05")` indique si la calibration `mi` a été appliquée (voir le programme de [Calibration](./capteurs#calibration)). Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des capteurs.

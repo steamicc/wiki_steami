@@ -34,6 +34,7 @@ Des fiches d'activités pédagogiques progressives en MicroPython (prise en main
 - [**Bluetooth**](./bluetooth) : balise, détection de proximité, chasse au trésor chaud-froid, relevé RSSI, trilatération, réseau de distances, dialogue GATT et thermomètres Xiaomi.
 - [**Scénarios à plusieurs cartes**](./scenarios) : trois scénarios Bluetooth où capteurs, relais et actionneurs échangent des mesures.
 - [**Robot KS4034F**](./robot-ks4034f) : six programmes pour piloter le robot Keyestudio KS4034F (moteurs, suivi de ligne, évitement d'obstacles, radar à ultrason et banc de test).
+- [**Calibrer les capteurs**](./calibration) : la démarche de calibration, capteur par capteur (accéléromètre, température, boussole, microphone), pour les élèves et pour l'enseignant.
 - [**Activités du Wiki@LAB**](./wiki-lab) : parcours de 21 fiches pédagogiques progressives du LAB (prise en main, dépannage et activités MicroPython).
 
 ## Lancer un programme

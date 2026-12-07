@@ -49,3 +49,4 @@ Pour aller plus loin, la bibliothèque STeaMi fournit des exemples plus complets
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/capteurs/) et [en blocs](../../blocs/capteurs/).
+- [Calibrer les capteurs](../activites/calibration) : la démarche de calibration, capteur par capteur, pour la classe.
