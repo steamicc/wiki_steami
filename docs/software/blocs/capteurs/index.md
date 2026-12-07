@@ -36,6 +36,10 @@ Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b.
 
 Les calibrations enregistrées dans la carte (température, accéléromètre, boussole) sont appliquées sans rien faire. La boussole a ses propres blocs d'étalonnage : voir [Boussole](./boussole#calibration).
 
+## Aller plus loin : les pilotes
+
+Chaque composant a aussi son pilote dans la bibliothèque MicroPython, inclus dans le firmware. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, réglages. Les pilotes n'ont pas de bloc : voir [Aller plus loin : les pilotes](../../micropython/capteurs/#aller-plus-loin--les-pilotes), et la section « Avec le pilote » en bas de chaque page.
+
 ## Les capteurs Grove
 
 Les autres sous-catégories de **Capteurs** (Gaz, Météo, Son et lumière, Distance et mouvement) lisent des modules à brancher sur la carte, par exemple un capteur de CO2 SCD30 ou un capteur d'humidité du sol. Ces blocs ne sont pas décrits dans ce wiki.

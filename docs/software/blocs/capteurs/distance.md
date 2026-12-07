@@ -74,6 +74,10 @@ while True:
   utime.sleep_ms(100)
 ```
 
+## Avec le pilote VL53L1X
+
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote VL53L1X donne accès à ce qu'elle ne propose pas, comme le statut de chaque mesure, le compteur de passages. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote VL53L1X](../../micropython/capteurs/distance#avec-le-pilote-vl53l1x).
+
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/capteurs/distance) et [en Arduino](../../arduino/capteurs/distance).

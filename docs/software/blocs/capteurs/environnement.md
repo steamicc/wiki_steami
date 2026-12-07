@@ -73,6 +73,10 @@ while True:
   utime.sleep(2)
 ```
 
+## Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS
+
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote BME280, WSEN-HIDS et WSEN-PADS donne accès à ce qu'elle ne propose pas, comme les modes de mesure et la fréquence des mesures. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS](../../micropython/capteurs/environnement#avec-les-pilotes-bme280-wsen-hids-et-wsen-pads).
+
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/capteurs/environnement) et [en Arduino](../../arduino/capteurs/environnement).
