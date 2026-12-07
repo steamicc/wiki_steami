@@ -357,7 +357,7 @@ Les autres broches du connecteur n'ont pas de canal de timer : `PWM(Pin("P0"))` 
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/io) et [en blocs](../blocs/io).
-- [Premiers programmes](../arduino/premiers-programmes) : la LED RGB, les boutons et le buzzer en Arduino
+- [Premiers programmes](./premiers-programmes) : la LED RGB, les boutons et le buzzer par leurs broches
 - [Mémoire, timers et veille](./avance#timers-et-interruptions) : timers, interruptions de broche et règles des callbacks
 - [Écran](./ecran) : afficher l'état des boutons ou une mesure
 - [Communication](./communication) : bus I²C et SPI du connecteur edge, liaisons série

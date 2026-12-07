@@ -1,7 +1,6 @@
 ---
 title: Premiers programmes
 sidebar_position: 3
-jumelle: aucune
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
