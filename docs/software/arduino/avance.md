@@ -254,6 +254,7 @@ Ce qu'il faut savoir :
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/avance) et [en blocs](../blocs/avance).
 - [Sujets avancés en MicroPython](../micropython/avance) : la page jumelle
 - [Entrées et sorties](./io) : les boutons, la LED, les broches du connecteur edge
 - [Écran](./ecran) : `SteamiScreen` et la montre

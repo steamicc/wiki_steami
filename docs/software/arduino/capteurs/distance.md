@@ -55,3 +55,7 @@ Composant VL53L1X, présent sur toutes les releases. Driver : bibliothèque STea
 Les exemples **STeaMi → VL53L1X** montrent aussi un compteur de passages (**ObjectCounter**) et un geste de la main devant le capteur qui allume ou éteint la LED (**GestureDetection**). Un radar de recul (**ParkingSensor**) et une alarme de proximité (**ProximityAlarm**) sont dans le dépôt arduino-steami-sample.
 
 Exemples à essayer sur la carte : [Exemples VL53L1X](../exemples/vl53l1x).
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/distance) et [en blocs](../../blocs/capteurs/distance).

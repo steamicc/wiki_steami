@@ -49,6 +49,7 @@ print(sys.platform)
 
 ## Voir aussi
 
+- La même page [en Arduino](../arduino/installation) et [en blocs](../blocs/installation).
 - [Premiers pas](../getting-started) : guide de démarrage rapide
 - [mpremote](./outils/mpremote) : outil en ligne de commande
 - [DAPLink](../daplink) : firmware interface et mise à jour

@@ -237,6 +237,7 @@ Le LPUART1 relie le STM32WB55 au DAPLink, qui le transmet à l'ordinateur par le
 
 ## Voir aussi
 
+- La même page [en Arduino](../arduino/communication) et [en blocs](../blocs/communication).
 - [Pile radio Bluetooth](../pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](./exemples/ble) : les exemples Bluetooth de la bibliothèque
 - [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/pin-mapping/edge-connector) : brochage complet

@@ -69,4 +69,5 @@ while True:
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/microphone) et [en Arduino](../../arduino/capteurs/microphone).
 - [Microphone en MicroPython](../../micropython/capteurs/microphone) : ce que vaut l'estimation, la fenêtre de mesure et le pilote IMP34DT05.

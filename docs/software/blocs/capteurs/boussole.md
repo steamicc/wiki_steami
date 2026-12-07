@@ -55,4 +55,5 @@ Le bloc **champ magnétique** donne la mesure en microteslas. Le champ terrestre
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/boussole) et [en Arduino](../../arduino/capteurs/boussole).
 - [Boussole en MicroPython](../../micropython/capteurs/boussole) : la carte tenue inclinée, le nord géographique et le pilote LIS2MDL.

@@ -61,4 +61,5 @@ Les autres choix du bloc **batterie** se lisent de la même façon. L'autonomie 
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/batterie) et [en Arduino](../../arduino/capteurs/batterie).
 - [Batterie en MicroPython](../../micropython/capteurs/batterie) : le pilote BQ27441.

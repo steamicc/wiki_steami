@@ -84,3 +84,7 @@ Exemples à essayer sur la carte : [Exemples BME280](../exemples/bme280).
 
 </Release>
 </ReleaseTabs>
+
+## Voir aussi
+
+- La même page [en Arduino](../../arduino/capteurs/environnement) et [en blocs](../../blocs/capteurs/environnement).

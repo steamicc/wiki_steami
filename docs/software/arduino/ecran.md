@@ -339,6 +339,7 @@ Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/ecran) et [en blocs](../blocs/ecran).
 - [Capteurs](./capteurs) : un programme minimal pour chaque capteur de la carte.
 - [Reconnaître la carte](./carte) : la reconnaissance de la release, les calibrations et les messages.
 - [Exemples STEAMI_BOARD](./exemples/steami-board) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une photo de l'écran.

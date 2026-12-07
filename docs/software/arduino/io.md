@@ -275,6 +275,7 @@ Pour un servomoteur, utiliser la bibliothèque `Servo` du cœur STM32duino. Elle
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/io) et [en blocs](../blocs/io).
 - [Premiers programmes](./premiers-programmes) : la LED RGB, les boutons et le buzzer
 - [Entrées et sorties en MicroPython](../micropython/io) : la page jumelle
 - [Communication](./communication) : bus I²C et SPI du connecteur edge, liaisons série

@@ -102,3 +102,7 @@ Le cap n'est fiable qu'après une calibration et loin des objets métalliques : 
 La classe `SteamiCompass` calcule le même cap, avec `headingFlatOnly()` du driver partagé, et lui applique d'elle-même la calibration `cm` de la zone de configuration du DAPLink. Un driver créé dans le programme, comme ci-dessus, ne reçoit pas cette calibration.
 
 Exemples à essayer sur la carte : [Exemples LIS2MDL](../exemples/lis2mdl).
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/boussole) et [en blocs](../../blocs/capteurs/boussole).

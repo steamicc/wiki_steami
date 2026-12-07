@@ -159,4 +159,5 @@ Une broche qui n'est reliée à rien donne une valeur qui flotte, autour de 1 V 
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/io) et [en Arduino](../arduino/io).
 - [Entrées et sorties en MicroPython](../micropython/io) : les boutons, la LED, le buzzer, les pads et les broches en détail.

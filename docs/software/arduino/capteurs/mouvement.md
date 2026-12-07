@@ -74,3 +74,7 @@ Les méthodes de lecture de ce driver remplissent une variable passée en param�
 Ce driver, créé dans le programme, ne reçoit pas la calibration `ca` : pour une accélération calibrée, utiliser `SteamiAccelerometer`.
 
 Exemples à essayer sur la carte : [Exemples ISM330DL](../exemples/ism330dl).
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/mouvement) et [en blocs](../../blocs/capteurs/mouvement).

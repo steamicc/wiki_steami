@@ -185,3 +185,7 @@ Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvo
 Dans l'Arduino IDE, les exemples du driver sont rangés dans **STeaMi → IM34DT05**, sans le P, pour des raisons historiques : un indicateur de niveau sonore (**SoundLevel**), un détecteur de claquements de mains qui allume ou éteint la LED (**ClapDetector**) et un accordeur (**FrequencyMeter**). Trois autres croquis viennent du dépôt arduino-steami-sample : un test où la carte écoute son propre buzzer (**BuzzerSelfTest**), un relevé du niveau dans un fichier du disque USB (**SoundLogger**) et un détecteur de voix (**VoiceActivityDetector**).
 
 Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05), qui expliquent aussi la conversion du son et son coût pour le processeur.
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/microphone) et [en blocs](../../blocs/capteurs/microphone).

@@ -333,6 +333,7 @@ Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
 
 ## Voir aussi
 
+- La même page [en Arduino](../arduino/ecran) et [en blocs](../blocs/ecran).
 - [Essayer le code sur la carte](./essayer) : le bouton **Essayer sur la carte**, et la section [Sur une V1c](./essayer#sur-une-v1c).
 - [Écran en Arduino](../arduino/ecran) : les mêmes widgets avec `SteamiScreen`, et la [correspondance entre MicroPython et Arduino](../arduino/ecran#de-micropython-à-arduino).
 - [Exemples STEAMI_SCREEN](./exemples/steami-screen) : les exemples de `steami_screen`, expliqués un par un.

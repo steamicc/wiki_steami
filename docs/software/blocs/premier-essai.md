@@ -10,12 +10,17 @@ Ce premier programme affiche la température sur l'écran de la carte et l'écri
 
 ## Ce qu'il faut
 
-- Chrome ou Edge sur ordinateur, et la page [vittascience.steami.cc](https://vittascience.steami.cc/steami/).
-- Une carte STeaMi et un câble USB de données.
+- une carte STeaMi ;
+- un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
+- un ordinateur avec **Chrome** ou **Edge**, et la page [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Avec un autre navigateur, voir [Sans Chrome ni Edge](#sans-chrome-ni-edge).
+
+Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
 ## 1. Brancher la carte
 
-Brancher la carte sur l'ordinateur. Elle s'allume et un lecteur nommé **STEAMI** apparaît, comme une clé USB.
+Brancher le câble USB sur le connecteur de la carte, à gauche de l'écran sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
+
+![Carte STeaMi V1c vue de dessus, branchée en USB : le câble arrive sur la gauche de la partie ronde](/img/software/arduino/essayer-exemple-00-carte.jpg)
 
 ## 2. Assembler le programme
 
@@ -36,7 +41,11 @@ Le programme, bloc par bloc :
 
 ## 3. Téléverser
 
-Cliquer sur **Téléverser**, en haut. Au premier essai, le navigateur demande quel appareil utiliser : choisir la carte STeaMi. Si la carte n'a pas encore MicroPython, le site propose de l'installer : voir [Installation](./installation).
+Cliquer sur **Téléverser**, en haut. La première fois, le navigateur ouvre une fenêtre qui liste les ports série. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
+
+![Fenêtre du navigateur « vittascience.steami.cc tente de se connecter à un port de série » : la liste contient STeaMi CMSIS-DAP (ttyACM0, ici sous Linux), avec les boutons Annuler et Connexion](/img/software/blocs/choix-port.png)
+
+Si la carte n'a pas encore MicroPython, ou une version ancienne, le site propose de l'installer : voir [Installation](./installation).
 
 La console affiche « Programme python envoyé avec succès dans la carte ! », puis l'écran de la carte montre la température :
 
@@ -97,7 +106,11 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 - **La console dit que la carte ne répond pas** : un autre logiciel (Thonny, mpremote, un autre onglet) utilise peut-être déjà la carte. Le fermer, appuyer sur le bouton Reset de la carte et recommencer.
 - **Rien ne change sur l'écran** : vérifier que le programme contient **actualiser l'écran** après les blocs qui dessinent.
 
+## Sans Chrome ni Edge
+
+Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Outils du site](./outils/#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny) ou [mpremote](../micropython/outils/mpremote).
+
 ## Voir aussi
 
-- [Premier essai en MicroPython](../micropython/premier-essai) et [en Arduino](../arduino/premier-essai).
+- La même page [en MicroPython](../micropython/premier-essai) et [en Arduino](../arduino/premier-essai).
 - [Écran](./ecran) : tous les blocs d'affichage.

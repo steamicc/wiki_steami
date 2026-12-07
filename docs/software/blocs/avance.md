@@ -49,4 +49,5 @@ Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du s
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/avance) et [en Arduino](../arduino/avance).
 - [MicroPython](../micropython/) : la bibliothèque `steami` et ses pilotes.

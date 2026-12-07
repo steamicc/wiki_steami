@@ -87,6 +87,7 @@ Le détail de chaque composant par langage est dans la [matrice de compatibilit�
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/) et [en blocs](../blocs/).
 - [Premiers pas](../getting-started) : découverte de la carte
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino

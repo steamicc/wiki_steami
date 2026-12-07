@@ -47,3 +47,7 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 - [`gesture_detection.py`](../exemples/vl53l1x#gesturedetection) allume ou éteint la LED bleue quand une main passe vite devant le capteur : plus près que 150 mm, puis au-delà de 250 mm en 600 ms au plus. Une main qui reste devant le capteur ne change rien. C'est l'équivalent du croquis Arduino [GestureDetection](../../arduino/exemples/vl53l1x#gesturedetection).
 
 Exemples à essayer sur la carte : [Exemples VL53L1X](../exemples/vl53l1x).
+
+## Voir aussi
+
+- La même page [en Arduino](../../arduino/capteurs/distance) et [en blocs](../../blocs/capteurs/distance).

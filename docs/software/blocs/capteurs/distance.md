@@ -76,4 +76,5 @@ while True:
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/distance) et [en Arduino](../../arduino/capteurs/distance).
 - [Distance en MicroPython](../../micropython/capteurs/distance) : la portée, les mesures non valables et le pilote VL53L1X.

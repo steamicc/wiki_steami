@@ -65,6 +65,7 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions) (is
 
 ## Voir aussi
 
+- La même page [en Arduino](../arduino/) et [en blocs](../blocs/).
 - [Premiers pas](../getting-started) : premier programme
 - [DAPLink](../daplink) : flash externe et config persistante
 - [Stockage](./stockage) : fichiers de la carte, fichier du disque USB, zone de configuration et calibrations

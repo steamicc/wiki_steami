@@ -79,3 +79,7 @@ Exemples à essayer sur la carte : [Exemples BME280](../exemples/bme280).
 </ReleaseTabs>
 
 Ces programmes créent leur propre driver : ils lisent la mesure du capteur sans la calibration de la zone de configuration du DAPLink. Pour une température calibrée, utiliser `SteamiTemperature` (voir plus haut).
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/environnement) et [en blocs](../../blocs/capteurs/environnement).

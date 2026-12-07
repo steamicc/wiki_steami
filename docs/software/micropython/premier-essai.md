@@ -32,7 +32,9 @@ Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au
 
 ## 1. Brancher la carte
 
-Brancher le câble USB sur la carte, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
+Brancher le câble USB sur le connecteur de la carte, à gauche de l'écran sur la photo, puis sur l'ordinateur. La carte s'allume, et un lecteur nommé **STEAMI** apparaît sur l'ordinateur : il n'y a pas besoin de l'ouvrir.
+
+![Carte STeaMi V1c vue de dessus, branchée en USB : le câble arrive sur la gauche de la partie ronde](/img/software/arduino/essayer-exemple-00-carte.jpg)
 
 ## 2. Lancer l'essai
 
@@ -108,3 +110,11 @@ La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où 
 - **Un encart propose de mettre à jour le DAPLink** : suivre les étapes affichées, ou cliquer sur **Plus tard**. Voir [Mise à jour du DAPLink](./essayer#mise-à-jour-du-daplink).
 
 Les autres cas sont décrits dans [Essayer le code sur la carte](./essayer#dépannage).
+
+## Sans Chrome ni Edge
+
+Firefox et Safari ne savent pas parler à la carte par USB. Le bouton **Essayer sur la carte** est alors remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote), qui envoient le programme à la carte depuis l'ordinateur. Voir [Sans Chrome ni Edge](./essayer#sans-chrome-ni-edge).
+
+## Voir aussi
+
+- La même page [en Arduino](../arduino/premier-essai) et [en blocs](../blocs/premier-essai).

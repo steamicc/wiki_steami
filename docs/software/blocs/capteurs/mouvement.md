@@ -66,4 +66,5 @@ while True:
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/mouvement) et [en Arduino](../../arduino/capteurs/mouvement).
 - [Mouvement en MicroPython](../../micropython/capteurs/mouvement) : les axes de la carte et le pilote ISM330DL.

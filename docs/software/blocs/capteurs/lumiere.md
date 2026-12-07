@@ -54,4 +54,5 @@ while True:
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/lumiere) et [en Arduino](../../arduino/capteurs/lumiere).
 - [Lumière, couleur et gestes en MicroPython](../../micropython/capteurs/lumiere) : les valeurs des gestes et le pilote APDS-9960.

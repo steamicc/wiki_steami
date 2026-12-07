@@ -45,3 +45,7 @@ Pour aller plus loin, la bibliothèque STeaMi fournit des exemples plus complets
 - [**Lumière, couleur et gestes**](./lumiere) : sur la V1a et la V1b seulement, la lumière, la couleur et les gestes de la main, puis le driver APDS-9960.
 - [**Batterie**](./batterie) : la charge, la tension, le courant, la capacité, la santé et le temps restant de la batterie, puis le driver BQ27441.
 - [**Microphone**](./microphone) : le niveau sonore, sa calibration, la fréquence dominante et les échantillons, puis le driver IMP34DT05.
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/) et [en blocs](../../blocs/capteurs/).
