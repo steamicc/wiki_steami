@@ -41,7 +41,7 @@ Chaque bloc devient un appel de méthode : **dessiner le titre** devient `steami
 
 En mode code, le texte se modifie à la main. Le site traduit alors le code en blocs : il y parvient pour le code qu'il sait produire, mais pas pour tout le Python. Une ligne sans bloc équivalent devient un bloc **Code non traduit**, qui garde la ligne telle quelle.
 
-Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre leur programme sur ce site, traduit de la même façon : voir [Tester sur Vittascience](../micropython/essayer#tester-sur-vittascience).
+Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre leur programme sur ce site, traduit de la même façon : voir [Tester sur Vittascience](../micropython/outils/vittascience#tester-sur-vittascience).
 
 ## Aller plus loin en MicroPython
 

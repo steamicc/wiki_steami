@@ -25,7 +25,7 @@ Cette page présente deux familles d'exemples :
 
 Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Un seul, [`weather_station.py`](#weather_station), écrit sur la carte : il ajoute ses mesures au fichier du disque USB. La page [Température, humidité, pression](../capteurs/environnement) donne la façon la plus simple de lire la pression, avec la classe `Pressure` de la couche `steami`, qui marche aussi sur une V1c ; ici, les exemples utilisent directement le driver du composant.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). `basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures ; les six autres tournent jusqu'à un clic sur **Arrêter**. `weather_station.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai)). `basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures ; les six autres tournent jusqu'à un clic sur **Arrêter**. `weather_station.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
 
 ## Le driver en bref
 

@@ -54,4 +54,4 @@ Les catégories suivantes (Logique, Boucles, Math, Texte, Variables, Listes, Fon
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/) et [en Arduino](../arduino/).
-- [Tester sur Vittascience](../micropython/essayer#tester-sur-vittascience) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.
+- [Tester sur Vittascience](../micropython/outils/vittascience#tester-sur-vittascience) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.

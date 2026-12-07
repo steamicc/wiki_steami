@@ -28,7 +28,13 @@ La programmation en blocs a sa propre section : [Blocs (Vittascience)](../../blo
 3. Cliquer sur **Téléverser** et choisir la carte STeaMi. Si la carte n'a pas MicroPython ou en a une version ancienne, le site propose de l'installer : voir [Installation](../../blocs/installation).
 4. Lire la sortie du programme dans la console, sous l'éditeur.
 
-Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre le programme de la page sur le site, traduit en blocs, avec le code à côté : voir [Tester sur Vittascience](../essayer#tester-sur-vittascience).
+## Tester sur Vittascience
+
+À côté de **Essayer sur la carte**, le bouton **Tester sur Vittascience** ouvre le programme dans un nouvel onglet, dans l'éditeur en ligne Vittascience, traduit en blocs : les blocs à gauche, le code Python à droite. Une ligne sans bloc équivalent devient un bloc **Code non traduit** qui garde le code tel quel. Le simulateur de Vittascience permet d'essayer le programme sans carte, dans n'importe quel navigateur ; il ne reproduit pas forcément tous les composants de la carte.
+
+Les fichiers annexes d'un programme (modules Python comme `show_lines.py` ou `servo.py`) l'accompagnent : ils n'apparaissent pas dans l'éditeur, mais le simulateur peut les importer, et le téléversement les copie sur la carte avec le programme. Un programme dont un fichier annexe n'est pas un module Python n'a pas ce bouton.
+
+Le programme s'ouvre dans la version de l'interface STeaMi de Vittascience en cours de développement, en attendant sa publication sur le site de Vittascience. Les modifications faites dans Vittascience ne changent pas le wiki.
 
 ## Voir aussi
 

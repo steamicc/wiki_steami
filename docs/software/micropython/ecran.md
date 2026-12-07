@@ -15,7 +15,7 @@ L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte
 
 `steami.Screen` offre toute l'interface de la bibliothèque [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : des formes et du texte en pixels, et des widgets qui se placent seuls sur l'écran rond (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages). Les drivers `ssd1327` et `gc9a01`, présentés [en fin de page](#avec-les-drivers-ssd1327-et-gc9a01), ne servent que pour ce que la classe n'offre pas.
 
-Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code sur la carte](./essayer)). Ce qui change sur une V1c, en particulier la police du texte, est résumé dans la section [Sur une V1c](./essayer#sur-une-v1c) de la page Essayer : cette page-ci ne le reprend que là où il change un programme.
+Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Installer MicroPython, si la carte le demande](./premier-essai#3-installer-micropython-si-la-carte-le-demande)). Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
 
 Les exemples de la bibliothèque `steami_screen` sont expliqués un par un sur la page [Exemples STEAMI_SCREEN](./exemples/steami-screen), avec un bouton pour les essayer sur la carte.
 
@@ -136,7 +136,29 @@ La police dépend de l'écran : des caractères de 8 × 8 pixels sur une V1a ou 
 - `screen.text_height(scale)` donne la hauteur d'une ligne : 8 × `scale` sur une V1a ou une V1b, 16 × `scale` sur une V1c. Pour empiler des lignes, s'en servir plutôt que d'un pas écrit en dur, qui ne serait juste que sur un des deux écrans ;
 - `screen.max_chars` donne le nombre de caractères qui tiennent dans la largeur à l'échelle 1 : 16 sur une V1a ou une V1b, 30 sur une V1c. Sur l'écran rond, seule la ligne du milieu est aussi large.
 
-Les lettres accentuées du français et le signe `°` s'affichent sur une V1c ; sur une V1a ou une V1b, une lettre accentuée devient sa lettre de base (`Été` s'affiche `Ete`) et `°` un petit rond. La section [Sur une V1c](./essayer#sur-une-v1c) de la page Essayer détaille ces différences, avec les autres caractères.
+Un programme qui empile ses lignes avec un pas fixe de 8 à 15 pixels les fait se chevaucher sur la V1c. Ce programme affiche chaque seconde la température de la carte sur deux lignes centrées : la seconde ligne est placée `h` pixels sous la première, `h` étant la hauteur d'une ligne que donne `text_height()`.
+
+```python run
+from time import sleep
+
+from steami import Screen, Temperature
+
+screen = Screen()
+temperature = Temperature()
+cx, cy = screen.center  # (120, 120) sur une V1c, (64, 64) sur une V1a ou une V1b
+h = screen.text_height()  # hauteur d'une ligne : 16 sur une V1c, 8 sur une V1a ou une V1b
+
+while True:
+    valeur = str(round(temperature.read(), 1)) + " °C"  # nan quand le capteur ne répond pas
+    screen.clear()
+    # text_width() compte 8 pixels par caractère, sur les deux écrans
+    screen.text("Température", at=(cx - screen.text_width("Température") // 2, cy - h))
+    screen.text(valeur, at=(cx - screen.text_width(valeur) // 2, cy))  # h pixels plus bas
+    screen.show()
+    sleep(1)
+```
+
+Les lettres accentuées du français et le signe `°` s'affichent sur une V1c ; sur une V1a ou une V1b, une lettre accentuée devient sa lettre de base (`Été` s'affiche `Ete`) et `°` un petit rond. Sur une V1c, tout autre caractère, comme `€`, s'affiche `?`.
 
 ## Les couleurs
 
@@ -448,7 +470,7 @@ Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/ecran) et [en blocs](../blocs/ecran).
-- [Essayer le code sur la carte](./essayer) : le bouton **Essayer sur la carte**, et la section [Sur une V1c](./essayer#sur-une-v1c).
+- [Premier essai pas à pas](./premier-essai) : le bouton **Essayer sur la carte**.
 - [Écran en Arduino](../arduino/ecran) : les mêmes widgets avec `SteamiScreen`, et la [correspondance entre MicroPython et Arduino](../arduino/ecran#de-micropython-à-arduino).
 - [Exemples STEAMI_SCREEN](./exemples/steami-screen) : les exemples de `steami_screen`, expliqués un par un.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.

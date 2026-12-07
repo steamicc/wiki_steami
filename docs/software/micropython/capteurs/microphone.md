@@ -14,7 +14,7 @@ import micropython from '@site/micropython.json';
 
 Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `Microphone` de la couche `steami` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Un module écrit en C, `_im34dt05`, convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05).
 
-Le module `_im34dt05` est intégré au firmware : si un programme s'arrête sur une classe `Microphone` inconnue, le firmware MicroPython de la carte est trop ancien, et copier les fichiers `.py` de la bibliothèque ne suffit pas. Le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Essayer le code sur la carte](../essayer)).
+Le module `_im34dt05` est intégré au firmware : si un programme s'arrête sur une classe `Microphone` inconnue, le firmware MicroPython de la carte est trop ancien, et copier les fichiers `.py` de la bibliothèque ne suffit pas. Le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../premier-essai)).
 
 Sur cette page :
 

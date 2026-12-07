@@ -55,7 +55,7 @@ Le module de bas niveau [`bluetooth`](https://docs.micropython.org/en/latest/lib
 
 ### La pile radio
 
-La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile radio installée à part. Sans elle, l'activation du Bluetooth échoue. Installer la pile **BLE HCI Layer** et vérifier la version installée avec `stm.rfcore_fw_version(1)` : voir [Pile radio Bluetooth](../pile-radio). Changer de firmware MicroPython ou [installer MicroPython depuis le wiki](./essayer#installation-de-micropython) n'efface pas la pile radio.
+La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile radio installée à part. Sans elle, l'activation du Bluetooth échoue. Installer la pile **BLE HCI Layer** et vérifier la version installée avec `stm.rfcore_fw_version(1)` : voir [Pile radio Bluetooth](../pile-radio). Changer de firmware MicroPython ou [installer MicroPython depuis le wiki](./premier-essai#3-installer-micropython-si-la-carte-le-demande) n'efface pas la pile radio.
 
 ### Chercher les appareils voisins
 
@@ -242,5 +242,5 @@ Le LPUART1 relie le STM32WB55 au DAPLink, qui le transmet à l'ordinateur par le
 - [Exemples BLE](./exemples/ble) : les exemples Bluetooth de la bibliothèque
 - [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/pin-mapping/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
-- [Essayer sur la carte](./essayer) : lancer les programmes de cette page depuis le navigateur
+- [Premier essai pas à pas](./premier-essai) : lancer les programmes de cette page depuis le navigateur
 - Documentation MicroPython : [`machine.I2C`](https://docs.micropython.org/en/latest/library/machine.I2C.html), [`machine.SPI`](https://docs.micropython.org/en/latest/library/machine.SPI.html), [`machine.UART`](https://docs.micropython.org/en/latest/library/machine.UART.html), [`bluetooth`](https://docs.micropython.org/en/latest/library/bluetooth.html)

@@ -24,7 +24,7 @@ Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossi
 
 Deux exemples ne font que lire : [`flash_info.py`](#flash_info) affiche ce que le DAPLink dit du fichier, et [`read_file.py`](#read_file) affiche son contenu. [`data_logger.py`](#data_logger) **ajoute des lignes** au fichier sans effacer les précédentes : une mesure toutes les 10 secondes. Deux exemples **renomment le fichier et l'effacent** avant d'y écrire : [`write_csv.py`](#write_csv), quatre lignes fixes dans **DATA.CSV**, et [`sensor_log.py`](#sensor_log), 200 lignes de mesures simulées dans **SENSORS.CSV**, dont il calcule ensuite les statistiques. Le dernier, [`erase_flash.py`](#erase_flash), **efface le fichier**, sans rien demander.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code MicroPython sur la carte](../essayer)). Seul `data_logger.py` ne s'arrête pas de lui-même : il tourne jusqu'à un clic sur **Arrêter**. Les quatre exemples qui modifient la carte, `data_logger.py`, `write_csv.py`, `sensor_log.py` et `erase_flash.py`, demandent une confirmation avant de se lancer.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai)). Seul `data_logger.py` ne s'arrête pas de lui-même : il tourne jusqu'à un clic sur **Arrêter**. Les quatre exemples qui modifient la carte, `data_logger.py`, `write_csv.py`, `sensor_log.py` et `erase_flash.py`, demandent une confirmation avant de se lancer.
 
 ## Le driver en bref
 

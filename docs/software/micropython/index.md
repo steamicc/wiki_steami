@@ -14,15 +14,14 @@ Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
 1. [**Installation**](./installation) : flasher le firmware MicroPython sur la carte STeaMi ; les drivers de la bibliothèque y sont déjà inclus.
 2. [**Premier essai pas à pas**](./premier-essai) : lancer un premier programme du wiki sur la carte depuis le navigateur, et lire ce qu'il affiche.
 3. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer par leurs broches, avec `machine.Pin`.
-4. [**Essayer sur la carte**](./essayer) : le bouton qui lance un programme du wiki sur la carte depuis la page, sans rien installer.
-5. [**Reconnaître la carte**](./carte) : comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche.
-6. [**Capteurs**](./capteurs) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone), avec la couche `steami` puis le pilote du composant.
-7. [**Écran**](./ecran) : dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c.
-8. [**Entrées et sorties**](./io) : boutons et D-PAD avec `steami.Buttons`, LED RGB avec `steami.Led`, buzzer, pads de l'expandeur avec `steami.Pad` et broches du connecteur edge (GPIO, ADC, PWM).
-9. [**Communication**](./communication) : Bluetooth, bus I2C et SPI, liaisons série (UART).
-10. [**Stockage**](./stockage) : fichiers de la carte, fichier du disque USB avec `steami.UsbFile`, zone de configuration et calibrations.
-11. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer.
-12. [**Activités**](./activites/) : les programmes de micropython-steami-sample (LED et servomoteur, son, jeux, consommation, Bluetooth, scénarios à plusieurs cartes, robot KS4034F) et les fiches pédagogiques du Wiki@LAB.
+4. [**Reconnaître la carte**](./carte) : comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche.
+5. [**Capteurs**](./capteurs) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone), avec la couche `steami` puis le pilote du composant.
+6. [**Écran**](./ecran) : dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c.
+7. [**Entrées et sorties**](./io) : boutons et D-PAD avec `steami.Buttons`, LED RGB avec `steami.Led`, buzzer, pads de l'expandeur avec `steami.Pad` et broches du connecteur edge (GPIO, ADC, PWM).
+8. [**Communication**](./communication) : Bluetooth, bus I2C et SPI, liaisons série (UART).
+9. [**Stockage**](./stockage) : fichiers de la carte, fichier du disque USB avec `steami.UsbFile`, zone de configuration et calibrations.
+10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer.
+11. [**Activités**](./activites/) : les programmes de micropython-steami-sample (LED et servomoteur, son, jeux, consommation, Bluetooth, scénarios à plusieurs cartes, robot KS4034F) et les fiches pédagogiques du Wiki@LAB.
 
 Pour aller plus loin :
 

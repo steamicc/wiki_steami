@@ -8,7 +8,7 @@ description: Faire clignoter la LED RGB, lire les boutons A, B et MENU et jouer 
 
 La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. Les trois programmes de cette page les pilotent par leurs broches, avec `machine.Pin`, sans driver de capteur.
 
-Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les lance depuis le navigateur (voir [Essayer le code sur la carte](./essayer)). Pour les lancer depuis l'ordinateur, voir [mpremote](./outils/mpremote) ou [Thonny](./outils/thonny).
+Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les lance depuis le navigateur (voir [Premier essai pas à pas](./premier-essai)). Pour les lancer depuis l'ordinateur, voir [mpremote](./outils/mpremote) ou [Thonny](./outils/thonny).
 
 ## Noms des broches
 
