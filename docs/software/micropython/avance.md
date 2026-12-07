@@ -398,6 +398,7 @@ Ce qu'il faut savoir :
 
 ## Voir aussi
 
+- La même page [en Arduino](../arduino/avance) et [en blocs](../blocs/avance).
 - [Essayer sur la carte](./essayer) : lancer les programmes de cette page depuis le wiki
 - [Conventions API des drivers](./conventions) : `power_off()`, lectures et réveil des capteurs
 - [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples

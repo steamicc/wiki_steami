@@ -55,5 +55,6 @@ Pour ne pas afficher ce 0 comme une vraie mesure, tester d'abord **la carte disp
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/carte) et [en Arduino](../arduino/carte).
 - [Reconnaître la carte en MicroPython](../micropython/carte) : ce que fait `Steami` et comment la carte est détectée.
 - [Révisions de la carte](../../hardware/revisions) : les différences entre V1a, V1b et V1c.

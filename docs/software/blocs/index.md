@@ -51,5 +51,5 @@ Les catégories suivantes (Logique, Boucles, Math, Texte, Variables, Listes, Fon
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/) et [en Arduino](../arduino/).
 - [Tester sur Vittascience](../micropython/essayer#tester-sur-vittascience) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.
-- [MicroPython](../micropython/) et [Arduino](../arduino/) : les deux autres façons de programmer la carte.

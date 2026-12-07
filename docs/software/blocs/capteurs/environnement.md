@@ -75,4 +75,5 @@ while True:
 
 ## Voir aussi
 
+- La même page [en MicroPython](../../micropython/capteurs/environnement) et [en Arduino](../../arduino/capteurs/environnement).
 - [Température, humidité, pression en MicroPython](../../micropython/capteurs/environnement) : les pilotes BME280, WSEN-HIDS et WSEN-PADS.

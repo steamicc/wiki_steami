@@ -119,3 +119,7 @@ Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : 
 - [Capteurs](./capteurs) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
 - [Écran](./ecran) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
 - [Conventions de l'API](./conventions) : ce que les drivers ont en commun.
+
+## Voir aussi
+
+- La même page [en MicroPython](../micropython/installation) et [en blocs](../blocs/installation).

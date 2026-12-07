@@ -42,4 +42,4 @@ Les autres sous-catégories de **Capteurs** (Gaz, Météo, Son et lumière, Dist
 
 ## Voir aussi
 
-- [Capteurs en MicroPython](../../micropython/capteurs/) et [en Arduino](../../arduino/capteurs/).
+- La même page [en MicroPython](../../micropython/capteurs/) et [en Arduino](../../arduino/capteurs/).

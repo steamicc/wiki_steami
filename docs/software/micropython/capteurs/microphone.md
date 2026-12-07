@@ -190,3 +190,7 @@ Cinq autres exemples du pilote sont les portages de croquis Arduino de même nom
 - [`sound_logger.py`](../exemples/imp34dt05#soundlogger) **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage#le-fichier-du-disque-usb), et **en efface le contenu (le nom reste) si le bouton A est tenu enfoncé au démarrage** (`Bouton A tenu : effacement du fichier...`). Il nomme d'abord le fichier `SOUND.CSV` s'il n'a pas encore de nom, sinon il garde le nom déjà donné ; sans A, il garde aussi le contenu et écrit à la suite. Dans un fichier vide, il écrit d'abord l'en-tête `seconds,leq_db_spl,max_db_spl,peak`, puis, toutes les 10 secondes, une ligne de valeurs : le niveau moyen et le niveau le plus fort de la période, en dB SPL estimés, et le plus fort échantillon. La LED bleue s'allume pendant chaque écriture ; débrancher puis rebrancher la carte pour voir les lignes dans le fichier.
 
 Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05).
+
+## Voir aussi
+
+- La même page [en Arduino](../../arduino/capteurs/microphone) et [en blocs](../../blocs/capteurs/microphone).

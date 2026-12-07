@@ -49,5 +49,5 @@ MicroPython v0.63.11 on 2026-12-07; STEAM32-WB55 with STM32WB55RGV6
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/installation) et [en Arduino](../arduino/installation).
 - [Premier essai pas à pas](./premier-essai) : le premier programme en blocs.
-- [Installation en MicroPython](../micropython/installation) et [en Arduino](../arduino/installation).

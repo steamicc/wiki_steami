@@ -65,4 +65,5 @@ La zone de configuration garde les réglages de la carte, comme la calibration d
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/stockage) et [en Arduino](../arduino/stockage).
 - [Stockage en MicroPython](../micropython/stockage) : les fichiers de la carte, `UsbFile`, la zone de configuration et les calibrations.

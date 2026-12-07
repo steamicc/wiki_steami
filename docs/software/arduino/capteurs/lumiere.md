@@ -73,3 +73,7 @@ La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a �
 
 </Release>
 </ReleaseTabs>
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/lumiere) et [en blocs](../../blocs/capteurs/lumiere).

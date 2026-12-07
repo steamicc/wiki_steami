@@ -346,3 +346,7 @@ void loop() {}
 - [Écran](./ecran) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
 - [Conventions de l'API](./conventions) : ce que les drivers ont en commun.
 - Le [README de SteamiBoard](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_board/README.md), dans le dépôt arduino-steami-lib, liste toutes les méthodes de `Steami` et des classes par fonction.
+
+## Voir aussi
+
+- La même page [en MicroPython](../micropython/carte) et [en blocs](../blocs/carte).

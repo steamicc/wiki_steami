@@ -346,6 +346,7 @@ Les autres broches du connecteur n'ont pas de canal de timer : `PWM(Pin("P0"))` 
 
 ## Voir aussi
 
+- La même page [en Arduino](../arduino/io) et [en blocs](../blocs/io).
 - [Premiers programmes](../arduino/premiers-programmes) : la LED RGB, les boutons et le buzzer en Arduino
 - [Sujets avancés](./avance#timers-et-interruptions) : timers, interruptions de broche et règles des callbacks
 - [Écran](./ecran) : afficher l'état des boutons ou une mesure

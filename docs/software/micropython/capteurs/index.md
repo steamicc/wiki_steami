@@ -138,6 +138,7 @@ Les programmes des pilotes, tirés des exemples de la bibliothèque, sont donné
 
 ## Voir aussi
 
+- La même page [en Arduino](../../arduino/capteurs/) et [en blocs](../../blocs/capteurs/).
 - [Capteurs en Arduino](../../arduino/capteurs) : les mêmes fonctions avec la bibliothèque Arduino STeaMi
 - [Révisions de la carte](/docs/hardware/revisions) : les composants de chaque release
 - [Conventions API des drivers](../conventions) : la forme commune des pilotes

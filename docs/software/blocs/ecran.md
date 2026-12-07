@@ -211,5 +211,5 @@ steami_screen.show()
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/ecran) et [en Arduino](../arduino/ecran).
 - [Écran en MicroPython](../micropython/ecran) : `steami.Screen`, les couleurs, les performances et les pilotes des écrans.
-- [Écran en Arduino](../arduino/ecran).

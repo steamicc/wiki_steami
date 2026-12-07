@@ -80,5 +80,6 @@ while True:
 
 ## Voir aussi
 
+- La même page [en MicroPython](../micropython/communication) et [en Arduino](../arduino/communication).
 - [Communication en MicroPython](../micropython/communication) : la pile radio, les bus I2C et SPI, les liaisons série.
 - [Activités Bluetooth en MicroPython](../micropython/activites/bluetooth).

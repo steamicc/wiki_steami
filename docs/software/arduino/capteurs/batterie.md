@@ -59,3 +59,7 @@ Composant BQ27441, présent sur toutes les releases. Driver : bibliothèque STea
 Sans batterie branchée, la jauge ne répond pas et ce programme affiche « BQ27441 non détecté ». Brancher la batterie, puis appuyer sur le bouton Reset de la carte.
 
 Exemples à essayer sur la carte : [Exemples BQ27441](../exemples/bq27441).
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/capteurs/batterie) et [en blocs](../../blocs/capteurs/batterie).

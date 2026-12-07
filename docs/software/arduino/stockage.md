@@ -185,3 +185,7 @@ Les classes de mesure (`SteamiTemperature`, `SteamiAccelerometer`, `SteamiMagnet
 Sans zone de configuration, ou sans calibration pour un composant, les mesures ne changent pas. Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire())`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de mesure, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
 Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](./exemples/daplink-bridge), [Exemples DAPLINK_FLASH](./exemples/daplink-flash) et [Exemples STEAMI_CONFIG](./exemples/steami-config).
+
+## Voir aussi
+
+- La même page [en MicroPython](../micropython/stockage) et [en blocs](../blocs/stockage).

@@ -81,3 +81,7 @@ Firefox et Safari ne savent pas parler à la carte par USB. Le bouton est alors 
 ![Encadré de l'exemple dans un navigateur sans WebUSB : seulement le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-06-sans-webusb.png)
 
 Glisser le fichier sur le lecteur **STEAMI** : la carte redémarre et exécute l'exemple. La page ne peut pas afficher la console dans ce cas : pour lire ce qu'écrit l'exemple, ouvrir le moniteur série de l'Arduino IDE à 115200 bauds.
+
+## Voir aussi
+
+- La même page [en MicroPython](../micropython/premier-essai) et [en blocs](../blocs/premier-essai).

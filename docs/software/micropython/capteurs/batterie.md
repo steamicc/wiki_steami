@@ -53,3 +53,7 @@ Trois autres programmes surveillent la batterie avec le pilote (ils sont dans le
 - [`battery_logger.py`](../exemples/bq27441#battery_logger) **modifie la carte** : il nomme `BATTERY.CSV` le [fichier du disque USB](../stockage#le-fichier-du-disque-usb) et y ajoute une ligne par minute, après le contenu déjà présent, pour suivre la durée d'une charge. Chaque ligne donne les secondes depuis le démarrage, la tension en mV, la charge en %, le courant moyen en mA et la capacité restante en mAh. Lancer la carte sur batterie, câble USB débranché. Pour lire le fichier, débrancher aussi la batterie, qui garde le DAPLink alimenté, puis brancher le câble USB : sans batterie, la jauge ne répond pas et le programme s'arrête sans rien écrire. Avec `EFFACER_AU_DEMARRAGE = True`, il efface d'abord tout le fichier.
 
 Exemples à essayer sur la carte : [Exemples BQ27441](../exemples/bq27441).
+
+## Voir aussi
+
+- La même page [en Arduino](../../arduino/capteurs/batterie) et [en blocs](../../blocs/capteurs/batterie).

@@ -53,3 +53,7 @@ Le pilote règle l'accéléromètre sur ±2 g et le gyroscope sur ±250 °/s ; `
 Le jeu [`falling_blocks.py`](../exemples/ism330dl#fallingblocks) fait tomber des pièces de quatre carrés dans une grille de 10 × 20 cases : pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score, le niveau, le nombre de lignes et la pièce suivante. A lance la partie, et B en relance une quand l'écran affiche « GAME » et « OVER » en fin de partie.
 
 Exemples à essayer sur la carte : [Exemples ISM330DL](../exemples/ism330dl).
+
+## Voir aussi
+
+- La même page [en Arduino](../../arduino/capteurs/mouvement) et [en blocs](../../blocs/capteurs/mouvement).

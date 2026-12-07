@@ -94,3 +94,7 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 `magnetic_field_ut()` donne le champ en µT, sans retirer le champ propre de la carte. Pour un cap, le pilote offre `calibrate_minmax_3d()` (tourner la carte dans tous les sens pendant la mesure), puis `heading_flat_only()`, qui suit la même convention que `Compass.heading()` : 0° quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord. `direction_label(cap)` donne l'une des huit directions. `heading_with_tilt_compensation(lire_accel)` donne le même cap corrigé de l'inclinaison, avec une fonction qui renvoie l'accélération de l'ISM330DL en g ; il demande `calibrate_minmax_3d()`, pas `calibrate_minmax_2d()` (exemple [`tilt_compensated_heading.py`](../exemples/lis2mdl#tiltcompensatedheading)). Les exemples comprennent un détecteur de métal ([`metal_detector.py`](../exemples/lis2mdl#metaldetector)) et un capteur d'ouverture de porte avec un aimant ([`door_sensor.py`](../exemples/lis2mdl#doorsensor)).
 
 Exemples à essayer sur la carte : [Exemples LIS2MDL](../exemples/lis2mdl).
+
+## Voir aussi
+
+- La même page [en Arduino](../../arduino/capteurs/boussole) et [en blocs](../../blocs/capteurs/boussole).
