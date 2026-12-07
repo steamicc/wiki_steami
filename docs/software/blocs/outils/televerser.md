@@ -15,7 +15,7 @@ Le bouton **Téléverser**, en haut au centre, envoie le programme à la carte e
 3. écrit le programme dans le fichier `main.py` de la carte ;
 4. le lance, et la console affiche « Programme python envoyé avec succès dans la carte ! ».
 
-Un téléversement prend environ trois secondes. Le programme reste dans la carte : il repart à chaque démarrage, même sans ordinateur. Le détail des étapes est dans [Comment fonctionne Vittascience](../fonctionnement#ce-que-fait-téléverser).
+Un téléversement prend environ trois secondes. Le programme reste dans la carte : il repart à chaque démarrage, même sans ordinateur. Le détail des étapes est dans [Comment fonctionne Vittascience](./fonctionnement#ce-que-fait-téléverser).
 
 ## Le menu de Téléverser
 
