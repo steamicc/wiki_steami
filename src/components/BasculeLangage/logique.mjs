@@ -1,21 +1,27 @@
-// Logique pure du sélecteur MicroPython | Arduino : à partir de l'adresse de la
-// page courante et de son ancre, trouver l'adresse de la page jumelle dans
-// l'autre langage. Les données (src/data/jumelles.json) sont écrites au build
-// par scripts/parite.mjs : { "<page>": { jumelle: "<adresse>", ancres: [...] } }.
+// Logique pure du sélecteur MicroPython | Arduino | Blocs : à partir de l'adresse
+// de la page courante et de son ancre, trouver l'adresse de ses pages jumelles
+// dans les autres langages. Les données (src/data/jumelles.json) sont écrites
+// au build par scripts/parite.mjs :
+// { "<page>": { "<langage>": { url: "<adresse>", ancres: [...] }, ... } },
+// une clé par autre langage qui a une page au même chemin.
 
 export const LANGAGES = [
   { id: 'micropython', libelle: 'MicroPython' },
   { id: 'arduino', libelle: 'Arduino' },
+  { id: 'blocs', libelle: 'Blocs' },
 ];
+
+const IDS = LANGAGES.map((l) => l.id).join('|');
+const ARBRE = new RegExp(`^/docs/software/(${IDS})(?:/|$)`);
 
 /** Adresse sans barre finale (sauf la racine). */
 export function normaliserChemin(chemin) {
   return chemin.length > 1 ? chemin.replace(/\/+$/, '') : chemin;
 }
 
-/** Langage de la page (« micropython », « arduino ») ou null hors des deux arbres. */
+/** Langage de la page (« micropython », « arduino », « blocs ») ou null hors des trois arbres. */
 export function langageDe(chemin) {
-  const m = normaliserChemin(chemin).match(/^\/docs\/software\/(micropython|arduino)(?:\/|$)/);
+  const m = normaliserChemin(chemin).match(ARBRE);
   return m ? m[1] : null;
 }
 
@@ -30,16 +36,27 @@ function lireAncre(ancre) {
 }
 
 /**
- * Cible du sélecteur : { langage, url } de la jumelle, l'ancre gardée seulement
- * si la jumelle a exactement ce même identifiant de titre ; null sans jumelle.
+ * Entrées du sélecteur, une par langage dans l'ordre de LANGAGES :
+ * { langage, libelle, courant, url }. `url` vaut null pour la page courante et
+ * pour un langage sans jumelle (option grisée). L'ancre est gardée seulement si
+ * la jumelle a exactement ce même identifiant de titre. null si la page n'est
+ * dans aucun des trois arbres ou n'a aucune jumelle.
  */
-export function cible(cheminCourant, ancre, donnees) {
-  if (!donnees || !langageDe(cheminCourant)) return null;
+export function cibles(cheminCourant, ancre, donnees) {
+  const courant = langageDe(cheminCourant);
+  if (!donnees || !courant) return null;
   const entree = donnees[normaliserChemin(cheminCourant)];
   if (!entree) return null;
-  const langage = langageDe(entree.jumelle);
-  if (!langage) return null;
   const id = lireAncre(ancre);
-  const url = id && entree.ancres.includes(id) ? `${entree.jumelle}#${id}` : entree.jumelle;
-  return { langage, url };
+  let jumelles = 0;
+  const resultat = LANGAGES.map(({ id: langage, libelle }) => {
+    const j = langage === courant ? null : entree[langage];
+    let url = null;
+    if (j && langageDe(j.url) === langage) {
+      url = id && (j.ancres || []).includes(id) ? `${j.url}#${id}` : j.url;
+      jumelles += 1;
+    }
+    return { langage, libelle, courant: langage === courant, url };
+  });
+  return jumelles ? resultat : null;
 }

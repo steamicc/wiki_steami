@@ -255,11 +255,10 @@ test('le script entier sort en 0 avec des écarts et écrit ses sorties', () => 
 
   const jumelles = JSON.parse(fs.readFileSync(path.join(site, 'src/data/jumelles.json'), 'utf-8'));
   assert.deepEqual(jumelles['/docs/software/micropython/capteurs/boussole'], {
-    jumelle: '/docs/software/arduino/capteurs/boussole',
-    ancres: ['carte-tenue-inclinée'],
+    arduino: { url: '/docs/software/arduino/capteurs/boussole', ancres: ['carte-tenue-inclinée'] },
   });
   assert.equal(
-    jumelles['/docs/software/arduino/capteurs/boussole'].jumelle,
+    jumelles['/docs/software/arduino/capteurs/boussole'].micropython.url,
     '/docs/software/micropython/capteurs/boussole',
   );
   assert.equal(jumelles['/docs/software/micropython/seule'], undefined);
@@ -277,11 +276,65 @@ test('les pages index donnent l’adresse du dossier', () => {
   const r = spawnSync(process.execPath, [SCRIPT, '--site', site], { encoding: 'utf-8' });
   assert.equal(r.status, 0, r.stderr);
   const jumelles = JSON.parse(fs.readFileSync(path.join(site, 'src/data/jumelles.json'), 'utf-8'));
-  assert.equal(jumelles['/docs/software/micropython'].jumelle, '/docs/software/arduino');
+  assert.equal(jumelles['/docs/software/micropython'].arduino.url, '/docs/software/arduino');
   assert.equal(
-    jumelles['/docs/software/arduino/capteurs'].jumelle,
+    jumelles['/docs/software/arduino/capteurs'].micropython.url,
     '/docs/software/micropython/capteurs',
   );
+});
+
+test('les pages blocs/ sont reliées à leurs jumelles des deux autres langages', () => {
+  const site = arbre({
+    'docs/software/micropython/capteurs/distance.md': '# Distance\n\n## Lire la distance\n',
+    'docs/software/arduino/capteurs/distance.md': '# Distance\n\n## Lire la distance\n',
+    'docs/software/blocs/capteurs/distance.md':
+      '# Distance\n\n## Lire la distance\n\n## Seulement en blocs\n',
+    // Jumelle seulement en blocs : MicroPython y gagne une entrée, Arduino non.
+    'docs/software/micropython/ecran.md': '# Écran\n',
+    'docs/software/blocs/ecran.md': '# Écran\n\n## Les blocs\n',
+    'docs/software/blocs/seule.md': '# Seule\n',
+    // jumelle: aucune ne vaut que pour la paire MicroPython / Arduino.
+    'docs/software/micropython/essayer.md': '---\njumelle: aucune\n---\n\n# Essayer\n',
+    'docs/software/blocs/essayer.md': '# Essayer\n',
+    'docs/software/micropython/conventions.md': '# Conventions\n',
+  });
+  const r = spawnSync(process.execPath, [SCRIPT, '--site', site], { encoding: 'utf-8' });
+  assert.equal(r.status, 0, r.stderr);
+  const jumelles = JSON.parse(fs.readFileSync(path.join(site, 'src/data/jumelles.json'), 'utf-8'));
+
+  assert.deepEqual(jumelles['/docs/software/blocs/capteurs/distance'], {
+    micropython: {
+      url: '/docs/software/micropython/capteurs/distance',
+      ancres: ['lire-la-distance'],
+    },
+    arduino: { url: '/docs/software/arduino/capteurs/distance', ancres: ['lire-la-distance'] },
+  });
+  assert.deepEqual(Object.keys(jumelles['/docs/software/micropython/capteurs/distance']), [
+    'arduino',
+    'blocs',
+  ]);
+  assert.deepEqual(jumelles['/docs/software/micropython/capteurs/distance'].blocs.ancres, [
+    'lire-la-distance',
+    'seulement-en-blocs',
+  ]);
+  assert.deepEqual(jumelles['/docs/software/micropython/ecran'], {
+    blocs: { url: '/docs/software/blocs/ecran', ancres: ['les-blocs'] },
+  });
+  assert.deepEqual(Object.keys(jumelles['/docs/software/blocs/ecran']), ['micropython']);
+  assert.equal(jumelles['/docs/software/blocs/seule'], undefined);
+  assert.deepEqual(jumelles['/docs/software/micropython/essayer'], {
+    blocs: { url: '/docs/software/blocs/essayer', ancres: [] },
+  });
+  assert.equal(jumelles['/docs/software/micropython/conventions'], undefined);
+
+  const page = fs.readFileSync(path.join(site, 'docs/software/parite.md'), 'utf-8');
+  assert.match(page, /## Blocs/);
+  assert.match(page, /avec une jumelle en blocs : 3 sur 4\./);
+  assert.match(
+    page,
+    /### Sans jumelle en blocs\n\n- \[conventions\.md\]\(\.\/micropython\/conventions\.md\)/,
+  );
+  assert.match(page, /### Seulement en blocs\n\n- \[seule\.md\]\(\.\/blocs\/seule\.md\)/);
 });
 
 test('comparerFonctions lit les appels imbriqués', () => {
@@ -405,7 +458,7 @@ test('une erreur d’écriture du résumé garde jumelles.json', () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stderr, /\[parite\] résumé non écrit/);
   const jumelles = JSON.parse(fs.readFileSync(path.join(site, 'src/data/jumelles.json'), 'utf-8'));
-  assert.equal(jumelles['/docs/software/micropython/x'].jumelle, '/docs/software/arduino/x');
+  assert.equal(jumelles['/docs/software/micropython/x'].arduino.url, '/docs/software/arduino/x');
 });
 
 test('sans ses dépendances, le script sort en 0, écrit les secours et une annotation', () => {

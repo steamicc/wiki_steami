@@ -34,3 +34,8 @@ a.option:focus-visible {
   background: var(--ifm-color-primary);
   font-weight: var(--ifm-font-weight-semibold);
 }
+
+.absent {
+  color: var(--ifm-color-emphasis-500);
+  cursor: default;
+}

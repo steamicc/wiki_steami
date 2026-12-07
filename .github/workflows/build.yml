@@ -97,7 +97,7 @@ jobs:
           EXIGER_BUILD: '1'
         run: node --test scripts/redirections-build.test.mjs
 
-      # Données du sélecteur MicroPython | Arduino (src/data/jumelles.json, écrit
+      # Données du sélecteur MicroPython | Arduino | Blocs (src/data/jumelles.json, écrit
       # par le prebuild) : chaque jumelle et chaque ancre existent dans build/.
       # Le test est sauté dans test:js (build/ et jumelles.json absents à ce
       # moment-là) ; ici, EXIGER_BUILD=1 refuse qu'il soit sauté.

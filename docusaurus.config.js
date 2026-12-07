@@ -57,7 +57,7 @@ const config = {
       // Redirections permanentes des pages déplacées : ne jamais en retirer une.
       { redirects: require('./redirections') },
     ],
-    // Données du sélecteur MicroPython | Arduino, vides sans le prebuild.
+    // Données du sélecteur MicroPython | Arduino | Blocs, vides sans le prebuild.
     './plugins/jumelles',
     './plugins/croquis-ble',
   ],
