@@ -31,6 +31,16 @@ Sur cette page :
 
 **Dossier** : <LienSample id="ecran/premier-programme" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 `Screen()` ne touche pas au matériel. `begin()` reconnaît la release, démarre l'écran et réserve en mémoire vive l'image dans laquelle le programme dessine ; si le programme ne l'appelle pas, le premier dessin le fait. Toutes les instances de `Screen` dessinent sur le même écran.
 
 Le dessin se fait dans cette image, et rien n'apparaît avant l'appel à `show()`, qui l'envoie en entier à l'écran. Ce qui dépasse de l'écran est coupé, sans erreur. `clear()` remplit l'image de noir, ou d'une autre couleur passée en argument, et les fonctions dessinent dans l'ordre des appels : un dessin plus tardif passe par-dessus les précédents.
@@ -75,6 +85,16 @@ Les widgets et le texte placé à une position cardinale sont conçus pour l'éc
 
 **Dossier** : <LienSample id="ecran/formes" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque blanc plein et un petit carré blanc plein en bas à droite](/img/software/micropython/jumelles/ecran-formes-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 Les fonctions de dessin, en pixels réels :
 
 - `pixel(x, y, couleur)` allume un pixel ;
@@ -94,6 +114,16 @@ L'exemple [drawing_demo.py](./exemples/steami-screen#drawing) dessine la même s
 ```
 
 **Dossier** : <LienSample id="ecran/texte" />.
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en bas](/img/software/micropython/jumelles/ecran-texte-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `text(texte, at, color, scale)` écrit un texte, blanc à l'échelle 1 par défaut. `at` prend deux formes :
 
@@ -159,6 +189,16 @@ Pour afficher une mesure sans calculer de coordonnées, `Screen` place elle-mêm
 
 **Dossier** : <LienSample id="ecran/humidite" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Humidité en titre, 25.2 % au centre, une barre remplie au quart et BME280 en bas](/img/software/micropython/jumelles/ecran-humidite-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 Chaque tour refait toute l'image : `clear()` la remplit de noir, les widgets dessinent dans l'ordre des appels, puis `show()` l'envoie à l'écran. Les widgets sont détaillés [plus bas](#les-widgets). Sans mesure, `value()` écrit `--` et la barre reste vide.
 
 ## Les widgets
@@ -170,6 +210,16 @@ Les widgets calculent leur place à partir de la taille de l'écran : le même a
 ```python file=.external/micropython-steami-lib/lib/steami_screen/examples/comfort_bar_demo.py
 
 ```
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Temp en titre, TEMP au-dessus de 25.6 C, une barre remplie aux deux tiers](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 Ce programme affiche la température de la carte, lue par `steami.Temperature` (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b), avec une barre qui se remplit jusqu'à 40 °C. Il est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen#screentemperature).
 
@@ -188,6 +238,16 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 
 **Dossier** : <LienSample id="ecran/jauge" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 25.1 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 `gauge(v, min_val=0, max_val=100)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé. Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min_val` et `max_val`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche, et `nan` laisse l'anneau vide. `arc_width` règle l'épaisseur de l'anneau, en pixels réels.
 
 `gauge()` n'écrit ni la valeur ni son unité : appeler `value()` et `title()` après lui, pour que le texte passe par-dessus l'anneau. L'exemple [gauge_demo.py](./exemples/steami-screen#screengauge) change la couleur et l'épaisseur de la jauge selon la distance. L'exemple [sound_level_demo.py](./exemples/steami-screen#screensoundlevel) fait de la jauge un sonomètre, avec la classe `Microphone` (voir [Microphone](./capteurs/microphone)) : l'anneau va de 30 à 100 dB et passe au rouge au-dessus de 85 dB.
@@ -199,6 +259,16 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 ```
 
 **Dossier** : <LienSample id="ecran/graphe" />.
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Pression en titre, 1016 au-dessus d'un graphe gradué 950, 1k et 1050 avec une courbe plate, BME280 en bas](/img/software/micropython/jumelles/ecran-graphe-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `graph(liste, min_val=0, max_val=100)` dessine un cadre avec ses bornes et une ligne pointillée au milieu, puis la courbe des valeurs de la liste, de la plus ancienne, à gauche, à la plus récente, à droite. Une valeur `nan` laisse un trou ; avec moins de deux valeurs, le cadre s'affiche sans courbe. Le programme garde lui-même la liste des dernières mesures : `pop(0)` fait oublier la plus ancienne.
 
@@ -214,6 +284,16 @@ Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, a
 
 **Dossier** : <LienSample id="ecran/menu" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 `menu(liste, selected=i)` écrit les éléments un par ligne, en gris ; l'élément d'indice `i` s'écrit en blanc, précédé de `>`, sur une barre gris foncé. L'écran de 128 pixels montre 6 lignes, celui de 240 en montre 5 : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
 
 Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus par `was_pressed()` de `steami.Buttons` ; au-dessus du premier élément, elle revient au dernier. L'exemple [ddap_menu.py](./exemples/steami-screen#screenmenu) fait de même en lisant le D-PAD avec le driver `MCP23009E`.
@@ -225,6 +305,16 @@ Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus
 ```
 
 **Dossier** : <LienSample id="ecran/boussole" />.
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `compass(cap)` dessine une rose des vents qui remplit l'écran, avec les lettres `N`, `E`, `S` et `W` et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB), en degrés comptés depuis le nord dans le sens des aiguilles d'une montre : 0° quand le haut de l'écran pointe vers le nord. C'est ce que donne `heading()` de `steami.Compass`. Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `nan` dessine la rose sans aiguille.
 
@@ -238,6 +328,16 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 
 **Dossier** : <LienSample id="ecran/montre" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles vers 14 h 30](/img/software/micropython/jumelles/ecran-montre-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 `watch(heures, minutes, secondes)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes et une trotteuse. Ce programme part d'une heure écrite à la main et compte les secondes depuis son démarrage. L'exemple [watch.py](./exemples/steami-screen#screenwatch) lit à la place l'horloge interne de la carte (`machine.RTC`), qui doit avoir été mise à l'heure.
 
 ### Visages
@@ -245,6 +345,16 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 ```python file=.external/micropython-steami-lib/lib/steami_screen/examples/face_gallery.py
 
 ```
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : un visage souriant en gros carrés blancs, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 `face(nom)` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`LIGHT`) par défaut. Six visages sont intégrés : `"happy"`, `"sad"`, `"surprised"`, `"sleeping"`, `"angry"` et `"love"` (un cœur). Avec `compact=True`, le visage est plus petit et un peu remonté, pour laisser la place à un titre et à un sous-titre. Le programme ci-dessus est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen#screenfaces).
 
@@ -311,6 +421,10 @@ Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327).
 ```python file=.external/micropython-steami-lib/lib/gc9a01/examples/palette.py
 
 ```
+
+**À l'écran** :
+
+![Photo de l'écran rond d'une V1c : Palette en titre, une grille de 16 cases numérotées de 0 à 15, du noir et des gris aux couleurs vives](/img/software/micropython/jumelles/ecran-palette-v1c.png)
 
 Créer l'objet ne touche ni aux broches ni au bus : `init()` démarre l'écran et l'efface. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `rect`, `fill_rect`, `text`, `blit`, et toutes les méthodes de `display.framebuf`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont les indices de la palette, de 0 à 15, et non des triplets : ce programme les affiche toutes. `text()` écrit avec la police de 8 × 8 pixels de `framebuf`, sans accents. `power_off()` et `power_on()` éteignent et rallument l'écran ; le rétroéclairage reste toujours allumé. Ce programme est expliqué dans [Exemples GC9A01](./exemples/gc9a01#color_palette).
 

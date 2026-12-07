@@ -3,6 +3,8 @@ title: Microphone
 sidebar_position: 7
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 import TOCInline from '@theme/TOCInline';
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import exemplesArduino from '@site/exemples-arduino.json';
@@ -30,6 +32,16 @@ Sur cette page :
 ```
 
 <EssayerExemple id="microphone/sonometre" source="sample" />
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.2 dB SPL au centre](/img/software/arduino/jumelles/microphone-sonometre-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 Ce programme est un sonomètre : à chaque fenêtre de 200 ms, il écrit le niveau sonore estimé sur le moniteur série, dans une ligne comme `Niveau : 52.3 dB SPL`, et l'affiche sur l'écran, en grands chiffres, sous le titre `Son`, avec une jauge ronde de 30 à 100 dB SPL. Sans mesure, l'écran écrit `--` à la place du nombre. L'écran est démarré avant le microphone (voir [Afficher le niveau sur l'écran](#afficher-le-niveau-sur-lécran)). Si le microphone n'envoie aucun son, le programme écrit `Microphone non détecté`, après le message de la bibliothèque décrit plus bas, et s'arrête.
 
@@ -165,6 +177,16 @@ Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque ST
 ```
 
 <EssayerExemple id="microphone/driver-imp34dt05" source="sample" />
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.8 dB SPL au centre](/img/software/arduino/jumelles/microphone-driver-imp34dt05-v1c.png)
+
+</Release>
+</ReleaseTabs>
 
 Ce programme fait le même sonomètre que celui du haut de la page, mais crée son propre driver, sans `Steami.wire()`. Si aucun son n'arrive, il écrit `IMP34DT05 non détecté` et s'arrête, sans message de la bibliothèque. Sinon, il règle la fenêtre à 200 ms avec `setLevelWindowMs(200)`, et lit le niveau estimé de chaque fenêtre terminée avec `levelDbSpl()`, quand `levelReady()` le permet. Ce niveau ne tient pas compte de la calibration `mi` enregistrée dans la carte.
 

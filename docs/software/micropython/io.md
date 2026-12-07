@@ -130,6 +130,16 @@ Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, 
 
 **Dossier** : <LienSample id="io/compteur-de-tapes" />.
 
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+![Photo de l'écran rond d'une V1c : reste 13 s en haut, une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE, DROITE) à 0, et Tapez ! en bas](/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
 Les comptes viennent de `get_presses()` : chaque appel rend les appuis faits sur ce bouton depuis l'appel précédent, si bien que plusieurs tapes entre deux lectures comptent toutes, là où `was_pressed()` n'en rendrait qu'une. Juste avant les 20 secondes, un `get_presses()` par bouton oublie les tapes faites pendant le compte à rebours. Dessiner l'écran prend du temps : le programme ne le redessine que quand un compte change ou que la seconde affichée change, lit les boutons toutes les 5 ms environ entre deux dessins, et une dernière fois après la fin des 20 secondes, pour garder les tapes faites pendant le dernier dessin. Pendant un dessin, A, B et MENU ne perdent aucune tape ; en revanche, deux tapes sur les flèches pendant un même dessin n'en donnent qu'une (voir [Les appuis brefs entre deux appels](#les-appuis-brefs-entre-deux-appels)).
 
 ### Le D-PAD et les callbacks de l'expandeur
