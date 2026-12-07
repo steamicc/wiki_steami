@@ -13,7 +13,8 @@ Cette page fait le tour de l'interface de [vittascience.steami.cc](https://vitta
 3. [Le simulateur](./simulateur) : essayer un programme sans carte ;
 4. [Console, graphique et son](./console) : lire ce que la carte écrit ;
 5. [Les fichiers de la carte](./fichiers) : ouvrir, modifier et importer des fichiers ;
-6. [Téléverser et installer MicroPython](./televerser) : envoyer le programme et préparer la carte.
+6. [Téléverser et installer MicroPython](./televerser) : envoyer le programme et préparer la carte ;
+7. [Comment fonctionne Vittascience](./fonctionnement) : ce qui se passe entre un clic et la carte, des blocs au MicroPython, du câble USB à `main.py`.
 
 ## Vue d'ensemble
 
@@ -69,5 +70,4 @@ Le bouton **Fichiers** liste les fichiers de la carte et la place occupée. Voir
 
 ## Voir aussi
 
-- [Comment fonctionne Vittascience](../fonctionnement) : ce qui se passe entre un clic et la carte.
 - [Outils en MicroPython](../../micropython/outils/) : mpremote et Thonny, pour programmer en texte.

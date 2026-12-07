@@ -28,7 +28,7 @@ Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython
 
 Pour aller plus loin :
 
-- [**Comment fonctionne Vittascience**](./fonctionnement) : des blocs au MicroPython, du câble USB à `main.py`.
+- [**Comment fonctionne Vittascience**](./outils/fonctionnement) : des blocs au MicroPython, du câble USB à `main.py`.
 - [**Des blocs au code**](./avance) : lire le MicroPython produit par les blocs et passer au code.
 
 ## Ce qu'il faut

@@ -24,4 +24,9 @@ module.exports = [
   { from: '/docs/software/arduino/arduino-ide', to: '/docs/software/arduino/outils/arduino-ide' },
   { from: '/docs/software/arduino/platformio', to: '/docs/software/arduino/outils/platformio' },
   { from: '/docs/software/arduino/codespace', to: '/docs/software/arduino/outils/codespace' },
+  // Comment fonctionne Vittascience, rangé dans Utiliser Vittascience.
+  {
+    from: '/docs/software/blocs/fonctionnement',
+    to: '/docs/software/blocs/outils/fonctionnement',
+  },
 ];
