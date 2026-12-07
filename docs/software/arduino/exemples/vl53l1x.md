@@ -30,16 +30,15 @@ Les six exemples suivent le même schéma et n'utilisent que quatre fonctions du
 - `dataReady()` demande au capteur si une nouvelle mesure est prête depuis la dernière lecture.
 - `distanceMm()` lit la dernière mesure, en millimètres, puis l'acquitte : `dataReady()` reste faux jusqu'à la mesure suivante. Si aucune mesure n'est prête, la fonction relance d'abord les mesures, comme `startRanging()`, puis en attend une, jusqu'à une seconde environ, et renvoie `0` si rien n'arrive. Après un `stopRanging()`, un simple appel à `distanceMm()` remet donc le capteur en mesure.
 
-Deux limites du driver comptent pour comprendre les exemples :
+Avec chaque distance, le capteur fournit un état de la mesure, qui dit si elle est valable. `distanceMm()` lit cet état avec la distance et renvoie `0` quand la mesure n'est pas valable, par exemple quand rien n'est à portée ou que le signal renvoyé est trop faible. `rangeStatus()` donne l'état de la dernière mesure, numéroté comme dans le driver de STMicroelectronics : `0` pour une mesure valable, `1` quand l'incertitude estimée de la mesure est trop grande, `2` quand le signal renvoyé est trop faible, `7` quand la cible est trop loin pour que la distance soit certaine, `255` avant toute mesure ou quand l'attente expire. Les exemples traitent tout `0` comme une absence de mesure, et `read()` de la classe `SteamiDistance` le renvoie sous la forme `-1`.
 
-- Avec chaque distance, le capteur fournit un état de la mesure, qui dit si elle est valable. Le driver lit cet état avec la distance, mais n'en tient pas compte : quand rien n'est à portée, `distanceMm()` renvoie quand même un nombre, qui n'est pas fiable (comme `read()` de la classe `SteamiDistance`). Le driver ne renvoie lui-même `0` que lorsque son attente expire ; les exemples traitent tout `0` comme une absence de mesure.
-- Le driver ne permet pas de changer le mode de distance, la durée de chaque mesure ni la partie du récepteur utilisée : il garde les réglages de la configuration par défaut.
+Une limite du driver compte aussi pour comprendre les exemples : il ne permet pas de changer le mode de distance, la durée de chaque mesure ni la partie du récepteur utilisée, et garde les réglages de la configuration par défaut.
 
 Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption reliée au microcontrôleur (`INT_DIST`, broche PB12). Le driver ne s'en sert pas : `dataReady()` lit l'état de cette ligne dans un registre du capteur, par le bus I²C.
 
 ## BasicDistance {#basicdistance}
 
-**Ce qu'on observe** : la console écrit `VL53L1X basic distance example`, puis la distance à chaque nouvelle mesure, environ cinq fois par seconde, par exemple `Distance: 182 mm`. Quand la main s'approche puis s'éloigne du capteur, la valeur suit. Si rien n'est à portée, le nombre affiché n'a pas de sens.
+**Ce qu'on observe** : la console écrit `VL53L1X basic distance example`, puis la distance à chaque nouvelle mesure, environ cinq fois par seconde, par exemple `Distance: 182 mm`. Quand la main s'approche puis s'éloigne du capteur, la valeur suit. Si rien n'est à portée, la mesure n'est pas valable et la console écrit `Distance: 0 mm`.
 
 ```cpp file=.external/arduino-steami/examples/VL53L1X/BasicDistance/BasicDistance.ino
 
@@ -63,7 +62,7 @@ Le capteur et le programme ont chacun leur rythme. Sans le test `dataReady()`, `
 
 Attention, ce seuil est très près du capteur : ST ne garantit ses mesures qu'à partir de 4 cm environ, et dans les tout premiers centimètres la distance lue peut être fausse, donc l'alarme peut ne pas sonner ou se couper.
 
-La condition `distance > 0` traite `0` comme une absence de mesure, comme dans les autres exemples. Ici, `distanceMm()` n'est appelée qu'après `dataReady()` : l'attente du driver ne peut pas expirer, et la condition est une simple précaution. Un `0` lu à ce moment serait la distance brute donnée par le capteur, qui n'est pas fiable si près de lui.
+La condition `distance > 0` traite `0` comme une absence de mesure, comme dans les autres exemples. Ici, `distanceMm()` n'est appelée qu'après `dataReady()` : l'attente du driver ne peut pas expirer, et un `0` lu à ce moment vient d'une mesure que le capteur déclare non valable, par exemple quand rien n'est à portée.
 
 <EssayerExemple id="vl53l1x/proximity-alert" source="sample" />
 
@@ -139,7 +138,5 @@ La console écrit seulement `VL53L1X : jauge sur l'écran` au démarrage : les d
 - `proximityColor()` choisit la couleur du remplissage à chaque image : `STEAMI_RED` quand la proximité dépasse 700 mm (`RED_PROXIMITY_MM`), `STEAMI_LIGHT` quand elle dépasse 400 mm (`LIGHT_PROXIMITY_MM`), `STEAMI_GRAY` sinon. Sur l'écran en niveaux de gris, la partie remplie est éclaircie au besoin pour rester au moins 4 niveaux au-dessus du fond gris foncé : c'est ce qui rend le gris et le rouge identiques sur une V1a ou une V1b.
 - `outOfRange` traite `0` comme une absence de mesure, comme les autres exemples, et toute distance au-delà de 1 m comme hors de portée. L'anneau est alors tracé avec une proximité de 0 : il reste vide, et sa couleur, `STEAMI_DARK`, ne se voit pas. `value("----", "mm")` montre que `value()` accepte aussi un texte, écrit tel quel à la place du nombre.
 - La jauge vient juste après `clear()`, comme dans ScreenGauge : le titre, la valeur et le sous-titre s'écrivent ensuite par-dessus l'anneau. `distance` est un entier : `value(distance, "mm")` l'écrit sans décimale.
-
-Comme le driver ne tient pas compte de l'état de la mesure (voir [Le driver en bref](#le-driver-en-bref)), une mesure sans rien à portée peut aussi donner un nombre inférieur à 1000 : l'écran affiche alors une distance et remplit un peu l'anneau au lieu d'écrire `Hors de portée`.
 
 <EssayerExemple id="vl53l1x/radar-screen" source="sample" />

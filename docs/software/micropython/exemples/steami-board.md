@@ -94,7 +94,7 @@ L'exemple Arduino équivalent est [Pressure](/docs/software/arduino/exemples/ste
 
 **Comment ça marche** : `Distance` utilise le VL53L1X, présent sur les trois releases ; son `begin()` lance en plus les mesures du capteur. `read()` renvoie des millimètres, ou `-1` quand le capteur ne répond pas, quand il donne 0, ou quand sa mesure n'arrive pas après une seconde environ. `cm()` divise par 10 le résultat d'un nouveau `read()` : les deux nombres d'une ligne viennent de deux mesures successives et peuvent différer de quelques millimètres. Si la seconde mesure manque, la ligne s'écrit avec `nan cm`.
 
-Quand rien n'est à portée, `read()` renvoie quand même un nombre, qui n'est pas fiable : le driver ne lit pas l'état de la mesure. Voir aussi [Distance](/docs/software/micropython/capteurs/distance).
+Quand rien n'est à portée, le capteur déclare la mesure non valable et `read()` renvoie `-1`. Voir aussi [Distance](/docs/software/micropython/capteurs/distance).
 
 L'exemple Arduino équivalent est [Distance](/docs/software/arduino/exemples/steami-board#distance).
 
