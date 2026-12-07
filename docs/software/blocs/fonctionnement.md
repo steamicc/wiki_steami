@@ -61,7 +61,7 @@ Le site lit tout ce que la carte écrit sur le port série :
 - **le son sur l'ordinateur** : les blocs **jouer la note … sur l'ordinateur** écrivent une ligne `@music:…`, et le site joue la note ;
 - **le panneau des variables** relance le programme avec un petit lecteur qui envoie, environ une fois par seconde, le nom, la valeur et le type de ses variables globales (voir [Le panneau des variables](./outils/#le-panneau-des-variables)).
 
-Le site n'a pas de débogueur pas à pas. Pour suivre un programme, écrire dans la console les valeurs à surveiller, avec **écrire dans la console**, ou ouvrir le panneau des variables.
+Sur la carte, le site n'a pas de débogueur pas à pas : pour suivre un programme, écrire dans la console les valeurs à surveiller, avec **écrire dans la console**, ou ouvrir le panneau des variables. Le simulateur du site, lui, peut exécuter le programme pas à pas, régler sa vitesse et montrer ses variables.
 
 ## Installer MicroPython
 
