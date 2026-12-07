@@ -11,10 +11,10 @@ Pour la BOM complète (incluant passifs, connecteurs, etc.), voir la section [BO
 
 ## Microcontrôleurs
 
-| Composant                    | Description                                                           | Page détaillée          |
-| ---------------------------- | --------------------------------------------------------------------- | ----------------------- |
-| [STM32WB55RG](./stm32wb55)   | MCU applicatif — Cortex-M4 @ 64 MHz, 1 Mo Flash, 256 Ko SRAM, BLE 5.2 | [Détail →](./stm32wb55) |
-| [STM32F103CBT6](./stm32f103) | MCU interface — Cortex-M3 @ 72 MHz, 128 Ko Flash, DAPLink             | [Détail →](./stm32f103) |
+| Composant                    | Description                                                          | Page détaillée          |
+| ---------------------------- | -------------------------------------------------------------------- | ----------------------- |
+| [STM32WB55RG](./stm32wb55)   | MCU applicatif, Cortex-M4 @ 64 MHz, 1 Mo Flash, 256 Ko SRAM, BLE 5.2 | [Détail →](./stm32wb55) |
+| [STM32F103CBT6](./stm32f103) | MCU interface, Cortex-M3 @ 72 MHz, 128 Ko Flash, DAPLink             | [Détail →](./stm32f103) |
 
 ## Capteurs
 
@@ -37,7 +37,7 @@ Capteurs internes sur le bus I2C1 ; les capteurs d'environnement et de lumière 
 | -------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------- |
 | WEO128128BWPP3N00001 (V1a, V1b) ; WF0128BTYAA4DNN0 (V1c) | [Écran](./display) rond, OLED 128x128 blanc ou TFT 240x240 couleur, SPI | [Détail →](./display)       |
 | Wurth 150505M173300 + LEDs status                        | [LEDs](./leds) RGB utilisateur + indicateurs système                    | [Détail →](./leds)          |
-| ALPS SKRHABE010 + C&K PTS647SM38SMTR2LFS                 | [Boutons et buzzer](./buttons-audio) — 7 boutons + buzzer piézo         | [Détail →](./buttons-audio) |
+| ALPS SKRHABE010 + C&K PTS647SM38SMTR2LFS                 | [Boutons et buzzer](./buttons-audio), 7 boutons + buzzer piézo          | [Détail →](./buttons-audio) |
 
 ## Alimentation
 
@@ -61,6 +61,6 @@ Capteurs internes sur le bus I2C1 ; les capteurs d'environnement et de lumière 
 
 ## Voir aussi
 
-- [BOM complète](../components/) — Tous les composants incluant passifs, connecteurs, mécaniques
-- [Vue d'ensemble du matériel](../) — Description résumée de chaque sous-système
-- [Conception](../../design/) — Justification des choix de composants
+- [BOM complète](../components/) : tous les composants incluant passifs, connecteurs, mécaniques
+- [Vue d'ensemble du matériel](../) : description résumée de chaque sous-système
+- [Conception](../../design/) : justification des choix de composants

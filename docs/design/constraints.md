@@ -55,6 +55,6 @@ Le circuit imprimé mesure environ 61,1 x 91,7 mm. Cette cote vient du contour G
 
 ## Voir aussi
 
-- [Hardware — Vue d'ensemble](../hardware/)
-- [Conception — Interface utilisateur](./user-interface)
-- [Conception — Alimentation](./power)
+- [Hardware : Vue d'ensemble](../hardware/)
+- [Conception : Interface utilisateur](./user-interface)
+- [Conception : Alimentation](./power)

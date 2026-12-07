@@ -85,17 +85,17 @@ Connecteur Molex 52435-2471, 24 positions au pas de 0,50 mm. Il reçoit les sign
 | Broche J7                 | Signal                | Remarque                   |
 | ------------------------- | --------------------- | -------------------------- |
 | 2, 23                     | +14V5                 | Élévateur LMR62421 (U4)    |
-| 3                         | —                     | Vers GND par C45 (4,7 µF)  |
+| 3                         | (aucun)               | Vers GND par C45 (4,7 µF)  |
 | 4, 5                      | +3V3                  |                            |
-| 9                         | —                     | Vers GND par R57 (1,15 MΩ) |
+| 9                         | (aucun)               | Vers GND par R57 (1,15 MΩ) |
 | 10                        | CS_OLED               |                            |
 | 11                        | RST_OLED              |                            |
 | 12                        | D/C_OLED_OR_SPI1_MISO |                            |
-| 13                        | —                     | Vers GND par R62 (0 Ω)     |
+| 13                        | (aucun)               | Vers GND par R62 (0 Ω)     |
 | 15                        | SPI1_SCK_OLED         |                            |
 | 16                        | SPI1_MOSI_OLED        |                            |
 | 1, 6 à 8, 14, 18 à 22, 24 | GND                   |                            |
-| 17                        | —                     | Non connectée              |
+| 17                        | (aucun)               | Non connectée              |
 
 </Release>
 <Release releases="v1c">
@@ -135,7 +135,7 @@ Schéma indice B1 :
 
 [![Schéma FP8-Display_LEDs](/img/schematics/FP8-Display_LEDs.png)](/docs/schematics/FP8-Display_LEDs.pdf)
 
-- [Schéma Altium V1b — FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc)
+- [Schéma Altium V1b : FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc)
 
 </Release>
 <Release releases="v1c">
@@ -144,7 +144,7 @@ Schéma indice C :
 
 [![Schéma FP8-Display_LEDs, indice C (V1c)](/img/schematics/FP8-Display_LEDs-V1c.png)](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 </Release>
 </ReleaseTabs>
@@ -154,17 +154,17 @@ Schéma indice C :
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-- [Driver MicroPython — ssd1327](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327)
+- [Driver MicroPython : ssd1327](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327)
 
 </Release>
 <Release releases="v1c">
 
-- [Driver MicroPython — gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01), dans le firmware
-- [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) — `steami.Screen`, le même programme sur les écrans des trois releases ; texte en polices Spleen avec accents sur la V1c (voir [Essayer sur la carte](/docs/software/micropython/essayer#sur-une-v1c) et la section [Fonts](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md#fonts) du README)
+- [Driver MicroPython : gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01), dans le firmware
+- [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : `steami.Screen`, le même programme sur les écrans des trois releases ; texte en polices Spleen avec accents sur la V1c (voir [Essayer sur la carte](/docs/software/micropython/essayer#sur-une-v1c) et la section [Fonts](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md#fonts) du README)
 
 </Release>
 </ReleaseTabs>
 
 - [Révisions de la carte](../revisions)
-- [Conception — Interface utilisateur](../../design/user-interface)
+- [Conception : Interface utilisateur](../../design/user-interface)
 - [Vue d'ensemble du matériel](../)

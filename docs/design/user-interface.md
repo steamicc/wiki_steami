@@ -11,7 +11,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 
 <ReleaseSelector />
 
-## Exigences — LEDs indicatrices
+## Exigences : LEDs indicatrices
 
 | ID     | Nom                                     | Description                                                                                                                                                                          | Implémentation                                               |
 | ------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -21,7 +21,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 | FCT-13 | RGB user indicator LED                  | La LED RGB utilisateur peut être programmée par l'utilisateur. C'est la responsabilité de l'utilisateur de gérer son comportement.                                                   | LED RGB sur PC10/PC11/PC12                                   |
 | FCT-14 | Power LED                               | La LED d'alimentation doit rester verte fixe lorsque l'alimentation est connectée. Elle doit clignoter (duty cycle 50%) en cas de batterie faible.                                   | LED_STATUS (PA9 sur F103)                                    |
 
-## Exigences — Écran
+## Exigences : écran
 
 | ID     | Nom                  | Description                                                                                               | Implémentation                                                                                                                                                                                                                    |
 | ------ | -------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,11 +31,11 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 | FCT-18 | Display - Resolution | La résolution de l'écran doit être d'au moins 128x128.                                                    | <ReleaseValue><Release releases="v1a v1b">128 x 128 pixels</Release><Release releases="v1c">240 x 240 pixels</Release></ReleaseValue>                                                                                             |
 | FCT-19 | Display - Backlight  | L'écran pourrait intégrer un rétro-éclairage LED pour améliorer la lisibilité en extérieur.               | <ReleaseValue><Release releases="v1a v1b">OLED auto-émissif (pas de rétro-éclairage nécessaire)</Release><Release releases="v1c">Rétro-éclairage LED (VLED+ / VLED- par R57 et R62, montage à confirmer)</Release></ReleaseValue> |
 
-## Exigences — Boutons
+## Exigences : boutons
 
 | ID     | Nom                                  | Description                                                                                                                                                                                                                                                                                                                               | Implémentation                                                                                       |
 | ------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| FCT-20 | User buttons - BLE Pairing           | Le système doit pouvoir appairer un appareil BLE si le bouton poussoir est maintenu appuyé pendant au moins 3 secondes.                                                                                                                                                                                                                   | Bouton Menu (PA0) — appui long                                                                       |
+| FCT-20 | User buttons - BLE Pairing           | Le système doit pouvoir appairer un appareil BLE si le bouton poussoir est maintenu appuyé pendant au moins 3 secondes.                                                                                                                                                                                                                   | Bouton Menu (PA0), appui long                                                                        |
 | FCT-21 | User buttons - Arcade requirement    | Le système nécessite 7 boutons utilisateur au total : gauche, haut, droite, bas (en configuration d-pad), A, B et Menu.                                                                                                                                                                                                                   | D-pad via MCP23009 + A/B GPIO + Menu GPIO                                                            |
 | FCT-22 | User buttons - Pull-up               | Les 4 boutons directionnels, les boutons A/B et le bouton Menu sont reliés à des broches GPIO du MCU, comme entrées numériques. La configuration logicielle accepte des boutons actifs à l'état haut ou à l'état bas. Si le MCU dispose de résistances de pull-up ou de pull-down internes, des pull-up externes ne sont pas nécessaires. | Résistances pull-up externes                                                                         |
 | FCT-23 | User buttons - Placement constraints | La disposition recommandée place les boutons directionnels en « d-pad » à gauche de la carte et les boutons A et B à droite, A au-dessus et à droite de B. Le bouton Menu se place de préférence près des autres boutons, et le bouton Reset à côté du connecteur USB.                                                                    | ALPS SKRHABE010 (joystick 4 directions, SW2) + C&K PTS647SM38SMTR2LFS (A = SW5, B = SW4, Menu = SW3) |
@@ -43,7 +43,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 | FCT-25 | Reset button                         | Le système doit pouvoir redémarrer via un bouton poussoir Reset.                                                                                                                                                                                                                                                                          | Bouton Reset SW1, C&K PTS636 SM25J SMTR LFS, monté en face arrière                                   |
 | FCT-26 | Power button                         | Le système doit pouvoir être allumé et éteint par le bouton poussoir d'alimentation si celui-ci est maintenu appuyé pendant au moins 3 secondes.                                                                                                                                                                                          | **Écart** : aucun bouton d'alimentation (SW1 à SW5 seulement, voir [Alimentation](#alimentation))    |
 
-## Exigences — Audio
+## Exigences : audio
 
 | ID     | Nom   | Description                                                                                                                                                                                                                                                              | Implémentation                   |
 | ------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
@@ -178,6 +178,6 @@ Un buzzer piézo permet la génération de sons. Il est alimenté en +3V3 par R6
 - [Hardware](../hardware/)
 - [Révisions de la carte](../hardware/revisions)
 - [Écran](../hardware/main-components/display)
-- [Composants — Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping — LEDs](../hardware/pin-mapping/leds)
-- [Pin Mapping — Boutons](../hardware/pin-mapping/buttons)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
+- [Pin Mapping : LEDs](../hardware/pin-mapping/leds)
+- [Pin Mapping : Boutons](../hardware/pin-mapping/buttons)

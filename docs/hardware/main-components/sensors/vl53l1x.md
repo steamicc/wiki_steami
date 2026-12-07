@@ -3,7 +3,7 @@ sidebar_position: 3
 title: 'VL53L1X'
 ---
 
-# Capteur de distance — VL53L1X
+# Capteur de distance VL53L1X
 
 Capteur de distance Time-of-Flight (ToF) utilisant un laser infrarouge.
 
@@ -24,9 +24,9 @@ Capteur de distance Time-of-Flight (ToF) utilisant un laser infrarouge.
 
 [![Schéma FP12-Capteurs, indice C (V1c)](/img/schematics/FP12-Capteurs-V1c.png)](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Driver MicroPython — vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)
+- [Driver MicroPython : vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)
 - [Tous les capteurs](./)

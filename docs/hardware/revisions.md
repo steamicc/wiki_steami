@@ -11,7 +11,7 @@ Cette page est la référence pour savoir ce que contient chaque release. Dans l
 
 ## Identifier sa version
 
-La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage#lire-la-configuration) et [DAPLink — API MicroPython](../software/daplink#api-micropython)) :
+La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage#lire-la-configuration) et [DAPLink : API MicroPython](../software/daplink#api-micropython)) :
 
 ```python file=.external/micropython-steami-sample/examples/stockage/lire-configuration/main.py
 
@@ -65,7 +65,7 @@ Chaque release correspond à une série d'indices du schéma. Les premiers indic
 | B      | V1b     | Prototype | 5                 | 06/02/2024        | Update I2C1, USART1, RST, SPI1                                             | Aucun fichier propre                                                                                                                       |
 | B1     | V1b     | Série     | 100               | 27/06/2024        | R14 R15 4.7K add R110                                                      | [Dossier complet](https://github.com/steamicc/steami-reference-design/tree/main/V1b-IndB1) (sources Altium, Gerber)                        |
 | C      | V1c     | Prototype | 5                 | 17/07/2025        | Update Display, J4, J3, USB-C                                              | [Dossier de fabrication](https://github.com/steamicc/steami-reference-design/tree/main/V1c-IndC) (schéma, nomenclature, placement)         |
-| C1     | V1c     | Série     | 400               | —                 | Variante de nomenclature de l'indice C (même schéma, même circuit imprimé) | Aucun                                                                                                                                      |
+| C1     | V1c     | Série     | 400               | (aucune)          | Variante de nomenclature de l'indice C (même schéma, même circuit imprimé) | Aucun                                                                                                                                      |
 
 Les dates et descriptions sont celles du cartouche des schémas Altium.
 
@@ -135,7 +135,7 @@ La nomenclature de l’indice A liste aussi le BME280 et le BNO055. Ces deux com
 | Élément        | V1a et V1b                    | V1c                           |
 | -------------- | ----------------------------- | ----------------------------- |
 | Connecteur J2  | Micro-USB GCT USB3080-30-00-A | USB-C UJ20-C-H-G-SMT-4-P16-TR |
-| Résistances CC | —                             | R5 et R25, 5,1 kΩ             |
+| Résistances CC | (aucune)                      | R5 et R25, 5,1 kΩ             |
 | Protection D1  | Wurth WE-TVS 824015           | Wurth 82400274                |
 
 ### Connecteurs I2C externes (J3, J4)

@@ -47,7 +47,7 @@ Comparée à la nomenclature B1, la nomenclature de l'indice C (prototypes V1c) 
 | USB             | J2 GCT USB3080-30-00-A ; D1 WE-TVS 824015   | J2 USB-C UJ20-C-H-G-SMT-4-P16-TR ; R5 et R25 à 5,1 kΩ (CC) ; D1 Wurth 82400274                                                                                                   |
 | Connecteurs I2C | J3, J4 JST S4B-PH-SM4-TB                    | J3, J4 JST SM04B-SRSS-TB                                                                                                                                                         |
 | LEDs            | Repères LED2 à LED7                         | Repères LED_CHG, LED_DAP, LED_COM, LED_STATUS, LED_BLE, LED_RBG (mêmes composants) ; LED1 verte et R1 (470 Ω) listées dans la section non câblée : ni LED1 ni R1 ne sont montées |
-| Microcontrôleur | —                                           | U6 référencé STM32WB55RX, avec le code distributeur d'un STM32WB55RC ; les prototypes C portent un STM32WB55RC, les cartes de série un STM32WB55RG                               |
+| Microcontrôleur | (aucun)                                     | U6 référencé STM32WB55RX, avec le code distributeur d'un STM32WB55RC ; les prototypes C portent un STM32WB55RC, les cartes de série un STM32WB55RG                               |
 
 Les composants suivants ne figurent plus dans la nomenclature C : C6, C7, C8, C44, C45, C46, C47, C56, C57, C58, C62, C63, C64, D3, D4, L3, R24, R26, R27, R28, R78, R79, R81, R82, R83, R85 et R86 (R78, R82 et R85 sont des straps non montés de la B1). Les condensateurs C73 et C74 (22 pF) changent de référence fabricant sans changer de valeur.
 

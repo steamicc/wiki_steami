@@ -33,7 +33,7 @@ Le schéma suit le courant depuis l'entrée USB ou la batterie jusqu'aux charges
 
 - **Entrée et charge** (FP2, FP3, FP1) : le VBUS du connecteur J2 devient +5V_USB après la ferrite FB1 et entre dans le chargeur U1. U1 produit le rail POWER et échange le courant de charge et de décharge avec la batterie (PACK_OUT, PACK+) à travers la résistance de mesure R18 (10 mΩ) de la jauge U2. La broche PA7 du STM32F103 commande l'entrée SYSOFF de U1 par le transistor T1 (signal VBAT_ON/OFF).
 - **Branche principale** (FP14, FP4) : POWER traverse l'interrupteur U21 et devient SYST. SYST alimente le buck-boost U3, dont la sortie +3V3@1200mA alimente le STM32WB55, les capteurs, l'écran, le buzzer, le microphone, les ports et l'élévateur Jacdac U22.
-- **Branche du STM32F103** (FP14) : le régulateur U19 produit le +3V3_STLINK du STM32F103 et de la flash W25Q64 à partir de POWER, et non de SYST. Sur la V1b et la V1c, il passe par l'interrupteur T4 (voir [Régulateur linéaire — LD3985](#régulateur-linéaire--ld3985)).
+- **Branche du STM32F103** (FP14) : le régulateur U19 produit le +3V3_STLINK du STM32F103 et de la flash W25Q64 à partir de POWER, et non de SYST. Sur la V1b et la V1c, il passe par l'interrupteur T4 (voir [Régulateur linéaire : LD3985](#régulateur-linéaire--ld3985)).
 
 Ce qui change d'une release à l'autre :
 
@@ -58,7 +58,7 @@ Ce qui change d'une release à l'autre :
 | AP3015                        | Boost 5V Jacdac (sauf indice A)      | Ci-dessous            |
 | DIO7003                       | Switch basse perte                   | Ci-dessous            |
 
-## Batterie — LiPo
+## Batterie : LiPo
 
 | Caractéristique                   | Détail                   |
 | --------------------------------- | ------------------------ |
@@ -69,7 +69,7 @@ Ce qui change d'une release à l'autre :
 | Autonomie mode basse consommation | 5 à 10 jours             |
 | Intégration                       | Face arrière de la carte |
 
-## Convertisseur principal — TPS63000
+## Convertisseur principal : TPS63000
 
 Convertisseur buck-boost permettant de fournir 3.3V à partir d'une entrée 3.7V (batterie) ou 5V (USB).
 
@@ -85,7 +85,7 @@ Convertisseur buck-boost permettant de fournir 3.3V à partir d'une entrée 3.7V
 
 L'entrée peut être 3.7V (batterie) ou 5V (USB). Le TPS63000 peut monter ET descendre la tension pour fournir un 3.3V stable quelle que soit la source.
 
-## Régulateur linéaire — LD3985
+## Régulateur linéaire : LD3985
 
 Le LD3985 (repère U19, feuille FP14) produit le rail `+3V3_STLINK`, celui du côté DAPLink de la carte. Il ne dépend pas du rail SYST : il prend son entrée sur POWER, avant l'interrupteur DIO7003.
 
@@ -128,7 +128,7 @@ La commande va dans l'autre sens : la broche PB15 du STM32F103 pilote l'entrée 
 </Release>
 </ReleaseTabs>
 
-## Boost écran OLED — LMR62421
+## Boost écran OLED : LMR62421
 
 :::info Release
 L'élévateur LMR62421 (U4) n'équipe que la V1a et la V1b : il fournit le +14V5 de l'écran OLED. Il est retiré sur la V1c, dont l'écran TFT est alimenté en +3V3. Le buzzer est alimenté en +3V3 sur les trois releases.
@@ -141,7 +141,7 @@ L'élévateur LMR62421 (U4) n'équipe que la V1a et la V1b : il fournit le +14V5
 | Sortie          | 14.5V @ 100 mA                                     |
 | Usage           | Alimentation de l'écran OLED (connecteur J7)       |
 
-## Boost 5V Jacdac — AP3015
+## Boost 5V Jacdac : AP3015
 
 :::info Release
 La V1a existe en deux indices de schéma, A et A1. À l'indice A, il n'y a pas de rail 5V Jacdac : les connecteurs Jacdac J5 et J6 (feuille FP13) sont alimentés directement en +3V3@1200mA. La nomenclature VerA correspond à cet indice A : elle ne contient ni U22 ni L5, et R47 y vaut 22R.
@@ -172,7 +172,7 @@ Le montage autour de U22 change entre l'indice A1 et l'indice B1. Seul le schém
 
 La capacité de C87 ne change pas entre A1 et B1 : seule sa tension nominale passe de 6,3V à 4V.
 
-## Switch d'alimentation — DIO7003
+## Switch d'alimentation : DIO7003
 
 | Caractéristique | Détail                                     |
 | --------------- | ------------------------------------------ |
@@ -204,11 +204,11 @@ Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma
 
 [![Schéma FP1-Batterie, indice C (V1c)](/img/schematics/FP1-Batterie-V1c.png)](/docs/schematics/FP1-Batterie-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
-- [Schéma V1c (PDF) — FP1, page 2/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP1, page 2/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [Conception — Alimentation](../../../design/power)
-- [Pin Mapping — Alimentation](../../pin-mapping/power-pins)
+- [Conception : Alimentation](../../../design/power)
+- [Pin Mapping : Alimentation](../../pin-mapping/power-pins)
 - [Vue d'ensemble du matériel](../../)

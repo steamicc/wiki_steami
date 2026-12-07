@@ -9,7 +9,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Port de service pour la programmation et le débogage du STM32F103 (puce d'interface DAPLink). Il porte le repère J8 et la sérigraphie « JTAG ».
 
-Un flash du STM32F103 par ce port avec effacement complet de la puce, comme l'installation du [bootloader DAPLink](/docs/manufacturing/preparation/bootloader-daplink), vide aussi sa config zone : nom de la carte, code de révision et calibrations. Sur une carte déjà configurée, la sauvegarder avant, puis la réécrire (voir [DAPLink — Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)).
+Un flash du STM32F103 par ce port avec effacement complet de la puce, comme l'installation du [bootloader DAPLink](/docs/manufacturing/preparation/bootloader-daplink), vide aussi sa config zone : nom de la carte, code de révision et calibrations. Sur une carte déjà configurée, la sauvegarder avant, puis la réécrire (voir [DAPLink : Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)).
 
 ## Caractéristiques
 
@@ -29,8 +29,8 @@ Le symbole du schéma FP11 est un connecteur de 10 positions dont seules les bro
 
 | Position dans la rangée | Broche J8 | Signal       | Pin STM32F103 |
 | ----------------------- | --------- | ------------ | ------------- |
-| 1 (pastille carrée)     | 1         | GND          | —             |
-| 2                       | 3         | VREF         | —             |
+| 1 (pastille carrée)     | 1         | GND          | (aucune)      |
+| 2                       | 3         | VREF         | (aucune)      |
 | 3                       | 5         | STLINK_SWDIO | PA13          |
 | 4                       | 7         | STLINK_NRST  | NRST          |
 | 5                       | 9         | STLINK_SWCLK | PA14          |
@@ -51,7 +51,7 @@ Aucune release n'offre donc le connecteur Cortex Debug standard (2 × 5 broches)
 
 Pince pogo au pas de 1,27 mm serrée sur J8 d'une V1c, sans rien souder.
 
-VREF est relié sans résistance au 3,3 V du STM32F103 (+3V3_STLINK, sortie du régulateur LD3985 par R71 et R111 de 0 Ω, schémas FP11 et FP14). Sur une ST-LINK/V2 officielle, la broche VAPP est une entrée qui mesure cette tension. Sur une clé clone « ST-LINK V2 », la broche 3.3V est une sortie : reliée à VREF pendant que la carte est branchée en USB, elle se retrouve en parallèle du LD3985. Avec une clé clone, ce fil peut rester débranché, la carte étant alimentée par l'USB (voir [Fabrication — Bootloader DAPLink](/docs/manufacturing/preparation/bootloader-daplink#câblage)).
+VREF est relié sans résistance au 3,3 V du STM32F103 (+3V3_STLINK, sortie du régulateur LD3985 par R71 et R111 de 0 Ω, schémas FP11 et FP14). Sur une ST-LINK/V2 officielle, la broche VAPP est une entrée qui mesure cette tension. Sur une clé clone « ST-LINK V2 », la broche 3.3V est une sortie : reliée à VREF pendant que la carte est branchée en USB, elle se retrouve en parallèle du LD3985. Avec une clé clone, ce fil peut rester débranché, la carte étant alimentée par l'USB (voir [Fabrication : Bootloader DAPLink](/docs/manufacturing/preparation/bootloader-daplink#câblage)).
 
 ![Clé clone « ST-LINK V2 » au boîtier doré, prise USB à gauche, nappe de cinq fils de couleur branchée sur son connecteur à droite ; le brochage est gravé sur le boîtier : 1 RST, 2 SWCLK, 3 SWIM, 4 SWDIO, 5 et 6 GND, 7 et 8 3.3V, 9 et 10 5.0V](/img/hardware/swd/stlink-v2-clone.jpg)
 
@@ -82,11 +82,11 @@ Le port est identique sur la V1b et la V1c : même feuille FP11 dans les schéma
 
 [![Schéma FP11-Port_JTAG, indice C (V1c)](/img/schematics/FP11-Port_JTAG-V1c.png)](/docs/schematics/FP11-Port_JTAG-V1c.pdf)
 
-- [Schéma V1c (PDF) — FP11, page 12/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+- [Schéma V1c (PDF) : FP11, page 12/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 
 ## Voir aussi
 
-- [STM32F103 — MCU interface](../stm32f103)
-- [Connecteurs externes — Port JTAG / SWD](../../pin-mapping/external-connectors.md#port-jtag--swd)
-- [Conception — Service et USB](../../../design/service-usb.md)
+- [STM32F103 : MCU interface](../stm32f103)
+- [Connecteurs externes : Port JTAG / SWD](../../pin-mapping/external-connectors.md#port-jtag--swd)
+- [Conception : Service et USB](../../../design/service-usb.md)
 - [Tous les connecteurs](./)

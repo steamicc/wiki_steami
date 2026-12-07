@@ -5,17 +5,17 @@ title: 'Communication'
 
 # Communication
 
-## Exigences — Communication sans fil
+## Exigences : communication sans fil
 
 | ID     | Nom         | Description                                                   | Implémentation                                                   |
 | ------ | ----------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
-| FCT-28 | BLE         | Le système doit pouvoir communiquer par Bluetooth BLE 4.2.    | STM32WB55RG — BLE 5.2 (dépasse l'exigence)                       |
+| FCT-28 | BLE         | Le système doit pouvoir communiquer par Bluetooth BLE 4.2.    | STM32WB55RG, BLE 5.2 (dépasse l'exigence)                        |
 | FCT-29 | BLE - Range | Le système nécessite une portée physique BLE d'au moins 10 m. | Antenne interne + filtre MLPF-WB55-01E3                          |
-| FCT-30 | OpenThread  | Le système doit pouvoir communiquer par OpenThread.           | STM32WB55RG — stack OpenThread intégré                           |
-| FCT-31 | ZigBee      | Le système doit pouvoir communiquer par ZigBee.               | STM32WB55RG — stack ZigBee intégré                               |
+| FCT-30 | OpenThread  | Le système doit pouvoir communiquer par OpenThread.           | STM32WB55RG, stack OpenThread intégré                            |
+| FCT-31 | ZigBee      | Le système doit pouvoir communiquer par ZigBee.               | STM32WB55RG, stack ZigBee intégré                                |
 | FCT-32 | Antenna     | Le système doit intégrer une antenne interne.                 | Antenne intégrée + filtre RF MLPF-WB55-01E3 (passe-bas 2.45 GHz) |
 
-## Exigences — Stockage
+## Exigences : stockage
 
 | ID     | Nom                           | Description                                                                | Implémentation                   |
 | ------ | ----------------------------- | -------------------------------------------------------------------------- | -------------------------------- |
@@ -66,5 +66,5 @@ La mémoire flash externe est connectée au microcontrôleur d'interface (STM32F
 ## Voir aussi
 
 - [Hardware](../hardware/)
-- [Composants — Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping — Bus internes](../hardware/pin-mapping/internal-bus)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
+- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)

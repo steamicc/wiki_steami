@@ -11,7 +11,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 
 <ReleaseSelector />
 
-## Exigences — Port de service
+## Exigences : port de service
 
 | ID     | Nom                              | Description                                                                                                                                                                        | Implémentation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------ | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -31,7 +31,7 @@ Ces cotes sont celles de l'exigence. Le port réellement monté sur la carte est
 
 :::
 
-## Exigences — USB
+## Exigences : USB
 
 | ID                 | Nom               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Implémentation                                                                                                                                                                                    |
 | ------------------ | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -74,7 +74,7 @@ Le STM32F103 est dédié à la gestion USB et fait office d'interface entre l'or
 
 #### Interfaces USB
 
-Le firmware DAPLink fournit les quatre fonctions demandées par FCT-62 : HID (CMSIS-DAP v1), CDC (port série), MSC (stockage de masse) et WebUSB. Ce sont des interfaces USB d'un même périphérique composite, et non quatre endpoints : le port série occupe deux interfaces, et WebUSB n'a pas d'endpoint propre. Le détail des interfaces et des endpoints figure dans [STM32F103 — Interfaces USB](../hardware/main-components/stm32f103#interfaces-usb).
+Le firmware DAPLink fournit les quatre fonctions demandées par FCT-62 : HID (CMSIS-DAP v1), CDC (port série), MSC (stockage de masse) et WebUSB. Ce sont des interfaces USB d'un même périphérique composite, et non quatre endpoints : le port série occupe deux interfaces, et WebUSB n'a pas d'endpoint propre. Le détail des interfaces et des endpoints figure dans [STM32F103 : Interfaces USB](../hardware/main-components/stm32f103#interfaces-usb).
 
 [![Schéma des interfaces USB du DAPLink de la STeaMi V1c : port série CDC vers le LPUART1 du STM32WB55, CMSIS-DAP en HID, WebUSB et lecteur STEAMI vers le SWD du STM32WB55, fichier du lecteur dans la W25Q64 par SPI1, écrit par le STM32WB55 sur l'I2C à l'adresse 0x3B](/img/diagrams/daplink-usb.svg)](pathname:///img/diagrams/daplink-usb.svg)
 
@@ -101,5 +101,5 @@ Le système de fichiers flash présenté sur le lecteur de la carte est entière
 ## Voir aussi
 
 - [Hardware](../hardware/)
-- [Programmation — DAPLink](../software/)
-- [Composants — Circuits intégrés](../hardware/components/integrated-circuits)
+- [Programmation : DAPLink](../software/)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)

@@ -56,5 +56,5 @@ J3 et J4 sont câblés en parallèle : un module se branche sur l'un ou l'autre,
 
 ## Voir aussi
 
-- [Pin Mapping — Connecteurs externes](../../pin-mapping/external-connectors)
+- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors)
 - [Tous les connecteurs](./)
