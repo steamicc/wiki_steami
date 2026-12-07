@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le protocole et ses commandes sont décrits sur la page [DAPLink](/docs/software/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6 — Microcontrôleur interface](/docs/hardware/main-components/stm32f103).
+Le protocole et ses commandes sont décrits sur la page [DAPLink](/docs/software/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples interrogent le pont DAPLink par ce bus. Leur fonctionnement sur V1a et V1b reste à vérifier.
 

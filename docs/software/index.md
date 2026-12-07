@@ -11,7 +11,7 @@ La carte STeaMi se programme en MicroPython ou en Arduino (C++). Cette section d
 
 Nouveau sur la carte STeaMi ? Commencez ici :
 
-- [**Premiers pas**](./getting-started) — Connecter la carte, installer mpremote, lancer un premier programme, lire un capteur
+- [**Premiers pas**](./getting-started) : connecter la carte, installer mpremote, lancer un premier programme, lire un capteur
 
 ## Langages
 
@@ -24,21 +24,21 @@ MicroPython et Arduino sont les deux environnements maintenus. CODAL et MakeCode
 
 ## Outils et éditeurs
 
-- [**mpremote**](./micropython/outils/mpremote) — Outil en ligne de commande officiel MicroPython
-- [**Thonny**](./micropython/outils/thonny) — Éditeur graphique avec REPL intégré
-- [**Vittascience**](./micropython/outils/vittascience) — IDE en ligne avec programmation par blocs
-- [**Arduino IDE**](./arduino/outils/arduino-ide) — Programmation en C++ avec l'environnement Arduino
+- [**mpremote**](./micropython/outils/mpremote) : outil en ligne de commande officiel MicroPython
+- [**Thonny**](./micropython/outils/thonny) : éditeur graphique avec REPL intégré
+- [**Vittascience**](./micropython/outils/vittascience) : IDE en ligne avec programmation par blocs
+- [**Arduino IDE**](./arduino/outils/arduino-ide) : programmation en C++ avec l'environnement Arduino
 
 ## Firmware et infrastructure
 
-- [**DAPLink**](./daplink) — Firmware du STM32F103 : protocole I2C, flash externe, config persistante, installation
-- [**Compatibilité par composant**](./compatibility) — Matrice détaillée du support par langage
+- [**DAPLink**](./daplink) : firmware du STM32F103 (protocole I2C, flash externe, config persistante, installation)
+- [**Compatibilité par composant**](./compatibility) : matrice détaillée du support par langage
 
 ## Ressources
 
-- [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) — Drivers MicroPython (18 drivers, 111 exemples)
-- [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) — Drivers Arduino
-- [DAPLink](https://github.com/steamicc/DAPLink) — Firmware du STM32F103 (branche `release_letssteam`)
-- [MicroPython](https://docs.micropython.org/en/latest/) — Documentation officielle MicroPython
-- [stm32python.gitlab.io](https://stm32python.gitlab.io/fr/) — Tutoriels STM32 + MicroPython
-- [Wiki@LAB — Activités STeaMi](https://wiki.labaixbidouille.com/projets/inovmicro-exao) — Fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)
+- [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) : drivers MicroPython (18 drivers, 111 exemples)
+- [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : drivers Arduino
+- [DAPLink](https://github.com/steamicc/DAPLink) : firmware du STM32F103 (branche `release_letssteam`)
+- [MicroPython](https://docs.micropython.org/en/latest/) : documentation officielle MicroPython
+- [stm32python.gitlab.io](https://stm32python.gitlab.io/fr/) : tutoriels STM32 + MicroPython
+- [Activités STeaMi du Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)

@@ -185,7 +185,7 @@ Le cœur STM32duino n'offre qu'un niveau d'attente :
 | Moyen                          | Ce qui s'arrête                                  | Ce qui réveille                                              | Après le réveil       |
 | ------------------------------ | ------------------------------------------------ | ------------------------------------------------------------ | --------------------- |
 | `__WFI()`                      | Le processeur, jusqu'à la prochaine interruption | N'importe quelle interruption, dont celle de 1 ms du système | Le programme continue |
-| Veille légère, veille profonde | Pas de fonction dans le cœur                     | —                                                            | —                     |
+| Veille légère, veille profonde | Pas de fonction dans le cœur                     | sans objet                                                   | sans objet            |
 
 `__WFI()` (_Wait For Interrupt_) est une instruction du processeur, que le cœur rend disponible par CMSIS : c'est l'équivalent de `machine.idle()`. Le processeur s'arrête, puis repart à la prochaine interruption, au plus tard celle de 1 ms qui fait avancer `millis()`. `delay()`, lui, n'arrête pas le processeur : il relit l'horloge en boucle jusqu'à la fin du délai.
 

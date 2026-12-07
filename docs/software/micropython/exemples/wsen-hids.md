@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Ses caractéristiques, sa fiche technique et son schéma (repère U13) sont sur la page [Capteur d'humidité et température — WSEN-HIDS](/docs/hardware/main-components/sensors/wsen-hids).
+Ses caractéristiques, sa fiche technique et son schéma (repère U13) sont sur la page [Capteur d'humidité et température WSEN-HIDS](/docs/hardware/main-components/sensors/wsen-hids).
 
 Le WSEN-HIDS n'est **pas monté sur la V1c** : le BME280 y mesure l'humidité et la température (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Sur une V1c, `humidity_alert.py` écrit `WSEN-HIDS non détecté : vérifier le câblage et l'adresse I2C.` puis s'arrête ; les sept autres exemples s'arrêtent dès la création du driver, avant d'écrire quoi que ce soit : la console affiche une trace d'erreur (_traceback_) qui se termine par la ligne suivante, car aucun composant ne répond à l'adresse du capteur.
 

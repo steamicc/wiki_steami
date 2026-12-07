@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le microphone est omnidirectionnel : il capte le son de toutes les directions. Ses caractéristiques, sa fiche technique et son schéma sont sur la page [Microphone — IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05).
+Le microphone est omnidirectionnel : il capte le son de toutes les directions. Ses caractéristiques, sa fiche technique et son schéma sont sur la page [Microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05).
 
 L'IMP34DT05 est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les cinq premiers exemples de cette page marchent sur toutes les cartes. Le dernier, [SoundLogger](#soundlogger), écrit en plus dans le fichier du disque USB, que garde le DAPLink : la page [Exemples DAPLINK_FLASH](./daplink-flash) indique sur quelles releases ce fichier est accessible au programme.
 

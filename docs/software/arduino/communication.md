@@ -28,7 +28,7 @@ La variante de la carte dans le cœur STM32 (`variant_STEAM32_WB55RG.h`) place l
 
 | Liaison       | Périphérique du STM32WB55 | Usage                                                 | Broches                        | En Arduino                                     |
 | ------------- | ------------------------- | ----------------------------------------------------- | ------------------------------ | ---------------------------------------------- |
-| Bluetooth LE  | Radio du second cœur      | Échanges avec un téléphone ou une autre carte         | —                              | `BLE` (bibliothèque STM32duinoBLE)             |
+| Bluetooth LE  | Radio du second cœur      | Échanges avec un téléphone ou une autre carte         | (aucune)                       | `BLE` (bibliothèque STM32duinoBLE)             |
 | I2C interne   | I2C1                      | Capteurs, expandeur, jauge de batterie, pont DAPLink  | SCL PB8, SDA PB9               | `Steami.wire()` (`<SteamiBoard.h>`)            |
 | I2C externe   | I2C3                      | Connecteurs STEMMA/Qwiic J3 et J4, broches P19 et P20 | SCL PC0, SDA PC1               | `Wire`                                         |
 | SPI interne   | SPI1                      | Écran (réservé)                                       | SCK PA1, MOSI PB5              | `SteamiScreen`, `SteamiDisplay`                |

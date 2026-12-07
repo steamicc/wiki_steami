@@ -30,7 +30,7 @@ Chaque exemple a un bouton **Essayer sur la carte** (voir [Essayer le code Micro
 
 Le fichier se pilote avec deux classes de la bibliothèque, l'une posée sur l'autre :
 
-- `bridge = DaplinkBridge(I2C("I2CINT"))` crée le **pont** : la liaison I²C avec le DAPLink, à l'adresse `0x3B`, sur le bus interne de la carte, `I2C("I2CINT")`. Il sait envoyer une commande, attendre que le DAPLink ait fini (registre d'état) et lire son registre d'erreur. Il sert aussi à `SteamiConfig`, qui lit la zone de configuration, et lit lui-même la release du firmware DAPLink. Ses fonctions sont décrites dans [DAPLink — DaplinkBridge](/docs/software/daplink#daplinkbridge).
+- `bridge = DaplinkBridge(I2C("I2CINT"))` crée le **pont** : la liaison I²C avec le DAPLink, à l'adresse `0x3B`, sur le bus interne de la carte, `I2C("I2CINT")`. Il sait envoyer une commande, attendre que le DAPLink ait fini (registre d'état) et lire son registre d'erreur. Il sert aussi à `SteamiConfig`, qui lit la zone de configuration, et lit lui-même la release du firmware DAPLink. Ses fonctions sont décrites dans [DAPLink : DaplinkBridge](/docs/software/daplink#daplinkbridge).
 - `flash = DaplinkFlash(bridge)` crée le driver du fichier, qui passe par ce pont. Sa création n'envoie rien au DAPLink : c'est la première commande qui révèle un pont absent, par une `OSError`.
 
 Les exemples utilisent ces fonctions du driver `DaplinkFlash` :

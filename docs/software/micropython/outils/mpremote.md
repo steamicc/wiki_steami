@@ -89,5 +89,5 @@ mpremote cp -r lib/ism330dl/ism330dl :lib/ + soft-reset
 ## Voir aussi
 
 - [Documentation officielle mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html)
-- [Premiers pas](../../getting-started) — Guide de démarrage
-- [Thonny](./thonny) — Alternative graphique
+- [Premiers pas](../../getting-started) : guide de démarrage
+- [Thonny](./thonny) : alternative graphique

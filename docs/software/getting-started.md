@@ -11,10 +11,10 @@ Guide de démarrage rapide pour la carte STeaMi avec MicroPython.
 
 1. Brancher la carte STeaMi à l'ordinateur via un câble **USB** : micro-USB pour la V1a et la V1b, USB-C pour la V1c (voir [Révisions](../hardware/revisions#identifier-sa-version))
 2. La carte apparaît comme :
-   - Un **disque USB** (STEAMI) — pour le drag-and-drop de firmware
-   - Un **port série** (CDC) — pour la communication REPL
+   - Un **disque USB** (STEAMI), pour le drag-and-drop de firmware
+   - Un **port série** (CDC), pour la communication REPL
 
-Ces deux interfaces viennent du firmware DAPLink du STM32F103. Pendant ce temps, le STM32WB55 démarre le programme de sa flash, ici MicroPython. Le détail de chaque étape est dans [STM32F103 — Chaîne de démarrage](../hardware/main-components/stm32f103#chaîne-de-démarrage).
+Ces deux interfaces viennent du firmware DAPLink du STM32F103. Pendant ce temps, le STM32WB55 démarre le programme de sa flash, ici MicroPython. Le détail de chaque étape est dans [STM32F103 : Chaîne de démarrage](../hardware/main-components/stm32f103#chaîne-de-démarrage).
 
 [![Chaîne de démarrage de la STeaMi V1c : le STM32F103 lance le firmware DAPLink, qui présente le lecteur STEAMI et le port série, programme le STM32WB55 par SWD puis le relance ; le STM32WB55 démarre en flash sur MicroPython ou sur un croquis Arduino](/img/diagrams/chaine-demarrage.svg)](pathname:///img/diagrams/chaine-demarrage.svg)
 
@@ -122,6 +122,6 @@ Voir [issue #175](https://github.com/steamicc/micropython-steami-lib/issues/175)
 
 ## Étapes suivantes
 
-- [MicroPython](./micropython/) — Installation du firmware, conventions API, tutoriels par composant
-- [DAPLink](./daplink) — Firmware interface, protocole I2C, flash externe
-- [Hardware](../hardware/) — Description détaillée du matériel
+- [MicroPython](./micropython/) : installation du firmware, conventions API, tutoriels par composant
+- [DAPLink](./daplink) : firmware interface, protocole I2C, flash externe
+- [Hardware](../hardware/) : description détaillée du matériel

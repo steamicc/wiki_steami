@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Sur une **V1c**, le WSEN-PADS n'est pas monté : la pression y est mesurée par le BME280. Les dix exemples de cette page s'y arrêtent dès la création du driver, sur l'erreur `WSENPADSDeviceNotFound: WSEN-PADS not found at I2C address 0x5D`. Ce n'est pas une panne : le composant est simplement absent. Le WSEN-PADS (repère U12) équipe les **V1a et V1b** (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Ces exemples ne s'adressent donc qu'à une V1a ou une V1b. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Capteur de pression — WSEN-PADS](/docs/hardware/main-components/sensors/wsen-pads).
+Sur une **V1c**, le WSEN-PADS n'est pas monté : la pression y est mesurée par le BME280. Les dix exemples de cette page s'y arrêtent dès la création du driver, sur l'erreur `WSENPADSDeviceNotFound: WSEN-PADS not found at I2C address 0x5D`. Ce n'est pas une panne : le composant est simplement absent. Le WSEN-PADS (repère U12) équipe les **V1a et V1b** (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Ces exemples ne s'adressent donc qu'à une V1a ou une V1b. Les caractéristiques du capteur, sa fiche technique et son schéma sont sur la page [Capteur de pression WSEN-PADS](/docs/hardware/main-components/sensors/wsen-pads).
 
 Cette page présente deux familles d'exemples :
 

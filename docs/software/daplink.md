@@ -20,7 +20,7 @@ Le STM32F103 exécute le firmware [DAPLink](https://github.com/steamicc/DAPLink)
 | Flash externe       | I2C (0x3B)          | Accès à la mémoire W25Q64 (8 Mo)         |
 | Config persistante  | I2C (0x3B)          | Lecture/écriture config zone (1 Ko)      |
 
-Les quatre fonctions USB forment un seul périphérique composite. Le schéma montre par quelle liaison chacune atteint le STM32WB55 ou la flash ; les interfaces, endpoints et broches sont détaillés dans [STM32F103 — Interfaces USB](../hardware/main-components/stm32f103#interfaces-usb).
+Les quatre fonctions USB forment un seul périphérique composite. Le schéma montre par quelle liaison chacune atteint le STM32WB55 ou la flash ; les interfaces, endpoints et broches sont détaillés dans [STM32F103 : Interfaces USB](../hardware/main-components/stm32f103#interfaces-usb).
 
 [![Schéma des interfaces USB du DAPLink de la STeaMi V1c : port série CDC vers le LPUART1 du STM32WB55, CMSIS-DAP en HID, WebUSB et lecteur STEAMI vers le SWD du STM32WB55, fichier du lecteur dans la W25Q64 par SPI1, écrit par le STM32WB55 sur l'I2C à l'adresse 0x3B](/img/diagrams/daplink-usb.svg)](pathname:///img/diagrams/daplink-usb.svg)
 
@@ -90,7 +90,7 @@ La commande GET_VERSION (0x02) existe depuis la release [2026-11-29.5](https://g
 | 4 à 7  | Numéro N de la release `AAAA-MM-JJ.N`, entier de 32 bits, little-endian    |
 | 8 à 11 | Date de la release, le nombre `AAAAMMJJ`, entier de 32 bits, little-endian |
 
-Pour la release 2026-11-29.5, N vaut 5 et la date 20261129. Un firmware compilé localement répond 0 et 0 ([`steami_release.h`](https://github.com/steamicc/DAPLink/blob/2026-11-29.5/source/board/steami/steami_release.h)). N est le numéro d'exécution du workflow qui publie les releases : il augmente d'une release à l'autre, quel que soit le jour, et c'est lui qui permet de comparer deux releases. Ces 12 octets sont aussi ceux que renvoie, après son code, la commande USB 0x9F, qui lit la release depuis l'ordinateur (voir [Firmware DAPLink — Résultat attendu](/docs/manufacturing/preparation/firmware-daplink#résultat-attendu)).
+Pour la release 2026-11-29.5, N vaut 5 et la date 20261129. Un firmware compilé localement répond 0 et 0 ([`steami_release.h`](https://github.com/steamicc/DAPLink/blob/2026-11-29.5/source/board/steami/steami_release.h)). N est le numéro d'exécution du workflow qui publie les releases : il augmente d'une release à l'autre, quel que soit le jour, et c'est lui qui permet de comparer deux releases. Ces 12 octets sont aussi ceux que renvoie, après son code, la commande USB 0x9F, qui lit la release depuis l'ordinateur (voir [Firmware DAPLink : Résultat attendu](/docs/manufacturing/preparation/firmware-daplink#résultat-attendu)).
 
 Le registre STATUS annonce la commande par son bit 0 :
 
@@ -98,7 +98,7 @@ Le registre STATUS annonce la commande par son bit 0 :
 | ----- | ------- | ---------------------------------------------------------------------------------- |
 | 7     | BUSY    | Une commande est en cours                                                          |
 | 0     | VERSION | Toujours à 1 : le firmware répond à GET_VERSION. À 0 avant la release 2026-11-29.5 |
-| 1 à 6 | —       | À 0                                                                                |
+| 1 à 6 | (aucun) | À 0                                                                                |
 
 Un firmware plus ancien ignore la commande 0x02 : il ne prépare aucune réponse, et la lecture qui suit retient l'horloge SCL jusqu'à 500 ms, sur le bus que partagent les capteurs. Les deux bibliothèques, MicroPython et Arduino, n'envoient donc GET_VERSION qu'après avoir lu STATUS sans erreur de bus, avec BUSY à 0 et VERSION à 1. Tant que BUSY vaut 1, elles relisent STATUS, pendant 500 ms au plus ; une lecture restée sans réponse rend 0xFF, BUSY compris, et n'est donc jamais prise pour un firmware récent. Elles vérifient ensuite que la réponse commence par `STM1`. Avec un firmware plus ancien, elles s'arrêtent à la lecture de STATUS et signalent une version inconnue : `None` pour `firmware_version()` en MicroPython (voir [Lire la version du firmware](#lire-la-version-du-firmware)), `false` pour `firmwareVersion()` en Arduino (voir [Exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge#firmware_version)).
 
@@ -116,10 +116,10 @@ Ce diagramme suit `firmware_version()` de [`DaplinkBridge`](#daplinkbridge), pui
 
 | Zone               | Adresse                 | Taille | Description                        |
 | ------------------ | ----------------------- | ------ | ---------------------------------- |
-| Bootloader         | 0x08000000 — 0x0800BBFF | 47 Ko  | Bootloader DAPLink (jamais touché) |
-| Config zone        | 0x0800BC00 — 0x0800BFFF | 1 Ko   | Données usine persistantes         |
-| Interface firmware | 0x0800C000 — 0x0801FBFF | 79 Ko  | Firmware DAPLink                   |
-| DAPLink settings   | 0x0801FC00 — 0x0801FFFF | 1 Ko   | Paramètres DAPLink                 |
+| Bootloader         | 0x08000000 à 0x0800BBFF | 47 Ko  | Bootloader DAPLink (jamais touché) |
+| Config zone        | 0x0800BC00 à 0x0800BFFF | 1 Ko   | Données usine persistantes         |
+| Interface firmware | 0x0800C000 à 0x0801FBFF | 79 Ko  | Firmware DAPLink                   |
+| DAPLink settings   | 0x0801FC00 à 0x0801FFFF | 1 Ko   | Paramètres DAPLink                 |
 
 Les adresses viennent de [`daplink_addr.h`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/hic_hal/stm32/stm32f103xb/daplink_addr.h) et de [`steami_config.h`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/board/steami/steami_config.h). Elles sont les mêmes sur les trois releases, qui portent toutes un STM32F103CBT6. La flash s'efface par pages de 1 Ko : la config zone et les paramètres DAPLink occupent chacun une page.
 
@@ -398,14 +398,14 @@ La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les o
 
 ## Voir aussi
 
-- [Arduino — Fichier sur le disque USB](./arduino/stockage#fichier-sur-le-disque-usb) — Drivers `SteamiDaplinkFlash` et `SteamiConfig`
-- [Arduino — Exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge) — Driver `SteamiDaplinkBridge`, release du firmware
-- [Hardware — STM32F103](../hardware/main-components/stm32f103) — Détails du MCU interface
-- [Hardware — Flash W25Q64](../hardware/main-components/w25q64) — Mémoire flash externe
-- [Conception — Service et USB](../design/service-usb) — Exigences et justifications
-- [Code source DAPLink](https://github.com/steamicc/DAPLink) — Firmware (branche `release_letssteam`)
-- [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) — Outil d'installation initiale
-- [Pile radio Bluetooth](./pile-radio) — Choix et installation de la pile radio
-- [Code source daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) — Pont I2C MicroPython
-- [Code source daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash) — Driver MicroPython
-- [Code source steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config) — Module config
+- [Arduino, fichier sur le disque USB](./arduino/stockage#fichier-sur-le-disque-usb) : drivers `SteamiDaplinkFlash` et `SteamiConfig`
+- [Arduino, exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge) : driver `SteamiDaplinkBridge`, release du firmware
+- [Hardware, STM32F103](../hardware/main-components/stm32f103) : détails du MCU interface
+- [Hardware, flash W25Q64](../hardware/main-components/w25q64) : mémoire flash externe
+- [Conception, service et USB](../design/service-usb) : exigences et justifications
+- [Code source DAPLink](https://github.com/steamicc/DAPLink) : firmware (branche `release_letssteam`)
+- [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) : outil d'installation initiale
+- [Pile radio Bluetooth](./pile-radio) : choix et installation de la pile radio
+- [Code source daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) : pont I2C MicroPython
+- [Code source daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash) : driver MicroPython
+- [Code source steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config) : module config
