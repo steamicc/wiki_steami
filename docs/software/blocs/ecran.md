@@ -1,0 +1,215 @@
+---
+title: Écran
+sidebar_position: 6
+description: Dessiner des formes, écrire du texte et afficher des widgets sur l'écran de la carte STeaMi avec les blocs.
+---
+
+import TOCInline from '@theme/TOCInline';
+
+# Écran
+
+Les blocs d'écran sont dans **Affichage › STeaMi**. Le même programme fonctionne sur l'écran carré de 128 pixels des V1a et V1b et sur l'écran rond de 240 pixels de la V1c.
+
+<TOCInline toc={toc} />
+
+## Premier programme
+
+Les blocs qui dessinent (**tracer un cercle**, **dessiner le titre**…) préparent l'image en mémoire. **actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **afficher le texte**, **effacer l'écran**, **remplir l'écran**, **tracer une ligne** et **mettre le pixel**.
+
+### Si l'écran ne change pas
+
+- Il manque **actualiser l'écran** après les blocs qui dessinent.
+- Dans **Répéter indéfiniment**, il manque **effacer l'écran** en début de boucle : le nouveau dessin se superpose à l'ancien, et des chiffres se mélangent.
+
+## Coordonnées et mise à l'échelle
+
+Les positions et les tailles se donnent dans un repère de 128 × 128, quelle que soit la carte : x de 0 (à gauche) à 127 (à droite), y de 0 (en haut) à 127 (en bas). Le point (64, 64) est le centre. Le code produit passe chaque valeur par `steami_screen.u()`, qui la convertit en pixels de l'écran : sur la V1c, de 240 pixels, le dessin garde la même place.
+
+Le bloc **écrire le texte … (pixels de l'écran)** et le bloc **convertir … du repère 128 en pixels de l'écran** travaillent, eux, en vrais pixels.
+
+### Les formes
+
+![Programme en blocs : au démarrage, effacer l'écran, tracer un cercle en x 64 y 64 de rayon 40, tracer un rectangle en x 34 y 34 de largeur 60 et hauteur 60, tracer une ligne de (24, 64) à (104, 64), dessiner un triangle (64, 24), (29, 84), (99, 84) vide, actualiser l'écran](/img/software/blocs/ecran-formes.png)
+
+![Photo de l'écran rond d'une V1c : un cercle, un carré, une ligne horizontale et un triangle, centrés](/img/software/blocs/ecran-formes-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+steami_screen.circle(steami_screen.u(64), steami_screen.u(64), steami_screen.u(40))
+steami_screen.rect(steami_screen.u(34), steami_screen.u(34), steami_screen.u(60), steami_screen.u(60))
+steami_screen.line(steami_screen.u(24), steami_screen.u(64), steami_screen.u(104), steami_screen.u(64))
+steami_screen.show()
+steami_screen.triangle(steami_screen.u(64), steami_screen.u(24), steami_screen.u(29), steami_screen.u(84), steami_screen.u(99), steami_screen.u(84), fill=False)
+steami_screen.show()
+```
+
+D'autres blocs tracent un arc et mettent un pixel à l'état allumé ou éteint.
+
+## Le texte
+
+![Programme en blocs : au démarrage, effacer l'écran, afficher le texte Bonjour en x 40 y 60](/img/software/blocs/ecran-texte.png)
+
+![Photo de l'écran rond d'une V1c : Bonjour écrit à gauche du centre](/img/software/blocs/ecran-texte-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+steami_screen.show()
+steami_screen.text(str('Bonjour'), at=(steami_screen.u(40), steami_screen.u(60)))
+steami_screen.show()
+```
+
+Les blocs **largeur du texte** et **hauteur du texte** donnent la place que prend un texte, pour le centrer. **centre de l'écran** et **largeur de l'écran** donnent les dimensions de l'écran.
+
+## Les widgets
+
+Les widgets dessinent en un bloc un élément complet, placé pour l'écran de la carte.
+
+### Titre, valeur et barre
+
+![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, dessiner une barre distance sur 500, actualiser l'écran, attendre 200 millisecondes](/img/software/blocs/ecran-titre-valeur-barre.png)
+
+![Photo de l'écran rond d'une V1c : Distance en titre, 161 mm au centre, une barre remplie au tiers en bas](/img/software/blocs/ecran-titre-valeur-barre-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+from steami import Distance
+import utime
+
+steami_screen = Screen()
+steami_screen.begin()
+steami_distance = Distance()
+
+while True:
+  steami_screen.clear()
+  steami_screen.title(str('Distance'))
+  steami_screen.value(steami_distance.read(), unit='mm')
+  steami_screen.bar(steami_distance.read(), 500)
+  steami_screen.show()
+  utime.sleep_ms(200)
+```
+
+**dessiner le sous-titre** écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
+
+### Jauge
+
+![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde](/img/software/blocs/ecran-jauge.png)
+
+![Photo de l'écran rond d'une V1c : Humidité en titre, un arc de jauge rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+from steami import Humidity
+import utime
+
+steami_screen = Screen()
+steami_screen.begin()
+steami_humidity = Humidity()
+
+while True:
+  steami_screen.clear()
+  steami_screen.title(str('Humidité'))
+  steami_screen.gauge(round(steami_humidity.read()), 0, 100)
+  steami_screen.show()
+  utime.sleep(1)
+```
+
+### Graphe
+
+![Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Graphe, dessiner le graphique de la liste 10, 20, 15, 30, 25, 40 de 0 à 50, actualiser l'écran](/img/software/blocs/ecran-graphe.png)
+
+![Photo de l'écran rond d'une V1c : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+steami_screen.title(str('Graphe'))
+steami_screen.graph([10, 20, 15, 30, 25, 40], 0, 50)
+steami_screen.show()
+```
+
+### Menu
+
+Le rang choisi commence à 1 :
+
+![Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Menu, dessiner le menu de la liste Mesurer, Afficher, Quitter avec le rang 2 choisi, actualiser l'écran](/img/software/blocs/ecran-menu.png)
+
+![Photo de l'écran rond d'une V1c : Menu en titre, puis Mesurer, Afficher surligné avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+steami_screen.title(str('Menu'))
+steami_screen.menu(['Mesurer', 'Afficher', 'Quitter'], int(2) - 1)
+steami_screen.show()
+```
+
+### Boussole
+
+**dessiner une boussole au cap …** dessine une rose des vents : voir [Boussole](./capteurs/boussole).
+
+### Montre
+
+![Programme en blocs : au démarrage, effacer l'écran, dessiner une horloge à 10 h 10 min 30 s, actualiser l'écran](/img/software/blocs/ecran-montre.png)
+
+![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles à 10 h 10 et la trotteuse sur 6](/img/software/blocs/ecran-montre-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+steami_screen.watch(10, 10, 30)
+steami_screen.show()
+```
+
+### Visages
+
+Six expressions : heureux, triste, surpris, endormi, en colère et amoureux, en taille normale ou compacte (pour laisser la place à un titre et un sous-titre).
+
+![Programme en blocs : au démarrage, effacer l'écran, dessiner un visage heureux taille normale, actualiser l'écran](/img/software/blocs/ecran-visage.png)
+
+![Photo de l'écran rond d'une V1c : un visage souriant en gros pixels](/img/software/blocs/ecran-visage-v1c.png)
+
+```python run
+import machine
+from steami import Screen
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+steami_screen.face("happy", compact=False)
+steami_screen.show()
+```
+
+## Voir aussi
+
+- [Écran en MicroPython](../micropython/ecran) : `steami.Screen`, les couleurs, les performances et les pilotes des écrans.
+- [Écran en Arduino](../arduino/ecran).
