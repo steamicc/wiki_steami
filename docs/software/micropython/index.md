@@ -25,7 +25,7 @@ Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
 
 Pour aller plus loin :
 
-- [**Outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), IDE en ligne avec programmation par blocs.
+- [**Outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), éditeur en ligne en MicroPython ou en blocs (voir aussi la section [Blocs](../blocs/)).
 - [**Sujets avancés**](./avance) : mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`.
 - [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
 
