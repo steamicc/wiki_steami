@@ -1,34 +1,59 @@
 ---
 title: Outils du site
 sidebar_position: 12
-description: La console, le graphique, les variables, le REPL, les fichiers de la carte et les modes blocs, mixte et code de vittascience.steami.cc.
+description: Découvrir l'interface de vittascience.steami.cc, élément par élément, avec des captures annotées.
 ---
 
-# Outils du site
+import TOCInline from '@theme/TOCInline';
 
-Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/) contient l'éditeur de blocs, la console et l'accès aux fichiers de la carte.
+# Découvrir l'interface du site
+
+Cette page fait le tour de [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Chaque partie de l'écran porte un numéro, expliqué dans le tableau. Les pages suivantes détaillent chaque outil, avec des exemples :
+
+1. [L'éditeur de blocs](./editeur) : les palettes, la recherche et la construction d'un programme ;
+2. [Blocs, mixte et code](./modes) : voir et modifier le MicroPython ;
+3. [Le simulateur](./simulateur) : essayer un programme sans carte ;
+4. [Console, graphique et son](./console) : lire ce que la carte écrit ;
+5. [Les fichiers de la carte](./fichiers) : ouvrir, modifier et importer des fichiers ;
+6. [Téléverser et installer MicroPython](./televerser) : envoyer le programme et préparer la carte.
+
+<TOCInline toc={toc} />
+
+## Vue d'ensemble
+
+![L'interface du site, avec 17 pastilles numérotées : en haut les boutons Annuler et Rétablir, Téléverser et son menu, plein écran, paramètres, les trois modes et le simulateur ; à gauche la recherche et les palettes ; au centre l'espace de travail avec le premier programme, le sac à dos, les outils de zoom et la corbeille ; en bas la console, ses boutons, la zone de message et les boutons Exporter, Variables, Fichiers et REPL](/img/software/blocs/outils-ensemble.png)
+
+| N°  | Élément                                                      | À quoi il sert                                                                                            |
+| --- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 1   | **Annuler**, **Rétablir**                                    | revenir sur la dernière modification des blocs, ou la refaire                                             |
+| 2   | **Téléverser**                                               | envoyer le programme à la carte : voir [Téléverser](./televerser)                                         |
+| 3   | menu de **Téléverser**                                       | télécharger le programme ou le firmware, installer MicroPython, déconnecter la carte                      |
+| 4   | **Plein écran**                                              | agrandir le site à tout l'écran                                                                           |
+| 5   | **Paramètres généraux**                                      | réglages de l'affichage et de la langue                                                                   |
+| 6   | **Modes** blocs, mixte et code                               | choisir entre les blocs, le MicroPython, ou les deux : voir [Blocs, mixte et code](./modes)               |
+| 7   | **Démarrer le simulateur**                                   | essayer le programme sans carte : voir [Le simulateur](./simulateur)                                      |
+| 8   | **Rechercher**                                               | trouver un bloc par son nom                                                                               |
+| 9   | **Palettes**                                                 | les catégories de blocs (Affichage, Capteurs…)                                                            |
+| 10  | **Espace de travail**                                        | là où le programme s'assemble                                                                             |
+| 11  | **Sac à dos**                                                | garder des blocs pour les réutiliser dans un autre programme                                              |
+| 12  | **Capture d'écran**, **Recentrer**, **Zoomer**, **Dézoomer** | enregistrer l'image du programme, le ramener au centre, changer sa taille                                 |
+| 13  | **Corbeille**                                                | supprimer un bloc en l'y glissant, et retrouver les blocs supprimés                                       |
+| 14  | **Console**                                                  | ce que la carte écrit : voir [Console, graphique et son](./console)                                       |
+| 15  | boutons de la console                                        | console, graphique, son sur l'ordinateur, effacer                                                         |
+| 16  | **Message à envoyer à la carte**                             | envoyer une ligne de texte à la carte                                                                     |
+| 17  | **Exporter**, **Variables**, **Fichiers**, **REPL**          | exporter le graphique, voir les variables, ouvrir les fichiers de la carte, ouvrir la console MicroPython |
 
 ## Les modes blocs, mixte et code
 
-Trois boutons, en haut à droite, choisissent l'affichage :
-
-- **blocs** : l'espace de travail seul ;
-- **mixte** : les blocs à gauche et, à droite, le MicroPython qu'ils produisent, mis à jour à chaque changement ;
-- **code** : le MicroPython seul, modifiable à la main.
-
-![Le mode mixte : les blocs du premier programme à gauche, le même programme en MicroPython à droite](/img/software/blocs/ui-mixte.png)
-
-En mode code, le site essaie de retrouver les blocs correspondant au texte modifié. Un texte écrit à la main n'a pas toujours de blocs équivalents : voir [Des blocs au code](../avance).
+Trois boutons, en haut à droite, choisissent l'affichage : les blocs seuls, les blocs et le MicroPython côte à côte (mode mixte, ou hybride), ou le MicroPython seul. Voir [Blocs, mixte et code](./modes).
 
 ## La console
 
-La console, sous l'espace de travail, affiche ce que la carte écrit : les blocs **écrire dans la console**, les messages de MicroPython et les erreurs. La zone **Message à envoyer à la carte via le port série** envoie un texte à la carte.
-
-![La console du site sous l'espace de travail : une température écrite chaque seconde](/img/software/blocs/ui-console.png)
+La console, sous l'espace de travail, affiche ce que la carte écrit : les blocs **écrire dans la console**, les messages de MicroPython et les erreurs. Voir [Console, graphique et son](./console).
 
 ## Le graphique
 
-Le bouton **Graphique**, à droite de la console, dessine les valeurs envoyées par **tracer le graphe** (voir [Communication](../communication#console-série-lpuart1)). Le bouton **Exporter** enregistre ces valeurs dans un fichier.
+Le bouton **Graphique**, à droite de la console, dessine en courbes les valeurs envoyées par le bloc **tracer le graphe**. Voir [Le graphique](./console#le-graphique).
 
 ## Le panneau des variables
 
@@ -36,18 +61,17 @@ Le bouton **Variables**, sous la console, affiche les variables globales du prog
 
 ![Le panneau des variables : un tableau Nom de la variable, Valeur et Type, avec compteur 8 int, temperature 25.47 float et texte tour 9 str](/img/software/blocs/ui-variables.png)
 
-Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête. Ouvert, le panneau le reste d'un téléversement à l'autre : il se vide au téléversement, puis montre les variables du nouveau programme.
+Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête. Ouvert, le panneau le reste d'un téléversement à l'autre : il se vide au téléversement, puis montre les variables du nouveau programme. Le simulateur a son propre panneau de variables : voir [Le simulateur](./simulateur#les-variables).
 
 ## Le REPL
 
-Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote) et [Thonny](../../micropython/outils/thonny) : la console affiche la version de MicroPython et l'invite `>>>`.
+Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote) et [Thonny](../../micropython/outils/thonny) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
 
 ## Les fichiers de la carte
 
-Le bouton **Fichiers** liste les fichiers de la carte et la place occupée. Il permet d'ouvrir, de modifier, d'importer et de supprimer un fichier. `main.py` est le programme téléversé, exécuté à chaque démarrage.
-
-![Le panneau Fichiers de la carte : boot.py et main.py, l'espace utilisé, et les boutons pour importer, créer, renommer, télécharger et supprimer](/img/software/blocs/ui-fichiers.png)
+Le bouton **Fichiers** liste les fichiers de la carte et la place occupée. Voir [Les fichiers de la carte](./fichiers).
 
 ## Voir aussi
 
+- [Comment fonctionne le site](../fonctionnement) : ce qui se passe entre un clic et la carte.
 - [Outils en MicroPython](../../micropython/outils/) : mpremote et Thonny, pour programmer en texte.
