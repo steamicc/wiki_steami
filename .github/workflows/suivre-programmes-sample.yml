@@ -31,6 +31,18 @@
 # forks sont ignorées), et la fusion automatique n'est activée que pour une
 # PR ouverte par l'App.
 #
+# Blocs : chaque fois que la branche est faite ou refaite, les blocs des
+# programmes marqués `blocs=<nom>` (static/blocs/) sont régénérés par
+# scripts/blocs/generer.sh, comme dans le workflow blocs.yml (outils de
+# steamicc/interfaces au commit épinglé dans interfaces.json, programmes de
+# la lib et de la nouvelle archive du sample), et entrent dans le même commit
+# du robot. Si des programmes sont en échec (blocs-echecs.md) ou si
+# generer.sh échoue, la PR est quand même ouverte, les échecs y sont commentés
+# et la fusion automatique n'est pas activée ; les passages suivants ne
+# l'activent pas non plus tant que la tête de la branche reste celle du
+# commentaire (marque <!-- blocs-echecs <sha> -->). Sans programme marqué,
+# generer.sh ne convertit rien et ne lance pas de navigateur.
+#
 # Les PR `chore/programmes-sample-*` plus anciennes encore ouvertes, ouvertes
 # par l'App dans ce dépôt, sont fermées avec le commentaire « Superseded by
 # #n. » une fois la PR de la release la plus récente ouverte ou reprise :
@@ -285,19 +297,59 @@ jobs:
             echo "branche=$branche"
           } >> "$GITHUB_OUTPUT"
 
+      # Régénération des blocs (static/blocs/) dans le commit du robot, comme
+      # le workflow blocs.yml : outils de steamicc/interfaces au commit épinglé
+      # dans interfaces.json, Node et Python aux mêmes versions. Seulement quand
+      # la branche est (re)faite : une branche déjà poussée garde ses produits.
+      - name: Lit le commit d'interfaces épinglé
+        id: interfaces
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        run: |
+          set -euo pipefail
+          commit=$(jq -r .commit interfaces.json)
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::interfaces.json : commit « $commit » invalide"
+            exit 1
+          fi
+          echo "Commit d'interfaces : $commit"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      # Dans .external/ (ignoré par git) : rien n'entre dans le commit du robot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        with:
+          repository: steamicc/interfaces
+          ref: ${{ steps.interfaces.outputs.commit }}
+          path: .external/interfaces
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        with:
+          node-version: 26.13.1
+          cache: npm
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        with:
+          python-version: '3.15.2'
+
+      - name: Installe les dépendances
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        env:
+          # Pas de hooks husky en CI : le commit du robot n'en a jamais eu.
+          HUSKY: 0
+        run: npm ci
+
       - name: Crée la branche et épingle la nouvelle archive
         id: epinglage
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-          APP_SLUG: ${{ steps.app.outputs.app-slug }}
           DERNIERE: ${{ steps.comparaison.outputs.derniere }}
           ARCHIVE: ${{ steps.comparaison.outputs.archive }}
           EMPREINTE: ${{ steps.comparaison.outputs.empreinte }}
           BRANCHE: ${{ steps.comparaison.outputs.branche }}
-          # PR en conflit : branche refaite depuis main, poussée avec un bail sur TETE.
-          RECONSTRUIRE: ${{ steps.comparaison.outputs.reconstruire }}
-          TETE: ${{ steps.comparaison.outputs.tete }}
         run: |
           set -euo pipefail
           # L'archive n'est pas décompressée ici : seul son sha256 sert.
@@ -314,12 +366,66 @@ jobs:
           fi
           # Même forme que le fichier actuel (indentation 2, saut de ligne final) : Prettier l'accepte.
           jq -n --arg v "$DERNIERE" --arg s "$sha" '{version: $v, sha256: $s}' > exemples-micropython-sample.json
+          git switch -c "$BRANCHE"
+
+      # Mêmes programmes que le build : ceux de la lib et ceux de la nouvelle
+      # archive du sample (inclus par file=). Code de sortie 0 même si des
+      # programmes sont en échec ou si generer.sh échoue : la PR est ouverte
+      # sans fusion automatique, avec les échecs en commentaire. Aucun
+      # programme marqué : generer.sh ne lance ni conversion ni navigateur.
+      - name: Régénère les blocs
+        id: blocs
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        run: |
+          set -euo pipefail
+          bash scripts/fetch-examples.sh
+          bash scripts/fetch-micropython-sample.sh
+          statut=0
+          bash scripts/blocs/generer.sh .external/interfaces || statut=$?
+          fusion_auto=true
+          if [ "$statut" -ne 0 ]; then
+            echo "::warning::Blocs : scripts/blocs/generer.sh a échoué (code $statut) : la PR n'aura pas de fusion automatique."
+            fusion_auto=false
+          fi
+          # blocs-echecs.md : une ligne « - » par programme en échec.
+          if [ -f blocs-echecs.md ] && grep -q '^- ' blocs-echecs.md; then
+            echo "::warning::Blocs : des programmes sont en échec (blocs-echecs.md) : la PR n'aura pas de fusion automatique."
+            fusion_auto=false
+          fi
+          if [ -f blocs-echecs.md ]; then
+            {
+              echo "## Blocs"
+              echo
+              cat blocs-echecs.md
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git status --short -- static/blocs
+          {
+            echo "statut=$statut"
+            echo "fusion_auto=$fusion_auto"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Commite et pousse la branche
+        id: poussee
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # PR en conflit : branche refaite depuis main, poussée avec un bail sur TETE.
+          RECONSTRUIRE: ${{ steps.comparaison.outputs.reconstruire }}
+          TETE: ${{ steps.comparaison.outputs.tete }}
+          # Pas de hooks husky en CI.
+          HUSKY: 0
+        run: |
+          set -euo pipefail
           # Commit au nom du compte robot de l'App (<slug>[bot]).
           bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
-          git switch -c "$BRANCHE"
-          git add exemples-micropython-sample.json
+          # Un seul commit : l'épinglage et les produits des blocs régénérés.
+          git add -- exemples-micropython-sample.json static/blocs
           git commit -m "chore(configs): programmes du sample $DERNIERE"
           if [ "$RECONSTRUIRE" = "true" ]; then
             # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
@@ -327,6 +433,8 @@ jobs:
           else
             git push origin "$BRANCHE"
           fi
+          # Tête poussée : les échecs des blocs signalés sur la PR s'y rapportent.
+          echo "tete=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Ouvre la PR
         id: ouverture
@@ -337,15 +445,23 @@ jobs:
           DERNIERE: ${{ steps.comparaison.outputs.derniere }}
           ARCHIVE: ${{ steps.comparaison.outputs.archive }}
           BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # « false » : échecs à la régénération des blocs (vide si la branche
+          # vient d'une exécution précédente).
+          FUSION_AUTO: ${{ steps.blocs.outputs.fusion_auto }}
         run: |
           set -euo pipefail
           fusion="La fusion automatique (squash) est activée : la PR est fusionnée dès que le CI est vert, y compris après des commits ajoutés sur la branche. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant."
+          if [ "$FUSION_AUTO" = "false" ]; then
+            fusion="Pas de fusion automatique : la régénération des blocs a des échecs (voir le commentaire du robot). Après un commit ajouté sur la branche, le robot active la fusion automatique à son passage suivant ; pour l'éviter, passer la PR en brouillon."
+          fi
           corps="$RUNNER_TEMP/corps.md"
           cat > "$corps" <<EOT
           Le dépôt des exemples MicroPython du wiki a une nouvelle release : \`$DERNIERE\` (le wiki épingle \`${ACTUEL:-aucune version}\`).
           https://github.com/steamicc/micropython-steami-sample/releases/tag/$DERNIERE
 
           Cette PR met à jour \`exemples-micropython-sample.json\` : la version et le sha256 de l'archive \`$ARCHIVE\`, calculé sur le fichier de la release.
+
+          Les blocs des programmes marqués \`blocs=<nom>\` sont régénérés dans le même commit (\`static/blocs/\`), avec les outils de steamicc/interfaces au commit épinglé dans \`interfaces.json\`.
 
           $fusion
           EOT
@@ -364,6 +480,37 @@ jobs:
         run: |
           set -euo pipefail
           gh pr comment "$PR" --body "Branche reconstruite depuis main par le robot : la PR était en conflit avec main (un autre épinglage y a été fusionné entre-temps)."
+
+      # Échecs de la régénération des blocs : un commentaire sur la PR, qui porte
+      # la tête poussée (marque <!-- blocs-echecs <sha> -->) ; tant que la tête
+      # ne change pas, les passages suivants du robot n'activent pas la fusion
+      # automatique.
+      - name: Signale les échecs des blocs
+        if: steps.blocs.outputs.fusion_auto == 'false'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+          TETE: ${{ steps.poussee.outputs.tete }}
+          STATUT: ${{ steps.blocs.outputs.statut }}
+        run: |
+          set -euo pipefail
+          corps="$RUNNER_TEMP/blocs-commentaire.md"
+          {
+            echo "<!-- blocs-echecs $TETE -->"
+            echo "Régénération des blocs (run ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID:-}) : pas de fusion automatique."
+            echo
+            if [ "$STATUT" != "0" ]; then
+              echo "\`scripts/blocs/generer.sh\` a échoué (code $STATUT) : outillage en panne (navigateur, py2vitta…) ou tous les programmes marqués en échec."
+              echo
+            fi
+            if [ -f blocs-echecs.md ]; then
+              cat blocs-echecs.md
+            else
+              echo "\`blocs-echecs.md\` n'a pas été écrit : voir le journal du run."
+            fi
+          } > "$corps"
+          gh pr comment "$PR" --body-file "$corps"
+          echo "::warning::PR #$PR : échecs de la régénération des blocs signalés en commentaire, pas de fusion automatique."
 
       # Une PR d'une release plus ancienne épinglerait une archive dépassée et
       # entrerait en conflit avec celle-ci. Seules les PR de l'App, dans ce
@@ -430,6 +577,34 @@ jobs:
             fi
           done
 
+      # Pas de fusion automatique si la régénération des blocs de ce passage a
+      # des échecs, ou si un passage précédent en a signalé sur la tête actuelle
+      # de la branche (commentaire marqué <!-- blocs-echecs <sha> -->).
+      - name: Décide de la fusion automatique
+        id: fusion
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+          POUSSER: ${{ steps.comparaison.outputs.pousser }}
+          FUSION_AUTO: ${{ steps.blocs.outputs.fusion_auto }}
+        run: |
+          set -euo pipefail
+          activer=true
+          if [ "$FUSION_AUTO" = "false" ]; then
+            activer=false
+            echo "::warning::PR #$PR : fusion automatique non activée, la régénération des blocs a des échecs."
+          elif [ "$POUSSER" != "true" ] && [[ "$PR" =~ ^[0-9]+$ ]]; then
+            # Lu à part : une erreur de gh fait échouer l'étape au lieu d'activer la fusion.
+            vue=$(gh pr view "$PR" --json headRefOid,comments)
+            if jq -e '.headRefOid as $t
+                  | any(.comments[]?; (.body // "") | contains("<!-- blocs-echecs " + $t + " -->"))' <<<"$vue" >/dev/null; then
+              activer=false
+              echo "::warning::PR #$PR : fusion automatique non activée, des échecs des blocs sont signalés sur la tête de la branche."
+            fi
+          fi
+          echo "activer=$activer" >> "$GITHUB_OUTPUT"
+
       # Garde commune .github/scripts/garde-fusion-auto.sh (copiée à l'identique
       # dans chaque dépôt steamicc qui a un robot) : PR ouverte par le robot dans
       # ce dépôt, check « build » exigé sur sa branche par défaut sans contournement
@@ -438,7 +613,7 @@ jobs:
       # rouge, la garde rebase la branche si elle est en retard sur main, sinon
       # elle relance le check une fois, puis fait échouer le run du robot.
       - name: Active la fusion automatique
-        if: steps.comparaison.outputs.nouvelle == 'true'
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.fusion.outputs.activer == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}

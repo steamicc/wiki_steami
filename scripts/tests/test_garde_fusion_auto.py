@@ -53,10 +53,12 @@ ROBOTS = {
         'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
         "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
     ),
+    # Pas de fusion automatique si la régénération des blocs a des échecs.
     "suivre-programmes-sample.yml": (
         "suivre", "steamicc/wiki_steami",
         'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
+        "steps.comparaison.outputs.nouvelle == 'true' && steps.fusion.outputs.activer == 'true'",
+        "wiki_steami",
     ),
     "suivre-outils-arduino.yml": (
         "suivre", "steamicc/wiki_steami",

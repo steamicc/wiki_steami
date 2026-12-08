@@ -66,6 +66,9 @@ ROBOTS = {
         "asset": "steami-micropython-exemples-v0.3.0.zip",
         "sortie_asset": "archive",
         "epinglage": "Crée la branche et épingle la nouvelle archive",
+        # Les blocs sont régénérés entre l'épinglage et le commit : le commit
+        # et la poussée sont une étape à part.
+        "poussee": "Commite et pousse la branche",
         "fermeture": "Ferme les PR des releases dépassées",
         "fermeture_a_jour": "Ferme les PR des releases dépassées (release déjà épinglée)",
     },
@@ -470,6 +473,13 @@ def graine_exemples(graine, attente="G/Attente\n"):
     (graine / PLATFORMIO).write_text(page_platformio("v0.1.0"), encoding="utf-8")
 
 
+def graine_blocs(graine):
+    """Produits des blocs du wiki (static/blocs/), régénérés par suivre-programmes-sample.yml."""
+    blocs = graine / "static" / "blocs"
+    blocs.mkdir(parents=True)
+    (blocs / "blocs.json").write_text("{}\n", encoding="utf-8")
+
+
 def archive_exemples(dossier, ids, version="v0.3.0"):
     chemin = dossier / "archive.zip"
     with zipfile.ZipFile(chemin, "w") as z:
@@ -494,6 +504,8 @@ class TestReconstruction(unittest.TestCase):
         (graine / fichier).write_text(json.dumps({cle: robot["epinglee"]}) + "\n", encoding="utf-8")
         if nom == "suivre-exemples-arduino.yml":
             graine_exemples(graine)
+        if "poussee" in robot:
+            graine_blocs(graine)
         copier_scripts(robot, graine)
         git("add", ".", cwd=graine)
         git("commit", "-qm", "base", cwd=graine)
@@ -517,6 +529,8 @@ class TestReconstruction(unittest.TestCase):
         bac = Bac(self)
         origine, ancienne = self.depot(bac, nom, branche)
         script = etape(nom, robot["epinglage"])["run"]
+        if "poussee" in robot:
+            script += "\n" + etape(nom, robot["poussee"])["run"]
         env = {"DERNIERE": robot["derniere"], "BRANCHE": branche, "RECONSTRUIRE": "true",
                "TETE": tete or ancienne}
         if nom == "suivre-exemples-arduino.yml":
@@ -557,7 +571,7 @@ class TestReconstruction(unittest.TestCase):
                 c = code(nom)
                 self.assertIn('git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"', c)
                 self.assertIn('git push origin "$BRANCHE"', c)
-                env = etape(nom, robot["epinglage"])["env"]
+                env = etape(nom, robot.get("poussee", robot["epinglage"]))["env"]
                 self.assertEqual(env["RECONSTRUIRE"], "${{ steps.comparaison.outputs.reconstruire }}")
                 self.assertEqual(env["TETE"], "${{ steps.comparaison.outputs.tete }}")
 
@@ -730,6 +744,174 @@ class TestProgrammesSampleSansEpinglage(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual(s.get("pousser"), "false")
         self.assertEqual(s.get("pr"), "20")
+
+
+class TestBlocsProgrammesSample(unittest.TestCase):
+    """suivre-programmes-sample.yml : les blocs (static/blocs/) sont régénérés
+    dans le commit du robot ; un échec laisse la PR sans fusion automatique."""
+
+    NOM = "suivre-programmes-sample.yml"
+    BRANCHE = "chore/programmes-sample-v0-3-0"
+    POUSSER = "steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'"
+
+    def test_etapes_de_la_regeneration_avant_le_commit(self):
+        titres = [e.get("name") for e in etapes(self.NOM)]
+        ordre = ["Lit le commit d'interfaces épinglé", "Installe les dépendances",
+                 "Crée la branche et épingle la nouvelle archive", "Régénère les blocs",
+                 "Commite et pousse la branche", "Ouvre la PR", "Signale les échecs des blocs",
+                 "Décide de la fusion automatique", "Active la fusion automatique"]
+        self.assertEqual([t for t in titres if t in ordre], ordre)
+        for titre in ordre[:5]:
+            self.assertEqual(etape(self.NOM, titre)["if"], self.POUSSER, titre)
+        # interfaces au commit épinglé, dans .external/ (ignoré par git).
+        (sortie,) = [e for e in etapes(self.NOM)
+                     if e.get("with", {}).get("repository") == "steamicc/interfaces"]
+        self.assertEqual(sortie["with"]["ref"], "${{ steps.interfaces.outputs.commit }}")
+        self.assertEqual(sortie["with"]["path"], ".external/interfaces")
+        self.assertFalse(sortie["with"]["persist-credentials"])
+        self.assertEqual(sortie["if"], self.POUSSER)
+        # Pas de hooks husky : ni installés par npm ci, ni lancés par le commit.
+        self.assertEqual(etape(self.NOM, "Installe les dépendances")["env"]["HUSKY"], 0)
+        self.assertEqual(etape(self.NOM, "Commite et pousse la branche")["env"]["HUSKY"], 0)
+        self.assertIn("bash scripts/blocs/generer.sh .external/interfaces",
+                      etape(self.NOM, "Régénère les blocs")["run"])
+
+    def depot(self, bac):
+        origine = bac.dir / "origine.git"
+        git("init", "-q", "--bare", "-b", "main", str(origine), cwd=bac.dir)
+        graine = bac.dir / "graine"
+        git("clone", "-q", str(origine), str(graine), cwd=bac.dir)
+        (graine / "exemples-micropython-sample.json").write_text('{"version": "v0.1.0"}\n',
+                                                                 encoding="utf-8")
+        graine_blocs(graine)
+        (graine / "static" / "blocs" / "ancien.svg").write_text("<svg/>\n", encoding="utf-8")
+        git("add", ".", cwd=graine)
+        git("commit", "-qm", "base", cwd=graine)
+        git("push", "-q", "origin", "HEAD:main", cwd=graine)
+        shutil.rmtree(bac.travail)
+        git("clone", "-q", str(origine), str(bac.travail), cwd=bac.dir)
+        return origine
+
+    def test_produits_des_blocs_dans_le_commit_du_robot(self):
+        bac = Bac(self)
+        origine = self.depot(bac)
+        env = {"DERNIERE": "v0.3.0", "ARCHIVE": "steami-micropython-exemples-v0.3.0.zip",
+               "EMPREINTE": "", "BRANCHE": self.BRANCHE, "RECONSTRUIRE": "", "TETE": ""}
+        res, _, _ = bac.lancer(etape(self.NOM, "Crée la branche et épingle la nouvelle archive")["run"],
+                               env, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        # Ce que ferait generer.sh : un produit ajouté, un retiré, la liste des échecs.
+        blocs = bac.travail / "static" / "blocs"
+        (blocs / "nouveau.svg").write_text("<svg/>\n", encoding="utf-8")
+        (blocs / "ancien.svg").unlink()
+        (bac.travail / "blocs-echecs.md").write_text("Aucun programme en échec.\n", encoding="utf-8")
+        res, s, _ = bac.lancer(etape(self.NOM, "Commite et pousse la branche")["run"], env, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(s.get("tete"), git("rev-parse", self.BRANCHE, cwd=origine))
+        # Un seul commit, du robot, qui porte l'épinglage et les produits.
+        self.assertEqual(git("rev-parse", f"{self.BRANCHE}^", cwd=origine),
+                         git("rev-parse", "main", cwd=origine))
+        self.assertEqual(git("log", "-1", "--format=%an", self.BRANCHE, cwd=origine), f"{ROBOT}[bot]")
+        changes = git("diff", "--name-only", "--no-renames", "main", self.BRANCHE,
+                      cwd=origine).splitlines()
+        self.assertEqual(sorted(changes), ["exemples-micropython-sample.json",
+                                           "static/blocs/ancien.svg", "static/blocs/nouveau.svg"])
+
+    def regenerer(self, echecs, code_generer=0):
+        """Étape « Régénère les blocs » avec des scripts factices."""
+        bac = Bac(self)
+        (bac.travail / "scripts" / "blocs").mkdir(parents=True)
+        for f in ("fetch-examples.sh", "fetch-micropython-sample.sh"):
+            (bac.travail / "scripts" / f).write_text("exit 0\n", encoding="utf-8")
+        ecrire = "" if echecs is None else f"printf '%s' '{echecs}' > blocs-echecs.md\n"
+        (bac.travail / "scripts" / "blocs" / "generer.sh").write_text(
+            f"{ecrire}exit {code_generer}\n", encoding="utf-8")
+        git("init", "-q", cwd=bac.travail)
+        resume = bac.dir / "resume.md"
+        res, s, _ = bac.lancer(etape(self.NOM, "Régénère les blocs")["run"],
+                               {"GITHUB_STEP_SUMMARY": str(resume)}, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return res, s, resume
+
+    def test_regeneration_sans_echec(self):
+        res, s, _ = self.regenerer("Aucun programme en échec.\n")
+        self.assertEqual(s.get("fusion_auto"), "true")
+        self.assertEqual(s.get("statut"), "0")
+        self.assertNotIn("::warning::", res.stdout)
+
+    def test_programmes_en_echec(self):
+        res, s, resume = self.regenerer("Programmes en échec :\n\n- `a` (`p.md`) : raison\n")
+        self.assertEqual(s.get("fusion_auto"), "false")
+        self.assertIn("::warning::", res.stdout)
+        self.assertIn("- `a` (`p.md`) : raison", resume.read_text(encoding="utf-8"))
+
+    def test_generer_en_panne(self):
+        res, s, _ = self.regenerer(None, code_generer=1)
+        self.assertEqual(s.get("fusion_auto"), "false")
+        self.assertEqual(s.get("statut"), "1")
+        self.assertIn("::warning::", res.stdout)
+
+    def test_echecs_commentes_sur_la_pr(self):
+        e = etape(self.NOM, "Signale les échecs des blocs")
+        self.assertEqual(e["if"], "steps.blocs.outputs.fusion_auto == 'false'")
+        self.assertEqual(e["env"]["PR"], "${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}")
+        self.assertEqual(e["env"]["TETE"], "${{ steps.poussee.outputs.tete }}")
+        bac = Bac(self)
+        (bac.travail / "blocs-echecs.md").write_text("- `a` (`p.md`) : raison\n", encoding="utf-8")
+        res, _, appels = bac.lancer(e["run"], {"PR": "20", "TETE": "abc", "STATUT": "0"},
+                                    {"prs": [pr(20, self.BRANCHE)]})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        (commentaire,) = [a for a in appels if a[:2] == ["pr", "comment"]]
+        self.assertEqual(commentaire[2], "20")
+        corps = Path(commentaire[commentaire.index("--body-file") + 1]).read_text(encoding="utf-8")
+        self.assertIn("<!-- blocs-echecs abc -->", corps)
+        self.assertIn("- `a` (`p.md`) : raison", corps)
+        self.assertIn("::warning::", res.stdout)
+
+    def test_echecs_commentes_generer_en_panne(self):
+        bac = Bac(self)
+        res, _, appels = bac.lancer(etape(self.NOM, "Signale les échecs des blocs")["run"],
+                                    {"PR": "20", "TETE": "abc", "STATUT": "1"},
+                                    {"prs": [pr(20, self.BRANCHE)]})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        (commentaire,) = [a for a in appels if a[:2] == ["pr", "comment"]]
+        corps = Path(commentaire[commentaire.index("--body-file") + 1]).read_text(encoding="utf-8")
+        self.assertIn("code 1", corps)
+
+    def decider(self, env, commentaires=()):
+        e = etape(self.NOM, "Décide de la fusion automatique")
+        self.assertEqual(e["if"], "steps.comparaison.outputs.nouvelle == 'true'")
+        self.assertEqual(e["env"]["FUSION_AUTO"], "${{ steps.blocs.outputs.fusion_auto }}")
+        self.assertEqual(e["env"]["POUSSER"], "${{ steps.comparaison.outputs.pousser }}")
+        p = pr(20, self.BRANCHE)
+        p["comments"] = [{"body": c} for c in commentaires]
+        bac = Bac(self)
+        res, s, appels = bac.lancer(e["run"], {"PR": "20", **env}, {"prs": [p]})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return res, s, appels
+
+    def test_pas_de_fusion_automatique_apres_un_echec(self):
+        res, s, _ = self.decider({"FUSION_AUTO": "false", "POUSSER": "true"})
+        self.assertEqual(s.get("activer"), "false")
+        self.assertIn("::warning::", res.stdout)
+
+    def test_fusion_automatique_apres_une_regeneration_reussie(self):
+        # Un échec signalé sur une ancienne tête ne compte plus : la branche est refaite.
+        _, s, appels = self.decider({"FUSION_AUTO": "true", "POUSSER": "true"},
+                                    ["<!-- blocs-echecs tete20 -->"])
+        self.assertEqual(s.get("activer"), "true")
+        self.assertEqual(appels, [])
+
+    def test_echec_signale_sur_la_tete_par_une_execution_precedente(self):
+        res, s, _ = self.decider({"FUSION_AUTO": "", "POUSSER": "false"},
+                                 ["autre", "<!-- blocs-echecs tete20 -->\nProgrammes en échec"])
+        self.assertEqual(s.get("activer"), "false")
+        self.assertIn("::warning::", res.stdout)
+
+    def test_echec_signale_sur_une_ancienne_tete(self):
+        _, s, _ = self.decider({"FUSION_AUTO": "", "POUSSER": "false"},
+                               ["<!-- blocs-echecs ancienne -->"])
+        self.assertEqual(s.get("activer"), "true")
 
 
 if __name__ == "__main__":
