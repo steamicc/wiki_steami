@@ -14,3 +14,5 @@ docs/software/parite.md
 src/data/jumelles.json
 # Généré par scripts/croquis-ble.mjs (prebuild).
 src/data/croquis-ble.json
+# Liste des échecs écrite par scripts/blocs/generer.sh (corps de la PR de blocs.yml).
+blocs-echecs.md
