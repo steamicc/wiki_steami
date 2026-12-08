@@ -175,7 +175,7 @@ function Console({ sortie, traceback, consoleRef, avecCode }) {
   );
 }
 
-function Controles({ id, code, fichiers, confirmation, urls, children }) {
+function Controles({ id, code, fichiers, confirmation, urls, vittascience, children }) {
   const etatCarte = useSyncExternalStore(
     carte.abonner,
     () => carte.etat,
@@ -296,7 +296,7 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
           >
             Essayer sur la carte
           </button>
-          <TesterVittascience code={code} fichiers={fichiers} />
+          {vittascience && <TesterVittascience code={code} fichiers={fichiers} />}
           {actif && peutArreter(etat) && (
             <button
               type="button"
@@ -376,11 +376,11 @@ function Controles({ id, code, fichiers, confirmation, urls, children }) {
   );
 }
 
-function Secours({ code, fichiers, children }) {
+function Secours({ code, fichiers, vittascience, children }) {
   return (
     <>
       <div className={communs.controles}>
-        <TesterVittascience code={code} fichiers={fichiers} />
+        {vittascience && <TesterVittascience code={code} fichiers={fichiers} />}
         <SansWebUSB />
       </div>
       <BlocCode>{children}</BlocCode>
@@ -391,7 +391,7 @@ function Secours({ code, fichiers, children }) {
 function ControlesOuRenvoi(props) {
   if (etatWebUSB(navigator, window.top === window.self) !== 'ok') {
     return (
-      <Secours code={props.code} fichiers={props.fichiers}>
+      <Secours code={props.code} fichiers={props.fichiers} vittascience={props.vittascience}>
         {props.children}
       </Secours>
     );
@@ -401,8 +401,17 @@ function ControlesOuRenvoi(props) {
 
 // id : identifiant du bloc dans la page ; code : le programme ; fichiers :
 // JSON des fichiers annexes (facultatif) ; confirmation : ce que le programme
-// modifie durablement (facultatif, demande « Lancer quand même »).
-export default function EssayerMicroPython({ id, code, fichiers, confirmation, children }) {
+// modifie durablement (facultatif, demande « Lancer quand même ») ;
+// vittascience : false retire le lien « Tester sur Vittascience » (<Blocs> a
+// le sien, en mode blocs).
+export default function EssayerMicroPython({
+  id,
+  code,
+  fichiers,
+  confirmation,
+  vittascience = true,
+  children,
+}) {
   const urls = {
     dapjs: useBaseUrl('/vendor/dapjs-2.3.0/dap.umd.js'),
     firmware: useBaseUrl('/micropython/firmware.bin'),
@@ -422,7 +431,7 @@ export default function EssayerMicroPython({ id, code, fichiers, confirmation, c
     <div className={children ? communs.exempleAvecCode : communs.essayer}>
       <BrowserOnly
         fallback={
-          <Secours code={code} fichiers={liste}>
+          <Secours code={code} fichiers={liste} vittascience={vittascience}>
             {children}
           </Secours>
         }
@@ -433,6 +442,7 @@ export default function EssayerMicroPython({ id, code, fichiers, confirmation, c
             code={code}
             fichiers={liste}
             confirmation={confirmation || undefined}
+            vittascience={vittascience}
             urls={urls}
           >
             {children}

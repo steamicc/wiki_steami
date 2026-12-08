@@ -105,7 +105,8 @@ export function texteMiseAJourDaplink(release) {
 // Interface STeaMi de Vittascience en cours de développement. Le programme y est
 // importé en mode code, puis traduit en blocs (mode mixte).
 // Chemin /steami/ : à la racine du site, l'interface ne reconnaît pas son nom.
-export const URL_VITTASCIENCE = 'https://vittascience.steami.cc/steami/?mode=code';
+const URL_VITTASCIENCE_BASE = 'https://vittascience.steami.cc/steami/';
+export const URL_VITTASCIENCE = `${URL_VITTASCIENCE_BASE}?mode=code`;
 
 // base64url de l'UTF-8, sans remplissage. Pas de Buffer : la fonction tourne
 // aussi dans le navigateur.
@@ -127,8 +128,12 @@ export function annexesPourVittascience(fichiers) {
 // Lien qui ouvre le programme dans l'éditeur de Vittascience : le code voyage
 // dans le fragment #code=<base64url de l'UTF-8>, jamais envoyé au serveur, et les
 // fichiers annexes dans &files=<base64url du JSON {"nom.py": "contenu"}>.
-export function lienVittascience(code, fichiers = []) {
-  let lien = `${URL_VITTASCIENCE}#code=${base64url(code)}`;
+// mode : 'code' (éditeur de code, par défaut) ou 'blocks' (éditeur de blocs).
+export function lienVittascience(code, fichiers = [], mode = 'code') {
+  if (mode !== 'code' && mode !== 'blocks') {
+    throw new Error(`lienVittascience : mode inconnu (${mode}), attendu code ou blocks`);
+  }
+  let lien = `${URL_VITTASCIENCE_BASE}?mode=${mode}#code=${base64url(code)}`;
   if (fichiers.length > 0) {
     const annexes = Object.fromEntries(fichiers.map((f) => [f.nom, f.contenu]));
     lien += `&files=${base64url(JSON.stringify(annexes))}`;

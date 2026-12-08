@@ -60,6 +60,8 @@ const config = {
     // Données du sélecteur MicroPython | Arduino | Blocs, vides sans le prebuild.
     './plugins/jumelles',
     './plugins/croquis-ble',
+    // Manifeste et code des programmes en blocs (static/blocs/), pour <Blocs>.
+    './plugins/blocs',
   ],
 
   themeConfig:
