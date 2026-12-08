@@ -84,6 +84,16 @@ test('les marques du plugin sont retirées du meta, le reste est gardé', () => 
   assert.equal(enfants.length, 2);
 });
 
+test('le jeton blocs= ne change pas le composant émis', () => {
+  const sans = transformer(page(creerRacine(), { lang: 'python', meta: 'run', value: 'print(1)' }));
+  const avec = transformer(
+    page(creerRacine(), { lang: 'python', meta: 'run blocs=x', value: 'print(1)' }),
+  );
+  assert.equal(avec.length, 2);
+  assert.deepEqual(attributs(avec[1]), attributs(sans[1]));
+  assert.equal(avec[0].meta, 'blocs=x');
+});
+
 test('bloc sans marque → rien', () => {
   const racine = creerRacine();
   const enfants = transformer(
