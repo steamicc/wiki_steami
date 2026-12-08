@@ -154,6 +154,10 @@ test('lienVittascience : le mode blocks ouvre l’éditeur de blocs', () => {
   assert.ok(lienVittascience('x').startsWith('https://vittascience.steami.cc/steami/?mode=code#'));
 });
 
+test('lienVittascience : un mode inconnu lève une erreur', () => {
+  assert.throws(() => lienVittascience('x', [], 'autre'), /mode inconnu/);
+});
+
 test('lienVittascience : le programme est retrouvé à l’identique, accents compris', () => {
   const programme = '# Température en °C\nprint("été ✓ 🌡")\n\tx = 1 + 2 / 3\n';
   assert.equal(codeDuLien(lienVittascience(programme)), programme);
