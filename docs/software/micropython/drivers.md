@@ -6,7 +6,7 @@ description: Les 17 drivers MicroPython de la carte STeaMi, leurs exemples et le
 
 # Drivers
 
-La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit un driver par composant de la carte, déjà inclus dans le firmware MicroPython. Ce tableau donne, pour chacun, ses exemples et son code source.
+La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit les drivers des composants de la carte et la couche `steami`, déjà inclus dans le firmware MicroPython. Ce tableau donne, pour chacun, ses exemples et son code source.
 
 ## Drivers disponibles
 

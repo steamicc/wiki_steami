@@ -18,7 +18,7 @@ lien: '/docs/software/arduino/capteurs/',
 titre: "Afficher sur l'écran rond",
 texte: 'Dessiner avec SteamiDisplay, afficher mesures et widgets avec SteamiScreen.',
 image: '/img/software/arduino/jumelles/ecran-formes-v1c.png',
-alt: "L'écran rond affiche un cercle plein, un carré, un petit carré plein et deux axes qui se croisent au centre",
+alt: "L'écran rond affiche un grand cercle tracé au trait, deux axes qui se croisent au centre, un disque plein, un carré et un petit carré plein",
 lien: '/docs/software/arduino/ecran',
 },
 {
@@ -54,7 +54,7 @@ lien: '/docs/software/arduino/drivers',
 export const etapes = [
 {
 titre: 'Installation',
-texte: "L'Arduino IDE avec la carte STeaMi, puis la bibliothèque STeaMi du gestionnaire de bibliothèques.",
+texte: "Installer l'Arduino IDE avec la carte STeaMi, puis la bibliothèque STeaMi du gestionnaire de bibliothèques.",
 lien: '/docs/software/arduino/installation',
 },
 {
@@ -81,7 +81,7 @@ lien: '/docs/software/arduino/ecran#jauge',
 titre: 'Une boussole',
 sousTitre: 'Écran',
 image: '/img/software/arduino/jumelles/ecran-boussole-v1c.png',
-alt: "L'écran rond affiche une rose des vents graduée N, E, S, O et son aiguille",
+alt: "L'écran rond affiche une rose des vents graduée N, E, S, W et son aiguille",
 lien: '/docs/software/arduino/ecran#boussole',
 },
 {
