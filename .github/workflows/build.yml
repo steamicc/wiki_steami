@@ -142,6 +142,13 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         run: npm run lint:inline-sketches
 
+      # Produits des blocs (static/blocs/) à jour : chaque programme marqué blocs=<nom>
+      # a son entrée du manifeste (même empreinte, commit d'interfaces épinglé) et
+      # ses fichiers .svg et .py. Sinon : lancer le workflow Blocs. Le prebuild du
+      # build a cloné les exemples nécessaires à l'extraction.
+      - name: Check blocks products
+        run: npm run lint:blocs
+
       # Sans relancer le prebuild (npm run lint:examples le relance) : celui de
       # « Build site » a déjà récupéré les exemples et écrit leurs index.
       - name: Validate code examples
