@@ -1,0 +1,15 @@
+from steami import Screen
+from steami import Distance
+import utime
+
+steami_screen = Screen()
+steami_screen.begin()
+steami_distance = Distance()
+
+while True:
+    steami_screen.clear()
+    steami_screen.title('Distance')
+    steami_screen.value(steami_distance.read(), unit='mm')
+    steami_screen.show()
+    print(str(steami_distance.read()))
+    utime.sleep_ms(200)

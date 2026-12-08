@@ -1,8 +1,218 @@
 {
+  "activites/calibration-accelerometre": {
+    "page": "software/blocs/activites/calibration.md",
+    "source": "main-vittascience.py",
+    "empreinte": "430be17cbf062dce69483fa36beedaf1cb2daeb7aeb36edc3fe412b7e1cd4148",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "activites/calibration-boussole": {
+    "page": "software/blocs/activites/calibration.md",
+    "source": "main-vittascience.py",
+    "empreinte": "e885962870b06fb882c67a367726cecf18d18739352a1fa5001e8b9173f0ef91",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "activites/calibration-microphone": {
+    "page": "software/blocs/activites/calibration.md",
+    "source": "main-vittascience.py",
+    "empreinte": "8c2b6f3fecd033b094196aa18adabc0e35b280732e333f1c839515d1fbbb52b1",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "activites/calibration-temperature": {
+    "page": "software/blocs/activites/calibration.md",
+    "source": "main-vittascience.py",
+    "empreinte": "b6c4268092d8d219c291978eb74b2eccbf86a7a8ca2472ab959dde635f185bbd",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "activites/calibration-verifier-cap": {
+    "page": "software/blocs/activites/calibration.md",
+    "source": "main.py",
+    "empreinte": "172f43d578002a23743372d8c278bddf5a9c43e0435f493db5120b8f055c804b",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "batterie/niveau": {
+    "page": "software/blocs/capteurs/batterie.md",
+    "source": "main-vittascience.py",
+    "empreinte": "7183559461716c96b511d6c091afdc5bee9e55b4a21e81d0ec23fb0e8c11c7db",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "boussole/cap": {
+    "page": "software/blocs/capteurs/boussole.md",
+    "source": "main.py",
+    "empreinte": "7c76f39e748fdc8c6f01e237b1b971e06bca79289d2b8aedadae4884ec7ac648",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "carte/premier-programme": {
+    "page": "software/blocs/premier-essai.md",
+    "source": "main.py",
+    "empreinte": "8089140a0dbf15a41574bfb3d370fca0f6f382af2a2592e1aed59cb2b4e7168b",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
   "carte/version": {
     "page": "software/blocs/carte.md",
     "source": "main.py",
     "empreinte": "f7a539024191081bec65b15c5d52bfccaa7ac439d7fe81db42fc0a03a8791394",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "communication/console": {
+    "page": "software/blocs/communication.md",
+    "source": "main.py",
+    "empreinte": "79a8c5efa403d01a90210107c342ce04bc9c6e6d00130d7ff956ecb20c44d657",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "distance/mesure": {
+    "page": "software/blocs/capteurs/distance.md",
+    "source": "main.py",
+    "empreinte": "25a850cb2d6fdedb83a5098e65dff4f1646d472d54d661690d8abfdaf61d7c06",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "distance/proximite": {
+    "page": "software/blocs/capteurs/distance.md",
+    "source": "main.py",
+    "empreinte": "315860a159d9c95a00e775fede999a3b34e3053c2932ba729a9c70e3513f7d20",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/formes": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "91e771ddd8601fc5f16e9f734671519c8d0095b90ba272d459c80c9809474518",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/graphe": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "deeebbca75b96e2f2176ec94a94e492accaabe2fb5802f66e8a9075e95623288",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/jauge": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "7c5429c865a0f131d3592ae3cce4d601ee67bc486974b81632319c86df49d107",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/menu": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "0a148bf139c14f3c0e686e30ba8ed346df9a1d8dbc4f469fdfa0de2926d7e882",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/montre": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "40c8a720f734ac8b7e84706539cac6a2984d81fdc2afaf25bc3e6706674e0b6b",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/texte": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "7f0cedbd8e0f2d41fb976f7d98723b51da280d33d7c9235b413f5355750114ed",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/titre-valeur-barre": {
+    "page": "software/blocs/ecran.md",
+    "source": "main.py",
+    "empreinte": "2084daf247cd51b457bb50d2c4d9d2768ab062de4a7ebefe26c22fcfd11ee244",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "ecran/visages": {
+    "page": "software/blocs/ecran.md",
+    "source": "main-vittascience.py",
+    "empreinte": "601f1721ff54d3f5ff37b061e8fddebe5f0eadec59976bc770249f0f9d52f9da",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "environnement/meteo": {
+    "page": "software/blocs/capteurs/environnement.md",
+    "source": "main-vittascience.py",
+    "empreinte": "f5f5ebbf0c88b7372a518c0a178f869031393ab53036b17643a1a0d45fae410f",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "environnement/rosee": {
+    "page": "software/blocs/capteurs/environnement.md",
+    "source": "main.py",
+    "empreinte": "dce11faae2985f43984406cd79f938a1d6e13b960f7ad4bfb952bf8cdef19336",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/clignoter-led": {
+    "page": "software/blocs/premiers-programmes.md",
+    "source": "main.py",
+    "empreinte": "db46fd85571ab5aed3ff30c3f70164ab3fae819bd245d696c29cabed428c6989",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/compteur-de-tapes": {
+    "page": "software/blocs/io.md",
+    "source": "main-vittascience.py",
+    "empreinte": "c36ed40b482a50a982fae812717e4530fbf92ac5fdf0925a21ad59e1fe690622",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/entree-analogique": {
+    "page": "software/blocs/io.md",
+    "source": "main-vittascience.py",
+    "empreinte": "b0fc355d39e13adef5543481934c90f05414321f5283a032c1c41363148b0dd8",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/jouer-son": {
+    "page": "software/blocs/premiers-programmes.md",
+    "source": "main.py",
+    "empreinte": "b5dce840788c8db8d9f3c1cfe84f280ee9a83d99b3a5a9211f71133a93bcc2da",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/led": {
+    "page": "software/blocs/io.md",
+    "source": "main.py",
+    "empreinte": "d57dc08a3d8959125e38737db7eda9e3f07f53d61a4b7e0c32a21e6f54cd276b",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/lire-boutons": {
+    "page": "software/blocs/premiers-programmes.md",
+    "source": "main.py",
+    "empreinte": "6135692a75482869fdbf9a1a7bdac66bc78f7ee3231ab0b906f330aad592e4a4",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "io/pads": {
+    "page": "software/blocs/io.md",
+    "source": "main.py",
+    "empreinte": "8beb76d5e71d99d69b48dbc0409db8df63bdc83e8ec4887ffb5ed2288856c3bb",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "lumiere/couleur": {
+    "page": "software/blocs/capteurs/lumiere.md",
+    "source": "main-vittascience.py",
+    "empreinte": "d9ed2637200a9029e24b6b9d58dfa1779b6350b8a0cd95d0adc904037567196b",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "lumiere/gestes": {
+    "page": "software/blocs/capteurs/lumiere.md",
+    "source": "main.py",
+    "empreinte": "0ff051e2c51c67331c5b204c61390364f5268593c2743c23848ba291d8641737",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "microphone/frequence": {
+    "page": "software/blocs/capteurs/microphone.md",
+    "source": "main-vittascience.py",
+    "empreinte": "d1866a7b55d78218e23f785be01374b2d5cd2270ed340ca443238c274a27e2d6",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "microphone/niveau": {
+    "page": "software/blocs/capteurs/microphone.md",
+    "source": "main.py",
+    "empreinte": "3b59112f7fa39aae6e5ac8cfe634dca12edf1773b8cc955dddf3ad6e7ce8dd24",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "mouvement/chute": {
+    "page": "software/blocs/capteurs/mouvement.md",
+    "source": "main.py",
+    "empreinte": "9167f84420796e7d400bd33cb9b95a8c2461126458d57aa98862832ac3b4cafc",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "mouvement/imu": {
+    "page": "software/blocs/capteurs/mouvement.md",
+    "source": "main-vittascience.py",
+    "empreinte": "183905ba558fc90a85580869508b0b7b36910e041acc4c1e06a257d2dfb94374",
+    "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
+  },
+  "stockage/usb": {
+    "page": "software/blocs/stockage.md",
+    "source": "main.py",
+    "empreinte": "257b370967eeb778f507cd4675601e49a18760fe2f9aba28a0050dafbbab3a89",
     "interfaces": "05b93ecda67b3f8d0b5d219038c9552208905aca"
   }
 }
