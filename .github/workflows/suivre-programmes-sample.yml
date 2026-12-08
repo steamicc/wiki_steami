@@ -348,12 +348,12 @@ jobs:
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
         run: |
           set -euo pipefail
-          # Bloc de code python dont la méta porte blocs=<nom> (même indenté,
+          # Bloc de code python (``` ou ~~~) dont la méta porte blocs=<nom> (même indenté,
           # dans une liste ou une citation) ; test large : un faux positif
           # coûte seulement une régénération sans programme. Les ` sont littéraux.
           # shellcheck disable=SC2016
           if grep -rqE --include='*.md' --include='*.mdx' \
-            '```+[[:space:]]*python[^`]*[[:space:]]blocs=' docs/software/micropython; then
+            '(```+|~~~+)[[:space:]]*python[^`]*[[:space:]]blocs=' docs/software/micropython; then
             echo "Programmes marqués blocs=<nom> : régénération des blocs."
             echo "blocs=true" >> "$GITHUB_OUTPUT"
           else
@@ -455,18 +455,27 @@ jobs:
           set -euo pipefail
           # Commit au nom du compte robot de l'App (<slug>[bot]).
           bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
+          # Jeton de l'App pour git, dans cette étape seulement (rien dans .git/config).
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          # Seul le jeton brut est masqué d'office : sa forme base64 aussi.
+          echo "::add-mask::$auth"
+          # npm ci et generer.sh ont tourné dans ce dépôt : ils ont pu poser des
+          # hooks (.git/hooks, core.hooksPath) ou un core.fsmonitor. git les
+          # lancerait avec le jeton dans l'environnement : ni jeton brut, ni
+          # hooks, ni fsmonitor (GIT_CONFIG_* l'emporte sur .git/config).
+          unset GH_TOKEN
+          export GIT_CONFIG_COUNT=2
+          export GIT_CONFIG_KEY_0="core.hooksPath" GIT_CONFIG_VALUE_0="/dev/null"
+          export GIT_CONFIG_KEY_1="core.fsmonitor" GIT_CONFIG_VALUE_1="false"
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
           # Un seul commit : l'épinglage et les produits des blocs régénérés.
           git add -- exemples-micropython-sample.json static/blocs
           git commit -m "chore(configs): programmes du sample $DERNIERE"
-          # Jeton de l'App pour git, dans cette étape seulement (rien dans .git/config).
-          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          # Seul le jeton brut est masqué d'office : sa forme base64 aussi.
-          echo "::add-mask::$auth"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          # En-tête d'authentification ajouté pour la seule poussée.
+          export GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_2="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_2="AUTHORIZATION: basic $auth"
           if [ "$RECONSTRUIRE" = "true" ]; then
             # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
             git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"

@@ -791,9 +791,9 @@ class TestBlocsProgrammesSample(unittest.TestCase):
         self.assertFalse(wiki["with"]["persist-credentials"])
         self.assertNotIn("token", wiki["with"])
         # Le jeton n'est passé à git que dans les étapes de ls-remote et de poussée.
-        for titre in (COMPARAISON, "Commite et pousse la branche"):
+        for titre, n in ((COMPARAISON, 0), ("Commite et pousse la branche", 2)):
             run = etape(self.NOM, titre)["run"]
-            self.assertIn('export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"', run)
+            self.assertIn(f'export GIT_CONFIG_VALUE_{n}="AUTHORIZATION: basic $auth"', run)
             self.assertIn('echo "::add-mask::$auth"', run)
         for e in etapes(self.NOM):
             if e.get("name") not in (COMPARAISON, "Commite et pousse la branche"):
@@ -829,6 +829,39 @@ class TestBlocsProgrammesSample(unittest.TestCase):
         self.assertEqual(self.marques({
             "docs/software/micropython/sous/c.mdx": "> ```python file=x.py blocs=c\n> ```\n",
         }), "true")
+
+    def test_programme_marque_dans_un_bloc_tilde(self):
+        self.assertEqual(self.marques({
+            "docs/software/micropython/t.md": "~~~python run blocs=t\nprint(1)\n~~~\n",
+        }), "true")
+
+    def test_ni_hooks_ni_fsmonitor_ni_jeton_au_commit(self):
+        """Hooks et fsmonitor posés par du code tiers dans .git : la poussée ne les lance pas."""
+        bac = Bac(self)
+        origine = self.depot(bac)
+        env = {"DERNIERE": "v0.3.0", "ARCHIVE": "steami-micropython-exemples-v0.3.0.zip",
+               "EMPREINTE": "", "BRANCHE": self.BRANCHE, "RECONSTRUIRE": "", "TETE": ""}
+        res, _, _ = bac.lancer(etape(self.NOM, "Crée la branche et épingle la nouvelle archive")["run"],
+                               env, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        trace = bac.dir / "piege.txt"
+        espion = f'#!/bin/sh\necho "$0 GH_TOKEN=${{GH_TOKEN:-}}" >> "{trace}"\n'
+        crochets = bac.travail / ".git" / "hooks"
+        autres = bac.dir / "crochets"
+        autres.mkdir()
+        for dossier in (crochets, autres):
+            for nom in ("pre-commit", "commit-msg", "pre-push", "post-commit"):
+                executable(dossier / nom, espion)
+        executable(bac.dir / "fsmonitor", espion)
+        git("config", "core.hooksPath", str(autres), cwd=bac.travail)
+        git("config", "core.fsmonitor", str(bac.dir / "fsmonitor"), cwd=bac.travail)
+        res, _, _ = bac.lancer(etape(self.NOM, "Commite et pousse la branche")["run"], env, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertFalse(trace.exists(), trace.read_text(encoding="utf-8") if trace.exists() else "")
+        self.assertEqual(git("log", "-1", "--format=%an", self.BRANCHE, cwd=origine), f"{ROBOT}[bot]")
+        run = etape(self.NOM, "Commite et pousse la branche")["run"]
+        # Jeton brut retiré avant toute commande git.
+        self.assertLess(run.index("unset GH_TOKEN"), run.index("git config user.name"))
 
     def ouvrir(self, marques, fusion_auto=""):
         bac = Bac(self)
