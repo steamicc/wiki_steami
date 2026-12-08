@@ -1,95 +1,155 @@
 ---
 title: Arduino
 sidebar_position: 5
+description: Programmer la carte STeaMi en C++ avec l'Arduino IDE et la bibliothèque STeaMi.
 ---
 
-import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
+
+export const cartes = [
+{
+titre: 'Lire les capteurs',
+texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie : la classe par fonction, puis le driver du composant.',
+image: '/img/software/arduino/jumelles/ecran-humidite-v1c.png',
+alt: "L'écran rond affiche le titre Humidité, la mesure, 25,2 %, une barre et le nom du capteur, BME280",
+lien: '/docs/software/arduino/capteurs/',
+},
+{
+titre: "Afficher sur l'écran rond",
+texte: 'Dessiner avec SteamiDisplay, afficher mesures et widgets avec SteamiScreen.',
+image: '/img/software/arduino/jumelles/ecran-formes-v1c.png',
+alt: "L'écran rond affiche un grand cercle tracé au trait, deux axes qui se croisent au centre, un disque plein, un carré et un petit carré plein",
+lien: '/docs/software/arduino/ecran',
+},
+{
+titre: 'Boutons, LED et son',
+texte: "Boutons et D-PAD, LED RGB, buzzer, pads de l'extenseur et broches du connecteur.",
+image: '/img/software/arduino/jumelles/io-compteur-de-tapes-v1c.png',
+alt: "L'écran rond compte les appuis sur les boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, avec le temps restant",
+lien: '/docs/software/arduino/io',
+},
+{
+titre: 'Exemples à essayer',
+texte: 'Les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer.',
+image: '/img/software/arduino/essayer-exemple-04-console.png',
+alt: "Un exemple du wiki envoyé sur la carte : son code Arduino et, dessous, les mesures reçues par la console",
+lien: '/docs/software/arduino/exemples/',
+},
+{
+titre: 'Activités',
+texte: 'Les programmes de micropython-steami-sample portés en Arduino (jeux, son, Bluetooth, robot) et les fiches du Wiki@LAB.',
+image: '/img/software/arduino/activites/dino-steam-v1c.png',
+alt: "L'écran d'accueil du jeu Dino Steam : Menu pour démarrer, A ou B pour sauter",
+lien: '/docs/software/arduino/activites/',
+},
+{
+titre: 'Drivers',
+texte: 'Ce que la bibliothèque STeaMi prend en charge, composant par composant et release par release.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: "La carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
+lien: '/docs/software/arduino/drivers',
+},
+];
+
+export const etapes = [
+{
+titre: 'Installation',
+texte: "Installer l'Arduino IDE avec la carte STeaMi, puis la bibliothèque STeaMi du gestionnaire de bibliothèques.",
+lien: '/docs/software/arduino/installation',
+},
+{
+titre: 'Premier essai',
+texte: "Envoyer un premier exemple sur la carte depuis une page du wiki, sans rien installer, et lire ce qu'il affiche.",
+lien: '/docs/software/arduino/premier-essai',
+},
+{
+titre: 'Premiers programmes',
+texte: 'LED RGB, boutons et buzzer, sans bibliothèque.',
+lien: '/docs/software/arduino/premiers-programmes',
+},
+];
+
+export const photos = [
+{
+titre: "Une jauge d'humidité",
+sousTitre: 'Écran',
+image: '/img/software/arduino/jumelles/ecran-jauge-v1c.png',
+alt: "L'écran rond affiche une jauge d'humidité graduée de 0 à 100, à 25,2 %",
+lien: '/docs/software/arduino/ecran#jauge',
+},
+{
+titre: 'Une boussole',
+sousTitre: 'Écran',
+image: '/img/software/arduino/jumelles/ecran-boussole-v1c.png',
+alt: "L'écran rond affiche une rose des vents graduée N, E, S, W et son aiguille",
+lien: '/docs/software/arduino/ecran#boussole',
+},
+{
+titre: 'Des visages',
+sousTitre: 'Écran',
+image: '/img/software/arduino/jumelles/ecran-visages-v1c.png',
+alt: "L'écran rond affiche un visage souriant en gros pixels",
+lien: '/docs/software/arduino/ecran#visages',
+},
+{
+titre: 'Un graphe en direct',
+sousTitre: 'Écran',
+image: '/img/software/arduino/jumelles/ecran-graphe-v1c.png',
+alt: "L'écran rond affiche le titre Pression, la dernière valeur, 1016, et la courbe des mesures entre 950 et 1050",
+lien: '/docs/software/arduino/ecran#graphe-et-historique',
+},
+{
+titre: 'Un menu aux boutons',
+sousTitre: 'Écran, boutons',
+image: '/img/software/arduino/jumelles/ecran-menu-v1c.png',
+alt: "L'écran rond affiche un menu à quatre choix, Température, Humidité, Pression et Boussole, avec Température sélectionné",
+lien: '/docs/software/arduino/ecran#menu',
+},
+{
+titre: 'Une montre',
+sousTitre: 'Écran',
+image: '/img/software/arduino/jumelles/ecran-montre-v1c.png',
+alt: "L'écran rond affiche une horloge à aiguilles avec ses graduations",
+lien: '/docs/software/arduino/ecran#montre',
+},
+{
+titre: 'Un sonomètre',
+sousTitre: 'Capteurs',
+image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.png',
+alt: "L'écran rond affiche le titre Son et le niveau sonore, 56,2 dB SPL, sur une jauge graduée de 30 à 100",
+lien: '/docs/software/arduino/capteurs/microphone#le-niveau-sonore',
+},
+{
+titre: 'Du texte mis en page',
+sousTitre: 'Écran',
+image: '/img/software/arduino/jumelles/ecran-texte-v1c.png',
+alt: "L'écran rond affiche Nord en haut, Lundi, Été et 23 °C au centre, Sud en bas",
+lien: '/docs/software/arduino/ecran#le-texte',
+},
+];
 
 # Arduino
 
-La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des cartes officiellement prises en charge par le paquet **STM32 MCU based boards** de STMicroelectronics ([STM32duino](https://github.com/stm32duino/Arduino_Core_STM32)), sous le nom **STeaMi Board**.
+La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des cartes prises en charge par le paquet **STM32 MCU based boards** de STMicroelectronics ([STM32duino](https://github.com/stm32duino/Arduino_Core_STM32)), sous le nom **STeaMi Board**. Les drivers de ses composants sont réunis dans la bibliothèque **STeaMi** du gestionnaire de bibliothèques.
 
-- La LED RGB, les boutons A, B et MENU, le buzzer et le port série s'utilisent avec les fonctions Arduino standard, sans bibliothèque.
-- Les autres composants (accéléromètre, magnétomètre, capteurs de distance, de pression, d'humidité et de lumière, microphone, D-PAD, jauge de batterie, écran) se pilotent avec des drivers. Ils sont réunis dans la bibliothèque **STeaMi** du gestionnaire de bibliothèques (développée dans [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)).
+<AccueilCartes cartes={cartes} />
 
-:::info Support en cours de développement
-Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge avec le driver `SteamiIMP34DT05`, la classe par fonction `SteamiMicrophone` et sa calibration `mi` : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
-:::
+## Démarrer en trois étapes
 
-## Par où commencer
+<AccueilEtapes etapes={etapes} />
 
-Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython/).
+Aussi dans la section : [Programmer sans installation](./outils/codespace) (un GitHub Codespace dans le navigateur), [Reconnaître la carte](./carte) (V1a, V1b ou V1c), [Communication](./communication) (Bluetooth, I2C, SPI, UART), [Stockage](./stockage) (disque USB, configuration), [Éditeurs et outils](./outils/) (Arduino IDE, PlatformIO), [Mémoire, timers et veille](./avance), [Conventions API des drivers](./conventions) et [Développer les drivers](./contribuer).
 
-1. [**Installation**](./installation) : installer l'[Arduino IDE](./outils/arduino-ide) avec la carte STeaMi, puis la bibliothèque STeaMi depuis le gestionnaire de bibliothèques, et comprendre le bus I²C interne.
-   - Sans pouvoir installer de logiciel : [**Programmer sans installation**](./outils/codespace), depuis un navigateur, avec un GitHub Codespace.
-2. [**Premier essai pas à pas**](./premier-essai) : envoyer un premier exemple sur la carte depuis une page du wiki, sans rien installer, et lire ce qu'il affiche.
-3. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer, sans bibliothèque.
-4. [**Reconnaître la carte**](./carte) : comment la bibliothèque reconnaît la V1a, la V1b et la V1c, les calibrations et les messages.
-5. [**Capteurs**](./capteurs) : pour chaque capteur, une page avec un programme minimal et sa classe par fonction, le même sur V1a, V1b et V1c (la V1c n'a ni lumière, ni couleur, ni gestes), puis avec le driver du composant.
-6. [**Écran**](./ecran) : dessiner sur l'écran rond avec la classe `SteamiDisplay`, afficher des mesures, des jauges, une boussole, une montre, des visages, un graphe ou un menu avec `SteamiScreen`, ou utiliser le driver de l'écran.
-7. [**Entrées et sorties**](./io) : les sept boutons et le D-PAD avec la classe `SteamiButtons`, puis avec le driver MCP23009E, la LED RGB avec `SteamiLed`, le buzzer, les pads de l'extenseur avec `SteamiPad` et les broches du connecteur edge.
-8. [**Communication**](./communication) : Bluetooth Low Energy (bibliothèque STM32duinoBLE), bus I2C et SPI, liaisons série (UART).
-9. [**Stockage**](./stockage) : écrire un fichier sur le disque USB **STeaMi** avec `SteamiUsbFile` ou le driver, et lire la zone de configuration du DAPLink.
-10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et envoyés sur la carte depuis la page, sans rien installer.
-11. [**Activités**](./activites/) : les programmes de micropython-steami-sample portés en Arduino (LED et servomoteur, son, jeux, consommation, Bluetooth, scénarios à plusieurs cartes, robot KS4034F), à envoyer sur la carte depuis la page, et les fiches pédagogiques du Wiki@LAB.
+## Mesurer, afficher, réagir
 
-Pour aller plus loin :
-
-- [**Éditeurs et outils**](./outils/) : l'[Arduino IDE](./outils/arduino-ide), la [programmation sans installation](./outils/codespace) et [PlatformIO](./outils/platformio), avec Visual Studio Code, pour des projets plus ambitieux.
-- [**Mémoire, timers et veille**](./avance) : mémoire, timers et interruptions, attente du processeur (`__WFI()`), chien de garde, plusieurs tâches avec `millis()` (veille et horloge temps réel : non disponibles avec le cœur seul).
-- [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
-- [**Développer les drivers**](./contribuer) : compiler et tester la bibliothèque STeaMi, écrire de nouveaux drivers.
-
-## État du support
-
-### Sur toutes les releases
-
-| Fonction                     | Composant | Comment                           | Exemples du driver |
-| ---------------------------- | --------- | --------------------------------- | :----------------: |
-| LED RGB, LED Bluetooth       | (aucun)   | Arduino standard (`digitalWrite`) |      (aucun)       |
-| Boutons A, B et MENU         | (aucun)   | Arduino standard (`digitalRead`)  |      (aucun)       |
-| Buzzer                       | (aucun)   | Arduino standard (`tone`)         |      (aucun)       |
-| Port série USB               | DAPLink   | Arduino standard (`Serial`)       |      (aucun)       |
-| Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi               |         3          |
-| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         11         |
-| Distance                     | VL53L1X   | bibliothèque STeaMi               |         6          |
-| D-PAD                        | MCP23009E | bibliothèque STeaMi               |         5          |
-| Jauge de batterie            | BQ27441   | bibliothèque STeaMi               |         5          |
-| Bluetooth Low Energy         | STM32WB55 | bibliothèque STM32duinoBLE        |         6          |
-| Microphone                   | IMP34DT05 | bibliothèque STeaMi               |         4          |
-| Flash externe, configuration | DAPLink   | bibliothèque STeaMi               |         9          |
-
-### Selon la release
-
-<ReleaseTabs>
-<Release releases="v1a v1b">
-
-| Fonction                              | Composant | Comment             | Exemples du driver |
-| ------------------------------------- | --------- | ------------------- | :----------------: |
-| Pression                              | WSEN-PADS | bibliothèque STeaMi |         10         |
-| Humidité et température               | WSEN-HIDS | bibliothèque STeaMi |         9          |
-| Lumière, couleur, proximité et gestes | APDS-9960 | bibliothèque STeaMi |         5          |
-| Écran OLED 128 × 128                  | SSD1327   | bibliothèque STeaMi |         16         |
-
-</Release>
-<Release releases="v1c">
-
-| Fonction                          | Composant | Comment             | Exemples du driver |
-| --------------------------------- | --------- | ------------------- | :----------------: |
-| Pression, humidité et température | BME280    | bibliothèque STeaMi |         5          |
-| Écran TFT couleur 240 × 240       | GC9A01    | bibliothèque STeaMi |         10         |
-| Lumière, couleur et gestes        | (aucun)   | absent de la V1c    |      (aucun)       |
-
-</Release>
-</ReleaseTabs>
-
-Le détail de chaque composant par langage est dans la [matrice de compatibilité](../compatibility).
+<AccueilGalerie photos={photos} />
 
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/) et [en blocs](../blocs/).
 - [Premiers pas avec mpremote](../getting-started) : découverte de la carte
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
+- [Drivers](./drivers) : l'état du support, composant par composant
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino
 - [Documentation Arduino](https://docs.arduino.cc/) : référence du langage et de l'IDE
 - [Tutoriels STM32duino](https://stm32python.gitlab.io/fr/docs/Stm32duino/) : exercices et ressources

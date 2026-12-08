@@ -1,74 +1,155 @@
 ---
 title: MicroPython
 sidebar_position: 3
+description: Programmer la carte STeaMi en MicroPython, avec les drivers de micropython-steami-lib déjà inclus dans le firmware.
 ---
+
+import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
+
+export const cartes = [
+{
+titre: 'Lire les capteurs',
+texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie : la couche steami, puis le driver du composant.',
+image: '/img/software/micropython/jumelles/ecran-humidite-v1c.png',
+alt: "L'écran rond affiche le titre Humidité, la mesure, 25,2 %, une barre et le nom du capteur, BME280",
+lien: '/docs/software/micropython/capteurs/',
+},
+{
+titre: "Afficher sur l'écran rond",
+texte: 'Formes, texte et widgets avec steami.Screen, le même programme sur V1a, V1b et V1c.',
+image: '/img/software/micropython/jumelles/ecran-formes-v1c.png',
+alt: "L'écran rond affiche un grand cercle tracé au trait, deux axes qui se croisent au centre, un disque plein, un carré et un petit carré plein",
+lien: '/docs/software/micropython/ecran',
+},
+{
+titre: 'Boutons, LED et son',
+texte: "Boutons et D-PAD, LED RGB, buzzer, pads de l'expandeur et broches du connecteur.",
+image: '/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.png',
+alt: "L'écran rond compte les appuis sur les boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, avec le temps restant",
+lien: '/docs/software/micropython/io',
+},
+{
+titre: 'Exemples à essayer',
+texte: 'Les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer.',
+image: '/img/software/micropython/essayer-micropython-05-console.png',
+alt: "Un exemple du wiki en cours d'exécution sur la carte : son code MicroPython et, dessous, les mesures affichées par la console",
+lien: '/docs/software/micropython/exemples/',
+},
+{
+titre: 'Activités',
+texte: 'Les programmes de micropython-steami-sample (jeux, son, Bluetooth, robot) et les fiches pédagogiques du Wiki@LAB.',
+image: '/img/software/micropython/activites/dino-steam-v1c.png',
+alt: "L'écran d'accueil du jeu Dino Steam : Menu pour démarrer, A ou B pour sauter",
+lien: '/docs/software/micropython/activites/',
+},
+{
+titre: 'Drivers',
+texte: "Les 17 drivers de la bibliothèque, leurs exemples et les conventions qu'ils partagent.",
+image: '/img/software/carte-v1c-dessus.webp',
+alt: "La carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
+lien: '/docs/software/micropython/drivers',
+},
+];
+
+export const etapes = [
+{
+titre: 'Installation',
+texte: 'Flasher le firmware MicroPython : les drivers de la bibliothèque y sont déjà inclus.',
+lien: '/docs/software/micropython/installation',
+},
+{
+titre: 'Premier essai',
+texte: "Lancer un premier programme du wiki sur la carte depuis le navigateur et lire ce qu'il affiche.",
+lien: '/docs/software/micropython/premier-essai',
+},
+{
+titre: 'Premiers programmes',
+texte: 'LED RGB, boutons et buzzer par leurs broches, avec machine.Pin.',
+lien: '/docs/software/micropython/premiers-programmes',
+},
+];
+
+export const photos = [
+{
+titre: "Une jauge d'humidité",
+sousTitre: 'Écran',
+image: '/img/software/micropython/jumelles/ecran-jauge-v1c.png',
+alt: "L'écran rond affiche une jauge d'humidité graduée de 0 à 100, à 25,1 %",
+lien: '/docs/software/micropython/ecran#jauge',
+},
+{
+titre: 'Une boussole',
+sousTitre: 'Écran',
+image: '/img/software/micropython/jumelles/ecran-boussole-v1c.png',
+alt: "L'écran rond affiche une rose des vents graduée N, E, S, W et son aiguille",
+lien: '/docs/software/micropython/ecran#boussole',
+},
+{
+titre: 'Des visages',
+sousTitre: 'Écran',
+image: '/img/software/micropython/jumelles/ecran-face-gallery-v1c.png',
+alt: "L'écran rond affiche un visage souriant en gros pixels",
+lien: '/docs/software/micropython/ecran#visages',
+},
+{
+titre: 'Un graphe en direct',
+sousTitre: 'Écran',
+image: '/img/software/micropython/jumelles/ecran-graphe-v1c.png',
+alt: "L'écran rond affiche le titre Pression, la dernière valeur, 1016, et la courbe des mesures entre 950 et 1050",
+lien: '/docs/software/micropython/ecran#graphe',
+},
+{
+titre: 'Un menu aux boutons',
+sousTitre: 'Écran, boutons',
+image: '/img/software/micropython/jumelles/ecran-menu-v1c.png',
+alt: "L'écran rond affiche un menu à quatre choix, Température, Humidité, Pression et Boussole, avec Température sélectionné",
+lien: '/docs/software/micropython/ecran#menu',
+},
+{
+titre: 'Une montre',
+sousTitre: 'Écran',
+image: '/img/software/micropython/jumelles/ecran-montre-v1c.png',
+alt: "L'écran rond affiche une horloge à aiguilles avec ses graduations",
+lien: '/docs/software/micropython/ecran#montre',
+},
+{
+titre: 'Un sonomètre',
+sousTitre: 'Capteurs',
+image: '/img/software/micropython/jumelles/microphone-sound-level-demo-v1c.png',
+alt: "L'écran rond affiche le niveau sonore, 56,8 dB, sur une jauge graduée de 30 à 100",
+lien: '/docs/software/micropython/capteurs/microphone#afficher-le-niveau-sur-lécran',
+},
+{
+titre: 'Du texte mis en page',
+sousTitre: 'Écran',
+image: '/img/software/micropython/jumelles/ecran-texte-v1c.png',
+alt: "L'écran rond affiche Nord en haut, Lundi, Été et 23 °C au centre, Sud en bas",
+lien: '/docs/software/micropython/ecran#le-texte',
+},
+];
 
 # MicroPython
 
-MicroPython est le langage le mieux supporté sur la carte STeaMi, avec 17 drivers couvrant tous les capteurs et périphériques.
+MicroPython est le langage le mieux pris en charge sur la carte STeaMi : 17 drivers couvrent tous ses capteurs et périphériques, et le firmware les inclut déjà. Le programme, écrit en Python, part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
 
-## Par où commencer
+<AccueilCartes cartes={cartes} />
 
-Les étapes suivent l'ordre du menu, le même qu'en [Arduino](../arduino/).
+## Démarrer en trois étapes
 
-1. [**Installation**](./installation) : flasher le firmware MicroPython sur la carte STeaMi ; les drivers de la bibliothèque y sont déjà inclus.
-2. [**Premier essai pas à pas**](./premier-essai) : lancer un premier programme du wiki sur la carte depuis le navigateur, et lire ce qu'il affiche.
-3. [**Premiers programmes**](./premiers-programmes) : LED RGB, boutons et buzzer par leurs broches, avec `machine.Pin`.
-4. [**Reconnaître la carte**](./carte) : comment la couche `steami` reconnaît la V1a, la V1b et la V1c, et le programme qui l'affiche.
-5. [**Capteurs**](./capteurs) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone), avec la couche `steami` puis le pilote du composant.
-6. [**Écran**](./ecran) : dessiner, écrire et afficher des widgets avec `steami.Screen`, le même programme sur V1a, V1b et V1c.
-7. [**Entrées et sorties**](./io) : boutons et D-PAD avec `steami.Buttons`, LED RGB avec `steami.Led`, buzzer, pads de l'expandeur avec `steami.Pad` et broches du connecteur edge (GPIO, ADC, PWM).
-8. [**Communication**](./communication) : Bluetooth, bus I2C et SPI, liaisons série (UART).
-9. [**Stockage**](./stockage) : fichiers de la carte, fichier du disque USB avec `steami.UsbFile`, zone de configuration et calibrations.
-10. [**Exemples à essayer**](./exemples/) : les exemples de la bibliothèque expliqués un par un et lancés sur la carte depuis la page, sans rien installer.
-11. [**Activités**](./activites/) : les programmes de micropython-steami-sample (LED et servomoteur, son, jeux, consommation, Bluetooth, scénarios à plusieurs cartes, robot KS4034F) et les fiches pédagogiques du Wiki@LAB.
+<AccueilEtapes etapes={etapes} />
 
-Pour aller plus loin :
+Aussi dans la section : [Reconnaître la carte](./carte) (V1a, V1b ou V1c), [Communication](./communication) (Bluetooth, I2C, SPI, UART), [Stockage](./stockage) (fichiers de la carte, disque USB, configuration), [Éditeurs et outils](./outils/) (mpremote, Thonny, Vittascience), [Mémoire, timers et veille](./avance) et [Conventions API des drivers](./conventions).
 
-- [**Éditeurs et outils**](./outils/) : écrire un programme et l'envoyer sur la carte avec [mpremote](./outils/mpremote), en ligne de commande (recommandé), [Thonny](./outils/thonny), éditeur graphique avec REPL intégré, ou [Vittascience](./outils/vittascience), éditeur en ligne en MicroPython ou en blocs (voir aussi la section [Blocs](../blocs/)).
-- [**Mémoire, timers et veille**](./avance) : mémoire et code gelé, timers et interruptions, `native` et `viper`, mise en veille, horloge, chien de garde, `asyncio`.
-- [**Conventions API des drivers**](./conventions) : ce que les drivers ont en commun.
+## Mesurer, afficher, réagir
 
-## Drivers disponibles
-
-| Driver                                                                                            | Composant                                                           | Exemples                                       | Code source                                                                                         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)             | Accéléromètre/Gyroscope                                             | [Voir les exemples](./exemples/ism330dl)       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ism330dl/README.md)       |
-| [lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)               | Magnétomètre                                                        | [Voir les exemples](./exemples/lis2mdl)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/README.md)        |
-| [vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)               | Distance ToF                                                        | [Voir les exemples](./exemples/vl53l1x)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/vl53l1x/README.md)        |
-| [wsen-pads](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-pads)           | Pression (V1a, V1b)                                                 | [Voir les exemples](./exemples/wsen-pads)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/wsen-pads/README.md)      |
-| [wsen-hids](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-hids)           | Humidité/Température (V1a, V1b)                                     | [Voir les exemples](./exemples/wsen-hids)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/wsen-hids/README.md)      |
-| [apds9960](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/apds9960)             | Lumière/Geste (V1a, V1b)                                            | [Voir les exemples](./exemples/apds9960)       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/apds9960/README.md)       |
-| [ssd1327](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327)               | Écran OLED (V1a, V1b)                                               | [Voir les exemples](./exemples/ssd1327)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ssd1327/README.md)        |
-| [mcp23009e](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e)           | Boutons/GPIO                                                        | [Voir les exemples](./exemples/mcp23009e)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/mcp23009e/README.md)      |
-| [bq27441](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bq27441)               | Jauge batterie                                                      | [Voir les exemples](./exemples/bq27441)        | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bq27441/README.md)        |
-| [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) | Pont I2C du DAPLink (config zone, version du firmware)              | [Voir les exemples](./exemples/daplink-bridge) | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_bridge/README.md) |
-| [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash)   | Fichier sur le disque USB (flash externe)                           | [Voir les exemples](./exemples/daplink-flash)  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/daplink_flash/README.md)  |
-| [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config)   | Config persistante                                                  | [Voir les exemples](./exemples/steami-config)  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md)  |
-| [gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01)                 | Écran rond TFT (V1c)                                                | [Voir les exemples](./exemples/gc9a01)         | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md)         |
-| [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen)   | Écran, même programme sur V1a, V1b et V1c (`steami.Screen`)         | [Voir les exemples](./exemples/steami-screen)  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md)  |
-| [bme280](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/bme280)                 | Pression/Humidité/Température (V1c)                                 | [Voir les exemples](./exemples/bme280)         | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/bme280/README.md)         |
-| [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)             | Microphone PDM (`steami.Microphone`)                                | [Voir les exemples](./exemples/imp34dt05)      | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/im34dt05/README.md)       |
-| [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)                 | Carte : détection de la release, fonctions communes (V1a, V1b, V1c) | [Voir les exemples](./exemples/steami-board)   | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md)         |
-
-## Conventions API des drivers
-
-Tous les drivers suivent des [**conventions standardisées**](./conventions) (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)) :
-
-- **Initialisation** : `sensor = Driver(i2c)` avec `i2c = I2C("I2CINT")`
-- **Méthodes** : `device_id()`, `power_on()`, `power_off()`, `read()`, `data_ready()`
-- **Mesures** : `temperature()`, `pressure_hpa()`, `acceleration_g()`, `<mesure>_raw()`
-- **Réveil automatique** : si le capteur est en power-down, le driver déclenche une mesure one-shot à la lecture
-- **Calibration** : `set_temp_offset()`, `calibrate_temperature()` (deux points)
-
-[**Voir les conventions détaillées →**](./conventions)
+<AccueilGalerie photos={photos} />
 
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/) et [en blocs](../blocs/).
 - [Premiers pas avec mpremote](../getting-started) : premier programme
 - [Interface USB (DAPLink)](../daplink) : flash externe et config persistante
-- [Stockage](./stockage) : fichiers de la carte, fichier du disque USB, zone de configuration et calibrations
+- [Drivers](./drivers) : les 17 drivers, leurs exemples et leurs conventions
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
 - [Activités STeaMi sur le Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)
 - [Parité MicroPython / Arduino](../parite.md) : écarts entre les pages MicroPython et Arduino, recalculés à chaque build

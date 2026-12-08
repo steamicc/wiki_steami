@@ -81,7 +81,7 @@ lien: '/docs/software/blocs/ecran#jauge',
 titre: 'Une boussole',
 sousTitre: 'Capteurs',
 image: '/img/software/blocs/boussole-cap-v1c.png',
-alt: "L'écran rond affiche une rose des vents graduée N, E, S, O et son aiguille",
+alt: "L'écran rond affiche une rose des vents graduée N, E, S, W et son aiguille",
 lien: '/docs/software/blocs/capteurs/boussole#carte-tenue-à-plat',
 },
 {
