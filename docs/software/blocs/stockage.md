@@ -37,25 +37,7 @@ Quand la carte est branchée, l'ordinateur voit un lecteur **STEAMI**. Un progra
 
 Ce programme vide le fichier, puis y ajoute la température toutes les deux secondes :
 
-![Programme en blocs : au démarrage, nommer le fichier USB MESURES extension CSV, effacer le fichier USB ; répéter indéfiniment, ajouter une ligne au fichier USB température (°C), écrire la température dans la console, attendre 2 secondes](/img/software/blocs/stockage-usb.png)
-
-```python run confirm="Efface puis écrit le fichier du disque USB"
-import machine
-from steami import UsbFile
-from steami import Temperature
-import utime
-
-steami_usbfile = UsbFile()
-steami_temperature = Temperature()
-
-steami_usbfile.set_name('MESURES', 'CSV')
-steami_usbfile.clear()
-
-while True:
-  steami_usbfile.write_line(str(steami_temperature.read()))
-  print(str(steami_temperature.read()))
-  utime.sleep(2)
-```
+<Blocs sample="stockage/usb" alt="Programme en blocs : au démarrage, nommer le fichier USB MESURES extension CSV, effacer le fichier USB ; répéter indéfiniment, ajouter une ligne au fichier USB température (°C), écrire la température dans la console, attendre 2 secondes" />
 
 ### Lire le fichier
 
