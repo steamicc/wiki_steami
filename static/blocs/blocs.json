@@ -41,6 +41,12 @@
     "empreinte": "7c76f39e748fdc8c6f01e237b1b971e06bca79289d2b8aedadae4884ec7ac648",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
+  "boussole/inclinee": {
+    "page": "software/blocs/capteurs/boussole.md",
+    "source": "main.py",
+    "empreinte": "cefe9bb65c95ae3b0b1bb634121f3b012c320d2e1a9ffeb0cf66161896950308",
+    "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
+  },
   "carte/premier-programme": {
     "page": "software/blocs/premier-essai.md",
     "source": "main.py",
@@ -101,6 +107,12 @@
     "empreinte": "40c8a720f734ac8b7e84706539cac6a2984d81fdc2afaf25bc3e6706674e0b6b",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
+  "ecran/premier-programme": {
+    "page": "software/blocs/ecran.md",
+    "source": "main.py",
+    "empreinte": "cb0ff995fd0a856b2fec88d6285d6e9d3dbe8a842012a352c352db6631f77169",
+    "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
+  },
   "ecran/texte": {
     "page": "software/blocs/ecran.md",
     "source": "main-vittascience.py",
@@ -129,6 +141,12 @@
     "page": "software/blocs/capteurs/environnement.md",
     "source": "main.py",
     "empreinte": "dce11faae2985f43984406cd79f938a1d6e13b960f7ad4bfb952bf8cdef19336",
+    "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
+  },
+  "io/attendre-un-appui": {
+    "page": "software/blocs/io.md",
+    "source": "main.py",
+    "empreinte": "c9280041c7be4ce4ef93a20048b5bff65cb0301b5e24b419cadeba4c50da6663",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
   "io/clignoter-led": {
