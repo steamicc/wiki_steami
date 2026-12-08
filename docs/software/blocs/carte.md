@@ -35,7 +35,6 @@ steami_screen = Screen()
 steami_screen.begin()
 
 steami_screen.clear()
-steami_screen.show()
 print(str(Steami.release_name()))
 steami_screen.title(str(Steami.release_name()))
 if Steami.has(Function.DISTANCE):
