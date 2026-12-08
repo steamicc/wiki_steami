@@ -3,8 +3,9 @@
 // avec son code MicroPython régénéré, un lien qui l'ouvre dans l'éditeur de
 // blocs de Vittascience et le bouton « Essayer sur la carte », le tout dans le
 // cadre d'EssayerMicroPython. confirmation="…" (facultatif) : ce que le
-// programme modifie durablement, demandé avant de le lancer. Données : manifeste et codes publiés par
-// plugins/blocs.js ; un sample absent du manifeste fait échouer le build.
+// programme modifie durablement, demandé avant de le lancer. Données :
+// manifeste et codes publiés par plugins/blocs.js ; un sample absent du
+// manifeste fait échouer le build.
 import React, { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import CodeBlock from '@theme/CodeBlock';

@@ -33,7 +33,7 @@ Dans la console, la température en °C, l'humidité en % et la pression en hPa 
 
 <Blocs sample="environnement/rosee" alt="Programme en blocs : répéter indéfiniment, écrire le point de rosée dans la console, attendre 2 secondes" />
 
-À 25 °C et 24 % d'humidité, la console écrit environ `3` : l'air devrait descendre à 3 °C pour que de la buée se forme.
+À 25 °C et 24 % d'humidité, la console écrit une valeur proche de 3 : l'air devrait descendre à 3 °C pour que de la buée se forme.
 
 ## Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS
 
