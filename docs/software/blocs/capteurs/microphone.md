@@ -60,7 +60,7 @@ Les échantillons du son, une suite de nombres qui suit la pression de l'air, ne
 
 ## La mémoire et l'arrêt
 
-Le microphone prend environ 6 900 octets de mémoire vive, et l'image de l'écran demande un grand bloc d'un seul tenant. Dans un programme qui utilise les deux, l'écran doit être créé avant le microphone. C'est le cas dans le MicroPython produit par le programme ci-dessus : `Screen()` et `begin()` viennent avant `Microphone()`. Voir [La mémoire et l'arrêt](../../micropython/capteurs/microphone#la-mémoire-et-larrêt).
+Le microphone prend environ 6 900 octets de mémoire vive, et l'image de l'écran demande un grand bloc d'un seul tenant. Dans un programme qui utilise les deux, l'écran doit être créé avant le microphone. C'est le cas dans le MicroPython produit par le programme du [niveau sonore](#le-niveau-sonore) : `Screen()` et `begin()` viennent avant `Microphone()`. Voir [La mémoire et l'arrêt](../../micropython/capteurs/microphone#la-mémoire-et-larrêt).
 
 ## Avec le pilote IMP34DT05
 

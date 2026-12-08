@@ -20,7 +20,7 @@ La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans
 
 Le bloc **batterie en charge ?** vaut vrai quand le courant est positif, pendant la charge par le câble USB.
 
-## Lire la charge, la tension et le courant
+## Lire la charge, la tension et l'état de charge
 
 <Blocs sample="batterie/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Batterie, dessiner une jauge de la charge en % de 0 à 100, actualiser l'écran, écrire la tension dans la console, écrire batterie en charge dans la console, attendre 2 secondes" />
 
