@@ -17,7 +17,7 @@ Les trois révisions de la carte STeaMi (V1a, V1b et V1c) n'ont pas tout à fait
 
 Ce programme écrit la révision dans la console et sur l'écran, puis dit si la carte mesure la distance :
 
-<Blocs programme="carte-version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte dispose de la distance dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
+<Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte dispose de la distance dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
 
 Sur une V1c, la console écrit `V1c` et l'écran montre :
 

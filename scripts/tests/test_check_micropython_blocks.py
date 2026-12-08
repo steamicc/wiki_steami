@@ -426,6 +426,9 @@ class RacineSample(Racine):
         )
         self.ecrire(f"{SAMPLE}/activites/main-destructif/main.py", "import config\nfrom steami_config import SteamiConfig\nc = SteamiConfig()\nc.save()\n")
         self.ecrire(f"{SAMPLE}/activites/main-destructif/config.py", "x = 1\n")
+        # Variante pour les blocs : jamais jointe (ici invalide, elle serait signalée).
+        self.ecrire(f"{SAMPLE}/activites/avec-variante/main.py", "print(1)\n")
+        self.ecrire(f"{SAMPLE}/activites/avec-variante/main-vittascience.py", "def on(:\n")
         return self
 
 
@@ -436,6 +439,12 @@ class TestProgrammesDuSample(unittest.TestCase):
     def test_programme_sans_annexe_ok(self):
         with RacineSample() as r:
             self.assertEqual(r.verifier(self.fichier("activites/seul")), [])
+
+    def test_variante_main_vittascience_pas_une_annexe(self):
+        with RacineSample() as r:
+            self.assertEqual(r.verifier(self.fichier("activites/avec-variante")), [])
+            source = f"{SAMPLE}/activites/avec-variante/main.py"
+            self.assertEqual(check.annexes_du_sample(source, r.racine), {})
 
     def test_bouton_sans_run_donc_verifie(self):
         with RacineSample() as r:

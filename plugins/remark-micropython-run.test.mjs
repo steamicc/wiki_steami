@@ -84,16 +84,6 @@ test('les marques du plugin sont retirées du meta, le reste est gardé', () => 
   assert.equal(enfants.length, 2);
 });
 
-test('le jeton blocs= ne change pas le composant émis', () => {
-  const sans = transformer(page(creerRacine(), { lang: 'python', meta: 'run', value: 'print(1)' }));
-  const avec = transformer(
-    page(creerRacine(), { lang: 'python', meta: 'run blocs=x', value: 'print(1)' }),
-  );
-  assert.equal(avec.length, 2);
-  assert.deepEqual(attributs(avec[1]), attributs(sans[1]));
-  assert.equal(avec[0].meta, 'blocs=x');
-});
-
 test('bloc sans marque → rien', () => {
   const racine = creerRacine();
   const enfants = transformer(
@@ -270,6 +260,8 @@ function racineSample() {
   ecrire(`${SAMPLE}/activites/avec-annexes/zeta.py`, 'Z = 1\n');
   ecrire(`${SAMPLE}/activites/avec-annexes/alpha.py`, 'A = "é"\n');
   ecrire(`${SAMPLE}/activites/avec-annexes/README.md`, '# pas du Python\n');
+  // Variante pour les blocs de Vittascience : jamais jointe.
+  ecrire(`${SAMPLE}/activites/avec-annexes/main-vittascience.py`, 'V = 1\n');
   ecrire(`${SAMPLE}/activites/gros/main.py`, 'x = 1\n');
   // 4 annexes de 6 144 octets (12 blocs) + main.py (1 bloc) : 25 088 octets > seuil.
   for (const n of [1, 2, 3, 4])
@@ -297,7 +289,7 @@ test('sample : bouton sans run, docstring retirée, pas de fichiers sans annexe'
   assert.equal(enfants[0].meta, undefined);
 });
 
-test('sample : annexes automatiques, .py triés par nom, main.py et autres fichiers exclus, annexes entières', () => {
+test('sample : annexes automatiques, .py triés par nom, main.py, main-vittascience.py et autres fichiers exclus, annexes entières', () => {
   const racine = racineSample();
   const enfants = transformer(pageSample(racine, 'activites/avec-annexes'));
   assert.deepEqual(JSON.parse(attributs(enfants[1]).fichiers), [

@@ -7,14 +7,22 @@ export function ongletInitial(hash) {
   return hash === '#micropython' ? 'micropython' : 'blocs';
 }
 
-// Entrée du manifeste (données de plugins/blocs.js) et code du programme ; un
-// nom absent fait échouer le build avec un message qui dit où le déclarer.
-export function entreeDuManifeste(donnees, nom) {
-  const entree = donnees?.manifeste?.[nom];
-  if (!entree || typeof donnees.codes?.[nom] !== 'string') {
+// Entrée du manifeste (données de plugins/blocs.js) et code d'un sample
+// (`<page>/<exemple>`) ; un sample absent fait échouer le build avec un message
+// qui dit comment le générer.
+export function entreeDuManifeste(donnees, sample) {
+  const entree = donnees?.manifeste?.[sample];
+  if (!entree || typeof donnees.codes?.[sample] !== 'string') {
     throw new Error(
-      `<Blocs programme="${nom}"> : « ${nom} » est absent de static/blocs/blocs.json (ou son .py manque).`,
+      `<Blocs sample="${sample}"> : « ${sample} » est absent de static/blocs/blocs.json ` +
+        '(ou son .py manque) : lancer le workflow Blocs.',
     );
   }
-  return { ...entree, code: donnees.codes[nom] };
+  return { ...entree, code: donnees.codes[sample] };
+}
+
+// Nom des produits d'un sample dans static/blocs/ (même règle que
+// fichierBlocs de plugins/blocs.js) : `carte/version` → `carte__version`.
+export function fichierBlocs(sample) {
+  return sample.replace('/', '__');
 }

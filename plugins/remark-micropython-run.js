@@ -169,9 +169,14 @@ function lireFichiersAnnexes(chemins, racine) {
   });
 }
 
+// Ni le programme lui-même, ni sa variante pour les blocs de Vittascience
+// (main-vittascience.py, lue par scripts/blocs/extraire.mjs) : pas des annexes.
+const PAS_ANNEXES = new Set(['main.py', 'main-vittascience.py']);
+
 /**
- * Annexes automatiques d'un programme du sample : les autres .py de son dossier,
- * triés par nom (main.py exclu), jointes comme avec `run files=`.
+ * Annexes automatiques d'un programme du sample : les autres .py de son
+ * dossier, triés par nom (main.py et main-vittascience.py exclus), jointes
+ * comme avec `run files=`.
  */
 function annexesDuSample(source, racine) {
   const dossier = resolveAllowedPath(path.posix.dirname(source), racine, NOM);
@@ -184,7 +189,7 @@ function annexesDuSample(source, racine) {
     );
   }
   return entrees
-    .filter((e) => e.isFile() && e.name.endsWith('.py') && e.name !== 'main.py')
+    .filter((e) => e.isFile() && e.name.endsWith('.py') && !PAS_ANNEXES.has(e.name))
     .map((e) => e.name)
     .sort()
     .map((nom) => ({ nom, contenu: fs.readFileSync(path.join(dossier, nom), 'utf-8') }));

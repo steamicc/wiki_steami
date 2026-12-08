@@ -32,16 +32,16 @@
 # PR ouverte par l'App.
 #
 # Blocs : chaque fois que la branche est faite ou refaite, les blocs des
-# programmes marqués `blocs=<nom>` (static/blocs/) sont régénérés par
-# scripts/blocs/generer.sh, comme dans le workflow blocs.yml (outils de
-# steamicc/interfaces au commit épinglé dans interfaces.json, programmes de
-# la lib et de la nouvelle archive du sample), et entrent dans le même commit
-# du robot. Si des programmes sont en échec (blocs-echecs.md) ou si
+# samples cités par les pages Blocs (<Blocs sample="…">, static/blocs/) sont
+# régénérés par scripts/blocs/generer.sh, comme dans le workflow blocs.yml
+# (programmes de la nouvelle archive du sample, outils de steamicc/interfaces
+# au commit que cette archive épingle dans son interfaces.json), et entrent
+# dans le même commit du robot. Si des programmes sont en échec (blocs-echecs.md) ou si
 # generer.sh échoue, la PR est quand même ouverte, les échecs y sont commentés
 # et la fusion automatique n'est pas activée (désactivée si un passage
 # précédent l'avait activée) ; les passages suivants ne l'activent pas non
 # plus tant que la tête de la branche reste celle du commentaire du robot
-# (marque <!-- blocs-echecs <sha> -->). Sans programme marqué dans les pages,
+# (marque <!-- blocs-echecs <sha> -->). Sans sample cité par une page Blocs,
 # rien de plus qu'avant : ni Node, ni Python, ni npm ci, ni navigateur.
 # Aucun identifiant git n'est gardé dans .git/config : npm ci et la
 # régénération lancent du code tiers ; le jeton est passé à git ls-remote et
@@ -338,37 +338,51 @@ jobs:
           git switch -c "$BRANCHE"
 
       # Régénération des blocs (static/blocs/) dans le commit du robot, comme
-      # le workflow blocs.yml : outils de steamicc/interfaces au commit épinglé
-      # dans interfaces.json, Node et Python aux mêmes versions. Seulement quand
-      # la branche est (re)faite (une branche déjà poussée garde ses produits)
-      # et qu'une page marque au moins un programme : sinon, rien de plus
-      # qu'avant (ni Node, ni Python, ni npm ci, ni navigateur).
-      - name: Cherche des programmes marqués
+      # le workflow blocs.yml : outils de steamicc/interfaces au commit que la
+      # nouvelle archive du sample épingle (son interfaces.json), Node et
+      # Python aux mêmes versions. Seulement quand la branche est (re)faite
+      # (une branche déjà poussée garde ses produits) et qu'une page Blocs cite
+      # au moins un sample : sinon, rien de plus qu'avant (ni Node, ni Python,
+      # ni npm ci, ni navigateur).
+      - name: Cherche des samples cités en blocs
         id: marques
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
         run: |
           set -euo pipefail
-          # Bloc de code python (``` ou ~~~) dont la méta porte blocs=<nom> (même indenté,
-          # dans une liste ou une citation) ; test large : un faux positif
-          # coûte seulement une régénération sans programme. Les ` sont littéraux.
-          # shellcheck disable=SC2016
-          if grep -rqE --include='*.md' --include='*.mdx' \
-            '(```+|~~~+)[[:space:]]*python[^`]*[[:space:]]blocs=' docs/software/micropython; then
-            echo "Programmes marqués blocs=<nom> : régénération des blocs."
+          # Balise <Blocs … sample=…> d'une page Blocs, même sur plusieurs
+          # lignes (-z : le fichier entier est une seule « ligne ») ; test
+          # large : un faux positif coûte seulement une régénération sans programme.
+          if grep -rqzE --include='*.md' --include='*.mdx' \
+            '<Blocs[^>]*[[:space:]]sample=' docs/software/blocs; then
+            echo "Samples cités par <Blocs sample=…> : régénération des blocs."
             echo "blocs=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Aucun programme marqué blocs=<nom> : pas de régénération des blocs."
+            echo "Aucun sample cité par <Blocs sample=…> : pas de régénération des blocs."
             echo "blocs=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Lit le commit d'interfaces épinglé
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
+        with:
+          node-version: 26.13.1
+          cache: npm
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
+        with:
+          python-version: '3.15.2'
+
+      # Nouvelle archive (exemples-micropython-sample.json vient d'être écrit) :
+      # programmes cités et interfaces.json, dans .external/ (ignoré par git).
+      - name: Lit le commit d'interfaces épinglé par le sample
         id: interfaces
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
         run: |
           set -euo pipefail
-          commit=$(jq -r .commit interfaces.json)
+          bash scripts/fetch-micropython-sample.sh
+          commit=$(jq -r .commit .external/micropython-steami-sample/interfaces.json)
           if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::interfaces.json : commit « $commit » invalide"
+            echo "::error::interfaces.json du sample : commit « $commit » invalide"
             exit 1
           fi
           echo "Commit d'interfaces : $commit"
@@ -384,17 +398,6 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
-        with:
-          node-version: 26.13.1
-          cache: npm
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
-        with:
-          python-version: '3.15.2'
-
       - name: Installe les dépendances
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
         env:
@@ -402,17 +405,15 @@ jobs:
           HUSKY: 0
         run: npm ci
 
-      # Mêmes programmes que le build : ceux de la lib et ceux de la nouvelle
-      # archive du sample (inclus par file=). Code de sortie 0 même si des
-      # programmes sont en échec ou si generer.sh échoue : la PR est ouverte
-      # sans fusion automatique, avec les échecs en commentaire.
+      # Programmes de la nouvelle archive du sample, récupérée par l'étape
+      # « Lit le commit d'interfaces épinglé par le sample ». Code de sortie 0
+      # même si des programmes sont en échec ou si generer.sh échoue : la PR
+      # est ouverte sans fusion automatique, avec les échecs en commentaire.
       - name: Régénère les blocs
         id: blocs
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true' && steps.marques.outputs.blocs == 'true'
         run: |
           set -euo pipefail
-          bash scripts/fetch-examples.sh
-          bash scripts/fetch-micropython-sample.sh
           statut=0
           bash scripts/blocs/generer.sh .external/interfaces || statut=$?
           fusion_auto=true
@@ -497,13 +498,13 @@ jobs:
           # « false » : échecs à la régénération des blocs (vide si la branche
           # vient d'une exécution précédente).
           FUSION_AUTO: ${{ steps.blocs.outputs.fusion_auto }}
-          # « true » : des pages marquent des programmes, les blocs sont régénérés.
+          # « true » : des pages Blocs citent des samples, les blocs sont régénérés.
           MARQUES: ${{ steps.marques.outputs.blocs }}
         run: |
           set -euo pipefail
           blocs=""
           if [ "$MARQUES" = "true" ]; then
-            blocs="Les blocs des programmes marqués \`blocs=<nom>\` sont régénérés dans le même commit (\`static/blocs/\`), avec les outils de steamicc/interfaces au commit épinglé dans \`interfaces.json\`."
+            blocs="Les blocs des samples cités par les pages Blocs (\`<Blocs sample=…>\`) sont régénérés dans le même commit (\`static/blocs/\`), avec les outils de steamicc/interfaces au commit que la nouvelle archive épingle dans son \`interfaces.json\`."
           fi
           fusion="La fusion automatique (squash) est activée : la PR est fusionnée dès que le CI est vert, y compris après des commits ajoutés sur la branche. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant."
           if [ "$FUSION_AUTO" = "false" ]; then
@@ -555,7 +556,7 @@ jobs:
             echo "Régénération des blocs (run ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID:-}) : pas de fusion automatique."
             echo
             if [ "$STATUT" != "0" ]; then
-              echo "\`scripts/blocs/generer.sh\` a échoué (code $STATUT) : outillage en panne (navigateur, py2vitta…) ou tous les programmes marqués en échec."
+              echo "\`scripts/blocs/generer.sh\` a échoué (code $STATUT) : outillage en panne (navigateur, py2vitta…) ou tous les programmes cités en échec."
               echo
             fi
             if [ -f blocs-echecs.md ]; then

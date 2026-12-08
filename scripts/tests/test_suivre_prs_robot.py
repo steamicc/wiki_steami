@@ -757,23 +757,27 @@ class TestBlocsProgrammesSample(unittest.TestCase):
 
     def test_etapes_de_la_regeneration_avant_le_commit(self):
         titres = [e.get("name") for e in etapes(self.NOM)]
-        ordre = ["Crée la branche et épingle la nouvelle archive", "Cherche des programmes marqués",
-                 "Lit le commit d'interfaces épinglé", "Installe les dépendances",
+        ordre = ["Crée la branche et épingle la nouvelle archive", "Cherche des samples cités en blocs",
+                 "Lit le commit d'interfaces épinglé par le sample", "Installe les dépendances",
                  "Régénère les blocs", "Commite et pousse la branche", "Ouvre la PR",
                  "Signale les échecs des blocs", "Décide de la fusion automatique",
                  "Active la fusion automatique"]
         self.assertEqual([t for t in titres if t in ordre], ordre)
         for titre in ordre[:2] + ordre[5:6]:
             self.assertEqual(etape(self.NOM, titre)["if"], self.POUSSER, titre)
-        # Sans programme marqué : ni interfaces, ni Node, ni Python, ni npm ci.
+        # Sans sample cité : ni interfaces, ni Node, ni Python, ni npm ci.
         for titre in ordre[2:5]:
             self.assertEqual(etape(self.NOM, titre)["if"], self.MARQUES, titre)
         for e in etapes(self.NOM):
             if e.get("uses", "").startswith(("actions/setup-node@", "actions/setup-python@")):
                 self.assertEqual(e["if"], self.MARQUES, e["uses"])
-        # interfaces au commit épinglé, dans .external/ (ignoré par git).
+        # interfaces au commit épinglé par le sample, dans .external/ (ignoré par git),
+        # récupéré après la lecture de ce commit.
         (sortie,) = [e for e in etapes(self.NOM)
                      if e.get("with", {}).get("repository") == "steamicc/interfaces"]
+        toutes = etapes(self.NOM)
+        lecture = etape(self.NOM, "Lit le commit d'interfaces épinglé par le sample")
+        self.assertLess(toutes.index(lecture), toutes.index(sortie))
         self.assertEqual(sortie["with"]["ref"], "${{ steps.interfaces.outputs.commit }}")
         self.assertEqual(sortie["with"]["path"], ".external/interfaces")
         self.assertFalse(sortie["with"]["persist-credentials"])
@@ -805,35 +809,54 @@ class TestBlocsProgrammesSample(unittest.TestCase):
         for chemin, texte in pages.items():
             (bac.travail / chemin).parent.mkdir(parents=True, exist_ok=True)
             (bac.travail / chemin).write_text(texte, encoding="utf-8")
-        (bac.travail / "docs" / "software" / "micropython").mkdir(parents=True, exist_ok=True)
-        res, s, _ = bac.lancer(etape(self.NOM, "Cherche des programmes marqués")["run"], {}, {"prs": []})
+        (bac.travail / "docs" / "software" / "blocs").mkdir(parents=True, exist_ok=True)
+        res, s, _ = bac.lancer(etape(self.NOM, "Cherche des samples cités en blocs")["run"], {},
+                               {"prs": []})
         self.assertEqual(res.returncode, 0, res.stderr)
         return s.get("blocs")
 
-    def test_aucun_programme_marque(self):
+    def test_aucun_sample_cite(self):
         self.assertEqual(self.marques({
-            "docs/software/micropython/a.md": "```python run\nprint(1)\n```\n\nblocs=x hors bloc\n",
-            # Hors des pages MicroPython : ignoré.
-            "docs/autre/b.md": "```python blocs=b\nprint(1)\n```\n",
+            "docs/software/blocs/a.md": "# A\n\n<Blocs alt=\"x\" />\n\nsample=x hors balise\n",
+            # Hors des pages Blocs : ignoré.
+            "docs/software/micropython/b.md": '<Blocs sample="b/c" alt="x" />\n',
         }), "false")
 
-    def test_programme_marque(self):
+    def test_sample_cite(self):
         self.assertEqual(self.marques({
-            "docs/software/micropython/a.md": "# A\n\n```python run blocs=carte-version\nprint(1)\n```\n",
+            "docs/software/blocs/carte.md": '# A\n\n<Blocs sample="carte/version" alt="x" />\n',
         }), "true")
 
-    def test_programme_marque_dans_une_liste_ou_une_citation(self):
+    def test_sample_cite_sur_plusieurs_lignes_ou_dans_un_sous_dossier(self):
         self.assertEqual(self.marques({
-            "docs/software/micropython/l.md": "1. Essai :\n\n   ```python blocs=l\n   print(1)\n   ```\n",
+            "docs/software/blocs/a.md": '<Blocs\n  alt="x"\n  sample="a/b"\n/>\n',
         }), "true")
         self.assertEqual(self.marques({
-            "docs/software/micropython/sous/c.mdx": "> ```python file=x.py blocs=c\n> ```\n",
+            "docs/software/blocs/sous/c.mdx": '> <Blocs sample="c/d" alt="x" />\n',
         }), "true")
 
-    def test_programme_marque_dans_un_bloc_tilde(self):
-        self.assertEqual(self.marques({
-            "docs/software/micropython/t.md": "~~~python run blocs=t\nprint(1)\n~~~\n",
-        }), "true")
+    def lire_commit(self, interfaces):
+        """Étape « Lit le commit d'interfaces épinglé par le sample » avec un fetch factice."""
+        bac = Bac(self)
+        (bac.travail / "scripts").mkdir(parents=True)
+        cible = ".external/micropython-steami-sample"
+        (bac.travail / "scripts" / "fetch-micropython-sample.sh").write_text(
+            f"mkdir -p {cible}\nprintf '%s' '{interfaces}' > {cible}/interfaces.json\n",
+            encoding="utf-8")
+        return bac.lancer(etape(self.NOM, "Lit le commit d'interfaces épinglé par le sample")["run"],
+                          {}, {"prs": []})
+
+    def test_commit_lu_dans_la_nouvelle_archive_du_sample(self):
+        commit = "b" * 40
+        res, s, _ = self.lire_commit(json.dumps({"ref": "x", "commit": commit}))
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(s.get("commit"), commit)
+
+    def test_commit_invalide_dans_l_archive(self):
+        res, s, _ = self.lire_commit('{"commit": "main"}')
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("invalide", res.stdout)
+        self.assertNotIn("commit", s)
 
     def test_ni_hooks_ni_fsmonitor_ni_jeton_au_commit(self):
         """Hooks et fsmonitor posés par du code tiers dans .git : la poussée ne les lance pas."""

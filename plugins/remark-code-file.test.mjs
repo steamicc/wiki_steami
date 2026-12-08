@@ -63,13 +63,19 @@ test('guillemet échappé dans la docstring', () => {
   assert.equal(stripSampleDocstring('"""a \\""" b"""\nx = 1\n', PROGRAMME), 'x = 1\n');
 });
 
-test('seuls les main.py du sample sont concernés', () => {
+test('la variante main-vittascience.py perd aussi sa docstring', () => {
+  const variante = PROGRAMME.replace(/main\.py$/, 'main-vittascience.py');
+  assert.equal(stripSampleDocstring(`${DOC}\nx = 1\n`, variante), 'x = 1\n');
+});
+
+test('seuls les main.py (et main-vittascience.py) du sample sont concernés', () => {
   const code = `${DOC}x = 1\n`;
   for (const chemin of [
     '.external/micropython-steami-sample/examples/activites/led-blink/led.py',
     '.external/micropython-steami-sample/examples/main.py',
     '.external/micropython-steami-lib/lib/a/examples/main.py',
     '.external/micropython-steami-sample/examples/a/b/c/main.py',
+    '.external/micropython-steami-sample/examples/a/b/main-autre.py',
   ]) {
     assert.equal(stripSampleDocstring(code, chemin), code);
   }

@@ -1,11 +1,14 @@
 #!/bin/bash
-# Régénère les blocs des programmes MicroPython marqués `blocs=<nom>` dans les
-# pages du wiki : static/blocs/<nom>.py (code régénéré par Vittascience),
-# static/blocs/<nom>.svg (image des blocs) et le manifeste static/blocs/blocs.json.
+# Régénère les blocs des samples de micropython-steami-sample cités par les
+# pages Blocs (<Blocs sample="<page>/<exemple>" alt="…" />) :
+# static/blocs/<page>__<exemple>.py (code régénéré par Vittascience),
+# static/blocs/<page>__<exemple>.svg (image des blocs) et le manifeste
+# static/blocs/blocs.json.
 #
 # Usage : bash scripts/blocs/generer.sh <dossier-interfaces>
-#   <dossier-interfaces> : checkout de steamicc/interfaces (dépôt git : son
-#   commit est noté dans le manifeste).
+#   <dossier-interfaces> : checkout de steamicc/interfaces au commit que le
+#   sample épingle dans son interfaces.json (racine de l'archive) ; un autre
+#   commit est refusé. Ce commit est noté dans le manifeste.
 #
 # Étapes : extraction des programmes (scripts/blocs/extraire.mjs), mise à
 # l'écart des programmes inchangés (même empreinte, même commit d'interfaces,
@@ -19,13 +22,12 @@
 # différent, rendu) garde ses anciens fichiers et son ancienne entrée ; il est
 # listé dans blocs-echecs.md (corps de la PR du workflow blocs.yml). Le code de
 # sortie reste 0 dans ce cas. Il vaut 1 si l'outillage est en panne, et aussi
-# quand tous les programmes marqués (au moins un) sont en échec : c'est le
+# quand tous les programmes cités (au moins un) sont en échec : c'est le
 # signe d'une panne (navigateur, py2vitta…), pas d'un programme fautif.
 #
-# Les programmes des pages incluent ceux de la lib et du sample par file= :
-# lancer scripts/fetch-examples.sh et scripts/fetch-micropython-sample.sh
-# avant. Ports du navigateur de rendu : STEAMI_HTTP_PORT et STEAMI_DEBUG_PORT
-# (8000 et 9222 par défaut).
+# Les programmes viennent de l'archive épinglée du sample : lancer
+# scripts/fetch-micropython-sample.sh avant. Ports du navigateur de rendu :
+# STEAMI_HTTP_PORT et STEAMI_DEBUG_PORT (8000 et 9222 par défaut).
 
 set -euo pipefail
 
@@ -45,6 +47,13 @@ commit=$(git -C "$interfaces" rev-parse HEAD)
 
 racine=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$racine"
+
+# Une seule version de l'éditeur : celle que le sample épingle.
+epingle=$(node scripts/blocs/extraire.mjs --commit-interfaces)
+if [ "$commit" != "$epingle" ]; then
+  echo "Erreur : $interfaces est au commit $commit, le sample épingle $epingle (interfaces.json de l'archive)" >&2
+  exit 1
+fi
 
 travail=$(mktemp -d)
 trap 'rm -rf "$travail"' EXIT

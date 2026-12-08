@@ -23,23 +23,11 @@ Sur une V1c, la première ligne affichée ressemble à `[STeaMi] Board V1c (read
 
 Le programme suivant écrit la release dans la console et sur l'écran, puis dit si la carte mesure la distance :
 
-```python run blocs=carte-version
-from steami import Screen
-from steami import Steami
-from steami import Function
+```python file=.external/micropython-steami-sample/examples/carte/version/main.py
 
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-print(Steami.release_name())
-steami_screen.title(Steami.release_name())
-if Steami.has(Function.DISTANCE):
-    steami_screen.subtitle('distance : oui')
-else:
-    steami_screen.subtitle('distance : non')
-steami_screen.show()
 ```
+
+**Dossier** : <LienSample id="carte/version" />.
 
 Sur une V1c, la console écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte#un-programme-pour-toutes-les-cartes).
 
