@@ -79,7 +79,7 @@ Le connecteur Jacdac n'a pas de bloc : voir [Connecteur Jacdac (USART1)](../micr
 
 **tracer le graphe** envoie des valeurs nommées que le site dessine en courbes, avec le bouton **Graphique** à droite de la console (voir [Utiliser Vittascience](./outils/#le-graphique)) :
 
-![Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur température (°C), attendre 1 seconde](/img/software/blocs/communication-console.png)
+<Blocs sample="communication/console" alt="Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur température (°C), attendre 1 seconde" />
 
 Dans la console, chaque valeur du graphe passe sous une forme que le site reconnaît :
 
@@ -87,21 +87,6 @@ Dans la console, chaque valeur du graphe passe sous une forme que le site reconn
 Bonjour !
 @Graph:Température:25.15|
 @Graph:Température:25.16|
-```
-
-```python run
-import machine
-from steami import Temperature
-import utime
-
-steami_temperature = Temperature()
-
-print('Bonjour !')
-
-while True:
-  print('@Graph:Température:' + str(steami_temperature.read()) + '|')
-  utime.sleep_ms(50)
-  utime.sleep(1)
 ```
 
 Les blocs **jouer la note … sur l'ordinateur** et **jouer la fréquence … sur l'ordinateur** font sonner l'ordinateur, par le même chemin : la carte écrit `@music:` dans la console, et le site joue le son.
