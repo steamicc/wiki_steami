@@ -13,7 +13,12 @@
 # pousse la branche chore/blocs-<run_id> et ouvre une PR, dont le corps liste
 # les programmes en échec (blocs-echecs.md). Un programme en échec garde ses
 # anciens fichiers. Pas de fusion automatique : la PR est relue et fusionnée
-# à la main.
+# à la main. Un programme inchangé (même empreinte, même commit d'interfaces)
+# n'est ni reconverti ni rendu : ses fichiers ne bougent pas.
+#
+# Les échecs figurent aussi dans le résumé du run et en avertissements, même
+# sans PR. Si tous les programmes marqués échouent, le job échoue : c'est une
+# panne de l'outillage (navigateur, py2vitta…).
 #
 # La branche est poussée et la PR ouverte avec un jeton d'installation de la
 # GitHub App de l'organisation (secrets RELEASE_APP_ID et RELEASE_APP_SECRET,
@@ -126,10 +131,27 @@ jobs:
           bash scripts/fetch-examples.sh
           bash scripts/fetch-micropython-sample.sh
 
-      # Code de sortie 0 même avec des programmes en échec (listés dans blocs-echecs.md).
+      # Code de sortie 0 même avec des programmes en échec (listés dans
+      # blocs-echecs.md, et signalés par des ::warning::). Échec du job si tous
+      # les programmes marqués échouent : outillage en panne.
       - name: Régénère les blocs
+        id: generation
         working-directory: wiki
         run: bash scripts/blocs/generer.sh ../interfaces
+
+      # Les échecs sont visibles dans le résumé du run, même sans PR.
+      - name: Résume les échecs
+        if: always() && steps.generation.outcome != 'skipped'
+        working-directory: wiki
+        run: |
+          set -euo pipefail
+          if [ -f blocs-echecs.md ]; then
+            {
+              echo "## Blocs"
+              echo
+              cat blocs-echecs.md
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Cherche un changement
         id: diff
@@ -170,6 +192,8 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
           BRANCHE: chore/blocs-${{ github.run_id }}
+          # Pas de hooks husky en CI.
+          HUSKY: 0
           COMMIT: ${{ steps.epinglage.outputs.commit }}
           NOUVEAU_COMMIT: ${{ inputs.commit }}
         run: |
@@ -183,6 +207,8 @@ jobs:
           git commit -m "chore(blocs): régénération des blocs"
           # En-tête d'authentification passé à cette seule commande : rien n'est écrit dans .git/config.
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          # Seul le jeton brut est masqué d'office : sa forme base64 aussi.
+          echo "::add-mask::$auth"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
             push origin "$BRANCHE"
           corps="$RUNNER_TEMP/corps.md"

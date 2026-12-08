@@ -2,7 +2,12 @@
 // Lancer : npm run test:js
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { codeRegenere, majManifeste, serialiserManifeste } from './manifeste.mjs';
+import {
+  codeRegenere,
+  majManifeste,
+  programmesInchanges,
+  serialiserManifeste,
+} from './manifeste.mjs';
 
 const COMMIT = 'c'.repeat(40);
 const ANCIEN_COMMIT = 'a'.repeat(40);
@@ -113,4 +118,33 @@ test('codeRegenere → code seul, sans l’en-tête du projet Vittascience', () 
 
 test('codeRegenere → erreur sans en-tête', () => {
   assert.throws(() => codeRegenere('print(1)\n'), /en-tête/);
+});
+
+test('programmesInchanges → même empreinte, même commit et fichiers présents', () => {
+  const ancien = {
+    pareil: { page: 'p', empreinte: '1', interfaces: COMMIT },
+    modifie: { page: 'p', empreinte: '1', interfaces: COMMIT },
+    autre: { page: 'p', empreinte: '1', interfaces: ANCIEN_COMMIT },
+    sansfichier: { page: 'p', empreinte: '1', interfaces: COMMIT },
+  };
+  const programmes = [
+    programme('pareil', '1'),
+    programme('modifie', '2'),
+    programme('autre', '1'),
+    programme('sansfichier', '1'),
+    programme('nouveau', '1'),
+  ];
+  const presents = (nom) => nom !== 'sansfichier';
+  assert.deepEqual([...programmesInchanges(ancien, programmes, COMMIT, presents)], ['pareil']);
+});
+
+test('programme inchangé → entrée gardée sans entrée dans le rapport, pas d’échec', () => {
+  const ancien = {
+    a: { page: 'software/micropython/a.md', empreinte: '1', interfaces: COMMIT },
+  };
+  const programmes = [programme('a', '1')];
+  const inchanges = programmesInchanges(ancien, programmes, COMMIT, () => true);
+  const { manifeste, echecs } = majManifeste(ancien, programmes, [], COMMIT, inchanges);
+  assert.deepEqual(manifeste, ancien);
+  assert.deepEqual(echecs, []);
 });

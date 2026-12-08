@@ -7,20 +7,25 @@
 #   <dossier-interfaces> : checkout de steamicc/interfaces (dépôt git : son
 #   commit est noté dans le manifeste).
 #
-# Étapes : extraction des programmes (scripts/blocs/extraire.mjs), conversion
-# en projets Vittascience (py2vitta.py --strict --require-equal), rendu SVG
-# (render-blocks.mjs, navigateur lancé par with-steami-browser.sh), puis mise à
-# jour de static/blocs/ et du manifeste (scripts/blocs/manifeste.mjs).
+# Étapes : extraction des programmes (scripts/blocs/extraire.mjs), mise à
+# l'écart des programmes inchangés (même empreinte, même commit d'interfaces,
+# fichiers présents : ni conversion ni rendu, fichiers gardés tels quels),
+# conversion des autres en projets Vittascience (py2vitta.py --strict
+# --require-equal), rendu SVG (render-blocks.mjs, navigateur lancé par
+# with-steami-browser.sh), puis mise à jour de static/blocs/ et du manifeste
+# (scripts/blocs/manifeste.mjs).
 #
 # Un programme qui échoue (conversion, blocs génériques, code régénéré
 # différent, rendu) garde ses anciens fichiers et son ancienne entrée ; il est
 # listé dans blocs-echecs.md (corps de la PR du workflow blocs.yml). Le code de
-# sortie reste 0 dans ce cas : seule une panne de l'outillage fait échouer le
-# script.
+# sortie reste 0 dans ce cas. Il vaut 1 si l'outillage est en panne, et aussi
+# quand tous les programmes marqués (au moins un) sont en échec : c'est le
+# signe d'une panne (navigateur, py2vitta…), pas d'un programme fautif.
 #
-# Les programmes des pages incluent ceux du sample par file= : lancer
-# scripts/fetch-micropython-sample.sh avant. Ports du navigateur de rendu :
-# STEAMI_HTTP_PORT et STEAMI_DEBUG_PORT (8000 et 9222 par défaut).
+# Les programmes des pages incluent ceux de la lib et du sample par file= :
+# lancer scripts/fetch-examples.sh et scripts/fetch-micropython-sample.sh
+# avant. Ports du navigateur de rendu : STEAMI_HTTP_PORT et STEAMI_DEBUG_PORT
+# (8000 et 9222 par défaut).
 
 set -euo pipefail
 
@@ -46,9 +51,10 @@ trap 'rm -rf "$travail"' EXIT
 mkdir -p "$travail/programmes" "$travail/vitta" "$travail/svg"
 
 node scripts/blocs/extraire.mjs "$travail/programmes"
+node scripts/blocs/manifeste.mjs trier "$travail" "$commit"
 programmes=("$travail"/programmes/*.py)
 if [ ! -e "${programmes[0]}" ]; then
-  echo "Aucun programme marqué blocs=<nom> dans les pages."
+  echo "Aucun programme à convertir."
 else
   echo "Conversion de ${#programmes[@]} programme(s) en blocs (interfaces $commit)..."
   # Code de sortie non nul dès qu'un programme échoue : le rapport dit lequel.
@@ -71,4 +77,4 @@ else
   fi
 fi
 
-node scripts/blocs/manifeste.mjs "$travail" "$commit"
+node scripts/blocs/manifeste.mjs maj "$travail" "$commit"
