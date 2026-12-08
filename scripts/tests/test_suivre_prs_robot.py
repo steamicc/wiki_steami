@@ -753,28 +753,100 @@ class TestBlocsProgrammesSample(unittest.TestCase):
     NOM = "suivre-programmes-sample.yml"
     BRANCHE = "chore/programmes-sample-v0-3-0"
     POUSSER = "steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'"
+    MARQUES = POUSSER + " && steps.marques.outputs.blocs == 'true'"
 
     def test_etapes_de_la_regeneration_avant_le_commit(self):
         titres = [e.get("name") for e in etapes(self.NOM)]
-        ordre = ["Lit le commit d'interfaces épinglé", "Installe les dépendances",
-                 "Crée la branche et épingle la nouvelle archive", "Régénère les blocs",
-                 "Commite et pousse la branche", "Ouvre la PR", "Signale les échecs des blocs",
-                 "Décide de la fusion automatique", "Active la fusion automatique"]
+        ordre = ["Crée la branche et épingle la nouvelle archive", "Cherche des programmes marqués",
+                 "Lit le commit d'interfaces épinglé", "Installe les dépendances",
+                 "Régénère les blocs", "Commite et pousse la branche", "Ouvre la PR",
+                 "Signale les échecs des blocs", "Décide de la fusion automatique",
+                 "Active la fusion automatique"]
         self.assertEqual([t for t in titres if t in ordre], ordre)
-        for titre in ordre[:5]:
+        for titre in ordre[:2] + ordre[5:6]:
             self.assertEqual(etape(self.NOM, titre)["if"], self.POUSSER, titre)
+        # Sans programme marqué : ni interfaces, ni Node, ni Python, ni npm ci.
+        for titre in ordre[2:5]:
+            self.assertEqual(etape(self.NOM, titre)["if"], self.MARQUES, titre)
+        for e in etapes(self.NOM):
+            if e.get("uses", "").startswith(("actions/setup-node@", "actions/setup-python@")):
+                self.assertEqual(e["if"], self.MARQUES, e["uses"])
         # interfaces au commit épinglé, dans .external/ (ignoré par git).
         (sortie,) = [e for e in etapes(self.NOM)
                      if e.get("with", {}).get("repository") == "steamicc/interfaces"]
         self.assertEqual(sortie["with"]["ref"], "${{ steps.interfaces.outputs.commit }}")
         self.assertEqual(sortie["with"]["path"], ".external/interfaces")
         self.assertFalse(sortie["with"]["persist-credentials"])
-        self.assertEqual(sortie["if"], self.POUSSER)
+        self.assertEqual(sortie["if"], self.MARQUES)
         # Pas de hooks husky : ni installés par npm ci, ni lancés par le commit.
         self.assertEqual(etape(self.NOM, "Installe les dépendances")["env"]["HUSKY"], 0)
         self.assertEqual(etape(self.NOM, "Commite et pousse la branche")["env"]["HUSKY"], 0)
         self.assertIn("bash scripts/blocs/generer.sh .external/interfaces",
                       etape(self.NOM, "Régénère les blocs")["run"])
+
+    def test_jeton_jamais_dans_la_config_git(self):
+        # Code tiers (npm ci, generer.sh) : aucun identifiant persistant.
+        (wiki,) = [e for e in etapes(self.NOM)
+                   if e.get("uses", "").startswith("actions/checkout@") and "repository" not in e.get("with", {})]
+        self.assertFalse(wiki["with"]["persist-credentials"])
+        self.assertNotIn("token", wiki["with"])
+        # Le jeton n'est passé à git que dans les étapes de ls-remote et de poussée.
+        for titre in (COMPARAISON, "Commite et pousse la branche"):
+            run = etape(self.NOM, titre)["run"]
+            self.assertIn('export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"', run)
+            self.assertIn('echo "::add-mask::$auth"', run)
+        for e in etapes(self.NOM):
+            if e.get("name") not in (COMPARAISON, "Commite et pousse la branche"):
+                self.assertNotIn("GIT_CONFIG", e.get("run", ""), e.get("name"))
+                self.assertNotIn("extraheader", e.get("run", ""), e.get("name"))
+
+    def marques(self, pages):
+        bac = Bac(self)
+        for chemin, texte in pages.items():
+            (bac.travail / chemin).parent.mkdir(parents=True, exist_ok=True)
+            (bac.travail / chemin).write_text(texte, encoding="utf-8")
+        (bac.travail / "docs" / "software" / "micropython").mkdir(parents=True, exist_ok=True)
+        res, s, _ = bac.lancer(etape(self.NOM, "Cherche des programmes marqués")["run"], {}, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return s.get("blocs")
+
+    def test_aucun_programme_marque(self):
+        self.assertEqual(self.marques({
+            "docs/software/micropython/a.md": "```python run\nprint(1)\n```\n\nblocs=x hors bloc\n",
+            # Hors des pages MicroPython : ignoré.
+            "docs/autre/b.md": "```python blocs=b\nprint(1)\n```\n",
+        }), "false")
+
+    def test_programme_marque(self):
+        self.assertEqual(self.marques({
+            "docs/software/micropython/a.md": "# A\n\n```python run blocs=carte-version\nprint(1)\n```\n",
+        }), "true")
+
+    def test_programme_marque_dans_une_liste_ou_une_citation(self):
+        self.assertEqual(self.marques({
+            "docs/software/micropython/l.md": "1. Essai :\n\n   ```python blocs=l\n   print(1)\n   ```\n",
+        }), "true")
+        self.assertEqual(self.marques({
+            "docs/software/micropython/sous/c.mdx": "> ```python file=x.py blocs=c\n> ```\n",
+        }), "true")
+
+    def ouvrir(self, marques, fusion_auto=""):
+        bac = Bac(self)
+        env = {"ACTUEL": "v0.1.0", "DERNIERE": "v0.3.0", "BRANCHE": self.BRANCHE,
+               "ARCHIVE": "steami-micropython-exemples-v0.3.0.zip", "MARQUES": marques,
+               "FUSION_AUTO": fusion_auto}
+        e = etape(self.NOM, "Ouvre la PR")
+        self.assertEqual(e["env"]["MARQUES"], "${{ steps.marques.outputs.blocs }}")
+        res, _, _ = bac.lancer(e["run"], env, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return (bac.dir / "corps.md").read_text(encoding="utf-8")
+
+    def test_corps_de_la_pr_et_blocs(self):
+        self.assertIn("static/blocs/", self.ouvrir("true"))
+        self.assertNotIn("static/blocs/", self.ouvrir("false"))
+        self.assertNotIn("static/blocs/", self.ouvrir(""))
+        self.assertIn("Pas de fusion automatique", self.ouvrir("true", "false"))
+        self.assertIn("est activée", self.ouvrir("true", "true"))
 
     def depot(self, bac):
         origine = bac.dir / "origine.git"
@@ -883,17 +955,45 @@ class TestBlocsProgrammesSample(unittest.TestCase):
         self.assertEqual(e["if"], "steps.comparaison.outputs.nouvelle == 'true'")
         self.assertEqual(e["env"]["FUSION_AUTO"], "${{ steps.blocs.outputs.fusion_auto }}")
         self.assertEqual(e["env"]["POUSSER"], "${{ steps.comparaison.outputs.pousser }}")
+        self.assertEqual(e["env"]["APP_SLUG"], "${{ steps.app.outputs.app-slug }}")
         p = pr(20, self.BRANCHE)
-        p["comments"] = [{"body": c} for c in commentaires]
+        # Commentaire : texte seul (posté par le robot) ou (auteur, texte).
+        p["comments"] = [{"author": {"login": ROBOT}, "body": c} if isinstance(c, str)
+                         else {"author": {"login": c[0]}, "body": c[1]} for c in commentaires]
         bac = Bac(self)
         res, s, appels = bac.lancer(e["run"], {"PR": "20", **env}, {"prs": [p]})
         self.assertEqual(res.returncode, 0, res.stderr)
         return res, s, appels
 
     def test_pas_de_fusion_automatique_apres_un_echec(self):
-        res, s, _ = self.decider({"FUSION_AUTO": "false", "POUSSER": "true"})
+        res, s, appels = self.decider({"FUSION_AUTO": "false", "POUSSER": "true"})
         self.assertEqual(s.get("activer"), "false")
         self.assertIn("::warning::", res.stdout)
+        # Une fusion automatique activée par un passage précédent est retirée.
+        self.assertIn(["pr", "merge", "20", "--disable-auto"], appels)
+
+    def test_marque_d_un_autre_auteur_ignoree(self):
+        _, s, appels = self.decider({"FUSION_AUTO": "", "POUSSER": "false"},
+                                    [("quelquun", "<!-- blocs-echecs tete20 -->")])
+        self.assertEqual(s.get("activer"), "true")
+        self.assertNotIn(["pr", "merge", "20", "--disable-auto"], appels)
+
+    def test_marque_du_robot_sous_ses_autres_noms(self):
+        for login in (f"{ROBOT}[bot]", f"app/{ROBOT}"):
+            with self.subTest(login):
+                _, s, _ = self.decider({"FUSION_AUTO": "", "POUSSER": "false"},
+                                       [(login, "<!-- blocs-echecs tete20 -->")])
+                self.assertEqual(s.get("activer"), "false")
+
+    def test_lecture_de_la_pr_impossible_echec_de_l_etape(self):
+        # gh pr view échoue (ici : PR inconnue du faux gh) : l'étape échoue,
+        # sans « activer=true ».
+        bac = Bac(self)
+        res, s, _ = bac.lancer(etape(self.NOM, "Décide de la fusion automatique")["run"],
+                               {"PR": "21", "FUSION_AUTO": "", "POUSSER": "false"},
+                               {"prs": [pr(20, self.BRANCHE)]})
+        self.assertNotEqual(res.returncode, 0)
+        self.assertNotIn("activer", s)
 
     def test_fusion_automatique_apres_une_regeneration_reussie(self):
         # Un échec signalé sur une ancienne tête ne compte plus : la branche est refaite.
