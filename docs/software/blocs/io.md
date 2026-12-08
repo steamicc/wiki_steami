@@ -51,30 +51,7 @@ Un programme ne lit pas toujours les boutons au bon moment : il dessine, attend 
 
 Ce programme change l'état de la LED verte à chaque appui sur A et écrit le nombre d'appuis :
 
-![Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Appuyer sur A, actualiser l'écran ; répéter indéfiniment, si bouton A a été appuyé, inverser l'état de la LED verte et écrire le nombre d'appuis sur le bouton A dans la console, attendre 50 millisecondes](/img/software/blocs/io-boutons.png)
-
-```python run
-import machine
-from steami import Screen
-from steami import Buttons
-from steami import Led
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_buttons = Buttons()
-steami_led = Led()
-
-steami_screen.clear()
-steami_screen.title(str('Appuyer sur A'))
-steami_screen.show()
-
-while True:
-  if steami_buttons.was_pressed("A"):
-    steami_led.toggle(Led.GREEN)
-    print(str(steami_buttons.get_presses("A")))
-  utime.sleep_ms(50)
-```
+<Blocs sample="io/compteur-de-tapes" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Appuyer sur A, actualiser l'écran ; répéter indéfiniment, si bouton A a été appuyé, inverser l'état de la LED verte et écrire le nombre d'appuis sur le bouton A dans la console, attendre 50 millisecondes" />
 
 ### Le D-PAD et les callbacks de l'expandeur
 
@@ -82,21 +59,7 @@ Les quatre flèches passent par l'expandeur de la carte, que la bibliothèque su
 
 ## LEDs
 
-![Programme en blocs : répéter indéfiniment allumer la LED bleue, attendre 500 millisecondes, éteindre la LED bleue, attendre 500 millisecondes](/img/software/blocs/io-led.png)
-
-```python run
-import machine
-from steami import Led
-import utime
-
-steami_led = Led()
-
-while True:
-  steami_led.on(Led.BLUE)
-  utime.sleep_ms(500)
-  steami_led.off(Led.BLUE)
-  utime.sleep_ms(500)
-```
+<Blocs sample="io/led" alt="Programme en blocs : répéter indéfiniment allumer la LED bleue, attendre 500 millisecondes, éteindre la LED bleue, attendre 500 millisecondes" />
 
 Le bloc **éteindre la LED** a aussi le choix **toutes couleurs**.
 
@@ -130,22 +93,7 @@ print('fin')
 
 Les pads P24, P25, P28 et P29 se règlent en entrée, avec ou sans tirage vers le haut, ou en sortie. Ce programme lit P24 en entrée avec tirage haut : il vaut 1, et 0 quand le pad est relié à la masse (GND).
 
-![Programme en blocs : au démarrage, configurer le contact P24 en entrée avec tirage haut ; répéter indéfiniment, écrire dans la console lire le contact P24, attendre 1 seconde](/img/software/blocs/io-pads.png)
-
-```python run
-import machine
-from steami import Pad
-from steami import PAD_P24
-import utime
-
-steami_pad_p24 = Pad(PAD_P24)
-
-steami_pad_p24.set_input(True)
-
-while True:
-  print(str(steami_pad_p24.read()))
-  utime.sleep(1)
-```
+<Blocs sample="io/pads" alt="Programme en blocs : au démarrage, configurer le contact P24 en entrée avec tirage haut ; répéter indéfiniment, écrire dans la console lire le contact P24, attendre 1 seconde" />
 
 ### Les pads avec le driver `mcp23009e`
 
@@ -167,19 +115,7 @@ Les blocs de **Entrées/Sorties › Broches** lisent et écrivent les broches du
 
 **lire la broche analogique …** donne une valeur de 0 à 4095, et **convertir … sur 12 bits en tension** la change en volts :
 
-![Programme en blocs : répéter indéfiniment, écrire dans la console convertir lire la broche analogique P0 sur 12 bits en tension, attendre 1 seconde](/img/software/blocs/io-broches.png)
-
-```python run
-import machine
-import pyb
-import utime
-
-p0 = pyb.ADC('P0')
-
-while True:
-  print(str(p0.read()/4096*3.3))
-  utime.sleep(1)
-```
+<Blocs sample="io/entree-analogique" alt="Programme en blocs : répéter indéfiniment, écrire dans la console convertir lire la broche analogique P0 sur 12 bits en tension, attendre 1 seconde" />
 
 Une broche qui n'est reliée à rien donne une valeur qui flotte, autour de 1 V sur la carte d'essai.
 
