@@ -33,45 +33,17 @@ Le bloc **écrire le texte … (pixels de l'écran)** et le bloc **convertir …
 
 ### Les formes
 
-![Programme en blocs : au démarrage, effacer l'écran, tracer un cercle en x 64 y 64 de rayon 40, tracer un rectangle en x 34 y 34 de largeur 60 et hauteur 60, tracer une ligne de (24, 64) à (104, 64), dessiner un triangle (64, 24), (29, 84), (99, 84) vide, actualiser l'écran](/img/software/blocs/ecran-formes.png)
+<Blocs sample="ecran/formes" alt="Programme en blocs : au démarrage, effacer l'écran, tracer un cercle en x 64 y 64 de rayon 40, tracer un rectangle en x 34 y 34 de largeur 60 et hauteur 60, tracer une ligne de (24, 64) à (104, 64), dessiner un triangle (64, 24), (29, 84), (99, 84) vide, actualiser l'écran" />
 
 ![Photo de l'écran rond d'une V1c : un cercle, un carré, une ligne horizontale et un triangle, centrés](/img/software/blocs/ecran-formes-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-steami_screen.circle(steami_screen.u(64), steami_screen.u(64), steami_screen.u(40))
-steami_screen.rect(steami_screen.u(34), steami_screen.u(34), steami_screen.u(60), steami_screen.u(60))
-steami_screen.line(steami_screen.u(24), steami_screen.u(64), steami_screen.u(104), steami_screen.u(64))
-steami_screen.show()
-steami_screen.triangle(steami_screen.u(64), steami_screen.u(24), steami_screen.u(29), steami_screen.u(84), steami_screen.u(99), steami_screen.u(84), fill=False)
-steami_screen.show()
-```
 
 D'autres blocs tracent un arc et mettent un pixel à l'état allumé ou éteint.
 
 ## Le texte
 
-![Programme en blocs : au démarrage, effacer l'écran, afficher le texte Bonjour en x 40 y 60](/img/software/blocs/ecran-texte.png)
+<Blocs sample="ecran/texte" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le texte Bonjour en x 40 y 60" />
 
 ![Photo de l'écran rond d'une V1c : Bonjour écrit à gauche du centre](/img/software/blocs/ecran-texte-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-steami_screen.text(str('Bonjour'), at=(steami_screen.u(40), steami_screen.u(60)))
-steami_screen.show()
-```
 
 Les blocs **largeur du texte** et **hauteur du texte** donnent la place que prend un texte, pour le centrer. **centre de l'écran** et **largeur de l'écran** donnent les dimensions de l'écran.
 
@@ -89,94 +61,31 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 
 ### Titre, valeur et barre
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, dessiner une barre distance sur 500, actualiser l'écran, attendre 200 millisecondes](/img/software/blocs/ecran-titre-valeur-barre.png)
+<Blocs sample="ecran/titre-valeur-barre" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, dessiner une barre distance sur 500, actualiser l'écran, attendre 200 millisecondes" />
 
 ![Photo de l'écran rond d'une V1c : Distance en titre, 161 mm au centre, une barre remplie au tiers en bas](/img/software/blocs/ecran-titre-valeur-barre-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-from steami import Distance
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_distance = Distance()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str('Distance'))
-  steami_screen.value(steami_distance.read(), unit='mm')
-  steami_screen.bar(steami_distance.read(), 500)
-  steami_screen.show()
-  utime.sleep_ms(200)
-```
 
 **dessiner le sous-titre** écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
 
 ### Jauge
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde](/img/software/blocs/ecran-jauge.png)
+<Blocs sample="ecran/jauge" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde" />
 
 ![Photo de l'écran rond d'une V1c : Humidité en titre, un arc de jauge rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.png)
 
-```python run
-import machine
-from steami import Screen
-from steami import Humidity
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_humidity = Humidity()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str('Humidité'))
-  steami_screen.gauge(round(steami_humidity.read()), 0, 100)
-  steami_screen.show()
-  utime.sleep(1)
-```
-
 ### Graphe
 
-![Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Graphe, dessiner le graphique de la liste 10, 20, 15, 30, 25, 40 de 0 à 50, actualiser l'écran](/img/software/blocs/ecran-graphe.png)
+<Blocs sample="ecran/graphe" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Graphe, dessiner le graphique de la liste 10, 20, 15, 30, 25, 40 de 0 à 50, actualiser l'écran" />
 
 ![Photo de l'écran rond d'une V1c : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-steami_screen.title(str('Graphe'))
-steami_screen.graph([10, 20, 15, 30, 25, 40], 0, 50)
-steami_screen.show()
-```
 
 ### Menu
 
 Le rang choisi commence à 1 :
 
-![Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Menu, dessiner le menu de la liste Mesurer, Afficher, Quitter avec le rang 2 choisi, actualiser l'écran](/img/software/blocs/ecran-menu.png)
+<Blocs sample="ecran/menu" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Menu, dessiner le menu de la liste Mesurer, Afficher, Quitter avec le rang 2 choisi, actualiser l'écran" />
 
 ![Photo de l'écran rond d'une V1c : Menu en titre, puis Mesurer, Afficher surligné avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-steami_screen.title(str('Menu'))
-steami_screen.menu(['Mesurer', 'Afficher', 'Quitter'], int(2) - 1)
-steami_screen.show()
-```
 
 ### Boussole
 
@@ -184,41 +93,17 @@ steami_screen.show()
 
 ### Montre
 
-![Programme en blocs : au démarrage, effacer l'écran, dessiner une horloge à 10 h 10 min 30 s, actualiser l'écran](/img/software/blocs/ecran-montre.png)
+<Blocs sample="ecran/montre" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner une horloge à 10 h 10 min 30 s, actualiser l'écran" />
 
 ![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles à 10 h 10 et la trotteuse sur 6](/img/software/blocs/ecran-montre-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-steami_screen.watch(10, 10, 30)
-steami_screen.show()
-```
 
 ### Visages
 
 Six expressions : heureux, triste, surpris, endormi, en colère et amoureux, en taille normale ou compacte (pour laisser la place à un titre et un sous-titre).
 
-![Programme en blocs : au démarrage, effacer l'écran, dessiner un visage heureux taille normale, actualiser l'écran](/img/software/blocs/ecran-visage.png)
+<Blocs sample="ecran/visages" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner un visage heureux taille normale, actualiser l'écran" />
 
 ![Photo de l'écran rond d'une V1c : un visage souriant en gros pixels](/img/software/blocs/ecran-visage-v1c.png)
-
-```python run
-import machine
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-steami_screen.face("happy", compact=False)
-steami_screen.show()
-```
 
 ## Rafraîchir l'écran
 
