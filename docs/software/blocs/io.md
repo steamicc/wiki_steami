@@ -28,18 +28,22 @@ Les blocs de boutons ont un menu qui choisit le bouton : A, B, Menu, et les quat
 
 ### Les méthodes
 
-| Bloc                                | Ce qu'il donne                                                              |
-| ----------------------------------- | --------------------------------------------------------------------------- |
-| **bouton … appuyé ?**               | vrai tant que le bouton est enfoncé                                         |
-| **bouton … a été appuyé ?**         | vrai si le bouton a été appuyé depuis la dernière question, même brièvement |
-| **bouton … a été relâché ?**        | vrai si le bouton a été relâché depuis la dernière question                 |
-| **nombre d'appuis sur le bouton …** | le nombre d'appuis depuis la dernière question                              |
-| **attendre l'appui sur un bouton**  | arrête le programme jusqu'à un appui                                        |
-| **si le bouton … appuyé alors**     | exécute les blocs qu'il contient quand le bouton est appuyé                 |
+| Bloc                                            | Ce qu'il donne                                                              |
+| ----------------------------------------------- | --------------------------------------------------------------------------- |
+| **bouton … appuyé ?**                           | vrai tant que le bouton est enfoncé                                         |
+| **bouton … a été appuyé ?**                     | vrai si le bouton a été appuyé depuis la dernière question, même brièvement |
+| **bouton … a été relâché ?**                    | vrai si le bouton a été relâché depuis la dernière question                 |
+| **nombre d'appuis sur le bouton …**             | le nombre d'appuis depuis la dernière question                              |
+| **attendre l'appui sur un bouton (délai … ms)** | arrête le programme jusqu'à un appui et donne le nom du bouton              |
+| **si le bouton … appuyé alors**                 | exécute les blocs qu'il contient quand le bouton est appuyé                 |
 
 ### Attendre un appui
 
-**attendre l'appui sur un bouton** arrête le programme jusqu'au prochain appui sur l'un des sept boutons. Les appuis faits avant ne comptent pas.
+**attendre l'appui sur un bouton (délai … ms)** arrête le programme jusqu'au prochain appui sur l'un des sept boutons, et donne le nom de ce bouton : A, B, MENU, UP, DOWN, LEFT ou RIGHT. Les appuis faits avant ne comptent pas.
+
+Le délai est facultatif. Laissé vide, le bloc attend sans fin. Rempli, il attend au plus ce nombre de millisecondes, puis donne **nul** (None en MicroPython) si aucun bouton n'a été appuyé. Ce programme écrit le nom de chaque bouton appuyé, et s'arrête sur MENU ou après 10 secondes sans appui :
+
+<Blocs sample="io/attendre-un-appui" alt="Programme en blocs : au démarrage, écrire Appuyer sur un bouton (MENU pour finir) dans la console ; répéter indéfiniment, affecter à nom la valeur attendre l'appui sur un bouton (délai 10000 ms), si nom = nul alors écrire Aucun appui depuis 10 s : fin et quitter la boucle, écrire Bouton suivi du nom dans la console, si nom = MENU alors quitter la boucle" />
 
 ### Les appuis brefs entre deux appels
 

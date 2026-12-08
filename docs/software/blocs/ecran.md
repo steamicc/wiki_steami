@@ -67,6 +67,12 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 
 **dessiner le sous-titre** écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
 
+**dessiner la valeur** a une entrée facultative, **étiquette** : un court texte écrit en gris au-dessus de la valeur, pour dire ce qu'elle mesure. Laissée vide, rien ne s'écrit au-dessus. Ce programme écrit TEMP au-dessus d'une température :
+
+<Blocs sample="ecran/premier-programme" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre STeaMi, dessiner la valeur 21.5 en °C étiquette TEMP, dessiner le sous-titre Bonjour !, actualiser l'écran" />
+
+![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
+
 ### Jauge
 
 <Blocs sample="ecran/jauge" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde" />
