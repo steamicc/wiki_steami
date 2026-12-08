@@ -127,8 +127,9 @@ export function annexesPourVittascience(fichiers) {
 // Lien qui ouvre le programme dans l'éditeur de Vittascience : le code voyage
 // dans le fragment #code=<base64url de l'UTF-8>, jamais envoyé au serveur, et les
 // fichiers annexes dans &files=<base64url du JSON {"nom.py": "contenu"}>.
-export function lienVittascience(code, fichiers = []) {
-  let lien = `${URL_VITTASCIENCE}#code=${base64url(code)}`;
+// mode : 'code' (éditeur de code, par défaut) ou 'blocks' (éditeur de blocs).
+export function lienVittascience(code, fichiers = [], mode = 'code') {
+  let lien = `${URL_VITTASCIENCE.replace('mode=code', `mode=${mode}`)}#code=${base64url(code)}`;
   if (fichiers.length > 0) {
     const annexes = Object.fromEntries(fichiers.map((f) => [f.nom, f.contenu]));
     lien += `&files=${base64url(JSON.stringify(annexes))}`;
