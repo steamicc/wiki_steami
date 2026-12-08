@@ -140,3 +140,12 @@ export function lienVittascience(code, fichiers = [], mode = 'code') {
   }
   return lien;
 }
+
+// Lien Vittascience de la barre de commandes : par défaut l'éditeur de code
+// (« Tester sur Vittascience »), avec 'blocs' l'éditeur de blocs (« Ouvrir dans
+// Vittascience »).
+export function modeVittascience(vittascience) {
+  return vittascience === 'blocs'
+    ? { mode: 'blocks', libelle: 'Ouvrir dans Vittascience' }
+    : { mode: 'code', libelle: 'Tester sur Vittascience' };
+}

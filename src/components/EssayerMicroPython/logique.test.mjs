@@ -14,6 +14,7 @@ import {
   annexesPourVittascience,
   lienVittascience,
   lireFirmwareEpingle,
+  modeVittascience,
   lireVersionSteami,
   texteInstallation,
   texteMiseAJourDaplink,
@@ -201,4 +202,12 @@ test('annexesPourVittascience : modules Python à plat seulement', () => {
   for (const nom of ['data.json', 'lib/servo.py', '2x.py', 'show-lines.py', 'servo.mpy']) {
     assert.equal(annexesPourVittascience([{ nom: 'ok.py' }, { nom }]), false, nom);
   }
+});
+
+test('modeVittascience : éditeur de code par défaut, éditeur de blocs avec « blocs »', () => {
+  assert.deepEqual(modeVittascience(true), { mode: 'code', libelle: 'Tester sur Vittascience' });
+  assert.deepEqual(modeVittascience('blocs'), {
+    mode: 'blocks',
+    libelle: 'Ouvrir dans Vittascience',
+  });
 });

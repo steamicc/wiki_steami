@@ -22,6 +22,7 @@ import {
   TEXTE_EFFACEMENT,
   annexesPourVittascience,
   lienVittascience,
+  modeVittascience,
   texteInstallation,
   texteMiseAJourDaplink,
 } from './logique.mjs';
@@ -87,18 +88,20 @@ function SansWebUSB() {
 
 // Ouvre le programme dans l'éditeur de Vittascience (nouvel onglet), avec son
 // simulateur : utilisable sans carte et sans WebUSB. Les fichiers annexes
-// l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton.
-function TesterVittascience({ code, fichiers }) {
+// l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton. En mode
+// blocs (<Blocs>), le lien ouvre l'éditeur de blocs.
+function TesterVittascience({ code, fichiers, vittascience }) {
   if (!annexesPourVittascience(fichiers)) return null;
+  const { mode, libelle } = modeVittascience(vittascience);
   return (
     <a
       className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={lienVittascience(code, fichiers)}
+      href={lienVittascience(code, fichiers, mode)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Tester sur Vittascience (nouvel onglet)"
+      aria-label={`${libelle} (nouvel onglet)`}
     >
-      Tester sur Vittascience
+      {libelle}
     </a>
   );
 }
@@ -296,7 +299,9 @@ function Controles({ id, code, fichiers, confirmation, urls, vittascience, child
           >
             Essayer sur la carte
           </button>
-          {vittascience && <TesterVittascience code={code} fichiers={fichiers} />}
+          {vittascience && (
+            <TesterVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+          )}
           {actif && peutArreter(etat) && (
             <button
               type="button"
@@ -380,7 +385,9 @@ function Secours({ code, fichiers, vittascience, children }) {
   return (
     <>
       <div className={communs.controles}>
-        {vittascience && <TesterVittascience code={code} fichiers={fichiers} />}
+        {vittascience && (
+          <TesterVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+        )}
         <SansWebUSB />
       </div>
       <BlocCode>{children}</BlocCode>
@@ -402,8 +409,9 @@ function ControlesOuRenvoi(props) {
 // id : identifiant du bloc dans la page ; code : le programme ; fichiers :
 // JSON des fichiers annexes (facultatif) ; confirmation : ce que le programme
 // modifie durablement (facultatif, demande « Lancer quand même ») ;
-// vittascience : false retire le lien « Tester sur Vittascience » (<Blocs> a
-// le sien, en mode blocs).
+// vittascience : false retire le lien « Tester sur Vittascience » ; 'blocs' le
+// remplace par « Ouvrir dans Vittascience », vers l'éditeur de blocs (<Blocs>) ;
+// children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
   id,
   code,

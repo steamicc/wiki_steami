@@ -1,8 +1,12 @@
 /* Onglets Blocs | MicroPython : mêmes jetons visuels que le sélecteur de
    langage (BasculeLangage). */
+.corps {
+  padding-top: 0.75rem;
+}
+
 .onglets {
   display: inline-flex;
-  margin-bottom: 1rem;
+  margin: 0 1rem 0.75rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 999px;
   overflow: hidden;
@@ -39,15 +43,23 @@
   font-weight: var(--ifm-font-weight-semibold);
 }
 
+.panneauImage {
+  padding: 0 1rem 1rem;
+}
+
 .image {
   max-width: 100%;
   height: auto;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+/* Code MicroPython : même bloc que sur les pages MicroPython, pleine largeur du
+   cadre, séparé du sélecteur par un filet. */
+.panneauCode {
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.panneauCode > :global(.theme-code-block) {
+  margin: 0;
+  border-radius: 0 0 var(--ifm-global-radius) var(--ifm-global-radius);
+  box-shadow: none;
 }
