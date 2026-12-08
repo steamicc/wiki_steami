@@ -1,0 +1,164 @@
+/* Accueil de section : cartes, étapes et galerie. Couleurs par variables
+   --ifm-* seulement, pour suivre le thème clair et le thème sombre. */
+
+.cartes,
+.etapes,
+.galerie {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.cartes,
+.etapes {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.galerie {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.titre {
+  display: block;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.texte {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--ifm-font-color-base);
+  font-size: 0.9rem;
+}
+
+/* Cartes : chacune est un seul lien. */
+.carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius, 8px);
+  background: var(--ifm-card-background-color);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.carte:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ifm-global-shadow-md);
+  text-decoration: none;
+}
+
+.cadreImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  padding: 0.5rem;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.imageCarte {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.corpsCarte {
+  padding: 0.75rem 0.9rem 0.9rem;
+}
+
+/* Étapes : liste ordonnée, le numéro est dessiné à part. */
+.etapes {
+  padding: 0;
+  list-style: none;
+}
+
+/* .etapes .etape l'emporte sur la marge que Docusaurus ajoute entre les li. */
+.etapes .etape {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius, 8px);
+}
+
+.numero {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-gray-900);
+  font-weight: var(--ifm-font-weight-semibold);
+  line-height: 1.6rem;
+  text-align: center;
+}
+
+/* Galerie : photos rondes de l'écran, chacune liée à son exemple. */
+.photo {
+  text-align: center;
+  text-decoration: none;
+}
+
+.photo:hover {
+  text-decoration: none;
+}
+
+.imageRonde {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.photo:hover .imageRonde {
+  transform: scale(1.04);
+}
+
+.sousTitre {
+  display: block;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+}
+
+.carte:focus-visible,
+.photo:focus-visible,
+.etape a:focus-visible {
+  outline: 2px solid var(--ifm-color-primary-darkest);
+  outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+  .cartes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cartes,
+  .etapes {
+    grid-template-columns: 1fr;
+  }
+
+  .galerie {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .imageRonde {
+    max-width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte,
+  .imageRonde {
+    transition: none;
+  }
+}

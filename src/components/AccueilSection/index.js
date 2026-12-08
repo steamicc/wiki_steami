@@ -1,0 +1,72 @@
+// Composants de l'accueil d'une section du wiki, utilisés par
+// docs/software/blocs/index.md :
+//   <AccueilCartes cartes={[{ titre, texte, image, alt, lien }]} />
+//   <AccueilEtapes etapes={[{ titre, texte, lien }]} />
+//   <AccueilGalerie photos={[{ titre, sousTitre, image, alt, lien }]} />
+// Les titres de section restent en Markdown dans la page (sommaire, ancres).
+// Liens et images : chemins absolus du site ; une entrée incomplète fait
+// échouer le build (logique.mjs).
+import React from 'react';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import { verifierEntrees, CHAMPS_CARTE, CHAMPS_ETAPE, CHAMPS_PHOTO } from './logique.mjs';
+import styles from './styles.module.css';
+
+function Image({ src, alt, className }) {
+  return <img src={useBaseUrl(src)} alt={alt} className={className} loading="lazy" />;
+}
+
+export function AccueilCartes({ cartes }) {
+  verifierEntrees('cartes', cartes, CHAMPS_CARTE);
+  return (
+    <div className={styles.cartes}>
+      {cartes.map((carte) => (
+        <Link key={carte.lien} to={carte.lien} className={styles.carte}>
+          <div className={styles.cadreImage}>
+            <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
+          </div>
+          <div className={styles.corpsCarte}>
+            <span className={styles.titre}>{carte.titre}</span>
+            <span className={styles.texte}>{carte.texte}</span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function AccueilEtapes({ etapes }) {
+  verifierEntrees('etapes', etapes, CHAMPS_ETAPE);
+  return (
+    <ol className={styles.etapes}>
+      {etapes.map((etape, i) => (
+        <li key={etape.lien} className={styles.etape}>
+          <span className={styles.numero} aria-hidden="true">
+            {i + 1}
+          </span>
+          <div>
+            <Link to={etape.lien} className={styles.titre}>
+              {etape.titre}
+            </Link>
+            <span className={styles.texte}>{etape.texte}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function AccueilGalerie({ photos }) {
+  verifierEntrees('photos', photos, CHAMPS_PHOTO);
+  return (
+    <div className={styles.galerie}>
+      {photos.map((photo) => (
+        <Link key={photo.lien} to={photo.lien} className={styles.photo}>
+          <Image src={photo.image} alt={photo.alt} className={styles.imageRonde} />
+          <span className={styles.titre}>{photo.titre}</span>
+          <span className={styles.sousTitre}>{photo.sousTitre}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}

@@ -4,52 +4,145 @@ sidebar_position: 6
 description: Programmer la carte STeaMi en assemblant des blocs dans le navigateur, avec vittascience.steami.cc.
 ---
 
+import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
+
+export const cartes = [
+{
+titre: 'Lire les capteurs',
+texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie.',
+image: '/img/software/blocs/environnement-mesures-v1c.png',
+alt: "L'écran rond affiche le titre Météo et la température, 25,2 °C, au-dessus d'une barre",
+lien: '/docs/software/blocs/capteurs/',
+},
+{
+titre: "Afficher sur l'écran rond",
+texte: 'Formes, texte, jauges, graphes, menus, visages, montre.',
+image: '/img/software/blocs/ecran-formes-v1c.png',
+alt: "L'écran rond affiche un cercle, un carré et un triangle tracés au trait",
+lien: '/docs/software/blocs/ecran',
+},
+{
+titre: 'Boutons, LED et son',
+texte: 'Réagir aux boutons, allumer la LED, jouer une note, utiliser les pads.',
+image: '/img/software/blocs/io-buzzer.png',
+alt: 'Un programme en blocs qui joue une suite de notes avec les blocs jouer un son et attendre',
+lien: '/docs/software/blocs/io',
+},
+{
+titre: 'Prendre en main Vittascience',
+texte: 'Éditeur, simulateur sans carte, console, graphique, fichiers.',
+image: '/img/software/blocs/outils-simulateur.png',
+alt: "L'éditeur Vittascience avec le simulateur ouvert, qui dessine la carte STeaMi et son écran",
+lien: '/docs/software/blocs/outils/',
+},
+{
+titre: "Échanger avec l'ordinateur",
+texte: 'Console, courbes en direct, Bluetooth, fichier sur le disque USB.',
+image: '/img/software/blocs/outils-graphique.png',
+alt: 'Le graphique de la console de Vittascience trace en direct une valeur envoyée par la carte',
+lien: '/docs/software/blocs/communication',
+},
+{
+titre: 'Passer au code',
+texte: "Lire le MicroPython produit par les blocs, puis l'écrire soi-même.",
+image: '/img/software/blocs/premier-programme.png',
+alt: "Un programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la température, actualiser l'écran et attendre une seconde",
+lien: '/docs/software/blocs/avance',
+},
+];
+
+export const etapes = [
+{
+titre: 'Brancher la carte',
+texte: 'Chrome ou Edge sur ordinateur, un câble USB de données. Le site installe MicroPython tout seul.',
+lien: '/docs/software/blocs/installation',
+},
+{
+titre: 'Premier essai',
+texte: 'Assembler un programme, le téléverser, lire la console.',
+lien: '/docs/software/blocs/premier-essai',
+},
+{
+titre: 'Premiers programmes',
+texte: 'LED, boutons et son.',
+lien: '/docs/software/blocs/premiers-programmes',
+},
+];
+
+export const photos = [
+{
+titre: "Une jauge d'humidité",
+sousTitre: 'Écran',
+image: '/img/software/blocs/ecran-jauge-v1c.png',
+alt: "L'écran rond affiche une jauge d'humidité graduée de 0 à 100",
+lien: '/docs/software/blocs/ecran#jauge',
+},
+{
+titre: 'Une boussole',
+sousTitre: 'Capteurs',
+image: '/img/software/blocs/boussole-cap-v1c.png',
+alt: "L'écran rond affiche une rose des vents graduée N, E, S, O et son aiguille",
+lien: '/docs/software/blocs/capteurs/boussole#carte-tenue-à-plat',
+},
+{
+titre: 'Des visages',
+sousTitre: 'Écran',
+image: '/img/software/blocs/ecran-visage-v1c.png',
+alt: "L'écran rond affiche un visage souriant en gros pixels",
+lien: '/docs/software/blocs/ecran#visages',
+},
+{
+titre: 'Un graphe en direct',
+sousTitre: 'Écran',
+image: '/img/software/blocs/ecran-graphe-v1c.png',
+alt: "L'écran rond affiche le titre Graphe, la dernière valeur et la courbe des mesures précédentes",
+lien: '/docs/software/blocs/ecran#graphe',
+},
+{
+titre: 'Mesurer une distance',
+sousTitre: 'Capteurs',
+image: '/img/software/blocs/distance-mesure-v1c.png',
+alt: "L'écran rond affiche le titre Distance et la mesure, 160 mm",
+lien: '/docs/software/blocs/capteurs/distance#mesurer-la-distance',
+},
+{
+titre: 'Le niveau sonore',
+sousTitre: 'Capteurs',
+image: '/img/software/blocs/microphone-niveau-v1c.png',
+alt: "L'écran rond affiche le titre Son et le niveau sonore, 63 dB",
+lien: '/docs/software/blocs/capteurs/microphone#le-niveau-sonore',
+},
+{
+titre: 'Une montre',
+sousTitre: 'Écran',
+image: '/img/software/blocs/ecran-montre-v1c.png',
+alt: "L'écran rond affiche une horloge à aiguilles avec ses graduations",
+lien: '/docs/software/blocs/ecran#montre',
+},
+{
+titre: 'Un menu aux boutons',
+sousTitre: 'Écran, boutons',
+image: '/img/software/blocs/ecran-menu-v1c.png',
+alt: "L'écran rond affiche un menu à trois choix, Mesurer, Afficher et Quitter, avec Afficher sélectionné",
+lien: '/docs/software/blocs/ecran#menu',
+},
+];
+
 # Blocs (Vittascience)
 
-[vittascience.steami.cc](https://vittascience.steami.cc/steami/) est une version du site Vittascience préparée pour la carte STeaMi. Un programme s'y écrit en assemblant des blocs, sans rien installer : le navigateur envoie le programme à la carte par le câble USB.
+Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une version de Vittascience préparée pour la carte STeaMi, permet de programmer la carte en assemblant des blocs dans le navigateur, sans rien installer. Le programme part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
 
-Chaque bloc correspond à une ou deux lignes de MicroPython. Le programme envoyé à la carte est ce code, écrit avec la bibliothèque `steami` décrite dans la section [MicroPython](../micropython/). Le sélecteur en haut des pages mène à la même page en MicroPython ou en Arduino : la page en blocs montre les blocs, la page MicroPython le code qu'ils produisent.
+<AccueilCartes cartes={cartes} />
 
-![Un programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la température arrondie en °C, actualiser l'écran, écrire la température dans la console et attendre une seconde](/img/software/blocs/premier-programme.png)
+## Démarrer en trois étapes
 
-## Par où commencer
+<AccueilEtapes etapes={etapes} />
 
-Les étapes suivent l'ordre du menu, le même qu'en [MicroPython](../micropython/) et en [Arduino](../arduino/).
+Aussi dans la section : [Reconnaître la carte](./carte) (V1a, V1b ou V1c), [Activités](./activites/) (calibrer les capteurs) et [Stockage](./stockage) (le fichier du disque USB).
 
-1. [**Installation**](./installation) : le site installe lui-même MicroPython sur la carte au premier téléversement, puis le met à jour.
-2. [**Premier essai pas à pas**](./premier-essai) : assembler un premier programme, le téléverser et lire la console.
-3. [**Premiers programmes**](./premiers-programmes) : faire clignoter la LED RGB, lire les boutons et jouer un son.
-4. [**Utiliser Vittascience**](./outils/) : le tour de l'interface en captures annotées, puis l'éditeur de blocs, les modes, le simulateur, la console, le graphique, le son, les fichiers et le téléversement.
-5. [**Reconnaître la carte**](./carte) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels capteurs elle porte.
-6. [**Capteurs**](./capteurs/) : une page par fonction (mouvement, boussole, distance, température, humidité et pression, lumière, batterie, microphone).
-7. [**Écran**](./ecran) : formes, texte et widgets (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages).
-8. [**Entrées et sorties**](./io) : boutons, LED, buzzer, pads et broches du connecteur.
-9. [**Communication**](./communication) : console, graphique, son sur l'ordinateur et Bluetooth.
-10. [**Stockage**](./stockage) : le fichier du disque USB, à ouvrir sur l'ordinateur.
+## Mesurer, afficher, réagir
 
-Pour aller plus loin :
-
-- [**Comment fonctionne Vittascience**](./outils/fonctionnement) : des blocs au MicroPython, du câble USB à `main.py`.
-- [**Des blocs au code**](./avance) : lire le MicroPython produit par les blocs et passer au code.
-
-## Ce qu'il faut
-
-- Un navigateur Chrome ou Edge, sur ordinateur. Firefox et Safari n'ont pas les fonctions WebUSB et Web Serial dont le site a besoin pour parler à la carte.
-- Une carte STeaMi et un câble USB qui transporte les données (certains câbles ne font que charger).
-
-## Les catégories de blocs
-
-La boîte à outils, à gauche de l'espace de travail, range les blocs par catégorie. Les blocs propres à la carte sont dans les sous-catégories **STeaMi** :
-
-| Catégorie       | Ce qu'on y trouve                                                | Page                                                        |
-| --------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- |
-| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](./ecran), [Entrées et sorties](./io#leds)           |
-| Entrées/Sorties | boutons, buzzer, pads, version de la carte, temps, broches       | [Entrées et sorties](./io), [Reconnaître la carte](./carte) |
-| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Communication](./communication), [Stockage](./stockage)    |
-| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Capteurs](./capteurs/)                                     |
-| Actionneurs     | servomoteurs et relais à brancher                                | [Entrées et sorties](./io#broches-du-connecteur-edge)       |
-
-Les catégories suivantes (Logique, Boucles, Math, Texte, Variables, Listes, Fonctions, Exceptions) sont celles de Python : conditions, répétitions, calculs.
+<AccueilGalerie photos={photos} />
 
 ## Voir aussi
 
