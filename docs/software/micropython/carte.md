@@ -21,7 +21,7 @@ La release est cherchée une seule fois, dans cet ordre :
 
 Sur une V1c, la première ligne affichée ressemble à `[STeaMi] Board V1c (read from the board config, revision 131)`. Dans un programme, `Steami.release_name()` donne la release en texte (`"V1c"`, ou `"unknown"` si aucun capteur n'a répondu), `Steami.is_v1c()` vaut `True` sur une V1c, et `Steami.has(Function.LIGHT)` dit à l'avance si la release possède une fonction (`Steami`, `Function` : `from steami import Function, Steami`).
 
-Ce programme écrit la release dans la console et sur l'écran, puis dit si la carte mesure la distance :
+Le programme suivant écrit la release dans la console et sur l'écran, puis dit si la carte mesure la distance :
 
 ```python run blocs=carte-version
 from steami import Screen
@@ -41,7 +41,7 @@ else:
 steami_screen.show()
 ```
 
-Sur une V1c, l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte#un-programme-pour-toutes-les-cartes).
+Sur une V1c, la console écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte#un-programme-pour-toutes-les-cartes).
 
 ## Un programme pour toutes les cartes
 
