@@ -30,6 +30,16 @@ Les blocs propres à la carte sont dans les sous-catégories **STeaMi** (1 et 2 
 - un bloc avec une encoche en haut et une languette en bas (**effacer l'écran**) est une instruction : il s'empile avec les autres ;
 - un bloc arrondi aux deux bouts (**température (°C)**) donne une valeur : il se glisse dans le trou d'un autre bloc.
 
+Les palettes propres à la carte et la page qui décrit leurs blocs :
+
+| Palette         | Ce qu'on y trouve                                                | Page                                                          |
+| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../ecran), [Entrées et sorties](../io#leds)           |
+| Entrées/Sorties | boutons, buzzer, pads, version de la carte, temps, broches       | [Entrées et sorties](../io), [Reconnaître la carte](../carte) |
+| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Communication](../communication), [Stockage](../stockage)    |
+| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Capteurs](../capteurs/)                                      |
+| Actionneurs     | servomoteurs et relais à brancher                                | [Entrées et sorties](../io#broches-du-connecteur-edge)        |
+
 ## Rechercher un bloc
 
 Le champ **Rechercher** (1), en haut de la boîte à outils, filtre les palettes : il ne garde que celles qui contiennent un bloc dont le nom correspond (2). Ici, « température » garde Entrées/Sorties et Capteurs.

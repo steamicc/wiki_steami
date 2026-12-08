@@ -268,3 +268,5 @@ parite
 vittascience
 bluetooth
 uart
+# Accueil de la section Blocs : liste etapes et composant AccueilEtapes
+etapes
