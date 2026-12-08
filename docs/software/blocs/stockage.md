@@ -37,7 +37,7 @@ Quand la carte est branchée, l'ordinateur voit un lecteur **STEAMI**. Un progra
 
 Ce programme vide le fichier, puis y ajoute la température toutes les deux secondes :
 
-<Blocs sample="stockage/usb" alt="Programme en blocs : au démarrage, nommer le fichier USB MESURES extension CSV, effacer le fichier USB ; répéter indéfiniment, ajouter une ligne au fichier USB température (°C), écrire la température dans la console, attendre 2 secondes" />
+<Blocs sample="stockage/usb" confirmation="Efface puis écrit le fichier du disque USB" alt="Programme en blocs : au démarrage, nommer le fichier USB MESURES extension CSV, effacer le fichier USB ; répéter indéfiniment, ajouter une ligne au fichier USB température (°C), écrire la température dans la console, attendre 2 secondes" />
 
 ### Lire le fichier
 
