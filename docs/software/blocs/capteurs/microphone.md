@@ -14,7 +14,7 @@ description: Mesurer le niveau sonore et la fréquence dominante avec le microph
 
 ## Le niveau sonore
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Son, dessiner la valeur arrondie du niveau sonore avec 0 décimale en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes](/img/software/blocs/microphone-niveau.png)
+<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Son, dessiner la valeur arrondie du niveau sonore avec 0 décimale en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
 
 Dans une pièce calme, avec un ordinateur qui tourne à côté :
 
@@ -40,28 +40,9 @@ Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le n
 
 Le programme ci-dessus affiche déjà le niveau. Pour une jauge, remplacer **dessiner la valeur** par **dessiner une jauge … de 30 à 100**, la plage de lecture : voir [Jauge](../ecran#jauge).
 
-```python run
-import machine
-from steami import Screen
-from steami import Microphone
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_microphone = Microphone()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str('Son'))
-  steami_screen.value(round(steami_microphone.read()), unit='dB')
-  steami_screen.show()
-  print(str(steami_microphone.read()))
-  utime.sleep_ms(500)
-```
-
 ## La fréquence dominante
 
-![Programme en blocs : répéter indéfiniment, écrire la fréquence sonore dominante dans la console, attendre 1 seconde](/img/software/blocs/microphone-frequence.png)
+<Blocs sample="microphone/frequence" alt="Programme en blocs : répéter indéfiniment, écrire la fréquence sonore dominante dans la console, attendre 1 seconde" />
 
 Avec un son pur de 1000 Hz joué par le haut-parleur d'un ordinateur posé à côté, la console écrit :
 
@@ -73,25 +54,13 @@ Avec un son pur de 1000 Hz joué par le haut-parleur d'un ordinateur posé à c�
 
 Dans le silence, la valeur change au hasard et ne veut rien dire.
 
-```python run
-import machine
-from steami import Microphone
-import utime
-
-steami_microphone = Microphone()
-
-while True:
-  print(str(steami_microphone.frequency()))
-  utime.sleep(1)
-```
-
 ## Les échantillons
 
 Les échantillons du son, une suite de nombres qui suit la pression de l'air, ne se lisent pas avec les blocs : voir [Les échantillons](../../micropython/capteurs/microphone#les-échantillons) en MicroPython.
 
 ## La mémoire et l'arrêt
 
-Le microphone prend environ 6 900 octets de mémoire vive, et l'image de l'écran demande un grand bloc d'un seul tenant. Dans un programme qui utilise les deux, l'écran doit être créé avant le microphone. C'est le cas dans le code produit par le programme ci-dessus : `Screen()` et `begin()` viennent avant `Microphone()`. Voir [La mémoire et l'arrêt](../../micropython/capteurs/microphone#la-mémoire-et-larrêt).
+Le microphone prend environ 6 900 octets de mémoire vive, et l'image de l'écran demande un grand bloc d'un seul tenant. Dans un programme qui utilise les deux, l'écran doit être créé avant le microphone. C'est le cas dans le MicroPython produit par le programme ci-dessus : `Screen()` et `begin()` viennent avant `Microphone()`. Voir [La mémoire et l'arrêt](../../micropython/capteurs/microphone#la-mémoire-et-larrêt).
 
 ## Avec le pilote IMP34DT05
 
