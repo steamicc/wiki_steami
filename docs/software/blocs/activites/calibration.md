@@ -70,37 +70,7 @@ La moyenne réduit le bruit de mesure : la dispersion (l'écart-type) de N mesur
 
 Assembler le programme, le téléverser, poser la carte à plat, écran vers le haut, puis appuyer sur **A** sans toucher la carte. Le programme fait la moyenne de 50 mesures de l'axe z, en une seconde environ.
 
-![Programme en blocs : au démarrage, reference vaut -1 et ecart 0 ; répéter indéfiniment, mesure reçoit l'accélération z ; si le bouton A a été appuyé, somme reçoit 0, répéter 50 fois ajouter à somme l'accélération z et attendre 20 millisecondes, puis ecart reçoit somme divisée par 50 moins reference ; effacer l'écran, dessiner le titre Axe z, dessiner la valeur mesure moins ecart arrondie à 2 décimales en g, actualiser l'écran, attendre 200 millisecondes](/img/software/blocs/calibration-accelerometre.png)
-
-```python run
-import machine
-from steami import Accelerometer
-from steami import Buttons
-import utime
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_accelerometer = Accelerometer()
-steami_buttons = Buttons()
-
-reference = -1
-ecart = 0
-
-while True:
-  mesure = steami_accelerometer.z()
-  if steami_buttons.was_pressed("A"):
-    somme = 0
-    for count in range(50):
-      somme = somme + steami_accelerometer.z()
-      utime.sleep_ms(20)
-    ecart = somme / 50 - reference
-  steami_screen.clear()
-  steami_screen.title(str('Axe z'))
-  steami_screen.value(round(mesure - ecart, 2), unit='g')
-  steami_screen.show()
-  utime.sleep_ms(200)
-```
+<Blocs sample="activites/calibration-accelerometre" alt="Programme en blocs : au démarrage, reference vaut -1 et ecart 0 ; répéter indéfiniment, mesure reçoit l'accélération z ; si le bouton A a été appuyé, somme reçoit 0, répéter 50 fois ajouter à somme l'accélération z et attendre 20 millisecondes, puis ecart reçoit somme divisée par 50 moins reference ; effacer l'écran, dessiner le titre Axe z, dessiner la valeur mesure moins ecart arrondie à 2 décimales en g, actualiser l'écran, attendre 200 millisecondes" />
 
 ### Corriger la mesure {#accelerometre-corriger}
 
@@ -134,37 +104,7 @@ Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre
 
 Téléverser le programme : l'écran affiche la température mesurée. Attendre qu'elle ne bouge plus, puis lire le thermomètre, écrire sa valeur dans le bloc **affecter à reference** (23,1 °C dans l'exemple) et téléverser de nouveau. Attendre que la mesure se stabilise encore, puis appuyer sur **A** : le programme fait la moyenne de 10 mesures, en 5 secondes.
 
-![Programme en blocs : au démarrage, reference vaut 23.1 et ecart 0 ; répéter indéfiniment, mesure reçoit la température ; si le bouton A a été appuyé, somme reçoit 0, répéter 10 fois ajouter à somme la température et attendre 500 millisecondes, puis ecart reçoit somme divisée par 10 moins reference ; effacer l'écran, dessiner le titre Temperature, dessiner la valeur mesure moins ecart arrondie à 1 décimale en C, actualiser l'écran, attendre 1 seconde](/img/software/blocs/calibration-temperature.png)
-
-```python run
-import machine
-from steami import Temperature
-from steami import Buttons
-import utime
-from steami import Screen
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_temperature = Temperature()
-steami_buttons = Buttons()
-
-reference = 23.1
-ecart = 0
-
-while True:
-  mesure = steami_temperature.read()
-  if steami_buttons.was_pressed("A"):
-    somme = 0
-    for count in range(10):
-      somme = somme + steami_temperature.read()
-      utime.sleep_ms(500)
-    ecart = somme / 10 - reference
-  steami_screen.clear()
-  steami_screen.title(str('Temperature'))
-  steami_screen.value(round(mesure - ecart, 1), unit='C')
-  steami_screen.show()
-  utime.sleep(1)
-```
+<Blocs sample="activites/calibration-temperature" alt="Programme en blocs : au démarrage, reference vaut 23.1 et ecart 0 ; répéter indéfiniment, mesure reçoit la température ; si le bouton A a été appuyé, somme reçoit 0, répéter 10 fois ajouter à somme la température et attendre 500 millisecondes, puis ecart reçoit somme divisée par 10 moins reference ; effacer l'écran, dessiner le titre Temperature, dessiner la valeur mesure moins ecart arrondie à 1 décimale en C, actualiser l'écran, attendre 1 seconde" />
 
 ### Corriger la température {#temperature-corriger}
 
@@ -202,51 +142,7 @@ Le programme garde le minimum et le maximum du champ sur x et sur y, dans quatre
 
 Téléverser le programme, poser la carte à plat, appuyer sur **A** pour repartir de zéro, puis tourner lentement la carte à plat sur la table, sur au moins un tour complet. Le centre bouge pendant le premier tour, puis se stabilise.
 
-![Programme en blocs : au démarrage, x_min et y_min valent 1000, x_max et y_max -1000 ; répéter indéfiniment, si le bouton A a été appuyé, les quatre variables reprennent ces valeurs ; x et y reçoivent le champ magnétique x et y ; si x est plus petit que x_min, x_min reçoit x, et de même pour x_max, y_min et y_max ; centre_x reçoit x_min plus x_max divisé par 2, centre_y de même ; effacer l'écran, dessiner le titre Centre x, dessiner la valeur centre_x arrondi en uT, dessiner le sous-titre y : centre_y arrondi uT, actualiser l'écran, attendre 100 millisecondes](/img/software/blocs/calibration-boussole.png)
-
-```python run
-import machine
-from steami import Buttons
-from steami import Magnetometer
-from steami import Screen
-import math
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_buttons = Buttons()
-steami_magnetometer = Magnetometer()
-
-x_min = 1000
-x_max = -1000
-y_min = 1000
-y_max = -1000
-
-while True:
-  if steami_buttons.was_pressed("A"):
-    x_min = 1000
-    x_max = -1000
-    y_min = 1000
-    y_max = -1000
-  x = steami_magnetometer.x()
-  y = steami_magnetometer.y()
-  if x < x_min:
-    x_min = x
-  if x > x_max:
-    x_max = x
-  if y < y_min:
-    y_min = y
-  if y > y_max:
-    y_max = y
-  centre_x = (x_min + x_max) / 2
-  centre_y = (y_min + y_max) / 2
-  steami_screen.clear()
-  steami_screen.title(str('Centre x'))
-  steami_screen.value(round(centre_x), unit='uT')
-  steami_screen.subtitle(*str(str('y : ') + str(round(centre_y)) + str(' uT')).split("\n"))
-  steami_screen.show()
-  utime.sleep_ms(100)
-```
+<Blocs sample="activites/calibration-boussole" alt="Programme en blocs : au démarrage, x_min et y_min valent 1000, x_max et y_max -1000 ; répéter indéfiniment, si le bouton A a été appuyé, les quatre variables reprennent ces valeurs ; x et y reçoivent le champ magnétique x et y ; si x est plus petit que x_min, x_min reçoit x, et de même pour x_max, y_min et y_max ; centre_x reçoit x_min plus x_max divisé par 2, centre_y de même ; effacer l'écran, dessiner le titre Centre x, dessiner la valeur centre_x arrondi en uT, dessiner le sous-titre y : centre_y arrondi uT, actualiser l'écran, attendre 100 millisecondes" />
 
 ### Corriger le champ {#boussole-corriger}
 
@@ -256,29 +152,7 @@ Le champ corrigé est la mesure moins le centre, sur chaque axe. C'est ce que fa
 
 Ce programme lance l'étalonnage au démarrage : pendant les 12 secondes où l'écran affiche « Tourner », tourner lentement la carte dans toutes les directions. Il dessine ensuite une rose des vents qui suit le cap. Pointer le haut de l'écran vers des directions connues, avec une boussole ou un plan de la salle : la rose doit les suivre.
 
-![Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Tourner, actualiser l'écran, étalonner la boussole jusqu'au redémarrage ; répéter indéfiniment, effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, attendre 200 millisecondes](/img/software/blocs/calibration-boussole-cap.png)
-
-```python run
-import machine
-from steami import Screen
-from steami import Compass
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_compass = Compass()
-
-steami_screen.clear()
-steami_screen.title(str('Tourner'))
-steami_screen.show()
-steami_compass.calibrate()
-
-while True:
-  steami_screen.clear()
-  steami_screen.compass(steami_compass.heading())
-  steami_screen.show()
-  utime.sleep_ms(200)
-```
+<Blocs sample="activites/calibration-verifier-cap" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Tourner, actualiser l'écran, étalonner la boussole jusqu'au redémarrage ; répéter indéfiniment, effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, attendre 200 millisecondes" />
 
 Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Boussole](../capteurs/boussole#nord-géographique)).
 
@@ -306,38 +180,7 @@ Pour l'enseignant : dans le programme précédent, choisir **enregistrer sur la 
 
 Jouer le son et lire le niveau du sonomètre, puis l'écrire dans le bloc **affecter à reference** (70 dB dans l'exemple) et téléverser le programme. Jouer de nouveau le même son, sans changer le volume, et appuyer sur **A** : le programme fait la moyenne de 25 mesures, en 5 secondes.
 
-![Programme en blocs : au démarrage, reference vaut 70 et ecart 0 ; répéter indéfiniment, mesure reçoit le niveau sonore ; si le bouton A a été appuyé, somme reçoit 0, répéter 25 fois ajouter à somme le niveau sonore et attendre 200 millisecondes, puis ecart reçoit somme divisée par 25 moins reference ; effacer l'écran, dessiner le titre Son, dessiner la valeur mesure moins ecart arrondie en dB, actualiser l'écran, attendre 200 millisecondes](/img/software/blocs/calibration-microphone.png)
-
-```python run
-import machine
-from steami import Microphone
-from steami import Buttons
-import utime
-from steami import Screen
-import math
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_microphone = Microphone()
-steami_buttons = Buttons()
-
-reference = 70
-ecart = 0
-
-while True:
-  mesure = steami_microphone.read()
-  if steami_buttons.was_pressed("A"):
-    somme = 0
-    for count in range(25):
-      somme = somme + steami_microphone.read()
-      utime.sleep_ms(200)
-    ecart = somme / 25 - reference
-  steami_screen.clear()
-  steami_screen.title(str('Son'))
-  steami_screen.value(round(mesure - ecart), unit='dB')
-  steami_screen.show()
-  utime.sleep_ms(200)
-```
+<Blocs sample="activites/calibration-microphone" alt="Programme en blocs : au démarrage, reference vaut 70 et ecart 0 ; répéter indéfiniment, mesure reçoit le niveau sonore ; si le bouton A a été appuyé, somme reçoit 0, répéter 25 fois ajouter à somme le niveau sonore et attendre 200 millisecondes, puis ecart reçoit somme divisée par 25 moins reference ; effacer l'écran, dessiner le titre Son, dessiner la valeur mesure moins ecart arrondie en dB, actualiser l'écran, attendre 200 millisecondes" />
 
 ### Corriger le niveau {#microphone-corriger}
 

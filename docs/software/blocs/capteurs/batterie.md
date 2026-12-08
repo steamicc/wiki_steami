@@ -20,9 +20,9 @@ La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans
 
 Le bloc **batterie en charge ?** vaut vrai quand le courant est positif, pendant la charge par le câble USB.
 
-## Lire la charge, la tension et le courant
+## Lire la charge, la tension et l'état de charge
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Batterie, dessiner une jauge de la charge en % de 0 à 100, actualiser l'écran, écrire la tension dans la console, écrire batterie en charge dans la console, attendre 2 secondes](/img/software/blocs/batterie-charge.png)
+<Blocs sample="batterie/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Batterie, dessiner une jauge de la charge en % de 0 à 100, actualiser l'écran, écrire la tension dans la console, écrire batterie en charge dans la console, attendre 2 secondes" />
 
 Batterie pleine et câble USB branché :
 
@@ -33,26 +33,6 @@ La console écrit la tension en volts, puis `False` : la batterie pleine ne char
 ```text
 4.162
 False
-```
-
-```python run
-import machine
-from steami import Screen
-from steami import Battery
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_battery = Battery()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str('Batterie'))
-  steami_screen.gauge(steami_battery.percent(), 0, 100)
-  steami_screen.show()
-  print(str(steami_battery.voltage()))
-  print(str(steami_battery.is_charging()))
-  utime.sleep(2)
 ```
 
 ## Capacité, santé et temps restant

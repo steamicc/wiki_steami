@@ -16,41 +16,11 @@ Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b.
 
 ## Mesurer la lumière et la couleur
 
-![Programme en blocs : répéter indéfiniment, écrire la lumière ambiante dans la console, écrire le canal de couleur rouge dans la console, attendre 1 seconde](/img/software/blocs/lumiere-mesures.png)
-
-```python run
-import machine
-from steami import Light
-from steami import Color
-import utime
-
-steami_light = Light()
-steami_color = Color()
-
-while True:
-  print(str(steami_light.read()))
-  print(str(steami_color.red()))
-  utime.sleep(1)
-```
+<Blocs sample="lumiere/couleur" alt="Programme en blocs : répéter indéfiniment, écrire la lumière ambiante dans la console, écrire le canal de couleur rouge dans la console, attendre 1 seconde" />
 
 ## Détecter les gestes
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner en titre le geste détecté, actualiser l'écran](/img/software/blocs/lumiere-gestes.png)
-
-```python run
-import machine
-from steami import Screen
-from steami import Gesture
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_gesture = Gesture()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str(steami_gesture.read()))
-  steami_screen.show()
-```
+<Blocs sample="lumiere/gestes" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner en titre le geste détecté, actualiser l'écran" />
 
 ## Avec le pilote APDS-9960
 

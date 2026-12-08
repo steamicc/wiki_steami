@@ -32,7 +32,7 @@ L'espace de travail contient déjà deux blocs verts : **Au démarrage**, exécu
 
 Le programme, bloc par bloc :
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde](/img/software/blocs/premier-programme.png)
+<Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
 
 - **effacer l'écran** (Affichage › STeaMi) : repart d'un écran noir à chaque tour, sinon les chiffres se superposent ;
 - **dessiner le titre** et **dessiner la valeur** (Affichage › STeaMi) : le titre en haut, la valeur au centre avec son unité ;
@@ -63,28 +63,7 @@ La console, sous l'espace de travail, montre ce que le programme écrit :
 25.22
 ```
 
-Le programme envoyé à la carte est du MicroPython. Le voici, tel que le site le produit à partir des blocs :
-
-```python run
-import machine
-from steami import Screen
-from steami import Temperature
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_temperature = Temperature()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str('Bonjour'))
-  steami_screen.value(round(steami_temperature.read(), 1), unit='°C')
-  steami_screen.show()
-  print(str(steami_temperature.read()))
-  utime.sleep(1)
-```
-
-Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code).
+Le programme envoyé à la carte est du MicroPython, visible dans l'onglet MicroPython ci-dessus. Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code).
 
 ## 5. Arrêter le programme
 

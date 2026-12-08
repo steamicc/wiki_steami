@@ -17,29 +17,11 @@ description: Lire le cap et la direction de la boussole de la carte STeaMi, et l
 
 Le cap n'est juste qu'avec la carte tenue à plat. Ce programme dessine une rose des vents qui suit le cap, et écrit la direction dans la console :
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, écrire la direction de la boussole dans la console, attendre 200 millisecondes](/img/software/blocs/boussole-cap.png)
+<Blocs sample="boussole/cap" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, écrire la direction de la boussole dans la console, attendre 200 millisecondes" />
 
 ![Photo de l'écran rond d'une V1c : une rose des vents avec N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/blocs/boussole-cap-v1c.png)
 
 La rose tourne pour que `N` et l'aiguille montrent le nord. Sur la photo, le haut de l'écran pointe vers l'est, et la console écrit `E`.
-
-```python run
-import machine
-from steami import Screen
-from steami import Compass
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_compass = Compass()
-
-while True:
-  steami_screen.clear()
-  steami_screen.compass(steami_compass.heading())
-  steami_screen.show()
-  print(str(steami_compass.direction()))
-  utime.sleep_ms(200)
-```
 
 ### Calibration
 

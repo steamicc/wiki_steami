@@ -26,3 +26,15 @@ export function entreeDuManifeste(donnees, sample) {
 export function fichierBlocs(sample) {
   return sample.replace('/', '__');
 }
+
+// Propriétés d'EssayerMicroPython pour un sample : le code régénéré, le lien
+// vers l'éditeur de blocs et, si le programme modifie durablement la carte, la
+// question « Lancer quand même » (texte vide = aucune question).
+export function proprietesEssai(sample, code, confirmation) {
+  return {
+    id: `blocs/${sample}`,
+    code,
+    vittascience: 'blocs',
+    confirmation: confirmation || undefined,
+  };
+}
