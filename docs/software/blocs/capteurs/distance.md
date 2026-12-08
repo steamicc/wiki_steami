@@ -16,7 +16,7 @@ Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle m
 
 ## Mesurer la distance
 
-![Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes](/img/software/blocs/distance-mesure.png)
+<Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes" />
 
 Avec un objet à 16 cm du capteur :
 
@@ -32,47 +32,11 @@ La console écrit une mesure tous les cinquièmes de seconde, à quelques millim
 
 Quand aucun objet n'est à portée, la mesure n'est pas valable : le bloc **distance** renvoie alors -1.
 
-```python run
-import machine
-from steami import Screen
-from steami import Distance
-import utime
-
-steami_screen = Screen()
-steami_screen.begin()
-steami_distance = Distance()
-
-while True:
-  steami_screen.clear()
-  steami_screen.title(str('Distance'))
-  steami_screen.value(steami_distance.read(), unit='mm')
-  steami_screen.show()
-  print(str(steami_distance.read()))
-  utime.sleep_ms(200)
-```
-
 ## Mesurer la proximité
 
 Ce programme allume la LED rouge quand un objet passe à moins de 10 cm :
 
-![Programme en blocs : répéter indéfiniment, si objet à moins de 100 mm, allumer la LED rouge, sinon éteindre la LED rouge, attendre 100 millisecondes](/img/software/blocs/distance-proximite.png)
-
-```python run
-import machine
-from steami import Proximity
-from steami import Led
-import utime
-
-steami_proximity = Proximity()
-steami_led = Led()
-
-while True:
-  if steami_proximity.is_near(100):
-    steami_led.on(Led.RED)
-  else:
-    steami_led.off(Led.RED)
-  utime.sleep_ms(100)
-```
+<Blocs sample="distance/proximite" alt="Programme en blocs : répéter indéfiniment, si objet à moins de 100 mm, allumer la LED rouge, sinon éteindre la LED rouge, attendre 100 millisecondes" />
 
 ## Avec le pilote VL53L1X
 
