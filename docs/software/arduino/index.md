@@ -45,7 +45,7 @@ lien: '/docs/software/arduino/activites/',
 {
 titre: 'Drivers',
 texte: 'Ce que la bibliothèque STeaMi prend en charge, composant par composant et release par release.',
-image: '/img/software/carte-v1c-dessus.jpg',
+image: '/img/software/carte-v1c-dessus.webp',
 alt: "La carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
 lien: '/docs/software/arduino/drivers',
 },

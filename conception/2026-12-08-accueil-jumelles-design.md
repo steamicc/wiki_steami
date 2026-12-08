@@ -20,7 +20,7 @@ Pour `docs/software/micropython/index.md` et `docs/software/arduino/index.md`, d
    | Boutons, LED et son       | `micropython/jumelles/io-compteur-de-tapes-v1c.png` | `arduino/jumelles/io-compteur-de-tapes-v1c.png` | `io`                      |
    | Exemples à essayer        | `micropython/essayer-micropython-05-console.png`    | `arduino/essayer-exemple-04-console.png`        | `exemples/`               |
    | Activités                 | `micropython/activites/dino-steam-v1c.png`          | `arduino/activites/dino-steam-v1c.png`          | `activites/`              |
-   | Drivers                   | `/img/software/carte-v1c-dessus.jpg`                | `/img/software/carte-v1c-dessus.jpg`            | `drivers` (nouvelle page) |
+   | Drivers                   | `/img/software/carte-v1c-dessus.webp`               | `/img/software/carte-v1c-dessus.jpg`            | `drivers` (nouvelle page) |
 
 3. « Démarrer en trois étapes » (`AccueilEtapes`) : Installation, Premier essai, Premiers programmes.
 4. « Aussi dans la section » : Reconnaître la carte, Communication, Stockage, Éditeurs et outils, Mémoire, timers et veille, Conventions ; côté Arduino en plus : Programmer sans installation (Codespace), Développer les drivers.
@@ -49,7 +49,7 @@ Les liens du wiki vers `micropython#drivers-disponibles` (`docs/software/daplink
 ## Non-objectifs
 
 - Pas de changement du composant `AccueilSection`.
-- Une seule nouvelle image, demandée par l'utilisateur le 2026-12-08 : la photo de la V1c vue de dessus (`static/img/software/carte-v1c-dessus.jpg`, caméra du banc photo), pour les deux cartes Drivers.
+- Une seule nouvelle image, demandée par l'utilisateur le 2026-12-08 : la photo de la V1c vue de dessus (`static/img/software/carte-v1c-dessus.webp`, caméra du banc photo), pour les deux cartes Drivers.
 - Pas de réécriture des tableaux techniques : ils changent de page, pas de contenu.
 
 ## Anti-objectifs
