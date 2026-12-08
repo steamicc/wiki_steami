@@ -19,7 +19,7 @@
 # n'est ni reconverti ni rendu : ses fichiers ne bougent pas.
 #
 # Les échecs figurent aussi dans le résumé du run et en avertissements, même
-# sans PR. Si tous les programmes marqués échouent, le job échoue : c'est une
+# sans PR. Si tous les programmes cités échouent, le job échoue : c'est une
 # panne de l'outillage (navigateur, py2vitta…).
 #
 # La branche est poussée et la PR ouverte avec un jeton d'installation de la

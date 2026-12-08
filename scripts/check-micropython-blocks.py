@@ -221,12 +221,13 @@ def lire_destructifs(chemin):
 
 
 def annexes_du_sample(source, racine):
-    """{nom: texte} des .py du dossier d'un main.py du sample, hors main.py, triés par nom."""
+    """{nom: texte} des .py du dossier d'un main.py du sample, triés par nom, hors main.py
+    et hors main-vittascience.py (variante pour les blocs, jamais jointe)."""
     dossier = Path(racine) / Path(source).parent
     return {
         f.name: f.read_text(encoding="utf-8")
         for f in sorted(dossier.glob("*.py"))
-        if f.name != "main.py"
+        if f.name not in ("main.py", "main-vittascience.py")
     }
 
 
