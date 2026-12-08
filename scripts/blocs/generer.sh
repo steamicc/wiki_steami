@@ -1,0 +1,74 @@
+#!/bin/bash
+# Régénère les blocs des programmes MicroPython marqués `blocs=<nom>` dans les
+# pages du wiki : static/blocs/<nom>.py (code régénéré par Vittascience),
+# static/blocs/<nom>.svg (image des blocs) et le manifeste static/blocs/blocs.json.
+#
+# Usage : bash scripts/blocs/generer.sh <dossier-interfaces>
+#   <dossier-interfaces> : checkout de steamicc/interfaces (dépôt git : son
+#   commit est noté dans le manifeste).
+#
+# Étapes : extraction des programmes (scripts/blocs/extraire.mjs), conversion
+# en projets Vittascience (py2vitta.py --strict --require-equal), rendu SVG
+# (render-blocks.mjs, navigateur lancé par with-steami-browser.sh), puis mise à
+# jour de static/blocs/ et du manifeste (scripts/blocs/manifeste.mjs).
+#
+# Un programme qui échoue (conversion, blocs génériques, code régénéré
+# différent, rendu) garde ses anciens fichiers et son ancienne entrée ; il est
+# listé dans blocs-echecs.md (corps de la PR du workflow blocs.yml). Le code de
+# sortie reste 0 dans ce cas : seule une panne de l'outillage fait échouer le
+# script.
+#
+# Les programmes des pages incluent ceux du sample par file= : lancer
+# scripts/fetch-micropython-sample.sh avant. Ports du navigateur de rendu :
+# STEAMI_HTTP_PORT et STEAMI_DEBUG_PORT (8000 et 9222 par défaut).
+
+set -euo pipefail
+
+if [ "$#" -ne 1 ]; then
+  echo "Usage : bash scripts/blocs/generer.sh <dossier-interfaces>" >&2
+  exit 2
+fi
+interfaces=$(cd "$1" && pwd)
+scripts_interfaces="$interfaces/.github/scripts"
+for f in py2vitta.py render-blocks.mjs with-steami-browser.sh; do
+  if [ ! -f "$scripts_interfaces/$f" ]; then
+    echo "Erreur : $scripts_interfaces/$f introuvable (checkout de steamicc/interfaces ?)" >&2
+    exit 1
+  fi
+done
+commit=$(git -C "$interfaces" rev-parse HEAD)
+
+racine=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$racine"
+
+travail=$(mktemp -d)
+trap 'rm -rf "$travail"' EXIT
+mkdir -p "$travail/programmes" "$travail/vitta" "$travail/svg"
+
+node scripts/blocs/extraire.mjs "$travail/programmes"
+programmes=("$travail"/programmes/*.py)
+if [ ! -e "${programmes[0]}" ]; then
+  echo "Aucun programme marqué blocs=<nom> dans les pages."
+else
+  echo "Conversion de ${#programmes[@]} programme(s) en blocs (interfaces $commit)..."
+  # Code de sortie non nul dès qu'un programme échoue : le rapport dit lequel.
+  if ! python3 "$scripts_interfaces/py2vitta.py" "${programmes[@]}" \
+    --out-dir "$travail/vitta" --strict --require-equal --report "$travail/rapport.json"; then
+    echo "py2vitta.py signale au moins un échec (détail dans le rapport)."
+  fi
+  if [ ! -f "$travail/rapport.json" ]; then
+    echo "Erreur : py2vitta.py n'a pas écrit son rapport" >&2
+    exit 1
+  fi
+  projets=("$travail"/vitta/*_vitta.py)
+  if [ -e "${projets[0]}" ]; then
+    echo "Rendu SVG de ${#projets[@]} projet(s)..."
+    # Rendu manquant = échec du programme, constaté par manifeste.mjs.
+    if ! bash "$scripts_interfaces/with-steami-browser.sh" "$interfaces" \
+      node "$scripts_interfaces/render-blocks.mjs" --out-dir "$travail/svg" "${projets[@]}"; then
+      echo "render-blocks.mjs signale au moins un échec."
+    fi
+  fi
+fi
+
+node scripts/blocs/manifeste.mjs "$travail" "$commit"
