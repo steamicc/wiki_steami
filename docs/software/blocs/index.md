@@ -54,7 +54,7 @@ lien: '/docs/software/blocs/avance',
 export const etapes = [
 {
 titre: 'Brancher la carte',
-texte: 'Chrome ou Edge, un câble USB de données. Le site installe MicroPython tout seul.',
+texte: 'Chrome ou Edge sur ordinateur, un câble USB de données. Le site installe MicroPython tout seul.',
 lien: '/docs/software/blocs/installation',
 },
 {

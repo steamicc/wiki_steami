@@ -93,7 +93,7 @@
   height: 1.6rem;
   border-radius: 50%;
   background: var(--ifm-color-primary);
-  color: var(--ifm-color-white);
+  color: var(--ifm-color-gray-900);
   font-weight: var(--ifm-font-weight-semibold);
   line-height: 1.6rem;
   text-align: center;
