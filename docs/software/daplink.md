@@ -290,7 +290,7 @@ Les méthodes `set_*` et `increment_boot_count()` ne modifient que la copie en m
 | `bme` | BME280                                           |
 | `hts` | WSEN-HIDS (ancienne clé, lue pour compatibilité) |
 
-La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom la calibration du capteur d'humidité à l'adresse `0x5F`. Ce capteur est le WSEN-HIDS : aucune carte STeaMi ne porte de HTS221. `steami_config` lit et écrit toujours cette clé sous le nom `hts221`, pour relire les zones déjà écrites. Le driver [`steami`](./micropython#drivers-disponibles) s'en sert pour le WSEN-HIDS quand la clé `hid` manque ou ne contient que la calibration neutre (gain 1, décalage 0).
+La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom la calibration du capteur d'humidité à l'adresse `0x5F`. Ce capteur est le WSEN-HIDS : aucune carte STeaMi ne porte de HTS221. `steami_config` lit et écrit toujours cette clé sous le nom `hts221`, pour relire les zones déjà écrites. Le driver [`steami`](./micropython/drivers#drivers-disponibles) s'en sert pour le WSEN-HIDS quand la clé `hid` manque ou ne contient que la calibration neutre (gain 1, décalage 0).
 
 #### Format JSON de la config zone
 

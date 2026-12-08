@@ -1,0 +1,66 @@
+---
+title: Drivers
+sidebar_position: 13.5
+description: L'état du support Arduino de la carte STeaMi, composant par composant et release par release.
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
+# Drivers
+
+La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)) réunit les drivers des composants de la carte. La LED RGB, les boutons A, B et MENU, le buzzer et le port série s'utilisent sans elle, avec les fonctions Arduino standard.
+
+:::info Support en cours de développement
+Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge avec le driver `SteamiIMP34DT05`, la classe par fonction `SteamiMicrophone` et sa calibration `mi` : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
+:::
+
+## État du support
+
+### Sur toutes les releases
+
+| Fonction                     | Composant | Comment                           | Exemples du driver |
+| ---------------------------- | --------- | --------------------------------- | :----------------: |
+| LED RGB, LED Bluetooth       | (aucun)   | Arduino standard (`digitalWrite`) |      (aucun)       |
+| Boutons A, B et MENU         | (aucun)   | Arduino standard (`digitalRead`)  |      (aucun)       |
+| Buzzer                       | (aucun)   | Arduino standard (`tone`)         |      (aucun)       |
+| Port série USB               | DAPLink   | Arduino standard (`Serial`)       |      (aucun)       |
+| Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi               |         3          |
+| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         11         |
+| Distance                     | VL53L1X   | bibliothèque STeaMi               |         6          |
+| D-PAD                        | MCP23009E | bibliothèque STeaMi               |         5          |
+| Jauge de batterie            | BQ27441   | bibliothèque STeaMi               |         5          |
+| Bluetooth Low Energy         | STM32WB55 | bibliothèque STM32duinoBLE        |         6          |
+| Microphone                   | IMP34DT05 | bibliothèque STeaMi               |         4          |
+| Flash externe, configuration | DAPLink   | bibliothèque STeaMi               |         9          |
+
+### Selon la release
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+| Fonction                              | Composant | Comment             | Exemples du driver |
+| ------------------------------------- | --------- | ------------------- | :----------------: |
+| Pression                              | WSEN-PADS | bibliothèque STeaMi |         10         |
+| Humidité et température               | WSEN-HIDS | bibliothèque STeaMi |         9          |
+| Lumière, couleur, proximité et gestes | APDS-9960 | bibliothèque STeaMi |         5          |
+| Écran OLED 128 × 128                  | SSD1327   | bibliothèque STeaMi |         16         |
+
+</Release>
+<Release releases="v1c">
+
+| Fonction                          | Composant | Comment             | Exemples du driver |
+| --------------------------------- | --------- | ------------------- | :----------------: |
+| Pression, humidité et température | BME280    | bibliothèque STeaMi |         5          |
+| Écran TFT couleur 240 × 240       | GC9A01    | bibliothèque STeaMi |         10         |
+| Lumière, couleur et gestes        | (aucun)   | absent de la V1c    |      (aucun)       |
+
+</Release>
+</ReleaseTabs>
+
+Le détail de chaque composant par langage est dans la [matrice de compatibilité](../compatibility).
+
+## Voir aussi
+
+- [L'accueil Arduino](./) : par où commencer.
+- La même page [en MicroPython](../micropython/drivers).
+- [Conventions API des drivers](./conventions) : ce que les drivers ont en commun.
