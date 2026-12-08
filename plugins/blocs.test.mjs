@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
-const { lireBlocs } = createRequire(import.meta.url)('./blocs.js');
+const { lireBlocs, fichierBlocs } = createRequire(import.meta.url)('./blocs.js');
 
 function dossier(fichiers) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'blocs-'));
@@ -16,17 +16,25 @@ function dossier(fichiers) {
   return d;
 }
 
+test('fichierBlocs : page/exemple → page__exemple', () => {
+  assert.equal(fichierBlocs('carte/version'), 'carte__version');
+  assert.equal(fichierBlocs('io/compteur-de-tapes'), 'io__compteur-de-tapes');
+});
+
 test('lireBlocs : sans manifeste, données vides', () => {
   assert.deepEqual(lireBlocs(dossier({})), { manifeste: {}, codes: {} });
 });
 
-test('lireBlocs : lit le manifeste et le code', () => {
+test('lireBlocs : lit le manifeste et le code, clés = chemins des samples', () => {
   const d = dossier({
-    'blocs.json': '{"x":{"page":"p"}}',
-    'x.py': 'print(1)\n',
-    'x.svg': '<svg/>',
+    'blocs.json': '{"a/b":{"page":"p"}}',
+    'a__b.py': 'print(1)\n',
+    'a__b.svg': '<svg/>',
   });
-  assert.deepEqual(lireBlocs(d), { manifeste: { x: { page: 'p' } }, codes: { x: 'print(1)\n' } });
+  assert.deepEqual(lireBlocs(d), {
+    manifeste: { 'a/b': { page: 'p' } },
+    codes: { 'a/b': 'print(1)\n' },
+  });
 });
 
 test('lireBlocs : un JSON invalide fait échouer, avec le chemin', () => {
@@ -35,8 +43,13 @@ test('lireBlocs : un JSON invalide fait échouer, avec le chemin', () => {
 });
 
 test('lireBlocs : un .py ou un .svg manquant fait échouer', () => {
-  const sansPy = dossier({ 'blocs.json': '{"x":{}}', 'x.svg': '<svg/>' });
-  assert.throws(() => lireBlocs(sansPy), /x\.py manquant/);
-  const sansSvg = dossier({ 'blocs.json': '{"x":{}}', 'x.py': '' });
-  assert.throws(() => lireBlocs(sansSvg), /x\.svg manquant/);
+  const sansPy = dossier({ 'blocs.json': '{"a/x":{}}', 'a__x.svg': '<svg/>' });
+  assert.throws(() => lireBlocs(sansPy), /a__x\.py manquant/);
+  const sansSvg = dossier({ 'blocs.json': '{"a/x":{}}', 'a__x.py': '' });
+  assert.throws(() => lireBlocs(sansSvg), /a__x\.svg manquant/);
+});
+
+test('lireBlocs : une clé qui n’est pas un chemin de sample fait échouer', () => {
+  const d = dossier({ 'blocs.json': '{"carte-version":{}}' });
+  assert.throws(() => lireBlocs(d), /carte-version/);
 });

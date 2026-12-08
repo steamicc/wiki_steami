@@ -76,16 +76,25 @@ const PROGRAMME_SAMPLE =
   /^\.external\/micropython-steami-sample\/examples\/[^/]+\/[^/]+\/main\.py$/;
 
 /**
- * Retire la docstring de tête d'un programme du sample, ainsi que les lignes
- * vides qui la suivent : elle décrit l'exemple pour le dépôt, la page du wiki
- * le décrit déjà. Règle sûre : seul un fichier qui COMMENCE (premier octet) par
+ * Programme d'un exemple du sample ou sa variante pour les blocs de
+ * Vittascience, `main-vittascience.py`, dans le même dossier : la docstring de
+ * tête de l'un comme de l'autre est retirée (stripSampleDocstring), à
+ * l'affichage comme pour les blocs (scripts/blocs/extraire.mjs).
+ */
+const PROGRAMME_OU_VARIANTE_SAMPLE =
+  /^\.external\/micropython-steami-sample\/examples\/[^/]+\/[^/]+\/main(?:-vittascience)?\.py$/;
+
+/**
+ * Retire la docstring de tête d'un programme du sample (main.py ou
+ * main-vittascience.py), ainsi que les lignes vides qui la suivent : elle
+ * décrit l'exemple pour le dépôt, la page du wiki le décrit déjà. Règle sûre : seul un fichier qui COMMENCE (premier octet) par
  * une chaîne entre triples guillemets, dont la fin est seule sur sa ligne, est
  * modifié. Un shebang, un commentaire ou un `r"""` avant, du code après les
  * guillemets fermants, une docstring non fermée ou un fichier qui n'aurait plus
  * rien ensuite : rien n'est retiré.
  */
 function stripSampleDocstring(content, normalizedPath) {
-  if (!PROGRAMME_SAMPLE.test(normalizedPath.split(path.sep).join('/'))) return content;
+  if (!PROGRAMME_OU_VARIANTE_SAMPLE.test(normalizedPath.split(path.sep).join('/'))) return content;
   const debut = content.slice(0, 3);
   if (debut !== '"' + '""' && debut !== "'" + "''") return content;
   let i = 3;

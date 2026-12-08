@@ -1,11 +1,13 @@
 // Manifeste des blocs (static/blocs/blocs.json) et fichiers publiés
-// static/blocs/<nom>.py (code régénéré par Vittascience) et <nom>.svg (image
-// des blocs).
+// static/blocs/<page>__<exemple>.py (code régénéré par Vittascience) et
+// <page>__<exemple>.svg (image des blocs).
 //
-// Le manifeste associe à chaque programme marqué `blocs=<nom>` la page qui le
-// porte, l'empreinte (sha256) du code de la page et le commit de
-// steamicc/interfaces qui a produit ses fichiers :
-//   { "<nom>": { "page": "...", "empreinte": "<sha256>", "interfaces": "<commit>" } }
+// Le manifeste associe à chaque sample cité par <Blocs sample="<page>/<exemple>">
+// la première page Blocs qui le cite, le fichier lu dans le sample
+// (main-vittascience.py ou main.py), l'empreinte (sha256) de son code sans
+// docstring et le commit de steamicc/interfaces qui a produit ses fichiers :
+//   { "<page>/<exemple>": { "page": "...", "source": "main.py",
+//                           "empreinte": "<sha256>", "interfaces": "<commit>" } }
 //
 // Usage (appelé par scripts/blocs/generer.sh), en deux temps :
 //   node scripts/blocs/manifeste.mjs trier <dossier-de-travail> <commit-interfaces>
@@ -13,16 +15,19 @@
 //     empreinte, même commit d'interfaces, fichiers présents) : ni conversion
 //     ni rendu pour eux, leurs fichiers restent tels quels ;
 //   node scripts/blocs/manifeste.mjs maj <dossier-de-travail> <commit-interfaces>
-//     lit rapport.json (rapport de py2vitta.py), vitta/<nom>_vitta.py (projets
-//     Vittascience) et svg/<nom>.svg (rendus), puis écrit static/blocs/ et
-//     blocs-echecs.md (liste des échecs pour le corps de PR).
-// `maj` sort avec le code 1 si tous les programmes marqués (au moins un) sont
+//     lit rapport.json (rapport de py2vitta.py), vitta/<fichier>_vitta.py
+//     (projets Vittascience) et svg/<fichier>.svg (rendus), puis écrit
+//     static/blocs/ et blocs-echecs.md (liste des échecs pour le corps de PR).
+// `maj` sort avec le code 1 si tous les programmes cités (au moins un) sont
 // en échec : c'est alors l'outillage qui est en panne (navigateur, py2vitta…).
 // Dans GitHub Actions, chaque échec est aussi signalé par un ::warning::.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { extraireProgrammes } from './extraire.mjs';
+
+const { fichierBlocs, SAMPLE_VALIDE } = createRequire(import.meta.url)('../../plugins/blocs.js');
 
 const MANIFESTE = 'static/blocs/blocs.json';
 const DOSSIER_BLOCS = 'static/blocs';
@@ -33,7 +38,7 @@ function raisonEchec(entree) {
   if (!entree) return 'absent du rapport de py2vitta';
   if (entree.error) return entree.error;
   if (entree.generic?.length) return `blocs génériques : ${entree.generic.join(' ; ')}`;
-  if (entree.equal !== true) return 'code régénéré différent du code de la page';
+  if (entree.equal !== true) return 'code régénéré différent du code du sample';
   return null;
 }
 
@@ -45,45 +50,45 @@ const trier = (objet) =>
   );
 
 /**
- * Noms des programmes inchangés depuis le manifeste `ancien` : même empreinte,
- * même commit d'interfaces, et `fichiersPresents(nom)` vrai (<nom>.py et
- * <nom>.svg publiés). Ils ne sont ni reconvertis ni rendus.
+ * Samples inchangés depuis le manifeste `ancien` : même empreinte, même commit
+ * d'interfaces, et `fichiersPresents(fichier)` vrai (<fichier>.py et
+ * <fichier>.svg publiés). Ils ne sont ni reconvertis ni rendus.
  */
 export function programmesInchanges(ancien, programmes, commit, fichiersPresents) {
   return new Set(
     programmes
       .filter(
-        ({ nom, empreinte }) =>
-          ancien[nom]?.empreinte === empreinte &&
-          ancien[nom]?.interfaces === commit &&
-          fichiersPresents(nom),
+        ({ sample, fichier, empreinte }) =>
+          ancien[sample]?.empreinte === empreinte &&
+          ancien[sample]?.interfaces === commit &&
+          fichiersPresents(fichier),
       )
-      .map(({ nom }) => nom),
+      .map(({ sample }) => sample),
   );
 }
 
 /**
  * Nouveau manifeste à partir de l'ancien, des programmes extraits du wiki et du
- * rapport de py2vitta (entrées reconnues au nom de fichier `<nom>.py`).
- * Un programme de `inchanges` (voir programmesInchanges) garde son entrée sans
+ * rapport de py2vitta (entrées reconnues au nom de fichier `<fichier>.py`).
+ * Un sample de `inchanges` (voir programmesInchanges) garde son entrée sans
  * passer par le rapport. Un programme en échec garde son ancienne entrée (s'il
- * en avait une) et est listé dans `echecs` ; une entrée dont le programme a
- * disparu est retirée. Les clés du manifeste sont triées.
+ * en avait une) et est listé dans `echecs` ; une entrée dont le sample n'est
+ * plus cité est retirée. Les clés du manifeste sont triées.
  */
 export function majManifeste(ancien, programmes, rapport, commit, inchanges = new Set()) {
-  const parNom = new Map(rapport.map((e) => [path.basename(e.input, '.py'), e]));
+  const parFichier = new Map(rapport.map((e) => [path.basename(e.input, '.py'), e]));
   const manifeste = {};
   const echecs = [];
-  for (const { nom, page, empreinte } of programmes) {
-    const raison = inchanges.has(nom) ? null : raisonEchec(parNom.get(nom));
+  for (const { sample, fichier, page, source, empreinte } of programmes) {
+    const raison = inchanges.has(sample) ? null : raisonEchec(parFichier.get(fichier));
     if (raison === null) {
-      manifeste[nom] = { page, empreinte, interfaces: commit };
+      manifeste[sample] = { page, source, empreinte, interfaces: commit };
     } else {
-      echecs.push({ nom, raison });
-      if (ancien[nom]) manifeste[nom] = ancien[nom];
+      echecs.push({ sample, raison });
+      if (ancien[sample]) manifeste[sample] = ancien[sample];
     }
   }
-  echecs.sort((a, b) => a.nom.localeCompare(b.nom));
+  echecs.sort((a, b) => a.sample.localeCompare(b.sample));
   return { manifeste: trier(manifeste), echecs };
 }
 
@@ -108,9 +113,10 @@ function lireJson(chemin, defaut) {
 
 function texteEchecs(echecs, programmes) {
   if (echecs.length === 0) return 'Aucun programme en échec.\n';
-  const pages = new Map(programmes.map((p) => [p.nom, p.page]));
+  const pages = new Map(programmes.map((p) => [p.sample, p.page]));
   const lignes = echecs.map(
-    ({ nom, raison }) => `- \`${nom}\` (\`${pages.get(nom)}\`) : ${raison.replace(/\s+/g, ' ')}`,
+    ({ sample, raison }) =>
+      `- \`${sample}\` (\`${pages.get(sample)}\`) : ${raison.replace(/\s+/g, ' ')}`,
   );
   return (
     'Programmes en échec (ancienne version gardée s’il y en avait une) :\n\n' +
@@ -124,12 +130,14 @@ async function principal(action, travail, commit) {
   const cheminManifeste = path.join(site, MANIFESTE);
   const ancien = lireJson(cheminManifeste, {});
   const dossier = path.join(site, DOSSIER_BLOCS);
-  const inchanges = programmesInchanges(ancien, programmes, commit, (nom) =>
-    ['py', 'svg'].every((ext) => fs.existsSync(path.join(dossier, `${nom}.${ext}`))),
+  const inchanges = programmesInchanges(ancien, programmes, commit, (fichier) =>
+    ['py', 'svg'].every((ext) => fs.existsSync(path.join(dossier, `${fichier}.${ext}`))),
   );
 
   if (action === 'trier') {
-    for (const nom of inchanges) fs.rmSync(path.join(travail, 'programmes', `${nom}.py`));
+    for (const sample of inchanges) {
+      fs.rmSync(path.join(travail, 'programmes', `${fichierBlocs(sample)}.py`));
+    }
     console.log(`${inchanges.size} programme(s) inchangé(s) : ni conversion ni rendu`);
     return;
   }
@@ -137,27 +145,34 @@ async function principal(action, travail, commit) {
   const rapport = lireJson(path.join(travail, 'rapport.json'), []);
   // Un rendu SVG manquant fait échouer le programme comme une conversion ratée.
   for (const entree of rapport) {
-    const nom = path.basename(entree.input, '.py');
-    if (raisonEchec(entree) === null && !fs.existsSync(path.join(travail, 'svg', `${nom}.svg`))) {
+    const fichier = path.basename(entree.input, '.py');
+    if (
+      raisonEchec(entree) === null &&
+      !fs.existsSync(path.join(travail, 'svg', `${fichier}.svg`))
+    ) {
       entree.error = 'rendu SVG impossible (render-blocks.mjs)';
     }
   }
   const { manifeste, echecs } = majManifeste(ancien, programmes, rapport, commit, inchanges);
 
   fs.mkdirSync(dossier, { recursive: true });
-  const enEchec = new Set(echecs.map((e) => e.nom));
-  for (const { nom } of programmes) {
-    if (enEchec.has(nom) || inchanges.has(nom)) continue;
-    const projet = fs.readFileSync(path.join(travail, 'vitta', `${nom}_vitta.py`), 'utf-8');
-    fs.writeFileSync(path.join(dossier, `${nom}.py`), codeRegenere(projet));
-    fs.copyFileSync(path.join(travail, 'svg', `${nom}.svg`), path.join(dossier, `${nom}.svg`));
+  const enEchec = new Set(echecs.map((e) => e.sample));
+  for (const { sample, fichier } of programmes) {
+    if (enEchec.has(sample) || inchanges.has(sample)) continue;
+    const projet = fs.readFileSync(path.join(travail, 'vitta', `${fichier}_vitta.py`), 'utf-8');
+    fs.writeFileSync(path.join(dossier, `${fichier}.py`), codeRegenere(projet));
+    fs.copyFileSync(
+      path.join(travail, 'svg', `${fichier}.svg`),
+      path.join(dossier, `${fichier}.svg`),
+    );
   }
-  // Programme disparu des pages : ses fichiers partent avec son entrée.
-  // Nom hors [a-z0-9-]+ (manifeste modifié à la main) : aucun fichier touché.
-  for (const nom of Object.keys(ancien)) {
-    if (nom in manifeste || !/^[a-z0-9-]+$/.test(nom)) continue;
-    for (const ext of ['py', 'svg'])
-      fs.rmSync(path.join(dossier, `${nom}.${ext}`), { force: true });
+  // Sample qui n'est plus cité : ses fichiers partent avec son entrée.
+  // Clé hors <page>/<exemple> (manifeste modifié à la main) : aucun fichier touché.
+  for (const sample of Object.keys(ancien)) {
+    if (sample in manifeste || !SAMPLE_VALIDE.test(sample)) continue;
+    for (const ext of ['py', 'svg']) {
+      fs.rmSync(path.join(dossier, `${fichierBlocs(sample)}.${ext}`), { force: true });
+    }
   }
   fs.writeFileSync(cheminManifeste, serialiserManifeste(manifeste));
   fs.writeFileSync(path.join(site, ECHECS), texteEchecs(echecs, programmes));
@@ -167,13 +182,13 @@ async function principal(action, travail, commit) {
       `${programmes.length - inchanges.size - echecs.length} régénéré(s), ${echecs.length} en échec`,
   );
   const actions = process.env.GITHUB_ACTIONS === 'true';
-  for (const { nom, raison } of echecs) {
-    const ligne = `échec ${nom} : ${raison.replace(/\s+/g, ' ')}`;
+  for (const { sample, raison } of echecs) {
+    const ligne = `échec ${sample} : ${raison.replace(/\s+/g, ' ')}`;
     console.log(actions ? `::warning::Blocs : ${ligne}` : `  ${ligne}`);
   }
   if (programmes.length > 0 && echecs.length === programmes.length) {
     console.error(
-      'Erreur : tous les programmes marqués sont en échec, outillage en panne ? (voir blocs-echecs.md)',
+      'Erreur : tous les programmes cités sont en échec, outillage en panne ? (voir blocs-echecs.md)',
     );
     process.exitCode = 1;
   }

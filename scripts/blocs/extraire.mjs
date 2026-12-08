@@ -1,21 +1,40 @@
-// Extrait les programmes MicroPython des pages du wiki marqués pour les blocs :
-// un bloc ```python ... blocs=<nom> ``` devient le programme <nom>.
+// Programmes en blocs du wiki : les samples de micropython-steami-sample cités
+// par les pages Blocs (docs/software/blocs/**) avec <Blocs sample="<page>/<exemple>" alt="…" />.
 //
-// Le code est celui que la page affiche : on passe par listerBlocs
-// (scripts/blocs-micropython.mjs), qui applique les plugins remark du build
-// (file=, retrait de la docstring d'un programme du sample...).
+// La source d'un sample est dans l'archive épinglée du sample
+// (.external/micropython-steami-sample/examples/<page>/<exemple>/) :
+// main-vittascience.py s'il existe (variante écrite pour les blocs), sinon
+// main.py. Sa docstring de tête est retirée par la fonction qui la retire à
+// l'affichage des pages (stripSampleDocstring de plugins/remark-code-file.js),
+// puis la fin est rognée comme à l'affichage. L'exemption des blocs du sample
+// (blocs-exemptes.txt) ne vaut que pour sa CI : un sample cité est toujours
+// traité.
 //
-// Usage : node scripts/blocs/extraire.mjs <dossier>   (écrit <dossier>/<nom>.py)
+// Le commit de steamicc/interfaces (éditeur de blocs) est celui que le sample
+// épingle dans son interfaces.json, à la racine de l'archive.
+//
+// Usage : node scripts/blocs/extraire.mjs <dossier>
+//   écrit <dossier>/<page>__<exemple>.py pour chaque sample cité.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { listerBlocs } from '../blocs-micropython.mjs';
+import { createProcessor } from '@mdx-js/mdx';
+import remarkFrontmatter from 'remark-frontmatter';
+import remarkDirective from 'remark-directive';
+import remarkGfm from 'remark-gfm';
+import remarkComment from '@slorber/remark-comment';
 
-const PAGES = 'docs/software/micropython';
-const NOM_VALIDE = /^[a-z0-9-]+$/;
-// Jeton blocs=<nom> du meta (valeur éventuellement entre guillemets).
-const JETON_BLOCS = /(?:^|\s)blocs=(?:"([^"]*)"|'([^']*)'|(\S+))/;
+const require = createRequire(import.meta.url);
+const { stripSampleDocstring } = require('../../plugins/remark-code-file.js');
+const { fichierBlocs, SAMPLE_VALIDE } = require('../../plugins/blocs.js');
+const { unwrapMdxCodeBlocks, escapeMarkdownHeadingIds } = require('@docusaurus/utils');
+
+const PAGES = 'docs/software/blocs';
+const SAMPLE = '.external/micropython-steami-sample';
+// Par ordre de préférence.
+const SOURCES = ['main-vittascience.py', 'main.py'];
 
 function pagesMarkdown(dossier, racine) {
   const pages = [];
@@ -35,37 +54,101 @@ function pagesMarkdown(dossier, racine) {
   return pages.sort((a, b) => a.chemin.localeCompare(b.chemin));
 }
 
-/** Programmes marqués `blocs=<nom>` : [{ nom, page, code, empreinte }]. */
+/** Valeurs de l'attribut sample des <Blocs> d'une page (analysée comme le fait Docusaurus). */
+function samplesCites(page) {
+  const processeur = createProcessor({
+    format: 'mdx',
+    remarkPlugins: [remarkFrontmatter, remarkDirective, remarkGfm, remarkComment],
+  });
+  const arbre = processeur.parse(escapeMarkdownHeadingIds(unwrapMdxCodeBlocks(page.texte)));
+  const samples = [];
+  const parcourir = (noeud) => {
+    if (/^mdxJsx(Flow|Text)Element$/.test(noeud.type) && noeud.name === 'Blocs') {
+      const attribut = noeud.attributes.find((a) => a.name === 'sample');
+      const ligne = noeud.position?.start.line;
+      if (typeof attribut?.value !== 'string' || !SAMPLE_VALIDE.test(attribut.value)) {
+        throw new Error(
+          `${page.chemin}:${ligne} : <Blocs> sans attribut sample="<page>/<exemple>" valide ` +
+            '(minuscules, chiffres et tirets, ex. sample="carte/version")',
+        );
+      }
+      samples.push(attribut.value);
+    }
+    for (const enfant of noeud.children ?? []) parcourir(enfant);
+  };
+  parcourir(arbre);
+  return samples;
+}
+
+/**
+ * Programmes des samples cités par les pages Blocs, triés par sample :
+ * [{ sample, fichier, page, source, code, empreinte }] (page : première page
+ * qui le cite, sans docs/ ; source : main-vittascience.py ou main.py ;
+ * empreinte : sha256 du code). Un sample cité sans source fait échouer.
+ */
 export async function extraireProgrammes(racine) {
-  const pages = pagesMarkdown(path.join(racine, PAGES), racine);
   const programmes = new Map();
-  for (const bloc of await listerBlocs(pages, racine)) {
-    if (bloc.erreur) throw new Error(`${bloc.page} : ${bloc.erreur}`);
-    const m = bloc.meta.match(JETON_BLOCS);
-    if (!m) continue;
-    const nom = m[1] ?? m[2] ?? m[3];
-    const page = bloc.page.replace(/^docs\//, '');
-    if (!NOM_VALIDE.test(nom)) {
-      throw new Error(`nom de programme invalide « ${nom} » (${page}) : attendu [a-z0-9-]+`);
+  for (const page of pagesMarkdown(path.join(racine, PAGES), racine)) {
+    for (const sample of samplesCites(page)) {
+      if (programmes.has(sample)) continue;
+      const relatif = page.chemin.replace(/^docs\//, '');
+      const dossier = `${SAMPLE}/examples/${sample}`;
+      const source = SOURCES.find((f) => fs.existsSync(path.join(racine, dossier, f)));
+      if (!source) {
+        throw new Error(
+          `${page.chemin} : <Blocs sample="${sample}"> : ${dossier}/main.py introuvable ` +
+            "(sample renommé ou supprimé dans la release épinglée d'exemples-micropython-sample.json ? " +
+            'sinon lancer npm run prebuild)',
+        );
+      }
+      const chemin = `${dossier}/${source}`;
+      const code = stripSampleDocstring(
+        fs.readFileSync(path.join(racine, chemin), 'utf-8'),
+        chemin,
+      ).trimEnd();
+      const empreinte = crypto.createHash('sha256').update(code, 'utf-8').digest('hex');
+      programmes.set(sample, {
+        sample,
+        fichier: fichierBlocs(sample),
+        page: relatif,
+        source,
+        code,
+        empreinte,
+      });
     }
-    if (programmes.has(nom)) {
-      throw new Error(`nom en double : « ${nom} » (${programmes.get(nom).page} et ${page})`);
-    }
-    const empreinte = crypto.createHash('sha256').update(bloc.code, 'utf-8').digest('hex');
-    programmes.set(nom, { nom, page, code: bloc.code, empreinte });
   }
-  return [...programmes.values()];
+  return [...programmes.values()].sort((a, b) => a.sample.localeCompare(b.sample));
+}
+
+/** Commit de steamicc/interfaces épinglé par le sample (interfaces.json de l'archive). */
+export function lireCommitInterfaces(racine) {
+  const chemin = path.join(racine, SAMPLE, 'interfaces.json');
+  let commit;
+  try {
+    ({ commit } = JSON.parse(fs.readFileSync(chemin, 'utf-8')));
+  } catch (err) {
+    throw new Error(
+      `${SAMPLE}/interfaces.json illisible (${err.message}) : lancer npm run prebuild`,
+    );
+  }
+  if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error(`${SAMPLE}/interfaces.json : commit « ${commit} » invalide`);
+  }
+  return commit;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const dossier = process.argv[2];
-  if (!dossier) {
-    console.error('Usage : node scripts/blocs/extraire.mjs <dossier>');
-    process.exit(2);
-  }
+  const [commande, argument] = process.argv.slice(2);
   const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-  fs.mkdirSync(dossier, { recursive: true });
-  for (const { nom, code } of await extraireProgrammes(site)) {
-    fs.writeFileSync(path.join(dossier, `${nom}.py`), `${code}\n`);
+  if (commande === '--commit-interfaces') {
+    console.log(lireCommitInterfaces(site));
+  } else if (commande && !argument) {
+    fs.mkdirSync(commande, { recursive: true });
+    for (const { fichier, code } of await extraireProgrammes(site)) {
+      fs.writeFileSync(path.join(commande, `${fichier}.py`), `${code}\n`);
+    }
+  } else {
+    console.error('Usage : node scripts/blocs/extraire.mjs <dossier> | --commit-interfaces');
+    process.exit(2);
   }
 }

@@ -1,7 +1,8 @@
 {
-  "carte-version": {
-    "page": "software/micropython/carte.md",
-    "empreinte": "3232116880407b2117dd12233fae375c393d8bda01c1cd0f7e32fa647f6c0962",
-    "interfaces": "471eb7ed51eedc0f5086adf1dd7dd372adec2a23"
+  "carte/version": {
+    "page": "software/blocs/carte.md",
+    "source": "main.py",
+    "empreinte": "f7a539024191081bec65b15c5d52bfccaa7ac439d7fe81db42fc0a03a8791394",
+    "interfaces": "8b8a4036b61846306822d37a8d76764b70d1b869"
   }
 }

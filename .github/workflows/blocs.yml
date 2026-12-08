@@ -1,15 +1,17 @@
 # =====================================================================
-# blocs.yml : régénère, à la demande, les blocs des programmes MicroPython
-# marqués `blocs=<nom>` dans les pages du wiki : static/blocs/<nom>.py (code
-# régénéré par Vittascience), static/blocs/<nom>.svg (image des blocs) et le
-# manifeste static/blocs/blocs.json.
+# blocs.yml : régénère, à la demande, les blocs des samples de
+# micropython-steami-sample cités par les pages Blocs du wiki
+# (<Blocs sample="<page>/<exemple>">) : static/blocs/<page>__<exemple>.py
+# (code régénéré par Vittascience), static/blocs/<page>__<exemple>.svg (image
+# des blocs) et le manifeste static/blocs/blocs.json.
 #
 # Le travail est fait par scripts/blocs/generer.sh avec les outils de
-# steamicc/interfaces (py2vitta.py, render-blocks.mjs) au commit épinglé dans
-# interfaces.json. L'entrée facultative `commit` épingle un autre commit
-# d'interfaces : interfaces.json est mis à jour avant la régénération.
+# steamicc/interfaces (py2vitta.py, render-blocks.mjs) au commit que le sample
+# épingle dans son interfaces.json (racine de l'archive de la release épinglée
+# par exemples-micropython-sample.json). Changer d'éditeur passe par une
+# release du sample, que suivre-programmes-sample.yml épingle.
 #
-# S'il y a un changement (static/blocs/ ou interfaces.json), le workflow
+# S'il y a un changement dans static/blocs/, le workflow
 # pousse la branche chore/blocs-<run_id> et ouvre une PR, dont le corps liste
 # les programmes en échec (blocs-echecs.md). Un programme en échec garde ses
 # anciens fichiers. Pas de fusion automatique : la PR est relue et fusionnée
@@ -31,12 +33,6 @@ name: blocs
 
 on:
   workflow_dispatch:
-    inputs:
-      commit:
-        description: "Nouveau commit de steamicc/interfaces à épingler (40 caractères hexadécimaux) ; vide : celui d'interfaces.json"
-        type: string
-        required: false
-        default: ''
 
 # GITHUB_TOKEN ne sert qu'à lire : la PR passe par le jeton de la GitHub App.
 permissions:
@@ -77,25 +73,16 @@ jobs:
           path: wiki
           persist-credentials: false
 
-      - name: Épingle le commit d'interfaces demandé
+      # Archive épinglée du sample : les programmes cités et interfaces.json.
+      - name: Lit le commit d'interfaces épinglé par le sample
         id: epinglage
         working-directory: wiki
-        env:
-          COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
-          if [ -n "$COMMIT" ]; then
-            if ! [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::Commit « $COMMIT » invalide : 40 caractères hexadécimaux en minuscules attendus"
-              exit 1
-            fi
-            # Même forme que le fichier actuel (indentation 2, saut de ligne final) : Prettier l'accepte.
-            jq --arg c "$COMMIT" '.commit = $c' interfaces.json > "$RUNNER_TEMP/interfaces.json"
-            mv "$RUNNER_TEMP/interfaces.json" interfaces.json
-          fi
-          commit=$(jq -r .commit interfaces.json)
+          bash scripts/fetch-micropython-sample.sh
+          commit=$(jq -r .commit .external/micropython-steami-sample/interfaces.json)
           if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::interfaces.json : commit « $commit » invalide"
+            echo "::error::interfaces.json du sample : commit « $commit » invalide"
             exit 1
           fi
           echo "Commit d'interfaces : $commit"
@@ -123,17 +110,9 @@ jobs:
         working-directory: wiki
         run: npm ci
 
-      # Les programmes des pages viennent de la lib et du sample (file=).
-      - name: Récupère les programmes inclus par file=
-        working-directory: wiki
-        run: |
-          set -euo pipefail
-          bash scripts/fetch-examples.sh
-          bash scripts/fetch-micropython-sample.sh
-
       # Code de sortie 0 même avec des programmes en échec (listés dans
       # blocs-echecs.md, et signalés par des ::warning::). Échec du job si tous
-      # les programmes marqués échouent : outillage en panne.
+      # les programmes cités échouent : outillage en panne.
       - name: Régénère les blocs
         id: generation
         working-directory: wiki
@@ -158,8 +137,8 @@ jobs:
         working-directory: wiki
         run: |
           set -euo pipefail
-          if [ -n "$(git status --porcelain -- static/blocs interfaces.json)" ]; then
-            git status --short -- static/blocs interfaces.json
+          if [ -n "$(git status --porcelain -- static/blocs)" ]; then
+            git status --short -- static/blocs
             echo "change=true" >> "$GITHUB_OUTPUT"
           else
             echo "Rien n'a changé : pas de PR."
@@ -195,7 +174,6 @@ jobs:
           # Pas de hooks husky en CI.
           HUSKY: 0
           COMMIT: ${{ steps.epinglage.outputs.commit }}
-          NOUVEAU_COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
           # Commit au nom du compte robot de l'App (<slug>[bot]).
@@ -203,7 +181,7 @@ jobs:
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
           git switch -c "$BRANCHE"
-          git add -- static/blocs interfaces.json
+          git add -- static/blocs
           git commit -m "chore(blocs): régénération des blocs"
           # En-tête d'authentification passé à cette seule commande : rien n'est écrit dans .git/config.
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
@@ -213,12 +191,9 @@ jobs:
             push origin "$BRANCHE"
           corps="$RUNNER_TEMP/corps.md"
           {
-            echo "Régénération des blocs des programmes marqués \`blocs=<nom>\` (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo "Régénération des blocs des samples cités par les pages Blocs (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
             echo
-            echo "Outils de steamicc/interfaces au commit \`$COMMIT\`."
-            if [ -n "$NOUVEAU_COMMIT" ]; then
-              echo "Ce commit est le nouvel épinglage d'\`interfaces.json\`."
-            fi
+            echo "Outils de steamicc/interfaces au commit \`$COMMIT\`, épinglé par le sample."
             echo
             cat blocs-echecs.md
             echo
