@@ -191,6 +191,12 @@
     "empreinte": "8beb76d5e71d99d69b48dbc0409db8df63bdc83e8ec4887ffb5ed2288856c3bb",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
+  "io/pwm": {
+    "page": "software/blocs/io.md",
+    "source": "main-vittascience.py",
+    "empreinte": "c483cb44cbd8f5d58fee1941b2152f7593036a7dd3f9ae578283c45c5c12af5a",
+    "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
+  },
   "lumiere/couleur": {
     "page": "software/blocs/capteurs/lumiere.md",
     "source": "main-vittascience.py",
