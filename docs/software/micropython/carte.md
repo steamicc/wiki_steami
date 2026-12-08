@@ -21,6 +21,28 @@ La release est cherchée une seule fois, dans cet ordre :
 
 Sur une V1c, la première ligne affichée ressemble à `[STeaMi] Board V1c (read from the board config, revision 131)`. Dans un programme, `Steami.release_name()` donne la release en texte (`"V1c"`, ou `"unknown"` si aucun capteur n'a répondu), `Steami.is_v1c()` vaut `True` sur une V1c, et `Steami.has(Function.LIGHT)` dit à l'avance si la release possède une fonction (`Steami`, `Function` : `from steami import Function, Steami`).
 
+Ce programme écrit la release dans la console et sur l'écran, puis dit si la carte mesure la distance :
+
+```python run blocs=carte-version
+from steami import Screen
+from steami import Steami
+from steami import Function
+
+steami_screen = Screen()
+steami_screen.begin()
+
+steami_screen.clear()
+print(Steami.release_name())
+steami_screen.title(Steami.release_name())
+if Steami.has(Function.DISTANCE):
+    steami_screen.subtitle('distance : oui')
+else:
+    steami_screen.subtitle('distance : non')
+steami_screen.show()
+```
+
+Sur une V1c, l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte#un-programme-pour-toutes-les-cartes).
+
 ## Un programme pour toutes les cartes
 
 Les classes du paquet `steami` lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Proximity`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons`, `Pad`, `UsbFile` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le driver que `Steami` a déjà créé. `Screen` fait de même pour l'écran (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :

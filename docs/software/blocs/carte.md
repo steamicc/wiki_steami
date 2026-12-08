@@ -17,32 +17,11 @@ Les trois révisions de la carte STeaMi (V1a, V1b et V1c) n'ont pas tout à fait
 
 Ce programme écrit la révision dans la console et sur l'écran, puis dit si la carte mesure la distance :
 
-![Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte dispose de la distance dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran](/img/software/blocs/carte-version.png)
+<Blocs programme="carte-version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte dispose de la distance dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
 
 Sur une V1c, la console écrit `V1c` et l'écran montre :
 
 ![Photo de l'écran rond d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
-
-Le MicroPython produit par ces blocs :
-
-```python run
-import machine
-from steami import Screen
-from steami import Steami
-from steami import Function
-
-steami_screen = Screen()
-steami_screen.begin()
-
-steami_screen.clear()
-print(str(Steami.release_name()))
-steami_screen.title(str(Steami.release_name()))
-if Steami.has(Function.DISTANCE):
-  steami_screen.subtitle(*str('distance : oui').split("\n"))
-else:
-  steami_screen.subtitle(*str('distance : non').split("\n"))
-steami_screen.show()
-```
 
 Un bloc de capteur absent de la carte n'arrête pas le programme : il renvoie 0, et la console l'explique une fois, en anglais. Sur une V1c, le bloc **lumière ambiante** écrit :
 

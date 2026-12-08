@@ -1,1 +1,7 @@
-{}
+{
+  "carte-version": {
+    "page": "software/micropython/carte.md",
+    "empreinte": "3232116880407b2117dd12233fae375c393d8bda01c1cd0f7e32fa647f6c0962",
+    "interfaces": "471eb7ed51eedc0f5086adf1dd7dd372adec2a23"
+  }
+}
