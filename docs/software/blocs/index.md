@@ -130,7 +130,7 @@ lien: '/docs/software/blocs/ecran#menu',
 
 # Blocs (Vittascience)
 
-Assembler des blocs dans le navigateur, brancher la carte en USB, et voir le résultat sur l'écran rond : rien à installer. Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/) est une version de Vittascience préparée pour la carte STeaMi.
+Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une version de Vittascience préparée pour la carte STeaMi, permet de programmer la carte en assemblant des blocs dans le navigateur, sans rien installer. Le programme part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
 
 <AccueilCartes cartes={cartes} />
 
