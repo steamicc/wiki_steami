@@ -61,6 +61,14 @@ La page [Exemples STEAMI_BOARD](../exemples/steami-board#freefall) présente cet
 
 Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `isFalling()` renvoie `false`.
 
+Ce croquis, plus court, joue un la (880 Hz, 300 ms) sur le buzzer tant que l'accéléromètre détecte une chute libre. `tone()` avec une durée ne bloque pas : la boucle continue de tester. Pour l'essayer, laisser tomber la carte de quelques centimètres sur un coussin.
+
+```cpp file=.external/arduino-steami-sample/examples/mouvement/chute/chute.ino
+
+```
+
+<EssayerExemple id="mouvement/chute" source="sample" />
+
 ## Avec le driver ISM330DL
 
 Composant ISM330DL, présent sur toutes les releases. Driver : bibliothèque STeaMi.

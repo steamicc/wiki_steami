@@ -30,3 +30,21 @@ Sur une V1c, sans rien brancher, le moniteur affiche `Relu : STeaMi` toutes les 
 ## Console série (LPUART1)
 
 Le LPUART1 relie le STM32WB55 au DAPLink, qui le transmet à l'ordinateur par le port série USB. C'est l'objet `Serial` : `Serial.print()`, le moniteur série de l'Arduino IDE et la console de la page **Téléverser** passent par lui. Tous les croquis STeaMi l'ouvrent à 115200 bauds, avec `Serial.begin(115200)` : le moniteur série doit être réglé sur la même vitesse. Ne pas créer un second objet sur ses broches `SERIAL_RX` et `SERIAL_TX`.
+
+Ce croquis écrit « Bonjour ! » dans le moniteur série, puis envoie chaque seconde la température sous la forme `@Graph:Température:25.15|`. Le site Vittascience reconnaît ce format et trace la valeur en courbe, avec le bouton **Graphique** à droite de sa console (voir [Utiliser Vittascience](/docs/software/blocs/outils/#le-graphique)). Dans le moniteur série de l'Arduino IDE, les lignes s'affichent telles quelles :
+
+```cpp file=.external/arduino-steami-sample/examples/communication/console/console.ino
+
+```
+
+<EssayerExemple id="communication/console" source="sample" />
+
+Le moniteur série écrit :
+
+```text
+Bonjour !
+@Graph:Température:25.15|
+@Graph:Température:25.16|
+```
+
+La température a deux décimales dans la ligne envoyée par le croquis.

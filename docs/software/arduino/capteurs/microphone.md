@@ -68,6 +68,20 @@ uint16_t crete = micro.peak();  // plus fort échantillon de la fenêtre
 
 La première lecture après le démarrage attend la fin de la première fenêtre, au plus la durée de la fenêtre plus 20 ms ; les suivantes n'attendent jamais. Sans microphone, `read()` et `dbfs()` renvoient `NAN`, `peak()` renvoie 0, `levelReady()` et `isLoud()` renvoient `false`.
 
+Une version plus courte du sonomètre affiche le niveau arrondi à l'unité, en dB, sous le titre « Son », sans jauge, et l'écrit dans le moniteur série deux fois par seconde :
+
+```cpp file=.external/arduino-steami-sample/examples/microphone/niveau/niveau.ino
+
+```
+
+<EssayerExemple id="microphone/niveau" source="sample" />
+
+Dans une pièce calme, avec un ordinateur qui tourne à côté, l'écran montre :
+
+![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.png)
+
+Quand le microphone ne répond pas, l'écran écrit `--` et le moniteur série `nan`. Le moniteur écrit le niveau avec deux décimales.
+
 ### Ce que vaut l'estimation
 
 La classe calcule le niveau en dB SPL à partir du niveau en dBFS, avec la sensibilité de la fiche technique (−26 dBFS pour 94 dB SPL) et le [volume](#le-volume) `v` :

@@ -40,6 +40,14 @@ Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/st
 
 `isNear()` vaut `true` quand une cible est à moins de 100 mm ; `isNear(50)` change ce seuil, en millimètres. Il vaut `false` quand le capteur ne voit pas de cible ou ne répond pas. Comme pour `SteamiDistance`, chaque appel fait sa propre mesure : la valeur affichée et le mot `near` viennent de deux mesures.
 
+Ce croquis allume la LED rouge quand un objet passe à moins de 10 cm (100 mm) du capteur, et l'éteint sinon. Pour l'essayer, approcher une main de l'avant de la carte :
+
+```cpp file=.external/arduino-steami-sample/examples/distance/proximite/proximite.ino
+
+```
+
+<EssayerExemple id="distance/proximite" source="sample" />
+
 Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son driver (voir [Lumière, couleur et gestes](./lumiere#avec-le-driver-apds-9960)).
 
 ## Avec le driver VL53L1X

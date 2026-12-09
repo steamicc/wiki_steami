@@ -176,6 +176,14 @@ Le croquis retire ensuite le centre à chaque mesure, champ corrigé = mesure �
 
 L'écran affiche aussi l'intensité du champ corrigé, avec son minimum et son maximum depuis la calibration. Si la correction est bonne, cette intensité change peu quand la carte tourne à plat : le cercle est bien centré. Pointer ensuite le haut de l'écran vers des directions connues, avec une boussole ou un plan de la salle : le cap corrigé doit les suivre, le cap brut beaucoup moins.
 
+Une version plus courte laisse `SteamiCompass` faire l'étalonnage au démarrage : pendant les 12 secondes où l'écran affiche « Tourner », tourner lentement la carte dans toutes les directions. Le croquis dessine ensuite une rose des vents qui suit le cap. Pointer le haut de l'écran vers des directions connues : la rose doit les suivre.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/calibration-verifier-cap/calibration-verifier-cap.ino
+
+```
+
+<EssayerExemple id="activites/calibration-verifier-cap" source="sample" />
+
 Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Nord géographique](../capteurs/boussole#nord-géographique)).
 
 :::tip Au lycée
