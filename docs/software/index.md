@@ -18,7 +18,7 @@ lien: '/docs/software/blocs/',
 titre: 'MicroPython',
 texte: "Écrire en Python, avec les drivers de tous les capteurs déjà dans le firmware. Le bouton Essayer sur la carte lance les exemples du wiki depuis le navigateur.",
 image: '/img/software/micropython/accueil-micropython.png',
-alt: "Le bouton Essayer sur la carte au-dessus d'un programme Python qui lit la température, l'humidité et la pression",
+alt: "Un programme MicroPython qui importe Humidity, Pressure et Temperature de la bibliothèque steami, puis démarre les trois capteurs",
 lien: '/docs/software/micropython/',
 },
 {
