@@ -7,3 +7,4 @@ package-lock.json
 *.toml
 .external/
 static/vendor/
+src/data/brochage-edge.json

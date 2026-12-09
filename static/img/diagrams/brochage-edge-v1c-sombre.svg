@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 1194" width="560" height="1194"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <!-- Fichier généré par scripts/brochage-edge.mjs depuis docs/hardware/pin-mapping/edge-connector.md : ne pas modifier à la main. -->
+  <title id="titre">Brochage illustré du connecteur de bord de la STeaMi V1c</title>
+  <desc id="desc">Les 25 contacts du connecteur de bord de la STeaMi V1c dans l'ordre physique, de gauche à droite sur la face avant : P3, P0, P4, P5, P6, P7, P1, P8, P9, P10, P11, P12, P2, P13, P14, P15, P16, 3V3, 3V3 (anneau), 3V3, P19, P20, GND, GND (anneau), GND. Anneaux pour pince crocodile : P0, P1, P2, 3V3, GND. Brochage identique sur V1a, V1b et V1c.</desc>
+  <defs>
+    <style>
+    .fond { fill: #1b1b1d; stroke: #3a3f47; }
+    .zebre { fill: #242629; }
+    .sep { fill: none; stroke: #3a3f47; stroke-width: 1; }
+    .titre { font-size: 22px; font-weight: 700; fill: #e6edf3; }
+    .detail { font-size: 14px; fill: #9aa4af; }
+    .entete { font-size: 13px; font-weight: 600; fill: #9aa4af; }
+    .nom { font-size: 19px; font-weight: 700; fill: #e6edf3; }
+    .mcu { font-size: 14px; fill: #9aa4af; }
+    .carte { fill: #0e0f11; }
+    .carte-txt { font-size: 13px; font-weight: 600; fill: #c9d1d9; letter-spacing: 1px; }
+    .or { fill: #d4a72c; stroke: #f0cf65; stroke-width: 1.5; }
+    .trou { fill: #1b1b1d; stroke: #f0cf65; stroke-width: 2; }
+    .alerte-txt { font-size: 15px; font-weight: 700; fill: #ff8a80; }
+    .puce-txt { font-size: 13px; font-weight: 600; }
+    .f-ana { fill: #4a3317; stroke: #ffb74d; stroke-width: 1.5; } .t-ana { fill: #ffe9cc; }
+    .f-gpio { fill: #30363d; stroke: #9aa4af; stroke-width: 1.5; } .t-gpio { fill: #e6edf3; }
+    .f-pwm { fill: #3e2a47; stroke: #ce93d8; stroke-width: 1.5; } .t-pwm { fill: #f3e5f5; }
+    .f-spi { fill: #2a2f5a; stroke: #9fa8da; stroke-width: 1.5; } .t-spi { fill: #e8eaf6; }
+    .f-i2c { fill: #173f3b; stroke: #4db6ac; stroke-width: 1.5; } .t-i2c { fill: #e0f2f1; }
+    .f-btn { fill: #1f3d24; stroke: #81c784; stroke-width: 1.5; } .t-btn { fill: #e8f5e9; }
+    .f-pwr { fill: #5a1f24; stroke: #ef9a9a; stroke-width: 1.5; } .t-pwr { fill: #ffebee; }
+    .f-gnd { fill: #e6edf3; stroke: #e6edf3; stroke-width: 1.5; } .t-gnd { fill: #1b1b1d; }
+    .f-croc { fill: #4a4318; stroke: #f0cf65; stroke-width: 1.5; } .t-croc { fill: #fffde7; }
+    </style>
+  </defs>
+  <rect class="fond" x="0.5" y="0.5" width="559" height="1193" rx="12"/>
+  <text class="titre" x="24" y="40">Connecteur de bord, STeaMi V1c</text>
+  <text class="detail" x="24" y="66">Carte vue de face (côté écran), tournée d'un quart de tour :</text>
+  <text class="detail" x="24" y="86">les contacts se lisent de gauche à droite sur la carte, ici de haut en bas.</text>
+  <text class="entete" x="124" y="118">Contact</text>
+  <text class="entete" x="190" y="118">Fonctions</text>
+  <text class="entete" x="540" y="118" text-anchor="end">STM32WB55</text>
+  <path class="sep" d="M24 126 H536"/>
+
+  <!-- Corps de la carte, bord doré à droite de la bande -->
+  <rect class="carte" x="16" y="128" width="46" height="880" rx="6"/>
+  <text class="carte-txt" transform="translate(44 568) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
+
+  <g>
+    <rect class="zebre" x="104" y="128" width="448" height="30"/>
+    <rect class="or" x="66" y="135" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="150">P3</text>
+    <rect class="f-ana" x="190" y="132" width="96" height="22" rx="11"/>
+    <text class="puce-txt t-ana" x="238" y="148" text-anchor="middle">Analogique</text>
+    <rect class="f-gpio" x="292" y="132" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="317" y="148" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="148" text-anchor="end">PA2</text>
+  </g>
+  <g>
+    <rect class="f-ana" x="104" y="160" width="448" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="or" x="58" y="164" width="48" height="44" rx="6"/>
+    <circle class="trou" cx="82" cy="186" r="9"/>
+    <text class="nom" x="124" y="193">P0</text>
+    <rect class="f-ana" x="190" y="175" width="96" height="22" rx="11"/>
+    <text class="puce-txt t-ana" x="238" y="191" text-anchor="middle">Analogique</text>
+    <rect class="f-gpio" x="292" y="175" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="317" y="191" text-anchor="middle">GPIO</text>
+    <rect class="f-croc" x="348" y="175" width="134" height="22" rx="11"/>
+    <text class="puce-txt t-croc" x="415" y="191" text-anchor="middle">Pince crocodile</text>
+    <text class="mcu" x="540" y="191" text-anchor="end">PC4</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="214" width="448" height="30"/>
+    <rect class="or" x="66" y="221" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="236">P4</text>
+    <rect class="f-ana" x="190" y="218" width="96" height="22" rx="11"/>
+    <text class="puce-txt t-ana" x="238" y="234" text-anchor="middle">Analogique</text>
+    <rect class="f-gpio" x="292" y="218" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="317" y="234" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="234" text-anchor="end">PA4</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="251" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="266">P5</text>
+    <rect class="f-gpio" x="190" y="248" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="264" text-anchor="middle">GPIO</text>
+    <rect class="f-btn" x="246" y="248" width="157" height="22" rx="11"/>
+    <text class="puce-txt t-btn" x="324.5" y="264" text-anchor="middle">Bouton A (partagé)</text>
+    <text class="mcu" x="540" y="264" text-anchor="end">PA7</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="274" width="448" height="30"/>
+    <rect class="or" x="66" y="281" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="296">P6</text>
+    <rect class="f-gpio" x="190" y="278" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="294" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="294" text-anchor="end">PC3</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="311" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="326">P7</text>
+    <rect class="f-gpio" x="190" y="308" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="324" text-anchor="middle">GPIO</text>
+    <rect class="f-pwm" x="246" y="308" width="43" height="22" rx="11"/>
+    <text class="puce-txt t-pwm" x="267.5" y="324" text-anchor="middle">PWM</text>
+    <text class="mcu" x="540" y="324" text-anchor="end">PA9</text>
+  </g>
+  <g>
+    <rect class="f-ana" x="104" y="336" width="448" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="or" x="58" y="340" width="48" height="44" rx="6"/>
+    <circle class="trou" cx="82" cy="362" r="9"/>
+    <text class="nom" x="124" y="369">P1</text>
+    <rect class="f-ana" x="190" y="351" width="96" height="22" rx="11"/>
+    <text class="puce-txt t-ana" x="238" y="367" text-anchor="middle">Analogique</text>
+    <rect class="f-gpio" x="292" y="351" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="317" y="367" text-anchor="middle">GPIO</text>
+    <rect class="f-croc" x="348" y="351" width="134" height="22" rx="11"/>
+    <text class="puce-txt t-croc" x="415" y="367" text-anchor="middle">Pince crocodile</text>
+    <text class="mcu" x="540" y="367" text-anchor="end">PA5</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="397" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="412">P8</text>
+    <rect class="f-gpio" x="190" y="394" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="410" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="410" text-anchor="end">PA15</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="420" width="448" height="30"/>
+    <rect class="or" x="66" y="427" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="442">P9</text>
+    <rect class="f-gpio" x="190" y="424" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="440" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="440" text-anchor="end">PC2</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="457" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="472">P10</text>
+    <rect class="f-ana" x="190" y="454" width="96" height="22" rx="11"/>
+    <text class="puce-txt t-ana" x="238" y="470" text-anchor="middle">Analogique</text>
+    <rect class="f-gpio" x="292" y="454" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="317" y="470" text-anchor="middle">GPIO</text>
+    <rect class="f-pwm" x="348" y="454" width="43" height="22" rx="11"/>
+    <text class="puce-txt t-pwm" x="369.5" y="470" text-anchor="middle">PWM</text>
+    <text class="mcu" x="540" y="470" text-anchor="end">PA6</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="480" width="448" height="30"/>
+    <rect class="or" x="66" y="487" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="502">P11</text>
+    <rect class="f-gpio" x="190" y="484" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="500" text-anchor="middle">GPIO</text>
+    <rect class="f-pwm" x="246" y="484" width="43" height="22" rx="11"/>
+    <text class="puce-txt t-pwm" x="267.5" y="500" text-anchor="middle">PWM</text>
+    <rect class="f-btn" x="295" y="484" width="157" height="22" rx="11"/>
+    <text class="puce-txt t-btn" x="373.5" y="500" text-anchor="middle">Bouton B (partagé)</text>
+    <text class="mcu" x="540" y="500" text-anchor="end">PA8</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="517" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="532">P12</text>
+    <rect class="f-gpio" x="190" y="514" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="530" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="530" text-anchor="end">PC6</text>
+  </g>
+  <g>
+    <rect class="f-ana" x="104" y="542" width="448" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="or" x="58" y="546" width="48" height="44" rx="6"/>
+    <circle class="trou" cx="82" cy="568" r="9"/>
+    <text class="nom" x="124" y="575">P2</text>
+    <rect class="f-ana" x="190" y="557" width="96" height="22" rx="11"/>
+    <text class="puce-txt t-ana" x="238" y="573" text-anchor="middle">Analogique</text>
+    <rect class="f-gpio" x="292" y="557" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="317" y="573" text-anchor="middle">GPIO</text>
+    <rect class="f-croc" x="348" y="557" width="134" height="22" rx="11"/>
+    <text class="puce-txt t-croc" x="415" y="573" text-anchor="middle">Pince crocodile</text>
+    <text class="mcu" x="540" y="573" text-anchor="end">PC5</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="603" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="618">P13</text>
+    <rect class="f-gpio" x="190" y="600" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="616" text-anchor="middle">GPIO</text>
+    <rect class="f-spi" x="246" y="600" width="81" height="22" rx="11"/>
+    <text class="puce-txt t-spi" x="286.5" y="616" text-anchor="middle">SPI2 SCK</text>
+    <text class="mcu" x="540" y="616" text-anchor="end">PB13</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="626" width="448" height="30"/>
+    <rect class="or" x="66" y="633" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="648">P14</text>
+    <rect class="f-gpio" x="190" y="630" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="646" text-anchor="middle">GPIO</text>
+    <rect class="f-spi" x="246" y="630" width="88" height="22" rx="11"/>
+    <text class="puce-txt t-spi" x="290" y="646" text-anchor="middle">SPI2 MISO</text>
+    <text class="mcu" x="540" y="646" text-anchor="end">PB14</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="663" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="678">P15</text>
+    <rect class="f-gpio" x="190" y="660" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="676" text-anchor="middle">GPIO</text>
+    <rect class="f-spi" x="246" y="660" width="88" height="22" rx="11"/>
+    <text class="puce-txt t-spi" x="290" y="676" text-anchor="middle">SPI2 MOSI</text>
+    <text class="mcu" x="540" y="676" text-anchor="end">PB15</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="686" width="448" height="30"/>
+    <rect class="or" x="66" y="693" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="708">P16</text>
+    <rect class="f-gpio" x="190" y="690" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="706" text-anchor="middle">GPIO</text>
+    <text class="mcu" x="540" y="706" text-anchor="end">PE4</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="723" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="738">3V3</text>
+    <rect class="f-pwr" x="190" y="720" width="157" height="22" rx="11"/>
+    <text class="puce-txt t-pwr" x="268.5" y="736" text-anchor="middle">Alimentation 3,3 V</text>
+  </g>
+  <g>
+    <rect class="f-pwr" x="104" y="748" width="448" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="or" x="58" y="752" width="48" height="44" rx="6"/>
+    <circle class="trou" cx="82" cy="774" r="9"/>
+    <text class="nom" x="124" y="781">3V3</text>
+    <rect class="f-pwr" x="190" y="763" width="157" height="22" rx="11"/>
+    <text class="puce-txt t-pwr" x="268.5" y="779" text-anchor="middle">Alimentation 3,3 V</text>
+    <rect class="f-croc" x="353" y="763" width="134" height="22" rx="11"/>
+    <text class="puce-txt t-croc" x="420" y="779" text-anchor="middle">Pince crocodile</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="809" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="824">3V3</text>
+    <rect class="f-pwr" x="190" y="806" width="157" height="22" rx="11"/>
+    <text class="puce-txt t-pwr" x="268.5" y="822" text-anchor="middle">Alimentation 3,3 V</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="832" width="448" height="30"/>
+    <rect class="or" x="66" y="839" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="854">P19</text>
+    <rect class="f-gpio" x="190" y="836" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="852" text-anchor="middle">GPIO</text>
+    <rect class="f-i2c" x="246" y="836" width="81" height="22" rx="11"/>
+    <text class="puce-txt t-i2c" x="286.5" y="852" text-anchor="middle">I2C3 SCL</text>
+    <text class="mcu" x="540" y="852" text-anchor="end">PC0</text>
+  </g>
+  <g>
+    <rect class="or" x="66" y="869" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="884">P20</text>
+    <rect class="f-gpio" x="190" y="866" width="50" height="22" rx="11"/>
+    <text class="puce-txt t-gpio" x="215" y="882" text-anchor="middle">GPIO</text>
+    <rect class="f-i2c" x="246" y="866" width="81" height="22" rx="11"/>
+    <text class="puce-txt t-i2c" x="286.5" y="882" text-anchor="middle">I2C3 SDA</text>
+    <text class="mcu" x="540" y="882" text-anchor="end">PC1</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="892" width="448" height="30"/>
+    <rect class="or" x="66" y="899" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="914">GND</text>
+    <rect class="f-gnd" x="190" y="896" width="58" height="22" rx="11"/>
+    <text class="puce-txt t-gnd" x="219" y="912" text-anchor="middle">Masse</text>
+  </g>
+  <g>
+    <rect class="f-gnd" x="104" y="924" width="448" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="or" x="58" y="928" width="48" height="44" rx="6"/>
+    <circle class="trou" cx="82" cy="950" r="9"/>
+    <text class="nom" x="124" y="957">GND</text>
+    <rect class="f-gnd" x="190" y="939" width="58" height="22" rx="11"/>
+    <text class="puce-txt t-gnd" x="219" y="955" text-anchor="middle">Masse</text>
+    <rect class="f-croc" x="254" y="939" width="134" height="22" rx="11"/>
+    <text class="puce-txt t-croc" x="321" y="955" text-anchor="middle">Pince crocodile</text>
+  </g>
+  <g>
+    <rect class="zebre" x="104" y="978" width="448" height="30"/>
+    <rect class="or" x="66" y="985" width="40" height="16" rx="3"/>
+    <text class="nom" x="124" y="1000">GND</text>
+    <rect class="f-gnd" x="190" y="982" width="58" height="22" rx="11"/>
+    <text class="puce-txt t-gnd" x="219" y="998" text-anchor="middle">Masse</text>
+  </g>
+
+  <path class="sep" d="M24 1024 H536"/>
+  <text class="entete" x="24" y="1054">Légende</text>
+  <rect class="f-ana" x="24" y="1070" width="96" height="22" rx="11"/><text class="puce-txt t-ana" x="72" y="1085" text-anchor="middle">Analogique</text>
+  <rect class="f-gpio" x="128" y="1070" width="50" height="22" rx="11"/><text class="puce-txt t-gpio" x="153" y="1085" text-anchor="middle">GPIO</text>
+  <rect class="f-pwm" x="186" y="1070" width="43" height="22" rx="11"/><text class="puce-txt t-pwm" x="207.5" y="1085" text-anchor="middle">PWM</text>
+  <rect class="f-spi" x="237" y="1070" width="50" height="22" rx="11"/><text class="puce-txt t-spi" x="262" y="1085" text-anchor="middle">SPI2</text>
+  <rect class="f-i2c" x="295" y="1070" width="50" height="22" rx="11"/><text class="puce-txt t-i2c" x="320" y="1085" text-anchor="middle">I2C3</text>
+  <rect class="f-btn" x="353" y="1070" width="126" height="22" rx="11"/><text class="puce-txt t-btn" x="416" y="1085" text-anchor="middle">Bouton partagé</text>
+  <rect class="f-pwr" x="24" y="1102" width="157" height="22" rx="11"/><text class="puce-txt t-pwr" x="102.5" y="1117" text-anchor="middle">Alimentation 3,3 V</text>
+  <rect class="f-gnd" x="189" y="1102" width="58" height="22" rx="11"/><text class="puce-txt t-gnd" x="218" y="1117" text-anchor="middle">Masse</text>
+  <rect class="f-croc" x="255" y="1102" width="134" height="22" rx="11"/><text class="puce-txt t-croc" x="322" y="1117" text-anchor="middle">Pince crocodile</text>
+  <text class="detail" x="24" y="1158">Contacts fins : P17 et P18 (3V3), P21 et P22 (GND).</text>
+  <text class="alerte-txt" x="24" y="1180">Ne jamais relier 3V3 et GND.</text>
+</svg>

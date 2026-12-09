@@ -1,0 +1,379 @@
+{
+  "source": "docs/hardware/pin-mapping/edge-connector.md",
+  "ordre": [
+    "P3",
+    "P0",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P1",
+    "P8",
+    "P9",
+    "P10",
+    "P11",
+    "P12",
+    "P2",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "3V3",
+    "P18",
+    "P19",
+    "P20",
+    "P21",
+    "GND",
+    "P22"
+  ],
+  "contacts": [
+    {
+      "id": "P3",
+      "signal": "ANALOG01_EDGE",
+      "mcu": "PA2",
+      "croc": false,
+      "fonctions": [
+        "Analogique",
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "ana",
+      "role": "Entrée analogique ou GPIO"
+    },
+    {
+      "id": "P0",
+      "signal": "ANALOG02_EDGE",
+      "mcu": "PC4",
+      "croc": true,
+      "fonctions": [
+        "Analogique",
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "ana",
+      "role": "Entrée analogique ou GPIO"
+    },
+    {
+      "id": "P4",
+      "signal": "ANALOG03_EDGE",
+      "mcu": "PA4",
+      "croc": false,
+      "fonctions": [
+        "Analogique",
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "ana",
+      "role": "Entrée analogique ou GPIO"
+    },
+    {
+      "id": "P5",
+      "signal": "GPIO1_EDGE_BOUTON_A",
+      "mcu": "PA7",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": "A",
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique, partagé avec le bouton A de la carte"
+    },
+    {
+      "id": "P6",
+      "signal": "GPIO2_EDGE",
+      "mcu": "PC3",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique"
+    },
+    {
+      "id": "P7",
+      "signal": "GPIO3_EDGE",
+      "mcu": "PA9",
+      "croc": false,
+      "fonctions": [
+        "GPIO",
+        "PWM"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique, PWM"
+    },
+    {
+      "id": "P1",
+      "signal": "ANALOG04_EDGE",
+      "mcu": "PA5",
+      "croc": true,
+      "fonctions": [
+        "Analogique",
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "ana",
+      "role": "Entrée analogique ou GPIO"
+    },
+    {
+      "id": "P8",
+      "signal": "GPIO4_EDGE",
+      "mcu": "PA15",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique"
+    },
+    {
+      "id": "P9",
+      "signal": "GPIO5_EDGE",
+      "mcu": "PC2",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique"
+    },
+    {
+      "id": "P10",
+      "signal": "ANALOG05_EDGE",
+      "mcu": "PA6",
+      "croc": false,
+      "fonctions": [
+        "Analogique",
+        "GPIO",
+        "PWM"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "ana",
+      "role": "Entrée analogique ou GPIO, PWM"
+    },
+    {
+      "id": "P11",
+      "signal": "GPIO6_EDGE_BOUTON_B",
+      "mcu": "PA8",
+      "croc": false,
+      "fonctions": [
+        "GPIO",
+        "PWM"
+      ],
+      "bouton": "B",
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique, PWM, partagé avec le bouton B de la carte"
+    },
+    {
+      "id": "P12",
+      "signal": "GPIO7_EDGE",
+      "mcu": "PC6",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique"
+    },
+    {
+      "id": "P2",
+      "signal": "ANALOG06_EDGE",
+      "mcu": "PC5",
+      "croc": true,
+      "fonctions": [
+        "Analogique",
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "ana",
+      "role": "Entrée analogique ou GPIO"
+    },
+    {
+      "id": "P13",
+      "signal": "SPI2_SCK_EDGE",
+      "mcu": "PB13",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": "SPI2",
+      "ligne": "SCK",
+      "type": "spi",
+      "role": "GPIO ou bus SPI2 (horloge SCK)"
+    },
+    {
+      "id": "P14",
+      "signal": "SPI2_MISO_EDGE",
+      "mcu": "PB14",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": "SPI2",
+      "ligne": "MISO",
+      "type": "spi",
+      "role": "GPIO ou bus SPI2 (MISO)"
+    },
+    {
+      "id": "P15",
+      "signal": "SPI2_MOSI_EDGE",
+      "mcu": "PB15",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": "SPI2",
+      "ligne": "MOSI",
+      "type": "spi",
+      "role": "GPIO ou bus SPI2 (MOSI)"
+    },
+    {
+      "id": "P16",
+      "signal": "GPIO8_EDGE",
+      "mcu": "PE4",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gpio",
+      "role": "GPIO numérique"
+    },
+    {
+      "id": "P17",
+      "signal": "3V3",
+      "mcu": "",
+      "croc": false,
+      "fonctions": [],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "pwr",
+      "role": "Alimentation 3,3 V"
+    },
+    {
+      "id": "3V3",
+      "signal": "3V3",
+      "mcu": "",
+      "croc": true,
+      "fonctions": [],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "pwr",
+      "role": "Alimentation 3,3 V"
+    },
+    {
+      "id": "P18",
+      "signal": "3V3",
+      "mcu": "",
+      "croc": false,
+      "fonctions": [],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "pwr",
+      "role": "Alimentation 3,3 V"
+    },
+    {
+      "id": "P19",
+      "signal": "I2C3_SCL_EDGE",
+      "mcu": "PC0",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": "I2C3",
+      "ligne": "SCL",
+      "type": "i2c",
+      "role": "GPIO ou bus I2C3 (horloge SCL), partagé avec les ports I2C J3 et J4"
+    },
+    {
+      "id": "P20",
+      "signal": "I2C3_SDA_EDGE",
+      "mcu": "PC1",
+      "croc": false,
+      "fonctions": [
+        "GPIO"
+      ],
+      "bouton": null,
+      "bus": "I2C3",
+      "ligne": "SDA",
+      "type": "i2c",
+      "role": "GPIO ou bus I2C3 (données SDA), partagé avec les ports I2C J3 et J4"
+    },
+    {
+      "id": "P21",
+      "signal": "GND",
+      "mcu": "",
+      "croc": false,
+      "fonctions": [],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gnd",
+      "role": "Masse (GND)"
+    },
+    {
+      "id": "GND",
+      "signal": "GND",
+      "mcu": "",
+      "croc": true,
+      "fonctions": [],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gnd",
+      "role": "Masse (GND)"
+    },
+    {
+      "id": "P22",
+      "signal": "GND",
+      "mcu": "",
+      "croc": false,
+      "fonctions": [],
+      "bouton": null,
+      "bus": null,
+      "ligne": null,
+      "type": "gnd",
+      "role": "Masse (GND)"
+    }
+  ]
+}

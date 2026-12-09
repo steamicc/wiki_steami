@@ -5,6 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "npm run prebuild && docusaurus start",
+    "brochage": "node scripts/brochage-edge.mjs",
     "prebuild": "bash scripts/fetch-examples.sh && bash scripts/fetch-arduino-examples.sh && bash scripts/fetch-arduino-examples.sh sample && bash scripts/fetch-micropython-sample.sh && bash scripts/fetch-firmwares.sh && node scripts/croquis-ble.mjs && node scripts/parite.mjs",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
