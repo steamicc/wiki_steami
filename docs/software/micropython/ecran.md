@@ -130,7 +130,7 @@ L'exemple [drawing_demo.py](./exemples/steami-screen#drawing) dessine la même s
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Nord en haut, Lundi et Ete qui se chevauchent au-dessus de 23° C en grand, Sud en bas](/img/software/micropython/jumelles/ecran-texte-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Nord en haut, Lundi et Ete au-dessus de 23° C en grand, Sud en bas](/img/software/micropython/jumelles/ecran-texte-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -317,7 +317,7 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Pression en titre, 1003 au-dessus d'un graphe gradué 950, 1k et 1050 dont les graduations débordent à gauche, une courbe plate, WSEN-PADS en bas](/img/software/micropython/jumelles/ecran-graphe-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Pression en titre, 1003 au-dessus d'un graphe gradué 1050, 1k et 950 à l'intérieur du cadre, une courbe plate, WSEN-PADS en bas](/img/software/micropython/jumelles/ecran-graphe-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -346,7 +346,7 @@ Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, a
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Menu en titre, Temperature surligné avec une flèche et coupé à droite, puis Humidite, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Menu en titre, Temp. surligné avec une flèche, puis Humidite, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1b.png)
 
 </Release>
 <Release releases="v1c">
