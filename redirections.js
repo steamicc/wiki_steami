@@ -54,4 +54,5 @@ module.exports = [
     from: '/docs/hardware/pin-mapping/buttons',
     to: '/docs/hardware/main-components/buttons-audio',
   },
+  { from: '/docs/hardware/pin-mapping/leds', to: '/docs/hardware/main-components/leds' },
 ];
