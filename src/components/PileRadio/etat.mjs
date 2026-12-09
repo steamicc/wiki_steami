@@ -49,7 +49,7 @@ export const ETAT_INITIAL_PILE = Object.freeze({
 
 // Le bouton n'existe que sous les exemples Bluetooth : ceux de la
 // bibliothèque (ids BLE/…) et les croquis du sample qui incluent
-// STM32duinoBLE.h, dont la liste (ids « page/exemple ») est générée par
+// STM32duinoBLE.h ou SteamiRadio.h, dont la liste (ids « page/exemple ») est générée par
 // scripts/croquis-ble.mjs dans src/data/croquis-ble.json.
 export function pileRadioVisible(id, source = 'bibliotheque', croquisBle = []) {
   if (typeof id !== 'string') return false;
