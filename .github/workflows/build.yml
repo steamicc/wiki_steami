@@ -97,6 +97,16 @@ jobs:
           EXIGER_BUILD: '1'
         run: node --test scripts/redirections-build.test.mjs
 
+      # Aucun lien interne relatif (./…, ../…) dans les bundles JS ni le HTML :
+      # le site, servi avec « / » final, le résout autrement que la vérification
+      # des liens de Docusaurus, et il mène alors à une 404. Un lien vers le
+      # fichier .md devient une adresse absolue au build.
+      - name: Test des liens relatifs
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          EXIGER_BUILD: '1'
+        run: node --test scripts/liens-relatifs-build.test.mjs
+
       # Données du sélecteur MicroPython | Arduino | Blocs (src/data/jumelles.json, écrit
       # par le prebuild) : chaque jumelle et chaque ancre existent dans build/.
       # Le test est sauté dans test:js (build/ et jumelles.json absents à ce
