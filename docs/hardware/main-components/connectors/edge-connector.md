@@ -52,24 +52,7 @@ Toutes les entrées et sorties du connecteur fonctionnent en **3,3 V** : ne jama
 - **P7 et P11** produisent leur PWM avec le compteur **TIM1**, qui sert aussi au **buzzer** (PA11) : un son et une sortie PWM sur ces broches se partagent sa fréquence. **P10**, sur TIM16, n'a pas ce partage : c'est la broche à préférer pour un servomoteur ou un PWM régulier.
 - **P19 et P20** forment le bus I2C3, le même que celui du connecteur [STEMMA QT/Qwiic](./stemma-qwiic.md) : un module branché sur l'un se voit aussi sur l'autre, à la même adresse.
 
-## Bus SPI externe
-
-| Signal               | Pin STM32WB55 |
-| -------------------- | ------------- |
-| SPI2_SCK_EDGE (P13)  | PB13          |
-| SPI2_MISO_EDGE (P14) | PB14          |
-| SPI2_MOSI_EDGE (P15) | PB15          |
-
-## Schéma détaillé
-
-Le schéma suivant ajoute le signal du schéma électrique et la broche du STM32WB55 de chaque contact. Les mêmes informations sont dans les tableaux de [Pin Mapping : Edge connector](../../pin-mapping/edge-connector.md).
-
-<FigureBrochage
-  clair="/img/diagrams/edge-connector.svg"
-  alt="Connecteur edge de la STeaMi V1c : les 25 contacts de gauche à droite avec la broche du STM32WB55, les fonctions et le signal du schéma électrique de chacun. Entrées analogiques sur P0 à P4 et P10, SPI2 sur P13 à P15, I2C3 sur P19 et P20, boutons A et B sur P5 et P11, anneaux pour pince crocodile sur P0, P1, P2, 3V3 et GND."
-  resume="Contacts, broches du STM32WB55, fonctions et signaux."
-  largeurMax={720}
-/>
+Les noms des signaux du schéma électrique (`ANALOG02_EDGE`, `SPI2_SCK_EDGE`…) et le schéma détaillé du connecteur sont dans [Pin Mapping : Edge connector](../../pin-mapping/edge-connector.md).
 
 ## Selon la release
 
