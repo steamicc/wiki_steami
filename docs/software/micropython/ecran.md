@@ -505,7 +505,7 @@ Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327).
 
 **À l'écran** :
 
-![Photo de l'écran rond d'une V1c : Palette en titre, une grille de 16 cases numérotées de 0 à 15, du noir et des gris aux couleurs vives](/img/software/micropython/jumelles/ecran-palette-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Palette en titre, une grille de 16 cases numérotées de 0 à 15, du noir et des gris aux couleurs vives](/img/software/micropython/jumelles/ecran-palette-v1c.png)
 
 Créer l'objet ne touche ni aux broches ni au bus : `init()` démarre l'écran et l'efface. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `rect`, `fill_rect`, `text`, `blit`, et toutes les méthodes de `display.framebuf`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont les indices de la palette, de 0 à 15, et non des triplets : ce programme les affiche toutes. `text()` écrit avec la police de 8 × 8 pixels de `framebuf`, sans accents. `power_off()` et `power_on()` éteignent et rallument l'écran ; le rétroéclairage reste toujours allumé. Ce programme est expliqué dans [Exemples GC9A01](./exemples/gc9a01#color_palette).
 
