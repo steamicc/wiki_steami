@@ -44,9 +44,22 @@ Ce programme écoute pendant 5 secondes, puis écrit dans la console chaque appa
 
 Un signal proche de -40 dBm signale un appareil tout près ; vers -90 dBm, l'appareil est loin ou derrière un obstacle.
 
-### Essayer sans deuxième carte {#essayer-sans-deuxieme-carte}
+### Essayer sans deuxième carte : le mode multicarte {#essayer-sans-deuxieme-carte}
 
-Dans le [simulateur](/docs/software/blocs/outils/simulateur), une carte simulée entend les cartes STeaMi simulées des autres onglets du navigateur. Pour essayer un échange entre deux cartes, ouvrir deux éditeurs STeaMi, dans deux onglets, ou côte à côte sur la [page à deux éditeurs](https://vittascience.steami.cc/multi/?iframe1=steami&iframe2=steami&simu=1). Assembler un programme dans chacun, puis lancer les deux simulateurs.
+Dans le [simulateur](/docs/software/blocs/outils/simulateur), une carte simulée entend les cartes STeaMi simulées des autres éditeurs ouverts dans le même navigateur. Le **mode multicarte** s'appuie sur cette propriété pour essayer un échange entre deux cartes sans en avoir deux.
+
+La [page à deux éditeurs](https://vittascience.steami.cc/multi/?iframe1=steami&iframe2=steami&simu=1) place deux éditeurs STeaMi côte à côte, chacun avec son programme et sa carte simulée. Le lien **Un seul éditeur**, en haut de la page, revient à un éditeur seul.
+
+![Page à deux éditeurs : en haut, STeaMi : deux éditeurs et Deux cartes simulées côte à côte, qui se parlent par steami.Radio ; dessous, deux éditeurs STeaMi, chacun avec le bouton Téléverser et une carte STeaMi V1c simulée](/img/software/blocs/multicarte-deux-editeurs.png)
+
+Pour essayer un échange :
+
+1. Ouvrir la page à deux éditeurs.
+2. Dans l'éditeur de gauche, assembler le programme de la carte qui annonce (par exemple **annoncer le nom … et la valeur …** avec une mesure, dans une boucle).
+3. Dans l'éditeur de droite, assembler le programme de la carte qui écoute (**démarrer l'écoute Bluetooth**, puis **valeur reçue de …** affichée sur l'écran).
+4. Lancer les deux simulateurs avec leur bouton vert.
+
+La carte de droite affiche alors les valeurs annoncées par celle de gauche. Le même échange marche entre deux éditeurs STeaMi ouverts dans deux onglets du même navigateur. Chaque éditeur garde son bouton **Téléverser** : une fois les deux programmes au point, chacun s'envoie sur sa propre carte.
 
 Les cartes simulées n'ont pas de distance entre elles : la force du signal y vaut toujours -60 dBm. Les activités qui mesurent une proximité s'essaient donc sur de vraies cartes.
 
