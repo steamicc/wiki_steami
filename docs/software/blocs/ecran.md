@@ -44,7 +44,7 @@ Le bloc **écrire le texte … (pixels de l'écran)** et le bloc **convertir …
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cercle, un carré, une ligne horizontale et un triangle, centrés](/img/software/blocs/ecran-formes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -63,7 +63,7 @@ D'autres blocs tracent un arc et mettent un pixel à l'état allumé ou éteint.
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Bonjour écrit à gauche du centre](/img/software/blocs/ecran-texte-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Bonjour écrit en blanc, à gauche du centre](/img/software/blocs/ecran-texte-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -94,7 +94,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Distance en titre, 161 mm au centre, une barre remplie au tiers en bas](/img/software/blocs/ecran-titre-valeur-barre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Distance en titre, 117 mm au centre, une barre remplie au quart en bas](/img/software/blocs/ecran-titre-valeur-barre-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -113,7 +113,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -130,7 +130,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Humidité en titre, un arc de jauge rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -147,7 +147,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -166,7 +166,7 @@ Le rang choisi commence à 1 :
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Menu en titre, puis Mesurer, Afficher surligné avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -187,7 +187,7 @@ Le rang choisi commence à 1 :
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles à 10 h 10 et la trotteuse sur 6](/img/software/blocs/ecran-montre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles grises à 10 h 10 et la trotteuse sur 6](/img/software/blocs/ecran-montre-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -206,7 +206,7 @@ Six expressions : heureux, triste, surpris, endormi, en colère et amoureux, en 
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un visage souriant en gros pixels](/img/software/blocs/ecran-visage-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un visage souriant en gros pixels gris clair](/img/software/blocs/ecran-visage-v1c.png)
 
 </Release>
 </ReleaseTabs>
