@@ -5,6 +5,7 @@ description: Identifier sa version de carte STeaMi (V1a, V1b ou V1c) en un coup 
 ---
 
 import TOCInline from '@theme/TOCInline';
+import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
 # Révisions de la carte
 
@@ -21,17 +22,17 @@ Dans le reste du wiki, seules les sections qui diffèrent sont présentées en o
 Deux repères suffisent le plus souvent : le **port USB** tout en haut de la carte (**USB-C** sur la V1c, **micro-USB** sur les V1a et V1b) et la **couleur du circuit imprimé**.
 
 <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1.25rem 0 1.5rem' }}>
-  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '185px' }}>
+  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>
     <img src="/img/hardware/steami-v1c-front.png" alt="Carte STeaMi V1c : circuit imprimé noir, connecteur USB-C et écran TFT couleur" loading="lazy" style={{ width: '165px', height: 'auto' }} />
-    <figcaption><strong>V1c</strong><br />USB-C · écran couleur · PCB noir</figcaption>
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />USB-C · écran couleur · PCB noir</figcaption>
   </figure>
-  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '185px' }}>
+  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>
     <img src="/img/hardware/steami-v1b-front.png" alt="Carte STeaMi V1b de série : circuit imprimé noir, connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '165px', height: 'auto' }} />
-    <figcaption><strong>V1b (série)</strong><br />micro-USB · monochrome · PCB noir</figcaption>
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1b (série)</strong><br />micro-USB · monochrome · PCB noir</figcaption>
   </figure>
-  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '185px' }}>
+  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>
     <img src="/img/hardware/steami-front.png" alt="Carte STeaMi au circuit imprimé vert (V1a ou prototype V1b) : connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '165px', height: 'auto' }} />
-    <figcaption><strong>V1a (ou proto V1b)</strong><br />micro-USB · monochrome · PCB vert</figcaption>
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1a (ou proto V1b)</strong><br />micro-USB · monochrome · PCB vert</figcaption>
   </figure>
 </div>
 
@@ -157,6 +158,8 @@ Le schéma comporte aussi, sur les trois releases, une LED verte LED1 (150060VS7
 ## Releases et indices du schéma
 
 Chaque release correspond à une série d'indices du schéma. Les premiers indices de chaque série ont servi à fabriquer quelques prototypes ; l'indice final est celui des cartes diffusées : **A1** pour la V1a, **B1** pour la V1b et **C1** pour la V1c.
+
+<DiagrammeCliquable src="/img/diagrams/frise-revisions.svg" width={420} height={798} alt="Frise des six indices de conception : A (V1a, prototype, 19/08/2021, 5 cartes), A1 (V1a, série, 02/02/2022, 50 cartes), B (V1b, prototype, 06/02/2024, 5 cartes), B1 (V1b, série, 27/06/2024, 100 cartes, circuit imprimé noir), C (V1c, prototype, 17/07/2025, 5 cartes, écran couleur et USB-C), C1 (V1c, série, 400 cartes, variante de nomenclature de C)" />
 
 | Indice | Release | Rôle      | Cartes fabriquées | Date du cartouche | Description du cartouche                                                   | Fichiers disponibles                                                                                                                       |
 | ------ | ------- | --------- | ----------------- | ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
