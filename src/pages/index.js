@@ -247,9 +247,9 @@ function CarteUsage({ item }) {
 }
 
 function VisuelRepere({ type }) {
-  const dessus = useBaseUrl('/img/software/carte-v1c-dessus.webp');
-  const v1b = useBaseUrl('/img/accueil/carte-v1b-haut.webp');
-  const v1c = useBaseUrl('/img/accueil/carte-v1c-haut.webp');
+  const dessus = useBaseUrl('/img/accueil/carte-v1c.svg');
+  const v1b = useBaseUrl('/img/accueil/carte-v1b-haut.svg');
+  const v1c = useBaseUrl('/img/accueil/carte-v1c-haut.svg');
 
   if (type === 'versions') {
     return (
@@ -258,9 +258,9 @@ function VisuelRepere({ type }) {
           <span className={styles.version}>
             <img
               src={v1b}
-              width="360"
-              height="329"
-              alt="Partie ronde d’une carte STeaMi V1b vue de dessus, écran éteint"
+              width="420"
+              height="307"
+              alt="Dessin du haut d’une carte STeaMi V1b : port micro-USB et écran monochrome"
               loading="lazy"
             />
             <span className={styles.etiquetteVersion}>V1b</span>
@@ -268,9 +268,9 @@ function VisuelRepere({ type }) {
           <span className={styles.version}>
             <img
               src={v1c}
-              width="360"
-              height="325"
-              alt="Partie ronde d’une carte STeaMi V1c vue de dessus, écran éteint"
+              width="420"
+              height="307"
+              alt="Dessin du haut d’une carte STeaMi V1c : port USB-C et écran couleur"
               loading="lazy"
             />
             <span className={styles.etiquetteVersion}>V1c</span>
@@ -285,12 +285,12 @@ function VisuelRepere({ type }) {
     <span className={styles.cadreRepere}>
       <img
         src={dessus}
-        width="617"
-        height="900"
+        width="600"
+        height="600"
         alt={
           haut
-            ? 'Partie ronde d’une carte STeaMi V1c vue de dessus, avec l’écran, les plots et les capteurs'
-            : 'Bas d’une carte STeaMi V1c vue de dessus : boutons, LED RVB et connecteur doré de type micro:bit'
+            ? 'Dessin du haut de la carte STeaMi V1c : écran rond, pastilles crocodile, connecteurs Jacdac et capteurs'
+            : 'Dessin du bas de la carte STeaMi V1c : boutons, LED RGB et connecteur micro:bit doré'
         }
         className={haut ? styles.photoHaut : styles.photoBas}
         loading="lazy"
