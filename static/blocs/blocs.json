@@ -20,7 +20,7 @@
   "activites/calibration-temperature": {
     "page": "software/blocs/activites/calibration.md",
     "source": "main-vittascience.py",
-    "empreinte": "b6c4268092d8d219c291978eb74b2eccbf86a7a8ca2472ab959dde635f185bbd",
+    "empreinte": "db744cdb1122e2c2c8c332e667d431a0290acb5738442bf2dba5e8ce51491ec4",
     "interfaces": "574229a1461219c82898715006af66b1a46e708e"
   },
   "activites/calibration-verifier-cap": {
