@@ -1,7 +1,7 @@
 ---
 title: Bluetooth Low Energy
 sidebar_position: 1
-description: "Le Bluetooth avec les blocs de la carte STeaMi : blocs Radio entre cartes, recherche d'appareils voisins et liaison avec un téléphone."
+description: "Le Bluetooth avec les blocs de la carte STeaMi : blocs Radio entre cartes, recherche d'appareils voisins, thermomètre Bluetooth et liaison avec un téléphone."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -10,9 +10,10 @@ import TOCInline from '@theme/TOCInline';
 
 <TOCInline toc={toc} />
 
-Les blocs de **Communication › Bluetooth** servent à deux choses différentes :
+Les blocs de **Communication › Bluetooth** servent à trois choses différentes :
 
 - [**Bluetooth entre cartes**](#bluetooth-entre-cartes) : les blocs Radio. La carte annonce un nom et une valeur, et elle écoute les annonces des autres cartes, sans connexion. Des cartes s'échangent ainsi des mesures.
+- [**Thermomètre Bluetooth**](#thermometre-bluetooth) : la carte se présente comme un thermomètre standard. Un téléphone s'y connecte et lit la température, sans application dédiée.
 - [**Liaison avec un téléphone**](#liaison-avec-un-telephone) : les blocs **[Bluetooth] envoyer des données** et **[Bluetooth] si message reçu**. Un téléphone ou un ordinateur se connecte à la carte et échange des textes avec elle, comme sur une liaison série.
 
 ## La pile radio
@@ -71,7 +72,28 @@ Les cartes simulées n'ont pas de distance entre elles : la force du signal y va
 - **16 appareils au plus** : la carte retient 16 appareils. Dans une salle pleine d'appareils Bluetooth, les appareils sans nom sortent les premiers.
 - **3 secondes de silence** : un appareil muet depuis 3 s est oublié. Sa valeur et la force de son signal valent alors `None`, et il sort de la liste des appareils entendus.
 - **Pas de connexion** : les blocs Radio n'ouvrent pas de connexion GATT, et une annonce n'a pas d'accusé de réception. Une annonce perdue est remplacée par la suivante.
-- **Pas avec la liaison téléphone** : les blocs Radio et les blocs de la [liaison avec un téléphone](#liaison-avec-un-telephone) prennent chacun la main sur les événements Bluetooth de la carte. Un même programme utilise les uns ou les autres, pas les deux.
+- **Pas avec la liaison téléphone ni le thermomètre** : les blocs Radio, le [thermomètre Bluetooth](#thermometre-bluetooth) et les blocs de la [liaison avec un téléphone](#liaison-avec-un-telephone) prennent chacun la main sur les événements Bluetooth de la carte. Un même programme utilise l'un des trois, pas plusieurs.
+
+## Thermomètre Bluetooth {#thermometre-bluetooth}
+
+**publier la température … comme thermomètre Bluetooth** présente la carte comme un thermomètre : elle annonce le service standard Environmental Sensing (`0x181A`), dont la caractéristique Temperature (`0x2A6E`) contient la température en centièmes de degré. Au premier passage, le bloc démarre l'annonce ; aux suivants, il met la valeur à jour. Il se place donc dans une boucle.
+
+<Blocs sample="communication/ble-temperature" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment publier la température (°C) comme thermomètre Bluetooth et attendre 1000 millisecondes" />
+
+La carte s'annonce sous le nom `STeaMi-` suivi de 4 caractères tirés de son adresse, le même que **nom Bluetooth de la carte**. Pour lire la valeur depuis un téléphone :
+
+1. Ouvrir une application de test Bluetooth, par exemple nRF Connect ou LightBlue.
+2. Chercher les appareils et se connecter à `STeaMi-…`.
+3. Ouvrir le service **Environmental Sensing**, puis lire la caractéristique **Temperature**.
+
+L'application affiche un entier en centièmes de degré : `2615` vaut 26,15 °C. Certaines applications le convertissent d'elles-mêmes en degrés.
+
+Limites du bloc :
+
+- **Un appareil à la fois** : un seul téléphone se connecte. L'annonce reprend après sa déconnexion.
+- **Lecture seulement** : le téléphone lit la valeur quand il la demande ; la carte ne la lui envoie pas d'elle-même.
+- **La radio pour lui seul** : ni les blocs Radio ni la liaison avec un téléphone dans le même programme.
+- **Valeur absente** : une mesure manquante (`nan`, capteur qui ne répond pas) est ignorée et l'ancienne valeur reste.
 
 ## Liaison avec un téléphone {#liaison-avec-un-telephone}
 
@@ -89,4 +111,4 @@ Le bloc d'envoi attend une seconde avant chaque message. Pour lire les messages,
 
 ## Aller plus loin
 
-Les [activités Bluetooth en blocs](/docs/software/blocs/activites/bluetooth) font communiquer plusieurs cartes : balise, détecteur de proximité, réseau de cartes, chaînes capteur, relais et actionneur. Les services standard (comme un thermomètre Bluetooth) et les connexions entre cartes se programment en MicroPython : voir [Aller plus loin](/docs/software/micropython/communication/bluetooth#aller-plus-loin) et les [activités Bluetooth en MicroPython](/docs/software/micropython/activites/bluetooth).
+Les [activités Bluetooth en blocs](/docs/software/blocs/activites/bluetooth) font communiquer plusieurs cartes : balise, détecteur de proximité, réseau de cartes, chaînes capteur, relais et actionneur. Les autres services standard, l'envoi automatique d'une valeur à un téléphone abonné et les connexions entre cartes se programment en MicroPython : voir [Aller plus loin](/docs/software/micropython/communication/bluetooth#aller-plus-loin) et les [activités Bluetooth en MicroPython](/docs/software/micropython/activites/bluetooth).
