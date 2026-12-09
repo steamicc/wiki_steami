@@ -11,7 +11,7 @@ La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés d
 
 Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Ils supposent l'Arduino IDE configuré comme indiqué dans [Installer l'Arduino IDE](./outils/arduino-ide).
 
-Les trois croquis de cette page sont repris dans le dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), qui les compile pour la STeaMi et les republie sous licence GPL-3.0.
+Les croquis de cette page sont repris dans le dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), qui les compile pour la STeaMi et les republie sous licence GPL-3.0.
 
 ## Noms des broches
 
@@ -66,6 +66,28 @@ Un bouton appuyé relie sa broche à la masse : la lecture donne `LOW`. Il faut 
 <EssayerExemple id="io/jouer-son" source="sample" />
 
 Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, séparés par des `delay()` un peu plus longs que chaque note.
+
+## Afficher la température à l'écran
+
+Ce dernier croquis utilise la [bibliothèque STeaMi](./installation), contrairement aux trois précédents : `SteamiScreen` dessine sur l'écran rond, `SteamiTemperature` lit le capteur de température. Chaque seconde, il efface l'écran, dessine le titre « Bonjour » en haut et la température au centre, avec une décimale, puis l'écrit dans le moniteur série. Sans l'effacement, les chiffres se superposeraient d'un tour à l'autre. C'est le jumeau du [premier programme en blocs](../blocs/premier-essai).
+
+```cpp file=.external/arduino-steami-sample/examples/carte/premier-programme/premier-programme.ino
+
+```
+
+<EssayerExemple id="carte/premier-programme" source="sample" />
+
+Sur une V1c, l'écran montre « Bonjour » en haut et la température au centre :
+
+![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.png)
+
+Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux décimales :
+
+```text
+25.23
+25.23
+25.22
+```
 
 ## Étapes suivantes
 
