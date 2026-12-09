@@ -38,11 +38,11 @@ alt: 'Écran d’une carte relais d’un scénario à plusieurs cartes : « STea
 lien: '/docs/software/arduino/activites/scenarios',
 },
 {
-titre: 'LED et servomoteur',
-texte: 'Trois petits croquis pour piloter une LED et un servomoteur sur le connecteur edge.',
-image: '/img/software/arduino/activites/led-blink-v1c.png',
-alt: 'Écran de l’activité LED : « LED Allumée(s) » et « Toutes les LEDs »',
-lien: '/docs/software/arduino/activites/led-et-servomoteur',
+titre: 'Servomoteur',
+texte: 'Un petit croquis pour balayer un servomoteur branché sur le connecteur edge. Les LED sont dans Entrées et sorties.',
+image: '/img/diagrams/edge-connector.svg',
+alt: 'Schéma du connecteur de bord compatible micro:bit de la carte STeaMi',
+lien: '/docs/software/arduino/activites/servomoteur',
 },
 {
 titre: 'Calibrer les capteurs',

@@ -34,4 +34,19 @@ module.exports = [
     from: '/docs/software/micropython/essayer',
     to: '/docs/software/micropython/premier-essai',
   },
+  // LED séparées du servomoteur : les programmes LED sont dans Entrées et sorties,
+  // le balayage du servomoteur a sa propre page (l'ancre #pwm-servo-sweep est
+  // recopiée : un renvoi vers la page Servomoteur l'attend dans chaque io).
+  {
+    from: '/docs/software/arduino/activites/led-et-servomoteur',
+    to: '/docs/software/arduino/io',
+  },
+  {
+    from: '/docs/software/micropython/activites/led-et-servomoteur',
+    to: '/docs/software/micropython/io',
+  },
+  {
+    from: '/docs/software/blocs/activites/led-et-servomoteur',
+    to: '/docs/software/blocs/io',
+  },
 ];

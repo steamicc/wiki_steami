@@ -102,13 +102,13 @@
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "activites/led-basic-toggle": {
-    "page": "software/blocs/activites/led-et-servomoteur.md",
+    "page": "software/blocs/io.md",
     "source": "main.py",
     "empreinte": "f027bba185b33bf0cff8ccf2d433ad535e7bcb7abcc846a270be31a99341b665",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "activites/led-blink": {
-    "page": "software/blocs/activites/led-et-servomoteur.md",
+    "page": "software/blocs/io.md",
     "source": "main-vittascience.py",
     "empreinte": "9d4bfaa8ac4d34d3aaa2615c05661aa8a25493d47e6ae72d14ecffa81c1c2e6a",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"

@@ -228,6 +228,57 @@ Les broches des LEDs ne sont reliées à aucun canal de timer du STM32WB55 : `ma
 
 Pour faire clignoter une LED pendant que le programme fait autre chose, utiliser un timer : voir l'exemple de [`machine.Timer`](./avance#machinetimer).
 
+### Allumer les LED une fois {#led-basic-toggle}
+
+Le programme allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune, avec `steami.Led`. Les trois LED sont éteintes à la fin, même si le programme est interrompu. Pour revoir la séquence, relancer le programme, ou appuyer sur RESET quand il est installé sur la carte.
+
+**Matériel** : une carte, V1a, V1b ou V1c.
+
+**Ce qu'on observe** : les LED bleue, rouge et verte s'allument chacune une demi-seconde, puis tout reste éteint. Rien ne s'affiche à l'écran ni dans la console.
+
+`steami.Led` désigne les LED par leur nom (`Led.RED`, `Led.GREEN`, `Led.BLUE`) : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et le nom évite la confusion (voir [LEDs](#leds)).
+
+```python file=.external/micropython-steami-sample/examples/activites/led-basic-toggle/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/led-basic-toggle" />.
+
+**En Arduino** : [Allumer les LED une fois](../arduino/io#led-basic-toggle).
+
+### Faire clignoter les LED {#led-blink}
+
+Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis chaque paire (rouge et verte, rouge et bleue, verte et bleue), puis les trois ensemble. Chaque étape dure une seconde : une demi-seconde allumée, une demi-seconde éteinte.
+
+**Matériel** : une carte, V1a, V1b ou V1c.
+
+**Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1b : LED Allumée(s) au centre et, en dessous, - LED Bleu](/img/software/micropython/activites/led-blink-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/micropython/activites/led-blink-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
+```python file=.external/micropython-steami-sample/examples/activites/led-blink/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/led-blink" />.
+
+**En Arduino** : [Faire clignoter les LED](../arduino/io#led-blink).
+
+<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](./activites/servomoteur#pwm-servo-sweep).
+
 ## Buzzer
 
 Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilote avec deux fonctions de la couche `steami`, les mêmes qu'en Arduino :
