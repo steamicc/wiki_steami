@@ -18,13 +18,13 @@ Sur cette page :
 
 Le microphone est omnidirectionnel : il capte le son de toutes les directions. Ses caractéristiques, sa fiche technique et son schéma sont sur la page [Microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05).
 
-L'IMP34DT05 est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les cinq premiers exemples de cette page marchent sur toutes les cartes. Le dernier, [SoundLogger](#soundlogger), écrit en plus dans le fichier du disque USB, que garde le DAPLink : la page [Exemples DAPLINK_FLASH](./daplink-flash) indique sur quelles releases ce fichier est accessible au programme.
+L'IMP34DT05 est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les cinq premiers exemples de cette page marchent sur toutes les cartes. Le dernier, [SoundLogger](#soundlogger), écrit en plus dans le fichier du disque USB, que garde le DAPLink : la page [Exemples DAPLINK_FLASH](./daplink-flash.md) indique sur quelles releases ce fichier est accessible au programme.
 
-Cette page présente deux familles d'exemples. [SoundLevel](#soundlevel), [ClapDetector](#clapdetector) et [FrequencyMeter](#frequencymeter) sont ceux de la bibliothèque STeaMi. Dans l'Arduino IDE, ils sont rangés dans **Fichier → Exemples → STeaMi → IM34DT05**, sans le P : le dossier du driver a gardé ce nom pour des raisons historiques, mais l'en-tête, la classe et les constantes portent le vrai nom du composant (`SteamiIMP34DT05.h`, `SteamiIMP34DT05`, `IMP34DT05_…`). Ils écrivent leurs messages en anglais. [BuzzerSelfTest](#buzzerselftest), [VoiceActivityDetector](#voiceactivitydetector) et [SoundLogger](#soundlogger) viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) et écrivent leurs messages en français, sauf BuzzerSelfTest, qui les garde en anglais. Seul BuzzerSelfTest utilise l'écran ; les autres le laissent sur l'image du programme précédent, ce n'est pas une panne. La page [Capteurs](../capteurs/microphone) donne un programme minimal avec le même driver. SoundLogger modifie la carte, puisqu'il écrit dans le fichier du disque USB : son bouton **Essayer sur la carte** demande d'abord une confirmation.
+Cette page présente deux familles d'exemples. [SoundLevel](#soundlevel), [ClapDetector](#clapdetector) et [FrequencyMeter](#frequencymeter) sont ceux de la bibliothèque STeaMi. Dans l'Arduino IDE, ils sont rangés dans **Fichier → Exemples → STeaMi → IM34DT05**, sans le P : le dossier du driver a gardé ce nom pour des raisons historiques, mais l'en-tête, la classe et les constantes portent le vrai nom du composant (`SteamiIMP34DT05.h`, `SteamiIMP34DT05`, `IMP34DT05_…`). Ils écrivent leurs messages en anglais. [BuzzerSelfTest](#buzzerselftest), [VoiceActivityDetector](#voiceactivitydetector) et [SoundLogger](#soundlogger) viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) et écrivent leurs messages en français, sauf BuzzerSelfTest, qui les garde en anglais. Seul BuzzerSelfTest utilise l'écran ; les autres le laissent sur l'image du programme précédent, ce n'est pas une panne. La page [Capteurs](../capteurs/microphone.md) donne un programme minimal avec le même driver. SoundLogger modifie la carte, puisqu'il écrit dans le fichier du disque USB : son bouton **Essayer sur la carte** demande d'abord une confirmation.
 
 ## Le driver en bref
 
-Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../installation#le-bus-ic-interne), et le driver se crée sans argument, `SteamiIMP34DT05 mic;`. Tout passe par deux broches du STM32WB55 :
+Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../installation.md#le-bus-ic-interne), et le driver se crée sans argument, `SteamiIMP34DT05 mic;`. Tout passe par deux broches du STM32WB55 :
 
 - `MIC_CLK` (broche PA3) porte l'horloge du microphone, à **1,28 MHz** ;
 - `MIC_IN` (broche PA10) reçoit le flot de bits, un bit par période d'horloge : 1,28 million de bits par seconde.
@@ -95,7 +95,7 @@ Les trois valeurs de la ligne se déduisent l'une de l'autre. Avec une valeur ef
 
 Le bruit de fond, `background`, est une moyenne lente de la valeur efficace des fenêtres : à chaque fenêtre sans claquement, il ne fait que 2 % (`BACKGROUND_SMOOTHING`) du chemin vers la nouvelle valeur. Il suit ainsi les changements du bruit de la pièce en une demi-seconde environ (50 fenêtres de 10 ms), sans être emporté par un claquement isolé.
 
-Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) : l'écho du claquement sur les murs, et sa fin, ne comptent pas une deuxième fois. Si la pièce est bruyante ou si les claquements sont trop loin, ajuster `PEAK_MIN` et `PEAK_RATIO`. `LED_BLUE` est le canal bleu de la LED RGB (voir [Noms des broches](../premiers-programmes#noms-des-broches)).
+Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) : l'écho du claquement sur les murs, et sa fin, ne comptent pas une deuxième fois. Si la pièce est bruyante ou si les claquements sont trop loin, ajuster `PEAK_MIN` et `PEAK_RATIO`. `LED_BLUE` est le canal bleu de la LED RGB (voir [Noms des broches](../premiers-programmes.md#noms-des-broches)).
 
 <EssayerExemple id="IM34DT05/ClapDetector" />
 
@@ -113,13 +113,13 @@ Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) 
 
 `printNote()` convertit la fréquence en note de la gamme tempérée : le numéro MIDI `69 + 12 × log2(f / 440)` compte les demi-tons depuis le la à 440 Hz (numéro 69). Le numéro entier le plus proche donne le nom de la note et son octave (`A4` pour le la du diapason, `C4` pour le do du milieu du piano) ; l'écart restant, multiplié par 100, donne l'écart en **cents**, le centième de demi-ton. Un écart de quelques cents ne s'entend presque pas.
 
-Pour essayer avec le buzzer de la carte, ajouter `tone(SPEAKER, 3000);` à la fin de `setup()` (voir [Jouer un son](../premiers-programmes#jouer-un-son)), en restant entre 2000 et 4000 Hz : en dessous, le programme affiche une harmonique du son plutôt que le son lui-même (voir [BuzzerSelfTest](#buzzerselftest)). Un instrument, une voix ou une application de téléphone n'ont pas ce défaut.
+Pour essayer avec le buzzer de la carte, ajouter `tone(SPEAKER, 3000);` à la fin de `setup()` (voir [Jouer un son](../premiers-programmes.md#jouer-un-son)), en restant entre 2000 et 4000 Hz : en dessous, le programme affiche une harmonique du son plutôt que le son lui-même (voir [BuzzerSelfTest](#buzzerselftest)). Un instrument, une voix ou une application de téléphone n'ont pas ce défaut.
 
 <EssayerExemple id="IM34DT05/FrequencyMeter" />
 
 ## BuzzerSelfTest {#buzzerselftest}
 
-Cet exemple est l'activité [Auto-test du buzzer](../activites/son#buzzer-self-test) : le croquis `activites/buzzer-self-test` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample).
+Cet exemple est l'activité [Auto-test du buzzer](../activites/son.md#buzzer-self-test) : le croquis `activites/buzzer-self-test` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample).
 
 **Ce qu'on observe** : la carte s'écoute elle-même. La console écrit le niveau du bruit de fond (`Background level:`), puis le buzzer joue trois sons, 2000, 3000 et 4000 Hz, et pour chacun la console écrit la fréquence jouée, la fréquence entendue par le microphone, le niveau en dB SPL et le verdict. L'écran montre le son joué, puis `PASS` ou `FAIL` avec le nombre de sons reconnus. Sur une V1c, par exemple :
 
@@ -136,7 +136,7 @@ Le test se joue une seule fois, au démarrage : appuyer sur le bouton Reset de l
 
 ```
 
-**Comment ça marche** : pour chaque fréquence, `tone(SPEAKER, played)` fait sonner le buzzer (voir [Jouer un son](../premiers-programmes#jouer-un-son)), le programme attend 100 ms que le son et les filtres se stabilisent, puis mesure trois fois la fréquence dominante avec `frequency()` de `SteamiMicrophone`. `median()` garde la valeur du milieu des mesures : une mesure aberrante est écartée, et une mesure `NAN`, trop faible, ne compte pas. Le son passe le test si la fréquence entendue est à moins de 2 % de la fréquence jouée (`TOLERANCE`). Ce test vérifie d'un coup que le buzzer et le microphone fonctionnent, et que la conversion du flot de bits donne la bonne fréquence.
+**Comment ça marche** : pour chaque fréquence, `tone(SPEAKER, played)` fait sonner le buzzer (voir [Jouer un son](../premiers-programmes.md#jouer-un-son)), le programme attend 100 ms que le son et les filtres se stabilisent, puis mesure trois fois la fréquence dominante avec `frequency()` de `SteamiMicrophone`. `median()` garde la valeur du milieu des mesures : une mesure aberrante est écartée, et une mesure `NAN`, trop faible, ne compte pas. Le son passe le test si la fréquence entendue est à moins de 2 % de la fréquence jouée (`TOLERANCE`). Ce test vérifie d'un coup que le buzzer et le microphone fonctionnent, et que la conversion du flot de bits donne la bonne fréquence.
 
 La marge de 2 % vient de l'horloge : celle du microphone est tirée d'un oscillateur interne du STM32WB55, précis à 1 % environ. Dans les faits, la mesure est bien meilleure : sur une V1c, de 2 à 4 kHz, l'écart reste sous 0,1 %.
 
@@ -159,7 +159,7 @@ Pour chaque trame, `computeRms()` puis `rmsToDbfs()` donnent son niveau en dBFS,
 - **assez forte** : son niveau dépasse le bruit de fond d'au moins 10 dB (`MARGIN_DB`), et vaut au moins −55 dBFS (`MIN_VOICE_DBFS`) ;
 - **voisée** : le taux de passages par zéro ne dépasse pas 0,25 (`MAX_CROSSING_RATE`). Une sinusoïde de fréquence f donne un taux de 2 × f / 16 000 : 0,25 correspond à 2000 Hz. Les voyelles portent l'essentiel de leur énergie sous 1 kHz et changent peu de signe ; un souffle ou un froissement change de signe bien plus souvent.
 
-La LED ne s'allume qu'après 4 trames de voix de suite (`ATTACK_FRAMES`), soit 80 ms : un claquement ou un coup, trop bref, ne compte pas. Elle reste allumée 400 ms après la dernière trame de voix (`HANGOVER_MS`), pour passer les courtes pauses entre les mots. La durée écrite par `Silence (parole de … ms)` va du moment où la LED s'allume à la dernière trame de voix, sans ces 400 ms. `LED_GREEN` est le canal vert de la LED RGB (voir [Noms des broches](../premiers-programmes#noms-des-broches)).
+La LED ne s'allume qu'après 4 trames de voix de suite (`ATTACK_FRAMES`), soit 80 ms : un claquement ou un coup, trop bref, ne compte pas. Elle reste allumée 400 ms après la dernière trame de voix (`HANGOVER_MS`), pour passer les courtes pauses entre les mots. La durée écrite par `Silence (parole de … ms)` va du moment où la LED s'allume à la dernière trame de voix, sans ces 400 ms. `LED_GREEN` est le canal vert de la LED RGB (voir [Noms des broches](../premiers-programmes.md#noms-des-broches)).
 
 Le bruit de fond, `background`, part du niveau de la première trame, puis suit le niveau des trames à trois vitesses. Après une trame plus calme, il fait 20 % du chemin vers son niveau (`FLOOR_DOWN`) : il descend vite quand la pièce devient plus calme. Après une trame plus forte, il n'en fait que 1 % (`FLOOR_UP`), et monte en 2 secondes environ (100 trames) ; après une trame de voix, 0,1 % seulement (`FLOOR_UP_VOICE`), soit 20 secondes environ. Un long discours n'est ainsi pas pris pour du bruit de fond, alors qu'un nouveau bruit continu, comme un ventilateur, finit par y entrer. Les lignes d'état, écrites toutes les 25 trames (`REPORT_FRAMES`), servent à régler ces constantes pour la pièce : par exemple, relever `MARGIN_DB` si la LED s'allume sans parole.
 
@@ -173,7 +173,7 @@ Le bruit de fond, `background`, part du niveau de la première trame, puis suit 
 
 ```
 
-**Comment ça marche** : le programme crée trois drivers : celui du microphone, le pont vers le DAPLink, `SteamiDaplinkBridge`, sur le [bus I²C interne](../installation#le-bus-ic-interne), et le driver du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](./daplink-flash)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête, avant de démarrer le microphone.
+**Comment ça marche** : le programme crée trois drivers : celui du microphone, le pont vers le DAPLink, `SteamiDaplinkBridge`, sur le [bus I²C interne](../installation.md#le-bus-ic-interne), et le driver du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](./daplink-flash.md)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête, avant de démarrer le microphone.
 
 `setup()` prépare ensuite le fichier en trois temps :
 
@@ -188,11 +188,11 @@ Le programme démarre enfin le microphone avec une fenêtre d'une seconde (`WIND
 - `max_db_spl` : le niveau de la fenêtre d'une seconde la plus forte de la période ;
 - `peak` : le plus fort échantillon de la période, de 0 à 32 768 ; vers 32 767, le signal sature.
 
-Pour convertir ces valeurs efficaces en dB SPL, `toDbSpl()` passe par `rmsToDbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage réglé par `setLevelOffset()`. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](#le-driver-en-bref)) : un driver créé dans le programme ne reçoit pas la calibration `mi` enregistrée dans la carte (voir [Avec le driver IMP34DT05](../capteurs/microphone#avec-le-driver-imp34dt05)).
+Pour convertir ces valeurs efficaces en dB SPL, `toDbSpl()` passe par `rmsToDbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage réglé par `setLevelOffset()`. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](#le-driver-en-bref)) : un driver créé dans le programme ne reçoit pas la calibration `mi` enregistrée dans la carte (voir [Avec le driver IMP34DT05](../capteurs/microphone.md#avec-le-driver-imp34dt05)).
 
 Les nombres décimaux sont écrits par `dtostrf()`, puis la ligne est assemblée par `snprintf()` : avec la bibliothèque C utilisée par défaut (Newlib Nano), `snprintf()` n'écrit pas les nombres décimaux. La LED bleue reste allumée pendant `writeLine()`, qui ajoute la ligne à la fin du fichier. D'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet ; le microphone continue de mesurer pendant ce temps, dans son interruption. Si le nombre d'octets écrits ne vaut pas la longueur de la ligne plus un (le retour à la ligne), le programme écrit `Écriture impossible (flash pleine ?).` au lieu de la ligne.
 
-Le fichier se lit comme celui de [data_logger](./daplink-flash#data_logger) : le disque USB le montre tel qu'il était au démarrage du DAPLink. Pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton Reset ne suffit pas. Le rebranchement redémarre aussi l'exemple, qui reprend l'enregistrement : le compteur de secondes repart de 0, sans nouvel en-tête. Le fichier s'ouvre ensuite avec un tableur, qui peut tracer la courbe du niveau. Avec un ancien firmware DAPLink, qui ne sait pas relire le fichier, `read()` ne lit rien et la ligne de titres est réécrite à chaque démarrage (voir [data_logger](./daplink-flash#data_logger)). La section [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb) de la page Stockage donne les règles de ce fichier.
+Le fichier se lit comme celui de [data_logger](./daplink-flash.md#data_logger) : le disque USB le montre tel qu'il était au démarrage du DAPLink. Pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton Reset ne suffit pas. Le rebranchement redémarre aussi l'exemple, qui reprend l'enregistrement : le compteur de secondes repart de 0, sans nouvel en-tête. Le fichier s'ouvre ensuite avec un tableur, qui peut tracer la courbe du niveau. Avec un ancien firmware DAPLink, qui ne sait pas relire le fichier, `read()` ne lit rien et la ligne de titres est réécrite à chaque démarrage (voir [data_logger](./daplink-flash.md#data_logger)). La section [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb) de la page Stockage donne les règles de ce fichier.
 
 <EssayerExemple
   id="imp34dt05/sound-logger"

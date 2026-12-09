@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore activites -->
 
-Un croquis sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec la bibliothèque `Servo` du cœur STM32duino. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les croquis qui pilotent les LED sont dans la page [Entrées et sorties](../io/leds).
+Un croquis sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec la bibliothèque `Servo` du cœur STM32duino. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les croquis qui pilotent les LED sont dans la page [Entrées et sorties](../io/leds.md).
 
 Sur cette page :
 

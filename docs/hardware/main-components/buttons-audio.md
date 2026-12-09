@@ -112,6 +112,6 @@ Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
 ## Voir aussi
 
-- [Conception : Interface utilisateur](../../design/user-interface)
-- [Pin Mapping : Boutons](../pin-mapping/buttons)
-- [Vue d'ensemble du matériel](../)
+- [Conception : Interface utilisateur](../../design/user-interface.md)
+- [Pin Mapping : Boutons](../pin-mapping/buttons.md)
+- [Vue d'ensemble du matériel](../index.md)

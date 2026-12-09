@@ -18,19 +18,19 @@ Sur cette page :
 
 Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les trente-quatre autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation** et **station-env**, deux croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrivent les leurs en français. Tous, sauf **Drawing**, **WeatherStation**, **station-env** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…**, **WeatherStation** et **station-env** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs) et [Écran](../ecran) détaillent chaque classe et [Reconnaître la carte](../carte) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x), utilisent au contraire directement le driver du composant.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation** et **station-env**, deux croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrivent les leurs en français. Tous, sauf **Drawing**, **WeatherStation**, **station-env** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…**, **WeatherStation** et **station-env** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation.md)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../capteurs/index.md) et [Écran](../ecran.md) détaillent chaque classe et [Reconnaître la carte](../carte.md) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](./vl53l1x.md), utilisent au contraire directement le driver du composant.
 
 Deux exemples **modifient la carte** : **CompassCalibration** écrit la calibration de la boussole dans la zone de configuration du DAPLink, et **UsbFile** efface puis réécrit le fichier du disque USB. Leur bouton **Essayer sur la carte** demande d'abord une confirmation.
 
 ## Le driver en bref
 
-Ces exemples n'appellent pas le driver d'un composant : ils passent par une classe par fonction, qui utilise le driver partagé de l'objet `Steami` (voir [Un programme pour toutes les cartes](../carte#un-programme-pour-toutes-les-cartes)). Ils suivent tous le même schéma :
+Ces exemples n'appellent pas le driver d'un composant : ils passent par une classe par fonction, qui utilise le driver partagé de l'objet `Steami` (voir [Un programme pour toutes les cartes](../carte.md#un-programme-pour-toutes-les-cartes)). Ils suivent tous le même schéma :
 
 - `SteamiTemperature temperature;` crée la classe en variable globale, sans toucher au matériel.
-- `begin()`, dans `setup()`, reconnaît d'abord la release de la carte, une seule fois pour tout le programme : par le code de révision de la zone de configuration du DAPLink, sinon en interrogeant les capteurs (voir [Comment la carte est reconnue](../carte#comment-la-carte-est-reconnue)). La bibliothèque écrit alors la première ligne de la console, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)` ou `[STeaMi] Board V1c (detected: BME280 at 0x76)`. `begin()` essaie ensuite le ou les composants qui servent la fonction sur cette release, garde le premier qui répond, lui applique la calibration de la zone de configuration s'il y en a une, et renvoie `true`.
+- `begin()`, dans `setup()`, reconnaît d'abord la release de la carte, une seule fois pour tout le programme : par le code de révision de la zone de configuration du DAPLink, sinon en interrogeant les capteurs (voir [Comment la carte est reconnue](../carte.md#comment-la-carte-est-reconnue)). La bibliothèque écrit alors la première ligne de la console, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)` ou `[STeaMi] Board V1c (detected: BME280 at 0x76)`. `begin()` essaie ensuite le ou les composants qui servent la fonction sur cette release, garde le premier qui répond, lui applique la calibration de la zone de configuration s'il y en a une, et renvoie `true`.
 - `chip()` donne le nom du composant retenu : chaque exemple l'écrit, par exemple `Temperature sensor: BME280`.
-- Si `begin()` renvoie `false`, la bibliothèque écrit un message codé (voir [Les messages](../carte#les-messages)), puis l'exemple écrit le texte de `error()` : `no answer` quand le composant ne répond pas, `not on this board` quand la release n'a pas la fonction.
-- Les lectures (`read()`, `heading()`, `percent()`…) renvoient alors une valeur d'absence : `NAN` (affiché `nan`), `-1`, `0` ou `false` selon la classe (voir [Quand une fonction manque](../carte#quand-une-fonction-manque)). Une fonction qui a échoué n'est pas réessayée avant le redémarrage de la carte.
+- Si `begin()` renvoie `false`, la bibliothèque écrit un message codé (voir [Les messages](../carte.md#les-messages)), puis l'exemple écrit le texte de `error()` : `no answer` quand le composant ne répond pas, `not on this board` quand la release n'a pas la fonction.
+- Les lectures (`read()`, `heading()`, `percent()`…) renvoient alors une valeur d'absence : `NAN` (affiché `nan`), `-1`, `0` ou `false` selon la classe (voir [Quand une fonction manque](../carte.md#quand-une-fonction-manque)). Une fonction qui a échoué n'est pas réessayée avant le redémarrage de la carte.
 
 Chaque appel de lecture interroge le composant : deux appels à la suite, comme `read()` puis `strength()`, font deux mesures distinctes. Les lignes de démarrage ne s'écrivent qu'une fois : pour les relire, appuyer sur le bouton Reset de la carte.
 
@@ -46,7 +46,7 @@ Chaque appel de lecture interroge le composant : deux appels à la suite, comme 
 
 **Comment ça marche** : sur une V1c, `SteamiTemperature` utilise le [BME280](/docs/hardware/main-components/sensors/bme280). Sur une V1a ou une V1b, elle essaie le [WSEN-HIDS](/docs/hardware/main-components/sensors/wsen-hids), puis le [WSEN-PADS](/docs/hardware/main-components/sensors/wsen-pads) si le premier ne répond pas : les deux mesurent aussi la température. Le reste du programme est le même sur toutes les cartes ; seul `chip()` dit quel composant a répondu.
 
-`read()` renvoie des degrés Celsius, avec la calibration `tc` de la zone de configuration quand elle existe (voir [Calibrations](../carte#calibrations)), ou `NAN` quand la mesure manque : l'exemple n'écrit alors rien. Le détail de la classe est dans [Pression, humidité et température](../capteurs/environnement).
+`read()` renvoie des degrés Celsius, avec la calibration `tc` de la zone de configuration quand elle existe (voir [Calibrations](../carte.md#calibrations)), ou `NAN` quand la mesure manque : l'exemple n'écrit alors rien. Le détail de la classe est dans [Pression, humidité et température](../capteurs/environnement.md).
 
 <EssayerExemple id="STEAMI_BOARD/Temperature" />
 
@@ -72,7 +72,7 @@ Chaque appel de lecture interroge le composant : deux appels à la suite, comme 
 
 **Comment ça marche** : le **point de rosée** est la température à laquelle la vapeur d'eau de l'air commencerait à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air paraît humide. `dewPoint()` de `SteamiHumidity` le calcule en degrés Celsius, avec la formule de Magnus, la même sur les trois releases, à partir d'un nouveau `read()` et de la température de `SteamiTemperature`, calibration `tc` comprise.
 
-`read()` et `dewPoint()` font chacun leur mesure. La boucle teste `isAvailable()` avant d'écrire : sans capteur, elle n'écrit rien ; une lecture manquée s'écrit `nan`. Voir aussi [Le point de rosée](../capteurs/environnement#le-point-de-rosée).
+`read()` et `dewPoint()` font chacun leur mesure. La boucle teste `isAvailable()` avant d'écrire : sans capteur, elle n'écrit rien ; une lecture manquée s'écrit `nan`. Voir aussi [Le point de rosée](../capteurs/environnement.md#le-point-de-rosée).
 
 <EssayerExemple id="STEAMI_BOARD/DewPoint" />
 
@@ -86,7 +86,7 @@ Chaque appel de lecture interroge le composant : deux appels à la suite, comme 
 
 **Comment ça marche** : `SteamiPressure` utilise le BME280 sur une V1c et le WSEN-PADS sur une V1a ou une V1b. `read()` donne la pression de l'air en hectopascals. `altitude()` refait une mesure et la convertit en mètres, avec la même formule sur toutes les releases : `44330 × (1 − (P / 1013,25)^0,1903)`, où 1013,25 hPa est la pression standard au niveau de la mer.
 
-Cette altitude n'est qu'une estimation : la pression au niveau de la mer change avec la météo, de plusieurs hectopascals d'un jour à l'autre, et près du niveau de la mer 1 hPa correspond à environ 8 m. L'altitude affichée peut donc être fausse de plusieurs dizaines de mètres et varier dans la journée sans que la carte bouge. `altitude(1020.0)`, avec la pression du jour ramenée au niveau de la mer, donne une meilleure estimation (voir [Pression, humidité et température](../capteurs/environnement)).
+Cette altitude n'est qu'une estimation : la pression au niveau de la mer change avec la météo, de plusieurs hectopascals d'un jour à l'autre, et près du niveau de la mer 1 hPa correspond à environ 8 m. L'altitude affichée peut donc être fausse de plusieurs dizaines de mètres et varier dans la journée sans que la carte bouge. `altitude(1020.0)`, avec la pression du jour ramenée au niveau de la mer, donne une meilleure estimation (voir [Pression, humidité et température](../capteurs/environnement.md)).
 
 <EssayerExemple id="STEAMI_BOARD/Pressure" />
 
@@ -98,9 +98,9 @@ Cette altitude n'est qu'une estimation : la pression au niveau de la mer change 
 
 ```
 
-**Comment ça marche** : `SteamiDistance` utilise le VL53L1X, présent sur les trois releases. `read()` appelle `distanceMm()` du driver (voir [le driver VL53L1X](./vl53l1x#le-driver-en-bref)) et renvoie des millimètres, ou `-1` quand le capteur ne répond pas ou que l'attente du driver expire. `cm()` divise par 10 le résultat d'un nouveau `read()` : les deux nombres d'une ligne viennent de deux mesures successives et peuvent différer de quelques millimètres.
+**Comment ça marche** : `SteamiDistance` utilise le VL53L1X, présent sur les trois releases. `read()` appelle `distanceMm()` du driver (voir [le driver VL53L1X](./vl53l1x.md#le-driver-en-bref)) et renvoie des millimètres, ou `-1` quand le capteur ne répond pas ou que l'attente du driver expire. `cm()` divise par 10 le résultat d'un nouveau `read()` : les deux nombres d'une ligne viennent de deux mesures successives et peuvent différer de quelques millimètres.
 
-Quand rien n'est à portée, le capteur déclare la mesure non valable et `read()` renvoie `-1`. Les exemples de la page [VL53L1X](./vl53l1x) vont plus loin avec ce capteur (alarme, radar de recul, compteur de passages).
+Quand rien n'est à portée, le capteur déclare la mesure non valable et `read()` renvoie `-1`. Les exemples de la page [VL53L1X](./vl53l1x.md) vont plus loin avec ce capteur (alarme, radar de recul, compteur de passages).
 
 <EssayerExemple id="STEAMI_BOARD/Distance" />
 
@@ -114,7 +114,7 @@ Quand rien n'est à portée, le capteur déclare la mesure non valable et `read(
 
 **Comment ça marche** : `SteamiProximity` utilise le même VL53L1X que `SteamiDistance`, avec le même driver partagé, sur les trois releases. `read()` renvoie 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, comme pour `SteamiDistance`, la plus grande valeur lue est 254. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
 
-`isNear()` refait une mesure et vaut `true` sous 100 mm ; `isNear(50)` change ce seuil. Voir aussi [Mesurer la proximité](../capteurs/distance#mesurer-la-proximité).
+`isNear()` refait une mesure et vaut `true` sous 100 mm ; `isNear(50)` change ce seuil. Voir aussi [Mesurer la proximité](../capteurs/distance.md#mesurer-la-proximité).
 
 <EssayerExemple id="STEAMI_BOARD/Proximity" />
 
@@ -134,7 +134,7 @@ Sans batterie, la console écrit `[STeaMi] SteamiBattery: the BQ27441 battery ga
 
 La jauge mesure elle-même la tension et le courant de la batterie, et en déduit la charge restante. `percent()` lit cette charge estimée, en % ; `voltage()` la tension, en volts ; `current()` le courant moyen, en milliampères. `isCharging()` refait une lecture du courant et renvoie `true` quand il est positif.
 
-`capacity()` donne la capacité restante, en mAh, et `fullCapacity()` celle de la batterie pleine, telle que la jauge l'a apprise. `health()` compare `fullCapacity()` à la capacité d'une batterie neuve, en %, et `temperature()` donne la température mesurée par la jauge, en degrés Celsius. `minutesLeft()` estime les minutes avant que la batterie soit vide, au courant moyen du moment, et renvoie `-1` quand elle ne se décharge pas : en charge, ou pleine sur l'USB. Voir aussi [Batterie](../capteurs/batterie).
+`capacity()` donne la capacité restante, en mAh, et `fullCapacity()` celle de la batterie pleine, telle que la jauge l'a apprise. `health()` compare `fullCapacity()` à la capacité d'une batterie neuve, en %, et `temperature()` donne la température mesurée par la jauge, en degrés Celsius. `minutesLeft()` estime les minutes avant que la batterie soit vide, au courant moyen du moment, et renvoie `-1` quand elle ne se décharge pas : en charge, ou pleine sur l'USB. Voir aussi [Batterie](../capteurs/batterie.md).
 
 <EssayerExemple id="STEAMI_BOARD/Battery" />
 
@@ -148,7 +148,7 @@ La jauge mesure elle-même la tension et le courant de la batterie, et en dédui
 
 **Comment ça marche** : `SteamiAccelerometer` utilise l'[ISM330DLC](/docs/hardware/main-components/sensors/ism330dlc), présent sur les trois releases. Un accéléromètre mesure aussi la pesanteur : au repos, il ne mesure qu'elle, 1 g, dans la direction du sol. C'est ce qui permet de connaître l'inclinaison de la carte.
 
-`begin()` règle le capteur sur ±8 g, à 104 mesures par seconde. Sur la plage de ±2 g que le driver choisit seul, chaque axe plafonnerait à 2 g et une forte secousse serait en grande partie masquée : ±8 g laisse la place de la mesurer. `read()` renvoie les trois axes dans un `SteamiVector`, avec la calibration `ca` de la zone de configuration si elle existe. `strength()` refait une mesure et en calcule la norme, `√(x² + y² + z²)` ; `isShaken()` en refait une troisième et vaut `true` au-dessus de 2 g. `SHAKEN` peut donc apparaître sur une ligne dont la norme affichée est inférieure à 2. Voir aussi [Mouvement](../capteurs/mouvement).
+`begin()` règle le capteur sur ±8 g, à 104 mesures par seconde. Sur la plage de ±2 g que le driver choisit seul, chaque axe plafonnerait à 2 g et une forte secousse serait en grande partie masquée : ±8 g laisse la place de la mesurer. `read()` renvoie les trois axes dans un `SteamiVector`, avec la calibration `ca` de la zone de configuration si elle existe. `strength()` refait une mesure et en calcule la norme, `√(x² + y² + z²)` ; `isShaken()` en refait une troisième et vaut `true` au-dessus de 2 g. `SHAKEN` peut donc apparaître sur une ligne dont la norme affichée est inférieure à 2. Voir aussi [Mouvement](../capteurs/mouvement.md).
 
 <EssayerExemple id="STEAMI_BOARD/Accelerometer" />
 
@@ -162,7 +162,7 @@ Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no an
 
 ```
 
-**Comment ça marche** : `orientation()` cherche un axe qui mesure plus de 0,75 g, c'est-à-dire la direction de la pesanteur, et renvoie la face ou le bord de la carte tourné vers le sol, sous forme de texte. Aucun axe ne dépasse 0,75 g quand la carte est inclinée entre deux positions ou secouée : `MOVING`. La boucle compare le texte au précédent avec `strcmp()` et n'écrit une ligne que quand il change. Garder le pointeur `last` est sûr : les textes renvoyés sont des constantes du driver. Voir aussi [Orientation et chute](../capteurs/mouvement#orientation-et-chute).
+**Comment ça marche** : `orientation()` cherche un axe qui mesure plus de 0,75 g, c'est-à-dire la direction de la pesanteur, et renvoie la face ou le bord de la carte tourné vers le sol, sous forme de texte. Aucun axe ne dépasse 0,75 g quand la carte est inclinée entre deux positions ou secouée : `MOVING`. La boucle compare le texte au précédent avec `strcmp()` et n'écrit une ligne que quand il change. Garder le pointeur `last` est sûr : les textes renvoyés sont des constantes du driver. Voir aussi [Orientation et chute](../capteurs/mouvement.md#orientation-et-chute).
 
 <EssayerExemple id="STEAMI_BOARD/Orientation" />
 
@@ -202,9 +202,9 @@ Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no an
 
 **Comment ça marche** : `SteamiButtons` lit A, B et MENU directement sur des broches du microcontrôleur, et les quatre flèches du D-PAD (`UP`, `DOWN`, `LEFT`, `RIGHT`) par l'extenseur MCP23009E, sur le bus I²C interne (voir [Boutons et buzzer](/docs/hardware/main-components/buttons-audio)). Le câblage est le même sur les trois releases.
 
-`wasPressed()` ne renvoie `true` qu'une fois par appui : la classe retient l'appui, et l'appel le « consomme ». `wasReleased()` fait de même pour le relâchement. Ce sont des drapeaux : plusieurs appuis faits entre deux appels n'en donnent qu'un. D'après le code de la bibliothèque, un appui bref fait entre deux appels n'est pas perdu : l'appel suivant le retrouve, par une interruption pour A, B et MENU, par le registre de capture de l'extenseur pour le D-PAD (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)). La boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
+`wasPressed()` ne renvoie `true` qu'une fois par appui : la classe retient l'appui, et l'appel le « consomme ». `wasReleased()` fait de même pour le relâchement. Ce sont des drapeaux : plusieurs appuis faits entre deux appels n'en donnent qu'un. D'après le code de la bibliothèque, un appui bref fait entre deux appels n'est pas perdu : l'appel suivant le retrouve, par une interruption pour A, B et MENU, par le registre de capture de l'extenseur pour le D-PAD (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)). La boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
 
-Si l'extenseur ne répond pas, la console écrit `D-PAD unavailable: no answer` après le message `E10` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons et D-PAD](../io/boutons).
+Si l'extenseur ne répond pas, la console écrit `D-PAD unavailable: no answer` après le message `E10` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons et D-PAD](../io/boutons.md).
 
 <EssayerExemple id="STEAMI_BOARD/Buttons" />
 
@@ -222,7 +222,7 @@ Si l'extenseur ne répond pas, la console écrit `D-PAD unavailable: no answer` 
 - `off(couleur)` éteint une couleur, et `off()` les trois.
 - `toggle(couleur)` inverse une couleur : huit appels, séparés de 150 ms, font clignoter le bleu quatre fois.
 
-Les couleurs sont `SteamiLed::RED`, `SteamiLed::GREEN` et `SteamiLed::BLUE`, de type `SteamiLed::Color`. Voir aussi [LEDs](../io/leds).
+Les couleurs sont `SteamiLed::RED`, `SteamiLed::GREEN` et `SteamiLed::BLUE`, de type `SteamiLed::Color`. Voir aussi [LEDs](../io/leds.md).
 
 <EssayerExemple id="STEAMI_BOARD/Led" />
 
@@ -238,7 +238,7 @@ Si l'extenseur ne répond pas, la console écrit `No pad expander: no answer` ap
 
 ```
 
-**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. `SteamiPad` les pilote à travers l'extenseur partagé de la carte, le même que celui de `SteamiButtons`. `SteamiPad contact(STEAMI_PAD_P24);` et `SteamiPad light(STEAMI_PAD_P28);` créent un objet par pad (voir [Pads](../io/pads)).
+**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. `SteamiPad` les pilote à travers l'extenseur partagé de la carte, le même que celui de `SteamiButtons`. `SteamiPad contact(STEAMI_PAD_P24);` et `SteamiPad light(STEAMI_PAD_P28);` créent un objet par pad (voir [Pads](../io/pads.md)).
 
 - `contact.setInput(true)` met P24 en entrée avec la résistance de tirage : il lit 1 en l'air, 0 relié à la masse. Il renvoie `false` si l'extenseur ne répond pas : `setup()` s'arrête alors, et `loop()`, qui teste `isAvailable()`, ne fait rien.
 - `light.write(true)` met P28 en sortie, relâché. Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse mais n'en fournissent pas. C'est pourquoi la LED va du 3V3 au pad, et s'allume quand `write(false)` met le pad à 0.
@@ -259,9 +259,9 @@ Après un appui sur MENU, la console écrit `Calibrating: turn the board in ever
 
 **Comment ça marche** : `SteamiMagnetometer` utilise le [LIS2MDL](/docs/hardware/main-components/sensors/lis2mdl), présent sur les trois releases. `read()` convertit les valeurs brutes du capteur en microteslas (0,15 µT par unité) et retire le décalage dû au champ propre de la carte ; `strength()` refait une mesure et en calcule la norme.
 
-Ce champ propre tourne avec la carte, alors que le champ terrestre garde sa direction. Pendant `calibrate(12)`, la classe fait 600 mesures, séparées par une pause de 20 ms, et retient le minimum et le maximum de chaque axe : leur milieu est le décalage dû à la carte. Pendant la calibration, un peu plus de 12 secondes, le programme est bloqué : il n'écrit rien et ne lit pas les boutons (l'interruption de MENU, elle, garde un appui fait pendant ce temps). La calibration reste en mémoire vive et se perd au redémarrage ; une calibration `cm` enregistrée dans la zone de configuration est, elle, appliquée par `begin()` (voir [Calibrations](../carte#calibrations)).
+Ce champ propre tourne avec la carte, alors que le champ terrestre garde sa direction. Pendant `calibrate(12)`, la classe fait 600 mesures, séparées par une pause de 20 ms, et retient le minimum et le maximum de chaque axe : leur milieu est le décalage dû à la carte. Pendant la calibration, un peu plus de 12 secondes, le programme est bloqué : il n'écrit rien et ne lit pas les boutons (l'interruption de MENU, elle, garde un appui fait pendant ce temps). La calibration reste en mémoire vive et se perd au redémarrage ; une calibration `cm` enregistrée dans la zone de configuration est, elle, appliquée par `begin()` (voir [Calibrations](../carte.md#calibrations)).
 
-La boucle ne s'endort pas une demi-seconde : elle lit le bouton toutes les 5 ms environ et n'écrit une ligne que si 500 ms se sont écoulées depuis la précédente, d'après `millis()`. La calibration commence donc dès l'appui sur MENU. Avec un `delay(500)`, l'appui ne serait pas perdu, car l'interruption de MENU le garde jusqu'à la lecture suivante (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)), mais la calibration commencerait jusqu'à une demi-seconde plus tard. Un appui sur MENU fait pendant la calibration est gardé de la même façon : à la fin, la boucle le trouve et lance une seconde calibration de 12 secondes.
+La boucle ne s'endort pas une demi-seconde : elle lit le bouton toutes les 5 ms environ et n'écrit une ligne que si 500 ms se sont écoulées depuis la précédente, d'après `millis()`. La calibration commence donc dès l'appui sur MENU. Avec un `delay(500)`, l'appui ne serait pas perdu, car l'interruption de MENU le garde jusqu'à la lecture suivante (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)), mais la calibration commencerait jusqu'à une demi-seconde plus tard. Un appui sur MENU fait pendant la calibration est gardé de la même façon : à la fin, la boucle le trouve et lance une seconde calibration de 12 secondes.
 
 <EssayerExemple id="STEAMI_BOARD/Magnetometer" />
 
@@ -275,9 +275,9 @@ La boucle ne s'endort pas une demi-seconde : elle lit le bouton toutes les 5 ms 
 
 **Comment ça marche** : `SteamiCompass` utilise le même LIS2MDL que `SteamiMagnetometer`. `heading()` calcule l'angle du champ magnétique dans le plan de la carte, avec la calibration : les décalages, comme pour le magnétomètre, et aussi une échelle par axe. Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux. Il est compté à partir du nord magnétique, dans le sens des aiguilles d'une montre.
 
-`direction()` refait une mesure et renvoie l'un des huit secteurs de 45° (`N`, `NE`, `E`…) : près d'une limite entre deux secteurs, la direction peut ne pas correspondre au cap écrit juste avant. L'exemple arrondit le cap au degré, puis le ramène sous 360 : 359,6 s'écrit 0. Si le capteur ne répond pas, `heading()` renvoie `NAN` et l'exemple écrit `no heading`. La précision obtenue sur une V1c et la déclinaison magnétique sont décrites dans [Boussole](../capteurs/boussole).
+`direction()` refait une mesure et renvoie l'un des huit secteurs de 45° (`N`, `NE`, `E`…) : près d'une limite entre deux secteurs, la direction peut ne pas correspondre au cap écrit juste avant. L'exemple arrondit le cap au degré, puis le ramène sous 360 : 359,6 s'écrit 0. Si le capteur ne répond pas, `heading()` renvoie `NAN` et l'exemple écrit `no heading`. La précision obtenue sur une V1c et la déclinaison magnétique sont décrites dans [Boussole](../capteurs/boussole.md).
 
-Comme dans [Magnetometer](#magnetometer), la boucle lit le bouton toutes les 5 ms environ et n'écrit le cap que si 500 ms se sont écoulées depuis la ligne précédente : la calibration commence dès l'appui sur MENU. D'après le code de la bibliothèque, une tape brève faite entre deux lectures est retrouvée à la lecture suivante (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)).
+Comme dans [Magnetometer](#magnetometer), la boucle lit le bouton toutes les 5 ms environ et n'écrit le cap que si 500 ms se sont écoulées depuis la ligne précédente : la calibration commence dès l'appui sur MENU. D'après le code de la bibliothèque, une tape brève faite entre deux lectures est retrouvée à la lecture suivante (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)).
 
 <EssayerExemple id="STEAMI_BOARD/Compass" />
 
@@ -293,7 +293,7 @@ Cet exemple **modifie la carte** : un appui sur A écrit la calibration de la bo
 
 **Comment ça marche** : `compass.calibrate(12, save)` fait la même calibration que `calibrate(12)` dans [Compass](#compass). Avec `save` à `true`, il l'enregistre ensuite dans la zone de configuration : après un redémarrage, `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'eux-mêmes dans `begin()`, et la boussole est juste sans nouvelle calibration. Avec `false`, la calibration reste en mémoire vive jusqu'au redémarrage.
 
-La bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `false`, avec ou sans `save`, et rien n'est écrit. Avec `save` à `true`, il renvoie aussi `false` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration).
+La bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `false`, avec ou sans `save`, et rien n'est écrit. Avec `save` à `true`, il renvoie aussi `false` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../capteurs/boussole.md#enregistrer-la-calibration).
 
 La boucle lit les boutons toutes les 5 ms environ, et n'écrit le cap que si une seconde s'est écoulée depuis la ligne précédente. Si le capteur ne répond pas, la console écrit `No compass: no answer`, et le cap ne s'écrit pas.
 
@@ -314,7 +314,7 @@ Sur une V1c, la console écrit `[STeaMi] SteamiLight: this STeaMi is a V1c, it h
 
 **Comment ça marche** : `SteamiLight` utilise l'[APDS-9960](/docs/hardware/main-components/sensors/apds9960) des V1a et V1b. `read()` renvoie le nombre brut de son canal « clair », une photodiode sans filtre de couleur : ce n'est pas une valeur en lux, mais il augmente avec la lumière reçue. Le premier `read()` met en marche la mesure de lumière et attend son premier résultat, une demi-seconde au plus.
 
-Sur une V1c, `begin()` sait par la release que la fonction manque : il écrit le message `E20` sans chercher l'APDS-9960 sur le bus I²C. `read()` renvoie ensuite `0`, qu'on ne distingue pas de l'obscurité totale : pour les séparer, tester `isAvailable()`, ou `Steami.has(SteamiFunction::LIGHT)` (voir [Lumière, couleur et gestes](../capteurs/lumiere)).
+Sur une V1c, `begin()` sait par la release que la fonction manque : il écrit le message `E20` sans chercher l'APDS-9960 sur le bus I²C. `read()` renvoie ensuite `0`, qu'on ne distingue pas de l'obscurité totale : pour les séparer, tester `isAvailable()`, ou `Steami.has(SteamiFunction::LIGHT)` (voir [Lumière, couleur et gestes](../capteurs/lumiere.md)).
 
 <EssayerExemple id="STEAMI_BOARD/Light" />
 
@@ -344,7 +344,7 @@ Les trois nombres augmentent tous avec la quantité de lumière : c'est leur pro
 
 Le driver connaît aussi `NEAR` et `FAR`, que cite le commentaire en tête de l'exemple, mais il ne les donne qu'après au moins douze lots de mesures où cet équilibre change à peine, séparés par une pause de 30 ms. Or `read(200)` lit sept lots au plus et remet ces compteurs à zéro à chaque appel : avec cet exemple, `NEAR` et `FAR` ne peuvent pas apparaître.
 
-`read(200)` renvoie `NONE` tout de suite s'il n'y a pas de geste en cours, sans attendre qu'un geste commence ; sinon, il suit le geste pendant 200 ms au plus. La boucle l'appelle donc sans pause. Pendant qu'une main est suivie, la lumière et la couleur ne sont plus mesurées. Le décodage des gestes n'a pas encore été vérifié sur une carte (voir [Lumière, couleur et gestes](../capteurs/lumiere)).
+`read(200)` renvoie `NONE` tout de suite s'il n'y a pas de geste en cours, sans attendre qu'un geste commence ; sinon, il suit le geste pendant 200 ms au plus. La boucle l'appelle donc sans pause. Pendant qu'une main est suivie, la lumière et la couleur ne sont plus mesurées. Le décodage des gestes n'a pas encore été vérifié sur une carte (voir [Lumière, couleur et gestes](../capteurs/lumiere.md)).
 
 <EssayerExemple id="STEAMI_BOARD/Gesture" />
 
@@ -366,7 +366,7 @@ Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophon
 
 ```
 
-**Comment ça marche** : `SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](./imp34dt05) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le driver en bref](./imp34dt05#le-driver-en-bref) de la page IMP34DT05).
+**Comment ça marche** : `SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](./imp34dt05.md) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le driver en bref](./imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
 
 - `setWindow(200)`, appelé avant `begin()`, règle la **fenêtre** sur laquelle le niveau est mesuré : 100 ms par défaut, de 1 à 4000 ms. Une fenêtre de 200 ms donne un niveau stable, comme un sonomètre ; une fenêtre courte, de 10 ms, attraperait un claquement de mains.
 - `levelReady()` indique qu'une nouvelle fenêtre est terminée depuis la dernière lecture du niveau. La boucle revient tout de suite tant qu'il n'y en a pas : elle écrit donc une ligne toutes les 200 ms.
@@ -375,7 +375,7 @@ Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophon
 
 `read()` part du niveau en dBFS du signal numérique et le convertit en dB SPL avec la sensibilité donnée par la fiche technique (−26 dBFS pour 94 dB SPL) et le volume du driver. Ce résultat n'est pas étalonné : la sensibilité varie d'un microphone à l'autre, et un sonomètre pondère les fréquences comme l'oreille, ce que la classe ne fait pas.
 
-La carte peut garder un décalage d'étalonnage. L'exemple [`calibrate_microphone`](./steami-config#calibrate_microphone) des exemples STEAMI_CONFIG compare le niveau mesuré à celui d'un sonomètre de référence, puis enregistre la différence dans la zone de configuration du DAPLink, sous la clé `mi`. Au premier démarrage du microphone, `begin()` lit ce décalage et l'ajoute ensuite à chaque `read()`. Sans étalonnage enregistré, `read()` donne l'estimation seule.
+La carte peut garder un décalage d'étalonnage. L'exemple [`calibrate_microphone`](./steami-config.md#calibrate_microphone) des exemples STEAMI_CONFIG compare le niveau mesuré à celui d'un sonomètre de référence, puis enregistre la différence dans la zone de configuration du DAPLink, sous la clé `mi`. Au premier démarrage du microphone, `begin()` lit ce décalage et l'ajoute ensuite à chaque `read()`. Sans étalonnage enregistré, `read()` donne l'estimation seule.
 
 `setOffset(dB)` ajoute une correction fixe à `read()`, par-dessus le décalage enregistré. Elle n'est gardée qu'en mémoire, jusqu'au redémarrage de la carte. `dbfs()` donne le niveau en dBFS, sans conversion ni décalage.
 
@@ -397,7 +397,7 @@ Sur la photo, prise avec une webcam, le fond gris très foncé de la jauge se de
 
 ```
 
-**Comment ça marche** : `SteamiDisplay screen;` crée la classe de l'écran, sans toucher au matériel. `screen.begin()` reconnaît la release, comme les autres classes, puis choisit l'écran de cette release : le GC9A01 sur une V1c (voir les [exemples GC9A01](./gc9a01)), le SSD1327 sur une V1a ou une V1b (voir les [exemples SSD1327](./ssd1327)). Il démarre l'écran avec une image en mémoire vive, sur laquelle se fait le dessin : 115 200 octets d'un seul bloc sur une V1c, 8 192 octets sur une V1a ou une V1b. C'est pourquoi l'exemple appelle `screen.begin()` au tout début de `setup()`, tant que la mémoire est encore libre.
+**Comment ça marche** : `SteamiDisplay screen;` crée la classe de l'écran, sans toucher au matériel. `screen.begin()` reconnaît la release, comme les autres classes, puis choisit l'écran de cette release : le GC9A01 sur une V1c (voir les [exemples GC9A01](./gc9a01.md)), le SSD1327 sur une V1a ou une V1b (voir les [exemples SSD1327](./ssd1327.md)). Il démarre l'écran avec une image en mémoire vive, sur laquelle se fait le dessin : 115 200 octets d'un seul bloc sur une V1c, 8 192 octets sur une V1a ou une V1b. C'est pourquoi l'exemple appelle `screen.begin()` au tout début de `setup()`, tant que la mémoire est encore libre.
 
 Les coordonnées sont les pixels de l'écran : `(0, 0)` en haut à gauche, `x` vers la droite, `y` vers le bas. `centerX()`, `centerY()` et `radius()` donnent le centre et le rayon de l'écran rond : `(120, 120)` et 120 sur une V1c, `(64, 64)` et 64 sur une V1a ou une V1b. Le programme place chaque forme à partir du centre, avec des fractions du rayon `r` : le même code dessine la même scène sur les deux écrans. `s` vaut 2 sur l'écran de 240 pixels et 1 sur celui de 128 pixels : il ne règle que la jauge : son épaisseur (6 × s) et son écart au bord de l'écran (4 × s). Le texte, lui, garde la taille de la police de l'écran : des caractères de 8 pixels de large et 16 de haut sur une V1c (la police Spleen), de 8 × 8 pixels sur une V1a ou une V1b. `textWidth()` donne la largeur d'un texte en pixels, en comptant les caractères et non les octets : `°` et `é` occupent deux octets chacun en UTF-8, mais un seul caractère. Le programme s'en sert pour centrer les deux textes. `textHeight()` donne la hauteur d'une ligne, 16 pixels sur une V1c et 8 sur une V1a ou une V1b : la seconde ligne commence une ligne et demie sous la première. Sur une V1c, `é` est dessiné avec son accent ; sur une V1a ou une V1b, la police n'a pas de lettres accentuées et `é` s'affiche `e`. `°` a son propre dessin sur les deux écrans.
 
@@ -416,7 +416,7 @@ Ce qui dépasse de l'écran est coupé, sans erreur. Les couleurs sont des const
 
 Comme avec les drivers des écrans, le dessin se fait dans l'image en mémoire, et rien n'apparaît avant `show()`, qui l'envoie en entier. `setup()` dessine la scène une seule fois ; `loop()` renvoie la même image toutes les deux secondes, seulement pour mesurer `show()` avec `micros()`. L'envoi prend au moins 58 ms environ sur une V1c et 8,2 ms environ sur une V1a ou une V1b, dont l'image est 14 fois plus petite.
 
-Si `begin()` échoue, la bibliothèque écrit un message codé, puis l'exemple écrit `No screen:` suivi du texte de `error()`, et plus rien ensuite. Quand la release reste inconnue (message `E01`), le message est `[STeaMi] SteamiDisplay: cannot tell if this board is a V1a/V1b or a V1c. Add #define STEAMI_BOARD_V1C (or V1B) before #include <STeaMi.h>. (E30)`, puis `No screen: unknown board` : forcer la release (voir [Forcer la release](../carte#forcer-la-release)). Quand l'image de la V1c ne trouve pas 115 200 octets d'un seul bloc, le message est `E31`, puis `No screen: no memory`. Dans les deux cas, `loop()` teste `isAvailable()` et ne fait rien.
+Si `begin()` échoue, la bibliothèque écrit un message codé, puis l'exemple écrit `No screen:` suivi du texte de `error()`, et plus rien ensuite. Quand la release reste inconnue (message `E01`), le message est `[STeaMi] SteamiDisplay: cannot tell if this board is a V1a/V1b or a V1c. Add #define STEAMI_BOARD_V1C (or V1B) before #include <STeaMi.h>. (E30)`, puis `No screen: unknown board` : forcer la release (voir [Forcer la release](../carte.md#forcer-la-release)). Quand l'image de la V1c ne trouve pas 115 200 octets d'un seul bloc, le message est `E31`, puis `No screen: no memory`. Dans les deux cas, `loop()` teste `isAvailable()` et ne fait rien.
 
 Cet exemple marche sur les trois releases. Les exemples GC9A01 et SSD1327, eux, appellent directement le driver de leur écran et ne marchent que sur leur release.
 
@@ -442,7 +442,7 @@ L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la lign
 
 Les positions et les marges sont données pour l'écran de 128 pixels, puis agrandies dans le rapport 240/128 sur une V1c, où les caractères sont deux fois plus hauts : 8 × 8 pixels pour le titre, l'unité et le sous-titre sur une V1a ou une V1b, 8 pixels de large et 16 de haut sur une V1c, dans la police Spleen. Les chiffres de la valeur sont encore deux fois plus grands : 16 × 16 pixels sur l'écran de 128, 16 × 32 en gras sur celui de 240. Le même programme donne ainsi la même image sur les deux écrans. Aucun texte ne sort du cercle : une valeur trop large passe à des chiffres plus petits, et un texte qui ne tient toujours pas est coupé, sans points de suspension.
 
-Si le capteur ne répond pas, la console reçoit un message de `SteamiTemperature` : `E11` quand la release vient de la zone de configuration ou d'un `#define` (le cas habituel), `E10` sinon (voir [Les messages](../carte#les-messages)). L'écran affiche `--` à la place de la valeur, sans nom en bas : `chip()` renvoie alors un texte vide, que `subtitle()` n'écrit pas. Si l'écran ne démarre pas, `screen.begin()` écrit les messages `E30` ou `E31` décrits dans [Drawing](#drawing), avec `SteamiScreen` à la place de `SteamiDisplay`, par exemple `[STeaMi] SteamiScreen: not enough RAM for the colour screen (115200 bytes in one block). Call screen.begin() first in setup(). (E31)`. L'exemple ne teste pas ce que renvoie `begin()` : après un échec, les fonctions de l'écran ne font rien et la boucle continue sans rien afficher.
+Si le capteur ne répond pas, la console reçoit un message de `SteamiTemperature` : `E11` quand la release vient de la zone de configuration ou d'un `#define` (le cas habituel), `E10` sinon (voir [Les messages](../carte.md#les-messages)). L'écran affiche `--` à la place de la valeur, sans nom en bas : `chip()` renvoie alors un texte vide, que `subtitle()` n'écrit pas. Si l'écran ne démarre pas, `screen.begin()` écrit les messages `E30` ou `E31` décrits dans [Drawing](#drawing), avec `SteamiScreen` à la place de `SteamiDisplay`, par exemple `[STeaMi] SteamiScreen: not enough RAM for the colour screen (115200 bytes in one block). Call screen.begin() first in setup(). (E31)`. L'exemple ne teste pas ce que renvoie `begin()` : après un échec, les fonctions de l'écran ne font rien et la boucle continue sans rien afficher.
 
 <EssayerExemple id="STEAMI_BOARD/ScreenTemperature" />
 
@@ -552,7 +552,7 @@ Sur la photo, le haut de l'écran pointe vers l'est : `N` est à gauche.
 
 **Comment ça marche** : `compass.heading()` donne le cap de la carte, comme dans l'exemple [Compass](#compass) : la direction vers laquelle pointe le haut de l'écran, en degrés comptés depuis le nord magnétique, dans le sens des aiguilles d'une montre. `compass(cap)` dessine la rose tournée de ce cap, arrondi au degré, dans l'autre sens : à 90°, le nord est à gauche. `NAN`, que `heading()` renvoie quand le capteur manque, dessine la rose à 0°, sans aiguille. Un second argument facultatif change la couleur de la moitié nord de l'aiguille, gris clair (`STEAMI_LIGHT`) par défaut. La boucle refait l'image toutes les 50 ms, plus le temps de `show()` : l'aiguille suit la carte sans à-coups.
 
-Le cap n'est juste qu'avec un magnétomètre calibré : sinon, le champ propre de la carte s'ajoute au champ terrestre et fausse la direction. Cet exemple ne lit pas le bouton MENU et ne calibre rien : il applique seulement la calibration `cm` de la zone de configuration de la carte, quand elle existe (voir [Calibrations](../carte#calibrations)). La calibration faite avec MENU dans l'exemple [Compass](#compass) reste en mémoire vive : elle se perd au redémarrage, donc aussi quand un autre programme est téléversé. Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux.
+Le cap n'est juste qu'avec un magnétomètre calibré : sinon, le champ propre de la carte s'ajoute au champ terrestre et fausse la direction. Cet exemple ne lit pas le bouton MENU et ne calibre rien : il applique seulement la calibration `cm` de la zone de configuration de la carte, quand elle existe (voir [Calibrations](../carte.md#calibrations)). La calibration faite avec MENU dans l'exemple [Compass](#compass) reste en mémoire vive : elle se perd au redémarrage, donc aussi quand un autre programme est téléversé. Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux.
 
 <EssayerExemple id="STEAMI_BOARD/ScreenCompass" />
 
@@ -583,7 +583,7 @@ La console ne reçoit que les lignes de la bibliothèque : l'exemple n'utilise a
 - de 150 à 300 mm, un visage endormi et `SLEEPING` en gris clair ;
 - au-delà, un visage triste et `SAD` en rouge.
 
-Approcher la main, puis l'éloigner, fait passer d'un visage à l'autre. Chaque appui sur le bouton A affiche ensuite les six visages intégrés, un par un, seuls en plein écran, sans titre : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` (en colère) et `LOVE` (un cœur). L'appui suivant revient à l'humeur. La boucle ne lit le bouton qu'une fois par image, environ toutes les 110 ms sur une V1c. D'après le code de la bibliothèque, un appui bref fait pendant le dessin d'une image suffit : la lecture suivante le retrouve (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)). En revanche, deux appuis pendant la même image ne font avancer que d'un visage, car `wasPressed()` est un drapeau. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels.
+Approcher la main, puis l'éloigner, fait passer d'un visage à l'autre. Chaque appui sur le bouton A affiche ensuite les six visages intégrés, un par un, seuls en plein écran, sans titre : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` (en colère) et `LOVE` (un cœur). L'appui suivant revient à l'humeur. La boucle ne lit le bouton qu'une fois par image, environ toutes les 110 ms sur une V1c. D'après le code de la bibliothèque, un appui bref fait pendant le dessin d'une image suffit : la lecture suivante le retrouve (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)). En revanche, deux appuis pendant la même image ne font avancer que d'un visage, car `wasPressed()` est un drapeau. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels.
 
 La console ne reçoit que les lignes de la bibliothèque. Si le capteur de distance ne répond pas, elle reçoit le message `E10` de `SteamiDistance` : `read()` renvoie `-1`, moins de 50, et l'écran reste sur `SURPRISED`. Le bouton A est relié directement au microcontrôleur : il marche même si l'extenseur du D-PAD ne répond pas.
 
@@ -618,7 +618,7 @@ La console ne reçoit que les lignes de la bibliothèque. Sur une V1c, il n'y a 
 
 ```
 
-**Comment ça marche** : `Steami.has(SteamiFunction::LIGHT)` dit si la release de la carte a un capteur de lumière, sans écrire de message (voir [Quand une fonction manque](../carte#quand-une-fonction-manque)). Sur une V1c, il vaut `false`, et `&&` n'appelle pas `light.begin()` : `hasLight` vaut `false`, et le programme lit la pression. Sur une V1a ou une V1b, `hasLight` vaut ce que renvoie `light.begin()`.
+**Comment ça marche** : `Steami.has(SteamiFunction::LIGHT)` dit si la release de la carte a un capteur de lumière, sans écrire de message (voir [Quand une fonction manque](../carte.md#quand-une-fonction-manque)). Sur une V1c, il vaut `false`, et `&&` n'appelle pas `light.begin()` : `hasLight` vaut `false`, et le programme lit la pression. Sur une V1a ou une V1b, `hasLight` vaut ce que renvoie `light.begin()`.
 
 - `SteamiHistory<20> history;` garde les 20 dernières mesures dans la mémoire du programme, sans allocation dynamique : 4 octets par valeur, plus 4. `add(v)` ajoute la mesure la plus récente ; une fois 20 valeurs gardées, chaque ajout fait oublier la plus ancienne. Un `NAN` est gardé, et laisse un trou dans la courbe. La classe donne aussi `size()`, le nombre de valeurs gardées, `last()`, la plus récente, `history[0]`, la plus ancienne, et `clear()`, qui vide l'historique.
 - `graph(history, 950, 1050)` dessine tout le reste du graphe : la partie entière de la dernière valeur au-dessus du cadre, les deux bornes à l'intérieur, la ligne pointillée du milieu, les axes et la courbe. Il ne faut pas y ajouter de `value()`, qui écrirait la valeur une seconde fois. Une valeur hors des bornes reste sur le bord du cadre : une lumière au-dessus de 1000 reste en haut. Avec moins de 2 mesures, le cadre s'affiche sans courbe.
@@ -629,7 +629,7 @@ La console ne reçoit que les lignes de la bibliothèque. Sur une V1c, il n'y a 
 
 ## ScreenMenu {#screenmenu}
 
-**Ce qu'on observe** : `Menu` en haut, puis six éléments centrés, un par ligne, en gris : `Temperature`, `Humidity`, `Distance`, `Light`, `Battery` et `Proximity`. L'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre gris foncé dont les deux bouts suivent le cercle de l'écran. Au démarrage, c'est `Temperature`. Le bouton DOWN du D-PAD descend la barre d'un élément, UP la remonte. La liste boucle : DOWN sur `Proximity` revient à `Temperature`, UP sur `Temperature` passe à `Proximity`. D'après le code de la bibliothèque, un appui bref suffit : fait pendant le dessin d'une image, il est retrouvé à la lecture suivante, par le registre de capture de l'extenseur. En revanche, deux appuis sur les flèches pendant une image, même sur deux flèches différentes, n'en donnent qu'un : l'extenseur ne garde que le premier changement, et la barre ne bouge que d'un élément, dans le sens de la première flèche (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)).
+**Ce qu'on observe** : `Menu` en haut, puis six éléments centrés, un par ligne, en gris : `Temperature`, `Humidity`, `Distance`, `Light`, `Battery` et `Proximity`. L'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre gris foncé dont les deux bouts suivent le cercle de l'écran. Au démarrage, c'est `Temperature`. Le bouton DOWN du D-PAD descend la barre d'un élément, UP la remonte. La liste boucle : DOWN sur `Proximity` revient à `Temperature`, UP sur `Temperature` passe à `Proximity`. D'après le code de la bibliothèque, un appui bref suffit : fait pendant le dessin d'une image, il est retrouvé à la lecture suivante, par le registre de capture de l'extenseur. En revanche, deux appuis sur les flèches pendant une image, même sur deux flèches différentes, n'en donnent qu'un : l'extenseur ne garde que le premier changement, et la barre ne bouge que d'un élément, dans le sens de la première flèche (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)).
 
 Aucun bouton ne valide le choix : l'exemple montre seulement le déplacement de la sélection. Sur une V1a ou une V1b, l'écran de 128 pixels n'affiche que cinq lignes, en niveaux de gris : la liste défile d'une ligne pour garder l'élément sélectionné visible : `Proximity` y prend la place de `Temperature`.
 
@@ -679,7 +679,7 @@ L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la lign
 - `value(db, "dB")` écrit le niveau avec un chiffre après le point, et `--` pour `NAN`.
 - `subtitle(microphone.chip())` écrit `IMP34DT05` en bas ; quand le microphone manque, `chip()` renvoie un texte vide, que `subtitle()` n'écrit pas.
 
-La conversion du son tourne en continu pendant que l'écran se dessine : elle ralentit un peu le dessin (voir [Le driver en bref](./imp34dt05#le-driver-en-bref) de la page IMP34DT05).
+La conversion du son tourne en continu pendant que l'écran se dessine : elle ralentit un peu le dessin (voir [Le driver en bref](./imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
 
 <EssayerExemple id="STEAMI_BOARD/ScreenSoundLevel" />
 
@@ -692,7 +692,7 @@ La conversion du son tourne en continu pendant que l'écran se dessine : elle ra
 - **Pression** : `Pression` en haut, la dernière pression, par exemple `997`, puis le graphe des dernières pressions entre 950 et 1050 hPa, avec une courbe rouge, et `hPa` en bas ;
 - **Boussole** : la rose des vents de [ScreenCompass](#screencompass), seule, sans texte.
 
-Le bouton RIGHT du D-PAD ou le bouton A passe à la page suivante, et revient à la première après la dernière. LEFT ou B revient à la page précédente. Sur une V1a ou une V1b, une main qui balaie le capteur de gestes vers la droite passe aussi à la page suivante. La boucle ne lit les boutons qu'une fois par image, toutes les 200 ms au moins, et environ 260 ms sur une V1c. D'après le code de la bibliothèque, un appui bref fait entre deux lectures suffit : la lecture suivante le retrouve, et la page change à l'image suivante. En revanche, deux appuis sur le même bouton pendant une image ne changent la page qu'une fois. Pour le D-PAD, la limite vaut aussi pour deux flèches différentes : l'extenseur ne garde que le premier changement, si bien qu'une tape sur RIGHT puis une tape sur LEFT pendant la même image font avancer la page au lieu de la laisser en place. A et B, eux, gardent chacun leur appui : une tape sur A puis une tape sur B pendant une image laissent la page en place (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)). Sur une V1a ou une V1b, les pages s'affichent en niveaux de gris sur l'écran de 128 pixels ; la jauge bleue y devient un gris plus clair que son fond, pour s'en distinguer.
+Le bouton RIGHT du D-PAD ou le bouton A passe à la page suivante, et revient à la première après la dernière. LEFT ou B revient à la page précédente. Sur une V1a ou une V1b, une main qui balaie le capteur de gestes vers la droite passe aussi à la page suivante. La boucle ne lit les boutons qu'une fois par image, toutes les 200 ms au moins, et environ 260 ms sur une V1c. D'après le code de la bibliothèque, un appui bref fait entre deux lectures suffit : la lecture suivante le retrouve, et la page change à l'image suivante. En revanche, deux appuis sur le même bouton pendant une image ne changent la page qu'une fois. Pour le D-PAD, la limite vaut aussi pour deux flèches différentes : l'extenseur ne garde que le premier changement, si bien qu'une tape sur RIGHT puis une tape sur LEFT pendant la même image font avancer la page au lieu de la laisser en place. A et B, eux, gardent chacun leur appui : une tape sur A puis une tape sur B pendant une image laissent la page en place (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)). Sur une V1a ou une V1b, les pages s'affichent en niveaux de gris sur l'écran de 128 pixels ; la jauge bleue y devient un gris plus clair que son fond, pour s'en distinguer.
 
 La pression est mesurée à chaque tour de la boucle, quelle que soit la page affichée : en arrivant sur la page Pression, la courbe montre déjà les 40 dernières mesures, soit environ les 8 dernières secondes sur une V1a ou une V1b, et une dizaine sur une V1c, dont l'écran met plus de temps à s'afficher.
 
@@ -717,7 +717,7 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STe
 - la page 2 trace `graph(history, 950, 1050, STEAMI_RED)`, le graphe de [ScreenGraph](#screengraph) en rouge. `SteamiHistory<40>` garde ici les 40 dernières pressions ;
 - la page 3 dessine `compass(compass.heading())`, comme [ScreenCompass](#screencompass) : la rose remplit l'écran, sans titre. La même remarque sur la calibration vaut ici.
 
-`gesture.begin()` renvoie `false` sur une V1c, où l'APDS-9960 manque : `hasGesture` vaut alors `false`, et la boucle ne lit pas les gestes. `Steami.printInfo()`, appelé à la fin de `setup()`, écrit la liste des composants dans la console (voir [Afficher la carte détectée](../carte#afficher-la-carte-détectée)).
+`gesture.begin()` renvoie `false` sur une V1c, où l'APDS-9960 manque : `hasGesture` vaut alors `false`, et la boucle ne lit pas les gestes. `Steami.printInfo()`, appelé à la fin de `setup()`, écrit la liste des composants dans la console (voir [Afficher la carte détectée](../carte.md#afficher-la-carte-détectée)).
 
 L'exemple MicroPython équivalent est [weather_station](/docs/software/micropython/exemples/steami-board#weatherstation).
 
@@ -746,9 +746,9 @@ La première ligne finit par `(detected: BME280 at 0x76)` quand la zone de confi
 
 **Comment ça marche** : cet exemple utilise directement l'objet `Steami`, sans classe par fonction. `Steami.begin()` reconnaît la release, dans cet ordre : une release forcée par le programme, puis le code de révision de la zone de configuration du DAPLink, puis les capteurs présents sur le bus I²C interne (le BME280 désigne une V1c ; le WSEN-HIDS, le WSEN-PADS ou l'APDS-9960 une V1a ou une V1b, sans pouvoir les distinguer : la release s'écrit alors `V1a/V1b`). La première ligne dit d'où vient la réponse.
 
-La boucle parcourt ensuite toutes les fonctions de la carte, sauf l'écran. Pour chacune, `steamiRoute()` donne les composants qui peuvent la servir sur cette release, et `Steami.claim()` crée et démarre le driver de chacun, en retenant s'il répond. `Steami.printInfo()` liste enfin les composants I²C de la release, avec leur adresse et leur état : `OK` ou `not responding`. Sans cette boucle, un composant qu'aucune classe n'a encore demandé s'afficherait `not tried` (voir [Afficher la carte détectée](../carte#afficher-la-carte-détectée)). La dernière ligne donne l'écran de la release et son état : `not started`, puisque l'exemple ne s'en sert pas ; après un `begin()` de `SteamiDisplay`, comme dans [Drawing](#drawing), elle afficherait `OK`. Quand la release reste inconnue (message `E01`), la boucle essaie les neuf composants possibles, la liste les donne tous, et la ligne de l'écran n'apparaît pas. `claim()` n'applique pas les calibrations : `, calibrated` n'apparaît jamais dans cet exemple.
+La boucle parcourt ensuite toutes les fonctions de la carte, sauf l'écran. Pour chacune, `steamiRoute()` donne les composants qui peuvent la servir sur cette release, et `Steami.claim()` crée et démarre le driver de chacun, en retenant s'il répond. `Steami.printInfo()` liste enfin les composants I²C de la release, avec leur adresse et leur état : `OK` ou `not responding`. Sans cette boucle, un composant qu'aucune classe n'a encore demandé s'afficherait `not tried` (voir [Afficher la carte détectée](../carte.md#afficher-la-carte-détectée)). La dernière ligne donne l'écran de la release et son état : `not started`, puisque l'exemple ne s'en sert pas ; après un `begin()` de `SteamiDisplay`, comme dans [Drawing](#drawing), elle afficherait `OK`. Quand la release reste inconnue (message `E01`), la boucle essaie les neuf composants possibles, la liste les donne tous, et la ligne de l'écran n'apparaît pas. `claim()` n'applique pas les calibrations : `, calibrated` n'apparaît jamais dans cet exemple.
 
-Quand une classe répond `no answer`, cet exemple montre quel composant ne répond pas. Le `#define STEAMI_BOARD_V1C`, en commentaire en tête du code, force la release une fois décommenté (voir [Forcer la release](../carte#forcer-la-release)) : le programme téléversé depuis cette page ne le contient pas. Il est placé avant les `#include` : un `#define` placé après `#include <STeaMi.h>` serait ignoré sans message.
+Quand une classe répond `no answer`, cet exemple montre quel composant ne répond pas. Le `#define STEAMI_BOARD_V1C`, en commentaire en tête du code, force la release une fois décommenté (voir [Forcer la release](../carte.md#forcer-la-release)) : le programme téléversé depuis cette page ne le contient pas. Il est placé avant les `#include` : un `#define` placé après `#include <STeaMi.h>` serait ignoré sans message.
 
 <EssayerExemple id="STEAMI_BOARD/BoardInfo" />
 
@@ -771,7 +771,7 @@ Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du 
 - `clear()` efface le contenu, attend la fin de l'effacement et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein. S'il renvoie `false`, ou si l'en-tête ne s'écrit pas, la console écrit `The file could not be erased or written.`
 - `writeLine(line)` ajoute une ligne et renvoie `false` quand elle n'a pas été écrite en entier, par exemple quand le fichier est plein.
 
-`written` compte les lignes écrites, et vaut `-1` quand le fichier n'est pas prêt : `loop()` ne fait alors rien. `dtostrf()` écrit la température avec deux décimales, que `snprintf()` ne sait pas écrire avec le cœur STM32. L'écriture prend environ 6 ms par octet. Le disque montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../stockage#fichier-sur-le-disque-usb).
+`written` compte les lignes écrites, et vaut `-1` quand le fichier n'est pas prêt : `loop()` ne fait alors rien. `dtostrf()` écrit la température avec deux décimales, que `snprintf()` ne sait pas écrire avec le cœur STM32. L'écriture prend environ 6 ms par octet. Le disque montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../stockage.md#fichier-sur-le-disque-usb).
 
 <EssayerExemple
   id="STEAMI_BOARD/UsbFile"
@@ -782,7 +782,7 @@ Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du 
 
 **Ce qu'on observe** : la console écrit d'abord le nom de la carte, par exemple `This board: STeaMi-37DE`. Chaque seconde, la carte annonce un compteur qui augmente de 1, et la console écrit `Sent 30 - heard 1 board(s)`, puis une ligne par carte STeaMi entendue, du signal le plus fort au plus faible : son nom, son compteur et la force de son signal, par exemple `STeaMi-2C72 21 -48 dBm`. Avec une seule carte, la liste reste vide : téléverser l'exemple sur deux cartes ou plus. Une carte MicroPython qui exécute `radio.py`, l'équivalent de la bibliothèque MicroPython, apparaît aussi dans la liste.
 
-L'exemple demande la [pile radio Bluetooth](../../pile-radio) et la bibliothèque **STM32duinoBLE**. Sans pile radio, la console écrit `No radio: no answer` après le message `E10` de la bibliothèque, et le programme s'arrête là.
+L'exemple demande la [pile radio Bluetooth](../../pile-radio.md) et la bibliothèque **STM32duinoBLE**. Sans pile radio, la console écrit `No radio: no answer` après le message `E10` de la bibliothèque, et le programme s'arrête là.
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Radio/Radio.ino
 
@@ -795,7 +795,7 @@ L'exemple demande la [pile radio Bluetooth](../../pile-radio) et la bibliothèqu
 - `radio.devices(boards, SteamiRadio::MAX_DEVICES, "STeaMi")` range dans `boards` les noms qui commencent par `STeaMi`, entendus depuis 3 s.
 - `hasValue()` et `value()` lisent le compteur de chaque carte, `hasText()` et `text()` un texte ; `None` s'affiche quand l'annonce ne porte ni l'un ni l'autre. `heard()` et `rssi()` donnent la force du signal.
 
-La radio ne sait pas annoncer et écouter à la fois : elle alterne, environ 0,6 s par cycle, et un compteur peut arriver avec une seconde de retard. Ce changement se fait dans `radio.update()` : `loop()` l'appelle à chaque tour et attend avec `millis()`, pas avec `delay()`. Voir [Bluetooth entre cartes](../communication/bluetooth#bluetooth-entre-cartes) pour toutes les méthodes et les limites.
+La radio ne sait pas annoncer et écouter à la fois : elle alterne, environ 0,6 s par cycle, et un compteur peut arriver avec une seconde de retard. Ce changement se fait dans `radio.update()` : `loop()` l'appelle à chaque tour et attend avec `millis()`, pas avec `delay()`. Voir [Bluetooth entre cartes](../communication/bluetooth.md#bluetooth-entre-cartes) pour toutes les méthodes et les limites.
 
 <EssayerExemple id="STEAMI_BOARD/Radio" />
 

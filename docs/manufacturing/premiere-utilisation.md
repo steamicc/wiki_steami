@@ -9,14 +9,14 @@ Cette page décrit l'état d'une carte préparée et qualifiée, tel que l'utili
 
 ## Ce que trouve l'utilisateur
 
-| Élément                | État à la livraison                                                                                                                                                                                                                                                   |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lecteur **STEAMI**     | Apparaît dès que la carte est branchée en USB-C sur un ordinateur. Il contient les fichiers du DAPLink, dont `DETAILS.TXT`, et le fichier rangé dans la flash W25Q64 s'il y en a un (contenu **à définir**, voir [Flash W25Q64](./qualification/flash#après-le-test)) |
-| DAPLink                | Version retenue par le wiki au moment de la préparation : le wiki ne propose pas de mise à jour tant qu'il n'a pas changé de version                                                                                                                                  |
-| MicroPython            | Version retenue par le wiki au moment de la préparation : le bouton **Essayer sur la carte** lance directement les programmes, sans proposer d'installer MicroPython                                                                                                  |
-| Pile radio             | BLE HCI Layer 1.20.0 : les exemples Bluetooth fonctionnent sans installation                                                                                                                                                                                          |
-| Config zone            | Révision `131` et nom de la carte, lisibles avec le programme de [Identifier sa version](/docs/hardware/revisions#identifier-sa-version)                                                                                                                              |
-| Programme au démarrage | Aucun programme de démonstration n'est prévu par les étapes de préparation : le `main.py` que crée MicroPython ne contient qu'un commentaire. Installer ou non un programme d'accueil est **à définir**                                                               |
+| Élément                | État à la livraison                                                                                                                                                                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lecteur **STEAMI**     | Apparaît dès que la carte est branchée en USB-C sur un ordinateur. Il contient les fichiers du DAPLink, dont `DETAILS.TXT`, et le fichier rangé dans la flash W25Q64 s'il y en a un (contenu **à définir**, voir [Flash W25Q64](./qualification/flash.md#après-le-test)) |
+| DAPLink                | Version retenue par le wiki au moment de la préparation : le wiki ne propose pas de mise à jour tant qu'il n'a pas changé de version                                                                                                                                     |
+| MicroPython            | Version retenue par le wiki au moment de la préparation : le bouton **Essayer sur la carte** lance directement les programmes, sans proposer d'installer MicroPython                                                                                                     |
+| Pile radio             | BLE HCI Layer 1.20.0 : les exemples Bluetooth fonctionnent sans installation                                                                                                                                                                                             |
+| Config zone            | Révision `131` et nom de la carte, lisibles avec le programme de [Identifier sa version](/docs/hardware/revisions#identifier-sa-version)                                                                                                                                 |
+| Programme au démarrage | Aucun programme de démonstration n'est prévu par les étapes de préparation : le `main.py` que crée MicroPython ne contient qu'un commentaire. Installer ou non un programme d'accueil est **à définir**                                                                  |
 
 ## Premier programme
 
@@ -28,6 +28,6 @@ Si le wiki est passé entre-temps à une version plus récente de MicroPython ou
 
 Dernières vérifications, faites sur une carte déjà qualifiée :
 
-1. La configuration d'usine a été réécrite après la qualification, et sa relecture donne la révision `131` et le nom attendu (voir [Après la qualification](./preparation/configuration-usine#après-la-qualification)).
+1. La configuration d'usine a été réécrite après la qualification, et sa relecture donne la révision `131` et le nom attendu (voir [Après la qualification](./preparation/configuration-usine.md#après-la-qualification)).
 2. La carte branchée sur un ordinateur présente le lecteur **STEAMI**.
-3. La version de MicroPython est celle du wiki (voir [Firmware MicroPython : Résultat attendu](./preparation/micropython#résultat-attendu)).
+3. La version de MicroPython est celle du wiki (voir [Firmware MicroPython : Résultat attendu](./preparation/micropython.md#résultat-attendu)).

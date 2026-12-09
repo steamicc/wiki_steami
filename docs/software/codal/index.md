@@ -7,7 +7,7 @@ sidebar_position: 9
 # CODAL et MakeCode (historique)
 
 :::caution Page historique
-CODAL et MakeCode ne sont plus suivis pour la carte STeaMi. Les environnements maintenus sont [MicroPython](../micropython/) et [Arduino](../arduino/). Cette page garde l'état du support CODAL tel qu'il a été relevé, sans mise à jour prévue.
+CODAL et MakeCode ne sont plus suivis pour la carte STeaMi. Les environnements maintenus sont [MicroPython](../micropython/index.md) et [Arduino](../arduino/index.md). Cette page garde l'état du support CODAL tel qu'il a été relevé, sans mise à jour prévue.
 :::
 
 CODAL (Component Oriented Device Abstraction Layer) est le runtime C++ utilisé par la carte STeaMi, similaire à celui du micro:bit. L'éditeur MakeCode de la STeaMi compilait ses programmes avec CODAL.
@@ -39,7 +39,7 @@ Le support CODAL est resté partiel : les principaux composants sont gérés, ma
 
 ✅ Complet · 🔶 Partiel · ❌ Non supporté
 
-Le dépôt [codal-stm32](https://github.com/letssteam/codal-stm32), utilisé par [codal-steami-samples](https://github.com/steamicc/codal-steami-samples), n'a pas de driver pour les deux composants propres à la V1c, le capteur BME280 et l'écran TFT GC9A01. Son dernier commit date d'octobre 2024. Sur la V1c, ces deux composants sont gérés en MicroPython et en Arduino : voir [Compatibilité par composant](../compatibility#composants-de-la-v1c) et [Révisions](/docs/hardware/revisions).
+Le dépôt [codal-stm32](https://github.com/letssteam/codal-stm32), utilisé par [codal-steami-samples](https://github.com/steamicc/codal-steami-samples), n'a pas de driver pour les deux composants propres à la V1c, le capteur BME280 et l'écran TFT GC9A01. Son dernier commit date d'octobre 2024. Sur la V1c, ces deux composants sont gérés en MicroPython et en Arduino : voir [Compatibilité par composant](../compatibility.md#composants-de-la-v1c) et [Révisions](/docs/hardware/revisions).
 
 ## Dépôts et sites
 
@@ -54,6 +54,6 @@ Les dépôts des exemples CODAL et de l'éditeur MakeCode ne sont plus maintenus
 
 ## Voir aussi
 
-- [MicroPython](../micropython/) : environnement maintenu, le plus complet
-- [Arduino](../arduino/) : environnement maintenu, en C++ avec l'Arduino IDE
-- [Matériel](../../hardware/) : description du matériel
+- [MicroPython](../micropython/index.md) : environnement maintenu, le plus complet
+- [Arduino](../arduino/index.md) : environnement maintenu, en C++ avec l'Arduino IDE
+- [Matériel](../../hardware/index.md) : description du matériel

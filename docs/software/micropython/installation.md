@@ -21,7 +21,7 @@ La carte STeaMi apparaît comme un disque USB (STEAMI) grâce au firmware DAPLin
 
 Chaque fichier déposé sur le disque STEAMI efface toute la mémoire flash de la carte avant d'être écrit, qu'il s'agisse d'un firmware MicroPython ou d'un croquis Arduino. Les fichiers enregistrés sur la carte (`main.py`, `boot.py`, bibliothèques copiées dans `lib/`…) sont donc perdus : MicroPython recrée un système de fichiers vide au premier démarrage.
 
-Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny#gérer-les-fichiers) ou avec [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte) (`mpremote cp :main.py .`).
+Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny.md#gérer-les-fichiers) ou avec [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte) (`mpremote cp :main.py .`).
 
 :::
 
@@ -39,7 +39,7 @@ mpremote repl
 
 Le prompt MicroPython `>>>` doit apparaître. Taper les lignes ci-dessous.
 
-Avec Chrome ou Edge, le bouton **Essayer sur la carte** au-dessus de ces lignes les lance aussi depuis la page, sans terminal (voir [Premier essai pas à pas](./premier-essai)). Quitter d'abord `mpremote` (`Ctrl+]`) : tant qu'il est ouvert, il occupe la carte.
+Avec Chrome ou Edge, le bouton **Essayer sur la carte** au-dessus de ces lignes les lance aussi depuis la page, sans terminal (voir [Premier essai pas à pas](./premier-essai.md)). Quitter d'abord `mpremote` (`Ctrl+]`) : tant qu'il est ouvert, il occupe la carte.
 
 ```python run
 import sys
@@ -49,7 +49,7 @@ print(sys.platform)
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/installation) et [en blocs](../blocs/installation).
+- La même page [en Arduino](../arduino/installation.md) et [en blocs](../blocs/installation.md).
 - [Premiers pas avec mpremote](./outils/getting-started.md) : guide de démarrage rapide
-- [mpremote](./outils/mpremote) : outil en ligne de commande
-- [Interface USB (DAPLink)](../daplink) : firmware interface et mise à jour
+- [mpremote](./outils/mpremote.md) : outil en ligne de commande
+- [Interface USB (DAPLink)](../daplink.md) : firmware interface et mise à jour

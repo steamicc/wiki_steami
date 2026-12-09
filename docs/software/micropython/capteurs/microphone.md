@@ -12,9 +12,9 @@ import micropython from '@site/micropython.json';
 
 # Microphone
 
-Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `Microphone` de la couche `steami` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Un module écrit en C, `_im34dt05`, convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05).
+Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `Microphone` de la couche `steami` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Un module écrit en C, `_im34dt05`, convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
 
-Le module `_im34dt05` est intégré au firmware : si un programme s'arrête sur une classe `Microphone` inconnue, le firmware MicroPython de la carte est trop ancien, et copier les fichiers `.py` de la bibliothèque ne suffit pas. Le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../premier-essai)).
+Le module `_im34dt05` est intégré au firmware : si un programme s'arrête sur une classe `Microphone` inconnue, le firmware MicroPython de la carte est trop ancien, et copier les fichiers `.py` de la bibliothèque ne suffit pas. Le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../premier-essai.md)).
 
 Sur cette page :
 
@@ -22,7 +22,7 @@ Sur cette page :
 
 ## Le niveau sonore
 
-Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exemples/steami-board#microphone)) : il affiche le niveau sonore cinq fois par seconde.
+Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exemples/steami-board.md#microphone)) : il affiche le niveau sonore cinq fois par seconde.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/microphone.py
 
@@ -30,7 +30,7 @@ Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exem
 
 Le programme affiche d'abord `Microphone: IMP34DT05`, puis une ligne par fenêtre de 200 ms : le niveau sonore estimé, en dB SPL, et entre parenthèses le plus fort échantillon de la fenêtre. Si le microphone n'envoie aucun son, `begin()` renvoie `False`, le programme affiche `No microphone: no answer`, et la bibliothèque écrit une fois `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `nan`.
 
-Comme les autres classes (voir [Avant de commencer](../capteurs#avant-de-commencer)), créer l'objet ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone en 46 ms environ ; il tourne ensuite en continu, jusqu'à `end()`. Tous les objets `Microphone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](#avec-le-pilote-imp34dt05)). Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/README.md#microphone`}>README de la couche <code>steami</code></a> décrit toute l'API de `Microphone`, en anglais.
+Comme les autres classes (voir [Avant de commencer](./index.md#avant-de-commencer)), créer l'objet ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone en 46 ms environ ; il tourne ensuite en continu, jusqu'à `end()`. Tous les objets `Microphone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](#avec-le-pilote-imp34dt05)). Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/README.md#microphone`}>README de la couche <code>steami</code></a> décrit toute l'API de `Microphone`, en anglais.
 
 Le microphone mesure le niveau sur une **fenêtre** de temps, 100 ms par défaut, réglée à 200 ms dans le programme ci-dessus. Chaque lecture donne la dernière fenêtre terminée :
 
@@ -85,7 +85,7 @@ Ce programme compte les claquements de mains, avec une fenêtre de 20 ms :
 
 **Dossier** : <LienSample id="microphone/claquements" />.
 
-Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `is_loud(80)`. L'exemple [`clap_detector.py`](../exemples/imp34dt05#clapdetector) du pilote compte aussi les claquements, et allume ou éteint la LED bleue.
+Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `is_loud(80)`. L'exemple [`clap_detector.py`](../exemples/imp34dt05.md#clapdetector) du pilote compte aussi les claquements, et allume ou éteint la LED bleue.
 
 ### Le volume
 
@@ -95,7 +95,7 @@ La formule du niveau tient compte du volume : changer le volume ne change pas, e
 
 ### Le décalage et la calibration
 
-Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au premier usage du microphone, comme les autres calibrations (voir [Calibration](../capteurs#calibration)), et vaut pour tous les objets `Microphone`. L'outil `calibrate_microphone.py` la mesure et l'enregistre : voir [Calibrer le microphone](../stockage#calibrer-le-microphone) et l'exemple [`calibrate_microphone.py`](../exemples/steami-config#calibrate_microphone).
+Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au premier usage du microphone, comme les autres calibrations (voir [Calibration](./index.md#calibration)), et vaut pour tous les objets `Microphone`. L'outil `calibrate_microphone.py` la mesure et l'enregistre : voir [Calibrer le microphone](../stockage.md#calibrer-le-microphone) et l'exemple [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone).
 
 `set_offset(-3)` ajoute en plus un décalage, en dB, à chaque `read()` de cet objet, par-dessus la calibration enregistrée ; `offset()` le renvoie. Ce décalage reste en mémoire vive : rien n'est enregistré, et il se perd au redémarrage du programme. `dbfs()` et `peak()` ne tiennent compte d'aucun décalage.
 
@@ -115,7 +115,7 @@ Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous 
 </Release>
 </ReleaseTabs>
 
-L'exemple lit le niveau sur une fenêtre de 200 ms et rafraîchit l'écran cinq fois par seconde : une jauge ronde de 30 à 100 dB SPL, la plage de lecture au volume par défaut, le titre `Sound level`, le niveau en grands chiffres avec une décimale et l'unité `dB`, puis le nom de la puce du microphone en dessous. La jauge devient rouge au-dessus de 85 dB. Le niveau est une estimation sans étalonnage : une pièce calme donne environ 30 à 50 dB, une voix près de la carte 70 dB ou plus. Quand le microphone ne donne aucun son, `read()` renvoie `nan` : la jauge reste vide et l'écran affiche `--`. À l'arrêt du programme (Ctrl+C), l'écran est effacé. L'écran est créé et démarré **avant** le microphone : voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt). Les fonctions de dessin sont décrites sur la page [Écran](../ecran).
+L'exemple lit le niveau sur une fenêtre de 200 ms et rafraîchit l'écran cinq fois par seconde : une jauge ronde de 30 à 100 dB SPL, la plage de lecture au volume par défaut, le titre `Sound level`, le niveau en grands chiffres avec une décimale et l'unité `dB`, puis le nom de la puce du microphone en dessous. La jauge devient rouge au-dessus de 85 dB. Le niveau est une estimation sans étalonnage : une pièce calme donne environ 30 à 50 dB, une voix près de la carte 70 dB ou plus. Quand le microphone ne donne aucun son, `read()` renvoie `nan` : la jauge reste vide et l'écran affiche `--`. À l'arrêt du programme (Ctrl+C), l'écran est effacé. L'écran est créé et démarré **avant** le microphone : voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt). Les fonctions de dessin sont décrites sur la page [Écran](../ecran.md).
 
 ## La fréquence dominante
 
@@ -157,7 +157,7 @@ with open("/flash/son.raw", "wb") as fichier:  # puis le fichier
 print("Enregistré dans /flash/son.raw")
 ```
 
-Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage : Écrire un fichier](../stockage#écrire-un-fichier).
+Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage : Écrire un fichier](../stockage.md#écrire-un-fichier).
 
 ## La mémoire et l'arrêt
 
@@ -171,7 +171,7 @@ Après `machine.freq()` ou `lightsleep()`, le flot peut s'interrompre : la lectu
 
 ## Avec le pilote IMP34DT05
 
-Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)). Le pilote s'appelle `im34dt05`, sans le P, pour des raisons historiques ; sa classe porte le vrai nom du composant, `IMP34DT05`.
+Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](./index.md#aller-plus-loin--les-pilotes)). Le pilote s'appelle `im34dt05`, sans le P, pour des raisons historiques ; sa classe porte le vrai nom du composant, `IMP34DT05`.
 
 ```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_level.py
 
@@ -195,14 +195,14 @@ if pilote is not None:
 
 Cinq autres exemples du pilote sont les portages de croquis Arduino de même nom. Comme `sound_level.py`, ils créent leur propre pilote, sans la calibration `mi`, et écrivent leurs messages en anglais :
 
-- [`buzzer_selftest.py`](../exemples/imp34dt05#buzzerselftest) joue trois notes, 2000, 3000 et 4000 Hz, au buzzer et mesure la fréquence que le microphone entend : la console donne `PASS` ou `FAIL` pour chaque note (`FAIL (harmonic xN)` quand il entend une harmonique de la note), puis le bilan `SELF-TEST PASSED` ou `SELF-TEST FAILED` ([BuzzerSelfTest](../../arduino/exemples/imp34dt05#buzzerselftest) en Arduino) ;
-- [`clap_detector.py`](../exemples/imp34dt05#clapdetector) allume ou éteint la LED bleue à chaque claquement de mains, et le compte dans la console : `Clap #1`, `Clap #2`… ([ClapDetector](../../arduino/exemples/imp34dt05#clapdetector)) ;
-- [`frequency_meter.py`](../exemples/imp34dt05#frequencymeter) sert d'accordeur : environ quatre fois par seconde, la console donne la fréquence dominante, la note la plus proche et l'écart en cents, par exemple `A4 +0 cents`, ou `(too quiet)` quand le son reste sous −50 dBFS ([FrequencyMeter](../../arduino/exemples/imp34dt05#frequencymeter)) ;
-- [`voice_activity_detector.py`](../exemples/imp34dt05#voiceactivitydetector) allume la LED verte quand quelqu'un parle près de la carte : la console écrit `Voix` au début de la parole, `Silence (parole de … ms)` à la fin, et deux fois par seconde le niveau, le bruit de fond et le taux de passages par zéro, utiles pour régler les seuils ;
-- [`sound_logger.py`](../exemples/imp34dt05#soundlogger) **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage#le-fichier-du-disque-usb), et **en efface le contenu (le nom reste) si le bouton A est tenu enfoncé au démarrage** (`Bouton A tenu : effacement du fichier...`). Il nomme d'abord le fichier `SOUND.CSV` s'il n'a pas encore de nom, sinon il garde le nom déjà donné ; sans A, il garde aussi le contenu et écrit à la suite. Dans un fichier vide, il écrit d'abord l'en-tête `seconds,leq_db_spl,max_db_spl,peak`, puis, toutes les 10 secondes, une ligne de valeurs : le niveau moyen et le niveau le plus fort de la période, en dB SPL estimés, et le plus fort échantillon. La LED bleue s'allume pendant chaque écriture ; débrancher puis rebrancher la carte pour voir les lignes dans le fichier.
+- [`buzzer_selftest.py`](../exemples/imp34dt05.md#buzzerselftest) joue trois notes, 2000, 3000 et 4000 Hz, au buzzer et mesure la fréquence que le microphone entend : la console donne `PASS` ou `FAIL` pour chaque note (`FAIL (harmonic xN)` quand il entend une harmonique de la note), puis le bilan `SELF-TEST PASSED` ou `SELF-TEST FAILED` ([BuzzerSelfTest](../../arduino/exemples/imp34dt05.md#buzzerselftest) en Arduino) ;
+- [`clap_detector.py`](../exemples/imp34dt05.md#clapdetector) allume ou éteint la LED bleue à chaque claquement de mains, et le compte dans la console : `Clap #1`, `Clap #2`… ([ClapDetector](../../arduino/exemples/imp34dt05.md#clapdetector)) ;
+- [`frequency_meter.py`](../exemples/imp34dt05.md#frequencymeter) sert d'accordeur : environ quatre fois par seconde, la console donne la fréquence dominante, la note la plus proche et l'écart en cents, par exemple `A4 +0 cents`, ou `(too quiet)` quand le son reste sous −50 dBFS ([FrequencyMeter](../../arduino/exemples/imp34dt05.md#frequencymeter)) ;
+- [`voice_activity_detector.py`](../exemples/imp34dt05.md#voiceactivitydetector) allume la LED verte quand quelqu'un parle près de la carte : la console écrit `Voix` au début de la parole, `Silence (parole de … ms)` à la fin, et deux fois par seconde le niveau, le bruit de fond et le taux de passages par zéro, utiles pour régler les seuils ;
+- [`sound_logger.py`](../exemples/imp34dt05.md#soundlogger) **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage.md#le-fichier-du-disque-usb), et **en efface le contenu (le nom reste) si le bouton A est tenu enfoncé au démarrage** (`Bouton A tenu : effacement du fichier...`). Il nomme d'abord le fichier `SOUND.CSV` s'il n'a pas encore de nom, sinon il garde le nom déjà donné ; sans A, il garde aussi le contenu et écrit à la suite. Dans un fichier vide, il écrit d'abord l'en-tête `seconds,leq_db_spl,max_db_spl,peak`, puis, toutes les 10 secondes, une ligne de valeurs : le niveau moyen et le niveau le plus fort de la période, en dB SPL estimés, et le plus fort échantillon. La LED bleue s'allume pendant chaque écriture ; débrancher puis rebrancher la carte pour voir les lignes dans le fichier.
 
-Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05).
+Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05.md).
 
 ## Voir aussi
 
-- La même page [en Arduino](../../arduino/capteurs/microphone) et [en blocs](../../blocs/capteurs/microphone).
+- La même page [en Arduino](../../arduino/capteurs/microphone.md) et [en blocs](../../blocs/capteurs/microphone.md).

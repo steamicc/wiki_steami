@@ -16,17 +16,17 @@ Sous l'espace de travail, la console montre ce que la carte envoie à l'ordinate
 
 ![La console pendant le premier programme : le message de succès du téléversement, la carte reconnue, puis une température par ligne ; (1) Console, (2) Graphique, (3) Son, (4) Effacer ; (5) la zone de message ; (6) Exporter, (7) Variables, (8) Fichiers, (9) REPL](/img/software/blocs/outils-console.png)
 
-| N°  | Élément                          | Ce qu'il fait                                                 |
-| --- | -------------------------------- | ------------------------------------------------------------- |
-| 1   | **Console**                      | affiche le texte que la carte écrit                           |
-| 2   | **Graphique**                    | dessine les valeurs envoyées par **tracer le graphe**         |
-| 3   | **Son**                          | joue sur l'ordinateur les notes envoyées par les blocs de son |
-| 4   | **Effacer**                      | vide la console                                               |
-| 5   | **Message à envoyer à la carte** | envoie une ligne de texte à la carte, avec la flèche à droite |
-| 6   | **Exporter**                     | enregistre les données du graphique dans un fichier           |
-| 7   | **Variables**                    | ouvre le [panneau des variables](./#le-panneau-des-variables) |
-| 8   | **Fichiers**                     | ouvre les [fichiers de la carte](./fichiers)                  |
-| 9   | **REPL**                         | ouvre la [console MicroPython](./#le-repl)                    |
+| N°  | Élément                          | Ce qu'il fait                                                         |
+| --- | -------------------------------- | --------------------------------------------------------------------- |
+| 1   | **Console**                      | affiche le texte que la carte écrit                                   |
+| 2   | **Graphique**                    | dessine les valeurs envoyées par **tracer le graphe**                 |
+| 3   | **Son**                          | joue sur l'ordinateur les notes envoyées par les blocs de son         |
+| 4   | **Effacer**                      | vide la console                                                       |
+| 5   | **Message à envoyer à la carte** | envoie une ligne de texte à la carte, avec la flèche à droite         |
+| 6   | **Exporter**                     | enregistre les données du graphique dans un fichier                   |
+| 7   | **Variables**                    | ouvre le [panneau des variables](./index.md#le-panneau-des-variables) |
+| 8   | **Fichiers**                     | ouvre les [fichiers de la carte](./fichiers.md)                       |
+| 9   | **REPL**                         | ouvre la [console MicroPython](./index.md#le-repl)                    |
 
 La console affiche :
 
@@ -49,7 +49,7 @@ Dans le simulateur, en déplaçant le curseur du capteur de température, la cou
 
 Le bouton **Exporter** enregistre les valeurs du graphique dans un fichier.
 
-Sur la carte, le graphique prend aussi les nombres que le site écrit dans la console pendant le téléversement, ce qui peut écraser l'échelle. Pour une courbe propre, essayer le programme dans le [simulateur](./simulateur), qui ne passe pas par un téléversement.
+Sur la carte, le graphique prend aussi les nombres que le site écrit dans la console pendant le téléversement, ce qui peut écraser l'échelle. Pour une courbe propre, essayer le programme dans le [simulateur](./simulateur.md), qui ne passe pas par un téléversement.
 
 ## Le son sur l'ordinateur
 
@@ -67,9 +67,9 @@ répéter indéfiniment :
   terminer la note sur l'ordinateur, attendre 1 s
 ```
 
-Pour le buzzer de la carte, voir [Buzzer](../io/buzzer).
+Pour le buzzer de la carte, voir [Buzzer](../io/buzzer.md).
 
 ## Voir aussi
 
-- [Communication](../communication) : les blocs de la console et du graphique.
-- [Le simulateur](./simulateur).
+- [Communication](../communication/index.md) : les blocs de la console et du graphique.
+- [Le simulateur](./simulateur.md).

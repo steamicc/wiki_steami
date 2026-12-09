@@ -27,7 +27,7 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 `SteamiTemperature` donne la température en °C, `SteamiHumidity` l'humidité relative en % et `SteamiPressure` la pression en hPa. Sur une V1c, les trois classes utilisent le BME280 ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (sinon du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS. `chip()` indique le composant utilisé, par exemple `"BME280"`. Si le capteur ne répond pas, les lectures renvoient `NAN` (affiché `nan`).
 
-La calibration de la température enregistrée dans la zone de configuration du DAPLink est appliquée au démarrage (voir [Calibrations](../carte#calibrations)). `temperature.setOffset(-0.5)` ajoute en plus un décalage, en °C, à chaque `read()` de cet objet.
+La calibration de la température enregistrée dans la zone de configuration du DAPLink est appliquée au démarrage (voir [Calibrations](../carte.md#calibrations)). `temperature.setOffset(-0.5)` ajoute en plus un décalage, en °C, à chaque `read()` de cet objet.
 
 `altitude()` donne l'altitude en mètres avec la pression standard au niveau de la mer, 1013,25 hPa. Pour une meilleure estimation, lui passer la pression du jour, ramenée au niveau de la mer : `pression.altitude(1020.0)`. La formule est la même sur toutes les releases.
 
@@ -39,7 +39,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board#dewpoint), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board.md#dewpoint), qui le présente en détail.
 
 Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide. `dewPoint()` de `SteamiHumidity` le calcule en °C, avec la formule de Magnus, la même sur les trois releases, à partir d'une mesure de l'humidité et de la température de `SteamiTemperature`, calibration `tc` comprise.
 
@@ -68,7 +68,7 @@ Deux capteurs Würth : WSEN-PADS (pression) et WSEN-HIDS (humidité). Driver : b
 
 <EssayerExemple id="environnement/driver-wsen" source="sample" />
 
-Exemples à essayer sur la carte : [Exemples WSEN-PADS](../exemples/wsen-pads) et [Exemples WSEN-HIDS](../exemples/wsen-hids).
+Exemples à essayer sur la carte : [Exemples WSEN-PADS](../exemples/wsen-pads.md) et [Exemples WSEN-HIDS](../exemples/wsen-hids.md).
 
 </Release>
 <Release releases="v1c">
@@ -83,7 +83,7 @@ Un seul capteur, le BME280, à l'adresse `0x76`. Driver : bibliothèque STeaMi.
 
 Les exemples **STeaMi → BME280** estiment aussi l'altitude (**Altitude**), le point de rosée (**DewPointMonitor**) et le confort d'une pièce (**ComfortZone**).
 
-Exemples à essayer sur la carte : [Exemples BME280](../exemples/bme280).
+Exemples à essayer sur la carte : [Exemples BME280](../exemples/bme280.md).
 
 </Release>
 </ReleaseTabs>
@@ -92,4 +92,4 @@ Ces programmes créent leur propre driver : ils lisent la mesure du capteur sans
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/environnement) et [en blocs](../../blocs/capteurs/environnement).
+- La même page [en MicroPython](../../micropython/capteurs/environnement.md) et [en blocs](../../blocs/capteurs/environnement.md).

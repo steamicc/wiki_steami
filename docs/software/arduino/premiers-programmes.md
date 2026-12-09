@@ -9,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. Ils s'utilisent avec les fonctions Arduino habituelles (`pinMode`, `digitalWrite`, `digitalRead`, `tone`, `Serial`), sans aucune bibliothèque à installer.
 
-Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Ils supposent l'Arduino IDE configuré comme indiqué dans [Installer l'Arduino IDE](./outils/arduino-ide).
+Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Ils supposent l'Arduino IDE configuré comme indiqué dans [Installer l'Arduino IDE](./outils/arduino-ide.md).
 
 Les croquis de cette page sont repris dans le dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), qui les compile pour la STeaMi et les republie sous licence GPL-3.0.
 
@@ -31,7 +31,7 @@ La définition de la carte fournit des noms prêts à l'emploi. Il est inutile d
 
 `LED_BUILTIN` désigne le canal bleu de la LED RGB.
 
-Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `SteamiButtons` ou le driver `SteamiMCP23009E` de la bibliothèque STeaMi (voir [Entrées et sorties](./io/boutons)).
+Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `SteamiButtons` ou le driver `SteamiMCP23009E` de la bibliothèque STeaMi (voir [Entrées et sorties](./io/boutons.md)).
 
 ## Faire clignoter la LED RGB
 
@@ -69,7 +69,7 @@ Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, sép
 
 ## Afficher la température à l'écran
 
-Ce dernier croquis utilise la [bibliothèque STeaMi](./installation), contrairement aux trois précédents : `SteamiScreen` dessine sur l'écran rond, `SteamiTemperature` lit le capteur de température. Chaque seconde, il efface l'écran, dessine le titre « Bonjour » en haut et la température au centre, avec une décimale, puis l'écrit dans le moniteur série. Sans l'effacement, les chiffres se superposeraient d'un tour à l'autre. C'est le jumeau du [premier programme en blocs](../blocs/premier-essai).
+Ce dernier croquis utilise la [bibliothèque STeaMi](./installation.md), contrairement aux trois précédents : `SteamiScreen` dessine sur l'écran rond, `SteamiTemperature` lit le capteur de température. Chaque seconde, il efface l'écran, dessine le titre « Bonjour » en haut et la température au centre, avec une décimale, puis l'écrit dans le moniteur série. Sans l'effacement, les chiffres se superposeraient d'un tour à l'autre. C'est le jumeau du [premier programme en blocs](../blocs/premier-essai.md).
 
 ```cpp file=.external/arduino-steami-sample/examples/carte/premier-programme/premier-programme.ino
 
@@ -91,6 +91,6 @@ Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux dé
 
 ## Étapes suivantes
 
-- [Bibliothèques STeaMi](./installation) : installer les drivers des capteurs.
-- [Capteurs](./capteurs) : lire les capteurs de la carte.
-- [Écran](./ecran) : dessiner et afficher des mesures sur l'écran rond.
+- [Bibliothèques STeaMi](./installation.md) : installer les drivers des capteurs.
+- [Capteurs](./capteurs/index.md) : lire les capteurs de la carte.
+- [Écran](./ecran.md) : dessiner et afficher des mesures sur l'écran rond.

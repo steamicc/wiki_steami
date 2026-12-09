@@ -14,7 +14,7 @@ Cette page rassemble ce qui sert quand un programme MicroPython grossit : la mé
 
 Tout ce qui est décrit ici a été vérifié dans le code du firmware de la carte : le fork [steamicc/micropython-steami](https://github.com/steamicc/micropython-steami/tree/stm32-steami-rev1d-final) (branche `stm32-steami-rev1d-final`, carte `STEAM32_WB55RG`, MicroPython 1.29) et la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) qui y est gelée. Les chiffres valent pour la release v0.38.5 du firmware. Le firmware est le même sur les V1a, V1b et V1c : les programmes de cette page tournent sur les trois, sauf mention contraire.
 
-Les programmes marqués d'un bouton **Essayer sur la carte** se lancent depuis la page (voir [Premier essai pas à pas](./premier-essai)). Les autres, qui redémarrent la carte ou ne s'arrêtent pas d'eux-mêmes, sont à enregistrer sur la carte avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote).
+Les programmes marqués d'un bouton **Essayer sur la carte** se lancent depuis la page (voir [Premier essai pas à pas](./premier-essai.md)). Les autres, qui redémarrent la carte ou ne s'arrêtent pas d'eux-mêmes, sont à enregistrer sur la carte avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote.md).
 
 Sur cette page :
 
@@ -246,7 +246,7 @@ Le firmware offre trois niveaux d'attente, du plus léger au plus profond :
 
 Sans argument, `lightsleep()` et `deepsleep()` n'ont pas de délai : sans autre réglage de l'horloge RTC, seule une interruption de broche réveille `lightsleep()`, et seul le bouton Reset réveille `deepsleep()`.
 
-Seul le microcontrôleur STM32WB55 s'endort : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `power_off()` des drivers de capteurs (voir les [conventions des drivers](./conventions)). Le wiki ne donne pas de consommation mesurée dans ces modes.
+Seul le microcontrôleur STM32WB55 s'endort : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `power_off()` des drivers de capteurs (voir les [conventions des drivers](./conventions.md)). Le wiki ne donne pas de consommation mesurée dans ces modes.
 
 ### `lightsleep` : veille légère
 
@@ -284,7 +284,7 @@ print("Réveil par", "le bouton Menu" if reveil[0] else "la fin du délai")
 print("Durée de la veille : {:.1f} s".format(secondes(apres) - secondes(avant)))
 ```
 
-L'exemple [sleep_on_button.py](./exemples/mcp23009e#sleep_on_button) du driver mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
+L'exemple [sleep_on_button.py](./exemples/mcp23009e.md#sleep_on_button) du driver mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
 
 ### `deepsleep` : veille profonde
 
@@ -348,7 +348,7 @@ Tant qu'elle n'a pas été réglée, l'horloge part du 1er janvier 2015 à 0 h, 
 - depuis l'ordinateur : `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte ;
 - dans un programme : `rtc.datetime((2026, 11, 28, 6, 14, 30, 0, 0))` (samedi 28 novembre 2026, 14 h 30).
 
-L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette horloge, sur l'écran de chaque release (voir [Exemples STEAMI_SCREEN](./exemples/steami-screen#screenwatch)) :
+L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette horloge, sur l'écran de chaque release (voir [Exemples STEAMI_SCREEN](./exemples/steami-screen.md#screenwatch)) :
 
 ```python file=.external/micropython-steami-lib/lib/steami_screen/examples/watch.py
 
@@ -398,10 +398,10 @@ Ce qu'il faut savoir :
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/avance) et [en blocs](../blocs/avance).
-- [Premier essai pas à pas](./premier-essai) : lancer les programmes de cette page depuis le wiki
-- [Conventions API des drivers](./conventions) : `power_off()`, lectures et réveil des capteurs
+- La même page [en Arduino](../arduino/avance.md) et [en blocs](../blocs/avance.md).
+- [Premier essai pas à pas](./premier-essai.md) : lancer les programmes de cette page depuis le wiki
+- [Conventions API des drivers](./conventions.md) : `power_off()`, lectures et réveil des capteurs
 - [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
-- [Pile radio Bluetooth](../pile-radio) : la pile du cœur radio, qui se sert de SRAM2
+- [Pile radio Bluetooth](../pile-radio.md) : la pile du cœur radio, qui se sert de SRAM2
 - [Fork du firmware](https://github.com/steamicc/micropython-steami/tree/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG) : la configuration de la carte `STEAM32_WB55RG`

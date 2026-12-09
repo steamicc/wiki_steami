@@ -40,9 +40,9 @@ Ce programme allume la LED rouge quand un objet passe à moins de 10 cm :
 
 ## Avec le pilote VL53L1X
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote VL53L1X donne accès à ce qu'elle ne propose pas, comme le statut de chaque mesure, le compteur de passages. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote VL53L1X](../../micropython/capteurs/distance#avec-le-pilote-vl53l1x).
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote VL53L1X donne accès à ce qu'elle ne propose pas, comme le statut de chaque mesure, le compteur de passages. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote VL53L1X](../../micropython/capteurs/distance.md#avec-le-pilote-vl53l1x).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/distance) et [en Arduino](../../arduino/capteurs/distance).
-- [Distance en MicroPython](../../micropython/capteurs/distance) : la portée, les mesures non valables et le pilote VL53L1X.
+- La même page [en MicroPython](../../micropython/capteurs/distance.md) et [en Arduino](../../arduino/capteurs/distance.md).
+- [Distance en MicroPython](../../micropython/capteurs/distance.md) : la portée, les mesures non valables et le pilote VL53L1X.

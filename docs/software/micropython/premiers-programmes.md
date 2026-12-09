@@ -8,7 +8,7 @@ description: Faire clignoter la LED RGB, lire les boutons A, B et MENU et jouer 
 
 La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. Les trois programmes de cette page les pilotent par leurs broches, avec `machine.Pin`, sans driver de capteur.
 
-Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les lance depuis le navigateur (voir [Premier essai pas à pas](./premier-essai)). Pour les lancer depuis l'ordinateur, voir [mpremote](./outils/mpremote) ou [Thonny](./outils/thonny).
+Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les lance depuis le navigateur (voir [Premier essai pas à pas](./premier-essai.md)). Pour les lancer depuis l'ordinateur, voir [mpremote](./outils/mpremote.md) ou [Thonny](./outils/thonny.md).
 
 ## Noms des broches
 
@@ -26,7 +26,7 @@ Le firmware MicroPython de la carte nomme les broches. Il est inutile de connaî
 | `SPEAKER`     | buzzer                       | `tone()` / `no_tone()` |
 | `print()`     | port série USB (via DAPLink) | 115200 bauds           |
 
-Ce sont les mêmes noms qu'en Arduino. Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `Buttons` de la couche `steami` (voir [Entrées et sorties](./io/boutons)), qui lit aussi A, B et MENU.
+Ce sont les mêmes noms qu'en Arduino. Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `Buttons` de la couche `steami` (voir [Entrées et sorties](./io/boutons.md)), qui lit aussi A, B et MENU.
 
 ## Faire clignoter la LED RGB
 
@@ -56,7 +56,7 @@ while True:
     bleu.off()
 ```
 
-En allumant deux canaux en même temps, on obtient du jaune (rouge + vert), du cyan (vert + bleu) ou du magenta (rouge + bleu). La classe `Led` de la couche `steami` fait la même chose avec des noms de couleurs (voir [LEDs](./io/leds)).
+En allumant deux canaux en même temps, on obtient du jaune (rouge + vert), du cyan (vert + bleu) ou du magenta (rouge + bleu). La classe `Led` de la couche `steami` fait la même chose avec des noms de couleurs (voir [LEDs](./io/leds.md)).
 
 ## Lire les boutons
 
@@ -99,10 +99,10 @@ while True:
         no_tone()
 ```
 
-Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, chacun suivi d'un `sleep_ms()` de la même durée (voir [Buzzer](./io/buzzer)).
+Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, chacun suivi d'un `sleep_ms()` de la même durée (voir [Buzzer](./io/buzzer.md)).
 
 ## Étapes suivantes
 
-- [Installer le logiciel de la carte](./installation) : le firmware MicroPython et ses drivers.
-- [Capteurs](./capteurs/) : lire les capteurs de la carte.
-- [Écran](./ecran) : dessiner et afficher des mesures sur l'écran rond.
+- [Installer le logiciel de la carte](./installation.md) : le firmware MicroPython et ses drivers.
+- [Capteurs](./capteurs/index.md) : lire les capteurs de la carte.
+- [Écran](./ecran.md) : dessiner et afficher des mesures sur l'écran rond.

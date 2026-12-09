@@ -10,12 +10,12 @@ import TOCInline from '@theme/TOCInline';
 
 # Son
 
-Ces activités utilisent le microphone de la carte, présent sur les trois releases, avec les [blocs Microphone](../capteurs/microphone). Elles existent aussi [en MicroPython](../../micropython/activites/son), avec des programmes plus complets. Les textes à l'écran et les messages de la console sont en français.
+Ces activités utilisent le microphone de la carte, présent sur les trois releases, avec les [blocs Microphone](../capteurs/microphone.md). Elles existent aussi [en MicroPython](../../micropython/activites/son.md), avec des programmes plus complets. Les textes à l'écran et les messages de la console sont en français.
 
 :::note Avant de commencer
 
-- Le microphone est une estimation en dB SPL, d'environ 30 (une pièce calme, le bruit du microphone) à 100 (la saturation numérique) au volume par défaut. Elle n'est pas pondérée A : un grondement grave paraît plus fort que sur un sonomètre en dB(A). Voir [Ce que vaut l'estimation](../capteurs/microphone#ce-que-vaut-lestimation).
-- Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](../outils/fonctionnement#ce-que-fait-téléverser)).
+- Le microphone est une estimation en dB SPL, d'environ 30 (une pièce calme, le bruit du microphone) à 100 (la saturation numérique) au volume par défaut. Elle n'est pas pondérée A : un grondement grave paraît plus fort que sur un sonomètre en dB(A). Voir [Ce que vaut l'estimation](../capteurs/microphone.md#ce-que-vaut-lestimation).
+- Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](../outils/fonctionnement.md#ce-que-fait-téléverser)).
 
 :::
 
@@ -33,7 +33,7 @@ Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre, l'�
 
 Parler, taper dans les mains ou jouer de la musique près de la carte : la jauge suit le bruit ambiant en une fenêtre et change de couleur avec lui. Au-dessus d'environ 100 dB SPL, le microphone sature au volume par défaut et la jauge reste pleine.
 
-**Différences avec MicroPython** : le programme est le même. Voir le [sonomètre en MicroPython](../../micropython/activites/son#sound-meter).
+**Différences avec MicroPython** : le programme est le même. Voir le [sonomètre en MicroPython](../../micropython/activites/son.md#sound-meter).
 
 ## Interrupteur à claquement {#clap-led}
 
@@ -45,7 +45,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 Un claquement de mains près de la carte allume la LED bleue, le suivant l'éteint. Dans une pièce bruyante, monter le seuil de 80 dB SPL ; pour un claquement lointain, le baisser. Il doit rester bien au-dessus du niveau de la pièce, que montre le [sonomètre](#sound-meter).
 
-**Différences avec MicroPython** : le programme est le même. Voir l'[interrupteur à claquement en MicroPython](../../micropython/activites/son#clap-led).
+**Différences avec MicroPython** : le programme est le même. Voir l'[interrupteur à claquement en MicroPython](../../micropython/activites/son.md#clap-led).
 
 ## Accordeur {#tuner}
 
@@ -57,7 +57,7 @@ Le bloc **fréquence du microphone** enregistre 512 échantillons (32 ms) et tro
 
 Sous 100 Hz, la note n'est pas lue : les cases de 31 Hz de la mesure sont trop larges pour lire juste une note plus grave, et le mi grave de la guitare n'est pas affiché. Une note n'apparaît que si deux mesures consécutives donnent la même : l'affichage a donc une mesure de retard. Quand le son est trop faible ou instable, l'écran montre « -- ».
 
-**Différences avec MicroPython** : la note reste en blanc, sans passer au vert ou au jaune selon l'écart. Le seuil du son est celui par défaut du bloc, 50 dB SPL, au lieu de 60, car le bloc n'a pas d'entrée pour le régler : dans une pièce qui n'est pas silencieuse, des notes graves ou fausses apparaissent plus souvent, car le bruit de fond passe le seuil. Voir l'[accordeur en MicroPython](../../micropython/activites/son#tuner).
+**Différences avec MicroPython** : la note reste en blanc, sans passer au vert ou au jaune selon l'écart. Le seuil du son est celui par défaut du bloc, 50 dB SPL, au lieu de 60, car le bloc n'a pas d'entrée pour le régler : dans une pièce qui n'est pas silencieuse, des notes graves ou fausses apparaissent plus souvent, car le bruit de fond passe le seuil. Voir l'[accordeur en MicroPython](../../micropython/activites/son.md#tuner).
 
 ## Auto-test du buzzer {#buzzer-self-test}
 
@@ -69,10 +69,10 @@ La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz et, 
 
 L'écran montre trois bips, puis un bilan OK ou ÉCHEC. La console donne, pour chaque son, la fréquence mesurée, le niveau et le verdict. Le test tourne une fois : appuyer sur RESET pour le relancer.
 
-**Différences avec MicroPython** : les trois sons sont testés par trois appels de fonction, et la médiane est la somme des trois mesures moins la plus petite et la plus grande, au lieu d'un tri. Une mesure trop faible compte pour 0 Hz : le résultat visible est le même qu'en MicroPython avec trois mesures réelles, et ne diffère que si une mesure est trop faible. Un niveau indisponible s'écrit 0 dans la console, et OK et ÉCHEC restent en blanc. Voir l'[auto-test du buzzer en MicroPython](../../micropython/activites/son#buzzer-self-test).
+**Différences avec MicroPython** : les trois sons sont testés par trois appels de fonction, et la médiane est la somme des trois mesures moins la plus petite et la plus grande, au lieu d'un tri. Une mesure trop faible compte pour 0 Hz : le résultat visible est le même qu'en MicroPython avec trois mesures réelles, et ne diffère que si une mesure est trop faible. Un niveau indisponible s'écrit 0 dans la console, et OK et ÉCHEC restent en blanc. Voir l'[auto-test du buzzer en MicroPython](../../micropython/activites/son.md#buzzer-self-test).
 
 ## Voir aussi
 
-- La même activité [en MicroPython](../../micropython/activites/son), et [en Arduino](../../arduino/activites/son).
-- [Microphone](../capteurs/microphone) : les blocs du niveau sonore et de la fréquence, un par un.
-- [Buzzer](../io/buzzer) : jouer un son avec les blocs.
+- La même activité [en MicroPython](../../micropython/activites/son.md), et [en Arduino](../../arduino/activites/son.md).
+- [Microphone](../capteurs/microphone.md) : les blocs du niveau sonore et de la fréquence, un par un.
+- [Buzzer](../io/buzzer.md) : jouer un son avec les blocs.

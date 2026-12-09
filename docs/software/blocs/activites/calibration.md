@@ -14,13 +14,13 @@ Un capteur ne mesure jamais exactement la grandeur qu'il vise. Son composant a s
 
 Cette activité suit cette démarche pour les quatre capteurs dont la carte sait garder une calibration : l'accéléromètre, le capteur de température, la boussole et le microphone. Chaque section donne un programme en blocs pour les élèves, puis un encart pour le lycée et une partie pour l'enseignant, qui enregistre la calibration sur la carte.
 
-Les programmes en blocs restent courts : la valeur de référence s'écrit dans le bloc **affecter à reference** avant de téléverser, et le bouton **A** mesure l'écart. Les programmes de la même activité [en MicroPython](../../micropython/activites/calibration) font davantage : réglage de la référence aux boutons, correction à deux points pour le lycée, enregistrement sur la carte.
+Les programmes en blocs restent courts : la valeur de référence s'écrit dans le bloc **affecter à reference** avant de téléverser, et le bouton **A** mesure l'écart. Les programmes de la même activité [en MicroPython](../../micropython/activites/calibration.md) font davantage : réglage de la référence aux boutons, correction à deux points pour le lycée, enregistrement sur la carte.
 
 :::note Ce que les programmes modifient
 
 Les programmes en blocs de cette page n'écrivent rien sur la carte, sauf le dernier bloc de la [boussole](#boussole-enseignant) quand le choix **enregistrer sur la carte** y est fait.
 
-Les blocs des capteurs appliquent la calibration déjà enregistrée sur la carte (voir [Les calibrations des capteurs](../stockage#les-calibrations-des-capteurs)). Une carte neuve n'en a aucune : les blocs donnent alors la mesure du capteur seul. Sur une carte déjà calibrée, la mesure est déjà corrigée, et l'écart trouvé est proche de zéro. Faire l'activité avec les élèves d'abord, enregistrer ensuite.
+Les blocs des capteurs appliquent la calibration déjà enregistrée sur la carte (voir [Les calibrations des capteurs](../stockage.md#les-calibrations-des-capteurs)). Une carte neuve n'en a aucune : les blocs donnent alors la mesure du capteur seul. Sur une carte déjà calibrée, la mesure est déjà corrigée, et l'écart trouvé est proche de zéro. Faire l'activité avec les élèves d'abord, enregistrer ensuite.
 
 :::
 
@@ -82,13 +82,13 @@ Retourner la carte, écran vers le bas : la valeur corrigée doit être proche d
 
 :::tip Au lycée
 
-Avec la mesure de z écran vers le haut et celle écran vers le bas, deux points de référence (−1 g et +1 g) donnent le gain et le décalage de l'axe z. Un gain proche de 1 montre que la sensibilité du capteur est juste et que seul son décalage compte. Le [programme MicroPython](../../micropython/activites/calibration#accelerometre) fait ce calcul, avec le bouton **B**.
+Avec la mesure de z écran vers le haut et celle écran vers le bas, deux points de référence (−1 g et +1 g) donnent le gain et le décalage de l'axe z. Un gain proche de 1 montre que la sensibilité du capteur est juste et que seul son décalage compte. Le [programme MicroPython](../../micropython/activites/calibration.md#accelerometre) fait ce calcul, avec le bouton **B**.
 
 :::
 
 ### Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre. L'outil MicroPython `calibrate_accelerometer.py` le fait, carte à plat écran vers le haut, et le bloc **accélération x / y / z** applique ensuite la correction de lui-même : voir [Enregistrer la calibration de l'accéléromètre](../../micropython/activites/calibration#accelerometre-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre. L'outil MicroPython `calibrate_accelerometer.py` le fait, carte à plat écran vers le haut, et le bloc **accélération x / y / z** applique ensuite la correction de lui-même : voir [Enregistrer la calibration de l'accéléromètre](../../micropython/activites/calibration.md#accelerometre-enseignant).
 
 ## Température {#temperature}
 
@@ -118,13 +118,13 @@ Laisser le programme tourner, puis comparer de nouveau la valeur corrigée au th
 
 :::tip Au lycée
 
-Placer ensuite la carte et le thermomètre dans un lieu nettement plus chaud ou plus froid, au moins 5 °C d'écart, et noter un second couple (mesure, référence). Les deux points donnent le gain et le décalage, à calculer à la main ou avec des blocs de calcul. Le [programme MicroPython](../../micropython/activites/calibration#temperature) fait ce calcul et refuse deux points trop proches.
+Placer ensuite la carte et le thermomètre dans un lieu nettement plus chaud ou plus froid, au moins 5 °C d'écart, et noter un second couple (mesure, référence). Les deux points donnent le gain et le décalage, à calculer à la main ou avec des blocs de calcul. Le [programme MicroPython](../../micropython/activites/calibration.md#temperature) fait ce calcul et refuse deux points trop proches.
 
 :::
 
 ### Enregistrer la correction de la température {#temperature-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la correction de la température. Le programme MicroPython de l'enseignant le fait, après confirmation, et le bloc **température (°C)** applique ensuite la correction de lui-même : voir [Enregistrer la correction de la température](../../micropython/activites/calibration#temperature-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la correction de la température. Le programme MicroPython de l'enseignant le fait, après confirmation, et le bloc **température (°C)** applique ensuite la correction de lui-même : voir [Enregistrer la correction de la température](../../micropython/activites/calibration.md#temperature-enseignant).
 
 ## Boussole {#boussole}
 
@@ -154,7 +154,7 @@ Ce programme lance l'étalonnage au démarrage : pendant les 12 secondes où l'�
 
 <Blocs sample="activites/calibration-verifier-cap" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Tourner, actualiser l'écran, étalonner la boussole jusqu'au redémarrage ; répéter indéfiniment, effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, attendre 200 millisecondes" />
 
-Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Boussole](../capteurs/boussole#nord-géographique)).
+Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Boussole](../capteurs/boussole.md#nord-géographique)).
 
 :::tip Au lycée
 
@@ -164,11 +164,11 @@ Le demi-axe, (maximum − minimum) / 2, de chaque axe donne le rayon du cercle. 
 
 ### Enregistrer la calibration de la boussole {#boussole-enseignant}
 
-Pour l'enseignant : dans le programme précédent, choisir **enregistrer sur la carte** dans le bloc **étalonner la boussole**. La correction est alors écrite dans la zone de configuration de la carte et appliquée à chaque démarrage, sans refaire l'étalonnage (voir [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration)).
+Pour l'enseignant : dans le programme précédent, choisir **enregistrer sur la carte** dans le bloc **étalonner la boussole**. La correction est alors écrite dans la zone de configuration de la carte et appliquée à chaque démarrage, sans refaire l'étalonnage (voir [Enregistrer la calibration](../capteurs/boussole.md#enregistrer-la-calibration)).
 
 ## Microphone {#microphone}
 
-**Ce que mesure le capteur** : le microphone donne une estimation du niveau sonore, en dB SPL, calculée d'après la sensibilité de sa fiche technique, sans étalonnage (voir [Microphone](../capteurs/microphone)).
+**Ce que mesure le capteur** : le microphone donne une estimation du niveau sonore, en dB SPL, calculée d'après la sensibilité de sa fiche technique, sans étalonnage (voir [Microphone](../capteurs/microphone.md)).
 
 **Pourquoi il se trompe** : la sensibilité réelle d'un microphone s'écarte de quelques dB de celle de la fiche technique.
 
@@ -198,10 +198,10 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 ### Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outil MicroPython `calibrate_microphone.py` le fait, et le bloc **niveau sonore (dB SPL)** applique ensuite la correction de lui-même : voir [Enregistrer la calibration du microphone](../../micropython/activites/calibration#microphone-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outil MicroPython `calibrate_microphone.py` le fait, et le bloc **niveau sonore (dB SPL)** applique ensuite la correction de lui-même : voir [Enregistrer la calibration du microphone](../../micropython/activites/calibration.md#microphone-enseignant).
 
 ## Voir aussi
 
-- La même activité [en MicroPython](../../micropython/activites/calibration) et [en Arduino](../../arduino/activites/calibration).
-- [Stockage](../stockage) : ce que la carte garde entre deux démarrages.
-- [Boussole](../capteurs/boussole) : le cap, la direction et l'étalonnage en blocs.
+- La même activité [en MicroPython](../../micropython/activites/calibration.md) et [en Arduino](../../arduino/activites/calibration.md).
+- [Stockage](../stockage.md) : ce que la carte garde entre deux démarrages.
+- [Boussole](../capteurs/boussole.md) : le cap, la direction et l'étalonnage en blocs.

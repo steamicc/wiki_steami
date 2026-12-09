@@ -8,7 +8,7 @@ import OctopartButton from '@site/src/components/OctopartButton';
 # Cristaux et oscillateurs
 
 :::info Release
-Les repères sont ceux de la nomenclature de l'indice B1 (V1b). Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./#différences-selon-la-release).
+Les repères sont ceux de la nomenclature de l'indice B1 (V1b). Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
 | Composant    | Description                  | Fabricant                                                         | Référence                                             | Qté | Repères | Datasheet |
@@ -19,6 +19,6 @@ Les repères sont ceux de la nomenclature de l'indice B1 (V1b). Les composants r
 
 ## Utilisation
 
-- **32 MHz** : Horloge principale du [STM32WB55RG](../main-components/stm32wb55)
-- **32 kHz** : Horloge RTC (Real Time Clock) du [STM32WB55RG](../main-components/stm32wb55)
-- **8 MHz** : Horloge principale du [STM32F103CBT6](../main-components/stm32f103) (microcontrôleur interface)
+- **32 MHz** : Horloge principale du [STM32WB55RG](../main-components/stm32wb55.md)
+- **32 kHz** : Horloge RTC (Real Time Clock) du [STM32WB55RG](../main-components/stm32wb55.md)
+- **8 MHz** : Horloge principale du [STM32F103CBT6](../main-components/stm32f103.md) (microcontrôleur interface)

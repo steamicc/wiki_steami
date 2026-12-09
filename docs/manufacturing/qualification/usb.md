@@ -31,9 +31,9 @@ La préparation se sert déjà de trois de ces fonctions, et la qualification de
 
 | Fonction          | Étape qui s'en sert                                                                                                                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stockage de masse | [Étape 5](../preparation/micropython) : copie du firmware MicroPython sur le lecteur **STEAMI**                                                                                                      |
-| CMSIS-DAP (HID)   | Étapes [3](../preparation/fus) et [4](../preparation/pile-radio) : OpenOCD écrit l'opérateur et la pile radio par `interface/cmsis-dap.cfg`                                                          |
-| Port série (CDC)  | Étapes 3 et 4 (commandes de l'opérateur), [étape 6](../preparation/configuration-usine) et tous les tests de qualification (`mpremote`)                                                              |
+| Stockage de masse | [Étape 5](../preparation/micropython.md) : copie du firmware MicroPython sur le lecteur **STEAMI**                                                                                                   |
+| CMSIS-DAP (HID)   | Étapes [3](../preparation/fus.md) et [4](../preparation/pile-radio.md) : OpenOCD écrit l'opérateur et la pile radio par `interface/cmsis-dap.cfg`                                                    |
+| Port série (CDC)  | Étapes 3 et 4 (commandes de l'opérateur), [étape 6](../preparation/configuration-usine.md) et tous les tests de qualification (`mpremote`)                                                           |
 | WebUSB            | Aucune étape : lancer un bloc **Essayer sur la carte** du wiki depuis Chrome ou Edge, par exemple celui de [Vérifier l'installation](/docs/software/micropython/installation#vérifier-linstallation) |
 
 Une carte qui a passé toutes les étapes a donc prouvé le stockage de masse, CMSIS-DAP et le port série. Le bloc **Essayer sur la carte** prouve WebUSB : la carte apparaît sous le nom **STeaMi CMSIS-DAP** dans la fenêtre de connexion, et le programme écrit `sys.implementation` dans la console (voir [Premier essai pas à pas](/docs/software/micropython/premier-essai)).

@@ -17,7 +17,7 @@ Cette activité suit cette démarche pour les quatre capteurs dont la carte sait
 
 :::note Ce que les programmes modifient
 
-Les croquis des élèves n'écrivent rien sur la carte : la correction qu'ils trouvent disparaît à l'arrêt du croquis. Seuls les outils de la partie enseignant enregistrent une calibration, dans la zone de configuration de la carte (voir [Les calibrations des capteurs](../stockage#les-calibrations-des-capteurs)) ; le bouton **Essayer sur la carte** demande alors une confirmation.
+Les croquis des élèves n'écrivent rien sur la carte : la correction qu'ils trouvent disparaît à l'arrêt du croquis. Seuls les outils de la partie enseignant enregistrent une calibration, dans la zone de configuration de la carte (voir [Les calibrations des capteurs](../stockage.md#les-calibrations-des-capteurs)) ; le bouton **Essayer sur la carte** demande alors une confirmation.
 
 Une carte neuve n'a aucune calibration enregistrée : faire l'activité avec les élèves d'abord, enregistrer ensuite. Sur une carte déjà calibrée, les croquis des élèves mesurent quand même le capteur seul, sans la calibration enregistrée, et disent au démarrage qu'elle existe.
 
@@ -87,7 +87,7 @@ Retourner la carte, écran vers le bas, et appuyer sur **B**, puis la poser dans
 
 ### Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : l'exemple [`calibrate_accelerometer`](../exemples/steami-config#calibrate_accelerometer) de la bibliothèque STeaMi fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `SteamiAccelerometer` les applique ensuite d'elle-même.
+Pour l'enseignant : l'exemple [`calibrate_accelerometer`](../exemples/steami-config.md#calibrate_accelerometer) de la bibliothèque STeaMi fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `SteamiAccelerometer` les applique ensuite d'elle-même.
 
 ## Température {#temperature}
 
@@ -121,11 +121,11 @@ L'écart trouvé contient l'échauffement de la carte : il ne vaut que pour la m
 
 Laisser le croquis tourner, puis comparer de nouveau la valeur corrigée au thermomètre après un changement de température de la salle (aération, chauffage). Un écart qui revient montre que la correction ne dépend pas seulement d'un décalage : c'est l'objet de l'encart lycée.
 
-L'humidité relative dépend de la température : à côté d'un hygromètre, la carte, plus chaude que l'air, affiche une humidité plus basse. Pour comparer, ramener l'humidité de l'hygromètre à la température de la carte, avec la formule de Magnus du [point de rosée](../capteurs/environnement#le-point-de-rosée).
+L'humidité relative dépend de la température : à côté d'un hygromètre, la carte, plus chaude que l'air, affiche une humidité plus basse. Pour comparer, ramener l'humidité de l'hygromètre à la température de la carte, avec la formule de Magnus du [point de rosée](../capteurs/environnement.md#le-point-de-rosée).
 
 :::tip Au lycée
 
-Après le premier point, placer la carte et le thermomètre dans un lieu nettement plus chaud ou plus froid, au moins 5 °C d'écart (dehors, près d'un radiateur), attendre de nouveau, puis appuyer sur **MENU** pour un second point. Le croquis calcule le gain et le décalage, valeur corrigée = mesure × gain + décalage, puis corrige avec eux. Deux points trop proches sont refusés. Un troisième appui recommence avec un seul point. Les drivers ont aussi une méthode pour cette correction à deux points, `calibrateTemperature(refLow, measuredLow, refHigh, measuredHigh)` (voir [les drivers](../capteurs/environnement#avec-les-drivers-wsen-pads-wsen-hids-et-bme280)).
+Après le premier point, placer la carte et le thermomètre dans un lieu nettement plus chaud ou plus froid, au moins 5 °C d'écart (dehors, près d'un radiateur), attendre de nouveau, puis appuyer sur **MENU** pour un second point. Le croquis calcule le gain et le décalage, valeur corrigée = mesure × gain + décalage, puis corrige avec eux. Deux points trop proches sont refusés. Un troisième appui recommence avec un seul point. Les drivers ont aussi une méthode pour cette correction à deux points, `calibrateTemperature(refLow, measuredLow, refHigh, measuredHigh)` (voir [les drivers](../capteurs/environnement.md#avec-les-drivers-wsen-pads-wsen-hids-et-bme280)).
 
 :::
 
@@ -133,7 +133,7 @@ Après le premier point, placer la carte et le thermomètre dans un lieu netteme
 
 Pour l'enseignant, deux opérations distinctes :
 
-1. **Aligner les capteurs de la carte entre eux.** Le LIS2MDL et l'ISM330DL mesurent aussi une température. L'exemple [`calibrate_temperature`](../exemples/steami-config#calibrate_temperature) de la bibliothèque STeaMi leur donne un décalage pour qu'ils mesurent comme le capteur de référence. Il ne corrige pas la référence elle-même, et remet sa correction à gain 1 et décalage 0.
+1. **Aligner les capteurs de la carte entre eux.** Le LIS2MDL et l'ISM330DL mesurent aussi une température. L'exemple [`calibrate_temperature`](../exemples/steami-config.md#calibrate_temperature) de la bibliothèque STeaMi leur donne un décalage pour qu'ils mesurent comme le capteur de référence. Il ne corrige pas la référence elle-même, et remet sa correction à gain 1 et décalage 0.
 2. **Corriger le capteur de référence d'après le thermomètre**, avec le croquis ci-dessous, **après** l'exemple précédent s'il sert aussi. Il affiche en continu la mesure du capteur seul, moyennée sur les 10 dernières secondes ; quand elle ne bouge plus, **MENU** la retient. Il fait ensuite régler la valeur du thermomètre avec **A** et **B**, puis affiche le décalage à enregistrer, référence − mesure, avec un gain de 1. **A** l'enregistre sur la carte (clé `tc`), **B** annule sans rien écrire. Il relit ensuite la zone de configuration et affiche le décalage relu. La classe `SteamiTemperature` applique ensuite cette correction d'elle-même.
 
 **En MicroPython** : <LienSample id="activites/calibration-temperature-reference" />.
@@ -184,7 +184,7 @@ Une version plus courte laisse `SteamiCompass` faire l'étalonnage au démarrage
 
 <EssayerExemple id="activites/calibration-verifier-cap" source="sample" />
 
-Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Nord géographique](../capteurs/boussole#nord-géographique)).
+Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Nord géographique](../capteurs/boussole.md#nord-géographique)).
 
 :::tip Au lycée
 
@@ -194,11 +194,11 @@ Le moniteur série donne aussi le demi-axe, (maximum − minimum) / 2, de chaque
 
 ### Enregistrer la calibration de la boussole {#boussole-enseignant}
 
-Pour l'enseignant : `calibrate(12, true)` de `SteamiCompass` mesure pendant 12 secondes, carte tournée dans toutes les directions, et enregistre les centres et les échelles sur la carte (clé `cm`). L'exemple qui le fait est dans [Enregistrer la calibration](../capteurs/boussole#enregistrer-la-calibration).
+Pour l'enseignant : `calibrate(12, true)` de `SteamiCompass` mesure pendant 12 secondes, carte tournée dans toutes les directions, et enregistre les centres et les échelles sur la carte (clé `cm`). L'exemple qui le fait est dans [Enregistrer la calibration](../capteurs/boussole.md#enregistrer-la-calibration).
 
 ## Microphone {#microphone}
 
-**Ce que mesure le capteur** : le microphone IMP34DT05 donne une estimation du niveau sonore, en dB SPL, calculée d'après la sensibilité de sa fiche technique, sans étalonnage (voir [Ce que vaut l'estimation](../capteurs/microphone#ce-que-vaut-lestimation)).
+**Ce que mesure le capteur** : le microphone IMP34DT05 donne une estimation du niveau sonore, en dB SPL, calculée d'après la sensibilité de sa fiche technique, sans étalonnage (voir [Ce que vaut l'estimation](../capteurs/microphone.md#ce-que-vaut-lestimation)).
 
 **Pourquoi il se trompe** : la sensibilité réelle d'un microphone s'écarte de quelques dB de celle de la fiche technique.
 
@@ -234,10 +234,10 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 ### Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : l'exemple [`calibrate_microphone`](../exemples/steami-config#calibrate_microphone) de la bibliothèque STeaMi fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le croquis avant de le téléverser. La classe `SteamiMicrophone` applique ensuite cette correction d'elle-même.
+Pour l'enseignant : l'exemple [`calibrate_microphone`](../exemples/steami-config.md#calibrate_microphone) de la bibliothèque STeaMi fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le croquis avant de le téléverser. La classe `SteamiMicrophone` applique ensuite cette correction d'elle-même.
 
 ## Voir aussi
 
-- La même activité [en MicroPython](../../micropython/activites/calibration) et [en blocs](../../blocs/activites/calibration).
-- [Les calibrations des capteurs](../stockage#les-calibrations-des-capteurs) : ce que la carte enregistre et comment elle l'applique.
-- [Exemples STEAMI_CONFIG](../exemples/steami-config) : les exemples de calibration de la bibliothèque.
+- La même activité [en MicroPython](../../micropython/activites/calibration.md) et [en blocs](../../blocs/activites/calibration.md).
+- [Les calibrations des capteurs](../stockage.md#les-calibrations-des-capteurs) : ce que la carte enregistre et comment elle l'applique.
+- [Exemples STEAMI_CONFIG](../exemples/steami-config.md) : les exemples de calibration de la bibliothèque.

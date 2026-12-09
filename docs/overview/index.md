@@ -96,20 +96,20 @@ Ce schéma bloc représente la V1c (cliquer sur un bloc ouvre sa fiche). Celui d
 
 ## Blocs fonctionnels
 
-| Id   | Bloc fonctionnel                                    | Description                                                                  |
-| ---- | --------------------------------------------------- | ---------------------------------------------------------------------------- |
-| FP1  | [Batterie](../design/power)                         | Batterie LiPo, autonomie 1 jour (standard) / 5-10 jours (basse consommation) |
-| FP2  | [Chargeur de batterie](../design/power)             | Recharge via USB, BQ24075                                                    |
-| FP3  | [Jauge de batterie](../design/power)                | Mesure de l'énergie restante, BQ27441 (I2C)                                  |
-| FP4  | [Alimentation](../design/power)                     | Convertisseur DC/DC, gestion des tensions                                    |
-| FP5  | [Microphone](../design/sensors)                     | Microphone PDM IMP34DT05                                                     |
-| FP6  | [Microcontrôleur applicatif](../design/mcu-storage) | STM32WB55RG, Bluetooth, basse consommation                                   |
-| FP7  | [Extension GPIO](../design/sensors)                 | MCP23009, 8 GPIO supplémentaires                                             |
-| FP8  | [Interface visuelle](../design/user-interface)      | Écran, LEDs RGB et status                                                    |
-| FP9  | [Boutons de contrôle](../design/user-interface)     | Boutons directionnels, reset, menu                                           |
-| FP10 | [Sortie audio](../design/user-interface)            | Buzzer SMT-0825-S-HT-R                                                       |
-| FP11 | [Interface de programmation](../design/service-usb) | Connecteur JTAG/SWD                                                          |
-| FP12 | [Capteurs internes](../design/sensors)              | Distance, accélération, gyroscope, magnétomètre                              |
-| FP13 | [Ports E/S spécifiques](../design/sensors)          | Edge connector, STEMMA, Jacdac, clips crocodile                              |
-| FP14 | [Microcontrôleur interface](../design/service-usb)  | STM32F103, DAPLink, USB, WebUSB                                              |
-| FP15 | [Mémoire flash](../design/communication)            | Flash SPI 64 Mbit sur le STM32F103, stockage de données                      |
+| Id   | Bloc fonctionnel                                       | Description                                                                  |
+| ---- | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| FP1  | [Batterie](../design/power.md)                         | Batterie LiPo, autonomie 1 jour (standard) / 5-10 jours (basse consommation) |
+| FP2  | [Chargeur de batterie](../design/power.md)             | Recharge via USB, BQ24075                                                    |
+| FP3  | [Jauge de batterie](../design/power.md)                | Mesure de l'énergie restante, BQ27441 (I2C)                                  |
+| FP4  | [Alimentation](../design/power.md)                     | Convertisseur DC/DC, gestion des tensions                                    |
+| FP5  | [Microphone](../design/sensors.md)                     | Microphone PDM IMP34DT05                                                     |
+| FP6  | [Microcontrôleur applicatif](../design/mcu-storage.md) | STM32WB55RG, Bluetooth, basse consommation                                   |
+| FP7  | [Extension GPIO](../design/sensors.md)                 | MCP23009, 8 GPIO supplémentaires                                             |
+| FP8  | [Interface visuelle](../design/user-interface.md)      | Écran, LEDs RGB et status                                                    |
+| FP9  | [Boutons de contrôle](../design/user-interface.md)     | Boutons directionnels, reset, menu                                           |
+| FP10 | [Sortie audio](../design/user-interface.md)            | Buzzer SMT-0825-S-HT-R                                                       |
+| FP11 | [Interface de programmation](../design/service-usb.md) | Connecteur JTAG/SWD                                                          |
+| FP12 | [Capteurs internes](../design/sensors.md)              | Distance, accélération, gyroscope, magnétomètre                              |
+| FP13 | [Ports E/S spécifiques](../design/sensors.md)          | Edge connector, STEMMA, Jacdac, clips crocodile                              |
+| FP14 | [Microcontrôleur interface](../design/service-usb.md)  | STM32F103, DAPLink, USB, WebUSB                                              |
+| FP15 | [Mémoire flash](../design/communication.md)            | Flash SPI 64 Mbit sur le STM32F103, stockage de données                      |

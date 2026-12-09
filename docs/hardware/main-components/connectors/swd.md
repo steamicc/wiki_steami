@@ -86,7 +86,7 @@ Le port est identique sur la V1b et la V1c : même feuille FP11 dans les schéma
 
 ## Voir aussi
 
-- [STM32F103 : MCU interface](../stm32f103)
+- [STM32F103 : MCU interface](../stm32f103.md)
 - [Connecteurs externes : Port JTAG / SWD](../../pin-mapping/external-connectors.md#port-jtag--swd)
 - [Conception : Service et USB](../../../design/service-usb.md)
-- [Tous les connecteurs](./)
+- [Tous les connecteurs](./index.md)

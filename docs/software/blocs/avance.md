@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Des blocs au code
 
-Chaque programme en blocs est un programme MicroPython. Le lire aide à passer des blocs au texte, et à retrouver ses programmes dans les pages [MicroPython](../micropython/) du wiki.
+Chaque programme en blocs est un programme MicroPython. Le lire aide à passer des blocs au texte, et à retrouver ses programmes dans les pages [MicroPython](../micropython/index.md) du wiki.
 
 Sur cette page, comme dans toute la section, les onglets **Blocs** et **MicroPython** au-dessus de chaque programme passent de l'un à l'autre. L'onglet **MicroPython** montre le code que le site produit à partir de ces blocs.
 
@@ -16,7 +16,7 @@ Sur cette page, comme dans toute la section, les onglets **Blocs** et **MicroPyt
 
 ## Lire le code produit
 
-Le mode mixte (voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code)) montre aussi le code à côté des blocs. Voici le [premier programme](./premier-essai), à lire dans ses deux onglets :
+Le mode mixte (voir [Utiliser Vittascience](./outils/index.md#les-modes-blocs-mixte-et-code)) montre aussi le code à côté des blocs. Voici le [premier programme](./premier-essai.md), à lire dans ses deux onglets :
 
 <Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
 
@@ -26,7 +26,7 @@ Son code a trois parties :
 2. **La préparation** : `steami_screen = Screen()` crée l'objet qui dessine, puis `steami_screen.begin()` allume l'écran. Le site ajoute ces lignes une seule fois, même si plusieurs blocs utilisent l'écran.
 3. **Le programme** : les blocs de **Au démarrage** s'exécutent une fois, puis ceux de **Répéter indéfiniment** dans une boucle `while True:`. Ici, **Au démarrage** est vide : le code passe directement à la boucle.
 
-Chaque bloc de la carte devient un appel de méthode : **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../micropython/ecran), [`Temperature`](../micropython/capteurs/environnement).
+Chaque bloc de la carte devient un appel de méthode : **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../micropython/ecran.md), [`Temperature`](../micropython/capteurs/environnement.md).
 
 ## Bloc par bloc
 
@@ -75,11 +75,11 @@ Le bloc **si … alors … sinon** devient `if …:` suivi des lignes à exécut
 
 En mode code, le texte se modifie à la main. Le site traduit alors le code en blocs : il y parvient pour le code qu'il sait produire, mais pas pour tout le Python. Une ligne sans bloc équivalent devient un bloc **Code non traduit**, qui garde la ligne telle quelle.
 
-Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre leur programme sur ce site, traduit de la même façon : voir [Tester sur Vittascience](../micropython/outils/vittascience#tester-sur-vittascience).
+Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre leur programme sur ce site, traduit de la même façon : voir [Tester sur Vittascience](../micropython/outils/vittascience.md#tester-sur-vittascience).
 
 ## Aller plus loin en MicroPython
 
-Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre un appui](../micropython/io/boutons#attendre-un-appui) en MicroPython. Il fait la même chose, mais s'écrit un peu autrement :
+Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre un appui](../micropython/io/boutons.md#attendre-un-appui) en MicroPython. Il fait la même chose, mais s'écrit un peu autrement :
 
 ```python file=.external/micropython-steami-sample/examples/io/attendre-un-appui/main.py
 
@@ -89,9 +89,9 @@ Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre 
 - `nom is None` est la façon habituelle en Python de tester **nul**.
 - `print('Bouton', nom)` écrit plusieurs valeurs séparées par une espace, sans les coller avec `+` ni passer par `str()`.
 
-Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du site ou avec [mpremote](../micropython/outils/mpremote) : les bus I2C et SPI, les timers et les interruptions, la mise en veille, plusieurs tâches à la fois. Voir [Mémoire, timers et veille](../micropython/avance).
+Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du site ou avec [mpremote](../micropython/outils/mpremote.md) : les bus I2C et SPI, les timers et les interruptions, la mise en veille, plusieurs tâches à la fois. Voir [Mémoire, timers et veille](../micropython/avance.md).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/avance) et [en Arduino](../arduino/avance).
-- [MicroPython](../micropython/) : la bibliothèque `steami` et ses pilotes.
+- La même page [en MicroPython](../micropython/avance.md) et [en Arduino](../arduino/avance.md).
+- [MicroPython](../micropython/index.md) : la bibliothèque `steami` et ses pilotes.

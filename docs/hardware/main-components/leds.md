@@ -62,6 +62,6 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
 ## Voir aussi
 
-- [Conception : Interface utilisateur](../../design/user-interface)
-- [Pin Mapping : LEDs](../pin-mapping/leds)
-- [Vue d'ensemble du matériel](../)
+- [Conception : Interface utilisateur](../../design/user-interface.md)
+- [Pin Mapping : LEDs](../pin-mapping/leds.md)
+- [Vue d'ensemble du matériel](../index.md)

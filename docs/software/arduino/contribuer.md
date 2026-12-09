@@ -6,7 +6,7 @@ jumelle: aucune
 
 # Développer les drivers avec PlatformIO
 
-Cette page s'adresse aux personnes qui modifient les drivers ou en écrivent de nouveaux. Pour programmer la carte, voir l'[Arduino IDE](./outils/arduino-ide) ou [PlatformIO](./outils/platformio).
+Cette page s'adresse aux personnes qui modifient les drivers ou en écrivent de nouveaux. Pour programmer la carte, voir l'[Arduino IDE](./outils/arduino-ide.md) ou [PlatformIO](./outils/platformio.md).
 
 Le dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) se compile avec **PlatformIO**. Les commandes courantes passent par un `Makefile`, qui installe tous les outils dans un environnement Python local (`.venv/`).
 
@@ -98,7 +98,7 @@ pio device monitor -b 115200
 
 ### `Error: unable to find CMSIS-DAP device` sous Linux
 
-Les règles `udev` installées par défaut ne donnent pas accès à l'interface utilisée par OpenOCD. Les règles à installer sont sur la page [Linux : accès à la carte](../linux-udev) ; le repli sur pyOCD est décrit dans la section [Troubleshooting uploads](https://github.com/steamicc/arduino-steami-lib#troubleshooting-uploads) du README du dépôt.
+Les règles `udev` installées par défaut ne donnent pas accès à l'interface utilisée par OpenOCD. Les règles à installer sont sur la page [Linux : accès à la carte](../linux-udev.md) ; le repli sur pyOCD est décrit dans la section [Troubleshooting uploads](https://github.com/steamicc/arduino-steami-lib#troubleshooting-uploads) du README du dépôt.
 
 ### La carte n'est pas détectée
 
@@ -111,5 +111,5 @@ Si la carte n'apparaît pas, changer de câble : beaucoup de câbles USB ne tran
 
 ## Voir aussi
 
-- [Conventions de l'API](./conventions)
+- [Conventions de l'API](./conventions.md)
 - [CONTRIBUTING.md](https://github.com/steamicc/arduino-steami-lib/blob/main/CONTRIBUTING.md) : règles de contribution du dépôt

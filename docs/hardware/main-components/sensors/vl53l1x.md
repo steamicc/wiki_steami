@@ -29,4 +29,4 @@ Capteur de distance Time-of-Flight (ToF) utilisant un laser infrarouge.
 ## Voir aussi
 
 - [Driver MicroPython : vl53l1x](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/vl53l1x)
-- [Tous les capteurs](./)
+- [Tous les capteurs](./index.md)

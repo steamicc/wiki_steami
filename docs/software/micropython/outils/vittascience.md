@@ -7,7 +7,7 @@ sidebar_position: 9
 
 [vittascience.steami.cc](https://vittascience.steami.cc/steami/?mode=code) est une version du site Vittascience préparée pour la carte STeaMi. Dans le navigateur, sans rien installer, elle écrit un programme en blocs ou directement en MicroPython et l'envoie à la carte par le câble USB.
 
-La programmation en blocs a sa propre section : [Blocs (Vittascience)](../../blocs/). Cette page décrit le site comme éditeur de MicroPython.
+La programmation en blocs a sa propre section : [Blocs (Vittascience)](../../blocs/index.md). Cette page décrit le site comme éditeur de MicroPython.
 
 ## Fonctionnalités
 
@@ -25,7 +25,7 @@ La programmation en blocs a sa propre section : [Blocs (Vittascience)](../../blo
 
 1. Ouvrir [vittascience.steami.cc](https://vittascience.steami.cc/steami/?mode=code), en mode code.
 2. Écrire ou coller le programme MicroPython.
-3. Cliquer sur **Téléverser** et choisir la carte STeaMi. Si la carte n'a pas MicroPython ou en a une version ancienne, le site propose de l'installer : voir [Installation](../../blocs/installation).
+3. Cliquer sur **Téléverser** et choisir la carte STeaMi. Si la carte n'a pas MicroPython ou en a une version ancienne, le site propose de l'installer : voir [Installation](../../blocs/installation.md).
 4. Lire la sortie du programme dans la console, sous l'éditeur.
 
 ## Tester sur Vittascience
@@ -38,6 +38,6 @@ Le programme s'ouvre dans la version de l'interface STeaMi de Vittascience en co
 
 ## Voir aussi
 
-- [Utiliser Vittascience](../../blocs/outils/) : console, graphique, REPL et fichiers de la carte.
-- [mpremote](./mpremote) : outil en ligne de commande.
-- [Thonny](./thonny) : éditeur graphique local.
+- [Utiliser Vittascience](../../blocs/outils/index.md) : console, graphique, REPL et fichiers de la carte.
+- [mpremote](./mpremote.md) : outil en ligne de commande.
+- [Thonny](./thonny.md) : éditeur graphique local.

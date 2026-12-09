@@ -159,7 +159,7 @@ sensor.calibrate_temperature(
 )
 ```
 
-La calibration peut être persistée via [steami_config](../daplink#steamiconfig).
+La calibration peut être persistée via [steami_config](../daplink.md#steamiconfig).
 
 ## Helpers I2C (privés)
 
@@ -205,6 +205,6 @@ La règle complète figure dans le [CONTRIBUTING.md de micropython-steami-lib](h
 
 ## Voir aussi
 
-- [Table des drivers](./) : liste complète des 18 drivers
+- [Table des drivers](./index.md) : liste complète des 18 drivers
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
 - [Issues de refactoring](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring) : historique des conventions

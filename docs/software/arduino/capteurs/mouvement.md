@@ -26,7 +26,7 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 `SteamiAccelerometer` donne l'accélération en g, et `SteamiGyroscope` la vitesse de rotation autour de chaque axe, en degrés par seconde. `read()` renvoie les trois axes dans un `SteamiVector` (`a.x`, `a.y` et `a.z`), et `x()`, `y()`, `z()` un seul axe. Carte posée à plat, écran vers le haut, z vaut environ −1 g et la rotation reste proche de 0.
 
-`begin()` règle l'accéléromètre sur ±8 g, sinon une secousse de plus de 2 g ne serait jamais vue. `strength()` est la norme des trois axes, environ 1 g au repos ; `isShaken()` vaut `true` quand elle dépasse 2 g, et `isShaken(3.0)` change ce seuil. `SteamiAccelerometer` applique aussi la calibration `ca` de la zone de configuration du DAPLink, si elle existe (voir [Calibrations](../carte#calibrations)). Si le capteur ne répond pas, les lectures renvoient `NAN` (affiché `nan`), et `isShaken()` renvoie `false`.
+`begin()` règle l'accéléromètre sur ±8 g, sinon une secousse de plus de 2 g ne serait jamais vue. `strength()` est la norme des trois axes, environ 1 g au repos ; `isShaken()` vaut `true` quand elle dépasse 2 g, et `isShaken(3.0)` change ce seuil. `SteamiAccelerometer` applique aussi la calibration `ca` de la zone de configuration du DAPLink, si elle existe (voir [Calibrations](../carte.md#calibrations)). Si le capteur ne répond pas, les lectures renvoient `NAN` (affiché `nan`), et `isShaken()` renvoie `false`.
 
 ## Orientation et chute
 
@@ -38,7 +38,7 @@ Ces deux exemples de la bibliothèque, **Fichier → Exemples → STeaMi → STE
 
 <EssayerExemple id="STEAMI_BOARD/Orientation" />
 
-La page [Exemples STEAMI_BOARD](../exemples/steami-board#orientation) présente cet exemple en détail.
+La page [Exemples STEAMI_BOARD](../exemples/steami-board.md#orientation) présente cet exemple en détail.
 
 `orientation()` dit quelle face de la carte est tournée vers le sol, sous forme de texte, d'après l'axe qui mesure plus de 0,75 g :
 
@@ -55,7 +55,7 @@ Le second bipe et compte les chutes :
 
 <EssayerExemple id="STEAMI_BOARD/FreeFall" />
 
-La page [Exemples STEAMI_BOARD](../exemples/steami-board#freefall) présente cet exemple en détail.
+La page [Exemples STEAMI_BOARD](../exemples/steami-board.md#freefall) présente cet exemple en détail.
 
 `isFalling()` vaut `true` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `isFalling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 5 ms. Pour essayer, laisser tomber la carte de quelques centimètres sur un coussin.
 
@@ -85,8 +85,8 @@ Les méthodes de lecture de ce driver remplissent une variable passée en param�
 
 Ce driver, créé dans le programme, ne reçoit pas la calibration `ca` : pour une accélération calibrée, utiliser `SteamiAccelerometer`.
 
-Exemples à essayer sur la carte : [Exemples ISM330DL](../exemples/ism330dl).
+Exemples à essayer sur la carte : [Exemples ISM330DL](../exemples/ism330dl.md).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/mouvement) et [en blocs](../../blocs/capteurs/mouvement).
+- La même page [en MicroPython](../../micropython/capteurs/mouvement.md) et [en blocs](../../blocs/capteurs/mouvement.md).

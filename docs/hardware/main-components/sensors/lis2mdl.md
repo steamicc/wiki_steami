@@ -33,5 +33,5 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 ## Voir aussi
 
 - [Driver MicroPython : lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)
-- [Accéléromètre ISM330DLC](./ism330dlc) : alignement IMU requis
-- [Tous les capteurs](./)
+- [Accéléromètre ISM330DLC](./ism330dlc.md) : alignement IMU requis
+- [Tous les capteurs](./index.md)

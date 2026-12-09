@@ -6,7 +6,7 @@ description: Mesurer la lumière et la couleur, et détecter les gestes, avec le
 
 # Lumière, couleur et gestes (V1a et V1b)
 
-Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b. Sur une V1c, ces blocs ne mesurent rien : la lumière et la couleur valent 0, et la console l'explique une fois. Voir [Reconnaître la carte](../carte).
+Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b. Sur une V1c, ces blocs ne mesurent rien : la lumière et la couleur valent 0, et la console l'explique une fois. Voir [Reconnaître la carte](../carte.md).
 
 | Bloc (Capteurs › STeaMi)                 | Ce qu'il donne                                   |
 | ---------------------------------------- | ------------------------------------------------ |
@@ -24,9 +24,9 @@ Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b.
 
 ## Avec le pilote APDS-9960
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote APDS-9960 donne accès à ce qu'elle ne propose pas, comme la proximité infrarouge et les réglages du capteur. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote APDS-9960](../../micropython/capteurs/lumiere#avec-le-pilote-apds-9960).
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote APDS-9960 donne accès à ce qu'elle ne propose pas, comme la proximité infrarouge et les réglages du capteur. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote APDS-9960](../../micropython/capteurs/lumiere.md#avec-le-pilote-apds-9960).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/lumiere) et [en Arduino](../../arduino/capteurs/lumiere).
-- [Lumière, couleur et gestes en MicroPython](../../micropython/capteurs/lumiere) : les valeurs des gestes et le pilote APDS-9960.
+- La même page [en MicroPython](../../micropython/capteurs/lumiere.md) et [en Arduino](../../arduino/capteurs/lumiere.md).
+- [Lumière, couleur et gestes en MicroPython](../../micropython/capteurs/lumiere.md) : les valeurs des gestes et le pilote APDS-9960.

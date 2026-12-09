@@ -20,9 +20,9 @@ L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte
 
 Le texte de l'écran de la V1c s'écrit dans la police Spleen : des caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées.
 
-Avant de commencer, installer la bibliothèque **STeaMi** depuis le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./installation)). Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiScreen.h: No such file or directory`, ou sur une fonction inconnue, par exemple `has no member named 'gauge'` ou `'SteamiHistory' was not declared in this scope`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour depuis le même gestionnaire. Les programmes affichent leurs messages d'erreur dans le moniteur série, à 115200 bauds.
+Avant de commencer, installer la bibliothèque **STeaMi** depuis le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](./installation.md)). Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiScreen.h: No such file or directory`, ou sur une fonction inconnue, par exemple `has no member named 'gauge'` ou `'SteamiHistory' was not declared in this scope`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour depuis le même gestionnaire. Les programmes affichent leurs messages d'erreur dans le moniteur série, à 115200 bauds.
 
-Les exemples de la bibliothèque qui utilisent ces classes sont dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : la page [Exemples STEAMI_BOARD](./exemples/steami-board) les explique un par un, avec une photo de l'écran et un bouton pour les envoyer sur la carte.
+Les exemples de la bibliothèque qui utilisent ces classes sont dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : la page [Exemples STEAMI_BOARD](./exemples/steami-board.md) les explique un par un, avec une photo de l'écran et un bouton pour les envoyer sur la carte.
 
 Les croquis accompagnés d'un bouton **Essayer sur la carte** viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton envoie sur la carte le programme compilé.
 
@@ -81,7 +81,7 @@ Le dessin se fait dans une image en mémoire, et rien n'apparaît avant l'appel 
 
 `show()` prend au moins 58 ms environ sur une V1c, dont l'image fait 115 200 octets, et 8,2 ms environ sur une V1a ou une V1b, dont l'image est 14 fois plus petite : c'est ce qui limite la vitesse d'une animation. `rotate(true)` retourne l'image de 180°, `invert(true)` inverse l'écran, `powerOff()` et `powerOn()` l'éteignent et le rallument.
 
-L'exemple [Drawing](./exemples/steami-board#drawing) dessine une galerie de formes avec cette classe.
+L'exemple [Drawing](./exemples/steami-board.md#drawing) dessine une galerie de formes avec cette classe.
 
 ### Les formes
 
@@ -183,9 +183,9 @@ Ce programme centre trois lignes, deux à l'échelle 1 et une à l'échelle 2, a
 
 ### Si l'écran ne démarre pas
 
-Si `begin()` échoue, la bibliothèque écrit un message codé dans le moniteur série (voir [Les messages](./carte#les-messages)), `error()` le résume, et les fonctions de dessin et `show()` ne font plus rien :
+Si `begin()` échoue, la bibliothèque écrit un message codé dans le moniteur série (voir [Les messages](./carte.md#les-messages)), `error()` le résume, et les fonctions de dessin et `show()` ne font plus rien :
 
-- `E30`, quand la release reste inconnue : `[STeaMi] SteamiDisplay: cannot tell if this board is a V1a/V1b or a V1c. Add #define STEAMI_BOARD_V1C (or V1B) before #include <STeaMi.h>. (E30)`, et `error()` vaut `unknown board`. Forcer alors la release (voir [Forcer la release](./carte#forcer-la-release)).
+- `E30`, quand la release reste inconnue : `[STeaMi] SteamiDisplay: cannot tell if this board is a V1a/V1b or a V1c. Add #define STEAMI_BOARD_V1C (or V1B) before #include <STeaMi.h>. (E30)`, et `error()` vaut `unknown board`. Forcer alors la release (voir [Forcer la release](./carte.md#forcer-la-release)).
 - `E31`, sur une V1c, quand l'image de l'écran couleur ne trouve pas 115 200 octets de mémoire vive d'un seul bloc : `[STeaMi] SteamiDisplay: not enough RAM for the colour screen (115200 bytes in one block). Call screen.begin() first in setup(). (E31)`, et `error()` vaut `no memory`. Une V1a ou une V1b, dont l'image ne fait que 8 192 octets, n'écrit jamais ce message.
 
 C'est pourquoi `begin()` s'appelle au tout début de `setup()`, tant que la mémoire est encore libre, et jamais dans l'initialisation d'une variable globale. Si le programme dessine sans avoir appelé `begin()`, le premier dessin démarre l'écran. Avec `SteamiScreen`, les messages commencent par `SteamiScreen:` au lieu de `SteamiDisplay:`.
@@ -224,7 +224,7 @@ La position est l'une des neuf constantes `SteamiAt` : `CENTER` et les points ca
 
 Positions et marges sont données pour l'écran de 128 pixels et agrandies dans le rapport 240/128 sur celui de la V1c, où le texte est deux fois plus haut : le même programme donne la même image sur les deux écrans. `maxChars()` donne le nombre de caractères qui tiennent sur toute la largeur de l'écran : 16 sur une V1a ou une V1b, 30 sur une V1c ; sur l'écran rond, seule la ligne du milieu est aussi large. Aucun texte ne sort du cercle : une valeur trop large passe à des chiffres plus petits, un texte trop long est coupé, sans points de suspension.
 
-Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [ScreenBattery](./exemples/steami-board#screenbattery) et [ScreenComfort](./exemples/steami-board#screencomfort) affichent ainsi une température, la charge de la batterie avec une barre, et deux valeurs côte à côte.
+Les exemples [ScreenTemperature](./exemples/steami-board.md#screentemperature), [ScreenBattery](./exemples/steami-board.md#screenbattery) et [ScreenComfort](./exemples/steami-board.md#screencomfort) affichent ainsi une température, la charge de la batterie avec une barre, et deux valeurs côte à côte.
 
 ## Les widgets
 
@@ -277,7 +277,7 @@ Le croquis lit le capteur une seule fois par tour de `loop()` : la valeur et la 
 
 `gauge(v, min, max)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé (`STEAMI_DARK`). Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min` et `max`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche ; `NAN` laisse l'anneau vide ; avec `min` plus grand que `max`, l'anneau se remplit quand la valeur baisse. La couleur du remplissage, gris clair (`STEAMI_LIGHT`) par défaut, vient en quatrième argument ; un cinquième argument facultatif donne l'épaisseur de l'anneau, en pixels de l'écran utilisé (7 sur l'écran de 128, 13 sur celui de 240 par défaut).
 
-`gauge()` n'écrit ni la valeur ni son unité : appeler `value()` après lui, pour que le texte passe par-dessus l'anneau. Exemple à essayer : [ScreenGauge](./exemples/steami-board#screengauge).
+`gauge()` n'écrit ni la valeur ni son unité : appeler `value()` après lui, pour que le texte passe par-dessus l'anneau. Exemple à essayer : [ScreenGauge](./exemples/steami-board.md#screengauge).
 
 ### Boussole
 
@@ -297,9 +297,9 @@ Le croquis lit le capteur une seule fois par tour de `loop()` : la valeur et la 
 </Release>
 </ReleaseTabs>
 
-`compass(cap)` dessine une rose des vents qui remplit l'écran : deux cercles, huit graduations, les lettres `N`, en blanc, `E`, `S` et `W`, en gris, et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran, en degrés comptés depuis le nord dans le sens des aiguilles d'une montre, comme le donne `heading()` de `SteamiCompass` (voir [Boussole](./capteurs/boussole)). Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `NAN`, que `heading()` renvoie quand le capteur manque, dessine la rose sans aiguille. Un second argument change la couleur de la moitié nord de l'aiguille.
+`compass(cap)` dessine une rose des vents qui remplit l'écran : deux cercles, huit graduations, les lettres `N`, en blanc, `E`, `S` et `W`, en gris, et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran, en degrés comptés depuis le nord dans le sens des aiguilles d'une montre, comme le donne `heading()` de `SteamiCompass` (voir [Boussole](./capteurs/boussole.md)). Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `NAN`, que `heading()` renvoie quand le capteur manque, dessine la rose sans aiguille. Un second argument change la couleur de la moitié nord de l'aiguille.
 
-Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat (voir [Calibrations](./carte#calibrations)) : dans le programme, un appui sur MENU lance une calibration de 12 secondes, pendant lesquelles tourner la carte dans tous les sens. Le programme relit le bouton à chaque image, sans longue pause. Exemple à essayer : [ScreenCompass](./exemples/steami-board#screencompass).
+Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat (voir [Calibrations](./carte.md#calibrations)) : dans le programme, un appui sur MENU lance une calibration de 12 secondes, pendant lesquelles tourner la carte dans tous les sens. Le programme relit le bouton à chaque image, sans longue pause. Exemple à essayer : [ScreenCompass](./exemples/steami-board.md#screencompass).
 
 ### Montre
 
@@ -319,7 +319,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 </Release>
 </ReleaseTabs>
 
-`watch(h, m, s)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes, gris clair par défaut, et une trotteuse grise. Les heures vont de 0 à 23, les minutes et les secondes de 0 à 59. La carte n'a pas d'horloge qui garde l'heure : le programme part d'une heure écrite à la main et compte les secondes avec `millis()`, depuis le démarrage de la carte. Exemple à essayer : [ScreenWatch](./exemples/steami-board#screenwatch).
+`watch(h, m, s)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes, gris clair par défaut, et une trotteuse grise. Les heures vont de 0 à 23, les minutes et les secondes de 0 à 59. La carte n'a pas d'horloge qui garde l'heure : le programme part d'une heure écrite à la main et compte les secondes avec `millis()`, depuis le démarrage de la carte. Exemple à essayer : [ScreenWatch](./exemples/steami-board.md#screenwatch).
 
 ### Visages
 
@@ -343,7 +343,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 Écran pendant l'exemple ScreenFaces de la bibliothèque, qui montre les six visages l'un après l'autre.
 
-`face()` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`STEAMI_LIGHT`) par défaut. `SteamiFace` nomme six visages intégrés : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` et `LOVE` (un cœur). Un dessin personnel est un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche : `SOURIRE` ci-dessus est le visage `HAPPY`. Une couleur en second argument remplace le gris clair : le programme dessine le cœur `LOVE` en rouge avec `face(SteamiFace::LOVE, STEAMI_RED)`. Dans le programme, A passe au visage suivant, B au précédent, et le dessin `SOURIRE` vient après les six visages intégrés. Avec `true` en second argument, `face(SteamiFace::HAPPY, true)` dessine un visage plus petit et un peu remonté, qui laisse la place à un titre et à un sous-titre. Exemple à essayer : [ScreenFaces](./exemples/steami-board#screenfaces).
+`face()` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`STEAMI_LIGHT`) par défaut. `SteamiFace` nomme six visages intégrés : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` et `LOVE` (un cœur). Un dessin personnel est un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche : `SOURIRE` ci-dessus est le visage `HAPPY`. Une couleur en second argument remplace le gris clair : le programme dessine le cœur `LOVE` en rouge avec `face(SteamiFace::LOVE, STEAMI_RED)`. Dans le programme, A passe au visage suivant, B au précédent, et le dessin `SOURIRE` vient après les six visages intégrés. Avec `true` en second argument, `face(SteamiFace::HAPPY, true)` dessine un visage plus petit et un peu remonté, qui laisse la place à un titre et à un sous-titre. Exemple à essayer : [ScreenFaces](./exemples/steami-board.md#screenfaces).
 
 ### Graphe et historique
 
@@ -369,7 +369,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 
 `graph(historique, min, max)` dessine un cadre, avec un axe à gauche et un axe en bas, les bornes `max` en haut et `min` en bas, à l'intérieur du cadre, et une ligne pointillée au milieu. La courbe va de la plus ancienne valeur, à gauche, à la plus récente, à droite : elle avance vers la gauche à chaque mesure. Une valeur `NAN` laisse un trou, et une valeur hors des bornes reste sur le bord du cadre. Tant que l'historique n'est pas plein, la courbe s'étale déjà sur toute la largeur ; avec moins de 2 valeurs, le cadre s'affiche sans courbe. `graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand elle manque) : il ne faut pas y ajouter de `value()`. Un quatrième argument change la couleur de la courbe, et `graph(tableau, n, min, max)` trace de la même façon les `n` valeurs d'un tableau de `float`, la plus ancienne en premier.
 
-Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la page Pression de [WeatherStation](./exemples/steami-board#weatherstation).
+Exemples à essayer : [ScreenGraph](./exemples/steami-board.md#screengraph), et la page Pression de [WeatherStation](./exemples/steami-board.md#weatherstation).
 
 ### Menu
 
@@ -395,7 +395,7 @@ Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la 
 
 Le programme ne teste pas les bornes : `menu()` ramène l'indice dans la liste et le renvoie, `-1` devenant le dernier élément et le nombre d'éléments le premier. D'où l'affectation du programme, qui range l'indice corrigé dans `choix` à chaque tour. Garder l'indice dans un `int` : avec un `unsigned`, un `long` ou un `size_t`, le compilateur choisit l'autre forme de `menu()`, `menu(tableau, n, indice)`, qui prend le nombre d'éléments en deuxième argument, et le menu se trompe. Un troisième argument change la couleur de l'élément sélectionné.
 
-`menu()` ne fait que déplacer la sélection : pour ouvrir l'élément choisi, tester `choix` quand un autre bouton, par exemple A, est appuyé. Exemples à essayer : [ScreenMenu](./exemples/steami-board#screenmenu), et [WeatherStation](./exemples/steami-board#weatherstation), qui réunit plusieurs widgets sur quatre pages que le D-PAD fait défiler.
+`menu()` ne fait que déplacer la sélection : pour ouvrir l'élément choisi, tester `choix` quand un autre bouton, par exemple A, est appuyé. Exemples à essayer : [ScreenMenu](./exemples/steami-board.md#screenmenu), et [WeatherStation](./exemples/steami-board.md#weatherstation), qui réunit plusieurs widgets sur quatre pages que le D-PAD fait défiler.
 
 ## De MicroPython à Arduino
 
@@ -432,7 +432,7 @@ Le driver de l'écran de chaque release offre ce que la classe n'a pas, comme le
 
 Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `fillRect`, `text`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs vont de `0` (noir) à `15` (blanc).
 
-Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327).
+Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327.md).
 
 </Release>
 <Release releases="v1c">
@@ -455,15 +455,15 @@ L'image occupe 115 200 octets de mémoire vive, plus de la moitié de celle disp
 
 Les exemples **STeaMi → GC9A01** reprennent ceux de l'écran des V1a et V1b, en couleur (**color_palette**…).
 
-Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
+Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01.md).
 
 </Release>
 </ReleaseTabs>
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/ecran) et [en blocs](../blocs/ecran).
-- [Capteurs](./capteurs) : un programme minimal pour chaque capteur de la carte.
-- [Reconnaître la carte](./carte) : la reconnaissance de la release, les calibrations et les messages.
-- [Exemples STEAMI_BOARD](./exemples/steami-board) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une photo de l'écran.
+- La même page [en MicroPython](../micropython/ecran.md) et [en blocs](../blocs/ecran.md).
+- [Capteurs](./capteurs/index.md) : un programme minimal pour chaque capteur de la carte.
+- [Reconnaître la carte](./carte.md) : la reconnaissance de la release, les calibrations et les messages.
+- [Exemples STEAMI_BOARD](./exemples/steami-board.md) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une photo de l'écran.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.

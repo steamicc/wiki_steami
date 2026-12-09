@@ -7,7 +7,7 @@ import ReleaseTabs, { Release, ReleaseSelector, ReleaseValue } from '@site/src/c
 
 # Capteurs
 
-Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 <ReleaseSelector />
 
@@ -99,7 +99,7 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 - **Interface** : I2C
 - **Boîtier** : 8-SMD
 
-Les V1a et V1b embarquent le WSEN-PADS, le WSEN-HIDS et l'APDS-9960. Le BME280 et le BNO055 figurent dans la nomenclature de l'indice A comme variantes du schéma et ne sont pas montés sur les V1a de série (voir [Révisions](../hardware/revisions#capteurs-internes)).
+Les V1a et V1b embarquent le WSEN-PADS, le WSEN-HIDS et l'APDS-9960. Le BME280 et le BNO055 figurent dans la nomenclature de l'indice A comme variantes du schéma et ne sont pas montés sur les V1a de série (voir [Révisions](../hardware/revisions.md#capteurs-internes)).
 
 </Release>
 <Release releases="v1c">
@@ -225,9 +225,9 @@ Ces deux broches ne sortent pas sur le connecteur edge : elles relient le STM32W
 
 ## Voir aussi
 
-- [Matériel](../hardware/)
-- [Révisions de la carte](../hardware/revisions)
-- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)
-- [Pin Mapping : Edge connector](../hardware/pin-mapping/edge-connector)
-- [Pin Mapping : Connecteurs externes](../hardware/pin-mapping/external-connectors)
+- [Matériel](../hardware/index.md)
+- [Révisions de la carte](../hardware/revisions.md)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)
+- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus.md)
+- [Pin Mapping : Edge connector](../hardware/pin-mapping/edge-connector.md)
+- [Pin Mapping : Connecteurs externes](../hardware/pin-mapping/external-connectors.md)

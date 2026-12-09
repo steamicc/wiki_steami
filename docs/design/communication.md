@@ -22,7 +22,7 @@ title: 'Communication'
 | FCT-33 | QSPI Flash                    | Le système doit intégrer un stockage flash Quad-SPI de 64 Mbit.            | Winbond W25Q64JVZPIM             |
 | FCT-34 | QSPI Flash - USB Mass Storage | Le stockage flash interne doit être accessible à travers USB Mass Storage. | STM32F103 DAPLink (endpoint MSC) |
 
-L'exigence FCT-33 demande du Quad-SPI. Sur les quatre indices de schéma (A, A1, B1 et C), la W25Q64 est câblée en SPI simple sur le SPI1 du STM32F103 (PB3, PB4, PB5, /CS sur PC15) : ses broches IO2 et IO3 servent de /WP et de reset (feuilles FP14 et FP15). Le détail des signaux est dans [Flash W25Q64](../hardware/main-components/w25q64#signaux-spi-vers-stm32f103).
+L'exigence FCT-33 demande du Quad-SPI. Sur les quatre indices de schéma (A, A1, B1 et C), la W25Q64 est câblée en SPI simple sur le SPI1 du STM32F103 (PB3, PB4, PB5, /CS sur PC15) : ses broches IO2 et IO3 servent de /WP et de reset (feuilles FP14 et FP15). Le détail des signaux est dans [Flash W25Q64](../hardware/main-components/w25q64.md#signaux-spi-vers-stm32f103).
 
 ## Choix de conception
 
@@ -65,6 +65,6 @@ La mémoire flash externe est connectée au microcontrôleur d'interface (STM32F
 
 ## Voir aussi
 
-- [Matériel](../hardware/)
-- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)
+- [Matériel](../hardware/index.md)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)
+- [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus.md)

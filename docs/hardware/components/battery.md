@@ -40,14 +40,14 @@ Aucune batterie n'est référencée pour cette release. Pour la V1b, la document
 
 ## Autonomie
 
-L'autonomie dépend de la batterie choisie. Les objectifs de conception sont d'environ 1 jour en mode standard ([FCT-06](../../design/power)) et de 5 à 10 jours en mode basse consommation ([FCT-07](../../design/power)).
+L'autonomie dépend de la batterie choisie. Les objectifs de conception sont d'environ 1 jour en mode standard ([FCT-06](../../design/power.md)) et de 5 à 10 jours en mode basse consommation ([FCT-07](../../design/power.md)).
 
 ## Gestion
 
-- **Chargeur** : [BQ24075RGT](../main-components/power/bq24075) (par le connecteur USB J2 : micro-USB sur la V1a et la V1b, USB-C sur la V1c ; 500 mA minimum)
-- **Jauge** : [BQ27441DRZR-G1A](../main-components/power/bq27441) (mesure I2C de l'état de charge)
+- **Chargeur** : [BQ24075RGT](../main-components/power/bq24075.md) (par le connecteur USB J2 : micro-USB sur la V1a et la V1b, USB-C sur la V1c ; 500 mA minimum)
+- **Jauge** : [BQ27441DRZR-G1A](../main-components/power/bq27441.md) (mesure I2C de l'état de charge)
 
 ## Voir aussi
 
-- [Alimentation](../main-components/power/) : chaîne d'alimentation complète
-- [Conception : Alimentation](../../design/power)
+- [Alimentation](../main-components/power/index.md) : chaîne d'alimentation complète
+- [Conception : Alimentation](../../design/power.md)

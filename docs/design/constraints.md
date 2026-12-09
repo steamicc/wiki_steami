@@ -7,7 +7,7 @@ import { Release, ReleaseSelector, ReleaseValue } from '@site/src/components/Rel
 
 # Contraintes environnementales et physiques
 
-Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 <ReleaseSelector />
 
@@ -55,6 +55,6 @@ Le circuit imprimé mesure environ 61,1 x 91,7 mm. Cette cote vient du contour G
 
 ## Voir aussi
 
-- [Architecture et caractéristiques](../hardware/)
-- [Conception : Interface utilisateur](./user-interface)
-- [Conception : Alimentation](./power)
+- [Architecture et caractéristiques](../hardware/index.md)
+- [Conception : Interface utilisateur](./user-interface.md)
+- [Conception : Alimentation](./power.md)

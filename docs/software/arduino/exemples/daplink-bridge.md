@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Exemples DAPLINK_BRIDGE : pont I²C du DAPLink
 
-Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal, le STM32WB55. Un programme Arduino lui parle par le [bus I²C interne](../installation#le-bus-ic-interne) de la carte, à l'adresse `0x3B`, avec le driver `SteamiDaplinkBridge` : le **pont**. Les drivers du fichier du lecteur USB ([DAPLINK_FLASH](./daplink-flash)) et de la zone de configuration ([STEAMI_CONFIG](./steami-config)) passent par lui. Les deux exemples de cette page se servent du pont seul, pour interroger le DAPLink : ce qu'il répond sur le bus, puis la release de son firmware.
+Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal, le STM32WB55. Un programme Arduino lui parle par le [bus I²C interne](../installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B`, avec le driver `SteamiDaplinkBridge` : le **pont**. Les drivers du fichier du lecteur USB ([DAPLINK_FLASH](./daplink-flash.md)) et de la zone de configuration ([STEAMI_CONFIG](./steami-config.md)) passent par lui. Les deux exemples de cette page se servent du pont seul, pour interroger le DAPLink : ce qu'il répond sur le bus, puis la release de son firmware.
 
 Sur cette page :
 
@@ -47,7 +47,7 @@ Error:       0x00
 Config zone: yes, 1024 bytes
 ```
 
-Suit la ligne `Stored:`, avec le nombre d'octets de la zone de configuration, puis le texte de la zone sur une seule ligne : sur une carte configurée, c'est le texte JSON du driver `SteamiConfig` (voir [Exemples STEAMI_CONFIG](./steami-config)). Chaque octet qui n'est pas un caractère imprimable s'affiche comme un point. Le programme ne fait plus rien ensuite. Si la console reste vide, appuyer sur le bouton Reset de la carte.
+Suit la ligne `Stored:`, avec le nombre d'octets de la zone de configuration, puis le texte de la zone sur une seule ligne : sur une carte configurée, c'est le texte JSON du driver `SteamiConfig` (voir [Exemples STEAMI_CONFIG](./steami-config.md)). Chaque octet qui n'est pas un caractère imprimable s'affiche comme un point. Le programme ne fait plus rien ensuite. Si la console reste vide, appuyer sur le bouton Reset de la carte.
 
 Les autres messages possibles :
 

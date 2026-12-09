@@ -45,7 +45,7 @@ Les gestes de la main se lisent avec `SteamiGesture`. Leur décodage n'a pas enc
 
 `SteamiGesture` met le capteur en détection de gestes : pendant qu'une main passe au-dessus, la lumière et la couleur ne sont plus mesurées, puis reprennent.
 
-Sur une V1c, les trois classes affichent le message `E20` (voir [Les messages](../carte#les-messages)) et leur `begin()` renvoie `false`, sans échange sur le bus I²C. `SteamiLight` renvoie alors `0`, `SteamiColor` `false` (et trois `0`) et `SteamiGesture` `NONE`. `Steami.has(SteamiFunction::LIGHT)` indique à l'avance si la carte possède la fonction (voir [les drivers partagés](../carte#aller-plus-loin--les-drivers-partagés)).
+Sur une V1c, les trois classes affichent le message `E20` (voir [Les messages](../carte.md#les-messages)) et leur `begin()` renvoie `false`, sans échange sur le bus I²C. `SteamiLight` renvoie alors `0`, `SteamiColor` `false` (et trois `0`) et `SteamiGesture` `NONE`. `Steami.has(SteamiFunction::LIGHT)` indique à l'avance si la carte possède la fonction (voir [les drivers partagés](../carte.md#aller-plus-loin--les-drivers-partagés)).
 
 ## Avec le driver APDS-9960
 
@@ -62,18 +62,18 @@ Composant APDS-9960. Driver : bibliothèque STeaMi.
 
 La valeur est un nombre brut du capteur, sans unité, qui augmente avec la lumière (pas des lux).
 
-Les exemples **STeaMi → APDS9960** montrent aussi la proximité infrarouge (**proximity**), un nombre brut de ce capteur, et la reconnaissance de gestes (**gesture**). La classe `SteamiProximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Mesurer la proximité](./distance#mesurer-la-proximité)).
+Les exemples **STeaMi → APDS9960** montrent aussi la proximité infrarouge (**proximity**), un nombre brut de ce capteur, et la reconnaissance de gestes (**gesture**). La classe `SteamiProximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Mesurer la proximité](./distance.md#mesurer-la-proximité)).
 
-Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960).
+Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960.md).
 
 </Release>
 <Release releases="v1c">
 
-La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré. La proximité s'y mesure avec la classe `SteamiProximity` et le capteur de distance (voir [Mesurer la proximité](./distance#mesurer-la-proximité)).
+La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré. La proximité s'y mesure avec la classe `SteamiProximity` et le capteur de distance (voir [Mesurer la proximité](./distance.md#mesurer-la-proximité)).
 
 </Release>
 </ReleaseTabs>
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/lumiere) et [en blocs](../../blocs/capteurs/lumiere).
+- La même page [en MicroPython](../../micropython/capteurs/lumiere.md) et [en blocs](../../blocs/capteurs/lumiere.md).

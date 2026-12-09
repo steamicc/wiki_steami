@@ -5,7 +5,7 @@ title: 'Capteurs'
 
 # Capteurs internes
 
-La carte STeaMi intègre des capteurs couvrant distance, mouvement, environnement et son, ainsi que la lumière sur la V1a et la V1b. Les capteurs d'environnement dépendent de la release (voir [Révisions](../../revisions#capteurs-internes)). Les capteurs I2C sont regroupés sur le bus I2C1 interne ; certains disposent de lignes d'interruption individuelles.
+La carte STeaMi intègre des capteurs couvrant distance, mouvement, environnement et son, ainsi que la lumière sur la V1a et la V1b. Les capteurs d'environnement dépendent de la release (voir [Révisions](../../revisions.md#capteurs-internes)). Les capteurs I2C sont regroupés sur le bus I2C1 interne ; certains disposent de lignes d'interruption individuelles.
 
 ## Bus I2C interne
 
@@ -20,20 +20,20 @@ Bus I2C1 de la V1c, avec les adresses et les lignes d'interruption.
 
 Côté STM32F103, le bus arrive sur PB10/PB11 à partir de l'indice B1 (V1b, V1c) : c'est le périphérique I2C2 du STM32F103, relié à l'I2C1 du STM32WB55 (encadré « I2C2_STM32F103 = I2C1_STM32WB55 » de la feuille FP14). Sur ces releases, PB6/PB7 portent USART1_TX/RX vers le connecteur J9. Sur les indices A et A1 (V1a), le bus arrive sur PB6/PB7, l'I2C1 du STM32F103.
 
-Les adresses I2C des capteurs, release par release, sont regroupées dans [Capteurs et bus internes](../../pin-mapping/internal-bus#adresses-i2c), avec un [schéma du bus](../../pin-mapping/internal-bus#bus-i2c-interne-i2c1) qui montre aussi les lignes d'interruption.
+Les adresses I2C des capteurs, release par release, sont regroupées dans [Capteurs et bus internes](../../pin-mapping/internal-bus.md#adresses-i2c), avec un [schéma du bus](../../pin-mapping/internal-bus.md#bus-i2c-interne-i2c1) qui montre aussi les lignes d'interruption.
 
 ## Liste des capteurs
 
-| Capteur                                   | Modèle    | Mesures                        | Releases      | Page                    |
-| ----------------------------------------- | --------- | ------------------------------ | ------------- | ----------------------- |
-| [Accéléromètre/Gyroscope](./ism330dlc)    | ISM330DLC | 6 axes + température           | V1a, V1b, V1c | [Détail →](./ism330dlc) |
-| [Magnétomètre](./lis2mdl)                 | LIS2MDL   | 3 axes magnétiques             | V1a, V1b, V1c | [Détail →](./lis2mdl)   |
-| [Distance](./vl53l1x)                     | VL53L1X   | Time-of-Flight, 0-4 m          | V1a, V1b, V1c | [Détail →](./vl53l1x)   |
-| [Pression](./wsen-pads)                   | WSEN-PADS | 26-126 kPa, 24 bits            | V1a et V1b    | [Détail →](./wsen-pads) |
-| [Humidité/Température](./wsen-hids)       | WSEN-HIDS | RH + °C                        | V1a et V1b    | [Détail →](./wsen-hids) |
-| [Lumière/Geste](./apds9960)               | APDS-9960 | ALS, couleur, proximité, geste | V1a et V1b    | [Détail →](./apds9960)  |
-| [Pression/Humidité/Température](./bme280) | BME280    | Pression, RH + °C              | V1c           | [Détail →](./bme280)    |
-| [Microphone](./imp34dt05)                 | IMP34DT05 | PDM MEMS omnidirectionnel      | V1a, V1b, V1c | [Détail →](./imp34dt05) |
+| Capteur                                      | Modèle    | Mesures                        | Releases      | Page                       |
+| -------------------------------------------- | --------- | ------------------------------ | ------------- | -------------------------- |
+| [Accéléromètre/Gyroscope](./ism330dlc.md)    | ISM330DLC | 6 axes + température           | V1a, V1b, V1c | [Détail →](./ism330dlc.md) |
+| [Magnétomètre](./lis2mdl.md)                 | LIS2MDL   | 3 axes magnétiques             | V1a, V1b, V1c | [Détail →](./lis2mdl.md)   |
+| [Distance](./vl53l1x.md)                     | VL53L1X   | Time-of-Flight, 0-4 m          | V1a, V1b, V1c | [Détail →](./vl53l1x.md)   |
+| [Pression](./wsen-pads.md)                   | WSEN-PADS | 26-126 kPa, 24 bits            | V1a et V1b    | [Détail →](./wsen-pads.md) |
+| [Humidité/Température](./wsen-hids.md)       | WSEN-HIDS | RH + °C                        | V1a et V1b    | [Détail →](./wsen-hids.md) |
+| [Lumière/Geste](./apds9960.md)               | APDS-9960 | ALS, couleur, proximité, geste | V1a et V1b    | [Détail →](./apds9960.md)  |
+| [Pression/Humidité/Température](./bme280.md) | BME280    | Pression, RH + °C              | V1c           | [Détail →](./bme280.md)    |
+| [Microphone](./imp34dt05.md)                 | IMP34DT05 | PDM MEMS omnidirectionnel      | V1a, V1b, V1c | [Détail →](./imp34dt05.md) |
 
 ## Schémas
 
@@ -43,6 +43,6 @@ Les adresses I2C des capteurs, release par release, sont regroupées dans [Capte
 
 ## Voir aussi
 
-- [Conception : Capteurs](../../../design/sensors)
-- [Pin Mapping : Bus internes](../../pin-mapping/internal-bus)
-- [Vue d'ensemble du matériel](../../)
+- [Conception : Capteurs](../../../design/sensors.md)
+- [Pin Mapping : Bus internes](../../pin-mapping/internal-bus.md)
+- [Vue d'ensemble du matériel](../../index.md)

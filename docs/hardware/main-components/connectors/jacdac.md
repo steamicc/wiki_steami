@@ -19,4 +19,4 @@ Interface série pour la connexion de modules Jacdac.
 
 ## Voir aussi
 
-- [Tous les connecteurs](./)
+- [Tous les connecteurs](./index.md)

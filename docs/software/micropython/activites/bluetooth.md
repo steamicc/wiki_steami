@@ -10,7 +10,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Bluetooth
 
-Ces activités utilisent le Bluetooth Low Energy avec le module `aioble`, inclus dans le firmware (voir [Bluetooth Low Energy](../communication/bluetooth)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55 : sans elle, l'activation du Bluetooth échoue (voir [La pile radio](../communication/bluetooth#la-pile-radio) et [Pile radio Bluetooth](../../pile-radio)). Les exemples Bluetooth de la bibliothèque sont présentés sur la page [Exemples BLE](../exemples/ble), avec la façon de vérifier la pile radio.
+Ces activités utilisent le Bluetooth Low Energy avec le module `aioble`, inclus dans le firmware (voir [Bluetooth Low Energy](../communication/bluetooth.md)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55 : sans elle, l'activation du Bluetooth échoue (voir [La pile radio](../communication/bluetooth.md#la-pile-radio) et [Pile radio Bluetooth](../../pile-radio.md)). Les exemples Bluetooth de la bibliothèque sont présentés sur la page [Exemples BLE](../exemples/ble.md), avec la façon de vérifier la pile radio.
 
 Les croquis Arduino construisent leurs annonces octet par octet, comme `aioble` : une carte MicroPython et une carte Arduino se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les activités qui choisissent un mode au D-PAD lisent ses boutons avec le pilote `mcp23009e`. Les textes à l'écran et les messages de la console sont en français.
 
@@ -47,7 +47,7 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **Dossier** : <LienSample id="activites/ble-beacon" />.
 
-**En Arduino** : [Balise BLE](../../arduino/activites/bluetooth#ble-beacon).
+**En Arduino** : [Balise BLE](../../arduino/activites/bluetooth.md#ble-beacon).
 
 ## Détecteur de proximité {#ble-rssi-proximity}
 
@@ -78,7 +78,7 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 
 **Dossier** : <LienSample id="activites/ble-rssi-proximity" />.
 
-**En Arduino** : [Détecteur de proximité](../../arduino/activites/bluetooth#ble-rssi-proximity).
+**En Arduino** : [Détecteur de proximité](../../arduino/activites/bluetooth.md#ble-rssi-proximity).
 
 ## Chasse au trésor chaud-froid {#ble-hot-cold}
 
@@ -116,7 +116,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de 
 
 **Dossier** : <LienSample id="activites/ble-hot-cold" />.
 
-**En Arduino** : [Chasse au trésor chaud-froid](../../arduino/activites/bluetooth#ble-hot-cold).
+**En Arduino** : [Chasse au trésor chaud-froid](../../arduino/activites/bluetooth.md#ble-hot-cold).
 
 ## Relevé du RSSI dans une salle {#ble-room-mapper}
 
@@ -125,7 +125,7 @@ Une carte scanner et deux ou trois cartes balises, toutes avec le même programm
 - BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
 - SCANNER : la carte affiche le RSSI de chaque balise. En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
+Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage.md#le-fichier-du-disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
 
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
 
@@ -152,7 +152,7 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 
 **Dossier** : <LienSample id="activites/ble-room-mapper" />.
 
-**En Arduino** : [Relevé du RSSI dans une salle](../../arduino/activites/bluetooth#ble-room-mapper).
+**En Arduino** : [Relevé du RSSI dans une salle](../../arduino/activites/bluetooth.md#ble-room-mapper).
 
 ## Positionnement par trilatération {#ble-trilateration}
 
@@ -190,13 +190,13 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 **Fiche d'activité** : la fiche pour la classe (objectifs, mise en place de la salle, étalonnage, déroulé de 2 h, notions mathématiques) est le fichier `fiche-activite.md` du <LienSample id="activites/ble-trilateration">dossier du programme</LienSample>.
 
-**En Arduino** : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
+**En Arduino** : [Positionnement par trilatération](../../arduino/activites/bluetooth.md#ble-trilateration).
 
 ## Réseau de cartes qui partagent leur distance {#ble-steami-adv}
 
 Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des cartes entendues. Elle alterne écoute et annonce non connectable. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste).
 
-**Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode ÉMETTRE de la [Démo à menus](./jeux-et-demo#demo) parle le même format.
+**Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode ÉMETTRE de la [Démo à menus](./jeux-et-demo.md#demo) parle le même format.
 
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. La console suit les distances reçues, en mm. L'écran montre les quatre cartes entendues le plus récemment.
 
@@ -221,7 +221,7 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 
 **Dossier** : <LienSample id="activites/ble-steami-adv" />.
 
-**En Arduino** : [Réseau de cartes qui partagent leur distance](../../arduino/activites/bluetooth#ble-steami-adv).
+**En Arduino** : [Réseau de cartes qui partagent leur distance](../../arduino/activites/bluetooth.md#ble-steami-adv).
 
 ## Dialogue BLE, côté périphérique {#ble-steami-talk-peripheral}
 
@@ -254,7 +254,7 @@ Un seul central se connecte à la fois : la liste des clients compte au plus un 
 
 **Dossier** : <LienSample id="activites/ble-steami-talk-peripheral" />.
 
-**En Arduino** : [Dialogue BLE, côté périphérique](../../arduino/activites/bluetooth#ble-steami-talk-peripheral).
+**En Arduino** : [Dialogue BLE, côté périphérique](../../arduino/activites/bluetooth.md#ble-steami-talk-peripheral).
 
 ## Dialogue BLE, côté central {#ble-steami-talk-central}
 
@@ -285,7 +285,7 @@ La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` et l
 
 **Dossier** : <LienSample id="activites/ble-steami-talk-central" />.
 
-**En Arduino** : [Dialogue BLE, côté central](../../arduino/activites/bluetooth#ble-steami-talk-central).
+**En Arduino** : [Dialogue BLE, côté central](../../arduino/activites/bluetooth.md#ble-steami-talk-central).
 
 ## Relevé de thermomètres Xiaomi {#ble-thermometer-scanner}
 
@@ -316,4 +316,4 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 
 **Dossier** : <LienSample id="activites/ble-thermometer-scanner" />.
 
-**En Arduino** : [Relevé de thermomètres Xiaomi](../../arduino/activites/bluetooth#ble-thermometer-scanner).
+**En Arduino** : [Relevé de thermomètres Xiaomi](../../arduino/activites/bluetooth.md#ble-thermometer-scanner).

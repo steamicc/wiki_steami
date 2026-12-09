@@ -9,7 +9,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
-Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `SteamiMicrophone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages du moniteur série sont en français, comme dans les programmes MicroPython.
+Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `SteamiMicrophone` (voir [Microphone](../capteurs/microphone.md)). Les textes à l'écran et les messages du moniteur série sont en français, comme dans les programmes MicroPython.
 
 Sur cette page :
 

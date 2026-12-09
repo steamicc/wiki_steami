@@ -20,7 +20,7 @@ Un petit cadenas, au-dessus du bouton **Mode code**, le **verrouille** : l'édit
 
 ## Lire le MicroPython
 
-Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **dessiner le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../avance) explique ce texte ligne par ligne.
+Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **dessiner le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../avance.md) explique ce texte ligne par ligne.
 
 ## Du code aux blocs
 
@@ -42,9 +42,9 @@ Revenu en mode mixte, `import gc` devient un bloc **Code non traduit**. Les deux
 
 ## Télécharger le programme
 
-Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle enregistre le programme MicroPython dans un fichier sur l'ordinateur, à ouvrir ensuite avec [Thonny](../../micropython/outils/thonny) ou à lancer avec [mpremote](../../micropython/outils/mpremote).
+Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle enregistre le programme MicroPython dans un fichier sur l'ordinateur, à ouvrir ensuite avec [Thonny](../../micropython/outils/thonny.md) ou à lancer avec [mpremote](../../micropython/outils/mpremote.md).
 
 ## Voir aussi
 
-- [Des blocs au code](../avance) : lire le MicroPython produit par les blocs.
-- [L'éditeur de blocs](./editeur).
+- [Des blocs au code](../avance.md) : lire le MicroPython produit par les blocs.
+- [L'éditeur de blocs](./editeur.md).

@@ -9,7 +9,7 @@ import carte from '@site/carte-steami.json';
 
 # Programmer avec PlatformIO
 
-[PlatformIO](https://platformio.org/) est une extension de Visual Studio Code pour programmer des microcontrôleurs. Elle utilise le même langage et les mêmes bibliothèques que l'Arduino IDE, avec les outils d'un éditeur de code professionnel : complétion, navigation dans le code, plusieurs fichiers par projet, gestion de versions. C'est une bonne suite pour des élèves qui ont pris en main l'[Arduino IDE](./arduino-ide).
+[PlatformIO](https://platformio.org/) est une extension de Visual Studio Code pour programmer des microcontrôleurs. Elle utilise le même langage et les mêmes bibliothèques que l'Arduino IDE, avec les outils d'un éditeur de code professionnel : complétion, navigation dans le code, plusieurs fichiers par projet, gestion de versions. C'est une bonne suite pour des élèves qui ont pris en main l'[Arduino IDE](./arduino-ide.md).
 
 PlatformIO ne connaît pas encore la carte STeaMi : chaque projet contient sa définition, dans un fichier `boards/steami.json`. Le reste se règle dans le fichier `platformio.ini` du projet.
 
@@ -71,7 +71,7 @@ Ce fichier décrit la carte : microcontrôleur, mémoire, variante du core STM32
 
 ### src/main.cpp
 
-Les programmes des pages [Capteurs](../capteurs) et [Écran](../ecran) fonctionnent tels quels, avec une différence : un fichier `.cpp` doit commencer par `#include <Arduino.h>`, que l'Arduino IDE ajoute en coulisses.
+Les programmes des pages [Capteurs](../capteurs/index.md) et [Écran](../ecran.md) fonctionnent tels quels, avec une différence : un fichier `.cpp` doit commencer par `#include <Arduino.h>`, que l'Arduino IDE ajoute en coulisses.
 
 ```cpp norun
 #include <Arduino.h>
@@ -140,7 +140,7 @@ Le bouton carré rouge de la barre de débogage arrête la session.
 
 ### `Error: unable to find CMSIS-DAP device` sous Linux
 
-Il manque les règles `udev` qui donnent accès à l'interface du DAPLink. La procédure est décrite sur la page [Linux : accès à la carte](../../linux-udev). En attendant, le [téléversement par le disque STEAMI](#téléverser-par-le-disque-steami) fonctionne sans réglage.
+Il manque les règles `udev` qui donnent accès à l'interface du DAPLink. La procédure est décrite sur la page [Linux : accès à la carte](../../linux-udev.md). En attendant, le [téléversement par le disque STEAMI](#téléverser-par-le-disque-steami) fonctionne sans réglage.
 
 ### `Unknown board ID 'steami'`
 
@@ -152,8 +152,8 @@ Vérifier `monitor_speed = 115200` dans `platformio.ini`. Les messages écrits d
 
 ## Voir aussi
 
-- [Bibliothèques STeaMi](../installation) : les drivers de chaque composant et le bus I²C interne.
-- [Capteurs](../capteurs) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
-- [Écran](../ecran) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
-- [Développer les drivers](../contribuer) : pour modifier la bibliothèque STeaMi elle-même.
+- [Bibliothèques STeaMi](../installation.md) : les drivers de chaque composant et le bus I²C interne.
+- [Capteurs](../capteurs/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
+- [Écran](../ecran.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
+- [Développer les drivers](../contribuer.md) : pour modifier la bibliothèque STeaMi elle-même.
 - [Documentation PlatformIO](https://docs.platformio.org/) : référence de `platformio.ini` et des commandes.

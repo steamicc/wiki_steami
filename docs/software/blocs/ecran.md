@@ -19,7 +19,7 @@ Les blocs qui dessinent (**tracer un cercle**, **dessiner le titre**…) prépar
 
 ### Si l'écran ne démarre pas
 
-Le code produit par les blocs démarre l'écran au début du programme (`steami_screen.begin()`). Si l'écran ne répond pas, la bibliothèque écrit un message codé dans la console, et les blocs de dessin ne font plus rien, sans arrêter le programme. Les messages sont expliqués dans [Si l'écran ne démarre pas](../micropython/ecran#si-lécran-ne-démarre-pas).
+Le code produit par les blocs démarre l'écran au début du programme (`steami_screen.begin()`). Si l'écran ne répond pas, la bibliothèque écrit un message codé dans la console, et les blocs de dessin ne font plus rien, sans arrêter le programme. Les messages sont expliqués dans [Si l'écran ne démarre pas](../micropython/ecran.md#si-lécran-ne-démarre-pas).
 
 ### Si l'écran ne change pas
 
@@ -72,7 +72,7 @@ Les blocs **largeur du texte** et **hauteur du texte** donnent la place que pren
 
 ## Les couleurs
 
-Les blocs dessinent en blanc sur fond noir. **remplir l'écran** choisit un fond blanc ou noir, et **mettre le pixel** allume (blanc) ou éteint (noir) un point. L'écran de la V1c affiche aussi des couleurs, et ceux des V1a et V1b des niveaux de gris, mais seulement en MicroPython : voir [Les couleurs](../micropython/ecran#les-couleurs).
+Les blocs dessinent en blanc sur fond noir. **remplir l'écran** choisit un fond blanc ou noir, et **mettre le pixel** allume (blanc) ou éteint (noir) un point. L'écran de la V1c affiche aussi des couleurs, et ceux des V1a et V1b des niveaux de gris, mais seulement en MicroPython : voir [Les couleurs](../micropython/ecran.md#les-couleurs).
 
 ## Mettre en page avec Screen
 
@@ -173,7 +173,7 @@ Le rang choisi commence à 1 :
 
 ### Boussole
 
-**dessiner une boussole au cap …** dessine une rose des vents : voir [Boussole](./capteurs/boussole).
+**dessiner une boussole au cap …** dessine une rose des vents : voir [Boussole](./capteurs/boussole.md).
 
 ### Montre
 
@@ -217,13 +217,13 @@ Six expressions : heureux, triste, surpris, endormi, en colère et amoureux, en 
 
 ## Performances
 
-L'image de l'écran occupe 28 800 octets de mémoire vive sur une V1c, et 8 192 sur une V1a ou une V1b. Le code produit la réserve au début du programme, avec `begin()`, ce qui évite de manquer de mémoire plus tard. Le détail est dans [Performances](../micropython/ecran#performances).
+L'image de l'écran occupe 28 800 octets de mémoire vive sur une V1c, et 8 192 sur une V1a ou une V1b. Le code produit la réserve au début du programme, avec `begin()`, ce qui évite de manquer de mémoire plus tard. Le détail est dans [Performances](../micropython/ecran.md#performances).
 
 ## Avec les drivers SSD1327 et GC9A01
 
-Les pilotes des écrans (SSD1327 sur les V1a et V1b, GC9A01 sur la V1c) offrent ce que les blocs n'ont pas, comme le réglage du contraste. Ils n'ont pas de bloc : voir [Avec les drivers SSD1327 et GC9A01](../micropython/ecran#avec-les-drivers-ssd1327-et-gc9a01).
+Les pilotes des écrans (SSD1327 sur les V1a et V1b, GC9A01 sur la V1c) offrent ce que les blocs n'ont pas, comme le réglage du contraste. Ils n'ont pas de bloc : voir [Avec les drivers SSD1327 et GC9A01](../micropython/ecran.md#avec-les-drivers-ssd1327-et-gc9a01).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/ecran) et [en Arduino](../arduino/ecran).
-- [Écran en MicroPython](../micropython/ecran) : `steami.Screen`, les couleurs, les performances et les pilotes des écrans.
+- La même page [en MicroPython](../micropython/ecran.md) et [en Arduino](../arduino/ecran.md).
+- [Écran en MicroPython](../micropython/ecran.md) : `steami.Screen`, les couleurs, les performances et les pilotes des écrans.

@@ -144,19 +144,19 @@ En MicroPython, 17 drivers couvrent tous les capteurs et périphériques de la c
 
 ## Les autres pages de la section
 
-- [Reconnaître la carte](./carte) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
-- [Communication](./communication) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
-- [Stockage](./stockage) : garder des données d'un démarrage à l'autre, dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
-- [Éditeurs et outils](./outils/) : écrire un programme et l'envoyer sur la carte avec mpremote, Thonny ou Vittascience.
-- [Mémoire, timers et veille](./avance) : ce qui sert quand un programme grossit.
-- [Conventions API des drivers](./conventions) : les règles de nommage que suivent tous les drivers.
+- [Reconnaître la carte](./carte.md) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
+- [Communication](./communication/index.md) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
+- [Stockage](./stockage.md) : garder des données d'un démarrage à l'autre, dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
+- [Éditeurs et outils](./outils/index.md) : écrire un programme et l'envoyer sur la carte avec mpremote, Thonny ou Vittascience.
+- [Mémoire, timers et veille](./avance.md) : ce qui sert quand un programme grossit.
+- [Conventions API des drivers](./conventions.md) : les règles de nommage que suivent tous les drivers.
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/) et [en blocs](../blocs/).
+- La même page [en Arduino](../arduino/index.md) et [en blocs](../blocs/index.md).
 - [Premiers pas avec mpremote](./outils/getting-started.md) : premier programme
-- [Interface USB (DAPLink)](../daplink) : flash externe et config persistante
-- [Drivers](./drivers) : les 17 drivers, leurs exemples et leurs conventions
+- [Interface USB (DAPLink)](../daplink.md) : flash externe et config persistante
+- [Drivers](./drivers.md) : les 17 drivers, leurs exemples et leurs conventions
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
 - [Activités STeaMi sur le Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)
 - [Parité MicroPython / Arduino](../parite.md) : écarts entre les pages MicroPython et Arduino, recalculés à chaque build

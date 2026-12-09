@@ -11,7 +11,7 @@ Ce programme de la bibliothèque affiche la release reconnue, d'où vient la ré
 
 ```
 
-Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board#boardinfo).
+Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board.md#boardinfo).
 
 La release est cherchée une seule fois, dans cet ordre :
 
@@ -29,11 +29,11 @@ Le programme suivant écrit la release dans la console et sur l'écran, puis dit
 
 **Dossier** : <LienSample id="carte/version" />.
 
-Sur une V1c, la console écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte#un-programme-pour-toutes-les-cartes).
+Sur une V1c, la console écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte.md#un-programme-pour-toutes-les-cartes).
 
 ## Un programme pour toutes les cartes
 
-Les classes du paquet `steami` lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Proximity`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons`, `Pad`, `UsbFile` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le driver que `Steami` a déjà créé. `Screen` fait de même pour l'écran (voir [Écran](./ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
+Les classes du paquet `steami` lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Proximity`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons`, `Pad`, `UsbFile` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le driver que `Steami` a déjà créé. `Screen` fait de même pour l'écran (voir [Écran](./ecran.md)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
 
 ```python file=.external/micropython-steami-sample/examples/carte/toutes-les-cartes/main.py
 
@@ -43,7 +43,7 @@ Les classes du paquet `steami` lisent ou pilotent une fonction de la carte sans 
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte. Une mesure qui manque s'écrit `nan` (et `-1` pour la distance).
 
-Chaque page de capteur commence par le programme de sa classe. La page [Entrées et sorties](./io) fait de même pour les boutons, les pads et la LED RGB, que pilote la classe `Led`, et la page [Stockage](./stockage#le-fichier-du-disque-usb) pour le fichier du disque USB.
+Chaque page de capteur commence par le programme de sa classe. La page [Entrées et sorties](./io/index.md) fait de même pour les boutons, les pads et la LED RGB, que pilote la classe `Led`, et la page [Stockage](./stockage.md#le-fichier-du-disque-usb) pour le fichier du disque USB.
 
 ### Aller plus loin : les drivers partagés
 
@@ -73,4 +73,4 @@ Si le pont ne répond pas au démarrage, le programme écrit une fois « DAPLink
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/carte) et [en blocs](../blocs/carte).
+- La même page [en Arduino](../arduino/carte.md) et [en blocs](../blocs/carte.md).

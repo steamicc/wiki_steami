@@ -12,11 +12,11 @@ Ces activités pilotent le robot Keyestudio KS4034F, une voiture à quatre roues
 D'après le code du pilote :
 
 - les moteurs et les deux LED du robot sont commandés par un contrôleur STC15 à l'adresse I²C 0x30, sur le bus I²C externe du connecteur (`I2C("I2CEXT")`) ;
-- le servomoteur de la tourelle est sur P0, piloté par le module `servo.py` (voir [Balayage d'un servomoteur](./servomoteur#pwm-servo-sweep)) ; la documentation MakeCode parle de la broche 14, à vérifier sur le robot ;
+- le servomoteur de la tourelle est sur P0, piloté par le module `servo.py` (voir [Balayage d'un servomoteur](./servomoteur.md#pwm-servo-sweep)) ; la documentation MakeCode parle de la broche 14, à vérifier sur le robot ;
 - le capteur à ultrason a son TRIG sur P15 et son ECHO sur P16 ;
 - les capteurs de suivi de ligne sont sur P3 (gauche), P4 (centre) et P10 (droite).
 
-Les programmes démarrent dès leur lancement : sauf le banc de test complet, ils font partir le robot tout seul. Poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de lancer le programme, y compris avec le bouton **Essayer sur la carte**. Pour que le robot roule loin de l'ordinateur, installer le programme, le pilote et `servo.py` sur la carte (voir [Lancer un programme](./#lancer-un-programme)). Ctrl+C dans la console arrête les démonstrations sans fin ; les messages de la console sont en français.
+Les programmes démarrent dès leur lancement : sauf le banc de test complet, ils font partir le robot tout seul. Poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de lancer le programme, y compris avec le bouton **Essayer sur la carte**. Pour que le robot roule loin de l'ordinateur, installer le programme, le pilote et `servo.py` sur la carte (voir [Lancer un programme](./index.md#lancer-un-programme)). Ctrl+C dans la console arrête les démonstrations sans fin ; les messages de la console sont en français.
 
 P0 n'a pas de canal de timer sur le STM32WB55 : `servo.py` produit les impulsions du servomoteur par interruptions du Timer 2, comme la bibliothèque `Servo` d'Arduino.
 
@@ -38,7 +38,7 @@ Le programme teste les 4 moteurs un par un : chaque moteur tourne 1 s en avant, 
 
 **Dossier** : <LienSample id="activites/robot-ks4034f-control-motors" />.
 
-**En Arduino** : [Test des moteurs](../../arduino/activites/robot-ks4034f#robot-ks4034f-control-motors).
+**En Arduino** : [Test des moteurs](../../arduino/activites/robot-ks4034f.md#robot-ks4034f-control-motors).
 
 ## Déplacements de base {#robot-ks4034f-simple}
 
@@ -54,7 +54,7 @@ Le programme teste les 4 moteurs un par un : chaque moteur tourne 1 s en avant, 
 
 **Dossier** : <LienSample id="activites/robot-ks4034f-simple" />.
 
-**En Arduino** : [Déplacements de base](../../arduino/activites/robot-ks4034f#robot-ks4034f-simple).
+**En Arduino** : [Déplacements de base](../../arduino/activites/robot-ks4034f.md#robot-ks4034f-simple).
 
 ## Suivi de ligne {#robot-ks4034f-line-follower}
 
@@ -70,7 +70,7 @@ Le robot suit une ligne noire sur fond blanc avec ses 3 capteurs infrarouges. Il
 
 **Dossier** : <LienSample id="activites/robot-ks4034f-line-follower" />.
 
-**En Arduino** : [Suivi de ligne](../../arduino/activites/robot-ks4034f#robot-ks4034f-line-follower).
+**En Arduino** : [Suivi de ligne](../../arduino/activites/robot-ks4034f.md#robot-ks4034f-line-follower).
 
 ## Évitement d'obstacles {#robot-ks4034f-ultrasonic}
 
@@ -86,7 +86,7 @@ Le robot avance à 35 % ; sous 20 cm d'un obstacle, il allume ses LED, s'arrête
 
 **Dossier** : <LienSample id="activites/robot-ks4034f-ultrasonic" />.
 
-**En Arduino** : [Évitement d'obstacles](../../arduino/activites/robot-ks4034f#robot-ks4034f-ultrasonic).
+**En Arduino** : [Évitement d'obstacles](../../arduino/activites/robot-ks4034f.md#robot-ks4034f-ultrasonic).
 
 ## Radar à ultrason {#robot-ks4034f-servo-scanner}
 
@@ -102,7 +102,7 @@ Le programme tourne le capteur à ultrason de −90° à +90° (7 angles) avec l
 
 **Dossier** : <LienSample id="activites/robot-ks4034f-servo-scanner" />.
 
-**En Arduino** : [Radar à ultrason](../../arduino/activites/robot-ks4034f#robot-ks4034f-servo-scanner).
+**En Arduino** : [Radar à ultrason](../../arduino/activites/robot-ks4034f.md#robot-ks4034f-servo-scanner).
 
 ## Banc de test complet {#robot-ks4034f-complete}
 
@@ -134,4 +134,4 @@ Les fonctions sont `tester_moteurs`, `tester_mouvements`, `tester_leds`, `tester
 
 **Dossier** : <LienSample id="activites/robot-ks4034f-complete" />.
 
-**En Arduino** : [Banc de test complet](../../arduino/activites/robot-ks4034f#robot-ks4034f-complete). Le croquis remplace le REPL par un menu : un chiffre envoyé sur le port série lance un test.
+**En Arduino** : [Banc de test complet](../../arduino/activites/robot-ks4034f.md#robot-ks4034f-complete). Le croquis remplace le REPL par un menu : un chiffre envoyé sur le port série lance un test.

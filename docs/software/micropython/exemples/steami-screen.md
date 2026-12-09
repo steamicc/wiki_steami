@@ -19,9 +19,9 @@ Sur cette page :
 
 Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les douze exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki, sauf `station_env.py`, un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), que le lien **Dossier** sous son code ouvre. Ils écrivent leurs messages en anglais, sauf ce dernier, écrit en français. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../premier-essai)).
+Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki, sauf `station_env.py`, un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), que le lien **Dossier** sous son code ouvre. Ils écrivent leurs messages en anglais, sauf ce dernier, écrit en français. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../premier-essai.md)).
 
-La bibliothèque Arduino n'a pas de page d'exemples à part pour l'écran : ses exemples d'écran, **Drawing** et ceux dont le nom commence par **Screen**, sont sur la page [STEAMI_BOARD](../../arduino/exemples/steami-board), avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque section ci-dessous renvoie à l'exemple Arduino qui dessine le même écran ou s'en rapproche. La page [Écran](../ecran) présente les mêmes fonctions une à une, avec des programmes plus courts.
+La bibliothèque Arduino n'a pas de page d'exemples à part pour l'écran : ses exemples d'écran, **Drawing** et ceux dont le nom commence par **Screen**, sont sur la page [STEAMI_BOARD](../../arduino/exemples/steami-board.md), avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque section ci-dessous renvoie à l'exemple Arduino qui dessine le même écran ou s'en rapproche. La page [Écran](../ecran.md) présente les mêmes fonctions une à une, avec des programmes plus courts.
 
 Chaque exemple a un bouton **Essayer sur la carte**. Aucun ne modifie la carte : rien n'est écrit dans la mémoire flash ni dans la zone de configuration. Aucun ne s'arrête de lui-même, sauf sur une erreur : ils tournent jusqu'à un clic sur **Arrêter**. Ce bouton interrompt le programme comme un Ctrl-C, par une exception `KeyboardInterrupt`, puis redémarre MicroPython. Les exemples qui ont un bloc `finally`, `drawing_demo.py`, `battery_demo.py`, `station_env.py`, `gauge_demo.py` et `sound_level_demo.py`, y effacent d'abord l'écran ; les autres s'arrêtent sans l'effacer, et leur dernière image peut y rester affichée.
 
@@ -31,18 +31,18 @@ Ces exemples n'appellent pas le driver de l'écran : ils passent par `steami.Scr
 
 - `from steami import Screen` importe la classe ; les couleurs, comme `GREEN` ou `WHITE`, viennent de `steami_screen`.
 - `Screen()` crée l'objet, sans toucher au matériel.
-- `screen.begin()`, au tout début du programme, reconnaît la release de la carte, démarre l'écran et réserve en mémoire vive l'image dans laquelle le programme dessine : 28 800 octets d'un seul bloc sur une V1c, 8 192 sur une V1a ou une V1b. Plus tard, la mémoire est morcelée par les autres objets, et ce bloc peut ne plus se trouver. La reconnaissance de la release écrit la première ligne de la console, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)` (voir [Reconnaître la carte](../carte)). Seul `drawing_demo.py` teste ce que renvoie `begin()`.
-- Chaque tour de boucle refait l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, un dessin plus tardif passant par-dessus les précédents, puis `show()` envoie toute l'image à l'écran. Rien n'apparaît avant `show()`. L'envoi prend environ 74 ms sur une V1c (voir [Rafraîchir l'écran](../ecran#rafraîchir-lécran)).
+- `screen.begin()`, au tout début du programme, reconnaît la release de la carte, démarre l'écran et réserve en mémoire vive l'image dans laquelle le programme dessine : 28 800 octets d'un seul bloc sur une V1c, 8 192 sur une V1a ou une V1b. Plus tard, la mémoire est morcelée par les autres objets, et ce bloc peut ne plus se trouver. La reconnaissance de la release écrit la première ligne de la console, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)` (voir [Reconnaître la carte](../carte.md)). Seul `drawing_demo.py` teste ce que renvoie `begin()`.
+- Chaque tour de boucle refait l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, un dessin plus tardif passant par-dessus les précédents, puis `show()` envoie toute l'image à l'écran. Rien n'apparaît avant `show()`. L'envoi prend environ 74 ms sur une V1c (voir [Rafraîchir l'écran](../ecran.md#rafraîchir-lécran)).
 
-Si l'écran ne démarre pas, `begin()` renvoie `False` et la bibliothèque écrit un message codé ; les fonctions de dessin et `show()` ne font ensuite plus rien, sans erreur Python, et le programme continue. Quand la release reste inconnue, le message est `[STeaMi] Screen: cannot tell if this board is a V1a/V1b or a V1c. Call Steami.begin("V1c") (or "V1b") at the start of the program. (E30)`, et `error()` vaut `unknown board`. Quand l'image ne trouve pas sa place, il est `[STeaMi] Screen: not enough RAM for the screen (28800 bytes in one block). Call begin() on the Screen first in the program. (E31)` sur une V1c, et `error()` vaut `no memory` (voir [Si l'écran ne démarre pas](../ecran#si-lécran-ne-démarre-pas)).
+Si l'écran ne démarre pas, `begin()` renvoie `False` et la bibliothèque écrit un message codé ; les fonctions de dessin et `show()` ne font ensuite plus rien, sans erreur Python, et le programme continue. Quand la release reste inconnue, le message est `[STeaMi] Screen: cannot tell if this board is a V1a/V1b or a V1c. Call Steami.begin("V1c") (or "V1b") at the start of the program. (E30)`, et `error()` vaut `unknown board`. Quand l'image ne trouve pas sa place, il est `[STeaMi] Screen: not enough RAM for the screen (28800 bytes in one block). Call begin() on the Screen first in the program. (E31)` sur une V1c, et `error()` vaut `no memory` (voir [Si l'écran ne démarre pas](../ecran.md#si-lécran-ne-démarre-pas)).
 
-Les coordonnées sont des pixels : `(0, 0)` en haut à gauche, `x` vers la droite, `y` vers le bas. `screen.center` et `screen.radius` donnent le centre et le rayon de l'écran rond, `(120, 120)` et 120 sur une V1c, `(64, 64)` et 64 sur une V1a ou une V1b. Les widgets sont conçus pour l'écran de 128 pixels, puis agrandis sur celui de 240 : leurs positions dans le rapport 240/128, leurs traits et leurs caractères par le facteur `screen.k`, qui vaut 2 sur une V1c et 1 sur une V1a ou une V1b. `screen.u(v)` convertit de la même façon une longueur donnée pour l'écran de 128 pixels (voir [Coordonnées et mise à l'échelle](../ecran#coordonnées-et-mise-à-léchelle)).
+Les coordonnées sont des pixels : `(0, 0)` en haut à gauche, `x` vers la droite, `y` vers le bas. `screen.center` et `screen.radius` donnent le centre et le rayon de l'écran rond, `(120, 120)` et 120 sur une V1c, `(64, 64)` et 64 sur une V1a ou une V1b. Les widgets sont conçus pour l'écran de 128 pixels, puis agrandis sur celui de 240 : leurs positions dans le rapport 240/128, leurs traits et leurs caractères par le facteur `screen.k`, qui vaut 2 sur une V1c et 1 sur une V1a ou une V1b. `screen.u(v)` convertit de la même façon une longueur donnée pour l'écran de 128 pixels (voir [Coordonnées et mise à l'échelle](../ecran.md#coordonnées-et-mise-à-léchelle)).
 
-Une couleur est un triplet `(rouge, vert, bleu)`. Sur une V1c, l'image garde pour chaque pixel l'une des 16 couleurs d'une palette fixe, qui contient toutes les constantes de `steami_screen` ; sur une V1a ou une V1b, chaque couleur devient l'un des 16 niveaux de gris, d'après sa luminosité (voir [Les couleurs](../ecran#les-couleurs)). Les widgets éclaircissent au besoin, sur l'écran en niveaux de gris, la partie remplie d'une barre ou d'une jauge et l'élément sélectionné d'un menu, pour qu'ils restent visibles sur leur fond.
+Une couleur est un triplet `(rouge, vert, bleu)`. Sur une V1c, l'image garde pour chaque pixel l'une des 16 couleurs d'une palette fixe, qui contient toutes les constantes de `steami_screen` ; sur une V1a ou une V1b, chaque couleur devient l'un des 16 niveaux de gris, d'après sa luminosité (voir [Les couleurs](../ecran.md#les-couleurs)). Les widgets éclaircissent au besoin, sur l'écran en niveaux de gris, la partie remplie d'une barre ou d'une jauge et l'élément sélectionné d'un menu, pour qu'ils restent visibles sur leur fond.
 
-Le texte s'écrit dans la police Spleen sur une V1c, des caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées ; sur une V1a ou une V1b, dans la police de 8 × 8 pixels de `framebuf`, où une lettre accentuée devient sa lettre de base (voir [Le texte](../ecran#le-texte)).
+Le texte s'écrit dans la police Spleen sur une V1c, des caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées ; sur une V1a ou une V1b, dans la police de 8 × 8 pixels de `framebuf`, où une lettre accentuée devient sa lettre de base (voir [Le texte](../ecran.md#le-texte)).
 
-Trois exemples lisent leur composant par son driver plutôt que par une classe de la couche `steami` : `gauge_demo.py` le VL53L1X, `compass_demo.py` le LIS2MDL et `ddap_menu.py` l'extenseur MCP23009E. Ces drivers lèvent une `OSError` quand le composant ne répond pas : le programme s'arrête alors sur l'erreur. Les classes de la couche `steami`, elles, écrivent un message codé et renvoient une valeur d'absence, comme `nan` (voir [Avant de commencer](../capteurs#avant-de-commencer)).
+Trois exemples lisent leur composant par son driver plutôt que par une classe de la couche `steami` : `gauge_demo.py` le VL53L1X, `compass_demo.py` le LIS2MDL et `ddap_menu.py` l'extenseur MCP23009E. Ces drivers lèvent une `OSError` quand le composant ne répond pas : le programme s'arrête alors sur l'erreur. Les classes de la couche `steami`, elles, écrivent un message codé et renvoient une valeur d'absence, comme `nan` (voir [Avant de commencer](../capteurs/index.md#avant-de-commencer)).
 
 ## `drawing_demo.py` {#drawing}
 
@@ -54,7 +54,7 @@ L'image ne change plus ensuite. Après la ligne de la release, la console écrit
 
 ```
 
-**Comment ça marche** : c'est l'équivalent de l'exemple Arduino [Drawing](../../arduino/exemples/steami-board#drawing), avec la même scène, dessinée avec les fonctions de dessin de `Screen`, en pixels réels (voir [Les formes](../ecran#les-formes)). `draw_gallery()` place chaque forme à partir du centre `(cx, cy)` et du rayon `r` de l'écran, avec des fractions du rayon : le même code dessine la même scène sur les deux écrans. `s`, égal à `screen.k`, ne règle que la jauge : son épaisseur (6 × s) et son écart au bord de l'écran (4 × s).
+**Comment ça marche** : c'est l'équivalent de l'exemple Arduino [Drawing](../../arduino/exemples/steami-board.md#drawing), avec la même scène, dessinée avec les fonctions de dessin de `Screen`, en pixels réels (voir [Les formes](../ecran.md#les-formes)). `draw_gallery()` place chaque forme à partir du centre `(cx, cy)` et du rayon `r` de l'écran, avec des fractions du rayon : le même code dessine la même scène sur les deux écrans. `s`, égal à `screen.k`, ne règle que la jauge : son épaisseur (6 × s) et son écart au bord de l'écran (4 × s).
 
 - `circle(x, y, rayon, couleur)` trace un cercle ; avec `fill=True`, un disque plein.
 - `arc(x, y, rayon, début, étendue, couleur, épaisseur)` trace un morceau d'anneau. Les angles sont en degrés : 0 en haut, comme midi sur une montre, en tournant dans le sens des aiguilles. `rayon` est le bord extérieur, et l'épaisseur va vers l'intérieur. La jauge part de 225°, en bas à gauche : le fond, gris très foncé (`GRID_DARK`, importé de `steami_screen.const`), s'étend sur 270° jusqu'en bas à droite ; le vert, sur 135°, s'arrête en haut.
@@ -74,13 +74,13 @@ La console ne reçoit que les lignes de la bibliothèque. Si aucun capteur de te
 
 ```
 
-**Comment ça marche** : `Temperature` utilise le BME280 sur une V1c, le WSEN-HIDS, puis le WSEN-PADS si le premier ne répond pas, sur une V1a ou une V1b (voir [Pression, humidité et température](../capteurs/environnement)). `read()` renvoie des degrés Celsius, ou `nan` quand la mesure manque : `math.isnan()` le reconnaît, et le programme écrit alors `--` sans tracer la barre.
+**Comment ça marche** : `Temperature` utilise le BME280 sur une V1c, le WSEN-HIDS, puis le WSEN-PADS si le premier ne répond pas, sur une V1a ou une V1b (voir [Pression, humidité et température](../capteurs/environnement.md)). `read()` renvoie des degrés Celsius, ou `nan` quand la mesure manque : `math.isnan()` le reconnaît, et le programme écrit alors `--` sans tracer la barre.
 
 - `title("Temp")` écrit une ligne centrée en haut de l'écran, en gris (`GRAY`) par défaut.
 - `value(temp, unit="C", label="TEMP")` écrit la valeur au centre, en blanc, son unité centrée en dessous, en gris clair, et l'étiquette au-dessus, en petites lettres grises. `value()` écrit le nombre tel que `str()` le donne : `round(celsius, 1)` le limite donc à un chiffre après le point.
 - `bar(temp, max_val=40, color=GREEN)` trace une barre horizontale centrée, sous le centre de l'écran : 88 × 8 pixels sur l'écran de 128, 165 × 15 sur celui de 240. Son fond est gris très foncé ; la partie remplie, en vert, part de la gauche et couvre la fraction `temp / 40` de la largeur. Une valeur négative laisse la barre vide.
 
-L'exemple Arduino [ScreenTemperature](../../arduino/exemples/steami-board#screentemperature) affiche aussi la température au centre, avec `°C` et le nom du capteur en bas, mais sans étiquette ni barre.
+L'exemple Arduino [ScreenTemperature](../../arduino/exemples/steami-board.md#screentemperature) affiche aussi la température au centre, avec `°C` et le nom du capteur en bas, mais sans étiquette ni barre.
 
 ## `hello_world.py` {#screenhelloworld}
 
@@ -92,7 +92,7 @@ L'exemple n'utilise aucun capteur et n'écrit rien dans la console : seule la bi
 
 ```
 
-**Comment ça marche** : l'exemple Arduino [ScreenHelloWorld](../../arduino/exemples/steami-board#screenhelloworld) en est la version Arduino. Chaque tour de boucle suit le schéma de [Le driver en bref](#le-driver-en-bref) : `clear()`, les widgets, puis `show()`.
+**Comment ça marche** : l'exemple Arduino [ScreenHelloWorld](../../arduino/exemples/steami-board.md#screenhelloworld) en est la version Arduino. Chaque tour de boucle suit le schéma de [Le driver en bref](#le-driver-en-bref) : `clear()`, les widgets, puis `show()`.
 
 - `title("HELLO")` écrit le titre en haut, en gris (`GRAY`) par défaut.
 - `subtitle("screen", "Hello world")` écrit deux lignes centrées en bas, dans l'ordre des arguments, en gris foncé (`DARK`) par défaut.
@@ -110,7 +110,7 @@ La console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jaug
 
 ```
 
-**Comment ça marche** : c'est l'équivalent de l'exemple Arduino [ScreenBattery](../../arduino/exemples/steami-board#screenbattery), avec le même écran. `Battery` utilise la [jauge BQ27441](/docs/hardware/main-components/power/bq27441), présente sur les trois releases et alimentée par la batterie : sans batterie, elle ne répond pas (voir [Batterie](../capteurs/batterie)). `percent()` renvoie un nombre entier de 0 à 100, ou `0` sans jauge, d'où le `0` à l'écran, et non `--`. `voltage()` renvoie la tension en volts, ou `nan` sans jauge : le programme prépare lui-même le texte de la première ligne du bas, la tension arrondie en millivolts suivie de `mV`, ou `--`.
+**Comment ça marche** : c'est l'équivalent de l'exemple Arduino [ScreenBattery](../../arduino/exemples/steami-board.md#screenbattery), avec le même écran. `Battery` utilise la [jauge BQ27441](/docs/hardware/main-components/power/bq27441), présente sur les trois releases et alimentée par la batterie : sans batterie, elle ne répond pas (voir [Batterie](../capteurs/batterie.md)). `percent()` renvoie un nombre entier de 0 à 100, ou `0` sans jauge, d'où le `0` à l'écran, et non `--`. `voltage()` renvoie la tension en volts, ou `nan` sans jauge : le programme prépare lui-même le texte de la première ligne du bas, la tension arrondie en millivolts suivie de `mV`, ou `--`.
 
 - `value(percent, unit="%", y_offset=-12)` écrit la charge au centre, remontée de 12 pixels sur l'écran de 128 pixels et de 22 sur celui de 240 : `y_offset` se compte en pixels de l'écran de 128, comme les positions des widgets.
 - `bar(percent, max_val=100, y_offset=-12, color=GREEN)` trace la barre de [`comfort_bar_demo.py`](#screentemperature), remontée du même décalage, pour que la valeur, la barre et les deux lignes du bas tiennent ensemble.
@@ -143,7 +143,7 @@ Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé
 
 **Dossier** : <LienSample id="steami-screen/station-env" />.
 
-**Comment ça marche** : `Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../capteurs/environnement)). Chaque `read()` renvoie `nan` quand sa mesure manque : `dessiner_absence()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `dessiner()` dessine l'écran :
+**Comment ça marche** : `Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../capteurs/environnement.md)). Chaque `read()` renvoie `nan` quand sa mesure manque : `dessiner_absence()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `dessiner()` dessine l'écran :
 
 - `gauge(int(temp), min_val=0, max_val=50, color=color)` trace l'anneau de 270° près du bord, avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts. Le fond de l'anneau est gris foncé ; la partie remplie, dans la couleur du verdict, couvre la fraction `int(temp) / 50` de l'anneau : la température y compte en degrés entiers, tronquée. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
 - `value("{:.1f}".format(temp), unit="C")` écrit un texte déjà formaté, avec un chiffre après le point.
@@ -151,7 +151,7 @@ Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé
 
 `verdict_confort()` renvoie le verdict et sa couleur, en testant les règles du tableau dans l'ordre : `CHAUD` ne s'affiche que si les conditions d'`IDEAL` ne sont pas toutes remplies. Sur une V1a ou une V1b, la partie remplie de la jauge est éclaircie au besoin pour rester visible sur le fond gris foncé.
 
-Le croquis Arduino équivalent est [station-env](../../arduino/exemples/steami-board#station-env).
+Le croquis Arduino équivalent est [station-env](../../arduino/exemples/steami-board.md#station-env).
 
 ## `gauge_demo.py` {#screengauge}
 
@@ -169,15 +169,15 @@ La console ne reçoit que la ligne de la release : l'exemple n'écrit rien. Si l
 
 ```
 
-**Comment ça marche** : le programme crée lui-même le driver `VL53L1X` sur le bus I²C interne, `I2C("I2CINT")`, sans passer par la classe `Distance` (voir [Distance](../capteurs/distance)). `sensor.read()` renvoie la distance en millimètres ; le driver attend au besoin la mesure suivante du capteur, si bien que l'écran change au rythme des mesures plutôt qu'au rythme de la pause de 30 ms. Quand le capteur ne donne pas de mesure à temps, `read()` lève une `OSError` : le programme s'arrête, après avoir effacé l'écran dans son bloc `finally`.
+**Comment ça marche** : le programme crée lui-même le driver `VL53L1X` sur le bus I²C interne, `I2C("I2CINT")`, sans passer par la classe `Distance` (voir [Distance](../capteurs/distance.md)). `sensor.read()` renvoie la distance en millimètres ; le driver attend au besoin la mesure suivante du capteur, si bien que l'écran change au rythme des mesures plutôt qu'au rythme de la pause de 30 ms. Quand le capteur ne donne pas de mesure à temps, `read()` lève une `OSError` : le programme s'arrête, après avoir effacé l'écran dans son bloc `finally`.
 
 - `dist_to_color()` choisit la couleur selon la distance, et `dist_to_arc_width()` l'épaisseur : `screen.u(5 + ratio * 12)`, avec `ratio` qui va de 1 tout contre le capteur à 0 à 500 mm et au-delà. L'anneau fait ainsi de 5 à 17 pixels d'épaisseur sur l'écran de 128, de 9 à 31 sur celui de 240.
 - `gauge(dist, min_val=0, max_val=500, color=…, arc_width=…)` trace l'anneau et ses deux bornes. La partie remplie couvre la fraction `dist / 500` de l'anneau, ramenée entre 0 et 1.
-- `text(f"{dist} mm", at="CENTER")` écrit la distance au centre, en blanc par défaut, avec la police de [Le texte](../ecran#le-texte).
+- `text(f"{dist} mm", at="CENTER")` écrit la distance au centre, en blanc par défaut, avec la police de [Le texte](../ecran.md#le-texte).
 
-Ce programme ne refait pas toute l'image à chaque mesure : il ne redessine que ce qui change, comme le décrit [Rafraîchir l'écran](../ecran#rafraîchir-lécran). Quand la couleur ou l'épaisseur change, `redraw_gauge()` efface tout l'intérieur de l'écran avec un disque noir, `circle(…, BLACK, fill=True)`, puis redessine l'anneau et le sous-titre. À chaque changement de distance, `redraw_text()` efface seulement le rectangle du texte central, assez large pour `1234 mm`, puis réécrit la distance. `show()` envoie quand même toute l'image à l'écran.
+Ce programme ne refait pas toute l'image à chaque mesure : il ne redessine que ce qui change, comme le décrit [Rafraîchir l'écran](../ecran.md#rafraîchir-lécran). Quand la couleur ou l'épaisseur change, `redraw_gauge()` efface tout l'intérieur de l'écran avec un disque noir, `circle(…, BLACK, fill=True)`, puis redessine l'anneau et le sous-titre. À chaque changement de distance, `redraw_text()` efface seulement le rectangle du texte central, assez large pour `1234 mm`, puis réécrit la distance. `show()` envoie quand même toute l'image à l'écran.
 
-L'exemple Arduino [ScreenGauge](../../arduino/exemples/steami-board#screengauge) trace la même jauge de 0 à 500 mm, mais d'une seule couleur et d'une épaisseur fixe, avec la distance en grands chiffres : il refait toute l'image à chaque tour.
+L'exemple Arduino [ScreenGauge](../../arduino/exemples/steami-board.md#screengauge) trace la même jauge de 0 à 500 mm, mais d'une seule couleur et d'une épaisseur fixe, avec la distance en grands chiffres : il refait toute l'image à chaque tour.
 
 ## `compass_demo.py` {#screencompass}
 
@@ -195,10 +195,10 @@ Si le magnétomètre ne répond pas, le programme s'arrête sur une `OSError` d�
 
 - `calibrate_minmax_2d()` fait 300 mesures, séparées par une pause de 20 ms, et retient le minimum et le maximum des axes X et Y, ceux du plan de la carte. Leur milieu est le décalage dû au champ propre de la carte, qui tourne avec elle alors que le champ terrestre garde sa direction ; les deux axes reçoivent la même échelle, la moyenne de leurs deux demi-écarts. Pendant ce temps, le programme est bloqué. La calibration reste dans le driver, en mémoire vive, et se perd à l'arrêt du programme : rien n'est écrit dans la carte, et la calibration `cm` enregistrée dans la zone de configuration n'est pas appliquée, puisque le programme n'utilise pas la couche `steami`.
 - `set_heading_filter(0.2)` lisse le cap : chaque nouvelle lecture compte pour 20 % dans le cap affiché, ce qui calme l'aiguille d'une carte immobile mais la fait suivre une rotation avec un peu de retard.
-- `heading_flat_only()` mesure le champ et renvoie le cap, de 0 à 360°, compté depuis le nord magnétique dans le sens des aiguilles d'une montre : la direction vers laquelle pointe le haut de l'écran. Il ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux (voir [Boussole](../capteurs/boussole)).
-- `compass(angle)` dessine la rose tournée de ce cap, arrondi au degré, dans l'autre sens : à 90°, le nord est à gauche (voir [Boussole](../ecran#boussole) sur la page Écran).
+- `heading_flat_only()` mesure le champ et renvoie le cap, de 0 à 360°, compté depuis le nord magnétique dans le sens des aiguilles d'une montre : la direction vers laquelle pointe le haut de l'écran. Il ne tient pas compte de l'inclinaison : une carte penchée donne un cap faux (voir [Boussole](../capteurs/boussole.md)).
+- `compass(angle)` dessine la rose tournée de ce cap, arrondi au degré, dans l'autre sens : à 90°, le nord est à gauche (voir [Boussole](../ecran.md#boussole) sur la page Écran).
 
-La boucle refait l'image toutes les 50 ms, plus le temps de l'envoyer : l'aiguille suit la carte sans à-coups. L'exemple Arduino [ScreenCompass](../../arduino/exemples/steami-board#screencompass) dessine la même rose avec la classe `SteamiCompass`, sans calibration au démarrage : il applique seulement la calibration enregistrée dans la carte. Le programme de la section [Boussole](../ecran#boussole) de la page Écran fait de même en MicroPython, avec la classe `Compass`.
+La boucle refait l'image toutes les 50 ms, plus le temps de l'envoyer : l'aiguille suit la carte sans à-coups. L'exemple Arduino [ScreenCompass](../../arduino/exemples/steami-board.md#screencompass) dessine la même rose avec la classe `SteamiCompass`, sans calibration au démarrage : il applique seulement la calibration enregistrée dans la carte. Le programme de la section [Boussole](../ecran.md#boussole) de la page Écran fait de même en MicroPython, avec la classe `Compass`.
 
 ## `watch.py` {#screenwatch}
 
@@ -210,11 +210,11 @@ Tant que l'horloge interne n'a pas été réglée, elle part de 0 h quand le fir
 
 ```
 
-**Comment ça marche** : `RTC()` donne l'horloge temps réel du microcontrôleur, cadencée par le quartz de 32 kHz de la carte. `rtc.datetime()` renvoie `(année, mois, jour, jour de la semaine, heures, minutes, secondes, microsecondes)` : le programme n'en garde que les heures, les minutes et les secondes. Une fois réglée, l'horloge garde l'heure à travers un appui sur Reset et le redémarrage de MicroPython qui suit **Arrêter**. Pour la régler depuis l'ordinateur, `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte ; le bouton **Essayer sur la carte**, lui, ne la règle pas (voir [Horloge temps réel (RTC)](../avance#horloge-temps-réel-rtc)).
+**Comment ça marche** : `RTC()` donne l'horloge temps réel du microcontrôleur, cadencée par le quartz de 32 kHz de la carte. `rtc.datetime()` renvoie `(année, mois, jour, jour de la semaine, heures, minutes, secondes, microsecondes)` : le programme n'en garde que les heures, les minutes et les secondes. Une fois réglée, l'horloge garde l'heure à travers un appui sur Reset et le redémarrage de MicroPython qui suit **Arrêter**. Pour la régler depuis l'ordinateur, `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte ; le bouton **Essayer sur la carte**, lui, ne la règle pas (voir [Horloge temps réel (RTC)](../avance.md#horloge-temps-réel-rtc)).
 
 `watch(h, m, s)` dessine le cadran et les trois aiguilles. L'aiguille des heures avance avec les minutes, et celle des minutes avec les secondes : à 10:30, l'aiguille des heures est à mi-chemin entre 10 et 11. Les heures de 0 à 23 de l'horloge donnent le même angle que leur heure sur 12. Un quatrième argument facultatif, `color=`, change la couleur des aiguilles des heures et des minutes, gris clair (`LIGHT`) par défaut.
 
-L'exemple Arduino [ScreenWatch](../../arduino/exemples/steami-board#screenwatch) dessine la même montre, mais part d'une heure écrite dans le programme, 10:10:30, et compte les secondes depuis le démarrage. Le programme de la section [Montre](../ecran#montre) de la page Écran fait de même en MicroPython.
+L'exemple Arduino [ScreenWatch](../../arduino/exemples/steami-board.md#screenwatch) dessine la même montre, mais part d'une heure écrite dans le programme, 10:10:30, et compte les secondes depuis le démarrage. Le programme de la section [Montre](../ecran.md#montre) de la page Écran fait de même en MicroPython.
 
 ## `face_gallery.py` {#screenfaces}
 
@@ -228,9 +228,9 @@ L'exemple Arduino [ScreenWatch](../../arduino/exemples/steami-board#screenwatch)
 
 - `face("happy")` dessine l'un des six visages intégrés, centré : une grille de 8 × 8 carrés pleins, de 11 pixels de côté sur l'écran de 128 et de 20 sur celui de 240. Il est gris clair (`LIGHT`) par défaut ; `color=GREEN` le dessinerait en vert.
 - Avec `compact=True`, les carrés font 8 pixels de côté (15 sur l'écran de 240), et le visage est remonté d'un demi-carré, pour laisser de la place à un titre et à un sous-titre, que cet exemple n'écrit pas.
-- `face()` accepte aussi un visage personnel : une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche (voir [Visages](../ecran#visages)).
+- `face()` accepte aussi un visage personnel : une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche (voir [Visages](../ecran.md#visages)).
 
-L'exemple Arduino [ScreenFaces](../../arduino/exemples/steami-board#screenfaces) utilise les mêmes six visages : il choisit l'humeur d'après la distance mesurée devant la carte, et le bouton A les fait défiler un par un.
+L'exemple Arduino [ScreenFaces](../../arduino/exemples/steami-board.md#screenfaces) utilise les mêmes six visages : il choisit l'humeur d'après la distance mesurée devant la carte, et le bouton A les fait défiler un par un.
 
 ## `graph_demo.py` {#screengraph}
 
@@ -244,13 +244,13 @@ La console ne reçoit que les lignes de la bibliothèque. Si le capteur ne répo
 
 ```
 
-**Comment ça marche** : `Distance` utilise le VL53L1X, présent sur les trois releases (voir [Distance](../capteurs/distance)). `read()` renvoie des millimètres, ou `-1` quand le capteur ne répond pas, qu'aucune cible n'est vue ou que l'attente expire : le programme ne garde que les valeurs positives ou nulles.
+**Comment ça marche** : `Distance` utilise le VL53L1X, présent sur les trois releases (voir [Distance](../capteurs/distance.md)). `read()` renvoie des millimètres, ou `-1` quand le capteur ne répond pas, qu'aucune cible n'est vue ou que l'attente expire : le programme ne garde que les valeurs positives ou nulles.
 
 - `data` est une liste Python qui garde les 20 dernières mesures (`MAX_POINTS`) : `append()` ajoute la plus récente à la fin, et `pop(0)` fait oublier la plus ancienne une fois la liste pleine.
 - `graph(data, min_val=0, max_val=1000)` dessine tout le graphe : la partie entière de la dernière valeur au-dessus du cadre, les trois bornes, la ligne pointillée du milieu, les axes et la courbe. Une borne de 1000 ou d'un multiple de 1000 s'écrit avec `k`. Il ne faut pas y ajouter de `value()`, qui écrirait la valeur une seconde fois. Avec moins de 2 valeurs, le cadre s'affiche sans courbe. Un quatrième argument facultatif, `color=`, change la couleur de la courbe, gris clair (`LIGHT`) par défaut.
-- `subtitle("Distance mm", "20s window")` écrit deux lignes en bas : la grandeur et son unité, puis la durée que montre la courbe. Le programme n'appelle pas `title()` : sur l'écran de 128 pixels, un titre de plus d'une dizaine de caractères, comme `Distance (mm)`, chevaucherait la dernière valeur (voir [Graphe](../ecran#graphe)).
+- `subtitle("Distance mm", "20s window")` écrit deux lignes en bas : la grandeur et son unité, puis la durée que montre la courbe. Le programme n'appelle pas `title()` : sur l'écran de 128 pixels, un titre de plus d'une dizaine de caractères, comme `Distance (mm)`, chevaucherait la dernière valeur (voir [Graphe](../ecran.md#graphe)).
 
-L'exemple Arduino [ScreenGraph](../../arduino/exemples/steami-board#screengraph) trace avec le même widget la pression sur une V1c, ou la lumière sur une V1a ou une V1b, et garde ses mesures dans un `SteamiHistory<20>`, l'équivalent de la liste `data`.
+L'exemple Arduino [ScreenGraph](../../arduino/exemples/steami-board.md#screengraph) trace avec le même widget la pression sur une V1c, ou la lumière sur une V1a ou une V1b, et garde ses mesures dans un `SteamiHistory<20>`, l'équivalent de la liste `data`.
 
 ## `ddap_menu.py` {#screenmenu}
 
@@ -264,7 +264,7 @@ La console ne reçoit que la ligne de la release. Si l'extenseur ne répond pas,
 
 ```
 
-**Comment ça marche** : les quatre flèches du D-PAD sont reliées à l'extenseur MCP23009E, sur le bus I²C interne, et non directement au microcontrôleur (voir [Boutons](../io/boutons)). Le programme crée lui-même son driver, sans passer par la classe `Buttons` :
+**Comment ça marche** : les quatre flèches du D-PAD sont reliées à l'extenseur MCP23009E, sur le bus I²C interne, et non directement au microcontrôleur (voir [Boutons](../io/boutons.md)). Le programme crée lui-même son driver, sans passer par la classe `Buttons` :
 
 - `MCP23009E(i2c, address=MCP23009_I2C_ADDR, reset_pin=reset)` crée le driver à l'adresse `0x20` et redémarre l'extenseur par sa broche de reset, `RST_EXPANDER`.
 - `setup(MCP23009_BTN_UP, MCP23009_DIR_INPUT, pullup=MCP23009_PULLUP)` règle la broche du bouton UP en entrée, avec une résistance de tirage vers le haut : relâché, le bouton se lit au niveau haut ; appuyé, il relie la broche à la masse. Même réglage pour DOWN.
@@ -272,15 +272,15 @@ La console ne reçoit que la ligne de la release. Si l'extenseur ne répond pas,
 
 Le programme lit l'état des boutons à chaque tour, sans retenir un appui : un appui très bref, fait pendant que l'image se dessine et s'envoie, peut passer inaperçu. Après un appui, la pause de 200 ms évite qu'un seul appui fasse avancer la sélection de plusieurs éléments. `selected` reste entre 0 et 5 grâce au `% len(items)`, puisque `menu()` ne vérifie pas l'indice.
 
-`menu(items, selected=selected)` écrit les éléments un par ligne et met en valeur celui de l'indice `selected` ; un argument facultatif, `color=`, change la couleur de l'élément sélectionné, blanc (`WHITE`) par défaut (voir [Menu](../ecran#menu)).
+`menu(items, selected=selected)` écrit les éléments un par ligne et met en valeur celui de l'indice `selected` ; un argument facultatif, `color=`, change la couleur de l'élément sélectionné, blanc (`WHITE`) par défaut (voir [Menu](../ecran.md#menu)).
 
-L'exemple Arduino [ScreenMenu](../../arduino/exemples/steami-board#screenmenu) affiche le même menu, avec la classe `SteamiButtons`, qui retient un appui bref fait entre deux lectures. Le nombre de lignes affichées diffère : six sur une V1c et cinq sur une V1a ou une V1b en Arduino, l'inverse en MicroPython. La barre de l'élément sélectionné, rectangulaire ici, suit en Arduino le cercle de l'écran.
+L'exemple Arduino [ScreenMenu](../../arduino/exemples/steami-board.md#screenmenu) affiche le même menu, avec la classe `SteamiButtons`, qui retient un appui bref fait entre deux lectures. Le nombre de lignes affichées diffère : six sur une V1c et cinq sur une V1a ou une V1b en Arduino, l'inverse en MicroPython. La barre de l'élément sélectionné, rectangulaire ici, suit en Arduino le cercle de l'écran.
 
 ## `sound_level_demo.py` {#screensoundlevel}
 
 **Ce qu'on observe** : un sonomètre sur l'écran. Un anneau gris foncé, ouvert en bas, suit le bord de l'écran, de `30` à `100` : il se remplit de gris clair en proportion du niveau sonore, et passe au rouge au-dessus de 85 dB. À l'intérieur, `Sound level` en haut, le niveau en grands chiffres blancs, par exemple `55.3`, avec `dB` en dessous, et `IMP34DT05` en gris foncé en bas. L'image est refaite moins de cinq fois par seconde : la pause de 200 ms s'ajoute au temps de dessiner l'image et de l'envoyer, environ 74 ms pour l'envoi seul sur une V1c. Une voix près de la carte remplit l'anneau ; dans le silence, il redescend. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, et le rouge y devient un gris à peine différent du gris clair : le passage des 85 dB s'y voit mal.
 
-Le niveau est une estimation en dB SPL, corrigée seulement si la carte a reçu un étalonnage du microphone (voir [Ce que vaut l'estimation](../capteurs/microphone#ce-que-vaut-lestimation)). Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur une V1c posée à côté d'un ordinateur allumé, le calme donne plutôt 50 à 53 dB.
+Le niveau est une estimation en dB SPL, corrigée seulement si la carte a reçu un étalonnage du microphone (voir [Ce que vaut l'estimation](../capteurs/microphone.md#ce-que-vaut-lestimation)). Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur une V1c posée à côté d'un ordinateur allumé, le calme donne plutôt 50 à 53 dB.
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis, si le microphone n'envoie aucun son, `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)` : l'anneau reste alors vide, et l'écran affiche `--` à la place du niveau, sans nom en bas.
 
@@ -288,7 +288,7 @@ L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la lign
 
 ```
 
-**Comment ça marche** : c'est l'équivalent de l'exemple Arduino [ScreenSoundLevel](../../arduino/exemples/steami-board#screensoundlevel), avec le même écran. `Microphone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (voir [Microphone](../capteurs/microphone)). L'écran est créé et démarré avant le microphone, qui réserve lui aussi de la mémoire vive pour ses tampons (voir [La mémoire et l'arrêt](../capteurs/microphone#la-mémoire-et-larrêt)). `set_window(200)` mesure ensuite le niveau sur des fenêtres de 200 ms.
+**Comment ça marche** : c'est l'équivalent de l'exemple Arduino [ScreenSoundLevel](../../arduino/exemples/steami-board.md#screensoundlevel), avec le même écran. `Microphone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (voir [Microphone](../capteurs/microphone.md)). L'écran est créé et démarré avant le microphone, qui réserve lui aussi de la mémoire vive pour ses tampons (voir [La mémoire et l'arrêt](../capteurs/microphone.md#la-mémoire-et-larrêt)). `set_window(200)` mesure ensuite le niveau sur des fenêtres de 200 ms.
 
 À chaque tour, le programme lit une seule fois le niveau, dans `db` : l'anneau et le nombre viennent de la même mesure. `read()` n'attend pas, sauf au premier appel : il rend le niveau de la dernière fenêtre terminée, ou `nan` sans microphone.
 

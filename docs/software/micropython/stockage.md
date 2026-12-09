@@ -10,11 +10,11 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Un programme MicroPython peut garder des données d'un démarrage à l'autre à trois endroits de la carte STeaMi :
 
-| Stockage                                                | Mémoire                                                                                                      | Taille                | Depuis le programme                | Depuis l'ordinateur                                      |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------- | ---------------------------------- | -------------------------------------------------------- |
-| [Fichiers de la carte](#les-fichiers-de-la-carte-flash) | flash interne du [STM32WB55](/docs/hardware/main-components/stm32wb55), qui exécute MicroPython              | 240 Ko                | `open()`, module `os`              | [Thonny](./outils/thonny), [mpremote](./outils/mpremote) |
-| [Fichier du disque USB](#le-fichier-du-disque-usb)      | flash externe [W25Q64](/docs/hardware/main-components/w25q64), gérée par le DAPLink                          | 8 Mo, un seul fichier | `daplink_flash`                    | lecteur **STEAMI**, en lecture (le supprimer le vide)    |
-| [Zone de configuration](#la-zone-de-configuration)      | flash interne du [STM32F103](/docs/hardware/main-components/stm32f103), qui exécute le [DAPLink](../daplink) | 1 Ko                  | `Steami.config()`, `steami_config` | aucun accès direct                                       |
+| Stockage                                                | Mémoire                                                                                                         | Taille                | Depuis le programme                | Depuis l'ordinateur                                            |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------- | -------------------------------------------------------------- |
+| [Fichiers de la carte](#les-fichiers-de-la-carte-flash) | flash interne du [STM32WB55](/docs/hardware/main-components/stm32wb55), qui exécute MicroPython                 | 240 Ko                | `open()`, module `os`              | [Thonny](./outils/thonny.md), [mpremote](./outils/mpremote.md) |
+| [Fichier du disque USB](#le-fichier-du-disque-usb)      | flash externe [W25Q64](/docs/hardware/main-components/w25q64), gérée par le DAPLink                             | 8 Mo, un seul fichier | `daplink_flash`                    | lecteur **STEAMI**, en lecture (le supprimer le vide)          |
+| [Zone de configuration](#la-zone-de-configuration)      | flash interne du [STM32F103](/docs/hardware/main-components/stm32f103), qui exécute le [DAPLink](../daplink.md) | 1 Ko                  | `Steami.config()`, `steami_config` | aucun accès direct                                             |
 
 Les fichiers de la carte servent aux programmes (`main.py`) et aux données du programme ; le fichier du disque USB, à un relevé de mesures que l'ordinateur ouvre comme un fichier ordinaire ; la zone de configuration, au code de révision de la carte, à son nom et aux [calibrations des capteurs](#les-calibrations-des-capteurs).
 
@@ -24,7 +24,7 @@ Sur cette page :
 
 :::warning
 
-Les programmes de cette page qui écrivent dans une mémoire flash ont le bouton **Essayer sur la carte**, mais celui-ci demande une confirmation qui dit ce qui sera modifié, car ils modifient la carte de façon durable : lire d'abord les mises en garde de leur section. Les programmes qui ne font que lire le lancent directement (voir [Premier essai pas à pas](./premier-essai)).
+Les programmes de cette page qui écrivent dans une mémoire flash ont le bouton **Essayer sur la carte**, mais celui-ci demande une confirmation qui dit ce qui sera modifié, car ils modifient la carte de façon durable : lire d'abord les mises en garde de leur section. Les programmes qui ne font que lire le lancent directement (voir [Premier essai pas à pas](./premier-essai.md)).
 
 :::
 
@@ -32,9 +32,9 @@ Les trois releases (V1a, V1b, V1c) ont le même STM32WB55, la même flash W25Q64
 
 ## Les fichiers de la carte (/flash)
 
-MicroPython range ses fichiers dans un système de fichiers monté sous `/flash`, dans 240 Ko de la flash interne du STM32WB55 (à partir de l'adresse `0x08088000`, d'après le [script d'édition de liens de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld)). Au démarrage, MicroPython exécute `boot.py` puis `main.py` s'ils s'y trouvent (voir [Un programme lancé sans être enregistré](./premier-essai#un-programme-lancé-sans-être-enregistré)). Les drivers de la bibliothèque STeaMi ne prennent pas de place dans `/flash` : ils sont intégrés au firmware.
+MicroPython range ses fichiers dans un système de fichiers monté sous `/flash`, dans 240 Ko de la flash interne du STM32WB55 (à partir de l'adresse `0x08088000`, d'après le [script d'édition de liens de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld)). Au démarrage, MicroPython exécute `boot.py` puis `main.py` s'ils s'y trouvent (voir [Un programme lancé sans être enregistré](./premier-essai.md#un-programme-lancé-sans-être-enregistré)). Les drivers de la bibliothèque STeaMi ne prennent pas de place dans `/flash` : ils sont intégrés au firmware.
 
-Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](#le-fichier-du-disque-usb). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](./outils/thonny#gérer-les-fichiers)) ou par mpremote ([Lister les fichiers sur la carte](./outils/mpremote#lister-les-fichiers-sur-la-carte)).
+Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](#le-fichier-du-disque-usb). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](./outils/thonny.md#gérer-les-fichiers)) ou par mpremote ([Lister les fichiers sur la carte](./outils/mpremote.md#lister-les-fichiers-sur-la-carte)).
 
 ### Lister les fichiers et la place libre
 
@@ -92,13 +92,13 @@ except OSError:
     print("Pas encore de fichier /flash/mesures.csv")
 ```
 
-Pour copier le fichier sur l'ordinateur : `mpremote cp :mesures.csv .` (voir [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte)), ou le menu **Fichiers** de [Thonny](./outils/thonny#gérer-les-fichiers). `mpremote rm :mesures.csv` le supprime.
+Pour copier le fichier sur l'ordinateur : `mpremote cp :mesures.csv .` (voir [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte)), ou le menu **Fichiers** de [Thonny](./outils/thonny.md#gérer-les-fichiers). `mpremote rm :mesures.csv` le supprime.
 
-Le bouton **Essayer sur la carte** dépose les fichiers annexes d'un programme dans un disque en mémoire vive, `/ram`, qui disparaît au redémarrage (voir [Un programme lancé sans être enregistré](./premier-essai#un-programme-lancé-sans-être-enregistré)). Rien de ce qui est écrit dans `/ram` ne survit à un redémarrage.
+Le bouton **Essayer sur la carte** dépose les fichiers annexes d'un programme dans un disque en mémoire vive, `/ram`, qui disparaît au redémarrage (voir [Un programme lancé sans être enregistré](./premier-essai.md#un-programme-lancé-sans-être-enregistré)). Rien de ce qui est écrit dans `/ram` ne survit à un redémarrage.
 
 ## Le fichier du disque USB
 
-Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le driver passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes drivers, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink : Protocole I2C](../daplink#protocole-i2c).
+Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le driver passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes drivers, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink : Protocole I2C](../daplink.md#protocole-i2c).
 
 ### Écrire avec `UsbFile`
 
@@ -118,13 +118,13 @@ Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond 
 
 ### Lire le fichier
 
-Cet exemple de la bibliothèque ([`read_file.py`](./exemples/daplink-flash#read_file)) affiche le nom et le contenu du fichier, sans le modifier :
+Cet exemple de la bibliothèque ([`read_file.py`](./exemples/daplink-flash.md#read_file)) affiche le nom et le contenu du fichier, sans le modifier :
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/read_file.py
 
 ```
 
-La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un firmware plus ancien, le fichier paraît vide au programme. Le [mettre à jour](../daplink#mise-à-jour-du-firmware) corrige le problème. `read()` lit le fichier par secteurs de 256 octets, avec une pause de 200 ms par secteur : compter environ une seconde par kilo-octet. `read(1000)` ne lit que les 1000 premiers octets.
+La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un firmware plus ancien, le fichier paraît vide au programme. Le [mettre à jour](../daplink.md#mise-à-jour-du-firmware) corrige le problème. `read()` lit le fichier par secteurs de 256 octets, avec une pause de 200 ms par secteur : compter environ une seconde par kilo-octet. `read(1000)` ne lit que les 1000 premiers octets.
 
 ### Écrire dans le fichier
 
@@ -153,16 +153,16 @@ Supprimer le fichier sur le lecteur **STEAMI**, ou le mettre à la corbeille, ef
 
 ### Autres exemples du driver
 
-Dans [lib/daplink_flash/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash/examples), présentés un par un dans [Exemples DAPLINK_FLASH](./exemples/daplink-flash) :
+Dans [lib/daplink_flash/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash/examples), présentés un par un dans [Exemples DAPLINK_FLASH](./exemples/daplink-flash.md) :
 
-| Exemple                                                  | Ce qu'il fait                                                                                                                                                                                     | Modifie la carte                                           |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [`flash_info.py`](./exemples/daplink-flash#flash_info)   | Affiche l'identifiant du pont, ses registres d'état et le nom du fichier                                                                                                                          | non                                                        |
-| [`read_file.py`](./exemples/daplink-flash#read_file)     | Affiche le fichier                                                                                                                                                                                | non                                                        |
-| [`write_csv.py`](./exemples/daplink-flash#write_csv)     | Nomme le fichier `DATA.CSV`, l'efface, puis y écrit quatre lignes                                                                                                                                 | **oui** : le fichier précédent est effacé                  |
-| [`sensor_log.py`](./exemples/daplink-flash#sensor_log)   | Nomme le fichier `SENSORS.CSV`, l'efface, y écrit 200 lignes simulées et les relit                                                                                                                | **oui** : le fichier précédent est effacé                  |
-| [`data_logger.py`](./exemples/daplink-flash#data_logger) | Nomme le fichier `LOG.CSV` s'il n'a pas de nom, affiche son premier kilo-octet, puis y ajoute toutes les 10 secondes une ligne : les secondes écoulées et la tension de la broche P3, de 0 à 1023 | **oui** : des lignes s'ajoutent au fichier, sans l'effacer |
-| [`erase_flash.py`](./exemples/daplink-flash#erase_flash) | Efface le fichier                                                                                                                                                                                 | **oui** : le fichier est effacé                            |
+| Exemple                                                     | Ce qu'il fait                                                                                                                                                                                     | Modifie la carte                                           |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [`flash_info.py`](./exemples/daplink-flash.md#flash_info)   | Affiche l'identifiant du pont, ses registres d'état et le nom du fichier                                                                                                                          | non                                                        |
+| [`read_file.py`](./exemples/daplink-flash.md#read_file)     | Affiche le fichier                                                                                                                                                                                | non                                                        |
+| [`write_csv.py`](./exemples/daplink-flash.md#write_csv)     | Nomme le fichier `DATA.CSV`, l'efface, puis y écrit quatre lignes                                                                                                                                 | **oui** : le fichier précédent est effacé                  |
+| [`sensor_log.py`](./exemples/daplink-flash.md#sensor_log)   | Nomme le fichier `SENSORS.CSV`, l'efface, y écrit 200 lignes simulées et les relit                                                                                                                | **oui** : le fichier précédent est effacé                  |
+| [`data_logger.py`](./exemples/daplink-flash.md#data_logger) | Nomme le fichier `LOG.CSV` s'il n'a pas de nom, affiche son premier kilo-octet, puis y ajoute toutes les 10 secondes une ligne : les secondes écoulées et la tension de la broche P3, de 0 à 1023 | **oui** : des lignes s'ajoutent au fichier, sans l'effacer |
+| [`erase_flash.py`](./exemples/daplink-flash.md#erase_flash) | Efface le fichier                                                                                                                                                                                 | **oui** : le fichier est effacé                            |
 
 ## La zone de configuration
 
@@ -173,7 +173,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](#les-calibrations-des-capteurs) (`tc`, `cm`, `ca`, `mi`) ;
 - un compteur de démarrages (`bc`).
 
-Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../daplink#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../arduino/carte#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../daplink.md#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../arduino/carte.md#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
 
 ### Lire la configuration
 
@@ -187,13 +187,13 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 `board_name` et `board_revision` valent `None` quand la zone ne contient pas ces valeurs. `Steami.origin()` vaut `config` quand la release vient du code de révision, `probe` quand elle a été reconnue à ses capteurs (voir le [README de `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md#release)).
 
-L'exemple [`show_config.py`](./exemples/steami-config#show_config) de `steami_config` affiche toute la zone : révision décodée, nom, calibrations, compteur de démarrages et contenu brut. Il ne modifie rien :
+L'exemple [`show_config.py`](./exemples/steami-config.md#show_config) de `steami_config` affiche toute la zone : révision décodée, nom, calibrations, compteur de démarrages et contenu brut. Il ne modifie rien :
 
 ```python file=.external/micropython-steami-lib/lib/steami_config/examples/show_config.py
 
 ```
 
-Ce programme crée lui-même le pont et la configuration : `SteamiConfig(DaplinkBridge(I2C("I2CINT")))`. Sans la couche `steami`, appeler `bridge.has_config_zone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont (voir [DaplinkBridge](../daplink#daplinkbridge)). `Steami.config()` fait ce test.
+Ce programme crée lui-même le pont et la configuration : `SteamiConfig(DaplinkBridge(I2C("I2CINT")))`. Sans la couche `steami`, appeler `bridge.has_config_zone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont (voir [DaplinkBridge](../daplink.md#daplinkbridge)). `Steami.config()` fait ce test.
 
 ### Modifier la configuration
 
@@ -246,7 +246,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
-Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../daplink#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
+Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../daplink.md#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
 
 ### Quand l'enregistrement échoue
 
@@ -287,11 +287,11 @@ La zone de configuration peut garder une calibration pour plusieurs capteurs :
 
 La température corrigée vaut `mesure × gain + décalage`.
 
-L'activité [Calibrer les capteurs](./activites/calibration) explique la démarche capteur par capteur, pour la classe, et comment mesurer chacune de ces calibrations.
+L'activité [Calibrer les capteurs](./activites/calibration.md) explique la démarche capteur par capteur, pour la classe, et comment mesurer chacune de ces calibrations.
 
 ### Une calibration appliquée sans rien faire
 
-Les classes de la couche `steami` appliquent ces calibrations automatiquement, une fois par capteur, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du capteur, par exemple `BME280 0x76 OK, calibrated`. Il n'a pas de ligne pour le microphone, qui n'est pas sur le bus I²C : `Steami.calibrated("IMP34DT05")` indique si la calibration `mi` a été appliquée (voir le programme de [Calibration](./capteurs#calibration)). Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des capteurs.
+Les classes de la couche `steami` appliquent ces calibrations automatiquement, une fois par capteur, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du capteur, par exemple `BME280 0x76 OK, calibrated`. Il n'a pas de ligne pour le microphone, qui n'est pas sur le bus I²C : `Steami.calibrated("IMP34DT05")` indique si la calibration `mi` a été appliquée (voir le programme de [Calibration](./capteurs/index.md#calibration)). Ce programme ne modifie rien : il fait une mesure avec trois classes, puis affiche l'état des capteurs.
 
 ```python file=.external/micropython-steami-sample/examples/stockage/calibration-appliquee/main.py
 
@@ -301,11 +301,11 @@ Les classes de la couche `steami` appliquent ces calibrations automatiquement, u
 
 Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un driver créé dans le programme, comme `BME280(I2C("I2CINT"))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `config.apply_temperature_calibration(driver)`. Le décalage `mi` du microphone va au pilote partagé, `Steami.imp34dt05()` : tous les objets `Microphone` le lisent, et `Microphone.set_offset()` s'y ajoute.
 
-Les outils de calibration sont dans [lib/steami_config/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config/examples), présentés un par un dans [Exemples STEAMI_CONFIG](./exemples/steami-config). Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer.
+Les outils de calibration sont dans [lib/steami_config/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config/examples), présentés un par un dans [Exemples STEAMI_CONFIG](./exemples/steami-config.md). Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer.
 
 ### Ce que vérifient les outils de calibration
 
-Les trois outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../arduino/exemples/steami-config#le-driver-en-bref)). Avant d'écrire :
+Les trois outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../arduino/exemples/steami-config.md#le-driver-en-bref)). Avant d'écrire :
 
 1. sans zone de configuration, ils s'arrêtent. `calibrate_accelerometer.py` et `calibrate_microphone.py` affichent `No config zone: update the DAPLink firmware of the board.` ; `calibrate_temperature.py` s'arrête sans rien afficher (voir [plus bas](#un-arrêt-sans-message)) ;
 2. ils relisent la zone avec `load_strict()`, jusqu'à trois fois à 200 ms d'écart tant qu'elle paraît vide. Une zone qui ne contient pas de JSON valide les arrête avec `The config zone does not hold valid JSON: nothing changed.` : ils ne la réécrivent pas tant qu'elle n'a pas été effacée avec [`erase_config.py`](#effacer-la-zone-de-configuration) ;
@@ -334,7 +334,7 @@ Ces contrôles n'écartent que les mesures nettement fausses : une carte penché
 
 ### Calibrer la température
 
-L'outil [`calibrate_temperature.py`](./exemples/steami-config#calibrate_temperature) prend un capteur de la carte comme référence et donne aux autres un décalage pour qu'ils mesurent comme lui. Laisser d'abord la carte quelques minutes à température stable, loin d'une source de chaleur (main, lampe, ordinateur). La référence dépend de la release :
+L'outil [`calibrate_temperature.py`](./exemples/steami-config.md#calibrate_temperature) prend un capteur de la carte comme référence et donne aux autres un décalage pour qu'ils mesurent comme lui. Laisser d'abord la carte quelques minutes à température stable, loin d'une source de chaleur (main, lampe, ordinateur). La référence dépend de la release :
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -361,22 +361,22 @@ Cet outil ne corrige pas la référence elle-même : il aligne les capteurs de l
 
 ### Calibrer l'accéléromètre
 
-L'outil [`calibrate_accelerometer.py`](./exemples/steami-config#calibrate_accelerometer) mesure les décalages de l'ISM330DL pendant que la carte est posée à plat, écran vers le haut, immobile. Il enregistre les décalages `ox`, `oy` et `oz` (clé `ca`), puis relit la zone et affiche cinq mesures corrigées. La carte doit rester immobile pendant les deux secondes d'attente et les deux secondes de mesure.
+L'outil [`calibrate_accelerometer.py`](./exemples/steami-config.md#calibrate_accelerometer) mesure les décalages de l'ISM330DL pendant que la carte est posée à plat, écran vers le haut, immobile. Il enregistre les décalages `ox`, `oy` et `oz` (clé `ca`), puis relit la zone et affiche cinq mesures corrigées. La carte doit rester immobile pendant les deux secondes d'attente et les deux secondes de mesure.
 
 ### Calibrer la boussole
 
-`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board#compasscalibration) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole#enregistrer-la-calibration)).
+`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board.md#compasscalibration) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole.md#enregistrer-la-calibration)).
 
 ### Calibrer le microphone
 
-L'outil [`calibrate_microphone.py`](./exemples/steami-config#calibrate_microphone) corrige l'[estimation du niveau sonore](./capteurs/microphone#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
+L'outil [`calibrate_microphone.py`](./exemples/steami-config.md#calibrate_microphone) corrige l'[estimation du niveau sonore](./capteurs/microphone.md#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
 
 1. lire le niveau du son sur le sonomètre et l'écrire dans le programme, à la ligne `REFERENCE_DB_SPL = 70.0` ;
 2. lancer le programme sans changer le son.
 
 L'outil retire d'abord le décalage enregistré par un essai précédent, puis fait la moyenne de `read()` pendant 5 secondes, une fenêtre de 200 ms à la fois. Il enregistre l'écart entre la référence et cette moyenne, en dB, sous la clé `mi` : `{"mi": {"o": <décalage>}}`. Il relit ensuite la zone, applique le décalage relu et mesure de nouveau pendant 5 secondes : la moyenne affichée doit être proche de la référence.
 
-La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](./capteurs/microphone#ce-que-vaut-lestimation).
+La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](./capteurs/microphone.md#ce-que-vaut-lestimation).
 
 ```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_microphone.py confirm="Réécrit toute la zone de configuration : décalage du microphone (clé mi) calculé d'après REFERENCE_DB_SPL"
 
@@ -384,14 +384,14 @@ La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténu
 
 La carte applique d'elle-même le décalage enregistré au pilote partagé, au premier usage du microphone : il vaut pour tous les objets `Microphone` et pour `Steami.imp34dt05()`. `Microphone.set_offset()` s'y ajoute, en mémoire seulement. Pour écrire un décalage connu sans l'outil, `config.set_microphone_calibration(-2.5)`, puis `config.save()`. `get_microphone_calibration()` renvoie `{"offset": -2.5}`, ou `None` quand la zone n'a pas de décalage `mi` utilisable ; `clear_microphone_calibration()` le retire de la copie en mémoire ; `apply_microphone_calibration(pilote)` l'applique à un pilote `IMP34DT05` et renvoie `False` quand il n'y en a pas.
 
-La bibliothèque Arduino lit la même clé. Une bibliothèque Arduino trop ancienne ne la connaît pas : son `save()` ne réécrit que les champs qu'elle connaît, et un croquis Arduino qui enregistre la zone avec elle, comme un de ses exemples de calibration, efface le décalage `mi`. La mettre à jour avant d'enregistrer la zone depuis un croquis (voir [Bibliothèques STeaMi](../arduino/installation)).
+La bibliothèque Arduino lit la même clé. Une bibliothèque Arduino trop ancienne ne la connaît pas : son `save()` ne réécrit que les champs qu'elle connaît, et un croquis Arduino qui enregistre la zone avec elle, comme un de ses exemples de calibration, efface le décalage `mi`. La mettre à jour avant d'enregistrer la zone depuis un croquis (voir [Bibliothèques STeaMi](../arduino/installation.md)).
 
 ### Programmes à éviter sur une carte calibrée
 
 Ces exemples écrivent dans la zone de configuration sans calibrer :
 
-- [`steami_config/examples/populate_demo_config.py`](./exemples/steami-config#populate_demo_config) remplace toute la configuration par des valeurs fictives, réservées aux essais ;
-- [`steami_config/examples/boot_counter.py`](./exemples/steami-config#boot_counter) ajoute 1 au compteur de démarrages et réécrit toute la zone à chaque lancement. Enregistré comme `main.py`, il réécrit la zone à chaque démarrage : la flash du STM32F103 ne supporte qu'un nombre limité d'effacements.
+- [`steami_config/examples/populate_demo_config.py`](./exemples/steami-config.md#populate_demo_config) remplace toute la configuration par des valeurs fictives, réservées aux essais ;
+- [`steami_config/examples/boot_counter.py`](./exemples/steami-config.md#boot_counter) ajoute 1 au compteur de démarrages et réécrit toute la zone à chaque lancement. Enregistré comme `main.py`, il réécrit la zone à chaque démarrage : la flash du STM32F103 ne supporte qu'un nombre limité d'effacements.
 
 Avant de les lancer, noter ce qu'affiche `show_config.py` : les valeurs se réécrivent ensuite avec les méthodes `set_…` de `SteamiConfig`, puis `save()`.
 
@@ -399,7 +399,7 @@ Avant de les lancer, noter ce qu'affiche `show_config.py` : les valeurs se réé
 
 :::danger Cet outil efface toute la zone de configuration
 
-Après un appui sur le bouton **A**, l'outil [`erase_config.py`](./exemples/steami-config#erase_config) efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, lancer `show_config.py` et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
+Après un appui sur le bouton **A**, l'outil [`erase_config.py`](./exemples/steami-config.md#erase_config) efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, lancer `show_config.py` et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
 
 :::
 
@@ -428,20 +428,20 @@ Chaque mémoire a son propre microcontrôleur : une mise à jour n'efface que la
 | Fichiers de `/flash` (`main.py`, relevés) | **effacés**                 | gardés                                   | gardés                                         | gardés                                                    |
 | Fichier du disque USB (W25Q64)            | gardé                       | gardé                                    | gardé                                          | **contenu effacé**, nom gardé                             |
 | Zone de configuration (calibrations)      | gardée                      | gardée                                   | **effacée**                                    | gardée                                                    |
-| [Pile radio Bluetooth](../pile-radio)     | gardée                      | gardée                                   | gardée                                         | gardée                                                    |
+| [Pile radio Bluetooth](../pile-radio.md)  | gardée                      | gardée                                   | gardée                                         | gardée                                                    |
 
-- **Installation de MicroPython** (par le bouton du wiki, voir [Installer MicroPython, si la carte le demande](./premier-essai#3-installer-micropython-si-la-carte-le-demande), ou en déposant le fichier `.hex` sur le lecteur **STEAMI**, voir [Installation du firmware](./installation)). Elle efface toute la flash du STM32WB55 avant d'écrire le firmware, sauf la pile radio : `main.py` et les autres fichiers de `/flash` disparaissent, et MicroPython crée un système de fichiers neuf au démarrage suivant. Le DAPLink fait cet effacement complet pour tout fichier déposé sur le lecteur ([`flash_manager.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_manager.c) : la STeaMi n'active pas l'effacement page par page). Il en va de même quand un programme Arduino remplace MicroPython, ou pour la [vérification de la pile radio](../pile-radio) depuis le wiki. Copier d'abord les fichiers sur l'ordinateur, par exemple avec `mpremote cp :main.py .` ou avec [Thonny](./outils/thonny#gérer-les-fichiers).
-- **Mise à jour du DAPLink** depuis le lecteur **MAINTENANCE** (voir [DAPLink : Mise à jour du firmware](../daplink#mise-à-jour-du-firmware)). Elle remplace le firmware d'interface du STM32F103 sans effacer la zone de configuration, placée hors de cette partie de la flash (voir [Architecture flash F103](../daplink#architecture-flash-f103)). Elle ne touche ni la flash du STM32WB55 ni la W25Q64.
-- **Flash du STM32F103 par son port SWD**, avec effacement complet de la puce : installation initiale avec DapLink-EasyFlash (voir [DAPLink : Installation initiale](../daplink#installation-initiale-daplink-easyflash)), ou `mass_erase` d'OpenOCD, `pyocd erase --chip`, STM32CubeProgrammer, ST-LINK Utility. Parmi les mises à jour, seul ce flash vide la zone de configuration : le code de révision, le nom et les calibrations sont perdus. La sauvegarder d'abord, puis la réécrire une fois le DAPLink réinstallé (voir [DAPLink : Sauvegarder et réécrire la config zone](../daplink#sauvegarder-et-réécrire-la-config-zone)). Ce flash ne touche ni la flash du STM32WB55 ni la W25Q64.
+- **Installation de MicroPython** (par le bouton du wiki, voir [Installer MicroPython, si la carte le demande](./premier-essai.md#3-installer-micropython-si-la-carte-le-demande), ou en déposant le fichier `.hex` sur le lecteur **STEAMI**, voir [Installation du firmware](./installation.md)). Elle efface toute la flash du STM32WB55 avant d'écrire le firmware, sauf la pile radio : `main.py` et les autres fichiers de `/flash` disparaissent, et MicroPython crée un système de fichiers neuf au démarrage suivant. Le DAPLink fait cet effacement complet pour tout fichier déposé sur le lecteur ([`flash_manager.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/flash_manager.c) : la STeaMi n'active pas l'effacement page par page). Il en va de même quand un programme Arduino remplace MicroPython, ou pour la [vérification de la pile radio](../pile-radio.md) depuis le wiki. Copier d'abord les fichiers sur l'ordinateur, par exemple avec `mpremote cp :main.py .` ou avec [Thonny](./outils/thonny.md#gérer-les-fichiers).
+- **Mise à jour du DAPLink** depuis le lecteur **MAINTENANCE** (voir [DAPLink : Mise à jour du firmware](../daplink.md#mise-à-jour-du-firmware)). Elle remplace le firmware d'interface du STM32F103 sans effacer la zone de configuration, placée hors de cette partie de la flash (voir [Architecture flash F103](../daplink.md#architecture-flash-f103)). Elle ne touche ni la flash du STM32WB55 ni la W25Q64.
+- **Flash du STM32F103 par son port SWD**, avec effacement complet de la puce : installation initiale avec DapLink-EasyFlash (voir [DAPLink : Installation initiale](../daplink.md#installation-initiale-daplink-easyflash)), ou `mass_erase` d'OpenOCD, `pyocd erase --chip`, STM32CubeProgrammer, ST-LINK Utility. Parmi les mises à jour, seul ce flash vide la zone de configuration : le code de révision, le nom et les calibrations sont perdus. La sauvegarder d'abord, puis la réécrire une fois le DAPLink réinstallé (voir [DAPLink : Sauvegarder et réécrire la config zone](../daplink.md#sauvegarder-et-réécrire-la-config-zone)). Ce flash ne touche ni la flash du STM32WB55 ni la W25Q64.
 - **Fichier supprimé du lecteur STEAMI** (ou mis à la corbeille). Le DAPLink efface alors le contenu du fichier dans la W25Q64, comme `clear_flash()` (voir [Écrire dans le fichier](#écrire-dans-le-fichier)). Copier d'abord le fichier sur l'ordinateur.
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/stockage) et [en blocs](../blocs/stockage).
-- [Interface USB (DAPLink)](../daplink) : protocole I2C du pont, API de `daplink_bridge`, `daplink_flash` et `steami_config`, format de la zone de configuration
-- [Fichier sur le disque USB](../arduino/stockage#fichier-sur-le-disque-usb) et [Calibrations](../arduino/carte#calibrations) : les mêmes mémoires en Arduino
+- La même page [en Arduino](../arduino/stockage.md) et [en blocs](../blocs/stockage.md).
+- [Interface USB (DAPLink)](../daplink.md) : protocole I2C du pont, API de `daplink_bridge`, `daplink_flash` et `steami_config`, format de la zone de configuration
+- [Fichier sur le disque USB](../arduino/stockage.md#fichier-sur-le-disque-usb) et [Calibrations](../arduino/carte.md#calibrations) : les mêmes mémoires en Arduino
 - [STM32F103](/docs/hardware/main-components/stm32f103) et [Flash W25Q64](/docs/hardware/main-components/w25q64)
 - [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version) : codes de révision
 - Code source : [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config), [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)
 
-Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](./exemples/daplink-bridge), [Exemples DAPLINK_FLASH](./exemples/daplink-flash) et [Exemples STEAMI_CONFIG](./exemples/steami-config).
+Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](./exemples/daplink-bridge.md), [Exemples DAPLINK_FLASH](./exemples/daplink-flash.md) et [Exemples STEAMI_CONFIG](./exemples/steami-config.md).

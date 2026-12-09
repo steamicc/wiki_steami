@@ -11,7 +11,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Écran TFT rond de la V1c, affichant un premier programme.
 
-L'écran est connecté au processeur applicatif (STM32WB55) via le bus SPI1 interne et relié par un connecteur FFC/FPC (J7). Le modèle d'écran dépend de la release : OLED rond monochrome sur la V1a et la V1b, TFT rond en couleur sur la V1c. Le câblage côté microcontrôleur est le même pour les trois releases (voir [Révisions](../revisions)).
+L'écran est connecté au processeur applicatif (STM32WB55) via le bus SPI1 interne et relié par un connecteur FFC/FPC (J7). Le modèle d'écran dépend de la release : OLED rond monochrome sur la V1a et la V1b, TFT rond en couleur sur la V1c. Le câblage côté microcontrôleur est le même pour les trois releases (voir [Révisions](../revisions.md)).
 
 ## Caractéristiques
 
@@ -64,7 +64,7 @@ Les signaux et les broches du STM32WB55 sont identiques pour les trois releases.
 | CS_OLED               | PD0           | TP20       |
 | RST_OLED              | PA12          | TP21       |
 
-L'écran ne renvoie aucune donnée : PB4 sert de ligne D/C (donnée ou commande) et non de MISO (voir [Signaux](../pin-mapping/signals)). Le schéma suivant relie ces broches au connecteur J7, dont le brochage change avec l'écran. Cliquer sur l'image pour l'ouvrir en grand.
+L'écran ne renvoie aucune donnée : PB4 sert de ligne D/C (donnée ou commande) et non de MISO (voir [Signaux](../pin-mapping/signals.md)). Le schéma suivant relie ces broches au connecteur J7, dont le brochage change avec l'écran. Cliquer sur l'image pour l'ouvrir en grand.
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -169,6 +169,6 @@ Schéma indice C :
 </Release>
 </ReleaseTabs>
 
-- [Révisions de la carte](../revisions)
-- [Conception : Interface utilisateur](../../design/user-interface)
-- [Vue d'ensemble du matériel](../)
+- [Révisions de la carte](../revisions.md)
+- [Conception : Interface utilisateur](../../design/user-interface.md)
+- [Vue d'ensemble du matériel](../index.md)

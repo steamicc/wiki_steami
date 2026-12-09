@@ -18,5 +18,5 @@ Pads accessibles avec des pinces crocodile autour de la carte, permettant des co
 
 ## Voir aussi
 
-- [Boutons et buzzer](../buttons-audio) : l'expandeur GPIO MCP23009 gère P24-P29
-- [Tous les connecteurs](./)
+- [Boutons et buzzer](../buttons-audio.md) : l'expandeur GPIO MCP23009 gère P24-P29
+- [Tous les connecteurs](./index.md)

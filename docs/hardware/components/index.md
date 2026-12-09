@@ -13,24 +13,24 @@ Les tableaux de cette section reprennent la nomenclature de l'indice **B1** (V1b
 La colonne « Repères » donne les repères de la nomenclature B1, et ceux de la nomenclature de l'indice C pour les lignes propres à la V1c. Un même repère peut donc désigner deux composants différents selon la release (par exemple J2, micro-USB sur la V1b et USB-C sur la V1c), et certains repères de l'indice B1 n'existent plus sur la V1c (voir [plus bas](#v1c-nomenclature-de-lindice-c)).
 :::
 
-Pour les composants actifs principaux avec liens datasheets, voir [Composants principaux](../main-components).
+Pour les composants actifs principaux avec liens datasheets, voir [Composants principaux](../main-components/index.md).
 
 ## Sommaire par catégorie
 
-| Catégorie                                                                   | Nombre de références           |
-| --------------------------------------------------------------------------- | ------------------------------ |
-| [Circuits intégrés](./integrated-circuits) (MCU, capteurs, PMIC)            | 20 (dont le BME280 de la V1c)  |
-| [Résistances](./resistors)                                                  | 26                             |
-| [Condensateurs](./capacitors)                                               | 16                             |
-| [Inductances et ferrites](./inductors) (dont le filtre de mode commun)      | 7                              |
-| [Semi-conducteurs](./semiconductors) (diodes, transistors, MOSFET, fusible) | 11                             |
-| [LEDs](./leds)                                                              | 5                              |
-| [Connecteurs](./connectors)                                                 | 7 (dont 3 lignes V1c)          |
-| [Composants mécaniques](./mechanical) (boutons, joystick)                   | 3                              |
-| [Écran et audio](./display-audio)                                           | 3 (dont l'écran TFT de la V1c) |
-| [Cristaux](./crystals)                                                      | 3                              |
-| [Batterie](./battery)                                                       | 1                              |
-| [Non montés (DNP)](./not-fitted)                                            | 4                              |
+| Catégorie                                                                      | Nombre de références           |
+| ------------------------------------------------------------------------------ | ------------------------------ |
+| [Circuits intégrés](./integrated-circuits.md) (MCU, capteurs, PMIC)            | 20 (dont le BME280 de la V1c)  |
+| [Résistances](./resistors.md)                                                  | 26                             |
+| [Condensateurs](./capacitors.md)                                               | 16                             |
+| [Inductances et ferrites](./inductors.md) (dont le filtre de mode commun)      | 7                              |
+| [Semi-conducteurs](./semiconductors.md) (diodes, transistors, MOSFET, fusible) | 11                             |
+| [LEDs](./leds.md)                                                              | 5                              |
+| [Connecteurs](./connectors.md)                                                 | 7 (dont 3 lignes V1c)          |
+| [Composants mécaniques](./mechanical.md) (boutons, joystick)                   | 3                              |
+| [Écran et audio](./display-audio.md)                                           | 3 (dont l'écran TFT de la V1c) |
+| [Cristaux](./crystals.md)                                                      | 3                              |
+| [Batterie](./battery.md)                                                       | 1                              |
+| [Non montés (DNP)](./not-fitted.md)                                            | 4                              |
 
 Ces nombres sont ceux des lignes des tableaux de chaque page : ils comprennent quelques lignes propres à la V1c et ne correspondent donc pas exactement au nombre de références de la nomenclature B1.
 
@@ -38,7 +38,7 @@ Ces nombres sont ceux des lignes des tableaux de chaque page : ils comprennent q
 
 ### V1c (nomenclature de l'indice C)
 
-Comparée à la nomenclature B1, la nomenclature de l'indice C (prototypes V1c) présente les différences suivantes. Celle de l'indice C1 (cartes V1c de série) n'a pas été retrouvée : elle peut différer sur quelques composants (voir [Révisions](../revisions)).
+Comparée à la nomenclature B1, la nomenclature de l'indice C (prototypes V1c) présente les différences suivantes. Celle de l'indice C1 (cartes V1c de série) n'a pas été retrouvée : elle peut différer sur quelques composants (voir [Révisions](../revisions.md)).
 
 | Fonction        | Retiré                                      | Ajouté ou modifié                                                                                                                                                                |
 | --------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ Les composants suivants ne figurent plus dans la nomenclature C : C6, C7, C8, C4
 
 La nomenclature de l'indice A1 (cartes V1a de série) n'a pas été retrouvée. Comparée à la nomenclature B1, la nomenclature de l'indice A (prototypes V1a) présente les différences suivantes.
 
-Différences déjà décrites dans [Révisions](../revisions) :
+Différences déjà décrites dans [Révisions](../revisions.md) :
 
 - tampon de reset U18 (74LVC1G07) à la place du MOSFET T4, pull-up R15/R16 du bus I2C1 non montées ;
 - capteurs Wurth, BME280 (U14) et BNO055 listés ensemble, avec deux quartz 32 kHz 830062558 (X2 et X3) au lieu d'un seul (X2) ;
@@ -74,6 +74,6 @@ Autres différences de la nomenclature A :
 | R47                          | 22 Ω (ERJ2RKD22R0X, avec R86)                                                                                                | 220 Ω (ERJ-2GEJ221X)                                                                                                                                         |
 | R81 (0 Ω)                    | 0402, Yageo RC0402JR-100RL                                                                                                   | 0603, Vishay CRCW06030000Z0EAC                                                                                                                               |
 | R102 et R106                 | 4,7 kΩ ; pas de R108, ni dans la nomenclature A ni dans les schémas A et A1                                                  | R102 = 100 kΩ ; R106 et R108 = 10 Ω                                                                                                                          |
-| Quantités                    | 100 nF ×43, 1 µF ×12 (avec C68), 15 pF ×6 (avec C61 et C65), 10 kΩ ×8 (avec R87 et R88)                                      | Voir [Condensateurs](./capacitors) et [Résistances](./resistors)                                                                                             |
+| Quantités                    | 100 nF ×43, 1 µF ×12 (avec C68), 15 pF ×6 (avec C61 et C65), 10 kΩ ×8 (avec R87 et R88)                                      | Voir [Condensateurs](./capacitors.md) et [Résistances](./resistors.md)                                                                                       |
 | Autres repères               | R84 (0 Ω), R104 (100 kΩ 5 %), C66, C67 et C76 (100 nF), C59, C60 et R80 (avec le BME280) ; pas de D26, D27, R60, R63 ni R110 | D26 et D27 (CDBQR0140R-HF), R60 (0 Ω), R63 (100 kΩ 1 %) et R110 (100 kΩ 5 %), absents des schémas A et A1 ; pas de R84, R104, C59, C60, C66, C67, C76 ni R80 |
 | Éléments du circuit imprimé  | Listés : antenne ANT1, connecteurs Jacdac J5 et J6, connecteur de bord PCB1, 73 points de test (TP1 à TP74, sauf TP56)       | Non listés                                                                                                                                                   |

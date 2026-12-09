@@ -10,14 +10,14 @@ import TOCInline from '@theme/TOCInline';
 
 # Bluetooth entre cartes
 
-Ces activités font communiquer des cartes STeaMi en Bluetooth avec les [blocs Radio](../communication/bluetooth#bluetooth-entre-cartes) : chaque carte annonce un nom et une valeur, et écoute les annonces des autres. Elles existent aussi [en MicroPython](../../micropython/activites/bluetooth), avec des programmes plus complets. Les annonces ont le même format dans les trois langages : dans une même activité, une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino.
+Ces activités font communiquer des cartes STeaMi en Bluetooth avec les [blocs Radio](../communication/bluetooth.md#bluetooth-entre-cartes) : chaque carte annonce un nom et une valeur, et écoute les annonces des autres. Elles existent aussi [en MicroPython](../../micropython/activites/bluetooth.md), avec des programmes plus complets. Les annonces ont le même format dans les trois langages : dans une même activité, une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino.
 
 :::note Avant de commencer
 
-- Chaque carte a besoin de sa pile radio : voir [La pile radio](../communication/bluetooth#la-pile-radio).
-- Les blocs Radio demandent le firmware MicroPython que l'éditeur installe au téléversement (voir [Installation](../installation)).
-- Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](../outils/fonctionnement#ce-que-fait-téléverser)). Pour une activité à plusieurs cartes, téléverser chaque programme sur sa carte, puis débrancher les cartes.
-- Sans deuxième carte, le simulateur suffit pour les échanges : voir [Essayer sans deuxième carte](../communication/bluetooth#essayer-sans-deuxieme-carte). La force du signal y vaut toujours -60 dBm.
+- Chaque carte a besoin de sa pile radio : voir [La pile radio](../communication/bluetooth.md#la-pile-radio).
+- Les blocs Radio demandent le firmware MicroPython que l'éditeur installe au téléversement (voir [Installation](../installation.md)).
+- Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](../outils/fonctionnement.md#ce-que-fait-téléverser)). Pour une activité à plusieurs cartes, téléverser chaque programme sur sa carte, puis débrancher les cartes.
+- Sans deuxième carte, le simulateur suffit pour les échanges : voir [Essayer sans deuxième carte](../communication/bluetooth.md#essayer-sans-deuxieme-carte). La force du signal y vaut toujours -60 dBm.
 
 :::
 
@@ -37,7 +37,7 @@ Dans l'application, la balise apparaît sous son nom. Ses données fabricant con
 
 Le test **valeur = valeur** écarte une mesure ratée : quand aucun capteur ne répond, la température vaut `nan`, et `nan` n'est égal à aucune valeur, même pas à lui-même. La carte garde alors la dernière température.
 
-**Différences avec MicroPython** : l'annonce ne porte que le nom et la valeur, sans identifiant de fabricant ; elle est continue, et une seule boucle met à jour l'annonce et l'écran chaque seconde. Voir la [balise en MicroPython](../../micropython/activites/bluetooth#ble-beacon).
+**Différences avec MicroPython** : l'annonce ne porte que le nom et la valeur, sans identifiant de fabricant ; elle est continue, et une seule boucle met à jour l'annonce et l'écran chaque seconde. Voir la [balise en MicroPython](../../micropython/activites/bluetooth.md#ble-beacon).
 
 ## Détecteur de proximité {#ble-rssi-proximity}
 
@@ -49,7 +49,7 @@ Deux cartes font tourner le même programme. Pendant le compte à rebours de 10 
 
 La force du signal va de -90 dBm, loin (0 %), à -30 dBm, tout près (100 %). Elle varie beaucoup : une main, un corps ou un mur entre les deux cartes la fait aussi baisser.
 
-**Différences avec MicroPython** : la balise annonce sans arrêt ; le scanner écoute sans arrêt et regarde toutes les 50 ms si une annonce de la balise est arrivée, au lieu de compter chaque annonce. Voir le [détecteur de proximité en MicroPython](../../micropython/activites/bluetooth#ble-rssi-proximity).
+**Différences avec MicroPython** : la balise annonce sans arrêt ; le scanner écoute sans arrêt et regarde toutes les 50 ms si une annonce de la balise est arrivée, au lieu de compter chaque annonce. Voir le [détecteur de proximité en MicroPython](../../micropython/activites/bluetooth.md#ble-rssi-proximity).
 
 ## Réseau de cartes qui partagent leur distance {#ble-steami-adv}
 
@@ -61,7 +61,7 @@ Chaque carte mesure une distance avec son capteur, l'annonce sous son nom Blueto
 
 Chaque carte annonce et écoute à la fois : la radio alterne les deux d'elle-même, et une distance met jusqu'à 0,6 s environ pour arriver. Une carte muette depuis 3 s disparaît de l'écran.
 
-**Différences avec MicroPython** : une seule boucle, toutes les 200 ms, lit le capteur, met à jour l'annonce et redessine l'écran ; l'écran garde les cartes au signal le plus fort plutôt que les dernières entendues. Voir le [réseau de cartes en MicroPython](../../micropython/activites/bluetooth#ble-steami-adv).
+**Différences avec MicroPython** : une seule boucle, toutes les 200 ms, lit le capteur, met à jour l'annonce et redessine l'écran ; l'écran garde les cartes au signal le plus fort plutôt que les dernières entendues. Voir le [réseau de cartes en MicroPython](../../micropython/activites/bluetooth.md#ble-steami-adv).
 
 ## Scénario 1 : capteur, relais, actionneur {#scenario-1}
 
@@ -87,7 +87,7 @@ L'actionneur écoute le relais `STeaMi-R`. À chaque nouvelle commande, il allum
 
 <Blocs sample="activites/scenario-1-peripheral-2" alt="Programme en blocs : une fonction centrer_x qui renvoie l'abscisse d'un texte centré ; au démarrage, NOM_CARTE vaut STeaMi-A, écrit dans la console, démarrer l'écoute Bluetooth ; répéter indéfiniment, pour chaque nom des appareils entendus commençant par STeaMi qui ne commence pas par STeaMi-R et a une valeur : si nouvelle annonce de nom, écrire dans la console Reçu de, le nom et la valeur en mm ; ajouter aux lignes les 3 premières cartes ; effacer l'écran, écrire NOM_CARTE en haut, les lignes et le courant de la batterie, actualiser l'écran ; si nouvelle annonce de STeaMi-R et valeur reçue de STeaMi-R non nulle, presence reçoit cette valeur, écrite dans la console ; si presence = 1, écrire Présence détectée ! et allumer la LED verte, sinon écrire Aucune présence détectée. et allumer la LED rouge ; attendre 200 millisecondes, éteindre la LED ; attendre 300 millisecondes" />
 
-**Différences avec MicroPython** : chaque carte annonce ou écoute sans arrêt, et une seule boucle fait tout le travail. Le relais garde son annonce tant que le capteur parle, au lieu d'annoncer 500 ms par distance reçue. Les cartes se reconnaissent à leur nom exact. Voir le [scénario 1 en MicroPython](../../micropython/activites/scenarios#scenario-1-peripheral-1).
+**Différences avec MicroPython** : chaque carte annonce ou écoute sans arrêt, et une seule boucle fait tout le travail. Le relais garde son annonce tant que le capteur parle, au lieu d'annoncer 500 ms par distance reçue. Les cartes se reconnaissent à leur nom exact. Voir le [scénario 1 en MicroPython](../../micropython/activites/scenarios.md#scenario-1-peripheral-1).
 
 ## Scénario 2 : deux relais {#scenario-2}
 
@@ -125,7 +125,7 @@ L'actionneur écoute `STeaMi-R2` seulement : le code passe donc par les deux rel
 
 <Blocs sample="activites/scenario-2-peripheral-2" alt="Programme en blocs : une fonction centrer_x qui renvoie l'abscisse d'un texte centré ; au démarrage, NOM_CARTE vaut STeaMi-A, écrit dans la console, démarrer l'écoute Bluetooth ; répéter indéfiniment, pour chaque nom des appareils entendus commençant par STeaMi qui a une valeur et ne commence pas par STeaMi-R, ou qui est STeaMi-R2 : si le nom n'est pas STeaMi-R2 et qu'une annonce est nouvelle, écrire dans la console Reçu de, le nom et la valeur en mm ; ajouter aux lignes les 4 premières cartes ; effacer l'écran, écrire NOM_CARTE en haut, les lignes et le courant de la batterie, actualiser l'écran ; si nouvelle annonce de STeaMi-R2 et valeur reçue de STeaMi-R2 non nulle, presence reçoit cette valeur ; si presence = 0, écrire dans la console Présence détectée à moins de 300 mm ! et allumer la LED rouge, si presence = 1, écrire Présence détectée entre 300 mm et 600 mm ! et allumer la LED verte, si presence = 2, écrire Présence détectée au-delà de 600 mm ! et allumer la LED bleue ; attendre 200 millisecondes, éteindre la LED ; attendre 300 millisecondes" />
 
-**Différences avec MicroPython** : les mêmes qu'au scénario 1. Voir le [scénario 2 en MicroPython](../../micropython/activites/scenarios#scenario-2-peripheral-1).
+**Différences avec MicroPython** : les mêmes qu'au scénario 1. Voir le [scénario 2 en MicroPython](../../micropython/activites/scenarios.md#scenario-2-peripheral-1).
 
 ## Consommation des annonces {#battery-ble-mode}
 
@@ -135,7 +135,7 @@ La jauge de batterie mesure le courant moyen de la carte dans trois cas : la rad
 
 <Blocs sample="activites/battery-ble-mode" alt="Programme en blocs : trois fonctions, mesurer_moyenne qui attend 1 seconde puis fait la moyenne de 10 mesures du courant de la batterie, changé de signe, à 0,5 seconde d'intervalle, annoncer qui annonce un nom et un entier aléatoire entre 0 et 255 sur 2 octets à l'intervalle donné, et afficher_ecart qui écrit dans la console un courant et son écart au témoin ; au démarrage, démarrer la jauge de batterie et, sans jauge, afficher BATTERIE et Pas de jauge puis attendre sans fin ; arrêter l'écoute Bluetooth ; répéter indéfiniment, temoin reçoit la moyenne mesurée, puis annoncer STM32WB55_FAST toutes les 100 ms, rapide reçoit la moyenne, arrêter l'annonce Bluetooth, annoncer STM32WB55_SLOW toutes les 1000 ms, lente reçoit la moyenne, arrêter l'annonce Bluetooth, chaque fois avec l'écart écrit dans la console ; effacer l'écran, dessiner le sous-titre T:, ADV R: et ADV L: avec les trois courants arrondis à 1 décimale en mA, actualiser l'écran, attendre 5 secondes et effacer l'écran" />
 
-**Différences avec MicroPython** : le bloc **arrêter l'écoute Bluetooth** allume la radio sans écouter ni annoncer, pour le témoin ; l'annonce est celle des blocs. Voir la [consommation des annonces en MicroPython](../../micropython/activites/consommation#battery-ble-mode).
+**Différences avec MicroPython** : le bloc **arrêter l'écoute Bluetooth** allume la radio sans écouter ni annoncer, pour le témoin ; l'annonce est celle des blocs. Voir la [consommation des annonces en MicroPython](../../micropython/activites/consommation.md#battery-ble-mode).
 
 ## Consommation de l'écoute et des annonces {#battery-ble-scan-adv}
 
@@ -145,10 +145,10 @@ La même mesure compare le témoin (T), l'écoute (S), pendant laquelle la conso
 
 <Blocs sample="activites/battery-ble-scan-adv" alt="Programme en blocs : deux fonctions, mesurer_moyenne qui attend 2 secondes si stabiliser est vrai, puis fait la moyenne de 10 mesures du courant de la batterie, changé de signe, à 0,5 seconde d'intervalle, en écrivant dans la console chaque nouvelle valeur reçue des appareils entendus commençant par STeaMi, et afficher_ecart qui écrit dans la console un courant et son écart au témoin ; au démarrage, démarrer la jauge de batterie et, sans jauge, afficher BATTERIE et Pas de jauge puis attendre sans fin ; nom_carte reçoit le nom Bluetooth de la carte, annoncer toutes les 150 ms ; répéter indéfiniment, afficher Mesure en cours, temoin reçoit la moyenne sans stabiliser ; démarrer l'écoute Bluetooth, scan reçoit la moyenne, arrêter l'écoute Bluetooth ; valeur_annonce reçoit un entier aléatoire entre 0 et 100, annoncer le nom nom_carte et la valeur valeur_annonce sur 2 octets, annonce reçoit la moyenne, arrêter l'annonce Bluetooth ; chaque fois avec l'écart écrit dans la console ; effacer l'écran, dessiner le sous-titre nom_carte, T :, S : et A : avec les trois courants arrondis à 2 décimales en mA, actualiser l'écran, attendre 5 secondes et effacer l'écran" />
 
-**Différences avec MicroPython** : l'écoute enchaîne des fenêtres de 300 ms au lieu d'une seule écoute de 20 s, et la valeur d'une carte s'écrit au plus une fois par mesure. Voir la [consommation de l'écoute et des annonces en MicroPython](../../micropython/activites/consommation#battery-ble-scan-adv).
+**Différences avec MicroPython** : l'écoute enchaîne des fenêtres de 300 ms au lieu d'une seule écoute de 20 s, et la valeur d'une carte s'écrit au plus une fois par mesure. Voir la [consommation de l'écoute et des annonces en MicroPython](../../micropython/activites/consommation.md#battery-ble-scan-adv).
 
 ## Voir aussi
 
-- La même activité [en MicroPython](../../micropython/activites/bluetooth), avec les [scénarios à plusieurs cartes](../../micropython/activites/scenarios), et [en Arduino](../../arduino/activites/bluetooth).
-- [Communication](../communication/bluetooth#bluetooth-entre-cartes) : les blocs Radio, un par un.
-- [Pile radio Bluetooth](../../pile-radio) : installer la pile radio de la carte.
+- La même activité [en MicroPython](../../micropython/activites/bluetooth.md), avec les [scénarios à plusieurs cartes](../../micropython/activites/scenarios.md), et [en Arduino](../../arduino/activites/bluetooth.md).
+- [Communication](../communication/bluetooth.md#bluetooth-entre-cartes) : les blocs Radio, un par un.
+- [Pile radio Bluetooth](../../pile-radio.md) : installer la pile radio de la carte.

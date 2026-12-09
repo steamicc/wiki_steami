@@ -86,10 +86,10 @@ Des projets complets en MicroPython à lancer sur la carte — jeux, son, Blueto
 
 ## Bon à savoir avant de commencer
 
-- **Compatibilité V1a, V1b et V1c** : les programmes utilisent la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui reconnaît la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
-- **Équivalents Arduino interopérables** : chaque activité existe aussi [en Arduino](../../arduino/activites/) avec les mêmes boutons, textes et trames Bluetooth — une carte MicroPython et une carte Arduino peuvent participer ensemble à une même activité multi-cartes.
-- **Sources** : les programmes proviennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) (licence GPL-3.0) et ne font pas partie du firmware MicroPython. Trois autres exemples du dépôt sont présentés ailleurs : [`io/compteur-de-tapes`](../io/boutons), [`ble/reference-xiaomi`](../communication/bluetooth#aller-plus-loin) et <LienSample id="io/leds-boutons" />.
-- **Fiches pédagogiques** : les 21 fiches ExAO du LAB sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
+- **Compatibilité V1a, V1b et V1c** : les programmes utilisent la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui reconnaît la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran.md)).
+- **Équivalents Arduino interopérables** : chaque activité existe aussi [en Arduino](../../arduino/activites/index.md) avec les mêmes boutons, textes et trames Bluetooth — une carte MicroPython et une carte Arduino peuvent participer ensemble à une même activité multi-cartes.
+- **Sources** : les programmes proviennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) (licence GPL-3.0) et ne font pas partie du firmware MicroPython. Trois autres exemples du dépôt sont présentés ailleurs : [`io/compteur-de-tapes`](../io/boutons.md), [`ble/reference-xiaomi`](../communication/bluetooth.md#aller-plus-loin) et <LienSample id="io/leds-boutons" />.
+- **Fiches pédagogiques** : les 21 fiches ExAO du LAB sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab.md)).
 
 :::note Pas encore essayées sur une carte
 
@@ -99,9 +99,9 @@ Les descriptions de cette section viennent de la lecture du code des programmes.
 
 ## Lancer un programme
 
-Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](../installation)). Les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](../communication/bluetooth#la-pile-radio)).
+Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](../installation.md)). Les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](../communication/bluetooth.md#la-pile-radio)).
 
-Sous le code d'une activité, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Premier essai pas à pas](../premier-essai)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
+Sous le code d'une activité, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Premier essai pas à pas](../premier-essai.md)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
 
 Avec `mpremote`, récupérer le dépôt, par exemple avec git :
 
@@ -110,14 +110,14 @@ git clone https://github.com/steamicc/micropython-steami-sample.git
 cd micropython-steami-sample
 ```
 
-Chaque exemple est un dossier autonome, qui contient tous les modules dont il a besoin. Pour essayer un programme, carte branchée, monter son dossier et lancer `main.py` : les modules d'aide du dossier deviennent importables, sans rien copier sur la carte (voir [Monter un dossier local](../outils/mpremote#monter-un-dossier-local)). La console de mpremote affiche les messages du programme ; Ctrl+C l'arrête.
+Chaque exemple est un dossier autonome, qui contient tous les modules dont il a besoin. Pour essayer un programme, carte branchée, monter son dossier et lancer `main.py` : les modules d'aide du dossier deviennent importables, sans rien copier sur la carte (voir [Monter un dossier local](../outils/mpremote.md#monter-un-dossier-local)). La console de mpremote affiche les messages du programme ; Ctrl+C l'arrête.
 
 ```bash
 cd examples/activites/snake
 mpremote mount . run main.py
 ```
 
-Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote#copier-des-fichiers-sur-la-carte)).
+Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote.md#copier-des-fichiers-sur-la-carte)).
 
 ```bash
 cd examples/activites/snake

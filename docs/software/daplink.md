@@ -20,7 +20,7 @@ Le STM32F103 exécute le firmware [DAPLink](https://github.com/steamicc/DAPLink)
 | Flash externe       | I2C (0x3B)          | Accès à la mémoire W25Q64 (8 Mo)         |
 | Config persistante  | I2C (0x3B)          | Lecture/écriture config zone (1 Ko)      |
 
-Les quatre fonctions USB forment un seul périphérique composite. Le schéma montre par quelle liaison chacune atteint le STM32WB55 ou la flash ; les interfaces, endpoints et broches sont détaillés dans [STM32F103 : Interfaces USB](../hardware/main-components/stm32f103#interfaces-usb).
+Les quatre fonctions USB forment un seul périphérique composite. Le schéma montre par quelle liaison chacune atteint le STM32WB55 ou la flash ; les interfaces, endpoints et broches sont détaillés dans [STM32F103 : Interfaces USB](../hardware/main-components/stm32f103.md#interfaces-usb).
 
 [![Schéma des interfaces USB du DAPLink de la STeaMi V1c : port série CDC vers le LPUART1 du STM32WB55, CMSIS-DAP en HID, WebUSB et lecteur STEAMI vers le SWD du STM32WB55, fichier du lecteur dans la W25Q64 par SPI1, écrit par le STM32WB55 sur l'I2C à l'adresse 0x3B](/img/diagrams/daplink-usb.svg)](pathname:///img/diagrams/daplink-usb.svg)
 
@@ -100,7 +100,7 @@ Le registre STATUS annonce la commande par son bit 0 :
 | 0     | VERSION | Toujours à 1 : le firmware répond à GET_VERSION. À 0 avant la release 2026-11-29.5 |
 | 1 à 6 | (aucun) | À 0                                                                                |
 
-Un firmware plus ancien ignore la commande 0x02 : il ne prépare aucune réponse, et la lecture qui suit retient l'horloge SCL jusqu'à 500 ms, sur le bus que partagent les capteurs. Les deux bibliothèques, MicroPython et Arduino, n'envoient donc GET_VERSION qu'après avoir lu STATUS sans erreur de bus, avec BUSY à 0 et VERSION à 1. Tant que BUSY vaut 1, elles relisent STATUS, pendant 500 ms au plus ; une lecture restée sans réponse rend 0xFF, BUSY compris, et n'est donc jamais prise pour un firmware récent. Elles vérifient ensuite que la réponse commence par `STM1`. Avec un firmware plus ancien, elles s'arrêtent à la lecture de STATUS et signalent une version inconnue : `None` pour `firmware_version()` en MicroPython (voir [Lire la version du firmware](#lire-la-version-du-firmware)), `false` pour `firmwareVersion()` en Arduino (voir [Exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge#firmware_version)).
+Un firmware plus ancien ignore la commande 0x02 : il ne prépare aucune réponse, et la lecture qui suit retient l'horloge SCL jusqu'à 500 ms, sur le bus que partagent les capteurs. Les deux bibliothèques, MicroPython et Arduino, n'envoient donc GET_VERSION qu'après avoir lu STATUS sans erreur de bus, avec BUSY à 0 et VERSION à 1. Tant que BUSY vaut 1, elles relisent STATUS, pendant 500 ms au plus ; une lecture restée sans réponse rend 0xFF, BUSY compris, et n'est donc jamais prise pour un firmware récent. Elles vérifient ensuite que la réponse commence par `STM1`. Avec un firmware plus ancien, elles s'arrêtent à la lecture de STATUS et signalent une version inconnue : `None` pour `firmware_version()` en MicroPython (voir [Lire la version du firmware](#lire-la-version-du-firmware)), `false` pour `firmwareVersion()` en Arduino (voir [Exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge.md#firmware_version)).
 
 Un firmware qui met VERSION à 1 a aussi la config zone : `has_config_zone()` en MicroPython et `hasConfigZone()` en Arduino répondent alors sans envoyer la lecture de secteur qui teste les firmwares plus anciens.
 
@@ -166,7 +166,7 @@ print("Config zone :", bridge.has_config_zone())
 
 Les anciens firmwares DAPLink n'ont pas de config zone et se bloquent sur les commandes de configuration. Appeler `has_config_zone()` avant `read_config()`, `write_config()` ou `clear_config()`. Une fois connu, le résultat est gardé en mémoire et le test ne repasse pas sur le bus ; un pont qui ne répond pas (occupé, pas de réponse) donne False et sera testé de nouveau au prochain appel. `SteamiConfig` ne fait pas ce test lui-même.
 
-L'exemple <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/daplink_bridge/examples/bridge_info.py`}><code>bridge_info.py</code></a> de la bibliothèque affiche ce que rapporte le pont : son adresse, WHO_AM_I, l'indicateur d'occupation, le registre d'erreur, la présence de la config zone, puis le texte qu'elle contient (le JSON de `SteamiConfig` sur une carte configurée), avec un point à la place de chaque octet non imprimable. Il ne fait que lire, et ne lit pas la config zone d'un firmware qui ne l'a pas. C'est l'équivalent du croquis Arduino [bridge_info](./arduino/exemples/daplink-bridge#bridge_info).
+L'exemple <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/daplink_bridge/examples/bridge_info.py`}><code>bridge_info.py</code></a> de la bibliothèque affiche ce que rapporte le pont : son adresse, WHO_AM_I, l'indicateur d'occupation, le registre d'erreur, la présence de la config zone, puis le texte qu'elle contient (le JSON de `SteamiConfig` sur une carte configurée), avec un point à la place de chaque octet non imprimable. Il ne fait que lire, et ne lit pas la config zone d'un firmware qui ne l'a pas. C'est l'équivalent du croquis Arduino [bridge_info](./arduino/exemples/daplink-bridge.md#bridge_info).
 
 #### Lire la version du firmware
 
@@ -277,7 +277,7 @@ else:
 | `get_boot_count()`                                   | Lire le compteur de démarrages (int ou None)    |
 | `increment_boot_count()`                             | Ajouter 1 au compteur de démarrages             |
 
-Les méthodes `set_*` et `increment_boot_count()` ne modifient que la copie en mémoire : `save()` l'écrit dans la config zone. Le code de révision est décrit dans [Révisions de la carte](../hardware/revisions#identifier-sa-version).
+Les méthodes `set_*` et `increment_boot_count()` ne modifient que la copie en mémoire : `save()` l'écrit dans la config zone. Le code de révision est décrit dans [Révisions de la carte](../hardware/revisions.md#identifier-sa-version).
 
 #### Capteurs supportés pour la calibration température
 
@@ -290,7 +290,7 @@ Les méthodes `set_*` et `increment_boot_count()` ne modifient que la copie en m
 | `bme` | BME280                                           |
 | `hts` | WSEN-HIDS (ancienne clé, lue pour compatibilité) |
 
-La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom la calibration du capteur d'humidité à l'adresse `0x5F`. Ce capteur est le WSEN-HIDS : aucune carte STeaMi ne porte de HTS221. `steami_config` lit et écrit toujours cette clé sous le nom `hts221`, pour relire les zones déjà écrites. Le driver [`steami`](./micropython/drivers#drivers-disponibles) s'en sert pour le WSEN-HIDS quand la clé `hid` manque ou ne contient que la calibration neutre (gain 1, décalage 0).
+La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom la calibration du capteur d'humidité à l'adresse `0x5F`. Ce capteur est le WSEN-HIDS : aucune carte STeaMi ne porte de HTS221. `steami_config` lit et écrit toujours cette clé sous le nom `hts221`, pour relire les zones déjà écrites. Le driver [`steami`](./micropython/drivers.md#drivers-disponibles) s'en sert pour le WSEN-HIDS quand la clé `hid` manque ou ne contient que la calibration neutre (gain 1, décalage 0).
 
 #### Format JSON de la config zone
 
@@ -318,13 +318,13 @@ La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom 
 
 ## Mise à jour du firmware
 
-Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](./arduino/outils/codespace#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface ni le programme de la carte ni la config zone (voir [Architecture flash F103](#architecture-flash-f103)).
+Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](./arduino/outils/codespace.md#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface ni le programme de la carte ni la config zone (voir [Architecture flash F103](#architecture-flash-f103)).
 
 1. Télécharger [stm32f103xb_steami32_if_crc.bin](https://github.com/steamicc/DAPLink/releases/latest/download/stm32f103xb_steami32_if_crc.bin) (dernière release du DAPLink).
 2. Débrancher le câble USB de la carte, puis le rebrancher en maintenant le bouton **Reset** enfoncé : un lecteur **MAINTENANCE** apparaît à la place du lecteur de la carte (**STEAMI**). Relâcher alors le bouton. Si une batterie est branchée, la débrancher aussi : sinon la carte reste alimentée et le lecteur **MAINTENANCE** n'apparaît pas.
 3. Copier le fichier téléchargé sur le lecteur **MAINTENANCE**, puis attendre que le lecteur de la carte revienne.
 
-Si le lecteur **MAINTENANCE** n'apparaît pas, ou pour ne pas débrancher la batterie, créer un fichier vide nommé `START_BL.ACT` sur le lecteur de la carte (**STEAMI**) : la carte redémarre sur le lecteur **MAINTENANCE**. Sous Windows, vérifier que le fichier ne s'appelle pas `START_BL.ACT.txt` (voir [le dépannage du Codespace](./arduino/outils/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas)).
+Si le lecteur **MAINTENANCE** n'apparaît pas, ou pour ne pas débrancher la batterie, créer un fichier vide nommé `START_BL.ACT` sur le lecteur de la carte (**STEAMI**) : la carte redémarre sur le lecteur **MAINTENANCE**. Sous Windows, vérifier que le fichier ne s'appelle pas `START_BL.ACT.txt` (voir [le dépannage du Codespace](./arduino/outils/codespace.md#le-bouton-redémarrer-la-carte-ne-fonctionne-pas)).
 
 ## Installation initiale (DapLink-EasyFlash)
 
@@ -390,23 +390,23 @@ else:
 
 Ne pas interrompre ce programme (bouton **Reset**, câble USB) entre l'effacement et l'écriture. Le texte relu doit être identique à la sauvegarde.
 
-En Arduino, l'exemple **STeaMi → STEAMI_CONFIG → [show_config](./arduino/exemples/steami-config#show_config)** affiche le contenu de la zone, un champ par ligne : noter ce qu'il affiche avant le flash. Après le flash, réécrire le code de révision avec le programme de [Corriger le code de révision](./arduino/carte#corriger-le-code-de-révision), et le nom en ajoutant `config->setBoardName("…");` avant `save()`. Refaire ensuite les calibrations (voir [Calibrations](./arduino/carte#calibrations)) plutôt que de recopier les valeurs notées : show_config arrondit les calibrations de température et de l'accéléromètre à quatre décimales, et celles du magnétomètre à deux. show_config n'affiche pas non plus la calibration du microphone (`mi`). Le premier programme MicroPython, lui, sauvegarde la zone telle quelle, `mi` compris : le préférer quand MicroPython est installé. Le rôle de chaque valeur est décrit dans [La zone de configuration](./micropython/stockage#la-zone-de-configuration).
+En Arduino, l'exemple **STeaMi → STEAMI_CONFIG → [show_config](./arduino/exemples/steami-config.md#show_config)** affiche le contenu de la zone, un champ par ligne : noter ce qu'il affiche avant le flash. Après le flash, réécrire le code de révision avec le programme de [Corriger le code de révision](./arduino/carte.md#corriger-le-code-de-révision), et le nom en ajoutant `config->setBoardName("…");` avant `save()`. Refaire ensuite les calibrations (voir [Calibrations](./arduino/carte.md#calibrations)) plutôt que de recopier les valeurs notées : show_config arrondit les calibrations de température et de l'accéléromètre à quatre décimales, et celles du magnétomètre à deux. show_config n'affiche pas non plus la calibration du microphone (`mi`). Le premier programme MicroPython, lui, sauvegarde la zone telle quelle, `mi` compris : le préférer quand MicroPython est installé. Le rôle de chaque valeur est décrit dans [La zone de configuration](./micropython/stockage.md#la-zone-de-configuration).
 
 ## Pile radio Bluetooth
 
-La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les outils qui l'installent passent par le DAPLink, à travers le câble USB, et le bouton **Vérifier la pile radio** du wiki demande le DAPLink proposé par le wiki (voir [Condition : le DAPLink du wiki](./pile-radio#condition--le-daplink-du-wiki)). Le choix de la pile et son installation sont décrits dans [Pile radio Bluetooth](./pile-radio).
+La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les outils qui l'installent passent par le DAPLink, à travers le câble USB, et le bouton **Vérifier la pile radio** du wiki demande le DAPLink proposé par le wiki (voir [Condition : le DAPLink du wiki](./pile-radio.md#condition--le-daplink-du-wiki)). Le choix de la pile et son installation sont décrits dans [Pile radio Bluetooth](./pile-radio.md).
 
 ## Voir aussi
 
-- [Arduino, fichier sur le disque USB](./arduino/stockage#fichier-sur-le-disque-usb) : drivers `SteamiDaplinkFlash` et `SteamiConfig`
-- [Arduino, exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge) : driver `SteamiDaplinkBridge`, release du firmware
-- [STM32F103](../hardware/main-components/stm32f103) : détails du microcontrôleur d'interface
-- [Flash W25Q64](../hardware/main-components/w25q64) : mémoire flash externe
-- [Conception, service et USB](../design/service-usb) : exigences et justifications
+- [Arduino, fichier sur le disque USB](./arduino/stockage.md#fichier-sur-le-disque-usb) : drivers `SteamiDaplinkFlash` et `SteamiConfig`
+- [Arduino, exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge.md) : driver `SteamiDaplinkBridge`, release du firmware
+- [STM32F103](../hardware/main-components/stm32f103.md) : détails du microcontrôleur d'interface
+- [Flash W25Q64](../hardware/main-components/w25q64.md) : mémoire flash externe
+- [Conception, service et USB](../design/service-usb.md) : exigences et justifications
 - [Fabrication et qualification](../manufacturing/index.md) : préparer une carte assemblée et vérifier son fonctionnement
 - [Code source DAPLink](https://github.com/steamicc/DAPLink) : firmware (branche `release_letssteam`)
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) : outil d'installation initiale
-- [Pile radio Bluetooth](./pile-radio) : choix et installation de la pile radio
+- [Pile radio Bluetooth](./pile-radio.md) : choix et installation de la pile radio
 - [Code source daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) : pont I2C MicroPython
 - [Code source daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash) : driver MicroPython
 - [Code source steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config) : module config

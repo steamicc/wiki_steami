@@ -12,7 +12,7 @@ Ce tutoriel montre, pas à pas, comment compiler un programme Arduino et le tél
 - Une classe ou un atelier où l'on ne peut pas installer l'Arduino IDE (postes verrouillés, Chromebooks, ordinateurs personnels des élèves).
 - Quelqu'un qui veut essayer la carte en dix minutes, sans configuration.
 
-Si vous pouvez installer des logiciels, l'[Arduino IDE](./arduino-ide) reste le choix le plus direct, et il fonctionne sans connexion Internet.
+Si vous pouvez installer des logiciels, l'[Arduino IDE](./arduino-ide.md) reste le choix le plus direct, et il fonctionne sans connexion Internet.
 
 ## Prérequis
 
@@ -70,7 +70,7 @@ Le terminal est un shell **zsh** (avec oh-my-zsh). L'historique des commandes es
 ## 4. Lister et compiler un exemple
 
 :::tip Même bibliothèque que l'Arduino IDE
-Le Codespace utilise **la même bibliothèque STeaMi et les mêmes exemples que l'Arduino IDE** (voir [Bibliothèques STeaMi](../installation)). Un programme écrit dans le Codespace se compile donc tel quel dans l'IDE, et inversement.
+Le Codespace utilise **la même bibliothèque STeaMi et les mêmes exemples que l'Arduino IDE** (voir [Bibliothèques STeaMi](../installation.md)). Un programme écrit dans le Codespace se compile donc tel quel dans l'IDE, et inversement.
 :::
 
 Les exemples viennent des drivers du paquet Arduino `steamicc/arduino-steami` ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)). Ce sont les mêmes que dans le menu **Fichier → Exemples → STeaMi** de l'Arduino IDE, avec les mêmes noms `COMPOSANT/Exemple`. Pour ne voir que ceux du magnétomètre :
@@ -113,12 +113,12 @@ Sans argument, `steami-compiler` compile le programme de votre dossier `src/`. A
 
 Une fois `firmware.bin` prêt, il existe deux méthodes, à égalité. Choisissez selon votre poste :
 
-| Votre situation                                                                      | Méthode conseillée                                                                                                                               |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chrome ou Edge, WebUSB autorisé                                                      | [Page Téléverser](#méthode-1--la-page-téléverser) (avec console série)                                                                           |
-| Firefox, Safari ou un autre navigateur                                               | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                       |
-| WebUSB désactivé par l'établissement (poste géré)                                    | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                       |
-| Linux sans règle `udev` pour la carte (Chrome n'a pas le droit d'ouvrir le port USB) | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami), ou installer la règle ([Linux : accès à la carte](../../linux-udev)) |
+| Votre situation                                                                      | Méthode conseillée                                                                                                                                  |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chrome ou Edge, WebUSB autorisé                                                      | [Page Téléverser](#méthode-1--la-page-téléverser) (avec console série)                                                                              |
+| Firefox, Safari ou un autre navigateur                                               | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                          |
+| WebUSB désactivé par l'établissement (poste géré)                                    | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                          |
+| Linux sans règle `udev` pour la carte (Chrome n'a pas le droit d'ouvrir le port USB) | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami), ou installer la règle ([Linux : accès à la carte](../../linux-udev.md)) |
 
 ### Méthode 1 : la page Téléverser
 
@@ -285,7 +285,7 @@ Si l'offre reste « Free » après environ 72 heures, se déconnecter puis se re
 
 ## Limites
 
-- **Pas de débogage** pas à pas : le Codespace compile et téléverse, il ne pilote pas de sonde. Pour déboguer, voir la page [PlatformIO](./platformio) sur un poste installé.
+- **Pas de débogage** pas à pas : le Codespace compile et téléverse, il ne pilote pas de sonde. Pour déboguer, voir la page [PlatformIO](./platformio.md) sur un poste installé.
 - **Quota** : 120 heures-cœur par mois (60 heures sur 2 cœurs). Un Codespace allumé consomme le quota, même sans activité. Voir [Conseils pour la classe](#conseils-pour-la-classe).
 - **Codespaces inactifs supprimés** : GitHub arrête un Codespace après une période d'inactivité et supprime ceux qui restent inutilisés longtemps. Ce qui n'a pas été sauvegardé avec `steami-sauver` est alors perdu.
 - **Connexion Internet** nécessaire pendant toute la séance.
@@ -333,6 +333,6 @@ La page Téléverser propose elle-même la mise à jour : voir [Mettre à jour l
 ## Aller plus loin
 
 - Le modèle [arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter) et l'image du Codespace, [arduino-steami-devcontainer](https://github.com/steamicc/arduino-steami-devcontainer), sont publiés sur GitHub.
-- [Premiers programmes](../premiers-programmes) : LEDs, boutons et buzzer.
-- [Bibliothèques STeaMi](../installation) : les drivers des capteurs.
-- [Installer l'Arduino IDE](./arduino-ide) : l'alternative avec une installation locale.
+- [Premiers programmes](../premiers-programmes.md) : LEDs, boutons et buzzer.
+- [Bibliothèques STeaMi](../installation.md) : les drivers des capteurs.
+- [Installer l'Arduino IDE](./arduino-ide.md) : l'alternative avec une installation locale.
