@@ -104,6 +104,6 @@ L'entrée peut être 3.7V (batterie) ou 5V (USB). Le TPS63000 peut monter ET des
 
 ## Voir aussi
 
-- [Hardware : Vue d'ensemble](../hardware/)
+- [Architecture et caractéristiques](../hardware/)
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
 - [Pin Mapping : Alimentation](../hardware/pin-mapping/power-pins)

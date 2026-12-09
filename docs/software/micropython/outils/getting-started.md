@@ -1,6 +1,8 @@
 ---
 title: Premiers pas avec mpremote
-sidebar_position: 2
+slug: /software/getting-started
+sidebar_position: 3
+jumelle: aucune
 ---
 
 # Premiers pas avec mpremote
@@ -9,12 +11,12 @@ Guide de démarrage rapide pour la carte STeaMi avec MicroPython.
 
 ## Connecter la carte
 
-1. Brancher la carte STeaMi à l'ordinateur via un câble **USB** : micro-USB pour la V1a et la V1b, USB-C pour la V1c (voir [Révisions](../hardware/revisions#identifier-sa-version))
+1. Brancher la carte STeaMi à l'ordinateur via un câble **USB** : micro-USB pour la V1a et la V1b, USB-C pour la V1c (voir [Révisions](../../../hardware/revisions.md#identifier-sa-version))
 2. La carte apparaît comme :
    - Un **disque USB** (STEAMI), pour le drag-and-drop de firmware
    - Un **port série** (CDC), pour la communication REPL
 
-Ces deux interfaces viennent du firmware DAPLink du STM32F103. Pendant ce temps, le STM32WB55 démarre le programme de sa flash, ici MicroPython. Le détail de chaque étape est dans [STM32F103 : Chaîne de démarrage](../hardware/main-components/stm32f103#chaîne-de-démarrage).
+Ces deux interfaces viennent du firmware DAPLink du STM32F103. Pendant ce temps, le STM32WB55 démarre le programme de sa flash, ici MicroPython. Le détail de chaque étape est dans [STM32F103 : Chaîne de démarrage](../../../hardware/main-components/stm32f103.md#chaîne-de-démarrage).
 
 [![Chaîne de démarrage de la STeaMi V1c : le STM32F103 lance le firmware DAPLink, qui présente le lecteur STEAMI et le port série, programme le STM32WB55 par SWD puis le relance ; le STM32WB55 démarre en flash sur MicroPython ou sur un croquis Arduino](/img/diagrams/chaine-demarrage.svg)](pathname:///img/diagrams/chaine-demarrage.svg)
 
@@ -54,7 +56,7 @@ Cela affiche la liste des adresses I2C des périphériques connectés sur le bus
 
 ### Méthode 2 : Exécuter un script
 
-Quitter d'abord le REPL de la méthode 1 (`Ctrl+]`) : tant que `mpremote repl` est ouvert, il occupe la carte. Avec Chrome ou Edge, le bouton **Essayer sur la carte** au-dessus du code ci-dessous le lance aussi depuis la page, sans fichier ni terminal (voir [Premier essai pas à pas](./micropython/premier-essai)).
+Quitter d'abord le REPL de la méthode 1 (`Ctrl+]`) : tant que `mpremote repl` est ouvert, il occupe la carte. Avec Chrome ou Edge, le bouton **Essayer sur la carte** au-dessus du code ci-dessous le lance aussi depuis la page, sans fichier ni terminal (voir [Premier essai pas à pas](../premier-essai.md)).
 
 Créer un fichier `hello.py` :
 
@@ -122,6 +124,6 @@ Voir [issue #175](https://github.com/steamicc/micropython-steami-lib/issues/175)
 
 ## Étapes suivantes
 
-- [MicroPython](./micropython/) : installation du firmware, conventions API, tutoriels par composant
-- [Interface USB (DAPLink)](./daplink) : firmware interface, protocole I2C, flash externe
-- [Hardware](../hardware/) : description détaillée du matériel
+- [MicroPython](../index.md) : installation du firmware, conventions API, tutoriels par composant
+- [Interface USB (DAPLink)](../../daplink.md) : firmware interface, protocole I2C, flash externe
+- [Matériel](../../../hardware/index.md) : description détaillée du matériel

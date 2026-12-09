@@ -62,5 +62,5 @@ Capteurs internes sur le bus I2C1 ; les capteurs d'environnement et de lumière 
 ## Voir aussi
 
 - [BOM complète](../components/) : tous les composants incluant passifs, connecteurs, mécaniques
-- [Vue d'ensemble du matériel](../) : description résumée de chaque sous-système
+- [Architecture et caractéristiques](../) : description résumée de chaque sous-système
 - [Conception](../../design/) : justification des choix de composants

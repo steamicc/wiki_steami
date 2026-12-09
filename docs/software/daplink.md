@@ -400,9 +400,10 @@ La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les o
 
 - [Arduino, fichier sur le disque USB](./arduino/stockage#fichier-sur-le-disque-usb) : drivers `SteamiDaplinkFlash` et `SteamiConfig`
 - [Arduino, exemples DAPLINK_BRIDGE](./arduino/exemples/daplink-bridge) : driver `SteamiDaplinkBridge`, release du firmware
-- [Hardware, STM32F103](../hardware/main-components/stm32f103) : détails du MCU interface
-- [Hardware, flash W25Q64](../hardware/main-components/w25q64) : mémoire flash externe
+- [STM32F103](../hardware/main-components/stm32f103) : détails du microcontrôleur d'interface
+- [Flash W25Q64](../hardware/main-components/w25q64) : mémoire flash externe
 - [Conception, service et USB](../design/service-usb) : exigences et justifications
+- [Fabrication et qualification](../manufacturing/index.md) : préparer une carte assemblée et vérifier son fonctionnement
 - [Code source DAPLink](https://github.com/steamicc/DAPLink) : firmware (branche `release_letssteam`)
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) : outil d'installation initiale
 - [Pile radio Bluetooth](./pile-radio) : choix et installation de la pile radio

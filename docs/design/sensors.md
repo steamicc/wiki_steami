@@ -225,7 +225,7 @@ Ces deux broches ne sortent pas sur le connecteur edge : elles relient le STM32W
 
 ## Voir aussi
 
-- [Hardware](../hardware/)
+- [Matériel](../hardware/)
 - [Révisions de la carte](../hardware/revisions)
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
 - [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)

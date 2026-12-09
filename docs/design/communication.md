@@ -65,6 +65,6 @@ La mémoire flash externe est connectée au microcontrôleur d'interface (STM32F
 
 ## Voir aussi
 
-- [Hardware](../hardware/)
+- [Matériel](../hardware/)
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
 - [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)

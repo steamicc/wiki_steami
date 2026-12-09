@@ -5,21 +5,19 @@ sidebar_position: 1
 
 # Programmation
 
-La carte STeaMi se programme en MicroPython, en Arduino (C++) ou en blocs, avec Vittascience. Cette section documente les environnements de développement, les drivers et les exemples d'utilisation pour chaque composant.
+La carte STeaMi se programme en MicroPython, en Arduino (C++) ou en blocs, avec Vittascience. Les trois parcours réunissent des guides, des exemples et des activités.
 
 ## Premiers pas
 
-Nouveau sur la carte STeaMi ? Commencez ici :
-
-- [**Premiers pas avec mpremote**](./getting-started) : connecter la carte, installer mpremote, lancer un premier programme, lire un capteur
+La page [**Premiers pas**](../premiers-pas.md) aide à choisir un parcours et à lancer un premier programme, sur la carte ou dans le simulateur de Vittascience.
 
 ## Langages
 
-| Langage                           | Maturité  | Description                                             |
-| --------------------------------- | --------- | ------------------------------------------------------- |
-| [**MicroPython**](./micropython/) | Complète  | 18 drivers, 111 exemples, framework de test             |
-| [**Arduino**](./arduino/)         | Partielle | Arduino IDE (STM32duino), 15 drivers STeaMi             |
-| [**Blocs**](./blocs/)             | Partielle | Vittascience dans le navigateur, produit du MicroPython |
+| Parcours                          | Ce que vous y trouverez                                 |
+| --------------------------------- | ------------------------------------------------------- |
+| [**Blocs**](./blocs/)             | Vittascience, simulateur et passage des blocs au code   |
+| [**MicroPython**](./micropython/) | Exemples à lancer sur la carte, activités et pilotes    |
+| [**Arduino**](./arduino/)         | Exemples à téléverser, activités et bibliothèque STeaMi |
 
 MicroPython, Arduino et les blocs sont les environnements maintenus. CODAL et MakeCode ne sont plus suivis pour la STeaMi : leur page [CODAL et MakeCode](./codal/) est conservée à titre historique.
 
