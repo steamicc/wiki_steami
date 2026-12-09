@@ -5,11 +5,11 @@ title: 'LEDs'
 
 import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
-<!-- cspell:ignore annotee -->
+<!-- cspell:ignore arriere -->
 
 # LEDs
 
-<DiagrammeCliquable consigne="Situer la LED RGB sur la carte ; cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-annotee.svg" width={480} height={733} alt="Carte annotée de la STeaMi V1c : face avant avec écran rond, capteurs, LED RGB, boutons et connecteurs, face arrière avec capteurs de mouvement, buzzer et connecteurs Qwiic." />
+<DiagrammeCliquable consigne="Situer la LED RGB sur la carte ; cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-face-avant.svg" width={480} height={374} alt="Face avant de la STeaMi V1c annotée : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs BME280, VL53L1X et micro IMP34DT05, LED RGB, boutons A, B, MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit (0, 1, 2, 3V, GND)." />
 
 La carte dispose de plusieurs LEDs pour le retour visuel : une LED RGB programmable par l'utilisateur, une LED Bluetooth, et des LEDs de status gérées par le processeur d'interface.
 
