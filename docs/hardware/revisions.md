@@ -5,7 +5,6 @@ description: Identifier sa version de carte STeaMi (V1a, V1b ou V1c) en un coup 
 ---
 
 import TOCInline from '@theme/TOCInline';
-import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
 # Révisions de la carte
 
@@ -159,7 +158,7 @@ Le schéma comporte aussi, sur les trois releases, une LED verte LED1 (150060VS7
 
 Chaque release correspond à une série d'indices du schéma. Les premiers indices de chaque série ont servi à fabriquer quelques prototypes ; l'indice final est celui des cartes diffusées : **A1** pour la V1a, **B1** pour la V1b et **C1** pour la V1c.
 
-<DiagrammeCliquable src="/img/diagrams/frise-revisions.svg" width={420} height={798} alt="Frise des six indices de conception : A (V1a, prototype, 19/08/2021, 5 cartes), A1 (V1a, série, 02/02/2022, 50 cartes), B (V1b, prototype, 06/02/2024, 5 cartes), B1 (V1b, série, 27/06/2024, 100 cartes, circuit imprimé noir), C (V1c, prototype, 17/07/2025, 5 cartes, écran couleur et USB-C), C1 (V1c, série, 400 cartes, variante de nomenclature de C)" />
+![Frise des six indices de conception : A (V1a, prototype, 19/08/2021, 5 cartes), A1 (V1a, série, 02/02/2022, 50 cartes), B (V1b, prototype, 06/02/2024, 5 cartes), B1 (V1b, série, 27/06/2024, 100 cartes, circuit imprimé noir), C (V1c, prototype, 17/07/2025, 5 cartes, écran couleur et USB-C), C1 (V1c, série, 400 cartes, variante de nomenclature de C)](/img/diagrams/frise-revisions.svg)
 
 | Indice | Release | Rôle      | Cartes fabriquées | Date du cartouche | Description du cartouche                                                   | Fichiers disponibles                                                                                                                       |
 | ------ | ------- | --------- | ----------------- | ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
