@@ -1,23 +1,552 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/accueil/space-grotesk-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
-.heroBanner {
-  padding: 4rem 0;
+@font-face {
+  font-family: Figtree;
+  src: url('/fonts/accueil/figtree-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Le bandeau noir de steami.cc, sur la navigation de l'accueil uniquement. */
+:global(.navbar):has(+ .accueilWrapper) {
+  box-shadow:
+    inset 0 6px #000,
+    var(--ifm-navbar-shadow);
+  padding-top: calc(var(--ifm-navbar-padding-vertical) + 6px);
+}
+
+.accueil {
+  max-width: 1080px;
+  width: 100%;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3.5vw, 2rem) 3rem;
+  color: var(--ifm-font-color-base);
+  font:
+    0.95rem / 1.55 Figtree,
+    var(--ifm-font-family-base);
+}
+
+.accueil :is(h1, h2) {
+  color: var(--ifm-heading-color);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.accueil h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+  letter-spacing: -0.015em;
+}
+
+/* === Hero === */
+
+.presentation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(13rem, 0.7fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.presentationTexte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.presentation h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+  letter-spacing: -0.025em;
+}
+
+.accroche {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: clamp(0.98rem, 1.4vw, 1.06rem);
+  line-height: 1.6;
+}
+
+.accroche strong {
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+.actionsHero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.boutonPrincipal,
+.boutonSecondaire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--ifm-card-border-radius, 8px);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.boutonPrincipal {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-gray-900);
+  border: 1px solid var(--ifm-color-primary-dark);
+}
+
+.boutonPrincipal:hover {
+  background: var(--ifm-color-primary-dark);
+  color: var(--ifm-color-gray-900);
+  box-shadow: var(--ifm-global-shadow-lw);
+  text-decoration: none;
+}
+
+.boutonSecondaire {
+  background: var(--ifm-card-background-color);
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.boutonSecondaire:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+  box-shadow: var(--ifm-global-shadow-lw);
+  text-decoration: none;
+}
+
+.visuelHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.illustration {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  max-height: 215px;
+  object-fit: contain;
+}
+
+.legendeCarte {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.8rem;
   text-align: center;
-  position: relative;
+}
+
+/* === Sections === */
+
+.section {
+  margin-top: clamp(2rem, 3.8vw, 2.75rem);
+}
+
+.enteteSection {
+  margin-bottom: 1.1rem;
+}
+
+.aideSection {
+  margin: 0.35rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.aideSection strong {
+  color: var(--ifm-font-color-base);
+}
+
+.enteteLigne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.lienSuite {
+  color: var(--ifm-color-primary-darker);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:global([data-theme='dark']) .lienSuite {
+  color: var(--ifm-color-primary);
+}
+
+.lienSuite:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* === Typographie commune des cartes (style AccueilSection) === */
+
+.titreCarte {
+  display: block;
+  color: var(--ifm-color-primary-darker);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:global([data-theme='dark']) .titreCarte {
+  color: var(--ifm-color-primary);
+}
+
+.texteCarte {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ifm-font-color-base);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* === Section 1 : Parcours de programmation === */
+
+.grilleParcours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.carteParcours {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius, 8px);
+  background: var(--ifm-card-background-color);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.carteParcours:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ifm-global-shadow-md);
 }
 
-.buttons {
+.lienCarteParcours {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.lienCarteParcours:hover {
+  text-decoration: none;
+}
+
+.cadreImage {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 136px;
+  padding: 0.5rem;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.imageCarte {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.corpsParcours {
+  display: block;
+  padding: 0.8rem 0.95rem 0.45rem;
+}
+
+.enteteParcours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+}
+
+.niveauCarte {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.78rem;
+}
+
+.raccourcisParcours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.95rem 0.85rem;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.84rem;
+}
+
+.raccourcisParcours a {
+  color: var(--ifm-color-emphasis-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.raccourcisParcours a:hover {
+  color: var(--ifm-font-color-base);
+}
+
+/* === Section 2 : Usages et activités === */
+
+.grilleUsages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grilleUsages li {
+  display: flex;
+}
+
+.carteUsage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius, 8px);
+  background: var(--ifm-card-background-color);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.carteUsage:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ifm-global-shadow-md);
+  text-decoration: none;
+}
+
+.cadreUsage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  padding: 0.65rem;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+}
+
+.photoRonde {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.svgUsage {
+  width: 136px;
+  height: 76px;
+}
+
+.corpsUsage {
+  display: block;
+  padding: 0.75rem 0.9rem 0.9rem;
+}
+
+.enteteUsage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.etiquetteUsage {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.75rem;
+}
+
+/* === Section 3 : Connaître sa carte === */
+
+.grilleReperes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grilleReperes li {
+  display: flex;
+}
+
+.carteRepere {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius, 8px);
+  background: var(--ifm-card-background-color);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.carteRepere:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--ifm-global-shadow-md);
+  text-decoration: none;
+}
+
+.iconeRepere {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  flex-shrink: 0;
+}
+
+.contenuRepere {
+  display: block;
+}
+
+.ligneTechnique {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.86rem;
+}
+
+.libelleTechnique {
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 500;
+}
+
+.liensTechniques {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liensTechniques li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.liensTechniques a {
+  color: var(--ifm-font-color-base);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.liensTechniques a:hover {
+  color: var(--ifm-color-primary-darker);
+}
+
+:global([data-theme='dark']) .liensTechniques a:hover {
+  color: var(--ifm-color-primary);
+}
+
+.separateur {
+  color: var(--ifm-color-emphasis-500);
+}
+
+/* === Accessibilité & mouvement réduit === */
+
+.boutonPrincipal:focus-visible,
+.boutonSecondaire:focus-visible,
+.lienCarteParcours:focus-visible,
+.carteUsage:focus-visible,
+.carteRepere:focus-visible {
+  outline: 2px solid var(--ifm-color-primary-darkest);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boutonPrincipal,
+  .boutonSecondaire,
+  .carteParcours,
+  .carteUsage,
+  .carteRepere {
+    transition: none;
+  }
+}
+
+/* === Responsive === */
+
+@media (max-width: 996px) {
+  .grilleUsages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .presentation {
+    grid-template-columns: 1fr;
+  }
+
+  .visuelHero {
+    margin-inline: auto;
+  }
+
+  .grilleParcours,
+  .grilleReperes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .grilleUsages {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .raccourcisParcours a,
+  .liensTechniques a,
+  .lienSuite {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
