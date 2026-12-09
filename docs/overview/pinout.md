@@ -6,6 +6,7 @@ description: Choisir le bon connecteur sur la carte STeaMi (micro:bit, pinces cr
 
 import TOCInline from '@theme/TOCInline';
 import { AccueilCartes } from '@site/src/components/AccueilSection';
+import { FigureBrochage, TableauBrochesEdge } from '@site/src/components/BrochageEdge';
 
 export const cartesUsages = [
 {
@@ -50,45 +51,62 @@ La carte STeaMi peut piloter des accessoires externes sans soudure grâce à son
 
 Pour programmer directement les broches, pads et boutons : voir **Entrées et sorties** en [Blocs](../software/blocs/io.md), en [MicroPython](../software/micropython/io.md) ou en [Arduino](../software/arduino/io.md).
 
-## Brochage général
+## Brochage du connecteur de bord
 
-Le diagramme suivant présente l'ensemble des broches de la carte STeaMi, incluant le connecteur edge (compatible micro:bit), les pads crocodile, le connecteur STEMMA/Qwiic et le port JTAG.
+Le connecteur de bord, au bas de la carte, est compatible avec la **micro:bit** : 25 contacts, dont 5 gros anneaux (0, 1, 2, 3V et GND) et 20 petits contacts. Le brochage est le même sur les trois releases ; le schéma ci-dessous montre la V1c.
 
-![Brochage de la carte STeaMi](/img/pinout/pinout_steami.svg)
+<FigureBrochage
+  clair="/img/diagrams/brochage-edge-v1c.svg"
+  sombre="/img/diagrams/brochage-edge-v1c-sombre.svg"
+  alt="Brochage du connecteur de bord de la STeaMi V1c : les 25 contacts dans l'ordre physique, avec pour chacun son nom, ses fonctions (analogique, GPIO, PWM, SPI2, I2C3, bouton partagé, alimentation, masse) et sa broche STM32WB55. Les anneaux pour pince crocodile sont P0, P1, P2, 3V3 et GND."
+  resume="Les contacts de gauche à droite sur la carte, vue côté écran."
+/>
 
-## Connecteurs
+### Les gros anneaux
 
-Vue détaillée des connecteurs disponibles sur la carte :
+Les cinq gros anneaux se prennent avec des **pinces crocodile**, sans soudure.
 
-![Connecteurs STeaMi](/img/pinout/connectors_steami.svg)
+| Anneau  | Rôle                                     |
+| ------- | ---------------------------------------- |
+| **0**   | Entrée analogique ou GPIO numérique (P0) |
+| **1**   | Entrée analogique ou GPIO numérique (P1) |
+| **2**   | Entrée analogique ou GPIO numérique (P2) |
+| **3V**  | Alimentation 3,3 V                       |
+| **GND** | Masse (0 V)                              |
 
-### Connecteur Edge (compatible micro:bit)
+:::danger Ne jamais relier 3V et GND
 
-Le connecteur edge expose les broches P0 à P20 ainsi que l'alimentation (3V3, GND). Il est compatible avec les accessoires micro:bit.
+**Ne jamais relier l'anneau 3V (ou un contact 3V3) à l'anneau GND (ou à un contact GND)** : c'est un court-circuit de l'alimentation de la carte.
 
-| Broche  | Fonction            | Signal              | Pin STM32WB55 |
-| ------- | ------------------- | ------------------- | ------------- |
-| P0      | Analog, GPIO, Croc  | ANALOG02_EDGE       | PC4           |
-| P1      | Analog, GPIO, Croc  | ANALOG04_EDGE       | PA5           |
-| P2      | Analog, GPIO, Croc  | ANALOG06_EDGE       | PC5           |
-| P3      | Analog, GPIO        | ANALOG01_EDGE       | PA2           |
-| P4      | Analog, GPIO        | ANALOG03_EDGE       | PA4           |
-| P5      | GPIO, Bouton A      | GPIO1_EDGE_BOUTON_A | PA7           |
-| P6      | GPIO                | GPIO2_EDGE          | PC3           |
-| P7      | GPIO, PWM           | GPIO3_EDGE          | PA9           |
-| P8      | GPIO                | GPIO4_EDGE          | PA15          |
-| P9      | GPIO                | GPIO5_EDGE          | PC2           |
-| P10     | Analog, GPIO, PWM   | ANALOG05_EDGE       | PA6           |
-| P11     | GPIO, PWM, Bouton B | GPIO6_EDGE_BOUTON_B | PA8           |
-| P12     | GPIO                | GPIO7_EDGE          | PC6           |
-| P13     | GPIO, SPI CLK       | SPI2_SCK_EDGE       | PB13          |
-| P14     | GPIO, SPI MISO      | SPI2_MISO_EDGE      | PB14          |
-| P15     | GPIO, SPI MOSI      | SPI2_MOSI_EDGE      | PB15          |
-| P16     | GPIO                | GPIO8_EDGE          | PE4           |
-| P17-P18 | 3V3                 | Alimentation 3.3V   | -             |
-| P19     | GPIO, I2C SCL       | I2C3_SCL_EDGE       | PC0           |
-| P20     | GPIO, I2C SDA       | I2C3_SDA_EDGE       | PC1           |
-| P21-P22 | GND                 | Masse               | -             |
+:::
+
+### Les petites broches
+
+Les petits contacts se prennent par le **connecteur de bord**, dans un robot ou une carte d'extension micro:bit. Ceux qui partagent un composant ou un bus de la carte sont signalés.
+
+<TableauBrochesEdge />
+
+Les noms de signaux et les broches du microcontrôleur de chaque contact sont dans le schéma détaillé ci-dessous et dans [Broches Edge Connector](../hardware/pin-mapping/edge-connector.md).
+
+### Conseils d'usage
+
+- **Pinces crocodile** : réserver les gros anneaux (0, 1, 2, 3V, GND) ; les petits contacts sont trop rapprochés pour une pince.
+- **Connecteur de bord** : utiliser les petites broches avec un accessoire micro:bit (robot, carte d'extension, câble de prolongation).
+- **Tension** : toutes les entrées/sorties sont en 3,3 V, ne jamais appliquer 5 V.
+- **Boutons A et B** : P5 et P11 sont partagées avec les boutons A et B de la carte.
+
+### Détail par contact
+
+Le schéma suivant ajoute le signal du schéma électrique de chaque contact.
+
+<FigureBrochage
+  clair="/img/diagrams/edge-connector.svg"
+  alt="Connecteur edge de la STeaMi V1c : les 25 contacts de gauche à droite avec la broche du STM32WB55, les fonctions et le signal du schéma électrique de chacun."
+  resume="Contacts, broches du STM32WB55, fonctions et signaux."
+  largeurMax={720}
+/>
+
+## Autres connecteurs
 
 ### Connecteur STEMMA/Qwiic (I2C)
 
@@ -101,7 +119,9 @@ Deux connecteurs JST 4 broches pour la connexion de capteurs externes via I2C : 
 | STEMMA_SDA | I2C3_SDA_EDGE |
 | STEMMA_SCL | I2C3_SCL_EDGE |
 
-### Pads crocodile
+### Pads crocodile et anneaux
+
+Les anneaux 0, 1, 2, 3V et GND du connecteur de bord, plus les pads P24, P25, P28 et P29 du GPIO expander (MCP23009) autour de l'écran.
 
 | Broche | Fonction        | Signal        |
 | ------ | --------------- | ------------- |
@@ -115,9 +135,11 @@ Deux connecteurs JST 4 broches pour la connexion de capteurs externes via I2C : 
 | 3V3    | Alimentation    | 3V3           |
 | GND    | Masse           | GND           |
 
-## Indicateurs LED
+### Connecteur Jacdac
 
-![Indicateurs STeaMi](/img/pinout/indicators_steami.png)
+Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et GND. Détails dans [Connecteurs externes](../hardware/pin-mapping/external-connectors.md#connecteur-jacdac).
+
+## Indicateurs LED
 
 | LED         | Signal            | Pin STM32WB55     | Description           |
 | ----------- | ----------------- | ----------------- | --------------------- |
@@ -130,7 +152,7 @@ Deux connecteurs JST 4 broches pour la connexion de capteurs externes via I2C : 
 | LED_FLASH   | LED_COM_GRN       | - (STM32F103 PB1) | Activité flash        |
 | LED_DAPLINK | LED_DAP_BLUE      | - (STM32F103 PA6) | Indicateur DAPLink    |
 
-## Port JTAG
+## Port JTAG (SWD, J8)
 
 | Broche     | Signal       | Pin STM32F103 |
 | ---------- | ------------ | ------------- |
@@ -139,6 +161,14 @@ Deux connecteurs JST 4 broches pour la connexion de capteurs externes via I2C : 
 | JTAG_SWDIO | STLINK_SWDIO | PA13          |
 | JTAG_NRST  | STLINK_NRST  | NRST          |
 | JTAG_SWCLK | STLINK_SWCLK | PA14          |
+
+## Brochage de la V1a
+
+Ces deux illustrations montrent la V1a (carte verte, micro-USB, JST PH), avec des étiquettes en anglais. Elles ne représentent pas la V1c.
+
+![Brochage de la carte STeaMi V1a, en anglais](/img/pinout/pinout_steami.svg)
+
+![Positions des LED sur la STeaMi V1a](/img/pinout/indicateurs-v1a.webp)
 
 ## Voir aussi
 
