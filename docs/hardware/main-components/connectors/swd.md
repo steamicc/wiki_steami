@@ -27,13 +27,13 @@ Un flash du STM32F103 par ce port avec effacement complet de la puce, comme l'in
 
 Le symbole du schéma FP11 est un connecteur de 10 positions dont seules les broches impaires sont reliées (indices A1, B1 et C). Sur le circuit imprimé de la V1b et de la V1c, ces cinq broches forment une seule rangée. Sur celui de la V1a, elles forment la colonne intérieure d'une empreinte de 2 × 5 pastilles, à la même place et dans le même ordre (voir [Releases](#releases)).
 
-| Position dans la rangée | Broche J8 | Signal       | Pin STM32F103 |
-| ----------------------- | --------- | ------------ | ------------- |
-| 1 (pastille carrée)     | 1         | GND          | (aucune)      |
-| 2                       | 3         | VREF         | (aucune)      |
-| 3                       | 5         | STLINK_SWDIO | PA13          |
-| 4                       | 7         | STLINK_NRST  | NRST          |
-| 5                       | 9         | STLINK_SWCLK | PA14          |
+| Position dans la rangée | Broche J8 | Nom        | Signal       | Pin STM32F103 | Test Point |
+| ----------------------- | --------- | ---------- | ------------ | ------------- | ---------- |
+| 1 (pastille carrée)     | 1         | JTAG_GND   | GND          | (aucune)      | -          |
+| 2                       | 3         | JTAG_VREF  | VREF         | (aucune)      | -          |
+| 3                       | 5         | JTAG_SWDIO | STLINK_SWDIO | PA13          | -          |
+| 4                       | 7         | JTAG_NRST  | STLINK_NRST  | NRST          | -          |
+| 5                       | 9         | JTAG_SWCLK | STLINK_SWCLK | PA14          | -          |
 
 La pastille carrée, repère habituel de la broche 1, est à l'extrémité de la rangée la plus proche du connecteur de bord. Contrôler la continuité entre cette pastille et GND avant de souder ou de brancher une sonde.
 
@@ -87,6 +87,5 @@ Le port est identique sur la V1b et la V1c : même feuille FP11 dans les schéma
 ## Voir aussi
 
 - [STM32F103 : MCU interface](../stm32f103.md)
-- [Connecteurs externes : Port JTAG / SWD](../../pin-mapping/external-connectors.md#port-jtag--swd)
 - [Conception : Service et USB](../../../design/service-usb.md)
 - [Tous les connecteurs](./index.md)

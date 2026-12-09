@@ -230,4 +230,4 @@ Ces deux broches ne sortent pas sur le connecteur edge : elles relient le STM32W
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)
 - [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus.md)
 - [Connecteur edge](../hardware/main-components/connectors/edge-connector.md)
-- [Pin Mapping : Connecteurs externes](../hardware/pin-mapping/external-connectors.md)
+- [Connecteur STEMMA/Qwiic](../hardware/main-components/connectors/stemma-qwiic.md)

@@ -59,4 +59,9 @@ module.exports = [
     from: '/docs/hardware/pin-mapping/edge-connector',
     to: '/docs/hardware/main-components/connectors/edge-connector',
   },
+  // Connecteurs externes : répartis entre les pages des connecteurs, de l'alimentation et de l'écran.
+  {
+    from: '/docs/hardware/pin-mapping/external-connectors',
+    to: '/docs/hardware/main-components/connectors',
+  },
 ];

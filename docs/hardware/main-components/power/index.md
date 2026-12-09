@@ -69,6 +69,31 @@ Ce qui change d'une release à l'autre :
 | Autonomie visée (basse conso) | 5 à 10 jours             |
 | Intégration                   | Face arrière de la carte |
 
+## Connecteur batterie
+
+- **Composant** : Amphenol 10114830-10102LF (header SMD 2 positions, pas 1.25 mm)
+- **Type** : Batterie LiPo 3.7V
+
+## Connecteur USB
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+- **Composant** : GCT USB3080-30-00-A (Micro-B, Bottom-SMT)
+- **Protection** : diode TVS Wurth WE-TVS 824015 (D1)
+
+</Release>
+<Release releases="v1c">
+
+- **Composant** : Same Sky UJ20-C-H-G-SMT-4-P16-TR (USB-C 2.0, 16 broches)
+- **Résistances CC** : R5 et R25, 5,1 kΩ (la carte se présente comme un périphérique)
+- **Protection** : diode TVS Wurth 82400274 (D1)
+
+</Release>
+</ReleaseTabs>
+
+- **Fonctions** : Alimentation 5V, programmation DAPLink, communication série, WebUSB, stockage de masse
+
 ## Convertisseur principal : TPS63000
 
 Convertisseur buck-boost permettant de fournir 3.3V à partir d'une entrée 3.7V (batterie) ou 5V (USB).

@@ -79,7 +79,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 - [Bluetooth entre cartes en blocs](/docs/software/blocs/communication/bluetooth#bluetooth-entre-cartes) : les blocs Radio, qui s'entendent avec `SteamiRadio`
 - [Pile radio Bluetooth](/docs/software/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/arduino/exemples/ble) : les exemples Bluetooth de la bibliothèque STeaMi
-- [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
+- [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
 - [Le bus I²C interne](/docs/software/arduino/installation#le-bus-ic-interne) : passer `Steami.wire()` aux drivers et aux bibliothèques tierces
 - Documentation Arduino : [`Wire`](https://docs.arduino.cc/language-reference/en/functions/communication/wire/), [`SPI`](https://docs.arduino.cc/language-reference/en/functions/communication/SPI/), [`Serial`](https://docs.arduino.cc/language-reference/en/functions/communication/serial/) ; bibliothèque [STM32duinoBLE](https://github.com/stm32duino/STM32duinoBLE)

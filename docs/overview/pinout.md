@@ -138,7 +138,7 @@ Les anneaux 0, 1, 2, 3V et GND du connecteur de bord, plus les pads P24, P25, P2
 
 ### Connecteur Jacdac
 
-Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et GND. Détails dans [Connecteurs externes](../hardware/pin-mapping/external-connectors.md#connecteur-jacdac).
+Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et GND. Détails dans [Jacdac](../hardware/main-components/connectors/jacdac.md).
 
 ## Indicateurs LED
 

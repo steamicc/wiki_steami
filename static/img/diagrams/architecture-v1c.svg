@@ -73,7 +73,7 @@
     <text class="sch-nom" x="560" y="112" text-anchor="middle">Jacdac</text>
     <text class="sch-detail" x="560" y="130" text-anchor="middle">J5, J6</text>
   </a>
-  <a class="sch-a" href="../../docs/hardware/pin-mapping/external-connectors#connecteur-usb" target="_top">
+  <a class="sch-a" href="../../docs/hardware/main-components/power#connecteur-usb" target="_top">
     <title>Connecteur USB</title>
     <rect class="sch-bloc sch-conn" x="640" y="88" width="136" height="56" rx="6"/>
     <text class="sch-nom" x="708" y="112" text-anchor="middle">USB-C</text>

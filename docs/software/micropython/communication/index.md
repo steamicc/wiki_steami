@@ -82,7 +82,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 - La même page [en Arduino](/docs/software/arduino/communication) et [en blocs](/docs/software/blocs/communication).
 - [Pile radio Bluetooth](/docs/software/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/micropython/exemples/ble) : les exemples Bluetooth de la bibliothèque
-- [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
+- [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
 - [Premier essai pas à pas](/docs/software/micropython/premier-essai) : lancer les programmes de cette page depuis le navigateur
 - Documentation MicroPython : [`machine.I2C`](https://docs.micropython.org/en/latest/library/machine.I2C.html), [`machine.SPI`](https://docs.micropython.org/en/latest/library/machine.SPI.html), [`machine.UART`](https://docs.micropython.org/en/latest/library/machine.UART.html), [`bluetooth`](https://docs.micropython.org/en/latest/library/bluetooth.html)
