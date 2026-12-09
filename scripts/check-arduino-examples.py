@@ -14,7 +14,9 @@ de code délimité (``` ou ~~~) sont ignorées.
 
 Règles de la bibliothèque :
 1. un <EssayerExemple id="X" /> doit exister dans l'index ;
-2. il doit suivre, dans la même section, un titre `## <nom> {#<nom en minuscules>}` ;
+2. il doit suivre, dans la même section, un titre `## <nom> {#<nom en minuscules>}`,
+   ou le bloc `file=.external/arduino-steami/examples/<id>/<nom>.ino` du même
+   exemple (une section peut alors en présenter plusieurs) ;
 3. chaque id de l'index est documenté ou en attente ;
 4. un id documenté ne doit plus être en attente ;
 5. un id en attente doit exister dans l'index.
@@ -62,6 +64,7 @@ BIBLIOTHEQUE = "bibliotheque"
 SAMPLE = "sample"
 SOURCES = (BIBLIOTHEQUE, SAMPLE)
 DOSSIER_SAMPLE = ".external/arduino-steami-sample/"
+DOSSIER_BIBLIOTHEQUE = ".external/arduino-steami/"
 # Langages d'un bloc de code tenu pour un croquis Arduino.
 LANGAGES_CROQUIS = ("cpp", "c++", "ino", "arduino")
 
@@ -75,17 +78,16 @@ FICHIER = re.compile(r"(?:^|\s)file=(\S+)")
 
 
 def _balises_de_page(texte):
-    """Retourne (id, source, titre_de_section, dernier_dernier_sample) pour
-    chaque balise de la page.
+    """Retourne (id, source, titre_de_section, dernier_fichier) pour chaque
+    balise de la page.
 
-    dernier_dernier_sample : chemin du bloc `file=` du sample juste au-dessus
-    de la balise dans la section (titre de niveau 1 ou 2), sinon None. Un bloc
-    `file=` hors du sample ou un croquis en ligne le remet à None ; un bloc de
-    sortie (text, etc.) ne le change pas.
+    dernier_fichier : chemin du dernier bloc `file=` au-dessus de la balise
+    dans la section (titre de niveau 1 ou 2), sinon None. Un croquis en ligne
+    le remet à None ; un bloc de sortie (text, etc.) ne le change pas.
     """
     resultat = []
     titre = None
-    dernier_sample = None
+    dernier_fichier = None
     cloture = None  # délimiteur du bloc de code ouvert, sinon None
     balise = None  # début d'une balise <EssayerExemple …> écrite sur plusieurs lignes
     for ligne in texte.splitlines():
@@ -103,16 +105,14 @@ def _balises_de_page(texte):
                 cloture = m.group(1)
                 f = FICHIER.search(m.group(2))
                 if f:
-                    chemin = posixpath.normpath(f.group(1))
-                    # Un bloc `file=` d'ailleurs (la bibliothèque) cache le
-                    # croquis du sample qui le précède.
-                    dernier_sample = chemin if chemin.startswith(DOSSIER_SAMPLE) else None
+                    # Le dernier bloc `file=` cache celui qui le précède.
+                    dernier_fichier = posixpath.normpath(f.group(1))
                 else:
                     langage = (m.group(2).split() or [""])[0].lower()
                     if langage in LANGAGES_CROQUIS:
                         # Un croquis en ligne le cache aussi ; un bloc de
                         # sortie (text, etc.) reste sans effet.
-                        dernier_sample = None
+                        dernier_fichier = None
                 continue
         else:
             # Le bloc ne se ferme que sur le même caractère, au moins aussi
@@ -130,10 +130,10 @@ def _balises_de_page(texte):
             niveau = len(m.group(1))
             if niveau == 1:
                 titre = None
-                dernier_sample = None
+                dernier_fichier = None
             elif niveau == 2:
                 titre = m.group(2)
-                dernier_sample = None
+                dernier_fichier = None
             continue
         debut = ligne.rfind("<EssayerExemple")
         if debut >= 0 and ">" not in ligne[debut:]:
@@ -144,12 +144,12 @@ def _balises_de_page(texte):
             source = BIBLIOTHEQUE
             if s:
                 source = next(g for g in s.groups() if g is not None)
-            resultat.append((b.group(1) or b.group(2), source, titre, dernier_sample))
+            resultat.append((b.group(1) or b.group(2), source, titre, dernier_fichier))
     return resultat
 
 
 def _ids_de_page(texte, source=BIBLIOTHEQUE):
-    """Retourne (id, titre_de_section, dernier_fichier_sample) des balises de la source."""
+    """Retourne (id, titre_de_section, dernier_fichier) des balises de la source."""
     return [(i, t, f) for i, s, t, f in _balises_de_page(texte) if s == source]
 
 
@@ -173,24 +173,37 @@ def chemin_affiche(chemin):
     return chemin
 
 
+def fichier_bibliotheque(ident):
+    """Chemin de l'exemple GROUPE/Nom dans le clone de la bibliothèque."""
+    nom = ident.split("/")[-1]
+    return f"{DOSSIER_BIBLIOTHEQUE}examples/{ident}/{nom}.ino"
+
+
 def verifier(index_ids, pages, attente):
-    """Règles 1 à 5 pour la source bibliothèque."""
+    """Règles 1 à 5 pour la source bibliothèque.
+
+    Règle 2 : la balise suit un titre « ## Nom {#nom} », ou bien, dans la
+    même section, le bloc `file=` du même exemple (une section peut alors en
+    présenter plusieurs, comme pour le sample).
+    """
     erreurs = []
     documentes = set()
     attente_set = set(attente)
 
     for chemin, texte in pages.items():
-        for ident, titre, _ in _ids_de_page(texte, BIBLIOTHEQUE):
+        for ident, titre, trouve in _ids_de_page(texte, BIBLIOTHEQUE):
             documentes.add(ident)
             if ident not in index_ids:
                 erreurs.append(f"{chemin} : l'id « {ident} » n'existe pas dans l'index des exemples")
+                continue
+            if trouve == fichier_bibliotheque(ident):
                 continue
             nom = ident.split("/")[-1]
             attendu = f"{nom} {{#{nom.lower()}}}"
             if titre is None or not re.search(r"\{#[^}]*\}", titre):
                 erreurs.append(
                     f"{chemin} : l'exemple « {ident} » n'est pas précédé d'un titre « ## {attendu} » "
-                    "(ancre manquante)"
+                    f"(ancre manquante) ni, dans sa section, du bloc `file={fichier_bibliotheque(ident)}`"
                 )
             elif titre != attendu:
                 erreurs.append(
@@ -227,6 +240,9 @@ def verifier_sample(index_ids, pages, attente):
     for chemin, texte in pages.items():
         for ident, _, trouve in _ids_de_page(texte, SAMPLE):
             utilises.add(ident)
+            # Un bloc `file=` d'ailleurs (la bibliothèque) cache le croquis du sample.
+            if trouve is not None and not trouve.startswith(DOSSIER_SAMPLE):
+                trouve = None
             if ident not in index_ids:
                 erreurs.append(
                     f"{chemin} : le croquis « {ident} » n'existe pas dans l'index "
