@@ -22,6 +22,9 @@ while True:
     steami_screen.clear()
     steami_screen.title('BALISE BLE')
     steami_screen.value(round(temperature, 1), unit='C')
-    steami_screen.subtitle(*str(str(nom_appareil) + '\nAnnonce en cours').split('\n'))
+    if steami_screen.width < 240:
+        steami_screen.subtitle(*str(str(nom_appareil) + '\nEn annonce').split('\n'))
+    else:
+        steami_screen.subtitle(*str(str(nom_appareil) + '\nAnnonce en cours').split('\n'))
     steami_screen.show()
     utime.sleep_ms(1000)
