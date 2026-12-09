@@ -33,7 +33,7 @@ Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à 
 
 Les exemples créent tous le driver de la même façon :
 
-- `LIS2MDL(I2C("I2CINT"))` crée le driver sur le [bus I²C interne](../communication#bus-interne-i2c1) de la carte, où le capteur répond à l'adresse `0x1E`. À sa création, le driver redémarre le capteur, attend 10 ms, puis le règle en **mode continu** à 10 mesures par seconde, avec la compensation en température du capteur activée. Après la création, le capteur mesure déjà, tout seul. Le driver ne vérifie pas l'identité du capteur : `device_id()` la lit (`0x40` pour un LIS2MDL), mais aucun exemple ne s'en sert. Si le capteur ne répond pas, la création s'arrête sur une `OSError`.
+- `LIS2MDL(I2C("I2CINT"))` crée le driver sur le [bus I²C interne](../communication/i2c#bus-interne-i2c1) de la carte, où le capteur répond à l'adresse `0x1E`. À sa création, le driver redémarre le capteur, attend 10 ms, puis le règle en **mode continu** à 10 mesures par seconde, avec la compensation en température du capteur activée. Après la création, le capteur mesure déjà, tout seul. Le driver ne vérifie pas l'identité du capteur : `device_id()` la lit (`0x40` pour un LIS2MDL), mais aucun exemple ne s'en sert. Si le capteur ne répond pas, la création s'arrête sur une `OSError`.
 - `set_continuous(hz)` choisit le nombre de mesures par seconde (10, 20, 50 ou 100 ; toute autre valeur donne 10) et laisse le capteur en mode continu.
 
 Pour lire les mesures :

@@ -57,7 +57,7 @@ Comme le programme est dans `main.py`, MicroPython le relance à chaque démarra
 Le site lit tout ce que la carte écrit sur le port série :
 
 - **la console** affiche le texte tel quel : les blocs **écrire dans la console**, les messages de la bibliothèque et les erreurs ;
-- **le graphique** reconnaît les lignes de la forme `@Graph:nom:valeur|`, que produit le bloc **tracer le graphe**, et les dessine en courbes (voir [Communication](../communication#console-série-lpuart1)) ;
+- **le graphique** reconnaît les lignes de la forme `@Graph:nom:valeur|`, que produit le bloc **tracer le graphe**, et les dessine en courbes (voir [Communication](../communication/uart#console-série-lpuart1)) ;
 - **le son sur l'ordinateur** : les blocs **jouer la note … sur l'ordinateur** écrivent une ligne `@music:…`, et le site joue la note ;
 - **le panneau des variables** relance le programme avec un petit lecteur qui envoie, environ une fois par seconde, le nom, la valeur et le type de ses variables globales (voir [Le panneau des variables](./#le-panneau-des-variables)).
 

@@ -1,0 +1,107 @@
+---
+title: Bus I2C
+sidebar_position: 2
+description: 'Les bus I2C interne et externe de la carte STeaMi en Arduino : composants de la carte, connecteurs STEMMA QT et Qwiic.'
+---
+
+import TOCInline from '@theme/TOCInline';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore STEMMA Qwiic SparkFun Adafruit -->
+
+Les croquis sont complets, avec l'installation de la bibliothèque STeaMi : voir [Communication](/docs/software/arduino/communication).
+
+<TOCInline toc={toc} />
+
+La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la carte, et le bus externe I2C3, pour les modules branchés sur la carte. Le STM32WB55 en est le maître. Le cœur STM32 pilote ces bus avec les périphériques I2C du STM32WB55, à 100 kHz par défaut. Les adresses sont au format 7 bits, celui de `beginTransmission()` et des constructeurs des drivers.
+
+Pour savoir si un composant répond à une adresse, un croquis lui envoie un message vide : `beginTransmission(adresse)`, puis `endTransmission()`, qui renvoie `0` quand le composant a répondu. Les deux croquis suivants passent ainsi en revue les adresses 1 à 126.
+
+## Bus interne (I2C1)
+
+Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la bibliothèque STeaMi l'ouvrent elles-mêmes, et `Steami.wire()` renvoie ce même bus : un croquis qui crée aussi un driver doit lui passer `Steami.wire()`. Ne jamais créer un second `TwoWire` sur `I2C_INT_SDA` et `I2C_INT_SCL` (voir [Le bus I²C interne](/docs/software/arduino/installation#le-bus-ic-interne)).
+
+Ce croquis affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
+
+```cpp file=.external/arduino-steami-sample/examples/communication/i2c-interne/i2c-interne.ino
+
+```
+
+<EssayerExemple id="communication/i2c-interne" source="sample" />
+
+`Steami.releaseName()` détecte la release en interrogeant les capteurs (ou en lisant la zone de configuration du DAPLink), et affiche d'abord une ligne `[STeaMi] Board …` qui dit comment elle a été trouvée (voir [Reconnaître la carte](/docs/software/arduino/carte#comment-la-carte-est-reconnue)). Sur une V1c, le moniteur affiche toutes les 5 secondes `Carte : V1c`, puis `Adresses : 0x1e 0x20 0x29 0x3b 0x55 0x6b 0x76` (0x55 seulement avec la batterie branchée). Les adresses attendues dépendent de la release :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+| Adresse | Composant                             |
+| ------- | ------------------------------------- |
+| 0x1e    | LIS2MDL, magnétomètre                 |
+| 0x20    | MCP23009E, expandeur (D-PAD)          |
+| 0x29    | VL53L1X, distance                     |
+| 0x39    | APDS-9960, lumière, couleur et gestes |
+| 0x3b    | Pont DAPLink (STM32F103)              |
+| 0x55    | BQ27441, jauge (batterie branchée)    |
+| 0x5d    | WSEN-PADS, pression                   |
+| 0x5f    | WSEN-HIDS, humidité et température    |
+| 0x6b    | ISM330DL, accéléromètre et gyroscope  |
+
+Sur la V1a, le pont DAPLink (0x3b) peut ne pas répondre : le bus arrive sur d'autres broches du STM32F103 que celles du firmware DAPLink (voir [Liaisons avec le STM32F103](/docs/hardware/main-components/stm32wb55#liaisons-avec-le-stm32f103)).
+
+</Release>
+<Release releases="v1c">
+
+| Adresse | Composant                                 |
+| ------- | ----------------------------------------- |
+| 0x1e    | LIS2MDL, magnétomètre                     |
+| 0x20    | MCP23009E, expandeur (D-PAD)              |
+| 0x29    | VL53L1X, distance                         |
+| 0x3b    | Pont DAPLink (STM32F103)                  |
+| 0x55    | BQ27441, jauge (batterie branchée)        |
+| 0x6b    | ISM330DL, accéléromètre et gyroscope      |
+| 0x76    | BME280, pression, humidité et température |
+
+</Release>
+</ReleaseTabs>
+
+La page [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus#adresses-i2c) détaille ces composants. Ne rien écrire à l'adresse 0x3b sans passer par les drivers `SteamiDaplinkBridge`, `SteamiDaplinkFlash` ou `SteamiConfig` : le pont DAPLink garde la zone de configuration de la carte et le fichier du disque USB **STeaMi**.
+
+## Bus externe (I2C3) : STEMMA QT et Qwiic
+
+L'I2C3 sort sur les deux connecteurs STEMMA/Qwiic J3 et J4, câblés en parallèle, et sur les broches P19 (SCL) et P20 (SDA) du connecteur edge. En Arduino, c'est l'objet `Wire`. Le type des connecteurs dépend de la release :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+Connecteurs JST PH 4 broches au pas de 2 mm : un module STEMMA QT ou Qwiic demande un câble adaptateur JST PH vers JST SH.
+
+</Release>
+<Release releases="v1c">
+
+Connecteurs JST SH 4 broches au pas de 1 mm : un câble STEMMA QT ou Qwiic s'y branche directement.
+
+</Release>
+</ReleaseTabs>
+
+La carte n'a pas de résistance de tirage (pull-up) sur l'I2C3, et le cœur STM32 n'active pas celles du STM32WB55 : ce sont les modules STEMMA QT et Qwiic qui tirent SDA et SCL au 3V3. Un composant nu, branché sur P19 et P20, demande deux résistances de 4,7 kΩ vers le 3V3. Le brochage des connecteurs est sur la page [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic).
+
+Ce croquis cherche les modules branchés sur l'I2C3 :
+
+```cpp file=.external/arduino-steami-sample/examples/communication/i2c-externe/i2c-externe.ino
+
+```
+
+<EssayerExemple id="communication/i2c-externe" source="sample" />
+
+Brancher le module avant de lancer le croquis. Sans module, les lignes ne sont tirées nulle part : sur une V1c, le moniteur affiche alors `Modules :` sans aucune adresse, toutes les 2 secondes, et chaque passage en revue dure une dizaine de millisecondes au plus. Avec un module STEMMA QT ou Qwiic branché, son adresse doit apparaître (à confirmer).
+
+Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventions](/docs/software/arduino/conventions#construction-et-initialisation)) : ils marchent aussi sur l'I2C3, avec `Wire` à la place de `Steami.wire()`. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le driver `SteamiBME280` de la bibliothèque STeaMi :
+
+```cpp file=.external/arduino-steami-sample/examples/communication/bme280-externe/bme280-externe.ino
+
+```
+
+<EssayerExemple id="communication/bme280-externe" source="sample" />
+
+Contrairement à `Steami.wire()`, `Wire` ne démarre pas tout seul : le croquis appelle `Wire.begin()` avant le `begin()` du driver. Sans module, sur une V1c, le croquis écrit `BME280 externe non détecté à l'adresse 0x77` au démarrage, puis `nan °C  nan hPa  nan %` chaque seconde. Lecture avec un module branché : à confirmer.

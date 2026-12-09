@@ -1203,7 +1203,7 @@ try {
         ['/micropython/carte.md', 'Pression :', 'board-readings'],
         ['/micropython/carte.md', 'fichier.get_filename()', 'board-usb-name'],
         ['/micropython/carte.md', 'Chip.', 'board-chip-reading'],
-        ['/micropython/communication.md', 'address=0x77', 'external-bme-reading'],
+        ['/micropython/communication/i2c.md', 'address=0x77', 'external-bme-reading'],
       ];
       const readingExample = markable
         ? inlineReadings.find(
