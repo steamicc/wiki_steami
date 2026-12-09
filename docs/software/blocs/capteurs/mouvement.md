@@ -22,7 +22,7 @@ Ce programme affiche l'accélération sur l'axe z, arrondie à deux décimales, 
 
 Carte posée à plat, écran vers le haut :
 
-![Photo de l'écran rond d'une V1c : Accélération en titre, -1.03 g au centre, SCREEN_UP en bas](/img/software/blocs/mouvement-acceleration-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Accélération en titre, -0.99 g au centre, SCREEN_UP en bas](/img/software/blocs/mouvement-acceleration-v1c.png)
 
 ## Orientation et chute
 

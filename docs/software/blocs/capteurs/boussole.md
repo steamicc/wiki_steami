@@ -20,7 +20,7 @@ Le cap n'est juste qu'avec la carte tenue à plat. Ce programme dessine une rose
 
 <Blocs sample="boussole/cap" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, écrire la direction de la boussole dans la console, attendre 200 millisecondes" />
 
-![Photo de l'écran rond d'une V1c : une rose des vents avec N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/blocs/boussole-cap-v1c.png)
+![Écran rond de 240 pixels d'une V1c : une rose des vents avec N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/blocs/boussole-cap-v1c.png)
 
 La rose tourne pour que `N` et l'aiguille montrent le nord. Sur la photo, le haut de l'écran pointe vers l'est, et la console écrit `E`.
 

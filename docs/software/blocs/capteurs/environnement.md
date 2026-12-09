@@ -19,7 +19,7 @@ Ce programme affiche la température et une barre d'humidité, et écrit les tro
 
 <Blocs sample="environnement/meteo" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Météo, dessiner la valeur arrondie de la température avec 1 décimale en °C, dessiner une barre humidité sur 100, actualiser l'écran, écrire dans la console la température, l'humidité et la pression, attendre 2 secondes" />
 
-![Photo de l'écran rond d'une V1c : Météo en titre, 25.2 °C au centre, une barre remplie au quart en bas](/img/software/blocs/environnement-mesures-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Météo en titre, 26.8 °C au centre, une barre remplie au quart en bas](/img/software/blocs/environnement-mesures-v1c.png)
 
 Dans la console, la température en °C, l'humidité en % et la pression en hPa :
 

@@ -26,7 +26,7 @@ Le bloc **batterie en charge ?** vaut vrai quand le courant est positif, pendant
 
 Batterie pleine et câble USB branché :
 
-![Photo de l'écran rond d'une V1c : Batterie en titre, une jauge circulaire remplie de 0 à 100](/img/software/blocs/batterie-charge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Batterie en titre, une jauge circulaire remplie de 0 à 100](/img/software/blocs/batterie-charge-v1c.png)
 
 La console écrit la tension en volts, puis `False` : la batterie pleine ne charge plus.
 

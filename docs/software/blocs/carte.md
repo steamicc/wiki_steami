@@ -21,7 +21,7 @@ Ce programme écrit la révision dans la console et sur l'écran, puis dit si la
 
 Sur une V1c, la console écrit `V1c` et l'écran montre :
 
-![Photo de l'écran rond d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
+![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
 
 Un bloc de capteur absent de la carte n'arrête pas le programme : il renvoie 0, et la console l'explique une fois, en anglais. Sur une V1c, le bloc **lumière ambiante** écrit :
 
