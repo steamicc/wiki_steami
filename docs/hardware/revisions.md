@@ -1,15 +1,51 @@
 ---
 sidebar_position: 6
 title: 'Révisions'
+description: Identifier sa version de carte STeaMi (V1a, V1b ou V1c) en un coup d'œil et comparer les différences entre releases.
 ---
+
+import TOCInline from '@theme/TOCInline';
 
 # Révisions de la carte
 
-La STeaMi V1 existe en trois releases : **V1a**, **V1b** et **V1c**. Elles partagent l'essentiel de leur conception (microcontrôleurs STM32WB55 et STM32F103, capteurs de mouvement et de distance, boutons, audio, gestion de la batterie) et ne diffèrent que sur quelques fonctions.
+La carte STeaMi V1 existe en trois releases : **V1a**, **V1b** et **V1c**. Les programmes du wiki fonctionnent sur toutes les versions grâce à la bibliothèque `steami`, qui choisit automatiquement le bon capteur et le bon écran. Les principales différences concernent l'écran, le port USB, les capteurs d'environnement et les connecteurs I2C externes.
 
-Cette page est la référence pour savoir ce que contient chaque release. Dans le reste du wiki, seules les sections qui diffèrent sont présentées en onglets **V1a / V1b / V1c** ; le choix d'un onglet est mémorisé et appliqué à toutes les pages. Par défaut, le wiki affiche la V1c.
+Dans le reste du wiki, seules les sections qui diffèrent sont présentées en onglets **V1a / V1b / V1c** ; le choix d'un onglet est mémorisé pour toutes les pages (V1c par défaut).
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Identifier sa version
+
+### En 10 secondes, à l'œil
+
+Deux repères suffisent le plus souvent : le **port USB** tout en haut de la carte (**USB-C** sur la V1c, **micro-USB** sur les V1a et V1b) et la **couleur du circuit imprimé**.
+
+<div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1.25rem 0 1.5rem' }}>
+  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '185px' }}>
+    <img src="/img/hardware/steami-v1c-front.png" alt="Carte STeaMi V1c : circuit imprimé noir, connecteur USB-C et écran TFT couleur" loading="lazy" style={{ width: '165px', height: 'auto' }} />
+    <figcaption><strong>V1c</strong><br />USB-C · écran couleur · PCB noir</figcaption>
+  </figure>
+  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '185px' }}>
+    <img src="/img/hardware/steami-v1b-front.png" alt="Carte STeaMi V1b de série : circuit imprimé noir, connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '165px', height: 'auto' }} />
+    <figcaption><strong>V1b (série)</strong><br />micro-USB · monochrome · PCB noir</figcaption>
+  </figure>
+  <figure style={{ textAlign: 'center', margin: 0, maxWidth: '185px' }}>
+    <img src="/img/hardware/steami-front.png" alt="Carte STeaMi au circuit imprimé vert (V1a ou prototype V1b) : connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '165px', height: 'auto' }} />
+    <figcaption><strong>V1a (ou proto V1b)</strong><br />micro-USB · monochrome · PCB vert</figcaption>
+  </figure>
+</div>
+
+| Repère                     | V1a et V1b                                        | V1c                                |
+| -------------------------- | ------------------------------------------------- | ---------------------------------- |
+| Connecteur USB             | Micro-USB                                         | USB-C                              |
+| Écran                      | OLED rond 128 × 128, monochrome                   | TFT rond 240 × 240, couleur        |
+| Connecteurs I2C (J3/J4)    | JST PH, pas 2 mm                                  | JST SH, pas 1 mm (Qwiic/STEMMA QT) |
+| Capteurs internes          | WSEN-PADS, WSEN-HIDS, APDS-9960                   | BME280 (pression, humidité, temp.) |
+| Couleur du circuit imprimé | Vert (V1a et prototypes V1b), noir (V1b de série) | Noir                               |
+
+Le circuit imprimé est vert jusqu'à l'indice B1 du circuit imprimé (cartes V1a et prototypes V1b) et noir à partir de l'indice B2, utilisé pour les V1b de série (voir [Indices du circuit imprimé](#indices-du-circuit-imprimé)).
+
+### Vérifier par programme
 
 La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage#lire-la-configuration) et [DAPLink : API MicroPython](../software/daplink#api-micropython)) :
 
@@ -20,6 +56,10 @@ La révision et le nom de la carte sont stockés dans la zone de configuration d
 **Dossier** : <LienSample id="stockage/lire-configuration" />.
 
 `board_name` et `board_revision` valent `None` quand la zone de configuration ne contient pas ces valeurs, par exemple quand elle est vide. La dernière ligne donne la release reconnue et la façon dont elle a été trouvée.
+
+Les cartes déjà distribuées n'ont pas encore de code de révision : un programme reconnaît alors la release à ses capteurs (BME280 sur la V1c, WSEN-HIDS, WSEN-PADS et APDS-9960 sur les V1a et V1b).
+
+### Codes de révision usine
 
 La révision est un code décimal de trois chiffres, écrit en usine :
 
@@ -40,19 +80,79 @@ La révision est un code décimal de trois chiffres, écrit en usine :
 
 Les indices sont ceux du tableau [Releases et indices du schéma](#releases-et-indices-du-schéma). Une autre valeur, comme le `3` écrit par d'anciens exemples, n'est pas un code valide.
 
-Les cartes déjà distribuées n'ont pas encore de code de révision : un programme doit alors reconnaître la release à ses capteurs (BME280 sur la V1c, WSEN-HIDS, WSEN-PADS et APDS-9960 sur les V1a et V1b).
+## Différences par fonction
 
-Quelques repères visuels permettent aussi de distinguer les releases :
+Les V1a et V1b embarquent les mêmes capteurs. Leurs principales différences concernent l'interface entre le STM32WB55 et le STM32F103, notamment le rôle de PB2 et le circuit de reset. Les tableaux ci-dessous détaillent les différences entre les trois releases.
 
-| Repère                     | V1a et V1b                                        | V1c                                |
-| -------------------------- | ------------------------------------------------- | ---------------------------------- |
-| Connecteur USB             | Micro-USB                                         | USB-C                              |
-| Écran                      | OLED rond 128 x 128, monochrome                   | TFT rond 240 x 240, couleur        |
-| Connecteurs I2C (J3/J4)    | JST PH, pas 2 mm                                  | JST SH, pas 1 mm (Qwiic/STEMMA QT) |
-| Capteurs internes          | WSEN-PADS, WSEN-HIDS, APDS-9960                   | BME280 (pression, humidité, temp.) |
-| Couleur du circuit imprimé | Vert (V1a et prototypes V1b), noir (V1b de série) | Noir                               |
+### Écran
 
-Le circuit imprimé est vert jusqu'à l'indice B1 du circuit imprimé (cartes V1a et prototypes V1b) et noir à partir de l'indice B2, utilisé pour les V1b de série (voir [Indices du circuit imprimé](#indices-du-circuit-imprimé)).
+| Élément                 | V1a                                        | V1b                                    | V1c                                                  |
+| ----------------------- | ------------------------------------------ | -------------------------------------- | ---------------------------------------------------- |
+| Écran                   | OLED rond Winstar WEO128128BWPP3N00001 (1) | OLED rond Winstar WEO128128BWPP3N00001 | TFT rond Winstar WF0128BTYAA4DNN0                    |
+| Contrôleur              | SSD1327                                    | SSD1327                                | GC9A01                                               |
+| Résolution              | 128 × 128, 16 niveaux de gris              | 128 × 128, 16 niveaux de gris          | 240 × 240, couleur                                   |
+| Connecteur J7           | Molex 52435-2471, 24 positions             | Molex 52435-2471, 24 positions         | F32R-1A7H1-11018, 18 positions                       |
+| Alimentation de l'écran | +3V3 et +14V5 (élévateur LMR62421, U4)     | +3V3 et +14V5 (élévateur LMR62421, U4) | +3V3, rétroéclairage LED ; U4 et ses passifs retirés |
+| Signaux SPI (STM32WB55) | Identiques                                 | Identiques                             | Identiques                                           |
+
+(1) L'écran ne figure dans aucune nomenclature. Pour la V1a, la référence vient du dossier de conception ; le connecteur J7 et l'élévateur U4 de la nomenclature A sont identiques à ceux de la V1b.
+
+### Capteurs internes
+
+| Capteur                     | V1a                             | V1b                            | V1c                                                 |
+| --------------------------- | ------------------------------- | ------------------------------ | --------------------------------------------------- |
+| WSEN-PADS (pression, U12)   | Monté                           | Monté                          | Retiré                                              |
+| WSEN-HIDS (humidité, U13)   | Monté                           | Monté                          | Retiré                                              |
+| APDS-9960 (lumière, U15)    | Monté                           | Monté                          | Retiré                                              |
+| BME280 (U14)                | Variante au schéma, non monté   | Empreinte au schéma, non monté | Monté, I2C1, adresse 0x76 (« ou BME680 » au schéma) |
+| BNO055 (U16) et quartz X3   | Variantes au schéma, non montés | Au schéma, non montés          | Retirés du schéma                                   |
+| ISM330DLC, LIS2MDL, VL53L1X | Montés                          | Montés                         | Montés                                              |
+
+La nomenclature de l'indice A liste aussi le BME280 et le BNO055. Ces deux composants sont des variantes du schéma et ne sont pas montés sur les V1a de série.
+
+### USB
+
+| Élément        | V1a et V1b                    | V1c                           |
+| -------------- | ----------------------------- | ----------------------------- |
+| Connecteur J2  | Micro-USB GCT USB3080-30-00-A | USB-C UJ20-C-H-G-SMT-4-P16-TR |
+| Résistances CC | (aucune)                      | R5 et R25, 5,1 kΩ             |
+| Protection D1  | Wurth WE-TVS 824015           | Wurth 82400274                |
+
+### Connecteurs I2C externes (J3, J4)
+
+| Élément       | V1a et V1b                  | V1c                         |
+| ------------- | --------------------------- | --------------------------- |
+| Référence     | JST S4B-PH-SM4-TB, pas 2 mm | JST SM04B-SRSS-TB, pas 1 mm |
+| Compatibilité | JST PH 4 broches            | Qwiic / STEMMA QT           |
+| Bus           | I2C3 (PC0, PC1)             | I2C3 (PC0, PC1)             |
+
+### Alimentation et microcontrôleurs
+
+| Élément                 | V1a                                      | V1b                                    | V1c                        |
+| ----------------------- | ---------------------------------------- | -------------------------------------- | -------------------------- |
+| Alimentation Jacdac     | 5V, élévateur AP3015 (U22), ajouté en A1 | 5V, élévateur AP3015 (U22)             | 5V, élévateur AP3015 (U22) |
+| Broche PB2 du STM32WB55 | `I2C_INT`                                | `ON/OFF_+3V3_STLINK`                   | `ON/OFF_+3V3_STLINK`       |
+| Bus I2C1                | Pull-up R15/R16 non montées              | Pull-up R15/R16 4,7 kΩ, R106/R108 10 Ω | Identique V1b              |
+| Reset côté STM32F103    | Tampon 74LVC1G07 (U18)                   | U18 retiré, MOSFET BSS8402DW (T4)      | Identique V1b              |
+
+Toutes les cartes de série (A1, B1 et C1) utilisent un STM32WB55RG (1 Mo de flash, 256 Ko de SRAM). Les prototypes des indices A et C sont équipés d'un STM32WB55RC (256 Ko de flash), conformément à leur nomenclature ; pour l'indice A, ce choix reprend celui du dossier de conception.
+
+Côté STM32WB55, le brochage est identique entre la V1b et la V1c. Entre la V1a et la V1b, seules la broche PB2 et les résistances du bus I2C1 changent.
+
+### LEDs
+
+| V1a et V1b | V1c          | Fonction                  |
+| ---------- | ------------ | ------------------------- |
+| LED2       | `LED_CHG`    | Charge batterie (rouge)   |
+| LED3       | `LED_DAP`    | DAPLink (bleue)           |
+| LED4       | `LED_COM`    | Communication (verte)     |
+| LED5       | `LED_STATUS` | Statut ST-Link (bicolore) |
+| LED6       | `LED_BLE`    | Bluetooth (bleue)         |
+| LED7       | `LED_RBG`    | LED RGB utilisateur       |
+
+Seuls les repères changent ; le câblage des LEDs est identique. `LED_RBG` est le repère tel qu'il est écrit dans le schéma C.
+
+Le schéma comporte aussi, sur les trois releases, une LED verte LED1 (150060VS75000, avec R1 de 470 Ω) sur la feuille du chargeur BQ24075. Elle est listée dans les nomenclatures des indices A et C, mais pas dans celle de l'indice B1. Elle n'a été montée que sur les premiers prototypes de l'indice A : toujours allumée, elle était gênante, et les autres cartes, y compris les V1b de série et les prototypes V1c, ne l'ont pas.
 
 ## Releases et indices du schéma
 
@@ -100,80 +200,6 @@ Quand le fichier de l'indice final manque, les tableaux de cette page s'appuient
 
 :::
 
-## Différences par fonction
-
-Les V1a et V1b embarquent les mêmes capteurs. Leurs principales différences concernent l’interface entre le STM32WB55 et le STM32F103, notamment le rôle de PB2 et le circuit de reset. Les tableaux ci-dessous détaillent les différences entre les trois releases.
-
-### Écran
-
-| Élément                 | V1a                                        | V1b                                    | V1c                                                  |
-| ----------------------- | ------------------------------------------ | -------------------------------------- | ---------------------------------------------------- |
-| Écran                   | OLED rond Winstar WEO128128BWPP3N00001 (1) | OLED rond Winstar WEO128128BWPP3N00001 | TFT rond Winstar WF0128BTYAA4DNN0                    |
-| Contrôleur              | SSD1327                                    | SSD1327                                | GC9A01                                               |
-| Résolution              | 128 x 128, 16 niveaux de gris              | 128 x 128, 16 niveaux de gris          | 240 x 240, couleur                                   |
-| Connecteur J7           | Molex 52435-2471, 24 positions             | Molex 52435-2471, 24 positions         | F32R-1A7H1-11018, 18 positions                       |
-| Alimentation de l'écran | +3V3 et +14V5 (élévateur LMR62421, U4)     | +3V3 et +14V5 (élévateur LMR62421, U4) | +3V3, rétroéclairage LED ; U4 et ses passifs retirés |
-| Signaux SPI (STM32WB55) | Identiques                                 | Identiques                             | Identiques                                           |
-
-(1) L'écran ne figure dans aucune nomenclature. Pour la V1a, la référence vient du dossier de conception ; le connecteur J7 et l'élévateur U4 de la nomenclature A sont identiques à ceux de la V1b.
-
-### Capteurs internes
-
-| Capteur                     | V1a                             | V1b                            | V1c                                                 |
-| --------------------------- | ------------------------------- | ------------------------------ | --------------------------------------------------- |
-| WSEN-PADS (pression, U12)   | Monté                           | Monté                          | Retiré                                              |
-| WSEN-HIDS (humidité, U13)   | Monté                           | Monté                          | Retiré                                              |
-| APDS-9960 (lumière, U15)    | Monté                           | Monté                          | Retiré                                              |
-| BME280 (U14)                | Variante au schéma, non monté   | Empreinte au schéma, non monté | Monté, I2C1, adresse 0x76 (« ou BME680 » au schéma) |
-| BNO055 (U16) et quartz X3   | Variantes au schéma, non montés | Au schéma, non montés          | Retirés du schéma                                   |
-| ISM330DLC, LIS2MDL, VL53L1X | Montés                          | Montés                         | Montés                                              |
-
-La nomenclature de l’indice A liste aussi le BME280 et le BNO055. Ces deux composants sont des variantes du schéma et ne sont pas montés sur les V1a de série.
-
-### USB
-
-| Élément        | V1a et V1b                    | V1c                           |
-| -------------- | ----------------------------- | ----------------------------- |
-| Connecteur J2  | Micro-USB GCT USB3080-30-00-A | USB-C UJ20-C-H-G-SMT-4-P16-TR |
-| Résistances CC | (aucune)                      | R5 et R25, 5,1 kΩ             |
-| Protection D1  | Wurth WE-TVS 824015           | Wurth 82400274                |
-
-### Connecteurs I2C externes (J3, J4)
-
-| Élément       | V1a et V1b                  | V1c                         |
-| ------------- | --------------------------- | --------------------------- |
-| Référence     | JST S4B-PH-SM4-TB, pas 2 mm | JST SM04B-SRSS-TB, pas 1 mm |
-| Compatibilité | JST PH 4 broches            | Qwiic / STEMMA QT           |
-| Bus           | I2C3 (PC0, PC1)             | I2C3 (PC0, PC1)             |
-
-### Alimentation et microcontrôleurs
-
-| Élément                 | V1a                                      | V1b                                    | V1c                        |
-| ----------------------- | ---------------------------------------- | -------------------------------------- | -------------------------- |
-| Alimentation Jacdac     | 5V, élévateur AP3015 (U22), ajouté en A1 | 5V, élévateur AP3015 (U22)             | 5V, élévateur AP3015 (U22) |
-| Broche PB2 du STM32WB55 | `I2C_INT`                                | `ON/OFF_+3V3_STLINK`                   | `ON/OFF_+3V3_STLINK`       |
-| Bus I2C1                | Pull-up R15/R16 non montées              | Pull-up R15/R16 4,7 kΩ, R106/R108 10 Ω | Identique V1b              |
-| Reset côté STM32F103    | Tampon 74LVC1G07 (U18)                   | U18 retiré, MOSFET BSS8402DW (T4)      | Identique V1b              |
-
-Toutes les cartes de série (A1, B1 et C1) utilisent un STM32WB55RG (1 Mo de flash, 256 Ko de SRAM). Les prototypes des indices A et C sont équipés d'un STM32WB55RC (256 Ko de flash), conformément à leur nomenclature ; pour l'indice A, ce choix reprend celui du dossier de conception.
-
-Côté STM32WB55, le brochage est identique entre la V1b et la V1c. Entre la V1a et la V1b, seules la broche PB2 et les résistances du bus I2C1 changent.
-
-### LEDs
-
-| V1a et V1b | V1c          | Fonction                  |
-| ---------- | ------------ | ------------------------- |
-| LED2       | `LED_CHG`    | Charge batterie (rouge)   |
-| LED3       | `LED_DAP`    | DAPLink (bleue)           |
-| LED4       | `LED_COM`    | Communication (verte)     |
-| LED5       | `LED_STATUS` | Statut ST-Link (bicolore) |
-| LED6       | `LED_BLE`    | Bluetooth (bleue)         |
-| LED7       | `LED_RBG`    | LED RGB utilisateur       |
-
-Seuls les repères changent ; le câblage des LEDs est identique. `LED_RBG` est le repère tel qu'il est écrit dans le schéma C.
-
-Le schéma comporte aussi, sur les trois releases, une LED verte LED1 (150060VS75000, avec R1 de 470 Ω) sur la feuille du chargeur BQ24075. Elle est listée dans les nomenclatures des indices A et C, mais pas dans celle de l'indice B1. Elle n'a été montée que sur les premiers prototypes de l'indice A : toujours allumée, elle était gênante, et les autres cartes, y compris les V1b de série et les prototypes V1c, ne l'ont pas.
-
 ## Écarts aux exigences
 
 Le [dossier de conception](../design/) liste les exigences de la carte. Certaines releases s'en écartent ; ces écarts sont signalés ici et dans les pages de conception concernées.
@@ -187,9 +213,9 @@ Le [dossier de conception](../design/) liste les exigences de la carte. Certaine
 | FCT-44         | V1c                      | La pression est mesurée par le BME280, et non par un LPS22HH ou un WSEN-PADS.                                                                                              |
 | FCT-45         | V1c                      | L'humidité et la température sont mesurées par le BME280, et non par un HTS221 ou un WSEN-HIDS.                                                                            |
 | FCT-52         | V1a, V1b                 | Les connecteurs J3 et J4 sont des JST PH au pas de 2 mm, incompatibles avec les câbles Qwiic/STEMMA QT.                                                                    |
-| FCT-57         | V1a (indice A)           | Le dessin d'assemblage de l'indice A donne à J8 une empreinte de 2 x 5 pastilles au pas de 1,27 mm, et non un connecteur d'une rangée.                                     |
+| FCT-57         | V1a (indice A)           | Le dessin d'assemblage de l'indice A donne à J8 une empreinte de 2 × 5 pastilles au pas de 1,27 mm, et non un connecteur d'une rangée.                                     |
 | FCT-58         | V1a, V1b, V1c            | Le brochage de J8 suit l'ordre GND, VREF, SWDIO, NRST, SWCLK (broches 1, 3, 5, 7 et 9), et non l'ordre recommandé GND, SWCLK, 3V, SWDIO.                                   |
-| PHY-01         | V1a (indice A), V1b, V1c | Le circuit imprimé mesure environ 61,1 x 91,7 mm : sa largeur, prise aux languettes Jacdac, dépasse les 60 mm exigés. Aucun dessin d'assemblage n'existe pour l'indice A1. |
+| PHY-01         | V1a (indice A), V1b, V1c | Le circuit imprimé mesure environ 61,1 × 91,7 mm : sa largeur, prise aux languettes Jacdac, dépasse les 60 mm exigés. Aucun dessin d'assemblage n'existe pour l'indice A1. |
 
 :::caution À confirmer
 
@@ -200,6 +226,7 @@ Le [dossier de conception](../design/) liste les exigences de la carte. Certaine
 
 ## Voir aussi
 
+- [Vue d'ensemble](../overview/index.md)
 - [Schémas et reference design](./schematic)
 - [Conception et exigences](../design/)
 - [Écran](./main-components/display)
