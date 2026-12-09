@@ -130,7 +130,7 @@ lien: '/docs/software/micropython/ecran#le-texte',
 
 # MicroPython
 
-MicroPython est le langage le mieux pris en charge sur la carte STeaMi : 17 drivers couvrent tous ses capteurs et périphériques, et le firmware les inclut déjà. Le programme, écrit en Python, part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
+En MicroPython, 17 drivers couvrent tous les capteurs et périphériques de la carte STeaMi, et le firmware les inclut déjà. Le programme, écrit en Python, part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
 
 <AccueilCartes cartes={cartes} />
 
