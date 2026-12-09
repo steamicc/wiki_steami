@@ -140,7 +140,7 @@ Les timers matériels du microcontrôleur servent à d'autres usages : le buzzer
 
 ### `Pin.irq` : interruption sur une broche
 
-`Pin.irq(handler, trigger, hard=False)` appelle `handler(pin)` à chaque front de la broche : `Pin.IRQ_FALLING` (passage à 0), `Pin.IRQ_RISING` (passage à 1), ou les deux, par défaut. Les boutons A, B et Menu sont reliés directement au microcontrôleur (voir [Boutons](/docs/hardware/pin-mapping/buttons)), avec les mêmes broches sur les trois releases ; ils sont actifs à l'état bas : l'appui donne un front descendant.
+`Pin.irq(handler, trigger, hard=False)` appelle `handler(pin)` à chaque front de la broche : `Pin.IRQ_FALLING` (passage à 0), `Pin.IRQ_RISING` (passage à 1), ou les deux, par défaut. Les boutons A, B et Menu sont reliés directement au microcontrôleur (voir [Boutons](/docs/hardware/main-components/buttons-audio)), avec les mêmes broches sur les trois releases ; ils sont actifs à l'état bas : l'appui donne un front descendant.
 
 ```python file=.external/micropython-steami-sample/examples/avance/interruption/main.py
 
@@ -401,7 +401,7 @@ Ce qu'il faut savoir :
 - La même page [en Arduino](../arduino/avance.md) et [en blocs](../blocs/avance.md).
 - [Premier essai pas à pas](./premier-essai.md) : lancer les programmes de cette page depuis le wiki
 - [Conventions API des drivers](./conventions.md) : `power_off()`, lectures et réveil des capteurs
-- [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples
+- [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
 - [Pile radio Bluetooth](../pile-radio.md) : la pile du cœur radio, qui se sert de SRAM2
 - [Fork du firmware](https://github.com/steamicc/micropython-steami/tree/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG) : la configuration de la carte `STEAM32_WB55RG`

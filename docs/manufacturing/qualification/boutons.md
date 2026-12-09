@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # 10. Boutons
 
-**Ce que le test vérifie** : chaque bouton est lu par le STM32WB55, en scrutation (_polling_) et par interruption. Les boutons A, B et MENU sont reliés directement au STM32WB55 ; les quatre directions de la croix (UP, DOWN, LEFT, RIGHT) passent par l'expandeur MCP23009E (voir [Boutons](/docs/hardware/pin-mapping/buttons)). L'opérateur appuie sur le bouton demandé quand la LED verte s'allume : il a 5 s pour le faire.
+**Ce que le test vérifie** : chaque bouton est lu par le STM32WB55, en scrutation (_polling_) et par interruption. Les boutons A, B et MENU sont reliés directement au STM32WB55 ; les quatre directions de la croix (UP, DOWN, LEFT, RIGHT) passent par l'expandeur MCP23009E (voir [Boutons](/docs/hardware/main-components/buttons-audio)). L'opérateur appuie sur le bouton demandé quand la LED verte s'allume : il a 5 s pour le faire.
 
 **Lancer** : trois scénarios, tous interactifs.
 

@@ -258,6 +258,6 @@ Ce qu'il faut savoir :
 - [Mémoire, timers et veille en MicroPython](../micropython/avance.md) : la page jumelle
 - [Entrées et sorties](./io/index.md) : les boutons, la LED, les broches du connecteur edge
 - [Écran](./ecran.md) : `SteamiScreen` et la montre
-- [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples
+- [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
 - [Cœur STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) : le code du cœur, de `HardwareTimer` et d'`IWatchdog`

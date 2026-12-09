@@ -49,4 +49,9 @@ module.exports = [
     from: '/docs/software/blocs/activites/led-et-servomoteur',
     to: '/docs/software/blocs/io',
   },
+  // Brochage détaillé : le brochage de chaque composant est sur sa page Composants principaux.
+  {
+    from: '/docs/hardware/pin-mapping/buttons',
+    to: '/docs/hardware/main-components/buttons-audio',
+  },
 ];
