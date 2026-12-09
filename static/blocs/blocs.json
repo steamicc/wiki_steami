@@ -11,6 +11,30 @@
     "empreinte": "8cea01f4addaa4b3be0e657f441a3ed1a3ac0e956bcee38d6452135d8f5ec4b9",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
+  "activites/battery-buzzer": {
+    "page": "software/blocs/activites/consommation.md",
+    "source": "main-vittascience.py",
+    "empreinte": "54a4593aa204aa879d07a5884cca7f88c1ec67938d43f669d1d01b523ed2c219",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/battery-led": {
+    "page": "software/blocs/activites/consommation.md",
+    "source": "main-vittascience.py",
+    "empreinte": "1e0ab77dff192cbcc164e245074edc3268f3fbb0945c9466fc82d6af7e8b2a30",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/battery-screen": {
+    "page": "software/blocs/activites/consommation.md",
+    "source": "main-vittascience.py",
+    "empreinte": "9d1eeb9b1d1ba0322e45b7dc11b4792b97444e1ea43c275550b812bcb94bd996",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/battery-temp-humidity": {
+    "page": "software/blocs/activites/consommation.md",
+    "source": "main-vittascience.py",
+    "empreinte": "a08ecbb3917a247e6bc6231631a0020e072659bfd04b0abe0658ef3f10932110",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
   "activites/ble-beacon": {
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",
@@ -27,6 +51,12 @@
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",
     "empreinte": "07aa335306317d34d8e69accb94131cfa165986cd2acdeea1218a6209694ee2a",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/buzzer-self-test": {
+    "page": "software/blocs/activites/son.md",
+    "source": "main-vittascience.py",
+    "empreinte": "921986effab5848b4fffb2c887c7c8b4188b15bfb3a05850481f7000c27c482c",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "activites/calibration-accelerometre": {
@@ -57,6 +87,30 @@
     "page": "software/blocs/activites/calibration.md",
     "source": "main.py",
     "empreinte": "172f43d578002a23743372d8c278bddf5a9c43e0435f493db5120b8f055c804b",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/clap-led": {
+    "page": "software/blocs/activites/son.md",
+    "source": "main.py",
+    "empreinte": "a321f95d59e3fef10dcc1120f16e77c5f4bd3641ce3345ecf7744874362be0b8",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/dino-steam": {
+    "page": "software/blocs/activites/jeux-et-demo.md",
+    "source": "main-vittascience.py",
+    "empreinte": "0d3fbb4392ab35659c78133094ee48fd09350d883e6034f75b8f92855e191dcd",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/led-basic-toggle": {
+    "page": "software/blocs/activites/led-et-servomoteur.md",
+    "source": "main.py",
+    "empreinte": "f027bba185b33bf0cff8ccf2d433ad535e7bcb7abcc846a270be31a99341b665",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/led-blink": {
+    "page": "software/blocs/activites/led-et-servomoteur.md",
+    "source": "main-vittascience.py",
+    "empreinte": "9d4bfaa8ac4d34d3aaa2615c05661aa8a25493d47e6ae72d14ecffa81c1c2e6a",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "activites/scenario-1-peripheral-1": {
@@ -99,6 +153,30 @@
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",
     "empreinte": "6c7fb48d3406f4d0d817f2ffa5349e93ba12b136868b265710c4008f54f24893",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/snake": {
+    "page": "software/blocs/activites/jeux-et-demo.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ea6285750583c4c43fe155efa6e7bb2d729d6236462ab5799b13f3e686b6a40f",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/sound-meter": {
+    "page": "software/blocs/activites/son.md",
+    "source": "main.py",
+    "empreinte": "7090b049c9f0f20b49ba7bec55e6c11f906600c9dd29a7f889c943ddc59cbd5b",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/tic-tac-toe": {
+    "page": "software/blocs/activites/jeux-et-demo.md",
+    "source": "main-vittascience.py",
+    "empreinte": "a90de67a93050d84408352a2ae72fe68dc90407a8d7ff9012f1537a031941d0a",
+    "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
+  },
+  "activites/tuner": {
+    "page": "software/blocs/activites/son.md",
+    "source": "main-vittascience.py",
+    "empreinte": "65443d9db6f53ae6343ea6f37396c85656ea9d5e0edf9f21f6ea0194423d0b2f",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "batterie/niveau": {
