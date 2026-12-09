@@ -215,6 +215,12 @@
     "empreinte": "f7a539024191081bec65b15c5d52bfccaa7ac439d7fe81db42fc0a03a8791394",
     "interfaces": "ef7bc903c2618eeeb2f4e3ec651e3d17c858e163"
   },
+  "communication/ble-telephone": {
+    "page": "software/blocs/communication/bluetooth.md",
+    "source": "main.py",
+    "empreinte": "1b4fd8aab09b28a9f5f36caed1e4bbd49e40b1af912762f8d63ec17d96f7e378",
+    "interfaces": "ef7bc903c2618eeeb2f4e3ec651e3d17c858e163"
+  },
   "communication/ble-voisins": {
     "page": "software/blocs/communication/bluetooth.md",
     "source": "main-vittascience.py",
