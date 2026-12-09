@@ -11,8 +11,8 @@ export const cartes = [
 {
 titre: 'Brochage et connecteurs',
 texte: 'Connecteur micro:bit, pinces crocodile, ports I2C Qwiic/STEMMA QT et indicateurs LED.',
-image: '/img/pinout/pinout_steami.svg',
-alt: 'Diagramme de brochage de la carte STeaMi avec ses connecteurs',
+image: '/img/diagrams/vignette-brochage-v1c.svg',
+alt: 'Face avant de la STeaMi V1c : pastilles pour pinces crocodile, connecteurs Jacdac et connecteur micro:bit',
 lien: '/docs/overview/pinout',
 },
 {

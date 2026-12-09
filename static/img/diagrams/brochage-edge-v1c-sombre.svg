@@ -40,8 +40,8 @@
   <text class="entete" x="540" y="118" text-anchor="end">STM32WB55</text>
   <path class="sep" d="M24 126 H536"/>
 
-  <!-- Corps de la carte, bord doré à droite de la bande -->
-  <rect class="carte" x="16" y="128" width="46" height="880" rx="6"/>
+  <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
+  <rect class="carte" x="16" y="122" width="88" height="892" rx="18"/>
   <text class="carte-txt" transform="translate(44 568) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
 
   <g>

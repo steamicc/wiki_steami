@@ -394,8 +394,8 @@ export function genererSvg(donnees, theme = 'clair') {
   <text class="entete" x="${X_MCU}" y="${Y0 - 10}" text-anchor="end">STM32WB55</text>
   <path class="sep" d="M24 ${Y0 - 2} H${L - 24}"/>
 
-  <!-- Corps de la carte, bord doré à droite de la bande -->
-  <rect class="carte" x="16" y="${Y0}" width="46" height="${hauteurContacts}" rx="6"/>
+  <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
+  <rect class="carte" x="16" y="${Y0 - 6}" width="88" height="${hauteurContacts + 12}" rx="18"/>
   <text class="carte-txt" transform="translate(44 ${centreCarte}) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
 
 ${rangees.join('\n')}
