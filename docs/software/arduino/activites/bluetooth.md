@@ -11,11 +11,11 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Bluetooth
 
-Ces activités utilisent le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE (voir [Communication](../communication)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55. Quand `BLE.begin()` échoue, les croquis le disent sur le moniteur série (`BLE indisponible : vérifier la pile radio de la carte`, ou un message proche selon l'activité) : vérifier la pile et l'installer au besoin, avec le bouton **Vérifier la pile radio** au-dessus du code de la page [Exemples BLE](../exemples/ble) (Chrome ou Edge) ou avec DapLink-EasyFlash (voir [Pile radio Bluetooth](../../pile-radio)).
+Ces activités utilisent le Bluetooth Low Energy avec la bibliothèque STM32duinoBLE (voir [Communication](../communication/index.md)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55. Quand `BLE.begin()` échoue, les croquis le disent sur le moniteur série (`BLE indisponible : vérifier la pile radio de la carte`, ou un message proche selon l'activité) : vérifier la pile et l'installer au besoin, avec le bouton **Vérifier la pile radio** au-dessus du code de la page [Exemples BLE](../exemples/ble.md) (Chrome ou Edge) ou avec DapLink-EasyFlash (voir [Pile radio Bluetooth](../../pile-radio.md)).
 
 Les annonces sont construites octet par octet, comme celles du module `aioble` en MicroPython : une carte Arduino et une carte MicroPython se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les textes à l'écran et les messages du moniteur série sont en français, comme dans les programmes MicroPython.
 
-Trois de ces activités existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication/bluetooth#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. La carte fait la même chose, aux petits écarts près indiqués sous chaque version. Dans les activités à plusieurs cartes, les deux versions envoient les mêmes trames : elles se comprennent entre elles, et avec les programmes MicroPython et en blocs. Sans pile radio, la version simplifiée affiche sur le moniteur série le message `E10` de la bibliothèque, au lieu de `BLE indisponible`.
+Trois de ces activités existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication/bluetooth.md#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. La carte fait la même chose, aux petits écarts près indiqués sous chaque version. Dans les activités à plusieurs cartes, les deux versions envoient les mêmes trames : elles se comprennent entre elles, et avec les programmes MicroPython et en blocs. Sans pile radio, la version simplifiée affiche sur le moniteur série le message `E10` de la bibliothèque, au lieu de `BLE indisponible`.
 
 Sur cette page :
 
@@ -133,11 +133,11 @@ Une carte scanner et deux ou trois cartes balises, toutes avec le même croquis.
 - BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ; LEFT revient au menu ;
 - SCANNER : la carte affiche le RSSI de chaque balise (`---` si elle n'est plus entendue depuis 3 s). En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb)). Chaque entrée dans le mode SCANNER efface le relevé précédent. Quand la flash contient déjà un fichier, le croquis demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
+Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb)). Chaque entrée dans le mode SCANNER efface le relevé précédent. Quand la flash contient déjà un fichier, le croquis demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
 
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en MicroPython.
 
-**Ce qu'on observe** : le scanner affiche « RELEVÉ RSSI », une ligne par balise (`M1: -67 dBm`) et le numéro du point ; chaque point enregistré affiche « Point 3 OK » et le nombre de balises. Après LEFT, l'écran affiche « ENREGISTRÉ ! », le nombre de points et `RSSI_MAP.CSV`. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte (voir [Fichier sur le disque USB](../stockage#fichier-sur-le-disque-usb)).
+**Ce qu'on observe** : le scanner affiche « RELEVÉ RSSI », une ligne par balise (`M1: -67 dBm`) et le numéro du point ; chaque point enregistré affiche « Point 3 OK » et le nombre de balises. Après LEFT, l'écran affiche « ENREGISTRÉ ! », le nombre de points et `RSSI_MAP.CSV`. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte (voir [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb)).
 
 **En MicroPython** : <LienSample id="activites/ble-room-mapper" />.
 
@@ -198,7 +198,7 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des 4 cartes entendues le plus récemment. Elle alterne 200 ms d'écoute, 250 ms de pause, 200 ms d'annonce non connectable et 200 ms de pause. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste), et vaut −1 quand le capteur ne voit rien.
 
-**Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode ÉMETTRE de la [Démo à menus](./jeux-et-demo#demo) parle le même format.
+**Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode ÉMETTRE de la [Démo à menus](./jeux-et-demo.md#demo) parle le même format.
 
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. Le moniteur série suit les phases (`Tâche BLE : scan en cours...`, `Tâche BLE : annonce en cours...`) et les distances reçues (`Reçu de STeaMi-… : … mm`).
 

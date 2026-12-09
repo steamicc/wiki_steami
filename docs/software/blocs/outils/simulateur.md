@@ -14,7 +14,7 @@ Le simulateur exécute le programme dans le navigateur, sur une carte dessinée 
 
 ## Lancer le simulateur
 
-Le bouton **Démarrer le simulateur**, en haut à droite (le triangle), ouvre le panneau du simulateur et lance le programme. Avec le [premier programme](../premier-essai), l'écran simulé affiche « Bonjour » et la température :
+Le bouton **Démarrer le simulateur**, en haut à droite (le triangle), ouvre le panneau du simulateur et lance le programme. Avec le [premier programme](../premier-essai.md), l'écran simulé affiche « Bonjour » et la température :
 
 ![Le simulateur : (1) la carte dessinée, dont l'écran affiche Bonjour et 20 °C ; (2) le choix de la révision, V1c ; (3) Lecture, (4) Pause, (5) Recharger, (6) Débogage, (7) Variables, (8) Plein écran ; (9) le module Température avec son curseur ; (10) réduire le panneau, (11) mode câblage, (12) décrire l'état de la carte](/img/software/blocs/outils-simulateur.png)
 
@@ -36,7 +36,7 @@ Le simulateur ne reproduit pas forcément tous les composants de la carte : un p
 
 ## Faire varier un capteur
 
-Le module de chaque capteur a un curseur : le déplacer change la valeur que lit le programme. Avec un programme qui envoie la température au graphique (voir [Console, graphique et son](./console#le-graphique)), monter puis descendre le curseur dessine la courbe :
+Le module de chaque capteur a un curseur : le déplacer change la valeur que lit le programme. Avec un programme qui envoie la température au graphique (voir [Console, graphique et son](./console.md#le-graphique)), monter puis descendre le curseur dessine la courbe :
 
 ![Le graphique du simulateur : la température passe de 20 à 33, 47, puis 64 °C, redescend à 47, 26 puis 5 °C, en paliers de trois secondes ; (1) le bouton Graphique, (2) le bouton Exporter](/img/software/blocs/outils-graphique.png)
 
@@ -57,7 +57,7 @@ Le bouton **Variables** du simulateur affiche les variables du programme, avec l
 
 ![Le simulateur avec le panneau des variables : l'écran affiche 9 tours, et le tableau Nom de la variable, Valeur, Type donne compteur, 8, int](/img/software/blocs/outils-simulateur-variables.png)
 
-Sur la carte, le bouton **Variables** sous la console fait le même travail : voir [Le panneau des variables](./#le-panneau-des-variables).
+Sur la carte, le bouton **Variables** sous la console fait le même travail : voir [Le panneau des variables](./index.md#le-panneau-des-variables).
 
 ## Le mode câblage
 
@@ -67,5 +67,5 @@ Le bouton **Passer en mode câblage** montre la carte avec ses connecteurs, dans
 
 ## Voir aussi
 
-- [L'éditeur de blocs](./editeur) : assembler le programme à simuler.
-- [Téléverser et installer MicroPython](./televerser) : passer du simulateur à la carte.
+- [L'éditeur de blocs](./editeur.md) : assembler le programme à simuler.
+- [Téléverser et installer MicroPython](./televerser.md) : passer du simulateur à la carte.

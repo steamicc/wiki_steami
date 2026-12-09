@@ -9,7 +9,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Le STM32WB55RG est le processeur principal de la carte STeaMi. C'est sur ce microcontrôleur que s'exécutent les programmes utilisateur (MicroPython, Arduino). Il intègre un transceiver radio 2.4 GHz pour les communications Bluetooth, OpenThread et ZigBee.
 
-Toutes les cartes diffusées (V1a, V1b et V1c) utilisent un STM32WB55RG ; seuls les prototypes des indices A et C étaient équipés d'un STM32WB55RC (256 Ko de flash). Le brochage est identique sur les trois releases, à l'exception de la broche PB2 : `I2C_INT` sur la V1a, `ON/OFF_+3V3_STLINK` à partir de la V1b (voir [Révisions](../revisions#alimentation-et-microcontrôleurs)).
+Toutes les cartes diffusées (V1a, V1b et V1c) utilisent un STM32WB55RG ; seuls les prototypes des indices A et C étaient équipés d'un STM32WB55RC (256 Ko de flash). Le brochage est identique sur les trois releases, à l'exception de la broche PB2 : `I2C_INT` sur la V1a, `ON/OFF_+3V3_STLINK` à partir de la V1b (voir [Révisions](../revisions.md#alimentation-et-microcontrôleurs)).
 
 ## Caractéristiques
 
@@ -42,7 +42,7 @@ Le MCU organise ses périphériques sur plusieurs bus pour séparer les usages i
 | USART1         | Connecteur Jacdac, net `UART2`                           | TX: PB6, RX: PB7                  |
 
 :::info
-Le STM32WB55 est le maître du bus I2C1. Le STM32F103 (DAPLink) y est esclave, à l'adresse 0x3B : le firmware [DAPLink](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/board/steami/steami_i2c.c) ne fait que répondre, il n'interroge ni les capteurs ni la jauge de batterie. Ce pont donne au STM32WB55 l'accès à la flash externe et à la config zone. Le [schéma du bus I2C1](../pin-mapping/internal-bus#bus-i2c-interne-i2c1) montre les adresses et les interruptions de chaque release.
+Le STM32WB55 est le maître du bus I2C1. Le STM32F103 (DAPLink) y est esclave, à l'adresse 0x3B : le firmware [DAPLink](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/board/steami/steami_i2c.c) ne fait que répondre, il n'interroge ni les capteurs ni la jauge de batterie. Ce pont donne au STM32WB55 l'accès à la flash externe et à la config zone. Le [schéma du bus I2C1](../pin-mapping/internal-bus.md#bus-i2c-interne-i2c1) montre les adresses et les interruptions de chaque release.
 :::
 
 ## Broches GPIO directes
@@ -74,7 +74,7 @@ Le STM32WB55 est le maître du bus I2C1. Le STM32F103 (DAPLink) y est esclave, �
 
 ## Liaisons avec le STM32F103
 
-Le STM32WB55 ne parle à l'ordinateur qu'à travers le [STM32F103](./stm32f103), qui exécute DAPLink. Les deux microcontrôleurs sont reliés par cinq liaisons. Cliquer sur le schéma pour l'ouvrir en grand.
+Le STM32WB55 ne parle à l'ordinateur qu'à travers le [STM32F103](./stm32f103.md), qui exécute DAPLink. Les deux microcontrôleurs sont reliés par cinq liaisons. Cliquer sur le schéma pour l'ouvrir en grand.
 
 <ReleaseTabs>
 <Release releases="v1b v1c">
@@ -89,16 +89,16 @@ Le STM32WB55 ne parle à l'ordinateur qu'à travers le [STM32F103](./stm32f103),
 </Release>
 </ReleaseTabs>
 
-| Liaison              | STM32WB55                           | STM32F103                                       | Rôle                                                                                                                                                         |
-| -------------------- | ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SWD                  | PA14 (SWCLK), PA13 (SWDIO)          | PB13 (SWCLK), PB14 et PB12 (SWDIO)              | Flasher le programme déposé sur le lecteur USB, déboguer le STM32WB55 (CMSIS-DAP)                                                                            |
-| SWO                  | PB3                                 | PA10                                            | Câblé, non utilisé : DAPLink n'active pas la capture SWO sur ce microcontrôleur                                                                              |
-| Reset (`T_NRST`)     | NRST, par la diode D7               | PB0                                             | Redémarrer le STM32WB55 après un flashage ou sur commande CMSIS-DAP. Le bouton Reset (SW1) est sur ce fil : DAPLink le lit au démarrage                      |
-| UART (`T_UART2`)     | LPUART1 : PB11 (TX), PB10 (RX)      | USART2 : PA3 (RX), PA2 (TX)                     | Console série à 115 200 bauds (REPL MicroPython, `Serial` en Arduino), relayée vers l'ordinateur par le port série USB (CDC)                                 |
-| `ON/OFF_+3V3_STLINK` | PB2                                 | aucune broche : commutateur T4 de `+3V3_STLINK` | Couper l'alimentation du STM32F103 sur batterie. Tant que l'USB est branché, le STM32F103 reste alimenté                                                     |
-| I2C                  | I2C1, maître : PB8 (SCL), PB9 (SDA) | I2C2, esclave 0x3B : PB10 (SCL), PB11 (SDA)     | Pont DAPLink : écrire et lire le fichier de la [flash W25Q64](./w25q64), lire et écrire la config zone ([protocole](./stm32f103#protocole-i2c-adresse-0x3b)) |
+| Liaison              | STM32WB55                           | STM32F103                                       | Rôle                                                                                                                                                               |
+| -------------------- | ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SWD                  | PA14 (SWCLK), PA13 (SWDIO)          | PB13 (SWCLK), PB14 et PB12 (SWDIO)              | Flasher le programme déposé sur le lecteur USB, déboguer le STM32WB55 (CMSIS-DAP)                                                                                  |
+| SWO                  | PB3                                 | PA10                                            | Câblé, non utilisé : DAPLink n'active pas la capture SWO sur ce microcontrôleur                                                                                    |
+| Reset (`T_NRST`)     | NRST, par la diode D7               | PB0                                             | Redémarrer le STM32WB55 après un flashage ou sur commande CMSIS-DAP. Le bouton Reset (SW1) est sur ce fil : DAPLink le lit au démarrage                            |
+| UART (`T_UART2`)     | LPUART1 : PB11 (TX), PB10 (RX)      | USART2 : PA3 (RX), PA2 (TX)                     | Console série à 115 200 bauds (REPL MicroPython, `Serial` en Arduino), relayée vers l'ordinateur par le port série USB (CDC)                                       |
+| `ON/OFF_+3V3_STLINK` | PB2                                 | aucune broche : commutateur T4 de `+3V3_STLINK` | Couper l'alimentation du STM32F103 sur batterie. Tant que l'USB est branché, le STM32F103 reste alimenté                                                           |
+| I2C                  | I2C1, maître : PB8 (SCL), PB9 (SDA) | I2C2, esclave 0x3B : PB10 (SCL), PB11 (SDA)     | Pont DAPLink : écrire et lire le fichier de la [flash W25Q64](./w25q64.md), lire et écrire la config zone ([protocole](./stm32f103.md#protocole-i2c-adresse-0x3b)) |
 
-Le bouton Reset sert aussi à ouvrir le lecteur MAINTENANCE pour [mettre à jour DAPLink](../../software/daplink#mise-à-jour-du-firmware). Le bus I2C est le bus I2C1 interne, partagé avec les capteurs ([Capteurs et bus internes](../pin-mapping/internal-bus)).
+Le bouton Reset sert aussi à ouvrir le lecteur MAINTENANCE pour [mettre à jour DAPLink](../../software/daplink.md#mise-à-jour-du-firmware). Le bus I2C est le bus I2C1 interne, partagé avec les capteurs ([Capteurs et bus internes](../pin-mapping/internal-bus.md)).
 
 Sur la V1a (indices A et A1), trois liaisons diffèrent, d'après la feuille FP14 de chaque indice :
 
@@ -116,7 +116,7 @@ Sources : feuilles FP6 et FP14 des schémas ; firmware DAPLink, branche `release
 
 ## Voir aussi
 
-- [STM32F103 : MCU interface](./stm32f103)
-- [Conception : MCU et stockage](../../design/mcu-storage)
-- [Conception : Communication](../../design/communication)
-- [Programmation](../../software/)
+- [STM32F103 : MCU interface](./stm32f103.md)
+- [Conception : MCU et stockage](../../design/mcu-storage.md)
+- [Conception : Communication](../../design/communication.md)
+- [Programmation](../../software/index.md)

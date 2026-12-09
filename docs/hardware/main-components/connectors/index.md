@@ -7,13 +7,13 @@ title: 'Connecteurs'
 
 La carte STeaMi offre plusieurs options de connectivité pour les capteurs, actionneurs et accessoires externes.
 
-| Connecteur                         | Type                                            | Page                         |
-| ---------------------------------- | ----------------------------------------------- | ---------------------------- |
-| [Edge connector](./edge-connector) | Compatible micro:bit, P0-P20                    | [Détail →](./edge-connector) |
-| [STEMMA/Qwiic](./stemma-qwiic)     | 2x JST 4-pin, I2C3 (PH sur V1a/V1b, SH sur V1c) | [Détail →](./stemma-qwiic)   |
-| [Jacdac](./jacdac)                 | Interface série, 5V                             | [Détail →](./jacdac)         |
-| [Pads crocodile](./crocodile-pads) | P0-P2, P24-P29, 3V3/GND                         | [Détail →](./crocodile-pads) |
-| [Port SWD](./swd)                  | Debug JTAG/SWD                                  | [Détail →](./swd)            |
+| Connecteur                            | Type                                            | Page                            |
+| ------------------------------------- | ----------------------------------------------- | ------------------------------- |
+| [Edge connector](./edge-connector.md) | Compatible micro:bit, P0-P20                    | [Détail →](./edge-connector.md) |
+| [STEMMA/Qwiic](./stemma-qwiic.md)     | 2x JST 4-pin, I2C3 (PH sur V1a/V1b, SH sur V1c) | [Détail →](./stemma-qwiic.md)   |
+| [Jacdac](./jacdac.md)                 | Interface série, 5V                             | [Détail →](./jacdac.md)         |
+| [Pads crocodile](./crocodile-pads.md) | P0-P2, P24-P29, 3V3/GND                         | [Détail →](./crocodile-pads.md) |
+| [Port SWD](./swd.md)                  | Debug JTAG/SWD                                  | [Détail →](./swd.md)            |
 
 ## Schémas
 
@@ -24,6 +24,6 @@ La carte STeaMi offre plusieurs options de connectivité pour les capteurs, acti
 
 ## Voir aussi
 
-- [Pin Mapping : Edge connector](../../pin-mapping/edge-connector)
-- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors)
-- [Conception : Capteurs](../../../design/sensors)
+- [Pin Mapping : Edge connector](../../pin-mapping/edge-connector.md)
+- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors.md)
+- [Conception : Capteurs](../../../design/sensors.md)

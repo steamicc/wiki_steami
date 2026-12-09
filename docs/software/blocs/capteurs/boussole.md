@@ -34,7 +34,7 @@ Avec le choix **enregistrer sur la carte**, la correction est écrite dans la zo
 
 ### Nord géographique
 
-Le cap est compté depuis le nord magnétique. Le nord géographique s'en écarte de la déclinaison magnétique du lieu, quelques degrés au plus en France métropolitaine. Aucun bloc ne la règle : pour viser le nord géographique, ajouter la déclinaison au cap avec un bloc de calcul, ou voir [Nord géographique](../../micropython/capteurs/boussole#nord-géographique) en MicroPython.
+Le cap est compté depuis le nord magnétique. Le nord géographique s'en écarte de la déclinaison magnétique du lieu, quelques degrés au plus en France métropolitaine. Aucun bloc ne la règle : pour viser le nord géographique, ajouter la déclinaison au cap avec un bloc de calcul, ou voir [Nord géographique](../../micropython/capteurs/boussole.md#nord-géographique) en MicroPython.
 
 ## Carte tenue inclinée
 
@@ -48,7 +48,7 @@ Ce programme écrit les deux caps dans la console deux fois par seconde, et lanc
 
 <Blocs sample="boussole/inclinee" alt="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, écrire Boussole prête dans la console ; répéter indéfiniment, si le bouton Menu a été appuyé, étalonner la boussole pendant 12 s et écrire le résultat dans la console, affecter à a_plat le cap de la boussole, affecter à compense le cap de la boussole compensé de l'inclinaison, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" />
 
-En penchant la carte sans la tourner, le cap à plat change alors que le cap compensé reste à peu près le même. Plus de détails, dont ce que coûte la lecture de l'accéléromètre, dans [Carte tenue inclinée](../../micropython/capteurs/boussole#carte-tenue-inclinée) en MicroPython.
+En penchant la carte sans la tourner, le cap à plat change alors que le cap compensé reste à peu près le même. Plus de détails, dont ce que coûte la lecture de l'accéléromètre, dans [Carte tenue inclinée](../../micropython/capteurs/boussole.md#carte-tenue-inclinée) en MicroPython.
 
 ## Le champ magnétique
 
@@ -56,9 +56,9 @@ Le bloc **champ magnétique** donne la mesure en microteslas. Le champ terrestre
 
 ## Avec le pilote LIS2MDL
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote LIS2MDL donne accès à ce qu'elle ne propose pas, comme la calibration en deux dimensions et le champ brut. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote LIS2MDL](../../micropython/capteurs/boussole#avec-le-pilote-lis2mdl).
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote LIS2MDL donne accès à ce qu'elle ne propose pas, comme la calibration en deux dimensions et le champ brut. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote LIS2MDL](../../micropython/capteurs/boussole.md#avec-le-pilote-lis2mdl).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/boussole) et [en Arduino](../../arduino/capteurs/boussole).
-- [Boussole en MicroPython](../../micropython/capteurs/boussole) : la carte tenue inclinée, le nord géographique et le pilote LIS2MDL.
+- La même page [en MicroPython](../../micropython/capteurs/boussole.md) et [en Arduino](../../arduino/capteurs/boussole.md).
+- [Boussole en MicroPython](../../micropython/capteurs/boussole.md) : la carte tenue inclinée, le nord géographique et le pilote LIS2MDL.

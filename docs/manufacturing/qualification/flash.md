@@ -29,5 +29,5 @@ Ces scénarios écrivent et relisent au plus 700 octets au début de la W25Q64 (
 
 Ces scénarios laissent la carte dans un état de test :
 
-- la config zone contient des valeurs de test : réécrire la configuration d'usine (voir [Après la qualification](../preparation/configuration-usine#après-la-qualification)) ;
+- la config zone contient des valeurs de test : réécrire la configuration d'usine (voir [Après la qualification](../preparation/configuration-usine.md#après-la-qualification)) ;
 - la W25Q64 a reçu puis perdu plusieurs fichiers de test : son contenu final dépend des scénarios lancés et de leur ordre. Lancé seul, `daplink_flash` laisse par exemple un fichier `TEST.CSV`, que l'utilisateur verrait sur le lecteur **STEAMI**. Effacer la W25Q64 avant la livraison, et le contenu à y laisser (aucun fichier, ou un fichier d'accueil), sont **à définir**.

@@ -10,7 +10,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Son
 
-Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages de la console sont en français.
+Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](../capteurs/microphone.md)). Les textes à l'écran et les messages de la console sont en français.
 
 Sur cette page :
 
@@ -45,7 +45,7 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 
 **Dossier** : <LienSample id="activites/sound-meter" />.
 
-**En Arduino** : [Sonomètre](../../arduino/activites/son#sound-meter).
+**En Arduino** : [Sonomètre](../../arduino/activites/son.md#sound-meter).
 
 ## Interrupteur à claquement {#clap-led}
 
@@ -76,7 +76,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Dossier** : <LienSample id="activites/clap-led" />.
 
-**En Arduino** : [Interrupteur à claquement](../../arduino/activites/son#clap-led).
+**En Arduino** : [Interrupteur à claquement](../../arduino/activites/son.md#clap-led).
 
 ## Accordeur {#tuner}
 
@@ -107,7 +107,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 **Dossier** : <LienSample id="activites/tuner" />.
 
-**En Arduino** : [Accordeur](../../arduino/activites/son#tuner).
+**En Arduino** : [Accordeur](../../arduino/activites/son.md#tuner).
 
 ## Auto-test du buzzer {#buzzer-self-test}
 
@@ -125,4 +125,4 @@ Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horl
 
 **Dossier** : <LienSample id="activites/buzzer-self-test" />.
 
-**En Arduino** : [Auto-test du buzzer](../../arduino/activites/son#buzzer-self-test).
+**En Arduino** : [Auto-test du buzzer](../../arduino/activites/son.md#buzzer-self-test).

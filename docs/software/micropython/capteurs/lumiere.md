@@ -41,29 +41,29 @@ Sur une V1c, les trois classes affichent le message `E20` et leur `begin()` renv
 
 ## Avec le pilote APDS-9960
 
-Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)).
+Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](./index.md#aller-plus-loin--les-pilotes)).
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-Ce pilote donne la proximité infrarouge de l'APDS-9960, un nombre brut du capteur. La classe `Proximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Mesurer la proximité](./distance#mesurer-la-proximité)). Ce programme ne s'adresse qu'à une V1a ou une V1b : une V1c n'a pas d'APDS-9960, et le programme s'y arrête sur une erreur.
+Ce pilote donne la proximité infrarouge de l'APDS-9960, un nombre brut du capteur. La classe `Proximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Mesurer la proximité](./distance.md#mesurer-la-proximité)). Ce programme ne s'adresse qu'à une V1a ou une V1b : une V1c n'a pas d'APDS-9960, et le programme s'y arrête sur une erreur.
 
 ```python file=.external/micropython-steami-lib/lib/apds9960/examples/proximity.py
 
 ```
 
-`proximity()` donne un nombre brut, de 0 à 255, qui augmente quand un objet s'approche du capteur. Les autres exemples lisent la lumière ([`ambient_light.py`](../exemples/apds9960#ambient_light)) et les gestes ([`gesture.py`](../exemples/apds9960#gesture)).
+`proximity()` donne un nombre brut, de 0 à 255, qui augmente quand un objet s'approche du capteur. Les autres exemples lisent la lumière ([`ambient_light.py`](../exemples/apds9960.md#ambient_light)) et les gestes ([`gesture.py`](../exemples/apds9960.md#gesture)).
 
-Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960).
+Exemples à essayer sur la carte : [Exemples APDS9960](../exemples/apds9960.md).
 
 </Release>
 <Release releases="v1c">
 
-La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré. La proximité s'y mesure avec la classe `Proximity` et le capteur de distance (voir [Mesurer la proximité](./distance#mesurer-la-proximité)).
+La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 a été retiré. La proximité s'y mesure avec la classe `Proximity` et le capteur de distance (voir [Mesurer la proximité](./distance.md#mesurer-la-proximité)).
 
 </Release>
 </ReleaseTabs>
 
 ## Voir aussi
 
-- La même page [en Arduino](../../arduino/capteurs/lumiere) et [en blocs](../../blocs/capteurs/lumiere).
+- La même page [en Arduino](../../arduino/capteurs/lumiere.md) et [en blocs](../../blocs/capteurs/lumiere.md).

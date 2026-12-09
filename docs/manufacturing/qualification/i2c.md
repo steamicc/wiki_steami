@@ -50,6 +50,6 @@ Le test sort d'abord l'expandeur MCP23009E de son reset (broche `RST_EXPANDER`),
 </Release>
 </ReleaseTabs>
 
-La jauge BQ27441 (0x55) ne répond que si une batterie est branchée : le scénario ne l'exige pas, mais l'accepte. Elle est testée avec les [capteurs](./capteurs#batterie).
+La jauge BQ27441 (0x55) ne répond que si une batterie est branchée : le scénario ne l'exige pas, mais l'accepte. Elle est testée avec les [capteurs](./capteurs.md#batterie).
 
 Le scan ne lit pas la release du firmware DAPLink du STM32F103 (0x3B) : elle se vérifie à l'étape [Firmware DAPLink](/docs/manufacturing/preparation/firmware-daplink#résultat-attendu).

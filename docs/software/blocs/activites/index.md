@@ -53,7 +53,7 @@ lien: '/docs/software/blocs/activites/servomoteur',
 
 # Activités en blocs
 
-Les activités de cette section se programment en blocs sur [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Chaque page montre les blocs à assembler et, en dessous, le MicroPython qu'ils produisent. La même activité existe [en MicroPython](../../micropython/activites/) et [en Arduino](../../arduino/activites/), avec des programmes plus complets.
+Les activités de cette section se programment en blocs sur [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Chaque page montre les blocs à assembler et, en dessous, le MicroPython qu'ils produisent. La même activité existe [en MicroPython](../../micropython/activites/index.md) et [en Arduino](../../arduino/activites/index.md), avec des programmes plus complets.
 
 ## Les activités
 

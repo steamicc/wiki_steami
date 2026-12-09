@@ -8,7 +8,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore réannonce activites -->
 
-Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Les annonces sont non connectables et identiques octet pour octet à celles des croquis Arduino : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et de la console sont en français. Pour faire tourner les cartes loin de l'ordinateur, installer chaque programme sur sa carte (voir [Lancer un programme](./#lancer-un-programme)).
+Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Les annonces sont non connectables et identiques octet pour octet à celles des croquis Arduino : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth.md)) ; les textes à l'écran et de la console sont en français. Pour faire tourner les cartes loin de l'ordinateur, installer chaque programme sur sa carte (voir [Lancer un programme](./index.md#lancer-un-programme)).
 
 La distance vaut −1 quand le capteur ne voit rien, et les relais la prennent alors pour « loin ». Le code d'un octet n'a pas le même sens dans les deux premiers scénarios : 0 veut dire « loin » dans le scénario 1 et « proche » dans le scénario 2. Ne pas faire tourner ces deux scénarios à portée l'un de l'autre.
 
@@ -45,7 +45,7 @@ Le scénario 1 compte trois cartes : le capteur `STeaMi-S`, le relais `STeaMi-R`
 
 **Dossier** : <LienSample id="activites/scenario-1-peripheral-1" />.
 
-**En Arduino** : [Scénario 1 : capteur](../../arduino/activites/scenarios#scenario-1-peripheral-1).
+**En Arduino** : [Scénario 1 : capteur](../../arduino/activites/scenarios.md#scenario-1-peripheral-1).
 
 ## Scénario 1 : relais {#scenario-1-relay}
 
@@ -76,7 +76,7 @@ Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent
 
 **Dossier** : <LienSample id="activites/scenario-1-relay" />.
 
-**En Arduino** : [Scénario 1 : relais](../../arduino/activites/scenarios#scenario-1-relay).
+**En Arduino** : [Scénario 1 : relais](../../arduino/activites/scenarios.md#scenario-1-relay).
 
 ## Scénario 1 : actionneur {#scenario-1-peripheral-2}
 
@@ -107,7 +107,7 @@ L'actionneur `STeaMi-A` écoute 500 ms. Quand un `STeaMi-R` annonce une commande
 
 **Dossier** : <LienSample id="activites/scenario-1-peripheral-2" />.
 
-**En Arduino** : [Scénario 1 : actionneur](../../arduino/activites/scenarios#scenario-1-peripheral-2).
+**En Arduino** : [Scénario 1 : actionneur](../../arduino/activites/scenarios.md#scenario-1-peripheral-2).
 
 ## Scénario 2 : capteur {#scenario-2-peripheral-1}
 
@@ -138,7 +138,7 @@ Le scénario 2 compte quatre cartes : le capteur `STeaMi-S`, le premier relais `
 
 **Dossier** : <LienSample id="activites/scenario-2-peripheral-1" />.
 
-**En Arduino** : [Scénario 2 : capteur](../../arduino/activites/scenarios#scenario-2-peripheral-1).
+**En Arduino** : [Scénario 2 : capteur](../../arduino/activites/scenarios.md#scenario-2-peripheral-1).
 
 ## Scénario 2 : premier relais {#scenario-2-relay-1}
 
@@ -169,7 +169,7 @@ Le premier relais `STeaMi-R1` écoute 500 ms les cartes `STeaMi` qui portent une
 
 **Dossier** : <LienSample id="activites/scenario-2-relay-1" />.
 
-**En Arduino** : [Scénario 2 : premier relais](../../arduino/activites/scenarios#scenario-2-relay-1).
+**En Arduino** : [Scénario 2 : premier relais](../../arduino/activites/scenarios.md#scenario-2-relay-1).
 
 ## Scénario 2 : second relais {#scenario-2-relay-2}
 
@@ -200,7 +200,7 @@ Le second relais `STeaMi-R2` écoute 500 ms le code d'un octet d'un `STeaMi-R` (
 
 **Dossier** : <LienSample id="activites/scenario-2-relay-2" />.
 
-**En Arduino** : [Scénario 2 : second relais](../../arduino/activites/scenarios#scenario-2-relay-2).
+**En Arduino** : [Scénario 2 : second relais](../../arduino/activites/scenarios.md#scenario-2-relay-2).
 
 ## Scénario 2 : actionneur {#scenario-2-peripheral-2}
 
@@ -231,7 +231,7 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 
 **Dossier** : <LienSample id="activites/scenario-2-peripheral-2" />.
 
-**En Arduino** : [Scénario 2 : actionneur](../../arduino/activites/scenarios#scenario-2-peripheral-2).
+**En Arduino** : [Scénario 2 : actionneur](../../arduino/activites/scenarios.md#scenario-2-peripheral-2).
 
 ## Scénario 3 : périphérique P1 {#scenario-3-peripheral-1}
 
@@ -264,7 +264,7 @@ Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de 
 
 **Dossier** : <LienSample id="activites/scenario-3-peripheral-1" />.
 
-**En Arduino** : [Scénario 3 : périphérique P1](../../arduino/activites/scenarios#scenario-3-peripheral-1).
+**En Arduino** : [Scénario 3 : périphérique P1](../../arduino/activites/scenarios.md#scenario-3-peripheral-1).
 
 ## Scénario 3 : périphérique P2 {#scenario-3-peripheral-2}
 
@@ -295,7 +295,7 @@ Le périphérique P2 reçoit la distance de P1 et envoie la sienne à P3. Sa LED
 
 **Dossier** : <LienSample id="activites/scenario-3-peripheral-2" />.
 
-**En Arduino** : [Scénario 3 : périphérique P2](../../arduino/activites/scenarios#scenario-3-peripheral-2).
+**En Arduino** : [Scénario 3 : périphérique P2](../../arduino/activites/scenarios.md#scenario-3-peripheral-2).
 
 ## Scénario 3 : périphérique P3 {#scenario-3-peripheral-3}
 
@@ -326,7 +326,7 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 
 **Dossier** : <LienSample id="activites/scenario-3-peripheral-3" />.
 
-**En Arduino** : [Scénario 3 : périphérique P3](../../arduino/activites/scenarios#scenario-3-peripheral-3).
+**En Arduino** : [Scénario 3 : périphérique P3](../../arduino/activites/scenarios.md#scenario-3-peripheral-3).
 
 ## Scénario 3 : relais R1 {#scenario-3-relay-1}
 
@@ -357,7 +357,7 @@ Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 
 
 **Dossier** : <LienSample id="activites/scenario-3-relay-1" />.
 
-**En Arduino** : [Scénario 3 : relais R1](../../arduino/activites/scenarios#scenario-3-relay-1).
+**En Arduino** : [Scénario 3 : relais R1](../../arduino/activites/scenarios.md#scenario-3-relay-1).
 
 ## Scénario 3 : relais R2 {#scenario-3-relay-2}
 
@@ -388,7 +388,7 @@ Le relais `STeaMi-R2` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 
 **Dossier** : <LienSample id="activites/scenario-3-relay-2" />.
 
-**En Arduino** : [Scénario 3 : relais R2](../../arduino/activites/scenarios#scenario-3-relay-2).
+**En Arduino** : [Scénario 3 : relais R2](../../arduino/activites/scenarios.md#scenario-3-relay-2).
 
 ## Scénario 3 : relais R3 {#scenario-3-relay-3}
 
@@ -419,4 +419,4 @@ Le relais `STeaMi-R3` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 
 **Dossier** : <LienSample id="activites/scenario-3-relay-3" />.
 
-**En Arduino** : [Scénario 3 : relais R3](../../arduino/activites/scenarios#scenario-3-relay-3).
+**En Arduino** : [Scénario 3 : relais R3](../../arduino/activites/scenarios.md#scenario-3-relay-3).

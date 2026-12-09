@@ -12,7 +12,7 @@ Rien n'est à installer sur l'ordinateur : le site fonctionne dans le navigateur
 
 - Chrome ou Edge sur ordinateur (Windows, macOS, Linux ou ChromeOS).
 - Une carte STeaMi et un câble USB de données.
-- Sous Linux, l'accès au port USB de la carte : voir [Linux : règles udev](../linux-udev).
+- Sous Linux, l'accès au port USB de la carte : voir [Linux : règles udev](../linux-udev.md).
 
 ## Le premier téléversement
 
@@ -25,7 +25,7 @@ Rien n'est à installer sur l'ordinateur : le site fonctionne dans le navigateur
 4. Cliquer sur **Installer MicroPython**. Une barre de progression avance de 0 à 100 % pendant une trentaine de secondes : ne pas débrancher la carte ni fermer la page.
 5. La carte redémarre, le site s'y reconnecte et envoie le programme. La console affiche « Programme python envoyé avec succès dans la carte ! ».
 
-L'installation efface les fichiers enregistrés sur la carte. Le fichier du disque USB et la [zone de configuration](./stockage) ne sont pas touchés : ils sont dans une autre mémoire.
+L'installation efface les fichiers enregistrés sur la carte. Le fichier du disque USB et la [zone de configuration](./stockage.md) ne sont pas touchés : ils sont dans une autre mémoire.
 
 ## Mettre à jour MicroPython
 
@@ -37,7 +37,7 @@ L'installation efface les fichiers enregistrés sur la carte. Le fichier du disq
 - **Plus tard** envoie le programme sans mettre à jour. La question revient après un rechargement de la page.
 - **Annuler** n'envoie rien.
 
-La même installation est possible sans le site, par glisser-déposer d'un fichier sur le lecteur STEAMI : voir [Installation du firmware MicroPython](../micropython/installation).
+La même installation est possible sans le site, par glisser-déposer d'un fichier sur le lecteur STEAMI : voir [Installation du firmware MicroPython](../micropython/installation.md).
 
 ## Vérifier l'installation
 
@@ -49,5 +49,5 @@ MicroPython v0.63.11 on 2026-12-07; STEAM32-WB55 with STM32WB55RGV6
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/installation) et [en Arduino](../arduino/installation).
-- [Premier essai pas à pas](./premier-essai) : le premier programme en blocs.
+- La même page [en MicroPython](../micropython/installation.md) et [en Arduino](../arduino/installation.md).
+- [Premier essai pas à pas](./premier-essai.md) : le premier programme en blocs.

@@ -8,7 +8,7 @@ import OctopartButton from '@site/src/components/OctopartButton';
 # Connecteurs
 
 :::info Release
-Les repères sont ceux de la nomenclature de l'indice B1 (V1b), sauf pour les lignes marquées V1c, qui donnent ceux de la nomenclature de l'indice C. Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./#différences-selon-la-release).
+Les repères sont ceux de la nomenclature de l'indice B1 (V1b), sauf pour les lignes marquées V1c, qui donnent ceux de la nomenclature de l'indice C. Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
 | Composant               | Description                                                                | Fabricant                                                           | Référence                                                                   | Qté | Repères | Datasheet |
@@ -23,7 +23,7 @@ Les repères sont ceux de la nomenclature de l'indice B1 (V1b), sauf pour les li
 
 ## Details
 
-Voir les sous-pages connecteurs pour les details fonctionnels : [Connecteurs →](../main-components/connectors/)
+Voir les sous-pages connecteurs pour les details fonctionnels : [Connecteurs →](../main-components/connectors/index.md)
 
 ### Connecteur USB
 
@@ -45,7 +45,7 @@ Sur la V1a et la V1b, connecteur FFC/FPC 24 positions Molex 52435-2471 pour l'é
 - Type : Slider, angle droit, contact supérieur
 - Pas : 0.50 mm
 
-Sur la V1c, connecteur FFC/FPC 18 positions F32R-1A7H1-11018 pour l'écran TFT (voir [Écran](../main-components/display#connecteur-j7)).
+Sur la V1c, connecteur FFC/FPC 18 positions F32R-1A7H1-11018 pour l'écran TFT (voir [Écran](../main-components/display.md#connecteur-j7)).
 
 ### Connecteurs STEMMA/Qwiic
 

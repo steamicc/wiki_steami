@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le premier programme de la page [Température, humidité, pression](./capteurs/environnement) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en Arduino](../arduino/premier-essai) et [en blocs](../blocs/premier-essai). Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](./exemples/). Compter cinq minutes, une de plus si MicroPython doit être installé.
+Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le premier programme de la page [Température, humidité, pression](./capteurs/environnement.md) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en Arduino](../arduino/premier-essai.md) et [en blocs](../blocs/premier-essai.md). Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](./exemples/index.md). Compter cinq minutes, une de plus si MicroPython doit être installé.
 
 Sur cette page :
 
@@ -24,9 +24,9 @@ Le bouton d'installation affiche la version de MicroPython retenue par le wiki a
 
 - une carte STeaMi ;
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
-- un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote).
+- un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md).
 
-Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
+Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
 ## 1. Brancher la carte
 
@@ -38,7 +38,7 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 ## 2. Lancer l'essai
 
-Ouvrir la page [Température, humidité, pression](./capteurs/environnement). Le premier programme est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir la page [Température, humidité, pression](./capteurs/environnement.md). Le premier programme est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
 ![Encadré du programme de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.png)
 
@@ -58,7 +58,7 @@ Le wiki affiche le code d'une version précise de la bibliothèque MicroPython S
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../pile-radio) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny#gérer-les-fichiers) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny.md#gérer-les-fichiers) ou [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte).
 
 :::
 
@@ -92,8 +92,8 @@ Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton *
 
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](./outils/getting-started.md#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
-- les programmes des [Activités](./activites/), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](./outils/getting-started.md#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
+- les programmes des [Activités](./activites/index.md), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs.
 
 Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions du REPL (lignes qui commencent par `>>>`) et les commandes à taper dans un terminal n'ont pas de bouton.
@@ -106,11 +106,11 @@ Certains programmes ont besoin de fichiers annexes, par exemple un module d'aide
 
 **Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.
 
-Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote#copier-des-fichiers-sur-la-carte).
+Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte).
 
 ## Programmes qui modifient la carte
 
-Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration (voir [Exemples qui modifient la carte](./exemples/#exemples-qui-modifient-la-carte)). Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
+Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration (voir [Exemples qui modifient la carte](./exemples/index.md#exemples-qui-modifient-la-carte)). Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
 
 ![Encadré avec encart de confirmation au-dessus du code (ici sur un programme d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.png)
 
@@ -132,7 +132,7 @@ Vérifier que le câble USB transporte les données (certains câbles ne servent
 
 Le message « Accès à la carte refusé par le système » apparaît après le choix de la carte :
 
-- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite sur la page [Linux : accès à la carte](../linux-udev) ;
+- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite sur la page [Linux : accès à la carte](../linux-udev.md) ;
 - sinon, un autre onglet ou un autre programme utilise la carte (un autre onglet du wiki, un Codespace) : le fermer, puis réessayer.
 
 ### La carte ne répond pas
@@ -157,18 +157,18 @@ La carte a été débranchée, ou elle a redémarré sur son lecteur **MAINTENAN
 
 Si le DAPLink de la carte (son interface USB) est plus ancien que la version retenue par le wiki, un encart propose de le mettre à jour. Cette mise à jour n'est pas obligatoire : dans cet encart, **Plus tard** le masque jusqu'au rechargement de la page, et le programme est lancé.
 
-Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, celles de la page [Interface USB (DAPLink)](../daplink#mise-à-jour-du-firmware). Dès le débranchement de la carte, la page indique que la carte a été déconnectée : c'est normal, les étapes restent affichées. Une fois la carte revenue, cliquer de nouveau sur **Essayer sur la carte**. Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme.
+Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, celles de la page [Interface USB (DAPLink)](../daplink.md#mise-à-jour-du-firmware). Dès le débranchement de la carte, la page indique que la carte a été déconnectée : c'est normal, les étapes restent affichées. Une fois la carte revenue, cliquer de nouveau sur **Essayer sur la carte**. Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme.
 
 ### En dernier recours
 
-Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./outils/thonny) ou [mpremote](./outils/mpremote) : ils passent par le port série de la carte, sans WebUSB.
+Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote.md) : ils passent par le port série de la carte, sans WebUSB.
 
 ## Sans Chrome ni Edge
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny) et [mpremote](./outils/mpremote) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible (voir [Tester sur Vittascience](./outils/vittascience#tester-sur-vittascience)).
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible (voir [Tester sur Vittascience](./outils/vittascience.md#tester-sur-vittascience)).
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/premier-essai) et [en blocs](../blocs/premier-essai).
-- [Installation du firmware](./installation) : installer MicroPython à la main.
+- La même page [en Arduino](../arduino/premier-essai.md) et [en blocs](../blocs/premier-essai.md).
+- [Installation du firmware](./installation.md) : installer MicroPython à la main.
 - [Exemples Arduino à essayer](/docs/software/arduino/exemples) : le bouton équivalent pour les programmes Arduino.

@@ -17,9 +17,9 @@ Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://gi
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/capteurs#avant-de-commencer) sur la page Capteurs.
 
-Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `SteamiMicrophone` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Le driver de la bibliothèque convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La classe se crée donc sans `Steami.wire()`.
+Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `SteamiMicrophone` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Le driver de la bibliothèque convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](../exemples/imp34dt05.md#le-driver-en-bref) de la page IMP34DT05). La classe se crée donc sans `Steami.wire()`.
 
-Si la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation)).
+Si la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../installation.md)).
 
 Sur cette page :
 
@@ -45,9 +45,9 @@ Sur cette page :
 
 Ce programme est un sonomètre : à chaque fenêtre de 200 ms, il écrit le niveau sonore estimé sur le moniteur série, dans une ligne comme `Niveau : 52.3 dB SPL`, et l'affiche sur l'écran, en grands chiffres, sous le titre `Son`, avec une jauge ronde de 30 à 100 dB SPL. Sans mesure, l'écran écrit `--` à la place du nombre. L'écran est démarré avant le microphone (voir [Afficher le niveau sur l'écran](#afficher-le-niveau-sur-lécran)). Si le microphone n'envoie aucun son, le programme écrit `Microphone non détecté`, après le message de la bibliothèque décrit plus bas, et s'arrête.
 
-La bibliothèque a aussi son exemple, **STeaMi → STEAMI_BOARD → Microphone** : il écrit cinq fois par seconde le niveau sonore estimé, le plus fort échantillon et, quand le son est assez fort, la fréquence dominante. La page [Exemples STEAMI_BOARD](../exemples/steami-board#microphone) le montre, l'explique et l'envoie sur la carte.
+La bibliothèque a aussi son exemple, **STeaMi → STEAMI_BOARD → Microphone** : il écrit cinq fois par seconde le niveau sonore estimé, le plus fort échantillon et, quand le son est assez fort, la fréquence dominante. La page [Exemples STEAMI_BOARD](../exemples/steami-board.md#microphone) le montre, l'explique et l'envoie sur la carte.
 
-Comme les autres classes (voir [La forme commune](../carte#la-forme-commune)), déclarer un objet `SteamiMicrophone` ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone ; il tourne ensuite en continu, jusqu'à `end()`. `chip()` renvoie `"IMP34DT05"`. Tous les objets `SteamiMicrophone` d'un programme lisent le même flot, celui du driver partagé (voir [Avec le driver IMP34DT05](#avec-le-driver-imp34dt05)).
+Comme les autres classes (voir [La forme commune](../carte.md#la-forme-commune)), déclarer un objet `SteamiMicrophone` ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone ; il tourne ensuite en continu, jusqu'à `end()`. `chip()` renvoie `"IMP34DT05"`. Tous les objets `SteamiMicrophone` d'un programme lisent le même flot, celui du driver partagé (voir [Avec le driver IMP34DT05](#avec-le-driver-imp34dt05)).
 
 Si le microphone n'envoie aucun son, `begin()` renvoie `false`, `error()` renvoie `"no answer"`, et la bibliothèque écrit une fois sur le moniteur série `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `NAN` (affiché `nan`), 0 ou `false`. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/steami_board/README.md`}>README de la bibliothèque <code>steami_board</code></a> décrit toute l'API de `SteamiMicrophone`, en anglais.
 
@@ -97,7 +97,7 @@ C'est une **estimation**, pas une mesure de sonomètre :
 - la sensibilité varie d'un microphone à l'autre : sans [calibration](#le-décalage-et-la-calibration), la valeur absolue peut s'écarter de celle d'un sonomètre ;
 - le niveau n'est **pas pondéré** (pondération Z) : un sonomètre réglé en dB(A) atténue les sons graves comme l'oreille, la classe ne le fait pas. Un grondement grave, comme celui d'une ventilation, lit donc plus fort que sur le sonomètre.
 
-Mesuré sur une V1c, sans étalonnage, avec les exemples [Microphone](../exemples/steami-board#microphone) et [ScreenSoundLevel](../exemples/steami-board#screensoundlevel) : une pièce calme, carte posée à côté d'un ordinateur allumé, lit entre 50 et 55 dB SPL, soit −50 à −45 dBFS au volume par défaut. Le niveau d'une pièce « calme » dépend de ce qui y fonctionne. Ces chiffres montrent l'ordre de grandeur des lectures, pas leur exactitude.
+Mesuré sur une V1c, sans étalonnage, avec les exemples [Microphone](../exemples/steami-board.md#microphone) et [ScreenSoundLevel](../exemples/steami-board.md#screensoundlevel) : une pièce calme, carte posée à côté d'un ordinateur allumé, lit entre 50 et 55 dB SPL, soit −50 à −45 dBFS au volume par défaut. Le niveau d'une pièce « calme » dépend de ce qui y fonctionne. Ces chiffres montrent l'ordre de grandeur des lectures, pas leur exactitude.
 
 Sur une V1c, un étalonnage fait le 2 décembre 2026 a pris pour référence le sonomètre d'un téléphone, réglé en dB(A) et posé à côté du microphone. La source était un bruit blanc filtré en bande de tiers d'octave autour de 1 kHz, joué par un haut-parleur : dans cette bande, la pondération A change le niveau de moins de 1 dB, et les dB(A) du sonomètre se comparent donc aux dB SPL non pondérés de la carte. Avant l'étalonnage, la carte lisait de 86,5 à 86,8 dB SPL pour 82,5 dB(A) au sonomètre : elle surestimait le niveau d'environ 4 dB. Un décalage de −3,95 dB, l'écart entre la référence et la moyenne mesurée pendant l'étalonnage, a été enregistré comme [calibration `mi`](#le-décalage-et-la-calibration). À la vérification, après relecture de la zone de configuration, la carte lisait 82,2 dB SPL pour 82,5 dB(A).
 
@@ -124,7 +124,7 @@ Ce programme compte les claquements de mains, avec une fenêtre de 20 ms :
 
 <EssayerExemple id="microphone/claquements" source="sample" />
 
-Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `isLoud(80)`. L'exemple **STeaMi → IM34DT05 → ClapDetector** fait de même avec le driver, et allume ou éteint la LED (voir [ClapDetector](../exemples/imp34dt05#clapdetector)).
+Un son compte une seule fois, au moment où le niveau passe au-dessus du seuil. Si la pièce est bruyante, ou si chaque claquement compte double, monter le seuil : `isLoud(80)`. L'exemple **STeaMi → IM34DT05 → ClapDetector** fait de même avec le driver, et allume ou éteint la LED (voir [ClapDetector](../exemples/imp34dt05.md#clapdetector)).
 
 ### Le volume
 
@@ -134,7 +134,7 @@ La formule du niveau tient compte du volume : changer le volume ne change pas, e
 
 ### Le décalage et la calibration
 
-Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au démarrage du microphone, par `begin()` ou par le driver partagé, comme les autres calibrations (voir [Calibrations](../carte#calibrations)), et vaut pour tous les objets `SteamiMicrophone`. L'exemple **STeaMi → STEAMI_CONFIG → calibrate_microphone** la mesure et l'enregistre : voir [calibrate_microphone](../exemples/steami-config#calibrate_microphone).
+Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au démarrage du microphone, par `begin()` ou par le driver partagé, comme les autres calibrations (voir [Calibrations](../carte.md#calibrations)), et vaut pour tous les objets `SteamiMicrophone`. L'exemple **STeaMi → STEAMI_CONFIG → calibrate_microphone** la mesure et l'enregistre : voir [calibrate_microphone](../exemples/steami-config.md#calibrate_microphone).
 
 `micro.setOffset(-3)` ajoute en plus un décalage, en dB, à chaque `read()` de cet objet, par-dessus la calibration enregistrée ; `offset()` le renvoie. Ce décalage reste en mémoire vive : rien n'est enregistré, et il se perd au redémarrage de la carte. `dbfs()` et `peak()` ne tiennent compte d'aucun décalage.
 
@@ -142,7 +142,7 @@ Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous 
 
 ## Afficher le niveau sur l'écran
 
-Le programme du haut de la page affiche le niveau sur une jauge ronde, de 30 à 100 dB SPL, la plage de lecture au volume par défaut, avec une fenêtre de 200 ms. L'exemple **STeaMi → STEAMI_BOARD → ScreenSoundLevel** de la bibliothèque fait de même, et passe la jauge au rouge au-dessus de 85 dB : voir [ScreenSoundLevel](../exemples/steami-board#screensoundlevel), avec ses photos. Les fonctions de dessin sont décrites sur la page [Écran](../ecran).
+Le programme du haut de la page affiche le niveau sur une jauge ronde, de 30 à 100 dB SPL, la plage de lecture au volume par défaut, avec une fenêtre de 200 ms. L'exemple **STeaMi → STEAMI_BOARD → ScreenSoundLevel** de la bibliothèque fait de même, et passe la jauge au rouge au-dessus de 85 dB : voir [ScreenSoundLevel](../exemples/steami-board.md#screensoundlevel), avec ses photos. Les fonctions de dessin sont décrites sur la page [Écran](../ecran.md).
 
 Dans ces deux programmes, l'écran est démarré au tout début de `setup()`, avant le microphone. Sur une V1c, l'image de l'écran demande 115 200 octets d'un seul tenant, pris dans la mémoire libre au moment de `begin()` : ce bloc s'obtient plus facilement tant que rien d'autre n'a été réservé. Quand il manque, la bibliothèque écrit `[STeaMi] SteamiScreen: not enough RAM for the colour screen (115200 bytes in one block). Call screen.begin() first in setup(). (E31)`. Garder cet ordre, l'écran d'abord, dans un programme qui utilise les deux ; le microphone, lui, ne prend pas sa mémoire à ce moment-là (voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt)).
 
@@ -156,7 +156,7 @@ Dans ces deux programmes, l'écran est démarré au tout début de `setup()`, av
 
 `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `NAN` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalages compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit l'appel. Le calcul prend environ 5 Ko sur la pile pendant l'appel (les 512 échantillons et deux tableaux de 512 nombres à virgule), puis les rend.
 
-La fréquence est mesurée d'après l'horloge du microphone, tirée de l'oscillateur interne du STM32WB55 : d'après le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md`}>README du driver</a>, l'erreur absolue peut atteindre 1 % environ. Une voix ou un bruit n'a pas de fréquence unique : la valeur saute alors d'une composante à l'autre. Pour un son joué sous 2 kHz, le buzzer de la carte fait surtout entendre une harmonique proche de 3 kHz : l'exemple [BuzzerSelfTest](../exemples/imp34dt05#buzzerselftest) joue donc de 2 à 4 kHz.
+La fréquence est mesurée d'après l'horloge du microphone, tirée de l'oscillateur interne du STM32WB55 : d'après le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md`}>README du driver</a>, l'erreur absolue peut atteindre 1 % environ. Une voix ou un bruit n'a pas de fréquence unique : la valeur saute alors d'une composante à l'autre. Pour un son joué sous 2 kHz, le buzzer de la carte fait surtout entendre une harmonique proche de 3 kHz : l'exemple [BuzzerSelfTest](../exemples/imp34dt05.md#buzzerselftest) joue donc de 2 à 4 kHz.
 
 ## Les échantillons
 
@@ -180,7 +180,7 @@ Un microphone qui n'envoie aucun son donne le message `E10` (voir plus haut) : l
 
 `end()` arrête le microphone et libère SAI1, son canal DMA et les broches. L'objet revient à son état de départ, `SteamiStatus::NOT_STARTED` : sa lecture suivante redémarre le microphone. Pendant l'arrêt, les autres objets `SteamiMicrophone` lisent `NAN`, 0 ou `false`, jusqu'à leur propre `begin()`, ou jusqu'à ce qu'un autre objet, ou `steamiImp34dt05()`, redémarre le microphone : ils lisent alors de nouveau le flot partagé. `Steami.end()` arrête aussi le microphone et remet à 0 le décalage de la calibration `mi` ; `Steami.begin()` ne le redémarre pas : seul `micro.begin()`, ou la lecture d'un objet resté dans l'état `SteamiStatus::NOT_STARTED`, le redémarre.
 
-Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend environ 17 % du processeur tant que le microphone tourne (voir [Le driver en bref](../exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La bibliothèque définit `DMA1_Channel1_IRQHandler()` dans tout croquis qui l'utilise : un croquis ou une autre bibliothèque qui définit cette fonction obtient une erreur `multiple definition` à l'édition des liens. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md#limitations`}>README du driver</a> donne l'option `-DSTEAMI_IMP34DT05_NO_DMA_IRQ_HANDLER` qui retire celle de la bibliothèque.
+Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend environ 17 % du processeur tant que le microphone tourne (voir [Le driver en bref](../exemples/imp34dt05.md#le-driver-en-bref) de la page IMP34DT05). La bibliothèque définit `DMA1_Channel1_IRQHandler()` dans tout croquis qui l'utilise : un croquis ou une autre bibliothèque qui définit cette fonction obtient une erreur `multiple definition` à l'édition des liens. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md#limitations`}>README du driver</a> donne l'option `-DSTEAMI_IMP34DT05_NO_DMA_IRQ_HANDLER` qui retire celle de la bibliothèque.
 
 ## Avec le driver IMP34DT05
 
@@ -220,8 +220,8 @@ Le programme appelle `steamiImp34dt05()` dans `setup()`. Si cette fonction renvo
 
 Dans l'Arduino IDE, les exemples du driver sont rangés dans **STeaMi → IM34DT05**, sans le P, pour des raisons historiques : un indicateur de niveau sonore (**SoundLevel**), un détecteur de claquements de mains qui allume ou éteint la LED (**ClapDetector**) et un accordeur (**FrequencyMeter**). Trois autres croquis viennent du dépôt arduino-steami-sample : un test où la carte écoute son propre buzzer (**BuzzerSelfTest**), un relevé du niveau dans un fichier du disque USB (**SoundLogger**) et un détecteur de voix (**VoiceActivityDetector**).
 
-Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05), qui expliquent aussi la conversion du son et son coût pour le processeur.
+Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05.md), qui expliquent aussi la conversion du son et son coût pour le processeur.
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/microphone) et [en blocs](../../blocs/capteurs/microphone).
+- La même page [en MicroPython](../../micropython/capteurs/microphone.md) et [en blocs](../../blocs/capteurs/microphone.md).

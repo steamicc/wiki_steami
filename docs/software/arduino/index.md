@@ -144,21 +144,21 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 
 ## Les autres pages de la section
 
-- [Programmer sans installation](./outils/codespace) : compiler et téléverser un croquis depuis le navigateur, avec un GitHub Codespace.
-- [Reconnaître la carte](./carte) : savoir si le croquis tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
-- [Communication](./communication) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
-- [Stockage](./stockage) : garder des données dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
-- [Éditeurs et outils](./outils/) : écrire un croquis et le téléverser avec l'Arduino IDE, PlatformIO ou un Codespace.
-- [Mémoire, timers et veille](./avance) : ce qui sert quand un croquis grossit.
-- [Conventions API des drivers](./conventions) : les règles de nommage communes aux drivers, reprises de MicroPython.
-- [Développer les drivers](./contribuer) : modifier les drivers ou en écrire de nouveaux, avec PlatformIO.
+- [Programmer sans installation](./outils/codespace.md) : compiler et téléverser un croquis depuis le navigateur, avec un GitHub Codespace.
+- [Reconnaître la carte](./carte.md) : savoir si le croquis tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
+- [Communication](./communication/index.md) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
+- [Stockage](./stockage.md) : garder des données dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
+- [Éditeurs et outils](./outils/index.md) : écrire un croquis et le téléverser avec l'Arduino IDE, PlatformIO ou un Codespace.
+- [Mémoire, timers et veille](./avance.md) : ce qui sert quand un croquis grossit.
+- [Conventions API des drivers](./conventions.md) : les règles de nommage communes aux drivers, reprises de MicroPython.
+- [Développer les drivers](./contribuer.md) : modifier les drivers ou en écrire de nouveaux, avec PlatformIO.
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/) et [en blocs](../blocs/).
+- La même page [en MicroPython](../micropython/index.md) et [en blocs](../blocs/index.md).
 - [Premiers pas](../../premiers-pas.md) : choisir un parcours
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
-- [Drivers](./drivers) : l'état du support, composant par composant
+- [Drivers](./drivers.md) : l'état du support, composant par composant
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino
 - [Documentation Arduino](https://docs.arduino.cc/) : référence du langage et de l'IDE
 - [Tutoriels STM32duino](https://stm32python.gitlab.io/fr/docs/Stm32duino/) : exercices et ressources

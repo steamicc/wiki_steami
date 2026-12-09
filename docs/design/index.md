@@ -72,21 +72,21 @@ Les exigences sont regroupées par domaine fonctionnel. Chaque domaine présente
 - Les **exigences** (identifiées FCT-xx, ENV-xx, PHY-xx) sous forme de tableau
 - Les **choix de conception** qui répondent à ces exigences
 - La **traçabilité** entre exigences et implémentation
-- Des **liens croisés** vers les pages [Matériel](../hardware/), [Brochage détaillé](../hardware/pin-mapping/) et [Composants](../hardware/components/)
+- Des **liens croisés** vers les pages [Matériel](../hardware/index.md), [Brochage détaillé](../hardware/pin-mapping/index.md) et [Composants](../hardware/components/index.md)
 
 ## Domaines
 
-| Domaine                                   | Exigences                        | Blocs fonctionnels                                                    |
-| ----------------------------------------- | -------------------------------- | --------------------------------------------------------------------- |
-| [Alimentation](./power)                   | FCT-01 à FCT-09                  | Batterie, chargeur, jauge, convertisseurs                             |
-| [Interface utilisateur](./user-interface) | FCT-10 à FCT-27                  | Écran, LEDs, boutons, buzzer                                          |
-| [Communication](./communication)          | FCT-28 à FCT-34                  | Bluetooth, radio, flash                                               |
-| [MCU et stockage](./mcu-storage)          | FCT-35 à FCT-39                  | STM32WB55, mémoire                                                    |
-| [Capteurs](./sensors)                     | FCT-40 à FCT-54                  | Capteurs internes (7 sur V1a et V1b, 5 sur V1c), connecteurs externes |
-| [Service et USB](./service-usb)           | FCT-55 à FCT-64                  | SWD, DAPLink, USB                                                     |
-| [Contraintes](./constraints)              | ENV-01 à ENV-05, PHY-01 à PHY-03 | Environnement, mécanique                                              |
+| Domaine                                      | Exigences                        | Blocs fonctionnels                                                    |
+| -------------------------------------------- | -------------------------------- | --------------------------------------------------------------------- |
+| [Alimentation](./power.md)                   | FCT-01 à FCT-09                  | Batterie, chargeur, jauge, convertisseurs                             |
+| [Interface utilisateur](./user-interface.md) | FCT-10 à FCT-27                  | Écran, LEDs, boutons, buzzer                                          |
+| [Communication](./communication.md)          | FCT-28 à FCT-34                  | Bluetooth, radio, flash                                               |
+| [MCU et stockage](./mcu-storage.md)          | FCT-35 à FCT-39                  | STM32WB55, mémoire                                                    |
+| [Capteurs](./sensors.md)                     | FCT-40 à FCT-54                  | Capteurs internes (7 sur V1a et V1b, 5 sur V1c), connecteurs externes |
+| [Service et USB](./service-usb.md)           | FCT-55 à FCT-64                  | SWD, DAPLink, USB                                                     |
+| [Contraintes](./constraints.md)              | ENV-01 à ENV-05, PHY-01 à PHY-03 | Environnement, mécanique                                              |
 
 ## Voir aussi
 
-- [Matériel](../hardware/) : description du matériel
-- [Schémas](../hardware/schematic) : fichiers Altium et PDF
+- [Matériel](../hardware/index.md) : description du matériel
+- [Schémas](../hardware/schematic.md) : fichiers Altium et PDF

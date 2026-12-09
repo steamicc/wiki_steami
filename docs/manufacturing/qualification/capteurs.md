@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # 8. Capteurs
 
-**Ce que le test vérifie** : chaque capteur donne des mesures dans une plage plausible pour une carte posée à plat, immobile, à température ambiante. Ces tests suivent le [test du bus I2C](./i2c), qui a déjà vérifié la présence et l'identifiant de chaque puce. Pour quelques mesures, l'opérateur confirme en plus que la valeur affichée lui paraît juste.
+**Ce que le test vérifie** : chaque capteur donne des mesures dans une plage plausible pour une carte posée à plat, immobile, à température ambiante. Ces tests suivent le [test du bus I2C](./i2c.md), qui a déjà vérifié la présence et l'identifiant de chaque puce. Pour quelques mesures, l'opérateur confirme en plus que la valeur affichée lui paraît juste.
 
 Sur cette page :
 
@@ -66,7 +66,7 @@ Les plages sont celles des scénarios de [`tests/scenarios`](https://github.com/
 | Carte (`steami_board`)                        | `Steami.begin()` reconnaît une V1c ; la température vient du BME280 et vaut de 0 à 50 °C ; pas de capteur de lumière ; batterie de 3,0 à 4,4 V            | (aucune)                                                                                         |
 | Températures (`board_temperature_comparison`) | BME280 de 5 à 50 °C, LIS2MDL et ISM330DL de -40 à 85 °C ; écart sous 2 °C une fois les décalages alignés sur le BME280                                    | Les températures lues sont-elles cohérentes entre elles et avec l'ambiance ?                     |
 
-Le scénario `steami_board` contient aussi des tests de boutons, décrits dans [Boutons](./boutons).
+Le scénario `steami_board` contient aussi des tests de boutons, décrits dans [Boutons](./boutons.md).
 
 </Release>
 <Release releases="v1a v1b">

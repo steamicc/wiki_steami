@@ -29,11 +29,11 @@ L'exemple affiche, deux fois par seconde, une jauge de 20 caractères suivie de 
 
 `is_near()` vaut `True` quand une cible est à moins de 100 mm ; `is_near(50)` change ce seuil, en millimètres. Il vaut `False` quand le capteur ne voit pas de cible ou ne répond pas. Comme pour `Distance`, chaque appel fait sa propre mesure : la valeur affichée et le mot `near` viennent de deux mesures.
 
-Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son pilote (voir [Lumière, couleur et gestes](./lumiere#avec-le-pilote-apds-9960)). L'exemple [`proximity.py`](../exemples/steami-board#proximity) est aussi décrit dans la section « Exemples à essayer ».
+Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son pilote (voir [Lumière, couleur et gestes](./lumiere.md#avec-le-pilote-apds-9960)). L'exemple [`proximity.py`](../exemples/steami-board.md#proximity) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote VL53L1X
 
-Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)).
+Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](./index.md#aller-plus-loin--les-pilotes)).
 
 ```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/distance.py
 
@@ -41,13 +41,13 @@ Le programme de cette section vient des exemples de la bibliothèque (voir [Alle
 
 `read()` renvoie la distance en millimètres ; ce programme l'affiche en continu. Les autres exemples, ceux du pilote et ceux du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), réagissent à cette distance :
 
-- [`proximity_alert.py`](../exemples/vl53l1x#proximityalarm) fait sonner le buzzer quand un objet s'approche ;
-- [`parking_sensor.py`](../exemples/vl53l1x#parkingsensor) bipe de plus en plus vite quand un objet s'approche, comme un radar de recul : une pause de 700 ms entre deux bips à 200 mm, de 10 ms à 10 mm, et le silence au-delà de 200 mm. C'est l'équivalent du croquis Arduino [ParkingSensor](../../arduino/exemples/vl53l1x#parkingsensor) ;
-- [`object_counter.py`](../exemples/vl53l1x#objectcounter) compte les objets qui passent devant le capteur. Il mesure d'abord le fond pendant une seconde environ, champ de vision dégagé, puis compte chaque passage plus proche que ce fond d'au moins 50 mm ; un fond à 50 mm ou moins, ou sans mesure, l'arrête avec un message. C'est l'équivalent du croquis Arduino [ObjectCounter](../../arduino/exemples/vl53l1x#objectcounter) ;
-- [`gesture_detection.py`](../exemples/vl53l1x#gesturedetection) allume ou éteint la LED bleue quand une main passe vite devant le capteur : plus près que 150 mm, puis au-delà de 250 mm en 600 ms au plus. Une main qui reste devant le capteur ne change rien. C'est l'équivalent du croquis Arduino [GestureDetection](../../arduino/exemples/vl53l1x#gesturedetection).
+- [`proximity_alert.py`](../exemples/vl53l1x.md#proximityalarm) fait sonner le buzzer quand un objet s'approche ;
+- [`parking_sensor.py`](../exemples/vl53l1x.md#parkingsensor) bipe de plus en plus vite quand un objet s'approche, comme un radar de recul : une pause de 700 ms entre deux bips à 200 mm, de 10 ms à 10 mm, et le silence au-delà de 200 mm. C'est l'équivalent du croquis Arduino [ParkingSensor](../../arduino/exemples/vl53l1x.md#parkingsensor) ;
+- [`object_counter.py`](../exemples/vl53l1x.md#objectcounter) compte les objets qui passent devant le capteur. Il mesure d'abord le fond pendant une seconde environ, champ de vision dégagé, puis compte chaque passage plus proche que ce fond d'au moins 50 mm ; un fond à 50 mm ou moins, ou sans mesure, l'arrête avec un message. C'est l'équivalent du croquis Arduino [ObjectCounter](../../arduino/exemples/vl53l1x.md#objectcounter) ;
+- [`gesture_detection.py`](../exemples/vl53l1x.md#gesturedetection) allume ou éteint la LED bleue quand une main passe vite devant le capteur : plus près que 150 mm, puis au-delà de 250 mm en 600 ms au plus. Une main qui reste devant le capteur ne change rien. C'est l'équivalent du croquis Arduino [GestureDetection](../../arduino/exemples/vl53l1x.md#gesturedetection).
 
-Exemples à essayer sur la carte : [Exemples VL53L1X](../exemples/vl53l1x).
+Exemples à essayer sur la carte : [Exemples VL53L1X](../exemples/vl53l1x.md).
 
 ## Voir aussi
 
-- La même page [en Arduino](../../arduino/capteurs/distance) et [en blocs](../../blocs/capteurs/distance).
+- La même page [en Arduino](../../arduino/capteurs/distance.md) et [en blocs](../../blocs/capteurs/distance.md).

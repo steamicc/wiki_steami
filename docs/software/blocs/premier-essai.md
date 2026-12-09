@@ -6,7 +6,7 @@ description: Assembler un premier programme en blocs, le téléverser sur la car
 
 # Premier essai pas à pas
 
-Ce premier programme affiche la température sur l'écran de la carte et l'écrit dans la console, une fois par seconde. Le premier essai [en MicroPython](../micropython/premier-essai) et [en Arduino](../arduino/premier-essai) mesure lui aussi la température, avec le même capteur.
+Ce premier programme affiche la température sur l'écran de la carte et l'écrit dans la console, une fois par seconde. Le premier essai [en MicroPython](../micropython/premier-essai.md) et [en Arduino](../arduino/premier-essai.md) mesure lui aussi la température, avec le même capteur.
 
 ## Ce qu'il faut
 
@@ -14,7 +14,7 @@ Ce premier programme affiche la température sur l'écran de la carte et l'écri
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
 - un ordinateur avec **Chrome** ou **Edge**, et la page [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Avec un autre navigateur, voir [Sans Chrome ni Edge](#sans-chrome-ni-edge).
 
-Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
+Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
 ## 1. Brancher la carte
 
@@ -47,7 +47,7 @@ Cliquer sur **Téléverser**, en haut. La première fois, le navigateur ouvre un
 
 ![Fenêtre du navigateur « vittascience.steami.cc tente de se connecter à un port de série » : la liste contient STeaMi CMSIS-DAP (ttyACM0, ici sous Linux), avec les boutons Annuler et Connexion](/img/software/blocs/choix-port.png)
 
-Si la carte n'a pas encore MicroPython, ou une version ancienne, le site propose de l'installer : voir [Installation](./installation).
+Si la carte n'a pas encore MicroPython, ou une version ancienne, le site propose de l'installer : voir [Installation](./installation.md).
 
 La console affiche « Programme python envoyé avec succès dans la carte ! », puis l'écran de la carte montre la température :
 
@@ -63,7 +63,7 @@ La console, sous l'espace de travail, montre ce que le programme écrit :
 25.22
 ```
 
-Le programme envoyé à la carte est du MicroPython, visible dans l'onglet MicroPython ci-dessus. Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code).
+Le programme envoyé à la carte est du MicroPython, visible dans l'onglet MicroPython ci-dessus. Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](./outils/index.md#les-modes-blocs-mixte-et-code).
 
 ## 5. Arrêter le programme
 
@@ -83,15 +83,15 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 
 ## En cas de problème
 
-- **Le navigateur ne propose aucun appareil** : vérifier le câble (certains ne font que charger) et le navigateur (Chrome ou Edge). Sous Linux, voir [Linux : règles udev](../linux-udev).
+- **Le navigateur ne propose aucun appareil** : vérifier le câble (certains ne font que charger) et le navigateur (Chrome ou Edge). Sous Linux, voir [Linux : règles udev](../linux-udev.md).
 - **La console dit que la carte ne répond pas** : un autre logiciel (Thonny, mpremote, un autre onglet) utilise peut-être déjà la carte. Le fermer, appuyer sur le bouton Reset de la carte et recommencer.
 - **Rien ne change sur l'écran** : vérifier que le programme contient **actualiser l'écran** après les blocs qui dessinent.
 
 ## Sans Chrome ni Edge
 
-Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](./outils/#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny) ou [mpremote](../micropython/outils/mpremote).
+Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](./outils/index.md#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny.md) ou [mpremote](../micropython/outils/mpremote.md).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/premier-essai) et [en Arduino](../arduino/premier-essai).
-- [Écran](./ecran) : tous les blocs d'affichage.
+- La même page [en MicroPython](../micropython/premier-essai.md) et [en Arduino](../arduino/premier-essai.md).
+- [Écran](./ecran.md) : tous les blocs d'affichage.

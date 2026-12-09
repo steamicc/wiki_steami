@@ -7,7 +7,7 @@ import ReleaseTabs, { Release, ReleaseSelector, ReleaseValue } from '@site/src/c
 
 # Interface utilisateur
 
-Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 <ReleaseSelector />
 
@@ -66,7 +66,7 @@ L'écran OLED rond blanc 128x128 pixels offre un affichage auto-émissif, sans r
 - **Interface** : SPI1 (bus interne)
 - **Connecteur** : FFC/FPC 24 positions, pas 0.50 mm (Molex 52435-2471)
 
-Le SSD1327 ne fait pas partie des contrôleurs listés par l'exigence FCT-16 : c'est un écart documenté dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Le SSD1327 ne fait pas partie des contrôleurs listés par l'exigence FCT-16 : c'est un écart documenté dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 </Release>
 <Release releases="v1c">
@@ -79,12 +79,12 @@ L'écran TFT rond 240x240 pixels affiche en couleur, avec un rétro-éclairage L
 - **Interface** : SPI1 (bus interne)
 - **Connecteur** : FFC/FPC 18 positions (F32R-1A7H1-11018)
 
-Le GC9A01 ne fait pas partie des contrôleurs listés par l'exigence FCT-16 : c'est un écart documenté dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Le GC9A01 ne fait pas partie des contrôleurs listés par l'exigence FCT-16 : c'est un écart documenté dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 </Release>
 </ReleaseTabs>
 
-Le détail par release est donné dans la page [Écran](../hardware/main-components/display).
+Le détail par release est donné dans la page [Écran](../hardware/main-components/display.md).
 
 **Signaux SPI de l'écran (identiques pour les trois releases) :**
 
@@ -116,7 +116,7 @@ Le détail par release est donné dans la page [Écran](../hardware/main-compone
 | LED_FLASH   | LED_COM_GRN       | PB1           |
 | LED_DAPLINK | LED_DAP_BLUE      | PA6           |
 
-Seuls les repères sérigraphiés des LEDs changent entre les releases (LED2 à LED7 sur les premières cartes) ; leur câblage est identique (voir [Révisions](../hardware/revisions#leds)).
+Seuls les repères sérigraphiés des LEDs changent entre les releases (LED2 à LED7 sur les premières cartes) ; leur câblage est identique (voir [Révisions](../hardware/revisions.md#leds)).
 
 ### Boutons de contrôle (FP9)
 
@@ -175,9 +175,9 @@ Un buzzer piézo permet la génération de sons. Il est alimenté en +3V3 par R6
 
 ## Voir aussi
 
-- [Matériel](../hardware/)
-- [Révisions de la carte](../hardware/revisions)
-- [Écran](../hardware/main-components/display)
-- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping : LEDs](../hardware/pin-mapping/leds)
-- [Pin Mapping : Boutons](../hardware/pin-mapping/buttons)
+- [Matériel](../hardware/index.md)
+- [Révisions de la carte](../hardware/revisions.md)
+- [Écran](../hardware/main-components/display.md)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)
+- [Pin Mapping : LEDs](../hardware/pin-mapping/leds.md)
+- [Pin Mapping : Boutons](../hardware/pin-mapping/buttons.md)

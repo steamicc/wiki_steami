@@ -15,9 +15,9 @@ L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte
 
 `steami.Screen` offre toute l'interface de la bibliothèque [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : des formes et du texte en pixels, et des widgets qui se placent seuls sur l'écran rond (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages). Les drivers `ssd1327` et `gc9a01`, présentés [en fin de page](#avec-les-drivers-ssd1327-et-gc9a01), ne servent que pour ce que la classe n'offre pas.
 
-Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Installer MicroPython, si la carte le demande](./premier-essai#3-installer-micropython-si-la-carte-le-demande)). Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
+Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Installer MicroPython, si la carte le demande](./premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
 
-Les exemples de la bibliothèque `steami_screen` sont expliqués un par un sur la page [Exemples STEAMI_SCREEN](./exemples/steami-screen), avec un bouton pour les essayer sur la carte.
+Les exemples de la bibliothèque `steami_screen` sont expliqués un par un sur la page [Exemples STEAMI_SCREEN](./exemples/steami-screen.md), avec un bouton pour les essayer sur la carte.
 
 Sur cette page :
 
@@ -115,7 +115,7 @@ Les fonctions de dessin, en pixels réels :
 
 La couleur est facultative : blanc par défaut. L'écran est rond : les coins de l'image ne s'affichent pas.
 
-L'exemple [drawing_demo.py](./exemples/steami-screen#drawing) dessine la même scène que l'exemple Arduino Drawing, placée à partir de `center` et de `radius` : le bord de l'écran, deux arcs de jauge (`arc()`), un texte accentué, des rectangles, un disque, un triangle plein (`triangle()`) et un segment. La console affiche toutes les deux secondes la durée de `show()`.
+L'exemple [drawing_demo.py](./exemples/steami-screen.md#drawing) dessine la même scène que l'exemple Arduino Drawing, placée à partir de `center` et de `radius` : le bord de l'écran, deux arcs de jauge (`arc()`), un texte accentué, des rectangles, un disque, un triangle plein (`triangle()`) et un segment. La console affiche toutes les deux secondes la durée de `show()`.
 
 ## Le texte
 
@@ -268,14 +268,14 @@ Les widgets calculent leur place à partir de la taille de l'écran : le même a
 </Release>
 </ReleaseTabs>
 
-Ce programme affiche la température de la carte, lue par `steami.Temperature` (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b), avec une barre qui se remplit jusqu'à 40 °C. Il est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen#screentemperature).
+Ce programme affiche la température de la carte, lue par `steami.Temperature` (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b), avec une barre qui se remplit jusqu'à 40 °C. Il est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen.md#screentemperature).
 
 - `title(texte)` écrit une ligne en haut, en gris (`GRAY`) par défaut ;
 - `subtitle(ligne1, ligne2, …)` écrit une ou plusieurs lignes en bas, en gris foncé (`DARK`) par défaut ;
 - `value(v, unit=…, label=…)` écrit une valeur en grands chiffres blancs, avec son unité en dessous et une étiquette en petites lettres au-dessus. Un `float` qui vaut `nan` ou qui est trop grand s'écrit `--`. `at="W"` ou `at="E"` place la valeur à gauche ou à droite, pour en afficher deux côte à côte ; `scale` (2 par défaut) règle la taille des chiffres ; sur une V1c, elle diminue d'elle-même quand la valeur est trop large ;
 - `bar(v, max_val=100)` trace une barre horizontale sous le centre, remplie de la gauche en proportion de `v / max_val`, vide pour `nan` ou une valeur négative. `y_offset`, en pixels de l'écran de 128, la déplace vers le bas, ou vers le haut s'il est négatif.
 
-D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-screen#screenhelloworld), un compteur, [station_env.py](./exemples/steami-screen#station-env), une station de température, d'humidité et de pression, et [battery_demo.py](./exemples/steami-screen#screenbattery), la charge de la batterie en % avec une barre verte et la tension en mV, lues par `steami.Battery`.
+D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-screen.md#screenhelloworld), un compteur, [station_env.py](./exemples/steami-screen.md#station-env), une station de température, d'humidité et de pression, et [battery_demo.py](./exemples/steami-screen.md#screenbattery), la charge de la batterie en % avec une barre verte et la tension en mV, lues par `steami.Battery`.
 
 ### Jauge
 
@@ -302,7 +302,7 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 
 `gauge(v, min_val=0, max_val=100)` trace un anneau de 270° près du bord, ouvert en bas, sur un fond gris foncé. Il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, en proportion de `v` entre `min_val` et `max_val`, et les deux bornes s'écrivent en petits chiffres à ses deux bouts. Une valeur hors des bornes est ramenée à la plus proche, et `nan` laisse l'anneau vide. `arc_width` règle l'épaisseur de l'anneau, en pixels réels.
 
-`gauge()` n'écrit ni la valeur ni son unité : appeler `value()` et `title()` après lui, pour que le texte passe par-dessus l'anneau. L'exemple [gauge_demo.py](./exemples/steami-screen#screengauge) change la couleur et l'épaisseur de la jauge selon la distance. L'exemple [sound_level_demo.py](./exemples/steami-screen#screensoundlevel) fait de la jauge un sonomètre, avec la classe `Microphone` (voir [Microphone](./capteurs/microphone)) : l'anneau va de 30 à 100 dB et passe au rouge au-dessus de 85 dB.
+`gauge()` n'écrit ni la valeur ni son unité : appeler `value()` et `title()` après lui, pour que le texte passe par-dessus l'anneau. L'exemple [gauge_demo.py](./exemples/steami-screen.md#screengauge) change la couleur et l'épaisseur de la jauge selon la distance. L'exemple [sound_level_demo.py](./exemples/steami-screen.md#screensoundlevel) fait de la jauge un sonomètre, avec la classe `Microphone` (voir [Microphone](./capteurs/microphone.md)) : l'anneau va de 30 à 100 dB et passe au rouge au-dessus de 85 dB.
 
 ### Graphe
 
@@ -331,7 +331,7 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 
 Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, avec le titre « Pression » et le nom du capteur en sous-titre.
 
-`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un titre court comme « Pression » reste au-dessus de cette valeur, mais un titre plus long descend pour tenir dans le cercle et la chevauche : mettre alors la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen#screengraph).
+`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un titre court comme « Pression » reste au-dessus de cette valeur, mais un titre plus long descend pour tenir dans le cercle et la chevauche : mettre alors la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](./exemples/steami-screen.md#screengraph).
 
 ### Menu
 
@@ -358,7 +358,7 @@ Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, a
 
 `menu(liste, selected=i)` écrit les éléments un par ligne, en gris ; l'élément d'indice `i` s'écrit en blanc, précédé de `>`, sur une barre gris foncé. L'écran de 128 pixels montre 6 lignes, celui de 240 en montre 5 : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
 
-Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus par `was_pressed()` de `steami.Buttons` ; au-dessus du premier élément, elle revient au dernier. L'exemple [ddap_menu.py](./exemples/steami-screen#screenmenu) fait de même en lisant le D-PAD avec le driver `MCP23009E`.
+Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus par `was_pressed()` de `steami.Buttons` ; au-dessus du premier élément, elle revient au dernier. L'exemple [ddap_menu.py](./exemples/steami-screen.md#screenmenu) fait de même en lisant le D-PAD avec le driver `MCP23009E`.
 
 ### Boussole
 
@@ -385,7 +385,7 @@ Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus
 
 `compass(cap)` dessine une rose des vents qui remplit l'écran, avec les lettres `N`, `E`, `S` et `W` et une aiguille. Le cap est la direction vers laquelle pointe le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB), en degrés comptés depuis le nord dans le sens des aiguilles d'une montre : 0° quand le haut de l'écran pointe vers le nord. C'est ce que donne `heading()` de `steami.Compass`. Toute la rose tourne pour que `N` et l'aiguille montrent le nord, et les lettres restent droites : à un cap de 90°, le haut de l'écran vers l'est, `N` est à gauche. `nan` dessine la rose sans aiguille.
 
-Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré. La calibration enregistrée dans la carte est appliquée d'elle-même ; sinon, `boussole.calibrate()` en fait une pendant 12 secondes, en tournant la carte dans toutes les directions. Dans ce programme, un appui sur MENU la lance : la console écrit « Calibration : tourner la carte dans tous les sens pendant 12 s », l'écran ne change plus pendant ce temps, puis « Calibration terminée ». Elle reste dans le driver jusqu'au prochain redémarrage, sans rien écrire dans la carte. Exemple à essayer : [compass_demo.py](./exemples/steami-screen#screencompass).
+Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré. La calibration enregistrée dans la carte est appliquée d'elle-même ; sinon, `boussole.calibrate()` en fait une pendant 12 secondes, en tournant la carte dans toutes les directions. Dans ce programme, un appui sur MENU la lance : la console écrit « Calibration : tourner la carte dans tous les sens pendant 12 s », l'écran ne change plus pendant ce temps, puis « Calibration terminée ». Elle reste dans le driver jusqu'au prochain redémarrage, sans rien écrire dans la carte. Exemple à essayer : [compass_demo.py](./exemples/steami-screen.md#screencompass).
 
 ### Montre
 
@@ -410,7 +410,7 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 </Release>
 </ReleaseTabs>
 
-`watch(heures, minutes, secondes)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes et une trotteuse. Ce programme part d'une heure écrite à la main et compte les secondes depuis son démarrage. L'exemple [watch.py](./exemples/steami-screen#screenwatch) lit à la place l'horloge interne de la carte (`machine.RTC`), qui doit avoir été mise à l'heure.
+`watch(heures, minutes, secondes)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes et une trotteuse. Ce programme part d'une heure écrite à la main et compte les secondes depuis son démarrage. L'exemple [watch.py](./exemples/steami-screen.md#screenwatch) lit à la place l'horloge interne de la carte (`machine.RTC`), qui doit avoir été mise à l'heure.
 
 ### Visages
 
@@ -433,7 +433,7 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 </Release>
 </ReleaseTabs>
 
-`face(nom)` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`LIGHT`) par défaut. Six visages sont intégrés : `"happy"`, `"sad"`, `"surprised"`, `"sleeping"`, `"angry"` et `"love"` (un cœur). Avec `compact=True`, le visage est plus petit et un peu remonté, pour laisser la place à un titre et à un sous-titre. Le programme ci-dessus est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen#screenfaces).
+`face(nom)` dessine un visage en pixel art, centré : une grille de 8 × 8 carrés pleins, gris clair (`LIGHT`) par défaut. Six visages sont intégrés : `"happy"`, `"sad"`, `"surprised"`, `"sleeping"`, `"angry"` et `"love"` (un cœur). Avec `compact=True`, le visage est plus petit et un peu remonté, pour laisser la place à un titre et à un sous-titre. Le programme ci-dessus est expliqué dans [Exemples STEAMI_SCREEN](./exemples/steami-screen.md#screenfaces).
 
 Un dessin personnel est une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche. Ce programme fait défiler les six visages intégrés, le cœur en rouge, puis un dessin personnel, `SOURIRE` : le bouton A passe au suivant, le bouton B au précédent, et la console écrit le nom de chaque visage affiché.
 
@@ -492,7 +492,7 @@ Le programme crée l'écran, remplit 16 bandes de 8 pixels de haut, une par nive
 
 Les [16 exemples du driver](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327/examples) (texte, formes, défilement, image, cube en 3D…) ne tournent que sur une V1a ou une V1b.
 
-Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327).
+Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327.md).
 
 </Release>
 <Release releases="v1c">
@@ -507,30 +507,30 @@ Exemples à essayer sur la carte : [Exemples SSD1327](./exemples/ssd1327).
 
 ![Écran rond de 240 pixels d'une V1c : Palette en titre, une grille de 16 cases numérotées de 0 à 15, du noir et des gris aux couleurs vives](/img/software/micropython/jumelles/ecran-palette-v1c.png)
 
-Créer l'objet ne touche ni aux broches ni au bus : `init()` démarre l'écran et l'efface. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `rect`, `fill_rect`, `text`, `blit`, et toutes les méthodes de `display.framebuf`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont les indices de la palette, de 0 à 15, et non des triplets : ce programme les affiche toutes. `text()` écrit avec la police de 8 × 8 pixels de `framebuf`, sans accents. `power_off()` et `power_on()` éteignent et rallument l'écran ; le rétroéclairage reste toujours allumé. Ce programme est expliqué dans [Exemples GC9A01](./exemples/gc9a01#color_palette).
+Créer l'objet ne touche ni aux broches ni au bus : `init()` démarre l'écran et l'efface. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `rect`, `fill_rect`, `text`, `blit`, et toutes les méthodes de `display.framebuf`) ; rien n'apparaît avant l'appel à `show()`. Les couleurs sont les indices de la palette, de 0 à 15, et non des triplets : ce programme les affiche toutes. `text()` écrit avec la police de 8 × 8 pixels de `framebuf`, sans accents. `power_off()` et `power_on()` éteignent et rallument l'écran ; le rétroéclairage reste toujours allumé. Ce programme est expliqué dans [Exemples GC9A01](./exemples/gc9a01.md#color_palette).
 
-Les neuf autres <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/gc9a01/examples`}>exemples du driver</a> ne tournent que sur une V1c. Ce sont les équivalents des [exemples Arduino du GC9A01](../arduino/exemples/gc9a01) :
+Les neuf autres <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/gc9a01/examples`}>exemples du driver</a> ne tournent que sur une V1c. Ce sont les équivalents des [exemples Arduino du GC9A01](../arduino/exemples/gc9a01.md) :
 
-- [framebuf_pixels.py](./exemples/gc9a01#framebuf_pixels) allume un pixel blanc au centre et quatre pixels de couleur ([framebuf_pixels](../arduino/exemples/gc9a01#framebuf_pixels) en Arduino) ;
-- [framebuf_rects.py](./exemples/gc9a01#framebuf_rects) dessine cinq carrés de couleur emboîtés ([framebuf_rects](../arduino/exemples/gc9a01#framebuf_rects)) ;
-- [framebuf_lines.py](./exemples/gc9a01#framebuf_lines) trace une étoile de segments, du rouge au bleu en passant par le magenta de la palette ([framebuf_lines](../arduino/exemples/gc9a01#framebuf_lines)) ;
-- [framebuf_text.py](./exemples/gc9a01#framebuf_text) écrit cinq mots centrés, de couleurs différentes ([framebuf_text](../arduino/exemples/gc9a01#framebuf_text)) ;
-- [invert.py](./exemples/gc9a01#invert) inverse les couleurs une seconde sur deux, avec `invert()` ([invert](../arduino/exemples/gc9a01#invert)) ;
-- [rotation.py](./exemples/gc9a01#rotation) retourne l'image de 180° toutes les deux secondes avec `rotate()`, qui envoie lui-même l'image à l'écran ([rotation](../arduino/exemples/gc9a01#rotation)) ;
-- [random_pixels.py](./exemples/gc9a01#random_pixels) ajoute à chaque image 50 pixels, de place et de couleur tirées au hasard ([random_pixels](../arduino/exemples/gc9a01#random_pixels)) ;
-- [framebuf_scroll.py](./exemples/gc9a01#framebuf_scroll) fait monter des lignes de texte sans fin avec `scroll()` ([framebuf_scroll](../arduino/exemples/gc9a01#framebuf_scroll)) ;
-- [cube-3d](./exemples/gc9a01#rotating_3d_cube) fait tourner un cube en 3D, en perspective, sur deux axes ([rotating_3d_cube](../arduino/exemples/gc9a01#rotating_3d_cube)).
+- [framebuf_pixels.py](./exemples/gc9a01.md#framebuf_pixels) allume un pixel blanc au centre et quatre pixels de couleur ([framebuf_pixels](../arduino/exemples/gc9a01.md#framebuf_pixels) en Arduino) ;
+- [framebuf_rects.py](./exemples/gc9a01.md#framebuf_rects) dessine cinq carrés de couleur emboîtés ([framebuf_rects](../arduino/exemples/gc9a01.md#framebuf_rects)) ;
+- [framebuf_lines.py](./exemples/gc9a01.md#framebuf_lines) trace une étoile de segments, du rouge au bleu en passant par le magenta de la palette ([framebuf_lines](../arduino/exemples/gc9a01.md#framebuf_lines)) ;
+- [framebuf_text.py](./exemples/gc9a01.md#framebuf_text) écrit cinq mots centrés, de couleurs différentes ([framebuf_text](../arduino/exemples/gc9a01.md#framebuf_text)) ;
+- [invert.py](./exemples/gc9a01.md#invert) inverse les couleurs une seconde sur deux, avec `invert()` ([invert](../arduino/exemples/gc9a01.md#invert)) ;
+- [rotation.py](./exemples/gc9a01.md#rotation) retourne l'image de 180° toutes les deux secondes avec `rotate()`, qui envoie lui-même l'image à l'écran ([rotation](../arduino/exemples/gc9a01.md#rotation)) ;
+- [random_pixels.py](./exemples/gc9a01.md#random_pixels) ajoute à chaque image 50 pixels, de place et de couleur tirées au hasard ([random_pixels](../arduino/exemples/gc9a01.md#random_pixels)) ;
+- [framebuf_scroll.py](./exemples/gc9a01.md#framebuf_scroll) fait monter des lignes de texte sans fin avec `scroll()` ([framebuf_scroll](../arduino/exemples/gc9a01.md#framebuf_scroll)) ;
+- [cube-3d](./exemples/gc9a01.md#rotating_3d_cube) fait tourner un cube en 3D, en perspective, sur deux axes ([rotating_3d_cube](../arduino/exemples/gc9a01.md#rotating_3d_cube)).
 
-Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01).
+Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01.md).
 
 </Release>
 </ReleaseTabs>
 
 ## Voir aussi
 
-- La même page [en Arduino](../arduino/ecran) et [en blocs](../blocs/ecran).
-- [Premier essai pas à pas](./premier-essai) : le bouton **Essayer sur la carte**.
-- [Écran en Arduino](../arduino/ecran) : les mêmes widgets avec `SteamiScreen`, et la [correspondance entre MicroPython et Arduino](../arduino/ecran#de-micropython-à-arduino).
-- [Exemples STEAMI_SCREEN](./exemples/steami-screen) : les exemples de `steami_screen`, expliqués un par un.
+- La même page [en Arduino](../arduino/ecran.md) et [en blocs](../blocs/ecran.md).
+- [Premier essai pas à pas](./premier-essai.md) : le bouton **Essayer sur la carte**.
+- [Écran en Arduino](../arduino/ecran.md) : les mêmes widgets avec `SteamiScreen`, et la [correspondance entre MicroPython et Arduino](../arduino/ecran.md#de-micropython-à-arduino).
+- [Exemples STEAMI_SCREEN](./exemples/steami-screen.md) : les exemples de `steami_screen`, expliqués un par un.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.
 - [README de `steami_screen`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md) : la référence complète de l'interface, en anglais.

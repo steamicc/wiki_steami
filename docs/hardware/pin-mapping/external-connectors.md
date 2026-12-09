@@ -131,4 +131,4 @@ Le brochage est le même pour les trois releases :
 </ReleaseTabs>
 
 - **Interface** : SPI1
-- **Brochage** : voir la page [Écran](../main-components/display#connecteur-j7)
+- **Brochage** : voir la page [Écran](../main-components/display.md#connecteur-j7)

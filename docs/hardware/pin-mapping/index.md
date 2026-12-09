@@ -9,14 +9,14 @@ Cette section donne les correspondances entre les broches de la carte STeaMi et 
 
 ## Sommaire
 
-- [Broches Edge Connector (P0-P20)](./edge-connector) - GPIO, analogiques, SPI, I2C
-- [Boutons](./buttons) - Boutons directionnels, A/B, Menu
-- [LEDs](./leds) - LEDs utilisateur et système
-- [Capteurs et bus internes](./internal-bus) - I2C, SPI, signaux internes
-- [Connecteurs externes](./external-connectors) - STEMMA, Jacdac, JTAG
-- [Alimentation](./power-pins) - 3V3, GND, pads crocodile
-- [Signaux](./signals) - Table complète des signaux
-- [Points de test](./test-points) - Points de test sur le PCB
+- [Broches Edge Connector (P0-P20)](./edge-connector.md) - GPIO, analogiques, SPI, I2C
+- [Boutons](./buttons.md) - Boutons directionnels, A/B, Menu
+- [LEDs](./leds.md) - LEDs utilisateur et système
+- [Capteurs et bus internes](./internal-bus.md) - I2C, SPI, signaux internes
+- [Connecteurs externes](./external-connectors.md) - STEMMA, Jacdac, JTAG
+- [Alimentation](./power-pins.md) - 3V3, GND, pads crocodile
+- [Signaux](./signals.md) - Table complète des signaux
+- [Points de test](./test-points.md) - Points de test sur le PCB
 
 ## Vue d'ensemble rapide
 

@@ -29,5 +29,5 @@ IMU 6 axes mesurant accélération, rotation et température. L'orientation de l
 ## Voir aussi
 
 - [Driver MicroPython : ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)
-- [Magnétomètre LIS2MDL](./lis2mdl) : alignement IMU requis
-- [Tous les capteurs](./)
+- [Magnétomètre LIS2MDL](./lis2mdl.md) : alignement IMU requis
+- [Tous les capteurs](./index.md)

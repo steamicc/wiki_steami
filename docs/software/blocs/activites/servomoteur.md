@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Servomoteur
 
-Cette page présente le balayage d'un servomoteur branché sur le connecteur edge, avec le bloc **[Servomoteur] contrôler l'angle à** de la catégorie **Actionneurs**. Les programmes qui pilotent les LED sont dans la page [Entrées et sorties](../io/leds).
+Cette page présente le balayage d'un servomoteur branché sur le connecteur edge, avec le bloc **[Servomoteur] contrôler l'angle à** de la catégorie **Actionneurs**. Les programmes qui pilotent les LED sont dans la page [Entrées et sorties](../io/leds.md).
 
 Sur cette page :
 
@@ -24,6 +24,6 @@ Le programme fait tourner le servomoteur de −90° à +90° par pas de 10°, av
 
 <Blocs sample="activites/pwm-servo-sweep" alt="Programme en blocs : au démarrage, compter avec angle de -90 à 90 par pas de 10 : [Servomoteur] contrôler l'angle à angle sur la broche P10, écrire dans la console angle, attendre 0.3 seconde ; puis compter avec angle de 90 à -90 par pas de -10, avec les mêmes trois blocs ; enfin [Servomoteur] contrôler l'angle à 0 sur la broche P10" />
 
-Le bloc **[Servomoteur] contrôler l'angle à** envoie une impulsion toutes les 20 ms : 0,6 ms à −90°, 1,55 ms à 0° et 2,5 ms à +90°. Un angle hors de −90° à +90° est ramené à la borne la plus proche. Le menu propose P7, P10 et P11, les broches qui produisent un signal carré (voir [Sortie PWM](../io/broches#sortie-pwm)). P7 et P11 partagent leur compteur avec le buzzer : P10 est le choix le plus sûr.
+Le bloc **[Servomoteur] contrôler l'angle à** envoie une impulsion toutes les 20 ms : 0,6 ms à −90°, 1,55 ms à 0° et 2,5 ms à +90°. Un angle hors de −90° à +90° est ramené à la borne la plus proche. Le menu propose P7, P10 et P11, les broches qui produisent un signal carré (voir [Sortie PWM](../io/broches.md#sortie-pwm)). P7 et P11 partagent leur compteur avec le buzzer : P10 est le choix le plus sûr.
 
-**Différences avec MicroPython** : le programme MicroPython utilise P0 et des impulsions de 1 à 2 ms, et il relâche le servomoteur à la fin. Les blocs utilisent P10, une plage de 0,6 à 2,5 ms (l'angle réel dépend du servomoteur), et le servomoteur reste maintenu au centre. La console écrit l'angle seul, sans le rapport cyclique. Voir [Balayage d'un servomoteur en MicroPython](../../micropython/activites/servomoteur#pwm-servo-sweep) et [en Arduino](../../arduino/activites/servomoteur#pwm-servo-sweep).
+**Différences avec MicroPython** : le programme MicroPython utilise P0 et des impulsions de 1 à 2 ms, et il relâche le servomoteur à la fin. Les blocs utilisent P10, une plage de 0,6 à 2,5 ms (l'angle réel dépend du servomoteur), et le servomoteur reste maintenu au centre. La console écrit l'angle seul, sans le rapport cyclique. Voir [Balayage d'un servomoteur en MicroPython](../../micropython/activites/servomoteur.md#pwm-servo-sweep) et [en Arduino](../../arduino/activites/servomoteur.md#pwm-servo-sweep).

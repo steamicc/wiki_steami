@@ -56,10 +56,10 @@ La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-l
 </Release>
 </ReleaseTabs>
 
-Le détail de chaque composant par langage est dans la [matrice de compatibilité](../compatibility).
+Le détail de chaque composant par langage est dans la [matrice de compatibilité](../compatibility.md).
 
 ## Voir aussi
 
-- [L'accueil Arduino](./) : par où commencer.
-- La même page [en MicroPython](../micropython/drivers).
-- [Conventions API des drivers](./conventions) : ce que les drivers ont en commun.
+- [L'accueil Arduino](./index.md) : par où commencer.
+- La même page [en MicroPython](../micropython/drivers.md).
+- [Conventions API des drivers](./conventions.md) : ce que les drivers ont en commun.

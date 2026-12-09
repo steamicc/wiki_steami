@@ -34,7 +34,7 @@ Pince à pointes pogo : la plaquette du premier plan, marquée « 1.27 », est a
 
 ## Fichier
 
-Le fichier du bootloader est <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, de la release du DAPLink retenue par le wiki ({dap}, voir [Versions retenues](../#versions-retenues)). Cette page suit [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json) : la release et le lien changent avec lui. Il fait 48 128 octets, soit 0xBC00 : exactement la zone du bootloader, de 0x08000000 à 0x0800BBFF. Le fichier du firmware de l'[étape 2](./firmware-daplink), `stm32f103xb_steami32_if_crc.bin`, se télécharge en même temps : DapLink-EasyFlash enchaîne les deux étapes.
+Le fichier du bootloader est <a href={dapBl}><code>stm32f103xb_bl.bin</code></a>, de la release du DAPLink retenue par le wiki ({dap}, voir [Versions retenues](../index.md#versions-retenues)). Cette page suit [`daplink.json`](https://github.com/steamicc/wiki_steami/blob/main/daplink.json) : la release et le lien changent avec lui. Il fait 48 128 octets, soit 0xBC00 : exactement la zone du bootloader, de 0x08000000 à 0x0800BBFF. Le fichier du firmware de l'[étape 2](./firmware-daplink.md), `stm32f103xb_steami32_if_crc.bin`, se télécharge en même temps : DapLink-EasyFlash enchaîne les deux étapes.
 
 ## Câblage
 
@@ -67,7 +67,7 @@ L'onglet **DAPLink** de l'outil fait les étapes 1 et 2 en un seul passage ([`ta
 1. Lancer DapLink-EasyFlash et ouvrir l'onglet **DAPLink**.
 2. **Bootloader file** : choisir `stm32f103xb_bl.bin`.
 3. **Firmware file** : choisir `stm32f103xb_steami32_if_crc.bin`.
-4. Laisser **(Optional) User program** vide : MicroPython s'installe à l'[étape 5](./micropython). Le champ **Target mount name** ne sert que s'il y a un programme utilisateur.
+4. Laisser **(Optional) User program** vide : MicroPython s'installe à l'[étape 5](./micropython.md). Le champ **Target mount name** ne sert que s'il y a un programme utilisateur.
 5. **Timeout (s) for mount points** : temps d'attente du lecteur **MAINTENANCE**, 10 s par défaut.
 6. Appuyer sur **Start**.
 
@@ -79,12 +79,12 @@ Le journal enchaîne alors :
 | `Erase target`                 | Efface toute sa flash (`stm32f1x mass_erase 0`), config zone comprise                                                   |
 | `Flash bootloader`             | Écrit le bootloader à 0x08000000 et le vérifie (`program … verify reset exit 0x08000000`)                               |
 | `Wait for 'MAINTENANCE' drive` | Attend le lecteur du bootloader, qui démarre seul faute de firmware d'interface                                         |
-| `Copy firmware to MAINTENANCE` | Copie le firmware DAPLink : c'est l'[étape 2](./firmware-daplink)                                                       |
+| `Copy firmware to MAINTENANCE` | Copie le firmware DAPLink : c'est l'[étape 2](./firmware-daplink.md)                                                    |
 | `No user file. Skip.`          | Aucun programme utilisateur à copier. La copie du firmware est finie, pas son écriture : attendre le lecteur **STEAMI** |
 
 :::caution Carte déjà configurée
 
-`Erase target`, comme la commande `stm32f1x mass_erase 0` de la [ligne de commande](#en-ligne-de-commande), vide la config zone du STM32F103 : nom de la carte, code de révision et calibrations. Sur une carte neuve, elle est vide, et l'[étape 6](./configuration-usine) l'écrit. Pour reprendre par la sonde une carte déjà configurée, sauvegarder la zone avant, tant que le DAPLink répond, puis la réécrire une fois le lecteur **STEAMI** revenu (voir [DAPLink : Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)), ou refaire l'étape 6.
+`Erase target`, comme la commande `stm32f1x mass_erase 0` de la [ligne de commande](#en-ligne-de-commande), vide la config zone du STM32F103 : nom de la carte, code de révision et calibrations. Sur une carte neuve, elle est vide, et l'[étape 6](./configuration-usine.md) l'écrit. Pour reprendre par la sonde une carte déjà configurée, sauvegarder la zone avant, tant que le DAPLink répond, puis la réécrire une fois le lecteur **STEAMI** revenu (voir [DAPLink : Sauvegarder et réécrire la config zone](/docs/software/daplink#sauvegarder-et-réécrire-la-config-zone)), ou refaire l'étape 6.
 
 :::
 
@@ -115,4 +115,4 @@ Le dépôt micropython-steami-lib a aussi les cibles `make daplink-deploy-bootlo
 
 Après `Flash bootloader`, le STM32F103 redémarre sur le bootloader. Comme le firmware d'interface manque, le bootloader reste actif et le lecteur **MAINTENANCE** apparaît sur l'ordinateur ([`main_bootloader.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/bootloader/main_bootloader.c)). Si l'outil affiche `TIMEOUT : The device 'MAINTENANCE' was not found.`, vérifier le câble USB (données), puis augmenter le délai.
 
-Avec DapLink-EasyFlash, laisser la pince en place jusqu'à la fin de l'étape 2 : l'outil copie le firmware DAPLink dès qu'il voit **MAINTENANCE**, sans pause ([`tab_daplink.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_daplink.rs)), et `No user file. Skip.` s'affiche dès la fin de la copie, avant que le bootloader ait fini d'écrire. Retirer la sonde une fois le lecteur **STEAMI** apparu (voir le [résultat attendu de l'étape 2](./firmware-daplink#résultat-attendu)) : les étapes suivantes passent toutes par le câble USB.
+Avec DapLink-EasyFlash, laisser la pince en place jusqu'à la fin de l'étape 2 : l'outil copie le firmware DAPLink dès qu'il voit **MAINTENANCE**, sans pause ([`tab_daplink.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/src/ui/tab_daplink.rs)), et `No user file. Skip.` s'affiche dès la fin de la copie, avant que le bootloader ait fini d'écrire. Retirer la sonde une fois le lecteur **STEAMI** apparu (voir le [résultat attendu de l'étape 2](./firmware-daplink.md#résultat-attendu)) : les étapes suivantes passent toutes par le câble USB.

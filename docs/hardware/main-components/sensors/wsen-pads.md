@@ -6,7 +6,7 @@ title: 'WSEN-PADS'
 # Capteur de pression WSEN-PADS
 
 :::info Release
-Ce capteur équipe les **V1a et V1b**. Il est retiré sur la **V1c**, où le [BME280](./bme280) mesure la pression, l'humidité et la température (voir [Révisions](../../revisions#capteurs-internes)).
+Ce capteur équipe les **V1a et V1b**. Il est retiré sur la **V1c**, où le [BME280](./bme280.md) mesure la pression, l'humidité et la température (voir [Révisions](../../revisions.md#capteurs-internes)).
 :::
 
 Capteur de pression absolue avec haute résolution 24 bits. Permet de mesurer la pression atmosphérique et d'estimer l'altitude.
@@ -36,4 +36,4 @@ L'image et les liens ci-dessous viennent du schéma de l'indice B1 (V1b) : ce ca
 ## Voir aussi
 
 - [Driver MicroPython : wsen-pads](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/wsen-pads)
-- [Tous les capteurs](./)
+- [Tous les capteurs](./index.md)

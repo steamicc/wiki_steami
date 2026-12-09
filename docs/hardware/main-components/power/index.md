@@ -47,16 +47,16 @@ Ce qui change d'une release à l'autre :
 
 ## Sous-systèmes
 
-| Composant                     | Fonction                             | Page                  |
-| ----------------------------- | ------------------------------------ | --------------------- |
-| Batterie LiPo                 | 3.7V, non fournie                    | Ci-dessous            |
-| [Chargeur BQ24075](./bq24075) | Charge via USB, PowerPath            | [Détail →](./bq24075) |
-| [Jauge BQ27441](./bq27441)    | Mesure état de charge, I2C           | [Détail →](./bq27441) |
-| TPS63000                      | Convertisseur buck-boost 3.3V        | Ci-dessous            |
-| LD3985                        | Régulateur linéaire 3.3V             | Ci-dessous            |
-| LMR62421                      | Boost 14.5V (écran OLED, V1a et V1b) | Ci-dessous            |
-| AP3015                        | Boost 5V Jacdac (sauf indice A)      | Ci-dessous            |
-| DIO7003                       | Switch basse perte                   | Ci-dessous            |
+| Composant                        | Fonction                             | Page                     |
+| -------------------------------- | ------------------------------------ | ------------------------ |
+| Batterie LiPo                    | 3.7V, non fournie                    | Ci-dessous               |
+| [Chargeur BQ24075](./bq24075.md) | Charge via USB, PowerPath            | [Détail →](./bq24075.md) |
+| [Jauge BQ27441](./bq27441.md)    | Mesure état de charge, I2C           | [Détail →](./bq27441.md) |
+| TPS63000                         | Convertisseur buck-boost 3.3V        | Ci-dessous               |
+| LD3985                           | Régulateur linéaire 3.3V             | Ci-dessous               |
+| LMR62421                         | Boost 14.5V (écran OLED, V1a et V1b) | Ci-dessous               |
+| AP3015                           | Boost 5V Jacdac (sauf indice A)      | Ci-dessous               |
+| DIO7003                          | Switch basse perte                   | Ci-dessous               |
 
 ## Batterie : LiPo
 
@@ -209,6 +209,6 @@ Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma
 
 ## Voir aussi
 
-- [Conception : Alimentation](../../../design/power)
-- [Pin Mapping : Alimentation](../../pin-mapping/power-pins)
-- [Vue d'ensemble du matériel](../../)
+- [Conception : Alimentation](../../../design/power.md)
+- [Pin Mapping : Alimentation](../../pin-mapping/power-pins.md)
+- [Vue d'ensemble du matériel](../../index.md)

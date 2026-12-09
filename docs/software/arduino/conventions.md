@@ -6,13 +6,13 @@ sidebar_position: 14
 
 # Conventions de l'API Arduino
 
-Les drivers de [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) partagent des conventions de nommage, reprises de la [bibliothèque MicroPython](../micropython/conventions) pour faciliter le passage d'un langage à l'autre. Elles ne sont pas encore appliquées de façon uniforme : cette page indique, pour chaque convention, les drivers qui la suivent.
+Les drivers de [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) partagent des conventions de nommage, reprises de la [bibliothèque MicroPython](../micropython/conventions.md) pour faciliter le passage d'un langage à l'autre. Elles ne sont pas encore appliquées de façon uniforme : cette page indique, pour chaque convention, les drivers qui la suivent.
 
 Chaque driver est une classe `Steami<Composant>` déclarée dans l'en-tête du même nom : `SteamiWsenHids` dans `<SteamiWsenHids.h>`, `SteamiBME280` dans `<SteamiBME280.h>`… Le préfixe `Steami` évite les conflits avec les bibliothèques du gestionnaire qui portent le nom du composant (BME280, VL53L1X…).
 
-Les exemples de la bibliothèque, sauf cinq exemples BLE, incluent en plus `<STeaMi.h>`, juste avant leur premier `#include <Steami…h>` : `<STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui suivent nomment les classes et les drivers que l'exemple utilise (voir [Les drivers des composants](./installation#les-drivers-des-composants)).
+Les exemples de la bibliothèque, sauf cinq exemples BLE, incluent en plus `<STeaMi.h>`, juste avant leur premier `#include <Steami…h>` : `<STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui suivent nomment les classes et les drivers que l'exemple utilise (voir [Les drivers des composants](./installation.md#les-drivers-des-composants)).
 
-Les exemples passent aux drivers le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](./installation#le-bus-ic-interne)) :
+Les exemples passent aux drivers le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](./installation.md#le-bus-ic-interne)) :
 
 ```cpp
 #include <SteamiBoard.h>  // déclare Steami.wire()

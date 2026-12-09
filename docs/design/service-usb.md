@@ -7,7 +7,7 @@ import { Release, ReleaseSelector, ReleaseValue } from '@site/src/components/Rel
 
 # Service et USB
 
-Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 <ReleaseSelector />
 
@@ -27,7 +27,7 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 - **Sens de branchement** (FCT-58) : avec un câble de deux rangées dans une rangée de trous, seul compte le côté de la carte (dessus ou dessous) par lequel le câble est branché, ce qui se remarque facilement. Un connecteur retourné ne fait aucun contact électrique.
 - **Pas de 0,05″** (FCT-58), quand la place manque : si le connecteur est en haut de la carte, GND est à gauche, sur une pastille carrée. Les meilleurs résultats ont été obtenus avec un perçage de 22 mil et des trous centrés à 52 mil du bord. Les tolérances sont bien plus serrées qu'au pas de 0,1″, mais le montage fonctionne. Le connecteur occupe alors 5 mm x 2 mm au bord de la carte.
 
-Ces cotes sont celles de l'exigence. Le port réellement monté sur la carte est décrit dans [Port SWD](../hardware/main-components/connectors/swd).
+Ces cotes sont celles de l'exigence. Le port réellement monté sur la carte est décrit dans [Port SWD](../hardware/main-components/connectors/swd.md).
 
 :::
 
@@ -74,7 +74,7 @@ Le STM32F103 est dédié à la gestion USB et fait office d'interface entre l'or
 
 #### Interfaces USB
 
-Le firmware DAPLink fournit les quatre fonctions demandées par FCT-62 : HID (CMSIS-DAP v1), CDC (port série), MSC (stockage de masse) et WebUSB. Ce sont des interfaces USB d'un même périphérique composite, et non quatre endpoints : le port série occupe deux interfaces, et WebUSB n'a pas d'endpoint propre. Le détail des interfaces et des endpoints figure dans [STM32F103 : Interfaces USB](../hardware/main-components/stm32f103#interfaces-usb).
+Le firmware DAPLink fournit les quatre fonctions demandées par FCT-62 : HID (CMSIS-DAP v1), CDC (port série), MSC (stockage de masse) et WebUSB. Ce sont des interfaces USB d'un même périphérique composite, et non quatre endpoints : le port série occupe deux interfaces, et WebUSB n'a pas d'endpoint propre. Le détail des interfaces et des endpoints figure dans [STM32F103 : Interfaces USB](../hardware/main-components/stm32f103.md#interfaces-usb).
 
 [![Schéma des interfaces USB du DAPLink de la STeaMi V1c : port série CDC vers le LPUART1 du STM32WB55, CMSIS-DAP en HID, WebUSB et lecteur STEAMI vers le SWD du STM32WB55, fichier du lecteur dans la W25Q64 par SPI1, écrit par le STM32WB55 sur l'I2C à l'adresse 0x3B](/img/diagrams/daplink-usb.svg)](pathname:///img/diagrams/daplink-usb.svg)
 
@@ -92,7 +92,7 @@ Le microcontrôleur d'interface fournit une interface série pour la communicati
 
 #### Mise à jour du DAPLink
 
-Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader DAPLink du STM32F103. Ce bootloader n'est pas une interface USB DFU : il se présente comme un disque de stockage de masse, sur lequel copier le nouveau firmware. La procédure est décrite dans [Interface USB (DAPLink)](../software/daplink#mise-à-jour-du-firmware).
+Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader DAPLink du STM32F103. Ce bootloader n'est pas une interface USB DFU : il se présente comme un disque de stockage de masse, sur lequel copier le nouveau firmware. La procédure est décrite dans [Interface USB (DAPLink)](../software/daplink.md#mise-à-jour-du-firmware).
 
 #### Système de fichiers virtuel
 
@@ -100,6 +100,6 @@ Le système de fichiers flash présenté sur le lecteur de la carte est entière
 
 ## Voir aussi
 
-- [Matériel](../hardware/)
-- [Programmation : DAPLink](../software/)
-- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
+- [Matériel](../hardware/index.md)
+- [Programmation : DAPLink](../software/index.md)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)

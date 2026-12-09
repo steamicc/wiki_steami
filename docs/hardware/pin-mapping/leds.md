@@ -25,7 +25,7 @@ La LED RGB peut être programmée par l'utilisateur.
 | ------- | ------------- | ------------- |
 | LED_BLE | BOOT0/LED_BLE | PH3           |
 
-Comportement demandé par les exigences de l'[interface utilisateur](../../design/user-interface) :
+Comportement demandé par les exigences de l'[interface utilisateur](../../design/user-interface.md) :
 
 - FCT-12 : clignotement bleu (duty cycle 50%) pendant l'appairage BLE. L'exigence demande aussi du rouge en cas d'erreur et du vert pendant la programmation, que LED_BLE, bleue, ne peut pas afficher.
 - FCT-11 : extinction de toutes les LEDs indicatrices après 30 secondes quand la carte est alimentée par sa batterie.
@@ -41,7 +41,7 @@ Ces LEDs sont gérées par le microcontrôleur d'interface et indiquent l'état 
 | LED_FLASH   | LED_COM_GRN       | PB1           | LED4            | LED_COM    | Activité communication/flash  |
 | LED_STATUS  | LED_STLINK_STATUS | PA9           | LED5            | LED_STATUS | Statut général STLink         |
 
-Les repères sérigraphiés changent avec la release, mais le câblage est identique (voir [Révisions](../revisions#leds)).
+Les repères sérigraphiés changent avec la release, mais le câblage est identique (voir [Révisions](../revisions.md#leds)).
 
 ## LED d'alimentation
 

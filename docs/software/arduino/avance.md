@@ -12,9 +12,9 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Mémoire, timers et veille
 
-Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, l'attente du processeur (`__WFI()`), le chien de garde et plusieurs tâches menées en même temps. La veille et l'horloge temps réel ne sont pas disponibles avec le cœur seul. Elle reprend, sujet par sujet, la page [Mémoire, timers et veille](../micropython/avance) de MicroPython.
+Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, l'attente du processeur (`__WFI()`), le chien de garde et plusieurs tâches menées en même temps. La veille et l'horloge temps réel ne sont pas disponibles avec le cœur seul. Elle reprend, sujet par sujet, la page [Mémoire, timers et veille](../micropython/avance.md) de MicroPython.
 
-Tout ce qui est décrit ici vient du code du cœur STM32duino {outils.stm32duino} (paquet **STM32 MCU based boards**, variante STeaMi), celui qu'installent l'Arduino IDE et PlatformIO pour la carte (voir [Programmer avec PlatformIO](./outils/platformio)). Les croquis n'utilisent que ce cœur et, pour l'écran, la température et les boutons, la bibliothèque STeaMi : ils tournent sur la V1a, la V1b et la V1c. Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
+Tout ce qui est décrit ici vient du code du cœur STM32duino {outils.stm32duino} (paquet **STM32 MCU based boards**, variante STeaMi), celui qu'installent l'Arduino IDE et PlatformIO pour la carte (voir [Programmer avec PlatformIO](./outils/platformio.md)). Les croquis n'utilisent que ce cœur et, pour l'écran, la température et les boutons, la bibliothèque STeaMi : ils tournent sur la V1a, la V1b et la V1c. Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs/index.md#avant-de-commencer) sur la page Capteurs.
 
 Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé. Chaque programme affiche ses messages dans le moniteur série, à 115200 bauds.
 
@@ -67,7 +67,7 @@ Le code et les constantes restent dans la flash : le script d'édition de liens 
 
 ### Économiser la mémoire
 
-- **Démarrer l'écran en premier.** L'image de l'écran est le plus gros bloc d'un croquis courant, et il lui faut un bloc d'un seul tenant. Appeler le `begin()` de l'écran au tout début de `setup()`, avant que le tas ne se morcelle. Si l'image ne trouve pas sa place, le message `E31` s'affiche dans le moniteur série et les dessins ne font rien (voir [Si l'écran ne démarre pas](./ecran#si-lécran-ne-démarre-pas)).
+- **Démarrer l'écran en premier.** L'image de l'écran est le plus gros bloc d'un croquis courant, et il lui faut un bloc d'un seul tenant. Appeler le `begin()` de l'écran au tout début de `setup()`, avant que le tas ne se morcelle. Si l'image ne trouve pas sa place, le message `E31` s'affiche dans le moniteur série et les dessins ne font rien (voir [Si l'écran ne démarre pas](./ecran.md#si-lécran-ne-démarre-pas)).
 - **Éviter les `String` dans une boucle.** Chaque concaténation réserve un nouveau bloc dans le tas et en libère un autre : à la longue, le tas se morcelle. Préférer un tableau `char` réservé une fois et `snprintf()`, ou plusieurs `Serial.print()` à la suite.
 - **Réserver une fois.** Un tampon créé au démarrage, en variable globale, sert tout le programme ; un `malloc()` ou un `new` dans `loop()` morcelle le tas.
 - **Les gros tableaux en variables globales.** Un tableau local va sur la pile, qui n'est pas surveillée ; un tableau global est compté à la compilation, qui échoue s'il ne tient pas dans la RAM.
@@ -141,7 +141,7 @@ Les interruptions de broche passent par les lignes EXTI du microcontrôleur : un
 | 13    | P13 (PB13) et `INT_ACC` (PC13, interruption de l'accéléromètre)                   |
 | 15    | P8 (PA15) et P15 (PB15)                                                           |
 
-`SteamiButtons` met déjà ses propres interruptions sur A, B et MENU, sur les deux fronts (voir [Les appuis brefs entre deux appels](./io/boutons#les-appuis-brefs-entre-deux-appels)) : dans un croquis qui l'utilise, ne pas appeler `attachInterrupt()` sur ces boutons, ni sur P5 et P11, car le nouvel appel remplacerait leur interruption et `SteamiButtons` ne verrait plus les appuis.
+`SteamiButtons` met déjà ses propres interruptions sur A, B et MENU, sur les deux fronts (voir [Les appuis brefs entre deux appels](./io/boutons.md#les-appuis-brefs-entre-deux-appels)) : dans un croquis qui l'utilise, ne pas appeler `attachInterrupt()` sur ces boutons, ni sur P5 et P11, car le nouvel appel remplacerait leur interruption et `SteamiButtons` ne verrait plus les appuis.
 
 ### Les règles des callbacks
 
@@ -197,7 +197,7 @@ Le cœur STM32duino n'offre qu'un niveau d'attente :
 
 Avec `__WFI()`, la boucle fait un tour par milliseconde : sur une V1c, elle a compté 1 000 réveils en une seconde, un par interruption système. Sans `__WFI()`, elle tourne sans arrêt et a fait plus d'un million de tours, un nombre qui dépend de la fréquence du processeur. `Serial.flush()` attend la fin de l'envoi du message : sans lui, les interruptions de la liaison série réveilleraient aussi le processeur.
 
-Seul le microcontrôleur STM32WB55 s'arrête : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `powerOff()` des drivers de capteurs (voir [Alimentation](./conventions#alimentation) dans les conventions des drivers). Le wiki ne donne pas de consommation mesurée.
+Seul le microcontrôleur STM32WB55 s'arrête : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `powerOff()` des drivers de capteurs (voir [Alimentation](./conventions.md#alimentation) dans les conventions des drivers). Le wiki ne donne pas de consommation mesurée.
 
 ### Veille légère
 
@@ -209,7 +209,7 @@ De même, la veille profonde (mode Standby, `deepsleep()` en MicroPython) passe 
 
 ## Horloge temps réel (RTC)
 
-Le cœur STM32duino n'a pas de classe pour l'horloge temps réel du microcontrôleur : elle vient de la bibliothèque STM32RTC, qui ne fait pas partie des outils de la carte. Pour donner l'heure, un croquis part d'une heure écrite à la main et compte le temps avec `millis()` : l'heure repart de cette valeur à chaque démarrage de la carte. C'est ce que fait la montre de la page [Écran](./ecran#montre).
+Le cœur STM32duino n'a pas de classe pour l'horloge temps réel du microcontrôleur : elle vient de la bibliothèque STM32RTC, qui ne fait pas partie des outils de la carte. Pour donner l'heure, un croquis part d'une heure écrite à la main et compte le temps avec `millis()` : l'heure repart de cette valeur à chaque démarrage de la carte. C'est ce que fait la montre de la page [Écran](./ecran.md#montre).
 
 ## Chien de garde (watchdog)
 
@@ -248,16 +248,16 @@ Sur une V1c, le croquis a tourné 30 secondes puis écrit `Fin`, sans message d'
 Ce qu'il faut savoir :
 
 - les tâches se partagent le temps de façon **coopérative**, comme avec `asyncio` : une tâche qui appelle `delay()` ou attend dans une boucle bloque toutes les autres. Un appel long, comme le dessin de l'écran par `show()`, retarde d'autant les autres tâches ;
-- `getPresses()` compte aussi les appuis faits pendant le dessin de l'écran : les boutons A, B et MENU ont leurs interruptions dans `SteamiButtons` (voir [Les appuis brefs entre deux appels](./io/boutons#les-appuis-brefs-entre-deux-appels)). Il joue le rôle du `ThreadSafeFlag` de la version MicroPython ;
+- `getPresses()` compte aussi les appuis faits pendant le dessin de l'écran : les boutons A, B et MENU ont leurs interruptions dans `SteamiButtons` (voir [Les appuis brefs entre deux appels](./io/boutons.md#les-appuis-brefs-entre-deux-appels)). Il joue le rôle du `ThreadSafeFlag` de la version MicroPython ;
 - écrire les tests sous la forme `maintenant - dernier >= intervalle`, avec des `unsigned long` : `millis()` repasse à 0 après environ 49,7 jours, et cette différence reste juste par-dessus ce passage, alors qu'un test comme `maintenant >= prochain` se tromperait à ce moment-là ;
-- le Bluetooth suit le même modèle : `BLE.poll()`, appelé à chaque tour de `loop()`, traite les échanges en attente (voir [Communication](./communication)).
+- le Bluetooth suit le même modèle : `BLE.poll()`, appelé à chaque tour de `loop()`, traite les échanges en attente (voir [Communication](./communication/index.md)).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/avance) et [en blocs](../blocs/avance).
-- [Mémoire, timers et veille en MicroPython](../micropython/avance) : la page jumelle
-- [Entrées et sorties](./io) : les boutons, la LED, les broches du connecteur edge
-- [Écran](./ecran) : `SteamiScreen` et la montre
+- La même page [en MicroPython](../micropython/avance.md) et [en blocs](../blocs/avance.md).
+- [Mémoire, timers et veille en MicroPython](../micropython/avance.md) : la page jumelle
+- [Entrées et sorties](./io/index.md) : les boutons, la LED, les broches du connecteur edge
+- [Écran](./ecran.md) : `SteamiScreen` et la montre
 - [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
 - [Cœur STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) : le code du cœur, de `HardwareTimer` et d'`IWatchdog`

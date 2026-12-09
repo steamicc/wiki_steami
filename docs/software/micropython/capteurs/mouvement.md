@@ -38,22 +38,22 @@ Au démarrage, l'exemple écrit `Accelerometer:` suivi du nom de la puce ; si l'
 
 `is_falling()` vaut `True` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `is_falling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 10 ms. Pour essayer, laisser tomber la carte de quelques centimètres sur un coussin.
 
-Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `is_falling()` renvoie `False`. L'exemple [`orientation.py`](../exemples/steami-board#orientation) est aussi décrit dans la section « Exemples à essayer ».
+Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `is_falling()` renvoie `False`. L'exemple [`orientation.py`](../exemples/steami-board.md#orientation) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote ISM330DL
 
-Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](../capteurs#aller-plus-loin--les-pilotes)).
+Le programme de cette section vient des exemples de la bibliothèque (voir [Aller plus loin : les pilotes](./index.md#aller-plus-loin--les-pilotes)).
 
 ```python file=.external/micropython-steami-lib/lib/ism330dl/examples/basic_read.py
 
 ```
 
-Le pilote règle l'accéléromètre sur ±2 g et le gyroscope sur ±250 °/s ; `configure_accel()` et `configure_gyro()` changent ces plages. `orientation()` renvoie la position de la carte en texte, par exemple `"SCREEN_UP"` posée à plat, écran vers le haut : c'est elle que lit `Accelerometer.orientation()`. Les exemples comprennent un niveau à bulle ([`spirit_level.py`](../exemples/ism330dl#spiritlevel)) et des jeux qui se pilotent en penchant la carte, comme un labyrinthe ([`maze_game.py`](../exemples/ism330dl#mazegame)) : ils dessinent avec `steami.Screen`, sur l'écran de chaque release.
+Le pilote règle l'accéléromètre sur ±2 g et le gyroscope sur ±250 °/s ; `configure_accel()` et `configure_gyro()` changent ces plages. `orientation()` renvoie la position de la carte en texte, par exemple `"SCREEN_UP"` posée à plat, écran vers le haut : c'est elle que lit `Accelerometer.orientation()`. Les exemples comprennent un niveau à bulle ([`spirit_level.py`](../exemples/ism330dl.md#spiritlevel)) et des jeux qui se pilotent en penchant la carte, comme un labyrinthe ([`maze_game.py`](../exemples/ism330dl.md#mazegame)) : ils dessinent avec `steami.Screen`, sur l'écran de chaque release.
 
-Le jeu [`falling_blocks.py`](../exemples/ism330dl#fallingblocks) fait tomber des pièces de quatre carrés dans une grille de 10 × 20 cases : pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score, le niveau, le nombre de lignes et la pièce suivante. A lance la partie, et B en relance une quand l'écran affiche « GAME » et « OVER » en fin de partie.
+Le jeu [`falling_blocks.py`](../exemples/ism330dl.md#fallingblocks) fait tomber des pièces de quatre carrés dans une grille de 10 × 20 cases : pencher la carte à gauche ou à droite déplace la pièce, une secousse ou le bouton B la fait tourner, et A la lâche d'un coup. Chaque ligne complète disparaît et rapporte des points ; à droite de la grille, l'écran affiche le score, le niveau, le nombre de lignes et la pièce suivante. A lance la partie, et B en relance une quand l'écran affiche « GAME » et « OVER » en fin de partie.
 
-Exemples à essayer sur la carte : [Exemples ISM330DL](../exemples/ism330dl).
+Exemples à essayer sur la carte : [Exemples ISM330DL](../exemples/ism330dl.md).
 
 ## Voir aussi
 
-- La même page [en Arduino](../../arduino/capteurs/mouvement) et [en blocs](../../blocs/capteurs/mouvement).
+- La même page [en Arduino](../../arduino/capteurs/mouvement.md) et [en blocs](../../blocs/capteurs/mouvement.md).

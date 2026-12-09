@@ -33,14 +33,14 @@ Pour ne pas afficher ce 0 comme une vraie mesure, tester d'abord **la carte disp
 
 ### Aller plus loin : les drivers partagés
 
-Les blocs couvrent l'usage courant de chaque capteur. Une mesure ou un réglage qu'ils n'offrent pas, comme la plage de mesure du gyroscope, passe par le pilote du composant, en MicroPython : voir [Aller plus loin : les drivers partagés](../micropython/carte#aller-plus-loin--les-drivers-partagés).
+Les blocs couvrent l'usage courant de chaque capteur. Une mesure ou un réglage qu'ils n'offrent pas, comme la plage de mesure du gyroscope, passe par le pilote du composant, en MicroPython : voir [Aller plus loin : les drivers partagés](../micropython/carte.md#aller-plus-loin--les-drivers-partagés).
 
 ## Utiliser ses propres drivers
 
-Un programme MicroPython peut aussi créer lui-même le pilote d'un composant, par exemple d'un module branché sur la carte. Les blocs ne le font pas : voir [Utiliser ses propres drivers](../micropython/carte#utiliser-ses-propres-drivers).
+Un programme MicroPython peut aussi créer lui-même le pilote d'un composant, par exemple d'un module branché sur la carte. Les blocs ne le font pas : voir [Utiliser ses propres drivers](../micropython/carte.md#utiliser-ses-propres-drivers).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/carte) et [en Arduino](../arduino/carte).
-- [Reconnaître la carte en MicroPython](../micropython/carte) : ce que fait `Steami` et comment la carte est détectée.
-- [Révisions de la carte](../../hardware/revisions) : les différences entre V1a, V1b et V1c.
+- La même page [en MicroPython](../micropython/carte.md) et [en Arduino](../arduino/carte.md).
+- [Reconnaître la carte en MicroPython](../micropython/carte.md) : ce que fait `Steami` et comment la carte est détectée.
+- [Révisions de la carte](../../hardware/revisions.md) : les différences entre V1a, V1b et V1c.

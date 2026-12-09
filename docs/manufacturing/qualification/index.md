@@ -21,7 +21,7 @@ Les commandes et les résultats attendus viennent des scénarios du dépôt (rel
 
 ## Banc de test
 
-Le banc de test est le clone de micropython-steami-lib installé avec le poste, à la release du firmware MicroPython de l'étape 5 (voir [Préparer le poste](../#préparer-le-poste-une-fois)). Les commandes se lancent depuis ce clone, environnement `.venv` activé (Linux, avec Python 3, `make` et `npm`).
+Le banc de test est le clone de micropython-steami-lib installé avec le poste, à la release du firmware MicroPython de l'étape 5 (voir [Préparer le poste](../index.md#préparer-le-poste-une-fois)). Les commandes se lancent depuis ce clone, environnement `.venv` activé (Linux, avec Python 3, `make` et `npm`).
 
 Les scénarios des capteurs, de `daplink_bridge`, `daplink_flash` et `steami_config`, ainsi que `board_temperature_comparison`, `steami_board` et la détection de la release, montent le dossier `lib/` du clone sur la carte (`mpremote mount`, [`mpremote_bridge.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/runner/mpremote_bridge.py)). Le dossier monté passe avant les modules compilés dans le firmware (`sys.path` commence par le dossier courant, puis `.frozen`) : ces tests exécutent les sources du clone, et non les modules du firmware. Le clone doit donc être au tag du firmware installé, sinon les tests portent sur un autre code que celui livré. Seules les actions `read_register` et les scénarios de carte sans drivers (`board_buttons`, `board_buzzer`, `board_i2c_scan`, `board_leds`, `board_pins`, `steami_screen_v1c`) utilisent le firmware seul.
 
@@ -53,27 +53,27 @@ Ajouter `--report auto` à cette commande range un rapport Markdown daté dans `
 
 :::warning Config zone et lecteur STEAMI
 
-Les scénarios `daplink_bridge`, `daplink_flash` et `steami_config` effacent la config zone et y écrivent des valeurs de test ; `daplink_flash` écrit aussi des fichiers de test dans la flash W25Q64, que `daplink_flash` et `steami_config` effacent (voir [Flash W25Q64](./flash#après-le-test)). Après la qualification, réécrire la configuration d'usine (voir [Après la qualification](../preparation/configuration-usine#après-la-qualification)).
+Les scénarios `daplink_bridge`, `daplink_flash` et `steami_config` effacent la config zone et y écrivent des valeurs de test ; `daplink_flash` écrit aussi des fichiers de test dans la flash W25Q64, que `daplink_flash` et `steami_config` effacent (voir [Flash W25Q64](./flash.md#après-le-test)). Après la qualification, réécrire la configuration d'usine (voir [Après la qualification](../preparation/configuration-usine.md#après-la-qualification)).
 
 :::
 
 ## Les tests
 
-| N°  | Test                         | Scénarios (`make test-…`)                                                                             | Sans scénario (à définir)                                            |
-| --- | ---------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 7   | [Bus I2C](./i2c)             | `board_i2c_scan`                                                                                      | (aucun)                                                              |
-| 8   | [Capteurs](./capteurs)       | `bme280`, `ism330dl`, `lis2mdl`, `vl53l1x`, `bq27441`, `steami_board`, `board_temperature_comparison` | Microphone IMP34DT05                                                 |
-| 9   | [LEDs](./leds)               | `board_leds`                                                                                          | LEDs pilotées par le DAPLink et le chargeur                          |
-| 10  | [Boutons](./boutons)         | `board_buttons`, `mcp23009e`, `steami_board`                                                          | Bouton Reset                                                         |
-| 11  | [Buzzer](./buzzer)           | `board_buzzer`                                                                                        | (aucun)                                                              |
-| 12  | [Écran](./ecran)             | `steami_screen_v1c`                                                                                   | Contrôle visuel sur la V1c                                           |
-| 13  | [USB](./usb)                 | (aucun)                                                                                               | Liste des interfaces ; les étapes de préparation en utilisent quatre |
-| 14  | [Flash W25Q64](./flash)      | `daplink_flash`, `daplink_bridge`, `steami_config`                                                    | (aucun)                                                              |
-| 15  | [Bluetooth](./bluetooth)     | (aucun)                                                                                               | Scan Bluetooth                                                       |
-| 16  | [Connecteurs](./connecteurs) | `board_pins`                                                                                          | Continuité, STEMMA/Qwiic, Jacdac                                     |
+| N°  | Test                            | Scénarios (`make test-…`)                                                                             | Sans scénario (à définir)                                            |
+| --- | ------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 7   | [Bus I2C](./i2c.md)             | `board_i2c_scan`                                                                                      | (aucun)                                                              |
+| 8   | [Capteurs](./capteurs.md)       | `bme280`, `ism330dl`, `lis2mdl`, `vl53l1x`, `bq27441`, `steami_board`, `board_temperature_comparison` | Microphone IMP34DT05                                                 |
+| 9   | [LEDs](./leds.md)               | `board_leds`                                                                                          | LEDs pilotées par le DAPLink et le chargeur                          |
+| 10  | [Boutons](./boutons.md)         | `board_buttons`, `mcp23009e`, `steami_board`                                                          | Bouton Reset                                                         |
+| 11  | [Buzzer](./buzzer.md)           | `board_buzzer`                                                                                        | (aucun)                                                              |
+| 12  | [Écran](./ecran.md)             | `steami_screen_v1c`                                                                                   | Contrôle visuel sur la V1c                                           |
+| 13  | [USB](./usb.md)                 | (aucun)                                                                                               | Liste des interfaces ; les étapes de préparation en utilisent quatre |
+| 14  | [Flash W25Q64](./flash.md)      | `daplink_flash`, `daplink_bridge`, `steami_config`                                                    | (aucun)                                                              |
+| 15  | [Bluetooth](./bluetooth.md)     | (aucun)                                                                                               | Scan Bluetooth                                                       |
+| 16  | [Connecteurs](./connecteurs.md) | `board_pins`                                                                                          | Continuité, STEMMA/Qwiic, Jacdac                                     |
 
 Les scénarios des capteurs des V1a et V1b (`wsen_hids`, `wsen_pads`, `apds9960`) et de leur écran (`ssd1327`) sont sautés sur une V1c.
 
 ## Résultat attendu
 
-Une carte V1c est qualifiée quand tous les tests lancés passent, sans autre échec que ceux qu'explique l'absence de batterie (voir [Capteurs](./capteurs#batterie)), et quand les tests sans scénario ont été faits. Que faire d'une carte qui échoue (réparation, mise au rebut, nouvelle tentative) est **à définir**.
+Une carte V1c est qualifiée quand tous les tests lancés passent, sans autre échec que ceux qu'explique l'absence de batterie (voir [Capteurs](./capteurs.md#batterie)), et quand les tests sans scénario ont été faits. Que faire d'une carte qui échoue (réparation, mise au rebut, nouvelle tentative) est **à définir**.

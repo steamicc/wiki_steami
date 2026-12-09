@@ -61,7 +61,7 @@ Le poste de préparation sert aux étapes 1 à 6 et à la qualification. Les ét
    source .venv/bin/activate
    ```
 
-   Le clone doit être à la même release que le firmware de l'étape 5 : les scénarios de qualification montent les drivers du clone sur la carte et testent ces sources à la place des modules du firmware (voir [Banc de test](./qualification/#banc-de-test)).
+   Le clone doit être à la même release que le firmware de l'étape 5 : les scénarios de qualification montent les drivers du clone sur la carte et testent ces sources à la place des modules du firmware (voir [Banc de test](./qualification/index.md#banc-de-test)).
 
 2. Sous Linux, donner à l'utilisateur l'accès à la sonde ST-Link (0483:3748) et au DAPLink de la carte (0d28:0204, périphériques `usb` et `hidraw`). L'archive de DapLink-EasyFlash ne contient aucune règle udev. Exemple de règle, pas encore essayée sur un poste de série :
 
@@ -82,18 +82,18 @@ Les commandes des pages suivantes utilisent le port `/dev/ttyACM0`. Le remplacer
 
 [![Schéma du processus de préparation d'une STeaMi V1c : PCB assemblé, bootloader DAPLink par SWD avec une sonde ST-Link, firmware DAPLink par le lecteur MAINTENANCE, mise à jour du FUS et pile radio BLE HCI Layer 1.20.0 avec DapLink-EasyFlash, firmware MicroPython par le lecteur STEAMI, configuration d'usine dans la config zone du STM32F103, dix tests de qualification, configuration d'usine réécrite, carte prête](/img/diagrams/preparation-carte.svg)](pathname:///img/diagrams/preparation-carte.svg)
 
-| N°   | Étape                                                      | Outil                                    | Liaison                                  |
-| ---- | ---------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| 1    | [Bootloader DAPLink](./preparation/bootloader-daplink)     | DapLink-EasyFlash, onglet DAPLink        | Sonde ST-Link sur J8 (SWD du STM32F103)  |
-| 2    | [Firmware DAPLink](./preparation/firmware-daplink)         | DapLink-EasyFlash, même passage          | USB, lecteur **MAINTENANCE**             |
-| 3    | [Mise à jour du FUS](./preparation/fus)                    | DapLink-EasyFlash, onglet Wireless Stack | USB : CMSIS-DAP et port série du DAPLink |
-| 4    | [Pile radio](./preparation/pile-radio)                     | DapLink-EasyFlash, même passage          | USB : CMSIS-DAP et port série du DAPLink |
-| 5    | [Firmware MicroPython](./preparation/micropython)          | Copie sur le lecteur                     | USB, lecteur **STEAMI**                  |
-| 6    | [Configuration d'usine](./preparation/configuration-usine) | `mpremote`                               | USB, port série (REPL)                   |
-| 7–16 | [Qualification](./qualification/)                          | `make test-…` de micropython-steami-lib  | USB, port série (REPL)                   |
-| 17   | [Première utilisation](./premiere-utilisation)             | (aucun)                                  | (aucune)                                 |
+| N°   | Étape                                                         | Outil                                    | Liaison                                  |
+| ---- | ------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| 1    | [Bootloader DAPLink](./preparation/bootloader-daplink.md)     | DapLink-EasyFlash, onglet DAPLink        | Sonde ST-Link sur J8 (SWD du STM32F103)  |
+| 2    | [Firmware DAPLink](./preparation/firmware-daplink.md)         | DapLink-EasyFlash, même passage          | USB, lecteur **MAINTENANCE**             |
+| 3    | [Mise à jour du FUS](./preparation/fus.md)                    | DapLink-EasyFlash, onglet Wireless Stack | USB : CMSIS-DAP et port série du DAPLink |
+| 4    | [Pile radio](./preparation/pile-radio.md)                     | DapLink-EasyFlash, même passage          | USB : CMSIS-DAP et port série du DAPLink |
+| 5    | [Firmware MicroPython](./preparation/micropython.md)          | Copie sur le lecteur                     | USB, lecteur **STEAMI**                  |
+| 6    | [Configuration d'usine](./preparation/configuration-usine.md) | `mpremote`                               | USB, port série (REPL)                   |
+| 7–16 | [Qualification](./qualification/index.md)                     | `make test-…` de micropython-steami-lib  | USB, port série (REPL)                   |
+| 17   | [Première utilisation](./premiere-utilisation.md)             | (aucun)                                  | (aucune)                                 |
 
-Les étapes 3 et 4 se font dans un seul passage de DapLink-EasyFlash, comme les étapes 1 et 2. Plusieurs scénarios de qualification effacent la zone de configuration du STM32F103 : l'étape 6 est donc à refaire après la qualification (voir [Configuration d'usine](./preparation/configuration-usine#après-la-qualification)).
+Les étapes 3 et 4 se font dans un seul passage de DapLink-EasyFlash, comme les étapes 1 et 2. Plusieurs scénarios de qualification effacent la zone de configuration du STM32F103 : l'étape 6 est donc à refaire après la qualification (voir [Configuration d'usine](./preparation/configuration-usine.md#après-la-qualification)).
 
 ## Versions retenues
 

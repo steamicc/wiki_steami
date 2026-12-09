@@ -35,7 +35,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board#battery), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board.md#battery), qui le présente en détail.
 
 La jauge estime aussi ce qui reste dans la batterie et son usure :
 
@@ -58,8 +58,8 @@ Composant BQ27441, présent sur toutes les releases. Driver : bibliothèque STea
 
 Sans batterie branchée, la jauge ne répond pas et ce programme affiche « BQ27441 non détecté ». Brancher la batterie, puis appuyer sur le bouton Reset de la carte.
 
-Exemples à essayer sur la carte : [Exemples BQ27441](../exemples/bq27441).
+Exemples à essayer sur la carte : [Exemples BQ27441](../exemples/bq27441.md).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/batterie) et [en blocs](../../blocs/capteurs/batterie).
+- La même page [en MicroPython](../../micropython/capteurs/batterie.md) et [en blocs](../../blocs/capteurs/batterie.md).

@@ -144,11 +144,11 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 
 ## Les autres pages de la section
 
-- [Reconnaître la carte](./carte) : écrire un seul programme pour les V1a, V1b et V1c, qui n'ont pas tout à fait les mêmes capteurs.
-- [Activités](./activites/) : calibrer les capteurs en classe, faire communiquer plusieurs cartes en Bluetooth, mesurer la consommation, mesurer le son, jouer et piloter les LED.
-- [Stockage](./stockage) : enregistrer des mesures dans un fichier, puis l'ouvrir sur l'ordinateur.
+- [Reconnaître la carte](./carte.md) : écrire un seul programme pour les V1a, V1b et V1c, qui n'ont pas tout à fait les mêmes capteurs.
+- [Activités](./activites/index.md) : calibrer les capteurs en classe, faire communiquer plusieurs cartes en Bluetooth, mesurer la consommation, mesurer le son, jouer et piloter les LED.
+- [Stockage](./stockage.md) : enregistrer des mesures dans un fichier, puis l'ouvrir sur l'ordinateur.
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/) et [en Arduino](../arduino/).
-- [Tester sur Vittascience](../micropython/outils/vittascience#tester-sur-vittascience) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.
+- La même page [en MicroPython](../micropython/index.md) et [en Arduino](../arduino/index.md).
+- [Tester sur Vittascience](../micropython/outils/vittascience.md#tester-sur-vittascience) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.

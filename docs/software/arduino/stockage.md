@@ -11,7 +11,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Les croquis de cette page, sauf l'exemple **UsbFile** de la bibliothèque, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé.
 
-Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs#avant-de-commencer) sur la page Capteurs.
+Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](./capteurs/index.md#avant-de-commencer) sur la page Capteurs.
 
 <TOCInline toc={toc} minHeadingLevel={2} maxHeadingLevel={3} />
 
@@ -31,7 +31,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/steami-board#usbfile), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/steami-board.md#usbfile), qui le présente en détail.
 
 `SteamiUsbFile` fonctionne sur les trois releases, par le pont du DAPLink que partage la carte (`Steami.daplinkBridge()`). Ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage et un nouveau téléversement.
 
@@ -84,7 +84,7 @@ Ce qu'il faut savoir sur ce fichier :
 - **Voir le fichier à jour.** Le disque USB montre le fichier tel qu'il était au démarrage du DAPLink. Pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée (elle garde le DAPLink alimenté), puis rebrancher. Le bouton Reset ne suffit pas.
 - **Vider le fichier.** `fichier.clearFlash()` efface le contenu et garde le nom. L'appeler volontairement, par exemple à l'appui sur un bouton, et pas dans `setup()` : le relevé serait effacé à chaque démarrage. L'effacement prend de moins d'une seconde à une vingtaine de secondes selon la taille du fichier.
 
-L'exemple **STeaMi → DAPLINK_FLASH → data_logger** relit aussi le fichier depuis le programme. La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un firmware plus ancien, le fichier paraît vide au programme. Le [mettre à jour](../daplink#mise-à-jour-du-firmware) corrige le problème.
+L'exemple **STeaMi → DAPLINK_FLASH → data_logger** relit aussi le fichier depuis le programme. La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un firmware plus ancien, le fichier paraît vide au programme. Le [mettre à jour](../daplink.md#mise-à-jour-du-firmware) corrige le problème.
 
 La release du firmware DAPLink se lit avec `SteamiDaplinkBridge::firmwareVersion()` et `firmwareReleaseName()`, à partir de la release 2026-11-29.5 du DAPLink : voir l'exemple **STeaMi → DAPLINK_BRIDGE → firmware_version**. Avec un firmware plus ancien, les deux fonctions renvoient `false`.
 
@@ -97,7 +97,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](#les-calibrations-des-capteurs) ;
 - un compteur de démarrages.
 
-Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../daplink#format-json-de-la-config-zone). Les bibliothèques [MicroPython](../micropython/stockage#la-zone-de-configuration) et Arduino lisent les mêmes clés : une calibration faite avec l'une sert à l'autre. Driver : bibliothèque STeaMi, classe `SteamiConfig`.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../daplink.md#format-json-de-la-config-zone). Les bibliothèques [MicroPython](../micropython/stockage.md#la-zone-de-configuration) et Arduino lisent les mêmes clés : une calibration faite avec l'une sert à l'autre. Driver : bibliothèque STeaMi, classe `SteamiConfig`.
 
 ### Lire la configuration
 
@@ -109,7 +109,7 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 <EssayerExemple id="stockage/lire-configuration" source="sample" />
 
-`boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](./carte#comment-la-carte-est-reconnue)).
+`boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](./carte.md#comment-la-carte-est-reconnue)).
 
 L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : révision décodée, nom, calibrations et compteur de démarrages. Il ne modifie rien. Ce programme crée lui-même le pont et la configuration (`SteamiConfig config(bridge)`) ; sans la classe `Steami`, il faut appeler `bridge.hasConfigZone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont. `Steami.config()` fait ce test.
 
@@ -164,7 +164,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
-Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../daplink#steamiconfig).
+Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../daplink.md#steamiconfig).
 
 ### Quand l'enregistrement échoue
 
@@ -192,7 +192,7 @@ Deux précautions évitent d'écrire par-dessus une zone mal lue :
 
 ## Les calibrations des capteurs
 
-La zone de configuration peut garder une calibration pour plusieurs capteurs : la température (`tc`, gain et décalage par capteur), l'accéléromètre (`ca`), la boussole (`cm`) et le microphone (`mi`). Les clés et leur sens sont les mêmes qu'en [MicroPython](../micropython/stockage#les-calibrations-des-capteurs). Écrire une calibration et les outils pour la mesurer : voir [Reconnaître la carte](./carte#calibrations) et les exemples **STeaMi → STEAMI_CONFIG**. Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer. L'activité [Calibrer les capteurs](./activites/calibration) explique la démarche, capteur par capteur.
+La zone de configuration peut garder une calibration pour plusieurs capteurs : la température (`tc`, gain et décalage par capteur), l'accéléromètre (`ca`), la boussole (`cm`) et le microphone (`mi`). Les clés et leur sens sont les mêmes qu'en [MicroPython](../micropython/stockage.md#les-calibrations-des-capteurs). Écrire une calibration et les outils pour la mesurer : voir [Reconnaître la carte](./carte.md#calibrations) et les exemples **STeaMi → STEAMI_CONFIG**. Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](#modifier-la-configuration) avant de les lancer. L'activité [Calibrer les capteurs](./activites/calibration.md) explique la démarche, capteur par capteur.
 
 ### Une calibration appliquée sans rien faire
 
@@ -206,8 +206,8 @@ Les classes de mesure (`SteamiTemperature`, `SteamiAccelerometer`, `SteamiMagnet
 
 Sans zone de configuration, ou sans calibration pour un composant, les mesures ne changent pas. Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire())`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de mesure, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
-Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](./exemples/daplink-bridge), [Exemples DAPLINK_FLASH](./exemples/daplink-flash) et [Exemples STEAMI_CONFIG](./exemples/steami-config).
+Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](./exemples/daplink-bridge.md), [Exemples DAPLINK_FLASH](./exemples/daplink-flash.md) et [Exemples STEAMI_CONFIG](./exemples/steami-config.md).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/stockage) et [en blocs](../blocs/stockage).
+- La même page [en MicroPython](../micropython/stockage.md) et [en blocs](../blocs/stockage.md).

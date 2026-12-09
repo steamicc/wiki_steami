@@ -32,9 +32,9 @@ Ce programme joue un son aigu quand la carte tombe. Une chute de quelques centim
 
 ## Avec le pilote ISM330DL
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote ISM330DL donne accès à ce qu'elle ne propose pas, comme les plages de mesure, les jeux qui se pilotent en penchant la carte. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote ISM330DL](../../micropython/capteurs/mouvement#avec-le-pilote-ism330dl).
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote ISM330DL donne accès à ce qu'elle ne propose pas, comme les plages de mesure, les jeux qui se pilotent en penchant la carte. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote ISM330DL](../../micropython/capteurs/mouvement.md#avec-le-pilote-ism330dl).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/mouvement) et [en Arduino](../../arduino/capteurs/mouvement).
-- [Mouvement en MicroPython](../../micropython/capteurs/mouvement) : les axes de la carte et le pilote ISM330DL.
+- La même page [en MicroPython](../../micropython/capteurs/mouvement.md) et [en Arduino](../../arduino/capteurs/mouvement.md).
+- [Mouvement en MicroPython](../../micropython/capteurs/mouvement.md) : les axes de la carte et le pilote ISM330DL.

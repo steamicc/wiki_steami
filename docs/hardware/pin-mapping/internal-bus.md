@@ -51,19 +51,19 @@ Côté STM32F103, le bus arrive sur PB10/PB11 à partir de l'indice B1 (V1b, V1c
 
 ### Périphériques sur I2C1
 
-| Périphérique                                | Composant                             | Fonction                                        | Releases      |
-| ------------------------------------------- | ------------------------------------- | ----------------------------------------------- | ------------- |
-| ISM330DLCTR                                 | Accéléromètre/Gyroscope               | 6 axes + température                            | V1a, V1b, V1c |
-| LIS2MDLTR                                   | Magnétomètre                          | 3 axes                                          | V1a, V1b, V1c |
-| VL53L1CXV0FY/1                              | Capteur de distance                   | Time-of-Flight                                  | V1a, V1b, V1c |
-| APDS-9960                                   | Capteur optique                       | Lumière, couleur, geste, proximité              | V1a et V1b    |
-| 2511020213301                               | Capteur de pression                   | Baromètre absolu                                | V1a et V1b    |
-| 2525020210001                               | Capteur humidité/température          | Humidité + température                          | V1a et V1b    |
-| [BME280](../main-components/sensors/bme280) | Capteur pression/humidité/température | Pression, humidité + température (adresse 0x76) | V1c           |
-| BQ27441DRZR-G1A                             | Jauge de batterie                     | État de charge                                  | V1a, V1b, V1c |
-| MCP23009-E/MG                               | Expandeur GPIO                        | 8 GPIO supplémentaires                          | V1a, V1b, V1c |
+| Périphérique                                   | Composant                             | Fonction                                        | Releases      |
+| ---------------------------------------------- | ------------------------------------- | ----------------------------------------------- | ------------- |
+| ISM330DLCTR                                    | Accéléromètre/Gyroscope               | 6 axes + température                            | V1a, V1b, V1c |
+| LIS2MDLTR                                      | Magnétomètre                          | 3 axes                                          | V1a, V1b, V1c |
+| VL53L1CXV0FY/1                                 | Capteur de distance                   | Time-of-Flight                                  | V1a, V1b, V1c |
+| APDS-9960                                      | Capteur optique                       | Lumière, couleur, geste, proximité              | V1a et V1b    |
+| 2511020213301                                  | Capteur de pression                   | Baromètre absolu                                | V1a et V1b    |
+| 2525020210001                                  | Capteur humidité/température          | Humidité + température                          | V1a et V1b    |
+| [BME280](../main-components/sensors/bme280.md) | Capteur pression/humidité/température | Pression, humidité + température (adresse 0x76) | V1c           |
+| BQ27441DRZR-G1A                                | Jauge de batterie                     | État de charge                                  | V1a, V1b, V1c |
+| MCP23009-E/MG                                  | Expandeur GPIO                        | 8 GPIO supplémentaires                          | V1a, V1b, V1c |
 
-Les V1a et V1b ont les mêmes capteurs (voir [Révisions](../revisions#capteurs-internes)). Sur la V1a, les résistances de pull-up R15/R16 du bus I2C1 ne sont pas montées ; elles valent 4,7 kΩ à partir de la V1b.
+Les V1a et V1b ont les mêmes capteurs (voir [Révisions](../revisions.md#capteurs-internes)). Sur la V1a, les résistances de pull-up R15/R16 du bus I2C1 ne sont pas montées ; elles valent 4,7 kΩ à partir de la V1b.
 
 ### Adresses I2C
 
@@ -72,32 +72,32 @@ Les adresses sont données au format 7 bits, celui qu'attendent MicroPython (`I2
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-| Adresse | Composant                                           | Fonction                             |
-| ------- | --------------------------------------------------- | ------------------------------------ |
-| 0x1E    | [LIS2MDL](../main-components/sensors/lis2mdl)       | Magnétomètre                         |
-| 0x20    | [MCP23009](../main-components/buttons-audio)        | Expandeur GPIO                       |
-| 0x29    | [VL53L1X](../main-components/sensors/vl53l1x)       | Distance                             |
-| 0x39    | [APDS-9960](../main-components/sensors/apds9960)    | Lumière, couleur, geste, proximité   |
-| 0x3B    | [STM32F103](../main-components/stm32f103) (DAPLink) | Accès à la flash et à la config zone |
-| 0x55    | [BQ27441](../main-components/power/bq27441)         | Jauge de batterie                    |
-| 0x5D    | [WSEN-PADS](../main-components/sensors/wsen-pads)   | Pression                             |
-| 0x5F    | [WSEN-HIDS](../main-components/sensors/wsen-hids)   | Humidité et température              |
-| 0x6B    | [ISM330DLC](../main-components/sensors/ism330dlc)   | Accéléromètre et gyroscope           |
+| Adresse | Composant                                              | Fonction                             |
+| ------- | ------------------------------------------------------ | ------------------------------------ |
+| 0x1E    | [LIS2MDL](../main-components/sensors/lis2mdl.md)       | Magnétomètre                         |
+| 0x20    | [MCP23009](../main-components/buttons-audio.md)        | Expandeur GPIO                       |
+| 0x29    | [VL53L1X](../main-components/sensors/vl53l1x.md)       | Distance                             |
+| 0x39    | [APDS-9960](../main-components/sensors/apds9960.md)    | Lumière, couleur, geste, proximité   |
+| 0x3B    | [STM32F103](../main-components/stm32f103.md) (DAPLink) | Accès à la flash et à la config zone |
+| 0x55    | [BQ27441](../main-components/power/bq27441.md)         | Jauge de batterie                    |
+| 0x5D    | [WSEN-PADS](../main-components/sensors/wsen-pads.md)   | Pression                             |
+| 0x5F    | [WSEN-HIDS](../main-components/sensors/wsen-hids.md)   | Humidité et température              |
+| 0x6B    | [ISM330DLC](../main-components/sensors/ism330dlc.md)   | Accéléromètre et gyroscope           |
 
-Pour la V1a, la nomenclature de l'indice A liste l'APDS-9960 (0x39), le WSEN-PADS (0x5D, broche SAO reliée au 3V3), le WSEN-HIDS (0x5F), le BNO055 (0x28) et le BME280 (0x76 ; le schéma indique « BME280 ou BME680 », à la même adresse). Les schémas des indices A et A1 (feuille FP12) indiquent ces adresses. Pour l'APDS-9960, l'annotation 8 bits du schéma (0x38/0x39) est fausse, mais l'adresse 7 bits 0x39 est correcte. Le BNO055 partage INT_ACC (sur sa broche NRESET) et INT_MAG (sur sa broche INT) avec l'ISM330DLC et le LIS2MDL : le BNO055 et le BME280 sont des variantes du schéma. Le BNO055 et le BME280 ne sont pas montés sur les V1a de série (voir [Révisions](../revisions#capteurs-internes)). Sur la V1b, ils sont barrés au schéma B1 et absents de sa nomenclature.
+Pour la V1a, la nomenclature de l'indice A liste l'APDS-9960 (0x39), le WSEN-PADS (0x5D, broche SAO reliée au 3V3), le WSEN-HIDS (0x5F), le BNO055 (0x28) et le BME280 (0x76 ; le schéma indique « BME280 ou BME680 », à la même adresse). Les schémas des indices A et A1 (feuille FP12) indiquent ces adresses. Pour l'APDS-9960, l'annotation 8 bits du schéma (0x38/0x39) est fausse, mais l'adresse 7 bits 0x39 est correcte. Le BNO055 partage INT_ACC (sur sa broche NRESET) et INT_MAG (sur sa broche INT) avec l'ISM330DLC et le LIS2MDL : le BNO055 et le BME280 sont des variantes du schéma. Le BNO055 et le BME280 ne sont pas montés sur les V1a de série (voir [Révisions](../revisions.md#capteurs-internes)). Sur la V1b, ils sont barrés au schéma B1 et absents de sa nomenclature.
 
 </Release>
 <Release releases="v1c">
 
-| Adresse | Composant                                           | Fonction                             |
-| ------- | --------------------------------------------------- | ------------------------------------ |
-| 0x1E    | [LIS2MDL](../main-components/sensors/lis2mdl)       | Magnétomètre                         |
-| 0x20    | [MCP23009](../main-components/buttons-audio)        | Expandeur GPIO                       |
-| 0x29    | [VL53L1X](../main-components/sensors/vl53l1x)       | Distance                             |
-| 0x3B    | [STM32F103](../main-components/stm32f103) (DAPLink) | Accès à la flash et à la config zone |
-| 0x55    | [BQ27441](../main-components/power/bq27441)         | Jauge de batterie                    |
-| 0x6B    | [ISM330DLC](../main-components/sensors/ism330dlc)   | Accéléromètre et gyroscope           |
-| 0x76    | [BME280](../main-components/sensors/bme280)         | Pression, humidité, température      |
+| Adresse | Composant                                              | Fonction                             |
+| ------- | ------------------------------------------------------ | ------------------------------------ |
+| 0x1E    | [LIS2MDL](../main-components/sensors/lis2mdl.md)       | Magnétomètre                         |
+| 0x20    | [MCP23009](../main-components/buttons-audio.md)        | Expandeur GPIO                       |
+| 0x29    | [VL53L1X](../main-components/sensors/vl53l1x.md)       | Distance                             |
+| 0x3B    | [STM32F103](../main-components/stm32f103.md) (DAPLink) | Accès à la flash et à la config zone |
+| 0x55    | [BQ27441](../main-components/power/bq27441.md)         | Jauge de batterie                    |
+| 0x6B    | [ISM330DLC](../main-components/sensors/ism330dlc.md)   | Accéléromètre et gyroscope           |
+| 0x76    | [BME280](../main-components/sensors/bme280.md)         | Pression, humidité, température      |
 
 </Release>
 </ReleaseTabs>
@@ -168,4 +168,4 @@ Le net `T_UART2` du schéma correspond au périphérique LPUART1 du STM32WB55 et
 | ------------------- | ------------- | ------------- |
 | ON/OFF\_+3V3_STLINK | PB2           | PB2           |
 
-Ce signal existe à partir de la V1b. Sur la V1a, la broche PB2 du STM32WB55 porte le signal `I2C_INT`, que les schémas des indices A et A1 relient à la broche PB2 du STM32F103 (U17, broche 20). Voir [Révisions](../revisions#alimentation-et-microcontrôleurs).
+Ce signal existe à partir de la V1b. Sur la V1a, la broche PB2 du STM32WB55 porte le signal `I2C_INT`, que les schémas des indices A et A1 relient à la broche PB2 du STM32F103 (U17, broche 20). Voir [Révisions](../revisions.md#alimentation-et-microcontrôleurs).

@@ -18,11 +18,11 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-La radio est intégrée au microcontrôleur principal, le [STM32WB55](/docs/hardware/main-components/stm32wb55), avec une antenne intégrée au circuit imprimé. Elle est la même sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)). Aucun exemple ne dépend de la release. **BleBeacon**, le seul exemple de la bibliothèque qui lise un capteur, diffuse la température avec la classe `SteamiTemperature` : celle du BME280 sur une V1c, celle du WSEN-HIDS, sinon du WSEN-PADS, sur une V1a ou une V1b (voir [Pression, humidité et température](../capteurs/environnement)).
+La radio est intégrée au microcontrôleur principal, le [STM32WB55](/docs/hardware/main-components/stm32wb55), avec une antenne intégrée au circuit imprimé. Elle est la même sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)). Aucun exemple ne dépend de la release. **BleBeacon**, le seul exemple de la bibliothèque qui lise un capteur, diffuse la température avec la classe `SteamiTemperature` : celle du BME280 sur une V1c, celle du WSEN-HIDS, sinon du WSEN-PADS, sur une V1a ou une V1b (voir [Pression, humidité et température](../capteurs/environnement.md)).
 
 Le STM32WB55 a deux cœurs : le programme Arduino tourne sur le premier, le second fait fonctionner la radio avec son propre firmware, la **pile radio** (_wireless stack_). Les exemples ont donc besoin d'une pile Bluetooth installée sur la carte. Pour les STM32WB, le [README de la bibliothèque STM32duinoBLE](https://github.com/stm32duino/STM32duinoBLE#readme) demande le firmware **BLE HCILayer** (fichier `stm32wbxx_BLE_HCILayer_fw.bin`). Il s'installe depuis Chrome ou Edge avec le bouton **Vérifier la pile radio** (voir [Depuis le wiki](/docs/software/pile-radio#depuis-le-wiki)), ou, avec un autre navigateur, avec DapLink-EasyFlash (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)). Sur une V1c où ce firmware était installé (version 1.20.0), `BLE.begin()` a réussi dans tous les exemples qui l'atteignaient : la console a continué jusqu'au menu ou jusqu'à la ligne `Scanning...` (`Scanning for beacons...` pour certains). Seul BleBeacon s'est arrêté avant : au moment de l'essai, il lisait encore directement le capteur WSEN-HIDS, absent de la V1c. Si `BLE.begin()` échoue, il renvoie `0` : les exemples écrivent alors `BLE init failed!` et s'arrêtent. Sans pile radio, ce message n'arrive pas tout de suite : d'après le code de la bibliothèque, elle attend jusqu'à 10 s la réponse du second cœur avant d'abandonner, et certaines de ses attentes n'ont pas de limite, si bien que la console peut aussi rester muette. Quand, après une dizaine de secondes, la console n'est pas allée jusqu'au menu, jusqu'à cette ligne `Scanning` ou, pour BleBeacon, jusqu'à `BLE Beacon ready: STeaMi-Beacon`, ou que `BLE init failed!` apparaît, cliquer d'abord sur **Vérifier la pile radio**, au-dessus du code (Chrome ou Edge ; sinon, DapLink-EasyFlash).
 
-Les exemples **BleBeacon** et **BleRssiProximity** sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → BLE** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Ils n'utilisent ni l'écran, qui garde l'image laissée par le programme précédent, ni la LED Bluetooth. La section [Aller plus loin](../communication/bluetooth#aller-plus-loin) de la page Communication les présente en une phrase ; ici, chacun est détaillé. Les autres viennent du dépôt des croquis du wiki, [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) : [BleHotCold](#blehotcold), [BleRssiMapper](#blerssimapper), [BleTrilateration](#bletrilateration) et [BleIndoorMap](#bleindoormap) sont des croquis des [activités Bluetooth](../activites/bluetooth), qui se pilotent au D-PAD et utilisent l'écran, et [ReferenceXiaomi](#referencexiaomi) affiche ses mesures sur l'écran. Tous existent aussi en MicroPython, avec les mêmes noms de balises, le même format d'annonce et les mêmes positions de balises : `beacon.py` et `rssi_proximity.py` dans le dossier [lib/ble/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ble/examples) de micropython-steami-lib, les autres dans [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample).
+Les exemples **BleBeacon** et **BleRssiProximity** sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → BLE** de l'Arduino IDE. Ils écrivent leurs messages en anglais. Ils n'utilisent ni l'écran, qui garde l'image laissée par le programme précédent, ni la LED Bluetooth. La section [Aller plus loin](../communication/bluetooth.md#aller-plus-loin) de la page Communication les présente en une phrase ; ici, chacun est détaillé. Les autres viennent du dépôt des croquis du wiki, [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) : [BleHotCold](#blehotcold), [BleRssiMapper](#blerssimapper), [BleTrilateration](#bletrilateration) et [BleIndoorMap](#bleindoormap) sont des croquis des [activités Bluetooth](../activites/bluetooth.md), qui se pilotent au D-PAD et utilisent l'écran, et [ReferenceXiaomi](#referencexiaomi) affiche ses mesures sur l'écran. Tous existent aussi en MicroPython, avec les mêmes noms de balises, le même format d'annonce et les mêmes positions de balises : `beacon.py` et `rssi_proximity.py` dans le dossier [lib/ble/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ble/examples) de micropython-steami-lib, les autres dans [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample).
 
 Sauf BleBeacon et ReferenceXiaomi, ces exemples demandent **plusieurs cartes** : des balises qui émettent, et une carte qui écoute. Les récepteurs reconnaissent les balises à leur nom :
 
@@ -34,13 +34,13 @@ Sauf BleBeacon et ReferenceXiaomi, ces exemples demandent **plusieurs cartes** :
 
 Le nom émis par BleBeacon est la constante `BEACON_NAME`, en tête du croquis : `STeaMi-Beacon`, celui que cherche BleRssiProximity. Le programme téléversé depuis cette page garde ce nom. D'après le commentaire du croquis, un autre nom doit tenir en 29 caractères au plus : la bibliothèque l'envoie dans la réponse au scan, de 31 octets (voir plus bas), et coupe un nom plus long, que les récepteurs ne reconnaîtraient plus. Les croquis des activités qui cherchent `Beacon_M1` à `Beacon_M3` n'ont pas besoin de BleBeacon : chaque carte choisit son rôle et son nom dans un menu au D-PAD.
 
-Dans une salle où plusieurs groupes travaillent en même temps, toutes les balises d'un même exemple émettent le même nom, et un récepteur mélange alors leurs signaux dans une seule moyenne. Donner à chaque groupe ses propres noms, à la fois dans la balise (`BEACON_NAME` de BleBeacon, dans un [Codespace](../outils/codespace) ou dans l'[Arduino IDE](../outils/arduino-ide)) et dans le récepteur (`BEACON_NAME` de BleRssiProximity), puis recompiler : les programmes téléversés depuis cette page gardent les noms d'origine.
+Dans une salle où plusieurs groupes travaillent en même temps, toutes les balises d'un même exemple émettent le même nom, et un récepteur mélange alors leurs signaux dans une seule moyenne. Donner à chaque groupe ses propres noms, à la fois dans la balise (`BEACON_NAME` de BleBeacon, dans un [Codespace](../outils/codespace.md) ou dans l'[Arduino IDE](../outils/arduino-ide.md)) et dans le récepteur (`BEACON_NAME` de BleRssiProximity), puis recompiler : les programmes téléversés depuis cette page gardent les noms d'origine.
 
 Pour programmer plusieurs cartes depuis cette page, les brancher une par une : brancher la première, cliquer sur **Essayer sur la carte**, puis la débrancher. La page indique que la carte a été débranchée ; brancher la suivante et cliquer de nouveau sur **Essayer sur la carte**. Une carte programmée garde son programme : il suffit ensuite de l'alimenter, par sa batterie ou par un câble USB.
 
 ## Le driver en bref
 
-Pour la radio, les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../installation)). Seul BleBeacon inclut aussi la bibliothèque STeaMi, avec `#include <STeaMi.h>` puis `#include <SteamiTemperature.h>`, pour lire la température. BleRssiProximity, l'autre exemple de la bibliothèque, n'inclut que `<Arduino.h>` et `<STM32duinoBLE.h>`. STM32duinoBLE fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
+Pour la radio, les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../installation.md)). Seul BleBeacon inclut aussi la bibliothèque STeaMi, avec `#include <STeaMi.h>` puis `#include <SteamiTemperature.h>`, pour lire la température. BleRssiProximity, l'autre exemple de la bibliothèque, n'inclut que `<Arduino.h>` et `<STM32duinoBLE.h>`. STM32duinoBLE fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
 
 Pour démarrer la radio :
 
@@ -69,7 +69,7 @@ Un détail de la bibliothèque explique comment le nom arrive au récepteur. Une
 
 **Ce qu'on observe** : après la ligne de la bibliothèque qui donne la release de la carte, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, la console écrit le capteur utilisé, `Temperature sensor: BME280` sur une V1c, puis `BLE Beacon ready: STeaMi-Beacon`, avec le nom choisi, puis chaque seconde la température diffusée, par exemple `Advertising — T = 23.47 C`. Ce que la carte émet se voit depuis un autre appareil. Dans une application de scan BLE sur téléphone, comme nRF Connect ou LightBlue, une balise nommée `STeaMi-Beacon` apparaît, avec deux octets de données du fabricant, d'identifiant `0x0059`, qui changent avec la température.
 
-Si aucun capteur de température ne répond, la bibliothèque écrit un message codé (voir [Les messages](../carte#les-messages)), puis la console écrit `No temperature sensor:` suivi de la raison, par exemple `No temperature sensor: no answer`, et l'exemple s'arrête, avant même de démarrer la radio. Si une lecture échoue ensuite, la console écrit `Temperature read failed, advertising not updated.` : l'annonce n'est pas mise à jour, et le programme réessaie une seconde plus tard.
+Si aucun capteur de température ne répond, la bibliothèque écrit un message codé (voir [Les messages](../carte.md#les-messages)), puis la console écrit `No temperature sensor:` suivi de la raison, par exemple `No temperature sensor: no answer`, et l'exemple s'arrête, avant même de démarrer la radio. Si une lecture échoue ensuite, la console écrit `Temperature read failed, advertising not updated.` : l'annonce n'est pas mise à jour, et le programme réessaie une seconde plus tard.
 
 **Matériel** : une carte, de n'importe quelle release. Pour voir les annonces : un téléphone avec une application de scan BLE, ou une deuxième carte avec [BleRssiProximity](#blerssiproximity).
 
@@ -77,7 +77,7 @@ Si aucun capteur de température ne répond, la bibliothèque écrit un message 
 
 ```
 
-**Comment ça marche** : `setup()` prépare d'abord le capteur. `temperature.begin()` cherche le capteur de température de la release et renvoie `false` si aucun ne répond ; `chip()` donne le nom de celui qui a répondu. Dans `loop()`, `read()` lit une mesure en degrés Celsius, avec la calibration de la zone de configuration quand elle existe, ou renvoie `NAN` (voir l'exemple [Temperature](./steami-board#temperature)). Vient ensuite la radio : `BLE.begin()`, le nom `BEACON_NAME`, une annonce toutes les 100 ms (`160` × 0,625 ms) et `setConnectable(false)`, qui fait de la carte une balise.
+**Comment ça marche** : `setup()` prépare d'abord le capteur. `temperature.begin()` cherche le capteur de température de la release et renvoie `false` si aucun ne répond ; `chip()` donne le nom de celui qui a répondu. Dans `loop()`, `read()` lit une mesure en degrés Celsius, avec la calibration de la zone de configuration quand elle existe, ou renvoie `NAN` (voir l'exemple [Temperature](./steami-board.md#temperature)). Vient ensuite la radio : `BLE.begin()`, le nom `BEACON_NAME`, une annonce toutes les 100 ms (`160` × 0,625 ms) et `setConnectable(false)`, qui fait de la carte une balise.
 
 Une annonce transporte peu d'octets. Plutôt qu'un nombre à virgule sur quatre octets, le programme envoie la température multipliée par 100, en nombre entier sur deux octets, l'octet de poids fort d'abord : 23,47 °C devient 2347, soit `09 2B` en hexadécimal. Un récepteur retrouve la température en divisant par 100. `setManufacturerData()` place ces deux octets dans les données du fabricant, après l'identifiant `0x0059`. Cet identifiant est attribué à Nordic Semiconductor : l'exemple l'emprunte, un produit réel utiliserait celui de son propre fabricant.
 
@@ -109,9 +109,9 @@ La chasse au trésor est un croquis des activités Bluetooth, dans le dossier [a
 
 **Matériel** : deux cartes, de n'importe quelle release, avec le même croquis.
 
-La description, ce qu'on observe et le code se trouvent sur la page [Chasse au trésor chaud-froid](../activites/bluetooth#ble-hot-cold).
+La description, ce qu'on observe et le code se trouvent sur la page [Chasse au trésor chaud-froid](../activites/bluetooth.md#ble-hot-cold).
 
-L'exemple MicroPython équivalent est [Chasse au trésor chaud-froid](../../micropython/activites/bluetooth#ble-hot-cold).
+L'exemple MicroPython équivalent est [Chasse au trésor chaud-froid](../../micropython/activites/bluetooth.md#ble-hot-cold).
 
 ## BleRssiMapper {#blerssimapper}
 
@@ -119,9 +119,9 @@ Le relevé du RSSI est un croquis des activités Bluetooth, dans le dossier [act
 
 **Matériel** : trois ou quatre cartes, de n'importe quelle release : deux ou trois balises et un scanner.
 
-La description, ce qu'on observe et le code se trouvent sur la page [Relevé du RSSI dans une salle](../activites/bluetooth#ble-room-mapper). Ces relevés servent aussi à régler les constantes de [BleTrilateration](#bletrilateration) : le RSSI mesuré à 1 m d'une balise, et la vitesse à laquelle il baisse avec la distance.
+La description, ce qu'on observe et le code se trouvent sur la page [Relevé du RSSI dans une salle](../activites/bluetooth.md#ble-room-mapper). Ces relevés servent aussi à régler les constantes de [BleTrilateration](#bletrilateration) : le RSSI mesuré à 1 m d'une balise, et la vitesse à laquelle il baisse avec la distance.
 
-L'exemple MicroPython équivalent est [Relevé du RSSI dans une salle](../../micropython/activites/bluetooth#ble-room-mapper).
+L'exemple MicroPython équivalent est [Relevé du RSSI dans une salle](../../micropython/activites/bluetooth.md#ble-room-mapper).
 
 ## BleTrilateration {#bletrilateration}
 
@@ -129,9 +129,9 @@ La trilatération est un croquis des activités Bluetooth, dans le dossier [acti
 
 **Matériel** : quatre cartes, de n'importe quelle release, et un mètre ruban pour placer les balises aux positions du croquis (`Beacon_M1` en (0, 0), `Beacon_M2` à (420, 0) et `Beacon_M3` à (330, 278), en centimètres) ; pour d'autres positions, modifier les constantes du croquis.
 
-La description, l'étalonnage et le code se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth#ble-trilateration).
+La description, l'étalonnage et le code se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth.md#ble-trilateration).
 
-L'exemple MicroPython équivalent est [Positionnement par trilatération](../../micropython/activites/bluetooth#ble-trilateration).
+L'exemple MicroPython équivalent est [Positionnement par trilatération](../../micropython/activites/bluetooth.md#ble-trilateration).
 
 ## BleIndoorMap {#bleindoormap}
 
@@ -139,9 +139,9 @@ La carte de la pièce fait partie de [BleTrilateration](#bletrilateration) : le 
 
 **Matériel** : le même que pour [BleTrilateration](#bletrilateration).
 
-Le croquis et sa description se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth#ble-trilateration), dans le dossier [activites/ble-trilateration](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-trilateration) du dépôt arduino-steami-sample.
+Le croquis et sa description se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth.md#ble-trilateration), dans le dossier [activites/ble-trilateration](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-trilateration) du dépôt arduino-steami-sample.
 
-L'exemple MicroPython équivalent est [Positionnement par trilatération](../../micropython/activites/bluetooth#ble-trilateration).
+L'exemple MicroPython équivalent est [Positionnement par trilatération](../../micropython/activites/bluetooth.md#ble-trilateration).
 
 ## ReferenceXiaomi {#referencexiaomi}
 
@@ -162,7 +162,7 @@ Ce croquis sert à **contrôler les capteurs de la carte** : il compare la temp�
 
 La console écrit d'abord l'en-tête d'un tableau CSV, `t_s;adresse;rssi;format;T_ref;HR_ref;T_carte;HR_carte;HR_ref_a_T_carte`, puis, toutes les 5 secondes, une ligne de valeurs séparées par des points-virgules : temps écoulé en secondes, adresse et RSSI du thermomètre affiché, format de ses annonces (voir plus bas), sa température et son humidité, celles de la carte, puis « HR à Tc ». Chaque nouveau thermomètre entendu est signalé par une ligne qui commence par `#`, par exemple `# capteur A4:C1:38:A1:B2:C3 ATC_A1B2C3 pvvx`. Pour enregistrer ce tableau dans un fichier, utiliser un moniteur série qui sait le faire, à 115200 bauds, après avoir quitté cette page (voir plus haut).
 
-**Matériel** : une carte, de n'importe quelle release, et un thermomètre Xiaomi LYWSD03MMC équipé du firmware **pvvx** ([ATC_MiThermometer](https://github.com/pvvx/ATC_MiThermometer)), qui remplace le firmware d'origine. Le croquis lit trois des quatre formats d'annonce de ce firmware : « custom » (celui de pvvx), « atc1441 » et **BTHome v2** non chiffré. Il ne lit pas le quatrième, le format Xiaomi (MiBeacon, UUID `0xFE95`), ni chiffré ni en clair : c'est aussi le format du firmware d'origine de Xiaomi, qui **chiffre** ses mesures. Dans la console, le croquis signale un thermomètre qui diffuse ce format (format `mibeacon`), mais ne l'affiche pas. Le README du projet pvvx explique comment installer son firmware sans ouvrir le thermomètre, depuis un navigateur qui gère le Web Bluetooth, et comment choisir le format des annonces. Le programme est le même sur les trois releases : la température et l'humidité de la carte viennent du capteur WSEN-HIDS sur une V1a ou une V1b, du BME280 sur une V1c (voir [Pression, humidité et température](../capteurs/environnement)). Il n'a été essayé que sur une V1c, avec son écran rond GC9A01 ; sur une V1a ou une V1b, il doit afficher les mêmes lignes sur l'écran SSD1327, en niveaux de gris.
+**Matériel** : une carte, de n'importe quelle release, et un thermomètre Xiaomi LYWSD03MMC équipé du firmware **pvvx** ([ATC_MiThermometer](https://github.com/pvvx/ATC_MiThermometer)), qui remplace le firmware d'origine. Le croquis lit trois des quatre formats d'annonce de ce firmware : « custom » (celui de pvvx), « atc1441 » et **BTHome v2** non chiffré. Il ne lit pas le quatrième, le format Xiaomi (MiBeacon, UUID `0xFE95`), ni chiffré ni en clair : c'est aussi le format du firmware d'origine de Xiaomi, qui **chiffre** ses mesures. Dans la console, le croquis signale un thermomètre qui diffuse ce format (format `mibeacon`), mais ne l'affiche pas. Le README du projet pvvx explique comment installer son firmware sans ouvrir le thermomètre, depuis un navigateur qui gère le Web Bluetooth, et comment choisir le format des annonces. Le programme est le même sur les trois releases : la température et l'humidité de la carte viennent du capteur WSEN-HIDS sur une V1a ou une V1b, du BME280 sur une V1c (voir [Pression, humidité et température](../capteurs/environnement.md)). Il n'a été essayé que sur une V1c, avec son écran rond GC9A01 ; sur une V1a ou une V1b, il doit afficher les mêmes lignes sur l'écran SSD1327, en niveaux de gris.
 
 Poser la carte et le thermomètre côte à côte et attendre une dizaine de minutes avant de comparer : la carte s'échauffe en fonctionnant, et les deux capteurs ne réagissent pas à la même vitesse.
 
@@ -170,7 +170,7 @@ Poser la carte et le thermomètre côte à côte et attendre une dizaine de minu
 
 ```
 
-**Comment ça marche** : `setup()` démarre l'écran, les capteurs de la carte (`SteamiTemperature` et `SteamiHumidity`, voir [Reconnaître la carte](../carte)), puis la radio, et lance l'écoute avec `BLE.scan(true)`, qui rend chaque nouvelle annonce d'un appareil, donc chaque nouvelle mesure. Contrairement aux exemples de la bibliothèque, le croquis ne s'arrête pas si `BLE.begin()` échoue : il écrit `BLE indisponible : vérifier la pile radio de la carte` et continue d'afficher les mesures de la carte, avec `Xiaomi ?` et `recherche...` à la place du thermomètre. Ce message demande de cliquer sur **Vérifier la pile radio**, au-dessus du code.
+**Comment ça marche** : `setup()` démarre l'écran, les capteurs de la carte (`SteamiTemperature` et `SteamiHumidity`, voir [Reconnaître la carte](../carte.md)), puis la radio, et lance l'écoute avec `BLE.scan(true)`, qui rend chaque nouvelle annonce d'un appareil, donc chaque nouvelle mesure. Contrairement aux exemples de la bibliothèque, le croquis ne s'arrête pas si `BLE.begin()` échoue : il écrit `BLE indisponible : vérifier la pile radio de la carte` et continue d'afficher les mesures de la carte, avec `Xiaomi ?` et `recherche...` à la place du thermomètre. Ce message demande de cliquer sur **Vérifier la pile radio**, au-dessus du code.
 
 À chaque tour de `loop()`, `ecouter()` vide la liste des appareils entendus et lit, pour chacun, les octets bruts de son annonce avec `advertisementData()`, 31 octets au plus. Une annonce est une suite de champs : un octet de longueur, un octet de type, puis les données. Le croquis ne garde que les champs de type `0x16`, les **données de service** : un identifiant de service sur deux octets, l'UUID, l'octet de poids faible d'abord, suivi des données du service. L'UUID et la taille des données indiquent le format :
 
@@ -191,7 +191,7 @@ Le croquis garde en mémoire jusqu'à 8 thermomètres ; au-delà, un nouveau rem
 
 - Le firmware d'origine du LYWSD03MMC ne convient pas : il faut d'abord installer le firmware pvvx, et choisir le format custom (pvvx), atc1441 ou BTHome v2 non chiffré. Le format Xiaomi (MiBeacon) n'est pas lu, même non chiffré, et les annonces BTHome chiffrées sont ignorées.
 - Lors de l'essai décrit dans la PR, les annonces d'un thermomètre arrivaient par à-coups, toutes les 5 à 15 secondes : certaines se perdent pendant le rafraîchissement de l'écran. La dernière ligne de l'écran montre l'âge de la dernière annonce ; il dépasse donc souvent quelques secondes sans que ce soit une panne.
-- Le thermomètre a lui aussi sa propre erreur de mesure : il sert de **référence** pour repérer un décalage de la carte, pas d'étalon. Pour corriger la température de la carte, voir [Calibrations](../carte#calibrations).
+- Le thermomètre a lui aussi sa propre erreur de mesure : il sert de **référence** pour repérer un décalage de la carte, pas d'étalon. Pour corriger la température de la carte, voir [Calibrations](../carte.md#calibrations).
 - L'écran n'affiche pas le symbole °, et `Ecart` est écrit sans accent : seules les lignes `Référence BLE` et `HR à Tc` en portent.
 
 Le même programme existe en MicroPython, dans le dossier <LienSample id="ble/reference-xiaomi" /> du dépôt micropython-steami-sample.

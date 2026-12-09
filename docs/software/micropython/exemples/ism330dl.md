@@ -23,15 +23,15 @@ Cette page présente deux familles d'exemples :
 - les trois premiers, `basic_read.py`, `static_orientation.py` et `motion_orientation.py`, sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ism330dl/examples`}><code>lib/ism330dl/examples</code></a>. Ils écrivent leurs messages en anglais et n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne ;
 - les trois jeux et le niveau à bulle, `spirit_level.py`, `maze_game.py` et `falling_blocks.py`, sont des programmes du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), chacun dans son dossier, que le lien **Dossier** sous son code ouvre. Ils sont écrits en français, avec la couche `steami` pour l'écran et les boutons.
 
-La page [Mouvement](../capteurs/mouvement) donne la façon la plus simple de lire le mouvement, avec les classes `Accelerometer` et `Gyroscope` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
+La page [Mouvement](../capteurs/mouvement.md) donne la façon la plus simple de lire le mouvement, avec les classes `Accelerometer` et `Gyroscope` de la couche `steami` ; ici, les exemples utilisent directement le driver du composant.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai)). Aucun ne modifie la carte de façon durable, et aucun ne s'arrête de lui-même : tous tournent jusqu'à un clic sur **Arrêter**.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../premier-essai.md)). Aucun ne modifie la carte de façon durable, et aucun ne s'arrête de lui-même : tous tournent jusqu'à un clic sur **Arrêter**.
 
 ## Le driver en bref
 
 Les six exemples créent le driver de la même façon et utilisent ces fonctions du driver `ISM330DL` :
 
-- `ISM330DL(I2C("I2CINT"))` crée le driver sur le [bus I²C interne](../communication/i2c#bus-interne-i2c1) de la carte, où le composant répond à l'adresse `0x6B`.
+- `ISM330DL(I2C("I2CINT"))` crée le driver sur le [bus I²C interne](../communication/i2c.md#bus-interne-i2c1) de la carte, où le composant répond à l'adresse `0x6B`.
 - À sa création, le driver vérifie que le composant répond avec son identifiant (`0x6A`), le redémarre, puis règle ses deux capteurs : 104 mesures par seconde chacun, une plage de ±2 g pour l'accéléromètre et de ±250 dps pour le gyroscope. Il attend ensuite 20 ms, deux périodes de mesure, pour que les registres du composant contiennent une mesure faite avec ces réglages : la première lecture d'un exemple est donc déjà juste. Après la création, le composant mesure en continu, à son propre rythme. Si un autre composant répond à l'adresse avec un autre identifiant, la création lève `ISM330DLNotFound` ; si rien ne répond, elle lève `ISM330DLIOError` (`Read register 0x0F`). Les deux sont des `OSError`, et aucun exemple ne les intercepte : le programme s'arrête sur l'erreur.
 - `acceleration_g()` renvoie l'accélération des trois axes, en g, dans un tuple `(x, y, z)`. Le composant donne pour chaque axe un nombre entier, de −32768 à 32767, que le driver multiplie par 0,061 millième de g, la sensibilité de la plage ±2 g. Cette plage est la plus fine, mais une secousse vive la dépasse : la valeur plafonne alors vers 2 g. `acceleration_ms2()`, que les exemples n'utilisent pas, donne la même accélération en m/s², multipliée par 9,80665.
 - `gyroscope_dps()` renvoie de la même façon la vitesse de rotation autour des trois axes, en dps : le nombre entier est multiplié par 8,75 millièmes de dps. Un geste vif du poignet peut dépasser la plage de ±250 dps : la valeur plafonne alors. `gyroscope_rads()`, que les exemples n'utilisent pas non plus, donne la même vitesse en radians par seconde.
@@ -44,7 +44,7 @@ Une lecture qui échoue sur le bus I²C lève une `ISM330DLIOError` : sans `try`
 Deux points du driver comptent pour comprendre les exemples :
 
 - Une lecture n'attend pas de nouvelle mesure : elle lit la dernière que le composant a rangée dans ses registres. À 104 mesures par seconde, il en arrive une nouvelle toutes les 10 ms environ : avec les pauses des exemples, de 20 à 500 ms, chaque lecture est récente. En revanche, ce qui se passe entre deux lectures n'est pas vu.
-- Le driver créé dans le programme garde la plage de ±2 g et n'applique aucune calibration. La classe `Accelerometer` de la couche `steami`, elle, règle l'accéléromètre sur ±8 g et applique la calibration de l'accéléromètre enregistrée dans la zone de configuration de la carte, s'il y en a une (voir [Mouvement](../capteurs/mouvement)).
+- Le driver créé dans le programme garde la plage de ±2 g et n'applique aucune calibration. La classe `Accelerometer` de la couche `steami`, elle, règle l'accéléromètre sur ±8 g et applique la calibration de l'accéléromètre enregistrée dans la zone de configuration de la carte, s'il y en a une (voir [Mouvement](../capteurs/mouvement.md)).
 
 Le composant peut aussi signaler ses mesures sur une ligne d'interruption reliée au microcontrôleur (`INT_ACC`, broche PC13). Le driver ne s'en sert pas : tout passe par le bus I²C.
 
@@ -62,7 +62,7 @@ Le troisième nombre de `A[g]` vaut environ −1 g, les deux premiers environ 0,
 
 ```
 
-**Comment ça marche** : c'est l'équivalent du croquis Arduino [BasicReader](../../arduino/exemples/ism330dl#basicreader), sur une seule ligne par lecture. Le programme appelle les trois lectures à la suite, puis écrit les trois mesures : l'accélération au centième de g, la vitesse de rotation au dixième de dps, la température au dixième de degré. Le format `{:+.2f}` écrit toujours le signe, `+` ou `-`, pour que les colonnes restent alignées.
+**Comment ça marche** : c'est l'équivalent du croquis Arduino [BasicReader](../../arduino/exemples/ism330dl.md#basicreader), sur une seule ligne par lecture. Le programme appelle les trois lectures à la suite, puis écrit les trois mesures : l'accélération au centième de g, la vitesse de rotation au dixième de dps, la température au dixième de degré. Le format `{:+.2f}` écrit toujours le signe, `+` ou `-`, pour que les colonnes restent alignées.
 
 Au repos, quelle que soit la position de la carte, la pesanteur se répartit entre les trois axes : la longueur du vecteur, √(x² + y² + z²), reste proche de 1 g. Les valeurs ne tombent pas exactement sur 0 ou 1 g : chaque axe a un petit décalage propre à la puce, que la calibration de la zone de configuration sert à corriger. De même, le gyroscope immobile donne de petites valeurs, rarement exactement 0, à peu près les mêmes d'une ligne à l'autre.
 
@@ -92,7 +92,7 @@ Au repos, un axe dépasse 0,75 g quand il est à moins de 41° environ de la ver
 
 Malgré son nom, `MOVING` ne détecte pas un mouvement : il veut dire qu'aucun axe n'est proche de la verticale. Une carte immobile, penchée à 45°, donne `MOVING`. À l'inverse, pendant une secousse, l'accéléromètre mesure aussi le mouvement de la main, et le résultat peut changer d'une ligne à l'autre : la position n'a de sens que carte immobile.
 
-Le croquis Arduino équivalent, [Orientation](../../arduino/exemples/ism330dl#orientation), n'écrit une ligne que quand la position change. Ce programme-ci en écrit une toutes les 500 ms, même si la position ne change pas : carte immobile, la console répète la même ligne.
+Le croquis Arduino équivalent, [Orientation](../../arduino/exemples/ism330dl.md#orientation), n'écrit une ligne que quand la position change. Ce programme-ci en écrit une toutes les 500 ms, même si la position ne change pas : carte immobile, la console répète la même ligne.
 
 ## `motion_orientation.py` {#motion}
 
@@ -111,7 +111,7 @@ Le croquis Arduino équivalent, [Orientation](../../arduino/exemples/ism330dl#or
 
 La fonction renvoie deux valeurs : le type, en texte, et la vitesse de l'axe retenu, sans son signe, ou 0 pour `STABLE`. Les noms s'écrivent avec une espace, `TURNING RIGHT`, là où le driver Arduino écrit `TURNING_RIGHT`. Le seuil de 10 dps écarte les rotations très lentes, moins d'un tour en 36 s, et les petites valeurs que le gyroscope donne au repos. Une rotation qui combine plusieurs axes est nommée d'après le plus rapide. Les noms des sens (droite, gauche, haut, bas) sont ceux que le driver associe au signe de chaque axe.
 
-Le programme lit le gyroscope toutes les 200 ms et écrit une ligne à chaque lecture, même quand rien ne change ; le croquis Arduino équivalent, [Motion](../../arduino/exemples/ism330dl#motion), n'écrit que les changements. Chaque ligne donne la vitesse de l'instant de la lecture : un coup très bref, entre deux lectures, peut passer inaperçu.
+Le programme lit le gyroscope toutes les 200 ms et écrit une ligne à chaque lecture, même quand rien ne change ; le croquis Arduino équivalent, [Motion](../../arduino/exemples/ism330dl.md#motion), n'écrit que les changements. Chaque ligne donne la vitesse de l'instant de la lecture : un coup très bref, entre deux lectures, peut passer inaperçu.
 
 ## `spirit_level.py` {#spiritlevel}
 
@@ -151,7 +151,7 @@ Toutes les 200 ms, `read_direction()` lit l'accélération et retient l'axe le p
 
 <!-- cspell:disable-next-line -->
 
-La taille des cases est calculée pour que les quatre coins du labyrinthe restent dans l'écran rond : 7 pixels sur l'écran de 128 pixels, 14 pixels sur celui de la V1c. Le titre est écrit par `ecran.title()`, l'écran de départ et celui de la victoire par `ecran.face()`, `ecran.value()` et `ecran.subtitle()` (voir [Écran](../ecran)).
+La taille des cases est calculée pour que les quatre coins du labyrinthe restent dans l'écran rond : 7 pixels sur l'écran de 128 pixels, 14 pixels sur celui de la V1c. Le titre est écrit par `ecran.title()`, l'écran de départ et celui de la victoire par `ecran.face()`, `ecran.value()` et `ecran.subtitle()` (voir [Écran](../ecran.md)).
 
 À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Labyrinthe arrêté.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille.
 

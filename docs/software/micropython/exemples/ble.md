@@ -10,7 +10,7 @@ import micropython from '@site/micropython.json';
 
 # Exemples BLE : Bluetooth Low Energy
 
-Avant le premier essai sur une carte neuve, ou si un exemple écrit `BLE init failed!`, vérifier la pile radio de la carte : le programme de [Vérifier la pile installée](/docs/software/pile-radio#vérifier-la-pile-installée) lit sa version, avec le bouton **Essayer sur la carte**. Pour l'installer, utiliser DapLink-EasyFlash (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)). Le bouton **Vérifier la pile radio** n'existe que sous les [exemples BLE Arduino](/docs/software/arduino/exemples/ble) : il efface toute la mémoire du programme, MicroPython compris, et **Essayer sur la carte** propose ensuite de réinstaller MicroPython (voir [Installer MicroPython, si la carte le demande](../premier-essai#3-installer-micropython-si-la-carte-le-demande)).
+Avant le premier essai sur une carte neuve, ou si un exemple écrit `BLE init failed!`, vérifier la pile radio de la carte : le programme de [Vérifier la pile installée](/docs/software/pile-radio#vérifier-la-pile-installée) lit sa version, avec le bouton **Essayer sur la carte**. Pour l'installer, utiliser DapLink-EasyFlash (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)). Le bouton **Vérifier la pile radio** n'existe que sous les [exemples BLE Arduino](/docs/software/arduino/exemples/ble) : il efface toute la mémoire du programme, MicroPython compris, et **Essayer sur la carte** propose ensuite de réinstaller MicroPython (voir [Installer MicroPython, si la carte le demande](../premier-essai.md#3-installer-micropython-si-la-carte-le-demande)).
 
 Le Bluetooth Low Energy (BLE) permet à la carte d'échanger avec d'autres appareils par radio, dans la bande des 2,4 GHz. Les exemples de cette page n'en utilisent que la forme la plus simple, sans connexion : une carte **diffuse des annonces** (_advertising_), de courts paquets radio répétés à intervalle régulier, et une autre carte **les écoute** (_scan_) en mesurant la force du signal reçu, le **RSSI** (_Received Signal Strength Indicator_). Plus les deux cartes sont proches, plus le signal reçu est fort : de ce RSSI, les exemples tirent une proximité, puis une distance, puis une position dans une pièce.
 
@@ -18,11 +18,11 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-La radio est intégrée au microcontrôleur principal, le [STM32WB55](/docs/hardware/main-components/stm32wb55), avec une antenne intégrée au circuit imprimé. Elle est la même sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)). Aucun exemple ne dépend de la release. **beacon.py**, le seul exemple qui lise un capteur, diffuse la température avec la classe `steami.Temperature` : celle du BME280 sur une V1c, celle du WSEN-HIDS, sinon du WSEN-PADS, sur une V1a ou une V1b (voir [Pression, humidité et température](../capteurs/environnement)).
+La radio est intégrée au microcontrôleur principal, le [STM32WB55](/docs/hardware/main-components/stm32wb55), avec une antenne intégrée au circuit imprimé. Elle est la même sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)). Aucun exemple ne dépend de la release. **beacon.py**, le seul exemple qui lise un capteur, diffuse la température avec la classe `steami.Temperature` : celle du BME280 sur une V1c, celle du WSEN-HIDS, sinon du WSEN-PADS, sur une V1a ou une V1b (voir [Pression, humidité et température](../capteurs/environnement.md)).
 
 Le STM32WB55 a deux cœurs : MicroPython tourne sur le premier, le second fait fonctionner la radio avec son propre firmware, la **pile radio** (_wireless stack_). Les exemples ont donc besoin d'une pile Bluetooth installée sur la carte : la pile **BLE HCI Layer** (voir [Pile radio Bluetooth](/docs/software/pile-radio)). Changer de firmware MicroPython ou l'installer depuis le wiki n'efface pas la pile radio. Chaque exemple démarre la radio avec `bluetooth.BLE().active(True)` ; si une erreur `OSError` survient, il écrit `BLE init failed!` suivi de l'erreur, puis `Check that the BLE HCI Layer radio stack is installed.`, et s'arrête. D'après le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/README.md`}>README du dossier</a>, c'est ce qui arrive sans pile radio.
 
-Les exemples **beacon.py** et **rssi_proximity.py** sont ceux du dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ble/examples`}>lib/ble/examples</a> de micropython-steami-lib. Ils écrivent leurs messages en anglais et n'utilisent ni l'écran ni la LED Bluetooth. Les quatre autres, **hot_cold**, **rssi_mapper**, **trilateration** et **indoor_map**, sont des programmes des [activités Bluetooth](../activites/bluetooth), dans le dépôt micropython-steami-sample : ils se pilotent au D-PAD et utilisent l'écran, et leurs sections ci-dessous renvoient à cette page. Tous sont les équivalents des [exemples BLE en Arduino](/docs/software/arduino/exemples/ble), avec les mêmes noms de balises, le même format d'annonce, le même modèle de distance et les mêmes positions de balises. La section [Bluetooth Low Energy](../communication/bluetooth) de la page Communication présente le Bluetooth de MicroPython ; ici, chaque exemple est détaillé.
+Les exemples **beacon.py** et **rssi_proximity.py** sont ceux du dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/ble/examples`}>lib/ble/examples</a> de micropython-steami-lib. Ils écrivent leurs messages en anglais et n'utilisent ni l'écran ni la LED Bluetooth. Les quatre autres, **hot_cold**, **rssi_mapper**, **trilateration** et **indoor_map**, sont des programmes des [activités Bluetooth](../activites/bluetooth.md), dans le dépôt micropython-steami-sample : ils se pilotent au D-PAD et utilisent l'écran, et leurs sections ci-dessous renvoient à cette page. Tous sont les équivalents des [exemples BLE en Arduino](/docs/software/arduino/exemples/ble), avec les mêmes noms de balises, le même format d'annonce, le même modèle de distance et les mêmes positions de balises. La section [Bluetooth Low Energy](../communication/bluetooth.md) de la page Communication présente le Bluetooth de MicroPython ; ici, chaque exemple est détaillé.
 
 ## Préparer les cartes
 
@@ -34,11 +34,11 @@ Sauf beacon.py, ces exemples demandent **plusieurs cartes** : des balises qui é
 | rssi_proximity.py | récepteur        | cherche `STeaMi-Beacon`                | 2 : une balise beacon.py + celle-ci |
 | xiaomi_reference  | récepteur        | cherche un thermomètre Xiaomi          | 1, avec un Xiaomi LYWSD03MMC        |
 
-Le nom émis par beacon.py est la constante `BEACON_NAME`, en tête du programme : `STeaMi-Beacon`, celui que cherche rssi_proximity.py. Le programme lancé depuis cette page garde ce nom : pour le changer, enregistrer le programme sur l'ordinateur et le modifier, dans [Thonny](../outils/thonny) ou dans un éditeur de texte. D'après le code d'[aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), le nom va dans l'annonce elle-même tant qu'il y tient, sinon dans la réponse au scan, que les récepteurs de ces exemples ne demandent pas (voir [Le driver en bref](#le-driver-en-bref)) : garder un nom court, comme ceux des exemples. Les programmes des activités qui cherchent `Beacon_M1` à `Beacon_M3` n'ont pas besoin de beacon.py : chaque carte choisit son rôle et son nom dans un menu au D-PAD.
+Le nom émis par beacon.py est la constante `BEACON_NAME`, en tête du programme : `STeaMi-Beacon`, celui que cherche rssi_proximity.py. Le programme lancé depuis cette page garde ce nom : pour le changer, enregistrer le programme sur l'ordinateur et le modifier, dans [Thonny](../outils/thonny.md) ou dans un éditeur de texte. D'après le code d'[aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), le nom va dans l'annonce elle-même tant qu'il y tient, sinon dans la réponse au scan, que les récepteurs de ces exemples ne demandent pas (voir [Le driver en bref](#le-driver-en-bref)) : garder un nom court, comme ceux des exemples. Les programmes des activités qui cherchent `Beacon_M1` à `Beacon_M3` n'ont pas besoin de beacon.py : chaque carte choisit son rôle et son nom dans un menu au D-PAD.
 
 Dans une salle où plusieurs groupes travaillent en même temps, toutes les balises d'un même exemple émettent le même nom, et un récepteur mélange alors leurs signaux dans une seule moyenne. Donner à chaque groupe ses propres noms, à la fois dans la balise (`BEACON_NAME` de beacon.py) et dans le récepteur (`BEACON_NAME` de rssi_proximity.py) : les programmes lancés depuis cette page gardent les noms d'origine.
 
-Le bouton **Essayer sur la carte** lance le programme dans la mémoire vive de la carte, sans l'enregistrer : il disparaît au redémarrage de la carte (voir [Premier essai pas à pas](../premier-essai)). Le bouton ne pilote qu'une carte à la fois : pour essayer une autre carte, débrancher d'abord celle-ci. Pour une balise qui doit tourner loin de l'ordinateur, enregistrer plutôt le programme sur la carte sous le nom `main.py`, que la carte exécute à chaque démarrage. Avec [mpremote](../outils/mpremote), après avoir cliqué sur **Déconnecter** au-dessus d'un exemple si la page tient la carte, depuis le dossier où se trouve le fichier `beacon.py` modifié :
+Le bouton **Essayer sur la carte** lance le programme dans la mémoire vive de la carte, sans l'enregistrer : il disparaît au redémarrage de la carte (voir [Premier essai pas à pas](../premier-essai.md)). Le bouton ne pilote qu'une carte à la fois : pour essayer une autre carte, débrancher d'abord celle-ci. Pour une balise qui doit tourner loin de l'ordinateur, enregistrer plutôt le programme sur la carte sous le nom `main.py`, que la carte exécute à chaque démarrage. Avec [mpremote](../outils/mpremote.md), après avoir cliqué sur **Déconnecter** au-dessus d'un exemple si la page tient la carte, depuis le dossier où se trouve le fichier `beacon.py` modifié :
 
 ```bash
 mpremote cp beacon.py :main.py
@@ -119,9 +119,9 @@ La chasse au trésor est un programme des activités Bluetooth, dans le dossier 
 
 **Matériel** : deux cartes, de n'importe quelle release, avec le même programme.
 
-La description, ce qu'on observe et le code se trouvent sur la page [Chasse au trésor chaud-froid](../activites/bluetooth#ble-hot-cold).
+La description, ce qu'on observe et le code se trouvent sur la page [Chasse au trésor chaud-froid](../activites/bluetooth.md#ble-hot-cold).
 
-Équivalent Arduino : [Chasse au trésor chaud-froid](../../arduino/activites/bluetooth#ble-hot-cold).
+Équivalent Arduino : [Chasse au trésor chaud-froid](../../arduino/activites/bluetooth.md#ble-hot-cold).
 
 ## rssi_mapper.py {#blerssimapper}
 
@@ -129,9 +129,9 @@ Le relevé du RSSI est un programme des activités Bluetooth, dans le dossier <L
 
 **Matériel** : trois ou quatre cartes, de n'importe quelle release : deux ou trois balises et un scanner.
 
-La description, ce qu'on observe et le code se trouvent sur la page [Relevé du RSSI dans une salle](../activites/bluetooth#ble-room-mapper). Ces relevés servent aussi à régler les constantes de [trilateration.py](#bletrilateration) : le RSSI mesuré à 1 m d'une balise, et la vitesse à laquelle il baisse avec la distance.
+La description, ce qu'on observe et le code se trouvent sur la page [Relevé du RSSI dans une salle](../activites/bluetooth.md#ble-room-mapper). Ces relevés servent aussi à régler les constantes de [trilateration.py](#bletrilateration) : le RSSI mesuré à 1 m d'une balise, et la vitesse à laquelle il baisse avec la distance.
 
-Équivalent Arduino : [Relevé du RSSI dans une salle](../../arduino/activites/bluetooth#ble-room-mapper).
+Équivalent Arduino : [Relevé du RSSI dans une salle](../../arduino/activites/bluetooth.md#ble-room-mapper).
 
 ## trilateration.py {#bletrilateration}
 
@@ -139,9 +139,9 @@ La trilatération est un programme des activités Bluetooth, dans le dossier <Li
 
 **Matériel** : quatre cartes, de n'importe quelle release, et un mètre ruban pour placer les balises aux positions du programme (`Beacon_M1` en (0, 0), `Beacon_M2` à (420, 0) et `Beacon_M3` à (330, 278), en centimètres) ; pour d'autres positions, modifier les constantes du programme, enregistré sur l'ordinateur.
 
-La description, l'étalonnage et le code se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth#ble-trilateration).
+La description, l'étalonnage et le code se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth.md#ble-trilateration).
 
-Équivalent Arduino : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
+Équivalent Arduino : [Positionnement par trilatération](../../arduino/activites/bluetooth.md#ble-trilateration).
 
 ## indoor_map.py {#bleindoormap}
 
@@ -149,9 +149,9 @@ La carte de la pièce fait partie de [trilateration.py](#bletrilateration) : le 
 
 **Matériel** : le même que pour [trilateration.py](#bletrilateration).
 
-Le programme et sa description se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth#ble-trilateration), dans le dossier <LienSample id="activites/ble-trilateration" /> du dépôt micropython-steami-sample.
+Le programme et sa description se trouvent sur la page [Positionnement par trilatération](../activites/bluetooth.md#ble-trilateration), dans le dossier <LienSample id="activites/ble-trilateration" /> du dépôt micropython-steami-sample.
 
-Équivalent Arduino : [Positionnement par trilatération](../../arduino/activites/bluetooth#ble-trilateration).
+Équivalent Arduino : [Positionnement par trilatération](../../arduino/activites/bluetooth.md#ble-trilateration).
 
 ## xiaomi_reference {#referencexiaomi}
 

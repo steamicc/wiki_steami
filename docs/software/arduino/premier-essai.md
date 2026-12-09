@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple le premier croquis de la page [Température, humidité, pression](./capteurs/environnement) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en MicroPython](../micropython/premier-essai) et [en blocs](../blocs/premier-essai). Le même parcours vaut pour tous les exemples. Compter cinq minutes.
+Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple le premier croquis de la page [Température, humidité, pression](./capteurs/environnement.md) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en MicroPython](../micropython/premier-essai.md) et [en blocs](../blocs/premier-essai.md). Le même parcours vaut pour tous les exemples. Compter cinq minutes.
 
 ## Ce qu'il faut
 
@@ -26,7 +26,7 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 ## 2. Lancer l'essai
 
-Ouvrir la page [Température, humidité, pression](./capteurs/environnement). Le premier croquis est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir la page [Température, humidité, pression](./capteurs/environnement.md). Le premier croquis est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
 ![Encadré du croquis de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.png)
 
@@ -36,7 +36,7 @@ Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une
 
 La carte n'est choisie qu'une fois : ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Essayer sur la carte** remplacerait le programme de la carte reprise. Une fois la carte connectée, un bouton **Déconnecter** apparaît à côté de **Essayer sur la carte**.
 
-Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que celui retenu par le wiki, un encart sous la barre de commandes propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./outils/codespace#mettre-à-jour-le-daplink-depuis-la-page) ; cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement de l'exemple se lance tout de même.
+Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que celui retenu par le wiki, un encart sous la barre de commandes propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./outils/codespace.md#mettre-à-jour-le-daplink-depuis-la-page) ; cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement de l'exemple se lance tout de même.
 
 À droite de la barre de commandes de chaque exemple, une pastille de couleur et son libellé indiquent l'état de la carte : « Carte : déconnectée » (pastille creuse) avant la connexion, « Carte : connexion… » (pastille grise) tant que la fenêtre de choix est ouverte et que la page se connecte, puis « Carte : connectée ». Le voyant « Réception série » s'allume brièvement chaque fois que la carte envoie des données ; son libellé passe de « en attente » à « données reçues » dès les premières données. Ce voyant n'apparaît que dans un seul encadré : celui dont le programme tourne, ou, avant le premier téléversement, celui qui a servi à connecter la carte.
 
@@ -62,7 +62,7 @@ L'écran de la carte ne change pas : ce croquis ne s'en sert pas, et il garde l'
 
 Les autres exemples de la page se téléversent directement avec leur bouton **Essayer sur la carte**, sans reconnecter la carte. La console de l'exemple précédent disparaît, et celle du nouvel exemple s'ouvre sous lui.
 
-En quittant les pages d'exemples, la carte est libérée au bout d'une seconde environ. Pour la libérer tout de suite, cliquer sur **Déconnecter**, grisé pendant un téléversement pour ne pas l'interrompre : le bouton **Déconnecter** disparaît et l'état repasse à « Carte : déconnectée ». Une fois la carte libérée, un [Codespace](./outils/codespace) ou l'[Arduino IDE](./outils/arduino-ide) peut s'en servir, sans fermer l'onglet du wiki. Pour essayer de nouveau un exemple, cliquer sur **Essayer sur la carte** : la carte déjà autorisée est reprise directement si elle est la seule STeaMi autorisée qui est branchée, sinon la fenêtre de l'étape 2 s'ouvre pour la choisir.
+En quittant les pages d'exemples, la carte est libérée au bout d'une seconde environ. Pour la libérer tout de suite, cliquer sur **Déconnecter**, grisé pendant un téléversement pour ne pas l'interrompre : le bouton **Déconnecter** disparaît et l'état repasse à « Carte : déconnectée ». Une fois la carte libérée, un [Codespace](./outils/codespace.md) ou l'[Arduino IDE](./outils/arduino-ide.md) peut s'en servir, sans fermer l'onglet du wiki. Pour essayer de nouveau un exemple, cliquer sur **Essayer sur la carte** : la carte déjà autorisée est reprise directement si elle est la seule STeaMi autorisée qui est branchée, sinon la fenêtre de l'étape 2 s'ouvre pour la choisir.
 
 ## En cas d'erreur
 
@@ -70,9 +70,9 @@ Si la connexion ou l'envoi échoue, un message en rouge s'affiche, le plus souve
 
 ![Encadré de l'exemple après une connexion annulée : message « Aucune carte choisie. », puis le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-05-erreur.png)
 
-Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](./outils/codespace#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](./outils/codespace#5-envoyer-le-programme-sur-la-carte)).
+Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](./outils/codespace.md#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](./outils/codespace.md#5-envoyer-le-programme-sur-la-carte)).
 
-Quand la connexion ou l'envoi échoue en cours de route sur une erreur de la bibliothèque de téléversement, le message demande de débrancher le câble USB et, s'il y en a une, la batterie, d'attendre quelques secondes, puis de rebrancher et de réessayer. Les autres messages (carte débranchée, carte utilisée par un autre programme) ne parlent pas de la batterie, mais le conseil vaut pour tout échec en cours de route. La batterie compte : tant qu'elle est branchée, l'interface USB de la carte (son DAPLink) reste alimentée, et débrancher le câble seul ne la remet pas à zéro. Le bouton Reset ne suffit pas non plus : il redémarre le microcontrôleur de la carte, pas son interface USB. La même procédure sert à relire le fichier de la page [DAPLINK_FLASH](./exemples/daplink-flash).
+Quand la connexion ou l'envoi échoue en cours de route sur une erreur de la bibliothèque de téléversement, le message demande de débrancher le câble USB et, s'il y en a une, la batterie, d'attendre quelques secondes, puis de rebrancher et de réessayer. Les autres messages (carte débranchée, carte utilisée par un autre programme) ne parlent pas de la batterie, mais le conseil vaut pour tout échec en cours de route. La batterie compte : tant qu'elle est branchée, l'interface USB de la carte (son DAPLink) reste alimentée, et débrancher le câble seul ne la remet pas à zéro. Le bouton Reset ne suffit pas non plus : il redémarre le microcontrôleur de la carte, pas son interface USB. La même procédure sert à relire le fichier de la page [DAPLINK_FLASH](./exemples/daplink-flash.md).
 
 ## Sans Chrome ni Edge
 
@@ -84,4 +84,4 @@ Glisser le fichier sur le lecteur **STEAMI** : la carte redémarre et exécute l
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/premier-essai) et [en blocs](../blocs/premier-essai).
+- La même page [en MicroPython](../micropython/premier-essai.md) et [en blocs](../blocs/premier-essai.md).

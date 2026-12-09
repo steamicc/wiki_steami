@@ -34,7 +34,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board#proximity), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board.md#proximity), qui le présente en détail.
 
 `SteamiProximity` lit le même VL53L1X que `SteamiDistance`, avec le même driver partagé, sur les trois releases. `read()` donne un nombre de 0 à 255 qui augmente quand un objet s'approche : 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254, à 1 mm. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
 
@@ -48,7 +48,7 @@ Ce croquis allume la LED rouge quand un objet passe à moins de 10 cm (100 mm) d
 
 <EssayerExemple id="distance/proximite" source="sample" />
 
-Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son driver (voir [Lumière, couleur et gestes](./lumiere#avec-le-driver-apds-9960)).
+Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son driver (voir [Lumière, couleur et gestes](./lumiere.md#avec-le-driver-apds-9960)).
 
 ## Avec le driver VL53L1X
 
@@ -62,8 +62,8 @@ Composant VL53L1X, présent sur toutes les releases. Driver : bibliothèque STea
 
 Les exemples **STeaMi → VL53L1X** montrent aussi un compteur de passages (**ObjectCounter**) et un geste de la main devant le capteur qui allume ou éteint la LED (**GestureDetection**). Un radar de recul (**ParkingSensor**) et une alarme de proximité (**ProximityAlarm**) sont dans le dépôt arduino-steami-sample.
 
-Exemples à essayer sur la carte : [Exemples VL53L1X](../exemples/vl53l1x).
+Exemples à essayer sur la carte : [Exemples VL53L1X](../exemples/vl53l1x.md).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/distance) et [en blocs](../../blocs/capteurs/distance).
+- La même page [en MicroPython](../../micropython/capteurs/distance.md) et [en blocs](../../blocs/capteurs/distance.md).

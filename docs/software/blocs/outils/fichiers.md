@@ -28,7 +28,7 @@ Les fichiers les plus courants :
 
 - `main.py` : le programme téléversé, que MicroPython lance à chaque démarrage ;
 - `boot.py` : le fichier de démarrage de MicroPython, à laisser tel quel ;
-- `variables_getter.py` : le lecteur du [panneau des variables](./#le-panneau-des-variables), copié sur la carte la première fois que ce panneau s'ouvre ;
+- `variables_getter.py` : le lecteur du [panneau des variables](./index.md#le-panneau-des-variables), copié sur la carte la première fois que ce panneau s'ouvre ;
 - des modules copiés avec un programme qui en a besoin, comme celui du Bluetooth.
 
 ## Ouvrir et modifier un fichier
@@ -45,5 +45,5 @@ Modifier `main.py` ici change le programme de la carte sans toucher aux blocs : 
 
 ## Voir aussi
 
-- [Stockage](../stockage) : les fichiers de la carte et le fichier du disque USB.
-- [Comment fonctionne Vittascience](./fonctionnement#ce-que-la-carte-garde) : ce que la carte garde.
+- [Stockage](../stockage.md) : les fichiers de la carte et le fichier du disque USB.
+- [Comment fonctionne Vittascience](./fonctionnement.md#ce-que-la-carte-garde) : ce que la carte garde.

@@ -51,9 +51,9 @@ Chaque driver de STeaMi porte le préfixe `Steami`, dans son en-tête comme dans
 
 Les types définis dans une classe suivent son nom (`ISM330DL::Vector3` devient `SteamiISM330DL::Vector3`). Les constantes (`MCP23009_BTN_UP`, `WSEN_HIDS_ODR_1_HZ`…) ne changent pas.
 
-Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les drivers de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](./ecran#avec-les-drivers-ssd1327-et-gc9a01)).
+Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les drivers de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](./ecran.md#avec-les-drivers-ssd1327-et-gc9a01)).
 
-Les dépôts d'élèves créés dans un [Codespace](./outils/codespace) gardent la version des drivers de leur création : les plus anciens utilisent encore les anciens noms.
+Les dépôts d'élèves créés dans un [Codespace](./outils/codespace.md) gardent la version des drivers de leur création : les plus anciens utilisent encore les anciens noms.
 
 ## Les drivers des composants
 
@@ -86,7 +86,7 @@ Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duin
 Les exemples des drivers STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → MagnetCompass**, ou **STeaMi → BLE → BleBeacon** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
 
 ![Menu Fichier → Exemples de l'Arduino IDE : sous « Exemples des librairies personnalisées », le sous-menu STeaMi liste les composants, d'APDS9960 à WSEN-PADS, et LIS2MDL ses exemples BasicReader, DoorSensor, FieldMap, LowPowerOneShot, MagnetCompass, MagneticCalibration et TiltCompensatedHeading](/img/software/arduino/bibliotheques-03-exemples.png)
-Les pages [Capteurs](./capteurs) et [Écran](./ecran) donnent un programme minimal pour chaque fonction de la carte, avec sa classe par fonction puis avec le driver du composant.
+Les pages [Capteurs](./capteurs/index.md) et [Écran](./ecran.md) donnent un programme minimal pour chaque fonction de la carte, avec sa classe par fonction puis avec le driver du composant.
 
 ## Le bus I²C interne
 
@@ -111,15 +111,15 @@ L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de l
 
 La même règle vaut pour les bibliothèques tierces : elles reçoivent elles aussi `Steami.wire()` à la place de `Wire` (`&Steami.wire()` pour celles qui attendent un pointeur).
 
-Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les anciens programmes créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Reconnaître la carte](./carte#utiliser-ses-propres-drivers)).
+Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les anciens programmes créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Reconnaître la carte](./carte.md#utiliser-ses-propres-drivers)).
 
 ## Étapes suivantes
 
-- [Reconnaître la carte](./carte) : savoir sur quelle release tourne le programme et partager les drivers.
-- [Capteurs](./capteurs) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
-- [Écran](./ecran) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
-- [Conventions de l'API](./conventions) : ce que les drivers ont en commun.
+- [Reconnaître la carte](./carte.md) : savoir sur quelle release tourne le programme et partager les drivers.
+- [Capteurs](./capteurs/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
+- [Écran](./ecran.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
+- [Conventions de l'API](./conventions.md) : ce que les drivers ont en commun.
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/installation) et [en blocs](../blocs/installation).
+- La même page [en MicroPython](../micropython/installation.md) et [en blocs](../blocs/installation.md).

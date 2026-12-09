@@ -49,7 +49,7 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 
 **Dossier** : <LienSample id="activites/snake" />.
 
-**En Arduino** : [Snake](../../arduino/activites/jeux-et-demo#snake).
+**En Arduino** : [Snake](../../arduino/activites/jeux-et-demo.md#snake).
 
 ### Dino Steam {#dino-steam}
 
@@ -80,7 +80,7 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 
 **Dossier** : <LienSample id="activites/dino-steam" />.
 
-**En Arduino** : [Dino Steam](../../arduino/activites/jeux-et-demo#dino-steam).
+**En Arduino** : [Dino Steam](../../arduino/activites/jeux-et-demo.md#dino-steam).
 
 ### Puissance 4 {#tic-tac-toe}
 
@@ -111,7 +111,7 @@ Malgré le nom de son dossier, `tic-tac-toe`, le programme est un Puissance 4 po
 
 **Dossier** : <LienSample id="activites/tic-tac-toe" />.
 
-**En Arduino** : [Puissance 4](../../arduino/activites/jeux-et-demo#tic-tac-toe).
+**En Arduino** : [Puissance 4](../../arduino/activites/jeux-et-demo.md#tic-tac-toe).
 
 ## Démo de la carte
 
@@ -125,11 +125,11 @@ Une démo à menus, écrite avec `asyncio`, qui fait le tour de la carte. Le men
 - **CAPTEURS** : température, humidité, distance et lumière, mises à jour en continu ;
 - **GESTES** : le geste de la main vu par le capteur APDS-9960 ;
 - **ÉCRAN** : quatre démos graphiques, TEXTE, GRIS, ANIM (un cube 3D qui tourne) et STEAMI (un visage qui cligne de l'œil) ;
-- **BLE** : RECEVOIR cherche les appareils Bluetooth proches et les montre un par un ; ÉMETTRE lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](./bluetooth#ble-steami-adv).
+- **BLE** : RECEVOIR cherche les appareils Bluetooth proches et les montre un par un ; ÉMETTRE lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](./bluetooth.md#ble-steami-adv).
 
-Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py`, `button.py`, `buzzer.py`, `sensors.py`, `gesture.py`, `screen.py`, `ble.py`), `pins.py`, qui crée l'écran et les capteurs, et `advertizing.py`, l'échange de distance que lance ÉMETTRE. Les dix fichiers vont tous sur la carte. Le programme est trop gros pour le bouton **Essayer sur la carte** (disque en RAM trop petit pour tous ses fichiers) : le copier sur la carte avec `mpremote cp *.py :` depuis le dossier de l'exemple, ou le lancer sans rien copier avec `mpremote mount . run main.py` (voir [Lancer un programme](./#lancer-un-programme)).
+Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py`, `button.py`, `buzzer.py`, `sensors.py`, `gesture.py`, `screen.py`, `ble.py`), `pins.py`, qui crée l'écran et les capteurs, et `advertizing.py`, l'échange de distance que lance ÉMETTRE. Les dix fichiers vont tous sur la carte. Le programme est trop gros pour le bouton **Essayer sur la carte** (disque en RAM trop petit pour tous ses fichiers) : le copier sur la carte avec `mpremote cp *.py :` depuis le dossier de l'exemple, ou le lancer sans rien copier avec `mpremote mount . run main.py` (voir [Lancer un programme](./index.md#lancer-un-programme)).
 
-**Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : CAPTEURS y affiche « Lum: 0 » et GESTES « Pas de capteur ». BLE demande la pile radio (voir [Bluetooth](./bluetooth)) ; ÉMETTRE demande une autre carte STeaMi qui fait tourner cette démo, en MicroPython ou en Arduino, ou l'activité [Réseau de cartes qui partagent leur distance](./bluetooth#ble-steami-adv).
+**Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : CAPTEURS y affiche « Lum: 0 » et GESTES « Pas de capteur ». BLE demande la pile radio (voir [Bluetooth](./bluetooth.md)) ; ÉMETTRE demande une autre carte STeaMi qui fait tourner cette démo, en MicroPython ou en Arduino, ou l'activité [Réseau de cartes qui partagent leur distance](./bluetooth.md#ble-steami-adv).
 
 **Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ou en sort. Les textes à l'écran et les messages de la console sont en français. Toutes les notes d'une mélodie sont jouées. Une recherche BLE qui ne trouve rien affiche « Aucun résultat ». La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
 
@@ -154,4 +154,4 @@ Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py
 
 **Dossier** : <LienSample id="activites/demo" />.
 
-**En Arduino** : [Démo à menus](../../arduino/activites/jeux-et-demo#demo).
+**En Arduino** : [Démo à menus](../../arduino/activites/jeux-et-demo.md#demo).

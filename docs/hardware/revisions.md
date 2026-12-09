@@ -47,7 +47,7 @@ Le circuit imprimé est vert jusqu'à l'indice B1 du circuit imprimé (cartes V1
 
 ### Vérifier par programme
 
-La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage#lire-la-configuration) et [DAPLink : API MicroPython](../software/daplink#api-micropython)) :
+La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage.md#lire-la-configuration) et [DAPLink : API MicroPython](../software/daplink.md#api-micropython)) :
 
 ```python file=.external/micropython-steami-sample/examples/stockage/lire-configuration/main.py
 
@@ -204,7 +204,7 @@ Quand le fichier de l'indice final manque, les tableaux de cette page s'appuient
 
 ## Écarts aux exigences
 
-Le [dossier de conception](../design/) liste les exigences de la carte. Certaines releases s'en écartent ; ces écarts sont signalés ici et dans les pages de conception concernées.
+Le [dossier de conception](../design/index.md) liste les exigences de la carte. Certaines releases s'en écartent ; ces écarts sont signalés ici et dans les pages de conception concernées.
 
 | Exigence       | Release                  | Écart                                                                                                                                                                      |
 | -------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -229,6 +229,6 @@ Le [dossier de conception](../design/) liste les exigences de la carte. Certaine
 ## Voir aussi
 
 - [Vue d'ensemble](../overview/index.md)
-- [Schémas et reference design](./schematic)
-- [Conception et exigences](../design/)
-- [Écran](./main-components/display)
+- [Schémas et reference design](./schematic.md)
+- [Conception et exigences](../design/index.md)
+- [Écran](./main-components/display.md)

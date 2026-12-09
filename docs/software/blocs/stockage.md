@@ -12,11 +12,11 @@ Le site enregistre le programme dans le fichier `main.py` de la carte, exécuté
 
 ### Lister les fichiers et la place libre
 
-Le panneau **Fichiers** du site liste les fichiers de la carte et la place occupée : voir [Utiliser Vittascience](./outils/#les-fichiers-de-la-carte).
+Le panneau **Fichiers** du site liste les fichiers de la carte et la place occupée : voir [Utiliser Vittascience](./outils/index.md#les-fichiers-de-la-carte).
 
 ### Écrire un fichier
 
-Aucun bloc n'écrit dans les fichiers de la carte. Pour garder des mesures, utiliser le [fichier du disque USB](#le-fichier-du-disque-usb), lisible directement sur l'ordinateur, ou voir [Écrire un fichier](../micropython/stockage#écrire-un-fichier) en MicroPython.
+Aucun bloc n'écrit dans les fichiers de la carte. Pour garder des mesures, utiliser le [fichier du disque USB](#le-fichier-du-disque-usb), lisible directement sur l'ordinateur, ou voir [Écrire un fichier](../micropython/stockage.md#écrire-un-fichier) en MicroPython.
 
 ### Relire un fichier
 
@@ -59,19 +59,19 @@ La zone de configuration garde les réglages de la carte : son code de révision
 
 ### Lire la configuration
 
-Aucun bloc ne lit la zone de configuration : voir [Lire la configuration](../micropython/stockage#lire-la-configuration) en MicroPython.
+Aucun bloc ne lit la zone de configuration : voir [Lire la configuration](../micropython/stockage.md#lire-la-configuration) en MicroPython.
 
 ### Modifier la configuration
 
-Seuls les blocs d'étalonnage de la boussole et du magnétomètre écrivent dans la zone, avec le choix **enregistrer sur la carte** (voir [Boussole](./capteurs/boussole#enregistrer-la-calibration)). Les autres modifications se font en MicroPython : voir [Modifier la configuration](../micropython/stockage#modifier-la-configuration).
+Seuls les blocs d'étalonnage de la boussole et du magnétomètre écrivent dans la zone, avec le choix **enregistrer sur la carte** (voir [Boussole](./capteurs/boussole.md#enregistrer-la-calibration)). Les autres modifications se font en MicroPython : voir [Modifier la configuration](../micropython/stockage.md#modifier-la-configuration).
 
 ## Les calibrations des capteurs
 
 ### Une calibration appliquée sans rien faire
 
-Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Les outils qui mesurent et enregistrent ces calibrations sont décrits dans [Les calibrations des capteurs](../micropython/stockage#les-calibrations-des-capteurs). L'activité [Calibrer les capteurs](./activites/calibration) explique la démarche, capteur par capteur.
+Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Les outils qui mesurent et enregistrent ces calibrations sont décrits dans [Les calibrations des capteurs](../micropython/stockage.md#les-calibrations-des-capteurs). L'activité [Calibrer les capteurs](./activites/calibration.md) explique la démarche, capteur par capteur.
 
 ## Voir aussi
 
-- La même page [en MicroPython](../micropython/stockage) et [en Arduino](../arduino/stockage).
-- [Stockage en MicroPython](../micropython/stockage) : les fichiers de la carte, `UsbFile`, la zone de configuration et les calibrations.
+- La même page [en MicroPython](../micropython/stockage.md) et [en Arduino](../arduino/stockage.md).
+- [Stockage en MicroPython](../micropython/stockage.md) : les fichiers de la carte, `UsbFile`, la zone de configuration et les calibrations.

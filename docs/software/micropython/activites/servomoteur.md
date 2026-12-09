@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Servomoteur
 
-Un programme sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec le module `servo.py`. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les programmes qui pilotent les LED sont dans la page [Entrées et sorties](../io/leds).
+Un programme sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec le module `servo.py`. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les programmes qui pilotent les LED sont dans la page [Entrées et sorties](../io/leds.md).
 
 Sur cette page :
 
@@ -31,4 +31,4 @@ En cas de servomoteur immobile ou tremblant, vérifier l'alimentation 5 V (un se
 
 **Dossier** : <LienSample id="activites/pwm-servo-sweep" />.
 
-**En Arduino** : [Balayage d'un servomoteur](../../arduino/activites/servomoteur#pwm-servo-sweep).
+**En Arduino** : [Balayage d'un servomoteur](../../arduino/activites/servomoteur.md#pwm-servo-sweep).

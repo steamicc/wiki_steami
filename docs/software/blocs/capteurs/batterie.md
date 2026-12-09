@@ -41,9 +41,9 @@ Les autres choix du bloc **batterie** se lisent de la même façon. L'autonomie 
 
 ## Avec le pilote BQ27441
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote BQ27441 donne accès à ce qu'elle ne propose pas, comme le suivi détaillé de la charge et de la décharge. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote BQ27441](../../micropython/capteurs/batterie#avec-le-pilote-bq27441).
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote BQ27441 donne accès à ce qu'elle ne propose pas, comme le suivi détaillé de la charge et de la décharge. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote BQ27441](../../micropython/capteurs/batterie.md#avec-le-pilote-bq27441).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../micropython/capteurs/batterie) et [en Arduino](../../arduino/capteurs/batterie).
-- [Batterie en MicroPython](../../micropython/capteurs/batterie) : le pilote BQ27441.
+- La même page [en MicroPython](../../micropython/capteurs/batterie.md) et [en Arduino](../../arduino/capteurs/batterie.md).
+- [Batterie en MicroPython](../../micropython/capteurs/batterie.md) : le pilote BQ27441.

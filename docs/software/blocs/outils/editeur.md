@@ -32,13 +32,13 @@ Les blocs propres à la carte sont dans les sous-catégories **STeaMi** (1 et 2 
 
 Les palettes propres à la carte et la page qui décrit leurs blocs :
 
-| Palette         | Ce qu'on y trouve                                                | Page                                                          |
-| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
-| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../ecran), [Entrées et sorties](../io/leds)           |
-| Entrées/Sorties | boutons, buzzer, pads, version de la carte, temps, broches       | [Entrées et sorties](../io), [Reconnaître la carte](../carte) |
-| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Communication](../communication), [Stockage](../stockage)    |
-| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Capteurs](../capteurs/)                                      |
-| Actionneurs     | servomoteurs et relais à brancher                                | [Entrées et sorties](../io/broches)                           |
+| Palette         | Ce qu'on y trouve                                                | Page                                                                      |
+| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../ecran.md), [Entrées et sorties](../io/leds.md)                 |
+| Entrées/Sorties | boutons, buzzer, pads, version de la carte, temps, broches       | [Entrées et sorties](../io/index.md), [Reconnaître la carte](../carte.md) |
+| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Communication](../communication/index.md), [Stockage](../stockage.md)    |
+| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Capteurs](../capteurs/index.md)                                          |
+| Actionneurs     | servomoteurs et relais à brancher                                | [Entrées et sorties](../io/broches.md)                                    |
 
 ## Rechercher un bloc
 
@@ -48,7 +48,7 @@ Le champ **Rechercher** (1), en haut de la boîte à outils, filtre les palettes
 
 ## Assembler un programme pas à pas
 
-Le programme du [premier essai](../premier-essai) s'assemble en trois étapes, dans **Répéter indéfiniment**.
+Le programme du [premier essai](../premier-essai.md) s'assemble en trois étapes, dans **Répéter indéfiniment**.
 
 **1. Effacer et écrire un titre.** Glisser **effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **dessiner le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
 
@@ -62,7 +62,7 @@ Le programme du [premier essai](../premier-essai) s'assemble en trois étapes, d
 
 ![Étape 3 : on ajoute écrire dans la console la température, puis attendre 1 seconde](/img/software/blocs/construire-3.png)
 
-Le programme est prêt : **Téléverser** l'envoie à la carte (voir [Téléverser](./televerser)), et le [simulateur](./simulateur) l'essaie sans carte.
+Le programme est prêt : **Téléverser** l'envoie à la carte (voir [Téléverser](./televerser.md)), et le [simulateur](./simulateur.md) l'essaie sans carte.
 
 ## Modifier les blocs
 
@@ -86,5 +86,5 @@ Un clic droit sur un bloc ouvre son menu :
 
 ## Voir aussi
 
-- [Les blocs STeaMi par page](../) : écran, capteurs, entrées et sorties, communication, stockage.
-- [Blocs, mixte et code](./modes) : le MicroPython que produisent les blocs.
+- [Les blocs STeaMi par page](../index.md) : écran, capteurs, entrées et sorties, communication, stockage.
+- [Blocs, mixte et code](./modes.md) : le MicroPython que produisent les blocs.

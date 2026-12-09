@@ -21,7 +21,7 @@ Deux connecteurs JST 4 broches (J3, J4) pour capteurs I2C externes. Leur type d�
 | Bus             | I2C3 (SCL: PC0, SDA: PC1)                                            |
 | Compatibilité   | Câbles JST PH 4 broches ; adaptateur nécessaire pour Qwiic/STEMMA QT |
 
-Les connecteurs JST PH ne respectent pas l'exigence FCT-52, qui demande un connecteur Qwiic/STEMMA QT (voir [Révisions](../../revisions#écarts-aux-exigences)).
+Les connecteurs JST PH ne respectent pas l'exigence FCT-52, qui demande un connecteur Qwiic/STEMMA QT (voir [Révisions](../../revisions.md#écarts-aux-exigences)).
 
 </Release>
 <Release releases="v1c">
@@ -49,12 +49,12 @@ J3 et J4 sont câblés en parallèle : un module se branche sur l'un ou l'autre,
 | 3      | SDA    | PC1           | bleu                 |
 | 4      | SCL    | PC0           | jaune                |
 
-- L'I2C3 est le second bus I2C du STM32WB55, réservé aux capteurs externes par l'exigence FCT-52 ; les capteurs de la carte sont sur l'[I2C1](../../pin-mapping/internal-bus).
+- L'I2C3 est le second bus I2C du STM32WB55, réservé aux capteurs externes par l'exigence FCT-52 ; les capteurs de la carte sont sur l'[I2C1](../../pin-mapping/internal-bus.md).
 - La carte n'a pas de résistance de pull-up sur l'I2C3 : celles des modules STEMMA QT / Qwiic tirent SDA et SCL au 3V3.
 - Pour chaîner plusieurs modules (de la sortie de l'un à l'entrée du suivant), leurs adresses I2C doivent être différentes.
-- L'I2C3 sort aussi sur les broches P19 (SCL) et P20 (SDA) du [connecteur edge](../../pin-mapping/edge-connector#broches-i2c-i2c3).
+- L'I2C3 sort aussi sur les broches P19 (SCL) et P20 (SDA) du [connecteur edge](../../pin-mapping/edge-connector.md#broches-i2c-i2c3).
 
 ## Voir aussi
 
-- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors)
-- [Tous les connecteurs](./)
+- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors.md)
+- [Tous les connecteurs](./index.md)

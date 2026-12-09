@@ -7,7 +7,7 @@ import ReleaseTabs, { Release, ReleaseSelector, ReleaseValue } from '@site/src/c
 
 # Alimentation
 
-Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions#écarts-aux-exigences).
+Les exigences sont communes aux trois releases de la carte. Quand l'implémentation diffère, la colonne « Implémentation » affiche la release choisie ci-dessous ; les écarts sont détaillés dans [Révisions](../hardware/revisions.md#écarts-aux-exigences).
 
 <ReleaseSelector />
 
@@ -80,7 +80,7 @@ Le système de gestion de l'alimentation fournit les différentes tensions et co
 </Release>
 </ReleaseTabs>
 
-La lecture du schéma et les différences entre releases sont détaillées dans [Composants principaux : Alimentation](../hardware/main-components/power/#architecture).
+La lecture du schéma et les différences entre releases sont détaillées dans [Composants principaux : Alimentation](../hardware/main-components/power/index.md#architecture).
 
 - **Entrée** : 5V via USB ou batterie LiPo 3.7V
 - **Convertisseur principal** : TPS63000DRCT (buck-boost), fournit 3.3V @ 1200 mA
@@ -104,6 +104,6 @@ L'entrée peut être 3.7V (batterie) ou 5V (USB). Le TPS63000 peut monter ET des
 
 ## Voir aussi
 
-- [Architecture et caractéristiques](../hardware/)
-- [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
-- [Pin Mapping : Alimentation](../hardware/pin-mapping/power-pins)
+- [Architecture et caractéristiques](../hardware/index.md)
+- [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)
+- [Pin Mapping : Alimentation](../hardware/pin-mapping/power-pins.md)
