@@ -322,7 +322,8 @@ export function genererSvg(donnees, theme = 'clair') {
       );
     if (anneau)
       parts.push(
-        `<rect class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" x="${BORD + 6}" y="${gy + 2}" width="${L - BORD - 6 - 8}" height="${h - 4}" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>`,
+        // Cadre de la rangée : coins carrés côté carte, arrondis de l'autre côté.
+        `<path class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" d="M${BORD + 6} ${gy + 2} H${L - 16} A8 8 0 0 1 ${L - 8} ${gy + 10} V${gy + h - 10} A8 8 0 0 1 ${L - 16} ${gy + h - 2} H${BORD + 6} Z" fill-opacity="0.35" stroke-opacity="0.9"/>`,
       );
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
