@@ -780,7 +780,7 @@ Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du 
 
 ## Radio {#radio}
 
-**Ce qu'on observe** : la console écrit d'abord le nom de la carte, par exemple `This board: STeaMi-37DE`. Chaque seconde, la carte annonce un compteur qui augmente de 1, et la console écrit `Sent 12 - heard 1 board(s)`, puis une ligne par carte STeaMi entendue, du signal le plus fort au plus faible : son nom, son compteur et la force de son signal, par exemple `STeaMi-2C72 8 -52 dBm`. Avec une seule carte, la liste reste vide : téléverser l'exemple sur deux cartes ou plus. Une carte MicroPython qui exécute `radio.py`, l'équivalent de la bibliothèque MicroPython, apparaît aussi dans la liste.
+**Ce qu'on observe** : la console écrit d'abord le nom de la carte, par exemple `This board: STeaMi-37DE`. Chaque seconde, la carte annonce un compteur qui augmente de 1, et la console écrit `Sent 30 - heard 1 board(s)`, puis une ligne par carte STeaMi entendue, du signal le plus fort au plus faible : son nom, son compteur et la force de son signal, par exemple `STeaMi-2C72 21 -48 dBm`. Avec une seule carte, la liste reste vide : téléverser l'exemple sur deux cartes ou plus. Une carte MicroPython qui exécute `radio.py`, l'équivalent de la bibliothèque MicroPython, apparaît aussi dans la liste.
 
 L'exemple demande la [pile radio Bluetooth](../../pile-radio) et la bibliothèque **STM32duinoBLE**. Sans pile radio, la console écrit `No radio: no answer` après le message `E10` de la bibliothèque, et le programme s'arrête là.
 
