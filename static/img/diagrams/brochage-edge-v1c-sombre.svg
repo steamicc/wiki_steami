@@ -5,7 +5,7 @@
   <title id="titre">Brochage illustré du connecteur de bord de la STeaMi V1c</title>
   <desc id="desc">Les 25 contacts du connecteur de bord de la STeaMi V1c dans l'ordre physique, de gauche à droite sur la face avant : P3, P0, P4, P5, P6, P7, P1, P8, P9, P10, P11, P12, P2, P13, P14, P15, P16, 3V3, 3V3 (anneau), 3V3, P19, P20, GND, GND (anneau), GND. Anneaux pour pince crocodile : P0, P1, P2, 3V3, GND. Brochage identique sur V1a, V1b et V1c.</desc>
   <defs>
-    <clipPath id="corps"><path d="M52 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L52 1010 A36 36 0 0 1 16 974 L16 162 A36 36 0 0 1 52 126 Z"/></clipPath>
+    <clipPath id="corps"><path d="M16 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L16 1010 Z"/></clipPath>
     <style>
     .fond { fill: #1b1b1d; stroke: #3a3f47; }
     .zebre { fill: #242629; }
@@ -42,7 +42,7 @@
   <path class="sep" d="M24 126 H536"/>
 
   <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
-  <path class="carte" d="M52 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L52 1010 A36 36 0 0 1 16 974 L16 162 A36 36 0 0 1 52 126 Z"/>
+  <path class="carte" d="M16 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L16 1010 Z"/>
   <text class="carte-txt" transform="translate(44 465) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
 
   <g>

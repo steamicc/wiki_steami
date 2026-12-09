@@ -371,7 +371,8 @@ export function genererSvg(donnees, theme = 'clair') {
   const anneaux = geo.filter((g) => g.anneau);
   const centreCarte = (anneaux[1].y + anneaux[1].h + anneaux[2].y) / 2;
 
-  // Contour du corps : rectangle aux coins arrondis, avec une encoche en demi-cercle dans le
+  // Contour du corps : la carte continue à gauche (coins carrés) ; ses coins sont arrondis
+  // du côté du bord, où sont les contacts, avec une encoche en demi-cercle dans le
   // bord de la carte au milieu de chaque gros anneau, comme sur le circuit.
   const ENCOCHE = 6;
   const bx0 = 16;
@@ -384,9 +385,8 @@ export function genererSvg(donnees, theme = 'clair') {
     .map((cy) => `L${bx1} ${cy - ENCOCHE} A${ENCOCHE} ${ENCOCHE} 0 0 0 ${bx1} ${cy + ENCOCHE}`)
     .join(' ');
   const contour =
-    `M${bx0 + r} ${by0} L${bx1 - r} ${by0} A${r} ${r} 0 0 1 ${bx1} ${by0 + r} ${bord} ` +
-    `L${bx1} ${by1 - r} A${r} ${r} 0 0 1 ${bx1 - r} ${by1} L${bx0 + r} ${by1} ` +
-    `A${r} ${r} 0 0 1 ${bx0} ${by1 - r} L${bx0} ${by0 + r} A${r} ${r} 0 0 1 ${bx0 + r} ${by0} Z`;
+    `M${bx0} ${by0} L${bx1 - r} ${by0} A${r} ${r} 0 0 1 ${bx1} ${by0 + r} ${bord} ` +
+    `L${bx1} ${by1 - r} A${r} ${r} 0 0 1 ${bx1 - r} ${by1} L${bx0} ${by1} Z`;
 
   // Légende
   const leg = [
