@@ -14,7 +14,7 @@
   "activites/ble-beacon": {
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",
-    "empreinte": "5e31404e3f9f13a89b8bf60517c6f8bbb84e9a38bfcc0afdc391e603e16745b1",
+    "empreinte": "ba9519f62c894db8b46f89f4d947b9678ac569a9e4dd1d259a51cd75b519cfa9",
     "interfaces": "d38282fc62a7eb0076c9c5415af399991f119b32"
   },
   "activites/ble-rssi-proximity": {
