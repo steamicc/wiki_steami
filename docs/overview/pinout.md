@@ -142,6 +142,8 @@ Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et G
 
 ## Indicateurs LED
 
+![Photo de la STeaMi V1c, écran éteint, avec l'emplacement des LED du tableau : LED_CHG et LED_STATUS en haut à gauche de l'écran, LED_BLE juste à côté, la LED RGB sous l'écran, LED_DAPLINK et LED_FLASH à droite au-dessus du bouton A](/img/pinout/indicateurs-v1c.png)
+
 | LED         | Signal            | Pin STM32WB55     | Description           |
 | ----------- | ----------------- | ----------------- | --------------------- |
 | LED_BLE     | BOOT0/LED_BLE     | PH3               | Indicateur Bluetooth  |
@@ -162,14 +164,6 @@ Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et G
 | JTAG_SWDIO | STLINK_SWDIO | PA13          |
 | JTAG_NRST  | STLINK_NRST  | NRST          |
 | JTAG_SWCLK | STLINK_SWCLK | PA14          |
-
-## Brochage de la V1a
-
-Ces deux illustrations montrent la V1a (carte verte, micro-USB, JST PH), avec des étiquettes en anglais. Elles ne représentent pas la V1c.
-
-![Brochage de la carte STeaMi V1a, en anglais](/img/pinout/pinout_steami.svg)
-
-![Positions des LED sur la STeaMi V1a](/img/pinout/indicateurs-v1a.webp)
 
 ## Voir aussi
 
