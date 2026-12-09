@@ -1,41 +1,103 @@
 ---
 sidebar_position: 1
 title: "Vue d'ensemble"
+description: Découvrir la carte STeaMi, ses capteurs, son écran rond, ses connecteurs et accéder à la documentation matérielle.
 ---
 
+import { AccueilCartes } from '@site/src/components/AccueilSection';
 import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
+
+export const cartes = [
+{
+titre: 'Brochage et connecteurs',
+texte: 'Connecteur micro:bit, pinces crocodile, ports I2C Qwiic/STEMMA QT et indicateurs LED.',
+image: '/img/pinout/pinout_steami.svg',
+alt: 'Diagramme de brochage de la carte STeaMi avec ses connecteurs',
+lien: '/docs/overview/pinout',
+},
+{
+titre: 'Révisions (V1a, V1b, V1c)',
+texte: 'Identifier sa carte en un coup d’œil et comparer les différences entre releases.',
+image: '/img/hardware/steami-v1b-front.png',
+alt: 'Photo de la face avant d’une carte STeaMi V1b',
+lien: '/docs/hardware/revisions',
+},
+{
+titre: 'Architecture et composants',
+texte: 'Microcontrôleurs, capteurs, écran, alimentation et fiches techniques détaillées.',
+image: '/img/hardware/steami-v1c-back.png',
+alt: 'Photo de la face arrière d’une carte STeaMi V1c',
+lien: '/docs/hardware/',
+},
+{
+titre: 'Schémas électroniques',
+texte: 'Feuilles de schéma par bloc fonctionnel, fichiers PDF et dossiers de référence.',
+image: '/img/schematics/FP0-Vue_systeme-V1c.png',
+alt: 'Vue système du schéma électronique de la carte STeaMi V1c',
+lien: '/docs/hardware/schematic',
+},
+{
+titre: 'Conception et exigences',
+texte: 'Exigences fonctionnelles et justifications des choix d’architecture.',
+image: '/img/diagrams/architecture-v1c.svg',
+alt: 'Schéma bloc de l’architecture matérielle de la STeaMi V1c',
+lien: '/docs/design/',
+},
+{
+titre: 'Fabrication et qualification',
+texte: 'Préparer une carte sortie d’assemblage, installer les firmwares et la tester.',
+image: '/img/diagrams/preparation-carte.svg',
+alt: 'Processus de préparation et de qualification d’une carte STeaMi',
+lien: '/docs/manufacturing/',
+},
+];
 
 # Vue d'ensemble de la carte STeaMi
 
-La carte **STeaMi** (STEAM32) est une plateforme de développement IoT polyvalente, équipée d'un riche ensemble de fonctionnalités telles que l'acquisition de données multi-capteurs, la communication sans fil et des interfaces faciles à utiliser (USB, WebUSB), ce qui la rend adaptée à la fois à l'éducation et au prototypage.
+La carte **STeaMi** est une carte programmable tout-en-un conçue pour l'éducation et le prototypage. Elle rassemble sur un seul format compact un écran rond, des capteurs de mesure, des boutons, une communication Bluetooth et une batterie rechargeable, tout en restant compatible avec les accessoires micro:bit et Qwiic/STEMMA QT.
 
-## Caractéristiques principales
+Pour lancer un premier programme sans entrer dans les détails électroniques, voir [Premiers pas](../premiers-pas.md) ou [Programmation](../software/index.md).
 
-La carte existe en trois releases, **V1a**, **V1b** et **V1c**, qui diffèrent par l'écran, les capteurs d'environnement et les connecteurs USB et I2C (voir [Révisions de la carte](../hardware/revisions)).
+<div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1.25rem 0 1.5rem' }}>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src="/img/software/carte-v1c-dessus.webp" alt="Carte STeaMi V1c allumée, face avant avec écran rond et boutons" loading="lazy" style={{ width: '210px', height: 'auto' }} />
+    <figcaption>Face avant (V1c)</figcaption>
+  </figure>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src="/img/hardware/steami-v1c-back.png" alt="Carte STeaMi V1c, face arrière avec connecteurs d'extension et bouton Reset" loading="lazy" style={{ width: '210px', height: 'auto' }} />
+    <figcaption>Face arrière (V1c)</figcaption>
+  </figure>
+</div>
 
-- **Microcontrôleur applicatif** : STM32WB55RG (ARM Cortex-M4, 64 MHz, 1 Mo Flash, 256 Ko SRAM)
-- **Microcontrôleur interface** : STM32F103CBT6 (DAPLink, USB, programmation)
-- **Communication sans fil** : Bluetooth BLE 5.2, OpenThread, ZigBee
-- **Écran** : rond, OLED monochrome 128x128 pixels (Winstar WEO128128BWPP3N00001) sur la V1a et la V1b, TFT couleur 240x240 pixels (Winstar WF0128BTYAA4DNN0) sur la V1c
-- **Capteurs internes** : distance (VL53L1X), accéléromètre/gyroscope (ISM330DLC), magnétomètre (LIS2MDL), microphone PDM (IMP34DT05) ; pression (WSEN-PADS), humidité/température (WSEN-HIDS) et luminosité/couleur/geste (APDS-9960) sur la V1a et la V1b ; pression, humidité et température (BME280) sur la V1c
-- **Alimentation** : batterie LiPo 3.7V 1600 mAh, chargeur USB (BQ24075), jauge de batterie (BQ27441)
-- **Connectivité** : connecteur edge micro:bit, 2 connecteurs I2C (JST PH sur la V1a et la V1b, Qwiic/STEMMA QT sur la V1c), Jacdac, SPI, UART, GPIO
-- **USB** : micro-USB sur la V1a et la V1b, USB-C sur la V1c
-- **Stockage** : flash SPI 64 Mbit (W25Q64), reliée au STM32F103
-- **Interface utilisateur** : 7 boutons (4 directions + A/B + Menu), LED RGB, buzzer
+## Explorer la documentation matérielle
 
-## Architecture du système
+<AccueilCartes cartes={cartes} />
 
-La carte STeaMi repose sur deux microcontrôleurs :
+## Ce qu'embarque la carte
 
-1. **STM32WB55RG** (microcontrôleur applicatif) : gère les capteurs, l'affichage, les communications sans fil et l'exécution du code utilisateur (MicroPython).
-2. **STM32F103CBT6** (microcontrôleur interface) : gère la connexion USB, le DAPLink pour la programmation drag-and-drop, le WebUSB, la communication série et l'accès au stockage flash.
+La carte existe en trois releases (**V1a**, **V1b** et **V1c**) qui partagent le même principe de fonctionnement et diffèrent surtout par l'écran, le port USB et certains capteurs d'environnement (voir [Révisions de la carte](../hardware/revisions.md)).
 
-### Schéma bloc
+| Fonction               | Ce que propose la carte                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Écran rond**         | Couleur 240 × 240 pixels (V1c) ou monochrome 128 × 128 pixels (V1a et V1b)                                                                       |
+| **Capteurs intégrés**  | Température, humidité, pression, distance, mouvement (accéléromètre et gyroscope), boussole, microphone (+ lumière/gestes sur V1a/V1b)           |
+| **Interface physique** | 7 boutons (croix directionnelle + A, B, Menu), LED RGB et buzzer                                                                                 |
+| **Sans fil**           | Bluetooth Low Energy (BLE 5.2), OpenThread et ZigBee                                                                                             |
+| **Autonomie**          | Batterie LiPo rechargeable par USB (environ 1 jour en usage normal, jusqu'à 5 à 10 jours en basse consommation)                                  |
+| **Connectivité & USB** | Connecteur edge micro:bit, pads crocodile, 2 ports I2C (Qwiic/STEMMA QT sur V1c, JST PH sur V1a/V1b), Jacdac, USB-C (V1c) ou micro-USB (V1a/V1b) |
+
+## Architecture en bref
+
+La STeaMi s'appuie sur **deux microcontrôleurs** complémentaires :
+
+1. **Microcontrôleur applicatif (`STM32WB55RG`)** : exécute les programmes utilisateur (Blocs/MicroPython ou Arduino), pilote l'écran et les capteurs, et gère le Bluetooth.
+2. **Microcontrôleur d'interface (`STM32F103CBT6`)** : assure la connexion USB, le lecteur de programmation par glisser-déposer (DAPLink), WebUSB pour programmer depuis le navigateur et l'accès à la mémoire flash de 64 Mbit.
+
+### Schéma bloc (V1c)
 
 <DiagrammeCliquable src="/img/diagrams/architecture-v1c.svg" width={800} height={1232} alt="Schéma bloc de la STeaMi V1c : STM32WB55RG relié à l'écran GC9A01 en SPI1, aux LED, aux boutons, au buzzer, au micro IMP34DT05 et, par le bus I2C1, aux capteurs ISM330DLC, LIS2MDL, VL53L1X et BME280, à la jauge BQ27441 et à l'expandeur MCP23009 ; STM32F103 DAPLink relié à l'USB-C, à la flash W25Q64 et au port SWD J8 ; chaîne d'alimentation BQ24075, DIO7003, TPS63000, LD3985 et AP3015" />
 
-Ce schéma bloc représente la V1c. Celui de la V1b, commun à la V1a, se trouve dans l'onglet correspondant de la page [Architecture et caractéristiques](../hardware/#schéma-bloc). Les différences entre révisions sont détaillées dans [Révisions de la carte](../hardware/revisions).
+Ce schéma bloc représente la V1c (cliquer sur un bloc ouvre sa fiche). Celui des V1a et V1b se trouve sur la page [Architecture et caractéristiques](../hardware/index.md#schéma-bloc).
 
 ## Blocs fonctionnels
 
@@ -56,13 +118,3 @@ Ce schéma bloc représente la V1c. Celui de la V1b, commun à la V1a, se trouve
 | FP13 | [Ports E/S spécifiques](../design/sensors)          | Edge connector, STEMMA, Jacdac, clips crocodile                              |
 | FP14 | [Microcontrôleur interface](../design/service-usb)  | STM32F103, DAPLink, USB, WebUSB                                              |
 | FP15 | [Mémoire flash](../design/communication)            | Flash SPI 64 Mbit sur le STM32F103, stockage de données                      |
-
-## Liens utiles
-
-- [Brochage et connecteurs](./pinout)
-- [Architecture et caractéristiques](../hardware/)
-- [Brochage détaillé](../hardware/pin-mapping/)
-- [Nomenclature des composants](../hardware/components/)
-- [Conception et exigences](../design/)
-- [Fabrication et qualification](../manufacturing/index.md)
-- [Schémas](../hardware/schematic.md)
