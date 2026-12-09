@@ -57,7 +57,7 @@ Le programme allume les trois LED de la carte l'une après l'autre, une seule fo
 
 **Ce qu'on observe** : les LED bleue, rouge et verte s'allument chacune une demi-seconde, puis tout reste éteint. Rien ne s'affiche à l'écran ni dans la console.
 
-`steami.Led` désigne les LED par leur nom (`Led.RED`, `Led.GREEN`, `Led.BLUE`) : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et le nom évite la confusion (voir [LEDs](/docs/software/micropython/io/leds)).
+`steami.Led` désigne les LED par leur nom (`Led.RED`, `Led.GREEN`, `Led.BLUE`) : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et le nom évite la confusion.
 
 ```python file=.external/micropython-steami-sample/examples/activites/led-basic-toggle/main.py
 

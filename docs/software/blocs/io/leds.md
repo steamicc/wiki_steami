@@ -26,7 +26,7 @@ Le programme allume les trois LED de la carte l'une après l'autre, une seule fo
 
 Les LED bleue, rouge et verte s'allument chacune une demi-seconde, puis tout reste éteint. Rien ne s'affiche à l'écran ni dans la console.
 
-Les blocs désignent les LED par leur couleur : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et la couleur évite la confusion (voir [LEDs](/docs/software/blocs/io/leds)).
+Les blocs désignent les LED par leur couleur : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et la couleur évite la confusion.
 
 **Différences avec MicroPython** : le programme est le même. Voir [Allumer les LED une fois en MicroPython](/docs/software/micropython/io/leds#led-basic-toggle).
 
