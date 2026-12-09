@@ -113,6 +113,12 @@
     "empreinte": "9d4bfaa8ac4d34d3aaa2615c05661aa8a25493d47e6ae72d14ecffa81c1c2e6a",
     "interfaces": "ef7bc903c2618eeeb2f4e3ec651e3d17c858e163"
   },
+  "activites/pwm-servo-sweep": {
+    "page": "software/blocs/activites/servomoteur.md",
+    "source": "main-vittascience.py",
+    "empreinte": "d4557743b223424585142bec73f2186fafe102c75ca41478a3c85a88ebaf46a5",
+    "interfaces": "ef7bc903c2618eeeb2f4e3ec651e3d17c858e163"
+  },
   "activites/scenario-1-peripheral-1": {
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",

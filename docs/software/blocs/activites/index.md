@@ -44,7 +44,7 @@ lien: '/docs/software/blocs/activites/jeux-et-demo',
 },
 {
 titre: 'Servomoteur',
-texte: 'Le balayage d’un servomoteur branché sur le connecteur edge, écrit en MicroPython et en Arduino. Les LED sont dans Entrées et sorties.',
+texte: 'Le balayage d’un servomoteur branché sur le connecteur edge, avec le bloc de la catégorie Actionneurs. Les LED sont dans Entrées et sorties.',
 image: '/img/diagrams/edge-connector.svg',
 alt: 'Schéma du connecteur de bord compatible micro:bit de la carte STeaMi',
 lien: '/docs/software/blocs/activites/servomoteur',

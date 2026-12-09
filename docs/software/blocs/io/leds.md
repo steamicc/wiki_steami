@@ -42,4 +42,4 @@ L'écran affiche « LED Allumée(s) » et, en dessous, la ou les couleurs allum�
 
 **Différences avec MicroPython** : les blocs n'ont pas de tableaux de couleurs : les sept étapes sont écrites l'une après l'autre. Le texte est placé par le bloc **sous-titre**, une ligne par couleur, au lieu d'être centré ligne par ligne. Il n'y a pas de bloc pour éteindre les LED à l'arrêt : après une interruption, la LED qui était allumée reste allumée. Voir [Faire clignoter les LED en MicroPython](/docs/software/micropython/io/leds#led-blink).
 
-<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur n'a pas de programme en blocs : voir la page [Servomoteur](/docs/software/blocs/activites/servomoteur#pwm-servo-sweep).
+<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur est sur la page [Servomoteur](/docs/software/blocs/activites/servomoteur#pwm-servo-sweep).
