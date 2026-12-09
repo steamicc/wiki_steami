@@ -26,8 +26,8 @@ ancres: ['leds', 'avec-les-broches', 'led-basic-toggle', 'led-blink', 'pwm-servo
 {
 titre: 'Buzzer',
 texte: 'Jouer un son ou une mélodie avec le buzzer de la carte.',
-image: '/img/software/arduino/activites/buzzer-self-test-v1c.png',
-alt: "L'écran du test du buzzer : OK en grands caractères verts et 3/3 sons",
+image: '/img/software/io/buzzer-v1c.svg',
+alt: 'Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond, avec des ondes sonores de part et d’autre',
 lien: '/docs/software/micropython/io/buzzer',
 ancres: ['buzzer'],
 },
