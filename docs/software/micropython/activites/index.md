@@ -1,41 +1,101 @@
 ---
 title: Activités
 sidebar_position: 11
+description: 'Projets et activités MicroPython prêts à essayer sur la carte STeaMi : jeux, son, Bluetooth, robot, calibration et fiches du Wiki@LAB.'
 parite_sections_seules:
   - Lancer un programme
 ---
 
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
 <!-- cspell:ignore activites Keyestudio -->
+
+export const cartes = [
+{
+titre: 'Jeux et démo',
+texte: 'Snake, Dino Steam, Puissance 4 et démo à menus de la carte sur l’écran rond.',
+image: '/img/software/micropython/activites/dino-steam-v1c.png',
+alt: "L'écran d'accueil du jeu Dino Steam sur STeaMi",
+lien: '/docs/software/micropython/activites/jeux-et-demo',
+},
+{
+titre: 'Son',
+texte: 'Sonomètre, interrupteur à claquement, accordeur et auto-test du buzzer.',
+image: '/img/software/micropython/activites/sound-meter-v1c.png',
+alt: 'Sonomètre affiché sur l’écran rond de la carte STeaMi',
+lien: '/docs/software/micropython/activites/son',
+},
+{
+titre: 'Bluetooth',
+texte: 'Balise, détection de proximité, chasse au trésor chaud-froid, trilatération et dialogue GATT.',
+image: '/img/software/micropython/activites/ble-hot-cold-v1c.png',
+alt: 'Écran de la chasse au trésor Bluetooth chaud-froid sur STeaMi',
+lien: '/docs/software/micropython/activites/bluetooth',
+},
+{
+titre: 'Scénarios à plusieurs cartes',
+texte: 'Trois scénarios Bluetooth où capteurs, relais et actionneurs échangent des mesures.',
+image: '/img/software/micropython/activites/scenario-1-relay-v1c.png',
+alt: 'Écran d’une carte relais dans un scénario Bluetooth à plusieurs cartes',
+lien: '/docs/software/micropython/activites/scenarios',
+},
+{
+titre: 'LED et servomoteur',
+texte: 'Trois petits programmes pour piloter une LED et un servomoteur sur le connecteur edge.',
+image: '/img/software/micropython/activites/led-blink-v1c.png',
+alt: 'Écran de l’activité LED clignotante sur STeaMi',
+lien: '/docs/software/micropython/activites/led-et-servomoteur',
+},
+{
+titre: 'Calibrer les capteurs',
+texte: 'Comparer et corriger accéléromètre, température, boussole et microphone en classe.',
+image: '/img/software/blocs/boussole-cap-v1c.png',
+alt: 'Boussole affichée sur l’écran rond de la carte STeaMi',
+lien: '/docs/software/micropython/activites/calibration',
+},
+{
+titre: 'Activités du Wiki@LAB',
+texte: 'Parcours de 21 fiches pédagogiques progressives du LAB (prise en main, ExAO et dépannage).',
+image: '/img/software/blocs/environnement-mesures-v1c.png',
+alt: 'Affichage météo et température sur l’écran rond de la STeaMi',
+lien: '/docs/software/micropython/activites/wiki-lab',
+},
+{
+titre: 'Robot KS4034F',
+texte: 'Six programmes pour piloter le robot Keyestudio KS4034F : suivi de ligne, obstacles et radar.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'Carte STeaMi V1c prête à être branchée sur le connecteur edge d’un robot',
+lien: '/docs/software/micropython/activites/robot-ks4034f',
+},
+{
+titre: 'Consommation électrique',
+texte: 'Neuf activités de mesure du courant sur batterie (LED, buzzer, capteurs, écran et BLE).',
+image: '/img/software/micropython/jumelles/ecran-graphe-v1c.png',
+alt: 'Courbe de mesure tracée en direct sur l’écran rond de la STeaMi',
+lien: '/docs/software/micropython/activites/consommation',
+},
+];
 
 # Activités
 
-Les activités de cette section sont les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), sous licence GPL-3.0 : son, jeux, démo de la carte, consommation électrique, Bluetooth à plusieurs cartes et robot KS4034F. Chaque programme est un dossier `examples/activites/<exemple>` qui contient un `main.py` et ses modules d'aide : le code s'affiche sur la page, sous un bouton **Essayer sur la carte**, avec un lien vers le dossier dans le dépôt. Ces programmes ne font pas partie du firmware MicroPython de la carte. La section [Lancer un programme](#lancer-un-programme) explique comment les envoyer sur la carte, avec le bouton ou avec [mpremote](../outils/mpremote).
+Des projets complets en MicroPython à lancer sur la carte — jeux, son, Bluetooth, robot, calibration et fiches pédagogiques. Sous chaque programme, le bouton **Essayer sur la carte** permet de l'exécuter directement depuis le navigateur, sans rien installer.
+
+## Les activités
+
+<AccueilCartes cartes={cartes} />
+
+## Bon à savoir avant de commencer
+
+- **Compatibilité V1a, V1b et V1c** : les programmes utilisent la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui reconnaît la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
+- **Équivalents Arduino interopérables** : chaque activité existe aussi [en Arduino](../../arduino/activites/) avec les mêmes boutons, textes et trames Bluetooth — une carte MicroPython et une carte Arduino peuvent participer ensemble à une même activité multi-cartes.
+- **Sources** : les programmes proviennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) (licence GPL-3.0) et ne font pas partie du firmware MicroPython. Trois autres exemples du dépôt sont présentés ailleurs : [`io/compteur-de-tapes`](../io#boutons), [`ble/reference-xiaomi`](../communication#aller-plus-loin) et <LienSample id="io/leds-boutons" />.
+- **Fiches pédagogiques** : les 21 fiches ExAO du LAB sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
 
 :::note Pas encore essayées sur une carte
 
 Les descriptions de cette section viennent de la lecture du code des programmes. Aucune de ces activités n'a encore été essayée sur une carte.
 
 :::
-
-Chaque programme a un équivalent Arduino dans le dossier `examples/activites` du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (voir [Activités en Arduino](../../arduino/activites/)). Le croquis garde les mêmes boutons, les mêmes seuils, les mêmes textes à l'écran et, pour le Bluetooth, les mêmes trames radio : une carte programmée en MicroPython et une carte programmée en Arduino peuvent jouer ensemble une même activité à plusieurs cartes.
-
-Les programmes lisent les capteurs et dessinent à l'écran avec la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui choisit la puce de chaque release (voir [Révisions de la carte](/docs/hardware/revisions)) : ils tournent tels quels sur la V1a, la V1b et la V1c. L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
-
-Le dépôt compte trois autres programmes. Deux sont présentés sur d'autres pages du wiki avec leur équivalent Arduino : [`io/compteur-de-tapes`](../io#boutons) (Entrées et sorties) et [`ble/reference-xiaomi`](../communication#aller-plus-loin) (Communication). Le troisième, <LienSample id="io/leds-boutons" />, allume les LED avec les boutons A, B et MENU, comme son jumeau, le croquis [`io/leds-boutons`](../../arduino/io#leds).
-
-Des fiches d'activités pédagogiques progressives en MicroPython (prise en main, capteurs, écran, son, servomoteur, collecte de données) sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2 : Action EXAO)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
-
-## Les pages de la section
-
-- [**LED et servomoteur**](./led-et-servomoteur) : trois petits programmes sans bibliothèque de capteur (LED et servomoteur sur le connecteur edge).
-- [**Son**](./son) : sonomètre, interrupteur à claquement, accordeur et auto-test du buzzer avec le microphone.
-- [**Jeux et démo**](./jeux-et-demo) : Snake, Dino Steam, Puissance 4 et démo à menus de la carte.
-- [**Consommation électrique**](./consommation) : neuf activités de mesure du courant sur batterie (LED, buzzer, capteurs, écran, BLE).
-- [**Bluetooth**](./bluetooth) : balise, détection de proximité, chasse au trésor chaud-froid, relevé RSSI, trilatération, réseau de distances, dialogue GATT et thermomètres Xiaomi.
-- [**Scénarios à plusieurs cartes**](./scenarios) : trois scénarios Bluetooth où capteurs, relais et actionneurs échangent des mesures.
-- [**Robot KS4034F**](./robot-ks4034f) : six programmes pour piloter le robot Keyestudio KS4034F (moteurs, suivi de ligne, évitement d'obstacles, radar à ultrason et banc de test).
-- [**Calibrer les capteurs**](./calibration) : la démarche de calibration, capteur par capteur (accéléromètre, température, boussole, microphone), pour les élèves et pour l'enseignant.
-- [**Activités du Wiki@LAB**](./wiki-lab) : parcours de 21 fiches pédagogiques progressives du LAB (prise en main, dépannage et activités MicroPython).
 
 ## Lancer un programme
 
