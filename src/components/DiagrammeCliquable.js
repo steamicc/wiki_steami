@@ -10,7 +10,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 // Exemple :
 // <DiagrammeCliquable src="/img/diagrams/architecture-v1c.svg" width={800} height={1232}
 //   alt="Schéma bloc de la STeaMi V1c : …" />
-export default function DiagrammeCliquable({ src, alt, width, height }) {
+export default function DiagrammeCliquable({
+  src,
+  alt,
+  width,
+  height,
+  consigne = 'Cliquer sur un bloc pour ouvrir sa page.',
+}) {
   const url = useBaseUrl(src);
   const taille = {
     display: 'block',
@@ -26,7 +32,7 @@ export default function DiagrammeCliquable({ src, alt, width, height }) {
         <img src={url} alt={alt} width={width} height={height} style={taille} />
       </object>
       <figcaption style={{ textAlign: 'center', fontSize: '0.9rem' }}>
-        Cliquer sur un bloc pour ouvrir sa page.{' '}
+        {consigne}{' '}
         <a href={url} target="_blank" rel="noopener noreferrer">
           Ouvrir le schéma seul
         </a>{' '}
