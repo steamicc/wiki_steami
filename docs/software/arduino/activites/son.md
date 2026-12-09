@@ -11,7 +11,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Son
 
-Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `SteamiMicrophone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages du moniteur série sont en anglais, comme dans les programmes MicroPython.
+Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `SteamiMicrophone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages du moniteur série sont en français, comme dans les programmes MicroPython.
 
 Sur cette page :
 
@@ -32,7 +32,7 @@ Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre, l'�
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SOUND en haut d'une jauge en arc graduée de 30 à 100, le niveau 55 en grands chiffres, dB SPL en dessous et max 73 en bas](/img/software/arduino/activites/sound-meter-v1c.png)
+![Photo de l'écran rond d'une V1c : SON en haut d'une jauge en arc graduée de 30 à 100, remplie en vert sur son premier quart, le niveau 57 en grands chiffres, dB SPL en dessous et max 64 en bas](/img/software/arduino/activites/sound-meter-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -58,7 +58,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : CLAP SWITCH en haut, ON en grands caractères sur fond bleu après un bruit, puis Claps: 1 et Clap your hands](/img/software/arduino/activites/clap-led-v1c.png)
+![Photo de l'écran rond d'une V1c : CLAQUEMENTS en haut, OFF en grands caractères, puis Nombre : 0 et Taper des mains](/img/software/arduino/activites/clap-led-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -84,7 +84,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : TUNER en haut, -- au centre et Play a note en bas](/img/software/arduino/activites/tuner-v1c.png)
+![Photo de l'écran rond d'une V1c : ACCORDEUR en haut, -- au centre et Jouer une note en bas](/img/software/arduino/activites/tuner-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -101,7 +101,7 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : trois bips, puis un écran PASS ou FAIL. Le moniteur série donne, pour chaque son, la fréquence mesurée, le niveau et le verdict (« FAIL (too quiet) » quand le microphone n'entend rien d'assez fort).
+**Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. Le moniteur série donne, pour chaque son, la fréquence mesurée, le niveau et le verdict (« ÉCHEC (trop faible) » quand le microphone n'entend rien d'assez fort).
 
 Écart avec le programme MicroPython : la tolérance est de 2 % au lieu de 1 %. Avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne de 16 MHz, précis à environ 1 %, et non du quartz de la carte.
 
@@ -112,7 +112,7 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : BUZZER TEST en haut, PASS en grands caractères verts, puis 3/3 tones et RESET: again](/img/software/arduino/activites/buzzer-self-test-v1c.png)
+![Photo de l'écran rond d'une V1c : TEST BUZZER en haut, OK en grands caractères verts, puis 3/3 sons et RESET : refaire](/img/software/arduino/activites/buzzer-self-test-v1c.png)
 
 </Release>
 </ReleaseTabs>

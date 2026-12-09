@@ -71,7 +71,7 @@ Le programme balaie le servomoteur de −90° à +90° par pas de 10° (0,3 s en
 
 **Matériel** : une carte (V1a, V1b ou V1c), un servomoteur et une alimentation 5 V externe pour le servomoteur. Signal sur P0 (`SERVO_BROCHE` dans `main.py`) ; la masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. Le [connecteur edge](/docs/hardware/pin-mapping/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
 
-**Ce qu'on observe** : la console donne chaque angle et son rapport cyclique (`Angle:  -90° (duty: 5.0%)`, de 5,0 % à 10,0 %), puis `✓ Test réussi!`. Le servomoteur tourne d'un bout à l'autre, revient, puis se centre.
+**Ce qu'on observe** : la console donne chaque angle et son rapport cyclique (`Angle :  -90° (rapport cyclique : 5.0 %)`, de 5,0 % à 10,0 %), puis `✓ Test réussi!`. Le servomoteur tourne d'un bout à l'autre, revient, puis se centre.
 
 En cas de servomoteur immobile ou tremblant, vérifier l'alimentation 5 V (un servomoteur tire des pointes de courant), la masse commune et le câblage du signal.
 

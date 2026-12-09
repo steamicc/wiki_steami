@@ -10,7 +10,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Scénarios à plusieurs cartes
 
-Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Les annonces sont non connectables et identiques octet pour octet à celles des croquis Arduino : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et de la console sont en anglais. Pour faire tourner les cartes loin de l'ordinateur, installer chaque programme sur sa carte (voir [Lancer un programme](./#lancer-un-programme)).
+Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Les annonces sont non connectables et identiques octet pour octet à celles des croquis Arduino : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et de la console sont en français. Pour faire tourner les cartes loin de l'ordinateur, installer chaque programme sur sa carte (voir [Lancer un programme](./#lancer-un-programme)).
 
 La distance vaut −1 quand le capteur ne voit rien, et les relais la prennent alors pour « loin ». Le code d'un octet n'a pas le même sens dans les deux premiers scénarios : 0 veut dire « loin » dans le scénario 1 et « proche » dans le scénario 2. Ne pas faire tourner ces deux scénarios à portée l'un de l'autre.
 
@@ -36,7 +36,7 @@ Le scénario 1 compte trois cartes : le capteur `STeaMi-S`, le relais `STeaMi-R`
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Me: suivi de la distance mesurée et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-1-peripheral-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Moi : 114 et I: 0.0 mA](/img/software/micropython/activites/scenario-1-peripheral-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -67,7 +67,7 @@ Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-1-relay-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-1-relay-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -98,7 +98,7 @@ L'actionneur `STeaMi-A` écoute 500 ms. Quand un `STeaMi-R` annonce une commande
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-1-peripheral-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-1-peripheral-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -129,7 +129,7 @@ Le scénario 2 compte quatre cartes : le capteur `STeaMi-S`, le premier relais `
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Me: suivi de la distance mesurée et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-2-peripheral-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Moi : 113 et I: 0.0 mA](/img/software/micropython/activites/scenario-2-peripheral-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -160,7 +160,7 @@ Le premier relais `STeaMi-R1` écoute 500 ms les cartes `STeaMi` qui portent une
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-2-relay-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-2-relay-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -191,7 +191,7 @@ Le second relais `STeaMi-R2` écoute 500 ms le code d'un octet d'un `STeaMi-R` (
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et E: suivi de l'écart de courant](/img/software/micropython/activites/scenario-2-relay-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et E:0.00 mA](/img/software/micropython/activites/scenario-2-relay-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -222,7 +222,7 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-2-peripheral-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-2-peripheral-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -255,7 +255,7 @@ Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Peripheral node et STeaMi-P1 au centre](/img/software/micropython/activites/scenario-3-peripheral-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Périphérique et STeaMi-P1 au centre](/img/software/micropython/activites/scenario-3-peripheral-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -286,7 +286,7 @@ Le périphérique P2 reçoit la distance de P1 et envoie la sienne à P3. Sa LED
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Peripheral node et STeaMi-P2 au centre](/img/software/micropython/activites/scenario-3-peripheral-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Périphérique et STeaMi-P2 au centre](/img/software/micropython/activites/scenario-3-peripheral-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -317,7 +317,7 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Peripheral node et STeaMi-P3 au centre](/img/software/micropython/activites/scenario-3-peripheral-3-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Périphérique et STeaMi-P3 au centre](/img/software/micropython/activites/scenario-3-peripheral-3-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -332,11 +332,11 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 
 ## Scénario 3 : relais R1 {#scenario-3-relay-1}
 
-Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 ms sous son nom chaque nouveau message, avec un relais de plus dans son compte. Il jette un message déjà passé par 3 relais (`MAX_HOPS`) ou déjà vu : il retient le dernier numéro de séquence de chaque émetteur. Le code commun des relais est dans `relay_base.py`, copié dans chaque dossier ; les trois relais ne diffèrent que par leur nom. L'écran montre le nom du relais et « Relay mesh node ».
+Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 ms sous son nom chaque nouveau message, avec un relais de plus dans son compte. Il jette un message déjà passé par 3 relais (`MAX_HOPS`) ou déjà vu : il retient le dernier numéro de séquence de chaque émetteur. Le code commun des relais est dans `relay_base.py`, copié dans chaque dossier ; les trois relais ne diffèrent que par leur nom. L'écran montre le nom du relais et « Relais maillé ».
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
-**Ce qu'on observe** : la console suit les messages relayés (`STeaMi-R1 relays 250 mm from STeaMi-P1 to STeaMi-P2 (hop 1)`).
+**Ce qu'on observe** : la console suit les messages relayés (`STeaMi-R1 relaie 250 mm de STeaMi-P1 à STeaMi-P2 (saut 1)`).
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
@@ -348,7 +348,7 @@ Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et Relay mesh node au centre](/img/software/micropython/activites/scenario-3-relay-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et Relais maillé au centre](/img/software/micropython/activites/scenario-3-relay-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -379,7 +379,7 @@ Le relais `STeaMi-R2` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et Relay mesh node au centre](/img/software/micropython/activites/scenario-3-relay-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et Relais maillé au centre](/img/software/micropython/activites/scenario-3-relay-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -410,7 +410,7 @@ Le relais `STeaMi-R3` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R3 en haut et Relay mesh node au centre](/img/software/micropython/activites/scenario-3-relay-3-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R3 en haut et Relais maillé au centre](/img/software/micropython/activites/scenario-3-relay-3-v1c.png)
 
 </Release>
 </ReleaseTabs>

@@ -50,7 +50,7 @@ Le croquis fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/arduino/activites/led-blink-v1c.png)
+![Photo de l'écran rond d'une V1c : LED Allumée(s) au centre et, en dessous, - LED Bleu](/img/software/arduino/activites/led-blink-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -67,7 +67,7 @@ Le croquis balaie un servomoteur de −90° à +90° par pas de 10°, revient à
 
 **Matériel** : une carte (V1a, V1b ou V1c), un servomoteur et une alimentation 5 V externe pour le servomoteur. Signal sur P0 ; la masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. L'en-tête du croquis parle d'un +5V que la carte n'a pas sur ce connecteur : le [connecteur edge](/docs/hardware/pin-mapping/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
 
-**Ce qu'on observe** : le servomoteur tourne d'un bout à l'autre, revient, puis se centre. Le moniteur série donne chaque angle et son rapport cyclique (`Angle:  -90° (duty: 5.0%)`), puis `✓ Test réussi!` et `Test terminé`.
+**Ce qu'on observe** : le servomoteur tourne d'un bout à l'autre, revient, puis se centre. Le moniteur série donne chaque angle et son rapport cyclique (`Angle :  -90° (rapport cyclique : 5.0 %)`), puis `✓ Test réussi!` et `Test terminé`.
 
 Comme dans le programme MicroPython, le signal sort sur P0 et l'impulsion est réglée à la microseconde. Écart avec le programme MicroPython : P0 n'a pas de canal de timer, et le programme MicroPython produit les impulsions en logiciel, par interruptions du Timer 2 (module `servo.py`) ; la bibliothèque `Servo` n'a pas besoin de cette recherche d'un timer et d'un canal PWM pour la broche.
 
