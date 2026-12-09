@@ -256,6 +256,57 @@ class TestVersion(unittest.TestCase):
                 self.assertEqual(module.main(args), 0)
 
 
+class TestBibliothequeSousSonBloc(unittest.TestCase):
+    """Un exemple de la bibliothèque peut suivre son propre bloc file= au lieu d'un titre."""
+
+    ORIENTATION = "STEAMI_BOARD/Orientation"
+    FREEFALL = "STEAMI_BOARD/FreeFall"
+
+    @staticmethod
+    def fichier(ident):
+        nom = ident.split("/")[-1]
+        return f".external/arduino-steami/examples/{ident}/{nom}.ino"
+
+    def section(self, *idents, entre=""):
+        texte = "## Orientation et chute\n\nTexte.\n\n"
+        for ident in idents:
+            texte += bloc(self.fichier(ident)) + entre + f'\n<EssayerExemple id="{ident}" />\n\n'
+        return texte
+
+    def test_two_examples_under_their_blocks_ok(self):
+        texte = self.section(self.ORIENTATION, self.FREEFALL)
+        self.assertEqual(verifier({self.ORIENTATION, self.FREEFALL}, {PAGE: texte}, []), [])
+
+    def test_explanation_between_block_and_tag_ok(self):
+        texte = self.section(self.ORIENTATION, entre="\nUne explication.\n")
+        self.assertEqual(verifier({self.ORIENTATION}, {PAGE: texte}, []), [])
+
+    def test_block_of_another_example_reported(self):
+        texte = "## Orientation et chute\n\n" + bloc(self.fichier(self.FREEFALL))
+        texte += f'\n<EssayerExemple id="{self.ORIENTATION}" />\n'
+        erreurs = verifier({self.ORIENTATION}, {PAGE: texte}, [])
+        self.assertTrue(any(self.ORIENTATION in e for e in erreurs))
+
+    def test_inline_sketch_between_hides_block(self):
+        texte = "## Orientation et chute\n\n" + bloc(self.fichier(self.ORIENTATION))
+        texte += "\n```cpp\nvoid setup() {}\n```\n"
+        texte += f'\n<EssayerExemple id="{self.ORIENTATION}" />\n'
+        erreurs = verifier({self.ORIENTATION}, {PAGE: texte}, [])
+        self.assertTrue(any(self.ORIENTATION in e for e in erreurs))
+
+    def test_sample_block_does_not_count_for_library(self):
+        texte = "## Orientation et chute\n\n" + bloc()
+        texte += f'\n<EssayerExemple id="{self.ORIENTATION}" />\n'
+        erreurs = verifier({self.ORIENTATION}, {PAGE: texte}, [])
+        self.assertTrue(any(self.ORIENTATION in e for e in erreurs))
+
+    def test_block_does_not_cross_section(self):
+        texte = "## Avant\n\n" + bloc(self.fichier(self.ORIENTATION))
+        texte += f'\n## Après\n\n<EssayerExemple id="{self.ORIENTATION}" />\n'
+        erreurs = verifier({self.ORIENTATION}, {PAGE: texte}, [])
+        self.assertTrue(any(self.ORIENTATION in e for e in erreurs))
+
+
 class TestSourceBibliothequeInchangee(unittest.TestCase):
     """Les balises source="sample" ne comptent pas pour la bibliothèque."""
 
