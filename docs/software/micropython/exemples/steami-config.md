@@ -8,7 +8,7 @@ import micropython from '@site/micropython.json';
 
 # Exemples STEAMI_CONFIG : zone de configuration du DAPLink
 
-La STeaMi a deux microcontrôleurs : le STM32WB55, qui exécute MicroPython, et le STM32F103, qui exécute le firmware [DAPLink](/docs/software/daplink) et gère la liaison USB avec l'ordinateur. Le firmware DAPLink réserve dans la mémoire flash du STM32F103 une **zone de configuration** de 1 Ko, qui garde des informations propres à chaque carte : son code de révision, son nom, les calibrations de ses capteurs et un compteur de démarrages. Ces informations y sont écrites sous forme de texte JSON, et un programme MicroPython les lit par le [bus I²C interne](/docs/software/micropython/communication#bus-interne-i2c1), avec le driver `steami_config`.
+La STeaMi a deux microcontrôleurs : le STM32WB55, qui exécute MicroPython, et le STM32F103, qui exécute le firmware [DAPLink](/docs/software/daplink) et gère la liaison USB avec l'ordinateur. Le firmware DAPLink réserve dans la mémoire flash du STM32F103 une **zone de configuration** de 1 Ko, qui garde des informations propres à chaque carte : son code de révision, son nom, les calibrations de ses capteurs et un compteur de démarrages. Ces informations y sont écrites sous forme de texte JSON, et un programme MicroPython les lit par le [bus I²C interne](/docs/software/micropython/communication/i2c#bus-interne-i2c1), avec le driver `steami_config`.
 
 Sur cette page :
 

@@ -210,13 +210,13 @@
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "communication/ble-voisins": {
-    "page": "software/blocs/communication.md",
+    "page": "software/blocs/communication/bluetooth.md",
     "source": "main-vittascience.py",
     "empreinte": "771a8dd6a48a39522ccfe1535036f47fb498baf63429703a1ba3b3a4f8b6f1ea",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "communication/console": {
-    "page": "software/blocs/communication.md",
+    "page": "software/blocs/communication/uart.md",
     "source": "main.py",
     "empreinte": "79a8c5efa403d01a90210107c342ce04bc9c6e6d00130d7ff956ecb20c44d657",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"

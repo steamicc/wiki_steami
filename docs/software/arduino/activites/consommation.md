@@ -16,7 +16,7 @@ Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la 
 
 Le moniteur série donne aussi les résultats, quand le câble USB est branché. Les textes sont en français, comme dans les programmes MicroPython.
 
-Les deux activités sur les annonces BLE existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. Les mesures et les annonces sont les mêmes, aux petits écarts près indiqués sous chaque version : les deux versions se comprennent entre elles, et avec les programmes MicroPython et en blocs.
+Les deux activités sur les annonces BLE existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication/bluetooth#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. Les mesures et les annonces sont les mêmes, aux petits écarts près indiqués sous chaque version : les deux versions se comprennent entre elles, et avec les programmes MicroPython et en blocs.
 
 Sur cette page :
 

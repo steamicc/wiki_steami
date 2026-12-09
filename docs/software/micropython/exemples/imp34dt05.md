@@ -26,7 +26,7 @@ Le driver fait partie du firmware MicroPython de la carte, avec son module écri
 
 ## Le driver en bref
 
-Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../communication#bus-interne-i2c1), et le driver se crée sans argument, `IMP34DT05()`. Le constructeur ne touche pas à la carte. Tout passe par deux broches du STM32WB55 :
+Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../communication/i2c#bus-interne-i2c1), et le driver se crée sans argument, `IMP34DT05()`. Le constructeur ne touche pas à la carte. Tout passe par deux broches du STM32WB55 :
 
 - `MIC_CLK` (broche PA3) porte l'horloge du microphone, à **1,28 MHz** ;
 - `MIC_IN` (broche PA10) reçoit le flot de bits, un bit par période d'horloge : 1,28 million de bits par seconde.
@@ -165,7 +165,7 @@ Pour voir les lignes, arrêter le programme, puis débrancher et rebrancher la c
 
 **Dossier** : <LienSample id="imp34dt05/sound-logger" />.
 
-**Comment ça marche** : le programme vérifie d'abord que le pont I²C du DAPLink répond, sur le [bus I²C interne](../communication#bus-interne-i2c1) ; sinon, il écrit `Pont DAPLink introuvable.` et s'arrête. La puce DAPLink ne garde qu'un fichier, partagé avec les autres exemples qui enregistrent des mesures :
+**Comment ça marche** : le programme vérifie d'abord que le pont I²C du DAPLink répond, sur le [bus I²C interne](../communication/i2c#bus-interne-i2c1) ; sinon, il écrit `Pont DAPLink introuvable.` et s'arrête. La puce DAPLink ne garde qu'un fichier, partagé avec les autres exemples qui enregistrent des mesures :
 
 - un fichier qui n'a jamais été nommé n'a pas de nom lisible, et `get_filename()` lève alors une erreur : le programme le nomme `SOUND.CSV` avec `set_filename()`. Un fichier qui a déjà un nom le garde, même s'il a été donné par un autre exemple : les lignes du niveau sonore s'ajoutent alors à son contenu ;
 - bouton A enfoncé au démarrage, `clear_flash()` efface tout le contenu du fichier ; le nom reste ;
