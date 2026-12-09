@@ -36,6 +36,14 @@ Cet exemple de la bibliothèque allume une LED branchée sur P28 tant que P24 es
 
 Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affiche `No pad expander: no answer` et ne fait plus rien. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais ; il est présenté dans [Exemples STEAMI_BOARD](/docs/software/arduino/exemples/steami-board#pads).
 
+Le croquis suivant, plus court, ne demande aucun câblage. Il lit P24 en entrée avec la résistance de tirage et écrit sa valeur dans le moniteur série chaque seconde : 1 quand le pad est libre, 0 quand il est relié à GND. Pour l'essayer, relier P24 à un pad GND avec un fil à pince crocodile.
+
+```cpp file=.external/arduino-steami-sample/examples/io/pads/pads.ino
+
+```
+
+<EssayerExemple id="io/pads" source="sample" />
+
 ## Les pads avec le driver MCP23009E
 
 L'extenseur partagé `Steami.mcp23009e()` pilote aussi les pads directement, avec les constantes `STEAMI_PAD_*` comme numéros de GPIO : `setup(STEAMI_PAD_P24, MCP23009_DIR_INPUT, MCP23009_PULLUP)` met un pad en entrée avec la résistance de tirage, `getLevel()` le lit et `setLevel()` le pilote. `Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le tester avant de l'utiliser. Le driver est présenté avec les boutons, dans [Avec le driver MCP23009E](/docs/software/arduino/io/boutons#avec-le-driver-mcp23009e). Sa classe `MCP23009Pin` règle une broche de l'extenseur et s'utilise comme une broche ordinaire : l'exemple [PadsPins](/docs/software/arduino/exemples/mcp23009e#padspins) allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage.

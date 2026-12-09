@@ -45,6 +45,16 @@ Le point de rosée est la température à laquelle il faudrait refroidir l'air p
 
 `dewPoint()` renvoie `NAN` quand l'humidité ou la température manque ; un capteur de température absent est signalé sous le nom `SteamiTemperature`.
 
+Ce croquis écrit dans le moniteur série le point de rosée en °C, toutes les 2 secondes :
+
+```cpp file=.external/arduino-steami-sample/examples/environnement/rosee/rosee.ino
+
+```
+
+<EssayerExemple id="environnement/rosee" source="sample" />
+
+À 25 °C et 24 % d'humidité, le moniteur écrit une valeur proche de 3 : l'air devrait descendre à 3 °C pour que de la buée se forme. La valeur s'écrit avec deux décimales.
+
 ## Avec les drivers WSEN-PADS, WSEN-HIDS et BME280
 
 <ReleaseTabs>

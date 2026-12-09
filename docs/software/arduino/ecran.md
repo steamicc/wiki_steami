@@ -230,6 +230,33 @@ Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [Sc
 
 `SteamiScreen` dessine aussi des widgets à la mesure de l'écran rond : une jauge, une boussole, une montre, des visages, un graphe et un menu. Ils se dessinent eux aussi entre `clear()` et `show()`, dans l'ordre des appels.
 
+### Titre, valeur et barre
+
+Ce croquis affiche la distance mesurée : le titre « Distance » en haut, la valeur en millimètres au centre et une barre pleine à 500 mm. `SteamiScreen` est déclarée avant `SteamiDistance`, car son image prend beaucoup de mémoire.
+
+```cpp file=.external/arduino-steami-sample/examples/ecran/titre-valeur-barre/titre-valeur-barre.ino
+
+```
+
+<EssayerExemple id="ecran/titre-valeur-barre" source="sample" />
+
+**À l'écran**, avec un objet à environ 120 mm :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1a ou V1b : Distance en titre, 123 mm au centre, une barre remplie au quart en bas](/img/software/blocs/ecran-titre-valeur-barre-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Distance en titre, 117 mm au centre, une barre remplie au quart en bas](/img/software/blocs/ecran-titre-valeur-barre-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
+Le croquis lit le capteur une seule fois par tour de `loop()` : la valeur et la barre viennent de la même mesure.
+
 ### Jauge
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/jauge/jauge.ino

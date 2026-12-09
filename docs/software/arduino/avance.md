@@ -252,6 +252,30 @@ Ce qu'il faut savoir :
 - écrire les tests sous la forme `maintenant - dernier >= intervalle`, avec des `unsigned long` : `millis()` repasse à 0 après environ 49,7 jours, et cette différence reste juste par-dessus ce passage, alors qu'un test comme `maintenant >= prochain` se tromperait à ce moment-là ;
 - le Bluetooth suit le même modèle : `BLE.poll()`, appelé à chaque tour de `loop()`, traite les échanges en attente (voir [Communication](./communication)).
 
+## Un programme complet : écran et console
+
+Le croquis suivant utilise `SteamiScreen` et `SteamiTemperature`. Chaque seconde, il lit la température, l'affiche sur l'écran sous le titre « Bonjour » et l'écrit dans le moniteur série. L'écran est déclaré en premier, car son image prend beaucoup de mémoire.
+
+```cpp file=.external/arduino-steami-sample/examples/carte/premier-programme/premier-programme.ino
+
+```
+
+<EssayerExemple id="carte/premier-programme" source="sample" />
+
+Sur une V1c, l'écran montre Bonjour en haut et la température au centre :
+
+![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.png)
+
+Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux décimales :
+
+```text
+25.23
+25.23
+25.22
+```
+
+Le croquis lit la température une seule fois par tour de `loop()` : la valeur écrite dans le moniteur est celle de l'écran.
+
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/avance) et [en blocs](../blocs/avance).

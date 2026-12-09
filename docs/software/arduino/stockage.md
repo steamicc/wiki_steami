@@ -41,6 +41,26 @@ Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/ste
 
 Les trois renvoient `false` si le pont du DAPLink ne répond pas. La zone de configuration, avec le nom de la carte et ses calibrations, n'est pas touchée.
 
+Ce croquis nomme le fichier `MESURES.CSV`, efface son contenu, puis y ajoute la température toutes les 2 secondes et l'écrit aussi dans le moniteur série. Chaque démarrage repart donc d'un fichier vide. Le lecteur **STEAMI** ne montre le nouveau contenu, et le nouveau nom, qu'après un redémarrage de la carte : voir « Voir le fichier à jour » plus bas. Le fichier contient ensuite une température par ligne :
+
+```text
+25.11
+25.12
+25.13
+```
+
+```cpp file=.external/arduino-steami-sample/examples/stockage/usb/usb.ino
+
+```
+
+<EssayerExemple
+  id="stockage/usb"
+  source="sample"
+  confirmation="Renomme le fichier du disque USB de la carte en MESURES.CSV, efface son contenu, puis y ajoute la température toutes les 2 secondes dans la mémoire flash externe"
+/>
+
+La température écrite dans le fichier et dans le moniteur est la même valeur, lue une seule fois par tour, avec deux décimales.
+
 ### Écrire avec le driver
 
 Ce croquis fait de même avec le driver `SteamiDaplinkFlash`, sans effacer le fichier. Driver : bibliothèque STeaMi.

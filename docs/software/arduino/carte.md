@@ -92,6 +92,20 @@ Dix-sept classes lisent ou pilotent une fonction de la carte sans qu'il faille c
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte.
 
+Ce croquis écrit la révision de la carte dans la console et sur l'écran, puis dit si la carte mesure la distance :
+
+```cpp file=.external/arduino-steami-sample/examples/carte/version/version.ino
+
+```
+
+<EssayerExemple id="carte/version" source="sample" />
+
+`Steami.releaseName()` donne la release en texte, et `Steami.has(SteamiFunction::DISTANCE)` dit si elle possède la fonction. Sur une V1c, le moniteur série écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas :
+
+![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
+
+Le croquis ne s'exécute qu'une fois, et la console n'écrit la release qu'à ce moment : ouvrir le moniteur série après le démarrage ne montre rien, un appui sur Reset le relance.
+
 Les autres classes s'utilisent de la même façon. Chaque page de [Capteurs](./capteurs), et la page [Entrées et sorties](./io) pour les boutons et les pads, commence par le programme de sa classe : [mouvement](./capteurs/mouvement), [boussole](./capteurs/boussole), [distance et proximité](./capteurs/distance), [boutons](./io/boutons), [pads](./io/pads), [batterie](./capteurs/batterie), [pression, humidité et température](./capteurs/environnement), [lumière, couleur et gestes](./capteurs/lumiere), [microphone](./capteurs/microphone) ; la page [Écran](./ecran) fait de même pour l'écran, et la page [Stockage](./stockage#fichier-sur-le-disque-usb) pour le fichier du disque USB. La LED RGB a aussi sa classe, `SteamiLed`, sans `begin()` : la LED est sur trois broches du microcontrôleur, et il n'y a pas de composant à chercher (voir [LEDs](./io/leds)).
 
 Chaque classe a aussi un exemple prêt à téléverser, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : **Temperature**, **Humidity**, **Pressure**, **Distance**, **Proximity**, **Battery**, **Accelerometer**, **Gyroscope**, **Magnetometer**, **Compass**, **Light**, **Color**, **Gesture**, **Buttons**, **Pads**, **UsbFile**, **Microphone** et **Led**.

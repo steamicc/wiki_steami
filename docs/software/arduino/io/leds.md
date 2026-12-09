@@ -27,6 +27,14 @@ Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software
 
 Les couleurs se nomment `SteamiLed::RED`, `SteamiLed::GREEN` et `SteamiLed::BLUE`. Chaque couleur est allumée ou éteinte, sans intensité. `SteamiLed` n'a pas de `begin()` : sa déclaration ne touche pas à la carte, et le premier appel met les trois broches en sortie. Tous les objets `SteamiLed` pilotent la même LED.
 
+Le plus court des programmes fait clignoter la LED bleue, 500 ms allumée puis 500 ms éteinte :
+
+```cpp file=.external/arduino-steami-sample/examples/io/led/led.ino
+
+```
+
+<EssayerExemple id="io/led" source="sample" />
+
 ## Avec les broches
 
 La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue Bluetooth s'appelle `LED_BLE`. Elles s'utilisent comme n'importe quelle broche, avec `pinMode()` et `digitalWrite()`, et sont actives à l'état haut : `HIGH` allume, `LOW` éteint. Le programme suivant affiche les sept couleurs que donnent les trois canaux, allumés ou éteints, puis éteint la LED :
