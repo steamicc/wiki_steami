@@ -265,7 +265,7 @@ La carte offre plusieurs options de connectivité externe pour les capteurs, act
 | Caractéristique | Détail                                                                                                                                                                                                                                                                                  |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bus SPI externe | SPI2, SCK: PB13, MISO: PB14, MOSI: PB15                                                                                                                                                                                                                                                 |
-| Plus d'infos    | [Pin Mapping : Edge connector](./pin-mapping/edge-connector.md), [Conception : Capteurs](../design/sensors.md), [Schéma V1c (PDF) : FP13, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
+| Plus d'infos    | [Connecteur edge](main-components/connectors/edge-connector.md), [Conception : Capteurs](../design/sensors.md), [Schéma V1c (PDF) : FP13, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF) |
 
 ### Alimentation
 

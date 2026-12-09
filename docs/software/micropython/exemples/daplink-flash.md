@@ -105,7 +105,7 @@ Les autres messages possibles :
 - `Could not name the file.` : l'envoi du nom a échoué (erreur sur le bus I²C, DAPLink resté occupé) ; le programme s'arrête là ;
 - `Write failed (flash full?).` à la place d'une ligne `Logged: …` : le DAPLink a signalé une erreur après l'ajout, par exemple parce que le fichier est plein. Le programme continue et réessaie 10 secondes plus tard.
 
-**Matériel** : pour que la deuxième colonne ait un sens, un capteur analogique (par exemple une photorésistance montée en pont diviseur entre 3,3 V et GND) relié à la broche **P3** du connecteur de bord, qui n'a pas de pastille crocodile : il faut un adaptateur pour connecteur de type micro:bit (voir [Broches du connecteur de bord](/docs/hardware/pin-mapping/edge-connector)). Sans rien de branché, l'exemple fonctionne aussi, mais la broche est en l'air et la valeur enregistrée n'a pas de signification.
+**Matériel** : pour que la deuxième colonne ait un sens, un capteur analogique (par exemple une photorésistance montée en pont diviseur entre 3,3 V et GND) relié à la broche **P3** du connecteur de bord, qui n'a pas de pastille crocodile : il faut un adaptateur pour connecteur de type micro:bit (voir [Broches du connecteur de bord](/docs/hardware/main-components/connectors/edge-connector)). Sans rien de branché, l'exemple fonctionne aussi, mais la broche est en l'air et la valeur enregistrée n'a pas de signification.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/data_logger.py confirm="Nomme LOG.CSV le fichier du disque USB s'il n'a pas encore de nom, puis y ajoute une ligne toutes les 10 secondes dans la mémoire flash externe, jusqu'à l'arrêt du programme ; les lignes déjà écrites restent"
 

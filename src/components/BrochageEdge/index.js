@@ -3,7 +3,7 @@
 //                   sombre="/img/diagrams/brochage-edge-v1c-sombre.svg" alt="…" />
 //   <TableauBrochesEdge />   petites broches, lues dans src/data/brochage-edge.json
 // Le JSON et les deux SVG sont générés par scripts/brochage-edge.mjs depuis les tables de
-// docs/hardware/pin-mapping/edge-connector.md : ne pas les modifier à la main.
+// docs/hardware/main-components/connectors/edge-connector.md : ne pas les modifier à la main.
 import React from 'react';
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';

@@ -92,7 +92,7 @@ La fonction `scanFileLength()` de l'exemple lit ensuite les secteurs un par un a
 
 Quand le fichier contient déjà des lignes, la console en recopie le début (1024 octets au plus) : à chaque nouveau démarrage, on y retrouve le début du relevé, c'est-à-dire l'en-tête et les premières lignes enregistrées. Dès que le fichier dépasse 1024 octets, ce ne sont donc plus les lignes les plus récentes qui s'affichent. `first 0 bytes` signifie que le fichier est vide, ou que le firmware DAPLink est trop ancien pour le relire (voir plus bas).
 
-**Matériel** : pour que la deuxième colonne ait un sens, un capteur analogique (par exemple une photorésistance montée en pont diviseur entre 3,3 V et GND) relié à la broche **P3** du connecteur de bord, qui n'a pas de pastille crocodile : il faut un adaptateur pour connecteur de type micro:bit (voir [Broches du connecteur de bord](/docs/hardware/pin-mapping/edge-connector)). Sans rien de branché, l'exemple fonctionne aussi, mais la broche est en l'air et la valeur enregistrée n'a pas de signification.
+**Matériel** : pour que la deuxième colonne ait un sens, un capteur analogique (par exemple une photorésistance montée en pont diviseur entre 3,3 V et GND) relié à la broche **P3** du connecteur de bord, qui n'a pas de pastille crocodile : il faut un adaptateur pour connecteur de type micro:bit (voir [Broches du connecteur de bord](/docs/hardware/main-components/connectors/edge-connector)). Sans rien de branché, l'exemple fonctionne aussi, mais la broche est en l'air et la valeur enregistrée n'a pas de signification.
 
 ```cpp file=.external/arduino-steami/examples/DAPLINK_FLASH/data_logger/data_logger.ino
 

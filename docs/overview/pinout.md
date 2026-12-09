@@ -87,7 +87,7 @@ Les petits contacts se prennent par le **connecteur de bord**, dans un robot ou 
 
 <TableauBrochesEdge />
 
-Les noms de signaux et les broches du microcontrôleur de chaque contact sont dans le schéma détaillé ci-dessous et dans [Broches Edge Connector](../hardware/pin-mapping/edge-connector.md).
+Les noms de signaux et les broches du microcontrôleur de chaque contact sont dans le schéma détaillé ci-dessous et dans [Broches Edge Connector](../hardware/main-components/connectors/edge-connector.md).
 
 ### Conseils d'usage
 

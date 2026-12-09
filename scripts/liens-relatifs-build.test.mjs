@@ -1,11 +1,11 @@
 // Après un build, aucun lien interne ne doit rester relatif (./… ou ../…).
 //
-// GitHub Pages sert chaque page avec une barre oblique finale (…/edge-connector/),
+// GitHub Pages sert chaque page avec une barre oblique finale (…/signals/),
 // et le routeur du site résout un lien relatif depuis cette adresse. La
 // vérification des liens de Docusaurus, elle, le résout depuis le permalink de la
-// page : un lien comme ../../pin-mapping/edge-connector passe le build et mène
+// page : un lien comme ../../pin-mapping/signals passe le build et mène
 // pourtant à une 404 sur le site. Un lien vers le fichier (../../pin-mapping/
-// edge-connector.md) est changé en adresse absolue au build et marche partout.
+// signals.md) est changé en adresse absolue au build et marche partout.
 //
 // Les liens Markdown arrivent dans les bundles JS (href:"…") et dans le HTML
 // (href="…") : les deux sont parcourus.

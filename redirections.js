@@ -55,4 +55,8 @@ module.exports = [
     to: '/docs/hardware/main-components/buttons-audio',
   },
   { from: '/docs/hardware/pin-mapping/leds', to: '/docs/hardware/main-components/leds' },
+  {
+    from: '/docs/hardware/pin-mapping/edge-connector',
+    to: '/docs/hardware/main-components/connectors/edge-connector',
+  },
 ];

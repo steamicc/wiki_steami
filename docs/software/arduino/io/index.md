@@ -71,4 +71,4 @@ Cette page présente les entrées et les sorties de la carte : les sept boutons,
 - [Premiers programmes](/docs/software/arduino/premiers-programmes) : la LED RGB, les boutons et le buzzer
 - [Entrées et sorties en MicroPython](/docs/software/micropython/io) : la page jumelle
 - [Communication](/docs/software/arduino/communication) : bus I²C et SPI du connecteur edge, liaisons série
-- [Boutons](/docs/hardware/main-components/buttons-audio), [LEDs](/docs/hardware/main-components/leds) et [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector) : le câblage de la carte
+- [Boutons](/docs/hardware/main-components/buttons-audio), [LEDs](/docs/hardware/main-components/leds) et [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : le câblage de la carte

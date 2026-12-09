@@ -52,7 +52,7 @@ J3 et J4 sont câblés en parallèle : un module se branche sur l'un ou l'autre,
 - L'I2C3 est le second bus I2C du STM32WB55, réservé aux capteurs externes par l'exigence FCT-52 ; les capteurs de la carte sont sur l'[I2C1](../../pin-mapping/internal-bus.md).
 - La carte n'a pas de résistance de pull-up sur l'I2C3 : celles des modules STEMMA QT / Qwiic tirent SDA et SCL au 3V3.
 - Pour chaîner plusieurs modules (de la sortie de l'un à l'entrée du suivant), leurs adresses I2C doivent être différentes.
-- L'I2C3 sort aussi sur les broches P19 (SCL) et P20 (SDA) du [connecteur edge](../../pin-mapping/edge-connector.md#broches-i2c-i2c3).
+- L'I2C3 sort aussi sur les broches P19 (SCL) et P20 (SDA) du [connecteur edge](edge-connector.md#broches-i2c-i2c3).
 
 ## Voir aussi
 

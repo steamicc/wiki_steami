@@ -65,7 +65,7 @@ La variante de la carte dans le cœur STM32 (`variant_STEAM32_WB55RG.h`) place l
 | UART Jacdac   | USART1                    | Connecteur Jacdac                                     | TX PB6, RX PB7                 | `Uart jacdac(JACDAC_DATA_RX, JACDAC_DATA_TX);` |
 | Console série | LPUART1                   | Moniteur série, `Serial.print()`                      | TX PB11, RX PB10               | `Serial`                                       |
 
-La variante donne aussi un nom à chaque broche de ces bus, à passer à `pinMode()`, `digitalWrite()` ou à un constructeur : `I2C_INT_SCL`, `I2C_INT_SDA`, `I2C_EXT_SCL`, `I2C_EXT_SDA`, `SPI_EXT_SCK`, `SPI_EXT_MISO`, `SPI_EXT_MOSI`, `JACDAC_DATA_TX`, `JACDAC_DATA_RX`, ainsi que `P0` à `P16` pour les broches du [connecteur edge](/docs/hardware/pin-mapping/edge-connector).
+La variante donne aussi un nom à chaque broche de ces bus, à passer à `pinMode()`, `digitalWrite()` ou à un constructeur : `I2C_INT_SCL`, `I2C_INT_SDA`, `I2C_EXT_SCL`, `I2C_EXT_SDA`, `SPI_EXT_SCK`, `SPI_EXT_MISO`, `SPI_EXT_MOSI`, `JACDAC_DATA_TX`, `JACDAC_DATA_RX`, ainsi que `P0` à `P16` pour les broches du [connecteur edge](/docs/hardware/main-components/connectors/edge-connector).
 
 Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), comme sur le micro:bit : ce sont les broches du bus `Wire`.
 
@@ -79,7 +79,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 - [Bluetooth entre cartes en blocs](/docs/software/blocs/communication/bluetooth#bluetooth-entre-cartes) : les blocs Radio, qui s'entendent avec `SteamiRadio`
 - [Pile radio Bluetooth](/docs/software/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/arduino/exemples/ble) : les exemples Bluetooth de la bibliothèque STeaMi
-- [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/pin-mapping/edge-connector) : brochage complet
+- [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
 - [Le bus I²C interne](/docs/software/arduino/installation#le-bus-ic-interne) : passer `Steami.wire()` aux drivers et aux bibliothèques tierces
 - Documentation Arduino : [`Wire`](https://docs.arduino.cc/language-reference/en/functions/communication/wire/), [`SPI`](https://docs.arduino.cc/language-reference/en/functions/communication/SPI/), [`Serial`](https://docs.arduino.cc/language-reference/en/functions/communication/serial/) ; bibliothèque [STM32duinoBLE](https://github.com/stm32duino/STM32duinoBLE)
