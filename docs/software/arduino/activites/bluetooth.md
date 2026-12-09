@@ -15,6 +15,8 @@ Ces activités utilisent le Bluetooth Low Energy avec la bibliothèque STM32duin
 
 Les annonces sont construites octet par octet, comme celles du module `aioble` en MicroPython : une carte Arduino et une carte MicroPython se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les textes à l'écran et les messages du moniteur série sont en français, comme dans les programmes MicroPython.
 
+Trois de ces activités existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. La carte fait la même chose, aux petits écarts près indiqués sous chaque version. Dans les activités à plusieurs cartes, les deux versions envoient les mêmes trames : elles se comprennent entre elles, et avec les programmes MicroPython et en blocs. Sans pile radio, la version simplifiée affiche sur le moniteur série le message `E10` de la bibliothèque, au lieu de `BLE indisponible`.
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
@@ -38,6 +40,16 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : même écran et même température. La trame est celle de `SteamiRadio` et des blocs Bluetooth : le nom, puis la température seule en centièmes de degré, sans drapeaux ni identifiant de fabricant. Le nom `STeaMi-XXXX` vient de l'identifiant de la puce et reste le même d'un démarrage à l'autre.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/ble-beacon-radio/ble-beacon-radio.ino
+
+```
+
+<EssayerExemple id="activites/ble-beacon-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-beacon/ble-beacon.ino
 
@@ -64,6 +76,16 @@ Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s l
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : même écran et même trame, donc une balise et un scanner de versions différentes se comprennent. Le scanner regarde toutes les 50 ms si une annonce de la balise est arrivée et ne compte que la dernière, au lieu de chaque annonce.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/ble-rssi-proximity-radio/ble-rssi-proximity-radio.ino
+
+```
+
+<EssayerExemple id="activites/ble-rssi-proximity-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-rssi-proximity/ble-rssi-proximity.ino
 
@@ -191,6 +213,16 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : même trame, donc les cartes des deux versions se voient. La radio alterne d'elle-même annonce et écoute, environ 0,6 s par cycle, et le moniteur série n'écrit plus les phases. L'écran a la même forme que sur la photo ; il montre les 4 cartes au signal le plus fort, et le nom `STeaMi-XXXX` vient de l'identifiant de la puce, qui ne change pas d'un démarrage à l'autre.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv-radio/ble-steami-adv-radio.ino
+
+```
+
+<EssayerExemple id="activites/ble-steami-adv-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv/ble-steami-adv.ino
 

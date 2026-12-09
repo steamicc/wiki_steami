@@ -147,7 +147,17 @@ L'exemple **Radio** de la bibliothèque (**Fichier → Exemples → STeaMi → S
 
 ### Chercher les appareils voisins
 
-Ce croquis écoute les annonces Bluetooth pendant 5 secondes, puis affiche chaque appareil trouvé, du plus proche au plus lointain d'après la force du signal (RSSI, en dBm). La recherche recommence toutes les 10 secondes :
+Ce croquis écoute les annonces Bluetooth pendant 5 secondes, puis affiche chaque appareil trouvé, du plus proche au plus lointain d'après la force du signal (RSSI, en dBm). La recherche recommence toutes les 10 secondes. Le croquis existe en deux versions, à lire dans cet ordre : la **version simplifiée** utilise `SteamiRadio`, qui fait la recherche et le tri ; la **version complète** écrit la table et le tri avec STM32duinoBLE et montre comment ça marche vraiment.
+
+**Version simplifiée**, avec `SteamiRadio` : `radio.scan(5000)` écoute pendant 5 secondes, puis `radio.devices()` range les appareils du signal le plus fort au plus faible. Un appareil sans nom s'affiche par son adresse au lieu de « ? », et la radio garde 16 appareils au plus, au lieu de 32.
+
+```cpp file=.external/arduino-steami-sample/examples/communication/ble-voisins-radio/ble-voisins-radio.ino
+
+```
+
+<EssayerExemple id="communication/ble-voisins-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/ble-voisins/ble-voisins.ino
 
