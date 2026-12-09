@@ -43,7 +43,7 @@ Sur cette page :
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/arduino/jumelles/ecran-premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/arduino/jumelles/ecran-premier-programme-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -63,7 +63,7 @@ Sur cette page :
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cercle vert le long du bord et Bonjour ! au centre](/img/software/arduino/jumelles/ecran-bonjour-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cercle vert le long du bord et Bonjour ! au centre](/img/software/arduino/jumelles/ecran-bonjour-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -96,7 +96,7 @@ L'exemple [Drawing](./exemples/steami-board#drawing) dessine une galerie de form
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque blanc plein et un petit carré blanc plein en bas à droite](/img/software/arduino/jumelles/ecran-formes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : deux lignes vertes en croix, un carré bleu autour d'un disque jaune plein et un petit carré blanc plein en bas à droite](/img/software/arduino/jumelles/ecran-formes-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -135,7 +135,7 @@ Ce programme dessine neuf bandes, dont une orange, qui n'a pas de constante : `S
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : des bandes horizontales de couleurs pâles, blanc, gris, jaune, bleu clair et vert](/img/software/arduino/jumelles/ecran-couleurs-v1c.png)
+![Écran rond de 240 pixels d'une V1c : des bandes horizontales : blanc, trois gris, rouge, vert, bleu, jaune et orange](/img/software/arduino/jumelles/ecran-couleurs-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -174,7 +174,7 @@ Ce programme centre trois lignes, deux à l'échelle 1 et une à l'échelle 2, a
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en bas](/img/software/arduino/jumelles/ecran-texte-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en bas](/img/software/arduino/jumelles/ecran-texte-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -205,7 +205,7 @@ Pour afficher une mesure sans calculer de coordonnées, `SteamiScreen` place ell
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Humidité en titre, 25.2 % au centre, une barre remplie au quart et BME280 en bas](/img/software/arduino/jumelles/ecran-humidite-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, 23.7 % au centre, une barre remplie au quart et BME280 en bas](/img/software/arduino/jumelles/ecran-humidite-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -243,7 +243,7 @@ Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [Sc
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 25.2 % au centre](/img/software/arduino/jumelles/ecran-jauge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 23.6 % au centre](/img/software/arduino/jumelles/ecran-jauge-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -265,7 +265,7 @@ Les exemples [ScreenTemperature](./exemples/steami-board#screentemperature), [Sc
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/arduino/jumelles/ecran-boussole-v1c.png)
+![Écran rond de 240 pixels d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/arduino/jumelles/ecran-boussole-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -287,7 +287,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles vers 14 h 30](/img/software/arduino/jumelles/ecran-montre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cadran avec 12, 3, 6 et 9 et ses trois aiguilles](/img/software/arduino/jumelles/ecran-montre-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -307,7 +307,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un visage souriant en gros carrés blancs](/img/software/arduino/jumelles/ecran-visages-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un visage souriant en gros carrés clairs](/img/software/arduino/jumelles/ecran-visages-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -333,7 +333,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Pression en titre, 1016 au-dessus d'un graphe gradué de 950 à 1050 avec une courbe plate, BME280 en bas](/img/software/arduino/jumelles/ecran-graphe-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Pression en titre, 1003 au-dessus d'un graphe gradué de 950 à 1050 avec une courbe plate, BME280 en bas](/img/software/arduino/jumelles/ecran-graphe-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -359,7 +359,7 @@ Exemples à essayer : [ScreenGraph](./exemples/steami-board#screengraph), et la 
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/arduino/jumelles/ecran-menu-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/arduino/jumelles/ecran-menu-v1c.png)
 
 </Release>
 </ReleaseTabs>
