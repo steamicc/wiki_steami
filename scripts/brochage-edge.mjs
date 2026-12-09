@@ -316,10 +316,14 @@ export function genererSvg(donnees, theme = 'clair') {
       );
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
-      parts.push(`<rect class="or" x="58" y="${gy + 6}" width="48" height="${h - 12}" rx="6" clip-path="url(#corps)"/>`);
+      parts.push(
+        `<rect class="or" x="58" y="${gy + 6}" width="48" height="${h - 12}" rx="6" clip-path="url(#corps)"/>`,
+      );
       parts.push(`<circle class="trou" cx="82" cy="${cy}" r="9"/>`);
     } else {
-      parts.push(`<rect class="or" x="66" y="${cy - 8}" width="40" height="16" rx="3" clip-path="url(#corps)"/>`);
+      parts.push(
+        `<rect class="or" x="66" y="${cy - 8}" width="40" height="16" rx="3" clip-path="url(#corps)"/>`,
+      );
     }
     parts.push(`<text class="nom" x="${X_NOM}" y="${cy + 7}">${echapper(nom)}</text>`);
     let x = X_PUCES;
