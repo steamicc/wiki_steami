@@ -42,13 +42,13 @@
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
   "boussole/inclinee": {
-    "page": "software/blocs/capteurs/boussole.md",
+    "page": "software/blocs/avance.md",
     "source": "main.py",
     "empreinte": "cefe9bb65c95ae3b0b1bb634121f3b012c320d2e1a9ffeb0cf66161896950308",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
   "carte/premier-programme": {
-    "page": "software/blocs/premier-essai.md",
+    "page": "software/blocs/avance.md",
     "source": "main.py",
     "empreinte": "8089140a0dbf15a41574bfb3d370fca0f6f382af2a2592e1aed59cb2b4e7168b",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
@@ -144,7 +144,7 @@
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
   "io/attendre-un-appui": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/avance.md",
     "source": "main.py",
     "empreinte": "c9280041c7be4ce4ef93a20048b5bff65cb0301b5e24b419cadeba4c50da6663",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
@@ -180,7 +180,7 @@
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
   },
   "io/lire-boutons": {
-    "page": "software/blocs/premiers-programmes.md",
+    "page": "software/blocs/avance.md",
     "source": "main.py",
     "empreinte": "6135692a75482869fdbf9a1a7bdac66bc78f7ee3231ab0b906f330aad592e4a4",
     "interfaces": "805a6645cbb6a2ffc081a66fcfca5021f226823f"
