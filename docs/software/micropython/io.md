@@ -117,7 +117,7 @@ Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : reste 17 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1b.png)
+![Écran rond de 128 pixels d'une V1b : reste 15 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1b.png)
 
 </Release>
 <Release releases="v1c">

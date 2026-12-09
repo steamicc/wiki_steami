@@ -33,7 +33,7 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : SNAKE CIRCLE au centre, puis Menu to start et A/B to move en gris](/img/software/micropython/activites/snake-v1b.png)
+![Écran rond de 128 pixels d'une V1b : SERPENT ROND au centre, puis MENU : jouer et A/B : tourner en gris](/img/software/micropython/activites/snake-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -64,7 +64,7 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : Dino Steam au centre, puis Menu to start et A/B to jump en gris](/img/software/micropython/activites/dino-steam-v1b.png)
+![Écran rond de 128 pixels d'une V1b : Dino Steam au centre, puis MENU : jouer et A/B : sauter en gris](/img/software/micropython/activites/dino-steam-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -95,7 +95,7 @@ Malgré le nom de son dossier, `tic-tac-toe`, le programme est un Puissance 4 po
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : Puissance 4 au centre et MENU to start en bas](/img/software/micropython/activites/tic-tac-toe-v1b.png)
+![Écran rond de 128 pixels d'une V1b : Puissance 4 au centre et MENU : jouer en bas](/img/software/micropython/activites/tic-tac-toe-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -138,7 +138,7 @@ Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : MENU en haut, puis LED, sélectionné sur une barre grise, BUTTON, BUZZER, SENSORS, GESTURE et SCREEN](/img/software/micropython/activites/demo-v1b.png)
+![Écran rond de 128 pixels d'une V1b : MENU en haut, puis LED, sélectionné avec une flèche sur une barre grise, BOUTONS, BUZZER, CAPTEURS, GESTES et ECRAN](/img/software/micropython/activites/demo-v1b.png)
 
 </Release>
 <Release releases="v1c">
