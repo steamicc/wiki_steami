@@ -1,0 +1,13 @@
+activites/battery-ble-mode-radio
+activites/battery-ble-scan-adv-radio
+activites/ble-beacon-radio
+activites/ble-rssi-proximity-radio
+activites/ble-steami-adv-radio
+activites/scenario-1-peripheral-1-radio
+activites/scenario-1-peripheral-2-radio
+activites/scenario-1-relay-radio
+activites/scenario-2-peripheral-1-radio
+activites/scenario-2-peripheral-2-radio
+activites/scenario-2-relay-1-radio
+activites/scenario-2-relay-2-radio
+communication/ble-voisins-radio
