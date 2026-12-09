@@ -23,7 +23,7 @@
 <text class="leg" x="976" y="63" text-anchor="end">Chaque étiquette ouvre sa page.</text>
 <g transform="translate(0 -40)">
 <!-- port USB-C, sous la carte : seul le bout qui dépasse du bord est visible -->
-<g transform="translate(448 135) rotate(-14) translate(0 6)">
+<g transform="translate(448 135) rotate(-14) translate(0 15)">
 <rect x="-30" y="-22" width="60" height="42" rx="7" fill="#c9cdd3" stroke="#8b9096" stroke-width="1.5"/>
 <rect x="-26" y="-18" width="52" height="5" rx="2.5" fill="#dfe2e6"/>
 <path d="M-24 -6 H24" stroke="#9ea3aa" stroke-width="1.4"/>
