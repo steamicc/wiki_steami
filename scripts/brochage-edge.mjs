@@ -274,6 +274,12 @@ export function genererSvg(donnees, theme = 'clair') {
   const RAYON_COIN = 36;
   // Bord de la carte : les contacts dépassent et le contour de la carte les coupe net à ce bord.
   const BORD = 106;
+  // Contacts dorés : sur le circuit, la dorure occupe environ deux tiers du pas, et les contacts
+  // fins font environ deux tiers de la longueur des gros anneaux.
+  const DEMI_ANNEAU = (HAUT_ANNEAU - 6) / 2;
+  const LONG_ANNEAU = 3.4 * DEMI_ANNEAU;
+  const HAUT_FIN = 22;
+  const LONG_FIN = (2 * LONG_ANNEAU) / 3;
   const X_NOM = 124;
   const X_PUCES = 190;
   const X_MCU = 540;
@@ -321,9 +327,9 @@ export function genererSvg(donnees, theme = 'clair') {
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
       // Languette arrondie côté intérieur, trou concentrique à l'arrondi, jusqu'au bord de la
-      // carte ; environ 1,75 fois plus longue que large, comme sur le circuit.
-      const demi = (h - 12) / 2;
-      const x0 = BORD - 3.5 * demi;
+      // carte ; environ 1,7 fois plus longue que large, comme sur le circuit.
+      const demi = DEMI_ANNEAU;
+      const x0 = BORD - LONG_ANNEAU;
       parts.push(
         `<path class="or" d="M${BORD + 6} ${cy - demi} L${x0 + demi} ${cy - demi} A${demi} ${demi} 0 0 0 ${x0 + demi} ${cy + demi} L${BORD + 6} ${cy + demi} Z" clip-path="url(#corps)"/>`,
       );
@@ -332,7 +338,7 @@ export function genererSvg(donnees, theme = 'clair') {
       );
     } else {
       parts.push(
-        `<rect class="or" x="${BORD - (8 * (HAUT_ANNEAU - 12)) / 6}" y="${cy - 7}" width="${(8 * (HAUT_ANNEAU - 12)) / 6 + 6}" height="14" rx="3" clip-path="url(#corps)"/>`,
+        `<rect class="or" x="${BORD - LONG_FIN}" y="${cy - HAUT_FIN / 2}" width="${LONG_FIN + 6}" height="${HAUT_FIN}" rx="3" clip-path="url(#corps)"/>`,
       );
     }
     parts.push(`<text class="nom" x="${X_NOM}" y="${cy + 7}">${echapper(nom)}</text>`);
