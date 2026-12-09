@@ -76,8 +76,8 @@ lien: '/docs/software/micropython/ecran#montre',
 {
 titre: 'Un sonomètre',
 sousTitre: 'Capteurs',
-image: '/img/software/micropython/jumelles/microphone-sound-level-demo-v1c.png',
-alt: "L'écran rond affiche le niveau sonore, 56,8 dB, sur une jauge graduée de 30 à 100",
+image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.png',
+alt: "L'écran rond affiche Son en titre et le niveau sonore, 56,2 dB SPL, sur une jauge graduée de 30 à 100",
 lien: '/docs/software/micropython/capteurs/microphone#afficher-le-niveau-sur-lécran',
 },
 {
