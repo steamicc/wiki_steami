@@ -25,22 +25,25 @@ Matrice détaillée du support de chaque composant et de chaque fonction de la c
 | Pads P24, P25, P28 et P29 (MCP23009)            |  ✅   |     ✅      |   ✅    |
 | Jauge batterie (BQ27441)                        |  ✅   |     ✅      |   ✅    |
 | Fichier du disque USB (flash externe, DAPLink)  |  ✅   |     ✅      |   ✅    |
-| Config persistante                              |  🔶   |     ✅      |   ✅    |
+| Config persistante                              |  ✅   |     ✅      |   ✅    |
 | Détection de la release, même programme partout |  ✅   |     ✅      |   ✅    |
 | Broches du connecteur edge (GPIO, ADC, PWM)     |  ✅   |     ✅      |   ✅    |
 | Servomoteur (connecteur edge)                   |  ✅   |     ✅      |   ✅    |
 | Console série (câble USB)                       |  ✅   |     ✅      |   ✅    |
 | I2C / SPI / UART Jacdac                         |  ❌   |     ✅      |   ✅    |
 | Bluetooth entre cartes (annonces Radio)         |  ✅   |     ✅      |   ✅    |
-| Bluetooth : connexions et services GATT         |  🔶   |     ✅      |   ✅    |
+| Bluetooth : thermomètre (service standard)      |  ✅   |     ✅      |   ✅    |
+| Bluetooth : liaison texte avec un téléphone     |  ✅   |     ✅      |   ✅    |
+| Bluetooth : autres services GATT, connexions    |  ❌   |     ✅      |   ✅    |
 
-✅ Complet · 🔶 Partiel · ❌ Non supporté
+✅ Complet · ❌ Non supporté
 
-Les blocs passent par la couche `steami` de MicroPython, qui choisit le composant de la carte : ils couvrent l'usage courant de chaque fonction, et les pilotes des composants n'ont pas de bloc (voir [Blocs : un programme pour toutes les cartes](./blocs/carte.md)). Les cases partielles :
+Les blocs passent par la couche `steami` de MicroPython, qui choisit le composant de la carte : ils couvrent l'usage courant de chaque fonction, et les pilotes des composants n'ont pas de bloc (voir [Blocs : un programme pour toutes les cartes](./blocs/carte.md)). Ce que les blocs ne font pas :
 
-- **Config persistante** : aucun bloc ne la lit ; seuls les blocs d'étalonnage de la boussole y enregistrent leur calibration (voir [La zone de configuration](./blocs/stockage.md#la-zone-de-configuration)).
-- **Bluetooth** : avec un téléphone, les blocs n'envoient et ne reçoivent que du texte, comme une liaison série (voir [Liaison avec un téléphone](./blocs/communication/bluetooth.md#liaison-avec-un-telephone)).
+- **Bluetooth** : les blocs ont trois usages, les annonces Radio entre cartes, le [thermomètre Bluetooth](./blocs/communication/bluetooth.md#thermometre-bluetooth) et la [liaison texte avec un téléphone](./blocs/communication/bluetooth.md#liaison-avec-un-telephone). Ils ne créent pas d'autre service GATT et ne se connectent pas à un autre appareil : ces usages passent par MicroPython ou Arduino.
 - **I2C, SPI, Jacdac** : aucun bloc (voir [Communication](./blocs/communication/index.md)).
+
+La config persistante se lit et s'écrit avec les blocs de la zone de configuration : nom de la carte et étalonnages enregistrés (voir [La zone de configuration](./blocs/stockage.md#la-zone-de-configuration)).
 
 CODAL et MakeCode ne sont plus suivis pour la STeaMi et n'apparaissent donc plus dans ce tableau. L'état du support CODAL, relevé avant cet arrêt, reste consultable dans la page historique [CODAL et MakeCode](./codal/index.md).
 
