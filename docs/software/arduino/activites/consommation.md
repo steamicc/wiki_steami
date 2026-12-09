@@ -16,6 +16,8 @@ Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la 
 
 Le moniteur série donne aussi les résultats, quand le câble USB est branché. Les textes sont en français, comme dans les programmes MicroPython.
 
+Les deux activités sur les annonces BLE existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. Les mesures et les annonces sont les mêmes, aux petits écarts près indiqués sous chaque version : les deux versions se comprennent entre elles, et avec les programmes MicroPython et en blocs.
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
@@ -116,6 +118,16 @@ L'annonce est émise pendant la série, comme dans le programme MicroPython.
 
 **En MicroPython** : <LienSample id="activites/battery-ble-mode" />.
 
+**Version simplifiée**, avec `SteamiRadio` : même annonce. Elle dure jusqu'à la fin de sa série, sans la limite de 10 s, et les trois moyennes s'écrivent en bas de l'écran.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-mode-radio/battery-ble-mode-radio.ino
+
+```
+
+<EssayerExemple id="activites/battery-ble-mode-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-mode/battery-ble-mode.ino
 
 ```
@@ -133,6 +145,16 @@ Le croquis mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s) 
 Comme dans le programme MicroPython, les colonnes S et A sont prises pendant l'écoute et pendant l'annonce.
 
 **En MicroPython** : <LienSample id="activites/battery-ble-scan-adv" />.
+
+**Version simplifiée**, avec `SteamiRadio` : même annonce : deux cartes, une par version, s'entendent pendant l'écoute. Pendant S, la radio écoute par fenêtres de 300 ms enchaînées au lieu d'un seul scan actif. Le nom `STeaMi-XXXX` vient de l'identifiant de la puce et reste le même d'un démarrage à l'autre.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-scan-adv-radio/battery-ble-scan-adv-radio.ino
+
+```
+
+<EssayerExemple id="activites/battery-ble-scan-adv-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/battery-ble-scan-adv/battery-ble-scan-adv.ino
 

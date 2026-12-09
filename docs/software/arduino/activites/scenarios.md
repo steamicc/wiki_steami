@@ -13,6 +13,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son croquis. Les annonces sont non connectables, sans réponse de scan, et identiques octet pour octet à celles des programmes MicroPython : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et du moniteur série sont en français.
 
+Les six croquis des scénarios 1 et 2 existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. La carte fait la même chose, aux petits écarts près indiqués sous chaque version, et les trames sont identiques : un scénario peut mêler les deux versions, et des cartes en MicroPython ou en blocs. Le scénario 3 n'a que la version complète.
+
 La distance vaut −1 quand le capteur ne voit rien. Les relais des scénarios 1 et 2 et les périphériques du scénario 3 la prennent pour « loin », comme les programmes MicroPython : commande 0 dans le scénario 1, code 2 dans le scénario 2, LED éteinte dans le scénario 3. Les cartes des deux langages se comprennent et réagissent pareil quand le capteur ne voit rien. Le code d'un octet n'a pas le même sens dans les deux premiers scénarios : 0 veut dire « loin » dans le scénario 1 et « proche » dans le scénario 2. Ne pas faire tourner ces deux scénarios à portée l'un de l'autre.
 
 Sur cette page :
@@ -38,6 +40,16 @@ Le scénario 1 compte trois cartes : le capteur `STeaMi-S`, le relais `STeaMi-R`
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : même trame. L'annonce est continue, sans la pause de 200 ms, et le moniteur série n'écrit plus ses étapes. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `I: 0 mA` au lieu de `I: 0.0 mA` sur la photo.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-peripheral-1-radio/scenario-1-peripheral-1-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-1-peripheral-1-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-peripheral-1/scenario-1-peripheral-1.ino
 
@@ -65,6 +77,16 @@ Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent
 </Release>
 </ReleaseTabs>
 
+**Version simplifiée**, avec `SteamiRadio` : mêmes trames. La radio alterne d'elle-même écoute et annonce, environ 0,6 s par cycle. La commande annoncée suit la dernière distance de `STeaMi-S` ; l'annonce s'arrête quand `STeaMi-S` se tait depuis 3 s. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `I: 0 mA` au lieu de `I: 0.0 mA` sur la photo.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-relay-radio/scenario-1-relay-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-1-relay-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-relay/scenario-1-relay.ino
 
 ```
@@ -90,6 +112,16 @@ L'actionneur `STeaMi-A` écoute 500 ms. Quand un `STeaMi-R` annonce une commande
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : mêmes trames. L'actionneur écoute sans arrêt et regarde toutes les 300 ms si une commande nouvelle est arrivée ; il reconnaît le relais à son nom exact, `STeaMi-R`. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `I: 0 mA` au lieu de `I: 0.0 mA` sur la photo.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-peripheral-2-radio/scenario-1-peripheral-2-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-1-peripheral-2-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-1-peripheral-2/scenario-1-peripheral-2.ino
 
@@ -117,6 +149,16 @@ Le scénario 2 compte quatre cartes : le capteur `STeaMi-S`, le premier relais `
 </Release>
 </ReleaseTabs>
 
+**Version simplifiée**, avec `SteamiRadio` : même trame. L'annonce est continue, sans la pause de 200 ms, et l'écran est redessiné chaque seconde. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `I: 0 mA` au lieu de `I: 0.0 mA` sur la photo.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-peripheral-1-radio/scenario-2-peripheral-1-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-2-peripheral-1-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-peripheral-1/scenario-2-peripheral-1.ino
 
 ```
@@ -142,6 +184,16 @@ Le premier relais `STeaMi-R1` écoute 500 ms les cartes `STeaMi` qui portent une
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : mêmes trames. La radio alterne d'elle-même écoute et annonce, environ 0,6 s par cycle. Le code annoncé suit la dernière distance de `STeaMi-S` ; l'annonce s'arrête quand `STeaMi-S` se tait depuis 3 s. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `I: 0 mA` au lieu de `I: 0.0 mA` sur la photo.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-1-radio/scenario-2-relay-1-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-2-relay-1-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-1/scenario-2-relay-1.ino
 
@@ -169,6 +221,16 @@ Le second relais `STeaMi-R2` écoute 500 ms le code d'un octet d'un `STeaMi-R` (
 </Release>
 </ReleaseTabs>
 
+**Version simplifiée**, avec `SteamiRadio` : mêmes trames. La radio alterne d'elle-même écoute et annonce, environ 0,6 s par cycle, et le relais ne suit que `STeaMi-R1`, reconnu à son nom exact ; l'annonce s'arrête quand `STeaMi-R1` se tait depuis 3 s. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `E:0 mA` au lieu de `E:0.00 mA`.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-2-radio/scenario-2-relay-2-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-2-relay-2-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-2/scenario-2-relay-2.ino
 
 ```
@@ -194,6 +256,16 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 
 </Release>
 </ReleaseTabs>
+
+**Version simplifiée**, avec `SteamiRadio` : mêmes trames. L'actionneur écoute sans arrêt et regarde toutes les 300 ms si un code nouveau est arrivé ; il reconnaît le second relais à son nom exact, `STeaMi-R2`. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `I: 0 mA` au lieu de `I: 0.0 mA` sur la photo.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-peripheral-2-radio/scenario-2-peripheral-2-radio.ino
+
+```
+
+<EssayerExemple id="activites/scenario-2-peripheral-2-radio" source="sample" />
+
+**Version complète**, avec STM32duinoBLE :
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-peripheral-2/scenario-2-peripheral-2.ino
 

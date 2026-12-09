@@ -1,8 +1,9 @@
 // Liste des croquis d'arduino-steami-sample qui utilisent le Bluetooth.
 //
 // Un croquis du sample utilise le Bluetooth quand son .ino inclut
-// STM32duinoBLE.h : le code décide, pas le nom (les croquis sont renommés
-// sans cesse, par page). Écrit src/data/croquis-ble.json, tableau trié des
+// STM32duinoBLE.h (version complète) ou SteamiRadio.h (version simplifiée,
+// dossiers <exemple>-radio) : le code décide, pas le nom (les croquis sont
+// renommés sans cesse, par page). Écrit src/data/croquis-ble.json, tableau trié des
 // ids « page/exemple », lu par EssayerExemple pour afficher « Vérifier la
 // pile radio » (pileRadioVisible, PileRadio/etat.mjs). Fichier généré, ignoré
 // par git, comme src/data/jumelles.json.
@@ -17,9 +18,10 @@ const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXEMPLES = path.join(RACINE, '.external/arduino-steami-sample/examples');
 const SORTIE = path.join(RACINE, 'src/data/croquis-ble.json');
 
-// #include <STM32duinoBLE.h> ou "STM32duinoBLE.h", en début de ligne (un
-// commentaire ne compte pas).
-const INCLUSION = /^[ \t]*#[ \t]*include[ \t]*[<"]STM32duinoBLE\.h[>"]/m;
+// #include <STM32duinoBLE.h> ou <SteamiRadio.h>, avec <> ou "", en début de
+// ligne (un commentaire ne compte pas). SteamiRadio s'appuie sur STM32duinoBLE
+// et demande la même pile radio.
+const INCLUSION = /^[ \t]*#[ \t]*include[ \t]*[<"](?:STM32duinoBLE|SteamiRadio)\.h[>"]/m;
 
 // ids « page/exemple » des croquis <dossier>/<page>/<exemple>/<exemple>.ino
 // qui incluent l'en-tête ; liste vide si le dossier n'existe pas.
