@@ -34,8 +34,8 @@ ancres: ['bus-spi', 'bus-interne-spi1--lécran', 'bus-externe-spi2--p13-à-p16']
 {
 titre: 'Liaisons série (UART)',
 texte: 'Le connecteur Jacdac (USART1) et la console série (LPUART1).',
-image: '/img/software/arduino/arduino-ide-06-moniteur-serie.png',
-alt: "L'Arduino IDE avec un croquis qui écrit le nom de chaque couleur de la LED, et le moniteur série qui les affiche",
+image: '/img/software/communication/jacdac-v1c.jpg',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte, à côté de l'écran",
 lien: '/docs/software/arduino/communication/uart',
 ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpuart1'],
 },
