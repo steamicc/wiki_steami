@@ -272,6 +272,8 @@ export function genererSvg(donnees, theme = 'clair') {
   const Y0 = 128;
   // Coins du circuit : les contacts des extrémités suivent l'arrondi, comme sur le micro:bit.
   const RAYON_COIN = 36;
+  // Bord de la carte : les contacts dépassent et le contour de la carte les coupe net à ce bord.
+  const BORD = 106;
   const X_NOM = 124;
   const X_PUCES = 190;
   const X_MCU = 540;
@@ -309,26 +311,28 @@ export function genererSvg(donnees, theme = 'clair') {
     const nom = c.type === 'pwr' ? '3V3' : c.type === 'gnd' ? 'GND' : c.id;
     const parts = [];
     if (i % 2 === 0 && !anneau)
-      parts.push(`<rect class="zebre" x="104" y="${gy}" width="${L - 104 - 8}" height="${h}"/>`);
+      parts.push(
+        `<rect class="zebre" x="${BORD}" y="${gy}" width="${L - BORD - 8}" height="${h}"/>`,
+      );
     if (anneau)
       parts.push(
-        `<rect class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" x="104" y="${gy + 2}" width="${L - 104 - 8}" height="${h - 4}" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>`,
+        `<rect class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" x="${BORD}" y="${gy + 2}" width="${L - BORD - 8}" height="${h - 4}" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>`,
       );
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
       // Languette arrondie côté intérieur, trou concentrique à l'arrondi, jusqu'au bord de la
       // carte ; environ 1,75 fois plus longue que large, comme sur le circuit.
       const demi = (h - 12) / 2;
-      const x0 = 106 - 3.5 * demi;
+      const x0 = BORD - 3.5 * demi;
       parts.push(
-        `<path class="or" d="M106 ${cy - demi} L${x0 + demi} ${cy - demi} A${demi} ${demi} 0 0 0 ${x0 + demi} ${cy + demi} L106 ${cy + demi} Z" clip-path="url(#corps)"/>`,
+        `<path class="or" d="M${BORD + 6} ${cy - demi} L${x0 + demi} ${cy - demi} A${demi} ${demi} 0 0 0 ${x0 + demi} ${cy + demi} L${BORD + 6} ${cy + demi} Z" clip-path="url(#corps)"/>`,
       );
       parts.push(
         `<circle class="trou" cx="${x0 + demi}" cy="${cy}" r="${Math.round(demi * 0.72)}"/>`,
       );
     } else {
       parts.push(
-        `<rect class="or" x="${106 - (8 * (HAUT_ANNEAU - 12)) / 6}" y="${cy - 7}" width="${(8 * (HAUT_ANNEAU - 12)) / 6}" height="14" rx="3" clip-path="url(#corps)"/>`,
+        `<rect class="or" x="${BORD - (8 * (HAUT_ANNEAU - 12)) / 6}" y="${cy - 7}" width="${(8 * (HAUT_ANNEAU - 12)) / 6 + 6}" height="14" rx="3" clip-path="url(#corps)"/>`,
       );
     }
     parts.push(`<text class="nom" x="${X_NOM}" y="${cy + 7}">${echapper(nom)}</text>`);
@@ -364,7 +368,7 @@ export function genererSvg(donnees, theme = 'clair') {
   // bord de la carte au milieu de chaque gros anneau, comme sur le circuit.
   const ENCOCHE = 6;
   const bx0 = 16;
-  const bx1 = 106;
+  const bx1 = BORD;
   const by0 = Y0 - 2;
   const by1 = yFin + 2;
   const r = RAYON_COIN;
