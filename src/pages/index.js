@@ -145,7 +145,7 @@ const docTechnique = [
 ];
 
 function Presentation() {
-  const illustration = useBaseUrl('/img/accueil/carte-v1c-ecran-jauge.webp');
+  const illustration = useBaseUrl('/img/hardware/steami-render.png');
 
   return (
     <header className={styles.presentation}>
@@ -171,9 +171,9 @@ function Presentation() {
       <figure className={styles.visuelHero}>
         <img
           src={illustration}
-          width="617"
-          height="900"
-          alt="Carte STeaMi V1c vue de dessus : l’écran rond affiche une jauge d’humidité à 25,1 %"
+          width="600"
+          height="600"
+          alt="Illustration de la carte STeaMi avec des yeux souriants à l’écran"
           className={styles.illustration}
           fetchPriority="high"
         />
