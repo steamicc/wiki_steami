@@ -11,7 +11,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Scénarios à plusieurs cartes
 
-Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son croquis. Les annonces sont non connectables, sans réponse de scan, et identiques octet pour octet à celles des programmes MicroPython : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et du moniteur série sont en anglais.
+Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son croquis. Les annonces sont non connectables, sans réponse de scan, et identiques octet pour octet à celles des programmes MicroPython : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et du moniteur série sont en français.
 
 La distance vaut −1 quand le capteur ne voit rien. Les relais des scénarios 1 et 2 et les périphériques du scénario 3 la prennent pour « loin », comme les programmes MicroPython : commande 0 dans le scénario 1, code 2 dans le scénario 2, LED éteinte dans le scénario 3. Les cartes des deux langages se comprennent et réagissent pareil quand le capteur ne voit rien. Le code d'un octet n'a pas le même sens dans les deux premiers scénarios : 0 veut dire « loin » dans le scénario 1 et « proche » dans le scénario 2. Ne pas faire tourner ces deux scénarios à portée l'un de l'autre.
 
@@ -209,7 +209,7 @@ Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de 
 
 **Matériel** : six cartes, V1a, V1b ou V1c : les trois périphériques ([P2](#scenario-3-peripheral-2), [P3](#scenario-3-peripheral-3)) et les trois relais ([R1](#scenario-3-relay-1), [R2](#scenario-3-relay-2), [R3](#scenario-3-relay-3)).
 
-**Ce qu'on observe** : la LED verte de P1 s'allume quand un objet est à moins de 300 mm du capteur de P3. L'écran montre « Peripheral node » et le nom de la carte ; le moniteur série suit les envois et les réceptions.
+**Ce qu'on observe** : la LED verte de P1 s'allume quand un objet est à moins de 300 mm du capteur de P3. L'écran montre « Périphérique » et le nom de la carte ; le moniteur série suit les envois et les réceptions.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-peripheral-1" />.
 
@@ -235,7 +235,7 @@ Le périphérique P2 reçoit la distance de P1 et envoie la sienne à P3. Sa LED
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
-**Ce qu'on observe** : la LED rouge de P2 s'allume quand un objet est à moins de 300 mm du capteur de P1. L'écran montre « Peripheral node » et le nom de la carte.
+**Ce qu'on observe** : la LED rouge de P2 s'allume quand un objet est à moins de 300 mm du capteur de P1. L'écran montre « Périphérique » et le nom de la carte.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-peripheral-2" />.
 
@@ -261,7 +261,7 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
-**Ce qu'on observe** : la LED bleue de P3 s'allume quand un objet est à moins de 300 mm du capteur de P2. L'écran montre « Peripheral node » et le nom de la carte.
+**Ce qu'on observe** : la LED bleue de P3 s'allume quand un objet est à moins de 300 mm du capteur de P2. L'écran montre « Périphérique » et le nom de la carte.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-peripheral-3" />.
 
@@ -287,7 +287,7 @@ Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
-**Ce qu'on observe** : l'écran montre le nom de la carte et « Relay mesh node » ; le moniteur série suit les messages relayés.
+**Ce qu'on observe** : l'écran montre le nom de la carte et « Relais maillé » ; le moniteur série suit les messages relayés.
 
 Écart avec le programme MicroPython : celui-ci n'a pas de limite au nombre de messages relayés en un tour ; ici, au-delà de `MAX_FORWARD`, les suivants attendent le tour d'après, et un périphérique les réannonce de toute façon.
 
@@ -315,7 +315,7 @@ Le relais `STeaMi-R2` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
-**Ce qu'on observe** : l'écran montre le nom de la carte et « Relay mesh node » ; le moniteur série suit les messages relayés.
+**Ce qu'on observe** : l'écran montre le nom de la carte et « Relais maillé » ; le moniteur série suit les messages relayés.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-relay-2" />.
 
@@ -341,7 +341,7 @@ Le relais `STeaMi-R3` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
-**Ce qu'on observe** : l'écran montre le nom de la carte et « Relay mesh node » ; le moniteur série suit les messages relayés.
+**Ce qu'on observe** : l'écran montre le nom de la carte et « Relais maillé » ; le moniteur série suit les messages relayés.
 
 **En MicroPython** : <LienSample id="activites/scenario-3-relay-3" />.
 

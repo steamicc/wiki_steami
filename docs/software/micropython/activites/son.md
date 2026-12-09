@@ -10,7 +10,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Son
 
-Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages de la console sont en anglais.
+Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `steami.Microphone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages de la console sont en français.
 
 Sur cette page :
 
@@ -115,7 +115,7 @@ La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : trois bips, puis un écran PASS ou FAIL. La console donne, pour chaque son, la fréquence mesurée, le niveau et le verdict.
+**Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. La console donne, pour chaque son, la fréquence mesurée, le niveau et le verdict.
 
 Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne, moins précis que le quartz.
 

@@ -13,7 +13,7 @@ Ces activités mesurent le courant que la carte tire de sa batterie, avec la jau
 
 Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, la jauge donne un courant négatif ; le programme change son signe et affiche une consommation positive. Installer le programme sur la carte (voir [Lancer un programme](./#lancer-un-programme)), redémarrer la carte, puis débrancher le câble USB et lire les résultats à l'écran. La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
 
-Les textes de l'écran et de la console sont un mélange de français et d'anglais. Sans jauge de batterie (BQ27441 absente, erreur E10), le programme le dit sur la console et à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance). Chaque programme est accompagné d'un petit module d'affichage, `show_lines.py`, déposé avec lui.
+Les textes de l'écran et de la console sont en français, avec quelques abréviations courantes (OFF, TEMP, HUM, ADV). Sans jauge de batterie (BQ27441 absente, erreur E10), le programme le dit sur la console et à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance). Chaque programme est accompagné d'un petit module d'affichage, `show_lines.py`, déposé avec lui.
 
 Sur cette page :
 
@@ -85,11 +85,11 @@ Le programme mesure le courant moyen avec l'écran vide (noir), avec un texte ce
 
 ## Consommation du capteur de température et d'humidité {#battery-temp-humidity}
 
-Le programme mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au repos (OFF), puis en lisant la température (TEMP), l'humidité (HUM) et les deux (BOTH), après 2 s de stabilisation.
+Le programme mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au repos (OFF), puis en lisant la température (TEMP), l'humidité (HUM) et les deux (T+H), après 2 s de stabilisation.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c. Température et humidité viennent de la même puce : le WSEN-HIDS sur une V1a ou une V1b, le BME280 sur une V1c.
 
-**Ce qu'on observe** : l'écran affiche les moyennes et les dernières valeurs lues, puis le programme recommence ; un tour dure environ 25 s. Pendant les séries TEMP, HUM et BOTH, le capteur est lu en boucle, sans pause, de la stabilisation à la dernière mesure.
+**Ce qu'on observe** : l'écran affiche les moyennes et les dernières valeurs lues, puis le programme recommence ; un tour dure environ 25 s. Pendant les séries TEMP, HUM et T+H, le capteur est lu en boucle, sans pause, de la stabilisation à la dernière mesure.
 
 ```python file=.external/micropython-steami-sample/examples/activites/battery-temp-humidity/main.py
 
@@ -137,7 +137,7 @@ La carte, nommée `STeaMi-` suivi des 2 derniers octets de son adresse, s'annonc
 
 **Matériel** : deux cartes avec leur batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). L'autre carte fait tourner [Consommation d'une connexion BLE, côté central](#battery-ble-talk-central), ou le croquis Arduino central.
 
-**Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « No device ») et la distance. La console donne les moyennes. Un seul central se connecte à la fois : la liste des clients compte au plus un nom, A et B ne font que changer de ligne dans cette liste, et MENU ne fait rien.
+**Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « Aucun appareil ») et la distance. La console donne les moyennes. Un seul central se connecte à la fois : la liste des clients compte au plus un nom, A et B ne font que changer de ligne dans cette liste, et MENU ne fait rien.
 
 ```python file=.external/micropython-steami-sample/examples/activites/battery-ble-talk-peripheral/main.py
 

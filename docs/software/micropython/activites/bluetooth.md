@@ -12,7 +12,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Ces activités utilisent le Bluetooth Low Energy avec le module `aioble`, inclus dans le firmware (voir [Bluetooth Low Energy](../communication#bluetooth-low-energy)). Le Bluetooth demande une pile radio, installée à part sur le second cœur du STM32WB55 : sans elle, l'activation du Bluetooth échoue (voir [La pile radio](../communication#la-pile-radio) et [Pile radio Bluetooth](../../pile-radio)). Les exemples Bluetooth de la bibliothèque sont présentés sur la page [Exemples BLE](../exemples/ble), avec la façon de vérifier la pile radio.
 
-Les croquis Arduino construisent leurs annonces octet par octet, comme `aioble` : une carte MicroPython et une carte Arduino se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les activités qui choisissent un mode au D-PAD lisent ses boutons avec le pilote `mcp23009e`. Les textes à l'écran et les messages de la console sont en anglais.
+Les croquis Arduino construisent leurs annonces octet par octet, comme `aioble` : une carte MicroPython et une carte Arduino se comprennent dans une même activité. Plusieurs activités se jouent avec la balise `Beacon_M1` : une seule carte balise, lancée par n'importe laquelle de ces activités, sert à toutes. Les activités qui choisissent un mode au D-PAD lisent ses boutons avec le pilote `mcp23009e`. Les textes à l'écran et les messages de la console sont en français.
 
 Sur cette page :
 
@@ -24,7 +24,7 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **Matériel** : une carte, V1a, V1b ou V1c, et un téléphone avec une application comme nRF Connect pour lire la trame.
 
-**Ce qu'on observe** : l'écran montre « BLE BEACON », la température et le nom annoncé. Dans l'application, la carte apparaît sous ce nom, avec ses données fabricant.
+**Ce qu'on observe** : l'écran montre « BALISE BLE », la température et le nom annoncé. Dans l'application, la carte apparaît sous ce nom, avec ses données fabricant.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
@@ -55,7 +55,7 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 
 **Matériel** : deux cartes, V1a, V1b ou V1c. La balise peut aussi venir d'une autre activité de cette section, ou d'une carte en Arduino.
 
-**Ce qu'on observe** : l'écran affiche « SELECT MODE » pendant le compte à rebours. Le programme ne lit le bouton qu'une fois par seconde, à la fin de chaque pas du compte : le tenir au moins une seconde. La balise affiche « BEACON » ; le scanner affiche « PROXIMITY » et une jauge qui monte quand les deux cartes se rapprochent.
+**Ce qu'on observe** : l'écran affiche « CHOIX MODE » pendant le compte à rebours. Le programme ne lit le bouton qu'une fois par seconde, à la fin de chaque pas du compte : le tenir au moins une seconde. La balise affiche « BALISE » ; le scanner affiche « PROXIMITÉ » et une jauge qui monte quand les deux cartes se rapprochent.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
@@ -82,18 +82,18 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 
 ## Chasse au trésor chaud-froid {#ble-hot-cold}
 
-Deux cartes avec le même programme. UP et DOWN choisissent TREASURE (le trésor) ou SEEKER (le chercheur), RIGHT valide ; sans appui sur RIGHT, le choix affiché est validé au bout de 10 s (SEEKER par défaut). LEFT revient au choix. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
+Deux cartes avec le même programme. UP et DOWN choisissent TRÉSOR ou CHERCHEUR, RIGHT valide ; sans appui sur RIGHT, le choix affiché est validé au bout de 10 s (CHERCHEUR par défaut). LEFT revient au choix. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
 
-- COLD (0 à 25) : visage triste, un bip lent toutes les 3 s (440 Hz) ;
-- WARM (25 à 50) : visage endormi, un bip toutes les 1,2 s (660 Hz) ;
-- HOT (50 à 75) : visage content, deux bips toutes les 500 ms (880 Hz) ;
-- BURNING (75 à 100) : visage amoureux, trois bips rapides toutes les 150 ms (1200 Hz).
+- FROID (0 à 25) : visage triste, un bip lent toutes les 3 s (440 Hz) ;
+- TIÈDE (25 à 50) : visage endormi, un bip toutes les 1,2 s (660 Hz) ;
+- CHAUD (50 à 75) : visage content, deux bips toutes les 500 ms (880 Hz) ;
+- BRÛLANT (75 à 100) : visage amoureux, trois bips rapides toutes les 150 ms (1200 Hz).
 
 Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de changer de zone sans cesse près d'un seuil. Le buzzer est piloté par `steami.tone()`, qui utilise un timer matériel : les bips ne bloquent ni le scan ni l'écran.
 
 **Matériel** : deux cartes, V1a, V1b ou V1c, ou une carte et la balise `Beacon_M1` d'une autre activité.
 
-**Ce qu'on observe** : le trésor affiche « TREASURE » et « Find me! ». Le chercheur affiche « SEEKER », une jauge et un visage, et bipe ; tant qu'il n'entend pas le trésor, il affiche « SEARCHING... » avec un visage surpris et bipe brièvement chaque seconde.
+**Ce qu'on observe** : le trésor affiche « TRÉSOR » et « À trouver ! ». Le chercheur affiche « CHERCHEUR », une jauge et un visage, et bipe ; tant qu'il n'entend pas le trésor, il affiche « RECHERCHE... » avec un visage surpris et bipe brièvement chaque seconde.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
@@ -122,14 +122,14 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de 
 
 Une carte scanner et deux ou trois cartes balises, toutes avec le même programme. UP et DOWN parcourent le menu, RIGHT valide :
 
-- BEACON : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
+- BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
 - SCANNER : la carte affiche le RSSI de chaque balise. En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (KEEP FILE, retour au menu) ou de l'effacer (ERASE IT) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
+Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage#le-fichier-du-disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
 
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
 
-**Ce qu'on observe** : le scanner affiche une ligne par balise et le numéro du point ; chaque appui sur RIGHT confirme le point (« Point N OK »). Après LEFT, l'écran affiche « SAVED! » et le nombre de points. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte.
+**Ce qu'on observe** : le scanner affiche une ligne par balise et le numéro du point ; chaque appui sur RIGHT confirme le point (« Point N OK »). Après LEFT, l'écran affiche « ENREGISTRÉ ! » et le nombre de points. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
@@ -158,7 +158,7 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 
 Trois cartes balises fixes et une carte mobile, toutes avec le même programme. UP et DOWN parcourent le menu, RIGHT valide :
 
-- BEACON : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
+- BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
 - MOBILE : la carte écoute les trois balises, moyenne leur RSSI, le convertit en distance, calcule sa position et la dessine sur un plan.
 
 La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (10 × n)), où RSSI_ref est le RSSI mesuré à 1 m et n un exposant de propagation. Les valeurs du programme et les positions des balises viennent de la salle où l'exemple a été écrit : les mesurer de nouveau avec la carte mobile elle-même. Un autre récepteur, comme un téléphone, ne donne pas le même RSSI.
@@ -196,7 +196,7 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des cartes entendues. Elle alterne écoute et annonce non connectable. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste).
 
-**Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode EMIT de la [Démo à menus](./jeux-et-demo#demo) parle le même format.
+**Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode ÉMETTRE de la [Démo à menus](./jeux-et-demo#demo) parle le même format.
 
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. La console suit les distances reçues, en mm. L'écran montre les quatre cartes entendues le plus récemment.
 
@@ -229,7 +229,7 @@ La carte, serveur GATT, s'annonce sous le nom `STeaMi-` suivi des deux derniers 
 
 **Matériel** : deux cartes, V1a, V1b ou V1c. L'autre carte fait tourner [Dialogue BLE, côté central](#ble-steami-talk-central), ou le croquis Arduino central.
 
-**Ce qu'on observe** : l'écran montre le nom de la carte, la distance et la liste des clients connectés (« No device » sans client) ; A et B parcourent cette liste.
+**Ce qu'on observe** : l'écran montre le nom de la carte, la distance et la liste des clients connectés (« Aucun appareil » sans client) ; A et B parcourent cette liste.
 
 Un seul central se connecte à la fois : la liste des clients compte au plus un nom, et A et B ne font que changer de ligne dans cette liste ; MENU ne fait rien.
 
@@ -293,7 +293,7 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 
 **Matériel** : une carte, V1a, V1b ou V1c, et un ou plusieurs thermomètres Xiaomi LYWSD03MMC avec le micrologiciel [pvvx](https://github.com/pvvx/ATC_MiThermometer), dans l'un de ses formats : « custom » (pvvx), « atc1441 » ou BTHome v2 non chiffré. Le micrologiciel Xiaomi d'origine chiffre ses données : il est ignoré.
 
-**Ce qu'on observe** : « Scanning ... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Un appui fait un seul pas, même tenu.
+**Ce qu'on observe** : « Recherche... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Un appui fait un seul pas, même tenu.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 

@@ -90,7 +90,7 @@ Le croquis mesure le courant moyen avec l'écran vide (noir), avec un texte cent
 
 ## Consommation du capteur de température et d'humidité {#battery-temp-humidity}
 
-Le croquis mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au repos (OFF), puis en lisant la température (TEMP), l'humidité (HUM) et les deux (BOTH), après 2 s de stabilisation. Pendant les séries TEMP, HUM et BOTH, le capteur est lu en boucle, sans pause : l'écart mesuré est un maximum.
+Le croquis mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au repos (OFF), puis en lisant la température (TEMP), l'humidité (HUM) et les deux (T+H), après 2 s de stabilisation. Pendant les séries TEMP, HUM et T+H, le capteur est lu en boucle, sans pause : l'écart mesuré est un maximum.
 
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c. Température et humidité viennent de la même puce : le WSEN-HIDS sur une V1a ou une V1b, le BME280 sur une V1c.
 
@@ -146,7 +146,7 @@ La carte, nommée `STeaMi-` suivi des 2 derniers octets de son adresse, s'annonc
 
 **Matériel** : deux cartes avec leur batterie, V1a, V1b ou V1c, et la pile radio (voir [Bluetooth](./bluetooth)). L'autre carte fait tourner [Consommation d'une connexion BLE, côté central](#battery-ble-talk-central), ou le programme MicroPython central.
 
-**Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « No device ») et la distance. Le moniteur série donne le courant moyen pendant l'annonce (0,25 s) et pendant l'attente du nom du client (1 s), une mesure toutes les 0,25 s. A et B changent de ligne dans la liste des clients ; MENU ne fait rien.
+**Ce qu'on observe** : l'écran montre le nom de la carte, le client connecté (ou « Aucun appareil ») et la distance. Le moniteur série donne le courant moyen pendant l'annonce (0,25 s) et pendant l'attente du nom du client (1 s), une mesure toutes les 0,25 s. A et B changent de ligne dans la liste des clients ; MENU ne fait rien.
 
 Comme dans le programme MicroPython : A ou B sans client, ou un client parti sans donner son nom, ne font rien.
 

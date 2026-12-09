@@ -11,7 +11,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Son
 
-Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `SteamiMicrophone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages du moniteur série sont en anglais, comme dans les programmes MicroPython.
+Quatre activités avec le microphone de la carte, présent sur les trois releases, et la classe `SteamiMicrophone` (voir [Microphone](../capteurs/microphone)). Les textes à l'écran et les messages du moniteur série sont en français, comme dans les programmes MicroPython.
 
 Sur cette page :
 
@@ -101,7 +101,7 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : trois bips, puis un écran PASS ou FAIL. Le moniteur série donne, pour chaque son, la fréquence mesurée, le niveau et le verdict (« FAIL (too quiet) » quand le microphone n'entend rien d'assez fort).
+**Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. Le moniteur série donne, pour chaque son, la fréquence mesurée, le niveau et le verdict (« ÉCHEC (trop faible) » quand le microphone n'entend rien d'assez fort).
 
 Écart avec le programme MicroPython : la tolérance est de 2 % au lieu de 1 %. Avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne de 16 MHz, précis à environ 1 %, et non du quartz de la carte.
 
