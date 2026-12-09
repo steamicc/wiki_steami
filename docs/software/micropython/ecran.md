@@ -135,7 +135,7 @@ L'exemple [drawing_demo.py](./exemples/steami-screen#drawing) dessine la même s
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en bas](/img/software/micropython/jumelles/ecran-texte-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en gris en bas](/img/software/micropython/jumelles/ecran-texte-v1c.png)
 
 </Release>
 </ReleaseTabs>
