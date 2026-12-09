@@ -6,6 +6,8 @@ description: "Le Bluetooth avec les blocs de la carte STeaMi : blocs Radio entre
 
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore multicarte -->
+
 <TOCInline toc={toc} />
 
 Les blocs de **Communication › Bluetooth** servent à deux choses différentes :
