@@ -1,0 +1,12 @@
+activites/calibration-verifier-cap
+carte/premier-programme
+carte/version
+communication/console
+distance/proximite
+ecran/titre-valeur-barre
+environnement/rosee
+io/led
+io/pads
+microphone/niveau
+mouvement/chute
+stockage/usb
