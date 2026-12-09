@@ -17,7 +17,7 @@ La carte STeaMi offre plusieurs options de connectivité pour les capteurs, acti
 
 ## Schémas
 
-[![Schéma FP13-Ports_specifiques, indice C (V1c)](/img/schematics/FP13-Ports_specifiques-V1c.png)](/docs/schematics/FP13-Ports_specifiques-V1c.pdf)
+[Feuille de schéma FP13-Ports_specifiques, indice C (V1c) (PNG)](/img/schematics/FP13-Ports_specifiques-V1c.png), ou [en PDF](/docs/schematics/FP13-Ports_specifiques-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP13 Ports spécifiques, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 - [Schéma V1c (PDF) : FP11 Port JTAG, page 12/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

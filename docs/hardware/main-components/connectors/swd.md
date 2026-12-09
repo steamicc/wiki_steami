@@ -80,7 +80,7 @@ Le port est identique sur la V1b et la V1c : même feuille FP11 dans les schéma
 
 ## Schémas
 
-[![Schéma FP11-Port_JTAG, indice C (V1c)](/img/schematics/FP11-Port_JTAG-V1c.png)](/docs/schematics/FP11-Port_JTAG-V1c.pdf)
+[Feuille de schéma FP11-Port_JTAG, indice C (V1c) (PNG)](/img/schematics/FP11-Port_JTAG-V1c.png), ou [en PDF](/docs/schematics/FP11-Port_JTAG-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP11, page 12/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 

@@ -22,7 +22,7 @@ IMU 6 axes mesurant accélération, rotation et température. L'orientation de l
 
 ## Schémas
 
-[![Schéma FP12-Capteurs, indice C (V1c)](/img/schematics/FP12-Capteurs-V1c.png)](/docs/schematics/FP12-Capteurs-V1c.pdf)
+[Feuille de schéma FP12-Capteurs, indice C (V1c) (PNG)](/img/schematics/FP12-Capteurs-V1c.png), ou [en PDF](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 

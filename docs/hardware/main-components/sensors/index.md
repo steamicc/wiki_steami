@@ -9,6 +9,10 @@ La carte STeaMi intègre des capteurs couvrant distance, mouvement, environnemen
 
 ## Bus I2C interne
 
+[![Schéma du bus I2C1 interne de la STeaMi V1c : le STM32WB55 est maître ; ISM330DLC 0x6B, LIS2MDL 0x1E, VL53L1X 0x29, MCP23009 0x20, BQ27441 0x55, pont DAPLink du STM32F103 0x3B et BME280 0x76 ; pull-up R15 et R16 de 4,7 kΩ ; interruptions INT_ACC, INT_MAG, INT_DIST et INT_EXPANDER](/img/diagrams/bus-i2c-v1c.svg)](pathname:///img/diagrams/bus-i2c-v1c.svg)
+
+Bus I2C1 de la V1c, avec les adresses et les lignes d'interruption.
+
 | Signal   | Pin STM32WB55 | Pin STM32F103 (V1b, V1c) | Pin STM32F103 (V1a) |
 | -------- | ------------- | ------------------------ | ------------------- |
 | I2C1_SCL | PB8           | PB10                     | PB6                 |
@@ -33,7 +37,7 @@ Les adresses I2C des capteurs, release par release, sont regroupées dans [Capte
 
 ## Schémas
 
-[![Schéma FP12-Capteurs, indice C (V1c)](/img/schematics/FP12-Capteurs-V1c.png)](/docs/schematics/FP12-Capteurs-V1c.pdf)
+[Feuille de schéma FP12-Capteurs, indice C (V1c) (PNG)](/img/schematics/FP12-Capteurs-V1c.png), ou [en PDF](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 

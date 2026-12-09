@@ -3,7 +3,13 @@ sidebar_position: 9
 title: 'LEDs'
 ---
 
+import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
+
+<!-- cspell:ignore annotee -->
+
 # LEDs
+
+<DiagrammeCliquable consigne="Situer la LED RGB sur la carte ; cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-annotee.svg" width={480} height={733} alt="Carte annotée de la STeaMi V1c : face avant avec écran rond, capteurs, LED RGB, boutons et connecteurs, face arrière avec capteurs de mouvement, buzzer et connecteurs Qwiic." />
 
 La carte dispose de plusieurs LEDs pour le retour visuel : une LED RGB programmable par l'utilisateur, une LED Bluetooth, et des LEDs de status gérées par le processeur d'interface.
 
@@ -50,7 +56,7 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
 ## Schémas
 
-[![Schéma FP8-Display_LEDs, indice C (V1c)](/img/schematics/FP8-Display_LEDs-V1c.png)](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
+[Feuille de schéma FP8-Display_LEDs, indice C (V1c) (PNG)](/img/schematics/FP8-Display_LEDs-V1c.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 

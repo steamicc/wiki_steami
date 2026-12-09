@@ -198,11 +198,11 @@ Les deux feuilles ci-dessous viennent du schéma de l'indice C (V1c), publié da
 
 Feuille FP4, alimentation. Elle comporte le buck-boost TPS63000 (U3), qui produit +3V3@1200mA à partir de SYST, et l'élévateur Jacdac AP3015 (U22) avec son rail 5V_JD_PWR@100mA. L'élévateur LMR62421 (U4) et le rail +14V5 de l'écran OLED, présents dans les schémas des V1a et V1b, n'y figurent plus :
 
-[![Schéma FP4-Alimentation, indice C (V1c)](/img/schematics/FP4-Alimentation-V1c.png)](/docs/schematics/FP4-Alimentation-V1c.pdf)
+[Feuille de schéma FP4-Alimentation, indice C (V1c) (PNG)](/img/schematics/FP4-Alimentation-V1c.png), ou [en PDF](/docs/schematics/FP4-Alimentation-V1c.pdf)
 
 Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma de l'indice B1 (V1b) ; seul le cartouche change :
 
-[![Schéma FP1-Batterie, indice C (V1c)](/img/schematics/FP1-Batterie-V1c.png)](/docs/schematics/FP1-Batterie-V1c.pdf)
+[Feuille de schéma FP1-Batterie, indice C (V1c) (PNG)](/img/schematics/FP1-Batterie-V1c.png), ou [en PDF](/docs/schematics/FP1-Batterie-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 - [Schéma V1c (PDF) : FP1, page 2/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

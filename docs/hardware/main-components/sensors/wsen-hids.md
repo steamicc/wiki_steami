@@ -30,7 +30,7 @@ Le capteur de température doit être thermiquement éloigné de tout composant 
 
 L'image et les liens ci-dessous viennent du schéma de l'indice B1 (V1b) : ce capteur ne figure pas sur la feuille FP12 de l'indice C (V1c).
 
-[![Schéma FP12-Capteurs](/img/schematics/FP12-Capteurs.png)](/docs/schematics/FP12-Capteurs.pdf)
+[Feuille de schéma FP12-Capteurs (PNG)](/img/schematics/FP12-Capteurs.png), ou [en PDF](/docs/schematics/FP12-Capteurs.pdf)
 
 - [Schéma V1b (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Schematic/STeaMi-Schematic.PDF)
 - [Schéma Altium V1b : FP12](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP12-Capteur_interne.SchDoc)
