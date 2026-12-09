@@ -352,6 +352,23 @@ export function genererSvg(donnees, theme = 'clair') {
   const hauteurContacts = yFin - Y0;
   const centreCarte = Y0 + hauteurContacts / 2;
 
+  // Contour du corps : rectangle aux coins arrondis, avec une encoche en demi-cercle dans le
+  // bord de la carte au milieu de chaque gros anneau, comme sur le circuit.
+  const ENCOCHE = 6;
+  const bx0 = 16;
+  const bx1 = 106;
+  const by0 = Y0 - 2;
+  const by1 = yFin + 2;
+  const r = RAYON_COIN;
+  const encoches = geo.filter((g) => g.anneau).map((g) => g.y + g.h / 2);
+  const bord = encoches
+    .map((cy) => `L${bx1} ${cy - ENCOCHE} A${ENCOCHE} ${ENCOCHE} 0 0 0 ${bx1} ${cy + ENCOCHE}`)
+    .join(' ');
+  const contour =
+    `M${bx0 + r} ${by0} L${bx1 - r} ${by0} A${r} ${r} 0 0 1 ${bx1} ${by0 + r} ${bord} ` +
+    `L${bx1} ${by1 - r} A${r} ${r} 0 0 1 ${bx1 - r} ${by1} L${bx0 + r} ${by1} ` +
+    `A${r} ${r} 0 0 1 ${bx0} ${by1 - r} L${bx0} ${by0 + r} A${r} ${r} 0 0 1 ${bx0 + r} ${by0} Z`;
+
   // Légende
   const leg = [
     ['Analogique', 'ana'],
@@ -388,7 +405,7 @@ export function genererSvg(donnees, theme = 'clair') {
   <title id="titre">Brochage illustré du connecteur de bord de la STeaMi V1c</title>
   <desc id="desc">${echapper(description)}</desc>
   <defs>
-    <clipPath id="corps"><rect x="16" y="${Y0 - 2}" width="90" height="${hauteurContacts + 4}" rx="${RAYON_COIN}"/></clipPath>
+    <clipPath id="corps"><path d="${contour}"/></clipPath>
     <style>${css}
     </style>
   </defs>
@@ -402,7 +419,7 @@ export function genererSvg(donnees, theme = 'clair') {
   <path class="sep" d="M24 ${Y0 - 2} H${L - 24}"/>
 
   <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
-  <rect class="carte" x="16" y="${Y0 - 2}" width="90" height="${hauteurContacts + 4}" rx="${RAYON_COIN}"/>
+  <path class="carte" d="${contour}"/>
   <text class="carte-txt" transform="translate(44 ${centreCarte}) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
 
 ${rangees.join('\n')}
