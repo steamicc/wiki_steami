@@ -3,7 +3,11 @@ title: Premiers pas
 description: Brancher la carte STeaMi, choisir comment la programmer (blocs, MicroPython ou Arduino) et lancer un premier programme en cinq minutes.
 ---
 
-import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
+import { AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
+import ParcoursLangages from '@site/src/components/ParcoursLangages';
+import { codeMicroPython, codeArduino } from '@site/src/components/ParcoursLangages/exemples';
+import FigureCote from '@site/src/components/FigureCote';
+import Link from '@docusaurus/Link';
 
 export const etapes = [
 {
@@ -23,30 +27,33 @@ lien: '/docs/software/blocs/premier-essai',
 },
 ];
 
-export const cartesEssai = [
+export const parcoursEssai = [
 {
 titre: 'Blocs avec Vittascience',
+niveau: 'Débutant · Collège',
 texte:
-'Pour débuter dès le collège, sans rien installer : assembler des blocs dans le navigateur, tester dans le simulateur et voir le code Python à côté.',
-image: '/img/software/blocs/premier-programme.png',
-alt: 'Un programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour et la température, attendre 1 seconde',
+'Pour débuter sans rien installer : assembler des blocs dans le navigateur, tester dans le simulateur et voir le code Python à côté.',
 lien: '/docs/software/blocs/premier-essai',
+image: '/img/accueil/blocs-premier-programme.webp',
+alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
 },
 {
 titre: 'MicroPython',
+niveau: 'Intermédiaire · Lycée',
 texte:
 'Pour programmer en Python (lycée, études, projets) : lire un programme et le lancer directement depuis le wiki avec le bouton Essayer sur la carte.',
-image: '/img/software/micropython/accueil-micropython.png',
-alt: 'Un programme MicroPython qui importe Humidity, Pressure et Temperature de la bibliothèque steami, puis démarre les trois capteurs',
 lien: '/docs/software/micropython/premier-essai',
+code: codeMicroPython,
+langage: 'python',
 },
 {
 titre: 'Arduino (C++)',
+niveau: 'Avancé · Makers / C++',
 texte:
 'Pour les projets C++ et les makers : téléverser un premier exemple déjà compilé depuis le wiki, puis développer avec Arduino IDE, PlatformIO ou un Codespace.',
-image: '/img/software/arduino/accueil-arduino-ide.png',
-alt: 'Un croquis dans l’Arduino IDE, carte STeaMi Board choisie, qui fait clignoter la LED en rouge, vert puis bleu',
 lien: '/docs/software/arduino/premier-essai',
+code: codeArduino,
+langage: 'cpp',
 },
 ];
 
@@ -109,42 +116,52 @@ Windows et macOS n'ont besoin d'aucun pilote. Sous Linux, une règle `udev` (à 
 
 Les trois parcours ci-dessous réalisent la même première expérience : lire la température de la carte et l'afficher. Ils s'appuient sur les mêmes capteurs et le même écran rond — il est donc facile de commencer en blocs, puis de passer au Python ou au C++ par la suite.
 
-<AccueilCartes cartes={cartesEssai} />
+<ParcoursLangages parcours={parcoursEssai} />
 
-| Parcours                                                   | Idéal pour                     | Outil utilisé                                | Installation sur l'ordinateur |
-| ---------------------------------------------------------- | ------------------------------ | -------------------------------------------- | ----------------------------- |
-| [**Blocs**](./software/blocs/premier-essai.md)             | Collège, découverte, ateliers  | Navigateur (`vittascience.steami.cc`)        | Aucune                        |
-| [**MicroPython**](./software/micropython/premier-essai.md) | Lycée, initiation Python, ExAO | Navigateur (bouton **Essayer sur la carte**) | Aucune                        |
-| [**Arduino (C++)**](./software/arduino/premier-essai.md)   | Projets avancés, makers, C++   | Navigateur, Arduino IDE ou PlatformIO        | Aucune pour le premier essai  |
+- [**Blocs**](./software/blocs/premier-essai.md) : navigateur (`vittascience.steami.cc`), aucune installation. Idéal pour le collège, la découverte et les ateliers.
+- [**MicroPython**](./software/micropython/premier-essai.md) : navigateur (bouton **Essayer sur la carte**), aucune installation. Idéal pour le lycée, l'initiation à Python et l'ExAO.
+- [**Arduino (C++)**](./software/arduino/premier-essai.md) : navigateur, Arduino IDE ou PlatformIO, aucune installation pour le premier essai. Idéal pour les projets avancés, les makers et le C++.
 
 ## Essayer sans carte {#essayer-sans-carte}
 
-Le [simulateur de Vittascience](./software/blocs/outils/simulateur.md) exécute le programme directement dans le navigateur sur une carte dessinée à l'écran. Il fonctionne dans tous les navigateurs et permet de préparer une séance en classe ou de vérifier un programme avant de brancher la carte.
+<FigureCote
+image="/img/software/blocs/simulateur-carte-virtuelle.webp"
+alt="La carte STeaMi virtuelle du simulateur Vittascience, avec « Bonjour 20 °C » sur l'écran rond"
+largeur={265}
 
-![Le simulateur de Vittascience affichant la carte STeaMi avec « Bonjour 20 °C » à l'écran et le curseur du capteur de température](/img/software/blocs/outils-simulateur.png)
+>
 
-- **Tester immédiatement** : choisir sa révision de carte (V1c par défaut) et lancer le programme en un clic.
-- **Faire varier les capteurs** : déplacer le curseur de température, d'humidité, de distance ou de son pour observer la réaction de l'écran.
-- **Avancer pas à pas** : suivre quel bloc s'exécute et inspecter la valeur des variables.
+    <p>Le <Link to="/docs/software/blocs/outils/simulateur">simulateur de Vittascience</Link> exécute le programme directement dans le navigateur sur une carte dessinée à l'écran. Il fonctionne dans tous les navigateurs et permet de préparer une séance en classe ou de vérifier un programme avant de brancher la carte.</p>
+
+    <ul>
+      <li><strong>Tester immédiatement</strong> : choisir sa révision de carte (V1c par défaut) et lancer le programme en un clic.</li>
+      <li><strong>Faire varier les capteurs</strong> : déplacer le curseur de température, d'humidité, de distance ou de son pour observer la réaction de l'écran.</li>
+      <li><strong>Avancer pas à pas</strong> : suivre quel bloc s'exécute et inspecter la valeur des variables.</li>
+    </ul>
+
+</FigureCote>
 
 ## Repérer les éléments de la carte {#reperer-les-elements-de-la-carte}
 
-<div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center', margin: '1rem 0 1.5rem' }}>
-  <img
-    src="/img/software/carte-v1c-dessus.webp"
-    alt="Photo de la face avant d'une carte STeaMi V1c allumée avec des yeux souriants sur l'écran rond"
-    style={{ width: '200px', maxWidth: '100%', height: 'auto', flex: '0 0 auto', margin: '0 auto' }}
-  />
-  <div style={{ flex: '1 1 280px' }}>
+<FigureCote
+image="/img/hardware/steami-render.png"
+alt="Rendu de la face avant de la carte STeaMi : écran rond aux yeux souriants, croix directionnelle, boutons et connecteur doré"
+largeur={240}
+
+>
+
     <ul>
+
       <li><strong>En haut</strong> : le port USB (alimentation et programmation) et les voyants d'état.</li>
       <li><strong>Au centre</strong> : l'écran rond pour afficher mesures, textes, graphiques et visages.</li>
       <li><strong>Autour de l'écran</strong> : les capteurs intégrés (température, humidité, pression, distance, mouvement, boussole, microphone).</li>
       <li><strong>En bas</strong> : la croix directionnelle, les boutons <strong>Menu</strong>, <strong>A</strong> et <strong>B</strong>, la LED RGB, le buzzer et le connecteur doré compatible micro:bit.</li>
       <li><strong>À l'arrière</strong> : la batterie rechargeable par USB (une journée d'autonomie), le bouton <strong>Reset</strong> et les connecteurs d'extension I2C.</li>
     </ul>
-  </div>
-</div>
+
+</FigureCote>
+
+Une carte annotée de ces éléments est proposée dans la [Vue d'ensemble de la carte](./overview/index.md).
 
 ### Reconnaître sa version en un coup d'œil
 
