@@ -41,7 +41,7 @@ Sur cette page :
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -100,7 +100,7 @@ Les widgets et le texte placé à une position cardinale sont conçus pour l'éc
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque blanc plein et un petit carré blanc plein en bas à droite](/img/software/micropython/jumelles/ecran-formes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque jaune plein et un petit carré blanc plein en bas à droite](/img/software/micropython/jumelles/ecran-formes-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -236,7 +236,7 @@ Pour afficher une mesure sans calculer de coordonnées, `Screen` place elle-mêm
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Humidité en titre, 25.2 % au centre, une barre remplie au quart et BME280 en bas](/img/software/micropython/jumelles/ecran-humidite-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, 21.8 % au centre, une barre remplie au quart et BME280 en bas](/img/software/micropython/jumelles/ecran-humidite-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -263,7 +263,7 @@ Les widgets calculent leur place à partir de la taille de l'écran : le même a
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Temp en titre, TEMP au-dessus de 25.6 C, une barre remplie aux deux tiers](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Temp en titre, TEMP au-dessus de 28.8 C, une barre verte remplie aux trois quarts](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -295,7 +295,7 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 25.1 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 21.7 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -322,7 +322,7 @@ D'autres exemples utilisent ces widgets : [hello_world.py](./exemples/steami-scr
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Pression en titre, 1016 au-dessus d'un graphe gradué 950, 1k et 1050 avec une courbe plate, BME280 en bas](/img/software/micropython/jumelles/ecran-graphe-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Pression en titre, 1005 au-dessus d'un graphe gradué 950, 1k et 1050 avec une courbe plate, BME280 en bas](/img/software/micropython/jumelles/ecran-graphe-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -351,7 +351,7 @@ Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, a
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Menu en titre, Température surligné en gris avec une flèche, puis Humidité, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -378,7 +378,7 @@ Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1c.png)
+![Écran rond de 240 pixels d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -405,7 +405,7 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles vers 14 h 30](/img/software/micropython/jumelles/ecran-montre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cadran avec 12, 3, 6 et 9, les aiguilles à 14 h 30](/img/software/micropython/jumelles/ecran-montre-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -428,7 +428,7 @@ Le cap n'est juste qu'avec une carte tenue à plat et un magnétomètre calibré
 </Release>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : un visage souriant en gros carrés blancs, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un visage souriant en gros carrés gris clair, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1c.png)
 
 </Release>
 </ReleaseTabs>
