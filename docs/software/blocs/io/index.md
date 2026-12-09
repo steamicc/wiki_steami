@@ -42,12 +42,14 @@ ancres: ['pads-de-lexpandeur', 'les-pads-avec-le-driver-mcp23009e'],
 {
 titre: 'Broches du connecteur edge',
 texte: 'Sortie numérique, entrée numérique, entrée analogique et sortie PWM sur le connecteur edge.',
-image: '/img/diagrams/edge-connector.svg',
-alt: 'Schéma du connecteur edge de la carte STeaMi, avec le nom de chaque broche',
+image: '/img/software/io/broches-v1c.jpg',
+alt: 'Le connecteur edge de la carte STeaMi V1c : les cinq grandes pastilles percées et les contacts fins dorés, avec leurs noms imprimés au-dessus',
 lien: '/docs/software/blocs/io/broches',
 ancres: ['broches-du-connecteur-edge', 'sortie-numérique', 'entrée-numérique', 'entrée-analogique', 'sortie-pwm'],
 },
 ];
+
+<!-- cspell:ignore lexpandeur -->
 
 # Entrées et sorties en blocs
 
