@@ -1,9 +1,54 @@
 ---
 sidebar_position: 2
 title: Brochage et connecteurs
+description: Choisir le bon connecteur sur la carte STeaMi (micro:bit, pinces crocodile, Qwiic/STEMMA QT) et consulter le brochage complet.
 ---
 
+import TOCInline from '@theme/TOCInline';
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+export const cartesUsages = [
+{
+titre: 'Accessoires micro:bit et robots',
+texte: 'Glisser le connecteur doré en bas de la carte dans un robot (ex. KS4034F) ou une carte d’extension micro:bit.',
+image: '/img/diagrams/edge-connector.svg',
+alt: 'Schéma du connecteur de bord compatible micro:bit de la carte STeaMi',
+lien: '/docs/software/micropython/activites/robot-ks4034f',
+},
+{
+titre: 'Pinces crocodile, LED et servo',
+texte: 'Brancher sans soudure sur les anneaux 0, 1, 2, 3V, GND ou sur les pads autour de l’écran.',
+image: '/img/software/micropython/activites/led-blink-v1c.png',
+alt: 'Activité LED clignotante sur STeaMi',
+lien: '/docs/software/micropython/activites/led-et-servomoteur',
+},
+{
+titre: 'Capteurs I2C externes',
+texte: 'Connecter des capteurs sur les 2 ports I2C à l’arrière : Qwiic/STEMMA QT (V1c) ou JST PH (V1a/V1b).',
+image: '/img/diagrams/branchement-stemma-qwiic.svg',
+alt: 'Schéma de branchement d’un module externe sur le port I2C Qwiic/STEMMA QT',
+lien: '/docs/overview/pinout#connecteur-stemmaqwiic-i2c',
+},
+];
+
 # Brochage et connecteurs de la carte STeaMi
+
+La carte STeaMi peut piloter des accessoires externes sans soudure grâce à son connecteur de bord compatible **micro:bit**, ses anneaux pour **pinces crocodile** et ses deux ports **I2C** à l'arrière.
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+## Quel connecteur pour quel usage ?
+
+<AccueilCartes cartes={cartesUsages} />
+
+:::note Tension logique et différences de révision
+
+- Toutes les entrées/sorties fonctionnent en **3,3 V** (ne pas appliquer 5 V sur les broches GPIO).
+- Les deux ports I2C à l'arrière (`J3` et `J4`) sont au format **Qwiic / STEMMA QT** (JST SH, pas 1 mm) sur la **V1c**, et **JST PH** (pas 2 mm) sur les **V1a et V1b** (voir [Révisions de la carte](../hardware/revisions.md#connecteurs-i2c-externes-j3-j4)).
+
+:::
+
+Pour programmer directement les broches, pads et boutons : voir **Entrées et sorties** en [Blocs](../software/blocs/io.md), en [MicroPython](../software/micropython/io.md) ou en [Arduino](../software/arduino/io.md).
 
 ## Brochage général
 
@@ -94,3 +139,8 @@ Deux connecteurs JST 4 broches pour la connexion de capteurs externes via I2C : 
 | JTAG_SWDIO | STLINK_SWDIO | PA13          |
 | JTAG_NRST  | STLINK_NRST  | NRST          |
 | JTAG_SWCLK | STLINK_SWCLK | PA14          |
+
+## Voir aussi
+
+- [Brochage détaillé](../hardware/pin-mapping/index.md) : tables complètes des bus internes, boutons, alimentation et points de test.
+- [Vue d'ensemble](./index.md) et [Révisions de la carte](../hardware/revisions.md).
