@@ -72,6 +72,7 @@ Les cartes simulées n'ont pas de distance entre elles : la force du signal y va
 - **16 appareils au plus** : la carte retient 16 appareils. Dans une salle pleine d'appareils Bluetooth, les appareils sans nom sortent les premiers.
 - **3 secondes de silence** : un appareil muet depuis 3 s est oublié. Sa valeur et la force de son signal valent alors `None`, et il sort de la liste des appareils entendus.
 - **Pas de connexion** : les blocs Radio n'ouvrent pas de connexion GATT, et une annonce n'a pas d'accusé de réception. Une annonce perdue est remplacée par la suivante.
+- **Pas avec la liaison téléphone** : les blocs Radio et les blocs de la [liaison avec un téléphone](#liaison-avec-un-telephone) prennent chacun la main sur les événements Bluetooth de la carte. Un même programme utilise les uns ou les autres, pas les deux.
 
 ### Liaison avec un téléphone {#liaison-avec-un-telephone}
 
