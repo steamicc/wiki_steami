@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
-const atoutsCarte = ['Écran rond', '5 capteurs', '7 boutons', 'Bluetooth'];
+const atoutsCarte = ['Écran rond', 'Capteurs', '7 boutons', 'Bluetooth'];
 
 function IconePlay() {
   return (
@@ -24,185 +25,30 @@ function IconePlay() {
   );
 }
 
-function IconeInfo() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 16v-4" />
-      <path d="M12 8h.01" />
-    </svg>
-  );
-}
+const codeMicroPython = `while True:
+    ecran.clear()
+    ecran.title('Bonjour')
+    ecran.value(round(temp.read(), 1), '°C')
+    ecran.show()
+    time.sleep(1)`;
 
-function IconeOeil() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
-
-function IconePrise() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 22v-5" />
-      <path d="M9 8V2" />
-      <path d="M15 8V2" />
-      <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
-    </svg>
-  );
-}
-
-function VignetteBlocsCode() {
-  return (
-    <svg viewBox="0 0 156 88" fill="none" className={styles.svgUsage} aria-hidden="true">
-      <rect x="6" y="12" width="58" height="16" rx="4" fill="#f5a623" />
-      <rect x="14" y="34" width="50" height="16" rx="4" fill="#38bdf8" />
-      <rect x="14" y="56" width="42" height="16" rx="4" fill="#4ade80" />
-      <path
-        d="M72 44 L85 44 M81 39 L86 44 L81 49"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.55"
-      />
-      <rect
-        x="94"
-        y="12"
-        width="56"
-        height="64"
-        rx="6"
-        fill="var(--ifm-card-background-color)"
-        stroke="var(--ifm-color-emphasis-300)"
-        strokeWidth="1.5"
-      />
-      <rect x="103" y="23" width="26" height="4" rx="2" fill="#f5a623" />
-      <rect x="103" y="33" width="36" height="4" rx="2" fill="currentColor" opacity="0.45" />
-      <rect x="103" y="43" width="28" height="4" rx="2" fill="#38bdf8" />
-      <rect x="103" y="53" width="32" height="4" rx="2" fill="#4ade80" />
-      <rect x="103" y="63" width="20" height="4" rx="2" fill="currentColor" opacity="0.3" />
-    </svg>
-  );
-}
-
-function VignetteBle() {
-  return (
-    <svg viewBox="0 0 156 88" fill="none" className={styles.svgUsage} aria-hidden="true">
-      <circle
-        cx="38"
-        cy="44"
-        r="20"
-        fill="var(--ifm-card-background-color)"
-        stroke="#f5a623"
-        strokeWidth="2"
-      />
-      <circle
-        cx="118"
-        cy="44"
-        r="20"
-        fill="var(--ifm-card-background-color)"
-        stroke="#38bdf8"
-        strokeWidth="2"
-      />
-      <path
-        d="M68 37 C74 31 82 31 88 37"
-        stroke="#f5a623"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M63 44 C71 35 85 35 93 44"
-        stroke="#f5a623"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <path
-        d="M68 51 C74 57 82 57 88 51"
-        stroke="#38bdf8"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <circle cx="38" cy="44" r="5" fill="#f5a623" />
-      <circle cx="118" cy="44" r="5" fill="#38bdf8" />
-    </svg>
-  );
-}
-
-function VignetteClasse() {
-  return (
-    <svg viewBox="0 0 156 88" fill="none" className={styles.svgUsage} aria-hidden="true">
-      <rect
-        x="24"
-        y="14"
-        width="108"
-        height="60"
-        rx="8"
-        fill="var(--ifm-card-background-color)"
-        stroke="var(--ifm-color-emphasis-300)"
-        strokeWidth="1.5"
-      />
-      <line
-        x1="36"
-        y1="58"
-        x2="120"
-        y2="58"
-        stroke="var(--ifm-color-emphasis-300)"
-        strokeWidth="1.2"
-      />
-      <path
-        d="M40 54 L58 38 L76 46 L96 26 L114 34"
-        stroke="#f5a623"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="58" cy="38" r="3.5" fill="#f5a623" />
-      <circle cx="76" cy="46" r="3.5" fill="#f5a623" />
-      <circle cx="96" cy="26" r="3.5" fill="#f5a623" />
-    </svg>
-  );
-}
+const codeArduino = `void loop() {
+  ecran.clear();
+  ecran.title("Bonjour");
+  ecran.value(temp.read(), "°C");
+  ecran.show();
+  delay(1000);
+}`;
 
 const parcours = [
   {
     titre: 'Blocs avec Vittascience',
     niveau: 'Débutant · Collège',
     lien: '/docs/software/blocs/',
-    image: '/img/software/blocs/premier-programme.png',
-    alt: 'Un programme en blocs affichant le titre Bonjour et la température sur l’écran',
+    image: '/img/accueil/blocs-premier-programme.webp',
+    largeur: 989,
+    hauteur: 539,
+    alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
     description:
       'Assembler des blocs dans le navigateur sans rien installer, avec simulateur et code Python côte à côte.',
     liens: [
@@ -214,8 +60,8 @@ const parcours = [
     titre: 'MicroPython',
     niveau: 'Intermédiaire · Lycée',
     lien: '/docs/software/micropython/',
-    image: '/img/software/micropython/accueil-micropython.png',
-    alt: 'Un programme MicroPython qui lit les capteurs de température, humidité et pression de la carte',
+    code: codeMicroPython,
+    langage: 'python',
     description:
       'Écrire en Python et lancer les exemples du wiki directement sur la carte depuis le navigateur.',
     liens: [
@@ -227,8 +73,8 @@ const parcours = [
     titre: 'Arduino (C++)',
     niveau: 'Avancé · Makers / C++',
     lien: '/docs/software/arduino/',
-    image: '/img/software/arduino/accueil-arduino-ide.png',
-    alt: 'Un croquis Arduino dans l’Arduino IDE pour faire clignoter la LED RGB de la STeaMi',
+    code: codeArduino,
+    langage: 'cpp',
     description: 'Programmer en C++ depuis le wiki, avec Arduino IDE, PlatformIO ou un Codespace.',
     liens: [
       { titre: 'Premier essai', lien: '/docs/software/arduino/premier-essai' },
@@ -243,19 +89,21 @@ const usages = [
     lien: '/docs/software/blocs/capteurs/',
     description: 'Température, distance, boussole, son et graphiques sur l’écran rond.',
     image: '/img/software/micropython/jumelles/ecran-jauge-v1c.png',
-    alt: 'L’écran rond de la STeaMi affichant une jauge d’humidité',
+    alt: 'Écran rond de la STeaMi affichant une jauge d’humidité à 25,1 %',
   },
   {
     titre: 'Des blocs au code',
     lien: '/docs/software/blocs/avance',
     description: 'Suivre le passage des blocs visuels au code MicroPython.',
-    vignette: VignetteBlocsCode,
+    image: '/img/software/blocs/premier-programme-v1c.png',
+    alt: 'Écran rond de la STeaMi affichant le titre Bonjour et la température 25,2 °C, produits par le programme en blocs',
   },
   {
     titre: 'Communiquer en BLE',
     lien: '/docs/software/micropython/activites/bluetooth',
     description: 'Échanger des mesures entre cartes ou avec un smartphone.',
-    vignette: VignetteBle,
+    image: '/img/software/micropython/activites/ble-beacon-v1c.png',
+    alt: 'Écran rond de la STeaMi pendant l’activité BLE Beacon : la valeur 25,5 au centre et, en bas, le nom de la carte STeaMi-37DE avec Advertising',
   },
   {
     titre: 'Fiches de classe',
@@ -263,7 +111,8 @@ const usages = [
     externe: true,
     etiquette: 'Wiki@LAB',
     description: 'Expériences ExAO et séquences pédagogiques prêtes à l’emploi.',
-    vignette: VignetteClasse,
+    image: '/img/software/micropython/jumelles/ecran-graphe-v1c.png',
+    alt: 'Écran rond de la STeaMi affichant le graphe de la pression au cours du temps, avec 1016 en titre et BME280 en bas',
   },
 ];
 
@@ -271,20 +120,20 @@ const reperesCarte = [
   {
     titre: 'Découvrir la carte',
     lien: '/docs/overview/',
-    icone: IconeInfo,
     description: 'Repérer l’écran, les capteurs, les boutons et la batterie.',
+    visuel: 'haut',
   },
   {
     titre: 'Identifier sa version',
     lien: '/docs/hardware/revisions#identifier-sa-version',
-    icone: IconeOeil,
     description: 'Différencier V1a, V1b et V1c (port USB et écran).',
+    visuel: 'versions',
   },
   {
     titre: 'Brancher des accessoires',
     lien: '/docs/overview/pinout',
-    icone: IconePrise,
     description: 'Connecteur micro:bit, ports Qwiic/STEMMA QT et Jacdac.',
+    visuel: 'connecteur',
   },
 ];
 
@@ -296,7 +145,7 @@ const docTechnique = [
 ];
 
 function Presentation() {
-  const illustration = useBaseUrl('/img/hardware/steami-render.png');
+  const illustration = useBaseUrl('/img/accueil/carte-v1c-ecran-jauge.webp');
 
   return (
     <header className={styles.presentation}>
@@ -322,27 +171,44 @@ function Presentation() {
       <figure className={styles.visuelHero}>
         <img
           src={illustration}
-          width="600"
-          height="600"
-          alt="Illustration de la carte STeaMi avec des yeux souriants à l’écran"
+          width="617"
+          height="900"
+          alt="Carte STeaMi V1c vue de dessus : l’écran rond affiche une jauge d’humidité à 25,1 %"
           className={styles.illustration}
           fetchPriority="high"
         />
-        <figcaption className={styles.legendeCarte}>{atoutsCarte.join(' · ')}</figcaption>
+        <figcaption>
+          <ul className={styles.pastilles}>
+            {atoutsCarte.map((atout) => (
+              <li key={atout}>{atout}</li>
+            ))}
+          </ul>
+        </figcaption>
       </figure>
     </header>
   );
 }
 
 function CarteParcours({ item }) {
-  const image = useBaseUrl(item.image);
+  const image = useBaseUrl(item.image || '');
 
   return (
     <article className={styles.carteParcours}>
+      <div className={item.code ? styles.cadreCode : styles.cadreImage}>
+        {item.code ? (
+          <CodeBlock language={item.langage}>{item.code}</CodeBlock>
+        ) : (
+          <img
+            src={image}
+            width={item.largeur}
+            height={item.hauteur}
+            alt={item.alt}
+            className={styles.imageCarte}
+            loading="lazy"
+          />
+        )}
+      </div>
       <Link to={item.lien} className={styles.lienCarteParcours}>
-        <span className={styles.cadreImage}>
-          <img src={image} alt={item.alt} className={styles.imageCarte} loading="lazy" />
-        </span>
         <span className={styles.corpsParcours}>
           <span className={styles.enteteParcours}>
             <span className={styles.titreCarte}>{item.titre}</span>
@@ -364,19 +230,21 @@ function CarteParcours({ item }) {
 }
 
 function CarteUsage({ item }) {
-  const Vignette = item.vignette;
-  const image = useBaseUrl(item.image || '');
+  const image = useBaseUrl(item.image);
   const propsLien = item.externe ? { href: item.lien } : { to: item.lien };
 
   return (
     <li>
       <Link {...propsLien} className={styles.carteUsage}>
         <span className={styles.cadreUsage}>
-          {item.image ? (
-            <img src={image} alt={item.alt} className={styles.photoRonde} loading="lazy" />
-          ) : (
-            <Vignette />
-          )}
+          <img
+            src={image}
+            width="480"
+            height="480"
+            alt={item.alt}
+            className={styles.ecranRond}
+            loading="lazy"
+          />
         </span>
         <span className={styles.corpsUsage}>
           <span className={styles.enteteUsage}>
@@ -392,15 +260,64 @@ function CarteUsage({ item }) {
   );
 }
 
-function CarteRepere({ item }) {
-  const Icone = item.icone;
+function VisuelRepere({ type }) {
+  const dessus = useBaseUrl('/img/software/carte-v1c-dessus.webp');
+  const v1b = useBaseUrl('/img/accueil/carte-v1b-haut.webp');
+  const v1c = useBaseUrl('/img/accueil/carte-v1c-haut.webp');
 
+  if (type === 'versions') {
+    return (
+      <span className={styles.cadreRepere}>
+        <span className={styles.versions}>
+          <span className={styles.version}>
+            <img
+              src={v1b}
+              width="360"
+              height="329"
+              alt="Partie ronde d’une carte STeaMi V1b vue de dessus, écran éteint"
+              loading="lazy"
+            />
+            <span className={styles.etiquetteVersion}>V1b</span>
+          </span>
+          <span className={styles.version}>
+            <img
+              src={v1c}
+              width="360"
+              height="325"
+              alt="Partie ronde d’une carte STeaMi V1c vue de dessus, écran éteint"
+              loading="lazy"
+            />
+            <span className={styles.etiquetteVersion}>V1c</span>
+          </span>
+        </span>
+      </span>
+    );
+  }
+
+  const haut = type === 'haut';
+  return (
+    <span className={styles.cadreRepere}>
+      <img
+        src={dessus}
+        width="617"
+        height="900"
+        alt={
+          haut
+            ? 'Partie ronde d’une carte STeaMi V1c vue de dessus, avec l’écran, les plots et les capteurs'
+            : 'Bas d’une carte STeaMi V1c vue de dessus : boutons, LED RVB et connecteur doré de type micro:bit'
+        }
+        className={haut ? styles.photoHaut : styles.photoBas}
+        loading="lazy"
+      />
+    </span>
+  );
+}
+
+function CarteRepere({ item }) {
   return (
     <li>
       <Link to={item.lien} className={styles.carteRepere}>
-        <span className={styles.iconeRepere} aria-hidden="true">
-          <Icone />
-        </span>
+        <VisuelRepere type={item.visuel} />
         <span className={styles.contenuRepere}>
           <span className={styles.titreCarte}>
             {item.titre} <span aria-hidden="true">→</span>
