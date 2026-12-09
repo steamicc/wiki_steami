@@ -135,32 +135,19 @@ Le point de test TP45 (feuille FP12) n'est pas une interruption : il est relié 
 
 ## Expandeur GPIO (MCP23009)
 
-| Signal       | Pin STM32WB55 | Test Point |
-| ------------ | ------------- | ---------- |
-| RST_EXPANDER | PB1           | TP18       |
-| INT_EXPANDER | PB0           | TP19       |
+Les signaux RST_EXPANDER et INT_EXPANDER sont décrits dans la section [Expandeur GPIO : MCP23009](../main-components/buttons-audio.md#expandeur-gpio--mcp23009) de la page Boutons et buzzer. Leurs points de test (TP18, TP19) sont dans les [Points de test](./test-points.md).
 
 ## Microphone
 
-| Signal              | Pin STM32WB55 |
-| ------------------- | ------------- |
-| MICRO_DATA (MIC_IN) | PA10          |
-| MICRO_CLK (MIC_CLK) | PA3           |
+Les signaux MIC_IN et MIC_CLK sont décrits sur la page du [microphone IMP34DT05](../main-components/sensors/imp34dt05.md).
 
 ## Buzzer
 
-| Signal               | Pin STM32WB55 | Test Point |
-| -------------------- | ------------- | ---------- |
-| BEEPER_OUT (SPEAKER) | PA11          | TP70       |
+Le signal BEEPER_OUT est décrit dans la section [Buzzer](../main-components/buttons-audio.md#buzzer) de la page Boutons et buzzer. Son point de test (TP70) est dans les [Points de test](./test-points.md).
 
 ## Communication série (STM32WB55 - STM32F103)
 
-Le net `T_UART2` du schéma correspond au périphérique LPUART1 du STM32WB55 et à l'USART2 du STM32F103 (PA2/PA3). Cette liaison porte la console série : REPL MicroPython et `Serial` en Arduino.
-
-| Signal                 | Pin STM32WB55 | Test Point |
-| ---------------------- | ------------- | ---------- |
-| T_UART2_TX (SERIAL_TX) | PB11          | TP44       |
-| T_UART2_RX (SERIAL_RX) | PB10          | TP43       |
+La liaison série (net `T_UART2`) porte la console série : REPL MicroPython et `Serial` en Arduino. Ses signaux et ses broches sont décrits dans la section [La console série ne sort pas sur le connecteur](../main-components/connectors/edge-connector.md#la-console-série-ne-sort-pas-sur-le-connecteur) de la page du connecteur edge. Les points de test TP43 et TP44 sont dans les [Points de test](./test-points.md).
 
 ## Contrôle alimentation STLink
 
