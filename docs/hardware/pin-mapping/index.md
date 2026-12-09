@@ -1,11 +1,11 @@
 ---
 sidebar_position: 2
-title: 'Pin Mapping'
+title: Brochage détaillé
 ---
 
-# Pin Mapping
+# Brochage détaillé
 
-Cette section présente le mapping complet des broches de la carte STeaMi. Les broches sont regroupées par fonction pour faciliter la consultation.
+Cette section donne les correspondances entre les broches de la carte STeaMi et leurs fonctions. Pour repérer les connecteurs sur la carte, voir [Brochage et connecteurs](../../overview/pinout.md).
 
 ## Sommaire
 

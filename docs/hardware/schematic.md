@@ -41,7 +41,7 @@ Les fichiers de conception de la carte sont publiés sur GitHub :
 
 - [steamicc/steami-reference-design](https://github.com/steamicc/steami-reference-design)
 
-Il contient un dossier par release :
+Les [choix de conception et leurs exigences](../design/index.md) sont documentés par bloc fonctionnel. Le dépôt contient un dossier par révision :
 
 - [`V1c-IndC/`](https://github.com/steamicc/steami-reference-design/tree/main/V1c-IndC) : schéma PDF, nomenclature, placement des composants, plan d'assemblage ([STE01-CarteEducation-Assemblage-VerC.PDF](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Assembly/STE01-CarteEducation-Assemblage-VerC.PDF)), vue 3D ([STE01-Carte-Education-indC.pdf](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/3D/STE01-Carte-Education-indC.pdf)) et modèle STEP ;
 - [`V1b-IndB1/`](https://github.com/steamicc/steami-reference-design/tree/main/V1b-IndB1) : sources Altium (`.SchDoc`, `.PcbDoc`), fichiers de fabrication (Gerber, perçage, placement), schéma PDF, nomenclature, plan d'assemblage, vue 3D et modèle STEP ;

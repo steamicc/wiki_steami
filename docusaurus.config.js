@@ -33,6 +33,15 @@ const config = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
+          async sidebarItemsGenerator(args) {
+            const items = await args.defaultSidebarItemsGenerator(args);
+            const { dirName } = args.item;
+            if (dirName === 'design' || dirName === 'manufacturing') {
+              // La page d'index est déjà le lien de la rubrique dans Matériel.
+              return items.filter((item) => item.type !== 'doc' || item.id !== `${dirName}/index`);
+            }
+            return items;
+          },
           editUrl: 'https://github.com/steamicc/wiki_steami/edit/main/',
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
@@ -77,34 +86,22 @@ const config = {
         },
         items: [
           {
-            type: 'docSidebar',
-            sidebarId: 'overviewSidebar',
+            type: 'doc',
+            docId: 'premiers-pas',
             position: 'left',
-            label: "📋 Vue d'ensemble",
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'hardwareSidebar',
-            position: 'left',
-            label: '🔌 Hardware',
+            label: 'Premiers pas',
           },
           {
             type: 'docSidebar',
             sidebarId: 'softwareSidebar',
             position: 'left',
-            label: '💻 Programmation',
+            label: 'Programmation',
           },
           {
             type: 'docSidebar',
-            sidebarId: 'designSidebar',
+            sidebarId: 'hardwareSidebar',
             position: 'left',
-            label: '🏗️ Conception',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'manufacturingSidebar',
-            position: 'left',
-            label: '🏭 Fabrication',
+            label: 'Matériel',
           },
           {
             href: 'https://steami.cc',

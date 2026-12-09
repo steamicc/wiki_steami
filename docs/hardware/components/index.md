@@ -1,9 +1,9 @@
 ---
 sidebar_position: 4
-title: 'BOM complète'
+title: Nomenclature des composants
 ---
 
-# Bill of Materials (BOM)
+# Nomenclature des composants (BOM)
 
 Liste complète de tous les composants de la carte STeaMi, regroupés par catégorie. La nomenclature B1 contient 98 références distinctes (99 lignes, la ligne R90/R101 apparaissant à la fois dans la section montée et dans la section non câblée).
 

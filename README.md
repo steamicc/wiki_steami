@@ -6,15 +6,11 @@ Documentation technique de la carte **STeaMi**, une carte éducative IoT basée 
 
 ## Contenu
 
-Le wiki couvre 5 sections :
-
-| Section            | Description                                                   |
-| ------------------ | ------------------------------------------------------------- |
-| **Vue d'ensemble** | Architecture générale, pinout                                 |
-| **Hardware**       | Blocs fonctionnels (MCU, capteurs, alimentation, audio, etc.) |
-| **Pin Mapping**    | Correspondance broches physiques ↔ fonctions                  |
-| **Composants**     | BOM détaillée (CI, passifs, connecteurs, LEDs, etc.)          |
-| **Requirements**   | Exigences fonctionnelles, environnementales et physiques      |
+| Section                                     | Description                                                                              |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [**Premiers pas**](docs/premiers-pas.md)    | Choisir un parcours et lancer un premier programme sur la carte ou dans le simulateur.   |
+| [**Programmation**](docs/software/index.md) | Guides, exemples et activités en blocs, en MicroPython et en Arduino.                    |
+| [**Matériel**](docs/overview/index.md)      | Vue d'ensemble, brochage, composants, schémas, conception, fabrication et qualification. |
 
 ## Développement local
 

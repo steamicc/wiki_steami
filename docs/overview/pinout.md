@@ -1,15 +1,15 @@
 ---
 sidebar_position: 2
-title: 'Pinout'
+title: Brochage et connecteurs
 ---
 
-# Pinout de la carte STeaMi
+# Brochage et connecteurs de la carte STeaMi
 
 ## Brochage général
 
 Le diagramme suivant présente l'ensemble des broches de la carte STeaMi, incluant le connecteur edge (compatible micro:bit), les pads crocodile, le connecteur STEMMA/Qwiic et le port JTAG.
 
-![Pinout STeaMi](/img/pinout/pinout_steami.svg)
+![Brochage de la carte STeaMi](/img/pinout/pinout_steami.svg)
 
 ## Connecteurs
 

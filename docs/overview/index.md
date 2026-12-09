@@ -35,7 +35,7 @@ La carte STeaMi repose sur deux microcontrôleurs :
 
 <DiagrammeCliquable src="/img/diagrams/architecture-v1c.svg" width={800} height={1232} alt="Schéma bloc de la STeaMi V1c : STM32WB55RG relié à l'écran GC9A01 en SPI1, aux LED, aux boutons, au buzzer, au micro IMP34DT05 et, par le bus I2C1, aux capteurs ISM330DLC, LIS2MDL, VL53L1X et BME280, à la jauge BQ27441 et à l'expandeur MCP23009 ; STM32F103 DAPLink relié à l'USB-C, à la flash W25Q64 et au port SWD J8 ; chaîne d'alimentation BQ24075, DIO7003, TPS63000, LD3985 et AP3015" />
 
-Ce schéma bloc représente la V1c. Celui de la V1b, commun à la V1a, se trouve dans l'onglet correspondant de la page [Hardware](../hardware/#schéma-bloc) ; les différences entre releases sont détaillées dans [Révisions de la carte](../hardware/revisions).
+Ce schéma bloc représente la V1c. Celui de la V1b, commun à la V1a, se trouve dans l'onglet correspondant de la page [Architecture et caractéristiques](../hardware/#schéma-bloc). Les différences entre révisions sont détaillées dans [Révisions de la carte](../hardware/revisions).
 
 ## Blocs fonctionnels
 
@@ -59,9 +59,10 @@ Ce schéma bloc représente la V1c. Celui de la V1b, commun à la V1a, se trouve
 
 ## Liens utiles
 
-- [Pinout de la carte](./pinout)
-- [Hardware](../hardware/)
-- [Pin Mapping](../hardware/pin-mapping/)
-- [Composants (BOM)](../hardware/components/)
+- [Brochage et connecteurs](./pinout)
+- [Architecture et caractéristiques](../hardware/)
+- [Brochage détaillé](../hardware/pin-mapping/)
+- [Nomenclature des composants](../hardware/components/)
 - [Conception et exigences](../design/)
-- [Schémas](https://github.com/steamicc/steami-reference-design)
+- [Fabrication et qualification](../manufacturing/index.md)
+- [Schémas](../hardware/schematic.md)
