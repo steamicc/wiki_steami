@@ -138,11 +138,15 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 
 <AccueilEtapes etapes={etapes} />
 
-Aussi dans la section : [Reconnaître la carte](./carte) (V1a, V1b ou V1c), [Activités](./activites/) (calibrer les capteurs) et [Stockage](./stockage) (le fichier du disque USB).
-
 ## Mesurer, afficher, réagir
 
 <AccueilGalerie photos={photos} />
+
+## Les autres pages de la section
+
+- [Reconnaître la carte](./carte) : écrire un seul programme pour les V1a, V1b et V1c, qui n'ont pas tout à fait les mêmes capteurs.
+- [Activités](./activites/) : calibrer les capteurs en classe, en comparant leurs mesures à une référence.
+- [Stockage](./stockage) : enregistrer des mesures dans un fichier, puis l'ouvrir sur l'ordinateur.
 
 ## Voir aussi
 

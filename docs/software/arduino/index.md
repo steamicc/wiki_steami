@@ -138,11 +138,20 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 
 <AccueilEtapes etapes={etapes} />
 
-Aussi dans la section : [Programmer sans installation](./outils/codespace) (un GitHub Codespace dans le navigateur), [Reconnaître la carte](./carte) (V1a, V1b ou V1c), [Communication](./communication) (Bluetooth, I2C, SPI, UART), [Stockage](./stockage) (disque USB, configuration), [Éditeurs et outils](./outils/) (Arduino IDE, PlatformIO), [Mémoire, timers et veille](./avance), [Conventions API des drivers](./conventions) et [Développer les drivers](./contribuer).
-
 ## Mesurer, afficher, réagir
 
 <AccueilGalerie photos={photos} />
+
+## Les autres pages de la section
+
+- [Programmer sans installation](./outils/codespace) : compiler et téléverser un croquis depuis le navigateur, avec un GitHub Codespace.
+- [Reconnaître la carte](./carte) : savoir si le croquis tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
+- [Communication](./communication) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
+- [Stockage](./stockage) : garder des données dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
+- [Éditeurs et outils](./outils/) : écrire un croquis et le téléverser avec l'Arduino IDE, PlatformIO ou un Codespace.
+- [Mémoire, timers et veille](./avance) : ce qui sert quand un croquis grossit.
+- [Conventions API des drivers](./conventions) : les règles de nommage communes aux drivers, reprises de MicroPython.
+- [Développer les drivers](./contribuer) : modifier les drivers ou en écrire de nouveaux, avec PlatformIO.
 
 ## Voir aussi
 
