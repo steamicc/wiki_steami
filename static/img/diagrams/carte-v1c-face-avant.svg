@@ -22,6 +22,13 @@
 <circle cx="290" cy="58" r="6" fill="#d2a8ff"/><text class="leg" x="302" y="63">Connecteurs</text>
 <text class="leg" x="976" y="63" text-anchor="end">Chaque étiquette ouvre sa page.</text>
 <g transform="translate(0 -40)">
+<!-- port USB-C, sous la carte : seul le bout qui dépasse du bord est visible -->
+<g transform="translate(448 135) rotate(-14) translate(0 6)">
+<rect x="-30" y="-22" width="60" height="42" rx="7" fill="#c9cdd3" stroke="#8b9096" stroke-width="1.5"/>
+<rect x="-26" y="-18" width="52" height="5" rx="2.5" fill="#dfe2e6"/>
+<path d="M-24 -6 H24" stroke="#9ea3aa" stroke-width="1.4"/>
+<rect x="-14" y="-3" width="8" height="4" rx="1" fill="#a4a9b0"/><rect x="6" y="-3" width="8" height="4" rx="1" fill="#a4a9b0"/>
+</g>
 <g transform="translate(200 125) scale(1)">
 <mask id="percages-avant"><rect x="-10" y="-10" width="620" height="620" fill="white"/><circle cx="197.85" cy="52.04" r="3.50" fill="black"/><circle cx="398.90" cy="52.47" r="3.38" fill="black"/><circle cx="167.95" cy="75.01" r="3.44" fill="black"/><circle cx="428.28" cy="76.04" r="3.40" fill="black"/><circle cx="143.14" cy="103.11" r="3.40" fill="black"/><circle cx="453.10" cy="104.21" r="3.35" fill="black"/><circle cx="123.95" cy="135.80" r="3.35" fill="black"/><circle cx="472.87" cy="136.43" r="3.32" fill="black"/><circle cx="146.41" cy="553.46" r="12.94" fill="black"/><circle cx="218.44" cy="553.96" r="12.88" fill="black"/><circle cx="298.42" cy="553.94" r="12.88" fill="black"/><circle cx="378.63" cy="553.93" r="12.92" fill="black"/><circle cx="449.59" cy="554.49" r="12.95" fill="black"/></mask>
 <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"><g><g mask="url(#percages-avant)">
@@ -56,7 +63,6 @@
 <text x="449.59" y="581.44" font-size="16" font-weight="800" fill="#1a1a1a" text-anchor="middle" dominant-baseline="central">GND</text>
 </g>
 </g>
-<g transform="translate(448 135) rotate(-14)"><rect x="-32" y="-12" width="64" height="24" rx="11" fill="#c9cdd2" stroke="#8b9096" stroke-width="1.5"/><rect x="-24" y="-5" width="48" height="10" rx="5" fill="#2a2d31"/><rect x="-18" y="-1.5" width="36" height="3" rx="1.5" fill="#8b9096"/></g>
 <g><circle cx="339.5" cy="543" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="339.5" cy="553" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="339.5" cy="563" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="339.5" cy="573" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="339.5" cy="583" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="348.5" cy="543" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="348.5" cy="553" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="348.5" cy="563" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="348.5" cy="573" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/><circle cx="348.5" cy="583" r="3.2" fill="#d4af37" stroke="#7a6410" stroke-width="1"/></g>
 <a class="a" href="../../docs/hardware/pin-mapping/external-connectors#connecteur-usb" target="_top"><title>Port USB-C</title><path class="trait" stroke="#d2a8ff" d="M235 141 L436 133"/><circle cx="436" cy="133" r="9" class="cible" stroke="#d2a8ff"/><circle cx="436" cy="133" r="2.5" fill="#d2a8ff"/><rect class="pill" x="10" y="126" width="225" height="30" rx="15" stroke="#d2a8ff"/><circle cx="26" cy="141" r="5" fill="#d2a8ff"/><text class="t" x="38" y="146">Port USB-C</text></a>
 <a class="a" href="../../docs/hardware/main-components/connectors/crocodile-pads" target="_top"><title>Pastilles crocodile</title><path class="trait" stroke="#d2a8ff" d="M235 225 L350 225"/><circle cx="350" cy="225" r="9" class="cible" stroke="#d2a8ff"/><circle cx="350" cy="225" r="2.5" fill="#d2a8ff"/><rect class="pill" x="10" y="210" width="225" height="30" rx="15" stroke="#d2a8ff"/><circle cx="26" cy="225" r="5" fill="#d2a8ff"/><text class="t" x="38" y="230">Pastilles crocodile</text></a>
