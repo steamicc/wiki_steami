@@ -51,7 +51,7 @@ Si la carte n'a pas encore MicroPython, ou une version ancienne, le site propose
 
 La console affiche « Programme python envoyé avec succès dans la carte ! », puis l'écran de la carte montre la température :
 
-![Photo de l'écran rond d'une V1c : Bonjour en haut, 25.2 °C au centre](/img/software/blocs/premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.png)
 
 ## 4. Lire la console
 

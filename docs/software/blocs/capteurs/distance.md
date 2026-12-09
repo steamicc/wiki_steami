@@ -18,9 +18,9 @@ Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle m
 
 <Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes" />
 
-Avec un objet à 16 cm du capteur :
+Avec un objet devant le capteur :
 
-![Photo de l'écran rond d'une V1c : Distance en titre, 160 mm au centre](/img/software/blocs/distance-mesure-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Distance en titre, 128 mm au centre](/img/software/blocs/distance-mesure-v1c.png)
 
 La console écrit une mesure tous les cinquièmes de seconde, à quelques millimètres près :
 

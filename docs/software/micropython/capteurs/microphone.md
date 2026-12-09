@@ -110,7 +110,7 @@ Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous 
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Sound level en titre, une jauge en arc de 30 à 100, 56.8 dB au centre, IMP34DT05 en bas](/img/software/micropython/jumelles/microphone-sound-level-demo-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Sound level en titre, une jauge en arc de 30 à 100, 62.5 dB au centre, IMP34DT05 en bas](/img/software/micropython/jumelles/microphone-sound-level-demo-v1c.png)
 
 </Release>
 </ReleaseTabs>
