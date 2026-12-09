@@ -5,7 +5,7 @@
   <title id="titre">Brochage illustré du connecteur de bord de la STeaMi V1c</title>
   <desc id="desc">Les 25 contacts du connecteur de bord de la STeaMi V1c dans l'ordre physique, de gauche à droite sur la face avant : P3, P0, P4, P5, P6, P7, P1, P8, P9, P10, P11, P12, P2, P13, P14, P15, P16, 3V3, 3V3 (anneau), 3V3, P19, P20, GND, GND (anneau), GND. Anneaux pour pince crocodile : P0, P1, P2, 3V3, GND. Brochage identique sur V1a, V1b et V1c.</desc>
   <defs>
-    <clipPath id="corps"><path d="M52 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L52 1010 A36 36 0 0 1 16 974 L16 162 A36 36 0 0 1 52 126 Z"/></clipPath>
+    <clipPath id="corps"><path d="M16 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L16 1010 Z"/></clipPath>
     <style>
     .fond { fill: #ffffff; stroke: #d0d7de; }
     .zebre { fill: #f6f8fa; }
@@ -42,7 +42,7 @@
   <path class="sep" d="M24 126 H536"/>
 
   <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
-  <path class="carte" d="M52 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L52 1010 A36 36 0 0 1 16 974 L16 162 A36 36 0 0 1 52 126 Z"/>
+  <path class="carte" d="M16 126 L70 126 A36 36 0 0 1 106 162 L106 180 A6 6 0 0 0 106 192 L106 356 A6 6 0 0 0 106 368 L106 562 A6 6 0 0 0 106 574 L106 768 A6 6 0 0 0 106 780 L106 944 A6 6 0 0 0 106 956 L106 974 A36 36 0 0 1 70 1010 L16 1010 Z"/>
   <text class="carte-txt" transform="translate(44 465) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
 
   <g>
@@ -56,7 +56,7 @@
     <text class="mcu" x="540" y="148" text-anchor="end">PA2</text>
   </g>
   <g>
-    <rect class="f-ana" x="112" y="160" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <path class="f-ana" d="M112 160 H544 A8 8 0 0 1 552 168 V204 A8 8 0 0 1 544 212 H112 Z" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 161 L46 161 A25 25 0 0 0 46 211 L112 211 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="46" cy="186" r="18"/>
     <text class="nom" x="124" y="193">P0</text>
@@ -105,7 +105,7 @@
     <text class="mcu" x="540" y="324" text-anchor="end">PA9</text>
   </g>
   <g>
-    <rect class="f-ana" x="112" y="336" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <path class="f-ana" d="M112 336 H544 A8 8 0 0 1 552 344 V380 A8 8 0 0 1 544 388 H112 Z" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 337 L46 337 A25 25 0 0 0 46 387 L112 387 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="46" cy="362" r="18"/>
     <text class="nom" x="124" y="369">P1</text>
@@ -163,7 +163,7 @@
     <text class="mcu" x="540" y="530" text-anchor="end">PC6</text>
   </g>
   <g>
-    <rect class="f-ana" x="112" y="542" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <path class="f-ana" d="M112 542 H544 A8 8 0 0 1 552 550 V586 A8 8 0 0 1 544 594 H112 Z" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 543 L46 543 A25 25 0 0 0 46 593 L112 593 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="46" cy="568" r="18"/>
     <text class="nom" x="124" y="575">P2</text>
@@ -218,7 +218,7 @@
     <text class="puce-txt t-pwr" x="268.5" y="736" text-anchor="middle">Alimentation 3,3 V</text>
   </g>
   <g>
-    <rect class="f-pwr" x="112" y="748" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <path class="f-pwr" d="M112 748 H544 A8 8 0 0 1 552 756 V792 A8 8 0 0 1 544 800 H112 Z" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 749 L46 749 A25 25 0 0 0 46 799 L112 799 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="46" cy="774" r="18"/>
     <text class="nom" x="124" y="781">3V3</text>
@@ -260,7 +260,7 @@
     <text class="puce-txt t-gnd" x="219" y="912" text-anchor="middle">Masse</text>
   </g>
   <g>
-    <rect class="f-gnd" x="112" y="924" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <path class="f-gnd" d="M112 924 H544 A8 8 0 0 1 552 932 V968 A8 8 0 0 1 544 976 H112 Z" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 925 L46 925 A25 25 0 0 0 46 975 L112 975 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="46" cy="950" r="18"/>
     <text class="nom" x="124" y="957">GND</text>

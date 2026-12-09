@@ -322,7 +322,8 @@ export function genererSvg(donnees, theme = 'clair') {
       );
     if (anneau)
       parts.push(
-        `<rect class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" x="${BORD + 6}" y="${gy + 2}" width="${L - BORD - 6 - 8}" height="${h - 4}" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>`,
+        // Cadre de la rangée : coins carrés côté carte, arrondis de l'autre côté.
+        `<path class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" d="M${BORD + 6} ${gy + 2} H${L - 16} A8 8 0 0 1 ${L - 8} ${gy + 10} V${gy + h - 10} A8 8 0 0 1 ${L - 16} ${gy + h - 2} H${BORD + 6} Z" fill-opacity="0.35" stroke-opacity="0.9"/>`,
       );
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
@@ -370,7 +371,8 @@ export function genererSvg(donnees, theme = 'clair') {
   const anneaux = geo.filter((g) => g.anneau);
   const centreCarte = (anneaux[1].y + anneaux[1].h + anneaux[2].y) / 2;
 
-  // Contour du corps : rectangle aux coins arrondis, avec une encoche en demi-cercle dans le
+  // Contour du corps : la carte continue à gauche (coins carrés) ; ses coins sont arrondis
+  // du côté du bord, où sont les contacts, avec une encoche en demi-cercle dans le
   // bord de la carte au milieu de chaque gros anneau, comme sur le circuit.
   const ENCOCHE = 6;
   const bx0 = 16;
@@ -383,9 +385,8 @@ export function genererSvg(donnees, theme = 'clair') {
     .map((cy) => `L${bx1} ${cy - ENCOCHE} A${ENCOCHE} ${ENCOCHE} 0 0 0 ${bx1} ${cy + ENCOCHE}`)
     .join(' ');
   const contour =
-    `M${bx0 + r} ${by0} L${bx1 - r} ${by0} A${r} ${r} 0 0 1 ${bx1} ${by0 + r} ${bord} ` +
-    `L${bx1} ${by1 - r} A${r} ${r} 0 0 1 ${bx1 - r} ${by1} L${bx0 + r} ${by1} ` +
-    `A${r} ${r} 0 0 1 ${bx0} ${by1 - r} L${bx0} ${by0 + r} A${r} ${r} 0 0 1 ${bx0 + r} ${by0} Z`;
+    `M${bx0} ${by0} L${bx1 - r} ${by0} A${r} ${r} 0 0 1 ${bx1} ${by0 + r} ${bord} ` +
+    `L${bx1} ${by1 - r} A${r} ${r} 0 0 1 ${bx1 - r} ${by1} L${bx0} ${by1} Z`;
 
   // Légende
   const leg = [
