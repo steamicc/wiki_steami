@@ -69,7 +69,7 @@ Les blocs de la zone sont dans **Entrées/Sorties › STeaMi** :
 
 Ce programme écrit dans la console le nom de la carte, puis, pour la boussole, l'accéléromètre et le microphone, si un étalonnage est enregistré. Il ne modifie rien :
 
-<Blocs sample="stockage/lire-configuration" alt="Programme en blocs : écrire dans la console Nom : suivi du nom de la carte STeaMi, puis Boussole :, Accéléromètre : et Micro : suivis de étalonnage enregistré pour la boussole et le magnétomètre, l'accéléromètre et le microphone" />
+<Blocs sample="stockage/lire-configuration" alt="Programme en blocs : au démarrage, écrire dans la console Nom : suivi du nom de la carte STeaMi, puis Boussole :, Accéléromètre : et Micro : suivis de étalonnage enregistré pour la boussole et le magnétomètre, l'accéléromètre et le microphone" />
 
 Sur une carte sans nom ni étalonnage, la console affiche un nom vide et `False` trois fois. **étalonnage enregistré** dit seulement si la zone garde un étalonnage : les blocs des capteurs l'appliquent d'eux-mêmes (voir [Une calibration appliquée sans rien faire](#une-calibration-appliquée-sans-rien-faire)).
 

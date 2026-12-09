@@ -221,6 +221,12 @@
     "empreinte": "1b4fd8aab09b28a9f5f36caed1e4bbd49e40b1af912762f8d63ec17d96f7e378",
     "interfaces": "b34e1b8c626f45fdb3a3910c73c1abf0f4915773"
   },
+  "communication/ble-temperature": {
+    "page": "software/blocs/communication/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ebbd9058b9c5808b1d2611851a726b750748ab9a433ad3ac0edf24a0e8c9c2df",
+    "interfaces": "b34e1b8c626f45fdb3a3910c73c1abf0f4915773"
+  },
   "communication/ble-voisins": {
     "page": "software/blocs/communication/bluetooth.md",
     "source": "main-vittascience.py",
@@ -399,6 +405,12 @@
     "page": "software/blocs/capteurs/mouvement.md",
     "source": "main-vittascience.py",
     "empreinte": "183905ba558fc90a85580869508b0b7b36910e041acc4c1e06a257d2dfb94374",
+    "interfaces": "b34e1b8c626f45fdb3a3910c73c1abf0f4915773"
+  },
+  "stockage/lire-configuration": {
+    "page": "software/blocs/stockage.md",
+    "source": "main-vittascience.py",
+    "empreinte": "a2f17ef717ffe8e4fca684e506bba77de2ad76b3dc41088621c4adbbe1e65f98",
     "interfaces": "b34e1b8c626f45fdb3a3910c73c1abf0f4915773"
   },
   "stockage/usb": {

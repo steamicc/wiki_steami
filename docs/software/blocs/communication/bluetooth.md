@@ -78,7 +78,7 @@ Les cartes simulées n'ont pas de distance entre elles : la force du signal y va
 
 **publier la température … comme thermomètre Bluetooth** présente la carte comme un thermomètre : elle annonce le service standard Environmental Sensing (`0x181A`), dont la caractéristique Temperature (`0x2A6E`) contient la température en centièmes de degré. Au premier passage, le bloc démarre l'annonce ; aux suivants, il met la valeur à jour. Il se place donc dans une boucle.
 
-<Blocs sample="communication/ble-temperature" alt="Programme en blocs : répéter indéfiniment publier la température (°C) comme thermomètre Bluetooth, puis attendre 1000 ms" />
+<Blocs sample="communication/ble-temperature" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment publier la température (°C) comme thermomètre Bluetooth et attendre 1000 millisecondes" />
 
 La carte s'annonce sous le nom `STeaMi-` suivi de 4 caractères tirés de son adresse, le même que **nom Bluetooth de la carte**. Pour lire la valeur depuis un téléphone :
 
