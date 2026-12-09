@@ -11,3 +11,4 @@ Les activités de cette section se programment en blocs sur [vittascience.steami
 ## Les pages de la section
 
 - [**Calibrer les capteurs**](./calibration) : comparer la mesure d'un capteur à une référence, en déduire une correction et la vérifier, pour l'accéléromètre, la température, la boussole et le microphone.
+- [**Bluetooth entre cartes**](./bluetooth) : faire communiquer plusieurs cartes, d'une balise lue sur un téléphone à une chaîne capteur, relais et actionneur, et mesurer ce que la radio consomme.

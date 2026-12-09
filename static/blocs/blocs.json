@@ -1,4 +1,34 @@
 {
+  "activites/battery-ble-mode": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "8a256312a552b33f19fdc3ed35819a32860ab9a088591ee4d65ddba8749ef7a1",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/battery-ble-scan-adv": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ef8fd345e31caacaa514b929604f9c0a20632bacf5257e7bf164694486f09301",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/ble-beacon": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "5e31404e3f9f13a89b8bf60517c6f8bbb84e9a38bfcc0afdc391e603e16745b1",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/ble-rssi-proximity": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ddacd59757efe808894f95e6eda17f0a005b771332f60ef43896163f0fb1e855",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/ble-steami-adv": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "07aa335306317d34d8e69accb94131cfa165986cd2acdeea1218a6209694ee2a",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
   "activites/calibration-accelerometre": {
     "page": "software/blocs/activites/calibration.md",
     "source": "main-vittascience.py",
@@ -29,6 +59,48 @@
     "empreinte": "172f43d578002a23743372d8c278bddf5a9c43e0435f493db5120b8f055c804b",
     "interfaces": "574229a1461219c82898715006af66b1a46e708e"
   },
+  "activites/scenario-1-peripheral-1": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "e9129f5a01f8d4f068c3a482b3fa2080fbdddc21b84bfff718fca2a044a178ad",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/scenario-1-peripheral-2": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "70fde8ada18822376d40851bc9f0e2bc9f087493cb818bf508e782401f5e5596",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/scenario-1-relay": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "6c9c6c0b334daa7767f1709426a91014bed67132b8cda32d42f638445d92c573",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/scenario-2-peripheral-1": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "e9129f5a01f8d4f068c3a482b3fa2080fbdddc21b84bfff718fca2a044a178ad",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/scenario-2-peripheral-2": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "5d0de6b4bc7d24c607d88aaf2a09ca1ea182a0bae35d481d8f9ad5919e6f6174",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/scenario-2-relay-1": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "fbd900889fe4c8015f35b98ea8603971a414797f150ef3a5c4afb06ed92a1a55",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "activites/scenario-2-relay-2": {
+    "page": "software/blocs/activites/bluetooth.md",
+    "source": "main-vittascience.py",
+    "empreinte": "6c7fb48d3406f4d0d817f2ffa5349e93ba12b136868b265710c4008f54f24893",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
   "batterie/niveau": {
     "page": "software/blocs/capteurs/batterie.md",
     "source": "main-vittascience.py",
@@ -57,6 +129,12 @@
     "page": "software/blocs/carte.md",
     "source": "main.py",
     "empreinte": "f7a539024191081bec65b15c5d52bfccaa7ac439d7fe81db42fc0a03a8791394",
+    "interfaces": "574229a1461219c82898715006af66b1a46e708e"
+  },
+  "communication/ble-voisins": {
+    "page": "software/blocs/communication.md",
+    "source": "main-vittascience.py",
+    "empreinte": "771a8dd6a48a39522ccfe1535036f47fb498baf63429703a1ba3b3a4f8b6f1ea",
     "interfaces": "574229a1461219c82898715006af66b1a46e708e"
   },
   "communication/console": {
