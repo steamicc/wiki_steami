@@ -29,7 +29,7 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : SOUND en haut d'une jauge en arc graduée de 30 à 100, le niveau 55 en grands chiffres, dB SPL en dessous et max 59 en bas](/img/software/micropython/activites/sound-meter-v1b.png)
+![Écran rond de 128 pixels d'une V1b : SON en haut d'une jauge en arc graduée de 30 à 100, remplie sur son premier tiers, le niveau 62 en grands chiffres, dB SPL en dessous et max 62 en bas](/img/software/micropython/activites/sound-meter-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -60,7 +60,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : CLAP SWITCH en haut, OFF en grands caractères gris, puis Claps: 0 et Clap your hands](/img/software/micropython/activites/clap-led-v1b.png)
+![Écran rond de 128 pixels d'une V1b : CLAQUEMENTS en haut, OFF en grands caractères gris, puis Nombre : 0 et Applaudir en gris](/img/software/micropython/activites/clap-led-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -91,12 +91,12 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran de 128 pixels d'une V1b : TUNER en haut, -- au centre et Play a note en gris en bas](/img/software/micropython/activites/tuner-v1b.png)
+![Écran rond de 128 pixels d'une V1b : ACCORDEUR en haut, la note C7 au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1b.png)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : ACCORDEUR en haut, -- au centre et Jouer une note en gris en bas](/img/software/micropython/activites/tuner-v1c.png)
+![Écran rond de 240 pixels d'une V1c : ACCORDEUR en haut, la note C7 en vert au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1c.png)
 
 </Release>
 </ReleaseTabs>
