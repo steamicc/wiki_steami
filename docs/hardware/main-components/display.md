@@ -7,6 +7,10 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Écran
 
+![Photo de l'écran rond d'une V1c : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
+
+Écran TFT rond de la V1c, affichant un premier programme.
+
 L'écran est connecté au processeur applicatif (STM32WB55) via le bus SPI1 interne et relié par un connecteur FFC/FPC (J7). Le modèle d'écran dépend de la release : OLED rond monochrome sur la V1a et la V1b, TFT rond en couleur sur la V1c. Le câblage côté microcontrôleur est le même pour les trois releases (voir [Révisions](../revisions)).
 
 ## Caractéristiques
@@ -133,7 +137,7 @@ R57 et R62, qui alimentent le rétroéclairage, sont marquées non montées (NC)
 
 Schéma indice B1 :
 
-[![Schéma FP8-Display_LEDs](/img/schematics/FP8-Display_LEDs.png)](/docs/schematics/FP8-Display_LEDs.pdf)
+[Feuille de schéma FP8-Display_LEDs (PNG)](/img/schematics/FP8-Display_LEDs.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs.pdf)
 
 - [Schéma Altium V1b : FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc)
 
@@ -142,7 +146,7 @@ Schéma indice B1 :
 
 Schéma indice C :
 
-[![Schéma FP8-Display_LEDs, indice C (V1c)](/img/schematics/FP8-Display_LEDs-V1c.png)](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
+[Feuille de schéma FP8-Display_LEDs, indice C (V1c) (PNG)](/img/schematics/FP8-Display_LEDs-V1c.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 

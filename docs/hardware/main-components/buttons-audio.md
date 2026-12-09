@@ -3,7 +3,13 @@ sidebar_position: 8
 title: 'Boutons et buzzer'
 ---
 
+import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
+
+<!-- cspell:ignore annotee -->
+
 # Boutons et buzzer
+
+<DiagrammeCliquable consigne="Situer les boutons (face avant) et le buzzer (face arrière) ; cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-annotee.svg" width={480} height={733} alt="Carte annotée de la STeaMi V1c : face avant avec écran rond, capteurs, LED RGB, boutons et connecteurs, face arrière avec capteurs de mouvement, buzzer et connecteurs Qwiic." />
 
 ## Boutons
 
@@ -88,15 +94,15 @@ Les trois feuilles ci-dessous viennent du schéma de l'indice C (V1c), publié d
 
 Feuille FP9, boutons :
 
-[![Schéma FP9-Boutons, indice C (V1c)](/img/schematics/FP9-Boutons-V1c.png)](/docs/schematics/FP9-Boutons-V1c.pdf)
+[Feuille de schéma FP9-Boutons, indice C (V1c) (PNG)](/img/schematics/FP9-Boutons-V1c.png), ou [en PDF](/docs/schematics/FP9-Boutons-V1c.pdf)
 
 Feuille FP7, expandeur GPIO MCP23009 (U8) :
 
-[![Schéma FP7-Extension_GPIO, indice C (V1c)](/img/schematics/FP7-Extension_GPIO-V1c.png)](/docs/schematics/FP7-Extension_GPIO-V1c.pdf)
+[Feuille de schéma FP7-Extension_GPIO, indice C (V1c) (PNG)](/img/schematics/FP7-Extension_GPIO-V1c.png), ou [en PDF](/docs/schematics/FP7-Extension_GPIO-V1c.pdf)
 
 Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
-[![Schéma FP10-Sortie_audio, indice C (V1c)](/img/schematics/FP10-Sortie_audio-V1c.png)](/docs/schematics/FP10-Sortie_audio-V1c.pdf)
+[Feuille de schéma FP10-Sortie_audio, indice C (V1c) (PNG)](/img/schematics/FP10-Sortie_audio-V1c.png), ou [en PDF](/docs/schematics/FP10-Sortie_audio-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP9 Boutons, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
 - [Schéma V1c (PDF) : FP10 Audio, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
