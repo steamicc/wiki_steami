@@ -179,5 +179,5 @@ Un buzzer piézo permet la génération de sons. Il est alimenté en +3V3 par R6
 - [Révisions de la carte](../hardware/revisions.md)
 - [Écran](../hardware/main-components/display.md)
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits.md)
-- [Pin Mapping : LEDs](../hardware/pin-mapping/leds.md)
-- [Pin Mapping : Boutons](../hardware/pin-mapping/buttons.md)
+- [Pin Mapping : LEDs](../hardware/main-components/leds.md)
+- [Pin Mapping : Boutons](../hardware/main-components/buttons-audio.md)

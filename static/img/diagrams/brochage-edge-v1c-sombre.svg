@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 1194" width="610" height="1194"
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-  <!-- Fichier généré par scripts/brochage-edge.mjs depuis docs/hardware/pin-mapping/edge-connector.md : ne pas modifier à la main. -->
+  <!-- Fichier généré par scripts/brochage-edge.mjs depuis docs/hardware/main-components/connectors/edge-connector.md : ne pas modifier à la main. -->
   <title id="titre">Brochage illustré du connecteur de bord de la STeaMi V1c</title>
   <desc id="desc">Les 25 contacts du connecteur de bord de la STeaMi V1c dans l'ordre physique, de gauche à droite sur la face avant : P3, P0, P4, P5, P6, P7, P1, P8, P9, P10, P11, P12, P2, P13, P14, P15, P16, 3V3, 3V3 (anneau), 3V3, P19, P20, GND, GND (anneau), GND. Anneaux pour pince crocodile : P0, P1, P2, 3V3, GND. Brochage identique sur V1a, V1b et V1c.</desc>
   <defs>

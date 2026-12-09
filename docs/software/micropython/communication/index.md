@@ -69,7 +69,7 @@ Les noms des UART suivent les nets du schéma, pas les périphériques : `UART("
 
 :::
 
-Le [fichier des broches](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/pins.csv) du firmware donne aussi un nom à chaque broche de ces bus, à passer à `Pin()` : `I2C_EXT_SCL`, `I2C_EXT_SDA`, `SPI_EXT_SCK`, `SPI_EXT_MISO`, `SPI_EXT_MOSI`, `JACDAC_DATA_TX`, `JACDAC_DATA_RX`, ainsi que `P0` à `P16` pour les broches du [connecteur edge](/docs/hardware/pin-mapping/edge-connector).
+Le [fichier des broches](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/pins.csv) du firmware donne aussi un nom à chaque broche de ces bus, à passer à `Pin()` : `I2C_EXT_SCL`, `I2C_EXT_SDA`, `SPI_EXT_SCK`, `SPI_EXT_MISO`, `SPI_EXT_MOSI`, `JACDAC_DATA_TX`, `JACDAC_DATA_RX`, ainsi que `P0` à `P16` pour les broches du [connecteur edge](/docs/hardware/main-components/connectors/edge-connector).
 
 Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), comme sur le micro:bit : `Pin("P19")` et `Pin("P20")` désignent ces contacts, et le bus est `I2C(3)` ou `I2C("I2CEXT")`.
 
@@ -82,7 +82,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 - La même page [en Arduino](/docs/software/arduino/communication) et [en blocs](/docs/software/blocs/communication).
 - [Pile radio Bluetooth](/docs/software/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/micropython/exemples/ble) : les exemples Bluetooth de la bibliothèque
-- [Connecteurs externes](/docs/hardware/pin-mapping/external-connectors) et [connecteur edge](/docs/hardware/pin-mapping/edge-connector) : brochage complet
+- [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
 - [Premier essai pas à pas](/docs/software/micropython/premier-essai) : lancer les programmes de cette page depuis le navigateur
 - Documentation MicroPython : [`machine.I2C`](https://docs.micropython.org/en/latest/library/machine.I2C.html), [`machine.SPI`](https://docs.micropython.org/en/latest/library/machine.SPI.html), [`machine.UART`](https://docs.micropython.org/en/latest/library/machine.UART.html), [`bluetooth`](https://docs.micropython.org/en/latest/library/bluetooth.html)

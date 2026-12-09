@@ -1,6 +1,6 @@
 // Brochage illustré du connecteur de bord de la STeaMi V1c.
 //
-// Source unique : les tables de docs/hardware/pin-mapping/edge-connector.md.
+// Source unique : les tables de la section « Tableaux par groupe de broches » de docs/hardware/main-components/connectors/edge-connector.md.
 // Le script en tire :
 //   - src/data/brochage-edge.json (données lues par le tableau des petites broches de la page
 //     Brochage, composant TableauBrochesEdge) ;
@@ -16,7 +16,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SOURCE = 'docs/hardware/pin-mapping/edge-connector.md';
+// Seule cette section de la page est lue : les autres tables de la page (fonctions, console série)
+// n'ont pas la forme « Pin / Signal / Pin STM32WB55 ».
+export const DEBUT_TABLEAUX = '## Tableaux par groupe de broches';
+export const SOURCE = 'docs/hardware/main-components/connectors/edge-connector.md';
 export const SORTIE_JSON = 'src/data/brochage-edge.json';
 export const SORTIE_SVG = {
   clair: 'static/img/diagrams/brochage-edge-v1c.svg',
@@ -24,8 +27,8 @@ export const SORTIE_SVG = {
 };
 
 // Ordre physique des 25 contacts, de gauche à droite sur la face avant (carte vue côté écran).
-// Même ordre que le texte alternatif du schéma de edge-connector.md. Le tableau Markdown ne le
-// porte pas : il est donc écrit ici, et le test le compare au texte alternatif de la source.
+// Même ordre que le schéma static/img/diagrams/edge-connector.svg. Le tableau Markdown ne le
+// porte pas : il est donc écrit ici, et le test le compare à l'ordre des étiquettes de ce schéma.
 // Les anneaux « 3V3 » et « GND » ne sont pas dans les tables Markdown (voir ANNEAUX_ALIM).
 export const ORDRE = [
   'P3',
@@ -55,7 +58,7 @@ export const ORDRE = [
   'P22',
 ];
 
-// Gros anneaux d'alimentation : docs/hardware/pin-mapping/power-pins.md les liste comme
+// Gros anneaux d'alimentation : docs/hardware/main-components/power/index.md les liste comme
 // « 3V3 » et « GND » (Edge Connector / Croc). Les contacts fins sont P17, P18 (3V3), P21, P22 (GND).
 const ANNEAUX_ALIM = {
   '3V3': { type: 'pwr', signal: '3V3', mcu: '' },
@@ -123,10 +126,12 @@ function roleDuContact(c) {
 
 // Lit la source Markdown et renvoie les données du brochage.
 export function extraireDonnees(markdown) {
-  const tables = lireTables(markdown);
+  const debut = markdown.indexOf(DEBUT_TABLEAUX);
+  if (debut < 0) throw new Error(`Section « ${DEBUT_TABLEAUX} » absente de ${SOURCE}`);
+  const tables = lireTables(markdown.slice(debut));
   const contacts = {};
   for (const t of tables) {
-    if (!t.entetes.includes('Pin') && !t.entetes.includes('Signal')) continue;
+    if (!t.entetes.includes('Pin')) continue; // ex. bus SPI externe : noms de signaux seuls
     if (/crocodile/i.test(t.titre)) continue; // pads P23 à P30 (MCP23009), pas le connecteur de bord
     for (const r of t.rangees) {
       const m = /^(P\d+)(?:\s*\((3V3|GND)\))?$/.exec(r.Pin);

@@ -52,7 +52,7 @@ Toutes les entrées et sorties du connecteur fonctionnent en **3,3 V** : ne jama
 - **P7 et P11** produisent leur PWM avec le compteur **TIM1**, qui sert aussi au **buzzer** (PA11) : un son et une sortie PWM sur ces broches se partagent sa fréquence. **P10**, sur TIM16, n'a pas ce partage : c'est la broche à préférer pour un servomoteur ou un PWM régulier.
 - **P19 et P20** forment le bus I2C3, le même que celui du connecteur [STEMMA QT/Qwiic](./stemma-qwiic.md) : un module branché sur l'un se voit aussi sur l'autre, à la même adresse.
 
-Les noms des signaux du schéma électrique (`ANALOG02_EDGE`, `SPI2_SCK_EDGE`…) et le schéma détaillé du connecteur sont dans [Pin Mapping : Edge connector](../../pin-mapping/edge-connector.md).
+Les noms des signaux du schéma électrique (`ANALOG02_EDGE`, `SPI2_SCK_EDGE`…) sont donnés dans les tableaux par groupe de broches, en fin de page.
 
 ## Selon la release
 
@@ -73,9 +73,69 @@ La liaison série de la carte (`SERIAL_TX` et `SERIAL_RX`) ne sort pas sur le co
 - En Arduino : [Broches du connecteur edge](../../../software/arduino/io/broches.md).
 - En blocs : [Broches du connecteur edge](../../../software/blocs/io/broches.md).
 
+## Tableaux par groupe de broches
+
+### Broches analogiques et GPIO
+
+Ces broches peuvent être utilisées comme entrées analogiques ou GPIO numériques.
+
+| Pin | Fonctions         | Signal        | Pin STM32WB55 | Croc |
+| --- | ----------------- | ------------- | ------------- | ---- |
+| P0  | Analog, GPIO      | ANALOG02_EDGE | PC4           | Oui  |
+| P1  | Analog, GPIO      | ANALOG04_EDGE | PA5           | Oui  |
+| P2  | Analog, GPIO      | ANALOG06_EDGE | PC5           | Oui  |
+| P3  | Analog, GPIO      | ANALOG01_EDGE | PA2           | Non  |
+| P4  | Analog, GPIO      | ANALOG03_EDGE | PA4           | Non  |
+| P10 | Analog, GPIO, PWM | ANALOG05_EDGE | PA6           | Non  |
+
+### Broches GPIO numériques
+
+| Pin | Fonctions | Signal              | Pin STM32WB55 | Notes                 |
+| --- | --------- | ------------------- | ------------- | --------------------- |
+| P5  | GPIO      | GPIO1_EDGE_BOUTON_A | PA7           | Partagé avec bouton A |
+| P6  | GPIO      | GPIO2_EDGE          | PC3           | -                     |
+| P7  | GPIO, PWM | GPIO3_EDGE          | PA9           | Support PWM           |
+| P8  | GPIO      | GPIO4_EDGE          | PA15          | -                     |
+| P9  | GPIO      | GPIO5_EDGE          | PC2           | -                     |
+| P11 | GPIO, PWM | GPIO6_EDGE_BOUTON_B | PA8           | Partagé avec bouton B |
+| P12 | GPIO      | GPIO7_EDGE          | PC6           | -                     |
+| P16 | GPIO      | GPIO8_EDGE          | PE4           | -                     |
+
+### Broches SPI (SPI2)
+
+| Pin | Fonctions | Signal         | Pin STM32WB55 |
+| --- | --------- | -------------- | ------------- |
+| P13 | GPIO, SPI | SPI2_SCK_EDGE  | PB13          |
+| P14 | GPIO, SPI | SPI2_MISO_EDGE | PB14          |
+| P15 | GPIO, SPI | SPI2_MOSI_EDGE | PB15          |
+
+### Bus SPI externe (SPI2)
+
+| Signal                        | Pin STM32WB55 |
+| ----------------------------- | ------------- |
+| SPI_EXT_SCK (SPI2_SCK_EDGE)   | PB13          |
+| SPI_EXT_MISO (SPI2_MISO_EDGE) | PB14          |
+| SPI_EXT_MOSI (SPI2_MOSI_EDGE) | PB15          |
+
+### Broches I2C (I2C3)
+
+| Pin | Fonctions | Signal        | Pin STM32WB55 |
+| --- | --------- | ------------- | ------------- |
+| P19 | GPIO, I2C | I2C3_SCL_EDGE | PC0           |
+| P20 | GPIO, I2C | I2C3_SDA_EDGE | PC1           |
+
+### Broches d'alimentation
+
+| Pin       | Signal | Description       |
+| --------- | ------ | ----------------- |
+| P17 (3V3) | 3V3    | Alimentation 3.3V |
+| P18 (3V3) | 3V3    | Alimentation 3.3V |
+| P21 (GND) | GND    | Masse             |
+| P22 (GND) | GND    | Masse             |
+
 ## Voir aussi
 
 - [Brochage et connecteurs](../../../overview/pinout.md) : la vue d'ensemble des connecteurs, avec les conseils d'usage
-- [Pin Mapping : Edge connector](../../pin-mapping/edge-connector.md) : les tableaux par groupe de broches
+- [Pin Mapping : Signaux](../../pin-mapping/signals.md) : la table complète des signaux de la carte
 - [Boutons et buzzer](../buttons-audio.md) : les boutons A et B et le buzzer qui partagent des broches avec le connecteur
 - [Tous les connecteurs](./index.md)

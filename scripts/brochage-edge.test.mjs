@@ -1,5 +1,5 @@
 // Tests du brochage illustré (scripts/brochage-edge.mjs) : lecture des tables de
-// edge-connector.md, ordre physique, cohérence des fichiers générés versionnés avec la source.
+// connectors/edge-connector.md, ordre physique, cohérence des fichiers générés versionnés avec la source.
 // Lancer : npm run test:js
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,16 +43,13 @@ test('25 contacts dans l ordre physique, tous présents dans les tables', () => 
   assert.equal(new Set(ORDRE).size, 25);
 });
 
-test('l ordre physique est celui du texte alternatif de la source', () => {
-  const alt = /contacts de gauche à droite : ([^.]*?), avec/.exec(source)[1];
-  // « P3, P0, P4 à P7, P1, P8 à P12, P2, P13 à P16, 3V3, P19, P20 et GND »
-  const attendu = [];
-  for (const m of alt.replace(' et ', ', ').split(', ')) {
-    const plage = /^P(\d+) à P(\d+)$/.exec(m);
-    if (plage) for (let n = +plage[1]; n <= +plage[2]; n++) attendu.push(`P${n}`);
-    else attendu.push(m);
-  }
-  const reel = ORDRE.filter((id) => !['P17', 'P18', 'P21', 'P22'].includes(id));
+test('l ordre physique est celui des étiquettes du schéma edge-connector.svg', () => {
+  const svg = fs.readFileSync(path.join(RACINE, 'static/img/diagrams/edge-connector.svg'), 'utf8');
+  const attendu = [...svg.matchAll(/>(P\d+|3V3|GND)<\/text>/g)].map((m) => m[1]);
+  // Le schéma nomme les contacts fins d'alimentation « 3V3 » et « GND » comme les anneaux.
+  const reel = ORDRE.map((id) =>
+    ['P17', 'P18'].includes(id) ? '3V3' : ['P21', 'P22'].includes(id) ? 'GND' : id,
+  );
   assert.deepEqual(reel, attendu);
 });
 
@@ -130,9 +127,9 @@ test('JSON et SVG versionnés = génération depuis edge-connector.md (lancer np
   }
 });
 
-test('les anneaux 3V3 et GND sont bien documentés dans power-pins.md', () => {
+test('les anneaux 3V3 et GND sont bien documentés dans power/index.md', () => {
   const alim = fs.readFileSync(
-    path.join(RACINE, 'docs/hardware/pin-mapping/power-pins.md'),
+    path.join(RACINE, 'docs/hardware/main-components/power/index.md'),
     'utf8',
   );
   assert.match(alim, /\| 3V3\s+\| Edge Connector \/ Croc/);

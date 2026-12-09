@@ -84,7 +84,7 @@ L'écran ne renvoie aucune donnée : PB4 sert de ligne D/C (donnée ou commande)
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-Connecteur Molex 52435-2471, 24 positions au pas de 0,50 mm. Il reçoit les signaux SPI ci-dessus ainsi que les alimentations +3V3 et +14V5. Brochage d'après les schémas des indices A, A1 et B1, identiques pour J7 :
+Connecteur Molex 52435-2471 (FFC/FPC), 24 positions au pas de 0,50 mm. Il reçoit les signaux SPI ci-dessus ainsi que les alimentations +3V3 et +14V5. Brochage d'après les schémas des indices A, A1 et B1, identiques pour J7 :
 
 | Broche J7                 | Signal                | Remarque                   |
 | ------------------------- | --------------------- | -------------------------- |
@@ -104,7 +104,7 @@ Connecteur Molex 52435-2471, 24 positions au pas de 0,50 mm. Il reçoit les sign
 </Release>
 <Release releases="v1c">
 
-Connecteur F32R-1A7H1-11018, 18 positions. Broches utilisées d'après le schéma indice C :
+Connecteur F32R-1A7H1-11018 (FFC/FPC), 18 positions. Broches utilisées d'après le schéma indice C :
 
 | Broche J7 | Signal                | Remarque                     |
 | --------- | --------------------- | ---------------------------- |

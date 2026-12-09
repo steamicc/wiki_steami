@@ -24,6 +24,4 @@ La carte STeaMi offre plusieurs options de connectivité pour les capteurs, acti
 
 ## Voir aussi
 
-- [Pin Mapping : Edge connector](../../pin-mapping/edge-connector.md)
-- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors.md)
 - [Conception : Capteurs](../../../design/sensors.md)

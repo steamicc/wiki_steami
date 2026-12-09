@@ -87,7 +87,7 @@ Les petits contacts se prennent par le **connecteur de bord**, dans un robot ou 
 
 <TableauBrochesEdge />
 
-Les noms de signaux et les broches du microcontrôleur de chaque contact sont dans le schéma détaillé ci-dessous et dans [Broches Edge Connector](../hardware/pin-mapping/edge-connector.md).
+Les noms de signaux et les broches du microcontrôleur de chaque contact sont dans le schéma détaillé ci-dessous et dans [Broches Edge Connector](../hardware/main-components/connectors/edge-connector.md).
 
 ### Conseils d'usage
 
@@ -138,7 +138,7 @@ Les anneaux 0, 1, 2, 3V et GND du connecteur de bord, plus les pads P24, P25, P2
 
 ### Connecteur Jacdac
 
-Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et GND. Détails dans [Connecteurs externes](../hardware/pin-mapping/external-connectors.md#connecteur-jacdac).
+Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et GND. Détails dans [Jacdac](../hardware/main-components/connectors/jacdac.md).
 
 ## Indicateurs LED
 

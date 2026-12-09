@@ -42,19 +42,25 @@ Les connecteurs JST PH ne respectent pas l'exigence FCT-52, qui demande un conne
 
 J3 et J4 sont câblés en parallèle : un module se branche sur l'un ou l'autre, et les deux peuvent servir en même temps. Le brochage est le même pour les trois releases :
 
-| Broche | Signal | Pin STM32WB55 | Fil d'un câble Qwiic |
-| ------ | ------ | ------------- | -------------------- |
-| 1      | GND    | -             | noir                 |
-| 2      | 3V3    | -             | rouge                |
-| 3      | SDA    | PC1           | bleu                 |
-| 4      | SCL    | PC0           | jaune                |
+| Broche | Nom        | Signal        | Pin STM32WB55 | Fil d'un câble Qwiic |
+| ------ | ---------- | ------------- | ------------- | -------------------- |
+| 1      | STEMMA_GND | GND           | -             | noir                 |
+| 2      | STEMMA_3V3 | 3V3           | -             | rouge                |
+| 3      | STEMMA_SDA | I2C3_SDA_EDGE | PC1           | bleu                 |
+| 4      | STEMMA_SCL | I2C3_SCL_EDGE | PC0           | jaune                |
 
 - L'I2C3 est le second bus I2C du STM32WB55, réservé aux capteurs externes par l'exigence FCT-52 ; les capteurs de la carte sont sur l'[I2C1](../../pin-mapping/internal-bus.md).
 - La carte n'a pas de résistance de pull-up sur l'I2C3 : celles des modules STEMMA QT / Qwiic tirent SDA et SCL au 3V3.
 - Pour chaîner plusieurs modules (de la sortie de l'un à l'entrée du suivant), leurs adresses I2C doivent être différentes.
-- L'I2C3 sort aussi sur les broches P19 (SCL) et P20 (SDA) du [connecteur edge](../../pin-mapping/edge-connector.md#broches-i2c-i2c3).
+- L'I2C3 sort aussi sur les broches P19 (SCL) et P20 (SDA) du [connecteur edge](edge-connector.md#broches-i2c-i2c3).
+
+## Bus I2C externe (I2C3)
+
+| Signal                      | Pin STM32WB55 |
+| --------------------------- | ------------- |
+| I2C_EXT_SCL (I2C3_SCL_EDGE) | PC0           |
+| I2C_EXT_SDA (I2C3_SDA_EDGE) | PC1           |
 
 ## Voir aussi
 
-- [Pin Mapping : Connecteurs externes](../../pin-mapping/external-connectors.md)
 - [Tous les connecteurs](./index.md)

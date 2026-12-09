@@ -19,21 +19,21 @@ La carte dispose de 7 boutons utilisateur (4 directions + A + B + Menu) plus un 
 
 ### Boutons directionnels (via MCP23009)
 
-| Bouton | Broche MCP23009 |
-| ------ | --------------- |
-| UP     | GP7             |
-| DOWN   | GP5             |
-| LEFT   | GP6             |
-| RIGHT  | GP4             |
+| Bouton | Nom          | Signal | Broche MCP23009 | PCB   |
+| ------ | ------------ | ------ | --------------- | ----- |
+| UP     | UP_BUTTON    | UP     | GP7             | Up    |
+| DOWN   | DOWN_BUTTON  | DOWN   | GP5             | Down  |
+| LEFT   | LEFT_BUTTON  | LEFT   | GP6             | Left  |
+| RIGHT  | RIGHT_BUTTON | RIGHT  | GP4             | Right |
 
 - **Composant** : ALPS SKRHABE010 (joystick 4 directions avec push central)
 
 ### Boutons A et B (GPIO directs)
 
-| Bouton | Signal              | Pin STM32WB55 |
-| ------ | ------------------- | ------------- |
-| A      | GPIO1_EDGE_BOUTON_A | PA7 (= P5)    |
-| B      | GPIO6_EDGE_BOUTON_B | PA8 (= P11)   |
+| Bouton | Nom      | Signal              | Pin STM32WB55 | PCB |
+| ------ | -------- | ------------------- | ------------- | --- |
+| A      | A_BUTTON | GPIO1_EDGE_BOUTON_A | PA7 (= P5)    | A   |
+| B      | B_BUTTON | GPIO6_EDGE_BOUTON_B | PA8 (= P11)   | B   |
 
 - **Composant** : C&K PTS647SM38SMTR2LFS (SW5 pour A, SW4 pour B), comme le bouton Menu (SW3)
 
@@ -41,16 +41,29 @@ Le C&K PTS636 SM25J SMTR LFS des nomenclatures est le bouton Reset SW1, monté e
 
 ### Bouton Menu
 
-| Bouton | Signal      | Pin STM32WB55 |
-| ------ | ----------- | ------------- |
-| Menu   | MENU_BOUTON | PA0           |
+| Bouton | Nom         | Signal      | Pin STM32WB55 | PCB  |
+| ------ | ----------- | ----------- | ------------- | ---- |
+| Menu   | MENU_BUTTON | MENU_BOUTON | PA0           | Menu |
 
+- **Fonction** : accès au menu de la carte
 - **Fonction secondaire** : réveil du mode basse consommation
 - **Fonction secondaire** : appairage BLE (appui long à l'allumage)
 
 ### Configuration électrique
 
 Tous les boutons sont connectés avec des résistances de pull-up.
+
+### Points de test associés
+
+| Bouton  | Test Point |
+| ------- | ---------- |
+| UP      | TP66       |
+| DOWN    | TP64       |
+| LEFT    | TP65       |
+| RIGHT   | TP63       |
+| MENU    | TP67       |
+| A (P5)  | TP69       |
+| B (P11) | TP68       |
 
 ## Expandeur GPIO : MCP23009
 
@@ -113,5 +126,5 @@ Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 ## Voir aussi
 
 - [Conception : Interface utilisateur](../../design/user-interface.md)
-- [Pin Mapping : Boutons](../pin-mapping/buttons.md)
+- [Pin Mapping : Points de test](../pin-mapping/test-points.md)
 - [Vue d'ensemble du matériel](../index.md)

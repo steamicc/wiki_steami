@@ -1,5 +1,5 @@
 {
-  "source": "docs/hardware/pin-mapping/edge-connector.md",
+  "source": "docs/hardware/main-components/connectors/edge-connector.md",
   "ordre": [
     "P3",
     "P0",

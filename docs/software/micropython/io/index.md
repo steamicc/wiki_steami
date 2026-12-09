@@ -70,7 +70,7 @@ Les boutons, les LEDs, le buzzer, les pads et le connecteur edge sont câblés d
 | [Pads P24, P25, P28 et P29](/docs/software/micropython/io/pads)        | `steami.Pad`, ou le driver `mcp23009e`      | GP2, GP3, GP0 et GP1 de l'expandeur MCP23009E                            |
 | [Connecteur edge](/docs/software/micropython/io/broches)               | `machine.Pin`, `machine.ADC`, `machine.PWM` | `P0` à `P16`                                                             |
 
-Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardware/pin-mapping/buttons) et [LEDs](/docs/hardware/pin-mapping/leds), celles du connecteur dans [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector).
+Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/main-components/leds), celles du connecteur dans [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector).
 
 ## Les pages
 
@@ -83,5 +83,5 @@ Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardw
 - [Mémoire, timers et veille](/docs/software/micropython/avance#timers-et-interruptions) : timers, interruptions de broche et règles des callbacks
 - [Écran](/docs/software/micropython/ecran) : afficher l'état des boutons ou une mesure
 - [Communication](/docs/software/micropython/communication) : bus I²C et SPI du connecteur edge, liaisons série
-- [Boutons](/docs/hardware/pin-mapping/buttons), [LEDs](/docs/hardware/pin-mapping/leds) et [Broches du connecteur edge](/docs/hardware/pin-mapping/edge-connector) : le câblage de la carte
+- [Boutons](/docs/hardware/main-components/buttons-audio), [LEDs](/docs/hardware/main-components/leds) et [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : le câblage de la carte
 - [README de la couche `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md) et [driver `mcp23009e`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e) : la référence complète

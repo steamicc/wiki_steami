@@ -69,6 +69,31 @@ Ce qui change d'une release à l'autre :
 | Autonomie visée (basse conso) | 5 à 10 jours             |
 | Intégration                   | Face arrière de la carte |
 
+## Connecteur batterie
+
+- **Composant** : Amphenol 10114830-10102LF (header SMD 2 positions, pas 1.25 mm)
+- **Type** : Batterie LiPo 3.7V
+
+## Connecteur USB
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+- **Composant** : GCT USB3080-30-00-A (Micro-B, Bottom-SMT)
+- **Protection** : diode TVS Wurth WE-TVS 824015 (D1)
+
+</Release>
+<Release releases="v1c">
+
+- **Composant** : Same Sky UJ20-C-H-G-SMT-4-P16-TR (USB-C 2.0, 16 broches)
+- **Résistances CC** : R5 et R25, 5,1 kΩ (la carte se présente comme un périphérique)
+- **Protection** : diode TVS Wurth 82400274 (D1)
+
+</Release>
+</ReleaseTabs>
+
+- **Fonctions** : Alimentation 5V, programmation DAPLink, communication série, WebUSB, stockage de masse
+
 ## Convertisseur principal : TPS63000
 
 Convertisseur buck-boost permettant de fournir 3.3V à partir d'une entrée 3.7V (batterie) ou 5V (USB).
@@ -192,6 +217,53 @@ La capacité de C87 ne change pas entre A1 et B1 : seule sa tension nominale pas
 
 À l'indice A de la V1a, celui de la nomenclature VerA, il n'y a pas de rail 5V : Jacdac y est alimenté par le 3.3V @ 1200 mA. L'indice A1 de la V1a a déjà le rail 5V_JD_PWR@100mA.
 
+## Broches d'alimentation
+
+### Broches 3V3 (alimentation 3.3V)
+
+| Pin        | Interface             | Type |
+| ---------- | --------------------- | ---- |
+| 3V3_P17    | Edge Connector        | 3V3  |
+| 3V3_P18    | Edge Connector        | 3V3  |
+| 3V3        | Edge Connector / Croc | 3V3  |
+| 3V3_P23    | Pad crocodile         | 3V3  |
+| 3V3_P30    | Pad crocodile         | 3V3  |
+| STEMMA_3V3 | STEMMA/Qwiic (x2)     | 3V3  |
+
+### Broches GND (masse)
+
+| Pin        | Interface             | Type |
+| ---------- | --------------------- | ---- |
+| GND_P21    | Edge Connector        | GND  |
+| GND_P22    | Edge Connector        | GND  |
+| GND        | Edge Connector / Croc | GND  |
+| GND_P26    | Pad crocodile         | GND  |
+| GND_P27    | Pad crocodile         | GND  |
+| STEMMA_GND | STEMMA/Qwiic (x2)     | GND  |
+| JTAG_GND   | Port JTAG             | GND  |
+| JACDAC_D   | Jacdac                | GND  |
+
+### Alimentation Jacdac
+
+| Pin      | Signal    | Description                         |
+| -------- | --------- | ----------------------------------- |
+| JACDAC_P | 5V_JD_PWR | Alimentation 5V pour modules Jacdac |
+
+### Rails d'alimentation internes
+
+| Rail        | Description                                                     | Test Points                            |
+| ----------- | --------------------------------------------------------------- | -------------------------------------- |
+| +5V_USB     | 5V après protection ESD et ferrite                              | TP50                                   |
+| VBUS        | Broche VBUS du connecteur USB                                   | TP53, TP54                             |
+| PACK_OUT    | Sortie batterie avant BQ27441                                   | TP1                                    |
+| VDD         | Tension après BQ27441                                           | TP52                                   |
+| +3V3@1200mA | 3.3V principal (TPS63000)                                       | TP2, TP4, TP55, TP60, TP62, TP13, TP14 |
+| SYST        | Tension avant régulateur TPS63000                               | TP3                                    |
+| +14V5@100mA | 14.5V boost (LMR62421) pour l'écran OLED, V1a et V1b uniquement | TP5                                    |
+| +3V3_STLINK | 3.3V pour le STLink                                             | TP46                                   |
+| VBAT_ON_OFF | Signal SYSOFF du BQ24075                                        | TP51                                   |
+| POWER       | Sortie alimentation après BQ24075                               | TP49                                   |
+
 ## Schémas
 
 Les deux feuilles ci-dessous viennent du schéma de l'indice C (V1c), publié dans le [reference design](https://github.com/steamicc/steami-reference-design).
@@ -210,5 +282,4 @@ Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma
 ## Voir aussi
 
 - [Conception : Alimentation](../../../design/power.md)
-- [Pin Mapping : Alimentation](../../pin-mapping/power-pins.md)
 - [Vue d'ensemble du matériel](../../index.md)

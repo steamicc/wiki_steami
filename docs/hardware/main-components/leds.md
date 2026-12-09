@@ -34,16 +34,23 @@ Indique l'état de la connexion Bluetooth (clignotement pendant l'appairage).
 | Signal          | LED_BLE (BOOT0/LED_BLE) → PH3                       |
 | Comportement    | Clignotement 50% duty cycle pendant l'appairage BLE |
 
+Comportement demandé par les exigences de l'[interface utilisateur](../../design/user-interface.md) :
+
+- FCT-12 : clignotement bleu (duty cycle 50%) pendant l'appairage BLE. L'exigence demande aussi du rouge en cas d'erreur et du vert pendant la programmation, que LED_BLE, bleue, ne peut pas afficher.
+- FCT-11 : extinction de toutes les LEDs indicatrices après 30 secondes quand la carte est alimentée par sa batterie.
+
 ## LEDs d'interface (STM32F103)
 
 LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
-| LED         | Signal            | Pin STM32F103 | Fonction                    |
-| ----------- | ----------------- | ------------- | --------------------------- |
-| LED_CHG     | LED_CHG_RED       | (aucune)      | Charge de la batterie       |
-| LED_STATUS  | LED_STLINK_STATUS | PA9           | Status système (verte)      |
-| LED_FLASH   | LED_COM_GRN       | PB1           | Communication flash (verte) |
-| LED_DAPLINK | LED_DAP_BLUE      | PA6           | Activité DAPLink (bleue)    |
+| LED         | Signal            | Pin STM32F103 | Repère V1a, V1b | Repère V1c | Fonction                    | Description                   |
+| ----------- | ----------------- | ------------- | --------------- | ---------- | --------------------------- | ----------------------------- |
+| LED_CHG     | LED_CHG_RED       | (aucune)      | LED2            | LED_CHG    | Charge de la batterie       | Indicateur de charge batterie |
+| LED_STATUS  | LED_STLINK_STATUS | PA9           | LED5            | LED_STATUS | Status système (verte)      | Statut général STLink         |
+| LED_FLASH   | LED_COM_GRN       | PB1           | LED4            | LED_COM    | Communication flash (verte) | Activité communication/flash  |
+| LED_DAPLINK | LED_DAP_BLUE      | PA6           | LED3            | LED_DAP    | Activité DAPLink (bleue)    | Indicateur DAPLink actif      |
+
+Les repères sérigraphiés changent avec la release, mais le câblage est identique (voir [Révisions](../revisions.md#leds)).
 
 ## Comportement des LEDs système
 
@@ -54,6 +61,16 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 | LED BLE          | Bleue clignotante (50%) | Appairage en cours     |
 | LED charge       | Rouge                   | Batterie en charge     |
 
+## Composants LED
+
+| Composant                     | Référence    | Couleur    | Quantité |
+| ----------------------------- | ------------ | ---------- | -------- |
+| Wurth 150060RS75000           | LED 0603     | Rouge      | 1        |
+| Wurth 150060BS75000           | LED 0603     | Bleu       | 2        |
+| Wurth 150060VS75000           | LED 0603     | Vert       | 1        |
+| Kingbright APHBM2012LSURKZGKC | LED bicolore | Rouge/Vert | 1        |
+| Wurth 150505M173300           | LED RGB 5050 | RGB        | 1        |
+
 ## Schémas
 
 [Feuille de schéma FP8-Display_LEDs, indice C (V1c) (PNG)](/img/schematics/FP8-Display_LEDs-V1c.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
@@ -63,5 +80,4 @@ LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 ## Voir aussi
 
 - [Conception : Interface utilisateur](../../design/user-interface.md)
-- [Pin Mapping : LEDs](../pin-mapping/leds.md)
 - [Vue d'ensemble du matériel](../index.md)

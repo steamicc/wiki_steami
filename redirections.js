@@ -49,4 +49,23 @@ module.exports = [
     from: '/docs/software/blocs/activites/led-et-servomoteur',
     to: '/docs/software/blocs/io',
   },
+  // Brochage détaillé : le brochage de chaque composant est sur sa page Composants principaux.
+  {
+    from: '/docs/hardware/pin-mapping/buttons',
+    to: '/docs/hardware/main-components/buttons-audio',
+  },
+  { from: '/docs/hardware/pin-mapping/leds', to: '/docs/hardware/main-components/leds' },
+  {
+    from: '/docs/hardware/pin-mapping/edge-connector',
+    to: '/docs/hardware/main-components/connectors/edge-connector',
+  },
+  // Connecteurs externes : répartis entre les pages des connecteurs, de l'alimentation et de l'écran.
+  {
+    from: '/docs/hardware/pin-mapping/external-connectors',
+    to: '/docs/hardware/main-components/connectors',
+  },
+  {
+    from: '/docs/hardware/pin-mapping/power-pins',
+    to: '/docs/hardware/main-components/power',
+  },
 ];

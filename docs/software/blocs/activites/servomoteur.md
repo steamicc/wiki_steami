@@ -20,7 +20,7 @@ Sur cette page :
 
 Le programme fait tourner le servomoteur de −90° à +90° par pas de 10°, avec 0,3 seconde entre deux angles, le ramène à −90°, puis le place au centre (0°). Chaque angle s'écrit dans la console.
 
-**Matériel** : une carte, un servomoteur et une alimentation 5 V externe pour le servomoteur. Le fil de signal du servomoteur va sur P10. La masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. Le [connecteur edge](/docs/hardware/pin-mapping/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
+**Matériel** : une carte, un servomoteur et une alimentation 5 V externe pour le servomoteur. Le fil de signal du servomoteur va sur P10. La masse du servomoteur et celle de l'alimentation sont reliées au GND de la carte. Le [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) ne fournit que du 3,3 V (3V3), trop peu pour la plupart des servomoteurs.
 
 <Blocs sample="activites/pwm-servo-sweep" alt="Programme en blocs : au démarrage, compter avec angle de -90 à 90 par pas de 10 : [Servomoteur] contrôler l'angle à angle sur la broche P10, écrire dans la console angle, attendre 0.3 seconde ; puis compter avec angle de 90 à -90 par pas de -10, avec les mêmes trois blocs ; enfin [Servomoteur] contrôler l'angle à 0 sur la broche P10" />
 
