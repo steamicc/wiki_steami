@@ -316,13 +316,19 @@ export function genererSvg(donnees, theme = 'clair') {
       );
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
+      // Languette arrondie côté intérieur, trou concentrique à l'arrondi, jusqu'au bord de la
+      // carte ; environ 1,75 fois plus longue que large, comme sur le circuit.
+      const demi = (h - 12) / 2;
+      const x0 = 106 - 3.5 * demi;
       parts.push(
-        `<rect class="or" x="58" y="${gy + 6}" width="48" height="${h - 12}" rx="6" clip-path="url(#corps)"/>`,
+        `<path class="or" d="M106 ${cy - demi} L${x0 + demi} ${cy - demi} A${demi} ${demi} 0 0 0 ${x0 + demi} ${cy + demi} L106 ${cy + demi} Z" clip-path="url(#corps)"/>`,
       );
-      parts.push(`<circle class="trou" cx="82" cy="${cy}" r="9"/>`);
+      parts.push(
+        `<circle class="trou" cx="${x0 + demi}" cy="${cy}" r="${Math.round(demi * 0.72)}"/>`,
+      );
     } else {
       parts.push(
-        `<rect class="or" x="66" y="${cy - 8}" width="40" height="16" rx="3" clip-path="url(#corps)"/>`,
+        `<rect class="or" x="${106 - (8 * (HAUT_ANNEAU - 12)) / 6}" y="${cy - 7}" width="${(8 * (HAUT_ANNEAU - 12)) / 6}" height="14" rx="3" clip-path="url(#corps)"/>`,
       );
     }
     parts.push(`<text class="nom" x="${X_NOM}" y="${cy + 7}">${echapper(nom)}</text>`);
@@ -350,7 +356,9 @@ export function genererSvg(donnees, theme = 'clair') {
 
   // Bandeau de la carte : trait vertical sur toute la hauteur des contacts.
   const hauteurContacts = yFin - Y0;
-  const centreCarte = Y0 + hauteurContacts / 2;
+  // Le nom de la carte entre les anneaux de P1 et de P2, où il n'y a que des contacts fins.
+  const anneaux = geo.filter((g) => g.anneau);
+  const centreCarte = (anneaux[1].y + anneaux[1].h + anneaux[2].y) / 2;
 
   // Contour du corps : rectangle aux coins arrondis, avec une encoche en demi-cercle dans le
   // bord de la carte au milieu de chaque gros anneau, comme sur le circuit.
