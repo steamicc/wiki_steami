@@ -127,9 +127,9 @@ test('JSON et SVG versionnés = génération depuis edge-connector.md (lancer np
   }
 });
 
-test('les anneaux 3V3 et GND sont bien documentés dans power-pins.md', () => {
+test('les anneaux 3V3 et GND sont bien documentés dans power/index.md', () => {
   const alim = fs.readFileSync(
-    path.join(RACINE, 'docs/hardware/pin-mapping/power-pins.md'),
+    path.join(RACINE, 'docs/hardware/main-components/power/index.md'),
     'utf8',
   );
   assert.match(alim, /\| 3V3\s+\| Edge Connector \/ Croc/);

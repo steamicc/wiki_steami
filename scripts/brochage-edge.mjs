@@ -58,7 +58,7 @@ export const ORDRE = [
   'P22',
 ];
 
-// Gros anneaux d'alimentation : docs/hardware/pin-mapping/power-pins.md les liste comme
+// Gros anneaux d'alimentation : docs/hardware/main-components/power/index.md les liste comme
 // « 3V3 » et « GND » (Edge Connector / Croc). Les contacts fins sont P17, P18 (3V3), P21, P22 (GND).
 const ANNEAUX_ALIM = {
   '3V3': { type: 'pwr', signal: '3V3', mcu: '' },

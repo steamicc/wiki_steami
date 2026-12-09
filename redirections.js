@@ -64,4 +64,8 @@ module.exports = [
     from: '/docs/hardware/pin-mapping/external-connectors',
     to: '/docs/hardware/main-components/connectors',
   },
+  {
+    from: '/docs/hardware/pin-mapping/power-pins',
+    to: '/docs/hardware/main-components/power',
+  },
 ];
