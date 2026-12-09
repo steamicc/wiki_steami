@@ -39,7 +39,7 @@ Le bloc **écrire le texte … (pixels de l'écran)** et le bloc **convertir …
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -58,7 +58,7 @@ D'autres blocs tracent un arc et mettent un pixel à l'état allumé ou éteint.
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : Bonjour écrit en blanc, à gauche du centre](/img/software/blocs/ecran-texte-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Bonjour écrit en blanc, à gauche du centre](/img/software/blocs/ecran-texte-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -89,7 +89,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : Distance en titre, 123 mm au centre, une barre remplie au quart en bas](/img/software/blocs/ecran-titre-valeur-barre-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Distance en titre, 123 mm au centre, une barre remplie au quart en bas](/img/software/blocs/ecran-titre-valeur-barre-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -108,7 +108,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/blocs/ecran-premier-programme-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/blocs/ecran-premier-programme-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -125,7 +125,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : Humidite en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -142,7 +142,7 @@ Les widgets dessinent en un bloc un élément complet, placé pour l'écran de l
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -161,7 +161,7 @@ Le rang choisi commence à 1 :
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -182,7 +182,7 @@ Le rang choisi commence à 1 :
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : un cadran avec 12, 3, 6 et 9, les aiguilles grises à 10 h 10 et la trotteuse sur 6](/img/software/blocs/ecran-montre-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un cadran avec 12, 3, 6 et 9, les aiguilles grises à 10 h 10 et la trotteuse sur 6](/img/software/blocs/ecran-montre-v1b.png)
 
 </Release>
 <Release releases="v1c">
@@ -201,7 +201,7 @@ Six expressions : heureux, triste, surpris, endormi, en colère et amoureux, en 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : un visage souriant en gros pixels gris clair](/img/software/blocs/ecran-visage-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant en gros pixels gris clair](/img/software/blocs/ecran-visage-v1b.png)
 
 </Release>
 <Release releases="v1c">
