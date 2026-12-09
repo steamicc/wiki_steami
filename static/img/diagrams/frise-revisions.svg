@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 798" width="420" height="798" role="img" aria-labelledby="titre desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Frise des indices de conception de la STeaMi</title>
+  <desc id="desc">Six indices de schéma de 2021 à 2025. V1a : indice A, prototype de 5 cartes en août 2021, puis indice A1, série de 50 cartes en février 2022. V1b : indice B, 5 cartes en février 2024, puis B1, 100 cartes en juin 2024, avec circuit imprimé noir. V1c : indice C, 5 cartes en juillet 2025 avec écran couleur et USB-C, puis C1, 400 cartes, variante de nomenclature de C.</desc>
+  <rect width="420" height="798" rx="12" fill="#1f2328"/>
+  <text x="24" y="38" font-size="18" font-weight="700" fill="#ffffff">Indices de conception, de la V1a à la V1c</text>
+  <text x="24" y="58" font-size="13" fill="#c9d1d9">Cartouches des schémas, nombre de cartes fabriquées</text>
+
+  <line x1="44" y1="92" x2="44" y2="748" stroke="#6e7781" stroke-width="3"/>
+  <g>
+    <circle cx="44" cy="108" r="20" fill="#2e7d32" stroke="#1f2328" stroke-width="4"/>
+    <text x="44" y="114" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+    <text x="84" y="102" font-size="17" font-weight="700" fill="#a5d6a7">V1a</text>
+    <text x="124" y="102" font-size="14" fill="#c9d1d9">Prototype · 5 cartes</text>
+    <text x="84" y="123" font-size="14" fill="#c9d1d9">19/08/2021</text>
+    <text x="84" y="146" font-size="14" fill="#ffffff">Création du schéma</text>
+    <text x="84" y="163" font-size="14" fill="#ffffff">OLED monochrome, micro-USB, PCB vert</text>
+  </g>
+  <g>
+    <circle cx="44" cy="226" r="20" fill="#2e7d32" stroke="#1f2328" stroke-width="4"/>
+    <text x="44" y="232" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">A1</text>
+    <text x="84" y="220" font-size="17" font-weight="700" fill="#a5d6a7">V1a</text>
+    <text x="124" y="220" font-size="14" fill="#c9d1d9">Série · 50 cartes</text>
+    <text x="84" y="241" font-size="14" fill="#c9d1d9">02/02/2022</text>
+    <text x="84" y="264" font-size="14" fill="#ffffff">Mise à jour de l'alimentation Jacdac</text>
+  </g>
+  <g>
+    <circle cx="44" cy="344" r="20" fill="#1976d2" stroke="#1f2328" stroke-width="4"/>
+    <text x="44" y="350" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+    <text x="84" y="338" font-size="17" font-weight="700" fill="#90caf9">V1b</text>
+    <text x="124" y="338" font-size="14" fill="#c9d1d9">Prototype · 5 cartes</text>
+    <text x="84" y="359" font-size="14" fill="#c9d1d9">06/02/2024</text>
+    <text x="84" y="382" font-size="14" fill="#ffffff">Mise à jour de I2C1, USART1,</text>
+    <text x="84" y="399" font-size="14" fill="#ffffff">du reset et de SPI1</text>
+  </g>
+  <g>
+    <circle cx="44" cy="462" r="20" fill="#1976d2" stroke="#1f2328" stroke-width="4"/>
+    <text x="44" y="468" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">B1</text>
+    <text x="84" y="456" font-size="17" font-weight="700" fill="#90caf9">V1b</text>
+    <text x="124" y="456" font-size="14" fill="#c9d1d9">Série · 100 cartes</text>
+    <text x="84" y="477" font-size="14" fill="#c9d1d9">27/06/2024</text>
+    <text x="84" y="500" font-size="14" fill="#ffffff">Pull-up I2C1 de 4,7 kΩ</text>
+    <text x="84" y="517" font-size="14" fill="#ffffff">PCB noir (indice B2 du circuit imprimé)</text>
+  </g>
+  <g>
+    <circle cx="44" cy="580" r="20" fill="#e69510" stroke="#1f2328" stroke-width="4"/>
+    <text x="44" y="586" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+    <text x="84" y="574" font-size="17" font-weight="700" fill="#ffd180">V1c</text>
+    <text x="124" y="574" font-size="14" fill="#c9d1d9">Prototype · 5 cartes</text>
+    <text x="84" y="595" font-size="14" fill="#c9d1d9">17/07/2025</text>
+    <text x="84" y="618" font-size="14" fill="#ffffff">Écran couleur, USB-C,</text>
+    <text x="84" y="635" font-size="14" fill="#ffffff">connecteurs J3 et J4 en JST SH</text>
+  </g>
+  <g>
+    <circle cx="44" cy="698" r="20" fill="#e69510" stroke="#1f2328" stroke-width="4"/>
+    <text x="44" y="704" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">C1</text>
+    <text x="84" y="692" font-size="17" font-weight="700" fill="#ffd180">V1c</text>
+    <text x="124" y="692" font-size="14" fill="#c9d1d9">Série · 400 cartes</text>
+    <text x="84" y="713" font-size="14" fill="#c9d1d9">sans date au cartouche</text>
+    <text x="84" y="736" font-size="14" fill="#ffffff">Variante de nomenclature de C</text>
+    <text x="84" y="753" font-size="14" fill="#ffffff">(même schéma, même circuit imprimé)</text>
+  </g>
+</svg>
