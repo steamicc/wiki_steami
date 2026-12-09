@@ -52,7 +52,7 @@ lien: '/docs/manufacturing/',
 },
 ];
 
-<!-- cspell:ignore annotee -->
+<!-- cspell:ignore annotee arriere -->
 
 # Vue d'ensemble de la carte STeaMi
 
@@ -60,7 +60,9 @@ La carte **STeaMi** est une carte programmable tout-en-un conçue pour l'éducat
 
 Pour lancer un premier programme sans entrer dans les détails électroniques, voir [Premiers pas](../premiers-pas.md) ou [Programmation](../software/index.md).
 
-<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-annotee.svg" width={1000} height={1526} alt="Carte annotée de la STeaMi V1c. Face avant : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs BME280, VL53L1X et micro IMP34DT05, LED RGB, boutons A, B, MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit (0, 1, 2, 3V, GND). Face arrière : connecteur de batterie J1, capteurs ISM330DLC et LIS2MDL, buzzer, bouton Reset, connecteurs Qwiic J3 et J4." />
+<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-face-avant.svg" width={1000} height={780} alt="Face avant de la STeaMi V1c annotée : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs BME280, VL53L1X et micro IMP34DT05, LED RGB, boutons A, B, MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit (0, 1, 2, 3V, GND)." />
+
+<DiagrammeCliquable consigne="" src="/img/diagrams/carte-v1c-face-arriere.svg" width={1000} height={720} alt="Face arrière de la STeaMi V1c annotée : port USB-C, connecteur de batterie J1, capteurs ISM330DLC et LIS2MDL, buzzer, bouton Reset, connecteurs Qwiic J3 et J4." />
 
 ## Explorer la documentation matérielle
 
