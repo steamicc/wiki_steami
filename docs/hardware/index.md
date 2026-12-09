@@ -8,6 +8,11 @@ import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
 # Architecture et caractéristiques de la carte STeaMi
 
+<figure style={{textAlign: 'center', margin: '0 0 1.5rem'}}>
+<img src="/img/hardware/steami-render.png" alt="Rendu de la face avant de la STeaMi : écran rond aux yeux souriants, boutons A, B et Menu, croix directionnelle, LED RGB et broches du connecteur" width="320" height="320" style={{height: 'auto', maxWidth: '100%'}} />
+<figcaption>Face avant de la carte (vue d'artiste)</figcaption>
+</figure>
+
 La carte STeaMi est un ordinateur monocarte (SBC) éducatif basé sur deux processeurs : un processeur applicatif (STM32WB55RG) sur lequel s'exécutent les programmes utilisateur, et un processeur d'interface (STM32F103) qui gère les communications USB et la programmation drag-and-drop via DAPLink.
 
 La carte existe en trois releases, **V1a**, **V1b** et **V1c**, qui ne diffèrent que sur quelques fonctions (écran, capteurs d'environnement, connecteurs USB et I2C). Les sections concernées sont présentées en onglets ; la page [Révisions](./revisions) détaille toutes les différences.
@@ -17,16 +22,22 @@ Deux ressources clés pour comprendre les détails internes de la carte :
 - Les [schémas](./schematic), qui montrent les données de connectivité détaillées de chaque composant.
 - Le [reference design](https://github.com/steamicc/steami-reference-design), qui rassemble les fichiers de conception de chaque release : schéma, nomenclature, plan d'assemblage et vue 3D. Les sources Altium publiées ne concernent que l'indice B1 (V1b).
 
+## Photos et repérage de la carte
+
+<!-- cspell:ignore annotee -->
+
 <ReleaseTabs>
 <Release releases="v1c">
 
+<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-annotee.svg" width={1000} height={1526} alt="Carte annotée de la STeaMi V1c. Face avant : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs BME280, VL53L1X et micro IMP34DT05, LED RGB, boutons A, B, MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit (0, 1, 2, 3V, GND). Face arrière : connecteur de batterie J1, capteurs ISM330DLC et LIS2MDL, buzzer, bouton Reset, connecteurs Qwiic J3 et J4." />
+
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}}>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1c-front.png" alt="STeaMi V1c face avant" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1c-recto.webp" alt="STeaMi V1c face avant" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face avant</figcaption>
 </figure>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1c-back.png" alt="STeaMi V1c face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1c-verso.webp" alt="STeaMi V1c face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face arrière</figcaption>
 </figure>
 </div>
@@ -38,11 +49,11 @@ Carte V1c (prototype) : écran TFT rond, connecteur USB-C et connecteurs I2C Qwi
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}}>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1b-front.png" alt="STeaMi V1b face avant" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1b-recto.webp" alt="STeaMi V1b face avant" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face avant</figcaption>
 </figure>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1b-back.png" alt="STeaMi V1b face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1b-verso.webp" alt="STeaMi V1b face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face arrière</figcaption>
 </figure>
 </div>
@@ -54,11 +65,11 @@ Carte V1b de série (circuit imprimé noir, indice B2) : écran OLED rond, conne
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}}>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-front.png" alt="STeaMi au circuit imprimé vert, face avant" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1a-recto.webp" alt="STeaMi au circuit imprimé vert, face avant" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face avant</figcaption>
 </figure>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-back.png" alt="STeaMi au circuit imprimé vert, face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1a-verso.webp" alt="STeaMi au circuit imprimé vert, face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face arrière</figcaption>
 </figure>
 </div>
