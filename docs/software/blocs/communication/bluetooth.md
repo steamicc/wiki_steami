@@ -77,7 +77,7 @@ Les cartes simulées n'ont pas de distance entre elles : la force du signal y va
 
 **[Bluetooth] envoyer des données** envoie un texte à un téléphone ou un ordinateur connecté à la carte en Bluetooth, comme une liaison série. **[Bluetooth] si message reçu** exécute ses blocs quand un message arrive, rangé dans la variable `bluetoothData`.
 
-![Programme en blocs : répéter indéfiniment, [Bluetooth] envoyer des données température (°C)](/img/software/blocs/communication-ble.png)
+<Blocs sample="communication/ble-telephone" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment [Bluetooth] envoyer des données avec la température (°C)" />
 
 Au téléversement, le site envoie aussi le module `stm32_ble_uart`, puis redémarre la carte. La console écrit l'adresse de la carte :
 
@@ -85,23 +85,7 @@ Au téléversement, le site envoie aussi le module `stm32_ble_uart`, puis redém
 Adresse MAC : 0203622237de
 ```
 
-Le bloc d'envoi attend une seconde avant chaque message. Pour lire les messages, une application de terminal Bluetooth se connecte à la carte depuis un téléphone.
-
-```python norun
-import machine
-import utime
-import bluetooth
-from stm32_ble_uart import UART_BLE
-from steami import Temperature
-
-ble = bluetooth.BLE()
-uart = UART_BLE(ble)
-steami_temperature = Temperature()
-
-while True:
-  utime.sleep_ms(1000)
-  uart.write(str(steami_temperature.read()) + '\n')
-```
+Le bloc d'envoi attend une seconde avant chaque message. Pour lire les messages, une application de terminal Bluetooth qui sait se connecter à un service UART Nordic (par exemple Serial Bluetooth Terminal ou nRF Toolbox) se connecte à la carte depuis un téléphone. La carte s'annonce sous le nom `WB55-UART`.
 
 ## Aller plus loin
 
