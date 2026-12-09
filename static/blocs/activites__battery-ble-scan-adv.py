@@ -22,7 +22,7 @@ def mesurer_moyenne(stabiliser):
     return somme / 10
 
 def afficher_ecart(nom, courant, temoin):
-    print(str(nom) + str(round(courant, 2)) + ' mA soit ' + str(round(courant - temoin, 2)) + " mA d'ecart du temoin")
+    print(str(nom) + str(round(courant, 2)) + ' mA soit ' + str(round(courant - temoin, 2)) + " mA d'écart du témoin")
 
 if not steami_battery.begin():
     print('Pas de jauge : ' + str(steami_battery.error()))
@@ -42,7 +42,7 @@ while True:
     steami_screen.subtitle(*str('Mesure en\ncours ...').split('\n'))
     steami_screen.show()
     temoin = mesurer_moyenne(False)
-    print('[Conso TEMOIN] ' + str(round(temoin, 2)) + ' mA')
+    print('[Conso TÉMOIN] ' + str(round(temoin, 2)) + ' mA')
     print('>> SCAN : début')
     steami_radio.listen()
     scan = mesurer_moyenne(True)

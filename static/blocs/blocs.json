@@ -2,13 +2,13 @@
   "activites/battery-ble-mode": {
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",
-    "empreinte": "8a256312a552b33f19fdc3ed35819a32860ab9a088591ee4d65ddba8749ef7a1",
+    "empreinte": "6a8755c039696b290c19ff38f1ac4f6b95a4351c0b74f7aaf225a3feb6457f9f",
     "interfaces": "574229a1461219c82898715006af66b1a46e708e"
   },
   "activites/battery-ble-scan-adv": {
     "page": "software/blocs/activites/bluetooth.md",
     "source": "main-vittascience.py",
-    "empreinte": "ef8fd345e31caacaa514b929604f9c0a20632bacf5257e7bf164694486f09301",
+    "empreinte": "8cea01f4addaa4b3be0e657f441a3ed1a3ac0e956bcee38d6452135d8f5ec4b9",
     "interfaces": "574229a1461219c82898715006af66b1a46e708e"
   },
   "activites/ble-beacon": {
