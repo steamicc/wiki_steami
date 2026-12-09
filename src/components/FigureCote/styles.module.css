@@ -1,0 +1,28 @@
+.colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.figure {
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.texte {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.texte > :first-child {
+  margin-top: 0;
+}
+
+.texte > :last-child {
+  margin-bottom: 0;
+}

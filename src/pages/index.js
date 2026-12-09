@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
+import { codeMicroPython, codeArduino } from '../components/ParcoursLangages/exemples';
 import styles from './index.module.css';
 
 const atoutsCarte = ['Écran rond', 'Capteurs', '7 boutons', 'Bluetooth'];
@@ -24,21 +25,6 @@ function IconePlay() {
     </svg>
   );
 }
-
-const codeMicroPython = `while True:
-    ecran.clear()
-    ecran.title('Bonjour')
-    ecran.value(round(temp.read(), 1), '°C')
-    ecran.show()
-    time.sleep(1)`;
-
-const codeArduino = `void loop() {
-  ecran.clear();
-  ecran.title("Bonjour");
-  ecran.value(temp.read(), "°C");
-  ecran.show();
-  delay(1000);
-}`;
 
 const parcours = [
   {
