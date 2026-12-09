@@ -21,6 +21,34 @@ image: '/img/software/micropython/activites/ble-steami-adv-v1c.png',
 alt: 'Écran rond d’une carte STeaMi qui annonce son nom et sa distance en Bluetooth',
 lien: '/docs/software/blocs/activites/bluetooth',
 },
+{
+titre: 'Consommation électrique',
+texte: 'Mesurer le courant tiré de la batterie quand les LED, le buzzer, l’écran ou un capteur travaillent.',
+image: '/img/software/blocs/batterie-charge-v1c.png',
+alt: 'Jauge de batterie sur l’écran rond : arc blanc gradué de 0 à 100 sous le titre « Batterie »',
+lien: '/docs/software/blocs/activites/consommation',
+},
+{
+titre: 'Son',
+texte: 'Sonomètre, interrupteur à claquement, accordeur et auto-test du buzzer.',
+image: '/img/software/micropython/activites/sound-meter-v1c.png',
+alt: 'Sonomètre sur l’écran rond : jauge verte du niveau sonore, valeur en dB SPL et maximum atteint',
+lien: '/docs/software/blocs/activites/son',
+},
+{
+titre: 'Jeux',
+texte: 'Snake, Dino Steam et Puissance 4 sur l’écran rond, avec les boutons de la carte.',
+image: '/img/software/micropython/activites/snake-v1c.png',
+alt: 'Écran d’accueil du jeu Serpent rond : le titre, puis « MENU : jouer » et « A/B : tourner »',
+lien: '/docs/software/blocs/activites/jeux-et-demo',
+},
+{
+titre: 'LED',
+texte: 'Allumer les LED de la carte une fois, puis les faire clignoter avec l’écran.',
+image: '/img/software/micropython/activites/led-blink-v1c.png',
+alt: 'Écran de l’activité LED : « LED Allumée(s) » et « Toutes les LEDs »',
+lien: '/docs/software/blocs/activites/led-et-servomoteur',
+},
 ];
 
 # Activités en blocs
