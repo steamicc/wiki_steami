@@ -4,6 +4,50 @@ sidebar_position: 7
 ---
 
 import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+export const cartes = [
+{
+titre: 'Boutons et D-PAD',
+texte: 'Les sept boutons A, B, MENU et les quatre flèches du D-PAD : lecture, appuis brefs, comptage des tapes.',
+image: '/img/software/arduino/jumelles/io-compteur-de-tapes-v1c.png',
+alt: "L'écran rond compte les appuis sur chaque bouton, avec le temps restant",
+lien: '/docs/software/arduino/io/boutons',
+ancres: ['boutons-et-d-pad', 'attendre-un-appui', 'les-appuis-brefs-entre-deux-appels', 'compter-les-tapes', 'le-d-pad-et-les-callbacks-de-lextenseur', 'avec-le-driver-mcp23009e'],
+},
+{
+titre: 'LEDs',
+texte: 'La LED RGB et la LED bleue Bluetooth, avec les programmes pour les allumer et les faire clignoter.',
+image: '/img/software/io/leds-v1c.png',
+alt: "La carte STeaMi V1c avec sa LED RGB allumée en jaune et l'écran qui affiche les LED rouge et verte",
+lien: '/docs/software/arduino/io/leds',
+ancres: ['leds', 'avec-les-broches', 'led-basic-toggle', 'led-blink', 'pwm-servo-sweep'],
+},
+{
+titre: 'Buzzer',
+texte: 'Jouer un son ou une mélodie avec le buzzer de la carte.',
+image: '/img/software/arduino/activites/buzzer-self-test-v1c.png',
+alt: "L'écran du test du buzzer : OK en grands caractères verts et 3/3 sons",
+lien: '/docs/software/arduino/io/buzzer',
+ancres: ['buzzer'],
+},
+{
+titre: 'Pads',
+texte: 'Les quatre pads pour pinces crocodile P24, P25, P28 et P29, en entrée et en sortie.',
+image: '/img/software/io/pads-v1c.jpg',
+alt: "Le haut de la carte STeaMi V1c : les pastilles dorées pour pinces crocodile en arc autour de l'écran",
+lien: '/docs/software/arduino/io/pads',
+ancres: ['pads', 'les-pads-avec-le-driver-mcp23009e'],
+},
+{
+titre: 'Broches du connecteur edge',
+texte: 'Sortie numérique, entrée numérique, entrée analogique et sortie PWM sur le connecteur edge.',
+image: '/img/diagrams/edge-connector.svg',
+alt: 'Schéma du connecteur edge de la carte STeaMi, avec le nom de chaque broche',
+lien: '/docs/software/arduino/io/broches',
+ancres: ['broches-du-connecteur-edge', 'sortie-numérique', 'entrée-numérique', 'entrée-analogique', 'sortie-pwm'],
+},
+];
 
 # Entrées et sorties
 
@@ -17,11 +61,7 @@ Cette page présente les entrées et les sorties de la carte : les sept boutons,
 
 ## Les pages
 
-- <a id="boutons-et-d-pad"></a><a id="attendre-un-appui"></a><a id="les-appuis-brefs-entre-deux-appels"></a><a id="compter-les-tapes"></a><a id="le-d-pad-et-les-callbacks-de-lextenseur"></a><a id="avec-le-driver-mcp23009e"></a>[**Boutons et D-PAD**](/docs/software/arduino/io/boutons) : les sept boutons A, B, MENU et les quatre flèches du D-PAD : lecture, appuis brefs, comptage des tapes.
-- <a id="leds"></a><a id="avec-les-broches"></a><a id="led-basic-toggle"></a><a id="led-blink"></a><a id="pwm-servo-sweep"></a>[**LEDs**](/docs/software/arduino/io/leds) : la LED RGB et la LED bleue Bluetooth, avec les programmes pour les allumer et les faire clignoter.
-- <a id="buzzer"></a>[**Buzzer**](/docs/software/arduino/io/buzzer) : jouer un son ou une mélodie avec le buzzer de la carte.
-- <a id="pads"></a><a id="les-pads-avec-le-driver-mcp23009e"></a>[**Pads**](/docs/software/arduino/io/pads) : les quatre pads pour pinces crocodile P24, P25, P28 et P29, en entrée et en sortie.
-- <a id="broches-du-connecteur-edge"></a><a id="sortie-numérique"></a><a id="entrée-numérique"></a><a id="entrée-analogique"></a><a id="sortie-pwm"></a>[**Broches du connecteur edge**](/docs/software/arduino/io/broches) : sortie numérique, entrée numérique, entrée analogique et sortie PWM sur le connecteur edge.
+<AccueilCartes cartes={cartes} />
 
 ## Voir aussi
 
