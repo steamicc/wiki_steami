@@ -252,7 +252,7 @@
     <title>Batterie LiPo</title>
     <rect class="sch-bloc sch-alim" x="24" y="928" width="120" height="56" rx="6"/>
     <text class="sch-nom" x="84" y="952" text-anchor="middle">Batterie</text>
-    <text class="sch-detail" x="84" y="970" text-anchor="middle">LiPo 1600 mAh</text>
+    <text class="sch-detail" x="84" y="970" text-anchor="middle">LiPo 3,7 V, non fournie</text>
   </a>
   <a class="sch-a" href="../../docs/hardware/main-components/power/bq24075" target="_top">
     <title>Chargeur BQ24075</title>
