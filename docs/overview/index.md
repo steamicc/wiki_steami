@@ -52,22 +52,15 @@ lien: '/docs/manufacturing/',
 },
 ];
 
+<!-- cspell:ignore annotee -->
+
 # Vue d'ensemble de la carte STeaMi
 
 La carte **STeaMi** est une carte programmable tout-en-un conçue pour l'éducation et le prototypage. Elle rassemble sur un seul format compact un écran rond, des capteurs de mesure, des boutons, une communication Bluetooth et une batterie rechargeable, tout en restant compatible avec les accessoires micro:bit et Qwiic/STEMMA QT.
 
 Pour lancer un premier programme sans entrer dans les détails électroniques, voir [Premiers pas](../premiers-pas.md) ou [Programmation](../software/index.md).
 
-<div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1.25rem 0 1.5rem' }}>
-  <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src="/img/software/carte-v1c-dessus.webp" alt="Carte STeaMi V1c allumée, face avant avec écran rond et boutons" loading="lazy" style={{ width: '210px', height: 'auto' }} />
-    <figcaption>Face avant (V1c)</figcaption>
-  </figure>
-  <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src="/img/hardware/steami-v1c-back.png" alt="Carte STeaMi V1c, face arrière avec connecteurs d'extension et bouton Reset" loading="lazy" style={{ width: '210px', height: 'auto' }} />
-    <figcaption>Face arrière (V1c)</figcaption>
-  </figure>
-</div>
+<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-annotee.svg" width={1000} height={1526} alt="Carte annotée de la STeaMi V1c. Face avant : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs BME280, VL53L1X et micro IMP34DT05, LED RGB, boutons A, B, MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit (0, 1, 2, 3V, GND). Face arrière : connecteur de batterie J1, capteurs ISM330DLC et LIS2MDL, buzzer, bouton Reset, connecteurs Qwiic J3 et J4." />
 
 ## Explorer la documentation matérielle
 
