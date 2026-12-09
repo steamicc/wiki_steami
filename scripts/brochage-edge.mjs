@@ -270,6 +270,16 @@ export function genererSvg(donnees, theme = 'clair') {
   const HAUT_PETIT = 30;
   const HAUT_ANNEAU = 56;
   const Y0 = 128;
+  // Coins du circuit : les contacts des extrémités suivent l'arrondi, comme sur le micro:bit.
+  const RAYON_COIN = 36;
+  // Bord de la carte : les contacts dépassent et le contour de la carte les coupe net à ce bord.
+  const BORD = 106;
+  // Contacts dorés : sur le circuit, la dorure occupe environ deux tiers du pas, et les contacts
+  // fins font environ deux tiers de la longueur des gros anneaux.
+  const DEMI_ANNEAU = (HAUT_ANNEAU - 6) / 2;
+  const LONG_ANNEAU = 3.4 * DEMI_ANNEAU;
+  const HAUT_FIN = 22;
+  const LONG_FIN = (2 * LONG_ANNEAU) / 3;
   const X_NOM = 124;
   const X_PUCES = 190;
   const X_MCU = 540;
@@ -307,17 +317,29 @@ export function genererSvg(donnees, theme = 'clair') {
     const nom = c.type === 'pwr' ? '3V3' : c.type === 'gnd' ? 'GND' : c.id;
     const parts = [];
     if (i % 2 === 0 && !anneau)
-      parts.push(`<rect class="zebre" x="104" y="${gy}" width="${L - 104 - 8}" height="${h}"/>`);
+      parts.push(
+        `<rect class="zebre" x="${BORD}" y="${gy}" width="${L - BORD - 8}" height="${h}"/>`,
+      );
     if (anneau)
       parts.push(
-        `<rect class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" x="104" y="${gy + 2}" width="${L - 104 - 8}" height="${h - 4}" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>`,
+        `<rect class="f-${c.type === 'pwr' ? 'pwr' : c.type === 'gnd' ? 'gnd' : 'ana'}" x="${BORD + 6}" y="${gy + 2}" width="${L - BORD - 6 - 8}" height="${h - 4}" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>`,
       );
     // Contact doré : fin = languette, anneau = plot avec trou.
     if (anneau) {
-      parts.push(`<rect class="or" x="58" y="${gy + 6}" width="48" height="${h - 12}" rx="6"/>`);
-      parts.push(`<circle class="trou" cx="82" cy="${cy}" r="9"/>`);
+      // Languette arrondie côté intérieur, trou concentrique à l'arrondi, jusqu'au bord de la
+      // carte ; environ 1,7 fois plus longue que large, comme sur le circuit.
+      const demi = DEMI_ANNEAU;
+      const x0 = BORD - LONG_ANNEAU;
+      parts.push(
+        `<path class="or" d="M${BORD + 6} ${cy - demi} L${x0 + demi} ${cy - demi} A${demi} ${demi} 0 0 0 ${x0 + demi} ${cy + demi} L${BORD + 6} ${cy + demi} Z" clip-path="url(#corps)"/>`,
+      );
+      parts.push(
+        `<circle class="trou" cx="${x0 + demi}" cy="${cy}" r="${Math.round(demi * 0.72)}"/>`,
+      );
     } else {
-      parts.push(`<rect class="or" x="66" y="${cy - 8}" width="40" height="16" rx="3"/>`);
+      parts.push(
+        `<rect class="or" x="${BORD - LONG_FIN}" y="${cy - HAUT_FIN / 2}" width="${LONG_FIN + 6}" height="${HAUT_FIN}" rx="3" clip-path="url(#corps)"/>`,
+      );
     }
     parts.push(`<text class="nom" x="${X_NOM}" y="${cy + 7}">${echapper(nom)}</text>`);
     let x = X_PUCES;
@@ -344,7 +366,26 @@ export function genererSvg(donnees, theme = 'clair') {
 
   // Bandeau de la carte : trait vertical sur toute la hauteur des contacts.
   const hauteurContacts = yFin - Y0;
-  const centreCarte = Y0 + hauteurContacts / 2;
+  // Le nom de la carte entre les anneaux de P1 et de P2, où il n'y a que des contacts fins.
+  const anneaux = geo.filter((g) => g.anneau);
+  const centreCarte = (anneaux[1].y + anneaux[1].h + anneaux[2].y) / 2;
+
+  // Contour du corps : rectangle aux coins arrondis, avec une encoche en demi-cercle dans le
+  // bord de la carte au milieu de chaque gros anneau, comme sur le circuit.
+  const ENCOCHE = 6;
+  const bx0 = 16;
+  const bx1 = BORD;
+  const by0 = Y0 - 2;
+  const by1 = yFin + 2;
+  const r = RAYON_COIN;
+  const encoches = geo.filter((g) => g.anneau).map((g) => g.y + g.h / 2);
+  const bord = encoches
+    .map((cy) => `L${bx1} ${cy - ENCOCHE} A${ENCOCHE} ${ENCOCHE} 0 0 0 ${bx1} ${cy + ENCOCHE}`)
+    .join(' ');
+  const contour =
+    `M${bx0 + r} ${by0} L${bx1 - r} ${by0} A${r} ${r} 0 0 1 ${bx1} ${by0 + r} ${bord} ` +
+    `L${bx1} ${by1 - r} A${r} ${r} 0 0 1 ${bx1 - r} ${by1} L${bx0 + r} ${by1} ` +
+    `A${r} ${r} 0 0 1 ${bx0} ${by1 - r} L${bx0} ${by0 + r} A${r} ${r} 0 0 1 ${bx0 + r} ${by0} Z`;
 
   // Légende
   const leg = [
@@ -382,6 +423,7 @@ export function genererSvg(donnees, theme = 'clair') {
   <title id="titre">Brochage illustré du connecteur de bord de la STeaMi V1c</title>
   <desc id="desc">${echapper(description)}</desc>
   <defs>
+    <clipPath id="corps"><path d="${contour}"/></clipPath>
     <style>${css}
     </style>
   </defs>
@@ -394,8 +436,8 @@ export function genererSvg(donnees, theme = 'clair') {
   <text class="entete" x="${X_MCU}" y="${Y0 - 10}" text-anchor="end">STM32WB55</text>
   <path class="sep" d="M24 ${Y0 - 2} H${L - 24}"/>
 
-  <!-- Corps de la carte, bord doré à droite de la bande -->
-  <rect class="carte" x="16" y="${Y0}" width="46" height="${hauteurContacts}" rx="6"/>
+  <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
+  <path class="carte" d="${contour}"/>
   <text class="carte-txt" transform="translate(44 ${centreCarte}) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
 
 ${rangees.join('\n')}
