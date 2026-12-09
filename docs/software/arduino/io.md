@@ -7,6 +7,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
+import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
 <!-- cspell:ignore frequence duree melodie -->
 
@@ -21,6 +22,8 @@ Cette page présente les entrées et les sorties de la carte : les sept boutons,
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
+
+<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-entrees-sorties.svg" width={1000} height={1060} alt="Carte STeaMi V1c. Face avant : boutons A, B et MENU, pavé directionnel D-PAD, LED RGB, pastilles crocodile et connecteur de bord micro:bit. Face arrière, en petit : buzzer." />
 
 ## Boutons et D-PAD
 

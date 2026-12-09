@@ -5,6 +5,7 @@ sidebar_position: 7
 
 import TOCInline from '@theme/TOCInline';
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
 <!-- cspell:ignore frequence duree deinit pullup -->
 
@@ -19,6 +20,8 @@ Sur cette page :
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Ce qui est sur la carte
+
+<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-entrees-sorties.svg" width={1000} height={1060} alt="Carte STeaMi V1c. Face avant : boutons A, B et MENU, pavé directionnel D-PAD, LED RGB, pastilles crocodile et connecteur de bord micro:bit. Face arrière, en petit : buzzer." />
 
 | Élément                                          | En MicroPython                              | Broches                                                                  |
 | ------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------ |
