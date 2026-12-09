@@ -43,11 +43,11 @@ alt: 'Écran d’accueil du jeu Serpent rond : le titre, puis « MENU : jouer »
 lien: '/docs/software/blocs/activites/jeux-et-demo',
 },
 {
-titre: 'LED',
-texte: 'Allumer les LED de la carte une fois, puis les faire clignoter avec l’écran.',
-image: '/img/software/micropython/activites/led-blink-v1c.png',
-alt: 'Écran de l’activité LED : « LED Allumée(s) » et « Toutes les LEDs »',
-lien: '/docs/software/blocs/activites/led-et-servomoteur',
+titre: 'Servomoteur',
+texte: 'Le balayage d’un servomoteur branché sur le connecteur edge, écrit en MicroPython et en Arduino. Les LED sont dans Entrées et sorties.',
+image: '/img/diagrams/edge-connector.svg',
+alt: 'Schéma du connecteur de bord compatible micro:bit de la carte STeaMi',
+lien: '/docs/software/blocs/activites/servomoteur',
 },
 ];
 

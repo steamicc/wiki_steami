@@ -172,6 +172,54 @@ Le croquis `io/leds-boutons` allume ou éteint chaque canal avec les boutons A (
 
 <EssayerExemple id="io/leds-boutons" source="sample" />
 
+### Allumer les LED une fois {#led-basic-toggle}
+
+Le croquis allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune. Tout se passe dans `setup()`, et `loop()` ne fait rien : le bouton RESET relance la séquence. Le croquis [Clignoter une LED](./premiers-programmes) fait la même chose en boucle.
+
+**Matériel** : une carte, V1a, V1b ou V1c.
+
+**Ce qu'on observe** : les LED bleue, rouge et verte s'allument chacune une demi-seconde, puis tout reste éteint. Rien ne s'affiche à l'écran ni dans le moniteur série.
+
+Les LED se désignent toujours par leur nom, `LED_RED`, `LED_GREEN` et `LED_BLUE` : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue.
+
+**En MicroPython** : <LienSample id="activites/led-basic-toggle" />.
+
+```cpp file=.external/arduino-steami-sample/examples/activites/led-basic-toggle/led-basic-toggle.ino
+
+```
+
+<EssayerExemple id="activites/led-basic-toggle" source="sample" />
+
+### Faire clignoter les LED {#led-blink}
+
+Le croquis fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis chaque paire (rouge et verte, rouge et bleue, verte et bleue), puis les trois ensemble. Chaque étape dure une seconde : une demi-seconde allumée, une demi-seconde éteinte.
+
+**Matériel** : une carte, V1a, V1b ou V1c.
+
+**Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Le texte est centré ligne par ligne et passe à la ligne entre deux mots quand il est trop large. Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
+
+**En MicroPython** : <LienSample id="activites/led-blink" />.
+
+**L'animation** montre, à chaque étape, la LED RGB et l'écran de la carte :
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<video src="/img/software/arduino/activites/led-blink-v1c.webm" autoPlay loop muted playsInline width="480" aria-label="Vidéo de la V1c pendant le programme : la LED RGB passe par le rouge, le vert, le bleu, le jaune, le magenta, le cyan puis le blanc, et l'écran rond affiche LED Allumée(s) puis la ou les couleurs allumées">
+Vidéo de la V1c pendant le programme : la LED RGB passe par le rouge, le vert, le bleu, le jaune, le magenta, le cyan puis le blanc, et l'écran rond affiche LED Allumée(s) puis la ou les couleurs allumées.
+</video>
+
+</Release>
+</ReleaseTabs>
+
+```cpp file=.external/arduino-steami-sample/examples/activites/led-blink/led-blink.ino
+
+```
+
+<EssayerExemple id="activites/led-blink" source="sample" />
+
+<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](./activites/servomoteur#pwm-servo-sweep).
+
 ## Buzzer
 
 Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilote avec les fonctions `tone()` et `noTone()` d'Arduino :
