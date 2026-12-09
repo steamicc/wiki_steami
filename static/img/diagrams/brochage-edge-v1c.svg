@@ -56,7 +56,7 @@
     <text class="mcu" x="540" y="148" text-anchor="end">PA2</text>
   </g>
   <g>
-    <rect class="f-ana" x="106" y="160" width="446" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="f-ana" x="112" y="160" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 164 L51 164 A22 22 0 0 0 51 208 L112 208 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="51" cy="186" r="16"/>
     <text class="nom" x="124" y="193">P0</text>
@@ -105,7 +105,7 @@
     <text class="mcu" x="540" y="324" text-anchor="end">PA9</text>
   </g>
   <g>
-    <rect class="f-ana" x="106" y="336" width="446" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="f-ana" x="112" y="336" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 340 L51 340 A22 22 0 0 0 51 384 L112 384 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="51" cy="362" r="16"/>
     <text class="nom" x="124" y="369">P1</text>
@@ -163,7 +163,7 @@
     <text class="mcu" x="540" y="530" text-anchor="end">PC6</text>
   </g>
   <g>
-    <rect class="f-ana" x="106" y="542" width="446" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="f-ana" x="112" y="542" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 546 L51 546 A22 22 0 0 0 51 590 L112 590 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="51" cy="568" r="16"/>
     <text class="nom" x="124" y="575">P2</text>
@@ -218,7 +218,7 @@
     <text class="puce-txt t-pwr" x="268.5" y="736" text-anchor="middle">Alimentation 3,3 V</text>
   </g>
   <g>
-    <rect class="f-pwr" x="106" y="748" width="446" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="f-pwr" x="112" y="748" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 752 L51 752 A22 22 0 0 0 51 796 L112 796 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="51" cy="774" r="16"/>
     <text class="nom" x="124" y="781">3V3</text>
@@ -260,7 +260,7 @@
     <text class="puce-txt t-gnd" x="219" y="912" text-anchor="middle">Masse</text>
   </g>
   <g>
-    <rect class="f-gnd" x="106" y="924" width="446" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
+    <rect class="f-gnd" x="112" y="924" width="440" height="52" rx="8" fill-opacity="0.35" stroke-opacity="0.9"/>
     <path class="or" d="M112 928 L51 928 A22 22 0 0 0 51 972 L112 972 Z" clip-path="url(#corps)"/>
     <circle class="trou" cx="51" cy="950" r="16"/>
     <text class="nom" x="124" y="957">GND</text>
