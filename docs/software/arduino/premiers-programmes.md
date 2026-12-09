@@ -37,11 +37,11 @@ Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au micr
 
 Le programme allume successivement les trois couleurs et écrit la couleur courante dans le moniteur série.
 
-```cpp file=.external/arduino-steami-sample/examples/premiers-programmes/clignoter-led/clignoter-led.ino
+```cpp file=.external/arduino-steami-sample/examples/io/clignoter-led/clignoter-led.ino
 
 ```
 
-<EssayerExemple id="premiers-programmes/clignoter-led" source="sample" />
+<EssayerExemple id="io/clignoter-led" source="sample" />
 
 En allumant deux canaux en même temps, on obtient du jaune (rouge + vert), du cyan (vert + bleu) ou du magenta (rouge + bleu).
 
@@ -49,21 +49,21 @@ En allumant deux canaux en même temps, on obtient du jaune (rouge + vert), du c
 
 Un bouton appuyé relie sa broche à la masse : la lecture donne `LOW`. Il faut donc activer la résistance de tirage interne avec `INPUT_PULLUP`, sinon la broche « flotte » quand le bouton est relâché.
 
-```cpp file=.external/arduino-steami-sample/examples/premiers-programmes/lire-boutons/lire-boutons.ino
+```cpp file=.external/arduino-steami-sample/examples/io/lire-boutons/lire-boutons.ino
 
 ```
 
-<EssayerExemple id="premiers-programmes/lire-boutons" source="sample" />
+<EssayerExemple id="io/lire-boutons" source="sample" />
 
 ## Jouer un son
 
 `tone(broche, fréquence)` produit un signal carré à la fréquence demandée, en hertz. `tone(broche, fréquence, durée)` s'arrête seul après la durée indiquée en millisecondes.
 
-```cpp file=.external/arduino-steami-sample/examples/premiers-programmes/jouer-son/jouer-son.ino
+```cpp file=.external/arduino-steami-sample/examples/io/jouer-son/jouer-son.ino
 
 ```
 
-<EssayerExemple id="premiers-programmes/jouer-son" source="sample" />
+<EssayerExemple id="io/jouer-son" source="sample" />
 
 Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, séparés par des `delay()` un peu plus longs que chaque note.
 

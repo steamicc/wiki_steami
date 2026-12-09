@@ -5,10 +5,7 @@ communication/console
 distance/proximite
 ecran/titre-valeur-barre
 environnement/rosee
-io/clignoter-led
-io/jouer-son
 io/led
-io/lire-boutons
 io/pads
 microphone/niveau
 mouvement/chute
