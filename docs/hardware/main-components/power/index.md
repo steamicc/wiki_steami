@@ -49,7 +49,7 @@ Ce qui change d'une release à l'autre :
 
 | Composant                     | Fonction                             | Page                  |
 | ----------------------------- | ------------------------------------ | --------------------- |
-| Batterie LiPo                 | 3.7V 1600 mAh                        | Ci-dessous            |
+| Batterie LiPo                 | 3.7V, non fournie                    | Ci-dessous            |
 | [Chargeur BQ24075](./bq24075) | Charge via USB, PowerPath            | [Détail →](./bq24075) |
 | [Jauge BQ27441](./bq27441)    | Mesure état de charge, I2C           | [Détail →](./bq27441) |
 | TPS63000                      | Convertisseur buck-boost 3.3V        | Ci-dessous            |
@@ -60,14 +60,14 @@ Ce qui change d'une release à l'autre :
 
 ## Batterie : LiPo
 
-| Caractéristique                   | Détail                   |
-| --------------------------------- | ------------------------ |
-| Technologie                       | Lithium-Polymère (LiPo)  |
-| Tension                           | 3.7V                     |
-| Capacité                          | 1600 mAh                 |
-| Autonomie mode standard           | 1 jour                   |
-| Autonomie mode basse consommation | 5 à 10 jours             |
-| Intégration                       | Face arrière de la carte |
+| Caractéristique               | Détail                   |
+| ----------------------------- | ------------------------ |
+| Technologie                   | Lithium-Polymère (LiPo)  |
+| Tension                       | 3.7V                     |
+| Fournie                       | Non, achat à part        |
+| Autonomie visée (standard)    | 1 jour                   |
+| Autonomie visée (basse conso) | 5 à 10 jours             |
+| Intégration                   | Face arrière de la carte |
 
 ## Convertisseur principal : TPS63000
 
