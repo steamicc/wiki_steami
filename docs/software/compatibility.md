@@ -17,8 +17,8 @@ Matrice détaillée du support de chaque composant et de chaque fonction de la c
 | Pression/Humidité/Temp (BME280, V1c)            |  ✅   |     ✅      |   ✅    |
 | Lumière/Geste (APDS-9960, V1a et V1b)           |  ✅   |     ✅      |   ✅    |
 | Microphone (IMP34DT05)                          |  ✅   |     ✅      |   ✅    |
-| Écran OLED (SSD1327, V1a et V1b)                |  🔶   |     ✅      |   ✅    |
-| Écran TFT couleur (GC9A01, V1c)                 |  🔶   |     ✅      |   ✅    |
+| Écran OLED (SSD1327, V1a et V1b)                |  ✅   |     ✅      |   ✅    |
+| Écran TFT couleur (GC9A01, V1c)                 |  ✅   |     ✅      |   ✅    |
 | Boutons A, B, MENU et D-PAD (MCP23009)          |  ✅   |     ✅      |   ✅    |
 | LED RGB                                         |  ✅   |     ✅      |   ✅    |
 | Buzzer                                          |  ✅   |     ✅      |   ✅    |
@@ -38,7 +38,6 @@ Matrice détaillée du support de chaque composant et de chaque fonction de la c
 
 Les blocs passent par la couche `steami` de MicroPython, qui choisit le composant de la carte : ils couvrent l'usage courant de chaque fonction, et les pilotes des composants n'ont pas de bloc (voir [Blocs : un programme pour toutes les cartes](./blocs/carte.md)). Les cases partielles :
 
-- **Écrans** : les blocs dessinent en blanc sur fond noir ; les niveaux de gris de la V1a et de la V1b et les couleurs de la V1c ne s'obtiennent qu'en MicroPython ou en Arduino (voir [Les couleurs](./blocs/ecran.md#les-couleurs)).
 - **Config persistante** : aucun bloc ne la lit ; seuls les blocs d'étalonnage de la boussole y enregistrent leur calibration (voir [La zone de configuration](./blocs/stockage.md#la-zone-de-configuration)).
 - **Bluetooth** : avec un téléphone, les blocs n'envoient et ne reçoivent que du texte, comme une liaison série (voir [Liaison avec un téléphone](./blocs/communication/bluetooth.md#liaison-avec-un-telephone)).
 - **I2C, SPI, Jacdac** : aucun bloc (voir [Communication](./blocs/communication/index.md)).
