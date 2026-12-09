@@ -97,7 +97,7 @@ La carte STeaMi se programme de trois façons : en MicroPython, en Arduino (C++)
 
 ## Mesurer, afficher, réagir
 
-Chaque photo mène à son exemple en MicroPython. Le sélecteur en haut de la page d'exemple passe ensuite aux blocs ou à Arduino.
+Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même exemple dans un autre langage, choisir ensuite **Arduino** ou **Blocs** dans le sélecteur en haut de la page.
 
 <AccueilGalerie photos={photos} />
 
