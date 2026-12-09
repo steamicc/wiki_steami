@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-title: "Vue d'ensemble du matériel"
+title: Architecture et caractéristiques
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
-# Vue d'ensemble du matériel
+# Architecture et caractéristiques de la carte STeaMi
 
 La carte STeaMi est un ordinateur monocarte (SBC) éducatif basé sur deux processeurs : un processeur applicatif (STM32WB55RG) sur lequel s'exécutent les programmes utilisateur, et un processeur d'interface (STM32F103) qui gère les communications USB et la programmation drag-and-drop via DAPLink.
 
@@ -87,7 +87,7 @@ Les deux microcontrôleurs sont reliés par une liaison série (console), par le
 </Release>
 </ReleaseTabs>
 
-## Description du hardware
+## Description du matériel {#description-du-hardware}
 
 ### Microcontrôleur applicatif
 
@@ -350,6 +350,7 @@ L'expandeur GPIO MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1. Il es
 - [Vue 3D de la carte V1c (PDF)](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/3D/STE01-Carte-Education-indC.pdf)
 - [Nomenclature de fabrication V1c (xls)](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/BOM/STE01-Carte_Education-VerC-Nomenclature.xls)
 - [Composants (BOM détaillée)](./components/)
-- [Pin Mapping](./pin-mapping/)
+- [Brochage détaillé](./pin-mapping/)
 - [Conception et exigences](../design/)
+- [Fabrication et qualification](../manufacturing/index.md)
 - [Révisions de la carte](./revisions)

@@ -49,7 +49,7 @@ Regrouper tous les capteurs internes sur I2C1 simplifie le routage PCB et permet
 
 ## Voir aussi
 
-- [Hardware](../hardware/)
+- [Matériel](../hardware/)
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
 - [Pin Mapping : Bus internes](../hardware/pin-mapping/internal-bus)
 - [Conception : Communication](./communication)

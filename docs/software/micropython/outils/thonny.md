@@ -59,5 +59,5 @@ Le panneau **Fichiers** (menu **Affichage** → **Fichiers**) permet de :
 
 - [mpremote](./mpremote) : alternative en ligne de commande
 - [Vittascience](./vittascience) : IDE en ligne avec programmation par blocs
-- [Premiers pas avec mpremote](../../getting-started) : guide de démarrage
+- [Premiers pas avec mpremote](./getting-started.md) : guide de démarrage
 - [Documentation Thonny](https://thonny.org/)

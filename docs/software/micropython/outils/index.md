@@ -7,7 +7,7 @@ sidebar_position: 12
 
 Trois outils permettent d'écrire un programme MicroPython et de l'envoyer sur la carte STeaMi :
 
-- [**mpremote**](./mpremote) : outil en ligne de commande (recommandé), pour copier des fichiers sur la carte, lancer un script et ouvrir le REPL.
+- [**mpremote**](./mpremote) : outil en ligne de commande (recommandé), pour copier des fichiers sur la carte, lancer un script et ouvrir le REPL. Le guide [Premiers pas avec mpremote](./getting-started.md) propose un premier programme et une lecture de capteur.
 - [**Thonny**](./thonny) : éditeur graphique avec REPL intégré.
 - [**Vittascience**](./vittascience) : éditeur en ligne, en MicroPython ou en blocs (voir la section [Blocs](../../blocs/)).
 

@@ -156,7 +156,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/) et [en blocs](../blocs/).
-- [Premiers pas avec mpremote](../getting-started) : découverte de la carte
+- [Premiers pas](../../premiers-pas.md) : choisir un parcours
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
 - [Drivers](./drivers) : l'état du support, composant par composant
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino

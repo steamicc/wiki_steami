@@ -93,6 +93,8 @@ lien: '/docs/software/micropython/ecran#le-texte',
 
 La carte STeaMi se programme de trois façons : en MicroPython, en Arduino (C++) ou en blocs. Les trois donnent accès aux mêmes capteurs, au même écran rond et aux mêmes boutons, et la plupart des pages existent dans les trois langages.
 
+Pour un premier essai, la page [Premiers pas](../premiers-pas.md) aide à choisir un langage et à lancer un premier programme, sur la carte ou dans le simulateur de Vittascience.
+
 <AccueilCartes cartes={cartes} />
 
 ## Mesurer, afficher, réagir
@@ -103,7 +105,7 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 
 ## Préparer la carte et l'ordinateur
 
-- [Premiers pas avec mpremote](./getting-started) : brancher la carte, installer mpremote et lancer un premier programme MicroPython.
+- [Premiers pas avec mpremote](./micropython/outils/getting-started.md) : brancher la carte, installer mpremote et lancer un premier programme MicroPython.
 - [Interface USB (DAPLink)](./daplink) : le firmware qui relie l'ordinateur à la carte, avec son disque USB, sa zone de configuration et sa mise à jour.
 - [Pile radio Bluetooth](./pile-radio) : l'installer une fois sur la carte, sans quoi le Bluetooth ne démarre pas.
 - [Linux : accès à la carte](./linux-udev) : la règle udev qui permet au navigateur d'ouvrir la carte.

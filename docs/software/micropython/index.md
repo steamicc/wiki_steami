@@ -154,7 +154,7 @@ MicroPython est le langage le mieux pris en charge sur la carte STeaMi : 17 driv
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/) et [en blocs](../blocs/).
-- [Premiers pas avec mpremote](../getting-started) : premier programme
+- [Premiers pas avec mpremote](./outils/getting-started.md) : premier programme
 - [Interface USB (DAPLink)](../daplink) : flash externe et config persistante
 - [Drivers](./drivers) : les 17 drivers, leurs exemples et leurs conventions
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers

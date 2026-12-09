@@ -440,7 +440,7 @@ Chaque mémoire a son propre microcontrôleur : une mise à jour n'efface que la
 - La même page [en Arduino](../arduino/stockage) et [en blocs](../blocs/stockage).
 - [Interface USB (DAPLink)](../daplink) : protocole I2C du pont, API de `daplink_bridge`, `daplink_flash` et `steami_config`, format de la zone de configuration
 - [Fichier sur le disque USB](../arduino/stockage#fichier-sur-le-disque-usb) et [Calibrations](../arduino/carte#calibrations) : les mêmes mémoires en Arduino
-- [Hardware : STM32F103](/docs/hardware/main-components/stm32f103) et [Flash W25Q64](/docs/hardware/main-components/w25q64)
+- [STM32F103](/docs/hardware/main-components/stm32f103) et [Flash W25Q64](/docs/hardware/main-components/w25q64)
 - [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version) : codes de révision
 - Code source : [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config), [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)
 

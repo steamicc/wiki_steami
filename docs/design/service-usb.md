@@ -100,6 +100,6 @@ Le système de fichiers flash présenté sur le lecteur de la carte est entière
 
 ## Voir aussi
 
-- [Hardware](../hardware/)
+- [Matériel](../hardware/)
 - [Programmation : DAPLink](../software/)
 - [Composants : Circuits intégrés](../hardware/components/integrated-circuits)
