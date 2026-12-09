@@ -1,0 +1,24 @@
+---
+title: Buzzer
+sidebar_position: 3
+---
+
+<!-- cspell:ignore frequence duree -->
+
+Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilote avec deux fonctions de la couche `steami`, les mêmes qu'en Arduino :
+
+- `tone(frequence)` joue un signal carré à cette fréquence, en hertz, jusqu'au prochain `tone()` ou `no_tone()` ;
+- `tone(frequence, duree_ms)` s'arrête seul au bout de cette durée, en millisecondes, **sans bloquer** : le programme continue pendant le son ;
+- `no_tone()` coupe le son ; une fréquence de 0 ou moins le coupe aussi.
+
+Un nouveau `tone()` remplace le son en cours et sa durée. Pour enchaîner des notes, attendre la fin de chacune avec `sleep_ms()` avant la suivante :
+
+```python file=.external/micropython-steami-sample/examples/io/au-clair-de-la-lune/main.py
+
+```
+
+**Dossier** : <LienSample id="io/au-clair-de-la-lune" />.
+
+Le bloc `try` … `finally` coupe le buzzer même si le programme est interrompu par Ctrl-C ou par **Arrêter**. Depuis la PR [#506](https://github.com/steamicc/micropython-steami-lib/pull/506) de micropython-steami-lib, l'arrêt d'une note jouée avec une durée ne coupe jamais la note suivante, même s'il arrive en retard (voir [Les règles des callbacks](/docs/software/micropython/avance#les-règles-des-callbacks)).
+
+Le buzzer est piloté en PWM par le canal 4 du timer 1 du microcontrôleur, créé au premier `tone()` (voir [buzzer.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/steami/buzzer.py)). Les broches P7 et P11 du connecteur passent par le même timer : ne pas utiliser `tone()` en même temps qu'un PWM sur ces broches (voir [Sortie PWM](/docs/software/micropython/io/broches#sortie-pwm)).

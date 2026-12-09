@@ -83,7 +83,7 @@ Le programme ne remet pas le capteur en veille : il continue à mesurer une fois
 
 Le capteur mesure en continu, une fois par seconde. Dans la boucle, tant que `data_ready()` est faux, le programme attend 10 ms et redemande. Quand une mesure est prête, il la lit avec `read()`, l'affiche, la compare à `SEUIL_HUMIDITE`, puis attend une seconde avec `sleep_ms(1000)` : à son retour, la mesure suivante est prête ou sur le point de l'être, et l'attente par pas de 10 ms ne couvre que ce reste. Le code voit au-dessus de 70 % un risque de moisissures : dans une pièce où l'air reste longtemps aussi humide, l'eau peut se déposer sur les murs froids.
 
-`bipper()` joue deux bips de 200 ms à 1500 Hz avec `tone()` de la couche `steami` (voir [Buzzer](../io#buzzer)). `tone(1500, 200)` lance un bip qui s'arrête tout seul, sans bloquer le programme : c'est le `sleep_ms(300)` qui sépare les deux bips, avec 100 ms de silence entre eux. Ce délai s'ajoute à la pause de la boucle : pendant l'alerte, une ligne s'affiche toutes les 1,3 s environ.
+`bipper()` joue deux bips de 200 ms à 1500 Hz avec `tone()` de la couche `steami` (voir [Buzzer](../io/buzzer)). `tone(1500, 200)` lance un bip qui s'arrête tout seul, sans bloquer le programme : c'est le `sleep_ms(300)` qui sépare les deux bips, avec 100 ms de silence entre eux. Ce délai s'ajoute à la pause de la boucle : pendant l'alerte, une ligne s'affiche toutes les 1,3 s environ.
 
 ## `comfort_monitor.py` {#comfort_monitor}
 

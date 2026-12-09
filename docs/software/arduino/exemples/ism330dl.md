@@ -152,7 +152,7 @@ La bulle part du centre vers le côté le plus haut, à l'opposé du côté qui 
 
 Le zéro est fait par la fonction `zeroLevel()`. Elle efface d'abord le décalage du driver, fait la moyenne de 20 lectures (`ZERO_SAMPLES`) à 20 ms d'intervalle, puis la retient avec `setAccelOffset()` pour x et y ; z garde un décalage nul, puisqu'il porte la pesanteur. Ensuite, `accelerationG()` retranche ce décalage : la position du zéro donne environ 0 sur x et y, donc un angle proche de 0°. Sur une table un peu penchée, le niveau indique `LEVEL` sur la pente de la table. Ce zéro reste dans la mémoire du programme et se perd au redémarrage ; il n'a rien à voir avec la calibration `ca` de la zone de configuration.
 
-Les boutons sont lus par `SteamiButtons`, avec `wasPressed()` : un appui bref fait pendant le dessin d'une image n'est pas perdu, il est trouvé au tour suivant (voir [Les appuis brefs entre deux appels](../io#les-appuis-brefs-entre-deux-appels)). Un tour traite A ou B, pas les deux : quand A a été appuyé, B n'est lu qu'au tour suivant.
+Les boutons sont lus par `SteamiButtons`, avec `wasPressed()` : un appui bref fait pendant le dessin d'une image n'est pas perdu, il est trouvé au tour suivant (voir [Les appuis brefs entre deux appels](../io/boutons#les-appuis-brefs-entre-deux-appels)). Un tour traite A ou B, pas les deux : quand A a été appuyé, B n'est lu qu'au tour suivant.
 
 La page MicroPython décrit un niveau voisin, [`spirit_level.py`](../../micropython/exemples/ism330dl#spiritlevel) : il fait son zéro tout seul au démarrage, au lieu d'attendre un appui sur A, et juge la carte à plat d'après l'accélération, à moins de 0,05 g sur x et sur y, plutôt que d'après un angle.
 

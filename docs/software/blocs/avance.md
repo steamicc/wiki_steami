@@ -79,7 +79,7 @@ Le bouton **Tester sur Vittascience** des pages MicroPython du wiki ouvre leur p
 
 ## Aller plus loin en MicroPython
 
-Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre un appui](../micropython/io#attendre-un-appui) en MicroPython. Il fait la même chose, mais s'écrit un peu autrement :
+Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre un appui](../micropython/io/boutons#attendre-un-appui) en MicroPython. Il fait la même chose, mais s'écrit un peu autrement :
 
 ```python file=.external/micropython-steami-sample/examples/io/attendre-un-appui/main.py
 

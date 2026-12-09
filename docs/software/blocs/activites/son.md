@@ -75,4 +75,4 @@ L'écran montre trois bips, puis un bilan OK ou ÉCHEC. La console donne, pour c
 
 - La même activité [en MicroPython](../../micropython/activites/son), et [en Arduino](../../arduino/activites/son).
 - [Microphone](../capteurs/microphone) : les blocs du niveau sonore et de la fréquence, un par un.
-- [Buzzer](../io#buzzer) : jouer un son avec les blocs.
+- [Buzzer](../io/buzzer) : jouer un son avec les blocs.

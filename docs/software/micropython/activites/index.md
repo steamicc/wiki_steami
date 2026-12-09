@@ -88,7 +88,7 @@ Des projets complets en MicroPython à lancer sur la carte — jeux, son, Blueto
 
 - **Compatibilité V1a, V1b et V1c** : les programmes utilisent la couche `steami` (`steami.Screen`, `steami.Battery`, `steami.Distance`…), qui reconnaît la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../ecran)).
 - **Équivalents Arduino interopérables** : chaque activité existe aussi [en Arduino](../../arduino/activites/) avec les mêmes boutons, textes et trames Bluetooth — une carte MicroPython et une carte Arduino peuvent participer ensemble à une même activité multi-cartes.
-- **Sources** : les programmes proviennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) (licence GPL-3.0) et ne font pas partie du firmware MicroPython. Trois autres exemples du dépôt sont présentés ailleurs : [`io/compteur-de-tapes`](../io#boutons), [`ble/reference-xiaomi`](../communication#aller-plus-loin) et <LienSample id="io/leds-boutons" />.
+- **Sources** : les programmes proviennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) (licence GPL-3.0) et ne font pas partie du firmware MicroPython. Trois autres exemples du dépôt sont présentés ailleurs : [`io/compteur-de-tapes`](../io/boutons), [`ble/reference-xiaomi`](../communication#aller-plus-loin) et <LienSample id="io/leds-boutons" />.
 - **Fiches pédagogiques** : les 21 fiches ExAO du LAB sont également disponibles sur le [Wiki@LAB (I-NOVMICRO #2)](https://wiki.labaixbidouille.com/projets/inovmicro-exao) (voir [Activités du Wiki@LAB](./wiki-lab)).
 
 :::note Pas encore essayées sur une carte

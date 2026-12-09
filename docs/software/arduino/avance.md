@@ -141,7 +141,7 @@ Les interruptions de broche passent par les lignes EXTI du microcontrôleur : un
 | 13    | P13 (PB13) et `INT_ACC` (PC13, interruption de l'accéléromètre)                   |
 | 15    | P8 (PA15) et P15 (PB15)                                                           |
 
-`SteamiButtons` met déjà ses propres interruptions sur A, B et MENU, sur les deux fronts (voir [Les appuis brefs entre deux appels](./io#les-appuis-brefs-entre-deux-appels)) : dans un croquis qui l'utilise, ne pas appeler `attachInterrupt()` sur ces boutons, ni sur P5 et P11, car le nouvel appel remplacerait leur interruption et `SteamiButtons` ne verrait plus les appuis.
+`SteamiButtons` met déjà ses propres interruptions sur A, B et MENU, sur les deux fronts (voir [Les appuis brefs entre deux appels](./io/boutons#les-appuis-brefs-entre-deux-appels)) : dans un croquis qui l'utilise, ne pas appeler `attachInterrupt()` sur ces boutons, ni sur P5 et P11, car le nouvel appel remplacerait leur interruption et `SteamiButtons` ne verrait plus les appuis.
 
 ### Les règles des callbacks
 
@@ -248,7 +248,7 @@ Sur une V1c, le croquis a tourné 30 secondes puis écrit `Fin`, sans message d'
 Ce qu'il faut savoir :
 
 - les tâches se partagent le temps de façon **coopérative**, comme avec `asyncio` : une tâche qui appelle `delay()` ou attend dans une boucle bloque toutes les autres. Un appel long, comme le dessin de l'écran par `show()`, retarde d'autant les autres tâches ;
-- `getPresses()` compte aussi les appuis faits pendant le dessin de l'écran : les boutons A, B et MENU ont leurs interruptions dans `SteamiButtons` (voir [Les appuis brefs entre deux appels](./io#les-appuis-brefs-entre-deux-appels)). Il joue le rôle du `ThreadSafeFlag` de la version MicroPython ;
+- `getPresses()` compte aussi les appuis faits pendant le dessin de l'écran : les boutons A, B et MENU ont leurs interruptions dans `SteamiButtons` (voir [Les appuis brefs entre deux appels](./io/boutons#les-appuis-brefs-entre-deux-appels)). Il joue le rôle du `ThreadSafeFlag` de la version MicroPython ;
 - écrire les tests sous la forme `maintenant - dernier >= intervalle`, avec des `unsigned long` : `millis()` repasse à 0 après environ 49,7 jours, et cette différence reste juste par-dessus ce passage, alors qu'un test comme `maintenant >= prochain` se tromperait à ce moment-là ;
 - le Bluetooth suit le même modèle : `BLE.poll()`, appelé à chaque tour de `loop()`, traite les échanges en attente (voir [Communication](./communication)).
 

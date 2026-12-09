@@ -22,6 +22,10 @@ export function AccueilCartes({ cartes }) {
     <div className={styles.cartes}>
       {cartes.map((carte) => (
         <Link key={carte.lien} to={carte.lien} className={styles.carte}>
+          {/* Ancres d'une ancienne page découpée : un vieux lien tombe sur la carte. */}
+          {(carte.ancres || []).map((id) => (
+            <span key={id} id={id} />
+          ))}
           <div className={styles.cadreImage}>
             <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
           </div>

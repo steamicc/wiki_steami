@@ -194,9 +194,9 @@ L'exemple Arduino équivalent est [Gyroscope](/docs/software/arduino/exemples/st
 - `get_presses(name)` renvoie le nombre d'appuis faits depuis son appel précédent pour ce bouton, puis repart de 0. Elle compte chaque appui, jusqu'à 255 : c'est pourquoi l'exemple s'en sert pour les appuis.
 - `was_released(name)` ne renvoie `True` qu'une fois par relâchement : la classe retient le relâchement, et l'appel le « consomme ». C'est un drapeau : plusieurs relâchements faits entre deux appels n'en donnent qu'un. `was_pressed(name)` fait de même pour l'appui.
 
-Un appui bref fait entre deux appels n'est pas perdu : A, B et MENU sont suivis par une interruption, le D-PAD par le registre de capture de l'extenseur (voir [Les appuis brefs entre deux appels](/docs/software/micropython/io#les-appuis-brefs-entre-deux-appels)). Ici, la boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Avec une boucle plus lente, `get_presses()` compte encore chaque tape de A, B et MENU ; sur le D-PAD, deux tapes faites entre deux appels ne comptent que pour une, car l'extenseur ne garde que le premier changement (voir [Compter les tapes](/docs/software/micropython/io#compter-les-tapes)). Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
+Un appui bref fait entre deux appels n'est pas perdu : A, B et MENU sont suivis par une interruption, le D-PAD par le registre de capture de l'extenseur (voir [Les appuis brefs entre deux appels](/docs/software/micropython/io/boutons#les-appuis-brefs-entre-deux-appels)). Ici, la boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Avec une boucle plus lente, `get_presses()` compte encore chaque tape de A, B et MENU ; sur le D-PAD, deux tapes faites entre deux appels ne comptent que pour une, car l'extenseur ne garde que le premier changement (voir [Compter les tapes](/docs/software/micropython/io/boutons#compter-les-tapes)). Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
 
-Si l'extenseur ne répond pas, la console écrit `[STeaMi] Buttons: the MCP23009E D-PAD expander (I2C 0x20) did not answer. The A, B and MENU buttons still work. (E10)`, puis `D-pad unavailable: no answer` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons](/docs/software/micropython/io#boutons).
+Si l'extenseur ne répond pas, la console écrit `[STeaMi] Buttons: the MCP23009E D-PAD expander (I2C 0x20) did not answer. The A, B and MENU buttons still work. (E10)`, puis `D-pad unavailable: no answer` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons](/docs/software/micropython/io/boutons).
 
 L'exemple Arduino équivalent est [Buttons](/docs/software/arduino/exemples/steami-board#buttons) ; il n'écrit pas de compte d'appuis.
 
@@ -214,7 +214,7 @@ L'exemple Arduino équivalent est [Buttons](/docs/software/arduino/exemples/stea
 - `off()` éteint les trois couleurs, et `off(couleur)` une seule.
 - `toggle(couleur)` inverse une couleur : six appels, séparés de 150 ms, font clignoter le bleu trois fois.
 
-`STEPS` donne chaque étape : son nom et ses couleurs, `Led.RED`, `Led.GREEN` ou `Led.BLUE`. Le bloc `finally` éteint la LED quand le programme est interrompu. Voir aussi [LEDs](/docs/software/micropython/io#leds).
+`STEPS` donne chaque étape : son nom et ses couleurs, `Led.RED`, `Led.GREEN` ou `Led.BLUE`. Le bloc `finally` éteint la LED quand le programme est interrompu. Voir aussi [LEDs](/docs/software/micropython/io/leds).
 
 L'exemple Arduino équivalent est [Led](/docs/software/arduino/exemples/steami-board#led) ; il n'allume que les trois couleurs seules.
 
@@ -370,7 +370,7 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] Gesture: this STeaMi is
 
 La pression est mesurée à chaque tour de la boucle, quelle que soit la page affichée : la liste garde les 40 dernières, et `pop(0)` retire la plus ancienne. Un tour dure au moins 200 ms, plus le temps de dessiner l'image : en arrivant sur la page Pressure, la courbe montre déjà au moins les 8 dernières secondes. `gesture.read()`, sans délai, ne décode que ce que le capteur a déjà enregistré.
 
-La boucle ne lit les boutons qu'une fois par tour. Un appui bref fait entre deux lectures n'est pas perdu (voir [Les appuis brefs entre deux appels](/docs/software/micropython/io#les-appuis-brefs-entre-deux-appels)) : la page change à l'image suivante. Le bloc `try` … `finally` efface l'écran quand le programme est interrompu, par Ctrl-C ou par le bouton **Arrêter**.
+La boucle ne lit les boutons qu'une fois par tour. Un appui bref fait entre deux lectures n'est pas perdu (voir [Les appuis brefs entre deux appels](/docs/software/micropython/io/boutons#les-appuis-brefs-entre-deux-appels)) : la page change à l'image suivante. Le bloc `try` … `finally` efface l'écran quand le programme est interrompu, par Ctrl-C ou par le bouton **Arrêter**.
 
 L'exemple Arduino équivalent est [WeatherStation](/docs/software/arduino/exemples/steami-board#weatherstation) : l'unité de la température y est `°C`, et son graphe n'a que deux repères.
 
@@ -415,13 +415,13 @@ Si l'extenseur ne répond pas, le programme écrit `The MCP23009E expander (I2C 
 
 ```
 
-**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. La classe `Pad` les pilote à travers l'extenseur partagé de la carte, le même que celui du D-PAD. `Pad(PAD_P24)` et `Pad(PAD_P28)` créent un objet par pad ; les constantes `PAD_P24` et `PAD_P28` de la couche `steami` donnent le numéro de GPIO de chaque pad (voir [Pads de l'expandeur](/docs/software/micropython/io#pads-de-lexpandeur)).
+**Comment ça marche** : les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E, présent sur les trois releases. La classe `Pad` les pilote à travers l'extenseur partagé de la carte, le même que celui du D-PAD. `Pad(PAD_P24)` et `Pad(PAD_P28)` créent un objet par pad ; les constantes `PAD_P24` et `PAD_P28` de la couche `steami` donnent le numéro de GPIO de chaque pad (voir [Pads de l'expandeur](/docs/software/micropython/io/pads)).
 
 - `contact.begin()` vérifie que l'extenseur répond ; sinon, le programme s'arrête avec `raise SystemExit`.
 - `contact.set_input(pullup=True)` met P24 en entrée avec la résistance de tirage : il lit 1 en l'air, 0 relié à la masse.
 - `led.set_output()` met P28 en sortie, relâché (1). Les sorties de l'extenseur sont à drain ouvert : elles tirent le courant vers la masse mais n'en fournissent pas. C'est pourquoi la LED va du 3V3 au pad, et s'allume quand `led.write(0)` met le pad à 0.
 
-La boucle lit P24 toutes les 20 ms et n'agit que quand son état change, grâce à `last`, qui vaut `None` au départ : d'où la première ligne. `tone(880, 100)` joue un la à 880 Hz pendant 100 ms sans bloquer le programme (voir [Buzzer](/docs/software/micropython/io#buzzer)). Le bloc `try` … `finally` coupe le buzzer et remet P28 à 1, ce qui éteint la LED, quand le programme est interrompu, par Ctrl-C ou par le bouton **Arrêter**.
+La boucle lit P24 toutes les 20 ms et n'agit que quand son état change, grâce à `last`, qui vaut `None` au départ : d'où la première ligne. `tone(880, 100)` joue un la à 880 Hz pendant 100 ms sans bloquer le programme (voir [Buzzer](/docs/software/micropython/io/buzzer)). Le bloc `try` … `finally` coupe le buzzer et remet P28 à 1, ce qui éteint la LED, quand le programme est interrompu, par Ctrl-C ou par le bouton **Arrêter**.
 
 L'exemple Arduino équivalent est [Pads](/docs/software/arduino/exemples/steami-board#pads).
 

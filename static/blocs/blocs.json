@@ -102,13 +102,13 @@
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "activites/led-basic-toggle": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/leds.md",
     "source": "main.py",
     "empreinte": "f027bba185b33bf0cff8ccf2d433ad535e7bcb7abcc846a270be31a99341b665",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "activites/led-blink": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/leds.md",
     "source": "main-vittascience.py",
     "empreinte": "9d4bfaa8ac4d34d3aaa2615c05661aa8a25493d47e6ae72d14ecffa81c1c2e6a",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
@@ -312,13 +312,13 @@
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "io/compteur-de-tapes": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/boutons.md",
     "source": "main-vittascience.py",
     "empreinte": "c36ed40b482a50a982fae812717e4530fbf92ac5fdf0925a21ad59e1fe690622",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "io/entree-analogique": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/broches.md",
     "source": "main-vittascience.py",
     "empreinte": "b0fc355d39e13adef5543481934c90f05414321f5283a032c1c41363148b0dd8",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
@@ -330,7 +330,7 @@
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "io/led": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/leds.md",
     "source": "main.py",
     "empreinte": "d57dc08a3d8959125e38737db7eda9e3f07f53d61a4b7e0c32a21e6f54cd276b",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
@@ -342,13 +342,13 @@
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "io/pads": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/pads.md",
     "source": "main.py",
     "empreinte": "8beb76d5e71d99d69b48dbc0409db8df63bdc83e8ec4887ffb5ed2288856c3bb",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"
   },
   "io/pwm": {
-    "page": "software/blocs/io.md",
+    "page": "software/blocs/io/broches.md",
     "source": "main-vittascience.py",
     "empreinte": "c483cb44cbd8f5d58fee1941b2152f7593036a7dd3f9ae578283c45c5c12af5a",
     "interfaces": "e85d54860b99892b19c6b694ea539e87f9e608d2"

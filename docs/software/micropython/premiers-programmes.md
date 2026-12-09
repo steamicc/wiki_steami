@@ -26,7 +26,7 @@ Le firmware MicroPython de la carte nomme les broches. Il est inutile de connaî
 | `SPEAKER`     | buzzer                       | `tone()` / `no_tone()` |
 | `print()`     | port série USB (via DAPLink) | 115200 bauds           |
 
-Ce sont les mêmes noms qu'en Arduino. Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `Buttons` de la couche `steami` (voir [Entrées et sorties](./io#boutons)), qui lit aussi A, B et MENU.
+Ce sont les mêmes noms qu'en Arduino. Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `Buttons` de la couche `steami` (voir [Entrées et sorties](./io/boutons)), qui lit aussi A, B et MENU.
 
 ## Faire clignoter la LED RGB
 
@@ -56,7 +56,7 @@ while True:
     bleu.off()
 ```
 
-En allumant deux canaux en même temps, on obtient du jaune (rouge + vert), du cyan (vert + bleu) ou du magenta (rouge + bleu). La classe `Led` de la couche `steami` fait la même chose avec des noms de couleurs (voir [LEDs](./io#leds)).
+En allumant deux canaux en même temps, on obtient du jaune (rouge + vert), du cyan (vert + bleu) ou du magenta (rouge + bleu). La classe `Led` de la couche `steami` fait la même chose avec des noms de couleurs (voir [LEDs](./io/leds)).
 
 ## Lire les boutons
 
@@ -99,7 +99,7 @@ while True:
         no_tone()
 ```
 
-Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, chacun suivi d'un `sleep_ms()` de la même durée (voir [Buzzer](./io#buzzer)).
+Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, chacun suivi d'un `sleep_ms()` de la même durée (voir [Buzzer](./io/buzzer)).
 
 ## Étapes suivantes
 

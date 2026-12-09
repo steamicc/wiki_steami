@@ -1,0 +1,101 @@
+---
+title: LEDs
+sidebar_position: 2
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import TOCInline from '@theme/TOCInline';
+
+<!-- cspell:ignore activites -->
+
+<TOCInline toc={toc} />
+
+La classe `Led` de la couche `steami` pilote la LED RGB, sur les trois releases :
+
+```python file=.external/micropython-steami-lib/lib/steami/examples/led.py
+
+```
+
+L'exemple allume chaque étape pendant 500 ms et affiche son nom dans la console : `red`, `green`, `blue`, puis les mélanges `yellow` (rouge et vert), `cyan` (vert et bleu), `magenta` (rouge et bleu) et `white` (les trois). Il fait ensuite clignoter la LED bleue trois fois avec `toggle()`, puis recommence sans fin. Ctrl+C l'arrête et éteint la LED.
+
+Trois méthodes pilotent les couleurs :
+
+- `on(couleur)` allume une couleur, et laisse les deux autres comme elles sont : deux couleurs allumées ensemble se mélangent (le rouge et le vert donnent du jaune, les trois du blanc) ;
+- `off(couleur)` éteint une couleur, et `off()` éteint les trois ;
+- `toggle(couleur)` allume une couleur éteinte, ou éteint une couleur allumée.
+
+Les couleurs se nomment `Led.RED`, `Led.GREEN` et `Led.BLUE`, qui valent les textes `"RED"`, `"GREEN"` et `"BLUE"` ; un autre nom lève une erreur `ValueError`. Chaque couleur est allumée ou éteinte, sans intensité. `Led` n'a pas de `begin()` : créer l'objet ne touche pas à la carte, et le premier appel sur une couleur met sa broche en sortie. Tous les objets `Led` pilotent les mêmes trois broches.
+
+## Avec les broches
+
+La LED RGB et la LED bleue Bluetooth se pilotent aussi avec `machine.Pin`, en sortie. Elles sont actives à l'état haut : `value(1)` ou `on()` allume, `value(0)` ou `off()` éteint.
+
+| Nom de broche | LED                  | Broche du STM32WB55 |
+| ------------- | -------------------- | ------------------- |
+| `LED_RED`     | LED RGB, canal rouge | PC12                |
+| `LED_GREEN`   | LED RGB, canal vert  | PC11                |
+| `LED_BLUE`    | LED RGB, canal bleu  | PC10                |
+| `LED_BLE`     | LED bleue Bluetooth  | PH3                 |
+
+Le programme suivant affiche les sept couleurs que donnent les trois canaux de la LED RGB, allumés ou éteints :
+
+```python file=.external/micropython-steami-sample/examples/io/sept-couleurs/main.py
+
+```
+
+**Dossier** : <LienSample id="io/sept-couleurs" />.
+
+Les broches des LEDs ne sont reliées à aucun canal de timer du STM32WB55 : `machine.PWM` les refuse, et l'intensité de chaque canal ne se règle pas. Le firmware nomme aussi les trois canaux `LED1` (rouge), `LED2` (vert) et `LED3` (bleu) : ce sont les LEDs du module `pyb`, `pyb.LED(1)` à `pyb.LED(3)`, avec `on()`, `off()` et `toggle()`.
+
+Pour faire clignoter une LED pendant que le programme fait autre chose, utiliser un timer : voir l'exemple de [`machine.Timer`](/docs/software/micropython/avance#machinetimer).
+
+## Allumer les LED une fois {#led-basic-toggle}
+
+Le programme allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune, avec `steami.Led`. Les trois LED sont éteintes à la fin, même si le programme est interrompu. Pour revoir la séquence, relancer le programme, ou appuyer sur RESET quand il est installé sur la carte.
+
+**Matériel** : une carte, V1a, V1b ou V1c.
+
+**Ce qu'on observe** : les LED bleue, rouge et verte s'allument chacune une demi-seconde, puis tout reste éteint. Rien ne s'affiche à l'écran ni dans la console.
+
+`steami.Led` désigne les LED par leur nom (`Led.RED`, `Led.GREEN`, `Led.BLUE`) : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue, et le nom évite la confusion.
+
+```python file=.external/micropython-steami-sample/examples/activites/led-basic-toggle/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/led-basic-toggle" />.
+
+**En Arduino** : [Allumer les LED une fois](/docs/software/arduino/io/leds#led-basic-toggle).
+
+## Faire clignoter les LED {#led-blink}
+
+Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis chaque paire (rouge et verte, rouge et bleue, verte et bleue), puis les trois ensemble. Chaque étape dure une seconde : une demi-seconde allumée, une demi-seconde éteinte.
+
+**Matériel** : une carte, V1a, V1b ou V1c.
+
+**Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1b : LED Allumée(s) au centre et, en dessous, - LED Bleu](/img/software/micropython/activites/led-blink-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/micropython/activites/led-blink-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
+```python file=.external/micropython-steami-sample/examples/activites/led-blink/main.py
+
+```
+
+**Dossier** : <LienSample id="activites/led-blink" />.
+
+**En Arduino** : [Faire clignoter les LED](/docs/software/arduino/io/leds#led-blink).
+
+<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](/docs/software/micropython/activites/servomoteur#pwm-servo-sweep).
