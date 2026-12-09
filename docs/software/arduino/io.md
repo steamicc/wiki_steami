@@ -99,7 +99,7 @@ Ce croquis compte les tapes brèves sur les sept boutons pendant 20 secondes, en
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Tapes en titre, une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE, DROITE) à 0, et reste 9 s en jaune en bas](/img/software/arduino/jumelles/io-compteur-de-tapes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Tapes en titre, une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE, DROITE) à 0, et reste 17 s en jaune en bas](/img/software/arduino/jumelles/io-compteur-de-tapes-v1c.png)
 
 </Release>
 </ReleaseTabs>

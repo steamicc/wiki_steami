@@ -38,7 +38,7 @@ Sur cette page :
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.2 dB SPL au centre](/img/software/arduino/jumelles/microphone-sonometre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 61.2 dB SPL au centre](/img/software/arduino/jumelles/microphone-sonometre-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -183,7 +183,7 @@ Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque ST
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.8 dB SPL au centre](/img/software/arduino/jumelles/microphone-driver-imp34dt05-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.3 dB SPL au centre](/img/software/arduino/jumelles/microphone-driver-imp34dt05-v1c.png)
 
 </Release>
 </ReleaseTabs>
