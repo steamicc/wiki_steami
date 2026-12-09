@@ -8,13 +8,6 @@ import { AccueilCartes, AccueilGalerie } from '@site/src/components/AccueilSecti
 
 export const cartes = [
 {
-titre: 'Blocs',
-texte: "Assembler des blocs dans le navigateur, sur vittascience.steami.cc, sans rien installer. Pour débuter dès le collège, avec le code MicroPython produit à côté des blocs.",
-image: '/img/software/blocs/premier-programme.png',
-alt: "Un programme en blocs : répéter indéfiniment, effacer l'écran, dessiner le titre Bonjour et la température, attendre 1 seconde",
-lien: '/docs/software/blocs/',
-},
-{
 titre: 'MicroPython',
 texte: "Écrire en Python, avec les drivers de tous les capteurs déjà dans le firmware. Le bouton Essayer sur la carte lance les exemples du wiki depuis le navigateur.",
 image: '/img/software/micropython/accueil-micropython.png',
@@ -27,6 +20,13 @@ texte: "Écrire en C++ avec l'Arduino IDE ou PlatformIO, ou sans rien installer 
 image: '/img/software/arduino/accueil-arduino-ide.png',
 alt: "Un croquis dans l'Arduino IDE, carte STeaMi Board choisie, qui fait clignoter la LED en rouge, vert puis bleu",
 lien: '/docs/software/arduino/',
+},
+{
+titre: 'Blocs',
+texte: "Assembler des blocs dans le navigateur, sur vittascience.steami.cc, sans rien installer. Pour débuter dès le collège, avec le code MicroPython produit à côté des blocs.",
+image: '/img/software/blocs/premier-programme.png',
+alt: "Un programme en blocs : répéter indéfiniment, effacer l'écran, dessiner le titre Bonjour et la température, attendre 1 seconde",
+lien: '/docs/software/blocs/',
 },
 ];
 
@@ -91,7 +91,7 @@ lien: '/docs/software/micropython/ecran#le-texte',
 
 # Programmation
 
-La carte STeaMi se programme de trois façons : en blocs, en MicroPython ou en Arduino (C++). Les trois donnent accès aux mêmes capteurs, au même écran rond et aux mêmes boutons, et la plupart des pages existent dans les trois langages.
+La carte STeaMi se programme de trois façons : en MicroPython, en Arduino (C++) ou en blocs. Les trois donnent accès aux mêmes capteurs, au même écran rond et aux mêmes boutons, et la plupart des pages existent dans les trois langages.
 
 <AccueilCartes cartes={cartes} />
 
