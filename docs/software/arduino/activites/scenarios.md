@@ -9,8 +9,6 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites réannonce -->
 
-Scénarios à plusieurs cartes
-
 Trois scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son croquis. Les annonces sont non connectables, sans réponse de scan, et identiques octet pour octet à celles des programmes MicroPython : une classe peut mêler des cartes des deux langages dans un même scénario. Chaque carte demande la pile radio (voir [Bluetooth](./bluetooth)) ; les textes à l'écran et du moniteur série sont en français.
 
 Les six croquis des scénarios 1 et 2 existent en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi (voir [Bluetooth entre cartes](../communication#bluetooth-entre-cartes)) : `SteamiRadio` fait le cycle radio et écrit les trames, et le croquis est plus court. La **version complète** écrit tout avec STM32duinoBLE et montre comment ça marche vraiment. La carte fait la même chose, aux petits écarts près indiqués sous chaque version, et les trames sont identiques : un scénario peut mêler les deux versions, et des cartes en MicroPython ou en blocs. Le scénario 3 n'a que la version complète.

@@ -8,8 +8,6 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore activites Keyestudio -->
 
-Robot KS4034F
-
 Ces activités pilotent le robot Keyestudio KS4034F, une voiture à quatre roues prévue pour la carte micro:bit, avec la STeaMi branchée sur son connecteur. Le pilote du robot, `ks4034f.h` et `ks4034f.cpp`, est recopié dans le dossier de chaque croquis, car un croquis Arduino ne compile que son propre dossier. Il est sous licence GPL-3.0, comme le module MicroPython dont il vient, écrit en s'inspirant de la bibliothèque MakeCode de Keyestudio, citée en référence (ce n'en est pas un portage).
 
 D'après l'en-tête du pilote :

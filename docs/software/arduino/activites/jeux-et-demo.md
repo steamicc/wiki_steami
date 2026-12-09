@@ -9,8 +9,6 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore activites -->
 
-Jeux et démo de la carte
-
 Trois jeux à l'écran et aux boutons ainsi qu'une démo à menus qui fait le tour de la carte.
 
 Sur cette page :

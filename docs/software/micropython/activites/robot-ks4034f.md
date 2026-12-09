@@ -7,8 +7,6 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore Keyestudio activites evitement -->
 
-Robot KS4034F
-
 Ces activités pilotent le robot Keyestudio KS4034F, une voiture à quatre roues prévue pour la carte micro:bit, avec la STeaMi branchée sur son connecteur. Le pilote du robot, `ks4034f.py`, est copié dans le dossier de chaque programme, avec `servo.py` (voir par exemple <LienSample id="activites/robot-ks4034f-simple" />) ; sa docstring décrit son API. Il est sous licence GPL-3.0, comme le reste du dépôt, et écrit en s'inspirant de la bibliothèque MakeCode de Keyestudio, citée en référence (ce n'en est pas un portage).
 
 D'après le code du pilote :
