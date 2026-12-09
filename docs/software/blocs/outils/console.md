@@ -67,7 +67,7 @@ répéter indéfiniment :
   terminer la note sur l'ordinateur, attendre 1 s
 ```
 
-Pour le buzzer de la carte, voir [Buzzer](../io#buzzer).
+Pour le buzzer de la carte, voir [Buzzer](../io/buzzer).
 
 ## Voir aussi
 

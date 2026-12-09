@@ -264,7 +264,7 @@ La console ne reçoit que la ligne de la release. Si l'extenseur ne répond pas,
 
 ```
 
-**Comment ça marche** : les quatre flèches du D-PAD sont reliées à l'extenseur MCP23009E, sur le bus I²C interne, et non directement au microcontrôleur (voir [Boutons](../io#boutons)). Le programme crée lui-même son driver, sans passer par la classe `Buttons` :
+**Comment ça marche** : les quatre flèches du D-PAD sont reliées à l'extenseur MCP23009E, sur le bus I²C interne, et non directement au microcontrôleur (voir [Boutons](../io/boutons)). Le programme crée lui-même son driver, sans passer par la classe `Buttons` :
 
 - `MCP23009E(i2c, address=MCP23009_I2C_ADDR, reset_pin=reset)` crée le driver à l'adresse `0x20` et redémarre l'extenseur par sa broche de reset, `RST_EXPANDER`.
 - `setup(MCP23009_BTN_UP, MCP23009_DIR_INPUT, pullup=MCP23009_PULLUP)` règle la broche du bouton UP en entrée, avec une résistance de tirage vers le haut : relâché, le bouton se lit au niveau haut ; appuyé, il relie la broche à la masse. Même réglage pour DOWN.

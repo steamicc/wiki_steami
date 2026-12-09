@@ -19,7 +19,7 @@ Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c
 | buzzer              | **jouer un son de … Hz pendant … ms**   | Entrées/Sorties › STeaMi        |
 | console             | **écrire dans la console**              | Communication › Connexion série |
 
-Les blocs **si … alors** viennent de la palette Logique, **attendre** de Entrées/Sorties › Temps. Les quatre flèches du D-PAD se choisissent dans le même menu que A, B et MENU (voir [Entrées et sorties](./io#boutons)).
+Les blocs **si … alors** viennent de la palette Logique, **attendre** de Entrées/Sorties › Temps. Les quatre flèches du D-PAD se choisissent dans le même menu que A, B et MENU (voir [Entrées et sorties](./io/boutons)).
 
 ## Faire clignoter la LED RGB
 
@@ -41,7 +41,7 @@ En allumant deux couleurs en même temps, on obtient du jaune (rouge + vert), du
 
 <Blocs sample="io/jouer-son" alt="Programme en blocs : répéter indéfiniment, si bouton A appuyé alors jouer un son de 440 Hz pendant 100 ms, attendre 100 millisecondes" />
 
-Pour jouer une mélodie, enchaîner des blocs **jouer un son**, chacun suivi d'un bloc **attendre** de la même durée (voir [Buzzer](./io#buzzer)).
+Pour jouer une mélodie, enchaîner des blocs **jouer un son**, chacun suivi d'un bloc **attendre** de la même durée (voir [Buzzer](./io/buzzer)).
 
 ## Étapes suivantes
 

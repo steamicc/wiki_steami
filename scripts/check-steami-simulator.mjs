@@ -1148,7 +1148,7 @@ try {
           csv = ['TEMP.CSV', 'secondes;temperature'];
       }
       let ioExample;
-      if (page.endsWith('/micropython/io.md')) {
+      if (page.includes('/micropython/io/')) {
         const markers = {
           'MENU pour finir': 'io-wait',
           'Taper plusieurs fois': 'io-presses',

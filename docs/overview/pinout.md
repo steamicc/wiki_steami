@@ -21,7 +21,7 @@ titre: 'Pinces crocodile, LED et servo',
 texte: 'Brancher sans soudure sur les anneaux 0, 1, 2, 3V, GND ou sur les pads autour de l’écran.',
 image: '/img/software/micropython/activites/led-blink-v1c.png',
 alt: 'Activité LED clignotante sur STeaMi',
-lien: '/docs/software/micropython/io#leds',
+lien: '/docs/software/micropython/io/leds',
 },
 {
 titre: 'Capteurs I2C externes',
@@ -49,7 +49,7 @@ La carte STeaMi peut piloter des accessoires externes sans soudure grâce à son
 
 :::
 
-Pour programmer directement les broches, pads et boutons : voir **Entrées et sorties** en [Blocs](../software/blocs/io.md), en [MicroPython](../software/micropython/io.md) ou en [Arduino](../software/arduino/io.md).
+Pour programmer directement les broches, pads et boutons : voir **Entrées et sorties** en [Blocs](../software/blocs/io/index.md), en [MicroPython](../software/micropython/io/index.md) ou en [Arduino](../software/arduino/io/index.md).
 
 ## Brochage du connecteur de bord
 
