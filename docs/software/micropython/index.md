@@ -138,11 +138,18 @@ MicroPython est le langage le mieux pris en charge sur la carte STeaMi : 17 driv
 
 <AccueilEtapes etapes={etapes} />
 
-Aussi dans la section : [Reconnaître la carte](./carte) (V1a, V1b ou V1c), [Communication](./communication) (Bluetooth, I2C, SPI, UART), [Stockage](./stockage) (fichiers de la carte, disque USB, configuration), [Éditeurs et outils](./outils/) (mpremote, Thonny, Vittascience), [Mémoire, timers et veille](./avance) et [Conventions API des drivers](./conventions).
-
 ## Mesurer, afficher, réagir
 
 <AccueilGalerie photos={photos} />
+
+## Les autres pages de la section
+
+- [Reconnaître la carte](./carte) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
+- [Communication](./communication) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
+- [Stockage](./stockage) : garder des données d'un démarrage à l'autre, dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
+- [Éditeurs et outils](./outils/) : écrire un programme et l'envoyer sur la carte avec mpremote, Thonny ou Vittascience.
+- [Mémoire, timers et veille](./avance) : ce qui sert quand un programme grossit.
+- [Conventions API des drivers](./conventions) : les règles de nommage que suivent tous les drivers.
 
 ## Voir aussi
 
