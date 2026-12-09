@@ -266,23 +266,25 @@ const largeurPuce = (t) => Math.round(t.length * 7.6 + 20);
 
 export function genererSvg(donnees, theme = 'clair') {
   const p = PALETTES[theme];
-  const L = 560;
+  // Profondeur de carte montrée en plus des contacts : de quoi tracer la sérigraphie.
+  const PROF = 50;
+  const L = 560 + PROF;
   const HAUT_PETIT = 30;
   const HAUT_ANNEAU = 56;
   const Y0 = 128;
   // Coins du circuit : les contacts des extrémités suivent l'arrondi, comme sur le micro:bit.
   const RAYON_COIN = 36;
   // Bord de la carte : les contacts dépassent et le contour de la carte les coupe net à ce bord.
-  const BORD = 106;
+  const BORD = 106 + PROF;
   // Contacts dorés : sur le circuit, la dorure occupe environ deux tiers du pas, et les contacts
   // fins font environ deux tiers de la longueur des gros anneaux.
   const DEMI_ANNEAU = (HAUT_ANNEAU - 6) / 2;
   const LONG_ANNEAU = 3.4 * DEMI_ANNEAU;
   const HAUT_FIN = 22;
   const LONG_FIN = (2 * LONG_ANNEAU) / 3;
-  const X_NOM = 124;
-  const X_PUCES = 190;
-  const X_MCU = 540;
+  const X_NOM = 124 + PROF;
+  const X_PUCES = 190 + PROF;
+  const X_MCU = 540 + PROF;
 
   const lignes = [];
   let y = Y0;
@@ -305,7 +307,8 @@ export function genererSvg(donnees, theme = 'clair') {
     .nom { font-size: 19px; font-weight: 700; fill: ${p.texte}; }
     .mcu { font-size: 14px; fill: ${p.discret}; }
     .carte { fill: ${p.carte}; }
-    .carte-txt { font-size: 13px; font-weight: 600; fill: #c9d1d9; letter-spacing: 1px; }
+    .carte-txt { font-size: 17px; font-weight: 700; fill: #f0f3f6; letter-spacing: 1px; }
+    .serigraphie { fill: none; stroke: #f0f3f6; stroke-width: 2.5; }
     .or { fill: ${p.or}; stroke: ${p.orBord}; stroke-width: 1.5; }
     .trou { fill: ${p.trou}; stroke: ${p.orBord}; stroke-width: 2; }
     .alerte-txt { font-size: 15px; font-weight: 700; fill: ${p.alerte}; }
@@ -367,9 +370,11 @@ export function genererSvg(donnees, theme = 'clair') {
 
   // Bandeau de la carte : trait vertical sur toute la hauteur des contacts.
   const hauteurContacts = yFin - Y0;
-  // Le nom de la carte entre les anneaux de P1 et de P2, où il n'y a que des contacts fins.
-  const anneaux = geo.filter((g) => g.anneau);
-  const centreCarte = (anneaux[1].y + anneaux[1].h + anneaux[2].y) / 2;
+  // Sérigraphie : un trait blanc parallèle au bord, juste avant les gros anneaux, et le nom
+  // de la carte au-dessus, centré sur toute sa longueur.
+  const centreCarte = Y0 + hauteurContacts / 2;
+  const xSerigraphie = BORD - LONG_ANNEAU - 8;
+  const xNomCarte = (16 + xSerigraphie) / 2 + 6;
 
   // Contour du corps : la carte continue à gauche (coins carrés) ; ses coins sont arrondis
   // du côté du bord, où sont les contacts, avec une encoche en demi-cercle dans le
@@ -439,7 +444,8 @@ export function genererSvg(donnees, theme = 'clair') {
 
   <!-- Corps de la carte sous les contacts dorés, coins arrondis comme ceux du circuit -->
   <path class="carte" d="${contour}"/>
-  <text class="carte-txt" transform="translate(44 ${centreCarte}) rotate(-90)" text-anchor="middle">CARTE STEAMI</text>
+  <path class="serigraphie" d="M${xSerigraphie} ${Y0 - 2} V${yFin + 2}"/>
+  <text class="carte-txt" transform="translate(${xNomCarte} ${centreCarte}) rotate(-90)" text-anchor="middle">Carte STeaMi</text>
 
 ${rangees.join('\n')}
 
