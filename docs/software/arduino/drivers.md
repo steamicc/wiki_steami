@@ -8,30 +8,29 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Drivers
 
-La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)) réunit les drivers des composants de la carte. La LED RGB, les boutons A, B et MENU, le buzzer et le port série s'utilisent sans elle, avec les fonctions Arduino standard.
-
-:::info Support en cours de développement
-Le support Arduino couvre les composants des trois releases, V1a, V1b et V1c. Le microphone est pris en charge avec le driver `SteamiIMP34DT05`, la classe par fonction `SteamiMicrophone` et sa calibration `mi` : voir [Capteurs](./capteurs/microphone) et [Exemples IMP34DT05](./exemples/imp34dt05).
-:::
+La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)) réunit les drivers des composants de la carte et les classes par fonction, qui font tourner un même croquis sur les trois releases, V1a, V1b et V1c : `SteamiLed`, `SteamiButtons`, `SteamiPad`, `SteamiRadio`, `SteamiMicrophone`… Le buzzer et le port série s'utilisent avec les fonctions Arduino standard (`tone()` et `Serial`).
 
 ## État du support
 
 ### Sur toutes les releases
 
-| Fonction                     | Composant | Comment                           | Exemples du driver |
-| ---------------------------- | --------- | --------------------------------- | :----------------: |
-| LED RGB, LED Bluetooth       | (aucun)   | Arduino standard (`digitalWrite`) |      (aucun)       |
-| Boutons A, B et MENU         | (aucun)   | Arduino standard (`digitalRead`)  |      (aucun)       |
-| Buzzer                       | (aucun)   | Arduino standard (`tone`)         |      (aucun)       |
-| Port série USB               | DAPLink   | Arduino standard (`Serial`)       |      (aucun)       |
-| Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi               |         3          |
-| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi               |         11         |
-| Distance                     | VL53L1X   | bibliothèque STeaMi               |         6          |
-| D-PAD                        | MCP23009E | bibliothèque STeaMi               |         5          |
-| Jauge de batterie            | BQ27441   | bibliothèque STeaMi               |         5          |
-| Bluetooth Low Energy         | STM32WB55 | bibliothèque STM32duinoBLE        |         6          |
-| Microphone                   | IMP34DT05 | bibliothèque STeaMi               |         4          |
-| Flash externe, configuration | DAPLink   | bibliothèque STeaMi               |         9          |
+| Fonction                     | Composant | Comment                               | Exemples du driver |
+| ---------------------------- | --------- | ------------------------------------- | :----------------: |
+| LED RGB                      | (aucun)   | bibliothèque STeaMi (`SteamiLed`)     |         1          |
+| LED Bluetooth                | (aucun)   | Arduino standard (`digitalWrite`)     |      (aucun)       |
+| Boutons A, B et MENU         | (aucun)   | bibliothèque STeaMi (`SteamiButtons`) |         1          |
+| Buzzer                       | (aucun)   | Arduino standard (`tone`)             |      (aucun)       |
+| Port série USB               | DAPLink   | Arduino standard (`Serial`)           |      (aucun)       |
+| Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi                   |         3          |
+| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi                   |         11         |
+| Distance                     | VL53L1X   | bibliothèque STeaMi                   |         6          |
+| D-PAD                        | MCP23009E | bibliothèque STeaMi                   |         5          |
+| Pads P24, P25, P28 et P29    | MCP23009E | bibliothèque STeaMi (`SteamiPad`)     |         1          |
+| Jauge de batterie            | BQ27441   | bibliothèque STeaMi                   |         5          |
+| Bluetooth entre cartes       | STM32WB55 | bibliothèque STeaMi (`SteamiRadio`)   |         1          |
+| Bluetooth : connexions, GATT | STM32WB55 | bibliothèque STM32duinoBLE            |         6          |
+| Microphone                   | IMP34DT05 | bibliothèque STeaMi                   |         4          |
+| Flash externe, configuration | DAPLink   | bibliothèque STeaMi                   |         9          |
 
 ### Selon la release
 
