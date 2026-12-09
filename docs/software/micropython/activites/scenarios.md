@@ -36,7 +36,7 @@ Le scénario 1 compte trois cartes : le capteur `STeaMi-S`, le relais `STeaMi-R`
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Me: suivi de la distance mesurée et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-1-peripheral-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Moi : 114 et I: 0.0 mA](/img/software/micropython/activites/scenario-1-peripheral-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -67,7 +67,7 @@ Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-1-relay-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-1-relay-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -98,7 +98,7 @@ L'actionneur `STeaMi-A` écoute 500 ms. Quand un `STeaMi-R` annonce une commande
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-1-peripheral-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-1-peripheral-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -129,7 +129,7 @@ Le scénario 2 compte quatre cartes : le capteur `STeaMi-S`, le premier relais `
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Me: suivi de la distance mesurée et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-2-peripheral-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-S, puis Moi : 113 et I: 0.0 mA](/img/software/micropython/activites/scenario-2-peripheral-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -160,7 +160,7 @@ Le premier relais `STeaMi-R1` écoute 500 ms les cartes `STeaMi` qui portent une
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-2-relay-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-2-relay-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -191,7 +191,7 @@ Le second relais `STeaMi-R2` écoute 500 ms le code d'un octet d'un `STeaMi-R` (
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et E: suivi de l'écart de courant](/img/software/micropython/activites/scenario-2-relay-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et E:0.00 mA](/img/software/micropython/activites/scenario-2-relay-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -222,7 +222,7 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: suivi du courant de la batterie](/img/software/micropython/activites/scenario-2-peripheral-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-A en haut et I: 0.0 mA](/img/software/micropython/activites/scenario-2-peripheral-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -255,7 +255,7 @@ Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Peripheral node et STeaMi-P1 au centre](/img/software/micropython/activites/scenario-3-peripheral-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Périphérique et STeaMi-P1 au centre](/img/software/micropython/activites/scenario-3-peripheral-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -286,7 +286,7 @@ Le périphérique P2 reçoit la distance de P1 et envoie la sienne à P3. Sa LED
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Peripheral node et STeaMi-P2 au centre](/img/software/micropython/activites/scenario-3-peripheral-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Périphérique et STeaMi-P2 au centre](/img/software/micropython/activites/scenario-3-peripheral-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -317,7 +317,7 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Peripheral node et STeaMi-P3 au centre](/img/software/micropython/activites/scenario-3-peripheral-3-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Périphérique et STeaMi-P3 au centre](/img/software/micropython/activites/scenario-3-peripheral-3-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -348,7 +348,7 @@ Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et Relay mesh node au centre](/img/software/micropython/activites/scenario-3-relay-1-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R1 en haut et Relais maillé au centre](/img/software/micropython/activites/scenario-3-relay-1-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -379,7 +379,7 @@ Le relais `STeaMi-R2` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et Relay mesh node au centre](/img/software/micropython/activites/scenario-3-relay-2-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R2 en haut et Relais maillé au centre](/img/software/micropython/activites/scenario-3-relay-2-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -410,7 +410,7 @@ Le relais `STeaMi-R3` fonctionne comme [R1](#scenario-3-relay-1), sous son propr
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-R3 en haut et Relay mesh node au centre](/img/software/micropython/activites/scenario-3-relay-3-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-R3 en haut et Relais maillé au centre](/img/software/micropython/activites/scenario-3-relay-3-v1c.png)
 
 </Release>
 </ReleaseTabs>

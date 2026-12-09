@@ -34,7 +34,7 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : BLE BEACON en haut, la température de la carte en grands chiffres et C, puis le nom STeaMi- de la carte et Advertising](/img/software/arduino/activites/ble-beacon-v1c.png)
+![Photo de l'écran rond d'une V1c : BALISE BLE en haut, la température 20.9 en grands chiffres avec C en dessous, puis le nom STeaMi-F3FD de la carte et Annonce en cours](/img/software/arduino/activites/ble-beacon-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -60,7 +60,7 @@ Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s l
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SCANNER MODE en haut et Starting... en bas, une fois le délai de choix du mode écoulé sans appui](/img/software/arduino/activites/ble-rssi-proximity-v1c.png)
+![Photo de l'écran rond d'une V1c : CHOIX MODE en haut, puis HAUT : BALISE, sinon : SCANNER et le compte à rebours 1s... en bas](/img/software/arduino/activites/ble-rssi-proximity-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -93,7 +93,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SEARCHING... en haut, un visage en gros pixels au centre, puis Looking for et Beacon_M1 en bas](/img/software/arduino/activites/ble-hot-cold-v1c.png)
+![Photo de l'écran rond d'une V1c : CHOIX MODE en haut, TRÉSOR et CHERCHEUR, sélectionné avec une flèche sur une barre claire, puis H/B:choix, D:OK et le compte à rebours 2s](/img/software/arduino/activites/ble-hot-cold-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -124,7 +124,7 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SELECT MODE en haut, SCANNER sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK](/img/software/arduino/activites/ble-room-mapper-v1c.png)
+![Photo de l'écran rond d'une V1c : CHOIX MODE en haut, SCANNER sélectionné avec une flèche sur une barre claire et BALISE, puis HAUT/BAS : choix et DROITE : OK](/img/software/arduino/activites/ble-room-mapper-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -161,7 +161,7 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SELECT MODE en haut, MOBILE sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK](/img/software/arduino/activites/ble-trilateration-v1c.png)
+![Photo de l'écran rond d'une V1c : CHOIX MODE en haut, MOBILE sélectionné avec une flèche sur une barre claire et BALISE, puis HAUT/BAS : choix et DROITE : OK](/img/software/arduino/activites/ble-trilateration-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -187,7 +187,7 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : le nom STeaMi- de la carte en haut et, en dessous, Me: suivi de la distance mesurée par la carte](/img/software/arduino/activites/ble-steami-adv-v1c.png)
+![Photo de l'écran rond d'une V1c : STeaMi-D7F7 en haut et, en dessous, Moi : 112](/img/software/arduino/activites/ble-steami-adv-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -215,7 +215,7 @@ Comme dans le programme MicroPython : A et B ne font rien sans client, un client
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : le nom STeaMi- de la carte en haut, No device au centre et la distance mesurée en bas](/img/software/arduino/activites/ble-steami-talk-peripheral-v1c.png)
+![Photo de l'écran rond d'une V1c : STeaMi-32E7 en haut, Aucun appareil au centre et 113mm en bas](/img/software/arduino/activites/ble-steami-talk-peripheral-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -243,7 +243,7 @@ Comme dans le programme MicroPython : la sélection reste dans la liste quand ce
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Client- suivi de l'identifiant de la carte en haut et No device au centre](/img/software/arduino/activites/ble-steami-talk-central-v1c.png)
+![Photo de l'écran rond d'une V1c : Client-A155 en haut et Aucun appareil au centre](/img/software/arduino/activites/ble-steami-talk-central-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -271,7 +271,7 @@ Comme dans le programme MicroPython : un appui tenu sur A ou B ne fait pas défi
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : le rang du thermomètre et son nom ATC_ en haut, une courbe encore plate, puis les températures minimale et maximale, T: la dernière température et l'âge de la mesure en secondes](/img/software/arduino/activites/ble-thermometer-scanner-v1c.png)
+![Photo de l'écran rond d'une V1c : 1/2 et le nom ATC_3F19D6 en haut, une courbe plate entre deux lignes, puis 15.02 < et > 15.02 pour les températures minimale et maximale, T: 15.02C et 11s en bas](/img/software/arduino/activites/ble-thermometer-scanner-v1c.png)
 
 </Release>
 </ReleaseTabs>

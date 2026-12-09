@@ -36,7 +36,7 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : BLE BEACON en haut, la température de la carte en grands chiffres, puis le nom STeaMi- de la carte et Advertising en gris](/img/software/micropython/activites/ble-beacon-v1c.png)
+![Écran rond de 240 pixels d'une V1c : BALISE BLE en haut, la température 21.2 en grands chiffres avec C en dessous, puis le nom STeaMi-37DE de la carte et Annonce en cours en gris](/img/software/micropython/activites/ble-beacon-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -67,7 +67,7 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, puis UP: BEACON, else: SCANNER et le compte à rebours du choix en gris](/img/software/micropython/activites/ble-rssi-proximity-v1c.png)
+![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, puis HAUT : BALISE, sinon : SCANNER et le compte à rebours 4s... en gris](/img/software/micropython/activites/ble-rssi-proximity-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -105,7 +105,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, TREASURE et SEEKER, sélectionné sur une barre grise, puis U/D:select, RIGHT:OK et le compte à rebours en gris](/img/software/micropython/activites/ble-hot-cold-v1c.png)
+![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, TRÉSOR et CHERCHEUR, sélectionné avec une flèche sur une barre grise, puis H/B:choix, D:OK et le compte à rebours 5s en gris](/img/software/micropython/activites/ble-hot-cold-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -141,7 +141,7 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, SCANNER sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK en gris](/img/software/micropython/activites/ble-room-mapper-v1c.png)
+![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, SCANNER sélectionné avec une flèche sur une barre grise et BALISE, puis HAUT/BAS : choix et DROITE : OK en gris](/img/software/micropython/activites/ble-room-mapper-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -177,7 +177,7 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SELECT MODE en haut, MOBILE sélectionné sur une barre grise et BEACON, puis UP/DOWN: nav et RIGHT: OK en gris](/img/software/micropython/activites/ble-trilateration-v1c.png)
+![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, MOBILE sélectionné avec une flèche sur une barre grise et BALISE, puis HAUT/BAS : choix et DROITE : OK en gris](/img/software/micropython/activites/ble-trilateration-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -210,7 +210,7 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : le nom STeaMi- de la carte en haut et, en dessous, Me: suivi de la distance mesurée par la carte](/img/software/micropython/activites/ble-steami-adv-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-37DE en haut et, en dessous, Moi : 114](/img/software/micropython/activites/ble-steami-adv-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -243,7 +243,7 @@ Un seul central se connecte à la fois : la liste des clients compte au plus un 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : le nom STeaMi- de la carte en haut et un compteur en bas, sans central connecté](/img/software/micropython/activites/ble-steami-talk-peripheral-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi-37DE en haut, Aucun appareil au centre et 113mm en bas](/img/software/micropython/activites/ble-steami-talk-peripheral-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -274,7 +274,7 @@ La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` et l
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Client- suivi de l'identifiant de la carte en haut, sans périphérique trouvé](/img/software/micropython/activites/ble-steami-talk-central-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Client-37DE en haut et Aucun appareil au centre](/img/software/micropython/activites/ble-steami-talk-central-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -305,7 +305,7 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : le rang du thermomètre et son nom ATC_ en haut, une courbe encore plate, puis les températures minimale et maximale, T: la dernière température et l'âge de la mesure en secondes](/img/software/micropython/activites/ble-thermometer-scanner-v1c.png)
+![Écran rond de 240 pixels d'une V1c : 1/1 et le nom ATC_19B774 en haut, une courbe plate entre deux lignes, puis 15.22 < et > 15.22 pour les températures minimale et maximale, T: 15.22C et 6s en bas](/img/software/micropython/activites/ble-thermometer-scanner-v1c.png)
 
 </Release>
 </ReleaseTabs>

@@ -50,7 +50,7 @@ Le croquis fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/arduino/activites/led-blink-v1c.png)
+![Photo de l'écran rond d'une V1c : LED Allumée(s) au centre et, en dessous, - LED Bleu](/img/software/arduino/activites/led-blink-v1c.png)
 
 </Release>
 </ReleaseTabs>
