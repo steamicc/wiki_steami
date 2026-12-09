@@ -145,7 +145,7 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 ## Les autres pages de la section
 
 - [Reconnaître la carte](./carte) : écrire un seul programme pour les V1a, V1b et V1c, qui n'ont pas tout à fait les mêmes capteurs.
-- [Activités](./activites/) : calibrer les capteurs en classe, en comparant leurs mesures à une référence.
+- [Activités](./activites/) : calibrer les capteurs en classe, en comparant leurs mesures à une référence, et faire communiquer plusieurs cartes en Bluetooth.
 - [Stockage](./stockage) : enregistrer des mesures dans un fichier, puis l'ouvrir sur l'ordinateur.
 
 ## Voir aussi
