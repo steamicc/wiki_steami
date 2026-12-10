@@ -32,7 +32,7 @@ Ouvrir la page [Température, humidité, pression](./capteurs/environnement.md).
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
-![Fenêtre du navigateur « … souhaite se connecter » (ici pendant un essai en local) : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/arduino/essayer-exemple-02-choix-carte.png)
+![Fenêtre du navigateur « wiki.steami.cc souhaite se connecter » : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/arduino/essayer-exemple-02-choix-carte.png)
 
 La carte n'est choisie qu'une fois : ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Essayer sur la carte** remplacerait le programme de la carte reprise. Une fois la carte connectée, un bouton **Déconnecter** apparaît à côté de **Essayer sur la carte**.
 

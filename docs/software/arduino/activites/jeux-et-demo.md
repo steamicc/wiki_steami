@@ -36,7 +36,7 @@ Comme dans le programme MicroPython : le serpent peut entrer dans la case que sa
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : SERPENT ROND au centre, puis MENU : jouer et A/B : tourner](/img/software/arduino/activites/snake-v1c.png)
+![Écran rond de 240 pixels d'une V1c : SERPENT ROND au centre, puis MENU : jouer et A/B : tourner](/img/software/arduino/activites/snake-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -64,7 +64,7 @@ Comme dans le programme MicroPython : « Pause » s'affiche dès l'appui sur MEN
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Dino Steam au centre, puis MENU : jouer et A/B : sauter](/img/software/arduino/activites/dino-steam-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Dino Steam au centre, puis MENU : jouer et A/B : sauter](/img/software/arduino/activites/dino-steam-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -92,7 +92,7 @@ Comme dans le programme MicroPython : MENU sur une colonne pleine ne pose rien e
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : Puissance 4 au centre et MENU : jouer en bas](/img/software/arduino/activites/tic-tac-toe-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Puissance 4 au centre et MENU : jouer en bas](/img/software/arduino/activites/tic-tac-toe-v1c.png)
 
 </Release>
 </ReleaseTabs>
@@ -132,7 +132,7 @@ Comme dans le programme MicroPython : toutes les notes d'une mélodie sont joué
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Photo de l'écran rond d'une V1c : MENU en haut, puis LED, sélectionné avec une flèche sur une barre claire, BOUTONS, BUZZER, CAPTEURS, GESTES et ÉCRAN](/img/software/arduino/activites/demo-v1c.png)
+![Écran rond de 240 pixels d'une V1c : MENU en haut, puis LED, sélectionné avec une flèche sur une barre claire, BOUTONS, BUZZER, CAPTEURS, GESTES et ÉCRAN](/img/software/arduino/activites/demo-v1c.png)
 
 </Release>
 </ReleaseTabs>
