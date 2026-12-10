@@ -45,6 +45,25 @@ Deux repères suffisent le plus souvent : le **port USB** tout en haut de la car
 
 Le circuit imprimé est vert jusqu'à l'indice B1 du circuit imprimé (cartes V1a et prototypes V1b) et noir à partir de l'indice B2, utilisé pour les V1b de série (voir [Indices du circuit imprimé](#indices-du-circuit-imprimé)).
 
+### Les différences en gros plan
+
+Les mêmes zones des deux cartes, à la même échelle, V1b à gauche et V1c à droite.
+
+<figure style={{margin: '0 0 1.25rem'}}>
+<img src="/img/hardware/sur-la-carte/comparaison-usb.webp" alt="Gros plans à la même échelle du port USB, sur la face arrière : à gauche la V1b et son connecteur micro-USB, à droite la V1c et son connecteur USB-C, plus large." loading="lazy" width="1216" height="484" style={{width: '100%', maxWidth: '1216px', height: 'auto'}} />
+<figcaption>Port USB (face arrière) : micro-USB sur la V1b, USB-C sur la V1c.</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1.25rem'}}>
+<img src="/img/hardware/sur-la-carte/comparaison-connecteur-i2c.webp" alt="Gros plans à la même échelle du connecteur I2C J3, sur la face arrière : à gauche la V1b et son grand connecteur JST PH blanc, à droite la V1c et son connecteur Qwiic, nettement plus petit." loading="lazy" width="1216" height="484" style={{width: '100%', maxWidth: '1216px', height: 'auto'}} />
+<figcaption>Connecteur I2C J3 (face arrière) : JST PH au pas de 2 mm sur la V1b, JST SH au pas de 1 mm (Qwiic, STEMMA QT) sur la V1c.</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1.25rem'}}>
+<img src="/img/hardware/sur-la-carte/comparaison-capteurs.webp" alt="Gros plans à la même échelle de la face avant, près des pads crocodile de droite : à gauche la V1b avec l'APDS-9960 (U15) et le WSEN-PADS (U12), à droite la V1c avec le BME280 (U14), un petit boîtier métallique carré." loading="lazy" width="1216" height="484" style={{width: '100%', maxWidth: '1216px', height: 'auto'}} />
+<figcaption>Capteurs d'environnement (face avant, près des pads crocodile de droite) : APDS-9960 (U15) et WSEN-PADS (U12) sur la V1b, BME280 (U14) sur la V1c.</figcaption>
+</figure>
+
 ### Vérifier par programme
 
 La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage.md#lire-la-configuration) et [DAPLink : API MicroPython](../software/daplink.md#api-micropython)) :
