@@ -3,6 +3,8 @@ sidebar_position: 9
 title: 'Points de test'
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 # Points de test
 
 Liste complète des points de test disponibles sur le PCB de la carte STeaMi, organisés par zone fonctionnelle.
@@ -13,6 +15,35 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 - TP5 (+14V5) et TP30 à TP32 (interruptions des capteurs d'environnement) n'existent plus sur la V1c, qui n'a ni élévateur LMR62421 ni capteurs WSEN-PADS, WSEN-HIDS et APDS-9960.
 
 ## Alimentation
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-alimentation-v1c-recto.webp" alt="Gros plan de la face avant de la STeaMi V1c : les points de test TP53 et TP4 (sous l'écran), entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="912" height="450" style={{width: '100%', maxWidth: '912px', height: 'auto'}} />
+<figcaption>Face avant : TP53 et TP4 (sous l'écran).</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-alimentation-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP50, TP54, TP51, TP49, TP1, TP52, TP2, TP3, TP55 et TP46, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP50, TP54, TP51, TP49, TP1, TP52, TP2, TP3, TP55 et TP46.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-alimentation-v1b-recto.webp" alt="Gros plan de la face avant de la STeaMi V1b : les points de test TP53, TP4 (sous l'écran) et TP5 (sous l'écran), entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant : TP53, TP4 (sous l'écran) et TP5 (sous l'écran).</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-alimentation-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP50, TP54, TP51, TP49, TP1, TP52, TP2, TP3, TP55 et TP46, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP50, TP54, TP51, TP49, TP1, TP52, TP2, TP3, TP55 et TP46.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal      | Description                                              |
 | ---------- | ----------- | -------------------------------------------------------- |
@@ -32,6 +63,25 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 
 ## Microcontrôleur applicatif (STM32WB55RG)
 
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-stm32wb55-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP61, TP62, TP8 et TP9, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP61, TP62, TP8 et TP9.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-stm32wb55-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP61, TP62, TP8 et TP9, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP61, TP62, TP8 et TP9.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 | Test Point | Signal          | Description                |
 | ---------- | --------------- | -------------------------- |
 | TP61       | T_NRST          | Signal NRST du STM32WB55RG |
@@ -41,11 +91,59 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 
 ## Microphone
 
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-microphone-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : le point de test TP60, entouré et nommé. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP60.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-microphone-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : le point de test TP60, entouré et nommé. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP60.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 | Test Point | Signal      | Description                       |
 | ---------- | ----------- | --------------------------------- |
 | TP60       | +3V3@1200mA | VDD avant le microphone IMP34DT05 |
 
 ## Expandeur GPIO (MCP23009)
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-expandeur-v1c-recto.webp" alt="Gros plan de la face avant de la STeaMi V1c : les points de test TP17, TP10, TP12 et TP11, entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="912" height="450" style={{width: '100%', maxWidth: '912px', height: 'auto'}} />
+<figcaption>Face avant : TP17, TP10, TP12 et TP11.</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-expandeur-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP18 et TP19, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP18 et TP19.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-expandeur-v1b-recto.webp" alt="Gros plan de la face avant de la STeaMi V1b : les points de test TP17, TP10, TP12 et TP11, entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant : TP17, TP10, TP12 et TP11.</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-expandeur-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP18 et TP19, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP18 et TP19.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal       | Description                 |
 | ---------- | ------------ | --------------------------- |
@@ -57,6 +155,25 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 | TP11       | GPIO4        | GPIO4 (P25) après expandeur |
 
 ## Boutons
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-boutons-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP63, TP64, TP65, TP66, TP67, TP68 et TP69, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP63, TP64, TP65, TP66, TP67, TP68 et TP69.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-boutons-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP63, TP64, TP65, TP66, TP67, TP68 et TP69, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP63, TP64, TP65, TP66, TP67, TP68 et TP69.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal              | Description                      |
 | ---------- | ------------------- | -------------------------------- |
@@ -70,6 +187,25 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 
 ## Écran
 
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-afficheur-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP20, TP21, TP22, TP23 et TP24, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP20, TP21, TP22, TP23 et TP24.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-afficheur-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP20, TP21, TP22, TP23 et TP24, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP20, TP21, TP22, TP23 et TP24.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 | Test Point | Signal                | Description                      |
 | ---------- | --------------------- | -------------------------------- |
 | TP20       | CS_OLED               | Chip Select écran                |
@@ -79,6 +215,25 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 | TP24       | D/C_OLED_OR_SPI1_MISO | Data/Command (ou SPI MISO) écran |
 
 ## Capteurs internes (I2C1)
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-capteurs-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP25, TP26, TP27, TP28, TP29 et TP45, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP25, TP26, TP27, TP28, TP29 et TP45.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-capteurs-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP25, TP26, TP27, TP28, TP29, TP30, TP31, TP32 et TP45, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP25, TP26, TP27, TP28, TP29, TP30, TP31, TP32 et TP45.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal              | Description                                                                                                                                       |
 | ---------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -94,11 +249,49 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 
 ## Buzzer
 
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-buzzer-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : le point de test TP70, entouré et nommé. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP70.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-buzzer-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : le point de test TP70, entouré et nommé. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP70.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 | Test Point | Signal     | Description   |
 | ---------- | ---------- | ------------- |
 | TP70       | BEEPER_OUT | Sortie buzzer |
 
 ## Communication série et Jacdac
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-serie-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP43, TP44, TP73 et TP74, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP43, TP44, TP73 et TP74.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-serie-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP43, TP44, TP73 et TP74, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP43, TP44, TP73 et TP74.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal     | Description                                     |
 | ---------- | ---------- | ----------------------------------------------- |
@@ -108,6 +301,25 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 | TP74       | UART2_RX   | RX de l'USART1 du WB55 depuis le Jacdac (PB7)   |
 
 ## Interface Microcontrôleur (STM32F103)
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-stm32f103-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP71, TP72, TP37, TP38, TP39, TP40, TP41, TP42, TP75, TP76, TP47, TP48 et TP56, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP71, TP72, TP37, TP38, TP39, TP40, TP41, TP42, TP75, TP76, TP47, TP48 et TP56.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-stm32f103-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP71, TP72, TP37, TP38, TP39, TP40, TP41, TP42, TP75, TP76, TP47, TP48 et TP56, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP71, TP72, TP37, TP38, TP39, TP40, TP41, TP42, TP75, TP76, TP47, TP48 et TP56.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal         | Description                          |
 | ---------- | -------------- | ------------------------------------ |
@@ -127,6 +339,35 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 
 ## Masse (GND)
 
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-masse-v1c-recto.webp" alt="Gros plan de la face avant de la STeaMi V1c : les points de test TP6, TP7, TP15, TP16 et TP57, entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="912" height="450" style={{width: '100%', maxWidth: '912px', height: 'auto'}} />
+<figcaption>Face avant : TP6, TP7, TP15, TP16 et TP57.</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-masse-v1c-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les points de test TP58 et TP59, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : TP58 et TP59.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-masse-v1b-recto.webp" alt="Gros plan de la face avant de la STeaMi V1b : les points de test TP6, TP7, TP15, TP16 et TP57, entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant : TP6, TP7, TP15, TP16 et TP57.</figcaption>
+</figure>
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-masse-v1b-verso.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les points de test TP58 et TP59, entourés et nommés. À côté, la face arrière entière avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : TP58 et TP59.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 | Test Point | Signal | Description                      |
 | ---------- | ------ | -------------------------------- |
 | TP6        | GND    | Masse                            |
@@ -138,6 +379,25 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 | TP59       | GND    | Masse                            |
 
 ## Alimentation pads supérieurs
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-pads-haut-v1c-recto.webp" alt="Gros plan de la face avant de la STeaMi V1c : les points de test TP13 et TP14, entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="912" height="450" style={{width: '100%', maxWidth: '912px', height: 'auto'}} />
+<figcaption>Face avant : TP13 et TP14.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/tp-pads-haut-v1b-recto.webp" alt="Gros plan de la face avant de la STeaMi V1b : les points de test TP13 et TP14, entourés et nommés. À côté, la face avant entière avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant : TP13 et TP14.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 | Test Point | Signal      | Description                     |
 | ---------- | ----------- | ------------------------------- |
