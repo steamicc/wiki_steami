@@ -4,6 +4,7 @@ title: 'Points de test'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+import PointsDeTest from '@site/src/components/PointsDeTest';
 
 # Points de test
 
@@ -13,6 +14,23 @@ La plupart des points de test sont communs aux trois releases. D'après les sch�
 
 - TP56, TP75 et TP76 n'existent pas sur la V1a ; ils apparaissent avec la V1b.
 - TP5 (+14V5) et TP30 à TP32 (interruptions des capteurs d'environnement) n'existent plus sur la V1c, qui n'a ni élévateur LMR62421 ni capteurs WSEN-PADS, WSEN-HIDS et APDS-9960.
+
+## Vue interactive
+
+La photo d'une face de la carte, avec tous ses points de test. Survoler, toucher ou sélectionner un point au clavier affiche sa fiche (signal, description, section). Les puces filtrent par section ; la recherche trouve un numéro (TP50) ou un signal (3V3, NRST). Les images de chaque section, plus bas, montrent les mêmes points en gros plan.
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<PointsDeTest version="v1c" />
+
+</Release>
+<Release releases="v1b">
+
+<PointsDeTest version="v1b" />
+
+</Release>
+</ReleaseTabs>
 
 ## Alimentation
 

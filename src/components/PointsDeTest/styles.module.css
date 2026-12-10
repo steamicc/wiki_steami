@@ -1,0 +1,202 @@
+/* Vue interactive des points de test (composant PointsDeTest). */
+
+.cadre {
+  margin: 0 0 var(--ifm-leading);
+}
+
+.commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.groupe {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.bouton,
+.puce {
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 999px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bouton {
+  padding: 0.3rem 0.9rem;
+  font-weight: 600;
+}
+
+.puce {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.bouton[aria-pressed='true'],
+.puce[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary-darker);
+  background: var(--ifm-color-primary);
+  color: #1b1b1d;
+}
+
+.bouton:focus-visible,
+.puce:focus-visible,
+.lien:focus-visible {
+  outline: 2px solid var(--ifm-color-primary-darkest);
+  outline-offset: 2px;
+}
+
+.recherche {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.recherche input {
+  min-width: 12rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 400;
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.vue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: flex-start;
+}
+
+.photo {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 440px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.calque {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Un point : une cible large et transparente (facile à toucher), un cercle visible. */
+.point {
+  cursor: pointer;
+  outline: none;
+}
+
+.cible {
+  fill: transparent;
+}
+
+.cercle {
+  fill: rgb(34 211 238 / 18%);
+  stroke: #22d3ee;
+  stroke-width: 3;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 1.5px #000);
+  transition:
+    r 0.15s,
+    opacity 0.15s;
+}
+
+.estompe .cercle {
+  opacity: 0.22;
+}
+
+.estompe {
+  cursor: default;
+}
+
+.enAvant .cercle,
+.point:focus-visible .cercle {
+  fill: rgb(34 211 238 / 55%);
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.etiquette {
+  fill: #22d3ee;
+  stroke: #000;
+  stroke-width: 5px;
+  paint-order: stroke;
+  font-size: 30px;
+  font-weight: 700;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.fiche {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.ficheContenu {
+  margin: 0 0 0.75rem;
+}
+
+.ficheContenu dd {
+  margin: 0;
+}
+
+.ficheContenu p {
+  margin: 0.35rem 0 0;
+}
+
+.nomTp {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.section {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.aide {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.compte {
+  font-size: 0.9rem;
+}
+
+.lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-link-color);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cercle {
+    transition: none;
+  }
+}
