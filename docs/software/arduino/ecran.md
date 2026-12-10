@@ -339,7 +339,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré et une carte tenue à plat
 </Release>
 </ReleaseTabs>
 
-![Les six visages de l'exemple ScreenFaces, photographiés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.jpg)
+![Les six visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.png)
 
 Écran pendant l'exemple ScreenFaces de la bibliothèque, qui montre les six visages l'un après l'autre.
 
@@ -465,5 +465,5 @@ Exemples à essayer sur la carte : [Exemples GC9A01](./exemples/gc9a01.md).
 - La même page [en MicroPython](../micropython/ecran.md) et [en blocs](../blocs/ecran.md).
 - [Capteurs](./capteurs/index.md) : un programme minimal pour chaque capteur de la carte.
 - [Reconnaître la carte](./carte.md) : la reconnaissance de la release, les calibrations et les messages.
-- [Exemples STEAMI_BOARD](./exemples/steami-board.md) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une photo de l'écran.
+- [Exemples STEAMI_BOARD](./exemples/steami-board.md) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une capture de l'écran.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.

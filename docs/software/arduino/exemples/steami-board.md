@@ -389,9 +389,9 @@ Quand `begin()` échoue, `levelReady()` renvoie toujours `false` : la boucle n'�
 
 L'image ne change plus ensuite. Après la ligne de la release, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, la console écrit toutes les deux secondes le temps mis à envoyer l'image à l'écran, en microsecondes : `show(): <durée> us`.
 
-![Écran rond d'une V1c pendant l'exemple Drawing : à gauche, un arc vert clair, prolongé à droite par le fond gris très foncé de la jauge ; en haut, STeaMi en blanc et 20°C é en jaune ; au milieu, un rectangle bleu à gauche et un disque rouge à droite, au-dessus d'un trait gris ; en bas, un triangle jaune pointe en haut](/img/software/arduino/steami-board-screen-drawing.jpg)
+![Écran rond d'une V1c pendant l'exemple Drawing : à gauche, un arc vert clair, prolongé à droite par le fond gris très foncé de la jauge ; en haut, STeaMi en blanc et 20°C é en jaune ; au milieu, un rectangle bleu à gauche et un disque rouge à droite, au-dessus d'un trait gris ; en bas, un triangle jaune pointe en haut](/img/software/arduino/steami-board-screen-drawing.png)
 
-Sur la photo, prise avec une webcam, le fond gris très foncé de la jauge se devine à droite, à la suite de l'arc vert.
+Sur la capture, le fond gris très foncé de la jauge prolonge l'arc vert à droite.
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Drawing/Drawing.ino
 
@@ -428,7 +428,7 @@ Cet exemple marche sur les trois releases. Les exemples GC9A01 et SSD1327, eux, 
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, puis un message codé si l'écran ou le capteur manque.
 
-![Écran rond d'une V1c pendant l'exemple ScreenTemperature : Temperature en gris en haut, 21.6 en grands chiffres blancs au centre, °C juste en dessous et BME280 en gris foncé en bas](/img/software/arduino/steami-board-screen-temperature.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenTemperature : Temperature en gris en haut, 27.0 en grands chiffres blancs au centre, °C juste en dessous et BME280 en gris foncé en bas](/img/software/arduino/steami-board-screen-temperature.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenTemperature/ScreenTemperature.ino
 
@@ -471,7 +471,7 @@ L'exemple n'utilise aucun capteur et n'écrit rien dans la console. Comme pour [
 
 Comme pour [ScreenTemperature](#screentemperature), la console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jauge ne répond pas : la console écrit le message `E10` de `SteamiBattery` (voir [Battery](#battery)), et l'écran affiche `0`, une barre vide, dont seul le fond gris très foncé apparaît, et `--` à la place de la tension. Brancher la batterie, puis appuyer sur le bouton Reset.
 
-![Écran rond d'une V1c pendant l'exemple ScreenBattery : Battery en haut, 100 en grands chiffres blancs, % en dessous, une barre verte pleine sur toute sa largeur, puis 4164 mV et BQ27441 en gris foncé en bas](/img/software/arduino/steami-board-screen-battery.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenBattery : Battery en haut, 100 en grands chiffres blancs, % en dessous, une barre verte pleine sur toute sa largeur, puis 4170 mV et BQ27441 en gris foncé en bas](/img/software/arduino/steami-board-screen-battery.png)
 
 **Matériel** : une batterie branchée sur la carte.
 
@@ -495,9 +495,9 @@ Comme tout appel de lecture, chaque `percent()` interroge la jauge : le nombre e
 
 La console ne reçoit que les lignes de la bibliothèque. Si un capteur ne répond pas, elle reçoit le message `E11` ou `E10` de sa classe, selon d'où vient la release, comme pour [ScreenTemperature](#screentemperature), et l'écran affiche `--` à la place de sa valeur et `Uncomfortable` ; sans capteur d'humidité, le nom du capteur n'apparaît pas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenComfort : Comfort en haut ; à gauche d'un trait vertical, TEMP, 21.5 et °C ; à droite, HUM, 30.6 et % ; en bas, Uncomfortable et BME280 en vert](/img/software/arduino/steami-board-screen-comfort.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenComfort : Comfort en haut ; à gauche d'un trait vertical, TEMP, 26.9 et °C ; à droite, HUM, 24.8 et % ; en bas, Uncomfortable et BME280 en vert](/img/software/arduino/steami-board-screen-comfort.png)
 
-Sur la photo, l'humidité de 30,6 % est sous 40 % : l'écran affiche `Uncomfortable`.
+Sur la capture, l'humidité de 24,8 % est sous 40 % : l'écran affiche `Uncomfortable`.
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenComfort/ScreenComfort.ino
 
@@ -520,7 +520,7 @@ Sur la photo, l'humidité de 30,6 % est sous 40 % : l'écran affiche `Uncomforta
 
 La console ne reçoit que les lignes de la bibliothèque. Si le capteur ne répond pas, elle reçoit le message `E10` de `SteamiDistance` ; `read()` renvoie alors `-1` : l'anneau reste vide et l'écran affiche `-1` et `mm`.
 
-![Écran rond d'une V1c pendant l'exemple ScreenGauge : un anneau gris foncé ouvert en bas, rempli de gris clair sur son premier cinquième depuis le bas à gauche, 0 et 500 aux deux bouts ; Distance en haut, 103 en grands chiffres blancs, mm en dessous et VL53L1X ToF en gris foncé en bas](/img/software/arduino/steami-board-screen-gauge.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenGauge : un anneau gris foncé ouvert en bas, rempli de gris clair sur son premier cinquième depuis le bas à gauche, 0 et 500 aux deux bouts ; Distance en haut, 105 en grands chiffres blancs, mm en dessous et VL53L1X ToF en gris foncé en bas](/img/software/arduino/steami-board-screen-gauge.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenGauge/ScreenGauge.ino
 
@@ -542,9 +542,9 @@ L'anneau fait 7 pixels d'épaisseur sur l'écran de 128 et 13 sur celui de 240. 
 
 La console ne reçoit que les lignes de la bibliothèque. Si le magnétomètre ne répond pas, elle reçoit le message `E10` de `SteamiCompass`, et l'écran affiche la rose avec `N` en haut, sans aiguille.
 
-![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.png)
 
-Sur la photo, le haut de l'écran pointe vers l'est : `N` est à gauche.
+Sur la capture, le haut de l'écran pointe vers l'est : `N` est à gauche.
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenCompass/ScreenCompass.ino
 
@@ -562,7 +562,7 @@ Le cap n'est juste qu'avec un magnétomètre calibré : sinon, le champ propre d
 
 La console ne reçoit que les lignes de la bibliothèque : l'exemple n'utilise aucun capteur.
 
-![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenWatch/ScreenWatch.ino
 
@@ -587,9 +587,9 @@ Approcher la main, puis l'éloigner, fait passer d'un visage à l'autre. Chaque 
 
 La console ne reçoit que les lignes de la bibliothèque. Si le capteur de distance ne répond pas, elle reçoit le message `E10` de `SteamiDistance` : `read()` renvoie `-1`, moins de 50, et l'écran reste sur `SURPRISED`. Le bouton A est relié directement au microcontrôleur : il marche même si l'extenseur du D-PAD ne répond pas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés gris clair au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés gris clair au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.png)
 
-![Les six visages de l'exemple ScreenFaces, photographiés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.jpg)
+![Les six visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenFaces/ScreenFaces.ino
 
@@ -608,11 +608,11 @@ La console ne reçoit que les lignes de la bibliothèque. Si le capteur de dista
 
 **Ce qu'on observe** : sur une V1c, `Pressure` en haut, puis la dernière pression mesurée en hectopascals, sans décimale, par exemple `997`, en blanc. En dessous, un cadre : un axe vertical à gauche, un axe horizontal en bas, `1050` en haut et `950` en bas, en petits chiffres gris foncé à l'intérieur du cadre, et une ligne pointillée au milieu, à 1000 hPa. La courbe, en gris clair, relie les 20 dernières mesures, une par seconde : la plus ancienne à gauche, la plus récente à droite. Elle avance donc vers la gauche, et montre les 20 dernières secondes. En bas, `BME280` et `20s window` (fenêtre de 20 secondes) en gris foncé. Au démarrage, avant que 20 mesures soient gardées, la courbe s'étale déjà sur toute la largeur du cadre, avec des points plus espacés.
 
-La pression ne change presque pas en 20 secondes : la courbe reste plate, comme sur la photo. Sur une V1a ou une V1b, l'exemple trace à la place la lumière reçue par l'APDS-9960, de 0 à 1000, avec `Light` en haut et `APDS-9960` en bas, sur l'écran de 128 pixels en niveaux de gris : masquer le capteur avec la main fait plonger la courbe. Ce nombre brut n'est pas une valeur en lux (voir [Light](#light)).
+La pression ne change presque pas en 20 secondes : la courbe reste plate, comme sur la capture. Sur une V1a ou une V1b, l'exemple trace à la place la lumière reçue par l'APDS-9960, de 0 à 1000, avec `Light` en haut et `APDS-9960` en bas, sur l'écran de 128 pixels en niveaux de gris : masquer le capteur avec la main fait plonger la courbe. Ce nombre brut n'est pas une valeur en lux (voir [Light](#light)).
 
 La console ne reçoit que les lignes de la bibliothèque. Sur une V1c, il n'y a pas de message `E20` : l'exemple ne cherche pas le capteur de lumière sur une carte qui n'en a pas. Si le capteur de lumière d'une V1a ou d'une V1b ne répond pas au démarrage, l'exemple trace la pression. Si aucun capteur ne répond, chaque mesure vaut `NAN` : la courbe a un trou à sa place, l'écran affiche `--` à la place de la dernière valeur, et aucun nom de capteur en bas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 997 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 1000 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenGraph/ScreenGraph.ino
 
@@ -635,11 +635,11 @@ Aucun bouton ne valide le choix : l'exemple montre seulement le déplacement de 
 
 La console ne reçoit que les lignes de la bibliothèque. Si l'extenseur du D-PAD ne répond pas, elle reçoit `[STeaMi] SteamiButtons: the MCP23009E D-PAD expander (I2C 0x20) did not answer. The A, B and MENU buttons still work. (E10)` : UP et DOWN se lisent comme relâchés, et le menu reste sur son premier élément.
 
-![Écran rond d'une V1c pendant l'exemple ScreenMenu : Menu en haut, puis Temperature sélectionné en blanc sur une barre gris foncé, précédé d'un chevron, et en dessous Humidity, Distance, Light, Battery et Proximity en gris](/img/software/arduino/steami-board-screen-menu.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenMenu : Menu en haut, puis Temperature sélectionné en blanc sur une barre gris foncé, précédé d'un chevron, et en dessous Humidity, Distance, Light, Battery et Proximity en gris](/img/software/arduino/steami-board-screen-menu.png)
 
-![Le même menu, Distance sélectionné, au milieu de la liste](/img/software/arduino/steami-board-screen-menu-distance.jpg)
+![Le même menu, Distance sélectionné, au milieu de la liste](/img/software/arduino/steami-board-screen-menu-distance.png)
 
-![Le même menu, Proximity sélectionné, en bas de la liste : la barre, plus courte, suit le cercle de l'écran](/img/software/arduino/steami-board-screen-menu-proximity.jpg)
+![Le même menu, Proximity sélectionné, en bas de la liste : la barre, plus courte, suit le cercle de l'écran](/img/software/arduino/steami-board-screen-menu-proximity.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenMenu/ScreenMenu.ino
 
@@ -663,9 +663,9 @@ Comme pour [Microphone](#microphone), le niveau est une estimation en dB SPL, co
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis le message `E10` de `SteamiMicrophone` si le microphone n'envoie aucun son (voir [Microphone](#microphone)) : l'anneau reste alors vide, l'écran affiche `--` à la place du niveau, sans nom en bas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenSoundLevel, dans le calme : Sound level en haut, 55.3 en grands chiffres blancs et dB en dessous ; l'anneau, de 30 en bas à gauche à 100 en bas à droite, est rempli de gris clair sur son premier tiers ; le nom du microphone, en gris foncé en bas, se voit à peine sur la photo](/img/software/arduino/steami-board-screen-sound-level.jpg)
+![Écran rond d'une V1c pendant l'exemple ScreenSoundLevel, dans le calme : Sound level en haut, 57.2 en grands chiffres blancs et dB en dessous ; l'anneau, de 30 en bas à gauche à 100 en bas à droite, est rempli de gris clair sur son premier tiers ; le nom du microphone, IMP34DT05, en gris en bas](/img/software/arduino/steami-board-screen-sound-level.png)
 
-![Le même écran pendant un son de 1 kHz joué fort par le haut-parleur d'un ordinateur : 80.4, et l'anneau rempli jusqu'en haut à droite](/img/software/arduino/steami-board-screen-sound-level-fort.jpg)
+![Le même écran pendant un son de 1 kHz joué fort par le haut-parleur d'un ordinateur : 73.4, et l'anneau rempli au-delà du haut](/img/software/arduino/steami-board-screen-sound-level-fort.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenSoundLevel/ScreenSoundLevel.ino
 
@@ -698,13 +698,13 @@ La pression est mesurée à chaque tour de la boucle, quelle que soit la page af
 
 Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STeaMi is a V1c, it has no gesture sensor (APDS-9960 is on V1a/V1b only). read() will return NONE. (E20)` : le programme continue avec les boutons seuls. Elle reçoit ensuite la liste des composants de la carte, comme dans [BoardInfo](#boardinfo) : `OK` pour ceux que l'exemple utilise, `not tried` pour les autres (mouvement, distance, batterie), `, calibrated` après un composant qui a reçu une calibration de la zone de configuration, et `GC9A01 screen OK` (`SSD1327 screen OK` sur une V1a ou une V1b). Si un capteur ne répond pas, sa page affiche `--` à la place de la valeur, la courbe de la pression a des trous, et la rose n'a pas d'aiguille.
 
-![Écran rond d'une V1c pendant l'exemple WeatherStation, page Temperature : Temperature en haut, 27.0 en grands chiffres blancs et °C en dessous](/img/software/arduino/steami-board-screen-weather-temperature.jpg)
+![Écran rond d'une V1c pendant l'exemple WeatherStation, page Température : Température en haut, 27.0 en grands chiffres blancs et °C en dessous](/img/software/arduino/steami-board-screen-weather-temperature.png)
 
-![Page Humidity : une jauge bleue remplie depuis le bas à gauche sur un fond gris, 0 et 100 à ses deux bouts, Humidity en haut, 28.5 en grands chiffres blancs et % en dessous](/img/software/arduino/steami-board-screen-weather-humidity.jpg)
+![Page Humidité : une jauge bleue remplie depuis le bas à gauche sur un fond gris, 0 et 100 à ses deux bouts, Humidité en haut, 24.6 en grands chiffres blancs et % en dessous](/img/software/arduino/steami-board-screen-weather-humidity.png)
 
-![Page Pressure : Pressure en haut, 997 en blanc, un cadre avec 1050 en haut et 950 en bas, une courbe rouge plate au milieu et hPa en bas](/img/software/arduino/steami-board-screen-weather-pressure.jpg)
+![Page Pression : Pression en haut, 1000 en blanc, un cadre avec 1050 en haut et 950 en bas, une courbe rouge plate au milieu et hPa en bas](/img/software/arduino/steami-board-screen-weather-pressure.png)
 
-![Page Compass : la rose des vents seule, avec son aiguille, sans autre texte que les lettres N, E, S et W](/img/software/arduino/steami-board-screen-weather-compass.jpg)
+![Page Boussole : la rose des vents seule, avec son aiguille, sans autre texte que les lettres N, E, S et W](/img/software/arduino/steami-board-screen-weather-compass.png)
 
 ```cpp file=.external/arduino-steami-sample/examples/steami-board/weather-station/weather-station.ino
 

@@ -150,21 +150,21 @@ Cette méthode envoie le programme directement depuis le navigateur par USB (Web
 
 2. La page Téléverser doit s'ouvrir **dans un onglet de Chrome ou d'Edge**. Son bandeau indique le dernier programme compilé, sa taille et l'heure de compilation.
 
-   ![Page Téléverser avant la connexion : bandeau « Programme prêt : LIS2MDL/BasicReader, 31 Ko », boutons Connecter la carte, Téléverser et Redémarrer la carte (grisés) et Effacer la console, état « Carte non connectée » et console série vide](/img/software/arduino/codespace-14-page-prete.png)
+   ![Page Téléverser avant la connexion : bandeau « Programme prêt : src, 19 Ko », bouton Connecter la carte, boutons Déconnecter, Téléverser et Redémarrer la carte grisés, et Effacer la console, état « Carte non connectée » et console série vide](/img/software/arduino/codespace-14-page-prete.png)
 
 3. Brancher la carte en USB, puis cliquer sur **Connecter la carte**. Chrome ouvre une fenêtre : choisir **STeaMi CMSIS-DAP** et cliquer sur **Connexion**. Si un encart propose une mise à jour du DAPLink, voir [Mettre à jour le DAPLink depuis la page](#mettre-à-jour-le-daplink-depuis-la-page) ; on peut aussi cliquer sur **Plus tard** et continuer.
 
-   ![Fenêtre de Chrome « souhaite se connecter » avec le périphérique STeaMi CMSIS-DAP sélectionné et le bouton Connexion, devant la page « Téléverser sur la STeaMi »](/img/software/arduino/codespace-08-connecter-carte.png)
+   ![Fenêtre de Chrome « … souhaite se connecter » (adresse floutée) avec le périphérique STeaMi CMSIS-DAP dans la liste et les boutons Annuler et Connexion, devant la page « Téléverser sur la STeaMi »](/img/software/arduino/codespace-08-connecter-carte.png)
 
 4. Cliquer sur **Téléverser**. Une barre de progression avance, avec le message « Téléversement en cours… ».
 
-   ![Page Téléverser pendant l'envoi : état « Carte connectée », barre de progression à environ 15 % et message « Téléversement en cours… »](/img/software/arduino/codespace-09-televersement-en-cours.png)
+   ![Page Téléverser pendant l'envoi : état « Carte connectée », barre de progression à environ 10 % et message « Téléversement en cours… »](/img/software/arduino/codespace-09-televersement-en-cours.png)
 
 5. Quand le message « Programme téléversé. » apparaît, la carte redémarre toute seule et exécute le nouveau programme. La **console série** affiche ce que le programme écrit avec `Serial.print()`. Avec `LIS2MDL/BasicReader`, ce sont les mesures du magnétomètre ; sur la capture ci-dessous, c'est le programme du modèle (`steami-compiler` sans argument), qui écrit `Bonjour STeaMi !`, puis un compteur.
 
    ![Page Téléverser terminée : barre de progression pleine, message « Programme téléversé. » et console série affichant « Bonjour STeaMi ! » puis 0 et 1](/img/software/arduino/codespace-10-programme-televerse.png)
 
-6. Pour relancer le programme depuis le début sans débrancher la carte, par exemple pour revoir ses premières lignes dans la console, cliquer sur **Redémarrer la carte**. Ce bouton ne figure pas encore sur les captures de la carte connectée ci-dessus. Si la page répond que le DAPLink est trop ancien, voir [le dépannage](#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
+6. Pour relancer le programme depuis le début sans débrancher la carte, par exemple pour revoir ses premières lignes dans la console, cliquer sur **Redémarrer la carte**. Si la page répond que le DAPLink est trop ancien, voir [le dépannage](#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
 
 ### Mettre à jour le DAPLink depuis la page
 
