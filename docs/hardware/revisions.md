@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 La carte STeaMi V1 existe en trois releases : **V1a**, **V1b** et **V1c**. Les programmes du wiki fonctionnent sur toutes les versions grâce à la bibliothèque `steami`, qui choisit automatiquement le bon capteur et le bon écran. Les principales différences concernent l'écran, le port USB, les capteurs d'environnement et les connecteurs I2C externes.
 
+La V1a n'a été produite qu'en très petit nombre, et toutes ses cartes ont été récupérées : les cartes en circulation sont des V1b et des V1c. Son microcontrôleur, trop petit pour le firmware MicroPython, n'accepte que les programmes Arduino (voir [Alimentation et microcontrôleurs](#alimentation-et-microcontrôleurs)).
+
 Dans le reste du wiki, seules les sections qui diffèrent sont présentées en onglets **V1a / V1b / V1c** ; le choix d'un onglet est mémorisé pour toutes les pages (V1c par défaut).
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
@@ -149,12 +151,13 @@ La nomenclature de l'indice A liste aussi le BME280 et le BNO055. Ces deux compo
 
 | Élément                 | V1a                                      | V1b                                    | V1c                        |
 | ----------------------- | ---------------------------------------- | -------------------------------------- | -------------------------- |
+| Microcontrôleur         | STM32WB55RC, 256 Ko de flash             | STM32WB55RG, 1 Mo de flash             | Identique V1b              |
 | Alimentation Jacdac     | 5V, élévateur AP3015 (U22), ajouté en A1 | 5V, élévateur AP3015 (U22)             | 5V, élévateur AP3015 (U22) |
 | Broche PB2 du STM32WB55 | `I2C_INT`                                | `ON/OFF_+3V3_STLINK`                   | `ON/OFF_+3V3_STLINK`       |
 | Bus I2C1                | Pull-up R15/R16 non montées              | Pull-up R15/R16 4,7 kΩ, R106/R108 10 Ω | Identique V1b              |
 | Reset côté STM32F103    | Tampon 74LVC1G07 (U18)                   | U18 retiré, MOSFET BSS8402DW (T4)      | Identique V1b              |
 
-Toutes les cartes de série (A1, B1 et C1) utilisent un STM32WB55RG (1 Mo de flash, 256 Ko de SRAM). Les prototypes des indices A et C sont équipés d'un STM32WB55RC (256 Ko de flash), conformément à leur nomenclature ; pour l'indice A, ce choix reprend celui du dossier de conception.
+Les V1b et V1c utilisent un STM32WB55RG (1 Mo de flash, 256 Ko de SRAM). La V1a a un STM32WB55RC (256 Ko de flash), comme le prévoient sa nomenclature et le dossier de conception : le firmware MicroPython, d'environ 550 Ko, n'y tient pas, alors que les programmes Arduino y fonctionnent.
 
 Côté STM32WB55, le brochage est identique entre la V1b et la V1c. Entre la V1a et la V1b, seules la broche PB2 et les résistances du bus I2C1 changent.
 
