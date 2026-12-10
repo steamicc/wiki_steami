@@ -26,7 +26,7 @@ Deux repères suffisent le plus souvent : le **port USB** tout en haut de la car
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />USB-C · écran couleur · PCB noir</figcaption>
   </figure>
   <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>
-    <img src="/img/hardware/steami-v1b-front.png" alt="Carte STeaMi V1b de série : circuit imprimé noir, connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '165px', height: 'auto' }} />
+    <img src="/img/hardware/steami-v1b-recto.webp" alt="Carte STeaMi V1b de série vue de face : circuit imprimé noir et écran rond OLED monochrome, le connecteur micro-USB dépasse à peine en haut" loading="lazy" style={{ width: '165px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1b (série)</strong><br />micro-USB · monochrome · PCB noir</figcaption>
   </figure>
   <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>

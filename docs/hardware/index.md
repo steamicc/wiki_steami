@@ -51,11 +51,11 @@ Carte V1c (prototype) : écran TFT rond, connecteur USB-C et connecteurs I2C Qwi
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}}>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1b-recto.webp" alt="STeaMi V1b face avant" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1b-recto.webp" alt="Photo de la face avant de la STeaMi V1b : écran rond éteint, pastilles crocodile dorées, LED RGB, pavé directionnel, boutons Menu, A et B, connecteur de bord en bas" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face avant</figcaption>
 </figure>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1b-verso.webp" alt="STeaMi V1b face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1b-verso.webp" alt="Photo de la face arrière de la STeaMi V1b : connecteur micro-USB en haut, STM32WB55, connecteur de batterie J1, buzzer, bouton Reset, connecteurs I2C J3 et J4, capteur d'humidité U13 dans sa découpe, STM32F103 et mémoire flash" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face arrière</figcaption>
 </figure>
 </div>
