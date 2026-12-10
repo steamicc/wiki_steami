@@ -22,7 +22,7 @@ Deux repères suffisent le plus souvent : le **port USB** tout en haut de la car
 
 <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1.25rem 0 1.5rem' }}>
   <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>
-    <img src="/img/hardware/steami-v1c-front.png" alt="Carte STeaMi V1c : circuit imprimé noir, connecteur USB-C et écran TFT couleur" loading="lazy" style={{ width: '165px', height: 'auto' }} />
+    <img src="/img/hardware/steami-v1c-recto.webp" alt="Carte STeaMi V1c vue de face : circuit imprimé noir et écran rond couleur, le connecteur USB-C dépasse à peine en haut" loading="lazy" style={{ width: '165px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />USB-C · écran couleur · PCB noir</figcaption>
   </figure>
   <figure style={{ textAlign: 'center', margin: 0, maxWidth: '235px' }}>

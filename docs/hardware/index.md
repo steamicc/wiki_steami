@@ -35,11 +35,11 @@ Deux ressources clés pour comprendre les détails internes de la carte :
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}}>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1c-recto.webp" alt="STeaMi V1c face avant" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1c-recto.webp" alt="Photo de la face avant de la STeaMi V1c : écran rond éteint, pastilles crocodile dorées, LED RGB, pavé directionnel, boutons Menu, A et B, connecteur de bord en bas" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face avant</figcaption>
 </figure>
 <figure style={{textAlign: 'center', margin: 0}}>
-<img src="/img/hardware/steami-v1c-verso.webp" alt="STeaMi V1c face arrière" loading="lazy" width="350" style={{height: 'auto'}} />
+<img src="/img/hardware/steami-v1c-verso.webp" alt="Photo de la face arrière de la STeaMi V1c : connecteur USB-C en haut, STM32WB55, connecteur de batterie J1, buzzer, bouton Reset, connecteurs Qwiic J3 et J4, STM32F103 et mémoire flash" loading="lazy" width="350" style={{height: 'auto'}} />
 <figcaption>Face arrière</figcaption>
 </figure>
 </div>
