@@ -62,7 +62,7 @@ lien: '/docs/software/arduino/activites/wiki-lab',
 titre: 'Robot KS4034F',
 texte: 'Six croquis pour piloter le robot Keyestudio KS4034F : suivi de ligne, obstacles et radar.',
 image: '/img/software/carte-v1c-dessus.webp',
-alt: 'Carte STeaMi V1c vue de dessus, avec son connecteur edge qui se branche sur le robot',
+alt: "Carte STeaMi V1c vue de dessus, un visage souriant à l'écran, avec son connecteur edge qui se branche sur le robot",
 lien: '/docs/software/arduino/activites/robot-ks4034f',
 },
 {

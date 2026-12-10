@@ -46,7 +46,7 @@ lien: '/docs/software/micropython/activites/',
 titre: 'Drivers',
 texte: "Les 17 drivers de la bibliothèque, leurs exemples et les conventions qu'ils partagent.",
 image: '/img/software/carte-v1c-dessus.webp',
-alt: "La carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
+alt: "La carte STeaMi V1c vue de dessus : l'écran rond, qui affiche un visage souriant, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
 lien: '/docs/software/micropython/drivers',
 },
 ];
