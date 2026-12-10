@@ -90,7 +90,7 @@ lien: '/docs/software/micropython/ecran#visages',
 
 # Premiers pas avec STeaMi
 
-En cinq minutes, la carte STeaMi s'allume et exécute un premier programme qui mesure la température et l'affiche à l'écran — directement depuis le navigateur, sans logiciel à installer sur l'ordinateur.
+En cinq minutes, la carte STeaMi s'allume et exécute un premier programme qui mesure la température et l'affiche à l'écran, directement depuis le navigateur, sans logiciel à installer sur l'ordinateur.
 
 :::tip Pas de carte sous la main ?
 
@@ -114,7 +114,7 @@ Windows et macOS n'ont besoin d'aucun pilote. Sous Linux, une règle `udev` (à 
 
 ## Choisir un premier essai {#choisir-un-premier-essai}
 
-Les trois parcours ci-dessous réalisent la même première expérience : lire la température de la carte et l'afficher. Ils s'appuient sur les mêmes capteurs et le même écran rond — il est donc facile de commencer en blocs, puis de passer au Python ou au C++ par la suite.
+Les trois parcours ci-dessous réalisent la même première expérience : lire la température de la carte et l'afficher. Ils s'appuient sur les mêmes capteurs et le même écran rond : il est donc facile de commencer en blocs, puis de passer au Python ou au C++ par la suite.
 
 <ParcoursLangages parcours={parcoursEssai} />
 
@@ -144,9 +144,9 @@ largeur={265}
 ## Repérer les éléments de la carte {#reperer-les-elements-de-la-carte}
 
 <FigureCote
-image="/img/hardware/steami-render.png"
-alt="Rendu de la face avant de la carte STeaMi : écran rond aux yeux souriants, croix directionnelle, boutons et connecteur doré"
-largeur={240}
+image="/img/hardware/carte-v1c-recto-verso.webp"
+alt="Photo des deux faces de la carte STeaMi V1c. À gauche, la face avant : écran rond allumé sur un visage souriant, pastilles dorées autour, LED RGB, croix directionnelle, boutons Menu, A et B, connecteur doré en bas. À droite, la face arrière : port USB-C en haut, puces et capteurs, buzzer, bouton Reset, connecteurs I2C sur les côtés."
+largeur={360}
 
 >
 
@@ -166,6 +166,21 @@ Une carte annotée de ces éléments est proposée dans la [Vue d'ensemble de la
 ### Reconnaître sa version en un coup d'œil
 
 Les programmes du wiki fonctionnent sur toutes les versions de la carte. Deux repères suffisent pour identifier la vôtre :
+
+<div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0 1.25rem' }}>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src="/img/hardware/steami-v1c-recto.webp" alt="Carte STeaMi V1c vue de face : circuit imprimé noir et écran rond couleur" loading="lazy" style={{ width: '140px', height: 'auto' }} />
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />USB-C, écran couleur</figcaption>
+  </figure>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src="/img/hardware/steami-v1b-recto.webp" alt="Carte STeaMi V1b de série vue de face : circuit imprimé noir et écran rond OLED monochrome" loading="lazy" style={{ width: '140px', height: 'auto' }} />
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1b</strong><br />micro-USB, monochrome</figcaption>
+  </figure>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src="/img/hardware/steami-front.png" alt="Carte STeaMi au circuit imprimé vert (V1a) : connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '140px', height: 'auto' }} />
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1a</strong><br />micro-USB, circuit vert</figcaption>
+  </figure>
+</div>
 
 | Repère          | V1a et V1b                     | V1c     |
 | --------------- | ------------------------------ | ------- |
