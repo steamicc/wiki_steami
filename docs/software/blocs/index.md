@@ -45,7 +45,7 @@ lien: '/docs/software/blocs/communication',
 {
 titre: 'Passer au code',
 texte: "Lire le MicroPython produit par les blocs, puis l'écrire soi-même.",
-image: '/img/software/blocs/premier-programme.png',
+image: '/blocs/carte__premier-programme.svg',
 alt: "Un programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la température, actualiser l'écran et attendre une seconde",
 lien: '/docs/software/blocs/avance',
 },

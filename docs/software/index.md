@@ -24,7 +24,7 @@ lien: '/docs/software/arduino/',
 {
 titre: 'Blocs',
 texte: "Assembler des blocs dans le navigateur, sur vittascience.steami.cc, sans rien installer. Pour débuter dès le collège, avec le code MicroPython produit à côté des blocs.",
-image: '/img/software/blocs/premier-programme.png',
+image: '/blocs/carte__premier-programme.svg',
 alt: "Un programme en blocs : répéter indéfiniment, effacer l'écran, dessiner le titre Bonjour et la température, attendre 1 seconde",
 lien: '/docs/software/blocs/',
 },
