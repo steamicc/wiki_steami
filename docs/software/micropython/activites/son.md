@@ -117,6 +117,8 @@ La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec
 
 **Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. La console donne, pour chaque son, la fréquence mesurée, le niveau et le verdict.
 
+![Écran rond de 240 pixels d'une V1c après le test : TEST BUZZER en haut, OK en grands caractères verts, puis 3/3 sons et RESET : refaire en gris](/img/software/micropython/activites/buzzer-self-test-v1c.png)
+
 Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne, moins précis que le quartz.
 
 ```python file=.external/micropython-steami-sample/examples/activites/buzzer-self-test/main.py
