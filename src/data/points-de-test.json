@@ -1,0 +1,414 @@
+{
+  "sections": [
+    {
+      "id": "alimentation",
+      "titre": "Alimentation"
+    },
+    {
+      "id": "microcontroleur-applicatif-stm32wb55rg",
+      "titre": "Microcontrôleur applicatif (STM32WB55RG)"
+    },
+    {
+      "id": "microphone",
+      "titre": "Microphone"
+    },
+    {
+      "id": "expandeur-gpio-mcp23009",
+      "titre": "Expandeur GPIO (MCP23009)"
+    },
+    {
+      "id": "boutons",
+      "titre": "Boutons"
+    },
+    {
+      "id": "ecran",
+      "titre": "Écran"
+    },
+    {
+      "id": "capteurs-internes-i2c1",
+      "titre": "Capteurs internes (I2C1)"
+    },
+    {
+      "id": "buzzer",
+      "titre": "Buzzer"
+    },
+    {
+      "id": "communication-serie-et-jacdac",
+      "titre": "Communication série et Jacdac"
+    },
+    {
+      "id": "interface-microcontroleur-stm32f103",
+      "titre": "Interface Microcontrôleur (STM32F103)"
+    },
+    {
+      "id": "masse-gnd",
+      "titre": "Masse (GND)"
+    },
+    {
+      "id": "alimentation-pads-superieurs",
+      "titre": "Alimentation pads supérieurs"
+    }
+  ],
+  "points": {
+    "TP50": {
+      "signal": "+5V_USB",
+      "description": "5V après protection ESD et ferrite bead",
+      "section": "alimentation"
+    },
+    "TP53": {
+      "signal": "VBUS",
+      "description": "Broche VBUS du connecteur USB J2",
+      "section": "alimentation"
+    },
+    "TP54": {
+      "signal": "VBUS",
+      "description": "Broche VBUS du connecteur USB J2",
+      "section": "alimentation"
+    },
+    "TP51": {
+      "signal": "VBAT_ON_OFF",
+      "description": "Pin SYSOFF du BQ24075RGT",
+      "section": "alimentation"
+    },
+    "TP49": {
+      "signal": "POWER",
+      "description": "Alimentation après le BQ24075RGT",
+      "section": "alimentation"
+    },
+    "TP1": {
+      "signal": "PACK_OUT",
+      "description": "Sortie batterie avant le BQ27441DRZR",
+      "section": "alimentation"
+    },
+    "TP52": {
+      "signal": "VDD",
+      "description": "Tension après le BQ27441DRZR",
+      "section": "alimentation"
+    },
+    "TP2": {
+      "signal": "+3V3@1200mA",
+      "description": "3.3V après régulateur TPS63000DRCT",
+      "section": "alimentation"
+    },
+    "TP3": {
+      "signal": "SYST",
+      "description": "Avant le régulateur TPS63000DRCT",
+      "section": "alimentation"
+    },
+    "TP4": {
+      "signal": "+3V3@1200mA",
+      "description": "3.3V après régulateur TPS63000DRCT",
+      "section": "alimentation"
+    },
+    "TP55": {
+      "signal": "+3V3@1200mA",
+      "description": "3.3V après régulateur TPS63000DRCT",
+      "section": "alimentation"
+    },
+    "TP5": {
+      "signal": "+14V5@100mA",
+      "description": "14.5V après régulateur LMR62421 (écran OLED, V1a et V1b)",
+      "section": "alimentation"
+    },
+    "TP46": {
+      "signal": "+3V3_STLINK",
+      "description": "3.3V après régulateur STLink",
+      "section": "alimentation"
+    },
+    "TP61": {
+      "signal": "T_NRST",
+      "description": "Signal NRST du STM32WB55RG",
+      "section": "microcontroleur-applicatif-stm32wb55rg"
+    },
+    "TP62": {
+      "signal": "+3V3@1200mA",
+      "description": "VDD avant le STM32WB55RG",
+      "section": "microcontroleur-applicatif-stm32wb55rg"
+    },
+    "TP8": {
+      "signal": "AT0@STM32WB55RG",
+      "description": "Pin AT0",
+      "section": "microcontroleur-applicatif-stm32wb55rg"
+    },
+    "TP9": {
+      "signal": "AT1@STM32WB55RG",
+      "description": "Pin AT1",
+      "section": "microcontroleur-applicatif-stm32wb55rg"
+    },
+    "TP60": {
+      "signal": "+3V3@1200mA",
+      "description": "VDD avant le microphone IMP34DT05",
+      "section": "microphone"
+    },
+    "TP18": {
+      "signal": "RST_EXPANDER",
+      "description": "Reset de l'expandeur",
+      "section": "expandeur-gpio-mcp23009"
+    },
+    "TP19": {
+      "signal": "INT_EXPANDER",
+      "description": "Interruption de l'expandeur",
+      "section": "expandeur-gpio-mcp23009"
+    },
+    "TP17": {
+      "signal": "GPIO1",
+      "description": "GPIO1 (P28) après expandeur",
+      "section": "expandeur-gpio-mcp23009"
+    },
+    "TP10": {
+      "signal": "GPIO2",
+      "description": "GPIO2 (P29) après expandeur",
+      "section": "expandeur-gpio-mcp23009"
+    },
+    "TP12": {
+      "signal": "GPIO3",
+      "description": "GPIO3 (P24) après expandeur",
+      "section": "expandeur-gpio-mcp23009"
+    },
+    "TP11": {
+      "signal": "GPIO4",
+      "description": "GPIO4 (P25) après expandeur",
+      "section": "expandeur-gpio-mcp23009"
+    },
+    "TP63": {
+      "signal": "RIGHT",
+      "description": "Bouton droit après expandeur",
+      "section": "boutons"
+    },
+    "TP64": {
+      "signal": "DOWN",
+      "description": "Bouton bas après expandeur",
+      "section": "boutons"
+    },
+    "TP65": {
+      "signal": "LEFT",
+      "description": "Bouton gauche après expandeur",
+      "section": "boutons"
+    },
+    "TP66": {
+      "signal": "UP",
+      "description": "Bouton haut après expandeur",
+      "section": "boutons"
+    },
+    "TP67": {
+      "signal": "MENU_BOUTON",
+      "description": "Bouton menu après switch tactile",
+      "section": "boutons"
+    },
+    "TP68": {
+      "signal": "GPIO6_EDGE_BOUTON_B",
+      "description": "Bouton B après switch tactile",
+      "section": "boutons"
+    },
+    "TP69": {
+      "signal": "GPIO1_EDGE_BOUTON_A",
+      "description": "Bouton A après switch tactile",
+      "section": "boutons"
+    },
+    "TP20": {
+      "signal": "CS_OLED",
+      "description": "Chip Select écran",
+      "section": "ecran"
+    },
+    "TP21": {
+      "signal": "RST_OLED",
+      "description": "Reset écran",
+      "section": "ecran"
+    },
+    "TP22": {
+      "signal": "SPI1_SCK_OLED",
+      "description": "SPI Clock écran",
+      "section": "ecran"
+    },
+    "TP23": {
+      "signal": "SPI1_MOSI_OLED",
+      "description": "SPI MOSI écran",
+      "section": "ecran"
+    },
+    "TP24": {
+      "signal": "D/C_OLED_OR_SPI1_MISO",
+      "description": "Data/Command (ou SPI MISO) écran",
+      "section": "ecran"
+    },
+    "TP25": {
+      "signal": "I2C1_SDA",
+      "description": "Bus I2C SDA capteurs internes",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP26": {
+      "signal": "I2C1_SCL",
+      "description": "Bus I2C SCL capteurs internes",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP27": {
+      "signal": "INT_DIST",
+      "description": "Interruption VL53L1X (distance)",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP28": {
+      "signal": "INT_ACC",
+      "description": "Interruption ISM330DLCTR (accéléromètre)",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP29": {
+      "signal": "INT_MAG",
+      "description": "Interruption LIS2MDLTR (magnétomètre)",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP30": {
+      "signal": "INT_PRESSURE",
+      "description": "Interruption capteur de pression (V1a, V1b)",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP31": {
+      "signal": "INT_TEMPERATURE",
+      "description": "Interruption capteur température/humidité (V1a, V1b)",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP32": {
+      "signal": "INT_PROXIMITY",
+      "description": "Interruption capteur proximité (APDS-9960, V1a, V1b)",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP45": {
+      "signal": "CSB du BME280 (U14)",
+      "description": "Sélection du mode I2C, tirée au 3V3 (pas une interruption, voir [Capteurs et bus internes](./internal-bus.md#signaux-dinterruption-des-capteurs))",
+      "section": "capteurs-internes-i2c1"
+    },
+    "TP70": {
+      "signal": "BEEPER_OUT",
+      "description": "Sortie buzzer",
+      "section": "buzzer"
+    },
+    "TP43": {
+      "signal": "T_UART2_RX",
+      "description": "RX du LPUART1 du WB55, lien avec le F103 (PB10)",
+      "section": "communication-serie-et-jacdac"
+    },
+    "TP44": {
+      "signal": "T_UART2_TX",
+      "description": "TX du LPUART1 du WB55, lien avec le F103 (PB11)",
+      "section": "communication-serie-et-jacdac"
+    },
+    "TP73": {
+      "signal": "UART2_TX",
+      "description": "TX de l'USART1 du WB55 vers le Jacdac (PB6)",
+      "section": "communication-serie-et-jacdac"
+    },
+    "TP74": {
+      "signal": "UART2_RX",
+      "description": "RX de l'USART1 du WB55 depuis le Jacdac (PB7)",
+      "section": "communication-serie-et-jacdac"
+    },
+    "TP71": {
+      "signal": "UART1_RX",
+      "description": "UART1 RX du STM32F103",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP72": {
+      "signal": "UART1_TX",
+      "description": "UART1 TX du STM32F103",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP37": {
+      "signal": "FLASH_RST",
+      "description": "Reset flash entre F103 et W25Q64",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP38": {
+      "signal": "FLASH_WP",
+      "description": "Write Protect flash",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP39": {
+      "signal": "FLASH_CS",
+      "description": "Chip Select flash",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP40": {
+      "signal": "SPI1_MOSI",
+      "description": "SPI MOSI (F103 -> flash)",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP41": {
+      "signal": "SPI1_MISO",
+      "description": "SPI MISO (flash -> F103)",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP42": {
+      "signal": "SPI1_SCK",
+      "description": "SPI SCK (F103 -> flash)",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP75": {
+      "signal": "PWR_EXT",
+      "description": "Alimentation externe F103 (V1b, V1c)",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP76": {
+      "signal": "PB15@STM32F103",
+      "description": "Broche PB15 (V1b, V1c)",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP47": {
+      "signal": "PA4@STM32F103",
+      "description": "Broche PA4",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP48": {
+      "signal": "PA1@STM32F103",
+      "description": "Broche PA1",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP56": {
+      "signal": "AIN_1",
+      "description": "Entrée analogique F103 (V1b, V1c)",
+      "section": "interface-microcontroleur-stm32f103"
+    },
+    "TP6": {
+      "signal": "GND",
+      "description": "Masse",
+      "section": "masse-gnd"
+    },
+    "TP7": {
+      "signal": "GND",
+      "description": "Masse",
+      "section": "masse-gnd"
+    },
+    "TP15": {
+      "signal": "GND",
+      "description": "Masse proche des pads supérieurs",
+      "section": "masse-gnd"
+    },
+    "TP16": {
+      "signal": "GND",
+      "description": "Masse proche des pads supérieurs",
+      "section": "masse-gnd"
+    },
+    "TP57": {
+      "signal": "GND",
+      "description": "Masse",
+      "section": "masse-gnd"
+    },
+    "TP58": {
+      "signal": "GND",
+      "description": "Masse",
+      "section": "masse-gnd"
+    },
+    "TP59": {
+      "signal": "GND",
+      "description": "Masse",
+      "section": "masse-gnd"
+    },
+    "TP13": {
+      "signal": "+3V3@1200mA",
+      "description": "3.3V proche des pads supérieurs",
+      "section": "alimentation-pads-superieurs"
+    },
+    "TP14": {
+      "signal": "+3V3@1200mA",
+      "description": "3.3V proche des pads supérieurs",
+      "section": "alimentation-pads-superieurs"
+    }
+  }
+}
