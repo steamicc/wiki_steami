@@ -156,7 +156,7 @@ largeur={360}
       <li><strong>Au centre</strong> : l'écran rond pour afficher mesures, textes, graphiques et visages.</li>
       <li><strong>Autour de l'écran</strong> : les capteurs intégrés (température, humidité, pression, distance, mouvement, boussole, microphone).</li>
       <li><strong>En bas</strong> : la croix directionnelle, les boutons <strong>Menu</strong>, <strong>A</strong> et <strong>B</strong>, la LED RGB, le buzzer et le connecteur doré compatible micro:bit.</li>
-      <li><strong>À l'arrière</strong> : la batterie rechargeable par USB (une journée d'autonomie), le bouton <strong>Reset</strong> et les connecteurs d'extension I2C.</li>
+      <li><strong>À l'arrière</strong> : le connecteur de batterie (batterie LiPo non fournie, rechargée par USB), le bouton <strong>Reset</strong> et les connecteurs d'extension I2C.</li>
     </ul>
 
 </FigureCote>
