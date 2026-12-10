@@ -11,6 +11,27 @@ Le STM32WB55RG est le processeur principal de la carte STeaMi. C'est sur ce micr
 
 Toutes les cartes diffusées (V1a, V1b et V1c) utilisent un STM32WB55RG ; seuls les prototypes des indices A et C étaient équipés d'un STM32WB55RC (256 Ko de flash). Le brochage est identique sur les trois releases, à l'exception de la broche PB2 : `I2C_INT` sur la V1a, `ON/OFF_+3V3_STLINK` à partir de la V1b (voir [Révisions](../revisions.md#alimentation-et-microcontrôleurs)).
 
+## Sur la carte
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/stm32wb55-v1c.webp" alt="Gros plan de la face arrière de la STeaMi V1c : le STM32WB55 (U6) est entouré. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : le STM32WB55 (U6) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/stm32wb55-v1b.webp" alt="Gros plan de la face arrière de la STeaMi V1b : le STM32WB55 (U6) est entouré. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : le STM32WB55 (U6) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 ## Caractéristiques
 
 | Caractéristique        | Détail                                                                                                 |

@@ -3,9 +3,32 @@ sidebar_position: 7
 title: 'IMP34DT05'
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 # Microphone IMP34DT05
 
 Microphone MEMS avec sortie numérique PDM (Pulse Density Modulation).
+
+## Sur la carte
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/imp34dt05-v1c.webp" alt="Gros plan de la face avant de la STeaMi V1c : le IMP34DT05 (U5) est entouré. À côté, la face avant entière, réduite, avec le cadre du gros plan." loading="lazy" width="912" height="450" style={{width: '100%', maxWidth: '912px', height: 'auto'}} />
+<figcaption>Face avant : le IMP34DT05 (U5) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/imp34dt05-v1b.webp" alt="Gros plan de la face avant de la STeaMi V1b : le IMP34DT05 (U5) est entouré. À côté, la face avant entière, réduite, avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant : le IMP34DT05 (U5) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 ## Caractéristiques
 
