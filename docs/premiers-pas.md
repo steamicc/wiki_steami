@@ -34,8 +34,8 @@ niveau: 'Débutant · Collège',
 texte:
 'Pour débuter sans rien installer : assembler des blocs dans le navigateur, tester dans le simulateur et voir le code Python à côté.',
 lien: '/docs/software/blocs/premier-essai',
-image: '/img/accueil/blocs-premier-programme.webp',
-alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
+image: '/blocs/carte__premier-programme.svg',
+alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
 },
 {
 titre: 'MicroPython',

@@ -168,7 +168,7 @@ Cette méthode envoie le programme directement depuis le navigateur par USB (Web
 
 ### Mettre à jour le DAPLink depuis la page
 
-La page Téléverser vérifie à la connexion le DAPLink de la carte (son firmware d'interface USB). S'il est plus ancien que la release que connaît le Codespace, un encart l'annonce, par exemple « Une mise à jour du DAPLink de cette carte est disponible (release 2026-11-25.3). ». Cette mise à jour apporte entre autres le bouton **Redémarrer la carte**. Elle n'est jamais obligatoire : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement reste possible.
+La page Téléverser vérifie à la connexion le DAPLink de la carte (son firmware d'interface USB). S'il est plus ancien que la release que connaît le Codespace, un encart l'annonce, par exemple « Une mise à jour du DAPLink de cette carte est disponible (release 2026-11-29.5). ». Cette mise à jour apporte entre autres le bouton **Redémarrer la carte**. Elle n'est jamais obligatoire : **Plus tard** masque l'encart jusqu'au rechargement de la page, et le téléversement reste possible.
 
 Cliquer sur **Mettre à jour…** affiche les étapes :
 

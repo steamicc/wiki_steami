@@ -44,7 +44,7 @@ Le module de chaque capteur a un curseur : le déplacer change la valeur que lit
 
 Le bouton **Débogage** ralentit le programme : le simulateur s'arrête après chaque bloc, et le bloc en cours est mis en évidence dans l'espace de travail (3 sur l'image).
 
-![Le mode débogage : (1) la durée de la pause entre deux blocs, 1 s, avec ses boutons moins et plus ; (2) le bouton NEXT, pour passer à l'étape suivante ; (3) le bloc en cours, écrire dans la console, mis en évidence](/img/software/blocs/outils-simulateur-debogage.png)
+![Le mode débogage : (1) la durée de la pause entre deux blocs, 1 s, avec ses boutons moins et plus ; (2) le bouton NEXT, pour passer à l'étape suivante ; (3) le bloc en cours, actualiser l'écran, mis en évidence](/img/software/blocs/outils-simulateur-debogage.png)
 
 - **Durée de la pause** (1) règle le temps passé sur chaque bloc ;
 - **Étape suivante**, avec le bouton **NEXT** (2), passe tout de suite au bloc suivant.

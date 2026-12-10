@@ -52,15 +52,15 @@ Le programme du [premier essai](../premier-essai.md) s'assemble en trois étapes
 
 **1. Effacer et écrire un titre.** Glisser **effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **dessiner le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
 
-![Étape 1 : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour](/img/software/blocs/construire-1.png)
+![Étape 1 : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour](/img/software/blocs/construire-1.svg)
 
-**2. Afficher la température.** Ajouter **dessiner la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **température (°C)** (Capteurs › STeaMi) dans le trou de l'arrondi. Écrire « °C » dans le dernier trou. Finir par **actualiser l'écran**, sans quoi rien n'apparaît.
+**2. Afficher la température.** Ajouter **dessiner la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **température (°C)** (Capteurs › STeaMi) dans le trou de l'arrondi. Écrire « °C » dans le trou qui suit « en ». Les entrées **étiquette** et **couleur** restent vides : rien ne s'écrit au-dessus de la valeur, et elle garde la couleur par défaut. Finir par **actualiser l'écran**, sans quoi rien n'apparaît.
 
-![Étape 2 : on ajoute dessiner la valeur arrondie de la température avec 1 décimale en °C, puis actualiser l'écran](/img/software/blocs/construire-2.png)
+![Étape 2 : on ajoute dessiner la valeur arrondie de la température avec 1 décimale en °C, étiquette et couleur vides, puis actualiser l'écran](/img/software/blocs/construire-2.svg)
 
 **3. Écrire dans la console et attendre.** Ajouter **écrire dans la console** (Communication › Connexion série) avec un second bloc **température (°C)**, puis **attendre 1 seconde(s)** (Entrées/Sorties › Temps).
 
-![Étape 3 : on ajoute écrire dans la console la température, puis attendre 1 seconde](/img/software/blocs/construire-3.png)
+![Étape 3 : on ajoute écrire dans la console la température, puis attendre 1 seconde](/blocs/carte__premier-programme.svg)
 
 Le programme est prêt : **Téléverser** l'envoie à la carte (voir [Téléverser](./televerser.md)), et le [simulateur](./simulateur.md) l'essaie sans carte.
 

@@ -38,7 +38,7 @@ Le site installe MicroPython de trois façons :
 - **au téléversement**, si la version de la carte est ancienne : une fenêtre propose la mise à jour, que **Plus tard** repousse (voir [Mettre à jour MicroPython](../installation.md#mettre-à-jour-micropython)) ;
 - **à la demande**, avec **Installer MicroPython** dans le menu de **Téléverser** :
 
-![La fenêtre Firmware MicroPython STeaMi ouverte depuis le menu : installer ou réinstaller le firmware MicroPython v0.63.11 sur la carte STeaMi via USB, l'avertissement sur l'effacement des fichiers, la durée, et les boutons Installer MicroPython v0.63.11 et Annuler](/img/software/blocs/outils-installer.png)
+![La fenêtre Firmware MicroPython STeaMi ouverte depuis le menu : installer ou réinstaller le firmware MicroPython v0.64.2 sur la carte STeaMi via USB, l'avertissement sur l'effacement des fichiers, la durée, et les boutons Installer MicroPython v0.64.2 et Annuler](/img/software/blocs/outils-installer.png)
 
 L'installation dure moins d'une minute, avec une barre de progression : ne pas débrancher la carte ni fermer la page. Elle efface les fichiers de la carte, `main.py` compris. Les copier avant sur l'ordinateur avec le bouton **Télécharger** du [panneau Fichiers](./fichiers.md).
 

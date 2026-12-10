@@ -31,10 +31,10 @@ const parcours = [
     titre: 'Blocs avec Vittascience',
     niveau: 'Débutant · Collège',
     lien: '/docs/software/blocs/',
-    image: '/img/accueil/blocs-premier-programme.webp',
-    largeur: 989,
-    hauteur: 539,
-    alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
+    image: '/blocs/carte__premier-programme.svg',
+    largeur: 1002,
+    hauteur: 569,
+    alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
     description:
       'Assembler des blocs dans le navigateur sans rien installer, avec simulateur et code Python côte à côte.',
     liens: [

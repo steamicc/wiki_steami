@@ -20,7 +20,7 @@ Rien n'est à installer sur l'ordinateur : le site fonctionne dans le navigateur
 2. Cliquer sur **Téléverser**. Le navigateur demande quel appareil utiliser : choisir la carte STeaMi.
 3. Si la carte n'a pas MicroPython, une fenêtre le propose :
 
-   ![Fenêtre « Firmware MicroPython STeaMi » : cette carte ne semble pas avoir MicroPython installé, installer MicroPython v0.63.11 pour téléverser le programme, avec les boutons Installer MicroPython v0.63.11 et Annuler](/img/software/blocs/firmware-absent.png)
+   ![Fenêtre « Firmware MicroPython STeaMi » : cette carte ne semble pas avoir MicroPython installé, installer MicroPython v0.64.2 pour téléverser le programme, avec les boutons Installer MicroPython v0.64.2 et Annuler](/img/software/blocs/firmware-absent.png)
 
 4. Cliquer sur **Installer MicroPython**. Une barre de progression avance de 0 à 100 % pendant une trentaine de secondes : ne pas débrancher la carte ni fermer la page.
 5. La carte redémarre, le site s'y reconnecte et envoie le programme. La console affiche « Programme python envoyé avec succès dans la carte ! ».
@@ -31,7 +31,7 @@ L'installation efface les fichiers enregistrés sur la carte. Le fichier du disq
 
 À chaque connexion, le site lit la version de MicroPython de la carte. Si elle est plus ancienne que celle qu'il recommande, il le dit avant le téléversement :
 
-![Fenêtre « Firmware MicroPython STeaMi » : cette carte utilise MicroPython v0.63.1, alors que la version v0.63.11 est recommandée, avec les boutons Installer MicroPython v0.63.11, Plus tard et Annuler](/img/software/blocs/firmware-obsolete.png)
+![Fenêtre « Firmware MicroPython STeaMi » : cette carte utilise MicroPython v0.64.1, alors que la version v0.64.2 est recommandée, avec les boutons Installer MicroPython v0.64.2, Plus tard et Annuler](/img/software/blocs/firmware-obsolete.png)
 
 - **Installer MicroPython** met la carte à jour, puis envoie le programme.
 - **Plus tard** envoie le programme sans mettre à jour. La question revient après un rechargement de la page.
@@ -44,7 +44,7 @@ La même installation est possible sans le site, par glisser-déposer d'un fichi
 Après le téléversement, la console du site montre ce que la carte écrit. Au démarrage, MicroPython écrit sa version :
 
 ```text
-MicroPython v0.63.11 on 2026-12-07; STEAM32-WB55 with STM32WB55RGV6
+MicroPython v0.64.2 on 2026-12-09; STEAM32-WB55 with STM32WB55RGV6
 ```
 
 ## Voir aussi
