@@ -9,6 +9,27 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Deux connecteurs JST 4 broches (J3, J4) pour capteurs I2C externes. Leur type dépend de la release : seuls ceux de la V1c acceptent directement les câbles de l'écosystème Adafruit STEMMA QT et SparkFun Qwiic.
 
+## Sur la carte
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/connecteurs-j3-j4-v1c.webp" alt="Gros plan de la face arrière de la STeaMi V1c : les connecteurs I2C J3 et J4 sont entourés. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : les connecteurs I2C J3 et J4 sont entourés. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/connecteurs-j3-j4-v1b.webp" alt="Gros plan de la face arrière de la STeaMi V1b : les connecteurs I2C J3 et J4 sont entourés. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : les connecteurs I2C J3 et J4 sont entourés. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
+
 ## Caractéristiques
 
 <ReleaseTabs>

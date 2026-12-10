@@ -3,9 +3,32 @@ sidebar_position: 1
 title: 'ISM330DLC'
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 # Accéléromètre / Gyroscope ISM330DLC
 
 IMU 6 axes mesurant accélération, rotation et température. L'orientation de l'IMU doit être alignée avec le magnétomètre LIS2MDL pour la fusion de données.
+
+## Sur la carte
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/ism330dlc-v1c.webp" alt="Gros plan de la face arrière de la STeaMi V1c : le ISM330DLC (U10) est entouré. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : le ISM330DLC (U10) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/ism330dlc-v1b.webp" alt="Gros plan de la face arrière de la STeaMi V1b : le ISM330DLC (U10) est entouré. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : le ISM330DLC (U10) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 ## Caractéristiques
 

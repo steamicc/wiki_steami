@@ -3,9 +3,32 @@ sidebar_position: 3
 title: 'VL53L1X'
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 # Capteur de distance VL53L1X
 
 Capteur de distance Time-of-Flight (ToF) utilisant un laser infrarouge.
+
+## Sur la carte
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/vl53l1x-v1c.webp" alt="Gros plan de la face avant de la STeaMi V1c : le VL53L1X (U11) est entouré. À côté, la face avant entière, réduite, avec le cadre du gros plan." loading="lazy" width="912" height="450" style={{width: '100%', maxWidth: '912px', height: 'auto'}} />
+<figcaption>Face avant : le VL53L1X (U11) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/vl53l1x-v1b.webp" alt="Gros plan de la face avant de la STeaMi V1b : le VL53L1X (U11) est entouré. À côté, la face avant entière, réduite, avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant : le VL53L1X (U11) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 ## Caractéristiques
 

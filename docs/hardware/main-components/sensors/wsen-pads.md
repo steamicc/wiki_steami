@@ -11,6 +11,13 @@ Ce capteur équipe les **V1a et V1b**. Il est retiré sur la **V1c**, où le [BM
 
 Capteur de pression absolue avec haute résolution 24 bits. Permet de mesurer la pression atmosphérique et d'estimer l'altitude.
 
+## Sur la carte
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/wsen-pads-v1b.webp" alt="Gros plan de la face avant de la STeaMi V1b : le WSEN-PADS (U12) est entouré. À côté, la face avant entière, réduite, avec le cadre du gros plan." loading="lazy" width="913" height="450" style={{width: '100%', maxWidth: '913px', height: 'auto'}} />
+<figcaption>Face avant de la V1b : le WSEN-PADS (U12) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
 ## Caractéristiques
 
 | Caractéristique | Détail                                                                        |

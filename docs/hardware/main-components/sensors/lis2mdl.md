@@ -3,9 +3,32 @@ sidebar_position: 2
 title: 'LIS2MDL'
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
 # Magnétomètre LIS2MDL
 
 Magnétomètre 3 axes magnétorésistif pour la mesure du champ magnétique et le calcul de cap (boussole).
+
+## Sur la carte
+
+<ReleaseTabs>
+<Release releases="v1c">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/lis2mdl-v1c.webp" alt="Gros plan de la face arrière de la STeaMi V1c : le LIS2MDL (U9) est entouré. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="910" height="450" style={{width: '100%', maxWidth: '910px', height: 'auto'}} />
+<figcaption>Face arrière : le LIS2MDL (U9) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+<Release releases="v1b">
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/sur-la-carte/lis2mdl-v1b.webp" alt="Gros plan de la face arrière de la STeaMi V1b : le LIS2MDL (U9) est entouré. À côté, la face arrière entière, réduite, avec le cadre du gros plan." loading="lazy" width="911" height="450" style={{width: '100%', maxWidth: '911px', height: 'auto'}} />
+<figcaption>Face arrière : le LIS2MDL (U9) est entouré. À droite, la face entière et le cadre du gros plan.</figcaption>
+</figure>
+
+</Release>
+</ReleaseTabs>
 
 ## Caractéristiques
 
