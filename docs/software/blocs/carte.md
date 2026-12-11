@@ -6,12 +6,31 @@ description: Savoir en blocs si le programme tourne sur une STeaMi V1a, V1b ou V
 
 # Reconnaître la carte
 
-Les trois révisions de la carte STeaMi (V1a, V1b et V1c) n'ont pas tout à fait les mêmes capteurs : la V1c n'a plus le capteur de lumière, de couleur et de gestes, par exemple. Deux blocs de la catégorie **Entrées/Sorties › STeaMi** permettent d'écrire un seul programme pour toutes.
+Les trois révisions de la carte STeaMi (V1a, V1b et V1c) n'ont pas tout à fait les mêmes capteurs : la V1c n'a plus le capteur de lumière, de couleur et de gestes, par exemple. Les blocs des capteurs passent par le paquet `steami` de MicroPython, qui reconnaît la révision et choisit le composant présent sur la carte : un même programme tourne donc sur toutes. Les blocs de la carte sont dans la catégorie **Entrées/Sorties › STeaMi** :
 
-| Bloc                           | Ce qu'il donne                                                                                     |
-| ------------------------------ | -------------------------------------------------------------------------------------------------- |
-| **version de la carte STeaMi** | le nom de la révision : `V1a`, `V1b` ou `V1c`                                                      |
-| **la carte dispose de … ?**    | vrai si la carte a la fonction choisie (température, distance, boussole, lumière ambiante, écran…) |
+| Bloc                                                     | Ce qu'il donne ou fait                                                                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **version de la carte STeaMi**                           | le nom de la révision : `V1a`, `V1b` ou `V1c`                                                                            |
+| **la carte dispose de … ?**                              | vrai si la carte a la fonction choisie (température, distance, boussole, lumière ambiante, écran…)                       |
+| **afficher l’état de la carte STeaMi dans la console**   | écrit l'état de chaque composant, puis celui de l'écran (voir [Afficher la carte détectée](#afficher-la-carte-détectée)) |
+| **origine de la version de la carte STeaMi**             | comment la révision a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue))                 |
+| **code de révision de la carte STeaMi**                  | le code écrit dans la zone de configuration de la carte, par exemple `131` pour une V1c de série                         |
+| **démarrer …** et **démarrer … et vérifier le résultat** | démarre une fonction de la carte ; le second dit si son composant a répondu (voir [La forme commune](#la-forme-commune)) |
+
+## Afficher la carte détectée
+
+Le bloc **afficher l’état de la carte STeaMi dans la console** écrit une ligne par composant de la révision reconnue, avec son adresse et son état, puis l'état de l'écran. Ce sont les lignes de `Steami.print_info()` en MicroPython : un composant s'affiche `OK` s'il a répondu, `not responding` s'il ne répond pas, et `not tried` tant qu'aucun bloc ne s'en est servi. La ligne de la révision, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, s'écrit une seule fois, au premier bloc qui reconnaît la carte : dès le démarrage du programme quand il utilise un bloc d'écran, puisque l'écran se démarre à l'initialisation. Le bloc ne la répète pas. Le sens de chaque ligne, avec un exemple complet, est détaillé dans [Afficher la carte détectée en MicroPython](../micropython/carte.md#afficher-la-carte-détectée).
+
+## Comment la carte est reconnue
+
+La révision est cherchée une seule fois, au premier bloc qui en a besoin, dans cet ordre :
+
+1. le code de révision enregistré dans la zone de configuration de la carte, s'il existe (voir [Identifier sa version](/docs/hardware/revisions#identifier-sa-version)) ;
+2. sinon, les capteurs qui répondent : un BME280 désigne une V1c, un WSEN-HIDS, un WSEN-PADS ou un APDS-9960 une V1a ou une V1b, sans pouvoir les distinguer (la version s'écrit alors `V1a/V1b`).
+
+Le bloc **origine de la version de la carte STeaMi** dit d'où vient la réponse : `config` (zone de configuration), `probe` (capteurs qui répondent), `forced` (révision imposée par le programme) ou `none` (révision inconnue). Le bloc **code de révision de la carte STeaMi** donne le code lu dans la zone de configuration, ou `None` quand il n'y en a pas.
+
+Le détail est dans [Comment la carte est reconnue en MicroPython](../micropython/carte.md#comment-la-carte-est-reconnue).
 
 ## Un programme pour toutes les cartes
 
@@ -19,9 +38,19 @@ Ce programme écrit la révision dans la console et sur l'écran, puis dit si la
 
 <Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte dispose de la distance dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
 
-Sur une V1c, la console écrit `V1c` et l'écran montre :
+Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`, et l'écran montre :
 
 ![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
+
+### La forme commune
+
+Un bloc de capteur démarre de lui-même sa fonction à sa première lecture. **démarrer …** la démarre à l'avance, et **démarrer … et vérifier le résultat** renvoie vrai si son composant a répondu, faux sinon : un programme peut ainsi tester une fonction avant de s'en servir. Ces deux blocs correspondent à `begin()` des classes MicroPython (voir [La forme commune en MicroPython](../micropython/carte.md#la-forme-commune)).
+
+### Quel composant pour quelle fonction
+
+Les blocs ne nomment pas les composants : le même bloc **température (°C)** lit le bon capteur sur une V1a, une V1b ou une V1c. Le tableau des composants utilisés pour chaque fonction et chaque révision est dans [Quel composant pour quelle fonction](../micropython/carte.md#quel-composant-pour-quelle-fonction), en MicroPython.
+
+### Quand une fonction manque
 
 Un bloc de capteur absent de la carte n'arrête pas le programme : il renvoie 0, et la console l'explique une fois, en anglais. Sur une V1c, le bloc **lumière ambiante** écrit :
 
@@ -35,9 +64,31 @@ Pour ne pas afficher ce 0 comme une vraie mesure, tester d'abord **la carte disp
 
 Les blocs couvrent l'usage courant de chaque capteur. Une mesure ou un réglage qu'ils n'offrent pas, comme la plage de mesure du gyroscope, passe par le pilote du composant, en MicroPython : voir [Aller plus loin : les drivers partagés](../micropython/carte.md#aller-plus-loin--les-drivers-partagés).
 
+## Calibrations
+
+Les calibrations enregistrées dans la zone de configuration de la carte (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Le bloc **étalonnage enregistré : … ?** dit si la zone garde un étalonnage pour un capteur, et les blocs d'étalonnage de la boussole peuvent écrire le leur dans la zone. Voir [Les calibrations des capteurs](./stockage/calibrations.md) et [Calibration](./capteurs/index.md#calibration).
+
+## Forcer la release
+
+Aucun bloc n'impose la révision : sur une carte qui n'est pas reconnue, un programme MicroPython le fait avec `Steami.begin("V1c")` (voir [Forcer la release en MicroPython](../micropython/carte.md#forcer-la-release)).
+
 ## Utiliser ses propres drivers
 
 Un programme MicroPython peut aussi créer lui-même le pilote d'un composant, par exemple d'un module branché sur la carte. Les blocs ne le font pas : voir [Utiliser ses propres drivers](../micropython/carte.md#utiliser-ses-propres-drivers).
+
+## Les messages
+
+Les blocs écrivent dans la console les mêmes messages que les programmes MicroPython, en anglais, une fois chacun : une ligne qui commence par `[STeaMi]` et finit par un code, comme `E10` quand un composant ne répond pas ou `E20` quand la fonction n'existe pas sur cette révision (voir [Quand une fonction manque](#quand-une-fonction-manque)). La liste des codes, leur cause et ce qu'il faut faire sont dans [Les messages en MicroPython](../micropython/carte.md#les-messages).
+
+### Corriger le code de révision
+
+Aucun bloc n'écrit le code de révision : il se corrige en MicroPython, une seule fois, par exemple par l'enseignant (voir [Modifier la configuration](../micropython/stockage/configuration.md#modifier-la-configuration)).
+
+## Étapes suivantes
+
+- [Capteurs](./capteurs/index.md) : les blocs de chaque fonction de la carte.
+- [Écran](./ecran/index.md) : dessiner sur l'écran rond.
+- [Stockage](./stockage/index.md) : le fichier du disque USB et la zone de configuration.
 
 ## Voir aussi
 
