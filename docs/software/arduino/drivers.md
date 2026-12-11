@@ -1,65 +1,53 @@
 ---
 title: Drivers
 sidebar_position: 13.5
-description: L'état du support Arduino de la carte STeaMi, composant par composant et release par release.
+description: Les drivers Arduino de la carte STeaMi, leurs classes, leurs exemples et les conventions qu'ils partagent.
 ---
-
-import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Drivers
 
-La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib)) réunit les drivers des composants de la carte et les classes par fonction, qui font tourner un même croquis sur les trois releases, V1a, V1b et V1c : `SteamiLed`, `SteamiButtons`, `SteamiPad`, `SteamiRadio`, `SteamiMicrophone`… Le buzzer et le port série s'utilisent avec les fonctions Arduino standard (`tone()` et `Serial`).
+La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), voir [Installation](./installation.md)) réunit les drivers des composants de la carte et la couche `steami_board`, dont les classes par fonction font tourner un même croquis sur les trois releases, V1a, V1b et V1c. Ce tableau donne, pour chacun, sa classe, ses exemples et son code source.
 
-## État du support
+## Drivers disponibles
 
-### Sur toutes les releases
+| Driver                                                                                        | Classe                                                            | Composant                                                             | Exemples                                                    | Code source                                                                                     |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [ism330dl](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/ism330dl)             | `SteamiISM330DL`                                                  | Accéléromètre/Gyroscope                                               | [Voir les exemples](./exemples/ism330dl.md)                 | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/ism330dl/README.md)       |
+| [lis2mdl](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/lis2mdl)               | `SteamiLIS2MDL`                                                   | Magnétomètre                                                          | [Voir les exemples](./exemples/lis2mdl.md)                  | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/lis2mdl/README.md)        |
+| [vl53l1x](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/vl53l1x)               | `SteamiVL53L1X`                                                   | Distance ToF                                                          | [Voir les exemples](./exemples/vl53l1x.md)                  | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/vl53l1x/README.md)        |
+| [wsen-pads](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/wsen-pads)           | `SteamiWsenPads`                                                  | Pression (V1a, V1b)                                                   | [Voir les exemples](./exemples/wsen-pads.md)                | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/wsen-pads/README.md)      |
+| [wsen-hids](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/wsen-hids)           | `SteamiWsenHids`                                                  | Humidité/Température (V1a, V1b)                                       | [Voir les exemples](./exemples/wsen-hids.md)                | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/wsen-hids/README.md)      |
+| [apds9960](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/apds9960)             | `SteamiAPDS9960`                                                  | Lumière, couleur, proximité et gestes (V1a, V1b)                      | [Voir les exemples](./exemples/apds9960.md)                 | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/apds9960/README.md)       |
+| [ssd1327](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/ssd1327)               | `SteamiSSD1327`                                                   | Écran OLED 128 × 128 (V1a, V1b)                                       | [Voir les exemples](./exemples/ssd1327.md)                  | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/ssd1327/README.md)        |
+| [mcp23009e](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/mcp23009e)           | `SteamiMCP23009E`                                                 | D-PAD et pads P24, P25, P28, P29                                      | [Voir les exemples](./exemples/mcp23009e.md)                | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/mcp23009e/README.md)      |
+| [bq27441](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/bq27441)               | `SteamiBQ27441`                                                   | Jauge batterie                                                        | [Voir les exemples](./exemples/bq27441.md)                  | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/bq27441/README.md)        |
+| [daplink_bridge](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/daplink_bridge) | `SteamiDaplinkBridge`                                             | Pont I2C du DAPLink (config zone, version du firmware)                | [Voir les exemples](./exemples/daplink-bridge.md)           | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/daplink_bridge/README.md) |
+| [daplink_flash](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/daplink_flash)   | `SteamiDaplinkFlash`                                              | Fichier sur le disque USB (flash externe)                             | [Voir les exemples](./exemples/daplink-flash.md)            | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/daplink_flash/README.md)  |
+| [steami_config](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/steami_config)   | `SteamiConfig`                                                    | Config persistante                                                    | [Voir les exemples](./exemples/steami-config.md)            | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_config/README.md)  |
+| [gc9a01](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/gc9a01)                 | `SteamiGC9A01`                                                    | Écran rond TFT 240 × 240 (V1c)                                        | [Voir les exemples](./exemples/gc9a01.md)                   | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/gc9a01/README.md)         |
+| [bme280](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/bme280)                 | `SteamiBME280`                                                    | Pression/Humidité/Température (V1c)                                   | [Voir les exemples](./exemples/bme280.md)                   | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/bme280/README.md)         |
+| [im34dt05](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/im34dt05)             | `SteamiIMP34DT05`                                                 | Microphone PDM                                                        | [Voir les exemples](./exemples/imp34dt05.md)                | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/im34dt05/README.md)       |
+| [ble](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/ble)                       | (exemples seulement)                                              | Bluetooth : connexions, GATT, avec la bibliothèque STM32duinoBLE      | [Voir les exemples](./exemples/ble.md)                      | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/ble/README.md)            |
+| [steami_board](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/steami_board)     | `SteamiDisplay`, `SteamiScreen`                                   | Écran, même croquis sur V1a, V1b et V1c                               | [Voir les exemples](./exemples/steami-board/ecran/index.md) | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_board/README.md)   |
+| [steami_board](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/steami_board)     | `SteamiTemperature`, `SteamiLed`, `SteamiButtons`, `SteamiRadio`… | Carte : détection de la release, classes par fonction (V1a, V1b, V1c) | [Voir les exemples](./exemples/steami-board/index.md)       | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_board/README.md)   |
 
-| Fonction                     | Composant | Comment                               | Exemples du driver |
-| ---------------------------- | --------- | ------------------------------------- | :----------------: |
-| LED RGB                      | (aucun)   | bibliothèque STeaMi (`SteamiLed`)     |         1          |
-| LED Bluetooth                | (aucun)   | Arduino standard (`digitalWrite`)     |      (aucun)       |
-| Boutons A, B et MENU         | (aucun)   | bibliothèque STeaMi (`SteamiButtons`) |         1          |
-| Buzzer                       | (aucun)   | Arduino standard (`tone`)             |      (aucun)       |
-| Port série USB               | DAPLink   | Arduino standard (`Serial`)           |      (aucun)       |
-| Accéléromètre et gyroscope   | ISM330DL  | bibliothèque STeaMi                   |         3          |
-| Magnétomètre                 | LIS2MDL   | bibliothèque STeaMi                   |         11         |
-| Distance                     | VL53L1X   | bibliothèque STeaMi                   |         6          |
-| D-PAD                        | MCP23009E | bibliothèque STeaMi                   |         5          |
-| Pads P24, P25, P28 et P29    | MCP23009E | bibliothèque STeaMi (`SteamiPad`)     |         1          |
-| Jauge de batterie            | BQ27441   | bibliothèque STeaMi                   |         5          |
-| Bluetooth entre cartes       | STM32WB55 | bibliothèque STeaMi (`SteamiRadio`)   |         1          |
-| Bluetooth : connexions, GATT | STM32WB55 | bibliothèque STM32duinoBLE            |         6          |
-| Microphone                   | IMP34DT05 | bibliothèque STeaMi                   |         4          |
-| Flash externe, configuration | DAPLink   | bibliothèque STeaMi                   |         9          |
+La LED RGB, les boutons A, B et MENU, les pads et la radio Bluetooth entre cartes n'ont pas de driver de composant : ils passent par les classes `SteamiLed`, `SteamiButtons`, `SteamiPad` et `SteamiRadio` de `steami_board`. La LED Bluetooth, le buzzer et le port série USB s'utilisent avec les fonctions Arduino standard : `digitalWrite()`, `tone()` et `Serial`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
 
-### Selon la release
+## Conventions API des drivers
 
-<ReleaseTabs>
-<Release releases="v1a v1b">
+Les drivers reprennent les [conventions de la bibliothèque MicroPython](../micropython/conventions.md), avec les noms usuels en C++. Elles ne sont pas encore appliquées partout : la page [Conventions de l'API](./conventions.md) indique les drivers qui suivent chacune.
 
-| Fonction                              | Composant | Comment             | Exemples du driver |
-| ------------------------------------- | --------- | ------------------- | :----------------: |
-| Pression                              | WSEN-PADS | bibliothèque STeaMi |         10         |
-| Humidité et température               | WSEN-HIDS | bibliothèque STeaMi |         9          |
-| Lumière, couleur, proximité et gestes | APDS-9960 | bibliothèque STeaMi |         5          |
-| Écran OLED 128 × 128                  | SSD1327   | bibliothèque STeaMi |         16         |
+- **Nom** : une classe `Steami<Composant>`, déclarée dans l'en-tête du même nom, par exemple `SteamiWsenHids` dans `<SteamiWsenHids.h>`.
+- **Construction** : `SteamiWsenHids sensor(Steami.wire());`, avec le bus I²C interne de la carte, puis l'adresse, optionnelle.
+- **Initialisation** : `begin()` renvoie `false` si le composant ne répond pas.
+- **Méthodes** : `deviceId()`, `powerOn()`, `powerOff()`, `dataReady()`, `read()`.
+- **Mesure continue ou ponctuelle** : `setContinuous()`, `triggerOneShot()` et `readOneShot()` sur les capteurs d'environnement et le magnétomètre.
+- **Calibration** : `setTemperatureOffset()` et `calibrateTemperature()` (deux points).
 
-</Release>
-<Release releases="v1c">
-
-| Fonction                          | Composant | Comment             | Exemples du driver |
-| --------------------------------- | --------- | ------------------- | :----------------: |
-| Pression, humidité et température | BME280    | bibliothèque STeaMi |         5          |
-| Écran TFT couleur 240 × 240       | GC9A01    | bibliothèque STeaMi |         10         |
-| Lumière, couleur et gestes        | (aucun)   | absent de la V1c    |      (aucun)       |
-
-</Release>
-</ReleaseTabs>
-
-Le détail de chaque composant par langage est dans la [matrice de compatibilité](../reference/compatibility.md).
+[**Voir les conventions détaillées →**](./conventions.md)
 
 ## Voir aussi
 
 - [L'accueil Arduino](./index.md) : par où commencer.
 - La même page [en MicroPython](../micropython/drivers.md).
-- [Conventions API des drivers](./conventions.md) : ce que les drivers ont en commun.
+- La [matrice de compatibilité](../reference/compatibility.md) : chaque composant dans chaque langage.
