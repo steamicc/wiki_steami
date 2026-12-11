@@ -1243,13 +1243,13 @@ try {
                                   '/steami-screen.md',
                                   '/gc9a01.md',
                                   '/ism330dl.md',
-                                  '/steami-config.md',
                                   '/imp34dt05.md',
                                   '/bq27441.md',
                                   '/lis2mdl.md',
                                   '/steami-board.md',
                                 ].some((suffix) => page.endsWith(suffix)) ||
                                 page.includes('/exemples/steami-board/') ||
+                                page.includes('/exemples/steami-config/') ||
                                 source?.endsWith('/steami/examples/pads.py')
                               ? basename
                               : null);

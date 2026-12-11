@@ -84,7 +84,7 @@ Retourner la carte, écran vers le bas, et appuyer sur **B**, puis la poser dans
 
 ### Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : l'outil [`calibrate_accelerometer.py`](../exemples/steami-config.md#calibrate_accelerometer) fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `Accelerometer` les applique ensuite d'elle-même. Ses précautions sont décrites dans [Calibrer l'accéléromètre](../stockage/calibrations.md#calibrer-laccéléromètre).
+Pour l'enseignant : l'outil [`calibrate_accelerometer.py`](../exemples/steami-config/calibrations.md#calibrate_accelerometer) fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `Accelerometer` les applique ensuite d'elle-même. Ses précautions sont décrites dans [Calibrer l'accéléromètre](../stockage/calibrations.md#calibrer-laccéléromètre).
 
 ## Température {#temperature}
 
@@ -128,7 +128,7 @@ Après le premier point, placer la carte et le thermomètre dans un lieu netteme
 
 Pour l'enseignant, deux opérations distinctes :
 
-1. **Aligner les capteurs de la carte entre eux.** Le LIS2MDL et l'ISM330DL mesurent aussi une température. L'outil [`calibrate_temperature.py`](../exemples/steami-config.md#calibrate_temperature) leur donne un décalage pour qu'ils mesurent comme le capteur de référence (voir [Calibrer la température](../stockage/calibrations.md#calibrer-la-température)). Il ne corrige pas la référence elle-même, et remet sa correction à gain 1 et décalage 0.
+1. **Aligner les capteurs de la carte entre eux.** Le LIS2MDL et l'ISM330DL mesurent aussi une température. L'outil [`calibrate_temperature.py`](../exemples/steami-config/calibrations.md#calibrate_temperature) leur donne un décalage pour qu'ils mesurent comme le capteur de référence (voir [Calibrer la température](../stockage/calibrations.md#calibrer-la-température)). Il ne corrige pas la référence elle-même, et remet sa correction à gain 1 et décalage 0.
 2. **Corriger le capteur de référence d'après le thermomètre**, avec le programme ci-dessous, **après** l'outil précédent s'il sert aussi. Il affiche en continu la mesure du capteur seul, moyennée sur les 10 dernières secondes ; quand elle ne bouge plus, **MENU** la retient. Il fait ensuite régler la valeur du thermomètre avec **A** et **B**, puis affiche le décalage à enregistrer, référence − mesure, avec un gain de 1. **A** l'enregistre sur la carte (clé `tc`), **B** annule sans rien écrire. Il relit ensuite la zone de configuration et affiche le décalage relu. La classe `Temperature` applique ensuite cette correction d'elle-même.
 
 ```python file=.external/micropython-steami-sample/examples/activites/calibration-temperature-reference/main.py confirm="Écrit la correction du capteur de température de référence (clé tc) dans la zone de configuration du DAPLink, après un appui sur A ; les autres réglages de la zone sont gardés"
@@ -215,11 +215,11 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 ### Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : l'outil [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone) fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le programme, à la ligne `REFERENCE_DB_SPL`, avant de le lancer (voir [Calibrer le microphone](../stockage/calibrations.md#calibrer-le-microphone)). La classe `Microphone` applique ensuite cette correction d'elle-même.
+Pour l'enseignant : l'outil [`calibrate_microphone.py`](../exemples/steami-config/calibrations.md#calibrate_microphone) fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le programme, à la ligne `REFERENCE_DB_SPL`, avant de le lancer (voir [Calibrer le microphone](../stockage/calibrations.md#calibrer-le-microphone)). La classe `Microphone` applique ensuite cette correction d'elle-même.
 
 ## Voir aussi
 
 - La même activité [en Arduino](../../arduino/activites/calibration.md) et [en blocs](../../blocs/activites/calibration.md).
 - [Les calibrations des capteurs](../stockage/calibrations.md) : ce que la carte enregistre et comment elle l'applique.
 - [Calibration](../capteurs/index.md#calibration) : les calibrations appliquées par les classes de la couche `steami`.
-- [Exemples STEAMI_CONFIG](../exemples/steami-config.md) : les outils de calibration de la bibliothèque.
+- [Exemples STEAMI_CONFIG](../exemples/steami-config/index.md) : les outils de calibration de la bibliothèque.

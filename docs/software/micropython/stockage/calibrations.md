@@ -37,11 +37,11 @@ Les classes de la couche `steami` appliquent ces calibrations automatiquement, u
 
 Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un driver créé dans le programme, comme `BME280(I2C("I2CINT"))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `config.apply_temperature_calibration(driver)`. Le décalage `mi` du microphone va au pilote partagé, `Steami.imp34dt05()` : tous les objets `Microphone` le lisent, et `Microphone.set_offset()` s'y ajoute.
 
-Les outils de calibration sont dans [lib/steami_config/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config/examples), présentés un par un dans [Exemples STEAMI_CONFIG](../exemples/steami-config.md). Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](./configuration.md#modifier-la-configuration) avant de les lancer.
+Les outils de calibration sont dans [lib/steami_config/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config/examples), présentés un par un dans [Exemples STEAMI_CONFIG](../exemples/steami-config/index.md). Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](./configuration.md#modifier-la-configuration) avant de les lancer.
 
 ## Ce que vérifient les outils de calibration
 
-Les trois outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../../arduino/exemples/steami-config.md#le-driver-en-bref)). Avant d'écrire :
+Les trois outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../../arduino/exemples/steami-config/index.md#le-driver-en-bref)). Avant d'écrire :
 
 1. sans zone de configuration, ils s'arrêtent. `calibrate_accelerometer.py` et `calibrate_microphone.py` affichent `No config zone: update the DAPLink firmware of the board.` ; `calibrate_temperature.py` s'arrête sans rien afficher (voir [plus bas](#un-arrêt-sans-message)) ;
 2. ils relisent la zone avec `load_strict()`, jusqu'à trois fois à 200 ms d'écart tant qu'elle paraît vide. Une zone qui ne contient pas de JSON valide les arrête avec `The config zone does not hold valid JSON: nothing changed.` : ils ne la réécrivent pas tant qu'elle n'a pas été effacée avec [`erase_config.py`](#effacer-la-zone-de-configuration) ;
@@ -70,7 +70,7 @@ Ces contrôles n'écartent que les mesures nettement fausses : une carte penché
 
 ## Calibrer la température
 
-L'outil [`calibrate_temperature.py`](../exemples/steami-config.md#calibrate_temperature) prend un capteur de la carte comme référence et donne aux autres un décalage pour qu'ils mesurent comme lui. Laisser d'abord la carte quelques minutes à température stable, loin d'une source de chaleur (main, lampe, ordinateur). La référence dépend de la release :
+L'outil [`calibrate_temperature.py`](../exemples/steami-config/calibrations.md#calibrate_temperature) prend un capteur de la carte comme référence et donne aux autres un décalage pour qu'ils mesurent comme lui. Laisser d'abord la carte quelques minutes à température stable, loin d'une source de chaleur (main, lampe, ordinateur). La référence dépend de la release :
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -97,7 +97,7 @@ Cet outil ne corrige pas la référence elle-même : il aligne les capteurs de l
 
 ## Calibrer l'accéléromètre
 
-L'outil [`calibrate_accelerometer.py`](../exemples/steami-config.md#calibrate_accelerometer) mesure les décalages de l'ISM330DL pendant que la carte est posée à plat, écran vers le haut, immobile. Il enregistre les décalages `ox`, `oy` et `oz` (clé `ca`), puis relit la zone et affiche cinq mesures corrigées. La carte doit rester immobile pendant les deux secondes d'attente et les deux secondes de mesure.
+L'outil [`calibrate_accelerometer.py`](../exemples/steami-config/calibrations.md#calibrate_accelerometer) mesure les décalages de l'ISM330DL pendant que la carte est posée à plat, écran vers le haut, immobile. Il enregistre les décalages `ox`, `oy` et `oz` (clé `ca`), puis relit la zone et affiche cinq mesures corrigées. La carte doit rester immobile pendant les deux secondes d'attente et les deux secondes de mesure.
 
 ## Calibrer la boussole
 
@@ -105,7 +105,7 @@ L'outil [`calibrate_accelerometer.py`](../exemples/steami-config.md#calibrate_ac
 
 ## Calibrer le microphone
 
-L'outil [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone) corrige l'[estimation du niveau sonore](../capteurs/microphone.md#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
+L'outil [`calibrate_microphone.py`](../exemples/steami-config/calibrations.md#calibrate_microphone) corrige l'[estimation du niveau sonore](../capteurs/microphone.md#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
 
 1. lire le niveau du son sur le sonomètre et l'écrire dans le programme, à la ligne `REFERENCE_DB_SPL = 70.0` ;
 2. lancer le programme sans changer le son.
@@ -126,8 +126,8 @@ La bibliothèque Arduino lit la même clé. Une bibliothèque Arduino trop ancie
 
 Ces exemples écrivent dans la zone de configuration sans calibrer :
 
-- [`steami_config/examples/populate_demo_config.py`](../exemples/steami-config.md#populate_demo_config) remplace toute la configuration par des valeurs fictives, réservées aux essais ;
-- [`steami_config/examples/boot_counter.py`](../exemples/steami-config.md#boot_counter) ajoute 1 au compteur de démarrages et réécrit toute la zone à chaque lancement. Enregistré comme `main.py`, il réécrit la zone à chaque démarrage : la flash du STM32F103 ne supporte qu'un nombre limité d'effacements.
+- [`steami_config/examples/populate_demo_config.py`](../exemples/steami-config/remplacer-effacer.md#populate_demo_config) remplace toute la configuration par des valeurs fictives, réservées aux essais ;
+- [`steami_config/examples/boot_counter.py`](../exemples/steami-config/remplacer-effacer.md#boot_counter) ajoute 1 au compteur de démarrages et réécrit toute la zone à chaque lancement. Enregistré comme `main.py`, il réécrit la zone à chaque démarrage : la flash du STM32F103 ne supporte qu'un nombre limité d'effacements.
 
 Avant de les lancer, noter ce qu'affiche `show_config.py` : les valeurs se réécrivent ensuite avec les méthodes `set_…` de `SteamiConfig`, puis `save()`.
 
@@ -135,7 +135,7 @@ Avant de les lancer, noter ce qu'affiche `show_config.py` : les valeurs se réé
 
 :::danger Cet outil efface toute la zone de configuration
 
-Après un appui sur le bouton **A**, l'outil [`erase_config.py`](../exemples/steami-config.md#erase_config) efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, lancer `show_config.py` et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
+Après un appui sur le bouton **A**, l'outil [`erase_config.py`](../exemples/steami-config/remplacer-effacer.md#erase_config) efface **toute** la zone, et l'effacement est **définitif** : le code de révision, le nom de la carte, **toutes les calibrations** (température, accéléromètre, magnétomètre, microphone) et le compteur de démarrages sont perdus, et rien ne permet de les retrouver ensuite. Avant de le lancer, lancer `show_config.py` et noter ce qu'il affiche, pour pouvoir réécrire ces valeurs.
 
 :::
 
