@@ -106,23 +106,23 @@ Le programme complet, son explication et le bouton **Essayer sur la carte** se t
 
 Chaque fonction de la carte suit ce principe. Le tableau donne le nom de la classe en MicroPython ; en Arduino, la classe porte le même nom précédé de `Steami` : `Temperature` devient `SteamiTemperature`. Le nom de la fonction mène à sa page en MicroPython, qui renvoie à ses jumelles en Arduino et en blocs.
 
-| Fonction                                                       | Classe                       | Bloc                                           |
-| -------------------------------------------------------------- | ---------------------------- | ---------------------------------------------- |
-| [Température](../micropython/capteurs/environnement.md)        | `Temperature`                | **température (°C)**                           |
-| [Humidité](../micropython/capteurs/environnement.md)           | `Humidity`                   | **humidité relative (%)**                      |
-| [Pression](../micropython/capteurs/environnement.md)           | `Pressure`                   | **pression (hPa) / altitude (m)**              |
-| [Mouvement](../micropython/capteurs/mouvement.md)              | `Accelerometer`, `Gyroscope` | **accélération x / y / z / intensité (g)**     |
-| [Boussole](../micropython/capteurs/boussole.md)                | `Compass`, `Magnetometer`    | **cap de la boussole (°)**                     |
-| [Distance](../micropython/capteurs/distance.md)                | `Distance`, `Proximity`      | **distance (mm / cm / m)**                     |
-| [Lumière, couleur, gestes](../micropython/capteurs/lumiere.md) | `Light`, `Color`, `Gesture`  | **lumière ambiante**                           |
-| [Batterie](../micropython/capteurs/batterie.md)                | `Battery`                    | **batterie**                                   |
-| [Microphone](../micropython/capteurs/microphone.md)            | `Microphone`                 | **niveau sonore (dB SPL)**                     |
-| [Écran](../micropython/ecran/index.md)                         | `Screen`                     | **dessiner le titre**, **dessiner une jauge**… |
-| [Boutons](../micropython/io/boutons.md)                        | `Buttons`                    | **bouton … appuyé ?**                          |
-| [LED](../micropython/io/leds.md)                               | `Led`                        | **allumer la LED**                             |
-| [Pads](../micropython/io/pads.md)                              | `Pad`                        | **lire le contact …**                          |
-| [Radio](../micropython/communication/bluetooth.md)             | `Radio`                      | catégorie **Radio**                            |
-| [Fichier du disque USB](../micropython/stockage/index.md)      | `UsbFile`                    | **ajouter une ligne au fichier USB**           |
+| Fonction                                                       | Classe                       | Bloc                                                                       |
+| -------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------- |
+| [Température](../micropython/capteurs/environnement.md)        | `Temperature`                | <Bloc type="sensors_steami_temperature" />                                 |
+| [Humidité](../micropython/capteurs/environnement.md)           | `Humidity`                   | <Bloc type="sensors_steami_humidity" />                                    |
+| [Pression](../micropython/capteurs/environnement.md)           | `Pressure`                   | <Bloc type="sensors_steami_pressure" />                                    |
+| [Mouvement](../micropython/capteurs/mouvement.md)              | `Accelerometer`, `Gyroscope` | <Bloc type="sensors_steami_acceleration" />                                |
+| [Boussole](../micropython/capteurs/boussole.md)                | `Compass`, `Magnetometer`    | <Bloc type="sensors_steami_compassHeading" />                              |
+| [Distance](../micropython/capteurs/distance.md)                | `Distance`, `Proximity`      | <Bloc type="sensors_steami_distance" />                                    |
+| [Lumière, couleur, gestes](../micropython/capteurs/lumiere.md) | `Light`, `Color`, `Gesture`  | <Bloc type="sensors_steami_light" />                                       |
+| [Batterie](../micropython/capteurs/batterie.md)                | `Battery`                    | <Bloc type="sensors_steami_battery" />                                     |
+| [Microphone](../micropython/capteurs/microphone.md)            | `Microphone`                 | <Bloc type="sensors_steami_microphoneLevel" />                             |
+| [Écran](../micropython/ecran/index.md)                         | `Screen`                     | <Bloc type="display_steami_title" /> <Bloc type="display_steami_gauge" />… |
+| [Boutons](../micropython/io/boutons.md)                        | `Buttons`                    | <Bloc type="io_steami_buttonPressed" />                                    |
+| [LED](../micropython/io/leds.md)                               | `Led`                        | <Bloc type="display_steami_ledOn" />                                       |
+| [Pads](../micropython/io/pads.md)                              | `Pad`                        | <Bloc type="io_steami_padRead" />                                          |
+| [Radio](../micropython/communication/bluetooth.md)             | `Radio`                      | catégorie **Radio**                                                        |
+| [Fichier du disque USB](../micropython/stockage/index.md)      | `UsbFile`                    | <Bloc type="communication_steami_usb_write" />                             |
 
 ## Voir aussi
 
