@@ -23,3 +23,9 @@ kit-cyber/ch14-serveur
 kit-cyber/ch15-ca
 kit-cyber/ch15-client
 kit-cyber/ch15-serveur
+inovmicro/i01-led
+inovmicro/i02-premier-circuit-breadboard
+inovmicro/i03-boutons
+inovmicro/i05-potentiometre
+inovmicro/i06-code-morse
+inovmicro/i13-servomoteur
