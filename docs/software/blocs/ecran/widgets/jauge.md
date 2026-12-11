@@ -1,0 +1,23 @@
+---
+title: Jauge
+sidebar_position: 2
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
+# Jauge
+
+<Blocs sample="ecran/jauge" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde" />
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.png)
+
+</Release>
+</ReleaseTabs>

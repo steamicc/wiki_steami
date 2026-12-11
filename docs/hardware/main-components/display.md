@@ -164,7 +164,7 @@ Schéma indice C :
 <Release releases="v1c">
 
 - [Driver MicroPython : gc9a01](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01), dans le firmware
-- [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : `steami.Screen`, le même programme sur les écrans des trois releases ; texte en polices Spleen avec accents sur la V1c (voir [Le texte en MicroPython](/docs/software/micropython/ecran#le-texte) et la section [Fonts](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md#fonts) du README)
+- [steami_screen](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : `steami.Screen`, le même programme sur les écrans des trois releases ; texte en polices Spleen avec accents sur la V1c (voir [Le texte en MicroPython](/docs/software/micropython/ecran/dessiner#le-texte) et la section [Fonts](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md#fonts) du README)
 
 </Release>
 </ReleaseTabs>

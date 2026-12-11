@@ -93,4 +93,4 @@ Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux dé
 
 - [Bibliothèques STeaMi](./installation.md) : installer les drivers des capteurs.
 - [Capteurs](./capteurs/index.md) : lire les capteurs de la carte.
-- [Écran](./ecran.md) : dessiner et afficher des mesures sur l'écran rond.
+- [Écran](./ecran/index.md) : dessiner et afficher des mesures sur l'écran rond.

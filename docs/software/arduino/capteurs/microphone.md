@@ -142,7 +142,7 @@ Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous 
 
 ## Afficher le niveau sur l'écran
 
-Le programme du haut de la page affiche le niveau sur une jauge ronde, de 30 à 100 dB SPL, la plage de lecture au volume par défaut, avec une fenêtre de 200 ms. L'exemple **STeaMi → STEAMI_BOARD → ScreenSoundLevel** de la bibliothèque fait de même, et passe la jauge au rouge au-dessus de 85 dB : voir [ScreenSoundLevel](../exemples/steami-board.md#screensoundlevel), avec ses photos. Les fonctions de dessin sont décrites sur la page [Écran](../ecran.md).
+Le programme du haut de la page affiche le niveau sur une jauge ronde, de 30 à 100 dB SPL, la plage de lecture au volume par défaut, avec une fenêtre de 200 ms. L'exemple **STeaMi → STEAMI_BOARD → ScreenSoundLevel** de la bibliothèque fait de même, et passe la jauge au rouge au-dessus de 85 dB : voir [ScreenSoundLevel](../exemples/steami-board.md#screensoundlevel), avec ses photos. Les fonctions de dessin sont décrites sur la page [Écran](../ecran/index.md).
 
 Dans ces deux programmes, l'écran est démarré au tout début de `setup()`, avant le microphone. Sur une V1c, l'image de l'écran demande 115 200 octets d'un seul tenant, pris dans la mémoire libre au moment de `begin()` : ce bloc s'obtient plus facilement tant que rien d'autre n'a été réservé. Quand il manque, la bibliothèque écrit `[STeaMi] SteamiScreen: not enough RAM for the colour screen (115200 bytes in one block). Call screen.begin() first in setup(). (E31)`. Garder cet ordre, l'écran d'abord, dans un programme qui utilise les deux ; le microphone, lui, ne prend pas sa mémoire à ce moment-là (voir [La mémoire et l'arrêt](#la-mémoire-et-larrêt)).
 

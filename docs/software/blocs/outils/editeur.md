@@ -34,7 +34,7 @@ Les palettes propres à la carte et la page qui décrit leurs blocs :
 
 | Palette         | Ce qu'on y trouve                                                | Page                                                                      |
 | --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../ecran.md), [Entrées et sorties](../io/leds.md)                 |
+| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../ecran/index.md), [Entrées et sorties](../io/leds.md)           |
 | Entrées/Sorties | boutons, buzzer, pads, version de la carte, temps, broches       | [Entrées et sorties](../io/index.md), [Reconnaître la carte](../carte.md) |
 | Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Communication](../communication/index.md), [Stockage](../stockage.md)    |
 | Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Capteurs](../capteurs/index.md)                                          |

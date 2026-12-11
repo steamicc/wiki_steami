@@ -151,7 +151,7 @@ Toutes les 200 ms, `read_direction()` lit l'accélération et retient l'axe le p
 
 <!-- cspell:disable-next-line -->
 
-La taille des cases est calculée pour que les quatre coins du labyrinthe restent dans l'écran rond : 7 pixels sur l'écran de 128 pixels, 14 pixels sur celui de la V1c. Le titre est écrit par `ecran.title()`, l'écran de départ et celui de la victoire par `ecran.face()`, `ecran.value()` et `ecran.subtitle()` (voir [Écran](../ecran.md)).
+La taille des cases est calculée pour que les quatre coins du labyrinthe restent dans l'écran rond : 7 pixels sur l'écran de 128 pixels, 14 pixels sur celui de la V1c. Le titre est écrit par `ecran.title()`, l'écran de départ et celui de la victoire par `ecran.face()`, `ecran.value()` et `ecran.subtitle()` (voir [Écran](../ecran/index.md)).
 
 À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Labyrinthe arrêté.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille.
 

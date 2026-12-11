@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Jeux
 
-Trois jeux à l'écran et aux boutons A, B et MENU, avec les [blocs Écran](../ecran.md) et les [blocs Boutons](../io/boutons.md). Ils existent aussi [en MicroPython](../../micropython/activites/jeux-et-demo.md), avec la démo à menus de la carte, qui n'a pas d'équivalent en blocs.
+Trois jeux à l'écran et aux boutons A, B et MENU, avec les [blocs Écran](../ecran/index.md) et les [blocs Boutons](../io/boutons.md). Ils existent aussi [en MicroPython](../../micropython/activites/jeux-et-demo.md), avec la démo à menus de la carte, qui n'a pas d'équivalent en blocs.
 
 Les jeux calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c : le même jeu tourne sur les trois releases. Les textes à l'écran sont en français (« MENU : jouer », « PERDU ! »…). Un appui compte une seule fois, même si le bouton reste enfoncé.
 
@@ -64,5 +64,5 @@ Boutons : A déplace le curseur de colonne vers la droite, B vers la gauche, MEN
 ## Voir aussi
 
 - Les mêmes jeux [en MicroPython](../../micropython/activites/jeux-et-demo.md), avec la démo à menus, et [en Arduino](../../arduino/activites/jeux-et-demo.md).
-- [Écran](../ecran.md) : les blocs de dessin, un par un.
+- [Écran](../ecran/index.md) : les blocs de dessin, un par un.
 - [Entrées et sorties](../io/boutons.md) : les blocs des boutons.

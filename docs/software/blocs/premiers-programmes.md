@@ -46,5 +46,5 @@ Pour jouer une mélodie, enchaîner des blocs **jouer un son**, chacun suivi d'u
 ## Étapes suivantes
 
 - [Capteurs](./capteurs/index.md) : lire les capteurs de la carte.
-- [Écran](./ecran.md) : dessiner et afficher des mesures sur l'écran rond.
+- [Écran](./ecran/index.md) : dessiner et afficher des mesures sur l'écran rond.
 - [Utiliser Vittascience](./outils/index.md) : la console, le simulateur et les autres outils du site.

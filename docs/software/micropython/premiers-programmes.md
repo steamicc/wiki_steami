@@ -105,4 +105,4 @@ Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, chac
 
 - [Installer le logiciel de la carte](./installation.md) : le firmware MicroPython et ses drivers.
 - [Capteurs](./capteurs/index.md) : lire les capteurs de la carte.
-- [Écran](./ecran.md) : dessiner et afficher des mesures sur l'écran rond.
+- [Écran](./ecran/index.md) : dessiner et afficher des mesures sur l'écran rond.

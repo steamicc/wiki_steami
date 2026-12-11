@@ -205,6 +205,17 @@ class TestVerifier(unittest.TestCase):
         self.assertTrue({"ecran", "boussole", "ble", "premier-essai"} <= pages)
         self.assertNotIn("index.md", pages)
 
+    def test_pages_arduino_names_an_index_page_after_its_folder(self):
+        # docs/software/arduino/ecran/index.md is the page « ecran », as its URL.
+        with tempfile.TemporaryDirectory() as d:
+            arduino = Path(d) / "docs" / "software" / "arduino"
+            (arduino / "ecran" / "widgets").mkdir(parents=True)
+            (arduino / "ecran" / "index.md").write_text("# Écran\n", encoding="utf-8")
+            (arduino / "ecran" / "widgets" / "index.md").write_text("# W\n", encoding="utf-8")
+            (arduino / "ecran" / "widgets" / "jauge.md").write_text("# J\n", encoding="utf-8")
+            pages = croquis_en_ligne.pages_arduino(d)
+        self.assertEqual(pages, {"ecran", "widgets", "jauge"})
+
     def test_id_sample_valide_refuses_old_format(self):
         v = croquis_en_ligne.id_sample_valide
         self.assertTrue(v("ecran/jauge"))

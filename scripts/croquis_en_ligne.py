@@ -32,11 +32,17 @@ def id_sample_valide(ident):
 
 def pages_arduino(racine):
     """Dernier segment (sans .md) de chaque page de docs/software/arduino/ sous
-    `racine`, sous-dossiers compris : les valeurs possibles de `page`."""
+    `racine`, sous-dossiers compris : les valeurs possibles de `page`. Une page
+    index.md porte le nom de son dossier, comme son adresse (ecran/index.md est
+    la page « ecran »)."""
     dossier = Path(racine) / "docs" / "software" / "arduino"
     if not dossier.is_dir():
         return set()
-    return {p.stem for p in dossier.rglob("*.md") if p.is_file()}
+    return {
+        p.parent.name if p.stem == "index" else p.stem
+        for p in dossier.rglob("*.md")
+        if p.is_file() and not (p.stem == "index" and p.parent == dossier)
+    }
 
 
 def id_sample_connu(ident, pages):
