@@ -71,7 +71,7 @@ Les quatre étapes du programme, dans l'ordre : créer l'objet, lire l'humidité
 
 En blocs, les trois dernières étapes sont les blocs **humidité relative (%)**, **dessiner une jauge** et **actualiser l'écran**, et l'objet n'a pas besoin d'être créé.
 
-D'un langage à l'autre, les classes gardent le même nom, précédé de `Steami` en Arduino, et leurs fonctions le même nom et le même rôle. Les programmes complets, plus bas, ajoutent un titre, la valeur au centre et une pause entre deux mesures.
+D'un langage à l'autre, les classes gardent le même nom, précédé de `Steami` en Arduino, et leurs fonctions le même nom et le même rôle. Les programmes complets, plus bas, démarrent aussi l'écran et le capteur avec `begin()`, et ajoutent un titre, la valeur au centre et une pause entre deux mesures.
 
 ## Toutes les cartes
 
@@ -92,7 +92,7 @@ La mise en page est la même sur les deux écrans : `Screen` (`SteamiScreen` en 
 
 ## Quand une fonction manque
 
-La V1c n'a pas de capteur de lumière. Sur cette carte, `Light` (`SteamiLight` en Arduino) le signale dans la console par un message codé, `E20`, puis renvoie une valeur d'absence au lieu d'une mesure, et le programme continue. Il peut tester cette valeur pour adapter son affichage : [Reconnaître la carte](../micropython/carte.md) détaille ce fonctionnement.
+La V1c n'a pas de capteur de lumière. Sur cette carte, `Light` (`SteamiLight` en Arduino) le signale dans la console par un message codé, `E20`, et son `begin()` renvoie faux ; la lecture vaut alors `0`, et le programme continue. Il teste le résultat de `begin()` pour adapter son affichage : voir [Lumière, couleur et gestes](../micropython/capteurs/lumiere.md).
 
 ## Essayer dans chaque langage
 
@@ -118,8 +118,8 @@ Chaque fonction de la carte suit ce principe. Le tableau donne le nom de la clas
 | [Écran](../micropython/ecran/index.md)                         | `Screen`                     | **dessiner le titre**, **dessiner une jauge**… |
 | [Boutons](../micropython/io/boutons.md)                        | `Buttons`                    | **bouton … appuyé ?**                          |
 | [LED](../micropython/io/leds.md)                               | `Led`                        | **allumer la LED**                             |
-| [Pads](../micropython/io/pads.md)                              | `Pad`                        | **lire le contact**                            |
-| [Radio](../micropython/communication/index.md)                 | `Radio`                      | catégorie **Radio**                            |
+| [Pads](../micropython/io/pads.md)                              | `Pad`                        | **lire le contact …**                          |
+| [Radio](../micropython/communication/bluetooth.md)             | `Radio`                      | catégorie **Radio**                            |
 | [Fichier du disque USB](../micropython/stockage.md)            | `UsbFile`                    | **ajouter une ligne au fichier USB**           |
 
 ## Voir aussi
