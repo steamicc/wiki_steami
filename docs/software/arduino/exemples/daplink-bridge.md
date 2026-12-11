@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
+Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink#protocole-i2c), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples interrogent le pont DAPLink par ce bus. Leur fonctionnement sur V1a et V1b reste à vérifier.
 
@@ -32,7 +32,7 @@ Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples �
 - `firmwareVersion(version)` lit la version du firmware DAPLink avec la commande GET_VERSION (0x02). Elle range le numéro N de la release `AAAA-MM-JJ.N` dans `version.release` et la date `AAAAMMJJ` dans `version.date`, deux entiers de 32 bits ; un firmware compilé localement donne 0 et 0.
 - `firmwareReleaseName(name, sizeof(name))` écrit dans `name` le nom de la release, par exemple `2026-11-29.5`, ou `dev` pour un firmware compilé localement.
 
-La commande GET_VERSION existe depuis la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5) du DAPLink. Un firmware plus ancien l'ignore, et la lecture qui suit retient alors le bus I²C jusqu'à 500 ms. Le driver ne l'envoie donc qu'à un firmware qui l'annonce : il lit d'abord le registre d'état, et ne continue que si ce registre arrive sans erreur, avec le bit BUSY à 0 et le bit VERSION (bit 0) à 1. Si BUSY vaut 1, il relit le registre pendant 500 ms au plus. Il vérifie ensuite que la réponse de 12 octets commence par la marque `STM1` (voir [Commande GET_VERSION](/docs/software/daplink#commande-get_version)).
+La commande GET_VERSION existe depuis la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5) du DAPLink. Un firmware plus ancien l'ignore, et la lecture qui suit retient alors le bus I²C jusqu'à 500 ms. Le driver ne l'envoie donc qu'à un firmware qui l'annonce : il lit d'abord le registre d'état, et ne continue que si ce registre arrive sans erreur, avec le bit BUSY à 0 et le bit VERSION (bit 0) à 1. Si BUSY vaut 1, il relit le registre pendant 500 ms au plus. Il vérifie ensuite que la réponse de 12 octets commence par la marque `STM1` (voir [Commande GET_VERSION](/docs/software/reference/daplink#commande-get_version)).
 
 ## bridge_info {#bridge_info}
 
@@ -52,7 +52,7 @@ Suit la ligne `Stored:`, avec le nombre d'octets de la zone de configuration, pu
 Les autres messages possibles :
 
 - `DAPLink bridge not found (WHO_AM_I 0x00, expected 0x4C).` : le STM32F103 n'a pas répondu sur le bus I²C, ou pas avec l'identifiant attendu, qui s'affiche à la place de `0x00`. Le programme s'arrête là ;
-- `Config zone: no (older firmware: update DAPLink to use it)` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test ; le programme s'arrête là. Le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware) ;
+- `Config zone: no (older firmware: update DAPLink to use it)` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test ; le programme s'arrête là. Le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) ;
 - `Stored:      0 bytes (empty zone, or the first read failed)` : la zone est vide, ou la lecture de son premier bloc a échoué ;
 - `(or the read stopped at the end of a block)` après le nombre d'octets : ce nombre est un multiple de 255, et la lecture a pu s'arrêter sur un bloc qui n'est pas arrivé.
 
@@ -89,7 +89,7 @@ Release: unknown (DAPLink firmware too old to report it).
 Update the DAPLink firmware to read its release.
 ```
 
-Ces deux lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. La page [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour. Si le STM32F103 ne répond pas du tout sur le bus I²C, ou pas avec l'identifiant `0x4C`, le programme écrit seulement `DAPLink bridge not found.`.
+Ces deux lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. La page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour. Si le STM32F103 ne répond pas du tout sur le bus I²C, ou pas avec l'identifiant `0x4C`, le programme écrit seulement `DAPLink bridge not found.`.
 
 L'exemple a été essayé sur une V1c lors de son écriture : avec un firmware DAPLink compilé localement, la console a écrit `Release: dev` ; avec la release 2026-11-25.3, `Release: unknown (DAPLink firmware too old to report it).`.
 

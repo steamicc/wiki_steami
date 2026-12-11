@@ -46,4 +46,4 @@ Tous les drivers suivent des [**conventions standardisées**](./conventions.md) 
 
 - [L'accueil MicroPython](./index.md) : par où commencer.
 - La même page [en Arduino](../arduino/drivers.md).
-- La [matrice de compatibilité](../compatibility.md) : chaque composant dans chaque langage.
+- La [matrice de compatibilité](../reference/compatibility.md) : chaque composant dans chaque langage.

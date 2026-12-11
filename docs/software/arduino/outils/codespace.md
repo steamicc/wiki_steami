@@ -113,12 +113,12 @@ Sans argument, `steami-compiler` compile le programme de votre dossier `src/`. A
 
 Une fois `firmware.bin` prêt, il existe deux méthodes, à égalité. Choisissez selon votre poste :
 
-| Votre situation                                                                      | Méthode conseillée                                                                                                                                  |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chrome ou Edge, WebUSB autorisé                                                      | [Page Téléverser](#méthode-1--la-page-téléverser) (avec console série)                                                                              |
-| Firefox, Safari ou un autre navigateur                                               | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                          |
-| WebUSB désactivé par l'établissement (poste géré)                                    | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                          |
-| Linux sans règle `udev` pour la carte (Chrome n'a pas le droit d'ouvrir le port USB) | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami), ou installer la règle ([Linux : accès à la carte](../../linux-udev.md)) |
+| Votre situation                                                                      | Méthode conseillée                                                                                                                                           |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chrome ou Edge, WebUSB autorisé                                                      | [Page Téléverser](#méthode-1--la-page-téléverser) (avec console série)                                                                                       |
+| Firefox, Safari ou un autre navigateur                                               | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                                   |
+| WebUSB désactivé par l'établissement (poste géré)                                    | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)                                                                                   |
+| Linux sans règle `udev` pour la carte (Chrome n'a pas le droit d'ouvrir le port USB) | [Lecteur STEAMI](#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami), ou installer la règle ([Linux : accès à la carte](../../preparer/linux-udev.md)) |
 
 ### Méthode 1 : la page Téléverser
 

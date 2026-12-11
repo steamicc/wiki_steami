@@ -75,7 +75,7 @@ Sur une carte sans nom ni étalonnage, la console affiche un nom vide et `False`
 
 ### Modifier la configuration
 
-**écrire le nom de la carte STeaMi** écrit dans la zone de la puce DAPLink : le nom reste après un redémarrage, une mise à jour du programme et une réinstallation de MicroPython. L'écriture efface puis réécrit toute la zone et dure environ une seconde : le bloc se place au démarrage, jamais dans une boucle. Sans zone de configuration (ancien firmware DAPLink), le bloc arrête le programme avec une erreur : voir [Interface USB (DAPLink)](../daplink.md) pour la mise à jour. Dans le simulateur, le bloc n'écrit rien sur une vraie carte.
+**écrire le nom de la carte STeaMi** écrit dans la zone de la puce DAPLink : le nom reste après un redémarrage, une mise à jour du programme et une réinstallation de MicroPython. L'écriture efface puis réécrit toute la zone et dure environ une seconde : le bloc se place au démarrage, jamais dans une boucle. Sans zone de configuration (ancien firmware DAPLink), le bloc arrête le programme avec une erreur : voir [Interface USB (DAPLink)](../reference/daplink.md) pour la mise à jour. Dans le simulateur, le bloc n'écrit rien sur une vraie carte.
 
 Les blocs d'étalonnage de la boussole et du magnétomètre écrivent aussi dans la zone, avec le choix **enregistrer sur la carte** (voir [Boussole](./capteurs/boussole.md#enregistrer-la-calibration)). Les autres réglages, comme le code de révision, se modifient en MicroPython : voir [Modifier la configuration](../micropython/stockage.md#modifier-la-configuration).
 

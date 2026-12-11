@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 PAGES = [
-    "docs/software/pile-radio.md",
+    "docs/software/preparer/pile-radio.md",
     "docs/manufacturing/preparation/pile-radio.md",
     "docs/manufacturing/preparation/bootloader-daplink.md",
     "docs/manufacturing/index.md",

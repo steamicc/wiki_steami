@@ -119,7 +119,7 @@ Le STM32WB55 ne parle à l'ordinateur qu'à travers le [STM32F103](./stm32f103.m
 | `ON/OFF_+3V3_STLINK` | PB2                                 | aucune broche : commutateur T4 de `+3V3_STLINK` | Couper l'alimentation du STM32F103 sur batterie. Tant que l'USB est branché, le STM32F103 reste alimenté                                                           |
 | I2C                  | I2C1, maître : PB8 (SCL), PB9 (SDA) | I2C2, esclave 0x3B : PB10 (SCL), PB11 (SDA)     | Pont DAPLink : écrire et lire le fichier de la [flash W25Q64](./w25q64.md), lire et écrire la config zone ([protocole](./stm32f103.md#protocole-i2c-adresse-0x3b)) |
 
-Le bouton Reset sert aussi à ouvrir le lecteur MAINTENANCE pour [mettre à jour DAPLink](../../software/daplink.md#mise-à-jour-du-firmware). Le bus I2C est le bus I2C1 interne, partagé avec les capteurs ([Capteurs et bus internes](../pin-mapping/internal-bus.md)).
+Le bouton Reset sert aussi à ouvrir le lecteur MAINTENANCE pour [mettre à jour DAPLink](../../software/preparer/mettre-a-jour-daplink.md#mise-à-jour-du-firmware). Le bus I2C est le bus I2C1 interne, partagé avec les capteurs ([Capteurs et bus internes](../pin-mapping/internal-bus.md)).
 
 Sur la V1a (indices A et A1), trois liaisons diffèrent, d'après la feuille FP14 de chaque indice :
 

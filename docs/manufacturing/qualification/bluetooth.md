@@ -9,7 +9,7 @@ sidebar_position: 9
 
 ## Versions du FUS et de la pile
 
-La lecture des versions est celle de [Vérifier la pile installée](/docs/software/pile-radio#vérifier-la-pile-installée) :
+La lecture des versions est celle de [Vérifier la pile installée](/docs/software/preparer/pile-radio#vérifier-la-pile-installée) :
 
 ```bash
 mpremote connect /dev/ttyACM0 exec "import stm; print(stm.rfcore_fw_version(0)); print(stm.rfcore_fw_version(1))"
@@ -28,4 +28,4 @@ Une pile en `(0, 0, 0, 0, 0)` signifie qu'aucune pile n'est installée : refaire
 
 ## Scan Bluetooth
 
-Sur une V1c munie de la pile BLE HCI Layer 1.20.0, un scan Bluetooth lancé en MicroPython a vu les appareils voisins (voir [Installer la pile](/docs/software/pile-radio#installer-la-pile)). Ni le wiki ni micropython-steami-lib ne donnent le programme de ce scan, ni le résultat à exiger d'une carte. Le scan de qualification est **à définir**.
+Sur une V1c munie de la pile BLE HCI Layer 1.20.0, un scan Bluetooth lancé en MicroPython a vu les appareils voisins (voir [Installer la pile](/docs/software/preparer/pile-radio#installer-la-pile)). Ni le wiki ni micropython-steami-lib ne donnent le programme de ce scan, ni le résultat à exiger d'une carte. Le scan de qualification est **à définir**.

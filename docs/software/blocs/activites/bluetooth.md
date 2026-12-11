@@ -151,4 +151,4 @@ La même mesure compare le témoin (T), l'écoute (S), pendant laquelle la conso
 
 - La même activité [en MicroPython](../../micropython/activites/bluetooth.md), avec les [scénarios à plusieurs cartes](../../micropython/activites/scenarios.md), et [en Arduino](../../arduino/activites/bluetooth.md).
 - [Communication](../communication/bluetooth.md#bluetooth-entre-cartes) : les blocs Radio, un par un.
-- [Pile radio Bluetooth](../../pile-radio.md) : installer la pile radio de la carte.
+- [Pile radio Bluetooth](../../preparer/pile-radio.md) : installer la pile radio de la carte.

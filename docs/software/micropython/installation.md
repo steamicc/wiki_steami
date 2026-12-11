@@ -52,4 +52,5 @@ print(sys.platform)
 - La même page [en Arduino](../arduino/installation.md) et [en blocs](../blocs/installation.md).
 - [Premiers pas avec mpremote](./outils/getting-started.md) : guide de démarrage rapide
 - [mpremote](./outils/mpremote.md) : outil en ligne de commande
-- [Interface USB (DAPLink)](../daplink.md) : firmware interface et mise à jour
+- [Mettre à jour l'interface USB (DAPLink)](../preparer/mettre-a-jour-daplink.md) : mise à jour du firmware de l'interface USB
+- [Dépannage](../preparer/depannage.md) : les problèmes courants de branchement, de connexion et de mise à jour, classés par symptôme

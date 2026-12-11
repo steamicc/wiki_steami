@@ -26,7 +26,7 @@ Le bouton d'installation affiche la version de MicroPython retenue par le wiki a
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
 - un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md).
 
-Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
+Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../preparer/linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
 ## 1. Brancher la carte
 
@@ -58,7 +58,7 @@ Le wiki affiche le code d'une version précise de la bibliothèque MicroPython S
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny.md#gérer-les-fichiers) ou [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../preparer/pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny.md#gérer-les-fichiers) ou [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte).
 
 :::
 
@@ -132,7 +132,7 @@ Vérifier que le câble USB transporte les données (certains câbles ne servent
 
 Le message « Accès à la carte refusé par le système » apparaît après le choix de la carte :
 
-- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite sur la page [Linux : accès à la carte](../linux-udev.md) ;
+- sous Linux, il manque sans doute la règle `udev` qui donne au navigateur l'accès à l'interface du DAPLink : la procédure est décrite sur la page [Linux : accès à la carte](../preparer/linux-udev.md) ;
 - sinon, un autre onglet ou un autre programme utilise la carte (un autre onglet du wiki, un Codespace) : le fermer, puis réessayer.
 
 ### La carte ne répond pas
@@ -157,7 +157,7 @@ La carte a été débranchée, ou elle a redémarré sur son lecteur **MAINTENAN
 
 Si le DAPLink de la carte (son interface USB) est plus ancien que la version retenue par le wiki, un encart propose de le mettre à jour. Cette mise à jour n'est pas obligatoire : dans cet encart, **Plus tard** le masque jusqu'au rechargement de la page, et le programme est lancé.
 
-Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, celles de la page [Interface USB (DAPLink)](../daplink.md#mise-à-jour-du-firmware). Dès le débranchement de la carte, la page indique que la carte a été déconnectée : c'est normal, les étapes restent affichées. Une fois la carte revenue, cliquer de nouveau sur **Essayer sur la carte**. Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme.
+Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affiche les étapes à suivre à la main, celles de la page [Interface USB (DAPLink)](../preparer/mettre-a-jour-daplink.md#mise-à-jour-du-firmware). Dès le débranchement de la carte, la page indique que la carte a été déconnectée : c'est normal, les étapes restent affichées. Une fois la carte revenue, cliquer de nouveau sur **Essayer sur la carte**. Le bouton **Plus tard** sous les étapes les masque jusqu'au rechargement de la page, sans lancer le programme.
 
 ### En dernier recours
 

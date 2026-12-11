@@ -1,7 +1,7 @@
 ---
 title: CODAL et MakeCode (historique)
 sidebar_label: CODAL (historique)
-sidebar_position: 9
+sidebar_position: 3
 ---
 
 # CODAL et MakeCode (historique)
@@ -39,7 +39,7 @@ Le support CODAL est resté partiel : les principaux composants sont gérés, ma
 
 ✅ Complet · 🔶 Partiel · ❌ Non supporté
 
-Le dépôt [codal-stm32](https://github.com/letssteam/codal-stm32), utilisé par [codal-steami-samples](https://github.com/steamicc/codal-steami-samples), n'a pas de driver pour les deux composants propres à la V1c, le capteur BME280 et l'écran TFT GC9A01. Son dernier commit date d'octobre 2024. Sur la V1c, ces deux composants sont gérés en MicroPython et en Arduino : voir [Compatibilité par composant](../compatibility.md#composants-de-la-v1c) et [Révisions](/docs/hardware/revisions).
+Le dépôt [codal-stm32](https://github.com/letssteam/codal-stm32), utilisé par [codal-steami-samples](https://github.com/steamicc/codal-steami-samples), n'a pas de driver pour les deux composants propres à la V1c, le capteur BME280 et l'écran TFT GC9A01. Son dernier commit date d'octobre 2024. Sur la V1c, ces deux composants sont gérés en MicroPython et en Arduino : voir [Compatibilité par composant](./compatibility.md#composants-de-la-v1c) et [Révisions](/docs/hardware/revisions).
 
 ## Dépôts et sites
 

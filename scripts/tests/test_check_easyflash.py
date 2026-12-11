@@ -148,7 +148,7 @@ class TestPages(unittest.TestCase):
 
     def test_pages_de_type_1(self):
         self.assertEqual(sorted(module.PAGES), sorted([
-            "docs/software/pile-radio.md",
+            "docs/software/preparer/pile-radio.md",
             "docs/manufacturing/preparation/pile-radio.md",
             "docs/manufacturing/preparation/bootloader-daplink.md",
             "docs/manufacturing/index.md",

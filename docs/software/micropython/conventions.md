@@ -159,7 +159,7 @@ sensor.calibrate_temperature(
 )
 ```
 
-La calibration peut être persistée via [steami_config](../daplink.md#steamiconfig).
+La calibration peut être persistée via [steami_config](../reference/daplink.md#steamiconfig).
 
 ## Helpers I2C (privés)
 

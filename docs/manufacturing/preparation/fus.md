@@ -7,7 +7,7 @@ sidebar_position: 3
 
 Le FUS (_Firmware Upgrade Services_) est le programme de STMicroelectronics qui tourne sur le second cœur du STM32WB55 et installe les piles radio ([documentation ST](https://wiki.st.com/stm32mcu/wiki/Connectivity:STM32WB_FUS)). La version du FUS livrée avec les puces neuves n'est pas connue à l'avance : cette étape amène un FUS 0.5 ou 1.0/1.1 à la version **1.2.0**, celle avec laquelle la pile radio de l'[étape 4](./pile-radio.md) a été vérifiée sur une V1c. Un FUS 2.x reste en 2.x : l'outil n'a aucun FUS 2.x ni aucun retour en arrière, et la v1.4.1 refuse d'installer la pile radio sur un FUS 2.x.
 
-Le bouton **Vérifier la pile radio** du wiki ne met jamais le FUS à jour (voir [Limites](/docs/software/pile-radio#limites)). En fabrication, la mise à jour passe donc par DapLink-EasyFlash, qui la fait d'office avant d'installer la pile.
+Le bouton **Vérifier la pile radio** du wiki ne met jamais le FUS à jour (voir [Limites](/docs/software/preparer/pile-radio#limites)). En fabrication, la mise à jour passe donc par DapLink-EasyFlash, qui la fait d'office avant d'installer la pile.
 
 :::warning
 
@@ -70,6 +70,6 @@ Le journal contient `FUS v1.2.0 is up to date` (`FUS is up to date` avant la v1.
 mpremote connect /dev/ttyACM0 exec "import stm; print(stm.rfcore_fw_version(0))"
 ```
 
-Le résultat commence par `(1, 2, 0` (voir [Vérifier la pile installée](/docs/software/pile-radio#vérifier-la-pile-installée)). Le test [Bluetooth](../qualification/bluetooth.md) refait cette lecture.
+Le résultat commence par `(1, 2, 0` (voir [Vérifier la pile installée](/docs/software/preparer/pile-radio#vérifier-la-pile-installée)). Le test [Bluetooth](../qualification/bluetooth.md) refait cette lecture.
 
 Une carte dont le journal montre `FUS v2.… is newer than the bundled FUS v1.2.0.` (`FUS is ahead !` avant la v1.4.1) ne satisfait pas ce critère : la mettre de côté ; son traitement est **à définir**.

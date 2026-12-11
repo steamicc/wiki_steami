@@ -108,7 +108,7 @@ Le [simulateur de Vittascience](./software/blocs/outils/simulateur.md) permet d'
 
 :::note Sous Linux
 
-Windows et macOS n'ont besoin d'aucun pilote. Sous Linux, une règle `udev` (à installer une seule fois) donne au navigateur l'accès à la carte : voir [Linux : accès à la carte](./software/linux-udev.md).
+Windows et macOS n'ont besoin d'aucun pilote. Sous Linux, une règle `udev` (à installer une seule fois) donne au navigateur l'accès à la carte : voir [Linux : accès à la carte](./software/preparer/linux-udev.md).
 
 :::
 
@@ -195,9 +195,11 @@ Pour aller plus loin : [Vue d'ensemble de la carte](./overview/index.md), [Broch
 ## En cas de blocage {#en-cas-de-blocage}
 
 - **Le lecteur `STEAMI` n'apparaît pas au branchement** : essayer un autre câble USB (un câble uniquement destiné à la charge ne fonctionne pas) ou un autre port USB.
-- **Le navigateur ne propose pas la carte** : vérifier que la page est ouverte dans **Chrome** ou **Edge**. Sous Linux, vérifier que la [règle udev](./software/linux-udev.md) est installée.
+- **Le navigateur ne propose pas la carte** : vérifier que la page est ouverte dans **Chrome** ou **Edge**. Sous Linux, vérifier que la [règle udev](./software/preparer/linux-udev.md) est installée.
 - **La carte ne répond pas ou paraît occupée** : fermer Thonny, `mpremote` ou tout autre onglet connecté à la carte, puis appuyer sur le bouton **Reset** à l'arrière.
 - **Un encart propose d'installer MicroPython** : c'est normal sur une carte neuve ou qui contenait un programme Arduino. L'installation prend moins d'une minute depuis le navigateur (sauvegarder d'abord ses fichiers si la carte a déjà servi).
+
+Les autres problèmes, classés par symptôme, sont dans la page [Dépannage](./software/preparer/depannage.md).
 
 ## Et ensuite ? {#et-ensuite}
 
