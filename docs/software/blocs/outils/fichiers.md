@@ -45,5 +45,5 @@ Modifier `main.py` ici change le programme de la carte sans toucher aux blocs : 
 
 ## Voir aussi
 
-- [Stockage](../stockage.md) : les fichiers de la carte et le fichier du disque USB.
+- [Stockage](../stockage/index.md) : les fichiers de la carte et le fichier du disque USB.
 - [Comment fonctionne Vittascience](./fonctionnement.md#ce-que-la-carte-garde) : ce que la carte garde.

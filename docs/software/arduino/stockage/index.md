@@ -1,0 +1,35 @@
+---
+title: Stockage
+sidebar_position: 9
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+import TOCInline from '@theme/TOCInline';
+
+# Stockage
+
+Les croquis de ces pages, sauf l'exemple **UsbFile** de la bibliothèque, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé.
+
+Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](../capteurs/index.md#avant-de-commencer) sur la page Capteurs.
+
+<TOCInline toc={toc} minHeadingLevel={2} maxHeadingLevel={2} />
+
+## Les fichiers de la carte (/flash)
+
+En Arduino, il n'y a pas de système de fichiers `/flash`. La page [Fichiers de la carte](./fichiers.md) explique pourquoi et renvoie vers le fichier du disque USB.
+
+## Le fichier du disque USB {#fichier-sur-le-disque-usb}
+
+Un seul fichier de la flash externe de 8 Mo est visible sur le disque USB **STeaMi**. La page [Fichier du disque USB](./disque-usb.md) décrit l'écriture avec `SteamiUsbFile` et avec le driver `SteamiDaplinkFlash`.
+
+## La zone de configuration
+
+La zone de configuration garde le code de révision et le nom de la carte, avec ses calibrations. La page [Zone de configuration](./configuration.md) montre comment la lire, la modifier et réagir quand l'enregistrement échoue.
+
+## Les calibrations des capteurs
+
+Les calibrations enregistrées dans la zone de configuration sont appliquées d'elles-mêmes par les classes de mesure. La page [Calibrations des capteurs](./calibrations.md) explique comment elles s'appliquent.
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/stockage/index.md) et [en blocs](../../blocs/stockage/index.md).

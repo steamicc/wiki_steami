@@ -43,7 +43,7 @@ Les classes du paquet `steami` lisent ou pilotent une fonction de la carte sans 
 
 Le programme n'appelle pas `Steami.begin()` : la première classe démarrée reconnaît la carte. Une mesure qui manque s'écrit `nan` (et `-1` pour la distance).
 
-Chaque page de capteur commence par le programme de sa classe. La page [Entrées et sorties](./io/index.md) fait de même pour les boutons, les pads et la LED RGB, que pilote la classe `Led`, et la page [Stockage](./stockage.md#le-fichier-du-disque-usb) pour le fichier du disque USB.
+Chaque page de capteur commence par le programme de sa classe. La page [Entrées et sorties](./io/index.md) fait de même pour les boutons, les pads et la LED RGB, que pilote la classe `Led`, et la page [Stockage](./stockage/disque-usb.md) pour le fichier du disque USB.
 
 ### Aller plus loin : les drivers partagés
 

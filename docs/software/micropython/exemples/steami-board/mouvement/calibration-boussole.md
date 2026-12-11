@@ -28,7 +28,7 @@ Cet exemple **modifie la carte** : il écrit la calibration de la boussole dans 
 
 `buttons.wait_for_press()` attend un appui et renvoie le nom du bouton : la boucle `while` attend donc un appui sur A, et ignore les autres boutons. `compass.calibrate(12, save=True)` fait la même calibration que `calibrate(12)` dans [compass](./boussole.md), puis l'enregistre dans la zone de configuration. Après un redémarrage, `Compass` et `Magnetometer` l'appliquent d'eux-mêmes, au premier usage : la boussole est juste sans nouvelle calibration.
 
-La classe vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `False`, avec ou sans `save=True`, et rien n'est écrit. Avec `save=True`, il renvoie aussi `False` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../../../capteurs/boussole.md#enregistrer-la-calibration) et [Calibrer la boussole](../../../stockage.md#calibrer-la-boussole).
+La classe vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `False`, avec ou sans `save=True`, et rien n'est écrit. Avec `save=True`, il renvoie aussi `False` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../../../capteurs/boussole.md#enregistrer-la-calibration) et [Calibrer la boussole](../../../stockage/calibrations.md#calibrer-la-boussole).
 
 Si le capteur ne répond pas, l'exemple écrit `No compass: no answer` et s'arrête.
 

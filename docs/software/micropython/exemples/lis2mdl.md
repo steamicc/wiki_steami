@@ -97,7 +97,7 @@ Ces minimums et maximums sont ceux que relève `calibrate_minmax_3d()` (voir [`m
 
 **Dossier** : <LienSample id="lis2mdl/field-logger" />.
 
-**Comment ça marche** : l'équivalent Arduino, [FieldLogger](../../arduino/exemples/lis2mdl.md#fieldlogger), écrit les mêmes titres et les mêmes messages. Le programme crée trois objets sur le bus I²C interne, `Steami.i2c()` : le driver du LIS2MDL, le pont vers le DAPLink, `DaplinkBridge`, et le driver du fichier, `DaplinkFlash`, qui passe par ce pont (voir [Le fichier du disque USB](../stockage.md#le-fichier-du-disque-usb)).
+**Comment ça marche** : l'équivalent Arduino, [FieldLogger](../../arduino/exemples/lis2mdl.md#fieldlogger), écrit les mêmes titres et les mêmes messages. Le programme crée trois objets sur le bus I²C interne, `Steami.i2c()` : le driver du LIS2MDL, le pont vers le DAPLink, `DaplinkBridge`, et le driver du fichier, `DaplinkFlash`, qui passe par ce pont (voir [Le fichier du disque USB](../stockage/disque-usb.md)).
 
 `set_filename("LIS2MDL", "CSV")` nomme le fichier **LIS2MDL.CSV**, à chaque lancement. Le disque USB n'a qu'un fichier : cet exemple le renomme, sans effacer les lignes qu'il contient. Le programme écrit ensuite la ligne de titres sur la console et l'ajoute au fichier, elle aussi à chaque lancement : dans le fichier, chaque série commence par elle.
 
@@ -107,7 +107,7 @@ Le programme ne vérifie rien : si le DAPLink ne répond pas, `set_filename()` l
 
 Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink. Pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas. Lancé depuis le wiki, le programme n'est pas enregistré sur la carte : le rebranchement ne le relance pas. Le fichier s'ouvre ensuite avec un tableur, où chaque série commence par sa ligne de titres et repart de 0 seconde.
 
-La constante `EFFACER_AU_DEMARRAGE` vaut `False`. En la passant à `True` dans une copie du programme, celui-ci efface tout le fichier avec `clear_flash()` à chaque lancement, avant de le nommer, et écrit `Flash effacée.` : l'effacement prend jusqu'à une vingtaine de secondes selon la taille du fichier, et les mesures précédentes sont perdues. La section [Le fichier du disque USB](../stockage.md#le-fichier-du-disque-usb) de la page Stockage donne les règles de ce fichier.
+La constante `EFFACER_AU_DEMARRAGE` vaut `False`. En la passant à `True` dans une copie du programme, celui-ci efface tout le fichier avec `clear_flash()` à chaque lancement, avant de le nommer, et écrit `Flash effacée.` : l'effacement prend jusqu'à une vingtaine de secondes selon la taille du fichier, et les mesures précédentes sont perdues. La section [Le fichier du disque USB](../stockage/disque-usb.md) de la page Stockage donne les règles de ce fichier.
 
 ## `low_power_one_shot.py` {#lowpoweroneshot}
 

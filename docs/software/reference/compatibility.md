@@ -43,7 +43,7 @@ Les blocs passent par la couche `steami` de MicroPython, qui choisit le composan
 - **Bluetooth** : les blocs ont trois usages, les annonces Radio entre cartes, le [thermomètre Bluetooth](../blocs/communication/bluetooth.md#thermometre-bluetooth) et la [liaison texte avec un téléphone](../blocs/communication/bluetooth.md#liaison-avec-un-telephone). Ils ne créent pas d'autre service GATT et ne se connectent pas à un autre appareil : ces usages passent par MicroPython ou Arduino.
 - **I2C, SPI, Jacdac** : aucun bloc (voir [Communication](../blocs/communication/index.md)).
 
-La config persistante se lit et s'écrit avec les blocs de la zone de configuration : nom de la carte et étalonnages enregistrés (voir [La zone de configuration](../blocs/stockage.md#la-zone-de-configuration)).
+La config persistante se lit et s'écrit avec les blocs de la zone de configuration : nom de la carte et étalonnages enregistrés (voir [La zone de configuration](../blocs/stockage/configuration.md)).
 
 CODAL et MakeCode ne sont plus suivis pour la STeaMi et n'apparaissent donc plus dans ce tableau. L'état du support CODAL, relevé avant cet arrêt, reste consultable dans la page historique [CODAL et MakeCode](./codal.md).
 

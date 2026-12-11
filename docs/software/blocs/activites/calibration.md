@@ -20,7 +20,7 @@ Les programmes en blocs restent courts : la valeur de référence s'écrit dans 
 
 Les programmes en blocs de cette page n'écrivent rien sur la carte, sauf le dernier bloc de la [boussole](#boussole-enseignant) quand le choix **enregistrer sur la carte** y est fait.
 
-Les blocs des capteurs appliquent la calibration déjà enregistrée sur la carte (voir [Les calibrations des capteurs](../stockage.md#les-calibrations-des-capteurs)). Une carte neuve n'en a aucune : les blocs donnent alors la mesure du capteur seul. Sur une carte déjà calibrée, la mesure est déjà corrigée, et l'écart trouvé est proche de zéro. Faire l'activité avec les élèves d'abord, enregistrer ensuite.
+Les blocs des capteurs appliquent la calibration déjà enregistrée sur la carte (voir [Les calibrations des capteurs](../stockage/calibrations.md)). Une carte neuve n'en a aucune : les blocs donnent alors la mesure du capteur seul. Sur une carte déjà calibrée, la mesure est déjà corrigée, et l'écart trouvé est proche de zéro. Faire l'activité avec les élèves d'abord, enregistrer ensuite.
 
 :::
 
@@ -203,5 +203,5 @@ Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outi
 ## Voir aussi
 
 - La même activité [en MicroPython](../../micropython/activites/calibration.md) et [en Arduino](../../arduino/activites/calibration.md).
-- [Stockage](../stockage.md) : ce que la carte garde entre deux démarrages.
+- [Stockage](../stockage/index.md) : ce que la carte garde entre deux démarrages.
 - [Boussole](../capteurs/boussole.md) : le cap, la direction et l'étalonnage en blocs.

@@ -95,7 +95,7 @@ La formule du niveau tient compte du volume : changer le volume ne change pas, e
 
 ### Le décalage et la calibration
 
-Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au premier usage du microphone, comme les autres calibrations (voir [Calibration](./index.md#calibration)), et vaut pour tous les objets `Microphone`. L'outil `calibrate_microphone.py` la mesure et l'enregistre : voir [Calibrer le microphone](../stockage.md#calibrer-le-microphone) et l'exemple [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone).
+Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au premier usage du microphone, comme les autres calibrations (voir [Calibration](./index.md#calibration)), et vaut pour tous les objets `Microphone`. L'outil `calibrate_microphone.py` la mesure et l'enregistre : voir [Calibrer le microphone](../stockage/calibrations.md#calibrer-le-microphone) et l'exemple [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone).
 
 `set_offset(-3)` ajoute en plus un décalage, en dB, à chaque `read()` de cet objet, par-dessus la calibration enregistrée ; `offset()` le renvoie. Ce décalage reste en mémoire vive : rien n'est enregistré, et il se perd au redémarrage du programme. `dbfs()` et `peak()` ne tiennent compte d'aucun décalage.
 
@@ -157,7 +157,7 @@ with open("/flash/son.raw", "wb") as fichier:  # puis le fichier
 print("Enregistré dans /flash/son.raw")
 ```
 
-Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage : Écrire un fichier](../stockage.md#écrire-un-fichier).
+Ce programme écrit dans la flash de la carte : le bouton **Essayer sur la carte** demande d'abord une confirmation. Le fichier contient les échantillons bruts, 16 bits signés, petit-boutiste, à 16 kHz, sur une voie : un logiciel comme Audacity l'ouvre par **Fichier → Importer → Données brutes**. Les précautions d'écriture dans `/flash` sont données dans [Stockage : Écrire un fichier](../stockage/fichiers.md#écrire-un-fichier).
 
 ## La mémoire et l'arrêt
 
@@ -199,7 +199,7 @@ Cinq autres exemples du pilote sont les portages de croquis Arduino de même nom
 - [`clap_detector.py`](../exemples/imp34dt05.md#clapdetector) allume ou éteint la LED bleue à chaque claquement de mains, et le compte dans la console : `Clap #1`, `Clap #2`… ([ClapDetector](../../arduino/exemples/imp34dt05.md#clapdetector)) ;
 - [`frequency_meter.py`](../exemples/imp34dt05.md#frequencymeter) sert d'accordeur : environ quatre fois par seconde, la console donne la fréquence dominante, la note la plus proche et l'écart en cents, par exemple `A4 +0 cents`, ou `(too quiet)` quand le son reste sous −50 dBFS ([FrequencyMeter](../../arduino/exemples/imp34dt05.md#frequencymeter)) ;
 - [`voice_activity_detector.py`](../exemples/imp34dt05.md#voiceactivitydetector) allume la LED verte quand quelqu'un parle près de la carte : la console écrit `Voix` au début de la parole, `Silence (parole de … ms)` à la fin, et deux fois par seconde le niveau, le bruit de fond et le taux de passages par zéro, utiles pour régler les seuils ;
-- [`sound_logger.py`](../exemples/imp34dt05.md#soundlogger) **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage.md#le-fichier-du-disque-usb), et **en efface le contenu (le nom reste) si le bouton A est tenu enfoncé au démarrage** (`Bouton A tenu : effacement du fichier...`). Il nomme d'abord le fichier `SOUND.CSV` s'il n'a pas encore de nom, sinon il garde le nom déjà donné ; sans A, il garde aussi le contenu et écrit à la suite. Dans un fichier vide, il écrit d'abord l'en-tête `seconds,leq_db_spl,max_db_spl,peak`, puis, toutes les 10 secondes, une ligne de valeurs : le niveau moyen et le niveau le plus fort de la période, en dB SPL estimés, et le plus fort échantillon. La LED bleue s'allume pendant chaque écriture ; débrancher puis rebrancher la carte pour voir les lignes dans le fichier.
+- [`sound_logger.py`](../exemples/imp34dt05.md#soundlogger) **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage/disque-usb.md), et **en efface le contenu (le nom reste) si le bouton A est tenu enfoncé au démarrage** (`Bouton A tenu : effacement du fichier...`). Il nomme d'abord le fichier `SOUND.CSV` s'il n'a pas encore de nom, sinon il garde le nom déjà donné ; sans A, il garde aussi le contenu et écrit à la suite. Dans un fichier vide, il écrit d'abord l'en-tête `seconds,leq_db_spl,max_db_spl,peak`, puis, toutes les 10 secondes, une ligne de valeurs : le niveau moyen et le niveau le plus fort de la période, en dB SPL estimés, et le plus fort échantillon. La LED bleue s'allume pendant chaque écriture ; débrancher puis rebrancher la carte pour voir les lignes dans le fichier.
 
 Exemples à essayer sur la carte : [Exemples IMP34DT05](../exemples/imp34dt05.md).
 

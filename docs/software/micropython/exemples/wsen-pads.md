@@ -48,7 +48,7 @@ Contrairement aux exemples Arduino, les exemples en mesure continue n'attendent 
 
 Le driver propose d'autres fonctions que les exemples n'utilisent pas : la pression en pascals ou en kilopascals (`pressure_pa()`, `pressure_kpa()`), un mode à faible bruit et un filtre passe-bas sur la pression (paramètres `low_noise`, `low_pass` et `low_pass_strong` de `set_continuous()`, ou `enable_low_pass()` après lui), la mise en veille (`power_off()`) et le redémarrage du capteur (`soft_reset()`, `reboot()`).
 
-Un driver créé dans le programme n'applique pas la calibration de température enregistrée dans la zone de configuration du DAPLink (voir [Une calibration appliquée sans rien faire](../stockage.md#une-calibration-appliquée-sans-rien-faire)). Il propose `set_temp_offset()` et `calibrate_temperature()` pour corriger la température, mais les exemples ne s'en servent pas. Le driver partagé `Steami.wsen_pads()` reçoit la calibration après `Steami.calibrate(Chip.WSEN_PADS)` (voir [Aller plus loin : les drivers partagés](../carte.md#aller-plus-loin--les-drivers-partagés)).
+Un driver créé dans le programme n'applique pas la calibration de température enregistrée dans la zone de configuration du DAPLink (voir [Une calibration appliquée sans rien faire](../stockage/calibrations.md#une-calibration-appliquée-sans-rien-faire)). Il propose `set_temp_offset()` et `calibrate_temperature()` pour corriger la température, mais les exemples ne s'en servent pas. Le driver partagé `Steami.wsen_pads()` reçoit la calibration après `Steami.calibrate(Chip.WSEN_PADS)` (voir [Aller plus loin : les drivers partagés](../carte.md#aller-plus-loin--les-drivers-partagés)).
 
 ## `basic_reader.py` {#basic_reader}
 
@@ -218,7 +218,7 @@ La référence est mesurée une seule fois, au démarrage. Si la pression extér
 
 ## `weather_station.py` {#weather_station}
 
-Cet exemple combine le capteur et le [fichier du disque USB](../stockage.md#le-fichier-du-disque-usb) de la carte, celui du lecteur **STEAMI** : il enregistre la température et la pression toutes les 5 secondes dans un fichier CSV. Il faut une V1a ou une V1b pour le WSEN-PADS. L’enregistrement demande aussi un pont DAPLink qui répond sur le bus I²C interne, dont la compatibilité avec cet exemple reste à vérifier sur ces deux révisions (voir [Exemples DAPLINK_FLASH](./daplink-flash.md)).
+Cet exemple combine le capteur et le [fichier du disque USB](../stockage/disque-usb.md) de la carte, celui du lecteur **STEAMI** : il enregistre la température et la pression toutes les 5 secondes dans un fichier CSV. Il faut une V1a ou une V1b pour le WSEN-PADS. L’enregistrement demande aussi un pont DAPLink qui répond sur le bus I²C interne, dont la compatibilité avec cet exemple reste à vérifier sur ces deux révisions (voir [Exemples DAPLINK_FLASH](./daplink-flash.md)).
 
 :::warning
 
@@ -243,7 +243,7 @@ Ce programme **modifie la carte** : il nomme `WSTATION.CSV` le fichier du disque
 
 Ensuite, toutes les 5 secondes, la boucle lit la pression avec `pressure_hpa()` et la température avec `temperature()`, les écrit sur la console, puis `write_line()` ajoute au fichier une ligne avec la température et la pression, arrondies à une décimale par `format()` et séparées par un point-virgule. Une écriture qui échoue lève une `OSError`, qui arrête le programme. Au moment de la première lecture, le capteur mesure déjà depuis plus d'une demi-seconde : la première ligne ne risque pas de valoir 0 hPa.
 
-**Garder les mesures** : le programme ne s'arrête pas de lui-même. Après **Arrêter**, les lignes déjà écrites restent dans le fichier, et un nouveau lancement ajoute les siennes à la suite, sans nouvel en-tête. Pour repartir d'un fichier vide, appeler une fois `fichier.clear_flash()` dans une copie du programme, puis `fichier.read_sector(0)`, qui attend la fin de l'effacement. Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink : pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Le fichier du disque USB](../stockage.md#le-fichier-du-disque-usb)). Lancé depuis cette page, le programme n'est pas enregistré sur la carte : au rebranchement, il ne repart pas.
+**Garder les mesures** : le programme ne s'arrête pas de lui-même. Après **Arrêter**, les lignes déjà écrites restent dans le fichier, et un nouveau lancement ajoute les siennes à la suite, sans nouvel en-tête. Pour repartir d'un fichier vide, appeler une fois `fichier.clear_flash()` dans une copie du programme, puis `fichier.read_sector(0)`, qui attend la fin de l'effacement. Le lecteur **STEAMI** montre le fichier tel qu'il était au démarrage du DAPLink : pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Le fichier du disque USB](../stockage/disque-usb.md)). Lancé depuis cette page, le programme n'est pas enregistré sur la carte : au rebranchement, il ne repart pas.
 
 Le fichier s'ouvre avec un éditeur de texte ou un tableur. Il contient une mesure par ligne, la température en °C puis la pression en hPa, séparées par un point-virgule :
 

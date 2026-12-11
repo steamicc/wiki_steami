@@ -1,0 +1,28 @@
+---
+title: Stockage
+sidebar_position: 9
+description: Enregistrer des mesures dans le fichier du disque USB de la carte STeaMi avec les blocs, et lire ou écrire le nom de la carte et ses étalonnages dans la zone de configuration.
+---
+
+# Stockage : le fichier du disque USB
+
+## Les fichiers de la carte (/flash)
+
+Aucun bloc n'écrit dans les fichiers de la carte ; le panneau **Fichiers** du site les liste et les ouvre. La page [Fichiers de la carte](./fichiers.md) détaille ce qui est possible.
+
+## Le fichier du disque USB
+
+Les blocs d'**Enregistrement de données** écrivent un fichier de mesures que l'ordinateur ouvre dans un tableur. La page [Fichier du disque USB](./disque-usb.md) les décrit, avec un programme d'exemple et la lecture du fichier.
+
+## La zone de configuration
+
+La zone de configuration garde le nom de la carte et ses étalonnages. La page [Zone de configuration](./configuration.md) présente les blocs pour la lire et la modifier.
+
+## Les calibrations des capteurs
+
+Les calibrations enregistrées dans la zone de configuration sont appliquées d'elles-mêmes par les blocs des capteurs. La page [Calibrations des capteurs](./calibrations.md) l'explique.
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/stockage/index.md) et [en Arduino](../../arduino/stockage/index.md).
+- [Stockage en MicroPython](../../micropython/stockage/index.md) : les fichiers de la carte, `UsbFile`, la zone de configuration et les calibrations.

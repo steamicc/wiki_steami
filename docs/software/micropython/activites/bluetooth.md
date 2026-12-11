@@ -125,7 +125,7 @@ Une carte scanner et deux ou trois cartes balises, toutes avec le même programm
 - BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
 - SCANNER : la carte affiche le RSSI de chaque balise. En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage.md#le-fichier-du-disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
+Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Le fichier du disque USB](../stockage/disque-usb.md)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
 
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
 

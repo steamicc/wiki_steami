@@ -146,7 +146,7 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 
 - [Reconnaître la carte](./carte.md) : écrire un seul programme pour les V1a, V1b et V1c, qui n'ont pas tout à fait les mêmes capteurs.
 - [Activités](./activites/index.md) : calibrer les capteurs en classe, faire communiquer plusieurs cartes en Bluetooth, mesurer la consommation, mesurer le son, jouer et piloter les LED.
-- [Stockage](./stockage.md) : enregistrer des mesures dans un fichier, puis l'ouvrir sur l'ordinateur.
+- [Stockage](./stockage/index.md) : enregistrer des mesures dans un fichier, puis l'ouvrir sur l'ordinateur.
 
 ## Voir aussi
 

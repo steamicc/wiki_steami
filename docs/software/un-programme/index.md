@@ -120,7 +120,7 @@ Chaque fonction de la carte suit ce principe. Le tableau donne le nom de la clas
 | [LED](../micropython/io/leds.md)                               | `Led`                        | **allumer la LED**                             |
 | [Pads](../micropython/io/pads.md)                              | `Pad`                        | **lire le contact …**                          |
 | [Radio](../micropython/communication/bluetooth.md)             | `Radio`                      | catégorie **Radio**                            |
-| [Fichier du disque USB](../micropython/stockage.md)            | `UsbFile`                    | **ajouter une ligne au fichier USB**           |
+| [Fichier du disque USB](../micropython/stockage/index.md)      | `UsbFile`                    | **ajouter une ligne au fichier USB**           |
 
 ## Voir aussi
 
