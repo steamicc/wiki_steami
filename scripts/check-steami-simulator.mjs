@@ -1005,7 +1005,7 @@ assert fb.pixel(5, 5) == 0
 print("Texte, couleurs et quadrant de l'ellipse vérifiés")`;
 }
 
-if (pageFilter.includes('/stockage.md')) {
+if (pageFilter.includes('/stockage.md') || pageFilter.includes('/stockage/')) {
   scenarios.flashFiles = `import os
 path = "/flash/test-fichier.txt"
 try:
@@ -1140,7 +1140,7 @@ try {
         : undefined;
       let csv = csvFor(source);
       let storageExample;
-      if (page.endsWith('/stockage.md') && markable) {
+      if ((page.endsWith('/stockage.md') || page.includes('/stockage/')) && markable) {
         if (code.includes('os.statvfs("/flash")')) storageExample = 'flash-list';
         else if (code.includes('open("/flash/mesures.csv", "a")')) storageExample = 'flash-append';
         else if (code.includes('open("/flash/mesures.csv")')) storageExample = 'flash-read';

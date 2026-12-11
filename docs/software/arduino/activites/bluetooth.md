@@ -133,11 +133,11 @@ Une carte scanner et deux ou trois cartes balises, toutes avec le même croquis.
 - BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ; LEFT revient au menu ;
 - SCANNER : la carte affiche le RSSI de chaque balise (`---` si elle n'est plus entendue depuis 3 s). En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb)). Chaque entrée dans le mode SCANNER efface le relevé précédent. Quand la flash contient déjà un fichier, le croquis demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
+Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Fichier sur le disque USB](../stockage/disque-usb.md)). Chaque entrée dans le mode SCANNER efface le relevé précédent. Quand la flash contient déjà un fichier, le croquis demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
 
 **Matériel** : trois ou quatre cartes, V1a, V1b ou V1c. Les balises peuvent aussi venir d'autres activités ou de cartes en MicroPython.
 
-**Ce qu'on observe** : le scanner affiche « RELEVÉ RSSI », une ligne par balise (`M1: -67 dBm`) et le numéro du point ; chaque point enregistré affiche « Point 3 OK » et le nombre de balises. Après LEFT, l'écran affiche « ENREGISTRÉ ! », le nombre de points et `RSSI_MAP.CSV`. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte (voir [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb)).
+**Ce qu'on observe** : le scanner affiche « RELEVÉ RSSI », une ligne par balise (`M1: -67 dBm`) et le numéro du point ; chaque point enregistré affiche « Point 3 OK » et le nombre de balises. Après LEFT, l'écran affiche « ENREGISTRÉ ! », le nombre de points et `RSSI_MAP.CSV`. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte (voir [Fichier sur le disque USB](../stockage/disque-usb.md)).
 
 **En MicroPython** : <LienSample id="activites/ble-room-mapper" />.
 

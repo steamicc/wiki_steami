@@ -153,7 +153,7 @@ Le bruit de fond suit le niveau des trames, à trois vitesses : il descend vite 
 
 ## `sound_logger.py` {#soundlogger}
 
-Cet exemple **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage.md#le-fichier-du-disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage. Le bouton **Essayer sur la carte** demande d'abord une confirmation.
+Cet exemple **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](../stockage/disque-usb.md), et en efface le contenu si le bouton A est tenu enfoncé au démarrage. Le bouton **Essayer sur la carte** demande d'abord une confirmation.
 
 **Ce qu'on observe** : la console écrit le nom du fichier, par exemple `Fichier : SOUND.CSV`, puis `Journal du niveau sonore toutes les 10 s.` Ensuite, toutes les 10 secondes, la LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, sous la forme `secondes,niveau moyen,niveau le plus fort,plus fort échantillon`. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Bouton A tenu : effacement du fichier...`.
 

@@ -35,7 +35,7 @@ Pour lire le fichier, débrancher la carte, et aussi la batterie si elle est bra
 - `Buttons().is_pressed("A")` lit le bouton A une seule fois, au démarrage. S'il est enfoncé, `clear()` efface le contenu, attend la fin de l'effacement et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein. S'il renvoie `True`, `write_line()` écrit l'en-tête.
 - `write_line(line)` ajoute une ligne et renvoie `True`, ou `False` quand l'écriture échoue, par exemple quand le fichier est plein : l'exemple écrit alors `Write failed (flash full?).`
 
-L'écriture prend environ 6 ms par octet. `ticks_diff(ticks_ms(), start_ms) // 1000` compte les secondes écoulées depuis le démarrage. Le lecteur montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../../../stockage.md#le-fichier-du-disque-usb).
+L'écriture prend environ 6 ms par octet. `ticks_diff(ticks_ms(), start_ms) // 1000` compte les secondes écoulées depuis le démarrage. Le lecteur montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../../../stockage/disque-usb.md).
 
 ## En Arduino
 

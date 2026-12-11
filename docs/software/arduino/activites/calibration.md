@@ -17,7 +17,7 @@ Cette activité suit cette démarche pour les quatre capteurs dont la carte sait
 
 :::note Ce que les programmes modifient
 
-Les croquis des élèves n'écrivent rien sur la carte : la correction qu'ils trouvent disparaît à l'arrêt du croquis. Seuls les outils de la partie enseignant enregistrent une calibration, dans la zone de configuration de la carte (voir [Les calibrations des capteurs](../stockage.md#les-calibrations-des-capteurs)) ; le bouton **Essayer sur la carte** demande alors une confirmation.
+Les croquis des élèves n'écrivent rien sur la carte : la correction qu'ils trouvent disparaît à l'arrêt du croquis. Seuls les outils de la partie enseignant enregistrent une calibration, dans la zone de configuration de la carte (voir [Les calibrations des capteurs](../stockage/calibrations.md)) ; le bouton **Essayer sur la carte** demande alors une confirmation.
 
 Une carte neuve n'a aucune calibration enregistrée : faire l'activité avec les élèves d'abord, enregistrer ensuite. Sur une carte déjà calibrée, les croquis des élèves mesurent quand même le capteur seul, sans la calibration enregistrée, et disent au démarrage qu'elle existe.
 
@@ -239,5 +239,5 @@ Pour l'enseignant : l'exemple [`calibrate_microphone`](../exemples/steami-config
 ## Voir aussi
 
 - La même activité [en MicroPython](../../micropython/activites/calibration.md) et [en blocs](../../blocs/activites/calibration.md).
-- [Les calibrations des capteurs](../stockage.md#les-calibrations-des-capteurs) : ce que la carte enregistre et comment elle l'applique.
+- [Les calibrations des capteurs](../stockage/calibrations.md) : ce que la carte enregistre et comment elle l'applique.
 - [Exemples STEAMI_CONFIG](../exemples/steami-config.md) : les exemples de calibration de la bibliothèque.

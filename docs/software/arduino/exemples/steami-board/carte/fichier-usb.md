@@ -42,7 +42,7 @@ Débrancher alors la carte, et aussi la batterie si elle est branchée, puis la 
 - `clear()` efface le contenu, attend la fin de l'effacement et vérifie que le fichier est vide : de 0,4 s pour un petit fichier à 20 s pour un fichier plein. S'il renvoie `false`, ou si l'en-tête ne s'écrit pas, la console écrit `The file could not be erased or written.`
 - `writeLine(line)` ajoute une ligne et renvoie `false` quand elle n'a pas été écrite en entier, par exemple quand le fichier est plein.
 
-`written` compte les lignes écrites, et vaut `-1` quand le fichier n'est pas prêt : `loop()` ne fait alors rien. `dtostrf()` écrit la température avec deux décimales, que `snprintf()` ne sait pas écrire avec le cœur STM32. L'écriture prend environ 6 ms par octet. Le disque montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../../../stockage.md#fichier-sur-le-disque-usb).
+`written` compte les lignes écrites, et vaut `-1` quand le fichier n'est pas prêt : `loop()` ne fait alors rien. `dtostrf()` écrit la température avec deux décimales, que `snprintf()` ne sait pas écrire avec le cœur STM32. L'écriture prend environ 6 ms par octet. Le disque montre le fichier tel qu'il était au démarrage du DAPLink : le bouton Reset ne suffit pas pour voir les nouvelles lignes. Voir [Le fichier du disque USB](../../../stockage/disque-usb.md).
 
 ## En MicroPython
 

@@ -53,7 +53,7 @@ Le capteur ne donne pas directement des °C et des % : il donne des nombres brut
 Deux points comptent pour comprendre les exemples :
 
 - La moyenne réglée par la création du driver est celle du démarrage du capteur : d'après les commentaires du driver, chaque valeur donnée est la moyenne de 16 mesures internes pour la température et de 32 pour l'humidité. Le driver permet de la changer (`set_average()`), mais les exemples ne le font pas.
-- Un driver créé dans le programme n'applique pas la calibration de température enregistrée dans la zone de configuration du DAPLink, contrairement à la classe `Temperature` (voir [Une calibration appliquée sans rien faire](../stockage.md#une-calibration-appliquée-sans-rien-faire)). Le driver permet d'ajouter un décalage (`set_temp_offset()`) ou une correction sur deux points (`calibrate_temperature()`), que les exemples n'utilisent pas.
+- Un driver créé dans le programme n'applique pas la calibration de température enregistrée dans la zone de configuration du DAPLink, contrairement à la classe `Temperature` (voir [Une calibration appliquée sans rien faire](../stockage/calibrations.md#une-calibration-appliquée-sans-rien-faire)). Le driver permet d'ajouter un décalage (`set_temp_offset()`) ou une correction sur deux points (`calibrate_temperature()`), que les exemples n'utilisent pas.
 
 ## `continuous_mode.py` {#basicreader}
 
@@ -154,7 +154,7 @@ Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont D
 
 **Dossier** : <LienSample id="wsen-hids/data-logger" />.
 
-**Comment ça marche** : c'est l'équivalent du croquis Arduino [DataLogger](../../arduino/exemples/wsen-hids.md#datalogger), qui écrit les mêmes titres et les mêmes messages. Le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI** (voir [Le fichier du disque USB](../stockage.md#le-fichier-du-disque-usb)). L'exemple le pilote avec les drivers `daplink_bridge` et `daplink_flash`, créés sur le même bus I²C que le capteur, `Steami.i2c()`.
+**Comment ça marche** : c'est l'équivalent du croquis Arduino [DataLogger](../../arduino/exemples/wsen-hids.md#datalogger), qui écrit les mêmes titres et les mêmes messages. Le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI** (voir [Le fichier du disque USB](../stockage/disque-usb.md)). L'exemple le pilote avec les drivers `daplink_bridge` et `daplink_flash`, créés sur le même bus I²C que le capteur, `Steami.i2c()`.
 
 `set_filename("DATA", "CSV")` nomme le fichier **DATA.CSV** à chaque lancement, même s'il avait déjà un autre nom. Changer le nom n'efface pas le contenu : si un autre programme a déjà écrit dans le fichier, ses lignes restent au début, sous le nouveau nom. Le programme écrit ensuite l'en-tête `secondes,humidite,temperature`, les noms des trois colonnes, sur la console et dans le fichier, à chaque lancement : contrairement au croquis Arduino, il ne vérifie pas que le fichier est vide. Chaque lancement ajoute donc ses lignes à la suite des précédentes, après un nouvel en-tête.
 
@@ -162,7 +162,7 @@ Dans la boucle, `read_one_shot()` fait une mesure, `ticks_diff()` calcule les mi
 
 La constante `EFFACER_AU_DEMARRAGE` vaut `False` : l'exemple n'efface jamais le fichier. Mise à `True`, elle fait appeler `clear_flash()` au démarrage, qui efface **tout** le contenu du fichier, puis écrire `Flash effacée.` : copier d'abord sur l'ordinateur ce qui doit être gardé. Après **Arrêter**, les lignes déjà écrites restent dans le fichier.
 
-Pour lire le fichier, le lecteur **STEAMI** ne montre les lignes ajoutées qu'après un redémarrage du DAPLink : débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Écrire dans le fichier](../stockage.md#écrire-dans-le-fichier)). Le fichier s'ouvre ensuite avec un éditeur de texte ou un tableur.
+Pour lire le fichier, le lecteur **STEAMI** ne montre les lignes ajoutées qu'après un redémarrage du DAPLink : débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Écrire dans le fichier](../stockage/disque-usb.md#écrire-dans-le-fichier)). Le fichier s'ouvre ensuite avec un éditeur de texte ou un tableur.
 
 ## `low_power_sampling.py` {#lowpowersampling}
 

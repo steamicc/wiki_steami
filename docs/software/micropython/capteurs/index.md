@@ -47,7 +47,7 @@ Les capteurs dépendent de la release de la carte (voir [Révisions de la carte]
 | [Batterie](./batterie.md)                | `Battery`                    | BQ27441                    | BQ27441             |
 | [Microphone](./microphone.md)            | `Microphone`                 | IMP34DT05                  | IMP34DT05           |
 
-La V1a et la V1b utilisent les mêmes composants. Une classe qui partage un composant avec une autre (`Accelerometer` et `Gyroscope`, par exemple) utilise le même pilote : il n'est créé qu'une fois. Les boutons, les pads et la LED RGB ont leurs classes, `Buttons`, `Pad` et `Led`, décrites dans [Entrées et sorties](../io/index.md) ; le fichier du disque USB a la sienne, `UsbFile`, décrite dans [Stockage](../stockage.md#le-fichier-du-disque-usb).
+La V1a et la V1b utilisent les mêmes composants. Une classe qui partage un composant avec une autre (`Accelerometer` et `Gyroscope`, par exemple) utilise le même pilote : il n'est créé qu'une fois. Les boutons, les pads et la LED RGB ont leurs classes, `Buttons`, `Pad` et `Led`, décrites dans [Entrées et sorties](../io/index.md) ; le fichier du disque USB a la sienne, `UsbFile`, décrite dans [Stockage](../stockage/disque-usb.md).
 
 ### Reconnaître la carte
 
@@ -97,7 +97,7 @@ Sans calibration enregistrée, les mesures restent celles du composant. Trois r�
 - `Temperature.set_offset()` (voir [Température, humidité, pression](./environnement.md)) ;
 - `Microphone.set_offset()` (voir [Microphone](./microphone.md#le-décalage-et-la-calibration)).
 
-Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration : `calibrate(12, save=True)` le fait pour la boussole (voir [Enregistrer la calibration](./boussole.md#enregistrer-la-calibration)), et le module `steami_config` pour toutes les calibrations : ses exemples [`calibrate_temperature.py`](../exemples/steami-config.md#calibrate_temperature), [`calibrate_accelerometer.py`](../exemples/steami-config.md#calibrate_accelerometer) et [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage.md#les-calibrations-des-capteurs) décrit cet enregistrement et ses précautions. L'activité [Calibrer les capteurs](../activites/calibration.md) explique la démarche capteur par capteur, pour la classe.
+Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration : `calibrate(12, save=True)` le fait pour la boussole (voir [Enregistrer la calibration](./boussole.md#enregistrer-la-calibration)), et le module `steami_config` pour toutes les calibrations : ses exemples [`calibrate_temperature.py`](../exemples/steami-config.md#calibrate_temperature), [`calibrate_accelerometer.py`](../exemples/steami-config.md#calibrate_accelerometer) et [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Stockage](../stockage/calibrations.md) décrit cet enregistrement et ses précautions. L'activité [Calibrer les capteurs](../activites/calibration.md) explique la démarche capteur par capteur, pour la classe.
 
 ## Aller plus loin : les pilotes
 

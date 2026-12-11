@@ -47,7 +47,7 @@ Error:       0x00
 Config zone: yes, 1024 bytes
 ```
 
-Suit la ligne `Stored:`, avec le nombre d'octets de la zone de configuration, puis le texte de la zone sur une seule ligne : sur une carte configurée, c'est le texte JSON de `SteamiConfig` (voir [La zone de configuration](/docs/software/micropython/stockage#la-zone-de-configuration)). Chaque octet qui n'est pas un caractère imprimable s'affiche comme un point.
+Suit la ligne `Stored:`, avec le nombre d'octets de la zone de configuration, puis le texte de la zone sur une seule ligne : sur une carte configurée, c'est le texte JSON de `SteamiConfig` (voir [La zone de configuration](/docs/software/micropython/stockage/configuration)). Chaque octet qui n'est pas un caractère imprimable s'affiche comme un point.
 
 Les autres messages possibles :
 

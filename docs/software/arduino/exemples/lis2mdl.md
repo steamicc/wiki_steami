@@ -106,7 +106,7 @@ Les valeurs ne sont pas calibrées, comme dans [BasicReader](#basicreader).
 
 Le fichier se lit comme celui de [data_logger](./daplink-flash.md#data_logger) : le lecteur **STEAMI** le montre tel qu'il était au démarrage du DAPLink. Pour voir les nouvelles lignes, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton Reset ne suffit pas. Le rebranchement redémarre aussi l'exemple, qui ajoute une nouvelle série. Le fichier s'ouvre ensuite avec un tableur, où chaque série commence par sa ligne de titres et repart de 0 seconde.
 
-La constante `ERASE_FLASH_ON_START` vaut `false`. En la passant à `true`, le programme efface tout le fichier avec `clearFlash()` à chaque démarrage, avant de le nommer, et écrit `Flash effacée.`, ou `Effacement de la flash impossible.` avant de s'arrêter si l'effacement échoue : l'effacement prend jusqu'à une vingtaine de secondes selon la taille du fichier, et les mesures précédentes sont perdues. La section [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb) de la page Stockage donne les règles de ce fichier.
+La constante `ERASE_FLASH_ON_START` vaut `false`. En la passant à `true`, le programme efface tout le fichier avec `clearFlash()` à chaque démarrage, avant de le nommer, et écrit `Flash effacée.`, ou `Effacement de la flash impossible.` avant de s'arrêter si l'effacement échoue : l'effacement prend jusqu'à une vingtaine de secondes selon la taille du fichier, et les mesures précédentes sont perdues. La section [Fichier sur le disque USB](../stockage/disque-usb.md) de la page Stockage donne les règles de ce fichier.
 
 <EssayerExemple
   id="lis2mdl/field-logger"

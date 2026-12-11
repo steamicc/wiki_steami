@@ -25,7 +25,7 @@ Rien n'est à installer sur l'ordinateur : le site fonctionne dans le navigateur
 4. Cliquer sur **Installer MicroPython**. Une barre de progression avance de 0 à 100 % pendant une trentaine de secondes : ne pas débrancher la carte ni fermer la page.
 5. La carte redémarre, le site s'y reconnecte et envoie le programme. La console affiche « Programme python envoyé avec succès dans la carte ! ».
 
-L'installation efface les fichiers enregistrés sur la carte. Le fichier du disque USB et la [zone de configuration](./stockage.md) ne sont pas touchés : ils sont dans une autre mémoire.
+L'installation efface les fichiers enregistrés sur la carte. Le fichier du disque USB et la [zone de configuration](./stockage/index.md) ne sont pas touchés : ils sont dans une autre mémoire.
 
 ## Mettre à jour MicroPython
 
