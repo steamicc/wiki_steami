@@ -97,7 +97,7 @@ L'image fait 8 192 octets (deux pixels par octet), envoyés sur le bus SPI à 10
 
 ## Les pages de cette catégorie
 
-- [Dessiner](./dessiner.md) : coordonnées et mise à l'échelle, formes, texte et couleurs, en pixels.
+- [Dessiner](./dessiner/index.md) : coordonnées et mise à l'échelle, formes, texte et couleurs, en pixels.
 - [Widgets](./widgets/index.md) : mettre en page sans coordonnées, puis une page par widget : titre, valeur et barre, jauge, graphe, menu, boussole, montre, visages, texte défilant.
 - [Pilotes SSD1327 et GC9A01](./pilotes.md) : les drivers des deux écrans, pour ce que `Screen` n'offre pas.
 

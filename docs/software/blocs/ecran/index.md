@@ -37,7 +37,7 @@ L'image de l'écran occupe 28 800 octets de mémoire vive sur une V1c, et 8 192 
 
 ## Les pages de cette catégorie
 
-- [Dessiner](./dessiner.md) : coordonnées et mise à l'échelle, formes, texte et couleurs.
+- [Dessiner](./dessiner/index.md) : coordonnées et mise à l'échelle, formes, texte et couleurs.
 - [Widgets](./widgets/index.md) : mettre en page sans coordonnées, puis une page par widget : titre, valeur et barre, jauge, graphe, menu, boussole, montre, visages.
 - [Pilotes SSD1327 et GC9A01](./pilotes.md) : les pilotes des écrans, qui n'ont pas de bloc.
 

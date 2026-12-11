@@ -124,7 +124,7 @@ titre: 'Du texte mis en page',
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-texte-v1c.png',
 alt: "L'écran rond affiche Nord en haut, Lundi, Été et 23 °C au centre, Sud en bas",
-lien: '/docs/software/micropython/ecran/dessiner#le-texte',
+lien: '/docs/software/micropython/ecran/dessiner/texte',
 },
 ];
 

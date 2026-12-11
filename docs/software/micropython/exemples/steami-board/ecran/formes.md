@@ -26,7 +26,7 @@ L'image ne change plus ensuite. Après la ligne de la release, la console écrit
 
 ## Comment ça marche
 
-L'exemple dessine avec les fonctions de dessin de `Screen`, en pixels réels (voir [Les formes](../../../ecran/dessiner.md#les-formes)). `draw_gallery()` place chaque forme à partir du centre `(cx, cy)` et du rayon `r` de l'écran, avec des fractions du rayon : le même code dessine la même scène sur les deux écrans. `s`, égal à `screen.k`, ne règle que la jauge : son épaisseur (6 × s) et son écart au bord de l'écran (4 × s).
+L'exemple dessine avec les fonctions de dessin de `Screen`, en pixels réels (voir [Les formes](../../../ecran/dessiner/formes.md)). `draw_gallery()` place chaque forme à partir du centre `(cx, cy)` et du rayon `r` de l'écran, avec des fractions du rayon : le même code dessine la même scène sur les deux écrans. `s`, égal à `screen.k`, ne règle que la jauge : son épaisseur (6 × s) et son écart au bord de l'écran (4 × s).
 
 - `circle(x, y, rayon, couleur)` trace un cercle ; avec `fill=True`, un disque plein.
 - `arc(x, y, rayon, début, étendue, couleur, épaisseur)` trace un morceau d'anneau. Les angles sont en degrés : 0 en haut, comme midi sur une montre, en tournant dans le sens des aiguilles. `rayon` est le bord extérieur, et l'épaisseur va vers l'intérieur. La jauge part de 225°, en bas à gauche : le fond, gris très foncé (`GRID_DARK`, importé de `steami_screen.const`), s'étend sur 270° jusqu'en bas à droite ; le vert, sur 135°, s'arrête en haut.

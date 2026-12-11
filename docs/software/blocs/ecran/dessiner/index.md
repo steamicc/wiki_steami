@@ -1,0 +1,32 @@
+---
+title: Dessiner
+sidebar_position: 1
+---
+
+import TOCInline from '@theme/TOCInline';
+
+# Dessiner
+
+Les blocs de dessin placent des formes et du texte sur l'écran, dans un repère de 128 × 128. Pour afficher une mesure sans calculer de coordonnées, les [widgets](../widgets/index.md) se placent seuls sur l'écran rond.
+
+Sur cette page :
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+## Coordonnées et mise à l'échelle
+
+Les positions et les tailles se donnent dans un repère de 128 × 128, quelle que soit la carte : x de 0 (à gauche) à 127 (à droite), y de 0 (en haut) à 127 (en bas). Le point (64, 64) est le centre. Le code produit passe chaque valeur par `steami_screen.u()`, qui la convertit en pixels de l'écran : sur la V1c, de 240 pixels, le dessin garde la même place.
+
+Le bloc **écrire le texte … (pixels de l'écran)** et le bloc **convertir … du repère 128 en pixels de l'écran** travaillent, eux, en vrais pixels.
+
+## Les formes
+
+[Les formes](./formes.md) : tracer un cercle, un rectangle, une ligne et un triangle dans le repère de 128 × 128.
+
+## Le texte
+
+[Le texte](./texte.md) : afficher un texte, et mesurer sa place pour le centrer.
+
+## Les couleurs
+
+[Les couleurs](./couleurs.md) : l'entrée **couleur** des blocs de dessin, les couleurs nommées et une couleur quelconque.

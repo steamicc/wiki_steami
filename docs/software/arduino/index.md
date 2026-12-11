@@ -124,7 +124,7 @@ titre: 'Du texte mis en page',
 sousTitre: 'Écran',
 image: '/img/software/arduino/jumelles/ecran-texte-v1c.png',
 alt: "L'écran rond affiche Nord en haut, Lundi, Été et 23 °C au centre, Sud en bas",
-lien: '/docs/software/arduino/ecran/dessiner#le-texte',
+lien: '/docs/software/arduino/ecran/dessiner/texte',
 },
 ];
 
