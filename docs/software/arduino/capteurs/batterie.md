@@ -35,7 +35,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board.md#battery), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board/batterie-son/batterie.md), qui le présente en détail.
 
 La jauge estime aussi ce qui reste dans la batterie et son usure :
 

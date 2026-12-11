@@ -31,7 +31,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/steami-board.md#usbfile), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](./exemples/steami-board/carte/fichier-usb.md), qui le présente en détail.
 
 `SteamiUsbFile` fonctionne sur les trois releases, par le pont du DAPLink que partage la carte (`Steami.daplinkBridge()`). Ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage et un nouveau téléversement.
 

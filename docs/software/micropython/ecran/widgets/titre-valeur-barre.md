@@ -26,11 +26,11 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-Ce programme affiche la température de la carte, lue par `steami.Temperature` (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b), avec une barre qui se remplit jusqu'à 40 °C. Il est expliqué dans [Exemples STEAMI_SCREEN](../../exemples/steami-screen.md#screentemperature).
+Ce programme affiche la température de la carte, lue par `steami.Temperature` (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b), avec une barre qui se remplit jusqu'à 40 °C. Il est expliqué dans [Exemples STEAMI_SCREEN](../../exemples/steami-board/ecran/temperature.md).
 
 - `title(texte)` écrit une ligne en haut, en gris (`GRAY`) par défaut ;
 - `subtitle(ligne1, ligne2, …)` écrit une ou plusieurs lignes en bas, en gris foncé (`DARK`) par défaut ;
 - `value(v, unit=…, label=…)` écrit une valeur en grands chiffres blancs, avec son unité en dessous et une étiquette en petites lettres au-dessus. Un `float` qui vaut `nan` ou qui est trop grand s'écrit `--`. `at="W"` ou `at="E"` place la valeur à gauche ou à droite, pour en afficher deux côte à côte ; `scale` (2 par défaut) règle la taille des chiffres ; sur une V1c, elle diminue d'elle-même quand la valeur est trop large ;
 - `bar(v, max_val=100)` trace une barre horizontale sous le centre, remplie de la gauche en proportion de `v / max_val`, vide pour `nan` ou une valeur négative. `y_offset`, en pixels de l'écran de 128, la déplace vers le bas, ou vers le haut s'il est négatif.
 
-D'autres exemples utilisent ces widgets : [hello_world.py](../../exemples/steami-screen.md#screenhelloworld), un compteur, [station_env.py](../../exemples/steami-screen.md#station-env), une station de température, d'humidité et de pression, et [battery_demo.py](../../exemples/steami-screen.md#screenbattery), la charge de la batterie en % avec une barre verte et la tension en mV, lues par `steami.Battery`.
+D'autres exemples utilisent ces widgets : [hello_world.py](../../exemples/steami-board/ecran/bonjour.md), un compteur, [station_env.py](../../exemples/steami-board/ecran/station-confort.md), une station de température, d'humidité et de pression, et [battery_demo.py](../../exemples/steami-board/ecran/batterie.md), la charge de la batterie en % avec une barre verte et la tension en mV, lues par `steami.Battery`.

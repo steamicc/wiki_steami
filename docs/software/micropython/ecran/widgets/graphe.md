@@ -32,4 +32,4 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Ce programme trace la pression des 30 dernières secondes, de 950 à 1050 hPa, avec le titre « Pression » et le nom du capteur en sous-titre.
 
-`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un titre court comme « Pression » reste au-dessus de cette valeur, mais un titre plus long descend pour tenir dans le cercle et la chevauche : mettre alors la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](../../exemples/steami-screen.md#screengraph).
+`graph()` écrit aussi la partie entière de la dernière valeur au-dessus du cadre (`--` quand la liste est vide) : ne pas y ajouter de `value()`. Sur l'écran de 128 pixels, un titre court comme « Pression » reste au-dessus de cette valeur, mais un titre plus long descend pour tenir dans le cercle et la chevauche : mettre alors la légende en bas, avec `subtitle()`. Exemple à essayer : [graph_demo.py](../../exemples/steami-board/ecran/graphe.md).

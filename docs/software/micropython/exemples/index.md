@@ -49,8 +49,8 @@ La V1c est la carte diffusée aujourd'hui. Elle a les composants communs aux tro
 | [VL53L1X](./vl53l1x.md)               | `vl53l1x`             | distance par temps de vol                                                         | V1a, V1b, V1c                                         |
 | [BME280](./bme280.md)                 | `bme280`              | pression, humidité et température                                                 | V1c                                                   |
 | [GC9A01](./gc9a01.md)                 | `gc9a01`              | écran TFT rond, couleur, 240 × 240                                                | V1c                                                   |
-| [STEAMI_BOARD](./steami-board.md)     | `steami`              | classes par fonction, qui choisissent le composant présent sur la carte           | V1a, V1b, V1c (lumière, couleur et gestes : V1a, V1b) |
-| [STEAMI_SCREEN](./steami-screen.md)   | `steami_screen`       | textes, jauges, graphiques et menus, sur l'écran de chaque release                | V1a, V1b, V1c                                         |
+| [STEAMI_BOARD](./steami-board/index.md)     | `steami`              | classes par fonction, qui choisissent le composant présent sur la carte           | V1a, V1b, V1c (lumière, couleur et gestes : V1a, V1b) |
+| [STEAMI_SCREEN](./steami-board/ecran/index.md)   | `steami_screen`       | textes, jauges, graphiques et menus, sur l'écran de chaque release                | V1a, V1b, V1c                                         |
 | [ISM330DL](./ism330dl.md)             | `ism330dl`            | accéléromètre et gyroscope                                                        | V1a, V1b, V1c                                         |
 | [LIS2MDL](./lis2mdl.md)               | `lis2mdl`             | magnétomètre et boussole                                                          | V1a, V1b, V1c                                         |
 | [BQ27441](./bq27441.md)               | `bq27441`             | jauge de batterie                                                                 | V1a, V1b, V1c                                         |
@@ -61,7 +61,7 @@ La V1c est la carte diffusée aujourd'hui. Elle a les composants communs aux tro
 | [DAPLINK_FLASH](./daplink-flash.md)   | `daplink_flash`       | fichier gardé par le DAPLink dans sa mémoire flash, visible sur le lecteur STEAMI | V1c ; V1b non vérifiée ; V1a à confirmer              |
 | [STEAMI_CONFIG](./steami-config.md)   | `steami_config`       | zone de configuration du DAPLink (révision, calibrations)                         | V1b, V1c ; V1a à confirmer                            |
 
-Le pilote du microphone s'appelle `im34dt05` dans la bibliothèque MicroPython, sans le « p » du nom du composant. La page [STEAMI_SCREEN](./steami-screen.md) n'a pas de jumelle côté Arduino : la bibliothèque Arduino range ses exemples d'écran sous [GC9A01](/docs/software/arduino/exemples/gc9a01) et [SSD1327](/docs/software/arduino/exemples/ssd1327).
+Le pilote du microphone s'appelle `im34dt05` dans la bibliothèque MicroPython, sans le « p » du nom du composant. La page [STEAMI_SCREEN](./steami-board/ecran/index.md) n'a pas de jumelle côté Arduino : la bibliothèque Arduino range ses exemples d'écran sous [GC9A01](/docs/software/arduino/exemples/gc9a01) et [SSD1327](/docs/software/arduino/exemples/ssd1327).
 
 ### Sur les V1a et V1b seulement
 
@@ -72,7 +72,7 @@ Le pilote du microphone s'appelle `im34dt05` dans la bibliothèque MicroPython, 
 | [WSEN-HIDS](./wsen-hids.md) | `wsen_hids` | humidité et température                        | V1a, V1b |
 | [WSEN-PADS](./wsen-pads.md) | `wsen_pads` | pression                                       | V1a, V1b |
 
-Sur une V1c, les exemples de l'APDS-9960, du WSEN-HIDS et du WSEN-PADS s'arrêtent sur une erreur : ces capteurs n'y sont pas montés. Les exemples qui utilisent directement le pilote `ssd1327` sont réservés aux V1a et V1b ; pour dessiner sur l'écran de chaque release, passer par `steami.Screen` (voir [STEAMI_SCREEN](./steami-screen.md)).
+Sur une V1c, les exemples de l'APDS-9960, du WSEN-HIDS et du WSEN-PADS s'arrêtent sur une erreur : ces capteurs n'y sont pas montés. Les exemples qui utilisent directement le pilote `ssd1327` sont réservés aux V1a et V1b ; pour dessiner sur l'écran de chaque release, passer par `steami.Screen` (voir [STEAMI_SCREEN](./steami-board/ecran/index.md)).
 
 ## Exemples qui modifient la carte
 

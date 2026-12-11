@@ -45,7 +45,7 @@ La V1c est la carte diffusée aujourd'hui. Elle a les composants communs aux tro
 | [VL53L1X](./vl53l1x.md)               | distance par temps de vol                                                         | V1a, V1b, V1c                                         |
 | [BME280](./bme280.md)                 | pression, humidité et température                                                 | V1c                                                   |
 | [GC9A01](./gc9a01.md)                 | écran TFT rond, couleur, 240 × 240                                                | V1c                                                   |
-| [STEAMI_BOARD](./steami-board.md)     | classes par fonction, qui choisissent le composant présent sur la carte           | V1a, V1b, V1c (lumière, couleur et gestes : V1a, V1b) |
+| [STEAMI_BOARD](./steami-board/index.md)     | classes par fonction, qui choisissent le composant présent sur la carte           | V1a, V1b, V1c (lumière, couleur et gestes : V1a, V1b) |
 | [ISM330DL](./ism330dl.md)             | accéléromètre et gyroscope                                                        | V1a, V1b, V1c                                         |
 | [LIS2MDL](./lis2mdl.md)               | magnétomètre et boussole                                                          | V1a, V1b, V1c                                         |
 | [BQ27441](./bq27441.md)               | jauge de batterie                                                                 | V1a, V1b, V1c                                         |

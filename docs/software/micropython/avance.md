@@ -348,7 +348,7 @@ Tant qu'elle n'a pas été réglée, l'horloge part du 1er janvier 2015 à 0 h, 
 - depuis l'ordinateur : `mpremote rtc --set` copie l'heure de l'ordinateur sur la carte ;
 - dans un programme : `rtc.datetime((2026, 11, 28, 6, 14, 30, 0, 0))` (samedi 28 novembre 2026, 14 h 30).
 
-L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette horloge, sur l'écran de chaque release (voir [Exemples STEAMI_SCREEN](./exemples/steami-screen.md#screenwatch)) :
+L'exemple `watch` de `steami_screen` dessine une montre à aiguilles avec cette horloge, sur l'écran de chaque release (voir [Exemples STEAMI_SCREEN](./exemples/steami-board/ecran/montre.md)) :
 
 ```python file=.external/micropython-steami-lib/lib/steami_screen/examples/watch.py
 

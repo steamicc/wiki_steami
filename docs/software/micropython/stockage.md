@@ -365,7 +365,7 @@ L'outil [`calibrate_accelerometer.py`](./exemples/steami-config.md#calibrate_acc
 
 ### Calibrer la boussole
 
-`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board.md#compasscalibration) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole.md#enregistrer-la-calibration)).
+`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](./exemples/steami-board/mouvement/calibration-boussole.md) le fait après un appui sur A (voir [Enregistrer la calibration](./capteurs/boussole.md#enregistrer-la-calibration)).
 
 ### Calibrer le microphone
 

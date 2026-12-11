@@ -91,7 +91,7 @@ La radio de la carte ne sait pas annoncer et écouter en même temps. Quand le c
 
 ### L'exemple Radio {#exemple-radio}
 
-L'exemple **Radio** de la bibliothèque (**Fichier → Exemples → STeaMi → STEAMI_BOARD → Radio**) annonce un compteur qui augmente chaque seconde et écrit dans le moniteur série les cartes STeaMi entendues, avec leur compteur et la force de leur signal. Le téléverser sur deux cartes ou plus : voir l'exemple [Radio](/docs/software/arduino/exemples/steami-board#radio), avec son bouton **Essayer sur la carte**.
+L'exemple **Radio** de la bibliothèque (**Fichier → Exemples → STeaMi → STEAMI_BOARD → Radio**) annonce un compteur qui augmente chaque seconde et écrit dans le moniteur série les cartes STeaMi entendues, avec leur compteur et la force de leur signal. Le téléverser sur deux cartes ou plus : voir l'exemple [Radio](/docs/software/arduino/exemples/steami-board/carte/radio), avec son bouton **Essayer sur la carte**.
 
 ### Avec MicroPython et les blocs {#steamiradio-micropython-blocs}
 

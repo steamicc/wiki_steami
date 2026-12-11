@@ -9,4 +9,4 @@ sidebar_position: 8
 
 C'est le même widget que `Screen.scroll()` en MicroPython, où `screen.scroll("x", delay_ms=30, color=C)` s'écrit ici `screen.scroll("x", 30, C)` (voir [De MicroPython à Arduino](../index.md#de-micropython-à-arduino)).
 
-Exemple à essayer : [ScreenScroll](../../exemples/steami-board.md#screenscroll), qui fait défiler deux textes.
+Exemple à essayer : [ScreenScroll](../../exemples/steami-board/ecran/texte-defilant.md), qui fait défiler deux textes.

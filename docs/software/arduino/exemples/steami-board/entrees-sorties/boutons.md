@@ -1,0 +1,26 @@
+---
+title: "Boutons"
+sidebar_position: 1
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+
+<!-- cspell:ignore colour dbfs lroundf vline rssi -->
+
+# Boutons
+
+<!-- ORIGINE steami-board.md#buttons : Buttons -->
+**Ce qu'on observe** : `Buttons ready.`, puis une ligne à chaque appui et à chaque relâchement des sept boutons : `A pressed`, `A released`, `UP pressed`… Un bouton maintenu n'écrit qu'une ligne `pressed`, puis `released` quand on le lâche. Un bouton déjà enfoncé au démarrage ne compte pas comme un appui : s'il est relâché ensuite, seule la ligne `released` s'écrit. Le bouton Reset ne fait pas partie des sept : il redémarre la carte.
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Buttons/Buttons.ino
+
+```
+
+**Comment ça marche** : `SteamiButtons` lit A, B et MENU directement sur des broches du microcontrôleur, et les quatre flèches du D-PAD (`UP`, `DOWN`, `LEFT`, `RIGHT`) par l'extenseur MCP23009E, sur le bus I²C interne (voir [Boutons et buzzer](/docs/hardware/main-components/buttons-audio)). Le câblage est le même sur les trois releases.
+
+`wasPressed()` ne renvoie `true` qu'une fois par appui : la classe retient l'appui, et l'appel le « consomme ». `wasReleased()` fait de même pour le relâchement. Ce sont des drapeaux : plusieurs appuis faits entre deux appels n'en donnent qu'un. D'après le code de la bibliothèque, un appui bref fait entre deux appels n'est pas perdu : l'appel suivant le retrouve, par une interruption pour A, B et MENU, par le registre de capture de l'extenseur pour le D-PAD (voir [Les appuis brefs entre deux appels](../../../io/boutons.md#les-appuis-brefs-entre-deux-appels)). La boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
+
+Si l'extenseur ne répond pas, la console écrit `D-PAD unavailable: no answer` après le message `E10` : A, B et MENU marchent quand même, et les flèches restent relâchées. Voir aussi [Boutons et D-PAD](../../../io/boutons.md).
+
+<EssayerExemple id="STEAMI_BOARD/Buttons" />

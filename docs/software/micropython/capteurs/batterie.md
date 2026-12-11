@@ -34,7 +34,7 @@ L'exemple affiche chaque seconde, sur deux lignes en anglais, la charge, la capa
 - `temperature()` donne la température de la batterie, en °C, mesurée par la jauge ;
 - `minutes_left()` estime le nombre de minutes avant que la batterie soit vide, au courant moyen du moment : `capacity()` divisée par le courant, fois 60. Il vaut `-1` quand la batterie ne se décharge pas : en charge, pleine sur l'USB, ou sans jauge.
 
-Sans jauge, `capacity()`, `full_capacity()` et `health()` renvoient `0`, et `temperature()` renvoie `nan`. L'exemple [`battery.py`](../exemples/steami-board.md#battery) est aussi décrit dans la section « Exemples à essayer ».
+Sans jauge, `capacity()`, `full_capacity()` et `health()` renvoient `0`, et `temperature()` renvoie `nan`. L'exemple [`battery.py`](../exemples/steami-board/batterie-son/batterie.md) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote BQ27441
 
