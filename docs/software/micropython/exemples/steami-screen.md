@@ -241,7 +241,7 @@ Vidéo de la V1c pendant le programme : l'écran rond montre les sept visages ja
 - Avec `compact=True`, les carrés font 8 pixels de côté (15 sur l'écran de 240), et le visage est remonté d'un demi-carré, pour laisser de la place à un titre et à un sous-titre, que cet exemple n'écrit pas.
 - `face()` accepte aussi un visage personnel : une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche (voir [Visages](../ecran.md#visages)).
 
-L'exemple Arduino [ScreenFaces](../../arduino/exemples/steami-board.md#screenfaces) utilise les mêmes six visages : il choisit l'humeur d'après la distance mesurée devant la carte, et le bouton A les fait défiler un par un.
+L'exemple Arduino [ScreenFaces](../../arduino/exemples/steami-board.md#screenfaces) est le même programme : les sept visages, une seconde chacun, en grand puis en compact, avec les mêmes lignes dans la console.
 
 ## `graph_demo.py` {#screengraph}
 
