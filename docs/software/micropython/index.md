@@ -1,6 +1,6 @@
 ---
 title: MicroPython
-sidebar_position: 3
+sidebar_position: 2
 description: Programmer la carte STeaMi en MicroPython, avec les drivers de micropython-steami-lib déjà inclus dans le firmware.
 ---
 

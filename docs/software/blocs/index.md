@@ -1,6 +1,6 @@
 ---
 title: Blocs (Vittascience)
-sidebar_position: 2
+sidebar_position: 4
 description: Programmer la carte STeaMi en assemblant des blocs dans le navigateur, avec vittascience.steami.cc.
 ---
 

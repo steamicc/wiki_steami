@@ -1,6 +1,6 @@
 ---
 title: Arduino
-sidebar_position: 5
+sidebar_position: 3
 description: Programmer la carte STeaMi en C++ avec l'Arduino IDE et la bibliothèque STeaMi.
 ---
 
