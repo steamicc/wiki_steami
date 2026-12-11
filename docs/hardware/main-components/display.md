@@ -139,9 +139,7 @@ Schéma indice B1 :
 
 <a href="/img/schematics/composants/display-v1b.webp" target="_blank"><img src="/img/schematics/composants/display-v1b.webp" alt="Partie écran de la feuille FP8 de la V1b : le connecteur J7 à 24 broches de l'écran OLED, ses lignes SPI1 et ses rails +14V5 et +3V3." loading="lazy" width="1845" height="1215" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP8-Display_LEDs (PNG)](/img/schematics/FP8-Display_LEDs.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs.pdf)
-
-- [Schéma Altium V1b : FP8](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc)
+[Feuille FP8 entière, en PDF](/docs/schematics/FP8-Display_LEDs.pdf). Fichier source Altium de la feuille : [STeaMi-FP8-Display_et_LED_statuts.SchDoc](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Altium/STeaMi-FP8-Display_et_LED_statuts.SchDoc).
 
 </Release>
 <Release releases="v1c">
@@ -150,9 +148,7 @@ Schéma indice C :
 
 <a href="/img/schematics/composants/display-v1c.webp" target="_blank"><img src="/img/schematics/composants/display-v1c.webp" alt="Partie écran de la feuille FP8 de la V1c : le connecteur J7 à 18 broches de l'écran, ses lignes SPI1 et son rail +3V3." loading="lazy" width="1742" height="939" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP8-Display_LEDs, indice C (V1c) (PNG)](/img/schematics/FP8-Display_LEDs-V1c.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
-
-- [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+[Feuille FP8 entière, en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf). C'est la page 9 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 </Release>
 </ReleaseTabs>
