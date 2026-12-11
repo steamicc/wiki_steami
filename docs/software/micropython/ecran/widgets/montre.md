@@ -28,4 +28,4 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-`watch(heures, minutes, secondes)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes et une trotteuse. Ce programme part d'une heure écrite à la main et compte les secondes depuis son démarrage. L'exemple [watch.py](../../exemples/steami-screen.md#screenwatch) lit à la place l'horloge interne de la carte (`machine.RTC`), qui doit avoir été mise à l'heure.
+`watch(heures, minutes, secondes)` dessine une montre à aiguilles : un cadran à douze graduations, les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes et une trotteuse. Ce programme part d'une heure écrite à la main et compte les secondes depuis son démarrage. L'exemple [watch.py](../../exemples/steami-board/ecran/montre.md) lit à la place l'horloge interne de la carte (`machine.RTC`), qui doit avoir été mise à l'heure.

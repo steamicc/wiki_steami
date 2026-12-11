@@ -19,7 +19,7 @@ La classe `SteamiLed` de la bibliothèque pilote la LED RGB, sur les trois relea
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software/arduino/exemples/steami-board#led), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software/arduino/exemples/steami-board/entrees-sorties/led), qui le présente en détail.
 
 - `on(couleur)` allume une couleur, et laisse les deux autres comme elles sont : deux couleurs allumées ensemble se mélangent (le rouge et le bleu donnent du magenta, les trois du blanc) ;
 - `off(couleur)` éteint une couleur, et `off()` éteint les trois ;

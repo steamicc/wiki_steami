@@ -1,0 +1,12 @@
+---
+title: 'Mouvement et boussole'
+sidebar_position: 2
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# Mouvement et boussole
+
+Les exemples de ce groupe montrent l'accélération, l'orientation, la rotation, le champ magnétique et le cap, avec les classes `SteamiAccelerometer`, `SteamiGyroscope`, `SteamiMagnetometer`, `SteamiCompass`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../un-programme/index.md)). Les mêmes exemples [en MicroPython](../../../../micropython/exemples/steami-board/mouvement/index.md).
+
+<DocCardList />

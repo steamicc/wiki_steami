@@ -22,7 +22,7 @@ Le texte de l'écran de la V1c s'écrit dans la police Spleen : des caractères 
 
 Avant de commencer, installer la bibliothèque **STeaMi** depuis le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](../installation.md)). Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiScreen.h: No such file or directory`, ou sur une fonction inconnue, par exemple `has no member named 'gauge'` ou `'SteamiHistory' was not declared in this scope`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour depuis le même gestionnaire. Les programmes affichent leurs messages d'erreur dans le moniteur série, à 115200 bauds.
 
-Les exemples de la bibliothèque qui utilisent ces classes sont dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : la page [Exemples STEAMI_BOARD](../exemples/steami-board.md) les explique un par un, avec une photo de l'écran et un bouton pour les envoyer sur la carte.
+Les exemples de la bibliothèque qui utilisent ces classes sont dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** : la page [Exemples STEAMI_BOARD](../exemples/steami-board/index.md) les explique un par un, avec une photo de l'écran et un bouton pour les envoyer sur la carte.
 
 Les croquis accompagnés d'un bouton **Essayer sur la carte** viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton envoie sur la carte le programme compilé.
 
@@ -89,5 +89,5 @@ Les widgets de `SteamiScreen` reprennent ceux de la [bibliothèque MicroPython d
 - La même page [en MicroPython](../../micropython/ecran/index.md) et [en blocs](../../blocs/ecran/index.md).
 - [Capteurs](../capteurs/index.md) : un programme minimal pour chaque capteur de la carte.
 - [Reconnaître la carte](../carte.md) : la reconnaissance de la release, les calibrations et les messages.
-- [Exemples STEAMI_BOARD](../exemples/steami-board.md) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une capture de l'écran.
+- [Exemples STEAMI_BOARD](../exemples/steami-board/index.md) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une capture de l'écran.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.

@@ -34,7 +34,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board.md#proximity), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board/distance-lumiere/proximite.md), qui le présente en détail.
 
 `SteamiProximity` lit le même VL53L1X que `SteamiDistance`, avec le même driver partagé, sur les trois releases. `read()` donne un nombre de 0 à 255 qui augmente quand un objet s'approche : 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254, à 1 mm. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
 

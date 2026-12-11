@@ -38,7 +38,7 @@ Ces deux exemples de la bibliothèque, **Fichier → Exemples → STeaMi → STE
 
 <EssayerExemple id="STEAMI_BOARD/Orientation" />
 
-La page [Exemples STEAMI_BOARD](../exemples/steami-board.md#orientation) présente cet exemple en détail.
+La page [Exemples STEAMI_BOARD](../exemples/steami-board/mouvement/orientation.md) présente cet exemple en détail.
 
 `orientation()` dit quelle face de la carte est tournée vers le sol, sous forme de texte, d'après l'axe qui mesure plus de 0,75 g :
 
@@ -55,7 +55,7 @@ Le second bipe et compte les chutes :
 
 <EssayerExemple id="STEAMI_BOARD/FreeFall" />
 
-La page [Exemples STEAMI_BOARD](../exemples/steami-board.md#freefall) présente cet exemple en détail.
+La page [Exemples STEAMI_BOARD](../exemples/steami-board/mouvement/chute-libre.md) présente cet exemple en détail.
 
 `isFalling()` vaut `true` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `isFalling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 5 ms. Pour essayer, laisser tomber la carte de quelques centimètres sur un coussin.
 

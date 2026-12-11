@@ -38,7 +38,7 @@ Au démarrage, l'exemple écrit `Accelerometer:` suivi du nom de la puce ; si l'
 
 `is_falling()` vaut `True` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `is_falling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 10 ms. Pour essayer, laisser tomber la carte de quelques centimètres sur un coussin.
 
-Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `is_falling()` renvoie `False`. L'exemple [`orientation.py`](../exemples/steami-board.md#orientation) est aussi décrit dans la section « Exemples à essayer ».
+Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `is_falling()` renvoie `False`. L'exemple [`orientation.py`](../exemples/steami-board/mouvement/orientation.md) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote ISM330DL
 

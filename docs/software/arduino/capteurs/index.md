@@ -20,7 +20,7 @@ Une seconde partie, nommée d'après le composant (par exemple **Avec le driver 
 
 L'écran a aussi deux classes, `SteamiDisplay` et `SteamiScreen`, décrites sur leur propre page, [Écran](../ecran/index.md). Les boutons et le D-PAD, les pads et la LED RGB, avec `SteamiButtons`, `SteamiPad` et `SteamiLed`, sont sur la page [Entrées et sorties](../io/index.md). Le fichier du disque USB a sa classe, `SteamiUsbFile`, décrite dans [Stockage](../stockage.md#fichier-sur-le-disque-usb). Le Bluetooth ([Communication](../communication/index.md)) n'a pas de classe par fonction : sa page donne directement la bibliothèque.
 
-Pour aller plus loin, la bibliothèque STeaMi fournit des exemples plus complets, rangés par composant dans **Fichier → Exemples → STeaMi**. La page [Exemples à essayer](../exemples/index.md) les reprend un par un, avec un bouton pour les envoyer sur la carte ; chaque page de capteur renvoie aux exemples de son composant. Les exemples des classes par fonction sont dans **STeaMi → STEAMI_BOARD** (voir [Exemples STEAMI_BOARD](../exemples/steami-board.md)).
+Pour aller plus loin, la bibliothèque STeaMi fournit des exemples plus complets, rangés par composant dans **Fichier → Exemples → STeaMi**. La page [Exemples à essayer](../exemples/index.md) les reprend un par un, avec un bouton pour les envoyer sur la carte ; chaque page de capteur renvoie aux exemples de son composant. Les exemples des classes par fonction sont dans **STeaMi → STEAMI_BOARD** (voir [Exemples STEAMI_BOARD](../exemples/steami-board/index.md)).
 
 ## Quel composant répond selon la release
 

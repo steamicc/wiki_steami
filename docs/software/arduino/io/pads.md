@@ -34,7 +34,7 @@ Cet exemple de la bibliothèque allume une LED branchée sur P28 tant que P24 es
 
 <EssayerExemple id="STEAMI_BOARD/Pads" />
 
-Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affiche `No pad expander: no answer` et ne fait plus rien. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais ; il est présenté dans [Exemples STEAMI_BOARD](/docs/software/arduino/exemples/steami-board#pads).
+Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affiche `No pad expander: no answer` et ne fait plus rien. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais ; il est présenté dans [Exemples STEAMI_BOARD](/docs/software/arduino/exemples/steami-board/entrees-sorties/pads).
 
 Le croquis suivant, plus court, ne demande aucun câblage. Il lit P24 en entrée avec la résistance de tirage et écrit sa valeur dans le moniteur série chaque seconde : 1 quand le pad est libre, 0 quand il est relié à GND. Pour l'essayer, relier P24 à un pad GND avec un fil à pince crocodile.
 

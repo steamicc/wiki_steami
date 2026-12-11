@@ -1249,6 +1249,7 @@ try {
                                   '/lis2mdl.md',
                                   '/steami-board.md',
                                 ].some((suffix) => page.endsWith(suffix)) ||
+                                page.includes('/exemples/steami-board/') ||
                                 source?.endsWith('/steami/examples/pads.py')
                               ? basename
                               : null);

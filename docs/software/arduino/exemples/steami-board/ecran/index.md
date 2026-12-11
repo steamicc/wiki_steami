@@ -1,0 +1,12 @@
+---
+title: 'Écran'
+sidebar_position: 7
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# Écran
+
+Les exemples de ce groupe montrent l'écran rond : formes, texte et widgets, avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../un-programme/index.md)). Les mêmes exemples [en MicroPython](../../../../micropython/exemples/steami-board/ecran/index.md).
+
+<DocCardList />

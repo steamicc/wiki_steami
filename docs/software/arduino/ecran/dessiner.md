@@ -48,7 +48,7 @@ Le dessin se fait dans une image en mémoire, et rien n'apparaît avant l'appel 
 
 `show()` prend au moins 58 ms environ sur une V1c, dont l'image fait 115 200 octets, et 8,2 ms environ sur une V1a ou une V1b, dont l'image est 14 fois plus petite : c'est ce qui limite la vitesse d'une animation. `rotate(true)` retourne l'image de 180°, `invert(true)` inverse l'écran, `powerOff()` et `powerOn()` l'éteignent et le rallument.
 
-L'exemple [Drawing](../exemples/steami-board.md#drawing) dessine une galerie de formes avec cette classe.
+L'exemple [Drawing](../exemples/steami-board/ecran/formes.md) dessine une galerie de formes avec cette classe.
 
 ### Les formes
 
