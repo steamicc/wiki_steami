@@ -111,23 +111,19 @@ Feuille FP9, boutons :
 
 <a href="/img/schematics/composants/boutons-v1c.webp" target="_blank"><img src="/img/schematics/composants/boutons-v1c.webp" alt="Feuille FP9 de la V1c, sans le cartouche : le D-PAD (SW2) et les boutons MENU (SW3), B (SW4) et A (SW5), avec leurs résistances et leurs condensateurs." loading="lazy" width="2400" height="1299" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP9-Boutons, indice C (V1c) (PNG)](/img/schematics/FP9-Boutons-V1c.png), ou [en PDF](/docs/schematics/FP9-Boutons-V1c.pdf)
+[Feuille FP9 entière, en PDF](/docs/schematics/FP9-Boutons-V1c.pdf). C'est la page 10 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 Feuille FP7, expandeur GPIO MCP23009 (U8) :
 
 <a href="/img/schematics/composants/mcp23009-v1c.webp" target="_blank"><img src="/img/schematics/composants/mcp23009-v1c.webp" alt="Feuille FP7 de la V1c, sans le cartouche : l'expandeur MCP23009 (U8) sur le bus I2C, avec les lignes UP, DOWN, LEFT et RIGHT du D-PAD et GPIO1 à GPIO4." loading="lazy" width="1909" height="1026" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP7-Extension_GPIO, indice C (V1c) (PNG)](/img/schematics/FP7-Extension_GPIO-V1c.png), ou [en PDF](/docs/schematics/FP7-Extension_GPIO-V1c.pdf)
+[Feuille FP7 entière, en PDF](/docs/schematics/FP7-Extension_GPIO-V1c.pdf). C'est la page 8 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 Feuille FP10, sortie audio (buzzer LS1, transistor T2) :
 
 <a href="/img/schematics/composants/buzzer-v1c.webp" target="_blank"><img src="/img/schematics/composants/buzzer-v1c.webp" alt="Feuille FP10 de la V1c, sans le cartouche : le buzzer LS1, commandé par BEEPER_OUT à travers le transistor T2." loading="lazy" width="1111" height="1011" style={{width: '100%', maxWidth: '833px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP10-Sortie_audio, indice C (V1c) (PNG)](/img/schematics/FP10-Sortie_audio-V1c.png), ou [en PDF](/docs/schematics/FP10-Sortie_audio-V1c.pdf)
-
-- [Schéma V1c (PDF) : FP9 Boutons, page 10/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
-- [Schéma V1c (PDF) : FP10 Audio, page 11/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
-- [Schéma V1c (PDF) : FP7 Extension GPIO, page 8/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+[Feuille FP10 entière, en PDF](/docs/schematics/FP10-Sortie_audio-V1c.pdf). C'est la page 11 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 ## Voir aussi
 

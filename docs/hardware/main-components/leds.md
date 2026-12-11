@@ -81,9 +81,7 @@ LED d'état (charge et interface USB) :
 
 <a href="/img/schematics/composants/leds-status-v1c.webp" target="_blank"><img src="/img/schematics/composants/leds-status-v1c.webp" alt="Partie LED d'état de la feuille FP8 de la V1c : LED CHG, LED DAP (LED_DAP et LED_COM) et LED STLINK." loading="lazy" width="1208" height="1049" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP8-Display_LEDs, indice C (V1c) (PNG)](/img/schematics/FP8-Display_LEDs-V1c.png), ou [en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf)
-
-- [Schéma V1c (PDF) : FP8, page 9/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+[Feuille FP8 entière, en PDF](/docs/schematics/FP8-Display_LEDs-V1c.pdf). C'est la page 9 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 ## Voir aussi
 

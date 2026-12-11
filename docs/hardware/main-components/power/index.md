@@ -272,16 +272,13 @@ Feuille FP4, alimentation. Elle comporte le buck-boost TPS63000 (U3), qui produi
 
 <a href="/img/schematics/composants/alimentation-v1c.webp" target="_blank"><img src="/img/schematics/composants/alimentation-v1c.webp" alt="Feuille FP4 de la V1c, sans le cartouche : le buck-boost TPS63000 (U3), qui produit +3V3@1200mA, et l'élévateur Jacdac AP3015 (U22)." loading="lazy" width="2400" height="2060" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP4-Alimentation, indice C (V1c) (PNG)](/img/schematics/FP4-Alimentation-V1c.png), ou [en PDF](/docs/schematics/FP4-Alimentation-V1c.pdf)
+[Feuille FP4 entière, en PDF](/docs/schematics/FP4-Alimentation-V1c.pdf). C'est la page 5 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma de l'indice B1 (V1b) ; seul le cartouche change :
 
 <a href="/img/schematics/composants/batterie-v1c.webp" target="_blank"><img src="/img/schematics/composants/batterie-v1c.webp" alt="Feuille FP1 de la V1c, sans le cartouche : le connecteur de batterie J1, relié à PACK+ et à GND." loading="lazy" width="569" height="398" style={{width: '100%', maxWidth: '427px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP1-Batterie, indice C (V1c) (PNG)](/img/schematics/FP1-Batterie-V1c.png), ou [en PDF](/docs/schematics/FP1-Batterie-V1c.pdf)
-
-- [Schéma V1c (PDF) : FP4, page 5/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
-- [Schéma V1c (PDF) : FP1, page 2/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+[Feuille FP1 entière, en PDF](/docs/schematics/FP1-Batterie-V1c.pdf). C'est la page 2 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 ## Voir aussi
 

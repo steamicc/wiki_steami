@@ -51,9 +51,7 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 
 <a href="/img/schematics/composants/lis2mdl-v1c.webp" target="_blank"><img src="/img/schematics/composants/lis2mdl-v1c.webp" alt="Bloc « Capteur magnétique » de la feuille FP12 de la V1c : le LIS2MDL (U9), relié au bus I2C et à la ligne INT_MAG, adresses 0x3C et 0x3D." loading="lazy" width="1235" height="879" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
 
-[Feuille de schéma FP12-Capteurs, indice C (V1c) (PNG)](/img/schematics/FP12-Capteurs-V1c.png), ou [en PDF](/docs/schematics/FP12-Capteurs-V1c.pdf)
-
-- [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
+[Feuille FP12 entière, en PDF](/docs/schematics/FP12-Capteurs-V1c.pdf). C'est la page 13 sur 16 du [schéma complet de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF).
 
 ## Voir aussi
 
