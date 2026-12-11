@@ -4,6 +4,7 @@ sidebar_label: STEAMI_BOARD (classes par fonction)
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
@@ -576,31 +577,29 @@ La console ne reçoit que les lignes de la bibliothèque : l'exemple n'utilise a
 
 ## ScreenFaces {#screenfaces}
 
-**Ce qu'on observe** : `Mood` (humeur) en haut, un visage en pixel art jaune au centre, et le nom de l'humeur en bas, dans sa couleur. L'humeur dépend de la distance devant le capteur, sur le bord de la partie ronde à droite de l'écran :
+**Ce qu'on observe** : les sept visages intégrés défilent, un par seconde, seuls sur l'écran, en pixel art jaune : `HAPPY` (souriant), `SAD` (triste), `SURPRISED` (surpris), `SLEEPING` (endormi), `ANGRY` (en colère), `LOVE` (un cœur) et `SKULL` (une tête de mort). Le premier tour les montre en grand, au centre ; le tour suivant, plus petits et un peu remontés ; puis les tours alternent. La console écrit le visage affiché et sa taille, par exemple `Showing face: HAPPY Compact: False`. Sur une V1a ou une V1b, les visages s'affichent en niveaux de gris sur l'écran de 128 pixels. C'est le même programme que l'exemple MicroPython [face_gallery.py](../../micropython/exemples/steami-screen.md#screenfaces), avec les mêmes lignes dans la console.
 
-- à moins de 50 mm, un visage surpris et `SURPRISED` en jaune ;
-- de 50 à 150 mm, un visage souriant et `HAPPY` en vert ;
-- de 150 à 300 mm, un visage endormi et `SLEEPING` en gris clair ;
-- au-delà, un visage triste et `SAD` en rouge.
+<ReleaseTabs>
+<Release releases="v1c">
 
-Approcher la main, puis l'éloigner, fait passer d'un visage à l'autre. Chaque appui sur le bouton A affiche ensuite les six visages intégrés, un par un, seuls en plein écran, sans titre : `HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY` (en colère) et `LOVE` (un cœur). L'appui suivant revient à l'humeur. La boucle ne lit le bouton qu'une fois par image, environ toutes les 110 ms sur une V1c. D'après le code de la bibliothèque, un appui bref fait pendant le dessin d'une image suffit : la lecture suivante le retrouve (voir [Les appuis brefs entre deux appels](../io/boutons.md#les-appuis-brefs-entre-deux-appels)). En revanche, deux appuis pendant la même image ne font avancer que d'un visage, car `wasPressed()` est un drapeau. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels.
+<video src="/img/software/arduino/screen-faces-v1c.webm" autoPlay loop muted playsInline width="360" aria-label="Vidéo de la V1c pendant le programme : l'écran rond montre les sept visages jaunes l'un après l'autre, souriant, triste, surpris, endormi, en colère, un cœur et une tête de mort, d'abord en grand, puis en plus petit">
+Vidéo de la V1c pendant le programme : l'écran rond montre les sept visages jaunes l'un après l'autre, souriant, triste, surpris, endormi, en colère, un cœur et une tête de mort, d'abord en grand, puis en plus petit.
+</video>
 
-La console ne reçoit que les lignes de la bibliothèque. Si le capteur de distance ne répond pas, elle reçoit le message `E10` de `SteamiDistance` : `read()` renvoie `-1`, moins de 50, et l'écran reste sur `SURPRISED`. Le bouton A est relié directement au microcontrôleur : il marche même si l'extenseur du D-PAD ne répond pas.
+</Release>
+</ReleaseTabs>
 
-![Écran rond d'une V1c pendant l'exemple ScreenFaces : Mood en haut, un visage souriant en gros carrés jaunes au centre et HAPPY en vert en bas](/img/software/arduino/steami-board-screen-faces.png)
-
-![Les six visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, et un cœur](/img/software/arduino/steami-board-screen-faces-six.png)
+![Les sept visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, un cœur et une tête de mort](/img/software/arduino/steami-board-screen-faces-seven.png)
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenFaces/ScreenFaces.ino
 
 ```
 
-**Comment ça marche** : `shown` dit ce que montre l'écran : de 0 à 5, le visage `FACES[shown]` seul ; 6, l'humeur, au démarrage. Chaque appui sur A l'augmente de 1, et `% 7` le ramène à 0 après 6.
+**Comment ça marche** : `FACES` liste les sept visages, dans l'ordre de `SteamiFace`, et `LABELS` le texte écrit dans la console pour chacun. `compact` change de valeur au début de chaque tour de la liste : il vaut `true` avant le premier tour, donc `false` pendant ce tour.
 
-- `face(SteamiFace::HAPPY)` dessine l'un des six visages intégrés de `SteamiFace` (`HAPPY`, `SAD`, `SURPRISED`, `SLEEPING`, `ANGRY`, `LOVE`), centré : une grille de 8 × 8 carrés pleins, de 11 pixels de côté sur l'écran de 128 et de 20 sur celui de 240. Il est jaune par défaut, comme les yeux affichés au démarrage ; `face(SteamiFace::HAPPY, STEAMI_GREEN)` le dessine en vert.
-- Avec `true` en second argument, `face(f, true)` dessine un visage plus petit, de carrés de 8 pixels (15 sur l'écran de 240), un peu remonté, pour laisser plus de place au titre et au sous-titre.
+- `face(FACES[i], compact)` dessine l'un des sept visages intégrés, centré : une grille de 8 × 8 carrés pleins, de 11 pixels de côté sur l'écran de 128 et de 20 sur celui de 240. Il est jaune par défaut, comme les yeux affichés au démarrage ; `face(SteamiFace::HAPPY, STEAMI_GREEN)` le dessine en vert.
+- Avec `compact` à `true`, les carrés font 8 pixels de côté (15 sur l'écran de 240), et le visage est remonté d'un demi-carré, pour laisser de la place à un titre et à un sous-titre, que cet exemple n'écrit pas.
 - `face(dessin)` dessine un visage personnel : un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche. Par exemple, `{0x00, 0x24, 0x24, 0x00, 0x00, 0x42, 0x3C, 0x00}` est le visage souriant.
-- `subtitle("HAPPY", STEAMI_GREEN)` écrit le sous-titre dans la couleur donnée en dernier argument : le visage reste jaune et seule l'humeur change de couleur.
 
 <EssayerExemple id="STEAMI_BOARD/ScreenFaces" />
 
