@@ -19,7 +19,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](./calibrations.md) (`tc`, `cm`, `ca`, `mi`) ;
 - un compteur de démarrages (`bc`).
 
-Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../reference/daplink.md#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../../arduino/carte.md#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../reference/daplink/api-micropython.md#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../../arduino/carte.md#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
 
 ## Lire la configuration
 
@@ -39,7 +39,7 @@ L'exemple [`show_config.py`](../exemples/steami-config.md#show_config) de `steam
 
 ```
 
-Ce programme crée lui-même le pont et la configuration : `SteamiConfig(DaplinkBridge(I2C("I2CINT")))`. Sans la couche `steami`, appeler `bridge.has_config_zone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont (voir [DaplinkBridge](../../reference/daplink.md#daplinkbridge)). `Steami.config()` fait ce test.
+Ce programme crée lui-même le pont et la configuration : `SteamiConfig(DaplinkBridge(I2C("I2CINT")))`. Sans la couche `steami`, appeler `bridge.has_config_zone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont (voir [DaplinkBridge](../../reference/daplink/api-micropython.md#daplinkbridge)). `Steami.config()` fait ce test.
 
 ## Modifier la configuration
 
@@ -92,7 +92,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
-Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../../reference/daplink.md#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
+Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../../reference/daplink/api-micropython.md#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
 
 ## Quand l'enregistrement échoue
 

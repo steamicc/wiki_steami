@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne change pas quand MicroPython est installé ou mis à jour, ni quand les fichiers de la carte sont effacés (voir [Ce qui survit à une mise à jour](/docs/software/micropython/stockage#ce-qui-survit-à-une-mise-à-jour)). Le STM32F103 est présenté sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103), et la façon dont sa mémoire flash est découpée, sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink#architecture-flash-f103). La page [Stockage](/docs/software/micropython/stockage/configuration) explique comment lire et modifier la zone dans un programme.
+Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne change pas quand MicroPython est installé ou mis à jour, ni quand les fichiers de la carte sont effacés (voir [Ce qui survit à une mise à jour](/docs/software/micropython/stockage#ce-qui-survit-à-une-mise-à-jour)). Le STM32F103 est présenté sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103), et la façon dont sa mémoire flash est découpée, sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink/flash-f103). La page [Stockage](/docs/software/micropython/stockage/configuration) explique comment lire et modifier la zone dans un programme.
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples accèdent à la zone de configuration par ce bus. Leur fonctionnement sur V1a reste à vérifier. La zone de configuration dépend aussi de la version du firmware DAPLink : les firmwares plus anciens n'en ont pas, et il faut alors [mettre à jour le firmware](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware). Une zone présente ne contient pas forcément tous les champs : d'après la page [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version), les cartes déjà distribuées n'ont pas encore de code de révision.
 
@@ -33,7 +33,7 @@ Lancé depuis cette page, un exemple tourne une seule fois, dans la mémoire viv
 
 Les exemples utilisent deux drivers : `daplink_bridge`, qui parle au STM32F103 par le bus I²C, et `steami_config`, qui lit et écrit la zone de configuration à travers lui.
 
-- `DaplinkBridge(I2C("I2CINT"))` crée le driver du pont sur le bus I²C interne de la carte, où le STM32F103 répond à l'adresse `0x3B`. `SteamiConfig(bridge)` crée le driver de la zone de configuration, qui passera par ce pont. Créer ces objets ne touche pas la carte : le pont n'est interrogé qu'au premier appel qui lit ou écrit (voir [DaplinkBridge](/docs/software/reference/daplink#daplinkbridge)).
+- `DaplinkBridge(I2C("I2CINT"))` crée le driver du pont sur le bus I²C interne de la carte, où le STM32F103 répond à l'adresse `0x3B`. `SteamiConfig(bridge)` crée le driver de la zone de configuration, qui passera par ce pont. Créer ces objets ne touche pas la carte : le pont n'est interrogé qu'au premier appel qui lit ou écrit (voir [DaplinkBridge](/docs/software/reference/daplink/api-micropython#daplinkbridge)).
 - `bridge.has_config_zone()` renvoie `True` quand le firmware DAPLink a une zone de configuration. Les firmwares qui n'en ont pas se bloquent quand ils reçoivent une commande de la zone : la méthode ne leur en envoie pas, et un programme doit l'appeler avant de lire ou d'écrire la zone. Elle renvoie aussi `False` quand le STM32F103 ne répond pas sur le bus.
 - `config.load()` lit le texte de la zone et le décode. Le STM32F103 envoie la zone par blocs de 256 octets, et le driver s'arrête au premier octet `0xFF`, la valeur d'une mémoire flash effacée, qui marque la fin du texte. Une zone vide donne une configuration vide. Un texte qui n'est pas du JSON valide donne aussi une configuration vide, sans erreur. Une erreur de bus lève `OSError`.
 - `config.load_strict()` lit la zone comme `load()`, mais lève `ValueError` quand elle ne contient pas un objet JSON valide ; la copie en mémoire reste alors telle qu'elle était.
@@ -52,7 +52,7 @@ Le texte de la zone est court : chaque champ a une clé de quelques lettres. Dan
 | `ca`   | calibration de l'accéléromètre : décalages `ox`, `oy`, `oz`, en g                     | `get_accelerometer_calibration()`  |
 | `mi`   | calibration du microphone : décalage `o` du niveau, en dB                             | `get_microphone_calibration()`     |
 
-Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"g":1,"o":-0.5}}}` donne un code de révision, un nom et une calibration de température pour le BME280, et rien d'autre. Le format complet est décrit dans [DAPLink : Format JSON de la config zone](/docs/software/reference/daplink#format-json-de-la-config-zone).
+Par exemple, une zone qui contient `{"rev":131,"name":"STeaMi-01","tc":{"bme":{"g":1,"o":-0.5}}}` donne un code de révision, un nom et une calibration de température pour le BME280, et rien d'autre. Le format complet est décrit dans [DAPLink : Format JSON de la config zone](/docs/software/reference/daplink/api-micropython#format-json-de-la-config-zone).
 
 Le driver sait aussi écrire la zone :
 

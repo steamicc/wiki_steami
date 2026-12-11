@@ -68,7 +68,7 @@ Les mêmes zones des deux cartes, à la même échelle, V1b à gauche et V1c à 
 
 ### Vérifier par programme
 
-La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage/configuration.md#lire-la-configuration) et [DAPLink : API MicroPython](../software/reference/daplink.md#api-micropython)) :
+La révision et le nom de la carte sont stockés dans la zone de configuration du STM32F103 (DAPLink). En MicroPython, `Steami.config()` les lit par le pont I2C `daplink_bridge` (voir [Lire la configuration](../software/micropython/stockage/configuration.md#lire-la-configuration) et [DAPLink : API MicroPython](../software/reference/daplink/api-micropython.md)) :
 
 ```python file=.external/micropython-steami-sample/examples/stockage/lire-configuration/main.py
 

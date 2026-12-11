@@ -20,7 +20,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](./calibrations.md) ;
 - un compteur de démarrages.
 
-Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../reference/daplink.md#format-json-de-la-config-zone). Les bibliothèques [MicroPython](../../micropython/stockage/configuration.md) et Arduino lisent les mêmes clés : une calibration faite avec l'une sert à l'autre. Driver : bibliothèque STeaMi, classe `SteamiConfig`.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../reference/daplink/api-micropython.md#format-json-de-la-config-zone). Les bibliothèques [MicroPython](../../micropython/stockage/configuration.md) et Arduino lisent les mêmes clés : une calibration faite avec l'une sert à l'autre. Driver : bibliothèque STeaMi, classe `SteamiConfig`.
 
 ## Lire la configuration
 
@@ -87,7 +87,7 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
-Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../../reference/daplink.md#steamiconfig).
+Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../../reference/daplink/api-micropython.md#steamiconfig).
 
 ## Quand l'enregistrement échoue
 

@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne change pas quand un nouveau programme est téléversé, MicroPython compris. Le STM32F103 est présenté sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103), et la façon dont sa mémoire flash est découpée, sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink#architecture-flash-f103).
+Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne change pas quand un nouveau programme est téléversé, MicroPython compris. Le STM32F103 est présenté sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103), et la façon dont sa mémoire flash est découpée, sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink/flash-f103).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples accèdent à la zone de configuration par ce bus. Leur fonctionnement sur V1a reste à vérifier. Sur une carte où le STM32F103 ne répond pas sur ce bus, chaque exemple écrit `DAPLink bridge not detected.` La zone de configuration, elle, dépend de la version du firmware DAPLink : les firmwares plus anciens n'en ont pas, et il faut alors [mettre à jour le firmware](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware). Une zone présente ne contient pas forcément tous les champs : d'après la page [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version), les cartes déjà distribuées n'ont pas encore de code de révision.
 

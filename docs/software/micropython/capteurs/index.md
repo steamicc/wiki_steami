@@ -67,7 +67,7 @@ Chaque page donne d'abord le programme de la couche `steami`, puis, dans sa dern
 
 ## Calibration
 
-Quatre calibrations peuvent être enregistrées dans la zone de configuration du DAPLink, une petite mémoire de la carte qui garde aussi son nom et sa révision (voir [SteamiConfig](../../reference/daplink.md#steamiconfig)) :
+Quatre calibrations peuvent être enregistrées dans la zone de configuration du DAPLink, une petite mémoire de la carte qui garde aussi son nom et sa révision (voir [SteamiConfig](../../reference/daplink/api-micropython.md#steamiconfig)) :
 
 | Clé  | Calibration                                   | Classes qui l'appliquent  |
 | ---- | --------------------------------------------- | ------------------------- |

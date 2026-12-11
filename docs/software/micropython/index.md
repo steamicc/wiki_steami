@@ -155,7 +155,7 @@ En MicroPython, 17 drivers couvrent tous les capteurs et périphériques de la c
 
 - La même page [en Arduino](../arduino/index.md) et [en blocs](../blocs/index.md).
 - [Premiers pas avec mpremote](./outils/getting-started.md) : premier programme
-- [Interface USB (DAPLink)](../reference/daplink.md) : flash externe et config persistante
+- [Interface USB (DAPLink)](../reference/daplink/index.md) : flash externe et config persistante
 - [Pilotes bas niveau](./drivers.md) : les 17 drivers, leurs exemples et leurs conventions
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
 - [Activités STeaMi sur le Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)
