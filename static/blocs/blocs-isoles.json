@@ -1,0 +1,17 @@
+{
+  "display_steami_gauge": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "dessiner une jauge 0 de 0 à 100 couleur",
+    "page": "software/un-programme/index.md"
+  },
+  "display_steami_show": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "actualiser l’écran",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_humidity": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "humidité relative (%)",
+    "page": "software/un-programme/index.md"
+  }
+}
