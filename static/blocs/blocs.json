@@ -252,55 +252,55 @@
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/formes": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/dessiner.md",
     "source": "main-vittascience.py",
     "empreinte": "91e771ddd8601fc5f16e9f734671519c8d0095b90ba272d459c80c9809474518",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/graphe": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/graphe.md",
     "source": "main-vittascience.py",
     "empreinte": "deeebbca75b96e2f2176ec94a94e492accaabe2fb5802f66e8a9075e95623288",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/jauge": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/jauge.md",
     "source": "main-vittascience.py",
     "empreinte": "7c5429c865a0f131d3592ae3cce4d601ee67bc486974b81632319c86df49d107",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/menu": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/menu.md",
     "source": "main-vittascience.py",
     "empreinte": "0a148bf139c14f3c0e686e30ba8ed346df9a1d8dbc4f469fdfa0de2926d7e882",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/montre": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/montre.md",
     "source": "main-vittascience.py",
     "empreinte": "40c8a720f734ac8b7e84706539cac6a2984d81fdc2afaf25bc3e6706674e0b6b",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/premier-programme": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/titre-valeur-barre.md",
     "source": "main.py",
     "empreinte": "cb0ff995fd0a856b2fec88d6285d6e9d3dbe8a842012a352c352db6631f77169",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/texte": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/dessiner.md",
     "source": "main-vittascience.py",
     "empreinte": "7f0cedbd8e0f2d41fb976f7d98723b51da280d33d7c9235b413f5355750114ed",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/titre-valeur-barre": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/titre-valeur-barre.md",
     "source": "main.py",
     "empreinte": "2084daf247cd51b457bb50d2c4d9d2768ab062de4a7ebefe26c22fcfd11ee244",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"
   },
   "ecran/visages": {
-    "page": "software/blocs/ecran.md",
+    "page": "software/blocs/ecran/widgets/visages.md",
     "source": "main-vittascience.py",
     "empreinte": "601f1721ff54d3f5ff37b061e8fddebe5f0eadec59976bc770249f0f9d52f9da",
     "interfaces": "f3da6f97bd085f5838ff2b5b6a275f1dc75a39c7"

@@ -38,7 +38,7 @@ Ces exemples n'appellent pas le driver d'un composant : ils passent par une clas
 
 Chaque appel de lecture interroge le composant : deux appels à la suite, comme `read()` puis `strength()`, font deux mesures distinctes. Les lignes de démarrage s'écrivent une fois par lancement : relancer l'exemple les écrit de nouveau.
 
-`Screen`, la classe de l'écran, suit le même schéma : son `chip()` donne le nom de l'écran, `GC9A01` sur une V1c, et son `error()` vaut `unknown board` quand la release reste inconnue (message `E30`), `no memory` quand l'image de l'écran ne tient pas en mémoire (message `E31`) ; ses fonctions de dessin ne font alors rien. L'exemple [weather_station](#weatherstation) s'en sert (voir [Mettre en page avec Screen](/docs/software/micropython/ecran#mettre-en-page-avec-screen)).
+`Screen`, la classe de l'écran, suit le même schéma : son `chip()` donne le nom de l'écran, `GC9A01` sur une V1c, et son `error()` vaut `unknown board` quand la release reste inconnue (message `E30`), `no memory` quand l'image de l'écran ne tient pas en mémoire (message `E31`) ; ses fonctions de dessin ne font alors rien. L'exemple [weather_station](#weatherstation) s'en sert (voir [Mettre en page avec Screen](/docs/software/micropython/ecran/widgets#mettre-en-page-avec-screen)).
 
 ## temperature {#temperature}
 
@@ -359,14 +359,14 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] Gesture: this STeaMi is
 
 **Comment ça marche** : `ecran.begin()` vient en tête du programme, avant les capteurs : l'image de l'écran de la V1c demande un grand bloc de mémoire d'un seul tenant, plus facile à trouver tant que la mémoire est encore vide. Le programme démarre ensuite chaque classe avec `begin()`, puis `Steami.print_info()` écrit la liste des composants.
 
-`page` donne la page affichée, de 0 à 3, et `PAGES` leurs titres. `a_des_gestes` garde le résultat de `gestes.begin()`, `False` sur une V1c. `(page + 1) % 4` passe à la suivante et revient à 0 après 3 ; `(page + 3) % 4` revient à la précédente, et passe de 0 à 3, sans nombre négatif. `dessiner()` refait toute l'image à chaque tour : `clear()`, les widgets de la page, puis `show()`, qui l'envoie à l'écran (voir [Mettre en page avec Screen](/docs/software/micropython/ecran#mettre-en-page-avec-screen)) :
+`page` donne la page affichée, de 0 à 3, et `PAGES` leurs titres. `a_des_gestes` garde le résultat de `gestes.begin()`, `False` sur une V1c. `(page + 1) % 4` passe à la suivante et revient à 0 après 3 ; `(page + 3) % 4` revient à la précédente, et passe de 0 à 3, sans nombre négatif. `dessiner()` refait toute l'image à chaque tour : `clear()`, les widgets de la page, puis `show()`, qui l'envoie à l'écran (voir [Mettre en page avec Screen](/docs/software/micropython/ecran/widgets#mettre-en-page-avec-screen)) :
 
 <!-- cspell:disable-next-line -->
 
 - la page 0 écrit la valeur avec `value()`. `une_decimale()` prépare le texte, avec un chiffre après le point, ou `--` quand la mesure vaut `nan` ;
-- la page 1 trace d'abord la [jauge](/docs/software/micropython/ecran#jauge) avec `gauge()`, puis écrit le titre et la valeur par-dessus. `COULEUR_JAUGE` vaut le bleu sur une V1c ; sur l'écran en niveaux de gris, le bleu donnerait le gris du fond de la jauge, et le programme prend un gris plus clair ;
-- la page 2 trace le [graphe](/docs/software/micropython/ecran#graphe) de la liste `historique` avec `graph()` : la partie entière de la dernière valeur au-dessus du cadre, trois repères (`1050`, `1000`, `950`), une ligne pointillée au milieu et la courbe en rouge. Une valeur `nan` laisse un trou ;
-- la page 3 dessine la [boussole](/docs/software/micropython/ecran#boussole) avec `compass()` : la rose remplit l'écran, sans titre. Le cap n'est juste qu'avec une calibration `cm` enregistrée dans la zone de configuration : cet exemple ne calibre rien.
+- la page 1 trace d'abord la [jauge](/docs/software/micropython/ecran/widgets/jauge) avec `gauge()`, puis écrit le titre et la valeur par-dessus. `COULEUR_JAUGE` vaut le bleu sur une V1c ; sur l'écran en niveaux de gris, le bleu donnerait le gris du fond de la jauge, et le programme prend un gris plus clair ;
+- la page 2 trace le [graphe](/docs/software/micropython/ecran/widgets/graphe) de la liste `historique` avec `graph()` : la partie entière de la dernière valeur au-dessus du cadre, trois repères (`1050`, `1000`, `950`), une ligne pointillée au milieu et la courbe en rouge. Une valeur `nan` laisse un trou ;
+- la page 3 dessine la [boussole](/docs/software/micropython/ecran/widgets/boussole) avec `compass()` : la rose remplit l'écran, sans titre. Le cap n'est juste qu'avec une calibration `cm` enregistrée dans la zone de configuration : cet exemple ne calibre rien.
 
 La pression est mesurée à chaque tour de la boucle, quelle que soit la page affichée : la liste garde les 40 dernières, et `pop(0)` retire la plus ancienne. Un tour dure au moins 200 ms, plus le temps de dessiner l'image : en arrivant sur la page Pressure, la courbe montre déjà au moins les 8 dernières secondes. `gesture.read()`, sans délai, ne décode que ce que le capteur a déjà enregistré.
 

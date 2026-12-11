@@ -1,0 +1,33 @@
+---
+title: Menu
+sidebar_position: 4
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
+# Menu
+
+```python file=.external/micropython-steami-sample/examples/ecran/menu/main.py
+
+```
+
+**Dossier** : <LienSample id="ecran/menu" />.
+
+**À l'écran**, sur une V1c :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1a ou V1b : Menu en titre, Temp. surligné avec une flèche, puis Humidite, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Menu en titre, Température surligné en gris avec une flèche, puis Humidité, Pression et Boussole](/img/software/micropython/jumelles/ecran-menu-v1c.png)
+
+</Release>
+</ReleaseTabs>
+
+`menu(liste, selected=i)` écrit les éléments un par ligne, en gris ; l'élément d'indice `i` s'écrit en blanc, précédé de `>`, sur une barre gris foncé. L'écran de 128 pixels montre 6 lignes, celui de 240 en montre 5 : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
+
+Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus par `was_pressed()` de `steami.Buttons` ; au-dessus du premier élément, elle revient au dernier. L'exemple [ddap_menu.py](../../exemples/steami-screen.md#screenmenu) fait de même en lisant le D-PAD avec le driver `MCP23009E`.

@@ -984,7 +984,7 @@ assert sensor.get_mode() == "idle"
 print("45 µT, cap Nord et lecture ponctuelle vérifiés")`;
 }
 
-if (pageFilter.includes('/ecran.md')) {
+if (pageFilter.includes('/ecran.md') || pageFilter.includes('/ecran/')) {
   scenarios.screenText = `from framebuf import FrameBuffer, GS4_HMSB
 from steami import Screen
 from steami_screen import RED, WHITE
@@ -1125,7 +1125,7 @@ try {
       // Marqueurs de code : blocs sans source, ou dont la source est un programme du sample.
       const markable = !source || sampleId;
       const basename = sampleId ?? source?.split('/').at(-1);
-      const screenChapter = page.endsWith('/ecran.md');
+      const screenChapter = page.endsWith('/ecran.md') || page.includes('/ecran/');
       const sourceDriver = sampleId
         ? sampleId.split('/')[0]
         : source?.match(/\/([\w-]+)\/examples\/[^/]+$/)?.[1];

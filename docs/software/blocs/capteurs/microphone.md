@@ -38,7 +38,7 @@ Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le n
 
 ## Afficher le niveau sur l'écran
 
-Le programme ci-dessus affiche déjà le niveau. Pour une jauge, remplacer **dessiner la valeur** par **dessiner une jauge … de 30 à 100**, la plage de lecture : voir [Jauge](../ecran.md#jauge).
+Le programme ci-dessus affiche déjà le niveau. Pour une jauge, remplacer **dessiner la valeur** par **dessiner une jauge … de 30 à 100**, la plage de lecture : voir [Jauge](../ecran/widgets/jauge.md).
 
 ## La fréquence dominante
 

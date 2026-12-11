@@ -1,0 +1,23 @@
+---
+title: Graphe
+sidebar_position: 3
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
+# Graphe
+
+<Blocs sample="ecran/graphe" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Graphe, dessiner le graphique de la liste 10, 20, 15, 30, 25, 40 de 0 à 50, actualiser l'écran" />
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1a ou V1b : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1b.png)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : Graphe en titre, la dernière valeur 40, une courbe qui monte de 10 à 40 sur des axes gradués 0, 25 et 50](/img/software/blocs/ecran-graphe-v1c.png)
+
+</Release>
+</ReleaseTabs>

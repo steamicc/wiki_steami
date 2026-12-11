@@ -26,7 +26,7 @@ Son code a trois parties :
 2. **La préparation** : `steami_screen = Screen()` crée l'objet qui dessine, puis `steami_screen.begin()` allume l'écran. Le site ajoute ces lignes une seule fois, même si plusieurs blocs utilisent l'écran.
 3. **Le programme** : les blocs de **Au démarrage** s'exécutent une fois, puis ceux de **Répéter indéfiniment** dans une boucle `while True:`. Ici, **Au démarrage** est vide : le code passe directement à la boucle.
 
-Chaque bloc de la carte devient un appel de méthode : **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../micropython/ecran.md), [`Temperature`](../micropython/capteurs/environnement.md).
+Chaque bloc de la carte devient un appel de méthode : **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../micropython/ecran/index.md), [`Temperature`](../micropython/capteurs/environnement.md).
 
 ## Bloc par bloc
 

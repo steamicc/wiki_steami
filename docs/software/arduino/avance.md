@@ -67,7 +67,7 @@ Le code et les constantes restent dans la flash : le script d'édition de liens 
 
 ### Économiser la mémoire
 
-- **Démarrer l'écran en premier.** L'image de l'écran est le plus gros bloc d'un croquis courant, et il lui faut un bloc d'un seul tenant. Appeler le `begin()` de l'écran au tout début de `setup()`, avant que le tas ne se morcelle. Si l'image ne trouve pas sa place, le message `E31` s'affiche dans le moniteur série et les dessins ne font rien (voir [Si l'écran ne démarre pas](./ecran.md#si-lécran-ne-démarre-pas)).
+- **Démarrer l'écran en premier.** L'image de l'écran est le plus gros bloc d'un croquis courant, et il lui faut un bloc d'un seul tenant. Appeler le `begin()` de l'écran au tout début de `setup()`, avant que le tas ne se morcelle. Si l'image ne trouve pas sa place, le message `E31` s'affiche dans le moniteur série et les dessins ne font rien (voir [Si l'écran ne démarre pas](./ecran/index.md#si-lécran-ne-démarre-pas)).
 - **Éviter les `String` dans une boucle.** Chaque concaténation réserve un nouveau bloc dans le tas et en libère un autre : à la longue, le tas se morcelle. Préférer un tableau `char` réservé une fois et `snprintf()`, ou plusieurs `Serial.print()` à la suite.
 - **Réserver une fois.** Un tampon créé au démarrage, en variable globale, sert tout le programme ; un `malloc()` ou un `new` dans `loop()` morcelle le tas.
 - **Les gros tableaux en variables globales.** Un tableau local va sur la pile, qui n'est pas surveillée ; un tableau global est compté à la compilation, qui échoue s'il ne tient pas dans la RAM.
@@ -209,7 +209,7 @@ De même, la veille profonde (mode Standby, `deepsleep()` en MicroPython) passe 
 
 ## Horloge temps réel (RTC)
 
-Le cœur STM32duino n'a pas de classe pour l'horloge temps réel du microcontrôleur : elle vient de la bibliothèque STM32RTC, qui ne fait pas partie des outils de la carte. Pour donner l'heure, un croquis part d'une heure écrite à la main et compte le temps avec `millis()` : l'heure repart de cette valeur à chaque démarrage de la carte. C'est ce que fait la montre de la page [Écran](./ecran.md#montre).
+Le cœur STM32duino n'a pas de classe pour l'horloge temps réel du microcontrôleur : elle vient de la bibliothèque STM32RTC, qui ne fait pas partie des outils de la carte. Pour donner l'heure, un croquis part d'une heure écrite à la main et compte le temps avec `millis()` : l'heure repart de cette valeur à chaque démarrage de la carte. C'est ce que fait la montre de la page [Écran](./ecran/widgets/montre.md).
 
 ## Chien de garde (watchdog)
 
@@ -257,7 +257,7 @@ Ce qu'il faut savoir :
 - La même page [en MicroPython](../micropython/avance.md) et [en blocs](../blocs/avance.md).
 - [Mémoire, timers et veille en MicroPython](../micropython/avance.md) : la page jumelle
 - [Entrées et sorties](./io/index.md) : les boutons, la LED, les broches du connecteur edge
-- [Écran](./ecran.md) : `SteamiScreen` et la montre
+- [Écran](./ecran/index.md) : `SteamiScreen` et la montre
 - [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/main-components/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
 - [Cœur STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) : le code du cœur, de `HardwareTimer` et d'`IWatchdog`

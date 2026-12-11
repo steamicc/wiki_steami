@@ -94,4 +94,4 @@ Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/premier-essai.md) et [en Arduino](../arduino/premier-essai.md).
-- [Écran](./ecran.md) : tous les blocs d'affichage.
+- [Écran](./ecran/index.md) : tous les blocs d'affichage.
