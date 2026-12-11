@@ -1167,7 +1167,7 @@ try {
             : Object.entries(markers).find(([marker]) => code.includes(marker))?.[1];
       }
       let advancedExample;
-      if (page.endsWith('/micropython/avance.md')) {
+      if (page.includes('/micropython/avance/')) {
         const markers = {
           'Appels du callback': 'advanced-timer',
           'Fronts descendants': 'advanced-pin-irq',

@@ -149,7 +149,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 - [Communication](./communication/index.md) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
 - [Stockage](./stockage.md) : garder des données dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
 - [Éditeurs et outils](./outils/index.md) : écrire un croquis et le téléverser avec l'Arduino IDE, PlatformIO ou un Codespace.
-- [Mémoire, timers et veille](./avance.md) : ce qui sert quand un croquis grossit.
+- [Mémoire, timers et veille](./avance/index.md) : ce qui sert quand un croquis grossit.
 - [Conventions API des drivers](./conventions.md) : les règles de nommage communes aux drivers, reprises de MicroPython.
 - [Développer les drivers](./contribuer.md) : modifier les drivers ou en écrire de nouveaux, avec PlatformIO.
 

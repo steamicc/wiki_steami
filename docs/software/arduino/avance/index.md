@@ -1,0 +1,59 @@
+---
+title: Mémoire, timers et veille
+sidebar_position: 13
+---
+
+import TOCInline from '@theme/TOCInline';
+import outils from '@site/outils-arduino.json';
+
+<!-- cspell:ignore newlib mallinfo malloc rodata lightsleep deepsleep delai asyncio -->
+
+# Mémoire, timers et veille
+
+Cette page rassemble ce qui sert quand un croquis grossit : la mémoire vive (RAM) et la mémoire libre, les timers et les interruptions, la durée d'un calcul, l'attente du processeur (`__WFI()`), le chien de garde et plusieurs tâches menées en même temps. La veille et l'horloge temps réel ne sont pas disponibles avec le cœur seul. Elle reprend, sujet par sujet, la page [Mémoire, timers et veille](../../micropython/avance/index.md) de MicroPython.
+
+Tout ce qui est décrit ici vient du code du cœur STM32duino {outils.stm32duino} (paquet **STM32 MCU based boards**, variante STeaMi), celui qu'installent l'Arduino IDE et PlatformIO pour la carte (voir [Programmer avec PlatformIO](../outils/platformio.md)). Les croquis n'utilisent que ce cœur et, pour l'écran, la température et les boutons, la bibliothèque STeaMi : ils tournent sur la V1a, la V1b et la V1c. Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](../capteurs/index.md#avant-de-commencer) sur la page Capteurs.
+
+Les croquis de cette page viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé. Chaque programme affiche ses messages dans le moniteur série, à 115200 bauds.
+
+Sur cette page :
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+## Mémoire
+
+La répartition de la RAM, la mesure de la mémoire libre avec `mallinfo()`, le code rangé dans la flash et les moyens d'économiser la mémoire. Voir [Mémoire](./memoire.md).
+
+## Timers et interruptions
+
+`HardwareTimer`, les interruptions de broche avec `attachInterrupt()` et les règles à suivre dans un callback. Voir [Timers et interruptions](./timers.md).
+
+## Aller plus vite : `native` et `viper`
+
+Sans objet en Arduino, où tout le croquis est déjà compilé en code machine ; mesurer la durée d'un calcul avec `micros()`. Voir [Aller plus vite : native et viper](./native-viper.md).
+
+## Économie d'énergie
+
+`__WFI()`, seul niveau d'attente du cœur, et les veilles qui demandent une bibliothèque en plus. Voir [Économie d'énergie](./energie.md).
+
+## Horloge temps réel (RTC)
+
+L'horloge temps réel n'est pas dans le cœur : compter l'heure avec `millis()`. Voir [Horloge temps réel (RTC)](./rtc.md).
+
+## Chien de garde (watchdog)
+
+Redémarrer la carte quand le croquis ne répond plus, avec `IWatchdog`. Voir [Chien de garde (watchdog)](./watchdog.md).
+
+## Plusieurs tâches à la fois avec `millis()`
+
+Mener plusieurs tâches dans `loop()` en regardant l'heure avec `millis()`. Voir [Plusieurs tâches à la fois avec millis()](./taches.md).
+
+## Voir aussi
+
+- La même page [en MicroPython](../../micropython/avance/index.md) et [en blocs](../../blocs/avance.md).
+- [Mémoire, timers et veille en MicroPython](../../micropython/avance/index.md) : la page jumelle
+- [Entrées et sorties](../io/index.md) : les boutons, la LED, les broches du connecteur edge
+- [Écran](../ecran/index.md) : `SteamiScreen` et la montre
+- [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/main-components/leds) : les broches utilisées par les exemples
+- [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
+- [Cœur STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) : le code du cœur, de `HardwareTimer` et d'`IWatchdog`

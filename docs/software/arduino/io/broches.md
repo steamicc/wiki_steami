@@ -39,7 +39,7 @@ Une broche du microcontrôleur fournit au plus quelques milliampères : une LED 
 
 <EssayerExemple id="io/entree-numerique" source="sample" />
 
-Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`attachInterrupt()`, voir [Mémoire, timers et veille](/docs/software/arduino/avance#attachinterrupt--interruption-sur-une-broche)).
+Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`attachInterrupt()`, voir [Timers et interruptions](/docs/software/arduino/avance/timers#attachinterrupt--interruption-sur-une-broche)).
 
 ## Entrée analogique
 

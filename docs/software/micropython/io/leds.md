@@ -47,7 +47,7 @@ Le programme suivant affiche les sept couleurs que donnent les trois canaux de l
 
 Les broches des LEDs ne sont reliées à aucun canal de timer du STM32WB55 : `machine.PWM` les refuse, et l'intensité de chaque canal ne se règle pas. Le firmware nomme aussi les trois canaux `LED1` (rouge), `LED2` (vert) et `LED3` (bleu) : ce sont les LEDs du module `pyb`, `pyb.LED(1)` à `pyb.LED(3)`, avec `on()`, `off()` et `toggle()`.
 
-Pour faire clignoter une LED pendant que le programme fait autre chose, utiliser un timer : voir l'exemple de [`machine.Timer`](/docs/software/micropython/avance#machinetimer).
+Pour faire clignoter une LED pendant que le programme fait autre chose, utiliser un timer : voir l'exemple de [`machine.Timer`](/docs/software/micropython/avance/timers#machinetimer).
 
 ## Allumer les LED une fois {#led-basic-toggle}
 

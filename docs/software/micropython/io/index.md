@@ -80,7 +80,7 @@ Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardw
 
 - La même page [en Arduino](/docs/software/arduino/io) et [en blocs](/docs/software/blocs/io).
 - [Premiers programmes](/docs/software/micropython/premiers-programmes) : la LED RGB, les boutons et le buzzer par leurs broches
-- [Mémoire, timers et veille](/docs/software/micropython/avance#timers-et-interruptions) : timers, interruptions de broche et règles des callbacks
+- [Timers et interruptions](/docs/software/micropython/avance/timers) : timers, interruptions de broche et règles des callbacks
 - [Écran](/docs/software/micropython/ecran) : afficher l'état des boutons ou une mesure
 - [Communication](/docs/software/micropython/communication) : bus I²C et SPI du connecteur edge, liaisons série
 - [Boutons](/docs/hardware/main-components/buttons-audio), [LEDs](/docs/hardware/main-components/leds) et [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : le câblage de la carte
