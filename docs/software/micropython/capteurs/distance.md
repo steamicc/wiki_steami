@@ -29,7 +29,7 @@ L'exemple affiche, deux fois par seconde, une jauge de 20 caractères suivie de 
 
 `is_near()` vaut `True` quand une cible est à moins de 100 mm ; `is_near(50)` change ce seuil, en millimètres. Il vaut `False` quand le capteur ne voit pas de cible ou ne répond pas. Comme pour `Distance`, chaque appel fait sa propre mesure : la valeur affichée et le mot `near` viennent de deux mesures.
 
-Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son pilote (voir [Lumière, couleur et gestes](./lumiere.md#avec-le-pilote-apds-9960)). L'exemple [`proximity.py`](../exemples/steami-board.md#proximity) est aussi décrit dans la section « Exemples à essayer ».
+Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son pilote (voir [Lumière, couleur et gestes](./lumiere.md#avec-le-pilote-apds-9960)). L'exemple [`proximity.py`](../exemples/steami-board/distance-lumiere/proximite.md) est aussi décrit dans la section « Exemples à essayer ».
 
 ## Avec le pilote VL53L1X
 

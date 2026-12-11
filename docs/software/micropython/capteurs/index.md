@@ -29,7 +29,7 @@ Ce qu'il faut savoir :
 - **Une valeur à la place d'une mesure absente.** Si la fonction manque, les lectures ne lèvent pas d'erreur : elles renvoient une valeur donnée sur chaque page par fonction, le plus souvent `nan` (_not a number_), qui s'affiche `nan`. `math.isnan(valeur)` permet de la reconnaître. Une fonction qui a échoué n'est pas réessayée avant le redémarrage du programme, sauf le microphone quand la mémoire a manqué (voir [Microphone](./microphone.md#la-mémoire-et-larrêt)).
 - **Des messages codés.** La bibliothèque affiche une fois chaque problème, sur une ligne qui commence par `[STeaMi]` et finit par un code : `E10` quand un composant ne répond pas, `E20` quand la fonction n'existe pas sur cette release. Ce sont les mêmes codes qu'en Arduino (voir [Les messages](../../arduino/carte.md#les-messages)).
 
-Pour aller plus loin, la bibliothèque fournit des exemples plus complets, rangés par composant. La page [Exemples à essayer](../exemples/index.md) les reprend un par un, avec un bouton pour les lancer sur la carte. Les exemples des classes par fonction sont dans [Exemples STEAMI](../exemples/steami-board.md).
+Pour aller plus loin, la bibliothèque fournit des exemples plus complets, rangés par composant. La page [Exemples à essayer](../exemples/index.md) les reprend un par un, avec un bouton pour les lancer sur la carte. Les exemples des classes par fonction sont dans [Exemples STEAMI](../exemples/steami-board/index.md).
 
 ## Quel composant répond selon la release
 

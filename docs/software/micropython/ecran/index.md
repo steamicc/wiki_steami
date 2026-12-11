@@ -16,7 +16,7 @@ L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte
 
 Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Installer MicroPython, si la carte le demande](../premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
 
-Les exemples de la bibliothèque `steami_screen` sont expliqués un par un sur la page [Exemples STEAMI_SCREEN](../exemples/steami-screen.md), avec un bouton pour les essayer sur la carte.
+Les exemples de la bibliothèque `steami_screen` sont expliqués un par un sur la page [Exemples STEAMI_SCREEN](../exemples/steami-board/ecran/index.md), avec un bouton pour les essayer sur la carte.
 
 Sur cette page :
 
@@ -106,6 +106,6 @@ L'image fait 8 192 octets (deux pixels par octet), envoyés sur le bus SPI à 10
 - La même page [en Arduino](../../arduino/ecran/index.md) et [en blocs](../../blocs/ecran/index.md).
 - [Premier essai pas à pas](../premier-essai.md) : le bouton **Essayer sur la carte**.
 - [Écran en Arduino](../../arduino/ecran/index.md) : les mêmes widgets avec `SteamiScreen`, et la [correspondance entre MicroPython et Arduino](../../arduino/ecran/index.md#de-micropython-à-arduino).
-- [Exemples STEAMI_SCREEN](../exemples/steami-screen.md) : les exemples de `steami_screen`, expliqués un par un.
+- [Exemples STEAMI_SCREEN](../exemples/steami-board/ecran/index.md) : les exemples de `steami_screen`, expliqués un par un.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.
 - [README de `steami_screen`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/README.md) : la référence complète de l'interface, en anglais.

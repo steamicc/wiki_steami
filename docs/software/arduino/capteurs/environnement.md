@@ -39,7 +39,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 ```
 
-Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board.md#dewpoint), qui le présente en détail.
+Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](../exemples/steami-board/environnement/point-de-rosee.md), qui le présente en détail.
 
 Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide. `dewPoint()` de `SteamiHumidity` le calcule en °C, avec la formule de Magnus, la même sur les trois releases, à partir d'une mesure de l'humidité et de la température de `SteamiTemperature`, calibration `tc` comprise.
 

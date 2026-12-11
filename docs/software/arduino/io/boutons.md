@@ -33,7 +33,7 @@ Si l'extenseur du D-PAD ne répond pas, `begin()` renvoie `false` avec le messag
 
 Un contact mécanique rebondit : pendant quelques millisecondes, il s'ouvre et se ferme plusieurs fois. La bibliothèque prend un changement tout de suite, puis ignore les rebonds des 20 ms qui suivent, si bien qu'un appui ne compte qu'une fois.
 
-L'exemple [**STeaMi → STEAMI_BOARD → Buttons**](/docs/software/arduino/exemples/steami-board#buttons) affiche chaque appui et chaque relâchement des sept boutons.
+L'exemple [**STeaMi → STEAMI_BOARD → Buttons**](/docs/software/arduino/exemples/steami-board/entrees-sorties/boutons) affiche chaque appui et chaque relâchement des sept boutons.
 
 ## Attendre un appui
 

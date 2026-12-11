@@ -22,7 +22,7 @@ Sur cette page :
 
 ## Le niveau sonore
 
-Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exemples/steami-board.md#microphone)) : il affiche le niveau sonore cinq fois par seconde.
+Ce programme vient des exemples de la couche `steami` ([`microphone.py`](../exemples/steami-board/batterie-son/microphone.md)) : il affiche le niveau sonore cinq fois par seconde.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/microphone.py
 

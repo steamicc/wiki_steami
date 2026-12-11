@@ -61,7 +61,7 @@ Les fonctions de dessin, en pixels réels :
 
 La couleur est facultative : blanc par défaut. L'écran est rond : les coins de l'image ne s'affichent pas.
 
-L'exemple [drawing_demo.py](../exemples/steami-screen.md#drawing) dessine la même scène que l'exemple Arduino Drawing, placée à partir de `center` et de `radius` : le bord de l'écran, deux arcs de jauge (`arc()`), un texte accentué, des rectangles, un disque, un triangle plein (`triangle()`) et un segment. La console affiche toutes les deux secondes la durée de `show()`.
+L'exemple [drawing_demo.py](../exemples/steami-board/ecran/formes.md) dessine la même scène que l'exemple Arduino Drawing, placée à partir de `center` et de `radius` : le bord de l'écran, deux arcs de jauge (`arc()`), un texte accentué, des rectangles, un disque, un triangle plein (`triangle()`) et un segment. La console affiche toutes les deux secondes la durée de `show()`.
 
 ## Le texte
 

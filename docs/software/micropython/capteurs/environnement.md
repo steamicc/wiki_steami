@@ -37,7 +37,7 @@ Le point de rosée est la température à laquelle il faudrait refroidir l'air p
 
 `dew_point()` renvoie `nan` quand l'humidité ou la température manque ; un capteur de température absent est signalé sous le nom `Temperature`.
 
-L'exemple [`humidity.py`](../exemples/steami-board.md#humidity) écrit au démarrage `Humidity sensor:` suivi du nom de la puce (`BME280` sur une V1c, `WSEN-HIDS` sur une V1a ou une V1b), ou `No humidity sensor:` suivi de la cause. Il affiche ensuite chaque seconde l'humidité relative et le point de rosée, par exemple `45.2 %RH, dew point 11.3 C` ; quand le point de rosée n'est pas calculable, seule l'humidité s'affiche, et rien ne s'affiche tant que l'humidité manque.
+L'exemple [`humidity.py`](../exemples/steami-board/environnement/humidite.md) écrit au démarrage `Humidity sensor:` suivi du nom de la puce (`BME280` sur une V1c, `WSEN-HIDS` sur une V1a ou une V1b), ou `No humidity sensor:` suivi de la cause. Il affiche ensuite chaque seconde l'humidité relative et le point de rosée, par exemple `45.2 %RH, dew point 11.3 C` ; quand le point de rosée n'est pas calculable, seule l'humidité s'affiche, et rien ne s'affiche tant que l'humidité manque.
 
 ## Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS
 

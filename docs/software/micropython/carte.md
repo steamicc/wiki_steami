@@ -11,7 +11,7 @@ Ce programme de la bibliothèque affiche la release reconnue, d'où vient la ré
 
 ```
 
-Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board.md#boardinfo).
+Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board/carte/reconnaitre-la-carte.md).
 
 La release est cherchée une seule fois, dans cet ordre :
 

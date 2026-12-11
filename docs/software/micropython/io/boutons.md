@@ -36,7 +36,7 @@ Le premier nombre est le nombre d'appuis arrivés depuis le tour de boucle préc
 
 Si l'expandeur ne répond pas, `begin()` renvoie `False` et le programme affiche `D-pad unavailable:` suivi de la raison (`error()`) : A, B et MENU marchent quand même, et les flèches restent lues relâchées. Les appuis comptent à partir du premier appel qui lit les boutons (`is_pressed()`, `was_pressed()`, `get_presses()`…), pas à partir de `begin()` : un appui fait avant cet appel, ou un bouton déjà enfoncé à ce moment, ne compte pas.
 
-L'exemple est détaillé dans [Exemples STEAMI](/docs/software/micropython/exemples/steami-board#buttons).
+L'exemple est détaillé dans [Exemples STEAMI](/docs/software/micropython/exemples/steami-board/entrees-sorties/boutons).
 
 ## Les méthodes
 
@@ -76,7 +76,7 @@ Ce programme lit les boutons une seule fois par seconde. Pendant chaque seconde,
 
 **Dossier** : <LienSample id="io/appuis-boucle-lente" />.
 
-Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : une boucle qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme l'exemple [`buttons.py`](/docs/software/micropython/exemples/steami-board#buttons).
+Chaque ligne donne tous les appuis sur A de la seconde écoulée, mais au plus un appui sur UP : une boucle qui doit compter les appuis rapides sur une flèche lit les boutons souvent, toutes les 5 ms par exemple, comme l'exemple [`buttons.py`](/docs/software/micropython/exemples/steami-board/entrees-sorties/boutons).
 
 Avec plusieurs objets `Buttons` dans un même programme, les appuis brefs faits entre deux appels vont à celui qui a été démarré ou appelé en dernier. Un seul objet suffit, partagé par tout le programme.
 

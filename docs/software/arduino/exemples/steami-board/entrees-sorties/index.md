@@ -1,0 +1,12 @@
+---
+title: 'Entrées et sorties'
+sidebar_position: 5
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# Entrées et sorties
+
+Les exemples de ce groupe montrent les boutons, la LED RGB et les pads, avec les classes `SteamiButtons`, `SteamiLed`, `SteamiPad`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../un-programme/index.md)). Les mêmes exemples [en MicroPython](../../../../micropython/exemples/steami-board/entrees-sorties/index.md).
+
+<DocCardList />
