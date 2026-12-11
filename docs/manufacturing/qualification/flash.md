@@ -5,7 +5,7 @@ sidebar_position: 8
 
 # 14. Flash W25Q64
 
-**Ce que le test vérifie** : la mémoire flash externe W25Q64 (8 Mo), reliée au STM32F103 par SPI, s'écrit, se relit et s'efface. Le STM32WB55 n'y accède pas directement : il passe par le pont I2C du DAPLink (adresse 0x3B), qui range les données dans le fichier que l'ordinateur voit sur le lecteur **STEAMI** (voir [Flash W25Q64](/docs/hardware/main-components/w25q64) et [DAPLink : Protocole I2C](/docs/software/daplink#protocole-i2c)). Le même pont donne accès à la config zone du STM32F103, testée avec la flash.
+**Ce que le test vérifie** : la mémoire flash externe W25Q64 (8 Mo), reliée au STM32F103 par SPI, s'écrit, se relit et s'efface. Le STM32WB55 n'y accède pas directement : il passe par le pont I2C du DAPLink (adresse 0x3B), qui range les données dans le fichier que l'ordinateur voit sur le lecteur **STEAMI** (voir [Flash W25Q64](/docs/hardware/main-components/w25q64) et [DAPLink : Protocole I2C](/docs/software/reference/daplink#protocole-i2c)). Le même pont donne accès à la config zone du STM32F103, testée avec la flash.
 
 **Lancer** : trois scénarios automatiques.
 

@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/daplink), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
+Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)),.
 
@@ -72,7 +72,7 @@ Les autres messages possibles :
 
 - `DAPLink bridge not found (WHO_AM_I 0x00, expected 0x4C).` : le STM32F103 n'a pas répondu sur le bus I²C, ou pas avec l'identifiant attendu, qui s'affiche à la place de `0x00`. Le programme s'arrête là ;
 - `Filename:    (no name set)` : le fichier n'a jamais reçu de nom ;
-- `Config zone: no (older firmware, reads may fail)` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test. Un tel firmware refuse en général aussi la lecture du fichier, et la dernière ligne devient `Length:      (read failed: this firmware cannot read the file)`. Le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware).
+- `Config zone: no (older firmware, reads may fail)` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test. Un tel firmware refuse en général aussi la lecture du fichier, et la dernière ligne devient `Length:      (read failed: this firmware cannot read the file)`. Le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware).
 
 ```cpp file=.external/arduino-steami/examples/DAPLINK_FLASH/flash_info/flash_info.ino
 
@@ -108,7 +108,7 @@ Ensuite, `loop()` fabrique une ligne `secondes,valeur` avec `snprintf()` : `mill
 
 À chaque démarrage, le compteur de secondes repart de 0, mais aucun nouvel en-tête n'est écrit : dans le fichier, une nouvelle série se reconnaît à ce retour à 0. L'exemple n'efface jamais le fichier. Tant qu'il reste sur la carte, chaque mise sous tension ajoute des lignes ; à environ une dizaine d'octets toutes les 10 secondes, il faudrait plusieurs mois de fonctionnement continu pour remplir la mémoire. Pour repartir d'un fichier vide, un programme doit appeler `flash.clearFlash()` (voir [Fichier sur le disque USB](../stockage.md#fichier-sur-le-disque-usb)) : l'exemple [gated_clear_flash](#gated_clear_flash) le fait après confirmation.
 
-**Avec un ancien firmware DAPLink** : le driver demande chaque secteur par un numéro sur deux octets, que les anciens firmwares refusent (ils attendent un seul octet). Avec un tel firmware, `read()` renvoie 0 : la console affiche `Current content (first 0 bytes):` à chaque démarrage, et l'exemple réécrit l'en-tête `seconds,light` dans le fichier à chaque fois. La page [Stockage](../stockage.md#fichier-sur-le-disque-usb) indique la version de firmware nécessaire, et la page [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware) comment le mettre à jour.
+**Avec un ancien firmware DAPLink** : le driver demande chaque secteur par un numéro sur deux octets, que les anciens firmwares refusent (ils attendent un seul octet). Avec un tel firmware, `read()` renvoie 0 : la console affiche `Current content (first 0 bytes):` à chaque démarrage, et l'exemple réécrit l'en-tête `seconds,light` dans le fichier à chaque fois. La page [Stockage](../stockage.md#fichier-sur-le-disque-usb) indique la version de firmware nécessaire, et la page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) comment le mettre à jour.
 
 :::info Le fichier du relevé sur le lecteur STEAMI
 
@@ -157,7 +157,7 @@ L'affichage du contenu prend du temps : environ 0,2 seconde par bloc de 256 octe
 Les autres messages possibles :
 
 - `File: (no name set)` : le fichier n'a pas encore de nom ; le programme l'appellera **NOTES.TXT** avant d'y ajouter la première ligne ;
-- `Read failed (DAPLink firmware older than March 2026?).` puis `Typing lines is disabled.` : le DAPLink a refusé la lecture du fichier, en général parce que son firmware est trop ancien ; le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware). Le programme s'arrête sans rien écrire ;
+- `Read failed (DAPLink firmware older than March 2026?).` puis `Typing lines is disabled.` : le DAPLink a refusé la lecture du fichier, en général parce que son firmware est trop ancien ; le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware). Le programme s'arrête sans rien écrire ;
 - `(stopped after 16384 bytes: the end of the file was not reached)` puis `Typing lines is disabled.` : le fichier dépasse 16 Ko. Le programme n'en connaît pas la fin, ne pourrait pas retrouver les octets ajoutés pour les relire, et s'arrête sans rien écrire ;
 - `Only 3 of 7 bytes appended (flash full, or a 0xFF byte).` : le DAPLink n'a accepté qu'une partie de la ligne, par exemple parce que le fichier est plein. Si une partie a été écrite, elle est relue comme une ligne complète ;
 - `Read back failed.` : la relecture a échoué, mais la ligne a été ajoutée ;
@@ -210,7 +210,7 @@ Le programme s'arrête plus tôt dans ces cas :
 
 - `DAPLink bridge not found.` : le STM32F103 n'a pas répondu sur le bus I²C ; rien n'est modifié ;
 - `Could not name the file.` : le nouveau nom n'a pas été enregistré ; le programme s'arrête avant d'effacer ;
-- `Erase failed: the file does not read empty.` : après l'effacement, le premier secteur du fichier n'est pas vide, ou n'a pas pu être relu. Avec un firmware DAPLink trop ancien pour relire le fichier, ce message s'affiche à chaque fois, même quand le fichier a été renommé et effacé ; le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware) ;
+- `Erase failed: the file does not read empty.` : après l'effacement, le premier secteur du fichier n'est pas vide, ou n'a pas pu être relu. Avec un firmware DAPLink trop ancien pour relire le fichier, ce message s'affiche à chaque fois, même quand le fichier a été renommé et effacé ; le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) ;
 - `Write failed (flash full?).` : le DAPLink a refusé une partie d'une ligne.
 
 ```cpp file=.external/arduino-steami/examples/DAPLINK_FLASH/write_csv/write_csv.ino
@@ -292,7 +292,7 @@ Dans les deux cas, le programme écrit ensuite `Restart the board to run this sk
 Le programme s'arrête sans rien effacer ni demander dans ces cas :
 
 - `The file is already empty: nothing to erase.` : le fichier est vide ;
-- `Read failed: the file cannot be checked, nothing is erased.` : le DAPLink a refusé la lecture du fichier, en général parce que son firmware est trop ancien ; le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware) ;
+- `Read failed: the file cannot be checked, nothing is erased.` : le DAPLink a refusé la lecture du fichier, en général parce que son firmware est trop ancien ; le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) ;
 - `DAPLink bridge not found.` : le STM32F103 n'a pas répondu sur le bus I²C.
 
 Si l'effacement échoue, le programme écrit `Erase failed: the file does not read empty`, suivi de la durée : le premier secteur du fichier n'est pas vide, ou n'a pas pu être relu.

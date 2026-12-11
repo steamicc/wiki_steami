@@ -22,7 +22,7 @@ Pour échanger un nom et une valeur entre cartes, sans connexion, la bibliothèq
 
 ## La pile radio
 
-La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile radio installée à part. Sans elle, l'activation du Bluetooth échoue. Installer la pile **BLE HCI Layer** et vérifier la version installée avec `stm.rfcore_fw_version(1)` : voir [Pile radio Bluetooth](/docs/software/pile-radio). Changer de firmware MicroPython ou [installer MicroPython depuis le wiki](/docs/software/micropython/premier-essai#3-installer-micropython-si-la-carte-le-demande) n'efface pas la pile radio.
+La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile radio installée à part. Sans elle, l'activation du Bluetooth échoue. Installer la pile **BLE HCI Layer** et vérifier la version installée avec `stm.rfcore_fw_version(1)` : voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio). Changer de firmware MicroPython ou [installer MicroPython depuis le wiki](/docs/software/micropython/premier-essai#3-installer-micropython-si-la-carte-le-demande) n'efface pas la pile radio.
 
 ## Bluetooth entre cartes {#bluetooth-entre-cartes}
 

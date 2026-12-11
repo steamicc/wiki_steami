@@ -14,7 +14,7 @@ Ce premier programme affiche la température sur l'écran de la carte et l'écri
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
 - un ordinateur avec **Chrome** ou **Edge**, et la page [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Avec un autre navigateur, voir [Sans Chrome ni Edge](#sans-chrome-ni-edge).
 
-Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
+Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../preparer/linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
 ## 1. Brancher la carte
 
@@ -83,7 +83,7 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 
 ## En cas de problème
 
-- **Le navigateur ne propose aucun appareil** : vérifier le câble (certains ne font que charger) et le navigateur (Chrome ou Edge). Sous Linux, voir [Linux : règles udev](../linux-udev.md).
+- **Le navigateur ne propose aucun appareil** : vérifier le câble (certains ne font que charger) et le navigateur (Chrome ou Edge). Sous Linux, voir [Linux : règles udev](../preparer/linux-udev.md).
 - **La console dit que la carte ne répond pas** : un autre logiciel (Thonny, mpremote, un autre onglet) utilise peut-être déjà la carte. Le fermer, appuyer sur le bouton Reset de la carte et recommencer.
 - **Rien ne change sur l'écran** : vérifier que le programme contient **actualiser l'écran** après les blocs qui dessinent.
 

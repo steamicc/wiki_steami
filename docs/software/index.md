@@ -108,14 +108,13 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 ## Préparer la carte et l'ordinateur
 
 - [Premiers pas avec mpremote](./micropython/outils/getting-started.md) : brancher la carte, installer mpremote et lancer un premier programme MicroPython.
-- [Interface USB (DAPLink)](./daplink.md) : le firmware qui relie l'ordinateur à la carte, avec son disque USB, sa zone de configuration et sa mise à jour.
-- [Pile radio Bluetooth](./pile-radio.md) : l'installer une fois sur la carte, sans quoi le Bluetooth ne démarre pas.
-- [Linux : accès à la carte](./linux-udev.md) : la règle udev qui permet au navigateur d'ouvrir la carte.
+- [Préparer et dépanner](./preparer/index.md) : la pile radio Bluetooth, la mise à jour de l'interface USB, l'accès à la carte sous Linux, et une page [Dépannage](./preparer/depannage.md) classée par symptôme.
 
-## Comparer les langages
+## Référence
 
-- [Compatibilité par composant](./compatibility.md) : le support de chaque composant de la carte en MicroPython et en Arduino.
-- [CODAL et MakeCode](./codal/index.md) : les anciens environnements, qui ne sont plus suivis, gardés pour l'historique.
+- [Compatibilité par composant](./reference/compatibility.md) : le support de chaque composant de la carte en blocs, en MicroPython et en Arduino.
+- [Interface USB (DAPLink)](./reference/daplink.md) : le firmware qui relie l'ordinateur à la carte, son protocole I2C et son API.
+- [CODAL et MakeCode](./reference/codal.md) : les anciens environnements, qui ne sont plus suivis, gardés pour l'historique.
 
 ## Ressources
 

@@ -33,7 +33,7 @@ Depuis un clone de micropython-steami-lib, le script [`deploy_usb.py`](https://g
 
 <CodeBlock language="bash">{`python3 scripts/deploy_usb.py ${fichier}`}</CodeBlock>
 
-L'effacement et l'écriture de la flash du STM32WB55 n'effacent pas la pile radio du second cœur (voir [Pile radio Bluetooth](/docs/software/pile-radio)).
+L'effacement et l'écriture de la flash du STM32WB55 n'effacent pas la pile radio du second cœur (voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio)).
 
 ## Résultat attendu
 

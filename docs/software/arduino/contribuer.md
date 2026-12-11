@@ -98,7 +98,7 @@ pio device monitor -b 115200
 
 ### `Error: unable to find CMSIS-DAP device` sous Linux
 
-Les règles `udev` installées par défaut ne donnent pas accès à l'interface utilisée par OpenOCD. Les règles à installer sont sur la page [Linux : accès à la carte](../linux-udev.md) ; le repli sur pyOCD est décrit dans la section [Troubleshooting uploads](https://github.com/steamicc/arduino-steami-lib#troubleshooting-uploads) du README du dépôt.
+Les règles `udev` installées par défaut ne donnent pas accès à l'interface utilisée par OpenOCD. Les règles à installer sont sur la page [Linux : accès à la carte](../preparer/linux-udev.md) ; le repli sur pyOCD est décrit dans la section [Troubleshooting uploads](https://github.com/steamicc/arduino-steami-lib#troubleshooting-uploads) du README du dépôt.
 
 ### La carte n'est pas détectée
 

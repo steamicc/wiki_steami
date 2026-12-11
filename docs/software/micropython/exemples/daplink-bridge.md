@@ -14,7 +14,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/daplink#protocole-i2c), avec l'API complète du pont ([DaplinkBridge](/docs/software/daplink#daplinkbridge)), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
+Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink#protocole-i2c), avec l'API complète du pont ([DaplinkBridge](/docs/software/reference/daplink#daplinkbridge)), le STM32F103 sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples interrogent le pont DAPLink par ce bus. Leur fonctionnement sur V1a et V1b reste à vérifier.
 
@@ -32,7 +32,7 @@ Ces exemples sont ceux de la bibliothèque [micropython-steami-lib](https://gith
 - `firmware_version()` lit la version du firmware DAPLink avec la commande GET_VERSION (0x02). Elle renvoie un tuple de deux entiers, `(release, date)` : le numéro N de la release `AAAA-MM-JJ.N` et la date `AAAAMMJJ`. Un firmware compilé localement donne `(0, 0)`. Elle renvoie `None` quand la version est inconnue.
 - `firmware_release_name()` renvoie le nom de la release, par exemple `"2026-11-29.5"`, `"dev"` pour un firmware compilé localement, ou `None` dans les cas où `firmware_version()` renvoie `None`.
 
-La commande GET_VERSION existe depuis la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5) du DAPLink. Un firmware plus ancien l'ignore, et la lecture qui suit retient alors le bus I²C jusqu'à 500 ms. Le driver ne l'envoie donc qu'à un firmware qui l'annonce : il lit d'abord le registre d'état, et ne continue que si ce registre arrive sans erreur, avec le bit BUSY à 0 et le bit VERSION (bit 0) à 1. Si BUSY vaut 1, il relit le registre toutes les 5 ms, pendant 500 ms au plus. Il vérifie ensuite que la réponse de 12 octets commence par la marque `STM1` (voir [Commande GET_VERSION](/docs/software/daplink#commande-get_version)). Un résultat connu est gardé en mémoire, la version comme l'absence de la commande : le bus n'est lu qu'au premier appel. Un DAPLink qui n'a pas répondu est interrogé de nouveau à l'appel suivant.
+La commande GET_VERSION existe depuis la release [2026-11-29.5](https://github.com/steamicc/DAPLink/releases/tag/2026-11-29.5) du DAPLink. Un firmware plus ancien l'ignore, et la lecture qui suit retient alors le bus I²C jusqu'à 500 ms. Le driver ne l'envoie donc qu'à un firmware qui l'annonce : il lit d'abord le registre d'état, et ne continue que si ce registre arrive sans erreur, avec le bit BUSY à 0 et le bit VERSION (bit 0) à 1. Si BUSY vaut 1, il relit le registre toutes les 5 ms, pendant 500 ms au plus. Il vérifie ensuite que la réponse de 12 octets commence par la marque `STM1` (voir [Commande GET_VERSION](/docs/software/reference/daplink#commande-get_version)). Un résultat connu est gardé en mémoire, la version comme l'absence de la commande : le bus n'est lu qu'au premier appel. Un DAPLink qui n'a pas répondu est interrogé de nouveau à l'appel suivant.
 
 ## bridge_info.py {#bridge_info}
 
@@ -53,7 +53,7 @@ Les autres messages possibles :
 
 - `DAPLink bridge not found (WHO_AM_I no answer, expected 0x4C).` : le STM32F103 n'a pas répondu sur le bus I²C. S'il répond avec un autre identifiant, celui-ci s'affiche à la place de `no answer`, par exemple `0x00`. Le programme s'arrête là ;
 - `Busy:        (no answer)` ou `Error:       (no answer)` : le DAPLink n'a pas répondu à la lecture de ce registre. Le programme continue ;
-- `Config zone: no (older firmware: update DAPLink to use it)` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test ; le programme s'arrête là. Le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware) ;
+- `Config zone: no (older firmware: update DAPLink to use it)` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test ; le programme s'arrête là. Le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) ;
 - `Stored:      0 bytes (empty zone)` : la zone est vide, son premier octet vaut `0xFF` ;
 - `Stored:      read failed (…)` : la lecture de la zone a levé `OSError`, dont le message s'affiche entre les parenthèses. Le programme s'arrête là.
 
@@ -89,7 +89,7 @@ I2C version command (GET_VERSION), or the bridge did not answer.
 Update the DAPLink firmware to read its release here.
 ```
 
-Ces trois lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. Contrairement à [bridge_info.py](#bridge_info), le programme ne vérifie pas l'identifiant du STM32F103 : s'il ne répond pas du tout sur le bus I²C, ce sont aussi ces trois lignes qui s'affichent. La page [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour.
+Ces trois lignes s'affichent aussi quand le DAPLink ne répond pas sur le bus pendant la lecture, reste occupé plus de 500 ms ou que sa réponse n'a pas la marque `STM1`. Contrairement à [bridge_info.py](#bridge_info), le programme ne vérifie pas l'identifiant du STM32F103 : s'il ne répond pas du tout sur le bus I²C, ce sont aussi ces trois lignes qui s'affichent. La page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) explique comment mettre le firmware à jour.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_bridge/examples/firmware_version.py
 

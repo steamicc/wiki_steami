@@ -23,7 +23,7 @@ Deux façons de s'en servir :
 
 ## La pile radio
 
-La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile radio installée à part. Sans elle, le Bluetooth ne démarre pas : `BLE.begin()` renvoie `0`. Dans ce cas, vérifier la pile et l'installer au besoin : voir [Pile radio Bluetooth](/docs/software/pile-radio). Téléverser un croquis n'efface pas la pile radio.
+La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile radio installée à part. Sans elle, le Bluetooth ne démarre pas : `BLE.begin()` renvoie `0`. Dans ce cas, vérifier la pile et l'installer au besoin : voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio). Téléverser un croquis n'efface pas la pile radio.
 
 ## Bluetooth entre cartes {#bluetooth-entre-cartes}
 

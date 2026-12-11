@@ -25,7 +25,7 @@ Une carte qui sort de l'assemblage n'a aucun programme : ni DAPLink sur le STM32
 
 Elle vise la série de 400 cartes **V1c** (indice C1, voir [Révisions](/docs/hardware/revisions#releases-et-indices-du-schéma)), seule release en cours de diffusion. Les mêmes étapes valent pour une V1a ou une V1b ; les tests qui diffèrent sont présentés par release.
 
-Elle s'adresse à la personne qui prépare les cartes, et à celle qui doit remettre en état une carte dont le DAPLink ne démarre plus. Pour un utilisateur qui veut seulement mettre à jour sa carte, les pages [Interface USB (DAPLink)](/docs/software/daplink#mise-à-jour-du-firmware), [Pile radio Bluetooth](/docs/software/pile-radio) et [Premier essai pas à pas](/docs/software/micropython/premier-essai) suffisent.
+Elle s'adresse à la personne qui prépare les cartes, et à celle qui doit remettre en état une carte dont le DAPLink ne démarre plus. Pour un utilisateur qui veut seulement mettre à jour sa carte, les pages [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware), [Pile radio Bluetooth](/docs/software/preparer/pile-radio) et [Premier essai pas à pas](/docs/software/micropython/premier-essai) suffisent.
 
 Sur cette page :
 
@@ -33,7 +33,7 @@ Sur cette page :
 
 :::caution État de la procédure
 
-Cette procédure est rassemblée à partir des dépôts [DAPLink](https://github.com/steamicc/DAPLink/tree/release_letssteam), [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) et [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et des pages du wiki. Elle n'a pas encore été déroulée en entier sur une V1c de série. Seule l'installation de la pile radio a été vérifiée sur une V1c (voir [Pile radio Bluetooth](/docs/software/pile-radio#installer-la-pile)). Les points qu'aucune source ne règle encore sont signalés « à définir » dans chaque page.
+Cette procédure est rassemblée à partir des dépôts [DAPLink](https://github.com/steamicc/DAPLink/tree/release_letssteam), [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) et [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et des pages du wiki. Elle n'a pas encore été déroulée en entier sur une V1c de série. Seule l'installation de la pile radio a été vérifiée sur une V1c (voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio#installer-la-pile)). Les points qu'aucune source ne règle encore sont signalés « à définir » dans chaque page.
 
 :::
 
@@ -122,8 +122,8 @@ Les versions sont celles que le wiki épingle dans les fichiers [`daplink.json`]
 
 ## Voir aussi
 
-- [Interface USB (DAPLink)](/docs/software/daplink) : firmware d'interface, config zone, mise à jour
-- [Pile radio Bluetooth](/docs/software/pile-radio) : choix et installation de la pile
+- [Interface USB (DAPLink)](/docs/software/reference/daplink) : firmware d'interface, config zone, mise à jour
+- [Pile radio Bluetooth](/docs/software/preparer/pile-radio) : choix et installation de la pile
 - [STM32F103 : Chaîne de démarrage](/docs/hardware/main-components/stm32f103#chaîne-de-démarrage)
 - [Points de test](/docs/hardware/pin-mapping/test-points)
 - [Tests de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/TESTING.md)

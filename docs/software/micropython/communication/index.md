@@ -80,7 +80,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 ## Voir aussi
 
 - La même page [en Arduino](/docs/software/arduino/communication) et [en blocs](/docs/software/blocs/communication).
-- [Pile radio Bluetooth](/docs/software/pile-radio) : installer et vérifier la pile du second cœur
+- [Pile radio Bluetooth](/docs/software/preparer/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/micropython/exemples/ble) : les exemples Bluetooth de la bibliothèque
 - [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran

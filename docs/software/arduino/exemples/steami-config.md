@@ -8,15 +8,15 @@ import TOCInline from '@theme/TOCInline';
 
 # Exemples STEAMI_CONFIG : zone de configuration du DAPLink
 
-La STeaMi a deux microcontrôleurs : le STM32WB55, qui exécute les programmes, et le STM32F103, qui exécute le firmware [DAPLink](/docs/software/daplink) et gère la liaison USB avec l'ordinateur. Le firmware DAPLink réserve dans la mémoire flash du STM32F103 une **zone de configuration** de 1 Ko, qui garde des informations propres à chaque carte : son code de révision, son nom et les calibrations de ses capteurs. Ces informations y sont écrites sous forme de texte JSON, et le programme de la carte les lit par le bus I²C interne.
+La STeaMi a deux microcontrôleurs : le STM32WB55, qui exécute les programmes, et le STM32F103, qui exécute le firmware [DAPLink](/docs/software/reference/daplink) et gère la liaison USB avec l'ordinateur. Le firmware DAPLink réserve dans la mémoire flash du STM32F103 une **zone de configuration** de 1 Ko, qui garde des informations propres à chaque carte : son code de révision, son nom et les calibrations de ses capteurs. Ces informations y sont écrites sous forme de texte JSON, et le programme de la carte les lit par le bus I²C interne.
 
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne change pas quand un nouveau programme est téléversé, MicroPython compris. Le STM32F103 est présenté sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103), et la façon dont sa mémoire flash est découpée, sur la page [Interface USB (DAPLink)](/docs/software/daplink#architecture-flash-f103).
+Comme la zone se trouve dans le STM32F103, et non dans le STM32WB55, elle ne change pas quand un nouveau programme est téléversé, MicroPython compris. Le STM32F103 est présenté sur la page [STM32F103CBT6, microcontrôleur interface](/docs/hardware/main-components/stm32f103), et la façon dont sa mémoire flash est découpée, sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink#architecture-flash-f103).
 
-Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples accèdent à la zone de configuration par ce bus. Leur fonctionnement sur V1a reste à vérifier. Sur une carte où le STM32F103 ne répond pas sur ce bus, chaque exemple écrit `DAPLink bridge not detected.` La zone de configuration, elle, dépend de la version du firmware DAPLink : les firmwares plus anciens n'en ont pas, et il faut alors [mettre à jour le firmware](/docs/software/daplink#mise-à-jour-du-firmware). Une zone présente ne contient pas forcément tous les champs : d'après la page [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version), les cartes déjà distribuées n'ont pas encore de code de révision.
+Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Les exemples accèdent à la zone de configuration par ce bus. Leur fonctionnement sur V1a reste à vérifier. Sur une carte où le STM32F103 ne répond pas sur ce bus, chaque exemple écrit `DAPLink bridge not detected.` La zone de configuration, elle, dépend de la version du firmware DAPLink : les firmwares plus anciens n'en ont pas, et il faut alors [mettre à jour le firmware](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware). Une zone présente ne contient pas forcément tous les champs : d'après la page [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version), les cartes déjà distribuées n'ont pas encore de code de révision.
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_CONFIG** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La bibliothèque se sert elle-même de cette zone : elle y lit le code de révision pour reconnaître la carte (voir [Comment la carte est reconnue](../carte.md#comment-la-carte-est-reconnue)), et les classes par fonction y prennent les calibrations de leurs capteurs (voir [Calibrations](../carte.md#calibrations)). Ici, les exemples accèdent à la zone directement : avec le driver `SteamiConfig`, ou, pour erase_config, avec le seul driver du pont.
 
@@ -115,7 +115,7 @@ Avec une zone vide, chaque champ affiche `(not set)`. Le programme ne fait plus 
 Si la carte ne peut pas être lue, une seule ligne s'affiche, à la place des autres :
 
 - `DAPLink bridge not detected.` : le STM32F103 n'a pas répondu sur le bus I²C, ou pas avec l'identifiant attendu ;
-- `This board's DAPLink firmware has no config zone: update it.` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test de `config.begin()` ; le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware) ;
+- `This board's DAPLink firmware has no config zone: update it.` : le firmware DAPLink n'a pas de zone de configuration, ou n'a pas répondu clairement au test de `config.begin()` ; le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) ;
 - `The config zone does not hold valid JSON.` : la zone contient un texte que le driver ne sait pas décoder.
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_CONFIG/show_config/show_config.ino
@@ -465,7 +465,7 @@ Le programme s'arrête sans rien effacer dans ces cas, et le message remplace la
 
 - `Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).` : `Steami.begin()` n'a pas reconnu la carte ;
 - `DAPLink bridge not detected.` : le STM32F103 n'a pas répondu sur le bus I²C ;
-- `No config zone: update the DAPLink firmware of the board.`, après la ligne de titre : le firmware DAPLink n'a pas de zone de configuration ; le [mettre à jour](/docs/software/daplink#mise-à-jour-du-firmware).
+- `No config zone: update the DAPLink firmware of the board.`, après la ligne de titre : le firmware DAPLink n'a pas de zone de configuration ; le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware).
 
 Si l'effacement échoue sur le bus I²C, le programme écrit `The erase failed: the zone may be partly erased.` puis `Run this sketch again.` : appuyer sur Reset et confirmer de nouveau avec **A**.
 

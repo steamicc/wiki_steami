@@ -1,6 +1,6 @@
 ---
 title: 'Linux : accès à la carte'
-sidebar_position: 9
+sidebar_position: 4
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -99,4 +99,4 @@ sudo usermod -aG dialout $USER
   flatpak override --user --device=all com.google.Chrome
   ```
 
-- **Poste géré** (établissement scolaire, entreprise). L'administrateur du poste peut avoir désactivé WebUSB ou interdire l'installation de règles. Glisser alors le fichier `.bin` sur le lecteur **STEAMI** (voir [Glisser le fichier sur le lecteur STEAMI](./arduino/outils/codespace.md#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)), ou lancer les programmes MicroPython avec Thonny.
+- **Poste géré** (établissement scolaire, entreprise). L'administrateur du poste peut avoir désactivé WebUSB ou interdire l'installation de règles. Glisser alors le fichier `.bin` sur le lecteur **STEAMI** (voir [Glisser le fichier sur le lecteur STEAMI](../arduino/outils/codespace.md#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami)), ou lancer les programmes MicroPython avec Thonny.

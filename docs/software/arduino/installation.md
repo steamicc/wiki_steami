@@ -123,3 +123,4 @@ Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : 
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/installation.md) et [en blocs](../blocs/installation.md).
+- [Dépannage](../preparer/depannage.md) : les problèmes courants de branchement, de connexion et de mise à jour, classés par symptôme

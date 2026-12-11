@@ -56,7 +56,7 @@ La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-l
 </Release>
 </ReleaseTabs>
 
-Le détail de chaque composant par langage est dans la [matrice de compatibilité](../compatibility.md).
+Le détail de chaque composant par langage est dans la [matrice de compatibilité](../reference/compatibility.md).
 
 ## Voir aussi
 

@@ -442,7 +442,7 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
 
   it('la section « Limites » de la page dit ce que le bouton dit de chaque FUS refusé', () => {
     const page = readFileSync(
-      new URL('../../../docs/software/pile-radio.md', import.meta.url),
+      new URL('../../../docs/software/preparer/pile-radio.md', import.meta.url),
       'utf8',
     );
     const limites = page.split(/^### Limites$/m)[1].split(/^##/m)[0];
@@ -462,14 +462,14 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
 
   it('le lien cite le titre exact de la page et vise une section qui existe', () => {
     const page = readFileSync(
-      new URL('../../../docs/software/pile-radio.md', import.meta.url),
+      new URL('../../../docs/software/preparer/pile-radio.md', import.meta.url),
       'utf8',
     );
     const titre = page.match(/^title: (.+)$/m)[1];
     assert.ok(LIBELLE_RENVOI.includes(`« ${titre} »`), LIBELLE_RENVOI);
     assert.match(page, /^## Installer la pile$/m);
     assert.ok(LIBELLE_RENVOI.includes('« Installer la pile »'));
-    assert.equal(CIBLE_RENVOI, '/docs/software/pile-radio#installer-la-pile');
+    assert.equal(CIBLE_RENVOI, '/docs/software/preparer/pile-radio#installer-la-pile');
   });
 
   it('texte absent : aucun morceau', () => {

@@ -142,6 +142,6 @@ test('la page du rapport existe et reste hors de la barre latérale', { skip: sa
   html('/docs/software/parite');
   const barre = barreLaterale(html('/docs/software/micropython'));
   // Témoin : la même recherche trouve une page qui est bien dans la barre.
-  assert.ok(lienMenu('/docs/software/daplink').test(barre), 'témoin daplink absent du menu');
+  assert.ok(lienMenu('/docs/software/reference').test(barre), 'témoin Référence absent du menu');
   assert.ok(!lienMenu('/docs/software/parite').test(barre), 'rapport de parité dans le menu');
 });

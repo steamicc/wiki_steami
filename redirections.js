@@ -68,4 +68,10 @@ module.exports = [
     from: '/docs/hardware/pin-mapping/power-pins',
     to: '/docs/hardware/main-components/power',
   },
+  // Pages techniques rangées dans Préparer et dépanner et dans Référence.
+  { from: '/docs/software/pile-radio', to: '/docs/software/preparer/pile-radio' },
+  { from: '/docs/software/linux-udev', to: '/docs/software/preparer/linux-udev' },
+  { from: '/docs/software/daplink', to: '/docs/software/reference/daplink' },
+  { from: '/docs/software/compatibility', to: '/docs/software/reference/compatibility' },
+  { from: '/docs/software/codal', to: '/docs/software/reference/codal' },
 ];

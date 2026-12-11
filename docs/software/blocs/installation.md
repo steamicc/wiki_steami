@@ -12,7 +12,7 @@ Rien n'est à installer sur l'ordinateur : le site fonctionne dans le navigateur
 
 - Chrome ou Edge sur ordinateur (Windows, macOS, Linux ou ChromeOS).
 - Une carte STeaMi et un câble USB de données.
-- Sous Linux, l'accès au port USB de la carte : voir [Linux : règles udev](../linux-udev.md).
+- Sous Linux, l'accès au port USB de la carte : voir [Linux : règles udev](../preparer/linux-udev.md).
 
 ## Le premier téléversement
 
@@ -51,3 +51,4 @@ MicroPython v0.64.2 on 2026-12-09; STEAM32-WB55 with STM32WB55RGV6
 
 - La même page [en MicroPython](../micropython/installation.md) et [en Arduino](../arduino/installation.md).
 - [Premier essai pas à pas](./premier-essai.md) : le premier programme en blocs.
+- [Dépannage](../preparer/depannage.md) : les problèmes courants de branchement, de connexion et de mise à jour, classés par symptôme
