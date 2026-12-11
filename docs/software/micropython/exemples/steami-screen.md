@@ -18,7 +18,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les douze exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
+Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les treize exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki, sauf `station_env.py`, un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), que le lien **Dossier** sous son code ouvre. Ils écrivent leurs messages en anglais, sauf ce dernier, écrit en français. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../premier-essai.md)).
 
@@ -242,6 +242,42 @@ Vidéo de la V1c pendant le programme : l'écran rond montre les sept visages ja
 - `face()` accepte aussi un visage personnel : une suite de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche (voir [Visages](../ecran.md#visages)).
 
 L'exemple Arduino [ScreenFaces](../../arduino/exemples/steami-board.md#screenfaces) est le même programme : les sept visages, une seconde chacun, en grand puis en compact, avec les mêmes lignes dans la console.
+
+## `scroll_text.py` {#screenscroll}
+
+**Ce qu'on observe** : un texte blanc traverse l'écran de droite à gauche, sur la ligne du milieu, comme avec `display.scroll()` de la micro:bit. Le premier, `Hello STeaMi, this text scrolls across the screen`, dure environ 25 secondes sur une V1c et 21 secondes sur une V1a ou une V1b. Après une pause d'une demi-seconde, `Faster, in green` passe plus vite et en vert, en 5 secondes environ sur une V1c et 4 sur une V1a ou une V1b. Puis le programme recommence. Sur une V1a ou une V1b, le vert devient un gris.
+
+Les vidéos montrent le même défilement avec un texte plus court, `Hello STeaMi`, pour rester légères.
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+<video src="/img/software/micropython/scroll-text-v1b.webm" autoPlay loop muted playsInline width="360" aria-label="Vidéo de la V1b pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu">
+Vidéo de la V1b pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu.
+</video>
+
+</Release>
+<Release releases="v1c">
+
+<video src="/img/software/micropython/scroll-text-v1c.webm" autoPlay loop muted playsInline width="360" aria-label="Vidéo de la V1c pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu">
+Vidéo de la V1c pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu.
+</video>
+
+</Release>
+</ReleaseTabs>
+
+```python file=.external/micropython-steami-lib/lib/steami_screen/examples/scroll_text.py
+
+```
+
+**Comment ça marche** : `screen.begin()` réserve la mémoire de l'image dès le début du programme, quand il en reste le plus. La boucle appelle `scroll()` deux fois, avec une pause de 500 ms entre les deux.
+
+- `scroll(texte)` fait défiler une ligne de la droite vers la gauche et ne rend la main qu'une fois le dernier caractère sorti de l'écran. Le texte est écrit comme avec `text(texte, at=(x, y))` à l'échelle 1, à 8 pixels par caractère, sur les lignes du milieu de l'écran, là où l'écran rond est le plus large : 8 lignes de haut sur une V1a ou une V1b, 16 sur une V1c.
+- Le texte avance de 2 pixels par image, et une image dure `delay_ms` millisecondes, 80 par défaut. Un texte de n caractères demande donc (largeur + 8 × n) / 2 images, avec une pause après chacune sauf la dernière : 30 ms (`delay_ms=30`) rend le défilement presque trois fois plus rapide.
+- `color=` change la couleur du texte, blanc par défaut. Le deuxième appel passe `(0, 255, 0)`.
+- Chaque image n'envoie à l'écran que les lignes de la bande du texte. La bande est effacée en noir à chaque image et reste noire à la fin, le reste de l'écran est conservé : `scroll()` convient donc à un fond noir. Un texte vide ne dessine rien.
+
+L'exemple Arduino [ScreenScroll](../../arduino/exemples/steami-board.md#screenscroll) est le même programme, avec les mêmes durées. La page [Écran](../ecran.md#texte-défilant) décrit `scroll()` avec les autres fonctions de texte.
 
 ## `graph_demo.py` {#screengraph}
 
