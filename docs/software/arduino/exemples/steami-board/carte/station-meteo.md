@@ -1,17 +1,22 @@
 ---
-title: "Station météo"
+title: 'Station météo'
 sidebar_position: 4
+description: "Croquis weather-station d'arduino-steami-sample : une station météo sur quatre pages de l'écran (température, humidité, pression, boussole), changées avec les boutons."
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
-
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
 # Station météo
 
-<!-- ORIGINE steami-board.md#weatherstation : WeatherStation -->
-**Ce qu'on observe** : une station météo sur quatre pages, en commençant par la première. Ce croquis vient du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), sous le nom `weather-station`, et écrit ses titres en français :
+Croquis **WeatherStation**, qui vient du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), sous le nom `weather-station`, et écrit ses titres en français.
+
+**Objectif** : afficher sur l'écran de la carte la température, l'humidité, la pression et le cap de la boussole, une page chacun, avec le même croquis sur toutes les releases.
+
+## Ce qu'on observe
+
+Une station météo sur quatre pages, en commençant par la première :
 
 - **Température** : `Température` en haut, la température au centre, par exemple `27.0`, et `°C` en dessous ;
 - **Humidité** : une jauge bleue autour de l'écran, de `0` à `100`, avec `Humidité` en haut, l'humidité, par exemple `28.5`, et `%` en dessous ;
@@ -32,11 +37,17 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STe
 
 ![Page Boussole : la rose des vents seule, avec son aiguille, sans autre texte que les lettres N, E, S et W](/img/software/arduino/steami-board-screen-weather-compass.png)
 
+## Le programme
+
 ```cpp file=.external/arduino-steami-sample/examples/steami-board/weather-station/weather-station.ino
 
 ```
 
-**Comment ça marche** : `page` donne la page affichée, de 0 à 3, et `PAGES` leurs titres. `(page + 1) % 4` passe à la suivante et revient à 0 après 3 ; `(page + 3) % 4` revient à la précédente, et passe de 0 à 3, sans nombre négatif. Chaque page reprend un widget des exemples précédents :
+<EssayerExemple id="steami-board/weather-station" source="sample" />
+
+## Comment ça marche
+
+`page` donne la page affichée, de 0 à 3, et `PAGES` leurs titres. `(page + 1) % 4` passe à la suivante et revient à 0 après 3 ; `(page + 3) % 4` revient à la précédente, et passe de 0 à 3, sans nombre négatif. Chaque page reprend un widget des exemples précédents :
 
 - la page 0 écrit la valeur avec `value()`, comme [ScreenTemperature](../ecran/temperature.md) ;
 - la page 1 trace d'abord `gauge(h, 0, 100, STEAMI_BLUE)`, la jauge de [ScreenGauge](../ecran/jauge.md) en bleu, puis écrit le titre et la valeur par-dessus ;
@@ -45,6 +56,6 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STe
 
 `gesture.begin()` renvoie `false` sur une V1c, où l'APDS-9960 manque : `hasGesture` vaut alors `false`, et la boucle ne lit pas les gestes. `Steami.printInfo()`, appelé à la fin de `setup()`, écrit la liste des composants dans la console (voir [Afficher la carte détectée](../../../carte.md#afficher-la-carte-détectée)).
 
-L'exemple MicroPython équivalent est [weather_station](/docs/software/micropython/exemples/steami-board/carte/station-meteo).
+## En MicroPython
 
-<EssayerExemple id="steami-board/weather-station" source="sample" />
+Le même exemple s'appelle [weather_station](../../../../micropython/exemples/steami-board/carte/station-meteo.md) dans MicroPython, où le programme vient du dépôt micropython-steami-sample : l'unité de la température y est `C` au lieu de `°C`, et son graphe a trois repères (`1050`, `1000`, `950`) au lieu de deux.

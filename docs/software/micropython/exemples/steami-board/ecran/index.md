@@ -1,7 +1,17 @@
+---
+title: 'Écran'
+sidebar_position: 7
+---
+
+import DocCardList from '@theme/DocCardList';
 import TOCInline from '@theme/TOCInline';
 import micropython from '@site/micropython.json';
 
-<!-- ORIGINE steami-screen.md : intro (frontmatter : title: Exemples STEAMI_SCREEN | sidebar_label: STEAMI_SCREEN (écran haut niveau) | jumelle: aucune) -->
+# Écran
+
+Les exemples de ce groupe montrent l'écran rond : formes, texte et widgets, avec les classes `Screen`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../un-programme/index.md)). Les mêmes exemples [en Arduino](../../../../arduino/exemples/steami-board/ecran/index.md).
+
+<DocCardList />
 
 Les exemples STEAMI_SCREEN ne portent pas sur un composant : ils montrent la bibliothèque `steami_screen`, qui dessine sur l'écran rond de la carte. Elle ajoute aux formes et au texte des **widgets** qui se placent seuls sur l'écran rond : titre, valeur, barre, jauge, graphe, menu, boussole, montre et visages. Les exemples passent par la classe `Screen` de la couche `steami`, qui reconnaît la release de la carte, choisit son écran et offre toute l'interface de `steami_screen` : le même programme dessine la même image sur les deux écrans de la STeaMi, mise à l'échelle.
 
@@ -9,17 +19,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les treize exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
-
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki, sauf `station_env.py`, un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), que le lien **Dossier** sous son code ouvre. Ils écrivent leurs messages en anglais, sauf ce dernier, écrit en français. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../../../premier-essai.md)).
-
-La bibliothèque Arduino n'a pas de page d'exemples à part pour l'écran : ses exemples d'écran, **Drawing** et ceux dont le nom commence par **Screen**, sont sur la page [STEAMI_BOARD](../../../../arduino/exemples/steami-board/index.md), avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque section ci-dessous renvoie à l'exemple Arduino qui dessine le même écran ou s'en rapproche. La page [Écran](../../../ecran/index.md) présente les mêmes fonctions une à une, avec des programmes plus courts.
-
-Chaque exemple a un bouton **Essayer sur la carte**. Aucun ne modifie la carte : rien n'est écrit dans la mémoire flash ni dans la zone de configuration. Aucun ne s'arrête de lui-même, sauf sur une erreur : ils tournent jusqu'à un clic sur **Arrêter**. Ce bouton interrompt le programme comme un Ctrl-C, par une exception `KeyboardInterrupt`, puis redémarre MicroPython. Les exemples qui ont un bloc `finally`, `drawing_demo.py`, `battery_demo.py`, `station_env.py`, `gauge_demo.py` et `sound_level_demo.py`, y effacent d'abord l'écran ; les autres s'arrêtent sans l'effacer, et leur dernière image peut y rester affichée.
-
-<!-- ORIGINE steami-screen.md : section Le driver en bref -->
-
-## Le driver en bref
+## Le schéma de l'écran
 
 Ces exemples n'appellent pas le driver de l'écran : ils passent par `steami.Screen`, qui utilise le driver de l'écran de la release, le GC9A01 sur une V1c, le SSD1327 sur une V1a ou une V1b. Ils suivent tous le même schéma :
 
@@ -37,3 +37,13 @@ Une couleur est un triplet `(rouge, vert, bleu)`. Sur une V1c, l'image garde pou
 Le texte s'écrit dans la police Spleen sur une V1c, des caractères de 8 pixels de large et 16 de haut, avec les lettres accentuées ; sur une V1a ou une V1b, dans la police de 8 × 8 pixels de `framebuf`, où une lettre accentuée devient sa lettre de base (voir [Le texte](../../../ecran/dessiner.md#le-texte)).
 
 Trois exemples lisent leur composant par son driver plutôt que par une classe de la couche `steami` : `gauge_demo.py` le VL53L1X, `compass_demo.py` le LIS2MDL et `ddap_menu.py` l'extenseur MCP23009E. Ces drivers lèvent une `OSError` quand le composant ne répond pas : le programme s'arrête alors sur l'erreur. Les classes de la couche `steami`, elles, écrivent un message codé et renvoient une valeur d'absence, comme `nan` (voir [Avant de commencer](../../../capteurs/index.md#avant-de-commencer)).
+
+## Avant de lancer
+
+Sur la **V1c**, l'écran est un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) ; sur la **V1a** et la **V1b**, un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions de la carte](/docs/hardware/revisions)). Les treize exemples marchent sur les trois releases ; sur une V1a ou une V1b, les couleurs deviennent des niveaux de gris. Les composants qu'ils lisent sont aussi sur les trois releases, sauf pour la température, l'humidité et la pression : le BME280 les mesure seul sur la V1c, le WSEN-HIDS et le WSEN-PADS se les partagent sur la V1a et la V1b. Les autres sont le VL53L1X (distance), le LIS2MDL (champ magnétique), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et le microphone IMP34DT05. Aucun exemple n'utilise l'APDS-9960, absent de la V1c.
+
+Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/steami_screen/examples`}><code>lib/steami_screen/examples</code></a>, à la version suivie par le wiki, sauf `station_env.py`, un programme du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), que le lien **Dossier** sous son code ouvre. Ils écrivent leurs messages en anglais, sauf ce dernier, écrit en français. Sur un firmware trop ancien, `drawing_demo.py` s'arrête sur une erreur, faute de `text_width()` : le bouton **Essayer sur la carte** propose alors d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../../../premier-essai.md)).
+
+Les exemples d'écran de la bibliothèque Arduino, **Drawing** et ceux dont le nom commence par **Screen**, sont dans le groupe [Écran](../../../../arduino/exemples/steami-board/ecran/index.md) des exemples Arduino, avec les classes `SteamiDisplay` et `SteamiScreen`. Chaque page d'exemple renvoie à l'exemple Arduino qui dessine le même écran ou s'en rapproche. La page [Écran](../../../ecran/index.md) présente les mêmes fonctions une à une, avec des programmes plus courts.
+
+Chaque exemple a un bouton **Essayer sur la carte**. Aucun ne modifie la carte : rien n'est écrit dans la mémoire flash ni dans la zone de configuration. Aucun ne s'arrête de lui-même, sauf sur une erreur : ils tournent jusqu'à un clic sur **Arrêter**. Ce bouton interrompt le programme comme un Ctrl-C, par une exception `KeyboardInterrupt`, puis redémarre MicroPython. Les exemples qui ont un bloc `finally`, `drawing_demo.py`, `battery_demo.py`, `station_env.py`, `gauge_demo.py` et `sound_level_demo.py`, y effacent d'abord l'écran ; les autres s'arrêtent sans l'effacer, et leur dernière image peut y rester affichée.

@@ -1,14 +1,20 @@
 ---
-title: "Station de confort"
+title: 'Station de confort'
 sidebar_position: 6
+description: "Programme station-env de micropython-steami-sample : une station de confort qui affiche température, humidité et pression sur l'écran, avec un verdict et une jauge colorée."
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
 # Station de confort
 
-<!-- ORIGINE steami-screen.md#station-env : `station_env.py` -->
-**Ce qu'on observe** : une station de confort sur un seul écran. Une jauge en anneau, ouverte en bas, suit le bord de l'écran, de `0` à `50` : elle se remplit en proportion de la température, dans une couleur qui dépend du confort. À l'intérieur, `CLIMAT` en gris en haut, la température au centre, par exemple `23.4`, avec `C` en dessous, puis deux lignes en gris foncé en bas : l'humidité et la pression, par exemple `H:45%  P:1008hPa`, et le verdict du confort. L'image est refaite chaque seconde. La console écrit au démarrage `Station climat démarrée` et `Ctrl-C pour arrêter.`, puis chaque seconde les trois mesures, par exemple `T:23.4C  H:45.2%  P:1008hPa`.
+Programme `station-env` de micropython-steami-sample, qui regroupe les trois mesures d'environnement de la carte sur un seul écran.
+
+**Objectif** : afficher la température, l'humidité et la pression sur l'écran, avec un verdict de confort et une jauge dont la couleur suit ce verdict.
+
+## Ce qu'on observe
+
+Une jauge en anneau, ouverte en bas, suit le bord de l'écran, de `0` à `50` : elle se remplit en proportion de la température, dans une couleur qui dépend du confort. À l'intérieur, `CLIMAT` en gris en haut, la température au centre, par exemple `23.4`, avec `C` en dessous, puis deux lignes en gris foncé en bas : l'humidité et la pression, par exemple `H:45%  P:1008hPa`, et le verdict du confort. L'image est refaite chaque seconde. La console écrit au démarrage `Station climat démarrée` et `Ctrl-C pour arrêter.`, puis chaque seconde les trois mesures, par exemple `T:23.4C  H:45.2%  P:1008hPa`.
 
 Le verdict et la couleur de la jauge suivent ces règles, dans cet ordre :
 
@@ -25,18 +31,24 @@ La pression lue est celle du lieu, et non celle ramenée au niveau de la mer : p
 
 Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé ; l'écran affiche alors `CLIMAT`, `--` au-dessus de `C` et `pas de mesure` en bas, sans jauge, et la console n'écrit plus de mesures. Au clic sur **Arrêter**, le programme écrit `Station climat arrêtée.` et efface l'écran.
 
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/steami-screen/station-env/main.py
 
 ```
 
 **Dossier** : <LienSample id="steami-screen/station-env" />.
 
-**Comment ça marche** : `Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../../../capteurs/environnement.md)). Chaque `read()` renvoie `nan` quand sa mesure manque : `dessiner_absence()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `dessiner()` dessine l'écran :
+## Comment ça marche
 
-- `gauge(int(temp), min_val=0, max_val=50, color=color)` trace l'anneau de 270° près du bord, avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts. Le fond de l'anneau est gris foncé ; la partie remplie, dans la couleur du verdict, couvre la fraction `int(temp) / 50` de l'anneau : la température y compte en degrés entiers, tronquée. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
+`Temperature`, `Humidity` et `Pressure` utilisent le BME280 sur une V1c ; sur une V1a ou une V1b, la température vient du WSEN-HIDS (ou du WSEN-PADS), l'humidité du WSEN-HIDS et la pression du WSEN-PADS (voir [Pression, humidité et température](../../../capteurs/environnement.md)). Chaque `read()` renvoie `nan` quand sa mesure manque : `dessiner_absence()` dessine alors l'écran d'absence. Sinon, le programme ramène l'humidité entre 0 et 100 %, puis `dessiner()` dessine l'écran :
+
+- `gauge(int(temp), min_val=0, max_val=50, color=color)` trace l'anneau de 270° près du bord, avec ses deux bornes, `0` et `50`, en petits chiffres gris à ses deux bouts (voir [Jauge](../../../ecran/widgets/jauge.md)). Le fond de l'anneau est gris foncé ; la partie remplie, dans la couleur du verdict, couvre la fraction `int(temp) / 50` de l'anneau : la température y compte en degrés entiers, tronquée. La jauge vient juste après `clear()`, pour que le texte s'écrive par-dessus.
 - `value("{:.1f}".format(temp), unit="C")` écrit un texte déjà formaté, avec un chiffre après le point.
 - `subtitle(…, label)` écrit les deux lignes du bas, en gris foncé (`DARK`) par défaut : seule la jauge prend la couleur du verdict.
 
 `verdict_confort()` renvoie le verdict et sa couleur, en testant les règles du tableau dans l'ordre : `CHAUD` ne s'affiche que si les conditions d'`IDEAL` ne sont pas toutes remplies. Sur une V1a ou une V1b, la partie remplie de la jauge est éclaircie au besoin pour rester visible sur le fond gris foncé.
 
-Le croquis Arduino équivalent est [station-env](../../../../arduino/exemples/steami-board/ecran/station-confort.md).
+## En Arduino
+
+Le croquis équivalent s'appelle [station-env](../../../../arduino/exemples/steami-board/ecran/station-confort.md) dans les exemples Arduino.

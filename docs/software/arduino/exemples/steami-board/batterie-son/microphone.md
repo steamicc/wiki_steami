@@ -1,17 +1,22 @@
 ---
-title: "Microphone"
+title: 'Microphone'
 sidebar_position: 2
+description: 'Exemple Microphone de la bibliothèque STeaMi pour Arduino : mesurer le niveau sonore estimé en dB SPL, le plus fort échantillon et la fréquence dominante.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
-
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
 # Microphone
 
-<!-- ORIGINE steami-board.md#microphone : Microphone -->
-**Ce qu'on observe** : `Microphone: IMP34DT05`, puis cinq lignes par seconde : le niveau sonore estimé, en dB SPL, le plus fort échantillon, et la fréquence la plus forte du son quand il dépasse 50 dB SPL. Par exemple, sur une V1c posée à côté d'un ordinateur allumé :
+Exemple **Microphone** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
+
+**Objectif** : écrire cinq fois par seconde le niveau sonore estimé par le microphone de la carte, avec le plus fort échantillon et la fréquence la plus forte du son.
+
+## Ce qu'on observe
+
+La console écrit `Microphone: IMP34DT05`, puis cinq lignes par seconde : le niveau sonore estimé, en dB SPL, le plus fort échantillon, et la fréquence la plus forte du son quand il dépasse 50 dB SPL. Par exemple, sur une V1c posée à côté d'un ordinateur allumé :
 
 ```text
 Microphone: IMP34DT05
@@ -23,11 +28,17 @@ Un son de 1 kHz joué par le haut-parleur de l'ordinateur donne alors des lignes
 
 Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`, puis `No microphone: no answer`, et plus rien ensuite.
 
+## Le programme
+
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Microphone/Microphone.ino
 
 ```
 
-**Comment ça marche** : `SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](../../imp34dt05.md) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le driver en bref](../../imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
+<EssayerExemple id="STEAMI_BOARD/Microphone" />
+
+## Comment ça marche
+
+`SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](../../imp34dt05.md) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le driver en bref](../../imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
 
 - `setWindow(200)`, appelé avant `begin()`, règle la **fenêtre** sur laquelle le niveau est mesuré : 100 ms par défaut, de 1 à 4000 ms. Une fenêtre de 200 ms donne un niveau stable, comme un sonomètre ; une fenêtre courte, de 10 ms, attraperait un claquement de mains.
 - `levelReady()` indique qu'une nouvelle fenêtre est terminée depuis la dernière lecture du niveau. La boucle revient tout de suite tant qu'il n'y en a pas : elle écrit donc une ligne toutes les 200 ms.
@@ -42,4 +53,8 @@ La carte peut garder un décalage d'étalonnage. L'exemple [`calibrate_microphon
 
 Quand `begin()` échoue, `levelReady()` renvoie toujours `false` : la boucle n'écrit rien. `read()` renverrait `NAN`, et `frequency()` aussi.
 
-<EssayerExemple id="STEAMI_BOARD/Microphone" />
+Le détail de la classe est dans [Microphone](../../../capteurs/microphone.md).
+
+## En MicroPython
+
+Le même exemple s'appelle [Microphone](../../../../micropython/exemples/steami-board/batterie-son/microphone.md) dans la couche `steami` de MicroPython : `Microphone` à la place de `SteamiMicrophone`. Il n'écrit pas la fréquence dominante, seulement le niveau et le plus fort échantillon, et le message `E10` cite `Microphone`.

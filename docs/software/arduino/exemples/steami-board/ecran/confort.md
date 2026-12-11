@@ -1,17 +1,22 @@
 ---
-title: "Confort"
+title: 'Confort'
 sidebar_position: 4
+description: "Exemple ScreenComfort de la bibliothèque STeaMi : afficher la température et l'humidité côte à côte, avec un verdict de confort."
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
-
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
 # Confort
 
-<!-- ORIGINE steami-board.md#screencomfort : ScreenComfort -->
-**Ce qu'on observe** : l'écran affiche `Comfort` en haut, puis deux valeurs côte à côte, de part et d'autre d'un trait vertical gris foncé : à gauche, la température, par exemple `21.5`, sous le petit mot `TEMP` et au-dessus de `°C` ; à droite, l'humidité, par exemple `30.6`, sous `HUM` et au-dessus de `%`. En bas, deux lignes en vert : `Comfortable` quand la température est entre 19 et 24 °C et l'humidité entre 40 et 60 %, `Uncomfortable` sinon, puis le nom du capteur d'humidité, `BME280` sur une V1c. L'image est refaite chaque seconde. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, avec `WSEN-HIDS` en bas.
+Exemple **ScreenComfort** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
+
+**Objectif** : afficher la température et l'humidité côte à côte, de part et d'autre d'un trait vertical, avec un verdict de confort.
+
+## Ce qu'on observe
+
+L'écran affiche `Comfort` en haut, puis deux valeurs côte à côte, de part et d'autre d'un trait vertical gris foncé : à gauche, la température, par exemple `21.5`, sous le petit mot `TEMP` et au-dessus de `°C` ; à droite, l'humidité, par exemple `30.6`, sous `HUM` et au-dessus de `%`. En bas, deux lignes en vert : `Comfortable` quand la température est entre 19 et 24 °C et l'humidité entre 40 et 60 %, `Uncomfortable` sinon, puis le nom du capteur d'humidité, `BME280` sur une V1c. L'image est refaite chaque seconde. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, avec `WSEN-HIDS` en bas.
 
 La console ne reçoit que les lignes de la bibliothèque. Si un capteur ne répond pas, elle reçoit le message `E11` ou `E10` de sa classe, selon d'où vient la release, comme pour [ScreenTemperature](./temperature.md), et l'écran affiche `--` à la place de sa valeur et `Uncomfortable` ; sans capteur d'humidité, le nom du capteur n'apparaît pas.
 
@@ -19,11 +24,17 @@ La console ne reçoit que les lignes de la bibliothèque. Si un capteur ne répo
 
 Sur la capture, l'humidité de 24,8 % est sous 40 % : l'écran affiche `Uncomfortable`.
 
+## Le programme
+
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenComfort/ScreenComfort.ino
 
 ```
 
-**Comment ça marche** : le programme lit une seule fois la température et l'humidité à chaque tour, dans `t` et `h` : l'écran et le test du confort utilisent les mêmes mesures. Ce test vaut `false` quand une mesure manque, car toute comparaison avec `NAN` est fausse : l'écran affiche alors `Uncomfortable`.
+<EssayerExemple id="STEAMI_BOARD/ScreenComfort" />
+
+## Comment ça marche
+
+Les positions `SteamiAt` et les fonctions de mise en page sont décrites dans [Mettre en page avec SteamiScreen](../../../ecran/widgets/index.md#mettre-en-page-avec-steamiscreen). Le programme lit une seule fois la température et l'humidité à chaque tour, dans `t` et `h` : l'écran et le test du confort utilisent les mêmes mesures. Ce test vaut `false` quand une mesure manque, car toute comparaison avec `NAN` est fausse : l'écran affiche alors `Uncomfortable`.
 
 - `vline(x, y, h, couleur)` est une fonction de dessin de `SteamiDisplay` : elle trace un trait vertical de `h` pixels, de `(x, y)` vers le bas. Ici, le trait est sur la colonne du centre, part d'un demi-rayon au-dessus du centre et mesure un rayon : il est centré, et calculé à partir de `centerX()`, `centerY()` et `radius()` comme les formes de [Drawing](./formes.md).
 - `value(t, "°C", SteamiAt::W, "TEMP")` place la température à gauche (`W`, ouest) et `value(h, "%", SteamiAt::E, "HUM")` l'humidité à droite (`E`, est). Chacune reste dans sa moitié de l'écran, avec son étiquette au-dessus, en petites lettres grises de 5 × 7 pixels (6 × 12 sur l'écran de 240), et son unité en dessous.
@@ -32,4 +43,6 @@ Sur la capture, l'humidité de 24,8 % est sous 40 % : l'écran affiche `Uncomfor
 
 `SteamiAt` nomme neuf positions : le centre, `CENTER`, et les huit points cardinaux `N`, `NE`, `E`, `SE`, `S`, `SW`, `W` et `NW`, le nord étant en haut de l'écran. `value()` et `text(texte, position)` les acceptent ; `title()` écrit au nord, et `subtitle()` part du sud.
 
-<EssayerExemple id="STEAMI_BOARD/ScreenComfort" />
+## En MicroPython
+
+Cet exemple n'a pas de jumelle MicroPython. Les mêmes widgets (`title()`, `value()` avec `at="W"` ou `at="E"`, `subtitle()`) se trouvent dans la page [Titre, valeur et barre](../../../../micropython/ecran/widgets/titre-valeur-barre.md) de la catégorie Écran en MicroPython.

@@ -1,22 +1,26 @@
+---
+title: Couche fonctionnelle
+sidebar_position: 1
+sidebar_label: Couche fonctionnelle (STEAMI_BOARD)
+description: 'Exemples STEAMI_BOARD de la bibliothèque Arduino : les classes par fonction, qui choisissent elles-mêmes le composant de la carte, rangées par groupe.'
+---
+
 import TOCInline from '@theme/TOCInline';
+import DocCardList from '@theme/DocCardList';
 
-<!-- ORIGINE steami-board.md : intro (frontmatter : title: Exemples STEAMI_BOARD | sidebar_label: STEAMI_BOARD (classes par fonction)) -->
+# Couche fonctionnelle (exemples STEAMI_BOARD)
 
-Les exemples STEAMI_BOARD ne portent pas sur un composant : ils montrent les **classes par fonction** de la bibliothèque STeaMi, comme `SteamiTemperature` ou `SteamiCompass`. Chaque classe mesure une grandeur (température, distance, cap…), ou dessine sur l'écran pour `SteamiDisplay` et `SteamiScreen`, et choisit elle-même le composant qui la sert sur la carte : le même programme tourne sur une V1a, une V1b ou une V1c.
+Les exemples STEAMI_BOARD montrent les **classes par fonction** de la bibliothèque STeaMi, comme `SteamiTemperature` ou `SteamiCompass`. Chaque classe mesure une grandeur (température, distance, cap…), ou dessine sur l'écran pour `SteamiDisplay` et `SteamiScreen`, et choisit elle-même le composant qui la sert sur la carte : le même programme tourne sur une V1a, une V1b ou une V1c. La page [Un programme, toutes les cartes, tous les langages](../../../un-programme/index.md) présente ce principe, et les mêmes exemples existent [en MicroPython](../../../micropython/exemples/steami-board/index.md).
+
+Chaque exemple a sa page, rangée dans un des groupes ci-dessous.
+
+<DocCardList />
 
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Les composants changent d'une release à l'autre (voir [Révisions de la carte](/docs/hardware/revisions)). Sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran change lui aussi : un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c. Seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c : sur une V1c, ils montrent comment une classe signale une fonction absente. Les trente-quatre autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
-
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation** et **station-env**, deux croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrivent les leurs en français. Tous, sauf **Drawing**, **WeatherStation**, **station-env** et ceux dont le nom commence par **Screen**, laissent l'écran de côté : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…**, **WeatherStation** et **station-env** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../../installation.md)). Sur la V1c, le texte de l'écran s'écrit dans la police Spleen, plus haute et avec les accents : les photos de cette page la montrent. Les pages [Capteurs](../../capteurs/index.md) et [Écran](../../ecran/index.md) détaillent chaque classe et [Reconnaître la carte](../../carte.md) ce qu'elles ont en commun ; cette page-ci explique ce que montre chaque exemple. Les pages d'exemples par composant, comme [VL53L1X](../vl53l1x.md), utilisent au contraire directement le driver du composant.
-
-Deux exemples **modifient la carte** : **CompassCalibration** écrit la calibration de la boussole dans la zone de configuration du DAPLink, et **UsbFile** efface puis réécrit le fichier du disque USB. Leur bouton **Essayer sur la carte** demande d'abord une confirmation.
-
-<!-- ORIGINE steami-board.md : section Le driver en bref -->
-
-## Le driver en bref
+## Le schéma commun
 
 Ces exemples n'appellent pas le driver d'un composant : ils passent par une classe par fonction, qui utilise le driver partagé de l'objet `Steami` (voir [Un programme pour toutes les cartes](../../carte.md#un-programme-pour-toutes-les-cartes)). Ils suivent tous le même schéma :
 
@@ -29,3 +33,13 @@ Ces exemples n'appellent pas le driver d'un composant : ils passent par une clas
 Chaque appel de lecture interroge le composant : deux appels à la suite, comme `read()` puis `strength()`, font deux mesures distinctes. Les lignes de démarrage ne s'écrivent qu'une fois : pour les relire, appuyer sur le bouton Reset de la carte.
 
 `SteamiDisplay`, la classe de l'écran, suit le même schéma avec deux différences. Elle n'a pas de `chip()`. Et son `error()` vaut `unknown board` quand la release reste inconnue, `no memory` quand l'image de l'écran ne tient pas en mémoire ; après un échec, ses fonctions de dessin et `show()` ne font rien. L'exemple [Drawing](./ecran/formes.md) la détaille. `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs, barres et widgets ronds sur l'écran rond : les exemples [ScreenTemperature](./ecran/temperature.md), [ScreenHelloWorld](./ecran/bonjour.md), [ScreenBattery](./ecran/batterie.md), [ScreenComfort](./ecran/confort.md), [ScreenGauge](./ecran/jauge.md), [ScreenCompass](./ecran/boussole.md), [ScreenWatch](./ecran/montre.md), [ScreenFaces](./ecran/visages.md), [ScreenScroll](./ecran/texte-defilant.md), [ScreenGraph](./ecran/graphe.md), [ScreenMenu](./ecran/menu.md), [ScreenSoundLevel](./ecran/sonometre.md) et [WeatherStation](./carte/station-meteo.md) s'en servent.
+
+## Avant de lancer
+
+- **Où les trouver** : dans la bibliothèque STeaMi, **Fichier → Exemples → STeaMi → STEAMI_BOARD** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sauf **WeatherStation** et **station-env**, deux croquis du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) qui écrivent les leurs en français. Si la compilation s'arrête sur une fonction inconnue, par exemple `has no member named 'textHeight'`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](../../installation.md)).
+- **Les composants selon la release** (voir [Révisions de la carte](/docs/hardware/revisions)) : sur la V1c, le BME280 mesure à lui seul la température, l'humidité et la pression, que se partagent le WSEN-HIDS et le WSEN-PADS sur la V1a et la V1b. Les autres composants de ces exemples sont sur les trois releases : l'ISM330DLC (mouvement), que la bibliothèque et la console appellent `ISM330DL`, le LIS2MDL (champ magnétique), le VL53L1X (distance), la jauge de batterie BQ27441, l'extenseur MCP23009E du D-PAD et des pads, le microphone IMP34DT05, la LED RGB et le pont I²C du DAPLink, qui garde le fichier du disque USB. L'écran est un OLED de 128 × 128 pixels en niveaux de gris (SSD1327) sur la V1a et la V1b, un TFT couleur de 240 × 240 pixels (GC9A01) sur la V1c, où le texte s'écrit dans la police Spleen, plus haute et avec les accents.
+- **Une fonction absente** : seuls **Light**, **Color** et **Gesture** demandent l'APDS-9960, prévu sur la V1a et la V1b et absent de la V1c ; sur une V1c, ils montrent comment une classe signale une fonction absente. Les trente-quatre autres exemples marchent sur toutes les cartes : **ScreenGraph** et **WeatherStation** se servent de l'APDS-9960 quand la carte en a un, et s'en passent sur une V1c.
+- **L'écran** : tous les exemples, sauf **Drawing**, **WeatherStation**, **station-env** et ceux dont le nom commence par **Screen**, laissent l'écran de côté ; il garde l'image laissée par le programme précédent, ce n'est pas une panne. Les exemples **Screen…**, **WeatherStation** et **station-env** utilisent la classe `SteamiScreen`, **Drawing** la classe `SteamiDisplay`.
+- **Deux exemples modifient la carte** : **CompassCalibration** écrit la calibration de la boussole dans la zone de configuration du DAPLink, et **UsbFile** efface puis réécrit le fichier du disque USB. Leur bouton **Essayer sur la carte** demande d'abord une confirmation.
+
+Les pages [Capteurs](../../capteurs/index.md) et [Écran](../../ecran/index.md) détaillent chaque classe, et [Reconnaître la carte](../../carte.md) ce qu'elles ont en commun. Les pages d'exemples par composant, comme [VL53L1X](../vl53l1x.md), utilisent au contraire directement le driver du composant.
