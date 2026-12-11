@@ -219,6 +219,7 @@ Elle ajoute des fonctions qui calculent leur place à partir de la taille de l'�
 - `value(v, unité)` écrit un nombre en grands chiffres blancs, avec son unité en dessous ; un `float` s'écrit avec un chiffre après le point (`setDecimals()` en change le nombre, 4 au plus), un entier sans décimale, et `NAN` s'écrit `--` ;
 - `bar(v, max)` trace une barre horizontale sous le centre, remplie de la gauche en proportion de `v / max` (100 par défaut), vide pour `NAN` ;
 - `text(texte, position)` écrit un texte à une position de l'écran, coupé à ce qui tient dans le cercle.
+- `scroll(texte, délaiMs, couleur)` fait défiler une ligne de texte de la droite vers la gauche, sur les lignes du milieu de l'écran, et ne rend la main qu'une fois le dernier caractère sorti : 2 pixels par image, 80 ms par image et du blanc par défaut. Seules les lignes de la bande du texte sont envoyées à l'écran, le reste de l'image est conservé, ce qui convient à un fond noir. L'exemple [ScreenScroll](./exemples/steami-board.md#screenscroll) en montre deux passages.
 
 La position est l'une des neuf constantes `SteamiAt` : `CENTER` et les points cardinaux `N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`, le nord en haut. `value()` l'accepte aussi, avec une étiquette en petites lettres au-dessus : `value(t, "°C", SteamiAt::W, "TEMP")` place une température à gauche ; deux valeurs côte à côte, à `W` et `E`, gardent la même taille. Chaque fonction accepte une couleur en argument facultatif, comme `title("Pression", STEAMI_YELLOW)` ou `bar(h, 100, STEAMI_GREEN)`.
 
@@ -408,6 +409,7 @@ Les widgets de `SteamiScreen` reprennent ceux de la [bibliothèque MicroPython d
 | `screen.subtitle("a", "b", color=C)`                      | `screen.subtitle("a", "b", C)` (trois lignes au plus)                   |
 | `screen.bar(v, max_val=100, color=C)`                     | `screen.bar(v, 100, C)`                                                 |
 | `screen.text("x", at="NE", scale=2)`                      | `screen.text("x", SteamiAt::NE, STEAMI_WHITE, 2)`                       |
+| `screen.scroll("x", delay_ms=30, color=C)`                | `screen.scroll("x", 30, C)`                                             |
 | `screen.gauge(v, min_val, max_val, color=C)`              | `screen.gauge(v, min, max, C)`                                          |
 | `screen.graph(data, min_val, max_val)`                    | `screen.graph(historique, min, max)` avec un `SteamiHistory<N>`         |
 | `screen.menu(items, selected=i)`                          | `i = screen.menu(ITEMS, i);` (taille du tableau déduite, indice ramené) |

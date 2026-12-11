@@ -35,7 +35,7 @@ Ces exemples n'appellent pas le driver d'un composant : ils passent par une clas
 
 Chaque appel de lecture interroge le composant : deux appels à la suite, comme `read()` puis `strength()`, font deux mesures distinctes. Les lignes de démarrage ne s'écrivent qu'une fois : pour les relire, appuyer sur le bouton Reset de la carte.
 
-`SteamiDisplay`, la classe de l'écran, suit le même schéma avec deux différences. Elle n'a pas de `chip()`. Et son `error()` vaut `unknown board` quand la release reste inconnue, `no memory` quand l'image de l'écran ne tient pas en mémoire ; après un échec, ses fonctions de dessin et `show()` ne font rien. L'exemple [Drawing](#drawing) la détaille. `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs, barres et widgets ronds sur l'écran rond : les exemples [ScreenTemperature](#screentemperature), [ScreenHelloWorld](#screenhelloworld), [ScreenBattery](#screenbattery), [ScreenComfort](#screencomfort), [ScreenGauge](#screengauge), [ScreenCompass](#screencompass), [ScreenWatch](#screenwatch), [ScreenFaces](#screenfaces), [ScreenGraph](#screengraph), [ScreenMenu](#screenmenu), [ScreenSoundLevel](#screensoundlevel) et [WeatherStation](#weatherstation) s'en servent.
+`SteamiDisplay`, la classe de l'écran, suit le même schéma avec deux différences. Elle n'a pas de `chip()`. Et son `error()` vaut `unknown board` quand la release reste inconnue, `no memory` quand l'image de l'écran ne tient pas en mémoire ; après un échec, ses fonctions de dessin et `show()` ne font rien. L'exemple [Drawing](#drawing) la détaille. `SteamiScreen` est une `SteamiDisplay` qui place elle-même titres, valeurs, barres et widgets ronds sur l'écran rond : les exemples [ScreenTemperature](#screentemperature), [ScreenHelloWorld](#screenhelloworld), [ScreenBattery](#screenbattery), [ScreenComfort](#screencomfort), [ScreenGauge](#screengauge), [ScreenCompass](#screencompass), [ScreenWatch](#screenwatch), [ScreenFaces](#screenfaces), [ScreenScroll](#screenscroll), [ScreenGraph](#screengraph), [ScreenMenu](#screenmenu), [ScreenSoundLevel](#screensoundlevel) et [WeatherStation](#weatherstation) s'en servent.
 
 ## Temperature {#temperature}
 
@@ -602,6 +602,42 @@ Vidéo de la V1c pendant le programme : l'écran rond montre les sept visages ja
 - `face(dessin)` dessine un visage personnel : un tableau de 8 octets, un par ligne de haut en bas, dont chaque bit allume un carré, le bit de poids fort (`0x80`) à gauche. Par exemple, `{0x00, 0x24, 0x24, 0x00, 0x00, 0x42, 0x3C, 0x00}` est le visage souriant.
 
 <EssayerExemple id="STEAMI_BOARD/ScreenFaces" />
+
+## ScreenScroll {#screenscroll}
+
+**Ce qu'on observe** : un texte blanc traverse l'écran de droite à gauche, sur la ligne du milieu, comme avec `display.scroll()` de la micro:bit. Le premier, `Hello STeaMi, this text scrolls across the screen`, dure environ 25 secondes sur une V1c et 21 secondes sur une V1a ou une V1b. Après une pause d'une demi-seconde, `Faster, in green` passe plus vite et en vert, en 5 secondes environ sur une V1c et 4 sur une V1a ou une V1b. Puis `loop()` recommence. Sur une V1a ou une V1b, le vert devient un gris. C'est le même programme que l'exemple MicroPython [scroll_text.py](../../micropython/exemples/steami-screen.md#screenscroll), avec les mêmes durées.
+
+Les vidéos montrent le même défilement avec un texte plus court, `Hello STeaMi`, pour rester légères.
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+<video src="/img/software/arduino/screen-scroll-v1b.webm" autoPlay loop muted playsInline width="360" aria-label="Vidéo de la V1b pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu">
+Vidéo de la V1b pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu.
+</video>
+
+</Release>
+<Release releases="v1c">
+
+<video src="/img/software/arduino/screen-scroll-v1c.webm" autoPlay loop muted playsInline width="360" aria-label="Vidéo de la V1c pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu">
+Vidéo de la V1c pendant le programme : le texte Hello STeaMi, en blanc, traverse l'écran rond de droite à gauche sur la ligne du milieu.
+</video>
+
+</Release>
+</ReleaseTabs>
+
+```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/ScreenScroll/ScreenScroll.ino
+
+```
+
+**Comment ça marche** : `screen.begin()` vient en premier dans `setup()` : l'image de la V1c occupe 115 200 octets d'un seul bloc de mémoire, plus facile à obtenir tant que le tas est vide. `loop()` appelle `scroll()` deux fois, avec une pause de 500 ms entre les deux.
+
+- `scroll(texte)` fait défiler une ligne de la droite vers la gauche et ne rend la main qu'une fois le dernier caractère sorti de l'écran. Le texte est écrit comme avec `text(texte, x, y)` à l'échelle 1, à 8 pixels par caractère, sur les lignes du milieu de l'écran : 8 lignes de haut sur une V1a ou une V1b, 16 sur une V1c.
+- Le texte avance de 2 pixels par image, et une image dure `delayMs` millisecondes, 80 par défaut. Un texte de n caractères demande donc (largeur + 8 × n) / 2 images, avec une pause après chacune sauf la dernière : `scroll("Faster, in green", 30, SteamiRgb(0, 255, 0))` passe à 30 ms.
+- Le dernier argument, `SteamiRgb`, change la couleur du texte, blanche (`STEAMI_WHITE`) par défaut. Sans délai à donner, `scroll(texte, couleur)` suffit.
+- Chaque image n'envoie à l'écran que les lignes de la bande du texte. La bande est effacée en noir à chaque image et reste noire à la fin, le reste de l'écran est conservé : `scroll()` convient donc à un fond noir. Un texte vide ne dessine rien.
+
+<EssayerExemple id="STEAMI_BOARD/ScreenScroll" />
 
 ## ScreenGraph {#screengraph}
 
