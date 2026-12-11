@@ -331,7 +331,12 @@ export default function Home() {
             <h2 id="choisir-programmation">Choisir comment programmer</h2>
             <p className={styles.aideSection}>
               Pour débuter sans installation, commencez en <strong>blocs avec Vittascience</strong>{' '}
-              : le code MicroPython produit s’affiche à côté des blocs.
+              : le code MicroPython produit s’affiche à côté des blocs. Le même programme s’écrit
+              presque pareil dans les trois langages et tourne sur toutes les cartes :{' '}
+              <Link to="/docs/software/un-programme">
+                un programme, toutes les cartes, tous les langages
+              </Link>
+              .
             </p>
           </div>
           <div className={styles.grilleParcours}>
