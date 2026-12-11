@@ -157,4 +157,4 @@ bouton_a = Pin("A_BUTTON", Pin.IN, Pin.PULL_UP)
 print("A enfoncé" if bouton_a.value() == 0 else "A relâché")
 ```
 
-Ce code lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des appuis brefs. Les interruptions de broche (`Pin.irq()`) et leurs règles sont décrites dans [Mémoire, timers et veille](/docs/software/micropython/avance#timers-et-interruptions). Ne pas mélanger `Buttons` et un `Pin.irq()` sur ces trois boutons : `Buttons` prend déjà leurs lignes d'interruption (EXTI 7, 8 et 0).
+Ce code lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des appuis brefs. Les interruptions de broche (`Pin.irq()`) et leurs règles sont décrites dans [Timers et interruptions](/docs/software/micropython/avance/timers). Ne pas mélanger `Buttons` et un `Pin.irq()` sur ces trois boutons : `Buttons` prend déjà leurs lignes d'interruption (EXTI 7, 8 et 0).

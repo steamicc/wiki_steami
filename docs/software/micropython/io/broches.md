@@ -38,7 +38,7 @@ Une broche du microcontrôleur fournit au plus quelques milliampères : une LED 
 
 **Dossier** : <LienSample id="io/entree-numerique" />.
 
-Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`Pin.irq()`, voir [Mémoire, timers et veille](/docs/software/micropython/avance#pinirq--interruption-sur-une-broche)).
+Pour réagir à un changement sans lire la broche en boucle, utiliser une interruption (`Pin.irq()`, voir [Timers et interruptions](/docs/software/micropython/avance/timers#pinirq--interruption-sur-une-broche)).
 
 ## Entrée analogique
 
