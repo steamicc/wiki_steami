@@ -45,6 +45,8 @@ IMU 6 axes mesurant accélération, rotation et température. L'orientation de l
 
 ## Schémas
 
+<a href="/img/schematics/composants/ism330dlc-v1c.webp" target="_blank"><img src="/img/schematics/composants/ism330dlc-v1c.webp" alt="Bloc « Capteur Gyroscopique & d'accélération » de la feuille FP12 de la V1c : l'ISM330DLC (U10), relié au bus I2C et à la ligne INT_ACC, adresses 0xD6 et 0xD7." loading="lazy" width="1162" height="879" style={{width: '100%', maxWidth: '872px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP12-Capteurs, indice C (V1c) (PNG)](/img/schematics/FP12-Capteurs-V1c.png), ou [en PDF](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

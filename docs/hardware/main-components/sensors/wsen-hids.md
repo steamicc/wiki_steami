@@ -37,6 +37,8 @@ Le capteur de température doit être thermiquement éloigné de tout composant 
 
 L'image et les liens ci-dessous viennent du schéma de l'indice B1 (V1b) : ce capteur ne figure pas sur la feuille FP12 de l'indice C (V1c).
 
+<a href="/img/schematics/composants/wsen-hids-v1b.webp" target="_blank"><img src="/img/schematics/composants/wsen-hids-v1b.webp" alt="Bloc « Capteur de température & humidité WURTH » de la feuille FP12 de la V1b : le WSEN-HIDS (U13), relié au bus I2C, adresses 0xBE et 0xBF." loading="lazy" width="864" height="672" style={{width: '100%', maxWidth: '648px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP12-Capteurs (PNG)](/img/schematics/FP12-Capteurs.png), ou [en PDF](/docs/schematics/FP12-Capteurs.pdf)
 
 - [Schéma V1b (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1b-IndB1/Schematic/STeaMi-Schematic.PDF)

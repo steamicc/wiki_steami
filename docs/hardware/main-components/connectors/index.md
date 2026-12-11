@@ -17,6 +17,8 @@ La carte STeaMi offre plusieurs options de connectivité pour les capteurs, acti
 
 ## Schémas
 
+<a href="/img/schematics/composants/connecteurs-v1c.webp" target="_blank"><img src="/img/schematics/composants/connecteurs-v1c.webp" alt="Feuille FP13 de la V1c, sans le cartouche : les deux connecteurs QWIIC, le connecteur micro:bit, les pads et le connecteur Jacdac." loading="lazy" width="2400" height="1789" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP13-Ports_specifiques, indice C (V1c) (PNG)](/img/schematics/FP13-Ports_specifiques-V1c.png), ou [en PDF](/docs/schematics/FP13-Ports_specifiques-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP13 Ports spécifiques, page 14/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

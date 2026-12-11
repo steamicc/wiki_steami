@@ -37,6 +37,8 @@ Les adresses I2C des capteurs, release par release, sont regroupées dans [Capte
 
 ## Schémas
 
+<a href="/img/schematics/composants/capteurs-v1c.webp" target="_blank"><img src="/img/schematics/composants/capteurs-v1c.webp" alt="Feuille FP12 de la V1c, sans le cartouche : les blocs du VL53L1X, de l'ISM330DLC, du LIS2MDL et du BME280, et les lignes I2C et d'interruption qu'ils partagent." loading="lazy" width="2400" height="919" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP12-Capteurs, indice C (V1c) (PNG)](/img/schematics/FP12-Capteurs-V1c.png), ou [en PDF](/docs/schematics/FP12-Capteurs-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP12, page 13/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

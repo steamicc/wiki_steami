@@ -84,6 +84,8 @@ Le port est identique sur la V1b et la V1c : même feuille FP11 dans les schéma
 
 ## Schémas
 
+<a href="/img/schematics/composants/swd-v1c.webp" target="_blank"><img src="/img/schematics/composants/swd-v1c.webp" alt="Feuille FP11 de la V1c, sans le cartouche : le connecteur J8 à 10 broches, les lignes STLINK_SWDIO, STLINK_SWCLK et STLINK_NRST et leurs diodes de protection." loading="lazy" width="1165" height="1176" style={{width: '100%', maxWidth: '874px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP11-Port_JTAG, indice C (V1c) (PNG)](/img/schematics/FP11-Port_JTAG-V1c.png), ou [en PDF](/docs/schematics/FP11-Port_JTAG-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP11, page 12/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)
