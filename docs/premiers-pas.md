@@ -145,7 +145,7 @@ largeur={265}
 
 <FigureCote
 image="/img/hardware/carte-v1c-recto-verso.webp"
-alt="Photo des deux faces de la carte STeaMi V1c. À gauche, la face avant : écran rond allumé sur un visage souriant, pastilles dorées autour, LED RGB, croix directionnelle, boutons Menu, A et B, connecteur doré en bas. À droite, la face arrière : port USB-C en haut, puces et capteurs, buzzer, bouton Reset, connecteurs I2C sur les côtés."
+alt="Photo des deux faces de la carte STeaMi V1c. À gauche, la face avant : écran rond allumé sur deux yeux jaunes en arc de cercle, pastilles dorées autour, LED RGB, croix directionnelle, boutons Menu, A et B, connecteur doré en bas. À droite, la face arrière : port USB-C en haut, puces et capteurs, buzzer, bouton Reset, connecteurs I2C sur les côtés."
 largeur={360}
 
 >
