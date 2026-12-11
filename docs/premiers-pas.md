@@ -169,18 +169,20 @@ Les programmes du wiki fonctionnent sur toutes les versions de la carte. Deux re
 
 <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0 1.25rem' }}>
   <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src="/img/hardware/steami-v1c-recto.webp" alt="Carte STeaMi V1c vue de face : circuit imprimé noir et écran rond couleur" loading="lazy" style={{ width: '140px', height: 'auto' }} />
+    <img src="/img/hardware/steami-v1c-recto-yeux.webp" alt="Carte STeaMi V1c vue de face : circuit imprimé noir, écran rond couleur allumé sur deux yeux jaunes en arc de cercle, au tracé lisse" loading="lazy" style={{ width: '140px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />USB-C, écran couleur</figcaption>
   </figure>
   <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src="/img/hardware/steami-v1b-recto.webp" alt="Carte STeaMi V1b de série vue de face : circuit imprimé noir et écran rond OLED monochrome" loading="lazy" style={{ width: '140px', height: 'auto' }} />
+    <img src="/img/hardware/steami-v1b-recto-yeux.webp" alt="Carte STeaMi V1b de série vue de face : circuit imprimé noir, écran rond OLED monochrome allumé sur deux yeux blancs en arc de cercle, aux pixels plus gros" loading="lazy" style={{ width: '140px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1b</strong><br />micro-USB, monochrome</figcaption>
   </figure>
   <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src="/img/hardware/steami-front.png" alt="Carte STeaMi au circuit imprimé vert (V1a) : connecteur micro-USB et écran OLED monochrome" loading="lazy" style={{ width: '140px', height: 'auto' }} />
+    <img src="/img/hardware/steami-v1a-recto-yeux.webp" alt="Carte STeaMi au circuit imprimé vert (V1a) : connecteur micro-USB, écran OLED monochrome allumé sur deux yeux blancs en arc de cercle, aux pixels plus gros" loading="lazy" style={{ width: '140px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1a</strong><br />micro-USB, circuit vert</figcaption>
   </figure>
 </div>
+
+Les écrans affichent ici les yeux du programme par défaut. Sur la V1c, l'écran couleur de 240 × 240 pixels les dessine en jaune, avec un tracé lisse. Sur les V1a et V1b, l'écran de 128 × 128 pixels en niveaux de gris les dessine en blanc, avec des pixels plus gros.
 
 | Repère          | V1a et V1b                     | V1c     |
 | --------------- | ------------------------------ | ------- |
