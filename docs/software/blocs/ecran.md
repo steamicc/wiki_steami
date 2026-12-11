@@ -210,12 +210,12 @@ Six expressions : heureux, triste, surpris, endormi, en colère et amoureux, en 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant en gros pixels gris clair](/img/software/blocs/ecran-visage-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant en gros pixels presque blancs](/img/software/blocs/ecran-visage-v1b.png)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un visage souriant en gros pixels gris clair](/img/software/blocs/ecran-visage-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un visage souriant en gros pixels jaunes](/img/software/blocs/ecran-visage-v1c.png)
 
 </Release>
 </ReleaseTabs>
