@@ -252,7 +252,7 @@
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
   },
   "ecran/formes": {
-    "page": "software/blocs/ecran/dessiner.md",
+    "page": "software/blocs/ecran/dessiner/formes.md",
     "source": "main-vittascience.py",
     "empreinte": "91e771ddd8601fc5f16e9f734671519c8d0095b90ba272d459c80c9809474518",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
@@ -288,7 +288,7 @@
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
   },
   "ecran/texte": {
-    "page": "software/blocs/ecran/dessiner.md",
+    "page": "software/blocs/ecran/dessiner/texte.md",
     "source": "main-vittascience.py",
     "empreinte": "7f0cedbd8e0f2d41fb976f7d98723b51da280d33d7c9235b413f5355750114ed",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
@@ -408,13 +408,13 @@
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
   },
   "stockage/lire-configuration": {
-    "page": "software/blocs/stockage.md",
+    "page": "software/blocs/stockage/configuration.md",
     "source": "main-vittascience.py",
     "empreinte": "a2f17ef717ffe8e4fca684e506bba77de2ad76b3dc41088621c4adbbe1e65f98",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
   },
   "stockage/usb": {
-    "page": "software/blocs/stockage.md",
+    "page": "software/blocs/stockage/disque-usb.md",
     "source": "main.py",
     "empreinte": "257b370967eeb778f507cd4675601e49a18760fe2f9aba28a0050dafbbab3a89",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"

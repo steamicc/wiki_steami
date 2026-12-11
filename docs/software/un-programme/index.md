@@ -60,16 +60,18 @@ Cette page le montre sur un exemple : l'humidité, affichée sur une jauge en an
 
 ## Le même programme, ligne à ligne
 
-Les quatre étapes du programme, dans l'ordre : créer l'objet, lire l'humidité, dessiner la jauge, envoyer l'image à l'écran.
+Les quatre étapes du programme, dans l'ordre : créer l'objet, lire l'humidité, dessiner la jauge, envoyer l'image à l'écran. En blocs, l'objet n'a pas besoin d'être créé.
 
-| MicroPython        | Arduino            |
-| ------------------ | ------------------ |
-| `Humidity()`       | `SteamiHumidity`   |
-| `read()`           | `read()`           |
-| `gauge(h, 0, 100)` | `gauge(h, 0, 100)` |
-| `show()`           | `show()`           |
+<div className="tableau-code-sur-une-ligne">
 
-En blocs, les trois dernières étapes sont les blocs **humidité relative (%)**, **dessiner une jauge** et **actualiser l'écran**, et l'objet n'a pas besoin d'être créé.
+| MicroPython        | Arduino            | Blocs                                   |
+| ------------------ | ------------------ | --------------------------------------- |
+| `Humidity()`       | `SteamiHumidity`   | aucun bloc                              |
+| `read()`           | `read()`           | <Bloc type="sensors_steami_humidity" /> |
+| `gauge(h, 0, 100)` | `gauge(h, 0, 100)` | <Bloc type="display_steami_gauge" />    |
+| `show()`           | `show()`           | <Bloc type="display_steami_show" />     |
+
+</div>
 
 D'un langage à l'autre, les classes gardent le même nom, précédé de `Steami` en Arduino, et leurs fonctions le même nom et le même rôle. Les programmes complets, plus bas, démarrent aussi l'écran et le capteur avec `begin()`, et ajoutent un titre, la valeur au centre et une pause entre deux mesures.
 

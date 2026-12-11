@@ -5,6 +5,13 @@
 // static/blocs/<page>__<exemple>.py, puis les publie en données globales
 // (usePluginData('wiki-blocs')), par chemin de sample. Manifeste absent :
 // données vides.
+//
+// Lit aussi le manifeste des blocs isolés du composant <Bloc>
+// (src/components/Bloc) : static/blocs/blocs-isoles.json ({ "<type>": {
+// interfaces, texte, page } }, une entrée par type Blockly cité par
+// <Bloc type="…">, image static/blocs/bloc__<type>.svg), publié sous la clé
+// blocsIsoles, avec la taille naturelle de chaque image. Manifeste absent :
+// aucun bloc isolé.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -14,6 +21,61 @@ const SAMPLE_VALIDE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Nom (sans extension) des produits d'un sample : `carte/version` → `carte__version`. */
 function fichierBlocs(sample) {
   return sample.replace('/', '__');
+}
+
+/** Type Blockly d'un bloc isolé (<Bloc type="…">) : lettres, chiffres et soulignés. */
+const TYPE_VALIDE = /^[A-Za-z][A-Za-z0-9_]*$/;
+
+/** Nom (sans extension) de l'image d'un bloc isolé : `display_steami_show` → `bloc__display_steami_show`. */
+function fichierBloc(type) {
+  return `bloc__${type}`;
+}
+
+/** Taille naturelle (px) d'un SVG de bloc : attributs width et height de la balise <svg>. */
+function tailleSvg(svg) {
+  const balise = /<svg\b[^>]*>/.exec(svg)?.[0] ?? '';
+  const attribut = (nom) => Number(new RegExp(`\\s${nom}="([\\d.]+)"`).exec(balise)?.[1]);
+  return { largeur: attribut('width'), hauteur: attribut('height') };
+}
+
+// Manifeste des blocs isolés, chaque entrée complétée par la taille naturelle
+// de son image (largeur, hauteur : le composant garde l'échelle de l'éditeur).
+// Absent (ENOENT) → aucun bloc ; JSON invalide, clé qui n'est pas un type
+// Blockly, image manquante ou sans taille → échec du build.
+function lireBlocsIsoles(dossier) {
+  const manifeste = path.join(dossier, 'blocs-isoles.json');
+  let texte;
+  try {
+    texte = fs.readFileSync(manifeste, 'utf-8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return {};
+    throw err;
+  }
+  let liste;
+  try {
+    liste = JSON.parse(texte);
+  } catch (err) {
+    throw new Error(`${manifeste} : JSON invalide (${err.message})`);
+  }
+  for (const type of Object.keys(liste)) {
+    if (!TYPE_VALIDE.test(type)) {
+      throw new Error(`${manifeste} : clé « ${type} » invalide, attendu un type de bloc`);
+    }
+    const svg = path.join(dossier, `${fichierBloc(type)}.svg`);
+    let image;
+    try {
+      image = fs.readFileSync(svg, 'utf-8');
+    } catch (err) {
+      if (err.code === 'ENOENT') throw new Error(`${svg} manquant (déclaré dans ${manifeste})`);
+      throw err;
+    }
+    const taille = tailleSvg(image);
+    if (!(taille.largeur > 0 && taille.hauteur > 0)) {
+      throw new Error(`${svg} : attributs width et height de <svg> manquants`);
+    }
+    liste[type] = { ...liste[type], ...taille };
+  }
+  return liste;
 }
 
 // Lit le manifeste et les produits de chaque programme ; seul un manifeste
@@ -26,7 +88,8 @@ function lireBlocs(dossier) {
   try {
     texte = fs.readFileSync(manifeste, 'utf-8');
   } catch (err) {
-    if (err.code === 'ENOENT') return { manifeste: {}, codes: {} };
+    if (err.code === 'ENOENT')
+      return { manifeste: {}, codes: {}, blocsIsoles: lireBlocsIsoles(dossier) };
     throw err;
   }
   let liste;
@@ -52,7 +115,7 @@ function lireBlocs(dossier) {
       throw err;
     }
   }
-  return { manifeste: liste, codes };
+  return { manifeste: liste, codes, blocsIsoles: lireBlocsIsoles(dossier) };
 }
 
 module.exports = function pluginBlocs(context) {
@@ -73,3 +136,6 @@ module.exports = function pluginBlocs(context) {
 module.exports.lireBlocs = lireBlocs;
 module.exports.fichierBlocs = fichierBlocs;
 module.exports.SAMPLE_VALIDE = SAMPLE_VALIDE;
+module.exports.lireBlocsIsoles = lireBlocsIsoles;
+module.exports.fichierBloc = fichierBloc;
+module.exports.TYPE_VALIDE = TYPE_VALIDE;

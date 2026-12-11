@@ -112,3 +112,9 @@
   margin: 0;
   opacity: 0.85;
 }
+
+/* Tableau dont le code ne se coupe pas : `gauge(h, 0, 100)` reste sur une
+   ligne à côté d'une colonne d'images de blocs (page Un programme). */
+.tableau-code-sur-une-ligne code {
+  white-space: nowrap;
+}

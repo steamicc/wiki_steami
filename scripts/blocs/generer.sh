@@ -3,7 +3,9 @@
 # pages Blocs (<Blocs sample="<page>/<exemple>" alt="…" />) :
 # static/blocs/<page>__<exemple>.py (code régénéré par Vittascience),
 # static/blocs/<page>__<exemple>.svg (image des blocs) et le manifeste
-# static/blocs/blocs.json.
+# static/blocs/blocs.json. Rend aussi les blocs isolés cités dans docs/
+# (<Bloc type="…" />) : static/blocs/bloc__<type>.svg et le manifeste
+# static/blocs/blocs-isoles.json.
 #
 # Usage : bash scripts/blocs/generer.sh <dossier-interfaces>
 #   <dossier-interfaces> : checkout de steamicc/interfaces au commit que le
@@ -16,14 +18,19 @@
 # conversion des autres en projets Vittascience (py2vitta.py --strict
 # --require-equal), rendu SVG (render-blocks.mjs, navigateur lancé par
 # with-steami-browser.sh), puis mise à jour de static/blocs/ et du manifeste
-# (scripts/blocs/manifeste.mjs).
+# (scripts/blocs/manifeste.mjs). Les blocs isolés suivent le même chemin :
+# mise à l'écart des blocs inchangés (même commit d'interfaces, image
+# présente), rendu des autres par scripts/blocs/rendre-blocs.mjs dans le même
+# navigateur, puis mise à jour par manifeste.mjs.
 #
 # Un programme qui échoue (conversion, blocs génériques, code régénéré
 # différent, rendu) garde ses anciens fichiers et son ancienne entrée ; il est
-# listé dans blocs-echecs.md (corps de la PR du workflow blocs.yml). Le code de
-# sortie reste 0 dans ce cas. Il vaut 1 si l'outillage est en panne, et aussi
-# quand tous les programmes cités (au moins un) sont en échec : c'est le
-# signe d'une panne (navigateur, py2vitta…), pas d'un programme fautif.
+# listé dans blocs-echecs.md (corps de la PR du workflow blocs.yml), comme un
+# bloc isolé dont le rendu échoue (type inconnu de l'éditeur…), qui garde son
+# ancienne image. Le code de sortie reste 0 dans ce cas. Il vaut 1 si
+# l'outillage est en panne, et aussi quand tous les programmes et blocs isolés
+# cités (au moins un) sont en échec : c'est le signe d'une panne (navigateur,
+# py2vitta…), pas d'un programme fautif.
 #
 # Les programmes viennent de l'archive épinglée du sample : lancer
 # scripts/fetch-micropython-sample.sh avant. Ports du navigateur de rendu :
@@ -83,6 +90,18 @@ else
       node "$scripts_interfaces/render-blocks.mjs" --out-dir "$travail/svg" "${projets[@]}"; then
       echo "render-blocks.mjs signale au moins un échec."
     fi
+  fi
+fi
+
+mapfile -t blocs_isoles <"$travail/blocs-isoles.txt"
+if [ "${#blocs_isoles[@]}" -eq 0 ]; then
+  echo "Aucun bloc isolé à rendre."
+else
+  echo "Rendu SVG de ${#blocs_isoles[@]} bloc(s) isolé(s)..."
+  # Rendu manquant = échec du bloc, constaté par manifeste.mjs.
+  if ! bash "$scripts_interfaces/with-steami-browser.sh" "$interfaces" \
+    node scripts/blocs/rendre-blocs.mjs --out-dir "$travail/svg" "${blocs_isoles[@]}"; then
+    echo "rendre-blocs.mjs signale au moins un échec."
   fi
 fi
 

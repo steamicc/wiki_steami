@@ -13,6 +13,9 @@
 // Le commit de steamicc/interfaces (éditeur de blocs) est celui que le sample
 // épingle dans son interfaces.json, à la racine de l'archive.
 //
+// Relève aussi les blocs isolés : <Bloc type="<type Blockly>" /> dans toutes
+// les pages de docs/ (extraireBlocsIsoles), rendus par rendre-blocs.mjs.
+//
 // Usage : node scripts/blocs/extraire.mjs <dossier>
 //   écrit <dossier>/<page>__<exemple>.py pour chaque sample cité.
 import crypto from 'node:crypto';
@@ -28,10 +31,12 @@ import remarkComment from '@slorber/remark-comment';
 
 const require = createRequire(import.meta.url);
 const { stripSampleDocstring } = require('../../plugins/remark-code-file.js');
-const { fichierBlocs, SAMPLE_VALIDE } = require('../../plugins/blocs.js');
+const { fichierBlocs, SAMPLE_VALIDE, fichierBloc, TYPE_VALIDE } = require('../../plugins/blocs.js');
 const { unwrapMdxCodeBlocks, escapeMarkdownHeadingIds } = require('@docusaurus/utils');
 
 const PAGES = 'docs/software/blocs';
+// Pages où un bloc isolé peut être cité.
+const DOCS = 'docs';
 const SAMPLE = '.external/micropython-steami-sample';
 // Par ordre de préférence.
 const SOURCES = ['main-vittascience.py', 'main.py'];
@@ -54,30 +59,45 @@ function pagesMarkdown(dossier, racine) {
   return pages.sort((a, b) => a.chemin.localeCompare(b.chemin));
 }
 
-/** Valeurs de l'attribut sample des <Blocs> d'une page (analysée comme le fait Docusaurus). */
-function samplesCites(page) {
+/**
+ * Valeurs de l'attribut `attribut` des éléments <`composant`> d'une page
+ * (analysée comme le fait Docusaurus : une balise dans un bloc de code n'est pas
+ * un élément). Valeur absente, non littérale ou refusée par `valide` : erreur
+ * qui cite `exemple`.
+ */
+function attributsCites(page, composant, attribut, valide, exemple) {
   const processeur = createProcessor({
     format: 'mdx',
     remarkPlugins: [remarkFrontmatter, remarkDirective, remarkGfm, remarkComment],
   });
   const arbre = processeur.parse(escapeMarkdownHeadingIds(unwrapMdxCodeBlocks(page.texte)));
-  const samples = [];
+  const valeurs = [];
   const parcourir = (noeud) => {
-    if (/^mdxJsx(Flow|Text)Element$/.test(noeud.type) && noeud.name === 'Blocs') {
-      const attribut = noeud.attributes.find((a) => a.name === 'sample');
+    if (/^mdxJsx(Flow|Text)Element$/.test(noeud.type) && noeud.name === composant) {
+      const trouve = noeud.attributes.find((a) => a.name === attribut);
       const ligne = noeud.position?.start.line;
-      if (typeof attribut?.value !== 'string' || !SAMPLE_VALIDE.test(attribut.value)) {
+      if (typeof trouve?.value !== 'string' || !valide.test(trouve.value)) {
         throw new Error(
-          `${page.chemin}:${ligne} : <Blocs> sans attribut sample="<page>/<exemple>" valide ` +
-            '(minuscules, chiffres et tirets, ex. sample="carte/version")',
+          `${page.chemin}:${ligne} : <${composant}> sans attribut ${attribut}="…" valide (${exemple})`,
         );
       }
-      samples.push(attribut.value);
+      valeurs.push(trouve.value);
     }
     for (const enfant of noeud.children ?? []) parcourir(enfant);
   };
   parcourir(arbre);
-  return samples;
+  return valeurs;
+}
+
+/** Valeurs de l'attribut sample des <Blocs> d'une page. */
+function samplesCites(page) {
+  return attributsCites(
+    page,
+    'Blocs',
+    'sample',
+    SAMPLE_VALIDE,
+    'attendu "<page>/<exemple>" en minuscules, chiffres et tirets, ex. sample="carte/version"',
+  );
 }
 
 /**
@@ -118,6 +138,35 @@ export async function extraireProgrammes(racine) {
     }
   }
   return [...programmes.values()].sort((a, b) => a.sample.localeCompare(b.sample));
+}
+
+/**
+ * Blocs isolés cités par les pages de docs/ avec <Bloc type="<type>" />, triés
+ * par type : [{ type, fichier, page }] (fichier : bloc__<type> ; page : première
+ * page qui le cite, sans docs/). Seules les pages qui contiennent « <Bloc » sont
+ * analysées.
+ */
+export function extraireBlocsIsoles(racine) {
+  const blocs = new Map();
+  for (const page of pagesMarkdown(path.join(racine, DOCS), racine)) {
+    if (!/<Bloc\b/.test(page.texte)) continue;
+    const types = attributsCites(
+      page,
+      'Bloc',
+      'type',
+      TYPE_VALIDE,
+      'attendu un type de bloc de l’éditeur, ex. type="sensors_steami_humidity"',
+    );
+    for (const type of types) {
+      if (blocs.has(type)) continue;
+      blocs.set(type, {
+        type,
+        fichier: fichierBloc(type),
+        page: page.chemin.replace(/^docs\//, ''),
+      });
+    }
+  }
+  return [...blocs.values()].sort((a, b) => a.type.localeCompare(b.type));
 }
 
 /** Commit de steamicc/interfaces épinglé par le sample (interfaces.json de l'archive). */

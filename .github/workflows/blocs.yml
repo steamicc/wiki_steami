@@ -3,24 +3,30 @@
 # micropython-steami-sample cités par les pages Blocs du wiki
 # (<Blocs sample="<page>/<exemple>">) : static/blocs/<page>__<exemple>.py
 # (code régénéré par Vittascience), static/blocs/<page>__<exemple>.svg (image
-# des blocs) et le manifeste static/blocs/blocs.json.
+# des blocs) et le manifeste static/blocs/blocs.json ; et les blocs isolés
+# cités dans docs/ (<Bloc type="<type>" />) : static/blocs/bloc__<type>.svg
+# (le bloc tel qu'il apparaît dans la boîte à outils de l'éditeur) et le
+# manifeste static/blocs/blocs-isoles.json.
 #
 # Le travail est fait par scripts/blocs/generer.sh avec les outils de
-# steamicc/interfaces (py2vitta.py, render-blocks.mjs) au commit que le sample
+# steamicc/interfaces (py2vitta.py, render-blocks.mjs, et son navigateur pour
+# scripts/blocs/rendre-blocs.mjs) au commit que le sample
 # épingle dans son interfaces.json (racine de l'archive de la release épinglée
 # par exemples-micropython-sample.json). Changer d'éditeur passe par une
 # release du sample, que suivre-programmes-sample.yml épingle.
 #
 # S'il y a un changement dans static/blocs/, le workflow
 # pousse la branche chore/blocs-<run_id> et ouvre une PR, dont le corps liste
-# les programmes en échec (blocs-echecs.md). Un programme en échec garde ses
-# anciens fichiers. Pas de fusion automatique : la PR est relue et fusionnée
-# à la main. Un programme inchangé (même empreinte, même commit d'interfaces)
-# n'est ni reconverti ni rendu : ses fichiers ne bougent pas.
+# les programmes et blocs isolés en échec (blocs-echecs.md). Un programme ou
+# un bloc en échec garde ses anciens fichiers. Pas de fusion automatique : la
+# PR est relue et fusionnée à la main. Un programme inchangé (même empreinte,
+# même commit d'interfaces) n'est ni reconverti ni rendu : ses fichiers ne
+# bougent pas (de même pour un bloc isolé déjà rendu au même commit
+# d'interfaces).
 #
 # Les échecs figurent aussi dans le résumé du run et en avertissements, même
-# sans PR. Si tous les programmes cités échouent, le job échoue : c'est une
-# panne de l'outillage (navigateur, py2vitta…).
+# sans PR. Si tous les programmes et blocs isolés cités échouent, le job
+# échoue : c'est une panne de l'outillage (navigateur, py2vitta…).
 #
 # La branche est poussée et la PR ouverte avec un jeton d'installation de la
 # GitHub App de l'organisation (secrets RELEASE_APP_ID et RELEASE_APP_SECRET,
@@ -110,9 +116,9 @@ jobs:
         working-directory: wiki
         run: npm ci
 
-      # Code de sortie 0 même avec des programmes en échec (listés dans
-      # blocs-echecs.md, et signalés par des ::warning::). Échec du job si tous
-      # les programmes cités échouent : outillage en panne.
+      # Code de sortie 0 même avec des programmes ou blocs isolés en échec
+      # (listés dans blocs-echecs.md, et signalés par des ::warning::). Échec
+      # du job si tous ceux qui sont cités échouent : outillage en panne.
       - name: Régénère les blocs
         id: generation
         working-directory: wiki
@@ -191,7 +197,7 @@ jobs:
             push origin "$BRANCHE"
           corps="$RUNNER_TEMP/corps.md"
           {
-            echo "Régénération des blocs des samples cités par les pages Blocs (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo "Régénération des blocs des samples cités par les pages Blocs et des blocs isolés \`<Bloc type>\` (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
             echo
             echo "Outils de steamicc/interfaces au commit \`$COMMIT\`, épinglé par le sample."
             echo
