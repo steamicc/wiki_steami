@@ -4,6 +4,7 @@ sidebar_label: STEAMI_SCREEN (écran haut niveau)
 jumelle: aucune
 ---
 
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import TOCInline from '@theme/TOCInline';
 import micropython from '@site/micropython.json';
 
