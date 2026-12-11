@@ -1,0 +1,129 @@
+---
+title: Un programme, toutes les cartes, tous les langages
+sidebar_label: Un programme, tous les langages
+sidebar_position: 1.5
+description: Le même programme STeaMi tourne sur toutes les cartes et s'écrit presque pareil en MicroPython, en Arduino et en blocs, grâce aux classes par fonction de la bibliothèque.
+---
+
+import ParcoursLangages from '@site/src/components/ParcoursLangages';
+
+export const codeJaugeMicroPython = `while True:
+    h = humidite.read()
+    screen.clear()
+    screen.gauge(h, min_val=0, max_val=100, color=BLUE)
+    screen.title('Humidité')
+    screen.value(round(h, 1), unit='%')
+    screen.show()`;
+
+export const codeJaugeArduino = `void loop() {
+  float h = humidite.read();
+  ecran.clear();
+  ecran.gauge(h, 0, 100, STEAMI_BLUE);
+  ecran.title("Humidité");
+  ecran.value(h, "%");
+  ecran.show();
+}`;
+
+export const parcoursJauge = [
+{
+titre: 'En blocs',
+niveau: 'Vittascience',
+texte: "Le programme en blocs, à essayer sur la carte ou à ouvrir dans l'éditeur Vittascience.",
+lien: '/docs/software/blocs/ecran/widgets/jauge',
+// cspell:disable-next-line
+image: '/blocs/ecran__jauge.svg',
+alt: "Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde",
+},
+{
+titre: 'En MicroPython',
+niveau: 'Python',
+texte: 'Le programme complet, expliqué, avec le bouton Essayer sur la carte.',
+lien: '/docs/software/micropython/ecran/widgets/jauge',
+code: codeJaugeMicroPython,
+langage: 'python',
+},
+{
+titre: 'En Arduino',
+niveau: 'C++',
+texte: 'Le croquis complet, expliqué, avec le bouton Essayer sur la carte.',
+lien: '/docs/software/arduino/ecran/widgets/jauge',
+code: codeJaugeArduino,
+langage: 'cpp',
+},
+];
+
+# Un programme, toutes les cartes, tous les langages
+
+Un programme STeaMi demande une fonction, par exemple l'humidité, à une classe de la bibliothèque, et la classe choisit le composant qui la sert sur la carte : le WSEN-HIDS sur une V1b, le BME280 sur une V1c. Le même programme tourne donc sur toutes les cartes, et il s'écrit presque de la même façon en MicroPython, en Arduino et en blocs.
+
+Cette page le montre sur un exemple : l'humidité, affichée sur une jauge en anneau de 0 à 100 %.
+
+## Le même programme, ligne à ligne
+
+Les quatre étapes du programme, dans l'ordre : créer l'objet, lire l'humidité, dessiner la jauge, envoyer l'image à l'écran.
+
+| MicroPython        | Arduino            |
+| ------------------ | ------------------ |
+| `Humidity()`       | `SteamiHumidity`   |
+| `read()`           | `read()`           |
+| `gauge(h, 0, 100)` | `gauge(h, 0, 100)` |
+| `show()`           | `show()`           |
+
+En blocs, les trois dernières étapes sont les blocs **humidité relative (%)**, **dessiner une jauge** et **actualiser l'écran**, et l'objet n'a pas besoin d'être créé.
+
+D'un langage à l'autre, les classes gardent le même nom, précédé de `Steami` en Arduino, et leurs fonctions le même nom et le même rôle. Les programmes complets, plus bas, ajoutent un titre, la valeur au centre et une pause entre deux mesures.
+
+## Toutes les cartes
+
+Le même programme, sur l'écran en niveaux de gris d'une V1b et sur l'écran couleur d'une V1c :
+
+<div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0 1.25rem' }}>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src={'/img/software/micropython/jumelles/ecran-jauge-v1b.png'} alt="Écran rond de 128 pixels d'une V1b : le titre Humidité, sans accent sur cet écran, une jauge en arc gris clair remplie sur le premier tiers, de 0 à 100, et 31.2 % au centre" loading="lazy" style={{ width: '220px', height: 'auto' }} />
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1b</strong><br />128 pixels, niveaux de gris</figcaption>
+  </figure>
+  <figure style={{ textAlign: 'center', margin: 0 }}>
+    <img src={'/img/software/micropython/jumelles/ecran-jauge-v1c.png'} alt="Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 21.7 % au centre" loading="lazy" style={{ width: '220px', height: 'auto' }} />
+    <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />240 pixels, couleur</figcaption>
+  </figure>
+</div>
+
+La mise en page est la même sur les deux écrans : `Screen` (`SteamiScreen` en Arduino) place chaque élément d'après la taille de l'écran.
+
+## Quand une fonction manque
+
+La V1c n'a pas de capteur de lumière. Sur cette carte, `Light` (`SteamiLight` en Arduino) le signale dans la console par un message codé, `E20`, puis renvoie une valeur d'absence au lieu d'une mesure, et le programme continue. Il peut tester cette valeur pour adapter son affichage : [Reconnaître la carte](../micropython/carte.md) détaille ce fonctionnement.
+
+## Essayer dans chaque langage
+
+Le programme complet, son explication et le bouton **Essayer sur la carte** se trouvent sur la page Jauge de chaque langage :
+
+<ParcoursLangages parcours={parcoursJauge} />
+
+## Les fonctions
+
+Chaque fonction de la carte suit ce principe. Le tableau donne le nom de la classe en MicroPython ; en Arduino, la classe porte le même nom précédé de `Steami` : `Temperature` devient `SteamiTemperature`. Le nom de la fonction mène à sa page en MicroPython, qui renvoie à ses jumelles en Arduino et en blocs.
+
+| Fonction                                                       | Classe                       | Bloc                                           |
+| -------------------------------------------------------------- | ---------------------------- | ---------------------------------------------- |
+| [Température](../micropython/capteurs/environnement.md)        | `Temperature`                | **température (°C)**                           |
+| [Humidité](../micropython/capteurs/environnement.md)           | `Humidity`                   | **humidité relative (%)**                      |
+| [Pression](../micropython/capteurs/environnement.md)           | `Pressure`                   | **pression (hPa) / altitude (m)**              |
+| [Mouvement](../micropython/capteurs/mouvement.md)              | `Accelerometer`, `Gyroscope` | **accélération x / y / z / intensité (g)**     |
+| [Boussole](../micropython/capteurs/boussole.md)                | `Compass`, `Magnetometer`    | **cap de la boussole (°)**                     |
+| [Distance](../micropython/capteurs/distance.md)                | `Distance`, `Proximity`      | **distance (mm / cm / m)**                     |
+| [Lumière, couleur, gestes](../micropython/capteurs/lumiere.md) | `Light`, `Color`, `Gesture`  | **lumière ambiante**                           |
+| [Batterie](../micropython/capteurs/batterie.md)                | `Battery`                    | **batterie**                                   |
+| [Microphone](../micropython/capteurs/microphone.md)            | `Microphone`                 | **niveau sonore (dB SPL)**                     |
+| [Écran](../micropython/ecran/index.md)                         | `Screen`                     | **dessiner le titre**, **dessiner une jauge**… |
+| [Boutons](../micropython/io/boutons.md)                        | `Buttons`                    | **bouton … appuyé ?**                          |
+| [LED](../micropython/io/leds.md)                               | `Led`                        | **allumer la LED**                             |
+| [Pads](../micropython/io/pads.md)                              | `Pad`                        | **lire le contact**                            |
+| [Radio](../micropython/communication/index.md)                 | `Radio`                      | catégorie **Radio**                            |
+| [Fichier du disque USB](../micropython/stockage.md)            | `UsbFile`                    | **ajouter une ligne au fichier USB**           |
+
+## Voir aussi
+
+- [Reconnaître la carte](../micropython/carte.md) en MicroPython et [en Arduino](../arduino/carte.md) : comment la bibliothèque reconnaît la carte et choisit les composants.
+- Capteurs [en MicroPython](../micropython/capteurs/index.md), [en Arduino](../arduino/capteurs/index.md) et [en blocs](../blocs/capteurs/index.md).
+- Écran [en MicroPython](../micropython/ecran/index.md), [en Arduino](../arduino/ecran/index.md) et [en blocs](../blocs/ecran/index.md).

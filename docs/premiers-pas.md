@@ -114,7 +114,7 @@ Windows et macOS n'ont besoin d'aucun pilote. Sous Linux, une règle `udev` (à 
 
 ## Choisir un premier essai {#choisir-un-premier-essai}
 
-Les trois parcours ci-dessous réalisent la même première expérience : lire la température de la carte et l'afficher. Ils s'appuient sur les mêmes capteurs et le même écran rond : il est donc facile de commencer en blocs, puis de passer au Python ou au C++ par la suite.
+Les trois parcours ci-dessous réalisent la même première expérience : lire la température de la carte et l'afficher. Ils s'appuient sur les mêmes capteurs et le même écran rond : il est donc facile de commencer en blocs, puis de passer au Python ou au C++ par la suite (voir [Un programme, toutes les cartes, tous les langages](./software/un-programme/index.md)).
 
 <ParcoursLangages parcours={parcoursEssai} />
 

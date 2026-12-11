@@ -95,6 +95,8 @@ La carte STeaMi se programme de trois façons : en MicroPython, en Arduino (C++)
 
 Pour un premier essai, la page [Premiers pas](../premiers-pas.md) aide à choisir un langage et à lancer un premier programme, sur la carte ou dans le simulateur de Vittascience.
 
+Le même programme tourne sur toutes les cartes et s'écrit presque pareil dans les trois langages : la page [Un programme, toutes les cartes, tous les langages](./un-programme/index.md) le montre sur un exemple.
+
 <AccueilCartes cartes={cartes} />
 
 ## Mesurer, afficher, réagir
