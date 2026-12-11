@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
+Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Protocole I2C](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)),.
 

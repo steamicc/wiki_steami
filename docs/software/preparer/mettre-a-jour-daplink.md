@@ -6,11 +6,11 @@ sidebar_position: 3
 
 # Mettre à jour l'interface USB (DAPLink)
 
-Le STM32F103 de la carte exécute le firmware [DAPLink](https://github.com/steamicc/DAPLink), l'interface USB entre l'ordinateur et le STM32WB55 : lecteur **STEAMI**, port série et accès depuis le navigateur. Cette page explique comment le mettre à jour, comment l'installer sur une carte neuve, et comment garder la zone de configuration de la carte pendant l'opération. Le fonctionnement du DAPLink, son protocole I2C et son API sont décrits dans [Interface USB (DAPLink)](../reference/daplink.md).
+Le STM32F103 de la carte exécute le firmware [DAPLink](https://github.com/steamicc/DAPLink), l'interface USB entre l'ordinateur et le STM32WB55 : lecteur **STEAMI**, port série et accès depuis le navigateur. Cette page explique comment le mettre à jour, comment l'installer sur une carte neuve, et comment garder la zone de configuration de la carte pendant l'opération. Le fonctionnement du DAPLink, son protocole I2C et son API sont décrits dans [Interface USB (DAPLink)](../reference/daplink/index.md).
 
 ## Mise à jour du firmware
 
-Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](../arduino/outils/codespace.md#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface ni le programme de la carte ni la config zone (voir [Architecture flash F103](../reference/daplink.md#architecture-flash-f103)).
+Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](../arduino/outils/codespace.md#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface ni le programme de la carte ni la config zone (voir [Architecture flash F103](../reference/daplink/flash-f103.md)).
 
 1. Télécharger [stm32f103xb_steami32_if_crc.bin](https://github.com/steamicc/DAPLink/releases/latest/download/stm32f103xb_steami32_if_crc.bin) (dernière release du DAPLink).
 2. Débrancher le câble USB de la carte, puis le rebrancher en maintenant le bouton **Reset** enfoncé : un lecteur **MAINTENANCE** apparaît à la place du lecteur de la carte (**STEAMI**). Relâcher alors le bouton. Si une batterie est branchée, la débrancher aussi : sinon la carte reste alimentée et le lecteur **MAINTENANCE** n'apparaît pas.
@@ -46,9 +46,9 @@ Voir le [README DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash
 
 ## Sauvegarder et réécrire la config zone
 
-Un flash du STM32F103 par SWD avec effacement complet de la puce vide la config zone (voir [Architecture flash F103](../reference/daplink.md#architecture-flash-f103)). Sur une carte déjà configurée, la sauvegarder avant de poser la sonde, puis la réécrire une fois le DAPLink réinstallé. La mise à jour par le lecteur **MAINTENANCE** n'en a pas besoin : elle garde la zone.
+Un flash du STM32F103 par SWD avec effacement complet de la puce vide la config zone (voir [Architecture flash F103](../reference/daplink/flash-f103.md)). Sur une carte déjà configurée, la sauvegarder avant de poser la sonde, puis la réécrire une fois le DAPLink réinstallé. La mise à jour par le lecteur **MAINTENANCE** n'en a pas besoin : elle garde la zone.
 
-Avant le flash, lire la zone avec ce programme MicroPython. Il ne modifie rien et affiche le texte JSON de la zone (voir [Format JSON de la config zone](../reference/daplink.md#format-json-de-la-config-zone)) : le copier dans un fichier de l'ordinateur.
+Avant le flash, lire la zone avec ce programme MicroPython. Il ne modifie rien et affiche le texte JSON de la zone (voir [Format JSON de la config zone](../reference/daplink/api-micropython.md#format-json-de-la-config-zone)) : le copier dans un fichier de l'ordinateur.
 
 ```python run
 from machine import I2C
@@ -86,7 +86,7 @@ En Arduino, l'exemple **STeaMi → STEAMI_CONFIG → [show_config](../arduino/ex
 
 ## Voir aussi
 
-- [Interface USB (DAPLink)](../reference/daplink.md) : fonctions, protocole I2C, architecture flash et API MicroPython
+- [Interface USB (DAPLink)](../reference/daplink/index.md) : fonctions, protocole I2C, architecture flash et API MicroPython
 - [Dépannage](./depannage.md) : symptômes courants et leurs solutions
 - [Pile radio Bluetooth](./pile-radio.md) : installer la pile radio, qui passe aussi par le DAPLink
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) : outil d'installation initiale

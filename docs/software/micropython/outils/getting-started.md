@@ -125,5 +125,5 @@ Voir [issue #175](https://github.com/steamicc/micropython-steami-lib/issues/175)
 ## Étapes suivantes
 
 - [MicroPython](../index.md) : installation du firmware, conventions API, tutoriels par composant
-- [Interface USB (DAPLink)](../../reference/daplink.md) : firmware interface, protocole I2C, flash externe
+- [Interface USB (DAPLink)](../../reference/daplink/index.md) : firmware interface, protocole I2C, flash externe
 - [Matériel](../../../hardware/index.md) : description détaillée du matériel

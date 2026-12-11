@@ -11,7 +11,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <TOCInline toc={toc} />
 
-La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la carte, et le bus externe I2C3, pour les modules branchés sur la carte. Le STM32WB55 en est le maître. Le firmware n'a pas de pilote I2C matériel pour le STM32WB55 : il pilote ces bus en logiciel, avec `freq=400000` par défaut ([`machine_i2c.c`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/machine_i2c.c), voir aussi [les trames du pont DAPLink](/docs/software/reference/daplink#trames)). Les adresses sont au format 7 bits, celui de `scan()` et `readfrom_mem()`.
+La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la carte, et le bus externe I2C3, pour les modules branchés sur la carte. Le STM32WB55 en est le maître. Le firmware n'a pas de pilote I2C matériel pour le STM32WB55 : il pilote ces bus en logiciel, avec `freq=400000` par défaut ([`machine_i2c.c`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/machine_i2c.c), voir aussi [les trames du pont DAPLink](/docs/software/reference/daplink/protocole-i2c#trames)). Les adresses sont au format 7 bits, celui de `scan()` et `readfrom_mem()`.
 
 ## Bus interne (I2C1)
 

@@ -18,7 +18,7 @@ Les six étapes de préparation installent, dans l'ordre, les programmes des deu
 
 Ne brancher qu'une seule STeaMi (et une seule sonde) au poste pendant les étapes 1 à 6. Ni DapLink-EasyFlash (OpenOCD sans `adapter serial` dans [`configs/wb5x.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/main/configs/wb5x.cfg), premier lecteur **MAINTENANCE** trouvé) ni `deploy_usb.py` (premier volume du nom demandé) ne choisissent une carte précise, et le port série choisi dans l'onglet **Wireless Stack** ne détermine pas la carte que l'outil programme.
 
-Les adresses du STM32F103 sont détaillées dans [DAPLink : Architecture flash F103](/docs/software/reference/daplink#architecture-flash-f103).
+Les adresses du STM32F103 sont détaillées dans [DAPLink : Architecture flash F103](/docs/software/reference/daplink/flash-f103).
 
 :::caution Procédure non déroulée sur une V1c de série
 

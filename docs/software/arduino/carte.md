@@ -220,7 +220,7 @@ Les classes par fonction utilisent ces mêmes drivers. Au démarrage d'une class
 
 ## Calibrations
 
-La zone de configuration du DAPLink peut contenir une calibration de la température pour chaque capteur (clé `tc`). Ses clés sont les mêmes que celles de la bibliothèque MicroPython [`steami_config`](../reference/daplink.md#steamiconfig) :
+La zone de configuration du DAPLink peut contenir une calibration de la température pour chaque capteur (clé `tc`). Ses clés sont les mêmes que celles de la bibliothèque MicroPython [`steami_config`](../reference/daplink/api-micropython.md#steamiconfig) :
 
 | Clé   | Composant |
 | ----- | --------- |
