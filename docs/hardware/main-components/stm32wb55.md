@@ -131,6 +131,8 @@ Sources : feuilles FP6 et FP14 des schémas ; firmware DAPLink, branche `release
 
 ## Schémas
 
+<a href="/img/schematics/composants/stm32wb55-v1c.webp" target="_blank"><img src="/img/schematics/composants/stm32wb55-v1c.webp" alt="Feuille FP6 de la V1c, sans le cartouche : le STM32WB55, ses condensateurs de découplage, ses quartz, son antenne et ses lignes vers le reste de la carte." loading="lazy" width="2400" height="1434" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP6-Microcontroleur_applicatif, indice C (V1c) (PNG)](/img/schematics/FP6-Microcontroleur_applicatif-V1c.png), ou [en PDF](/docs/schematics/FP6-Microcontroleur_applicatif-V1c.pdf)
 
 - [Schéma V1c (PDF) : FP6, page 7/16](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Schematic/STE01-Carte_Education-IndC-Sch%C3%A9matique.PDF)

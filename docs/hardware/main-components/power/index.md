@@ -270,9 +270,13 @@ Les deux feuilles ci-dessous viennent du schéma de l'indice C (V1c), publié da
 
 Feuille FP4, alimentation. Elle comporte le buck-boost TPS63000 (U3), qui produit +3V3@1200mA à partir de SYST, et l'élévateur Jacdac AP3015 (U22) avec son rail 5V_JD_PWR@100mA. L'élévateur LMR62421 (U4) et le rail +14V5 de l'écran OLED, présents dans les schémas des V1a et V1b, n'y figurent plus :
 
+<a href="/img/schematics/composants/alimentation-v1c.webp" target="_blank"><img src="/img/schematics/composants/alimentation-v1c.webp" alt="Feuille FP4 de la V1c, sans le cartouche : le buck-boost TPS63000 (U3), qui produit +3V3@1200mA, et l'élévateur Jacdac AP3015 (U22)." loading="lazy" width="2400" height="2060" style={{width: '100%', maxWidth: '900px', height: 'auto'}} /></a>
+
 [Feuille de schéma FP4-Alimentation, indice C (V1c) (PNG)](/img/schematics/FP4-Alimentation-V1c.png), ou [en PDF](/docs/schematics/FP4-Alimentation-V1c.pdf)
 
 Feuille FP1, connecteur de batterie J1. Son contenu est le même dans le schéma de l'indice B1 (V1b) ; seul le cartouche change :
+
+<a href="/img/schematics/composants/batterie-v1c.webp" target="_blank"><img src="/img/schematics/composants/batterie-v1c.webp" alt="Feuille FP1 de la V1c, sans le cartouche : le connecteur de batterie J1, relié à PACK+ et à GND." loading="lazy" width="569" height="398" style={{width: '100%', maxWidth: '427px', height: 'auto'}} /></a>
 
 [Feuille de schéma FP1-Batterie, indice C (V1c) (PNG)](/img/schematics/FP1-Batterie-V1c.png), ou [en PDF](/docs/schematics/FP1-Batterie-V1c.pdf)
 
