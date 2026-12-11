@@ -12,14 +12,14 @@ Les trois révisions de la carte STeaMi (V1a, V1b et V1c) n'ont pas tout à fait
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | **version de la carte STeaMi**                           | le nom de la révision : `V1a`, `V1b` ou `V1c`                                                                            |
 | **la carte dispose de … ?**                              | vrai si la carte a la fonction choisie (température, distance, boussole, lumière ambiante, écran…)                       |
-| **afficher l'état de la carte STeaMi dans la console**   | écrit la révision, puis l'état de chaque composant (voir [Afficher la carte détectée](#afficher-la-carte-détectée))      |
+| **afficher l’état de la carte STeaMi dans la console**   | écrit l'état de chaque composant, puis celui de l'écran (voir [Afficher la carte détectée](#afficher-la-carte-détectée)) |
 | **origine de la version de la carte STeaMi**             | comment la révision a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue))                 |
 | **code de révision de la carte STeaMi**                  | le code écrit dans la zone de configuration de la carte, par exemple `131` pour une V1c de série                         |
 | **démarrer …** et **démarrer … et vérifier le résultat** | démarre une fonction de la carte ; le second dit si son composant a répondu (voir [La forme commune](#la-forme-commune)) |
 
 ## Afficher la carte détectée
 
-Le bloc **afficher l'état de la carte STeaMi dans la console** écrit la révision reconnue, puis une ligne par composant de cette révision, avec son adresse et son état, et enfin l'état de l'écran. Ce sont les lignes de `Steami.print_info()` en MicroPython : un composant s'affiche `OK` s'il a répondu, `not responding` s'il ne répond pas, et `not tried` tant qu'aucun bloc ne s'en est servi. La première ligne ressemble, sur une V1c, à `[STeaMi] Board V1c (read from the board config, revision 131)`. Le sens de chaque ligne, avec un exemple complet, est détaillé dans [Afficher la carte détectée en MicroPython](../micropython/carte.md#afficher-la-carte-détectée).
+Le bloc **afficher l’état de la carte STeaMi dans la console** écrit une ligne par composant de la révision reconnue, avec son adresse et son état, puis l'état de l'écran. Ce sont les lignes de `Steami.print_info()` en MicroPython : un composant s'affiche `OK` s'il a répondu, `not responding` s'il ne répond pas, et `not tried` tant qu'aucun bloc ne s'en est servi. La ligne de la révision, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, s'écrit une seule fois, au premier bloc qui reconnaît la carte : dès le démarrage du programme quand il utilise un bloc d'écran, puisque l'écran se démarre à l'initialisation. Le bloc ne la répète pas. Le sens de chaque ligne, avec un exemple complet, est détaillé dans [Afficher la carte détectée en MicroPython](../micropython/carte.md#afficher-la-carte-détectée).
 
 ## Comment la carte est reconnue
 
@@ -38,7 +38,7 @@ Ce programme écrit la révision dans la console et sur l'écran, puis dit si la
 
 <Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte dispose de la distance dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
 
-Sur une V1c, la console écrit `V1c` et l'écran montre :
+Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`, et l'écran montre :
 
 ![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
 
@@ -66,7 +66,7 @@ Les blocs couvrent l'usage courant de chaque capteur. Une mesure ou un réglage 
 
 ## Calibrations
 
-Les calibrations enregistrées dans la zone de configuration de la carte (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Le bloc **étalonnage enregistré : … ?** dit si la zone garde un étalonnage pour un capteur, et les blocs d'étalonnage de la boussole peuvent écrire le leur dans la zone. Voir [Les calibrations des capteurs](./stockage.md#les-calibrations-des-capteurs) et [Calibration](./capteurs/index.md#calibration).
+Les calibrations enregistrées dans la zone de configuration de la carte (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Le bloc **étalonnage enregistré : … ?** dit si la zone garde un étalonnage pour un capteur, et les blocs d'étalonnage de la boussole peuvent écrire le leur dans la zone. Voir [Les calibrations des capteurs](./stockage/calibrations.md) et [Calibration](./capteurs/index.md#calibration).
 
 ## Forcer la release
 
@@ -82,13 +82,13 @@ Les blocs écrivent dans la console les mêmes messages que les programmes Micro
 
 ### Corriger le code de révision
 
-Aucun bloc n'écrit le code de révision : il se corrige en MicroPython, une seule fois, par exemple par l'enseignant (voir [Modifier la configuration](../micropython/stockage.md#modifier-la-configuration)).
+Aucun bloc n'écrit le code de révision : il se corrige en MicroPython, une seule fois, par exemple par l'enseignant (voir [Modifier la configuration](../micropython/stockage/configuration.md#modifier-la-configuration)).
 
 ## Étapes suivantes
 
 - [Capteurs](./capteurs/index.md) : les blocs de chaque fonction de la carte.
 - [Écran](./ecran/index.md) : dessiner sur l'écran rond.
-- [Stockage](./stockage.md) : le fichier du disque USB et la zone de configuration.
+- [Stockage](./stockage/index.md) : le fichier du disque USB et la zone de configuration.
 
 ## Voir aussi
 

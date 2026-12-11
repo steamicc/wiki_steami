@@ -25,7 +25,7 @@ Ce programme de la bibliothèque affiche la release reconnue, d'où vient la ré
 
 ```
 
-Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board/carte/reconnaitre-la-carte.md). Sur une V1c, la console affiche :
+Cet exemple est présenté en détail dans [Exemples STEAMI_BOARD](./exemples/steami-board/carte/reconnaitre-la-carte.md). Sur une V1c, batterie branchée, dont la zone de configuration porte le code de révision 131, la console affiche :
 
 ```text
 [STeaMi] Board V1c (read from the board config, revision 131)
@@ -38,7 +38,7 @@ MCP23009E 0x20 OK
 GC9A01 screen not started
 ```
 
-La première ligne donne la release et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue)). `Steami.begin()` l'écrit une fois, à la reconnaissance de la carte, et `Steami.print_info()` ne la répète pas. Les lignes suivantes, écrites par `Steami.print_info()`, listent les composants I²C de cette release avec leur adresse et leur état :
+La première ligne donne la release et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue)). `Steami.begin()` l'écrit une fois, à la reconnaissance de la carte, et `Steami.print_info()` ne la répète pas, sauf si elle n'a pas pu s'afficher à ce moment (bibliothèque rendue silencieuse par `Steami.set_logger(None)`). Sans code de révision dans la zone de configuration, elle finit par `(detected: BME280 at 0x76)`. Les lignes suivantes, écrites par `Steami.print_info()`, listent les composants I²C de cette release avec leur adresse et leur état :
 
 | État             | Signification                                                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,7 +50,7 @@ La dernière ligne donne l'écran de la release, `GC9A01` sur une V1c, `SSD1327`
 
 Un composant dont la calibration a été appliquée affiche en plus `, calibrated` (voir [Calibrations](#calibrations)).
 
-L'exemple `board_info.py` demande d'abord chaque composant possible avec `Steami.claim()` : ses lignes affichent donc `OK` ou `not responding`.
+L'exemple `board_info.py` demande d'abord chaque composant possible avec `Steami.claim()` : ses lignes affichent donc `OK` ou `not responding`. La jauge de batterie ne répond que si une batterie est branchée : sans batterie, sa ligne devient `BQ27441 0x55 not responding`, sans que la carte soit en panne.
 
 ## Comment la carte est reconnue
 
@@ -62,7 +62,7 @@ L'exemple `board_info.py` demande d'abord chaque composant possible avec `Steami
 
 Les capteurs ne permettent pas de distinguer une V1a d'une V1b : la release s'affiche alors `V1a/V1b`. Pour ce que fait la bibliothèque, ces deux releases sont identiques.
 
-Un programme n'a pas besoin d'appeler `Steami.begin()` : la première classe démarrée, ou le premier appel à une méthode de `Steami` comme `Steami.release_name()`, reconnaît la carte. La fin de la première ligne indique la source de la réponse, que `Steami.origin()` donne aussi :
+Un programme n'a pas besoin d'appeler `Steami.begin()` : la première classe démarrée, ou le premier appel à une méthode de `Steami` qui en a besoin, comme `Steami.release_name()` ou `Steami.has()`, reconnaît la carte. La fin de la première ligne indique la source de la réponse, que `Steami.origin()` donne aussi :
 
 | Fin de la première ligne                     | `Steami.origin()` | Source                                       |
 | -------------------------------------------- | ----------------- | -------------------------------------------- |
@@ -93,9 +93,9 @@ Ce programme écrit la release de la carte dans la console et sur l'écran, puis
 
 **Dossier** : <LienSample id="carte/version" />.
 
-`Steami.release_name()` donne la release en texte (`"V1c"`, ou `"unknown"` si aucun capteur n'a répondu), et `Steami.has(Function.DISTANCE)` dit si elle possède la fonction. Sur une V1c, la console écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte.md#un-programme-pour-toutes-les-cartes).
+`Steami.release_name()` donne la release en texte (`"V1c"`, ou `"unknown"` si aucun capteur n'a répondu), et `Steami.has(Function.DISTANCE)` dit si elle possède la fonction. Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`, et l'écran montre `V1c` en titre et « distance : oui » en bas. Le même programme existe [en blocs](../blocs/carte.md#un-programme-pour-toutes-les-cartes).
 
-Les autres classes s'utilisent de la même façon. Chaque page de [Capteurs](./capteurs/index.md), et la page [Entrées et sorties](./io/index.md) pour les boutons, les pads et la LED RGB, commence par le programme de sa classe ; la page [Écran](./ecran/index.md) fait de même pour l'écran, et la page [Stockage](./stockage/disque-usb.md) pour le fichier du disque USB. La LED RGB a aussi sa classe, `Led`, sans `begin()` : la LED est sur trois broches du microcontrôleur, et il n'y a pas de composant à chercher.
+Les autres classes s'utilisent de la même façon. Chaque page de [Capteurs](./capteurs/index.md), et la page [Entrées et sorties](./io/index.md) pour les boutons, les pads et la LED RGB, commence par le programme de sa classe ; la page [Écran](./ecran/index.md) fait de même pour l'écran, et la page [Stockage](./stockage/disque-usb.md) pour le fichier du disque USB. La LED RGB a aussi sa classe, `Led`, sans `begin()` : la LED est sur trois broches du microcontrôleur, et il n'y a pas de composant à chercher. La classe `Radio`, qui échange un nom et une valeur entre cartes par Bluetooth, a la même forme commune (voir [Bluetooth entre cartes](./communication/bluetooth.md#bluetooth-entre-cartes)).
 
 Les exemples de la bibliothèque pour chaque classe sont présentés dans [Exemples STEAMI](./exemples/steami-board/index.md).
 
@@ -192,7 +192,7 @@ Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglag
 
 `Steami.daplink_flash()` donne le driver du fichier du disque USB, sur ce pont. Le microphone IMP34DT05 n'est pas sur le bus I²C : son driver partagé s'obtient avec `Steami.imp34dt05()`, qui le démarre et renvoie `None` s'il n'envoie aucun son (voir [Microphone](./capteurs/microphone.md#avec-le-pilote-imp34dt05)).
 
-Ce programme fait à la main ce que fait `Temperature` : il affiche la température chaque seconde, avec le BME280 sur une V1c et le WSEN-HIDS sur une V1a ou une V1b :
+Ce programme fait à la main l'essentiel de ce que fait `Temperature`, sans calibration ni repli sur le WSEN-PADS : il affiche la température chaque seconde, avec le BME280 sur une V1c et le WSEN-HIDS sur une V1a ou une V1b :
 
 ```python file=.external/micropython-steami-sample/examples/carte/drivers-partages/main.py
 
@@ -210,17 +210,17 @@ Les classes par fonction utilisent ces mêmes drivers. Au démarrage d'une class
 
 ## Calibrations
 
-La zone de configuration du DAPLink peut contenir une calibration de la température pour chaque capteur (clé `tc`), une de l'accéléromètre (`ca`), une du magnétomètre (`cm`) et une du microphone (`mi`). Ce sont les mêmes clés que celles de la bibliothèque Arduino : une calibration faite avec l'une sert à l'autre. Le tableau des clés, les outils qui mesurent et enregistrent ces calibrations et leurs précautions sont dans [Stockage : Les calibrations des capteurs](./stockage.md#les-calibrations-des-capteurs).
+La zone de configuration du DAPLink peut contenir une calibration de la température pour chaque capteur (clé `tc`), une de l'accéléromètre (`ca`), une du magnétomètre (`cm`) et une du microphone (`mi`). Ce sont les mêmes clés que celles de la bibliothèque Arduino : une calibration faite avec l'une sert à l'autre. Le tableau des clés, les outils qui mesurent et enregistrent ces calibrations et leurs précautions sont dans [Stockage : Les calibrations des capteurs](./stockage/calibrations.md).
 
 Les classes par fonction appliquent ces calibrations automatiquement, une fois par composant, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le programme de [Capteurs : Calibration](./capteurs/index.md#calibration) indique quelles calibrations la carte a reçues.
 
-`Steami.calibrate(Chip.BME280)` applique la calibration d'un composant sans passer par une classe (`Chip.ISM330DL` pour `ca`, `Chip.LIS2MDL` pour `cm`), et `Steami.calibrated(Chip.BME280)` indique si elle a été appliquée. Un driver créé dans le programme, comme `BME280(Steami.i2c())`, ne reçoit pas cette calibration : pour des mesures calibrées, utiliser une classe par fonction, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)` (voir [Une calibration appliquée sans rien faire](./stockage.md#une-calibration-appliquée-sans-rien-faire)).
+`Steami.calibrate(Chip.BME280)` applique la calibration d'un composant sans passer par une classe (`Chip.ISM330DL` pour `ca`, `Chip.LIS2MDL` pour `cm`), et `Steami.calibrated(Chip.BME280)` indique si elle a été appliquée. Un driver créé dans le programme, comme `BME280(Steami.i2c())`, ne reçoit pas cette calibration : pour des mesures calibrées, utiliser une classe par fonction, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)` (voir [Une calibration appliquée sans rien faire](./stockage/calibrations.md#une-calibration-appliquée-sans-rien-faire)).
 
 Une calibration s'écrit dans la zone de configuration avec le module `steami_config`, comme le code de révision (voir [Corriger le code de révision](#corriger-le-code-de-révision)). Pour la boussole, `calibrate(12, save=True)` de `Compass` ou de `Magnetometer` mesure la calibration, puis l'écrit sous la clé `cm` en gardant les autres réglages de la zone (voir [Enregistrer la calibration](./capteurs/boussole.md#enregistrer-la-calibration)).
 
 ## Forcer la release
 
-Sur une carte dont le firmware DAPLink n'a pas de zone de configuration et dont aucun capteur ne répond, la release reste inconnue et le message `E01` s'affiche. On peut alors indiquer la release au programme, au début du programme, avant la première classe :
+Sur une carte dont le firmware DAPLink n'a pas de zone de configuration et dont aucun capteur ne répond, la release reste inconnue et le message `E01` s'affiche. Indiquer alors la release au programme, au début, avant la première classe :
 
 ```python norun
 from steami import Steami
@@ -239,7 +239,7 @@ Steami.begin("V1c")
 Steami.print_info()
 ```
 
-La première ligne affichée est alors `[STeaMi] Board V1c (forced by Steami.begin())`. Les composants s'affichent `not tried`, puisque aucune classe ne les a encore demandés.
+La première ligne affichée est alors `[STeaMi] Board V1c (forced by Steami.begin())`. Les six composants de la V1c s'affichent `not tried`, puisque aucune classe ne les a encore demandés, et la dernière ligne est `GC9A01 screen not started`.
 
 L'exemple `board_info.py` contient la même ligne, en commentaire (voir [Afficher la carte détectée](#afficher-la-carte-détectée)). Il n'y a pas d'équivalent au `#define STEAMI_BOARD_V1C` de l'Arduino : la release se force seulement par `Steami.begin()`.
 
@@ -288,7 +288,7 @@ Dans `E11`, la source vaut `forced by Steami.begin()` ou `read from the board co
 
 ### Corriger le code de révision
 
-Le code de révision s'écrit une seule fois, par exemple par l'enseignant, avec la configuration que donne `Steami.config()` (module `steami_config`) : `config.board_revision = 131`, puis `config.save()`. `Steami.config()` renvoie `None` si le firmware DAPLink n'a pas de zone de configuration (le [mettre à jour](../preparer/mettre-a-jour-daplink.md#mise-à-jour-du-firmware)) ou si la zone est illisible. `save()` réécrit toute la zone : une lecture ratée pourrait effacer les calibrations. Les programmes prêts à lancer, un par release, et les précautions à prendre sont dans [Stockage : Modifier la configuration](./stockage.md#modifier-la-configuration). Au démarrage suivant, la première ligne affiche `(read from the board config, revision 131)`.
+Le code de révision s'écrit une seule fois, par exemple par l'enseignant, avec la configuration que donne `Steami.config()` (module `steami_config`) : `config.board_revision = 131`, puis `config.save()`. `Steami.config()` renvoie `None` si le firmware DAPLink n'a pas de zone de configuration (le [mettre à jour](../preparer/mettre-a-jour-daplink.md#mise-à-jour-du-firmware)) ou si la zone est illisible. `save()` réécrit toute la zone : une lecture ratée pourrait effacer les calibrations. Les programmes prêts à lancer, un par release, et les précautions à prendre sont dans [Stockage : Modifier la configuration](./stockage/configuration.md#modifier-la-configuration). Au démarrage suivant, la première ligne affiche `(read from the board config, revision 131)`.
 
 ## Étapes suivantes
 
