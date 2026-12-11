@@ -47,7 +47,7 @@ Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophon
 
 `read()` part du niveau en dBFS du signal numérique et le convertit en dB SPL avec la sensibilité donnée par la fiche technique (−26 dBFS pour 94 dB SPL) et le volume du driver. Ce résultat n'est pas étalonné : la sensibilité varie d'un microphone à l'autre, et un sonomètre pondère les fréquences comme l'oreille, ce que la classe ne fait pas.
 
-La carte peut garder un décalage d'étalonnage. L'exemple [`calibrate_microphone`](../../steami-config.md#calibrate_microphone) des exemples STEAMI_CONFIG compare le niveau mesuré à celui d'un sonomètre de référence, puis enregistre la différence dans la zone de configuration du DAPLink, sous la clé `mi`. Au premier démarrage du microphone, `begin()` lit ce décalage et l'ajoute ensuite à chaque `read()`. Sans étalonnage enregistré, `read()` donne l'estimation seule.
+La carte peut garder un décalage d'étalonnage. L'exemple [`calibrate_microphone`](../../steami-config/calibrations.md#calibrate_microphone) des exemples STEAMI_CONFIG compare le niveau mesuré à celui d'un sonomètre de référence, puis enregistre la différence dans la zone de configuration du DAPLink, sous la clé `mi`. Au premier démarrage du microphone, `begin()` lit ce décalage et l'ajoute ensuite à chaque `read()`. Sans étalonnage enregistré, `read()` donne l'estimation seule.
 
 `setOffset(dB)` ajoute une correction fixe à `read()`, par-dessus le décalage enregistré. Elle n'est gardée qu'en mémoire, jusqu'au redémarrage de la carte. `dbfs()` donne le niveau en dBFS, sans conversion ni décalage.
 

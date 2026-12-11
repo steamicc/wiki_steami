@@ -70,4 +70,4 @@ Chaque mémoire a son propre microcontrôleur : une mise à jour n'efface que la
 - [Révisions de la carte](/docs/hardware/revisions#identifier-sa-version) : codes de révision
 - Code source : [daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), [daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), [steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config), [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)
 
-Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](../exemples/daplink-bridge.md), [Exemples DAPLINK_FLASH](../exemples/daplink-flash.md) et [Exemples STEAMI_CONFIG](../exemples/steami-config.md).
+Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](../exemples/daplink-bridge.md), [Exemples DAPLINK_FLASH](../exemples/daplink-flash.md) et [Exemples STEAMI_CONFIG](../exemples/steami-config/index.md).

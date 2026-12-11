@@ -95,7 +95,7 @@ La formule du niveau tient compte du volume : changer le volume ne change pas, e
 
 ### Le décalage et la calibration
 
-Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au premier usage du microphone, comme les autres calibrations (voir [Calibration](./index.md#calibration)), et vaut pour tous les objets `Microphone`. L'outil `calibrate_microphone.py` la mesure et l'enregistre : voir [Calibrer le microphone](../stockage/calibrations.md#calibrer-le-microphone) et l'exemple [`calibrate_microphone.py`](../exemples/steami-config.md#calibrate_microphone).
+Une **calibration** enregistrée dans la zone de configuration du DAPLink, sous la clé `mi`, corrige l'estimation d'après un sonomètre. Elle est appliquée d'elle-même au premier usage du microphone, comme les autres calibrations (voir [Calibration](./index.md#calibration)), et vaut pour tous les objets `Microphone`. L'outil `calibrate_microphone.py` la mesure et l'enregistre : voir [Calibrer le microphone](../stockage/calibrations.md#calibrer-le-microphone) et l'exemple [`calibrate_microphone.py`](../exemples/steami-config/calibrations.md#calibrate_microphone).
 
 `set_offset(-3)` ajoute en plus un décalage, en dB, à chaque `read()` de cet objet, par-dessus la calibration enregistrée ; `offset()` le renvoie. Ce décalage reste en mémoire vive : rien n'est enregistré, et il se perd au redémarrage du programme. `dbfs()` et `peak()` ne tiennent compte d'aucun décalage.
 

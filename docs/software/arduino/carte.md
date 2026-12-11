@@ -236,7 +236,7 @@ Elle peut aussi contenir une calibration de l'accéléromètre, une du magnétom
 | `cm` | décalages `hx`, `hy`, `hz` en valeurs brutes du capteur, et échelles `sx`, `sy`, `sz` | LIS2MDL (`SteamiMagnetometer`, `SteamiCompass`) |
 | `mi` | décalage `o` du niveau sonore, en dB                                                  | IMP34DT05 (`SteamiMicrophone`)                  |
 
-`SteamiMagnetometer` ne retire que les décalages `hx`, `hy` et `hz` ; `SteamiCompass` utilise aussi les échelles `sx`, `sy` et `sz` pour le cap. L'exemple [calibrate_microphone](./exemples/steami-config.md#calibrate_microphone) la mesure d'après un sonomètre.
+`SteamiMagnetometer` ne retire que les décalages `hx`, `hy` et `hz` ; `SteamiCompass` utilise aussi les échelles `sx`, `sy` et `sz` pour le cap. L'exemple [calibrate_microphone](./exemples/steami-config/calibrations.md#calibrate_microphone) la mesure d'après un sonomètre.
 
 Les classes par fonction appliquent ces calibrations automatiquement, dans `begin()`, une fois par composant, même quand la release est forcée : le programme n'a rien à faire. `Steami.printInfo()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le microphone reçoit la sienne au démarrage de son driver partagé, par `SteamiMicrophone::begin()` ou `steamiImp34dt05()` ; `printInfo()` n'a pas de ligne pour lui.
 

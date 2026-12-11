@@ -33,7 +33,7 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 `board_name` et `board_revision` valent `None` quand la zone ne contient pas ces valeurs. `Steami.origin()` vaut `config` quand la release vient du code de révision, `probe` quand elle a été reconnue à ses capteurs (voir le [README de `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md#release)).
 
-L'exemple [`show_config.py`](../exemples/steami-config.md#show_config) de `steami_config` affiche toute la zone : révision décodée, nom, calibrations, compteur de démarrages et contenu brut. Il ne modifie rien :
+L'exemple [`show_config.py`](../exemples/steami-config/lecture.md#show_config) de `steami_config` affiche toute la zone : révision décodée, nom, calibrations, compteur de démarrages et contenu brut. Il ne modifie rien :
 
 ```python file=.external/micropython-steami-lib/lib/steami_config/examples/show_config.py
 

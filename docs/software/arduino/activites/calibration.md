@@ -87,7 +87,7 @@ Retourner la carte, écran vers le bas, et appuyer sur **B**, puis la poser dans
 
 ### Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : l'exemple [`calibrate_accelerometer`](../exemples/steami-config.md#calibrate_accelerometer) de la bibliothèque STeaMi fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `SteamiAccelerometer` les applique ensuite d'elle-même.
+Pour l'enseignant : l'exemple [`calibrate_accelerometer`](../exemples/steami-config/calibrations.md#calibrate_accelerometer) de la bibliothèque STeaMi fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `SteamiAccelerometer` les applique ensuite d'elle-même.
 
 ## Température {#temperature}
 
@@ -133,7 +133,7 @@ Après le premier point, placer la carte et le thermomètre dans un lieu netteme
 
 Pour l'enseignant, deux opérations distinctes :
 
-1. **Aligner les capteurs de la carte entre eux.** Le LIS2MDL et l'ISM330DL mesurent aussi une température. L'exemple [`calibrate_temperature`](../exemples/steami-config.md#calibrate_temperature) de la bibliothèque STeaMi leur donne un décalage pour qu'ils mesurent comme le capteur de référence. Il ne corrige pas la référence elle-même, et remet sa correction à gain 1 et décalage 0.
+1. **Aligner les capteurs de la carte entre eux.** Le LIS2MDL et l'ISM330DL mesurent aussi une température. L'exemple [`calibrate_temperature`](../exemples/steami-config/calibrations.md#calibrate_temperature) de la bibliothèque STeaMi leur donne un décalage pour qu'ils mesurent comme le capteur de référence. Il ne corrige pas la référence elle-même, et remet sa correction à gain 1 et décalage 0.
 2. **Corriger le capteur de référence d'après le thermomètre**, avec le croquis ci-dessous, **après** l'exemple précédent s'il sert aussi. Il affiche en continu la mesure du capteur seul, moyennée sur les 10 dernières secondes ; quand elle ne bouge plus, **MENU** la retient. Il fait ensuite régler la valeur du thermomètre avec **A** et **B**, puis affiche le décalage à enregistrer, référence − mesure, avec un gain de 1. **A** l'enregistre sur la carte (clé `tc`), **B** annule sans rien écrire. Il relit ensuite la zone de configuration et affiche le décalage relu. La classe `SteamiTemperature` applique ensuite cette correction d'elle-même.
 
 **En MicroPython** : <LienSample id="activites/calibration-temperature-reference" />.
@@ -234,10 +234,10 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 ### Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : l'exemple [`calibrate_microphone`](../exemples/steami-config.md#calibrate_microphone) de la bibliothèque STeaMi fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le croquis avant de le téléverser. La classe `SteamiMicrophone` applique ensuite cette correction d'elle-même.
+Pour l'enseignant : l'exemple [`calibrate_microphone`](../exemples/steami-config/calibrations.md#calibrate_microphone) de la bibliothèque STeaMi fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le croquis avant de le téléverser. La classe `SteamiMicrophone` applique ensuite cette correction d'elle-même.
 
 ## Voir aussi
 
 - La même activité [en MicroPython](../../micropython/activites/calibration.md) et [en blocs](../../blocs/activites/calibration.md).
 - [Les calibrations des capteurs](../stockage/calibrations.md) : ce que la carte enregistre et comment elle l'applique.
-- [Exemples STEAMI_CONFIG](../exemples/steami-config.md) : les exemples de calibration de la bibliothèque.
+- [Exemples STEAMI_CONFIG](../exemples/steami-config/index.md) : les exemples de calibration de la bibliothèque.
