@@ -30,7 +30,7 @@ Pour afficher une mesure sans calculer de coordonnées, `SteamiScreen` place ell
 </Release>
 </ReleaseTabs>
 
-`SteamiScreen` est une `SteamiDisplay` : `begin()`, `clear()`, `show()`, `error()`, les couleurs, le texte et les fonctions de [dessin](../dessiner.md) restent disponibles. Chaque tour de `loop()` refait toute l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, et un dessin plus tardif passe par-dessus les précédents, puis `show()` envoie l'image.
+`SteamiScreen` est une `SteamiDisplay` : `begin()`, `clear()`, `show()`, `error()`, les couleurs, le texte et les fonctions de [dessin](../dessiner/index.md) restent disponibles. Chaque tour de `loop()` refait toute l'image : `clear()` la remplit de noir, les fonctions dessinent dans l'ordre des appels, et un dessin plus tardif passe par-dessus les précédents, puis `show()` envoie l'image.
 
 Elle ajoute des fonctions qui calculent leur place à partir de la taille de l'écran :
 

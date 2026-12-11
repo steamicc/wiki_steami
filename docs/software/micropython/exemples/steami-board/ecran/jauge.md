@@ -38,7 +38,7 @@ Le widget est décrit dans [Jauge](../../../ecran/widgets/jauge.md) ; voici ce q
 
 - `dist_to_color()` choisit la couleur selon la distance, et `dist_to_arc_width()` l'épaisseur : `screen.u(5 + ratio * 12)`, avec `ratio` qui va de 1 tout contre le capteur à 0 à 500 mm et au-delà. L'anneau fait ainsi de 5 à 17 pixels d'épaisseur sur l'écran de 128, de 9 à 31 sur celui de 240.
 - `gauge(dist, min_val=0, max_val=500, color=…, arc_width=…)` trace l'anneau et ses deux bornes. La partie remplie couvre la fraction `dist / 500` de l'anneau, ramenée entre 0 et 1.
-- `text(f"{dist} mm", at="CENTER")` écrit la distance au centre, en blanc par défaut, avec la police de [Le texte](../../../ecran/dessiner.md#le-texte).
+- `text(f"{dist} mm", at="CENTER")` écrit la distance au centre, en blanc par défaut, avec la police de [Le texte](../../../ecran/dessiner/texte.md).
 
 Ce programme ne refait pas toute l'image à chaque mesure : il ne redessine que ce qui change, comme le décrit [Rafraîchir l'écran](../../../ecran/index.md#rafraîchir-lécran). Quand la couleur ou l'épaisseur change, `redraw_gauge()` efface tout l'intérieur de l'écran avec un disque noir, `circle(…, BLACK, fill=True)`, puis redessine l'anneau et le sous-titre. À chaque changement de distance, `redraw_text()` efface seulement le rectangle du texte central, assez large pour `1234 mm`, puis réécrit la distance. `show()` envoie quand même toute l'image à l'écran.
 

@@ -80,7 +80,7 @@ Les widgets de `SteamiScreen` reprennent ceux de la [bibliothèque MicroPython d
 
 ## Les pages de cette catégorie
 
-- [Dessiner](./dessiner.md) : `SteamiDisplay`, les formes, les couleurs et le texte, en pixels.
+- [Dessiner](./dessiner/index.md) : `SteamiDisplay`, les formes, les couleurs et le texte, en pixels.
 - [Widgets](./widgets/index.md) : mettre en page avec `SteamiScreen`, puis une page par widget : titre, valeur et barre, jauge, graphe et historique, menu, boussole, montre, visages, texte défilant.
 - [Pilotes SSD1327 et GC9A01](./pilotes.md) : les drivers des deux écrans, pour ce que la classe n'offre pas.
 

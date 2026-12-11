@@ -34,7 +34,7 @@ Sur la capture, le fond gris très foncé de la jauge prolonge l'arc vert à dro
 
 ## Comment ça marche
 
-Les fonctions de dessin, les couleurs et le texte sont décrits dans [Dessiner](../../../ecran/dessiner.md). Cette page ne garde que ce que l'exemple ajoute.
+Les fonctions de dessin, les couleurs et le texte sont décrits dans [Dessiner](../../../ecran/dessiner/index.md). Cette page ne garde que ce que l'exemple ajoute.
 
 `SteamiDisplay screen;` crée la classe de l'écran, sans toucher au matériel. `screen.begin()` choisit l'écran de la release : le GC9A01 sur une V1c (voir les [exemples GC9A01](../../gc9a01.md)), le SSD1327 sur une V1a ou une V1b (voir les [exemples SSD1327](../../ssd1327.md)). Il démarre l'écran avec une image en mémoire vive, de 115 200 octets d'un seul bloc sur une V1c et de 8 192 octets sur une V1a ou une V1b. C'est pourquoi l'exemple appelle `screen.begin()` au tout début de `setup()`, tant que la mémoire est encore libre.
 
