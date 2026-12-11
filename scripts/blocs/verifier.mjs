@@ -6,11 +6,14 @@
 // la liste. Un sample cité absent de l'archive fait aussi échouer (message de
 // extraireProgrammes). Une entrée dont le sample n'est plus cité n'est pas
 // signalée (le workflow Blocs retire les orphelins).
+// Même contrôle pour les blocs isolés (<Bloc type="…" /> dans docs/) : entrée
+// dans static/blocs/blocs-isoles.json au commit d'interfaces épinglé, image
+// bloc__<type>.svg présente.
 // Usage : npm run lint:blocs (après le prebuild, qui récupère .external/).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extraireProgrammes, lireCommitInterfaces } from './extraire.mjs';
+import { extraireBlocsIsoles, extraireProgrammes, lireCommitInterfaces } from './extraire.mjs';
 
 const CONSEIL = 'lancer le workflow Blocs';
 
@@ -45,14 +48,42 @@ export function verifier(programmes, manifeste, commitEpingle, fichiersPresents)
   return erreurs;
 }
 
+/**
+ * Messages d'erreur des blocs isolés (vide si tout va bien).
+ * `imagePresente(fichier)` dit si static/blocs/<fichier>.svg existe.
+ */
+export function verifierBlocsIsoles(blocs, manifeste, commitEpingle, imagePresente) {
+  const erreurs = [];
+  for (const { type, fichier, page } of blocs) {
+    const nom = `<Bloc type="${type}"> (${page})`;
+    const entree = manifeste[type];
+    if (!entree) {
+      erreurs.push(`${nom} : absent de static/blocs/blocs-isoles.json, ${CONSEIL}`);
+      continue;
+    }
+    if (entree.interfaces !== commitEpingle) {
+      erreurs.push(
+        `${nom} : interfaces ${entree.interfaces} ≠ commit épinglé par le sample ${commitEpingle}, ${CONSEIL}`,
+      );
+    }
+    if (!imagePresente(fichier)) {
+      erreurs.push(`${nom} : static/blocs/${fichier}.svg manquant, ${CONSEIL}`);
+    }
+  }
+  return erreurs;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const cheminManifeste = path.join(site, 'static/blocs/blocs.json');
+  const cheminIsoles = path.join(site, 'static/blocs/blocs-isoles.json');
   let programmes;
+  let blocs;
   let commit;
   try {
     programmes = await extraireProgrammes(site);
-    commit = programmes.length > 0 ? lireCommitInterfaces(site) : null;
+    blocs = extraireBlocsIsoles(site);
+    commit = programmes.length + blocs.length > 0 ? lireCommitInterfaces(site) : null;
   } catch (err) {
     console.error(`Blocs : ${err.message}`);
     process.exit(1);
@@ -60,12 +91,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const manifeste = fs.existsSync(cheminManifeste)
     ? JSON.parse(fs.readFileSync(cheminManifeste, 'utf-8'))
     : {};
-  const erreurs = verifier(programmes, manifeste, commit, (fichier, ext) =>
-    fs.existsSync(path.join(site, 'static/blocs', `${fichier}.${ext}`)),
-  );
+  const isoles = fs.existsSync(cheminIsoles)
+    ? JSON.parse(fs.readFileSync(cheminIsoles, 'utf-8'))
+    : {};
+  const present = (fichier, ext) =>
+    fs.existsSync(path.join(site, 'static/blocs', `${fichier}.${ext}`));
+  const erreurs = [
+    ...verifier(programmes, manifeste, commit, present),
+    ...verifierBlocsIsoles(blocs, isoles, commit, (fichier) => present(fichier, 'svg')),
+  ];
   if (erreurs.length > 0) {
     console.error(`Produits des blocs périmés :\n${erreurs.map((e) => `  - ${e}`).join('\n')}`);
     process.exit(1);
   }
-  console.log(`Blocs : ${programmes.length} sample(s) à jour`);
+  console.log(`Blocs : ${programmes.length} sample(s) et ${blocs.length} bloc(s) isolé(s) à jour`);
 }

@@ -2,7 +2,7 @@
 // Lancer : npm run test:js
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifier } from './verifier.mjs';
+import { verifier, verifierBlocsIsoles } from './verifier.mjs';
 
 const COMMIT = 'a'.repeat(40);
 const programmes = [
@@ -74,4 +74,30 @@ test('entrée dont le sample n’est plus cité → ignorée', () => {
     verifier([], { 'x/orphelin': entree }, COMMIT, () => false),
     [],
   );
+});
+
+const blocs = [{ type: 'display_steami_show', fichier: 'bloc__display_steami_show', page: 'p.md' }];
+const isole = { interfaces: COMMIT, texte: 'actualiser l’écran', page: 'p.md' };
+
+test('bloc isolé à jour → aucune erreur ; entrée orpheline ignorée', () => {
+  assert.deepEqual(
+    verifierBlocsIsoles(blocs, { display_steami_show: isole }, COMMIT, tousPresents),
+    [],
+  );
+  assert.deepEqual(
+    verifierBlocsIsoles([], { x_y: isole }, COMMIT, () => false),
+    [],
+  );
+});
+
+test('bloc isolé absent, d’un autre commit ou sans image → lancer le workflow Blocs', () => {
+  const absent = verifierBlocsIsoles(blocs, {}, COMMIT, tousPresents);
+  assert.equal(absent.length, 1);
+  assert.match(absent[0], /<Bloc type="display_steami_show"> \(p\.md\).*blocs-isoles\.json/);
+  const autre = { display_steami_show: { ...isole, interfaces: 'b'.repeat(40) } };
+  const [erreur] = verifierBlocsIsoles(blocs, autre, COMMIT, tousPresents);
+  assert.match(erreur, /interfaces b+ ≠ commit épinglé/);
+  const [image] = verifierBlocsIsoles(blocs, { display_steami_show: isole }, COMMIT, () => false);
+  assert.match(image, /static\/blocs\/bloc__display_steami_show\.svg manquant/);
+  for (const e of [...absent, erreur, image]) assert.match(e, /lancer le workflow Blocs/);
 });

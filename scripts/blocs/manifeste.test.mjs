@@ -3,10 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  blocsIsolesInchanges,
   codeRegenere,
+  majBlocsIsoles,
   majManifeste,
   programmesInchanges,
   serialiserManifeste,
+  texteDuSvg,
 } from './manifeste.mjs';
 
 const COMMIT = 'c'.repeat(40);
@@ -149,4 +152,72 @@ test('programme inchangé → entrée gardée sans entrée dans le rapport, pas 
   const { manifeste, echecs } = majManifeste(ancien, programmes, [], COMMIT, inchanges);
   assert.deepEqual(manifeste, ancien);
   assert.deepEqual(echecs, []);
+});
+
+// Extrait du SVG d'un bloc rendu par Blockly : les valeurs des entrées viennent
+// avant les libellés dans le document, mais pas à l'écran.
+const SVG_JAUGE = `<svg><style>.a>text{fill:#fff}</style><g class="blocklyBlockCanvas">
+<g data-id="b1" transform="translate(13, 13)">
+<g transform="translate(159, 8)"><g id="b5" transform="translate(13,6)"><text x="1.5" y="10">0</text></g></g>
+<g transform="translate(299, 8)"><g transform="translate(11,6)"><text x="0" y="10">100</text></g></g>
+<g transform="translate(8,14)"><text x="0" y="10">dessiner&#160;une jauge</text></g>
+<g transform="translate(207,14)"><text x="0" y="10">de</text></g>
+<g transform="translate(282,14)"><text x="0" y="10">à</text></g>
+<g transform="translate(8,70)"><text x="0" y="10">l&#8217;écran &amp; co</text></g>
+</g></g></svg>`;
+
+test('texteDuSvg : textes dans l’ordre de lecture, entités décodées, espaces normalisés', () => {
+  assert.equal(texteDuSvg(SVG_JAUGE), 'dessiner une jauge 0 de à 100 l’écran & co');
+  assert.equal(
+    texteDuSvg('<svg><text x="0" y="0">  actualiser\n l’écran </text></svg>'),
+    'actualiser l’écran',
+  );
+  assert.equal(texteDuSvg('<svg><rect/></svg>'), '');
+});
+
+const bloc = (type, page = 'p.md') => ({ type, fichier: `bloc__${type}`, page });
+const isole = (texte, interfaces, page = 'p.md') => ({ interfaces, texte, page });
+const SVG = (texte) => `<svg><text x="0" y="0">${texte}</text></svg>`;
+
+test('blocsIsolesInchanges : même commit et image présente', () => {
+  const ancien = {
+    a_x: isole('A', COMMIT),
+    b_x: isole('B', ANCIEN_COMMIT),
+    c_x: isole('C', COMMIT),
+  };
+  const blocs = [bloc('a_x'), bloc('b_x'), bloc('c_x'), bloc('d_x')];
+  const inchanges = blocsIsolesInchanges(ancien, blocs, COMMIT, (f) => f !== 'bloc__c_x');
+  assert.deepEqual([...inchanges], ['a_x']);
+});
+
+test('majBlocsIsoles : rendu → texte lu dans le SVG ; inchangé → texte gardé, page à jour', () => {
+  const ancien = { a_x: isole('A', COMMIT, 'ancienne.md'), b_x: isole('B', ANCIEN_COMMIT) };
+  const { manifeste, echecs } = majBlocsIsoles(
+    ancien,
+    [bloc('b_x'), bloc('a_x', 'nouvelle.md')],
+    new Map([['b_x', { svg: SVG('bloc B') }]]),
+    COMMIT,
+    new Set(['a_x']),
+  );
+  assert.deepEqual(manifeste, {
+    a_x: isole('A', COMMIT, 'nouvelle.md'),
+    b_x: isole('bloc B', COMMIT),
+  });
+  assert.deepEqual(Object.keys(manifeste), ['a_x', 'b_x']);
+  assert.deepEqual(echecs, []);
+});
+
+test('majBlocsIsoles : échec → ancienne entrée gardée, raison listée ; orphelin retiré', () => {
+  const ancien = { a_x: isole('A', ANCIEN_COMMIT), orphelin: isole('O', COMMIT) };
+  const { manifeste, echecs } = majBlocsIsoles(
+    ancien,
+    [bloc('a_x'), bloc('inconnu')],
+    new Map([['inconnu', { raison: "type de bloc inconnu de l'éditeur" }]]),
+    COMMIT,
+  );
+  assert.deepEqual(manifeste, { a_x: isole('A', ANCIEN_COMMIT) });
+  assert.deepEqual(echecs, [
+    { type: 'a_x', raison: 'rendu SVG impossible (rendre-blocs.mjs)' },
+    { type: 'inconnu', raison: "type de bloc inconnu de l'éditeur" },
+  ]);
 });

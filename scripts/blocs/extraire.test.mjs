@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { extraireProgrammes, lireCommitInterfaces } from './extraire.mjs';
+import { extraireBlocsIsoles, extraireProgrammes, lireCommitInterfaces } from './extraire.mjs';
 
 const SAMPLE = '.external/micropython-steami-sample';
 const DOC = '"""Affiche la version.\n\nDétails.\n"""\n\n';
@@ -133,4 +133,47 @@ test('lireCommitInterfaces → erreur si absent ou invalide', () => {
   assert.throws(() => lireCommitInterfaces(creerRacine({})), /interfaces\.json/);
   const racine = creerRacine({ [`${SAMPLE}/interfaces.json`]: '{"commit": "main"}' });
   assert.throws(() => lireCommitInterfaces(racine), /invalide/);
+});
+
+test('<Bloc type> dans toute page de docs/ → blocs isolés triés par type, première page', () => {
+  const racine = creerRacine({
+    'docs/software/b.md': page('| a | <Bloc type="display_steami_show" /> |\n| - | - |'),
+    'docs/software/a/index.md': page(
+      'Texte <Bloc type="sensors_steami_humidity" /> et <Bloc type="display_steami_show" />.',
+    ),
+    'docs/hardware/c.mdx': page('<Bloc\n  type="display_steami_gauge"\n/>'),
+  });
+  assert.deepEqual(extraireBlocsIsoles(racine), [
+    {
+      type: 'display_steami_gauge',
+      fichier: 'bloc__display_steami_gauge',
+      page: 'hardware/c.mdx',
+    },
+    {
+      type: 'display_steami_show',
+      fichier: 'bloc__display_steami_show',
+      page: 'software/a/index.md',
+    },
+    {
+      type: 'sensors_steami_humidity',
+      fichier: 'bloc__sensors_steami_humidity',
+      page: 'software/a/index.md',
+    },
+  ]);
+});
+
+test('<Bloc type> dans un bloc de code, <Blocs> seul ou aucune page → aucun bloc isolé', () => {
+  assert.deepEqual(extraireBlocsIsoles(creerRacine({})), []);
+  const racine = creerRacine({
+    'docs/a.md': page('```mdx\n<Bloc type="display_steami_show" />\n```'),
+    'docs/software/blocs/b.md': page('<Blocs sample="x/y" alt="" />'),
+  });
+  assert.deepEqual(extraireBlocsIsoles(racine), []);
+});
+
+test('<Bloc> sans type ou type invalide → erreur qui nomme la page et la ligne', () => {
+  for (const balise of ['<Bloc />', '<Bloc type="a/b" />', '<Bloc type={x} />']) {
+    const racine = creerRacine({ 'docs/a.md': page(balise) });
+    assert.throws(() => extraireBlocsIsoles(racine), /docs\/a\.md:3 : <Bloc> sans attribut type/);
+  }
 });
