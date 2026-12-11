@@ -1,7 +1,17 @@
 {
+  "communication_steami_usb_write": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "ajouter une ligne au fichier USB",
+    "page": "software/un-programme/index.md"
+  },
   "display_steami_gauge": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
     "texte": "dessiner une jauge 0 de 0 à 100 couleur",
+    "page": "software/un-programme/index.md"
+  },
+  "display_steami_ledOn": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "allumer la LED rouge",
     "page": "software/un-programme/index.md"
   },
   "display_steami_show": {
@@ -9,9 +19,64 @@
     "texte": "actualiser l’écran",
     "page": "software/un-programme/index.md"
   },
+  "display_steami_title": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "dessiner le titre",
+    "page": "software/un-programme/index.md"
+  },
+  "io_steami_buttonPressed": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "bouton A appuyé ?",
+    "page": "software/un-programme/index.md"
+  },
+  "io_steami_padRead": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "lire le contact P24",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_acceleration": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "accélération x (g)",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_battery": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "batterie charge (%)",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_compassHeading": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "cap de la boussole (°)",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_distance": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "distance ( mm )",
+    "page": "software/un-programme/index.md"
+  },
   "sensors_steami_humidity": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
     "texte": "humidité relative (%)",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_light": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "lumière ambiante",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_microphoneLevel": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "niveau sonore (dB SPL)",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_pressure": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "pression (hPa) d’après la pression de l’air",
+    "page": "software/un-programme/index.md"
+  },
+  "sensors_steami_temperature": {
+    "interfaces": "a9b6830698324117726df3661718854114ee9775",
+    "texte": "température (°C)",
     "page": "software/un-programme/index.md"
   }
 }
