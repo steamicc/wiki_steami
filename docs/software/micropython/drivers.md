@@ -1,12 +1,12 @@
 ---
-title: Drivers
+title: Pilotes bas niveau
 sidebar_position: 13.5
 description: Les 17 drivers MicroPython de la carte STeaMi, leurs exemples et les conventions qu'ils partagent.
 ---
 
-# Drivers
+# Pilotes bas niveau
 
-La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit les drivers des composants de la carte et la couche `steami`, déjà inclus dans le firmware MicroPython. Ce tableau donne, pour chacun, ses exemples et son code source.
+La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit les drivers des composants de la carte et la couche `steami`, déjà inclus dans le firmware MicroPython. Un pilote bas niveau, ou driver, s'adresse directement à un composant précis ; la couche `steami` choisit au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../un-programme/index.md)). Ce tableau donne, pour chacun, ses exemples et son code source.
 
 ## Drivers disponibles
 

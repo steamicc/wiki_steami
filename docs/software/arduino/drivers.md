@@ -1,12 +1,12 @@
 ---
-title: Drivers
+title: Pilotes bas niveau
 sidebar_position: 13.5
 description: Les drivers Arduino de la carte STeaMi, leurs classes, leurs exemples et les conventions qu'ils partagent.
 ---
 
-# Drivers
+# Pilotes bas niveau
 
-La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), voir [Installation](./installation.md)) réunit les drivers des composants de la carte et la couche `steami_board`, dont les classes par fonction font tourner un même croquis sur les trois releases, V1a, V1b et V1c. Ce tableau donne, pour chacun, sa classe, ses exemples et son code source.
+La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), voir [Installation](./installation.md)) réunit les drivers des composants de la carte et la couche `steami_board`, dont les classes par fonction font tourner un même croquis sur les trois releases, V1a, V1b et V1c. Un pilote bas niveau, ou driver, s'adresse directement à un composant précis ; les classes de `steami_board` choisissent au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../un-programme/index.md)). Ce tableau donne, pour chacun, sa classe, ses exemples et son code source.
 
 ## Drivers disponibles
 

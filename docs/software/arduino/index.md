@@ -43,8 +43,8 @@ alt: "Une partie de Dino Steam sur l'écran rond : le personnage saute au-dessus
 lien: '/docs/software/arduino/activites/',
 },
 {
-titre: 'Drivers',
-texte: 'Ce que la bibliothèque STeaMi prend en charge, composant par composant et release par release.',
+titre: 'Pilotes bas niveau',
+texte: "Les drivers des composants de la bibliothèque, leurs classes, leurs exemples et les conventions qu'ils partagent.",
 image: '/img/accueil/carte-v1c.svg',
 alt: "Dessin de la carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
 lien: '/docs/software/arduino/drivers',
@@ -158,7 +158,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 - La même page [en MicroPython](../micropython/index.md) et [en blocs](../blocs/index.md).
 - [Premiers pas](../../premiers-pas.md) : choisir un parcours
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
-- [Drivers](./drivers.md) : l'état du support, composant par composant
+- [Pilotes bas niveau](./drivers.md) : les drivers des composants, leurs classes, leurs exemples et leurs conventions
 - [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino
 - [Documentation Arduino](https://docs.arduino.cc/) : référence du langage et de l'IDE
 - [Tutoriels STM32duino](https://stm32python.gitlab.io/fr/docs/Stm32duino/) : exercices et ressources
