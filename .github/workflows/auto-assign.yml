@@ -3,14 +3,19 @@ name: Auto Assign
 on:
   issues:
     types: [opened]
-  pull_request_target:
+  # pull_request_target est bloqué par défaut sur les dépôts publics depuis
+  # décembre 2026 : pull_request suffit, les PR viennent de branches du dépôt.
+  pull_request:
     types: [opened]
 
 jobs:
   run:
-    # Les exécutions déclenchées par Dependabot n'ont qu'un jeton en lecture seule,
-    # même en pull_request_target : on les saute au lieu d'échouer.
-    if: github.actor != 'dependabot[bot]'
+    # Les exécutions déclenchées par Dependabot ou par une PR de fork n'ont qu'un
+    # jeton en lecture seule : on les saute au lieu d'échouer.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name == 'issues' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       issues: write
