@@ -32,12 +32,12 @@ export function AccueilCartes({ cartes }) {
           {(carte.ancres || []).map((id) => (
             <span key={id} id={id} />
           ))}
-          <div className={styles.cadreImage}>
-            <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
-          </div>
           <div className={styles.corpsCarte}>
             <span className={styles.titre}>{carte.titre}</span>
             <span className={styles.texte}>{carte.texte}</span>
+          </div>
+          <div className={styles.cadreImage}>
+            <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
           </div>
         </Link>
       ))}
@@ -72,8 +72,8 @@ export function AccueilGalerie({ photos }) {
     <div className={styles.galerie}>
       {photos.map((photo) => (
         <Link key={cleEntree(photo)} to={photo.lien} className={styles.photo}>
-          <Image src={photo.image} alt={photo.alt} className={styles.imageRonde} />
           <span className={styles.titre}>{photo.titre}</span>
+          <Image src={photo.image} alt={photo.alt} className={styles.imageRonde} />
           <span className={styles.sousTitre}>{photo.sousTitre}</span>
         </Link>
       ))}
