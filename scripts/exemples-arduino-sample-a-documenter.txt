@@ -36,3 +36,13 @@ inovmicro/i07-musique-pacman
 inovmicro/i07-musique-zelda
 inovmicro/i08-theremine
 inovmicro/i08-theremine-ecran
+inovmicro/i04-capteur-lumiere
+inovmicro/i09-inclinaison
+inovmicro/i10-texte-ecran
+inovmicro/i11-thermometre
+inovmicro/i12-alarme-mouvement
+inovmicro/i14-minuteur
+inovmicro/i15-collecte-donnees
+inovmicro/premier-programme
+inovmicro/t06-bases-micropython
+kit-cyber/ecouteur
