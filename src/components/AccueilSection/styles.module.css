@@ -81,6 +81,7 @@
 
 .corpsCarte {
   flex: 1;
+  order: 1;
   padding: 0.75rem 0.9rem 0.9rem;
 }
 
@@ -115,6 +116,8 @@
 
 /* Galerie : photos rondes de l'écran, chacune liée à son exemple. */
 .photo {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   text-decoration: none;
 }
@@ -125,6 +128,7 @@
 
 .imageRonde {
   display: block;
+  order: -1;
   width: 100%;
   max-width: 150px;
   margin: 0 auto 0.5rem;

@@ -9,7 +9,13 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { verifierEntrees, CHAMPS_CARTE, CHAMPS_ETAPE, CHAMPS_PHOTO } from './logique.mjs';
+import {
+  cleEntree,
+  verifierEntrees,
+  CHAMPS_CARTE,
+  CHAMPS_ETAPE,
+  CHAMPS_PHOTO,
+} from './logique.mjs';
 import styles from './styles.module.css';
 
 function Image({ src, alt, className }) {
@@ -21,17 +27,17 @@ export function AccueilCartes({ cartes }) {
   return (
     <div className={styles.cartes}>
       {cartes.map((carte) => (
-        <Link key={carte.lien} to={carte.lien} className={styles.carte}>
+        <Link key={cleEntree(carte)} to={carte.lien} className={styles.carte}>
           {/* Ancres d'une ancienne page découpée : un vieux lien tombe sur la carte. */}
           {(carte.ancres || []).map((id) => (
             <span key={id} id={id} />
           ))}
-          <div className={styles.cadreImage}>
-            <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
-          </div>
           <div className={styles.corpsCarte}>
             <span className={styles.titre}>{carte.titre}</span>
             <span className={styles.texte}>{carte.texte}</span>
+          </div>
+          <div className={styles.cadreImage}>
+            <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
           </div>
         </Link>
       ))}
@@ -44,7 +50,7 @@ export function AccueilEtapes({ etapes }) {
   return (
     <ol className={styles.etapes}>
       {etapes.map((etape, i) => (
-        <li key={etape.lien} className={styles.etape}>
+        <li key={cleEntree(etape)} className={styles.etape}>
           <span className={styles.numero} aria-hidden="true">
             {i + 1}
           </span>
@@ -65,9 +71,9 @@ export function AccueilGalerie({ photos }) {
   return (
     <div className={styles.galerie}>
       {photos.map((photo) => (
-        <Link key={photo.lien} to={photo.lien} className={styles.photo}>
-          <Image src={photo.image} alt={photo.alt} className={styles.imageRonde} />
+        <Link key={cleEntree(photo)} to={photo.lien} className={styles.photo}>
           <span className={styles.titre}>{photo.titre}</span>
+          <Image src={photo.image} alt={photo.alt} className={styles.imageRonde} />
           <span className={styles.sousTitre}>{photo.sousTitre}</span>
         </Link>
       ))}
