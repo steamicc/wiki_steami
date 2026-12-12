@@ -29,3 +29,10 @@ inovmicro/i03-boutons
 inovmicro/i05-potentiometre
 inovmicro/i06-code-morse
 inovmicro/i13-servomoteur
+inovmicro/i07-musique
+inovmicro/i07-musique-kirby
+inovmicro/i07-musique-mario
+inovmicro/i07-musique-pacman
+inovmicro/i07-musique-zelda
+inovmicro/i08-theremine
+inovmicro/i08-theremine-ecran
