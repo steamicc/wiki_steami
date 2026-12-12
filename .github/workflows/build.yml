@@ -58,6 +58,9 @@ jobs:
       - name: Lint JavaScript
         run: npm run lint:js
 
+      - name: Check local image and media assets
+        run: npm run lint:assets
+
       - name: Test JavaScript
         run: npm run test:js
 
