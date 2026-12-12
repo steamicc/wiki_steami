@@ -61,7 +61,7 @@ Sous 100 Hz, la note n'est pas lue : les cases de 31 Hz de la mesure sont trop l
 
 ## Auto-test du buzzer {#buzzer-self-test}
 
-La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 1 % près de celle jouée. Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit piézo qui résonne vers 3 kHz. Quand la fréquence mesurée est un multiple de celle jouée, le programme dit quelle harmonique il a entendue.
+La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 1 % près de celle jouée. Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit transducteur électromagnétique qui résonne vers 3 kHz. Quand la fréquence mesurée est un multiple de celle jouée, le programme dit quelle harmonique il a entendue.
 
 **Matériel** : une carte, dans une pièce silencieuse pendant le test.
 

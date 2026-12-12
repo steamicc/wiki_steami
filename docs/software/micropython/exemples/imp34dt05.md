@@ -128,7 +128,7 @@ Le test se joue une seule fois, en quelques secondes, puis le programme s'arrêt
 
 Collé au microphone, le buzzer peut saturer le signal au volume par défaut. La fréquence reste juste : l'écrêtage déforme l'onde sans changer sa période.
 
-Pourquoi pas de son sous 2000 Hz ? Le buzzer est un petit piézo, qui **résonne** vers 3 kHz : il y vibre beaucoup plus fort qu'aux autres fréquences. `tone()` le commande avec un signal carré, qui contient, en plus de la fréquence jouée, ses multiples impairs (les **harmoniques** 3, 5…), et le piézo ajoute lui-même les multiples pairs. Pour un son grave, l'harmonique qui tombe près de 3 kHz sort plus fort que le son lui-même, et c'est elle que le microphone entend le plus. D'après le commentaire du programme, 1000 Hz est entendu à 3000 Hz. Si une fréquence entendue est un multiple de la fréquence jouée, le programme l'indique, par exemple `FAIL (harmonic x2)`.
+Pourquoi pas de son sous 2000 Hz ? Le buzzer est un petit transducteur électromagnétique, qui **résonne** vers 3 kHz : il y vibre beaucoup plus fort qu'aux autres fréquences. `tone()` le commande avec un signal carré, qui contient, en plus de la fréquence jouée, ses multiples impairs (les **harmoniques** 3, 5…), et le buzzer ajoute lui-même les multiples pairs. Pour un son grave, l'harmonique qui tombe près de 3 kHz sort plus fort que le son lui-même, et c'est elle que le microphone entend le plus. D'après le commentaire du programme, 1000 Hz est entendu à 3000 Hz. Si une fréquence entendue est un multiple de la fréquence jouée, le programme l'indique, par exemple `FAIL (harmonic x2)`.
 
 ## `voice_activity_detector.py` {#voiceactivitydetector}
 

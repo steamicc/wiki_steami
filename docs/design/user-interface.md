@@ -164,11 +164,11 @@ Deux signaux touchent à l'alimentation (feuilles FP2 et FP14 des schémas) :
 
 ### Sortie audio (FP10)
 
-Un buzzer piézo permet la génération de sons. Il est alimenté en +3V3 par R68 (0 Ω) et commandé par le transistor MOSFET T2, avec une diode de roue libre D15. Ce montage est identique sur les trois releases.
+Un buzzer électromagnétique permet la génération de sons : une bobine de 16 Ω fait vibrer une membrane, comme dans un haut-parleur. Il est alimenté en +3V3 par R68 (0 Ω) et commandé par le transistor MOSFET T2, avec une diode de roue libre D15 qui protège T2 quand le courant de la bobine est coupé. Ce montage est identique sur les trois releases.
 
 - **Composant** : PUI Audio SMT-0825-S-HT-R
-- **Type** : Transducteur piézo montage en surface
-- **Tension** : 3.6V pic-à-pic
+- **Type** : Transducteur électromagnétique montage en surface
+- **Tension** : 3,6 V (crête), plage de 2 à 5 V
 - **Signal** : BEEPER_OUT → PA11 (STM32WB55), sur la grille de T2 (BSS119N)
 - **Alimentation** : +3V3
 - **Sortie** : Mono, un seul canal

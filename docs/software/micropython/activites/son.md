@@ -111,7 +111,7 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 
 ## Auto-test du buzzer {#buzzer-self-test}
 
-La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec `steami.tone()` et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 1 % près de celle jouée (`TOLERANCE`). Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit piézo qui résonne vers 3 kHz. Quand la fréquence mesurée est un multiple de celle jouée, le programme dit quelle harmonique il a entendue.
+La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec `steami.tone()` et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 1 % près de celle jouée (`TOLERANCE`). Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit transducteur électromagnétique qui résonne vers 3 kHz. Quand la fréquence mesurée est un multiple de celle jouée, le programme dit quelle harmonique il a entendue.
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 

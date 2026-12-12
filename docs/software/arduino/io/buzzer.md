@@ -9,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Installation de la bibliothèque STeaMi, origine des croquis et bouton **Essayer sur la carte** : voir [Entrées et sorties](/docs/software/arduino/io).
 
-Le buzzer de la carte (un transducteur piézo, sur la broche `SPEAKER`) se pilote avec les fonctions `tone()` et `noTone()` d'Arduino :
+Le buzzer de la carte (un transducteur électromagnétique, sur la broche `SPEAKER`) se pilote avec les fonctions `tone()` et `noTone()` d'Arduino :
 
 - `tone(SPEAKER, frequence)` joue un signal carré à cette fréquence, en hertz, jusqu'au prochain `tone()` ou `noTone()` ;
 - `tone(SPEAKER, frequence, duree_ms)` s'arrête seul au bout de cette durée, en millisecondes, **sans bloquer** : le programme continue pendant le son ;
