@@ -48,14 +48,14 @@ L'écran ne figure ni dans le schéma ni dans la nomenclature C : sa référence
 
 ## Transducteur audio (Buzzer)
 
-| Composant                                              | Description                                           | Fabricant                                                             | Référence                                                   | Qté | Repères | Datasheet |
-| ------------------------------------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- | --- | ------- | --------- |
-| [SMT-0825-S-HT-R](../main-components/buttons-audio.md) | Transducteur piézo montage en surface, 3.6V pic-a-pic | [PUI Audio](https://puiaudio.com/product/transducers/smt-0825-s-ht-r) | SMT-0825-S-HT-R <br/><OctopartButton q="SMT-0825-S-HT-R" /> | 1   | LS1     |           |
+| Composant                                              | Description                                                      | Fabricant                                                             | Référence                                                   | Qté | Repères | Datasheet |
+| ------------------------------------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- | --- | ------- | --------- |
+| [SMT-0825-S-HT-R](../main-components/buttons-audio.md) | Transducteur électromagnétique montage en surface, 3,6 V (crête) | [PUI Audio](https://puiaudio.com/product/transducers/smt-0825-s-ht-r) | SMT-0825-S-HT-R <br/><OctopartButton q="SMT-0825-S-HT-R" /> | 1   | LS1     |           |
 
 ### Caractéristiques du buzzer
 
-- **Type** : Transducteur piézo SMD
-- **Tension** : 3.6V pic-a-pic
+- **Type** : Transducteur électromagnétique SMD
+- **Tension** : 3,6 V (crête), plage de 2 à 5 V
 - **Alimentation** : +3V3, commandé par le transistor T2 (identique sur les trois releases)
 - **Signal** : BEEPER_OUT (PA11 sur STM32WB55)
 - **Sortie** : Mono, un seul canal
