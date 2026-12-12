@@ -51,7 +51,7 @@ Faire tourner plusieurs tâches dans un même programme avec `asyncio`. Voir [as
 
 - La même page [en Arduino](../../arduino/avance/index.md) et [en blocs](../../blocs/avance.md).
 - [Premier essai pas à pas](../premier-essai.md) : lancer les programmes de cette page depuis le wiki
-- [Conventions API des drivers](../conventions.md) : `power_off()`, lectures et réveil des capteurs
+- [Conventions de l'API des pilotes](../conventions.md) : `power_off()`, lectures et réveil des capteurs
 - [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/main-components/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
 - [Pile radio Bluetooth](../../preparer/pile-radio.md) : la pile du cœur radio, qui se sert de SRAM2

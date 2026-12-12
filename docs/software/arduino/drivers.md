@@ -1,16 +1,16 @@
 ---
 title: Pilotes bas niveau
 sidebar_position: 13.5
-description: Les drivers Arduino de la carte STeaMi, leurs classes, leurs exemples et les conventions qu'ils partagent.
+description: Les pilotes Arduino de la carte STeaMi, leurs classes, leurs exemples et les conventions qu'ils partagent.
 ---
 
 # Pilotes bas niveau
 
-La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), voir [Installation](./installation.md)) réunit les drivers des composants de la carte et la couche `steami_board`, dont les classes par fonction font tourner un même croquis sur les trois releases, V1a, V1b et V1c. Un pilote bas niveau, ou driver, s'adresse directement à un composant précis ; les classes de `steami_board` choisissent au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../un-programme/index.md)). Ce tableau donne, pour chacun, sa classe, ses exemples et son code source.
+La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), voir [Installation](./installation.md)) réunit les pilotes des composants de la carte et la couche `steami_board`, dont les classes par fonction font tourner un même croquis sur les trois releases, V1a, V1b et V1c. Un pilote bas niveau (driver dans les bibliothèques) s'adresse directement à un composant précis ; les classes de `steami_board` choisissent au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../un-programme/index.md)). Ce tableau donne, pour chacun, sa classe, ses exemples et son code source.
 
-## Drivers disponibles
+## Pilotes disponibles {#drivers-disponibles}
 
-| Driver                                                                                        | Classe                                                            | Composant                                                             | Exemples                                                    | Code source                                                                                     |
+| Pilote                                                                                        | Classe                                                            | Composant                                                             | Exemples                                                    | Code source                                                                                     |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [ism330dl](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/ism330dl)             | `SteamiISM330DL`                                                  | Accéléromètre/Gyroscope                                               | [Voir les exemples](./exemples/ism330dl.md)                 | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/ism330dl/README.md)       |
 | [lis2mdl](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/lis2mdl)               | `SteamiLIS2MDL`                                                   | Magnétomètre                                                          | [Voir les exemples](./exemples/lis2mdl.md)                  | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/lis2mdl/README.md)        |
@@ -31,11 +31,11 @@ La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-l
 | [steami_board](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/steami_board)     | `SteamiDisplay`, `SteamiScreen`                                   | Écran, même croquis sur V1a, V1b et V1c                               | [Voir les exemples](./exemples/steami-board/ecran/index.md) | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_board/README.md)   |
 | [steami_board](https://github.com/steamicc/arduino-steami-lib/tree/main/lib/steami_board)     | `SteamiTemperature`, `SteamiLed`, `SteamiButtons`, `SteamiRadio`… | Carte : détection de la release, classes par fonction (V1a, V1b, V1c) | [Voir les exemples](./exemples/steami-board/index.md)       | [README](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_board/README.md)   |
 
-La LED RGB, les boutons A, B et MENU, les pads et la radio Bluetooth entre cartes n'ont pas de driver de composant : ils passent par les classes `SteamiLed`, `SteamiButtons`, `SteamiPad` et `SteamiRadio` de `steami_board`. La LED Bluetooth, le buzzer et le port série USB s'utilisent avec les fonctions Arduino standard : `digitalWrite()`, `tone()` et `Serial`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
+La LED RGB, les boutons A, B et MENU, les pads et la radio Bluetooth entre cartes n'ont pas de pilote de composant : ils passent par les classes `SteamiLed`, `SteamiButtons`, `SteamiPad` et `SteamiRadio` de `steami_board`. La LED Bluetooth, le buzzer et le port série USB s'utilisent avec les fonctions Arduino standard : `digitalWrite()`, `tone()` et `Serial`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
 
-## Conventions API des drivers
+## Conventions de l'API des pilotes {#conventions-api-des-drivers}
 
-Les drivers reprennent les [conventions de la bibliothèque MicroPython](../micropython/conventions.md), avec les noms usuels en C++. Elles ne sont pas encore appliquées partout : la page [Conventions de l'API](./conventions.md) indique les drivers qui suivent chacune.
+Les pilotes reprennent les [conventions de la bibliothèque MicroPython](../micropython/conventions.md), avec les noms usuels en C++. Elles ne sont pas encore appliquées partout : la page [Conventions de l'API](./conventions.md) indique les pilotes qui suivent chacune.
 
 - **Nom** : une classe `Steami<Composant>`, déclarée dans l'en-tête du même nom, par exemple `SteamiWsenHids` dans `<SteamiWsenHids.h>`.
 - **Construction** : `SteamiWsenHids sensor(Steami.wire());`, avec le bus I²C interne de la carte, puis l'adresse, optionnelle.

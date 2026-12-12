@@ -1,7 +1,7 @@
 ---
 title: MicroPython
 sidebar_position: 2
-description: Programmer la carte STeaMi en MicroPython, avec les drivers de micropython-steami-lib déjà inclus dans le firmware.
+description: Programmer la carte STeaMi en MicroPython, avec les pilotes de micropython-steami-lib déjà inclus dans le firmware.
 ---
 
 import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
@@ -9,7 +9,7 @@ import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/componen
 export const cartes = [
 {
 titre: 'Lire les capteurs',
-texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie : la couche steami, puis le driver du composant.',
+texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie : la couche steami, puis le pilote du composant.',
 image: '/img/software/micropython/jumelles/ecran-humidite-v1c.png',
 alt: "L'écran rond affiche le titre Humidité, la mesure, 25,2 %, une barre et le nom du capteur, BME280",
 lien: '/docs/software/micropython/capteurs/',
@@ -44,7 +44,7 @@ lien: '/docs/software/micropython/activites/',
 },
 {
 titre: 'Pilotes bas niveau',
-texte: "Les 17 drivers de la bibliothèque, leurs exemples et les conventions qu'ils partagent.",
+texte: "Les 17 pilotes de la bibliothèque, leurs exemples et les conventions qu'ils partagent.",
 image: '/img/software/carte-v1c-dessus.webp',
 alt: "La carte STeaMi V1c vue de dessus : l'écran rond, qui affiche un visage souriant, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
 lien: '/docs/software/micropython/drivers',
@@ -54,7 +54,7 @@ lien: '/docs/software/micropython/drivers',
 export const etapes = [
 {
 titre: 'Installation',
-texte: 'Flasher le firmware MicroPython : les drivers de la bibliothèque y sont déjà inclus.',
+texte: 'Flasher le firmware MicroPython : les pilotes de la bibliothèque y sont déjà inclus.',
 lien: '/docs/software/micropython/installation',
 },
 {
@@ -130,7 +130,7 @@ lien: '/docs/software/micropython/ecran/dessiner/texte',
 
 # MicroPython
 
-En MicroPython, 17 drivers couvrent tous les capteurs et périphériques de la carte STeaMi, et le firmware les inclut déjà. Le programme, écrit en Python, part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
+En MicroPython, 17 pilotes couvrent tous les capteurs et périphériques de la carte STeaMi, et le firmware les inclut déjà. Le programme, écrit en Python, part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
 
 <AccueilCartes cartes={cartes} />
 
@@ -149,14 +149,14 @@ En MicroPython, 17 drivers couvrent tous les capteurs et périphériques de la c
 - [Stockage](./stockage/index.md) : garder des données d'un démarrage à l'autre, dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
 - [Éditeurs et outils](./outils/index.md) : écrire un programme et l'envoyer sur la carte avec mpremote, Thonny ou Vittascience.
 - [Mémoire, timers et veille](./avance/index.md) : ce qui sert quand un programme grossit.
-- [Conventions API des drivers](./conventions.md) : les règles de nommage que suivent tous les drivers.
+- [Conventions de l'API des pilotes](./conventions.md) : les règles de nommage que suivent tous les pilotes.
 
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/index.md) et [en blocs](../blocs/index.md).
 - [Premiers pas avec mpremote](./outils/getting-started.md) : premier programme
 - [Interface USB (DAPLink)](../reference/daplink/index.md) : flash externe et config persistante
-- [Pilotes bas niveau](./drivers.md) : les 17 drivers, leurs exemples et leurs conventions
-- [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
+- [Pilotes bas niveau](./drivers.md) : les 17 pilotes, leurs exemples et leurs conventions
+- [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les pilotes
 - [Activités STeaMi sur le Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2)
 - [Parité MicroPython / Arduino](../parite.md) : écarts entre les pages MicroPython et Arduino, recalculés à chaque build
