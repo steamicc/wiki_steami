@@ -9,10 +9,15 @@ export const CHAMPS_PHOTO = ['titre', 'sousTitre', 'image', 'alt', 'lien'];
 // Champs qui doivent être des chemins absolus du site (Link et useBaseUrl).
 const CHEMINS = ['lien', 'image'];
 
+export function cleEntree({ lien, titre }) {
+  return JSON.stringify([lien, titre]);
+}
+
 export function verifierEntrees(nom, entrees, champs) {
   if (!Array.isArray(entrees) || entrees.length === 0) {
     throw new Error(`<AccueilSection> : la liste « ${nom} » est vide ou absente.`);
   }
+  const cles = new Set();
   entrees.forEach((entree, i) => {
     for (const champ of champs) {
       const valeur = entree?.[champ];
@@ -25,6 +30,13 @@ export function verifierEntrees(nom, entrees, champs) {
         );
       }
     }
+    const cle = cleEntree(entree);
+    if (cles.has(cle)) {
+      throw new Error(
+        `<AccueilSection> : ${nom}[${i}] répète le lien et le titre d'une autre entrée.`,
+      );
+    }
+    cles.add(cle);
   });
   return entrees;
 }

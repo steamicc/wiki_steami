@@ -3,7 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { verifierEntrees, CHAMPS_CARTE, CHAMPS_ETAPE, CHAMPS_PHOTO } from './logique.mjs';
+import {
+  cleEntree,
+  verifierEntrees,
+  CHAMPS_CARTE,
+  CHAMPS_ETAPE,
+  CHAMPS_PHOTO,
+} from './logique.mjs';
 
 const carte = (alt) => ({
   titre: 'A',
@@ -16,6 +22,21 @@ const carte = (alt) => ({
 test('verifierEntrees : renvoie les entrées complètes', () => {
   const entrees = [{ titre: 'T', texte: 'x', lien: '/docs/a' }];
   assert.equal(verifierEntrees('etapes', entrees, CHAMPS_ETAPE), entrees);
+});
+
+test('des entrées de titres différents peuvent pointer vers la même page', () => {
+  const premiere = carte('Première illustration');
+  const seconde = { ...carte('Seconde illustration'), titre: 'B' };
+  const entrees = [premiere, seconde];
+  assert.equal(verifierEntrees('cartes', entrees, CHAMPS_CARTE), entrees);
+  assert.notEqual(cleEntree(premiere), cleEntree(seconde));
+});
+
+test('verifierEntrees : un doublon de lien et titre désigne la seconde entrée', () => {
+  assert.throws(
+    () => verifierEntrees('cartes', [carte('a'), carte('b')], CHAMPS_CARTE),
+    /cartes\[1\].*répète le lien et le titre/,
+  );
 });
 
 test('verifierEntrees : un champ manquant ou vide nomme la liste, l’indice et le champ', () => {
