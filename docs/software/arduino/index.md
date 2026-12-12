@@ -9,7 +9,7 @@ import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/componen
 export const cartes = [
 {
 titre: 'Lire les capteurs',
-texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie : la classe par fonction, puis le driver du composant.',
+texte: 'Mouvement, boussole, distance, température, humidité, pression, lumière, son, batterie : la classe par fonction, puis le pilote du composant.',
 image: '/img/software/arduino/jumelles/ecran-humidite-v1c.png',
 alt: "L'écran rond affiche le titre Humidité, la mesure, 23,7 %, une barre et le nom du capteur, BME280",
 lien: '/docs/software/arduino/capteurs/',
@@ -44,7 +44,7 @@ lien: '/docs/software/arduino/activites/',
 },
 {
 titre: 'Pilotes bas niveau',
-texte: "Les drivers des composants de la bibliothèque, leurs classes, leurs exemples et les conventions qu'ils partagent.",
+texte: "Les pilotes des composants de la bibliothèque, leurs classes, leurs exemples et les conventions qu'ils partagent.",
 image: '/img/accueil/carte-v1c.svg',
 alt: "Dessin de la carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons A, B et Menu, le D-PAD et le connecteur edge",
 lien: '/docs/software/arduino/drivers',
@@ -130,7 +130,7 @@ lien: '/docs/software/arduino/ecran/dessiner/texte',
 
 # Arduino
 
-La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des cartes prises en charge par le paquet **STM32 MCU based boards** de STMicroelectronics ([STM32duino](https://github.com/stm32duino/Arduino_Core_STM32)), sous le nom **STeaMi Board**. Les drivers de ses composants sont réunis dans la bibliothèque **STeaMi** du gestionnaire de bibliothèques.
+La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des cartes prises en charge par le paquet **STM32 MCU based boards** de STMicroelectronics ([STM32duino](https://github.com/stm32duino/Arduino_Core_STM32)), sous le nom **STeaMi Board**. Les pilotes de ses composants sont réunis dans la bibliothèque **STeaMi** du gestionnaire de bibliothèques.
 
 <AccueilCartes cartes={cartes} />
 
@@ -150,16 +150,16 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 - [Stockage](./stockage/index.md) : garder des données dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
 - [Éditeurs et outils](./outils/index.md) : écrire un croquis et le téléverser avec l'Arduino IDE, PlatformIO ou un Codespace.
 - [Mémoire, timers et veille](./avance/index.md) : ce qui sert quand un croquis grossit.
-- [Conventions API des drivers](./conventions.md) : les règles de nommage communes aux drivers, reprises de MicroPython.
-- [Développer les drivers](./contribuer.md) : modifier les drivers ou en écrire de nouveaux, avec PlatformIO.
+- [Conventions de l'API des pilotes](./conventions.md) : les règles de nommage communes aux pilotes, reprises de MicroPython.
+- [Développer les drivers](./contribuer.md) : modifier les pilotes ou en écrire de nouveaux, avec PlatformIO.
 
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/index.md) et [en blocs](../blocs/index.md).
 - [Premiers pas](../../premiers-pas.md) : choisir un parcours
 - [Révisions de la carte](/docs/hardware/revisions) : différences entre V1a, V1b et V1c
-- [Pilotes bas niveau](./drivers.md) : les drivers des composants, leurs classes, leurs exemples et leurs conventions
-- [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des drivers Arduino
+- [Pilotes bas niveau](./drivers.md) : les pilotes des composants, leurs classes, leurs exemples et leurs conventions
+- [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) : dépôt des pilotes Arduino
 - [Documentation Arduino](https://docs.arduino.cc/) : référence du langage et de l'IDE
 - [Tutoriels STM32duino](https://stm32python.gitlab.io/fr/docs/Stm32duino/) : exercices et ressources
 - [Parité MicroPython / Arduino](../parite.md) : écarts entre les pages MicroPython et Arduino, recalculés à chaque build

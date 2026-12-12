@@ -1,13 +1,13 @@
 ---
-title: Conventions API des drivers
+title: Conventions de l'API des pilotes
 sidebar_position: 14
 ---
 
-# Conventions API des drivers MicroPython
+# Conventions de l'API des pilotes MicroPython
 
-Tous les drivers de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) suivent des conventions standardisées, issues d'un refactoring majeur (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)).
+Tous les pilotes de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) suivent des conventions standardisées, issues d'un refactoring majeur (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)).
 
-## Structure d'un driver
+## Structure d'un pilote {#structure-dun-driver}
 
 ```text
 lib/<driver_name>/
@@ -58,18 +58,18 @@ ACCEL_ODR_12_5HZ = const(0x01)
 
 ## Identification
 
-Chaque driver expose une méthode `device_id()` :
+Chaque pilote expose une méthode `device_id()` :
 
 ```python
 imu = ISM330DL(i2c)
 print(f"Device ID: 0x{imu.device_id():02X}")  # 0x6A
 ```
 
-L'appel est fait automatiquement dans le constructeur. Une `OSError` (ou une sous-classe propre au driver) est levée si le composant n'est pas détecté.
+L'appel est fait automatiquement dans le constructeur. Une `OSError` (ou une sous-classe propre au pilote) est levée si le composant n'est pas détecté.
 
 ## Gestion de l'alimentation
 
-Tous les drivers implémentent `power_on()` et `power_off()` :
+Tous les pilotes implémentent `power_on()` et `power_off()` :
 
 ```python
 from wsen_pads import WSEN_PADS
@@ -91,7 +91,7 @@ sensor.power_on()      # reprise des mesures
 | `humidity()`         | Humidité relative en %      | Unité SI → pas de suffixe   |
 | `read()`             | Tuple de toutes les mesures | `read()` → (pression, temp) |
 
-L'ordre des valeurs de `read()` dépend du driver : `(pression, température)` pour le WSEN-PADS, mais `(température, pression, humidité)` pour le BME280.
+L'ordre des valeurs de `read()` dépend du pilote : `(pression, température)` pour le WSEN-PADS, mais `(température, pression, humidité)` pour le BME280.
 
 **Règle** : pas de suffixe d'unité quand c'est l'unité SI (°C, %). Suffixe obligatoire pour les unités non-SI (`_hpa`, `_g`, `_dps`, `_ut`).
 
@@ -123,7 +123,7 @@ x, y, z = mag.magnetic_field_ut()        # en µT
 
 ## Réveil automatique en mode power-down
 
-Si le capteur est en mode power-down, le driver déclenche automatiquement une mesure one-shot quand on appelle une méthode de lecture. Le mécanisme interne :
+Si le capteur est en mode power-down, le pilote déclenche automatiquement une mesure one-shot quand on appelle une méthode de lecture. Le mécanisme interne :
 
 1. `_is_power_down()` vérifie si l'ODR est à 0
 2. `_ensure_data()` déclenche un one-shot et attend les données
@@ -174,7 +174,7 @@ Les méthodes internes de communication I2C sont standardisées :
 
 ## Exceptions
 
-Un composant qui ne répond pas, qui renvoie un mauvais identifiant ou qui ne termine pas une conversion à temps lève une `OSError`. Un driver qui définit ses propres classes les place dans `exceptions.py`, sous une classe de base au nom du driver qui dérive de `OSError` :
+Un composant qui ne répond pas, qui renvoie un mauvais identifiant ou qui ne termine pas une conversion à temps lève une `OSError`. Un pilote qui définit ses propres classes les place dans `exceptions.py`, sous une classe de base au nom du pilote qui dérive de `OSError` :
 
 ```python
 class ISM330DLError(OSError): pass              # base, dérive de OSError
@@ -185,8 +185,8 @@ class ISM330DLIOError(ISM330DLError): pass      # erreur I2C
 
 Utilisation :
 
-- `except OSError` attrape toute erreur matérielle d'un driver ; un code plus précis attrape la classe du driver (`except ISM330DLNotFound`) ;
-- un dépassement de délai suit la même règle : `OSError` ou une sous-classe de la base du driver, jamais une classe à part hors de `OSError` ;
+- `except OSError` attrape toute erreur matérielle d'un pilote ; un code plus précis attrape la classe du pilote (`except ISM330DLNotFound`) ;
+- un dépassement de délai suit la même règle : `OSError` ou une sous-classe de la base du pilote, jamais une classe à part hors de `OSError` ;
 - un argument invalide lève une `ValueError` (`ISM330DLConfigError` reste sous `ISM330DLError` pour la compatibilité) ;
 - un `__init__` personnalisé appelle `super().__init__(message)` : MicroPython n'a pas d'attribut `Exception.__init__` ni `OSError.__init__` ;
 - jamais de `except` nu, et chaînage avec `from exc`.
@@ -205,6 +205,6 @@ La règle complète figure dans le [CONTRIBUTING.md de micropython-steami-lib](h
 
 ## Voir aussi
 
-- [Table des drivers](./index.md) : liste complète des 18 drivers
-- [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les drivers
+- [Table des pilotes](./index.md) : liste complète des 18 pilotes
+- [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les pilotes
 - [Issues de refactoring](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring) : historique des conventions

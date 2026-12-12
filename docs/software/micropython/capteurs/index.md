@@ -141,6 +141,6 @@ Les programmes des pilotes, tirés des exemples de la bibliothèque, sont donné
 - La même page [en Arduino](../../arduino/capteurs/index.md) et [en blocs](../../blocs/capteurs/index.md).
 - [Capteurs en Arduino](../../arduino/capteurs/index.md) : les mêmes fonctions avec la bibliothèque Arduino STeaMi
 - [Révisions de la carte](/docs/hardware/revisions) : les composants de chaque release
-- [Conventions API des drivers](../conventions.md) : la forme commune des pilotes
+- [Conventions de l'API des pilotes](../conventions.md) : la forme commune des pilotes
 - [README de la couche `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md) : toute l'API des classes par fonction, en anglais
 - [Exemples de la couche `steami`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples) : un programme par fonction

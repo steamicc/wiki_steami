@@ -1,16 +1,16 @@
 ---
 title: Pilotes bas niveau
 sidebar_position: 13.5
-description: Les 17 drivers MicroPython de la carte STeaMi, leurs exemples et les conventions qu'ils partagent.
+description: Les 17 pilotes MicroPython de la carte STeaMi, leurs exemples et les conventions qu'ils partagent.
 ---
 
 # Pilotes bas niveau
 
-La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit les drivers des composants de la carte et la couche `steami`, déjà inclus dans le firmware MicroPython. Un pilote bas niveau, ou driver, s'adresse directement à un composant précis ; la couche `steami` choisit au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../un-programme/index.md)). Ce tableau donne, pour chacun, ses exemples et son code source.
+La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit les pilotes des composants de la carte et la couche `steami`, déjà inclus dans le firmware MicroPython. Un pilote bas niveau (driver dans les bibliothèques) s'adresse directement à un composant précis ; la couche `steami` choisit au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../un-programme/index.md)). Ce tableau donne, pour chacun, ses exemples et son code source.
 
-## Drivers disponibles
+## Pilotes disponibles {#drivers-disponibles}
 
-| Driver                                                                                            | Composant                                                           | Exemples                                                    | Code source                                                                                         |
+| Pilote                                                                                            | Composant                                                           | Exemples                                                    | Code source                                                                                         |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)             | Accéléromètre/Gyroscope                                             | [Voir les exemples](./exemples/ism330dl.md)                 | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/ism330dl/README.md)       |
 | [lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)               | Magnétomètre                                                        | [Voir les exemples](./exemples/lis2mdl.md)                  | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/lis2mdl/README.md)        |
@@ -30,14 +30,14 @@ La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropytho
 | [im34dt05](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/im34dt05)             | Microphone PDM (`steami.Microphone`)                                | [Voir les exemples](./exemples/imp34dt05.md)                | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/im34dt05/README.md)       |
 | [steami](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami)                 | Carte : détection de la release, fonctions communes (V1a, V1b, V1c) | [Voir les exemples](./exemples/steami-board/index.md)       | [README](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md)         |
 
-## Conventions API des drivers
+## Conventions de l'API des pilotes {#conventions-api-des-drivers}
 
-Tous les drivers suivent des [**conventions standardisées**](./conventions.md) (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)) :
+Tous les pilotes suivent des [**conventions standardisées**](./conventions.md) (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)) :
 
 - **Initialisation** : `sensor = Driver(i2c)` avec `i2c = I2C("I2CINT")`
 - **Méthodes** : `device_id()`, `power_on()`, `power_off()`, `read()`, `data_ready()`
 - **Mesures** : `temperature()`, `pressure_hpa()`, `acceleration_g()`, `<mesure>_raw()`
-- **Réveil automatique** : si le capteur est en power-down, le driver déclenche une mesure one-shot à la lecture
+- **Réveil automatique** : si le capteur est en power-down, le pilote déclenche une mesure one-shot à la lecture
 - **Calibration** : `set_temp_offset()`, `calibrate_temperature()` (deux points)
 
 [**Voir les conventions détaillées →**](./conventions.md)

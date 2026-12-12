@@ -8,7 +8,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Bibliothèques STeaMi
 
-La LED RGB, les boutons A, B et MENU et le buzzer s'utilisent sans bibliothèque. Tous les autres composants de la carte se pilotent avec un driver : accéléromètre et gyroscope, magnétomètre, capteur de distance, capteurs de pression, d'humidité et de lumière, D-PAD, jauge de batterie, écran et Bluetooth. Ces drivers sont réunis dans une seule bibliothèque Arduino, **STeaMi**, disponible dans le gestionnaire de bibliothèques de l'Arduino IDE, à l'exception du Bluetooth ; le [tableau des drivers](#les-drivers-des-composants) donne l'en-tête de chaque composant. Elle est développée dans le dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) et publiée à chaque version dans [arduino-steami](https://github.com/steamicc/arduino-steami).
+La LED RGB, les boutons A, B et MENU et le buzzer s'utilisent sans bibliothèque. Tous les autres composants de la carte nécessitent un pilote : accéléromètre et gyroscope, magnétomètre, capteur de distance, capteurs de pression, d'humidité et de lumière, D-PAD, jauge de batterie, écran et Bluetooth. Ces pilotes sont réunis dans une seule bibliothèque Arduino, **STeaMi**, disponible dans le gestionnaire de bibliothèques de l'Arduino IDE, à l'exception du Bluetooth ; le [tableau des pilotes](#les-drivers-des-composants) donne l'en-tête de chaque composant. Elle est développée dans le dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) et publiée à chaque version dans [arduino-steami](https://github.com/steamicc/arduino-steami).
 
 ## Installer la bibliothèque STeaMi
 
@@ -26,15 +26,15 @@ Pour une salle sans accès au gestionnaire de bibliothèques :
 2. Sur chaque poste, dans l'Arduino IDE : **Croquis → Inclure une bibliothèque → Ajouter la bibliothèque .ZIP**, puis choisir le fichier téléchargé.
 3. Installer de la même façon la bibliothèque STM32duinoBLE si les exemples Bluetooth sont utilisés.
 
-### Si les drivers avaient été copiés à la main
+### Si les pilotes avaient été copiés à la main {#si-les-drivers-avaient-été-copiés-à-la-main}
 
-Une version précédente de cette page faisait copier des dossiers de drivers (`ism330dl`, `lis2mdl`…) dans le dossier `libraries` du carnet de croquis. Ces copies entrent en conflit avec la bibliothèque STeaMi et provoquent des erreurs de compilation. Avant d'installer STeaMi, supprimer ces dossiers. Ils se trouvent dans le sous-dossier `libraries` du **carnet de croquis**, dont l'emplacement est indiqué dans **Fichier → Préférences** (par défaut `Documents/Arduino/libraries` sous Windows et macOS, `~/Arduino/libraries` sous Linux).
+Une version précédente de cette page faisait copier des dossiers de pilotes (`ism330dl`, `lis2mdl`…) dans le dossier `libraries` du carnet de croquis. Ces copies entrent en conflit avec la bibliothèque STeaMi et provoquent des erreurs de compilation. Avant d'installer STeaMi, supprimer ces dossiers. Ils se trouvent dans le sous-dossier `libraries` du **carnet de croquis**, dont l'emplacement est indiqué dans **Fichier → Préférences** (par défaut `Documents/Arduino/libraries` sous Windows et macOS, `~/Arduino/libraries` sous Linux).
 
-De même, ne pas installer en plus l'ancienne bibliothèque **MCP23009E** du gestionnaire : le driver du D-PAD est déjà inclus dans STeaMi.
+De même, ne pas installer en plus l'ancienne bibliothèque **MCP23009E** du gestionnaire : le pilote du D-PAD est déjà inclus dans STeaMi.
 
 ### Programmes écrits avec les anciens noms
 
-Chaque driver de STeaMi porte le préfixe `Steami`, dans son en-tête comme dans le nom de sa classe. Un programme écrit avec les anciens noms, sans ce préfixe, ne compile plus : il suffit de remplacer les noms.
+Chaque pilote de STeaMi porte le préfixe `Steami`, dans son en-tête comme dans le nom de sa classe. Un programme écrit avec les anciens noms, sans ce préfixe, ne compile plus : il suffit de remplacer les noms.
 
 | Avant                                                  | Maintenant                                                        |
 | ------------------------------------------------------ | ----------------------------------------------------------------- |
@@ -51,11 +51,11 @@ Chaque driver de STeaMi porte le préfixe `Steami`, dans son en-tête comme dans
 
 Les types définis dans une classe suivent son nom (`ISM330DL::Vector3` devient `SteamiISM330DL::Vector3`). Les constantes (`MCP23009_BTN_UP`, `WSEN_HIDS_ODR_1_HZ`…) ne changent pas.
 
-Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les drivers de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](./ecran/pilotes.md)).
+Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les pilotes de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](./ecran/pilotes.md)).
 
-Les dépôts d'élèves créés dans un [Codespace](./outils/codespace.md) gardent la version des drivers de leur création : les plus anciens utilisent encore les anciens noms.
+Les dépôts d'élèves créés dans un [Codespace](./outils/codespace.md) gardent la version des pilotes de leur création : les plus anciens utilisent encore les anciens noms.
 
-## Les drivers des composants
+## Les pilotes des composants {#les-drivers-des-composants}
 
 Le tableau suivant donne, pour chaque composant de la carte, la bibliothèque qui le pilote et l'en-tête à inclure.
 
@@ -79,14 +79,14 @@ Le tableau suivant donne, pour chaque composant de la carte, la bibliothèque qu
 
 STM32duinoBLE est proposée automatiquement à l'installation de STeaMi.
 
-Un programme peut inclure seulement les drivers dont il a besoin. **Croquis → Inclure une bibliothèque → STeaMi** ajoute `#include <STeaMi.h>`, qui inclut tous les drivers STeaMi d'un coup.
+Un programme peut inclure seulement les pilotes dont il a besoin. **Croquis → Inclure une bibliothèque → STeaMi** ajoute `#include <STeaMi.h>`, qui inclut tous les pilotes STeaMi d'un coup.
 
-Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les drivers que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
+Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les pilotes que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
 
-Les exemples des drivers STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → MagnetCompass**, ou **STeaMi → BLE → BleBeacon** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
+Les exemples des pilotes STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → MagnetCompass**, ou **STeaMi → BLE → BleBeacon** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
 
 ![Menu Fichier → Exemples de l'Arduino IDE : sous « Exemples des librairies personnalisées », le sous-menu STeaMi liste les composants, d'APDS9960 à WSEN-PADS, et LIS2MDL ses exemples BasicReader, DoorSensor, FieldMap, LowPowerOneShot, MagnetCompass, MagneticCalibration et TiltCompensatedHeading](/img/software/arduino/bibliotheques-03-exemples.png)
-Les pages [Capteurs](./capteurs/index.md) et [Écran](./ecran/index.md) donnent un programme minimal pour chaque fonction de la carte, avec sa classe par fonction puis avec le driver du composant.
+Les pages [Capteurs](./capteurs/index.md) et [Écran](./ecran/index.md) donnent un programme minimal pour chaque fonction de la carte, avec sa classe par fonction puis avec le pilote du composant.
 
 ## Le bus I²C interne
 
@@ -107,7 +107,7 @@ L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de l
 
 <EssayerExemple id="installation/bus-interne" source="sample" />
 
-`Steami.wire()` crée et démarre le bus à son premier appel : le driver peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque driver. Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiBoard.h: No such file or directory`, ou sur une fonction inconnue, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Installer la bibliothèque STeaMi](#installer-la-bibliothèque-steami)).
+`Steami.wire()` crée et démarre le bus à son premier appel : le pilote peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque pilote. Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiBoard.h: No such file or directory`, ou sur une fonction inconnue, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Installer la bibliothèque STeaMi](#installer-la-bibliothèque-steami)).
 
 La même règle vaut pour les bibliothèques tierces : elles reçoivent elles aussi `Steami.wire()` à la place de `Wire` (`&Steami.wire()` pour celles qui attendent un pointeur).
 
@@ -115,10 +115,10 @@ Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : 
 
 ## Étapes suivantes
 
-- [Reconnaître la carte](./carte.md) : savoir sur quelle release tourne le programme et partager les drivers.
-- [Capteurs](./capteurs/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
-- [Écran](./ecran/index.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
-- [Conventions de l'API](./conventions.md) : ce que les drivers ont en commun.
+- [Reconnaître la carte](./carte.md) : savoir sur quelle release tourne le programme et partager les pilotes.
+- [Capteurs](./capteurs/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le pilote du composant.
+- [Écran](./ecran/index.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le pilote de l'écran.
+- [Conventions de l'API](./conventions.md) : ce que les pilotes ont en commun.
 
 ## Voir aussi
 
