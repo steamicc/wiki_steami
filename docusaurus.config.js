@@ -71,6 +71,8 @@ const config = {
     './plugins/croquis-ble',
     // Manifeste et code des programmes en blocs (static/blocs/), pour <Blocs>.
     './plugins/blocs',
+    // Sondes MicroPython et Arduino pour le composant <EcouteurRadio>.
+    './plugins/sonde-ecouteur',
   ],
 
   themeConfig:

@@ -216,19 +216,19 @@
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
   "communication/ble-telephone": {
-    "page": "software/blocs/communication/bluetooth.md",
+    "page": "software/blocs/communication/radio-bluetooth/telephone.md",
     "source": "main.py",
     "empreinte": "1b4fd8aab09b28a9f5f36caed1e4bbd49e40b1af912762f8d63ec17d96f7e378",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
   "communication/ble-temperature": {
-    "page": "software/blocs/communication/bluetooth.md",
+    "page": "software/blocs/communication/radio-bluetooth/telephone.md",
     "source": "main-vittascience.py",
     "empreinte": "ebbd9058b9c5808b1d2611851a726b750748ab9a433ad3ac0edf24a0e8c9c2df",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
   "communication/ble-voisins": {
-    "page": "software/blocs/communication/bluetooth.md",
+    "page": "software/blocs/communication/radio-bluetooth/annonces-radio.md",
     "source": "main-vittascience.py",
     "empreinte": "771a8dd6a48a39522ccfe1535036f47fb498baf63429703a1ba3b3a4f8b6f1ea",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
@@ -369,6 +369,30 @@
     "page": "software/blocs/io/broches.md",
     "source": "main-vittascience.py",
     "empreinte": "c483cb44cbd8f5d58fee1941b2152f7593036a7dd3f9ae578283c45c5c12af5a",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "kit-cyber/ch03-premier-programme": {
+    "page": "software/blocs/communication/radio-bluetooth/messages-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "8b7dab07fa9f4654f9befa0e85e1188b046d160a5d570f4f094f563765797151",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "kit-cyber/ch04-client": {
+    "page": "software/blocs/communication/radio-bluetooth/messages-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "015ef835dec097cc227baf8894978aa0d90ebe6a9f6890aebf8d7825f2745adc",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "kit-cyber/ch04-serveur": {
+    "page": "software/blocs/communication/radio-bluetooth/messages-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "6ef9814e4f517611cec5588ecae11fdca061cc4ab7698c958087eee8e2b3991e",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "kit-cyber/ch05-malveillante": {
+    "page": "software/blocs/communication/radio-bluetooth/messages-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "03a5a54e5fa9bcfef0512e374b33f0de10316aaac5fcc6bb1aa49b1891a96c38",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
   "lumiere/couleur": {

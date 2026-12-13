@@ -121,7 +121,7 @@ Chaque fonction de la carte suit ce principe. Le tableau donne le nom de la clas
 | [Boutons](../micropython/io/boutons.md)                        | `Buttons`                    | <Bloc type="io_steami_buttonPressed" />                                    |
 | [LED](../micropython/io/leds.md)                               | `Led`                        | <Bloc type="display_steami_ledOn" />                                       |
 | [Pads](../micropython/io/pads.md)                              | `Pad`                        | <Bloc type="io_steami_padRead" />                                          |
-| [Radio](../micropython/communication/bluetooth.md)             | `Radio`                      | catégorie **Radio**                                                        |
+| [Radio](../micropython/communication/radio-bluetooth/index.md) | `Radio`                      | catégorie **Radio**                                                        |
 | [Fichier du disque USB](../micropython/stockage/index.md)      | `UsbFile`                    | <Bloc type="communication_steami_usb_write" />                             |
 
 ## Voir aussi

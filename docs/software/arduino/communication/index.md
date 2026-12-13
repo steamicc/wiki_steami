@@ -8,11 +8,11 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 
 export const cartes = [
 {
-titre: 'Bluetooth Low Energy',
-texte: "La pile radio, les échanges entre cartes avec SteamiRadio, la recherche des appareils voisins et la publication d'une mesure.",
+titre: 'Radio et Bluetooth',
+texte: "Messages radio par groupe, écouteur radio, annonces entre cartes avec SteamiRadio, téléphone et STM32duinoBLE.",
 image: '/img/software/arduino/activites/ble-steami-adv-v1c.png',
 alt: "L'écran de la carte STeaMi V1c affiche son nom Bluetooth et la valeur qu'elle annonce, Moi : 112",
-lien: '/docs/software/arduino/communication/bluetooth',
+lien: '/docs/software/arduino/communication/radio-bluetooth',
 ancres: ['bluetooth-low-energy', 'la-pile-radio', 'bluetooth-entre-cartes', 'appeler-update-dans-loop', 'exemple-radio', 'steamiradio-micropython-blocs', 'limites-bluetooth', 'chercher-les-appareils-voisins', 'publier-une-mesure', 'aller-plus-loin'],
 },
 {
@@ -76,7 +76,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/communication) et [en blocs](/docs/software/blocs/communication).
-- [Bluetooth entre cartes en blocs](/docs/software/blocs/communication/bluetooth#bluetooth-entre-cartes) : les blocs Radio, qui s'entendent avec `SteamiRadio`
+- [Radio et Bluetooth en blocs](/docs/software/blocs/communication/radio-bluetooth) : les blocs Radio, qui s'entendent avec `SteamiRadio`
 - [Pile radio Bluetooth](/docs/software/preparer/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/arduino/exemples/ble) : les exemples Bluetooth de la bibliothèque STeaMi
 - [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet

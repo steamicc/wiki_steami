@@ -4,15 +4,17 @@ sidebar_position: 8
 description: Écrire dans la console, tracer un graphique, jouer un son sur l'ordinateur, faire communiquer des cartes en Bluetooth et envoyer des données à un téléphone avec les blocs de la carte STeaMi.
 ---
 
+<!-- cspell:ignore multicarte -->
+
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
 export const cartes = [
 {
-titre: 'Bluetooth Low Energy',
-texte: 'La pile radio, les blocs Radio entre cartes, la recherche des appareils voisins et la liaison avec un téléphone.',
+titre: 'Radio et Bluetooth',
+texte: 'Messages radio par groupe, écouteur radio, annonces entre cartes, simulateur multicarte et liaison téléphone.',
 image: '/img/software/micropython/activites/ble-steami-adv-v1c.png',
 alt: "L'écran de la carte STeaMi V1c affiche son nom Bluetooth et la valeur qu'elle annonce, Moi : 112",
-lien: '/docs/software/blocs/communication/bluetooth',
+lien: '/docs/software/blocs/communication/radio-bluetooth',
 ancres: ['bluetooth-low-energy', 'la-pile-radio', 'bluetooth-entre-cartes', 'chercher-les-appareils-voisins', 'essayer-sans-deuxieme-carte', 'limites-bluetooth', 'liaison-avec-un-telephone', 'aller-plus-loin'],
 },
 {
@@ -47,11 +49,11 @@ ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpu
 
 ## Les liaisons de la carte
 
-| Liaison                     | Blocs (Communication)           | Page MicroPython                                                                     |
-| --------------------------- | ------------------------------- | ------------------------------------------------------------------------------------ |
-| Câble USB : console du site | Connexion série                 | [Console série](/docs/software/micropython/communication/uart#console-série-lpuart1) |
-| Bluetooth entre cartes      | Bluetooth : blocs Radio         | [Bluetooth Low Energy](/docs/software/micropython/communication/bluetooth)           |
-| Bluetooth avec un téléphone | Bluetooth : envoyer des données | [Bluetooth Low Energy](/docs/software/micropython/communication/bluetooth)           |
+| Liaison                     | Blocs (Communication)           | Page MicroPython                                                                                    |
+| --------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Câble USB : console du site | Connexion série                 | [Console série](/docs/software/micropython/communication/uart#console-série-lpuart1)                |
+| Radio entre cartes          | Radio / Bluetooth : blocs Radio | [Radio et Bluetooth](/docs/software/micropython/communication/radio-bluetooth)                      |
+| Bluetooth avec un téléphone | Bluetooth : envoyer des données | [Communiquer avec un téléphone](/docs/software/micropython/communication/radio-bluetooth/telephone) |
 
 Les bus I2C et SPI et la liaison Jacdac n'ont pas de bloc : ils se programment en MicroPython.
 

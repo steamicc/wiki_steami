@@ -37,8 +37,8 @@ L'exemple demande la [pile radio Bluetooth](../../../../preparer/pile-radio.md) 
 - `radio.devices(boards, SteamiRadio::MAX_DEVICES, "STeaMi")` range dans `boards` les noms qui commencent par `STeaMi`, entendus depuis 3 s.
 - `hasValue()` et `value()` lisent le compteur de chaque carte, `hasText()` et `text()` un texte ; `None` s'affiche quand l'annonce ne porte ni l'un ni l'autre. `heard()` et `rssi()` donnent la force du signal.
 
-La radio ne sait pas annoncer et écouter à la fois : elle alterne, environ 0,6 s par cycle, et un compteur peut arriver avec une seconde de retard. Ce changement se fait dans `radio.update()` : `loop()` l'appelle à chaque tour et attend avec `millis()`, pas avec `delay()`. Voir [Bluetooth entre cartes](../../../communication/bluetooth.md#bluetooth-entre-cartes) pour toutes les méthodes et les limites.
+La radio ne sait pas annoncer et écouter à la fois : elle alterne, environ 0,6 s par cycle, et un compteur peut arriver avec une seconde de retard. Ce changement se fait dans `radio.update()` : `loop()` l'appelle à chaque tour et attend avec `millis()`, pas avec `delay()`. Voir [Annonces et proximité](../../../communication/radio-bluetooth/annonces-radio.md#bluetooth-entre-cartes) pour toutes les méthodes et les limites.
 
 ## En MicroPython
 
-Cet exemple n'a pas de page jumelle dans la couche `steami` de MicroPython. La classe `Radio` de MicroPython, qui donne le même nom de carte et dont l'exemple `radio.py` apparaît dans la liste de celui-ci, est décrite dans [Bluetooth](../../../../micropython/communication/bluetooth.md).
+Cet exemple n'a pas de page jumelle dans la couche `steami` de MicroPython. La classe `Radio` de MicroPython, qui donne le même nom de carte et dont l'exemple `radio.py` apparaît dans la liste de celui-ci, est décrite dans [Radio et Bluetooth](../../../../micropython/communication/radio-bluetooth/index.md).
