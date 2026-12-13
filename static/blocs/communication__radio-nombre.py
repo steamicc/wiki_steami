@@ -1,10 +1,13 @@
 from steami import Radio
 from steami import Screen
+from steami import Buttons
+import random
 import utime
 
 steami_screen = Screen()
 steami_screen.begin()
 steami_radio = Radio()
+steami_buttons = Buttons()
 
 def steami_radio_take(want):
     if not steami_radio_pending:
@@ -36,26 +39,25 @@ steami_radio_pending = []
 steami_radio_asked = []
 steami_radio_seen = []
 
-steami_radio_asked.append(2)
+steami_radio_asked.append(1)
 
-steami_radio.set_group(0)
-solde = ''
-identifiant = ''
+steami_radio.set_group(2)
 steami_screen.clear()
-steami_screen.title('Malveillante')
+steami_screen.title('Dé radio')
 steami_screen.subtitle(*str(steami_radio.name()).split('\n'))
 steami_screen.show()
 steami_radio.show_activity(steami_screen)
 
 while True:
-    name, value = steami_radio_take(2)
-    if name != None:
-        print(str(name) + ' : ' + str(value))
-        if name == 'demande_solde':
-            identifiant = value
-        elif name == 'reponse_solde':
-            solde = value
-            texte = str(identifiant) + ' : ' + str(solde)
-            print(str(texte))
-            steami_screen.scroll(str(texte))
+    if steami_buttons.was_pressed('A'):
+        de = random.randint(1, 6)
+        print(str(de))
+        steami_radio.send_value('', de)
+    numberData = steami_radio_take(1)
+    if numberData != None:
+        print(str(numberData))
+        steami_screen.clear()
+        steami_screen.title('Dé radio')
+        steami_screen.value(numberData, unit='')
+        steami_screen.show()
     utime.sleep_ms(50)

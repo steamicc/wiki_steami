@@ -38,21 +38,22 @@ steami_radio_pending = []
 steami_radio_asked = []
 steami_radio_seen = []
 
-steami_radio_asked.append(2)
+steami_radio_asked.append(0)
 
-steami_radio.set_group(0)
-identifiant = 'abcdef'
+steami_radio.set_group(1)
 steami_screen.clear()
-steami_screen.title('Client')
+steami_screen.title('Radio texte')
 steami_screen.subtitle(*str(steami_radio.name()).split('\n'))
 steami_screen.show()
 steami_radio.show_activity(steami_screen)
 
 while True:
     if steami_buttons.was_pressed('A'):
-        steami_radio.send_value('demande_solde', identifiant)
-    name, value = steami_radio_take(2)
-    if name != None:
-        if name == 'reponse_solde':
-            steami_screen.scroll(str(value))
+        steami_radio.send('Bonjour !')
+    if steami_buttons.was_pressed('B'):
+        steami_radio.send('Salut !')
+    stringData = steami_radio_take(0)
+    if stringData != None:
+        print(str(stringData))
+        steami_screen.scroll(str(stringData))
     utime.sleep_ms(50)

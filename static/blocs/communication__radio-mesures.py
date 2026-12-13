@@ -1,12 +1,16 @@
 from steami import Radio
 from steami import Screen
 from steami import Buttons
+from steami import Temperature
+from steami import Humidity
 import utime
 
 steami_screen = Screen()
 steami_screen.begin()
 steami_radio = Radio()
 steami_buttons = Buttons()
+steami_temperature = Temperature()
+steami_humidity = Humidity()
 
 def steami_radio_take(want):
     if not steami_radio_pending:
@@ -38,20 +42,31 @@ steami_radio_pending = []
 steami_radio_asked = []
 steami_radio_seen = []
 
-steami_radio_asked.append(0)
+steami_radio_asked.append(2)
 
-message = 'Bonjour !'
-steami_radio.set_group(0)
+steami_radio.set_group(3)
 steami_screen.clear()
-steami_screen.title('Premier programme')
+steami_screen.title('Mesures radio')
 steami_screen.subtitle(*str(steami_radio.name()).split('\n'))
 steami_screen.show()
 steami_radio.show_activity(steami_screen)
 
 while True:
     if steami_buttons.was_pressed('A'):
-        steami_radio.send(str(message))
-    stringData = steami_radio_take(0)
-    if stringData != None:
-        steami_screen.scroll(str(stringData))
+        steami_radio.send_value('temp', round(steami_temperature.read(), 1))
+    if steami_buttons.was_pressed('B'):
+        steami_radio.send_value('hum', round(steami_humidity.read(), 1))
+    name, value = steami_radio_take(2)
+    if name != None:
+        print(str(name) + ' : ' + str(value))
+        if name == 'temp':
+            steami_screen.clear()
+            steami_screen.title('Température')
+            steami_screen.value(value, unit='C')
+            steami_screen.show()
+        elif name == 'hum':
+            steami_screen.clear()
+            steami_screen.title('Humidité')
+            steami_screen.value(value, unit='%')
+            steami_screen.show()
     utime.sleep_ms(50)

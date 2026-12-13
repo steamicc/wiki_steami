@@ -1,12 +1,12 @@
 ---
 title: Messages radio
 sidebar_position: 1
-description: "Envoyer et recevoir des messages radio par groupe entre cartes STeaMi en MicroPython : textes, nombres, paires nom/valeur et icône d'activité."
+description: "Envoyer et recevoir des messages radio par groupe entre cartes STeaMi en MicroPython : textes, nombres, mesures nommées et icône d'activité."
 ---
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore cybersecurite inovmicro exao labaixbidouille expediteur reponse aioble -->
+<!-- cspell:ignore cybersecurite inovmicro exao labaixbidouille expediteur aioble -->
 
 # Messages radio
 
@@ -21,17 +21,17 @@ Les **messages radio** sont la façon la plus simple de faire communiquer deux c
 - **Icône d'activité** : `radio.show_activity(screen)` réserve une fine bande en haut de l'écran (un dixième de la hauteur) pour afficher une petite icône d'ondes pendant qu'un message part ou arrive.
 - **Mémoire de l'écran** : créer et démarrer `Screen()` **avant** `Radio()`, car la radio réserve de la mémoire vive sur le tas.
 
-Les exemples progressifs ci-dessous sont tirés du [Kit cybersécurité avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/c00-kit-cybersecurite). Ils demandent le firmware MicroPython v0.70.0 ou plus récent et la [pile radio](./index.md#la-pile-radio).
+Les exemples ci-dessous demandent le firmware MicroPython v0.70.0 ou plus récent et la [pile radio](./index.md#la-pile-radio).
 
 ## 1. Envoyer et recevoir un texte
 
-Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Un appui sur le bouton **A** envoie la chaîne `"Bonjour !"` aux cartes du groupe `0`. À la réception, chaque carte fait défiler le texte reçu sur son écran.
+Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Dans le groupe `1`, le bouton **A** envoie `"Bonjour !"` et le bouton **B** envoie `"Salut !"`. À la réception, chaque carte écrit l'expéditeur dans la console et fait défiler le texte sur son écran.
 
-```python file=.external/micropython-steami-sample/examples/kit-cyber/ch03-premier-programme/main.py
+```python file=.external/micropython-steami-sample/examples/communication/radio-texte/main.py
 
 ```
 
-**Dossier** : <LienSample id="kit-cyber/ch03-premier-programme" />.
+**Dossier** : <LienSample id="communication/radio-texte" />.
 
 Points clés à retenir :
 
@@ -39,45 +39,33 @@ Points clés à retenir :
 - `radio.receive()` renvoie le plus ancien message reçu sous forme d'un quadruplet `(genre, nom, valeur, expediteur)`, ou `None` si la file est vide. Pour un texte seul, `genre` vaut `0` et `nom` vaut `None`.
 - L'envoi bloque le programme pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser `boutons.was_pressed('A')` plutôt que `is_pressed('A')` pour ne manquer aucun appui.
 
-## 2. Envoyer et recevoir une paire nom / valeur
+## 2. Envoyer et recevoir un nombre (dé radio)
 
-Pour distinguer plusieurs sortes de données (une mesure de température, un identifiant, une réponse…), `radio.send_value(nom, valeur)` associe un **nom** et une **valeur** (un entier, un nombre décimal ou un texte).
+Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radio.send_value('', valeur)` passe un nom vide. Dans cet exemple (groupe `2`), un appui sur **A** tire un nombre au hasard entre 1 et 6 et l'envoie aux autres cartes, qui l'affichent à l'écran avec l'identifiant de l'expéditeur.
 
-Dans cet échange à deux cartes (un client et un serveur), le client envoie `('demande_solde', 'abcdef')` quand on appuie sur **A**. Le serveur cherche cet identifiant dans sa table et renvoie `('reponse_solde', ...)` avec le solde correspondant (ou `-999` s'il est inconnu).
-
-**Carte client** :
-
-```python file=.external/micropython-steami-sample/examples/kit-cyber/ch04-client/main.py
+```python file=.external/micropython-steami-sample/examples/communication/radio-nombre/main.py
 
 ```
 
-**Dossier** : <LienSample id="kit-cyber/ch04-client" />.
+**Dossier** : <LienSample id="communication/radio-nombre" />.
 
-**Carte serveur** :
+À la réception, un nombre seul a `genre == 1` (entier) ou `genre == 2` (flottant) et `nom == ''`.
 
-```python file=.external/micropython-steami-sample/examples/kit-cyber/ch04-serveur/main.py
+## 3. Envoyer et recevoir des mesures nommées
 
-```
+Pour distinguer plusieurs sortes de données dans un même programme (température, humidité, commande…), `radio.send_value(nom, valeur)` associe un **nom** et une **valeur** (entier, flottant ou texte).
 
-**Dossier** : <LienSample id="kit-cyber/ch04-serveur" />.
+Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le nom `'temp'` et le bouton **B** envoie l'humidité sous le nom `'hum'`. Sur la carte réceptrice, tester `nom` permet d'afficher chaque mesure avec son titre et son unité (`°C` ou `%`).
 
-Sur la carte réceptrice, tester `nom` permet de ne traiter que les messages attendus (`if nom == 'reponse_solde':`) et d'ignorer les autres. Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), passer un nom vide : `radio.send_value('', 42)`.
-
-## 3. Écouter tout ce qui passe dans un groupe
-
-Parce que la radio diffuse sans connexion, toute carte réglée sur le même groupe entend les échanges. Cette troisième carte n'envoie rien : elle affiche dans la console tous les messages nommés du groupe `0`, puis recompose `identifiant : solde` à l'écran.
-
-```python file=.external/micropython-steami-sample/examples/kit-cyber/ch05-malveillante/main.py
+```python file=.external/micropython-steami-sample/examples/communication/radio-mesures/main.py
 
 ```
 
-**Dossier** : <LienSample id="kit-cyber/ch05-malveillante" />.
+**Dossier** : <LienSample id="communication/radio-mesures" />.
 
 :::note[Le groupe filtre, il ne chiffre pas]
 Un numéro de groupe évite les interférences entre équipes, mais ne protège pas la confidentialité : toute carte sur le même groupe (ou l'[écouteur radio](./ecouteur-radio.md), qui entend tous les groupes) lit les messages en clair.
 :::
-
-Pour un autre exemple prêt à l'emploi qui envoie un compteur nommé `ping` au bouton A, voir aussi [`radio_messages.py`](/docs/software/micropython/exemples/steami-board/carte/radio-messages).
 
 ## Récapitulatif des méthodes
 
@@ -85,7 +73,7 @@ Pour un autre exemple prêt à l'emploi qui envoie un compteur nommé `ping` au 
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `set_group(groupe)`              | Choisit le groupe d'émission et de réception, de `0` à `255` (`0` au départ).                                                                                                                                                                  |
 | `send(texte)`                    | Envoie un texte UTF-8 (128 octets au plus). Bloque le programme pendant l'émission.                                                                                                                                                            |
-| `send_value(nom, valeur)`        | Envoie un nom et une valeur (entier, flottant, booléen ou texte). `nom`, un octet nul et la valeur en texte tiennent dans 128 octets.                                                                                                          |
+| `send_value(nom, valeur)`        | Envoie un nom et une valeur (entier, flottant, booléen ou texte). `nom`, un octet nul et la valeur en texte tiennent dans 128 octets. Passer `''` pour un nombre seul.                                                                         |
 | `receive()`                      | Renvoie le plus ancien message reçu `(genre, nom, valeur, expediteur)`, ou `None`. `genre` : `0` texte seul (`nom` vaut `None`), `1` entier, `2` flottant, `3` texte nommé. `expediteur` : les 4 caractères finaux de `name()` (ex. `'37DE'`). |
 | `show_activity(screen, on=True)` | Affiche une icône d'ondes en haut de l'écran `screen` pendant l'envoi et à la réception d'un message (`on=False` la retire).                                                                                                                   |
 | `sending()`                      | `True` pendant qu'un appel à `send()` ou `send_value()` émet (utile depuis un rappel).                                                                                                                                                         |
@@ -106,4 +94,6 @@ Une valeur invalide (groupe hors `0..255`, message de plus de 128 octets) lève 
 
 - Observer en direct ce qui circule dans l'air : [Écouteur radio](./ecouteur-radio.md).
 - Diffuser une mesure en continu et mesurer la proximité (RSSI) : [Annonces et proximité](./annonces-radio.md).
+- Exemple de la bibliothèque (compteur `ping` au bouton A) : [`radio_messages.py`](/docs/software/micropython/exemples/steami-board/carte/radio-messages).
+- Mettre en pratique les messages radio dans des scénarios client/serveur, d'écoute et de chiffrement : [Kit cybersécurité avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/c00-kit-cybersecurite).
 - La même page [en Blocs](/docs/software/blocs/communication/radio-bluetooth/messages-radio) et [en Arduino](/docs/software/arduino/communication/radio-bluetooth/messages-radio).

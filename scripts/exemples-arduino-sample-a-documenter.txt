@@ -1,3 +1,7 @@
+kit-cyber/ch03-premier-programme
+kit-cyber/ch04-client
+kit-cyber/ch04-serveur
+kit-cyber/ch05-malveillante
 kit-cyber/ch06-client
 kit-cyber/ch06-serveur
 kit-cyber/ch07-coffre-fort
@@ -41,6 +45,3 @@ inovmicro/i14-minuteur
 inovmicro/i15-collecte-donnees
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
-communication/radio-mesures
-communication/radio-nombre
-communication/radio-texte
