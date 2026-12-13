@@ -1,2 +1,0 @@
-STEAMI_BOARD/Crypto
-STEAMI_BOARD/RadioMessages
