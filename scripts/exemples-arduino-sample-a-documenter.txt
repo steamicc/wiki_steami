@@ -41,3 +41,6 @@ inovmicro/i14-minuteur
 inovmicro/i15-collecte-donnees
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
+communication/radio-mesures
+communication/radio-nombre
+communication/radio-texte
