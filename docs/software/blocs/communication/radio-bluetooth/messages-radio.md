@@ -1,7 +1,7 @@
 ---
 title: Messages radio
 sidebar_position: 1
-description: "Envoyer et recevoir des messages radio par groupe entre cartes STeaMi avec les blocs [Radio] : textes, nombres, paires nom/valeur et icône d'activité."
+description: "Envoyer et recevoir des messages radio par groupe entre cartes STeaMi avec les blocs [Radio] : textes, nombres, mesures nommées et icône d'activité."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -20,38 +20,32 @@ Les blocs **[Radio]** sont la façon la plus simple de faire communiquer deux ca
 - **Écoute automatique** : pas besoin de bloc pour démarrer l'écoute ; les blocs `[Radio]` écoutent automatiquement en arrière-plan.
 - **Icône d'activité** : **[Radio] afficher l'activité radio** affiche une petite icône d'ondes dans une bande en haut de l'écran dès qu'un message part ou arrive.
 
-Les exemples progressifs ci-dessous sont tirés du [Kit cybersécurité avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/c00-kit-cybersecurite). Ils demandent la [pile radio](./index.md#la-pile-radio) et un firmware MicroPython à jour (v0.70.0 ou plus récent).
+Les exemples ci-dessous demandent la [pile radio](./index.md#la-pile-radio) et un firmware MicroPython à jour (v0.70.0 ou plus récent).
 
 ## 1. Envoyer et recevoir un texte
 
-Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Un appui sur le bouton **A** envoie la chaîne `"Bonjour !"` aux cartes du groupe `0`. À la réception, chaque carte fait défiler le texte reçu sur son écran.
+Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Dans le groupe `1`, le bouton **A** envoie `"Bonjour !"` et le bouton **B** envoie `"Salut !"`. À la réception, chaque carte écrit le texte dans la console et le fait défiler sur son écran.
 
-<Blocs sample="kit-cyber/ch03-premier-programme" alt="Programme en blocs : au démarrage, configurer le groupe radio à 0, afficher le titre Premier programme et le nom Bluetooth de la carte, afficher l'activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la chaîne Bonjour !, et si une chaîne est reçue la faire défiler à l'écran" />
+<Blocs sample="communication/radio-texte" alt="Programme en blocs : au démarrage, configurer le groupe radio à 1, afficher le titre Radio texte et le nom Bluetooth de la carte, afficher l'activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la chaîne Bonjour !, si le bouton B a été appuyé envoyer la chaîne Salut !, et si une chaîne est reçue l'écrire dans la console et la faire défiler à l'écran" />
 
 Points clés à retenir :
 
 - L'envoi d'un message bloque la carte pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser le bloc **si le bouton A a été appuyé** plutôt que **est appuyé** pour ne manquer aucun appui.
 - Le bloc **[Radio] si une chaîne est reçue dans … alors** n'exécute ses blocs que lorsqu'une chaîne est arrivée, et range le texte dans la variable choisie.
 
-## 2. Envoyer et recevoir une valeur nommée (client / serveur)
+## 2. Envoyer et recevoir un nombre (dé radio)
 
-Pour distinguer plusieurs informations dans un même échange, **[Radio] envoyer la valeur … = …** associe un **nom** et une **valeur** (nombre ou texte).
+Dans cet exemple (groupe `2`), un appui sur **A** tire un entier au hasard entre 1 et 6 et l'envoie avec **[Radio] envoyer le nombre …**. À la réception, chaque carte affiche le nombre reçu sur son écran et dans la console.
 
-Dans cet échange à deux cartes (un client et un serveur), le client envoie `demande_solde = "abcdef"` au bouton **A**. Le serveur cherche cet identifiant dans sa liste et renvoie `reponse_solde` avec le solde correspondant (ou `-999` s'il est inconnu).
+<Blocs sample="communication/radio-nombre" alt="Programme en blocs de dé radio : au démarrage, groupe 2, titre Dé radio et activité radio ; dans la boucle, si le bouton A a été appuyé tirer un entier aléatoire de 1 à 6 et envoyer ce nombre par radio ; si un nombre est reçu, l'écrire dans la console et l'afficher sur l'écran" />
 
-**Carte client** :
+## 3. Envoyer et recevoir des mesures nommées
 
-<Blocs sample="kit-cyber/ch04-client" alt="Programme en blocs de la carte client : au démarrage, groupe 0, titre Client et activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la valeur demande_solde égale à abcdef ; si une valeur est reçue et que son nom est reponse_solde, faire défiler la valeur à l'écran" />
+Pour distinguer plusieurs sortes de données dans un même programme (température, humidité, commande…), **[Radio] envoyer la valeur … = …** associe un **nom** et une **valeur** (nombre ou texte).
 
-**Carte serveur** :
+Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le nom `"temp"` et le bouton **B** envoie l'humidité sous le nom `"hum"`. À la réception, tester la variable `name` permet d'afficher chaque mesure avec son titre et son unité (`°C` ou `%`).
 
-<Blocs sample="kit-cyber/ch04-serveur" alt="Programme en blocs de la carte serveur : au démarrage, groupe 0, listes identifiants et soldes, titre Serveur et activité radio ; dans la boucle, si une valeur demande_solde est reçue, chercher l'identifiant et renvoyer la valeur reponse_solde avec le solde correspondant ou -999" />
-
-## 3. Écouter tout ce qui passe dans un groupe
-
-Parce que la radio diffuse sans connexion, toute carte réglée sur le même groupe entend les échanges. Cette troisième carte n'envoie rien : elle écrit dans la console toutes les valeurs nommées reçues dans le groupe `0`, puis fait défiler `identifiant : solde` à l'écran.
-
-<Blocs sample="kit-cyber/ch05-malveillante" alt="Programme en blocs d'une carte qui écoute le groupe 0 : au démarrage, groupe 0, titre Malveillante et activité radio ; dans la boucle, si une valeur est reçue, écrire son nom et sa valeur dans la console, retenir demande_solde et faire défiler identifiant : solde à réception de reponse_solde" />
+<Blocs sample="communication/radio-mesures" alt="Programme en blocs de mesures radio : au démarrage, groupe 3, titre Mesures radio et activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la valeur temp égale à la température arrondie, si le bouton B a été appuyé envoyer la valeur hum égale à l'humidité arrondie ; si une valeur est reçue, afficher Température ou Humidité sur l'écran selon son nom" />
 
 :::note[Le groupe filtre, il ne chiffre pas]
 Un numéro de groupe évite les interférences entre équipes, mais ne protège pas la confidentialité : toute carte sur le même groupe (ou l'[écouteur radio](./ecouteur-radio.md), qui entend tous les groupes) lit les messages en clair.
@@ -81,4 +75,5 @@ Un numéro de groupe évite les interférences entre équipes, mais ne protège 
 
 - Observer en direct ce qui circule dans l'air : [Écouteur radio](./ecouteur-radio.md).
 - Diffuser une mesure en continu et mesurer la proximité (RSSI) : [Annonces et proximité](./annonces-radio.md).
+- Mettre en pratique les messages radio dans des scénarios client/serveur, d'écoute et de chiffrement : [Kit cybersécurité avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/c00-kit-cybersecurite).
 - La même page [en MicroPython](/docs/software/micropython/communication/radio-bluetooth/messages-radio) et [en Arduino](/docs/software/arduino/communication/radio-bluetooth/messages-radio).
