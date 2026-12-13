@@ -74,4 +74,17 @@ module.exports = [
   { from: '/docs/software/daplink', to: '/docs/software/reference/daplink' },
   { from: '/docs/software/compatibility', to: '/docs/software/reference/compatibility' },
   { from: '/docs/software/codal', to: '/docs/software/reference/codal' },
+  // Bluetooth Low Energy renommé et découpé en sous-pages Radio et Bluetooth.
+  {
+    from: '/docs/software/micropython/communication/bluetooth',
+    to: '/docs/software/micropython/communication/radio-bluetooth',
+  },
+  {
+    from: '/docs/software/arduino/communication/bluetooth',
+    to: '/docs/software/arduino/communication/radio-bluetooth',
+  },
+  {
+    from: '/docs/software/blocs/communication/bluetooth',
+    to: '/docs/software/blocs/communication/radio-bluetooth',
+  },
 ];

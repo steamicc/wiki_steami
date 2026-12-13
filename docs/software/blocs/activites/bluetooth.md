@@ -10,14 +10,14 @@ import TOCInline from '@theme/TOCInline';
 
 # Bluetooth entre cartes
 
-Ces activités font communiquer des cartes STeaMi en Bluetooth avec les [blocs Radio](../communication/bluetooth.md#bluetooth-entre-cartes) : chaque carte annonce un nom et une valeur, et écoute les annonces des autres. Elles existent aussi [en MicroPython](../../micropython/activites/bluetooth.md), avec des programmes plus complets. Les annonces ont le même format dans les trois langages : dans une même activité, une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino.
+Ces activités font communiquer des cartes STeaMi en Bluetooth avec les [blocs Radio](../communication/radio-bluetooth/annonces-radio.md#bluetooth-entre-cartes) : chaque carte annonce un nom et une valeur, et écoute les annonces des autres. Elles existent aussi [en MicroPython](../../micropython/activites/bluetooth.md), avec des programmes plus complets. Les annonces ont le même format dans les trois langages : dans une même activité, une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino.
 
 :::note Avant de commencer
 
-- Chaque carte a besoin de sa pile radio : voir [La pile radio](../communication/bluetooth.md#la-pile-radio).
+- Chaque carte a besoin de sa pile radio : voir [La pile radio](../communication/radio-bluetooth/index.md#la-pile-radio).
 - Les blocs Radio demandent le firmware MicroPython que l'éditeur installe au téléversement (voir [Installation](../installation.md)).
 - Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](../outils/fonctionnement.md#ce-que-fait-téléverser)). Pour une activité à plusieurs cartes, téléverser chaque programme sur sa carte, puis débrancher les cartes.
-- Sans deuxième carte, le simulateur suffit pour les échanges : voir [Essayer sans deuxième carte](../communication/bluetooth.md#essayer-sans-deuxieme-carte). La force du signal y vaut toujours -60 dBm.
+- Sans deuxième carte, le simulateur suffit pour les échanges : voir [Essayer sans deuxième carte](../communication/radio-bluetooth/annonces-radio.md#essayer-sans-deuxieme-carte). La force du signal y vaut toujours -60 dBm.
 
 :::
 
@@ -150,5 +150,5 @@ La même mesure compare le témoin (T), l'écoute (S), pendant laquelle la conso
 ## Voir aussi
 
 - La même activité [en MicroPython](../../micropython/activites/bluetooth.md), avec les [scénarios à plusieurs cartes](../../micropython/activites/scenarios.md), et [en Arduino](../../arduino/activites/bluetooth.md).
-- [Communication](../communication/bluetooth.md#bluetooth-entre-cartes) : les blocs Radio, un par un.
+- [Annonces et proximité](../communication/radio-bluetooth/annonces-radio.md#bluetooth-entre-cartes) : les blocs Radio, un par un.
 - [Pile radio Bluetooth](../../preparer/pile-radio.md) : installer la pile radio de la carte.

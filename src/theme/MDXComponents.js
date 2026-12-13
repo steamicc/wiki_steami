@@ -9,6 +9,7 @@ import EssayerMicroPython from '@site/src/components/EssayerMicroPython';
 import LienSample from '@site/src/components/LienSample';
 import Blocs from '@site/src/components/Blocs';
 import Bloc from '@site/src/components/Bloc';
+import EcouteurRadio from '@site/src/components/EcouteurRadio';
 
 export default {
   ...MDXComponents,
@@ -16,4 +17,5 @@ export default {
   LienSample,
   Blocs,
   Bloc,
+  EcouteurRadio,
 };

@@ -8,11 +8,11 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 
 export const cartes = [
 {
-titre: 'Bluetooth Low Energy',
-texte: "La pile radio, les échanges entre cartes, la recherche des appareils voisins et la publication d'une mesure.",
+titre: 'Radio et Bluetooth',
+texte: "Messages radio par groupe, écouteur radio, annonces entre cartes, téléphone et Bluetooth LE avancé.",
 image: '/img/software/micropython/activites/ble-steami-adv-v1c.png',
 alt: "L'écran de la carte STeaMi V1c affiche son nom Bluetooth et la valeur qu'elle annonce, Moi : 112",
-lien: '/docs/software/micropython/communication/bluetooth',
+lien: '/docs/software/micropython/communication/radio-bluetooth',
 ancres: ['bluetooth-low-energy', 'la-pile-radio', 'bluetooth-entre-cartes', 'exemple-radio', 'radio-arduino-blocs', 'limites-bluetooth', 'chercher-les-appareils-voisins', 'publier-une-mesure', 'aller-plus-loin'],
 },
 {
