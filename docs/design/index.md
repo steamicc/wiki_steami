@@ -51,8 +51,8 @@ lien: '/docs/design/service-usb',
 {
 titre: 'Contraintes',
 texte: "Plage de température, durée de vie, protection ESD, dimensions et poids de la carte.",
-image: '/img/hardware/steami-render.png',
-alt: 'Rendu de la face avant de la carte STeaMi, écran rond aux yeux souriants',
+image: '/img/accueil/carte-v1c-yeux.webp',
+alt: 'Photo de la face avant de la carte STeaMi V1c, écran rond allumé sur deux yeux jaunes en arc de cercle',
 lien: '/docs/design/constraints',
 },
 ];

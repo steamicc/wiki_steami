@@ -36,7 +36,7 @@ ancres: ['bus-spi'],
 {
 titre: 'Liaisons série (UART)',
 texte: "Le connecteur Jacdac, la console, le graphique et le son sur l'ordinateur.",
-image: '/img/software/communication/jacdac-v1c.jpg',
+image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte, à côté de l'écran",
 lien: '/docs/software/blocs/communication/uart',
 ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpuart1'],

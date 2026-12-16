@@ -37,7 +37,7 @@ Le symbole du schéma FP11 est un connecteur de 10 positions dont seules les bro
 
 La pastille carrée, repère habituel de la broche 1, est à l'extrémité de la rangée la plus proche du connecteur de bord. Contrôler la continuité entre cette pastille et GND avant de souder ou de brancher une sonde.
 
-![Gros plan de J8 sur une STeaMi V1c, sous l'inscription JTAG : une rangée verticale de cinq pastilles. De haut en bas : broche 9 SWCLK (PA14 du STM32F103), broche 7 NRST (reset du STM32F103), broche 5 SWDIO (PA13), broche 3 VREF (3,3 V du STM32F103) et broche 1 GND, la pastille carrée, en bas, du côté du connecteur de bord](/img/hardware/swd/j8-broches-v1c.png)
+![Gros plan de J8 sur une STeaMi V1c, sous l'inscription JTAG : une rangée verticale de cinq pastilles. De haut en bas : broche 9 SWCLK (PA14 du STM32F103), broche 7 NRST (reset du STM32F103), broche 5 SWDIO (PA13), broche 3 VREF (3,3 V du STM32F103) et broche 1 GND, la pastille carrée, en bas, du côté du connecteur de bord](/img/hardware/swd/j8-broches-v1c.webp)
 
 J8 sur une V1c, connecteur de bord vers le bas : la broche 1 (GND) est la pastille carrée, en bas de la rangée.
 
