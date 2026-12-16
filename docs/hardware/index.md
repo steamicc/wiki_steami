@@ -9,8 +9,8 @@ import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 # Architecture et caractéristiques de la carte STeaMi
 
 <figure style={{textAlign: 'center', margin: '0 0 1.5rem'}}>
-<img src="/img/hardware/steami-render.png" alt="Rendu de la face avant de la STeaMi : écran rond aux yeux souriants, boutons A, B et Menu, croix directionnelle, LED RGB et broches du connecteur" width="320" height="320" style={{height: 'auto', maxWidth: '100%'}} />
-<figcaption>Face avant de la carte (vue d'artiste)</figcaption>
+<img src="/img/accueil/carte-v1c-yeux.webp" alt="Photo de la face avant de la STeaMi V1c : écran rond allumé sur deux yeux jaunes en arc de cercle, boutons A, B et Menu, croix directionnelle, LED RGB et broches du connecteur" width="640" height="972" style={{height: 'auto', width: '240px', maxWidth: '100%'}} />
+<figcaption>Face avant de la carte V1c</figcaption>
 </figure>
 
 La carte STeaMi est un ordinateur monocarte (SBC) éducatif basé sur deux processeurs : un processeur applicatif (STM32WB55RG) sur lequel s'exécutent les programmes utilisateur, et un processeur d'interface (STM32F103) qui gère les communications USB et la programmation drag-and-drop via DAPLink.

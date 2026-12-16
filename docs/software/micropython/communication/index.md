@@ -34,7 +34,7 @@ ancres: ['bus-spi', 'bus-interne-spi1--lécran', 'bus-externe-spi2--p13-à-p16']
 {
 titre: 'Liaisons série (UART)',
 texte: 'Le connecteur Jacdac (USART1) et la console série (LPUART1).',
-image: '/img/software/communication/jacdac-v1c.jpg',
+image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte, à côté de l'écran",
 lien: '/docs/software/micropython/communication/uart',
 ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpuart1'],
