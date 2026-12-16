@@ -142,7 +142,7 @@ Trois broches : DATA, PWR (5V_JD_PWR, alimentation 5 V pour modules Jacdac) et G
 
 ## Indicateurs LED
 
-![Photo de la STeaMi V1c, écran éteint, avec l'emplacement des LED du tableau : LED_CHG et LED_STATUS en haut à gauche de l'écran, LED_BLE juste à côté, la LED RGB sous l'écran, LED_DAPLINK et LED_FLASH à droite au-dessus du bouton A](/img/pinout/indicateurs-v1c.png)
+![Photo de la STeaMi V1c, écran allumé sur deux yeux jaunes en arc de cercle, avec l'emplacement des LED du tableau : LED_CHG et LED_STATUS en haut à gauche de l'écran, LED_BLE juste à côté, la LED RGB sous l'écran, LED_DAPLINK et LED_FLASH à droite au-dessus du bouton A](/img/pinout/indicateurs-v1c.webp)
 
 | LED         | Signal            | Pin STM32WB55     | Description           |
 | ----------- | ----------------- | ----------------- | --------------------- |
