@@ -18,7 +18,7 @@ ancres: ['boutons-et-d-pad', 'attendre-un-appui', 'les-appuis-brefs-entre-deux-a
 {
 titre: 'LEDs',
 texte: 'La LED RGB et la LED bleue Bluetooth, avec les programmes pour les allumer et les faire clignoter.',
-image: '/img/software/io/leds-v1c.png',
+image: '/img/software/io/leds-v1c.webp',
 alt: "La carte STeaMi V1c avec sa LED RGB allumée en jaune et l'écran qui affiche les LED rouge et verte",
 lien: '/docs/software/arduino/io/leds',
 ancres: ['leds', 'avec-les-broches', 'led-basic-toggle', 'led-blink', 'pwm-servo-sweep'],
