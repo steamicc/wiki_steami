@@ -143,9 +143,14 @@
 
 .illustration {
   display: block;
-  width: min(100%, 20rem);
+  width: min(100%, 17rem);
   height: auto;
   filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.28));
+}
+
+/* La carte noire se perd sur le fond sombre : halo clair discret autour du contour. */
+:global([data-theme='dark']) .illustration {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.35)) drop-shadow(0 0 14px rgb(255 255 255 / 0.12));
 }
 
 .pastilles {
@@ -620,6 +625,10 @@
 
   .visuelHero {
     margin-inline: auto;
+  }
+
+  .illustration {
+    width: min(100%, 14rem);
   }
 
   .grilleReperes {

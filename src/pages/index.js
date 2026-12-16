@@ -131,7 +131,7 @@ const docTechnique = [
 ];
 
 function Presentation() {
-  const illustration = useBaseUrl('/img/hardware/steami-render.png');
+  const illustration = useBaseUrl('/img/accueil/carte-v1c-yeux.webp');
 
   return (
     <header className={styles.presentation}>
@@ -157,9 +157,9 @@ function Presentation() {
       <figure className={styles.visuelHero}>
         <img
           src={illustration}
-          width="600"
-          height="600"
-          alt="Illustration de la carte STeaMi avec des yeux souriants à l’écran"
+          width="640"
+          height="972"
+          alt="Photo de la carte STeaMi V1c vue de face : écran rond allumé sur deux yeux jaunes en arc de cercle, pastilles crocodile dorées, boutons et connecteur micro:bit"
           className={styles.illustration}
           fetchPriority="high"
         />
