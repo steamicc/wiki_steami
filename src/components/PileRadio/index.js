@@ -6,9 +6,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
+import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
-import { verificationDaplink } from '../EssayerExemple/daplink.mjs';
+import { verificationDaplink } from '@steamicc/board-connection/daplink';
 import {
   TEXTE_DERNIERE_ETAPE_DAPLINK,
   boutonPileActif,
@@ -31,7 +31,7 @@ import { relaisPile } from './etat.mjs';
 import {
   estOccupee as estOccupeeMicroPython,
   sessionMicroPython,
-} from '../EssayerMicroPython/deroulement.mjs';
+} from '@steamicc/board-connection/deroulement';
 import communs from '../EssayerExemple/styles.module.css';
 
 // Une seule vérification par page (parcoursPile, comme la carte) : la carte

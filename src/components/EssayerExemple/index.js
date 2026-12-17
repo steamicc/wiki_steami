@@ -10,7 +10,7 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
-import { ETAT_INITIAL, carte } from './carte.mjs';
+import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import {
   ETAPE_CONFIRMATION,
   ETAPE_PRET,
@@ -19,7 +19,11 @@ import {
   suiteReponse,
 } from './confirmation.mjs';
 import Encart, { confirmation as questionConfirmation } from './Encart';
-import { ETAT_INITIAL_DAPLINK, encartVisible, verificationDaplink } from './daplink.mjs';
+import {
+  ETAT_INITIAL_DAPLINK,
+  encartVisible,
+  verificationDaplink,
+} from '@steamicc/board-connection/daplink';
 import EtapesDaplink from './EtapesDaplink';
 import { LimiteChargement } from './limite.mjs';
 import {
@@ -35,18 +39,20 @@ import {
 import {
   LIBELLES_STATUT,
   TEXTE_ACCES_REFUSE,
-  URL_REGLES_UDEV,
   affichageProgression,
-  estEnBas,
   etatWebUSB,
-  idValide,
   messageStatut,
+  statutCarte,
+  voyantVisible,
+} from '@steamicc/board-connection/carte-logique';
+import {
+  URL_REGLES_UDEV,
+  estEnBas,
+  idValide,
   nomFichier,
   sourceValide,
-  statutCarte,
   telechargerExemple,
   urlBin,
-  voyantVisible,
 } from './logique.mjs';
 import BlocCode, { AccesConsole } from './BlocCode';
 import styles from './styles.module.css';

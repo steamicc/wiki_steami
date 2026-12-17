@@ -11,7 +11,7 @@
 // lecteur (retour sur une page, l'état du DAPLink étant celui du module).
 import React, { useEffect, useRef } from 'react';
 import Link from '@docusaurus/Link';
-import { texteMiseAJourDaplink } from '../EssayerMicroPython/logique.mjs';
+import { texteMiseAJourDaplink } from '@steamicc/board-connection/micropython-logique';
 import styles from './styles.module.css';
 
 const NOM_FIRMWARE_DAPLINK = 'stm32f103xb_steami32_if_crc.bin';

@@ -13,16 +13,16 @@ import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } fro
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
-import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
+import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import Encart from '../EssayerExemple/Encart';
 import { EtatCarte } from '../EssayerExemple';
 import { telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
-import { creerRepl } from '../EssayerMicroPython/repl.mjs';
+import { creerRepl } from '@steamicc/board-connection/repl';
 import {
   SESSION_INITIALE,
   estOccupee as estOccupeeMpy,
   sessionMicroPython,
-} from '../EssayerMicroPython/deroulement.mjs';
+} from '@steamicc/board-connection/deroulement';
 import { ETAT_INITIAL_PILE, estOccupee as estOccupeePile, relaisPile } from '../PileRadio/etat.mjs';
 import { Reassembleur, decrireChampsTrame, octetsVersHex } from './decodeur.mjs';
 import {

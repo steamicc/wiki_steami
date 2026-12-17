@@ -11,22 +11,21 @@ import React, { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
+import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import { EtatCarte, Progression } from '../EssayerExemple';
 import BlocCode, { AccesConsole } from '../EssayerExemple/BlocCode';
 import Encart, { confirmation as questionConfirmation } from '../EssayerExemple/Encart';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
-import { URL_REGLES_UDEV, estEnBas, etatWebUSB } from '../EssayerExemple/logique.mjs';
+import { etatWebUSB } from '@steamicc/board-connection/carte-logique';
+import { URL_REGLES_UDEV, estEnBas } from '../EssayerExemple/logique.mjs';
 import {
   TEXTE_DUREE_INSTALLATION,
   TEXTE_EFFACEMENT,
-  annexesPourVittascience,
-  lienVittascience,
-  modeVittascience,
   texteInstallation,
   texteMiseAJourDaplink,
-} from './logique.mjs';
-import { creerRepl } from './repl.mjs';
+} from '@steamicc/board-connection/micropython-logique';
+import { annexesPourVittascience, lienVittascience, modeVittascience } from './logique.mjs';
+import { creerRepl } from '@steamicc/board-connection/repl';
 import {
   ETAT_INITIAL_PILE,
   controlesOccupes,
@@ -50,7 +49,7 @@ import {
   signalerDeconnexion,
   statutPastille,
   texteConsole,
-} from './deroulement.mjs';
+} from '@steamicc/board-connection/deroulement';
 import communs from '../EssayerExemple/styles.module.css';
 import styles from './styles.module.css';
 
