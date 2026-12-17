@@ -1,0 +1,51 @@
+---
+title: Vote de la classe
+sidebar_position: 15
+description: "Démo Jacdac sur la carte STeaMi en MicroPython : un vote oui ou non avec deux boutons, l'histogramme sur l'écran et les proportions sur l'anneau de LED."
+---
+
+<!-- cspell:ignore Jacdac jacdac Keycap -->
+
+# Vote de la classe
+
+:::info Bibliothèque à installer
+
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+
+:::
+
+Un vote à main levée, avec des boutons. Chaque personne vote une fois : bouton carré pour oui, appui sur le bouton rotatif pour non. L'écran trace les deux colonnes et les nombres de voix ; l'anneau de LED se partage en vert pour le oui et en rouge pour le non, selon les proportions. Approcher l'aimant du capteur d'aimant remet le vote à zéro.
+
+## Matériel
+
+- [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
+- [capteur d'aimant](../aimant.md) (Magnet Sensor) et un aimant ;
+- [anneau de LED](../anneau.md) (RGB Ring).
+
+Les câbles permettent de poser les deux boutons loin de la carte, sur une table où passent les votants.
+
+## Le programme
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-vote/main.py norun
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-vote" />.
+
+## Comment ça marche
+
+- `get_presses()` rend le nombre d'appuis depuis la dernière lecture : deux votes rapprochés comptent tous les deux.
+- La plus haute colonne occupe la moitié de la hauteur de l'écran ; l'autre est à l'échelle.
+- `round(oui * 8 / total)` donne le nombre de LED vertes ; les autres sont rouges. Avant le premier vote, l'anneau est gris pâle.
+- L'aimant sert de clé : seul celui qui l'a peut remettre le vote à zéro.
+
+:::tip[Sans Jacdac, il faudrait…]
+
+Tirer deux longs fils jusqu'aux boutons, compter leurs appuis sans en perdre, et câbler un capteur à effet Hall et un ruban de LED. Chaque bouton Jacdac compte ses appuis lui-même, au bout de son câble.
+
+:::
+
+## Pour aller plus loin
+
+- Ajouter un troisième choix, « ne sait pas », avec un second bouton carré attaché par `choose()`.
+- Afficher les pourcentages au lieu des nombres de voix.

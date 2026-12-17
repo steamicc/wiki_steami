@@ -1,0 +1,53 @@
+---
+title: Démos
+sidebar_label: Démos
+sidebar_position: 7
+description: "Quinze démos Jacdac sur la carte STeaMi en MicroPython : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
+---
+
+import DocCardList from '@theme/DocCardList';
+import TOCInline from '@theme/TOCInline';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap mpremote télécran -->
+
+# Démos Jacdac
+
+Ces quinze programmes sont des jeux, des instruments et des lampes. Chacun combine plusieurs modules Jacdac, souvent avec l'écran et le buzzer de la carte. Ils montrent ce que Jacdac rend simple : brancher plusieurs capteurs sur un seul câble, sans broche à choisir ; brancher un module pendant que le programme tourne ; poser un capteur loin de la carte ; distinguer deux modules identiques.
+
+<TOCInline toc={toc} />
+
+## Avant de commencer
+
+Chaque démo suppose :
+
+- la bibliothèque `jacdac` installée sur la carte (voir [Installer la bibliothèque](../index.md#installer)) ;
+- les modules branchés sur le connecteur Jacdac de la carte, dans n'importe quel ordre ;
+- le programme lancé depuis son dossier avec `mpremote mount . run main.py`, ou depuis Thonny.
+
+Ctrl-C arrête une démo : l'anneau s'éteint et le buzzer se tait. Un module débranché n'arrête pas le programme : son effet disparaît, puis revient quand il est rebranché (voir [Module absent](../index.md#module-absent)).
+
+## Les démos
+
+| Démo                                         | Modules                                             | En bref                                            |
+| -------------------------------------------- | --------------------------------------------------- | -------------------------------------------------- |
+| [Lampe animée](./lampe-animee.md)            | anneau, bouton carré, curseur, lumière              | cinq animations réglées à la main                  |
+| [Plug and play](./plug-and-play.md)          | les six modules du kit A                            | chaque module branché ajoute son effet             |
+| [Coffre-fort](./coffre-fort.md)              | bouton rotatif, aimant, anneau                      | trouver le code à l'oreille, ouvrir avec la clé    |
+| [Roue de la chance](./roue-chance.md)        | anneau, bouton carré                                | arrêter la lumière sur la cible                    |
+| [Course](./course.md)                        | bouton carré, bouton rotatif, anneau                | deux joueurs, le plus rapide gagne                 |
+| [Thérémine](./theremine.md)                  | curseur, lumière, anneau, bouton carré              | jouer des notes et les faire trembler avec la main |
+| [Simon](./simon.md)                          | bouton rotatif, anneau                              | répéter une suite de couleurs qui s'allonge        |
+| [1, 2, 3, soleil](./un-deux-trois-soleil.md) | bouton rotatif, anneau                              | avancer au vert, ne plus bouger au rouge           |
+| [Chasse au trésor](./chasse-tresor.md)       | aimant, anneau, bouton carré                        | trouver un aimant caché avec une sonde             |
+| [Pong](./pong.md)                            | curseur, anneau, bouton carré                       | renvoyer la balle sur l'écran rond                 |
+| [Télécran](./telecran.md)                    | deux curseurs, bouton carré                         | dessiner avec deux curseurs                        |
+| [Boîte à rythmes](./boite-rythmes.md)        | anneau, bouton rotatif, bouton carré, curseur       | composer un rythme de huit pas                     |
+| [Partition à deux mains](./partition.md)     | deux curseurs, bouton carré, bouton rotatif, anneau | écrire et rejouer une mélodie de huit notes        |
+| [Mélangeur de couleurs](./melangeur.md)      | deux curseurs, bouton rotatif, anneau               | doser le rouge, le vert et le bleu                 |
+| [Vote de la classe](./vote.md)               | bouton carré, bouton rotatif, aimant, anneau        | compter les oui et les non                         |
+
+Le kit A ne contient qu'un curseur : le Télécran, la Partition à deux mains et le Mélangeur de couleurs demandent un second module Slider. Le programme demande alors de bouger chaque curseur au démarrage, pour savoir lequel est lequel (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
+
+## Les pages
+
+<DocCardList />
