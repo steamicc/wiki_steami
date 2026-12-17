@@ -1,7 +1,7 @@
 # =====================================================================
 # suivre-connexion.yml : suit les versions npm du paquet @steamicc/board-connection
 # (connexion à la carte par WebUSB), publié par steamicc/micropython-steami-editor
-# (semantic-release, tags vX.Y.Z, publication de confiance avec provenance) et
+# (semantic-release, tags board-connection-vX.Y.Z, publication de confiance avec provenance) et
 # épinglé en version exacte dans package.json et package-lock.json.
 #
 # Une fois par jour, à la demande et après chaque release du paquet (déclenché
@@ -370,7 +370,7 @@ jobs:
           corps="$RUNNER_TEMP/corps.md"
           cat > "$corps" <<EOT
           Le paquet \`@steamicc/board-connection\` a une nouvelle version : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
-          - Release : https://github.com/steamicc/micropython-steami-editor/releases/tag/v$DERNIERE
+          - Release : https://github.com/steamicc/micropython-steami-editor/releases/tag/board-connection-v$DERNIERE
           - npm : https://www.npmjs.com/package/@steamicc/board-connection/v/$DERNIERE
 
           Cette PR change seulement \`package.json\` et \`package-lock.json\`. Le robot a vérifié avant d'épingler que la version porte une attestation de provenance sur npm et que \`npm audit signatures\` réussit.
