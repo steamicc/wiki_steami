@@ -42,7 +42,11 @@ def main():
     if args[0] == "install":
         spec = args[-1]
         nom, version = spec.rsplit("@", 1)
-        if nom != PAQUET or "--save-exact" not in args or "--ignore-scripts" not in args:
+        if (
+            nom != PAQUET
+            or "--save-exact" not in args
+            or "--ignore-scripts" not in args
+        ):
             sys.exit(f"faux npm : install inattendu {args}")
 
         def paquet(d):
@@ -58,7 +62,9 @@ def main():
     if args[:2] == ["audit", "signatures"]:
         code = int(os.environ.get("FAUX_NPM_AUDIT", "0"))
         if code:
-            sys.stderr.write("npm error 1 package has an invalid or missing signature\n")
+            sys.stderr.write(
+                "npm error 1 package has an invalid or missing signature\n"
+            )
         sys.exit(code)
     sys.exit(f"faux npm : commande inconnue {args}")
 

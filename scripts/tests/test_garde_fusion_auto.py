@@ -68,7 +68,7 @@ ROBOTS = {
     "suivre-connexion.yml": (
         "suivre", "steamicc/wiki_steami",
         'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true' && steps.epinglage.outputs.refuse != 'true'",
+        "steps.comparaison.outputs.nouvelle == 'true'",
         "wiki_steami",
     ),
     # Ce robot ouvre sa PR dans le dépôt sample : la garde lit les règles de ce dépôt.

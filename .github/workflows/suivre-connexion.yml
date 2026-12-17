@@ -8,7 +8,8 @@
 # par steamicc/micropython-steami-editor, `gh workflow run suivre-connexion.yml`
 # sans argument), le workflow lit la dernière version publiée sur npm
 # (`npm view @steamicc/board-connection@latest version`) : il n'a besoin d'aucune
-# entrée. Une version de la forme 0.0.0* ou une prerelease est ignorée
+# entrée. Une version de la forme 0.0.0*, une prerelease ou une valeur qui
+# n'est pas X.Y.Z strict (zéros en tête, plusieurs lignes) est ignorée
 # (avertissement). Si la dernière version est plus récente que la version
 # épinglée (comparaison de versions, pas de chaînes : 0.10.0 > 0.9.0) et
 # qu'aucune PR `chore/suivre-connexion-vX-Y-Z` n'existe (points de la version
@@ -27,13 +28,19 @@
 # PR ouverte par l'App.
 #
 # Provenance : avant de pousser quoi que ce soit, le workflow exige que la
-# version porte une attestation de provenance
-# (`npm view @steamicc/board-connection@X.Y.Z dist.attestations`), l'installe
-# sans exécuter de scripts (`npm install --save-exact --ignore-scripts`), puis
-# exige que `npm audit signatures` réussisse. Sans provenance ou avec une
-# signature invalide, le workflow émet un avertissement et n'ouvre aucune PR ;
-# le passage suivant recommence. Le commit ne contient que package.json et
-# package-lock.json.
+# version porte une attestation de provenance SLSA
+# (`npm view @steamicc/board-connection@X.Y.Z dist.attestations`), lit son
+# bundle et exige qu'elle désigne le workflow
+# `.github/workflows/release.yml` du dépôt
+# https://github.com/steamicc/micropython-steami-editor : une attestation
+# valide produite par un autre dépôt ou un autre workflow est refusée. Il
+# installe ensuite la version sans exécuter de scripts
+# (`npm install --save-exact --ignore-scripts`), puis exige que
+# `npm audit signatures` réussisse (signatures Sigstore du bundle). Un refus
+# (attestation absente, d'une autre origine, ou audit en échec) fait échouer
+# le run (::error::) : aucune branche ni PR, et les anciennes PR ne sont pas
+# fermées ; le passage suivant recommence. Le commit ne contient que
+# package.json et package-lock.json.
 #
 # Les PR `chore/suivre-connexion-*` plus anciennes encore ouvertes, ouvertes par
 # l'App dans ce dépôt, sont fermées avec le commentaire « Superseded by #n. »
@@ -160,14 +167,17 @@ jobs:
           actuel=$(jq -r '.dependencies["@steamicc/board-connection"] // ""' package.json)
           # Dist-tag latest du registre npm.
           derniere=$(npm view @steamicc/board-connection@latest version)
-          if ! printf '%s' "$actuel" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::Version épinglée « $actuel » invalide dans package.json : le format attendu est X.Y.Z (version exacte, sans ^ ni ~)"
+          # X.Y.Z strict (pas de zéro en tête), sur la valeur entière : une valeur
+          # sur plusieurs lignes est refusée.
+          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          if ! [[ "$actuel" =~ $semver ]]; then
+            echo "::error::Version épinglée « ${actuel//$'\n'/ } » invalide dans package.json : le format attendu est X.Y.Z (version exacte, sans ^ ni ~)"
             exit 1
           fi
-          echo "Version épinglée : $actuel ; dernière version npm : $derniere"
+          echo "Version épinglée : $actuel ; dernière version npm : ${derniere//$'\n'/ }"
           # 0.0.0* (versions de repli de semantic-release) et prereleases : ignorées.
-          if ! printf '%s' "$derniere" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || [[ "$derniere" == 0.0.0* ]]; then
-            echo "::warning::La dernière version npm « $derniere » est une version 0.0.0 ou une prerelease : ignorée."
+          if ! [[ "$derniere" =~ $semver ]] || [[ "$derniere" == 0.0.0* ]]; then
+            echo "::warning::La dernière version npm « ${derniere//$'\n'/ } » est une version 0.0.0, une prerelease ou n'est pas X.Y.Z : ignorée."
             echo "nouvelle=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -275,12 +285,12 @@ jobs:
             echo "branche=$branche"
           } >> "$GITHUB_OUTPUT"
 
-      # Provenance d'abord, puis installation sans scripts : rien n'est poussé
-      # ni ouvert si la version n'a pas d'attestation ou si `npm audit signatures`
-      # échoue (refuse=true : les étapes suivantes sont sautées, le passage
-      # suivant recommence).
+      # Provenance d'abord (attestation SLSA de notre dépôt et de notre workflow
+      # de release), puis installation sans scripts et `npm audit signatures` :
+      # un refus fait échouer l'étape (::error::), donc rien n'est poussé ni
+      # ouvert, les anciennes PR ne sont pas fermées et le passage suivant
+      # recommence.
       - name: Crée la branche et épingle la nouvelle version
-        id: epinglage
         if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
@@ -293,14 +303,29 @@ jobs:
         run: |
           set -euo pipefail
           refuser() {
-            echo "::warning::$1"
-            echo "refuse=true" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "::error::$1"
+            exit 1
           }
-          # La version publiée doit porter une attestation de provenance (SLSA).
+          depot_attendu="https://github.com/steamicc/micropython-steami-editor"
+          workflow_attendu=".github/workflows/release.yml"
+          # La version publiée doit porter une attestation de provenance SLSA.
           attestation=$(npm view "@steamicc/board-connection@$DERNIERE" dist.attestations --json 2>/dev/null || true)
           if ! jq -e '.provenance.predicateType | type == "string"' <<<"$attestation" >/dev/null 2>&1; then
             refuser "La version $DERNIERE de @steamicc/board-connection n'a pas d'attestation de provenance sur npm : aucune PR."
+          fi
+          # Bundle des attestations (registre npm), puis charge DSSE du prédicat de provenance.
+          url=$(jq -r '.url // ""' <<<"$attestation")
+          if ! [[ "$url" == https://registry.npmjs.org/* ]]; then
+            refuser "URL d'attestation inattendue « $url » pour $DERNIERE : aucune PR."
+          fi
+          bundle="$RUNNER_TEMP/attestations.json"
+          curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$bundle" "$url"
+          origine=$(jq -r '[.attestations[]? | select(.predicateType == "https://slsa.dev/provenance/v1")
+              | .bundle.dsseEnvelope.payload | @base64d | fromjson
+              | .predicate.buildDefinition.externalParameters.workflow
+              | "\(.repository) \(.path)"] | first // ""' "$bundle" 2>/dev/null || true)
+          if [ "$origine" != "$depot_attendu $workflow_attendu" ]; then
+            refuser "La provenance de @steamicc/board-connection@$DERNIERE désigne « ${origine:-aucune origine lisible} » au lieu de « $depot_attendu $workflow_attendu » : aucune PR."
           fi
           # Sans scripts : ni ceux du paquet, ni ceux du wiki (husky) ne tournent.
           npm install --save-exact --ignore-scripts "@steamicc/board-connection@$DERNIERE"
@@ -331,11 +356,10 @@ jobs:
           else
             git push origin "$BRANCHE"
           fi
-          echo "refuse=false" >> "$GITHUB_OUTPUT"
 
       - name: Ouvre la PR
         id: ouverture
-        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.ouvrir == 'true' && steps.epinglage.outputs.refuse != 'true'
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.ouvrir == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           ACTUEL: ${{ steps.comparaison.outputs.actuel }}
@@ -363,7 +387,7 @@ jobs:
 
       # PR en conflit reconstruite depuis main : un commentaire le dit sur la PR.
       - name: Signale la reconstruction de la branche
-        if: steps.comparaison.outputs.reconstruire == 'true' && steps.epinglage.outputs.refuse != 'true'
+        if: steps.comparaison.outputs.reconstruire == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           PR: ${{ steps.comparaison.outputs.pr }}
@@ -375,7 +399,7 @@ jobs:
       # entrerait en conflit avec celle-ci. Seules les PR de l'App, dans ce dépôt,
       # et dont la branche est chore/suivre-connexion-*, sont fermées.
       - name: Ferme les PR des versions dépassées
-        if: steps.comparaison.outputs.nouvelle == 'true' && steps.epinglage.outputs.refuse != 'true'
+        if: steps.comparaison.outputs.nouvelle == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
@@ -443,7 +467,7 @@ jobs:
       # rouge, la garde rebase la branche si elle est en retard sur main, sinon
       # elle relance le check une fois, puis fait échouer le run du robot.
       - name: Active la fusion automatique
-        if: steps.comparaison.outputs.nouvelle == 'true' && steps.epinglage.outputs.refuse != 'true'
+        if: steps.comparaison.outputs.nouvelle == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
