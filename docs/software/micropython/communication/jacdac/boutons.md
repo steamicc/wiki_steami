@@ -10,7 +10,7 @@ description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STe
 
 :::info Bibliothèque à installer
 
-Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte avant de les lancer, y compris avec le bouton **Essayer sur la carte**.
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
 
 :::
 
@@ -20,7 +20,7 @@ Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), 
 
 Ce programme affiche chaque seconde le nombre d'appuis sur le bouton carré pendant la seconde écoulée :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-bouton/main.py
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-bouton/main.py norun
 
 ```
 
@@ -32,7 +32,7 @@ Ce programme affiche chaque seconde le nombre d'appuis sur le bouton carré pend
 
 Ce programme affiche la position du bouton rotatif et ses appuis, deux fois par seconde :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-bouton-rotatif/main.py
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-bouton-rotatif/main.py norun
 
 ```
 

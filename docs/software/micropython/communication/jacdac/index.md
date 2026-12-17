@@ -67,7 +67,7 @@ Cette section couvre les modules du kit Jacdac A de KittenBot : capteur de lumi�
 
 Ce programme met l'anneau de LED en bleu, d'autant plus vif que le capteur de lumière reçoit de lumière :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere-anneau/main.py
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere-anneau/main.py norun
 
 ```
 
@@ -94,7 +94,7 @@ mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 Deux précautions :
 
 - installer le firmware efface `/flash` : réinstaller la bibliothèque après chaque mise à jour du firmware ;
-- le bouton **Essayer sur la carte** des pages du wiki n'envoie que le programme : la bibliothèque doit déjà être sur la carte.
+- les programmes de cette section n'ont pas de bouton **Essayer sur la carte**, qui n'envoie que le programme : les lancer avec mpremote (`mpremote mount . run main.py` depuis le dossier du programme) ou Thonny.
 
 Un firmware plus ancien que la bibliothèque affiche le message `J03` : le programme marche, mais plus lentement. Mettre le firmware à jour, puis réinstaller la bibliothèque.
 
@@ -102,7 +102,7 @@ Un firmware plus ancien que la bibliothèque affiche le message `J03` : le progr
 
 `jacdac.devices()` affiche une ligne par module branché : son identifiant, puis son nom. Ce programme la répète toutes les deux secondes, pour voir les modules apparaître et disparaître quand on les branche et les débranche :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-modules/main.py
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-modules/main.py norun
 
 ```
 

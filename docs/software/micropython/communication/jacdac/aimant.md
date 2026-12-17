@@ -10,7 +10,7 @@ description: "Le module Jacdac Magnet Sensor sur la carte STeaMi en MicroPython 
 
 :::info Bibliothèque à installer
 
-Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte avant de les lancer, y compris avec le bouton **Essayer sur la carte**.
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
 
 :::
 
@@ -20,7 +20,7 @@ Le module Magnet Sensor du kit Jacdac A de KittenBot mesure le champ magnétique
 
 Ce programme affiche la force du champ deux fois par seconde, et `Aimant !` chaque fois qu'un aimant s'approche :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-aimant/main.py
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-aimant/main.py norun
 
 ```
 

@@ -10,7 +10,7 @@ description: 'Le module Jacdac Light Sensor sur la carte STeaMi en MicroPython :
 
 :::info Bibliothèque à installer
 
-Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte avant de les lancer, y compris avec le bouton **Essayer sur la carte**.
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
 
 :::
 
@@ -20,7 +20,7 @@ Le module Light Sensor du kit Jacdac A de KittenBot mesure la lumière qu'il re�
 
 Ce programme affiche la lumière deux fois par seconde. Approcher la main du capteur ou l'éclairer avec une lampe fait varier la valeur.
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere/main.py
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere/main.py norun
 
 ```
 
