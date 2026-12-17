@@ -1,5 +1,5 @@
 // Essai sur une vraie carte (hors CI) du protocole REPL brut du wiki
-// (src/components/EssayerMicroPython/repl.mjs), branché sur DAP.js en Node.
+// (@steamicc/board-connection/repl), branché sur DAP.js en Node.
 //
 // dapjs et usb ne sont pas des dépendances du wiki : les installer dans un
 // dossier à part, puis donner ce dossier dans DAPJS_MODULES :
@@ -16,7 +16,7 @@
 // repos » le détecte : c'est le but (arreter ne doit pas le relancer).
 import { createRequire } from 'node:module';
 
-import { creerRepl } from '../src/components/EssayerMicroPython/repl.mjs';
+import { creerRepl } from '@steamicc/board-connection/repl';
 
 const dossier = process.env.DAPJS_MODULES;
 if (!dossier) {

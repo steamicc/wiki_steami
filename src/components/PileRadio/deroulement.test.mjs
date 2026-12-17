@@ -33,7 +33,7 @@ import {
 } from './deroulement.mjs';
 import { texteErreurFus } from './logique.mjs';
 import { ErreurDelaiOperateur, ErreurFus } from './operateur.mjs';
-import { ErreurLecteur, MESSAGE_SANS_CARTE } from '../EssayerExemple/logique.mjs';
+import { ErreurLecteur, MESSAGE_SANS_CARTE } from '@steamicc/board-connection/carte-logique';
 
 const ID = 'BLE/BleBeacon';
 const URLS = {

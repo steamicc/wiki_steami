@@ -5,7 +5,7 @@
 // Sans DOM ni WebUSB : tout passe par les dépendances de verifier(id, deps),
 // ce qui permet de le tester avec une carte et un operator simulés
 // (deroulement.test.mjs) :
-// - carte : la connexion partagée (EssayerExemple/carte.mjs) : flasherFirmware
+// - carte : la connexion partagée (@steamicc/board-connection/carte) : flasherFirmware
 //   (accepte le texte d'un .hex), flasherDonnees (les octets du .hex
 //   d'installation, lus avant DELETE), ecrireSerie, ecouterSerie,
 //   lireVersionDaplink, etat ;
@@ -66,8 +66,11 @@ import {
 } from './logique.mjs';
 import { DELAIS_OPERATEUR, ErreurDelaiOperateur, ErreurFus, creerOperateur } from './operateur.mjs';
 import { ETAT_INITIAL_PILE, estOccupee } from './etat.mjs';
-import { decisionMiseAJour, lireFirmwareEpingle } from '../EssayerMicroPython/logique.mjs';
-import { MESSAGE_FLASH_EN_COURS, messageFrancais } from '../EssayerExemple/logique.mjs';
+import {
+  decisionMiseAJour,
+  lireFirmwareEpingle,
+} from '@steamicc/board-connection/micropython-logique';
+import { MESSAGE_FLASH_EN_COURS, messageFrancais } from '@steamicc/board-connection/carte-logique';
 
 // Délais (ms) :
 // - apresCommande, avantUpgrade, ligneUpgrade : ceux de l'operator
@@ -336,7 +339,7 @@ function messageLecture(err, carte) {
 }
 
 // Session de vérification de la pile radio, observable comme creerSession
-// (EssayerMicroPython/deroulement.mjs). Une seule vérification à la fois.
+// (@steamicc/board-connection/deroulement). Une seule vérification à la fois.
 export function creerParcoursPile() {
   let etat = ETAT_INITIAL_PILE;
   let enCours = false;
