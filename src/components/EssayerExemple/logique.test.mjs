@@ -112,7 +112,7 @@ test('telechargerExemple : fichier absent', async () => {
   const absent = async () => ({ ok: false, status: 404 });
   await assert.rejects(telechargerExemple('/x.bin', absent), {
     name: 'ErreurLecteur',
-    message: /^Exemple introuvable sur le wiki \(erreur 404\) : recharger la page/,
+    message: /^Exemple introuvable sur le site \(erreur 404\) : recharger la page/,
   });
 });
 

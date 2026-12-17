@@ -1,29 +1,10 @@
 // Fonctions pures propres au wiki pour le composant EssayerExemple (sans DOM, testables avec
 // node). Le reste de la logique de la carte (messages, statut, tampon de lignes…) vient du paquet
-// @steamicc/board-connection, qui n'exporte pas telechargerBin : copie locale ci-dessous.
-import { ErreurLecteur } from '@steamicc/board-connection/carte-logique';
+// @steamicc/board-connection.
+import { telechargerBin } from '@steamicc/board-connection/carte-logique';
 
 // Page du wiki qui donne la règle udev, en lien sous le message d'accès refusé.
 export const URL_REGLES_UDEV = '/docs/software/preparer/linux-udev';
-
-// Télécharge un .bin du wiki. cache: 'no-cache' revalide auprès du
-// serveur : après un changement de version, on n'envoie pas un ancien .bin
-// gardé par le navigateur. quoi / introuvable : ce qui est téléchargé, pour
-// les messages d'erreur.
-async function telechargerBin(href, recuperer, { quoi, introuvable }) {
-  let reponse;
-  try {
-    reponse = await recuperer(href, { cache: 'no-cache' });
-    if (reponse.ok) return await reponse.arrayBuffer();
-  } catch {
-    throw new ErreurLecteur(
-      `Impossible de télécharger ${quoi} : vérifier la connexion à Internet, puis réessayer.`,
-    );
-  }
-  throw new ErreurLecteur(
-    `${introuvable} sur le wiki (erreur ${reponse.status}) : recharger la page, puis réessayer.`,
-  );
-}
 
 // Télécharge le .bin d'un exemple.
 export function telechargerExemple(href, recuperer = fetch) {
