@@ -1,0 +1,69 @@
+---
+title: Boutons
+sidebar_position: 3
+description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STeaMi en MicroPython : appuis, position du bouton rotatif.'
+---
+
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap -->
+
+# Boutons
+
+:::info Bibliothèque à installer
+
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte avant de les lancer, y compris avec le bouton **Essayer sur la carte**.
+
+:::
+
+Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), qu'on enfonce, et le bouton rotatif (Rotary Button), qu'on tourne et qu'on peut aussi enfoncer.
+
+## Compter les appuis
+
+Ce programme affiche chaque seconde le nombre d'appuis sur le bouton carré pendant la seconde écoulée :
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-bouton/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-bouton" />.
+
+`get_presses()` renvoie le nombre d'appuis depuis son appel précédent, puis repart de zéro. Les appuis faits pendant `sleep_ms(1000)` comptent : la bibliothèque écoute le bouton en arrière-plan, sans que la boucle ait à le surveiller.
+
+## Le bouton rotatif
+
+Ce programme affiche la position du bouton rotatif et ses appuis, deux fois par seconde :
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-bouton-rotatif/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-bouton-rotatif" />.
+
+`position()` compte les crans : 20 par tour, en augmentant dans le sens des aiguilles d'une montre et en diminuant dans l'autre sens. Le bouton rotatif a aussi toutes les méthodes du bouton carré pour son appui.
+
+## Appuyé, appui, relâchement
+
+Trois questions différentes, selon ce que fait le programme :
+
+- `is_pressed()` : le bouton est-il enfoncé maintenant ? Pour une action qui dure tant qu'on appuie.
+- `was_pressed()` : y a-t-il eu un appui depuis le dernier appel ? Vrai une seule fois par appui, même si le programme dormait au moment de l'appui. Pour réagir à chaque appui.
+- `was_released()` : la même chose pour le relâchement.
+
+L'écoute en arrière-plan commence au premier appel d'une méthode de l'objet. Un programme qui dort avant de lire le bouton appelle d'abord `is_connected()`, pour que les appuis faits pendant ce sommeil comptent.
+
+## Méthodes
+
+| Méthode                  | Bouton   | Rôle                                                     |
+| ------------------------ | -------- | -------------------------------------------------------- |
+| `KeycapButton(number=0)` | carré    | l'objet du bouton carré                                  |
+| `RotaryButton(number=0)` | rotatif  | l'objet du bouton rotatif                                |
+| `is_pressed()`           | les deux | `True` tant que le bouton est enfoncé                    |
+| `was_pressed()`          | les deux | `True` une fois par appui depuis le dernier appel        |
+| `was_released()`         | les deux | `True` une fois par relâchement depuis le dernier appel  |
+| `get_presses()`          | les deux | le nombre d'appuis depuis le dernier appel (255 au plus) |
+| `position()`             | rotatif  | la position, en crans (20 par tour)                      |
+
+Comme tous les objets de module, il a aussi `is_connected()`, `identify()` et `device_id()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les lectures valent `nan` et le programme continue (voir [Module absent](./index.md#module-absent)).
+
+## Voir aussi
+
+- [Plusieurs modules du même type](./plusieurs-modules.md) : deux boutons carrés, gauche et droite.

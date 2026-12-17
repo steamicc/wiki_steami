@@ -1,0 +1,144 @@
+---
+title: Jacdac
+sidebar_label: Jacdac
+sidebar_position: 5
+description: 'Les modules Jacdac de KittenBot sur la carte STeaMi en MicroPython : brancher, installer la bibliothèque jacdac, lister les modules, module absent et alimentation.'
+---
+
+import TOCInline from '@theme/TOCInline';
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+export const cartes = [
+{
+titre: 'Capteur de lumière',
+texte: 'Lire la lumière reçue par le module Light Sensor, en pourcentage.',
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/lumiere',
+},
+{
+titre: 'Anneau de LED',
+texte: "Allumer l'anneau RGB Ring d'une couleur, pixel par pixel, et régler sa luminosité.",
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/anneau',
+},
+{
+titre: 'Boutons',
+texte: 'Compter les appuis sur le bouton carré (Keycap Button) et lire la position du bouton rotatif.',
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/boutons',
+},
+{
+titre: 'Curseur',
+texte: "Lire la position du curseur (Slider) et s'en servir pour régler l'anneau.",
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/curseur',
+},
+{
+titre: "Capteur d'aimant",
+texte: "Mesurer la force d'un aimant et savoir quand il s'approche (Magnet Sensor).",
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/aimant',
+},
+{
+titre: 'Plusieurs modules du même type',
+texte: "Deux boutons ou deux anneaux : attacher chaque objet au bon module avec choose().",
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/plusieurs-modules',
+},
+];
+
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap mpremote mpy -->
+
+# Jacdac
+
+Jacdac est un système de modules qui partagent un même bus : capteurs, boutons, anneau de LED. Chaque module se présente tout seul sur le bus, et la bibliothèque `jacdac` le trouve sans réglage : pas de broche à choisir, pas de câblage, pas d'adresse. Le programme crée un objet par module et lit ou commande le module par ses méthodes.
+
+Cette section couvre les modules du kit Jacdac A de KittenBot : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant.
+
+<TOCInline toc={toc} />
+
+## Premier programme
+
+Ce programme met l'anneau de LED en bleu, d'autant plus vif que le capteur de lumière reçoit de lumière :
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere-anneau/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-lumiere-anneau" />.
+
+Chaque classe porte le nom de son module (`LightSensor`, `RgbRing`…). Créer l'objet ne bloque pas le programme, même si le module n'est pas encore branché.
+
+## Brancher
+
+Le connecteur Jacdac de la carte (J5 et J6, sur la V1c et la V1b) relie les modules à l'USART1 du STM32WB55 par une seule ligne de données, plus une alimentation 5 V et la masse. Les modules s'y branchent avec les câbles Jacdac du kit. Le brochage est sur la page [Connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac).
+
+Les essais de cette section ont été faits sur une V1c. Sur une V1b, qui a les mêmes liaisons d'après son schéma, le fonctionnement est à confirmer.
+
+## Installer la bibliothèque {#installer}
+
+La bibliothèque `jacdac` n'est pas incluse dans le firmware MicroPython : elle se copie dans la mémoire `/flash` de la carte, une fois. Avec [mpremote](../../outils/mpremote.md) :
+
+```bash
+mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
+```
+
+`mip` installe les fichiers `.mpy` de la dernière release de micropython-steami-lib, compilés pour le firmware de cette release. Avec Thonny, télécharger ces fichiers `jacdac*.mpy` depuis la [page des releases](https://github.com/steamicc/micropython-steami-lib/releases/latest) et les copier à la racine de la carte.
+
+Deux précautions :
+
+- installer le firmware efface `/flash` : réinstaller la bibliothèque après chaque mise à jour du firmware ;
+- le bouton **Essayer sur la carte** des pages du wiki n'envoie que le programme : la bibliothèque doit déjà être sur la carte.
+
+Un firmware plus ancien que la bibliothèque affiche le message `J03` : le programme marche, mais plus lentement. Mettre le firmware à jour, puis réinstaller la bibliothèque.
+
+## Lister les modules
+
+`jacdac.devices()` affiche une ligne par module branché : son identifiant, puis son nom. Ce programme la répète toutes les deux secondes, pour voir les modules apparaître et disparaître quand on les branche et les débranche :
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-modules/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-modules" />.
+
+Tous les objets de module ont aussi ces méthodes :
+
+| Méthode          | Rôle                                                                   |
+| ---------------- | ---------------------------------------------------------------------- |
+| `is_connected()` | `True` si le module répond sur le bus                                  |
+| `identify()`     | fait clignoter la LED d'état du module, s'il en a une, pour le repérer |
+| `device_id()`    | l'identifiant du module, celui qu'affiche `jacdac.devices()`           |
+
+## Module absent {#module-absent}
+
+Un programme ne s'arrête jamais parce qu'un module manque ou a été débranché : les lectures renvoient `nan` (l'écran de la carte affiche `--`), les actions ne font rien, et chaque objet écrit une seule ligne dans la console. Les méthodes qui reçoivent un nombre ignorent un appel avec `nan` : `anneau.fill((0, 0, capteur.light_level()))` ne fait rien tant que le capteur est débranché.
+
+| Code  | Signification                                                                                                                          |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `J01` | Le module n'est pas sur le bus Jacdac.                                                                                                 |
+| `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                        |
+| `J03` | Les fichiers `.mpy` ont été compilés pour un autre firmware : la bibliothèque marche, plus lentement. Mettre le firmware à jour.       |
+| `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)). |
+
+Un objet retrouve son module dès qu'il est rebranché.
+
+## Alimentation
+
+Le connecteur fournit le 5 V aux modules. Le schéma de la carte prévoit 100 mA pour ce réseau (`5V_JD_PWR@100mA`), à partager entre tous les modules branchés. La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le module Power du kit Jacdac B.
+
+## Les pages
+
+<AccueilCartes cartes={cartes} />
+
+## Voir aussi
+
+- [Connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac) : position sur la carte et brochage.
+- [Liaisons série (UART)](../uart.md) : la ligne Jacdac sans le protocole, avec un programme d'écho.
+- La [bibliothèque jacdac](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/jacdac) dans micropython-steami-lib.
