@@ -547,7 +547,7 @@ class TestOuverture(unittest.TestCase):
         self.assertNotIn("--draft", creation)
         corps = (bac.dir / "corps.md").read_text(encoding="utf-8")
         self.assertIn(
-            "https://github.com/steamicc/micropython-steami-editor/releases/tag/v0.3.0",
+            "https://github.com/steamicc/micropython-steami-editor/releases/tag/board-connection-v0.3.0",
             corps,
         )
         self.assertIn(
