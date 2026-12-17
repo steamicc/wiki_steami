@@ -39,9 +39,17 @@ alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le 
 lien: '/docs/software/micropython/communication/uart',
 ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpuart1'],
 },
+{
+titre: 'Jacdac',
+texte: 'Les modules Jacdac de KittenBot : capteur de lumière, anneau de LED, boutons, curseur et capteur d\'aimant.',
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte, à côté de l'écran",
+lien: '/docs/software/micropython/communication/jacdac',
+ancres: ['installer', 'lister-les-modules', 'module-absent', 'alimentation'],
+},
 ];
 
-<!-- cspell:ignore aioble Qwiic STEMMA LPUART USART I2CINT I2CEXT SPIINT SPIEXT Jacdac jacdac qwiic lécran usart lpuart -->
+<!-- cspell:ignore aioble Qwiic STEMMA LPUART USART I2CINT I2CEXT SPIINT SPIEXT Jacdac jacdac KittenBot qwiic lécran usart lpuart -->
 
 # Communication : Bluetooth, I2C, SPI et UART
 
