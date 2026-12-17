@@ -65,6 +65,12 @@ ROBOTS = {
         'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
         "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
     ),
+    "suivre-connexion.yml": (
+        "suivre", "steamicc/wiki_steami",
+        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
+        "steps.comparaison.outputs.nouvelle == 'true' && steps.epinglage.outputs.refuse != 'true'",
+        "wiki_steami",
+    ),
     # Ce robot ouvre sa PR dans le dépôt sample : la garde lit les règles de ce dépôt.
     "croquis-vers-sample.yml": (
         "croquis", "steamicc/arduino-steami-sample",
@@ -82,6 +88,7 @@ AMONT = {
     "suivre-daplink.yml": "dépôt DAPLink",
     "suivre-easyflash.yml": "steamicc/DapLink-EasyFlash",
     "suivre-outils-arduino.yml": "steamicc/arduino-steami-starter",
+    "suivre-connexion.yml": "steamicc/micropython-steami-editor",
 }
 
 
