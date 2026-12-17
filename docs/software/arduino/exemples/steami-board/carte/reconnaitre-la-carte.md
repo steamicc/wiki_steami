@@ -29,7 +29,7 @@ MCP23009E 0x20 OK
 GC9A01 screen not started
 ```
 
-La première ligne finit par `(detected: BME280 at 0x76)` quand la zone de configuration du DAPLink ne donne pas de code de révision. Sans batterie, la jauge affiche `BQ27441 0x55 not responding`. Sur une V1a ou une V1b, la liste donne le WSEN-HIDS (`0x5F`), le WSEN-PADS (`0x5D`) et l'APDS-9960 (`0x39`) à la place du BME280, et la dernière ligne devient `SSD1327 screen not started`. Le programme ne fait ensuite plus rien.
+La première ligne finit par `(detected: BME280 at 0x76, no revision in the board config)` quand la zone de configuration du DAPLink ne donne pas de code de révision, et par `(detected: BME280 at 0x76)` quand la bibliothèque n'a lu aucune zone de configuration (voir [Comment la carte est reconnue](../../../carte.md#comment-la-carte-est-reconnue)). Sans batterie, la jauge affiche `BQ27441 0x55 not responding`. Sur une V1a ou une V1b, la liste donne le WSEN-HIDS (`0x5F`), le WSEN-PADS (`0x5D`) et l'APDS-9960 (`0x39`) à la place du BME280, et la dernière ligne devient `SSD1327 screen not started`. Le programme ne fait ensuite plus rien.
 
 ## Le programme
 
