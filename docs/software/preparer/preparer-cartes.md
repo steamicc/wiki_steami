@@ -75,7 +75,7 @@ Brancher une autre carte à la place laisse la première « inachevée : DAPLink
 
 Quand la pile radio manque, ou n'est pas la pile **BLE HCI Layer** que suit l'éditeur, l'écran l'installe : il écrit sur la carte un programme qui pilote l'installation, efface l'ancienne pile, écrit la nouvelle, puis attend que le FUS, le programme de STMicroelectronics qui installe les piles, ait fini. Sur une V1c, elle a duré un peu moins de deux minutes, dont une minute d'attente du FUS, décomptée à l'écran. Une pile plus récente que celle que suit l'éditeur est aussi remplacée, sans question. MicroPython est ensuite réinstallé, car l'installation de la pile efface le programme de la carte. La page [Pile radio Bluetooth](./pile-radio.md) détaille ce déroulement et ses messages.
 
-![Installation de la pile radio sur une V1c : DAPLink à jour, pile radio « installation en cours… », MicroPython « à mettre à jour », bandeau « Installation en cours : ne pas débrancher la carte, ne pas appuyer sur Reset, ne pas fermer la page. Encore 59 s avant la relecture de la pile radio. », récapitulatif avec la carte « en cours »](/img/software/preparer-cartes-07-pile-radio.png)
+![Installation de la pile radio sur une V1c sans MicroPython : en haut, « Installation de la pile radio… » ; DAPLink à jour, pile radio « installation en cours… (1.20.0) », MicroPython « à installer (non trouvé → v0.75.0) », bandeau « Installation en cours : ne pas débrancher la carte, ne pas appuyer sur Reset, ne pas fermer la page. Encore 49 s avant la relecture de la pile radio. », récapitulatif avec la carte « en cours », pile radio 1.20.0 et MicroPython « non trouvé »](/img/software/preparer-cartes-07-pile-radio.png)
 
 ### Carte à mettre de côté
 
