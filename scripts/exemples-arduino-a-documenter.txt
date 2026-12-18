@@ -1,0 +1,9 @@
+JACDAC/Devices
+JACDAC/KeycapButton
+JACDAC/LightSensor
+JACDAC/LightToRing
+JACDAC/MagnetSensor
+JACDAC/RgbRing
+JACDAC/RotaryButton
+JACDAC/Slider
+JACDAC/TwoButtons
