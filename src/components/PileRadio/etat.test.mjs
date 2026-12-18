@@ -17,7 +17,7 @@ import {
   pileRadioVisible,
   relaisPile,
 } from './etat.mjs';
-import * as deroulement from './deroulement.mjs';
+import * as paquet from '@steamicc/board-connection/pile-radio';
 import * as affichage from './affichage.mjs';
 
 const lire = (chemin) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
@@ -72,9 +72,35 @@ describe('module léger etat.mjs', () => {
     assert.doesNotMatch(lire('./etat.mjs'), /^\s*import\s/m);
   });
 
-  it('deroulement.mjs et affichage.mjs réexportent les mêmes fonctions', () => {
-    assert.equal(deroulement.ETAT_INITIAL_PILE, ETAT_INITIAL_PILE);
-    assert.equal(deroulement.estOccupee, estOccupee);
+  // Copies de ceux du paquet, que etat.mjs n'importe pas pour ne pas charger
+  // tout le parcours sur chaque page d'exemple.
+  it('ETAT_INITIAL_PILE et estOccupee sont ceux du paquet', () => {
+    assert.deepEqual(ETAT_INITIAL_PILE, paquet.ETAT_INITIAL_PILE);
+    assert.ok(Object.isFrozen(ETAT_INITIAL_PILE));
+    for (const etape of [
+      'repos',
+      'confirmation-verification',
+      'operateur',
+      'lecture',
+      'proposition',
+      'daplink',
+      'telechargement',
+      'suppression',
+      'ecriture',
+      'upgrade',
+      'attente',
+      'relecture',
+      'a-jour',
+      'fini',
+      'erreur',
+      'inconnue',
+    ]) {
+      const etat = { ...ETAT_INITIAL_PILE, etape };
+      assert.equal(estOccupee(etat), paquet.estOccupee(etat), etape);
+    }
+  });
+
+  it('affichage.mjs réexporte les mêmes fonctions', () => {
     for (const nom of [
       'controlesOccupes',
       'erreurCarteVisible',
