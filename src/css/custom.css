@@ -1,33 +1,46 @@
 /* === Palette STeaMi === */
 :root {
-  /* Jaune STeaMi — aligné sur steami.cc */
-  --ifm-color-primary: #f5a623;
-  --ifm-color-primary-dark: #e69510;
-  --ifm-color-primary-darker: #d4890e;
-  --ifm-color-primary-darkest: #a86d0b;
-  --ifm-color-primary-light: #f7b740;
-  --ifm-color-primary-lighter: #f9c760;
-  --ifm-color-primary-lightest: #fbd888;
+  /* Jaune STeaMi — celui de steami.cc (#ffbf23, survol #f2ae0c). Les nuances foncées
+     servent aussi au texte : darker garde le contraste d'avant (2,8:1), darkest
+     atteint 5,1:1 sur blanc, d'où son emploi pour les liens. */
+  --ifm-color-primary: #ffbf23;
+  --ifm-color-primary-dark: #f2ae0c;
+  --ifm-color-primary-darker: #cb9000;
+  --ifm-color-primary-darkest: #916700;
+  --ifm-color-primary-light: #ffc740;
+  --ifm-color-primary-lighter: #ffcc4e;
+  --ifm-color-primary-lightest: #ffd87a;
+  /* Texte en jaune sur blanc (liens, élément actif du menu, de la barre et du fil
+     d'Ariane) : le jaune n'atteint que 1,7:1, la nuance darkest 5,1:1. */
+  --ifm-link-color: var(--ifm-color-primary-darkest);
+  --ifm-menu-color-active: var(--ifm-color-primary-darkest);
+  --ifm-navbar-link-hover-color: var(--ifm-color-primary-darkest);
+  --ifm-breadcrumb-color-active: var(--ifm-color-primary-darkest);
 
   --ifm-code-font-size: 95%;
   --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --docusaurus-highlighted-code-line-bg: rgba(245, 166, 35, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(255, 191, 35, 0.12);
 
   --steami-dark: #2d2d2d;
-  --steami-yellow: #f5a623;
+  --steami-yellow: #ffbf23;
   --steami-yellow-light: #fef3dc;
   --steami-bg-light: #f5f5f5;
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #f7b740;
-  --ifm-color-primary-dark: #f5a623;
-  --ifm-color-primary-darker: #e69510;
-  --ifm-color-primary-darkest: #d4890e;
-  --ifm-color-primary-light: #f9c760;
-  --ifm-color-primary-lighter: #fbd888;
-  --ifm-color-primary-lightest: #fef3dc;
-  --docusaurus-highlighted-code-line-bg: rgba(247, 183, 64, 0.15);
+  --ifm-color-primary: #ffbf23;
+  --ifm-color-primary-dark: #f2ae0c;
+  --ifm-color-primary-darker: #e8a500;
+  --ifm-color-primary-darkest: #cb9000;
+  --ifm-color-primary-light: #ffc740;
+  --ifm-color-primary-lighter: #ffcc4e;
+  --ifm-color-primary-lightest: #ffd87a;
+  /* Thème sombre : le jaune lui-même, 10:1 sur le fond. */
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-navbar-link-hover-color: var(--ifm-color-primary);
+  --ifm-breadcrumb-color-active: var(--ifm-color-primary);
+  --docusaurus-highlighted-code-line-bg: rgba(255, 191, 35, 0.15);
 
   --steami-bg-light: #1e1e1e;
 }
