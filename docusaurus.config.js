@@ -4,7 +4,18 @@
 const config = {
   title: 'Documentation STeaMi',
   tagline: "Carte éducative pour l'IoT — Code. Communicate. Create.",
-  favicon: 'img/favicon.ico',
+  // Écran rond de la carte, commun au wiki, à steami.cc et à l'éditeur python.steami.cc.
+  // Les navigateurs récents prennent le SVG ; favicon.ico reste en repli pour les autres.
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: { rel: 'icon', href: '/img/favicon.ico', sizes: '32x32' },
+    },
+    {
+      tagName: 'link',
+      attributes: { rel: 'icon', href: '/img/favicon.svg', type: 'image/svg+xml' },
+    },
+  ],
 
   url: 'https://wiki.steami.cc',
   baseUrl: '/',
