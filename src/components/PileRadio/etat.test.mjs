@@ -17,7 +17,7 @@ import {
   pileRadioVisible,
   relaisPile,
 } from './etat.mjs';
-import * as deroulement from './deroulement.mjs';
+import * as paquet from '@steamicc/board-connection/pile-radio';
 import * as affichage from './affichage.mjs';
 
 const lire = (chemin) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
@@ -72,9 +72,41 @@ describe('module léger etat.mjs', () => {
     assert.doesNotMatch(lire('./etat.mjs'), /^\s*import\s/m);
   });
 
-  it('deroulement.mjs et affichage.mjs réexportent les mêmes fonctions', () => {
-    assert.equal(deroulement.ETAT_INITIAL_PILE, ETAT_INITIAL_PILE);
-    assert.equal(deroulement.estOccupee, estOccupee);
+  // Copies de ceux du paquet, que etat.mjs n'importe pas pour ne pas charger
+  // tout le parcours sur chaque page d'exemple.
+  it('ETAT_INITIAL_PILE est celui du paquet', () => {
+    assert.deepEqual(ETAT_INITIAL_PILE, paquet.ETAT_INITIAL_PILE);
+    assert.ok(Object.isFrozen(ETAT_INITIAL_PILE));
+  });
+
+  // Étapes lues dans la source du paquet installé, pas dans une liste figée :
+  // une étape occupée ajoutée par une nouvelle version du paquet (épinglée
+  // par le robot suivre-connexion) fait échouer ce test tant que etat.mjs ne
+  // la connaît pas, au lieu de laisser Téléverser et Déconnecter actifs.
+  it('estOccupee est celui du paquet, sur toutes les étapes du paquet', () => {
+    const source = readFileSync(
+      new URL(import.meta.resolve('@steamicc/board-connection/pile-radio')),
+      'utf8',
+    );
+    const ensemble = source.match(/const OCCUPEES = new Set\(\[([^\]]*)\]\)/);
+    assert.ok(ensemble, 'ensemble OCCUPEES introuvable dans le paquet');
+    const occupees = [...ensemble[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    assert.ok(occupees.length > 0, 'aucune étape occupée lue dans le paquet');
+    const posees = [...source.matchAll(/etape: '([^']+)'|demander\('([^']+)'/g)].map(
+      (m) => m[1] ?? m[2],
+    );
+    assert.ok(posees.length > 0, 'aucune étape lue dans le paquet');
+    const etapes = new Set([...occupees, ...posees, 'inconnue']);
+    for (const etape of etapes) {
+      const etat = { ...ETAT_INITIAL_PILE, etape };
+      assert.equal(estOccupee(etat), paquet.estOccupee(etat), etape);
+    }
+    for (const etape of occupees) {
+      assert.equal(estOccupee({ ...ETAT_INITIAL_PILE, etape }), true, etape);
+    }
+  });
+
+  it('affichage.mjs réexporte les mêmes fonctions', () => {
     for (const nom of [
       'controlesOccupes',
       'erreurCarteVisible',

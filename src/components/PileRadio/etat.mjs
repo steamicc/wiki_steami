@@ -7,9 +7,15 @@
 // déroulement) n'est chargé, par un import dynamique, que sous les exemples
 // Bluetooth (EssayerExemple/index.js). Tant qu'il ne l'est pas, le relais rend
 // l'état initial : aucune vérification ne peut tourner sur la page.
+//
+// ETAT_INITIAL_PILE et estOccupee sont ceux du paquet
+// @steamicc/board-connection (pile-radio), recopiés ici plutôt qu'importés :
+// importer pile-radio chargerait tout le parcours (environ 6 ko minifiés) sur
+// chaque page d'exemple, au lieu des seules pages BLE. etat.test.mjs vérifie
+// que les deux copies restent identiques.
 
-// Étapes pendant lesquelles la vérification tient la carte (voir
-// deroulement.mjs) : Téléverser et Déconnecter restent inactifs.
+// Étapes pendant lesquelles la vérification tient la carte (estOccupee du
+// paquet) : Téléverser et Déconnecter restent inactifs.
 const OCCUPEES = new Set([
   'operateur',
   'lecture',

@@ -32,9 +32,11 @@ import {
   retenirOnglet,
   texteDecompte,
 } from './affichage.mjs';
-import {
-  ETAT_INITIAL_PILE,
-  LIBELLE_RENVOI,
+import { ETAT_INITIAL_PILE } from '@steamicc/board-connection/pile-radio';
+import { LIBELLE_RENVOI, TEXTES_WIKI } from './deroulement.mjs';
+
+// Textes du parcours tels que le wiki les affiche (libellés du wiki).
+const {
   TEXTE_ANNULE,
   TEXTE_CONFIRMATION_VERIFICATION,
   TEXTE_DAPLINK_GUIDE,
@@ -45,7 +47,7 @@ import {
   texteAutrePile,
   texteEchecInstallation,
   texteFusRefuse,
-} from './deroulement.mjs';
+} = TEXTES_WIKI;
 
 const ID = 'BLE/BleBeacon';
 const CARTE_LIBRE = { connectee: true, occupee: false, programmeActif: null };
