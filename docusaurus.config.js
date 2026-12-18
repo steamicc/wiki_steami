@@ -95,7 +95,7 @@ const config = {
         title: 'Documentation STeaMi',
         logo: {
           alt: 'Logo STeaMi',
-          src: 'img/logo-steami.png',
+          src: 'img/logo-steami.svg',
         },
         items: [
           {
