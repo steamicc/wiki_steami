@@ -116,7 +116,7 @@ describe('libellés du wiki', () => {
   // vérification », « le site ») : les messages du parcours changeraient.
   it('PileRadio/index.js passe LIBELLES_WIKI à parcoursPile.verifier', () => {
     const source = lire('./index.js');
-    const appel = source.match(/parcoursPile\.verifier\(id, \{([^}]*)\}\)/);
+    const appel = source.match(/parcoursPile\.verifier\(id, \{([\s\S]*?)\n\s*\}\);/);
     assert.ok(appel, 'appel de parcoursPile.verifier introuvable');
     assert.match(appel[1], /^\s*libelles: LIBELLES_WIKI,$/m);
     assert.doesNotMatch(appel[1], /automatique/);
