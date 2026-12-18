@@ -28,7 +28,7 @@ Sur cette page :
 
 ## Ouvrir l'écran
 
-L'écran est à l'adresse [python.steami.cc/#preparer](https://python.steami.cc/#preparer). L'éditeur y mène aussi : quand une carte connectée a un DAPLink à mettre à jour ou une pile radio à installer, une ligne sous le code le signale, avec le lien **Préparer la carte**. Cette ligne ne bloque rien : le programme peut toujours être essayé.
+L'écran est à l'adresse [python.steami.cc/#preparer](https://python.steami.cc/#preparer). L'éditeur y mène aussi : quand le DAPLink de la carte connectée est à mettre à jour, ou que sa pile radio est à installer, une ligne sous le code le signale, avec le lien **Préparer la carte**. Le DAPLink est lu dès la connexion ; la pile radio, au premier programme lancé sur la carte. Cette ligne ne bloque rien : le programme peut toujours être essayé.
 
 ![Éditeur STeaMi Python, carte connectée : sous le code, la ligne « Le DAPLink de cette carte est à mettre à jour. » suivie du lien « Préparer la carte » et du bouton « Fermer le message »](/img/software/preparer-cartes-00-editeur-avertissement.png)
 
@@ -36,7 +36,7 @@ Le projet ouvert dans l'éditeur n'est pas touché : le lien **Retour à l'édit
 
 ## Préparer les cartes une par une
 
-1. Cliquer sur **Commencer la série**. C'est la seule confirmation de la série : les cartes suivantes sont préparées sans autre question.
+1. Cliquer sur **Commencer la série**. C'est la seule confirmation avant les installations : les cartes suivantes sont préparées sans autre question.
 
    ![Écran « Préparer les cartes » avant la série : texte qui rappelle l'ordre DAPLink, pile radio, MicroPython, avertissement sur l'effacement du programme et des fichiers, bouton « Commencer la série »](/img/software/preparer-cartes-01-depart.png)
 
@@ -52,7 +52,7 @@ Le projet ouvert dans l'éditeur n'est pas touché : le lien **Retour à l'édit
 
 Le compteur du récapitulatif donne le nombre de cartes et de cartes prêtes. Une carte qui demande une intervention est marquée dans la colonne **Résultat** (voir [Cas particuliers](#cas-particuliers)), et la série continue avec la suivante.
 
-![Récapitulatif d'une série de trois cartes : deux « prête », dont une dont MicroPython a été mis à jour, et une « à mettre de côté : DapLink-EasyFlash (FUS 1.1.0 trop ancien) » ; compteur « 3 cartes · 2 prêtes »](/img/software/preparer-cartes-04-serie.png)
+![Récapitulatif d'une série de trois cartes : deux « prête », dont MicroPython a été installé, et une « à mettre de côté : DapLink-EasyFlash (FUS 1.1.0 trop ancien) » ; compteur « 3 cartes · 2 prêtes »](/img/software/preparer-cartes-04-serie.png)
 
 ## Le récapitulatif
 
@@ -73,18 +73,18 @@ Brancher une autre carte à la place laisse la première « inachevée : DAPLink
 
 ### Pile radio à installer
 
-Quand la pile radio manque, ou n'est pas la pile **BLE HCI Layer** que suit l'éditeur, l'écran l'installe : il écrit sur la carte un programme qui pilote l'installation, efface l'ancienne pile, écrit la nouvelle, puis attend que le FUS, le programme de STMicroelectronics qui installe les piles, ait fini. L'installation dure environ deux minutes. MicroPython est ensuite réinstallé, car l'installation de la pile efface le programme de la carte. La page [Pile radio Bluetooth](./pile-radio.md) détaille ce déroulement et ses messages.
+Quand la pile radio manque, ou n'est pas la pile **BLE HCI Layer** que suit l'éditeur, l'écran l'installe : il écrit sur la carte un programme qui pilote l'installation, efface l'ancienne pile, écrit la nouvelle, puis attend que le FUS, le programme de STMicroelectronics qui installe les piles, ait fini. Sur une V1c, elle a duré un peu moins de deux minutes, dont une minute d'attente du FUS, décomptée à l'écran. Une pile plus récente que celle que suit l'éditeur est aussi remplacée, sans question. MicroPython est ensuite réinstallé, car l'installation de la pile efface le programme de la carte. La page [Pile radio Bluetooth](./pile-radio.md) détaille ce déroulement et ses messages.
 
 ### Carte à mettre de côté
 
 L'écran n'installe pas la pile radio quand le FUS de la carte est trop ancien ou d'une version qu'il ne sait pas traiter. La carte est alors marquée « à mettre de côté » dans le récapitulatif, sans que la pile radio ait été effacée :
 
 - FUS trop ancien (0.5, 1.0 ou 1.1) : « à mettre de côté : DapLink-EasyFlash ». Installer la pile avec DapLink-EasyFlash, qui met d'abord le FUS à jour (voir [Pile radio Bluetooth](./pile-radio.md#installer-la-pile)), puis repasser la carte dans l'écran.
-- FUS d'une autre version : « à mettre de côté », son traitement reste à définir (voir les [limites de la vérification](./pile-radio.md#limites)).
+- FUS d'une autre version, ou illisible : « à mettre de côté : FUS … non pris en charge », son traitement reste à définir (voir les [limites de la vérification](./pile-radio.md#limites)).
 
 ### Carte déjà préparée
 
-Une carte dont le numéro de série est déjà dans le récapitulatif est signalée. **Laisser telle quelle** la garde comme elle est ; **Recommencer** refait sa préparation.
+Une carte déjà **prête** dans le récapitulatif, reconnue à son numéro de série, est signalée : **Laisser telle quelle** la garde comme elle est ; **Recommencer** refait sa préparation. Une carte qui y figure avec un autre résultat (inachevée, à mettre de côté, échec) n'est pas signalée : sa préparation reprend directement, avec la mention « Cette carte est déjà dans le récapitulatif ».
 
 ![Carte déjà dans le récapitulatif : message « La carte … est déjà préparée : recommencer sa préparation ? » avec les boutons « Recommencer » et « Laisser telle quelle »](/img/software/preparer-cartes-05-deja-preparee.png)
 
@@ -96,4 +96,4 @@ Une carte qui n'est pas une STeaMi, reconnue à son numéro de série, est refus
 
 ### Quitter l'écran pendant une préparation
 
-Tant qu'une carte est en cours de préparation, **Retour à l'éditeur** est grisé, avec la mention « Finir la carte en cours avant de revenir à l'éditeur. ». Pendant les étapes du DAPLink, quitter quand même la page (par l'historique du navigateur) demande une confirmation, et la carte devient « inachevée : DAPLink » dans le récapitulatif. Pendant une installation de la pile radio ou de MicroPython, l'écran ne se quitte pas.
+Tant qu'une carte est en cours de préparation, **Retour à l'éditeur** est grisé, avec la mention « Finir la carte en cours avant de revenir à l'éditeur. ». En dehors d'une installation, par exemple pendant les étapes du DAPLink, quitter quand même l'écran (par l'historique du navigateur) demande une confirmation, et la carte devient « inachevée » dans le récapitulatif (« inachevée : DAPLink » pendant les étapes du DAPLink). Pendant une installation de la pile radio ou de MicroPython, l'écran ne se quitte pas.
