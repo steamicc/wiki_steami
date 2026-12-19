@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Préparer une série de cartes
 
-L'éditeur en ligne [STeaMi Python](https://python.steami.cc) a un écran **Préparer les cartes** pour remettre à niveau les cartes d'une classe, l'une après l'autre, avant une séance. Pour chaque carte branchée, il vérifie puis met à jour, dans cet ordre :
+L'éditeur en ligne [STeaMi Python](../micropython/outils/steami-python/index.md) a un écran **Préparer les cartes** pour remettre à niveau les cartes d'une classe, l'une après l'autre, avant une séance. Pour chaque carte branchée, il vérifie puis met à jour, dans cet ordre :
 
 1. le **DAPLink**, l'interface USB de la carte (voir [Mettre à jour l'interface USB](./mettre-a-jour-daplink.md)) ;
 2. la **pile radio** Bluetooth du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio.md)) ;

@@ -1,0 +1,72 @@
+---
+title: Les courbes
+sidebar_position: 5
+description: Tracer en direct les nombres qu'affiche un programme MicroPython dans l'éditeur STeaMi Python, et les exporter en CSV.
+---
+
+import TOCInline from '@theme/TOCInline';
+
+# Les courbes
+
+L'onglet **Courbes**, sous le code, trace en direct les nombres que le programme affiche avec `print()`. Il n'y a rien à installer ni à importer : seule compte la forme des lignes affichées.
+
+Sur cette page :
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+## Tracer une première courbe
+
+Ce programme affiche la température dix fois par seconde :
+
+```python run
+from time import sleep_ms
+from steami import Temperature
+
+capteur = Temperature()
+capteur.begin()
+
+while True:
+    print("temp:", capteur.read())
+    sleep_ms(100)
+```
+
+Le copier dans l'éditeur, cliquer sur **Essayer**, puis ouvrir l'onglet **Courbes**. Poser un doigt près du capteur de température : la courbe monte.
+
+## Ce que le programme doit afficher
+
+Une ligne par mesure, faite seulement de nombres, avec ou sans nom :
+
+| Le programme écrit                    | La ligne affichée           | Résultat                                          |
+| ------------------------------------- | --------------------------- | ------------------------------------------------- |
+| `print(t)`                            | `21.5`                      | une courbe                                        |
+| `print(x, y, sep=", ")`               | `0.1, 0.2`                  | deux courbes sur le même graphique                |
+| `print((x, y, z))`                    | `(0.1, 0.2, 0.98)`          | trois courbes sur le même graphique               |
+| `print("temp:", t)`                   | `temp: 21.5`                | un graphique nommé `temp`                         |
+| `print("temp:", t, "hum:", h)`        | `temp: 21.5 hum: 40`        | deux graphiques, `temp` et `hum`                  |
+| `print("accel.x:", x, "accel.y:", y)` | `accel.x: 0.1 accel.y: 0.2` | un graphique `accel`, avec les courbes `x` et `y` |
+
+Le **point** dans un nom réunit donc plusieurs courbes sur un même graphique, ce qui convient aux valeurs de même unité. Sans point, chaque nom a son graphique et son échelle.
+
+Une ligne qui contient autre chose, comme `Température : 21.5 °C`, n'est pas tracée : elle reste dans la console. Un nom s'écrit sans espace.
+
+Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/console.md#le-graphique) sont tracées aussi.
+
+## Lire et exporter
+
+![L'onglet Courbes : les boutons Pause, 10 s, 30 s, 1 min, Tout, Télécharger (CSV) et Effacer ; un graphique temp avec une courbe, et un graphique accel avec les courbes x, y et z, chacune avec sa dernière valeur](/img/software/steami-python/courbes.png)
+
+- **10 s**, **30 s**, **1 min** et **Tout** choisissent la durée affichée. L'échelle verticale s'adapte aux valeurs visibles.
+- **Pause** fige l'affichage pour l'observer. Les mesures continuent d'arriver et s'affichent à la reprise.
+- **Télécharger (CSV)** enregistre les valeurs dans un fichier qu'un tableur en français ouvre directement : point-virgule entre les colonnes, virgule décimale, et une première colonne `temps (s)`.
+- **Effacer** recommence à zéro.
+
+## Limites
+
+- Le temps est relevé à l'arrivée dans le navigateur, à quelques millisecondes près ou davantage. Pour une mesure où le temps compte, le faire afficher par le programme avec les valeurs.
+- Au-delà de 8 graphiques, ou de 6 courbes par graphique, les valeurs ne sont pas tracées.
+- Ajouter une pause dans la boucle, comme `sleep_ms(100)` : une courbe n'a pas besoin de milliers de points par seconde.
+
+## Voir aussi
+
+- [Capteurs](../../capteurs/index.md) : des mesures à tracer.
+- [Graphe](../../ecran/widgets/graphe.md) : tracer une courbe sur l'écran de la carte.

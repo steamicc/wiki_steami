@@ -1,0 +1,80 @@
+---
+title: L'analyseur logique
+sidebar_position: 6
+description: Observer l'état des broches de la carte STeaMi au fil du temps avec l'analyseur logique de l'éditeur STeaMi Python.
+---
+
+import TOCInline from '@theme/TOCInline';
+
+<!-- cspell:ignore chronogramme chronogrammes -->
+
+# L'analyseur logique
+
+L'onglet **Analyseur logique**, sous le code, montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes.
+
+Il lit des niveaux logiques, pas des tensions : il dit 0 ou 1, jamais 1,7 V.
+
+Sur cette page :
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+:::danger[3,3 V au plus]
+
+Ne relier que des signaux de 0 à 3,3 V, **jamais de 5 V** : une tension trop haute peut abîmer la carte. Relier aussi la masse (GND) du montage à celle de la carte, sans quoi les niveaux lus n'ont pas de sens.
+
+:::
+
+## Première capture : le bouton A
+
+Aucun montage n'est nécessaire : la broche **P5** est reliée au bouton A de la carte. Elle vaut 1 au repos et 0 pendant l'appui.
+
+1. Connecter la carte et arrêter le programme en cours : pendant une capture, le programme de la carte ne tourne pas.
+2. Ouvrir l'onglet **Analyseur logique**. Cocher **P5** et décocher **P1**.
+3. Choisir la fréquence **10 kHz** et la durée **1 s**.
+4. Dans **Déclenchement**, choisir **P5 passe à 0**.
+5. Cliquer sur **Capturer**, puis appuyer brièvement sur le bouton A dans les 10 secondes.
+
+Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec **+**, plusieurs passages rapides entre 0 et 1 sont parfois visibles : ce sont les **rebonds** du bouton, dont les contacts se touchent plusieurs fois avant de se stabiliser.
+
+## Les réglages
+
+- **Broches à observer** : jusqu'à quatre parmi P1, P3, P4, P5, P7, P8, P10 et P11, sur le [connecteur de la carte](../../../../hardware/main-components/connectors/edge-connector.md). P5 et P11 sont aussi les boutons A et B.
+- **Fréquence** : le nombre de lectures par seconde. La prendre au moins dix fois plus grande que celle du signal : 100 kHz pour un signal de 10 kHz au plus.
+- **Durée** : les choix dépendent de la fréquence, car la mémoire de la carte limite le nombre de lectures.
+- **Déclenchement** : **Tout de suite**, ou au moment où une broche observée passe à 0 ou à 1. Dans ce cas, la capture attend au plus 10 secondes, et l'instant 0 du tracé est celui du changement.
+
+| Fréquence | Durées possibles  | Pour observer                                         |
+| --------- | ----------------- | ----------------------------------------------------- |
+| 1 kHz     | de 2 s à 20 s     | des gestes : boutons, interrupteurs                   |
+| 10 kHz    | de 200 ms à 2 s   | les rebonds d'un bouton, la commande d'un servomoteur |
+| 100 kHz   | de 20 ms à 200 ms | un signal PWM, une liaison UART à 9 600 bauds         |
+| 1 MHz     | de 2 ms à 20 ms   | des échanges rapides, comme un bus I²C à 100 kHz      |
+
+Pendant la capture, les broches cochées servent d'entrées : un signal à observer doit venir d'un montage, d'un module ou d'une autre carte.
+
+## Lire et mesurer
+
+![Une capture de P1 et P3 à 100 kHz : les réglages, le rappel des 3,3 V, puis les chronogrammes des deux broches ; les repères A et B, placés sur deux montées de P1, donnent 1,000 ms, soit 1,00 kHz si c'est une période, et P1 à 1 pendant 25 % du temps](/img/software/steami-python/analyseur.png)
+
+Chaque broche a son **chronogramme** : la ligne est en haut quand la broche vaut 1, en bas quand elle vaut 0.
+
+- **+** et **−** agrandissent ou réduisent, **Tout voir** revient à la capture entière.
+- Un clic sur un chronogramme place le repère **A**, Maj+clic le repère **B**. Au clavier, les flèches déplacent le repère sélectionné.
+- Sous les chronogrammes s'affichent le temps entre A et B, la fréquence si cet intervalle est une période, et la part du temps que chaque broche passe à 1.
+
+Sur la capture, A et B sont placés sur deux montées successives de P1 : le signal dure 1 ms, soit 1 kHz, et reste à 1 pendant 25 % du temps. C'est le **rapport cyclique** d'un signal PWM.
+
+**Télécharger (CSV)** enregistre la capture pour un tableur : une colonne `temps (ms)`, puis une colonne par broche.
+
+## Quand la capture n'aboutit pas
+
+| Message                              | Solution                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| « Aucun front sur … en 10 s »        | Vérifier le câblage, ou choisir **Tout de suite** pour voir si la broche change       |
+| « Mémoire de la carte insuffisante » | Choisir une durée plus courte, ou redémarrer la carte avec **Ctrl-D** dans la console |
+| « Arrêter d'abord le programme »     | Cliquer sur **Arrêter**, puis recommencer                                             |
+
+## Voir aussi
+
+- [Broches du connecteur Edge](../../io/broches.md) : entrées, sorties et PWM.
+- [Communication](../../communication/index.md) : I²C, SPI et UART.

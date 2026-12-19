@@ -147,7 +147,7 @@ En MicroPython, 17 pilotes couvrent tous les capteurs et périphériques de la c
 - [Reconnaître la carte](./carte.md) : savoir si le programme tourne sur une V1a, une V1b ou une V1c, et quels composants elle porte.
 - [Communication](./communication/index.md) : le Bluetooth, les bus I2C et SPI et les liaisons série (UART).
 - [Stockage](./stockage/index.md) : garder des données d'un démarrage à l'autre, dans les fichiers de la carte, sur le disque USB ou dans la zone de configuration.
-- [Éditeurs et outils](./outils/index.md) : écrire un programme et l'envoyer sur la carte avec mpremote, Thonny, Vittascience ou l'éditeur en ligne STeaMi Python.
+- [Éditeurs et outils](./outils/index.md) : écrire un programme et l'envoyer sur la carte avec mpremote, Thonny, Vittascience ou l'éditeur en ligne [STeaMi Python](./outils/steami-python/index.md).
 - [Mémoire, timers et veille](./avance/index.md) : ce qui sert quand un programme grossit.
 - [Conventions de l'API des pilotes](./conventions.md) : les règles de nommage que suivent tous les pilotes.
 
