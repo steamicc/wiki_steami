@@ -289,6 +289,41 @@ test('sample : bouton sans run, docstring retirée, pas de fichiers sans annexe'
   assert.equal(enfants[0].meta, undefined);
 });
 
+test('sample : l’identifiant de l’exemple est posé en attribut exemple=', () => {
+  const racine = racineSample();
+  const enfants = transformer(pageSample(racine, 'activites/avec-annexes'));
+  assert.equal(attributs(enfants[1]).exemple, 'activites/avec-annexes');
+});
+
+test('sample : pas d’attribut exemple= pour un bloc de la bibliothèque ou un bloc run', () => {
+  const racine = racineSample();
+  assert.equal(
+    attributs(transformer(page(racine, { lang: 'python', meta: 'run', value: 'print(1)' }))[1])
+      .exemple,
+    undefined,
+  );
+  const lib = '.external/micropython-steami-lib/lib/led/examples/blink.py';
+  fs.mkdirSync(path.join(racine, path.dirname(lib)), { recursive: true });
+  fs.writeFileSync(path.join(racine, lib), 'import led\n');
+  const enfants = transformer(page(racine, { lang: 'python', meta: `file=${lib}`, value: '' }));
+  assert.equal(enfants.length, 2);
+  assert.equal(attributs(enfants[1]).exemple, undefined);
+});
+
+test('sample : identifiant mal formé → erreur claire du build', () => {
+  const racine = racineSample();
+  for (const id of ['Activites/Seul', 'activites/mon_exemple', 'activites/-x', 'activites/Seul2']) {
+    const absolu = path.join(racine, SAMPLE, id, 'main.py');
+    fs.mkdirSync(path.dirname(absolu), { recursive: true });
+    fs.writeFileSync(absolu, 'x = 1\n');
+    assert.throws(
+      () => transformer(pageSample(racine, id)),
+      (e) => e.message.includes(id) && /minuscules/.test(e.message) && /exemple/.test(e.message),
+      id,
+    );
+  }
+});
+
 test('sample : annexes automatiques, .py triés par nom, main.py, main-vittascience.py et autres fichiers exclus, annexes entières', () => {
   const racine = racineSample();
   const enfants = transformer(pageSample(racine, 'activites/avec-annexes'));

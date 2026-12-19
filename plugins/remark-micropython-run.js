@@ -18,6 +18,9 @@
  *                                                 du dossier sont les annexes (files=
  *                                                 interdit) ; refus au-delà de
  *                                                 SEUIL_RAM_OCTETS sur /ram
+ *                                               → attribut exemple="<page>/<exemple>" : lien
+ *                                                 « Ouvrir dans l'éditeur » (pas avec `norun`,
+ *                                                 qui n'a pas de composant)
  *   ```python run confirm="Efface la flash"    → demande « Lancer quand même »
  *   ```python run files=.external/a.py,.external/b/c.py
  *                                               → fichiers déposés avant le lancement
@@ -42,6 +45,23 @@ const EXEMPLE_LIB = /^\.external\/micropython-steami-lib\/lib\/[^/]+\/examples\/
  */
 const SEUIL_RAM_OCTETS = 24576;
 const BLOC_RAM = 512;
+
+// Identifiant d'un exemple du sample (`<page>/<exemple>`), tel que l'éditeur en
+// ligne le connaît : minuscules, chiffres et tirets.
+const ID_EXEMPLE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** `<page>/<exemple>` d'un programme du sample ; erreur si l'identifiant est mal formé. */
+function idExemple(source) {
+  const id = source.split('/').slice(-3, -1).join('/');
+  if (!ID_EXEMPLE.test(id)) {
+    throw new Error(
+      `[${NOM}] Identifiant d'exemple mal formé : ${id} (${source}). ` +
+        'Attendu <page>/<exemple> en minuscules, chiffres et tirets : ' +
+        "c'est l'identifiant de l'éditeur en ligne (?exemple=).",
+    );
+  }
+  return id;
+}
 
 // Jetons du meta : clé=valeur (valeur entre guillemets possible) ou mot seul.
 const JETON = /([A-Za-z_][\w-]*)=(?:"([^"]*)"|'([^']*)'|(\S+))|\S+/g;
@@ -261,6 +281,7 @@ function remarkMicropythonRun() {
       } else if (meta.files && meta.files.length > 0) {
         fichiers = lireFichiersAnnexes(meta.files, racine);
       }
+      if (programmeSample) attributs.push(attribut('exemple', idExemple(source)));
       if (fichiers.length > 0) attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
       return {
@@ -294,5 +315,6 @@ module.exports = remarkMicropythonRun;
 module.exports.lireMeta = lireMeta;
 module.exports.modulesImportes = modulesImportes;
 module.exports.modulesNonGeles = modulesNonGeles;
+module.exports.idExemple = idExemple;
 module.exports.placeSurRam = placeSurRam;
 module.exports.SEUIL_RAM_OCTETS = SEUIL_RAM_OCTETS;
