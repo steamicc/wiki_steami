@@ -167,7 +167,7 @@ Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./out
 
 Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible (voir [Tester sur Vittascience](./outils/vittascience.md#tester-sur-vittascience)).
 
-Sous les programmes des exemples, le lien **Ouvrir dans l'éditeur** ouvre l'exemple dans un nouvel onglet, dans l'éditeur en ligne [STeaMi Python](https://python.steami.cc), avec ou sans WebUSB.
+Sous les programmes des exemples, le lien **Ouvrir dans l'éditeur** ouvre l'exemple dans un nouvel onglet, dans l'éditeur en ligne [STeaMi Python](./outils/steami-python/exemples.md), avec ou sans WebUSB.
 
 ## Voir aussi
 
