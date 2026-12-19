@@ -4,6 +4,8 @@ sidebar_position: 2
 description: Connecter la carte STeaMi à l'éditeur STeaMi Python, essayer un programme, l'enregistrer sur la carte, installer MicroPython et gérer les fichiers de la carte.
 ---
 
+<!-- cspell:ignore jacdac -->
+
 import TOCInline from '@theme/TOCInline';
 
 # Essayer et envoyer sur la carte
@@ -39,6 +41,12 @@ Deux boutons lancent le programme, avec une différence importante :
 Un programme essayé peut tout de même écrire dans les fichiers de la carte, s'il le demande. Quand le projet contient un fichier `.txt`, `.json` ou `.csv`, le programme lit et écrit ses fichiers **en mémoire** : un fichier de mesures créé ainsi disparaît au redémarrage. Pour le garder, utiliser **Envoyer sur la carte**.
 
 Les fichiers autres que `main.py` passent par un petit disque en mémoire. S'ils n'y tiennent pas, l'éditeur le signale : réduire le projet, ou l'envoyer sur la carte.
+
+## La bibliothèque Jacdac {#bibliotheques}
+
+Les modules de la carte sont déjà dans MicroPython, sauf la bibliothèque `jacdac`. Quand le programme l'importe, **Essayer** et **Envoyer sur la carte** l'installent d'abord dans `/flash/lib`, ou la mettent à jour. Le message « Installation de jacdac… » s'affiche pendant la copie.
+
+Elle reste ensuite sur la carte : les essais suivants démarrent sans attendre. L'ordinateur doit être connecté à internet pour l'installer.
 
 ## Envoyer sur la carte
 

@@ -25,12 +25,13 @@ Après **Ouvrir dans un nouveau projet**, un message propose de revenir au proje
 
 L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 
-| Ce que dit l'aperçu                                | Ce qu'il faut faire                                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| L'exemple est réservé à une ou deux révisions      | Ne le lancer que sur la carte indiquée (voir [Révisions de la carte](../../../../hardware/revisions.md))      |
-| Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                           |
-| Essai direct impossible : bibliothèque Jacdac      | Installer d'abord la bibliothèque sur la carte (voir [Jacdac](../../communication/jacdac/index.md#installer)) |
-| Essai direct impossible : fichiers trop volumineux | L'ouvrir dans un nouveau projet, puis utiliser [Envoyer sur la carte](./carte.md#envoyer-sur-la-carte)        |
+| Ce que dit l'aperçu                                | Ce qu'il faut faire                                                                                      |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| L'exemple est réservé à une ou deux révisions      | Ne le lancer que sur la carte indiquée (voir [Révisions de la carte](../../../../hardware/revisions.md)) |
+| Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                      |
+| Essai direct impossible : fichiers trop volumineux | L'ouvrir dans un nouveau projet, puis utiliser [Envoyer sur la carte](./carte.md#envoyer-sur-la-carte)   |
+
+Les exemples Jacdac se lancent comme les autres : l'éditeur [installe la bibliothèque](./carte.md#bibliotheques) sur la carte.
 
 ## Depuis une page du wiki
 
