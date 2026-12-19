@@ -19,7 +19,7 @@
  *                                                 interdit) ; refus au-delà de
  *                                                 SEUIL_RAM_OCTETS sur /ram
  *                                               → attribut exemple="<page>/<exemple>" : lien
- *                                                 « Ouvrir dans l'éditeur » (pas avec `norun`,
+ *                                                 « Ouvrir dans STeaMi Python » (pas avec `norun`,
  *                                                 qui n'a pas de composant)
  *                                               → attribut dependances='["jacdac"]' : les
  *                                                 bibliothèques déclarées par le package.json
