@@ -118,7 +118,7 @@ chore: remove old requirements section
 
 ## Rendre un programme MicroPython exécutable
 
-<!-- cspell:ignore activites -->
+<!-- cspell:ignore activites bibliotheques jacdac -->
 
 Le bouton **Essayer sur la carte** lance un programme MicroPython d'une page sur la carte branchée (voir [Premier essai pas à pas](https://wiki.steami.cc/docs/software/micropython/premier-essai)). Un bloc de code Python d'une page reçoit le bouton s'il est marqué `run` après le nom du langage :
 
@@ -166,6 +166,7 @@ Ce bloc :
 - reçoit le bouton sans marque `run`, sauf avec `norun` ;
 - dépose avec le programme les autres fichiers `.py` du dossier, qui deviennent ses annexes : `files=` est interdit sur ce bloc ;
 - n'affiche pas la docstring de tête du programme ;
+- installe d'abord les bibliothèques que le programme déclare dans le `package.json` de son dossier, au format de `mip` : `{ "deps": [["github:steamicc/micropython-steami-lib/lib/jacdac", "latest"]] }`, et rien d'autre. Le wiki sert les bibliothèques nommées dans `plugins/bibliotheques.js`, à la version du firmware qu'il installe. Une bibliothèque inconnue, importée sans être déclarée ou déclarée sans être importée fait échouer le build, sauf avec `norun` ;
 - est refusé au-delà de 24 ko sur `/ram` (programme et annexes, en blocs de 512 octets), sauf avec `norun` : la démo à menus (`activites/demo`) porte `norun`, et la page explique qu'il faut copier ses fichiers sur la carte avec `mpremote`.
 
 La balise `LienSample`, avec l'attribut `id` de la forme `<page>/<exemple>`, disponible dans toutes les pages sans import, fait un lien vers le dossier du programme, à la version du dépôt suivie par le wiki, pour montrer les fichiers annexes. Son texte par défaut est le chemin `examples/<page>/<exemple>` ; un texte entre les deux balises le remplace. `confirm="…"` s'ajoute aux marques du bloc quand le programme modifie la carte de façon durable, comme pour les exemples de la bibliothèque.

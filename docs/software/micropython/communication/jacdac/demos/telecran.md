@@ -8,9 +8,9 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : dessiner sur l'�
 
 # Télécran
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.
 
 :::
 
@@ -25,7 +25,7 @@ Les deux curseurs sont identiques. Au démarrage, l'écran demande de bouger le 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-telecran/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-telecran/main.py
 
 ```
 

@@ -1,5 +1,6 @@
-// Fonctions pures propres au wiki pour le composant EssayerMicroPython : le lien vers l'interface
-// Vittascience. Les décisions sur la carte viennent du paquet @steamicc/board-connection.
+// Fonctions pures propres au wiki pour le composant EssayerMicroPython : les liens vers l'interface
+// Vittascience et l'éditeur, les bibliothèques servies par le wiki. Les décisions sur la carte
+// viennent du paquet @steamicc/board-connection.
 
 // --- Vittascience -----------------------------------------------------------
 
@@ -65,4 +66,61 @@ export function lienEditeur(id) {
     );
   }
   return `${URL_EDITEUR}?exemple=${id}`;
+}
+
+// --- Bibliothèques ------------------------------------------------------------
+
+// Noms de l'attribut dependances (JSON, '["jacdac"]') posé par le plugin remark ;
+// [] sans attribut, null s'il est mal formé.
+export function lireDependances(valeur) {
+  if (valeur === undefined) return [];
+  let noms;
+  try {
+    noms = JSON.parse(valeur);
+  } catch {
+    return null;
+  }
+  return Array.isArray(noms) && noms.every((nom) => typeof nom === 'string') ? noms : null;
+}
+
+// Durée maximale d'un téléchargement (ms), contenu compris : au-delà, un réseau
+// qui ne répond rien compte comme une panne.
+const DELAI_MS = 10_000;
+
+// Octets d'un fichier du site, revalidé auprès du serveur : après un déploiement,
+// recharger la page ne doit pas redonner l'ancien fichier du cache.
+async function telecharger(url, recuperer) {
+  const reponse = await recuperer(url, {
+    cache: 'no-cache',
+    signal: AbortSignal.timeout(DELAI_MS),
+  });
+  // Fichier retiré par un déploiement : aucun octet, donc une empreinte fausse, et
+  // le paquet demande de recharger la page. Une erreur accuserait la connexion.
+  if (reponse.status === 404) return new Uint8Array();
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+  return new Uint8Array(await reponse.arrayBuffer());
+}
+
+// `dependances` d'essayer() (@steamicc/board-connection) pour ces noms. index :
+// { "<bibliothèque>": [{ nom, sha256 }] } (données de plugins/bibliotheques.js) ;
+// base : adresse de /micropython/lib/. Rien n'est téléchargé avant lire(), et le
+// paquet vérifie les empreintes. Une bibliothèque absente de l'index lève une
+// erreur, qui fait échouer le build.
+export function dependancesPour(noms, index, base, recuperer = (...a) => globalThis.fetch(...a)) {
+  return noms.map((nom) => {
+    if (!Object.hasOwn(index ?? {}, nom)) {
+      throw new Error(
+        `EssayerMicroPython : bibliothèque ${nom} absente de static/micropython/lib, ` +
+          'lancer "npm run prebuild"',
+      );
+    }
+    return {
+      nom,
+      fichiers: index[nom].map((f) => ({
+        nom: f.nom,
+        sha256: f.sha256,
+        lire: () => telecharger(`${base}${nom}/${f.nom}`, recuperer),
+      })),
+    };
+  });
 }

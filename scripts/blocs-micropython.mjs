@@ -10,7 +10,7 @@
 //
 // Entrée (stdin, JSON) : { "racine": "<dossier du site>", "pages": [{ "chemin": "docs/x.md", "texte": "…" }] }
 // Sortie (stdout, JSON) : une entrée par bloc python,
-//   { page, ligne, meta, code, source, bouton, id, confirmation, fichiers }
+//   { page, ligne, meta, code, source, bouton, id, confirmation, fichiers, dependances }
 // ou { page, erreur } si la page ne passe pas (fichier inclus absent…).
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -100,6 +100,7 @@ export async function listerBlocs(pages, racine) {
         bloc.id = attributs.id;
         bloc.confirmation = attributs.confirmation ?? null;
         bloc.fichiers = attributs.fichiers ? JSON.parse(attributs.fichiers).map((f) => f.nom) : [];
+        bloc.dependances = attributs.dependances ? JSON.parse(attributs.dependances) : [];
       });
     const plugins = [...pluginsDoc];
     plugins.splice(plugins.indexOf(remarkMicropythonRun), 0, noter);
@@ -123,6 +124,7 @@ export async function listerBlocs(pages, racine) {
         id: null,
         confirmation: null,
         fichiers: [],
+        dependances: [],
         bouton: false,
         ...bloc,
         code: noeud.value,

@@ -8,9 +8,9 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : brancher les mod
 
 # Plug and play
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.
 
 :::
 
@@ -30,7 +30,7 @@ Les six modules du kit A : [anneau de LED](../anneau.md), [curseur](../curseur.m
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-plug-and-play/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-plug-and-play/main.py
 
 ```
 

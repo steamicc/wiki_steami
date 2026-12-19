@@ -26,8 +26,11 @@ Un bloc `file=` vers un main.py de micropython-steami-sample
 (.external/micropython-steami-sample/examples/<page>/<exemple>/main.py) est
 vérifié avec ses annexes, les autres .py de son dossier : chacun doit être du
 Python valide, n'importer aucun driver non gelé (un module fourni par une
-annexe est accepté), et le programme entier porte `confirm=` s'il est
-destructif. Les balises <LienSample id="…" /> des pages doivent désigner un
+annexe est accepté, comme ceux d'une bibliothèque que le package.json du dossier
+déclare et que le bouton installe), et le programme entier porte `confirm=` s'il est
+destructif. Le plugin refuse un package.json qui n'a pas la forme attendue, et un
+programme qui importe une de ces bibliothèques sans la déclarer, ou l'inverse ;
+l'accord est revérifié ici par ast. Les balises <LienSample id="…" /> des pages doivent désigner un
 dossier examples/<id> de ce dépôt.
 
 Avec --non-listes, le script ne vérifie pas les pages : il écrit les exemples de
@@ -77,22 +80,22 @@ def blocs_publies(pages, racine):
     return json.loads(sortie.stdout)
 
 
+def modules_du_driver(dossier):
+    """Noms importables d'un driver lib/<driver>/ ; à défaut, le nom du dossier (comme le plugin)."""
+    dossier = Path(dossier)
+    entrees = list(dossier.iterdir()) if dossier.is_dir() else []
+    noms = {e.name for e in entrees if e.is_dir() and (e / "__init__.py").exists()} | {
+        e.stem for e in entrees if e.is_file() and e.suffix == ".py" and e.name != "manifest.py"
+    }
+    return noms or {dossier.name.replace("-", "_")}
+
+
 def modules_non_geles(lib):
     """Noms importables des drivers marqués .not-frozen (comme le plugin)."""
     modules = set()
     for driver in sorted(Path(lib).iterdir()):
-        if not driver.is_dir() or not (driver / ".not-frozen").exists():
-            continue
-        noms = [
-            e.name
-            for e in driver.iterdir()
-            if e.is_dir() and (e / "__init__.py").exists()
-        ] + [
-            e.stem
-            for e in driver.iterdir()
-            if e.is_file() and e.suffix == ".py" and e.name != "manifest.py"
-        ]
-        modules.update(noms or [driver.name.replace("-", "_")])
+        if driver.is_dir() and (driver / ".not-frozen").exists():
+            modules |= modules_du_driver(driver)
     return modules
 
 
@@ -282,8 +285,16 @@ def verifier(pages, racine, non_geles, destructifs, executables=None):
                 except SyntaxError as e:
                     erreurs.append(f"{ou} : annexe {nom} : erreur de syntaxe Python ligne {e.lineno} : {e.msg}")
         fournis = {Path(nom).stem for nom in annexes}
+        # Bibliothèques que le bouton installe : leurs modules seront sur la carte.
+        installes = set()
+        importes = set().union(*(modules_importes(a) for a in (arbre, *annexes.values()))) - fournis
+        for bibliotheque in bloc["dependances"]:
+            modules = modules_du_driver(Path(racine) / DOSSIER_LIB / bibliotheque)
+            installes |= modules
+            if not modules & importes:
+                erreurs.append(f"{ou} : bibliothèque {bibliotheque} déclarée mais jamais importée")
         for nom, source in [("", arbre), *annexes.items()]:
-            non_gele = sorted((modules_importes(source) & non_geles) - fournis)
+            non_gele = sorted((modules_importes(source) & non_geles) - fournis - installes)
             if non_gele:
                 de = f"annexe {nom} d'un bloc" if nom else "bloc"
                 conseil = "ajouter `norun`" if sample else "retirer `run`"

@@ -8,9 +8,9 @@ description: 'Le module Jacdac Slider sur la carte STeaMi en MicroPython : lire 
 
 # Curseur
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.
 
 :::
 
@@ -20,7 +20,7 @@ Le module Slider du kit Jacdac A de KittenBot est un curseur qui glisse d'un bou
 
 Ce programme règle le bleu de l'[anneau de LED](./anneau.md) avec le curseur : à un bout l'anneau est éteint, à l'autre il est bleu vif. Débrancher le curseur éteint l'anneau.
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-curseur/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-curseur/main.py
 
 ```
 

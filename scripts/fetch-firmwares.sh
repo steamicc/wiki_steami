@@ -2,6 +2,8 @@
 # Récupère les firmwares et la pile radio épinglés servis par le wiki :
 #   - MicroPython (release micropython-steami-lib, micropython.json)
 #     -> static/micropython/{firmware.bin,index.json}
+#   - bibliothèques absentes du firmware (même release, plugins/bibliotheques.js)
+#     -> static/micropython/lib/{index.json,<bibliothèque>/*.mpy}
 #   - DAPLink (release steamicc/DAPLink, daplink.json)
 #     -> static/daplink/{firmware.bin,firmware.json} (format du Codespace)
 #   - pile radio BLE (release steamicc/DapLink-EasyFlash, pile-radio.json)
@@ -13,15 +15,18 @@
 # échangée par renommage. Une erreur ne remplace donc jamais l'existant.
 #
 # Rien n'est téléchargé quand le firmware est déjà là pour la version épinglée
-# (sha256 du .bin égal à celui épinglé). FORCER_FIRMWARES=1 force le
+# (sha256 du .bin égal à celui épinglé ; pour les bibliothèques, sha256 de
+# chaque fichier égal à celui de leur index). FORCER_FIRMWARES=1 force le
 # téléchargement. FIRMWARES_URL_BASE (défaut https://github.com) remplace
-# l'hôte des releases, PILE_RADIO_URL_BASE (défaut
-# https://raw.githubusercontent.com) celui de la pile radio, pour les tests.
+# l'hôte des releases, PILE_RADIO_URL_BASE et BIBLIOTHEQUES_URL_BASE (défaut
+# https://raw.githubusercontent.com) ceux de la pile radio et des package.json
+# des bibliothèques, pour les tests.
 
 set -euo pipefail
 
 BASE="${FIRMWARES_URL_BASE:-https://github.com}"
 PILE_BASE="${PILE_RADIO_URL_BASE:-https://raw.githubusercontent.com}"
+BIB_BASE="${BIBLIOTHEQUES_URL_BASE:-https://raw.githubusercontent.com}"
 FORCE="${FORCER_FIRMWARES:-0}"
 
 mkdir -p .external static
@@ -59,21 +64,75 @@ installer() {
 }
 
 # --- MicroPython ---
+# Le firmware et les bibliothèques sont compilés ensemble (même release) et le
+# dossier est échangé d'un bloc : jamais les bibliothèques d'un autre firmware.
 MPY_VERSION=$(node -p "require('./micropython.json').version")
 MPY_SHA=$(node -p "require('./micropython.json').sha256")
 MPY_DEST="static/micropython"
+MPY_RELEASE="${BASE}/steamicc/micropython-steami-lib/releases/download/${MPY_VERSION}"
+BIB_OUTIL="scripts/bibliotheques-micropython.mjs"
+
+bibliotheques_a_jour() {
+  [ "$FORCE" != "1" ] && node "$BIB_OUTIL" a-jour "$MPY_DEST/lib" "$MPY_VERSION"
+}
+
+# recuperer QUOI URL SORTIE : téléchargement sans empreinte épinglée ; le
+# contenu est contrôlé par $BIB_OUTIL.
+recuperer() {
+  if ! curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$3" "$2"; then
+    echo "Erreur : $1 introuvable ($2)" >&2
+    exit 1
+  fi
+}
+
+# preparer_bibliotheques STAGE : noms des fichiers lus dans le package.json de
+# chaque bibliothèque au tag épinglé, empreintes dans le SHA256SUMS de la
+# release, accepté seulement s'il porte le sha256 épinglé du firmware.
+preparer_bibliotheques() {
+  local stage="$1" dl="$TMP/bib" nom sha fichier
+  mkdir -p "$dl" "$stage"
+  echo "Téléchargement des bibliothèques MicroPython ${MPY_VERSION}..."
+  recuperer "SHA256SUMS de MicroPython ${MPY_VERSION}" "$MPY_RELEASE/SHA256SUMS" "$dl/SHA256SUMS"
+  node "$BIB_OUTIL" noms > "$dl/noms"
+  while read -r nom; do
+    recuperer "package.json de la bibliothèque ${nom}" \
+      "${BIB_BASE}/steamicc/micropython-steami-lib/${MPY_VERSION}/lib/${nom}/package.json" \
+      "$dl/package.json"
+    node "$BIB_OUTIL" liste "$dl/package.json" "$dl/SHA256SUMS" "$MPY_VERSION" "$MPY_SHA" > "$dl/liste"
+    mkdir "$stage/$nom"
+    while read -r sha fichier; do
+      recuperer "fichier ${fichier} de la bibliothèque ${nom}" "$MPY_RELEASE/$fichier" "$stage/$nom/$fichier"
+      if ! echo "${sha}  ${stage}/${nom}/${fichier}" | sha256sum -c --status -; then
+        echo "Erreur : sha256 de ${fichier} (bibliothèque ${nom}) différent de celui de SHA256SUMS" >&2
+        exit 1
+      fi
+    done < "$dl/liste"
+  done < "$dl/noms"
+  node "$BIB_OUTIL" index "$stage" "$MPY_VERSION"
+}
 
 if firmware_a_jour "$MPY_DEST" "$MPY_SHA" index.json; then
+  MPY_PRESENT=1
   echo "Firmware MicroPython ${MPY_VERSION} déjà présent dans $MPY_DEST (FORCER_FIRMWARES=1 pour le retélécharger)"
 else
+  MPY_PRESENT=0
+fi
+if [ "$MPY_PRESENT" = 1 ] && bibliotheques_a_jour; then
+  echo "Bibliothèques MicroPython ${MPY_VERSION} déjà présentes dans $MPY_DEST/lib (FORCER_FIRMWARES=1 pour les retélécharger)"
+else
   mkdir -p "$TMP/mpy"
-  telecharger "MicroPython ${MPY_VERSION}" \
-    "${BASE}/steamicc/micropython-steami-lib/releases/download/${MPY_VERSION}/steami-micropython-firmware-${MPY_VERSION}.bin" \
-    "$MPY_SHA" micropython.json "$TMP/mpy/firmware.bin"
-  printf '{"version": "%s", "taille": %s, "sha256": "%s"}\n' \
-    "$MPY_VERSION" "$(stat -c %s "$TMP/mpy/firmware.bin")" "$MPY_SHA" > "$TMP/mpy/index.json"
+  if [ "$MPY_PRESENT" = 1 ]; then
+    cp "$MPY_DEST/firmware.bin" "$MPY_DEST/index.json" "$TMP/mpy/"
+  else
+    telecharger "MicroPython ${MPY_VERSION}" \
+      "$MPY_RELEASE/steami-micropython-firmware-${MPY_VERSION}.bin" \
+      "$MPY_SHA" micropython.json "$TMP/mpy/firmware.bin"
+    printf '{"version": "%s", "taille": %s, "sha256": "%s"}\n' \
+      "$MPY_VERSION" "$(stat -c %s "$TMP/mpy/firmware.bin")" "$MPY_SHA" > "$TMP/mpy/index.json"
+  fi
+  preparer_bibliotheques "$TMP/mpy/lib"
   installer "$MPY_DEST" "$TMP/mpy"
-  echo "Firmware MicroPython ${MPY_VERSION} prêt dans $MPY_DEST"
+  echo "Firmware et bibliothèques MicroPython ${MPY_VERSION} prêts dans $MPY_DEST"
 fi
 
 # --- DAPLink ---

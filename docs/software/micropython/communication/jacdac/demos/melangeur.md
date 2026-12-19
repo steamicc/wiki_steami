@@ -8,9 +8,9 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : doser le rouge, 
 
 # Mélangeur de couleurs
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.
 
 :::
 
@@ -28,7 +28,7 @@ Au démarrage, l'écran demande de bouger le curseur du rouge, puis celui du ver
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-melangeur/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-melangeur/main.py
 
 ```
 
