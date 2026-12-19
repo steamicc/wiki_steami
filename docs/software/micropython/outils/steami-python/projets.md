@@ -26,13 +26,13 @@ Enregistrer le projet dans un fichier avec **Enregistrer**, ou le garder sous fo
 
 ## Les fichiers du projet
 
-![Le panneau Fichiers : le projet contient main.py, capteurs.py et reglages.json ; capteurs.py est ouvert dans le code, avec ses onglets au-dessus](/img/software/steami-python/fichiers.png)
+![Le panneau Fichiers : le projet contient main.py, capteurs.py et reglages.json ; capteurs.py est ouvert dans le code, et son menu « … » propose Renommer et Supprimer](/img/software/steami-python/fichiers.png)
 
 Dans l'onglet **Fichiers** :
 
 - **+ Fichier** ajoute un fichier, qui s'ouvre aussitôt ;
 - un clic sur un nom, ou sur son onglet au-dessus du code, ouvre le fichier ;
-- **Renommer** et **Supprimer** agissent sur un fichier. `main.py` ne peut être ni renommé ni supprimé.
+- le bouton **…**, à droite d'un nom, permet de **Renommer** ou de **Supprimer** le fichier. `main.py` n'en a pas : il ne peut être ni renommé ni supprimé.
 
 Un module du projet s'utilise avec `import`, sans l'extension. Ici, `main.py` contient `from capteurs import temperature`, qui prend la fonction `temperature()` dans `capteurs.py`.
 

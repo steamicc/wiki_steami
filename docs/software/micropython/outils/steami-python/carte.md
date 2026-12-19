@@ -69,9 +69,9 @@ Le bouton indique la version installée, celle que suit l'éditeur. Une ligne so
 
 ## Les fichiers de la carte
 
-La section **Sur la carte · /flash**, sous les fichiers du projet, montre ce que la carte garde. Cliquer sur **Lire les fichiers** : la lecture arrête le programme en cours.
+La section **Sur la carte · /flash**, sous les fichiers du projet, montre ce que la carte garde. Cliquer sur **Lire les fichiers** : la lecture arrête le programme en cours. Le bouton **…** d'un fichier ouvre le menu **Télécharger**, **Supprimer**.
 
-<img src="/img/software/steami-python/fichiers-carte.png" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, leur taille, et pour chacun les actions Ouvrir, Télécharger et Supprimer" width="282" />
+<img src="/img/software/steami-python/fichiers-carte.png" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, leur taille, et pour chacun le bouton Ouvrir et un menu « … » qui propose Télécharger et Supprimer ; en bas, le bouton Tout télécharger" width="282" />
 
 | Action               | Ce qu'elle fait                                                                     |
 | -------------------- | ----------------------------------------------------------------------------------- |
