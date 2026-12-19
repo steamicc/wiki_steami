@@ -30,7 +30,7 @@ Enregistrer le projet dans un fichier avec **Enregistrer**, ou le garder sous fo
 
 Dans l'onglet **Fichiers** :
 
-- **+ Fichier** ajoute un fichier, qui s'ouvre aussitôt ;
+- l'icône **+**, en face de **Projet**, ajoute un fichier, qui s'ouvre aussitôt ;
 - un clic sur un nom, ou sur son onglet au-dessus du code, ouvre le fichier ;
 - le bouton **…**, à droite d'un nom, permet de **Renommer** ou de **Supprimer** le fichier. `main.py` n'en a pas : il ne peut être ni renommé ni supprimé.
 

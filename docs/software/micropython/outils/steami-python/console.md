@@ -14,7 +14,7 @@ import TOCInline from '@theme/TOCInline';
 
 L'onglet **Console**, sous le code, affiche ce que le programme écrit avec `print()`. Il suit la dernière ligne. Remonter dans le texte met l'affichage en pause ; revenir en bas le relance.
 
-Seules les 2 000 dernières lignes restent : un programme qui affiche sans pause dans une boucle chasse vite les premières. **Effacer** vide la console sans arrêter le programme.
+Seules les 2 000 dernières lignes restent : un programme qui affiche sans pause dans une boucle chasse vite les premières. La corbeille, à droite des onglets, vide la console sans arrêter le programme.
 
 ## Taper une commande
 

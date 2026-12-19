@@ -16,16 +16,18 @@ import TOCInline from '@theme/TOCInline';
 
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données.
 2. Fermer Thonny, `mpremote` et les autres pages qui utilisent la carte : un seul programme à la fois peut lui parler.
-3. Cliquer sur **Connecter la carte**, dans le panneau de droite, ou directement sur **Essayer**, qui la connecte aussi.
+3. Cliquer sur l'état de la carte, en haut à droite, puis sur **Connecter la carte**. Cliquer directement sur **Essayer** la connecte aussi.
 4. Dans la fenêtre du navigateur, choisir la carte, puis cliquer sur **Connexion** (voir [la capture du premier essai](../../premier-essai.md)).
 
-L'état affiché en haut de la page passe à **Carte connectée**. **Déconnecter** libère la carte pour un autre outil.
+![Le haut de la page : un clic sur l'état « Carte non connectée » ouvre une boîte avec le bouton Connecter la carte](/img/software/steami-python/connexion.png)
+
+L'état passe à **Carte connectée**. Dans la même boîte, **Déconnecter** libère la carte pour un autre outil.
 
 ## Essayer ou envoyer
 
 Deux boutons lancent le programme, avec une différence importante :
 
-|                                  | **Essayer**                                   | **Envoyer sur la carte**                                         |
+|                                  | **Essayer**                                   | **Envoyer**                                                      |
 | -------------------------------- | --------------------------------------------- | ---------------------------------------------------------------- |
 | Où va le programme               | en mémoire, pour un essai                     | dans les fichiers de la carte (`/flash`)                         |
 | Après un redémarrage de la carte | il a disparu                                  | il démarre tout seul, même sans ordinateur                       |
@@ -36,21 +38,21 @@ Deux boutons lancent le programme, avec une différence importante :
 
 **Essayer** lance `main.py` avec les autres fichiers du projet. Ce que le programme affiche avec `print()` apparaît dans la [console](./console.md). Un programme déjà en cours est arrêté avant.
 
-**Arrêter** interrompt le programme, comme Ctrl-C.
+**Arrêter**, le carré à côté d'**Essayer**, interrompt le programme, comme Ctrl-C.
 
-Un programme essayé peut tout de même écrire dans les fichiers de la carte, s'il le demande. Quand le projet contient un fichier `.txt`, `.json` ou `.csv`, le programme lit et écrit ses fichiers **en mémoire** : un fichier de mesures créé ainsi disparaît au redémarrage. Pour le garder, utiliser **Envoyer sur la carte**.
+Un programme essayé peut tout de même écrire dans les fichiers de la carte, s'il le demande. Quand le projet contient un fichier `.txt`, `.json` ou `.csv`, le programme lit et écrit ses fichiers **en mémoire** : un fichier de mesures créé ainsi disparaît au redémarrage. Pour le garder, utiliser **Envoyer**.
 
 Les fichiers autres que `main.py` passent par un petit disque en mémoire. S'ils n'y tiennent pas, l'éditeur le signale : réduire le projet, ou l'envoyer sur la carte.
 
 ## La bibliothèque Jacdac {#bibliotheques}
 
-Les modules de la carte sont déjà dans MicroPython, sauf la bibliothèque `jacdac`. Quand le programme l'importe, **Essayer** et **Envoyer sur la carte** l'installent d'abord dans `/flash/lib`, ou la mettent à jour. Le message « Installation de jacdac… » s'affiche pendant la copie.
+Les modules de la carte sont déjà dans MicroPython, sauf la bibliothèque `jacdac`. Quand le programme l'importe, **Essayer** et **Envoyer** l'installent d'abord dans `/flash/lib`, ou la mettent à jour. Le message « Installation de jacdac… » s'affiche pendant la copie.
 
 Elle reste ensuite sur la carte : les essais suivants démarrent sans attendre. L'ordinateur doit être connecté à internet pour l'installer.
 
 ## Envoyer sur la carte
 
-**Envoyer sur la carte** copie tous les fichiers du projet dans `/flash`, `main.py` en dernier, puis redémarre la carte, qui lance le programme. La console continue d'afficher sa sortie.
+**Envoyer** copie tous les fichiers du projet dans `/flash`, `main.py` en dernier, puis redémarre la carte, qui lance le programme. La console continue d'afficher sa sortie.
 
 Les fichiers de la carte qui ne font pas partie du projet ne sont pas touchés. Quand l'envoi remplacerait un fichier que ce projet n'a pas lui-même envoyé, l'éditeur demande quoi faire :
 
@@ -62,7 +64,7 @@ Ne pas débrancher la carte pendant l'envoi. Si cela arrive, la rebrancher et en
 
 ## Installer ou mettre à jour MicroPython
 
-Quand la carte n'a pas MicroPython, ou une version plus ancienne que celle de l'éditeur, **Essayer** et **Envoyer sur la carte** proposent de l'installer :
+Quand la carte n'a pas MicroPython, ou une version plus ancienne que celle de l'éditeur, **Essayer** et **Envoyer** proposent de l'installer :
 
 ![La fenêtre Installer MicroPython : la carte ne semble pas avoir MicroPython, l'installation dure moins d'une minute, elle efface tout ce que contient la carte ; boutons Annuler et Installer MicroPython](/img/software/steami-python/installation.png)
 
@@ -77,17 +79,17 @@ Le bouton indique la version installée, celle que suit l'éditeur. Une ligne so
 
 ## Les fichiers de la carte
 
-La section **Sur la carte · /flash**, sous les fichiers du projet, montre ce que la carte garde. Cliquer sur **Lire les fichiers** : la lecture arrête le programme en cours. Le bouton **…** d'un fichier ouvre le menu **Télécharger**, **Supprimer**.
+La section **Sur la carte · /flash**, sous les fichiers du projet, montre ce que la carte garde. Cliquer sur **Lire les fichiers** : la lecture arrête le programme en cours.
 
-<img src="/img/software/steami-python/fichiers-carte.png" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, leur taille, et pour chacun le bouton Ouvrir et un menu « … » qui propose Télécharger et Supprimer ; en bas, le bouton Tout télécharger" width="282" />
+<img src="/img/software/steami-python/fichiers-carte.png" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, leur taille, et pour chacun un menu « … » qui propose Télécharger et Supprimer ; en bas, le bouton Tout télécharger" width="218" />
 
-| Action               | Ce qu'elle fait                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------- |
-| **Ouvrir**           | ouvre le fichier dans un **nouveau projet**, dont le nom finit par « (carte) »      |
-| **Télécharger**      | copie le fichier sur l'ordinateur, par exemple des mesures à ouvrir dans un tableur |
-| **Supprimer**        | supprime le fichier de la carte, après confirmation                                 |
-| **Tout télécharger** | copie tous les fichiers dans une archive `.zip`                                     |
-| **Actualiser**       | relit la liste, par exemple après un programme qui a écrit un fichier               |
+| Action                           | Ce qu'elle fait                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| Clic sur le nom                  | ouvre le fichier dans un **nouveau projet**, dont le nom finit par « (carte) »      |
+| Menu **…**, **Télécharger**      | copie le fichier sur l'ordinateur, par exemple des mesures à ouvrir dans un tableur |
+| Menu **…**, **Supprimer**        | supprime le fichier de la carte, après confirmation                                 |
+| **Tout télécharger**             | copie tous les fichiers dans une archive `.zip`                                     |
+| **Actualiser** (la flèche ronde) | relit la liste, par exemple après un programme qui a écrit un fichier               |
 
 Laisser `boot.py` en place : il fait partie du démarrage de MicroPython.
 

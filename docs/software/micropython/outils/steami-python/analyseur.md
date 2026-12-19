@@ -34,9 +34,13 @@ Aucun montage n'est nécessaire : la broche **P5** est reliée au bouton A de la
 4. Dans **Déclenchement**, choisir **P5 passe à 0**.
 5. Cliquer sur **Capturer**, puis appuyer brièvement sur le bouton A dans les 10 secondes.
 
-Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec **+**, plusieurs passages rapides entre 0 et 1 sont parfois visibles : ce sont les **rebonds** du bouton, dont les contacts se touchent plusieurs fois avant de se stabiliser.
+![L'onglet Analyseur logique avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.png)
+
+Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, plusieurs passages rapides entre 0 et 1 sont parfois visibles : ce sont les **rebonds** du bouton, dont les contacts se touchent plusieurs fois avant de se stabiliser.
 
 ## Les réglages
+
+Après une capture, les réglages se replient derrière un bouton qui les résume, à côté de **Capturer** : cliquer dessus pour les changer.
 
 - **Broches à observer** : jusqu'à quatre parmi P1, P3, P4, P5, P7, P8, P10 et P11, sur le [connecteur de la carte](../../../../hardware/main-components/connectors/edge-connector.md). P5 et P11 sont aussi les boutons A et B.
 - **Fréquence** : le nombre de lectures par seconde. La prendre au moins dix fois plus grande que celle du signal : 100 kHz pour un signal de 10 kHz au plus.
@@ -54,17 +58,17 @@ Pendant la capture, les broches cochées servent d'entrées : un signal à obser
 
 ## Lire et mesurer
 
-![Une capture de P1 et P3 à 100 kHz : les réglages, le rappel des 3,3 V, puis les chronogrammes des deux broches ; les repères A et B, placés sur deux montées de P1, donnent 1,000 ms, soit 1,00 kHz si c'est une période, et P1 à 1 pendant 25 % du temps](/img/software/steami-python/analyseur.png)
+![Une capture de P1 et P3 à 100 kHz : le bouton qui résume les réglages, Capturer et les outils, puis les chronogrammes des deux broches ; les repères A et B, placés sur deux montées de P1, donnent 1,000 ms, soit 1,00 kHz si c'est une période, et P1 à 1 pendant 25 % du temps](/img/software/steami-python/analyseur.png)
 
 Chaque broche a son **chronogramme** : la ligne est en haut quand la broche vaut 1, en bas quand elle vaut 0.
 
-- **+** et **−** agrandissent ou réduisent, **Tout voir** revient à la capture entière.
+- Les loupes **+** et **−** agrandissent ou réduisent ; **Tout voir**, la double flèche, revient à la capture entière.
 - Un clic sur un chronogramme place le repère **A**, Maj+clic le repère **B**. Au clavier, les flèches déplacent le repère sélectionné.
 - Sous les chronogrammes s'affichent le temps entre A et B, la fréquence si cet intervalle est une période, et la part du temps que chaque broche passe à 1.
 
 Sur la capture, A et B sont placés sur deux montées successives de P1 : le signal dure 1 ms, soit 1 kHz, et reste à 1 pendant 25 % du temps. C'est le **rapport cyclique** d'un signal PWM.
 
-**Télécharger (CSV)** enregistre la capture pour un tableur : une colonne `temps (ms)`, puis une colonne par broche.
+**Télécharger la capture (CSV)** enregistre la capture pour un tableur : une colonne `temps (ms)`, puis une colonne par broche.
 
 ## Quand la capture n'aboutit pas
 

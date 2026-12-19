@@ -29,7 +29,7 @@ L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | L'exemple est réservé à une ou deux révisions      | Ne le lancer que sur la carte indiquée (voir [Révisions de la carte](../../../../hardware/revisions.md)) |
 | Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                      |
-| Essai direct impossible : fichiers trop volumineux | L'ouvrir dans un nouveau projet, puis utiliser [Envoyer sur la carte](./carte.md#envoyer-sur-la-carte)   |
+| Essai direct impossible : fichiers trop volumineux | L'ouvrir dans un nouveau projet, puis cliquer sur [Envoyer](./carte.md#envoyer-sur-la-carte)             |
 
 Les exemples Jacdac se lancent comme les autres : l'éditeur [installe la bibliothèque](./carte.md#bibliotheques) sur la carte.
 
