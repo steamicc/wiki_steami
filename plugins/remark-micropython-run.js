@@ -26,6 +26,11 @@
  *                                                 du dossier (plugins/bibliotheques.js), que
  *                                                 le bouton installe ; refus si ce ne sont pas
  *                                                 celles que le programme importe
+ *
+ * Les autres blocs qui ont le bouton reçoivent l'attribut projet= : le même lien ouvre
+ * le programme et ses annexes dans un nouveau projet, nommé d'après la section de la page
+ * (plugins/projet-editeur.js) ; pas de lien si le programme est trop long.
+ *
  *   ```python run confirm="Efface la flash"    → demande « Lancer quand même »
  *   ```python run files=.external/a.py,.external/b/c.py
  *                                               → fichiers déposés avant le lancement
@@ -38,6 +43,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file');
+const { encoderProjet } = require('./projet-editeur');
 const { BIBLIOTHEQUES, dependancesDeclarees } = require('./bibliotheques');
 
 const NOM = 'remark-micropython-run';
@@ -275,6 +281,15 @@ function cheminPage(file, racine) {
   return base.split(path.sep).join('/');
 }
 
+/** Texte d'un titre, sans son identifiant `{#...}`. */
+function texteTitre(noeud) {
+  const texte = (n) => n.value ?? (n.children ?? []).map(texte).join('');
+  return texte(noeud)
+    .replace(/\{#[^}]*\}\s*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function attribut(name, value) {
   return { type: 'mdxJsxAttribute', name, value };
 }
@@ -285,6 +300,7 @@ function remarkMicropythonRun() {
     const page = cheminPage(file, racine);
     let rang = 0;
     let nonGeles;
+    let section = '';
 
     const traiter = (noeud) => {
       rang += 1;
@@ -327,7 +343,13 @@ function remarkMicropythonRun() {
       } else if (meta.files && meta.files.length > 0) {
         fichiers = lireFichiersAnnexes(meta.files, racine);
       }
-      if (programmeSample) attributs.push(attribut('exemple', idExemple(source)));
+      if (programmeSample) {
+        attributs.push(attribut('exemple', idExemple(source)));
+      } else {
+        const nom = section || path.basename(page, path.extname(page));
+        const projet = encoderProjet(nom, noeud.value, fichiers);
+        if (projet) attributs.push(attribut('projet', projet));
+      }
       if (fichiers.length > 0) attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
       if (dependances.length > 0) {
         attributs.push(attribut('dependances', JSON.stringify(dependances)));
@@ -345,6 +367,7 @@ function remarkMicropythonRun() {
       if (!parent.children) return;
       for (let i = 0; i < parent.children.length; i += 1) {
         const enfant = parent.children[i];
+        if (enfant.type === 'heading') section = texteTitre(enfant);
         if (enfant.type === 'code') {
           const composant = traiter(enfant);
           if (composant) {

@@ -10,6 +10,7 @@ import {
   annexesPourVittascience,
   dependancesPour,
   lienEditeur,
+  lienProjet,
   lienVittascience,
   lireDependances,
   modeVittascience,
@@ -105,6 +106,10 @@ test('lienEditeur : ouvre l’aperçu de l’exemple dans python.steami.cc', () 
   const url = new URL(lienEditeur('capteurs/pression-hpa'));
   assert.equal(url.origin, 'https://python.steami.cc');
   assert.equal(url.searchParams.get('exemple'), 'capteurs/pression-hpa');
+});
+
+test('lienProjet : le projet reste dans le fragment de l’adresse', () => {
+  assert.equal(lienProjet('q1YqU7Iy'), 'https://python.steami.cc/#projet=q1YqU7Iy');
 });
 
 test('lienEditeur : un identifiant mal formé lève une erreur', () => {

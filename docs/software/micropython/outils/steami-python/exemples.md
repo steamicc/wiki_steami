@@ -35,7 +35,9 @@ Les exemples Jacdac se lancent comme les autres : l'éditeur [installe la biblio
 
 ## Depuis une page du wiki
 
-Sous les programmes du wiki qui viennent de ce dépôt, le lien **Ouvrir dans STeaMi Python** ouvre directement l'aperçu de l'exemple. Cette adresse peut aussi se donner à une classe : elle a la forme `https://python.steami.cc/?exemple=ecran/montre`, avec le dossier de l'exemple à la fin.
+Dans le wiki, le lien **Ouvrir dans STeaMi Python** accompagne les programmes qui ont le bouton **Essayer sur la carte**. Pour un programme de ce dépôt, il ouvre l'aperçu de l'exemple ; pour les autres, il crée un projet qui contient le programme.
+
+L'adresse d'un exemple peut aussi se donner à une classe : elle a la forme `https://python.steami.cc/?exemple=ecran/montre`, avec le dossier de l'exemple à la fin.
 
 ## Voir aussi
 
