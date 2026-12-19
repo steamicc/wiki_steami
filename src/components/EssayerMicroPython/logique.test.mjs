@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {
   URL_VITTASCIENCE,
   annexesPourVittascience,
+  lienEditeur,
   lienVittascience,
   modeVittascience,
 } from './logique.mjs';
@@ -92,4 +93,19 @@ test('modeVittascience : éditeur de code par défaut, éditeur de blocs avec «
     mode: 'blocks',
     libelle: 'Ouvrir dans Vittascience',
   });
+});
+
+// --- Éditeur en ligne --------------------------------------------------------
+
+test('lienEditeur : ouvre l’aperçu de l’exemple dans python.steami.cc', () => {
+  assert.equal(lienEditeur('ecran/montre'), 'https://python.steami.cc/?exemple=ecran/montre');
+  const url = new URL(lienEditeur('capteurs/pression-hpa'));
+  assert.equal(url.origin, 'https://python.steami.cc');
+  assert.equal(url.searchParams.get('exemple'), 'capteurs/pression-hpa');
+});
+
+test('lienEditeur : un identifiant mal formé lève une erreur', () => {
+  for (const id of ['', 'ecran', 'Ecran/montre', 'ecran/a/b', 'ecran/x&y', '../x/y']) {
+    assert.throws(() => lienEditeur(id), /identifiant/, id);
+  }
 });

@@ -50,3 +50,19 @@ export function modeVittascience(vittascience) {
     ? { mode: 'blocks', libelle: 'Ouvrir dans Vittascience' }
     : { mode: 'code', libelle: 'Tester sur Vittascience' };
 }
+
+// --- Éditeur en ligne --------------------------------------------------------
+
+// Éditeur MicroPython du wiki : ?exemple=<page>/<exemple> ouvre l'aperçu d'un exemple du
+// sample (« Exemple introuvable » si le catalogue de l'éditeur ne le connaît pas encore).
+const URL_EDITEUR = 'https://python.steami.cc/';
+const ID_EXEMPLE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function lienEditeur(id) {
+  if (typeof id !== 'string' || !ID_EXEMPLE.test(id)) {
+    throw new Error(
+      `lienEditeur : identifiant d'exemple mal formé (${id}), attendu <page>/<exemple>`,
+    );
+  }
+  return `${URL_EDITEUR}?exemple=${id}`;
+}
