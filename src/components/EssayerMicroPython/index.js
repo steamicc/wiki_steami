@@ -97,7 +97,7 @@ function SansWebUSB() {
 // simulateur : utilisable sans carte et sans WebUSB. Les fichiers annexes
 // l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton. En mode
 // blocs (<Blocs>), le lien ouvre l'éditeur de blocs.
-function TesterVittascience({ code, fichiers, vittascience }) {
+function OuvrirVittascience({ code, fichiers, vittascience }) {
   if (!annexesPourVittascience(fichiers)) return null;
   const { mode, libelle } = modeVittascience(vittascience);
   return (
@@ -124,9 +124,9 @@ function OuvrirEditeur({ exemple }) {
       href={lienEditeur(exemple)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Ouvrir dans l'éditeur (nouvel onglet)"
+      aria-label="Ouvrir dans STeaMi Python (nouvel onglet)"
     >
-      Ouvrir dans l'éditeur
+      Ouvrir dans STeaMi Python
     </a>
   );
 }
@@ -336,7 +336,7 @@ function Controles({
           </button>
           <OuvrirEditeur exemple={exemple} />
           {vittascience && (
-            <TesterVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+            <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
           )}
           {actif && peutArreter(etat) && (
             <button
@@ -423,7 +423,7 @@ function Secours({ code, fichiers, vittascience, exemple, children }) {
       <div className={communs.controles}>
         <OuvrirEditeur exemple={exemple} />
         {vittascience && (
-          <TesterVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+          <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
         )}
         <SansWebUSB />
       </div>
@@ -451,10 +451,10 @@ function ControlesOuRenvoi(props) {
 // id : identifiant du bloc dans la page ; code : le programme ; fichiers :
 // JSON des fichiers annexes (facultatif) ; confirmation : ce que le programme
 // modifie durablement (facultatif, demande « Lancer quand même ») ;
-// vittascience : false retire le lien « Tester sur Vittascience » ; 'blocs' le
-// remplace par « Ouvrir dans Vittascience », vers l'éditeur de blocs (<Blocs>) ;
+// vittascience : false retire le lien « Ouvrir dans Vittascience » ; 'blocs'
+// l'ouvre dans l'éditeur de blocs (<Blocs>) ;
 // exemple : `<page>/<exemple>` d'un programme du sample, pour le lien
-// « Ouvrir dans l'éditeur » (facultatif) ;
+// « Ouvrir dans STeaMi Python » (facultatif) ;
 // dependances : JSON des noms des bibliothèques à installer sur la carte avant le
 // programme (facultatif, voir plugins/bibliotheques.js) ; l'interface de
 // Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;

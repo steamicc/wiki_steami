@@ -91,7 +91,7 @@ test('annexesPourVittascience : modules Python à plat seulement', () => {
 });
 
 test('modeVittascience : éditeur de code par défaut, éditeur de blocs avec « blocs »', () => {
-  assert.deepEqual(modeVittascience(true), { mode: 'code', libelle: 'Tester sur Vittascience' });
+  assert.deepEqual(modeVittascience(true), { mode: 'code', libelle: 'Ouvrir dans Vittascience' });
   assert.deepEqual(modeVittascience('blocs'), {
     mode: 'blocks',
     libelle: 'Ouvrir dans Vittascience',

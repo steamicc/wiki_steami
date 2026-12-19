@@ -11,9 +11,9 @@ test('EssayerMicroPython/index.js utilise la session du module', () => {
   assert.doesNotMatch(source, /creerSession\(/);
 });
 
-test('EssayerMicroPython/index.js : lien « Ouvrir dans l’éditeur » dans les deux rendus', () => {
+test('EssayerMicroPython/index.js : lien « Ouvrir dans STeaMi Python » dans les deux rendus', () => {
   const source = readFileSync(new URL('./index.js', import.meta.url), 'utf8');
-  assert.match(source, /Ouvrir dans l'éditeur/);
+  assert.match(source, /Ouvrir dans STeaMi Python/);
   assert.match(source, /lienEditeur\(/);
   // Barre de commandes (WebUSB) et rendu de secours (sans WebUSB, rendu serveur).
   assert.equal((source.match(/<OuvrirEditeur /g) || []).length, 2);
