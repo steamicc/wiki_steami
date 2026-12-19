@@ -82,6 +82,8 @@ const config = {
     './plugins/croquis-ble',
     // Manifeste et code des programmes en blocs (static/blocs/), pour <Blocs>.
     './plugins/blocs',
+    // Bibliothèques MicroPython que le bouton « Essayer » installe, pour <EssayerMicroPython>.
+    './plugins/bibliotheques',
     // Sondes MicroPython et Arduino pour le composant <EcouteurRadio>.
     './plugins/sonde-ecouteur',
   ],

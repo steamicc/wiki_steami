@@ -8,9 +8,9 @@ description: 'Deux boutons, deux curseurs ou deux anneaux Jacdac sur la carte ST
 
 # Plusieurs modules du même type
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.
 
 :::
 
@@ -26,7 +26,7 @@ Un objet garde son module tant que celui-ci répond.
 
 `choose()` attache l'objet au module que l'élève touche. Ce programme demande d'appuyer sur le bouton de gauche, puis sur celui de droite, puis écrit `gauche` ou `droite` à chaque appui :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-deux-boutons/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-deux-boutons/main.py
 
 ```
 

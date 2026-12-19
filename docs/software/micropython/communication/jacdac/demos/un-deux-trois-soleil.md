@@ -8,9 +8,9 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : le jeu de la cou
 
 # 1, 2, 3, soleil
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.
 
 :::
 
@@ -23,7 +23,7 @@ Le jeu de la cour de récréation, avec une molette. Quand l'anneau de LED est v
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-un-deux-trois-soleil/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-un-deux-trois-soleil/main.py
 
 ```
 

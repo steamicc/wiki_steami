@@ -8,9 +8,9 @@ description: 'Le module Jacdac RGB Ring sur la carte STeaMi en MicroPython : cou
 
 # Anneau de LED
 
-:::info Bibliothèque à installer
+:::info Bibliothèque installée par le bouton
 
-Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](./index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.
 
 :::
 
@@ -20,7 +20,7 @@ Le module RGB Ring du kit Jacdac A de KittenBot est un anneau de LED de couleur.
 
 Ce programme allume l'anneau en rouge, en vert puis en bleu, une seconde chacun, puis en jaune pixel par pixel, et l'éteint :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-anneau/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-anneau/main.py
 
 ```
 
@@ -38,7 +38,7 @@ Une couleur est un tuple `(r, g, b)` : `(255, 0, 0)` est le rouge, `(255, 255, 0
 
 Ce programme rend l'anneau d'autant plus bleu que le [capteur de lumière](./lumiere.md) reçoit de lumière. `light_level()` donne un pourcentage, que `* 255 / 100` convertit en composante bleue :
 
-```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere-anneau/main.py norun
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-lumiere-anneau/main.py
 
 ```
 

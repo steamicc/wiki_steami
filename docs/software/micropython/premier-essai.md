@@ -92,8 +92,9 @@ Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton *
 
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](./outils/getting-started.md#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels. Dans la version suivie par le wiki, tous les drivers de la bibliothèque sont dans le firmware ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](./outils/getting-started.md#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels ;
 - les programmes des [Activités](./activites/index.md), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
+- les programmes des modules [Jacdac](./communication/jacdac/index.md), du même dépôt, avec la bibliothèque `jacdac` que le bouton installe ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs.
 
 Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions du REPL (lignes qui commencent par `>>>`) et les commandes à taper dans un terminal n'ont pas de bouton.
@@ -103,6 +104,8 @@ Les extraits de code (quelques lignes qui ne tournent pas seules), les sessions 
 Le programme tourne dans la mémoire vive (RAM) de la carte, sans être enregistré : il disparaît quand la carte redémarre. Le `main.py` de la carte et les fichiers qu'elle contient ne sont pas touchés : au prochain démarrage, la carte exécute de nouveau son propre `main.py`.
 
 Certains programmes ont besoin de fichiers annexes, par exemple un module d'aide (`servo.py`, `show_lines.py`…) placé à côté de leur `main.py`. Ces fichiers sont écrits dans un disque en RAM (`/ram`), jamais dans la mémoire flash de la carte : ils disparaissent avec le programme.
+
+Les programmes Jacdac font exception : ils ont besoin de la bibliothèque `jacdac`, absente du firmware. Le bouton l'installe la première fois dans le dossier `/flash/lib` de la carte, où elle reste pour les essais suivants (voir [Installer la bibliothèque](./communication/jacdac/index.md#installer)).
 
 **Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.
 
@@ -165,7 +168,7 @@ Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./out
 
 ## Sans Chrome ni Edge
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible (voir [Tester sur Vittascience](./outils/vittascience.md#tester-sur-vittascience)).
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Tester sur Vittascience** reste disponible, sauf sous les programmes Jacdac (voir [Tester sur Vittascience](./outils/vittascience.md#tester-sur-vittascience)).
 
 Sous les programmes des exemples, le lien **Ouvrir dans l'éditeur** ouvre l'exemple dans un nouvel onglet, dans l'éditeur en ligne [STeaMi Python](./outils/steami-python/exemples.md), avec ou sans WebUSB.
 

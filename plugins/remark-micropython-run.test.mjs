@@ -376,6 +376,67 @@ test('sample : dossier absent → erreur invitant au prebuild', () => {
   );
 });
 
+// --- Bibliothèques des programmes du sample ------------------------------------
+
+const DECLARATION = '{ "deps": [["github:steamicc/micropython-steami-lib/lib/jacdac", "latest"]] }';
+
+// Programme activites/bus : { "<fichier>": "<contenu>" } à côté de la bibliothèque jacdac.
+function racineBus(fichiers) {
+  const racine = creerRacine();
+  const contenus = {
+    [`${LIB}/jacdac/.not-frozen`]: '',
+    [`${LIB}/jacdac/jacdac.py`]: '',
+    [`${LIB}/jacdac/jacdac_slider.py`]: '',
+    ...Object.fromEntries(
+      Object.entries(fichiers).map(([nom, contenu]) => [`${SAMPLE}/activites/bus/${nom}`, contenu]),
+    ),
+  };
+  for (const [relatif, contenu] of Object.entries(contenus)) {
+    const absolu = path.join(racine, relatif);
+    fs.mkdirSync(path.dirname(absolu), { recursive: true });
+    fs.writeFileSync(absolu, contenu);
+  }
+  return racine;
+}
+const bus = (fichiers, meta) => transformer(pageSample(racineBus(fichiers), 'activites/bus', meta));
+
+test('sample : la bibliothèque déclarée et importée est posée en attribut dependances=', () => {
+  for (const fichiers of [
+    { 'main.py': 'from jacdac import Slider\n' },
+    { 'main.py': 'import jacdac_slider\n' },
+    { 'main.py': 'import aide\n', 'aide.py': 'import jacdac\n' },
+  ]) {
+    const enfants = bus({ ...fichiers, 'package.json': DECLARATION });
+    assert.equal(attributs(enfants[1]).dependances, '["jacdac"]');
+  }
+});
+
+test('sample : sans bibliothèque, pas d’attribut dependances=', () => {
+  assert.equal('dependances' in attributs(bus({ 'main.py': 'import led\n' })[1]), false);
+});
+
+test('sample : import et déclaration en désaccord, ou déclaration refusée → erreur', () => {
+  assert.throws(() => bus({ 'main.py': 'import jacdac\n' }), /sans la déclarer/);
+  assert.throws(
+    () => bus({ 'main.py': 'import aide\n', 'aide.py': 'import jacdac_slider\n' }),
+    /sans la déclarer/,
+  );
+  const declare = { 'package.json': DECLARATION };
+  assert.throws(() => bus({ 'main.py': 'import led\n', ...declare }), /n'importe pas/);
+  // Le module vient du dossier du programme, pas de la bibliothèque.
+  const fourni = { 'main.py': 'import jacdac\n', 'jacdac.py': 'X = 1\n' };
+  assert.equal('dependances' in attributs(bus(fourni)[1]), false);
+  assert.throws(() => bus({ ...fourni, ...declare }), /n'importe pas/);
+  assert.throws(
+    () => bus({ 'main.py': 'import jacdac\n', 'package.json': '{"deps": [["autre", "latest"]]}' }),
+    /activites\/bus\/package\.json : dépendance inconnue/,
+  );
+});
+
+test('sample : norun l’emporte sur la bibliothèque', () => {
+  assert.equal(bus({ 'main.py': 'import jacdac\n', 'package.json': '{' }, 'norun').length, 1);
+});
+
 test('placeSurRam : blocs de 512 octets par fichier, taille en UTF-8', () => {
   const { placeSurRam, SEUIL_RAM_OCTETS } = remarkMicropythonRun;
   assert.equal(placeSurRam('', []), 0);

@@ -20,11 +20,10 @@ Ces quinze programmes sont des jeux, des instruments et des lampes. Chacun combi
 
 Chaque démo suppose :
 
-- la bibliothèque `jacdac` installée sur la carte (voir [Installer la bibliothèque](../index.md#installer)) ;
 - les modules branchés sur le connecteur Jacdac de la carte, dans n'importe quel ordre ;
-- le programme lancé depuis son dossier avec `mpremote mount . run main.py`, ou depuis Thonny.
+- la bibliothèque `jacdac` sur la carte : le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'installer d'abord (voir [Installer la bibliothèque](../index.md#installer)).
 
-Ctrl-C arrête une démo : l'anneau s'éteint et le buzzer se tait. Un module débranché n'arrête pas le programme : son effet disparaît, puis revient quand il est rebranché (voir [Module absent](../index.md#module-absent)).
+**Arrêter** (ou Ctrl-C avec mpremote et Thonny) arrête une démo : l'anneau s'éteint et le buzzer se tait. Un module débranché n'arrête pas le programme : son effet disparaît, puis revient quand il est rebranché (voir [Module absent](../index.md#module-absent)).
 
 ## Les démos
 

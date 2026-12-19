@@ -506,6 +506,52 @@ class TestProgrammesDuSample(unittest.TestCase):
             self.assertIn("files=", erreurs[0])
 
 
+class TestBibliothequesDuSample(unittest.TestCase):
+    """Un programme qui déclare une bibliothèque servie : le bouton l'installe."""
+
+    DECLARATION = '{ "deps": [["github:steamicc/micropython-steami-lib/lib/jacdac", "latest"]] }'
+
+    def verifier(self, code, declaration=DECLARATION, extra="", **annexes):
+        with RacineSample() as r:
+            r.ecrire(f"{LIB}/jacdac/.not-frozen", "")
+            r.ecrire(f"{LIB}/jacdac/jacdac.py", "")
+            r.ecrire(f"{LIB}/jacdac/jacdac_slider.py", "")
+            r.ecrire(f"{SAMPLE}/activites/bus/main.py", code)
+            for nom, texte in annexes.items():
+                r.ecrire(f"{SAMPLE}/activites/bus/{nom}.py", texte)
+            if declaration:
+                r.ecrire(f"{SAMPLE}/activites/bus/package.json", declaration)
+            return r.verifier(bloc(f"file={SAMPLE}/activites/bus/main.py{extra}"))
+
+    def test_declaree_et_importee_ok(self):
+        self.assertEqual(self.verifier("from jacdac import Slider\n"), [])
+        self.assertEqual(self.verifier("import aide\n", aide="import jacdac_slider\n"), [])
+
+    def test_importee_sans_declaration_signalee(self):
+        erreurs = self.verifier("import jacdac\n", declaration=None)
+        self.assertEqual(len(erreurs), 1)
+        self.assertIn("sans la déclarer", erreurs[0])
+
+    def test_declaree_sans_import_signalee(self):
+        erreurs = self.verifier("print(1)\n")
+        self.assertEqual(len(erreurs), 1)
+        self.assertIn("jacdac", erreurs[0])
+
+    def test_declaration_inconnue_signalee(self):
+        erreurs = self.verifier("import jacdac\n", declaration='{"deps": [["jacdac", "latest"]]}')
+        self.assertEqual(len(erreurs), 1)
+        self.assertIn("dépendance inconnue", erreurs[0])
+
+    def test_autre_driver_non_gele_toujours_signale(self):
+        erreurs = self.verifier("import jacdac\nimport hts221\n")
+        self.assertEqual(len(erreurs), 1)
+        self.assertIn("hts221", erreurs[0])
+        self.assertNotIn("jacdac,", erreurs[0])
+
+    def test_norun_l_emporte(self):
+        self.assertEqual(self.verifier("import jacdac\n", declaration=None, extra=" norun"), [])
+
+
 class TestLienSample(unittest.TestCase):
     def verifier(self, r, texte):
         return r.verifier(f"Texte.\n\n{texte}\n")
