@@ -1,6 +1,6 @@
 ---
 title: L'analyseur logique
-sidebar_position: 6
+sidebar_position: 7
 description: Observer l'état des broches de la carte STeaMi au fil du temps avec l'analyseur logique de l'éditeur STeaMi Python.
 ---
 

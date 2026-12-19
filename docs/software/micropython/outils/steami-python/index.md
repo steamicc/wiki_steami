@@ -18,9 +18,10 @@ Cette page fait le tour de l'écran. Les suivantes détaillent chaque partie :
 1. [Projets et fichiers](./projets.md) : créer, enregistrer, rouvrir et partager un projet ;
 2. [Essayer et envoyer sur la carte](./carte.md) : connecter la carte, lancer un programme, l'enregistrer sur la carte ;
 3. [Les exemples](./exemples.md) : chercher un programme prêt à lancer et partir de lui ;
-4. [Console et erreurs](./console.md) : lire la sortie, taper des commandes, comprendre une erreur ;
-5. [Les courbes](./courbes.md) : tracer les nombres qu'affiche un programme ;
-6. [L'analyseur logique](./analyseur.md) : observer l'état des broches au fil du temps.
+4. [Aide et référence](./aide.md) : écrire avec les noms proposés par l'éditeur, trouver une fonction et l'insérer ;
+5. [Console et erreurs](./console.md) : lire la sortie, taper des commandes, comprendre une erreur ;
+6. [Les courbes](./courbes.md) : tracer les nombres qu'affiche un programme ;
+7. [L'analyseur logique](./analyseur.md) : observer l'état des broches au fil du temps.
 
 Sur cette page :
 
@@ -36,7 +37,7 @@ Pour écrire un programme, la carte n'est pas nécessaire : il suffit de la bran
 
 ## Vue d'ensemble
 
-![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les boutons des panneaux ; à gauche les onglets Fichiers et Exemples, et la section Sur la carte ; au centre les onglets des fichiers et le code ; en bas les onglets Console, Courbes et Analyseur logique, le bouton Agrandir et la ligne de commande](/img/software/steami-python/interface.png)
+![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les boutons des panneaux ; à gauche les onglets Fichiers, Exemples et Référence, et la section Sur la carte ; au centre les onglets des fichiers et le code ; en bas les onglets Console, Courbes et Analyseur logique, le bouton Agrandir et la ligne de commande](/img/software/steami-python/interface.png)
 
 Passer la souris sur une icône affiche son nom.
 
@@ -48,7 +49,7 @@ Passer la souris sur une icône affiche son nom.
 | 4   | **État de la carte**                                           | carte non connectée, carte connectée, programme en cours… ; cliquer dessus pour [connecter ou déconnecter la carte](./carte.md#connecter-la-carte) |
 | 5   | **Aide**                                                       | ce que fait **Essayer**, et la version de l'éditeur                                                                                                |
 | 6   | **Panneaux**                                                   | afficher ou masquer les panneaux de gauche et du bas                                                                                               |
-| 7   | **Fichiers**, **Exemples**                                     | les fichiers du projet, ou les [exemples](./exemples.md) à essayer                                                                                 |
+| 7   | **Fichiers**, **Exemples**, **Référence**                      | les fichiers du projet, les [exemples](./exemples.md) à essayer, ou les [fonctions de la carte](./aide.md#longlet-référence)                       |
 | 8   | **Sur la carte · /flash**                                      | les [fichiers enregistrés sur la carte](./carte.md#les-fichiers-de-la-carte)                                                                       |
 | 9   | **Onglets des fichiers**                                       | passer d'un fichier du projet à l'autre                                                                                                            |
 | 10  | **Code**                                                       | le fichier ouvert, en couleurs                                                                                                                     |
@@ -62,10 +63,10 @@ Les messages de l'éditeur (programme terminé, fichier envoyé, carte à mettre
 
 Les panneaux se redimensionnent en glissant leur bord, et se masquent avec les boutons en haut à droite (6) ou au clavier :
 
-| Panneau                           | Windows et Linux | macOS |
-| --------------------------------- | ---------------- | ----- |
-| gauche (fichiers et exemples)     | Ctrl+B           | Cmd+B |
-| bas (console, courbes, analyseur) | Ctrl+J           | Cmd+J |
+| Panneau                                | Windows et Linux | macOS |
+| -------------------------------------- | ---------------- | ----- |
+| gauche (fichiers, exemples, référence) | Ctrl+B           | Cmd+B |
+| bas (console, courbes, analyseur)      | Ctrl+J           | Cmd+J |
 
 **Agrandir le panneau du bas** (12) cache le reste le temps de lire une longue sortie ou une capture. Un second clic, ou Échap, rétablit la disposition.
 
@@ -75,7 +76,9 @@ Dans une fenêtre étroite, le panneau de gauche se masque de lui-même pour lai
 
 L'éditeur colore le Python, garde le décalage d'une ligne à la suivante et numérote les lignes. Tab décale une ligne de quatre espaces, Maj+Tab la ramène. Ctrl+Z annule la dernière modification ; chaque fichier a son propre historique.
 
-Tab sert au code : pour sortir de la zone de code au clavier, appuyer sur Échap, puis sur Tab.
+Pendant la frappe, l'éditeur [propose les noms](./aide.md) des fonctions et les explique.
+
+Tab sert au code, et à accepter le nom proposé : pour sortir de la zone de code au clavier, appuyer sur Échap, puis sur Tab.
 
 ## Sans Chrome ni Edge
 
