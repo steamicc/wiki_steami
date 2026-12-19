@@ -90,7 +90,11 @@ Les essais de cette section ont été faits sur une V1c. Sur une V1b, qui a les 
 
 ## Installer la bibliothèque {#installer}
 
-La bibliothèque `jacdac` n'est pas incluse dans le firmware MicroPython : elle se copie dans la mémoire `/flash` de la carte, une fois. Avec [mpremote](../../outils/mpremote.md) :
+La bibliothèque `jacdac` n'est pas incluse dans le firmware MicroPython : elle se copie dans la mémoire `/flash` de la carte, une fois.
+
+L'éditeur [STeaMi Python](../../outils/steami-python/carte.md#bibliotheques) l'installe tout seul quand un programme l'importe. C'est le plus simple : il n'y a rien d'autre à faire.
+
+Avec [mpremote](../../outils/mpremote.md) :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
@@ -101,7 +105,7 @@ mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 Deux précautions :
 
 - installer le firmware efface `/flash` : réinstaller la bibliothèque après chaque mise à jour du firmware ;
-- les programmes de cette section n'ont pas de bouton **Essayer sur la carte**, qui n'envoie que le programme : les lancer avec mpremote (`mpremote mount . run main.py` depuis le dossier du programme) ou Thonny.
+- les programmes de cette section n'ont pas de bouton **Essayer sur la carte**, qui n'envoie que le programme : les lancer avec STeaMi Python, mpremote (`mpremote mount . run main.py` depuis le dossier du programme) ou Thonny.
 
 Un firmware plus ancien que la bibliothèque affiche le message `J03` : le programme marche, mais plus lentement. Mettre le firmware à jour, puis réinstaller la bibliothèque.
 
