@@ -30,7 +30,7 @@ while True:
     sleep_ms(100)
 ```
 
-Le copier dans l'éditeur, cliquer sur **Essayer**, puis ouvrir l'onglet **Courbes**. Poser un doigt près du capteur de température : la courbe monte.
+Cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du programme. Dans l'éditeur, cliquer sur **Essayer**, puis ouvrir l'onglet **Courbes**. Poser un doigt près du capteur de température : la courbe monte.
 
 ## Ce que le programme doit afficher
 

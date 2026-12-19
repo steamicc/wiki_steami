@@ -5,12 +5,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { compile } from '@mdx-js/mdx';
 
 const require = createRequire(import.meta.url);
 const remarkCodeFile = require('./remark-code-file.js');
 const remarkMicropythonRun = require('./remark-micropython-run.js');
+const { encoderProjet } = require('./projet-editeur');
 const { modulesImportes, modulesNonGeles } = remarkMicropythonRun;
 
 const LIB = '.external/micropython-steami-lib/lib';
@@ -72,7 +74,9 @@ test('bloc run → composant ajouté juste après le bloc, qui reste affiché', 
   assert.equal(enfants[1].type, 'mdxJsxFlowElement');
   assert.equal(enfants[1].name, 'EssayerMicroPython');
   assert.ok(enfants[1].attributes.every((a) => a.type === 'mdxJsxAttribute'));
-  assert.deepEqual(attributs(enfants[1]), { id: 'software/essai.md#1', code: 'print(1)' });
+  const { projet, ...reste } = attributs(enfants[1]);
+  assert.deepEqual(reste, { id: 'software/essai.md#1', code: 'print(1)' });
+  assert.match(projet, /^[A-Za-z0-9_-]+$/);
 });
 
 test('les marques du plugin sont retirées du meta, le reste est gardé', () => {
@@ -295,19 +299,65 @@ test('sample : l’identifiant de l’exemple est posé en attribut exemple=', (
   assert.equal(attributs(enfants[1]).exemple, 'activites/avec-annexes');
 });
 
-test('sample : pas d’attribut exemple= pour un bloc de la bibliothèque ou un bloc run', () => {
-  const racine = racineSample();
-  assert.equal(
-    attributs(transformer(page(racine, { lang: 'python', meta: 'run', value: 'print(1)' }))[1])
-      .exemple,
-    undefined,
+// Projet lu comme le fait l'éditeur (deflate-raw, JSON v1).
+function lireProjet(projet) {
+  return JSON.parse(zlib.inflateRawSync(Buffer.from(projet, 'base64url')).toString('utf8'));
+}
+
+test('sample : pas de projet=, l’éditeur connaît déjà l’exemple', () => {
+  const enfants = transformer(pageSample(racineSample(), 'activites/seul'));
+  assert.equal(attributs(enfants[1]).projet, undefined);
+});
+
+test('bloc run : projet= contient le programme, nommé d’après la section', () => {
+  const { tree, file } = page(racineSample(), {
+    lang: 'python',
+    meta: 'run',
+    value: 'print("é")',
+  });
+  const titre = (...children) => ({ type: 'heading', depth: 2, children });
+  tree.children.unshift(
+    titre({ type: 'text', value: 'Avant' }),
+    titre(
+      { type: 'text', value: 'Lire ' },
+      { type: 'inlineCode', value: 'temp' },
+      { type: 'text', value: ' {#lire}' },
+    ),
   );
+  const a = attributs(transformer({ tree, file }).at(-1));
+  assert.equal(a.exemple, undefined);
+  assert.deepEqual(lireProjet(a.projet), {
+    v: 1,
+    nom: 'Lire temp',
+    fichiers: [['main.py', 'print("é")']],
+  });
+});
+
+test('bloc de la bibliothèque : projet= aussi, au nom de la page sans section', () => {
+  const racine = racineSample();
   const lib = '.external/micropython-steami-lib/lib/led/examples/blink.py';
   fs.mkdirSync(path.join(racine, path.dirname(lib)), { recursive: true });
   fs.writeFileSync(path.join(racine, lib), 'import led\n');
   const enfants = transformer(page(racine, { lang: 'python', meta: `file=${lib}`, value: '' }));
   assert.equal(enfants.length, 2);
-  assert.equal(attributs(enfants[1]).exemple, undefined);
+  const a = attributs(enfants[1]);
+  assert.equal(a.exemple, undefined);
+  const projet = lireProjet(a.projet);
+  assert.ok(projet.nom.length > 0);
+  assert.equal(projet.fichiers[0][0], 'main.py');
+});
+
+test('encoderProjet : annexes jointes, nom borné, null au-delà de la limite de l’éditeur', () => {
+  const annexe = { nom: 'pins.py', contenu: 'P = 1' };
+  const projet = lireProjet(encoderProjet('n'.repeat(150), 'x = 1', [annexe]));
+  assert.equal(projet.nom.length, 100);
+  assert.deepEqual(projet.fichiers, [
+    ['main.py', 'x = 1'],
+    ['pins.py', 'P = 1'],
+  ]);
+  // Texte peu compressible.
+  const long = Array.from({ length: 9000 }, (_, i) => Math.sin(i).toString(36).slice(3)).join('');
+  assert.equal(encoderProjet('Long', long), null);
 });
 
 test('sample : identifiant mal formé → erreur claire du build', () => {

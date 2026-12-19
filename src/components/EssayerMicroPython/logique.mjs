@@ -68,6 +68,12 @@ export function lienEditeur(id) {
   return `${URL_EDITEUR}?exemple=${id}`;
 }
 
+// Lien qui ouvre un programme de la page dans un nouveau projet de l'éditeur : le projet,
+// encodé au build par plugins/projet-editeur.js, reste dans le fragment de l'adresse.
+export function lienProjet(projet) {
+  return `${URL_EDITEUR}#projet=${projet}`;
+}
+
 // --- Bibliothèques ------------------------------------------------------------
 
 // Noms de l'attribut dependances (JSON, '["jacdac"]') posé par le plugin remark ;

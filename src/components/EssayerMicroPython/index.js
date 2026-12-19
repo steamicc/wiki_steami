@@ -29,6 +29,7 @@ import {
   annexesPourVittascience,
   dependancesPour,
   lienEditeur,
+  lienProjet,
   lienVittascience,
   lireDependances,
   modeVittascience,
@@ -113,15 +114,15 @@ function OuvrirVittascience({ code, fichiers, vittascience }) {
   );
 }
 
-// Ouvre l'exemple du sample dans l'éditeur en ligne (nouvel onglet), à côté des
-// autres boutons : sans WebUSB et au rendu serveur aussi. Absent d'un bloc qui
-// n'est pas un programme du sample.
-function OuvrirEditeur({ exemple }) {
-  if (!exemple) return null;
+// Ouvre le programme dans l'éditeur en ligne (nouvel onglet), à côté des autres boutons :
+// l'aperçu de l'exemple pour un programme du sample, un nouveau projet pour les autres.
+// Présent sans WebUSB et au rendu serveur aussi.
+function OuvrirEditeur({ exemple, projet }) {
+  if (!exemple && !projet) return null;
   return (
     <a
       className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={lienEditeur(exemple)}
+      href={exemple ? lienEditeur(exemple) : lienProjet(projet)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Ouvrir dans STeaMi Python (nouvel onglet)"
@@ -212,6 +213,7 @@ function Controles({
   urls,
   vittascience,
   exemple,
+  projet,
   children,
 }) {
   const etatCarte = useSyncExternalStore(
@@ -334,7 +336,7 @@ function Controles({
           >
             Essayer sur la carte
           </button>
-          <OuvrirEditeur exemple={exemple} />
+          <OuvrirEditeur exemple={exemple} projet={projet} />
           {vittascience && (
             <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
           )}
@@ -417,11 +419,11 @@ function Controles({
   );
 }
 
-function Secours({ code, fichiers, vittascience, exemple, children }) {
+function Secours({ code, fichiers, vittascience, exemple, projet, children }) {
   return (
     <>
       <div className={communs.controles}>
-        <OuvrirEditeur exemple={exemple} />
+        <OuvrirEditeur exemple={exemple} projet={projet} />
         {vittascience && (
           <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
         )}
@@ -440,6 +442,7 @@ function ControlesOuRenvoi(props) {
         fichiers={props.fichiers}
         vittascience={props.vittascience}
         exemple={props.exemple}
+        projet={props.projet}
       >
         {props.children}
       </Secours>
@@ -455,6 +458,7 @@ function ControlesOuRenvoi(props) {
 // l'ouvre dans l'éditeur de blocs (<Blocs>) ;
 // exemple : `<page>/<exemple>` d'un programme du sample, pour le lien
 // « Ouvrir dans STeaMi Python » (facultatif) ;
+// projet : à défaut, le programme encodé pour ce même lien (plugins/projet-editeur.js) ;
 // dependances : JSON des noms des bibliothèques à installer sur la carte avant le
 // programme (facultatif, voir plugins/bibliotheques.js) ; l'interface de
 // Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;
@@ -467,6 +471,7 @@ export default function EssayerMicroPython({
   dependances,
   vittascience: lienVoulu = true,
   exemple,
+  projet,
   children,
 }) {
   const urls = {
@@ -499,7 +504,13 @@ export default function EssayerMicroPython({
     <div className={children ? communs.exempleAvecCode : communs.essayer}>
       <BrowserOnly
         fallback={
-          <Secours code={code} fichiers={liste} vittascience={vittascience} exemple={exemple}>
+          <Secours
+            code={code}
+            fichiers={liste}
+            vittascience={vittascience}
+            exemple={exemple}
+            projet={projet}
+          >
             {children}
           </Secours>
         }
@@ -513,6 +524,7 @@ export default function EssayerMicroPython({
             confirmation={confirmation || undefined}
             vittascience={vittascience}
             exemple={exemple || undefined}
+            projet={projet}
             urls={urls}
           >
             {children}
