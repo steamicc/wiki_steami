@@ -36,36 +36,40 @@ Pour écrire un programme, la carte n'est pas nécessaire : il suffit de la bran
 
 ## Vue d'ensemble
 
-![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 12 pastilles numérotées : en haut le nom du projet, les actions du projet, l'état de la carte et les boutons des panneaux ; à gauche les onglets Fichiers et Exemples, et la section Sur la carte ; au centre les onglets des fichiers, les boutons Essayer, Arrêter et Envoyer sur la carte, puis le code ; en bas les onglets Console, Courbes et Analyseur logique, et la ligne de commande ; à droite le panneau Carte STeaMi](/img/software/steami-python/interface.png)
+![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les boutons des panneaux ; à gauche les onglets Fichiers et Exemples, et la section Sur la carte ; au centre les onglets des fichiers et le code ; en bas les onglets Console, Courbes et Analyseur logique, le bouton Agrandir et la ligne de commande](/img/software/steami-python/interface.png)
 
-| N°  | Élément                                                        | À quoi il sert                                                                                                 |
-| --- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1   | **Nom du projet**                                              | cliquer dessus pour renommer le projet                                                                         |
-| 2   | **Nouveau**, **Ouvrir**, **Enregistrer**, **Partager le lien** | gérer les projets : voir [Projets et fichiers](./projets.md)                                                   |
-| 3   | **État de la carte**                                           | carte non connectée, carte connectée, programme en cours…                                                      |
-| 4   | **Panneaux**                                                   | afficher ou masquer les panneaux de gauche, du bas et de droite                                                |
-| 5   | **Fichiers**, **Exemples**                                     | les fichiers du projet, ou les [exemples](./exemples.md) à essayer                                             |
-| 6   | **Sur la carte · /flash**                                      | les [fichiers enregistrés sur la carte](./carte.md#les-fichiers-de-la-carte)                                   |
-| 7   | **Onglets des fichiers**                                       | passer d'un fichier du projet à l'autre                                                                        |
-| 8   | **Essayer**, **Arrêter**, **Envoyer sur la carte**             | lancer le programme, l'arrêter, l'enregistrer sur la carte : voir [Essayer et envoyer](./carte.md)             |
-| 9   | **Code**                                                       | le fichier ouvert, en couleurs                                                                                 |
-| 10  | **Console**, **Courbes**, **Analyseur logique**                | lire la [sortie du programme](./console.md), [la tracer](./courbes.md), [observer les broches](./analyseur.md) |
-| 11  | **Ligne de commande**                                          | taper une [commande Python](./console.md#taper-une-commande) pour la carte                                     |
-| 12  | **Carte STeaMi**                                               | connecter ou déconnecter la carte                                                                              |
+Passer la souris sur une icône affiche son nom.
+
+| N°  | Élément                                                        | À quoi il sert                                                                                                                                     |
+| --- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Nom du projet**                                              | cliquer dessus pour renommer le projet ; la coche indique que le projet est enregistré dans le navigateur                                          |
+| 2   | **Nouveau**, **Ouvrir**, **Enregistrer**, **Partager le lien** | gérer les projets, dans cet ordre de gauche à droite : voir [Projets et fichiers](./projets.md)                                                    |
+| 3   | **Essayer**, **Arrêter** (le carré), **Envoyer**               | lancer le programme, l'arrêter, l'enregistrer sur la carte : voir [Essayer et envoyer](./carte.md)                                                 |
+| 4   | **État de la carte**                                           | carte non connectée, carte connectée, programme en cours… ; cliquer dessus pour [connecter ou déconnecter la carte](./carte.md#connecter-la-carte) |
+| 5   | **Aide**                                                       | ce que fait **Essayer**, et la version de l'éditeur                                                                                                |
+| 6   | **Panneaux**                                                   | afficher ou masquer les panneaux de gauche et du bas                                                                                               |
+| 7   | **Fichiers**, **Exemples**                                     | les fichiers du projet, ou les [exemples](./exemples.md) à essayer                                                                                 |
+| 8   | **Sur la carte · /flash**                                      | les [fichiers enregistrés sur la carte](./carte.md#les-fichiers-de-la-carte)                                                                       |
+| 9   | **Onglets des fichiers**                                       | passer d'un fichier du projet à l'autre                                                                                                            |
+| 10  | **Code**                                                       | le fichier ouvert, en couleurs                                                                                                                     |
+| 11  | **Console**, **Courbes**, **Analyseur logique**                | lire la [sortie du programme](./console.md), [la tracer](./courbes.md), [observer les broches](./analyseur.md)                                     |
+| 12  | **Agrandir le panneau du bas**                                 | donner toute la place à la console, aux courbes ou à l'analyseur                                                                                   |
+| 13  | **Ligne de commande**                                          | taper une [commande Python](./console.md#taper-une-commande) pour la carte                                                                         |
 
 Les messages de l'éditeur (programme terminé, fichier envoyé, carte à mettre à jour) s'affichent sous le code ou sous la barre du haut.
 
 ## Adapter l'affichage
 
-Les panneaux se redimensionnent en glissant leur bord, et se masquent avec les boutons en haut à droite (4) ou au clavier :
+Les panneaux se redimensionnent en glissant leur bord, et se masquent avec les boutons en haut à droite (6) ou au clavier :
 
-| Panneau                           | Windows et Linux | macOS        |
-| --------------------------------- | ---------------- | ------------ |
-| gauche (fichiers et exemples)     | Ctrl+B           | Cmd+B        |
-| bas (console, courbes, analyseur) | Ctrl+J           | Cmd+J        |
-| droite (carte)                    | Ctrl+Alt+B       | Cmd+Option+B |
+| Panneau                           | Windows et Linux | macOS |
+| --------------------------------- | ---------------- | ----- |
+| gauche (fichiers et exemples)     | Ctrl+B           | Cmd+B |
+| bas (console, courbes, analyseur) | Ctrl+J           | Cmd+J |
 
-Dans une fenêtre étroite, les panneaux de côté se masquent d'eux-mêmes pour laisser la place au code. Leurs boutons les ouvrent alors par-dessus le code.
+**Agrandir le panneau du bas** (12) cache le reste le temps de lire une longue sortie ou une capture. Un second clic, ou Échap, rétablit la disposition.
+
+Dans une fenêtre étroite, le panneau de gauche se masque de lui-même pour laisser la place au code. Son bouton l'ouvre alors par-dessus le code.
 
 ## Écrire le code
 
@@ -75,7 +79,7 @@ Tab sert au code : pour sortir de la zone de code au clavier, appuyer sur Échap
 
 ## Sans Chrome ni Edge
 
-L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateurs de la même famille connaissent. Dans un autre navigateur, le panneau de droite le signale, et les boutons de la carte sont grisés. Il reste possible :
+L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateurs de la même famille connaissent. Dans un autre navigateur, l'état de la carte, en haut à droite, le signale, et les boutons de la carte sont grisés. Il reste possible :
 
 - d'écrire un programme, de l'enregistrer dans un fichier et de le partager ;
 - de télécharger le firmware MicroPython avec **Télécharger le firmware**, pour l'installer en le copiant sur le lecteur **STEAMI** (voir [Installation du firmware](../../installation.md)) ;

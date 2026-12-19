@@ -53,12 +53,14 @@ Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/
 
 ## Lire et exporter
 
-![L'onglet Courbes : les boutons Pause, 10 s, 30 s, 1 min, Tout, Télécharger (CSV) et Effacer ; un graphique temp avec une courbe, et un graphique accel avec les courbes x, y et z, chacune avec sa dernière valeur](/img/software/steami-python/courbes.png)
+![L'onglet Courbes : à droite des onglets, les durées 10 s, 30 s, 1 min et Tout, puis les icônes Pause, Télécharger, Effacer et Agrandir ; un graphique temp avec une courbe, et un graphique accel avec les courbes x, y et z, chacune avec sa dernière valeur](/img/software/steami-python/courbes.png)
+
+Les outils sont à droite des onglets, dans cet ordre :
 
 - **10 s**, **30 s**, **1 min** et **Tout** choisissent la durée affichée. L'échelle verticale s'adapte aux valeurs visibles.
 - **Pause** fige l'affichage pour l'observer. Les mesures continuent d'arriver et s'affichent à la reprise.
-- **Télécharger (CSV)** enregistre les valeurs dans un fichier qu'un tableur en français ouvre directement : point-virgule entre les colonnes, virgule décimale, et une première colonne `temps (s)`.
-- **Effacer** recommence à zéro.
+- **Télécharger les courbes (CSV)** enregistre les valeurs dans un fichier qu'un tableur en français ouvre directement : point-virgule entre les colonnes, virgule décimale, et une première colonne `temps (s)`.
+- **Effacer les courbes** recommence à zéro.
 
 ## Limites
 
