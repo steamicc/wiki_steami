@@ -33,7 +33,7 @@ Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du
 
 ## Les paramètres d'une fonction
 
-Entre les parenthèses d'une fonction connue, une bulle rappelle ses paramètres. Celui qui est en train d'être écrit est en gras. Un paramètre suivi de `=` a déjà une valeur : il peut être omis.
+Entre les parenthèses d'une fonction connue, une bulle rappelle ses paramètres. Celui qui est en train d'être écrit est en gras. Un paramètre suivi de `=` a déjà une valeur : il peut être omis. Une fois les paramètres obligatoires écrits, la liste propose les autres par leur nom, par exemple `color=` avec la mention « Facultatif : GRAY par défaut. »
 
 ![Le code « ecran.text("Bonjour", » et la bulle dessous : text(text, at='CENTER', color=WHITE, scale=1), avec at en gras, et la phrase « Écrit un texte au centre, ou vers un bord »](/img/software/steami-python/parametres.png)
 
