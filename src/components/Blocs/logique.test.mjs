@@ -43,6 +43,7 @@ test('proprietesEssai : id, code régénéré et lien vers l’éditeur de blocs
     id: 'blocs/carte/version',
     code: 'print(1)\n',
     vittascience: 'blocs',
+    exemple: 'carte/version',
     confirmation: undefined,
   });
 });

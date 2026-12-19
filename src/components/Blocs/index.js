@@ -1,7 +1,8 @@
 // <Blocs sample="carte/version" alt="…" /> : le programme d'un sample de
 // micropython-steami-sample en blocs (image static/blocs/carte__version.svg)
 // avec son code MicroPython régénéré, un lien qui l'ouvre dans l'éditeur de
-// blocs de Vittascience et le bouton « Essayer sur la carte », le tout dans le
+// blocs de Vittascience, un autre vers l'exemple dans STeaMi Python et le bouton
+// « Essayer sur la carte », le tout dans le
 // cadre d'EssayerMicroPython. confirmation="…" (facultatif) : ce que le
 // programme modifie durablement, demandé avant de le lancer. Données :
 // manifeste et codes publiés par plugins/blocs.js ; un sample absent du
