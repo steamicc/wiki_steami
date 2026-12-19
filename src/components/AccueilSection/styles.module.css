@@ -4,8 +4,8 @@
 .cartes,
 .etapes,
 .galerie {
-  /* Orange des titres : #8f5a08 donne 5,8:1 sur blanc (le #f5a623 de
-     --ifm-color-primary n'atteint que 2:1). Le cadre d'image est un gris
+  /* Orange des titres : #8f5a08 donne 5,8:1 sur blanc (le #ffbf23 de
+     --ifm-color-primary n'atteint que 1,7:1). Le cadre d'image est un gris
      moyen qui évite l'éblouissement des images à fond blanc en sombre. */
   --accueil-titre: #8f5a08;
   --accueil-cadre: #eceef1;

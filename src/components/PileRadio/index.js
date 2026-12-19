@@ -1,14 +1,15 @@
 // Bouton « Vérifier la pile radio » sous un exemple BLE (EssayerExemple, ids
 // BLE/…, avec WebUSB) : lit la pile radio de la carte par l'operator
 // d'EasyFlash et, si elle manque ou n'est pas celle du wiki, propose de
-// l'installer. Le déroulement est dans deroulement.mjs, les textes et les
-// règles d'affichage dans affichage.mjs ; ce fichier ne fait que l'afficher.
+// l'installer. Le déroulement vient du paquet @steamicc/board-connection
+// (pile-radio), avec les libellés du wiki (deroulement.mjs) ; les règles
+// d'affichage sont dans affichage.mjs ; ce fichier ne fait que l'afficher.
 import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
+import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
-import { verificationDaplink } from '../EssayerExemple/daplink.mjs';
+import { verificationDaplink } from '@steamicc/board-connection/daplink';
 import {
   TEXTE_DERNIERE_ETAPE_DAPLINK,
   boutonPileActif,
@@ -26,12 +27,13 @@ import {
   retenirOnglet,
   texteDecompte,
 } from './affichage.mjs';
-import { ETAT_INITIAL_PILE, parcoursPile } from './deroulement.mjs';
+import { ETAT_INITIAL_PILE } from '@steamicc/board-connection/pile-radio';
+import { LIBELLES_WIKI, parcoursPile } from './deroulement.mjs';
 import { relaisPile } from './etat.mjs';
 import {
   estOccupee as estOccupeeMicroPython,
   sessionMicroPython,
-} from '../EssayerMicroPython/deroulement.mjs';
+} from '@steamicc/board-connection/deroulement';
 import communs from '../EssayerExemple/styles.module.css';
 
 // Une seule vérification par page (parcoursPile, comme la carte) : la carte
@@ -203,6 +205,7 @@ export default function PileRadio({ id }) {
       urls,
       microPythonOccupe,
       forcer: lireForcer(lireStockage),
+      libelles: LIBELLES_WIKI,
     });
   }
 

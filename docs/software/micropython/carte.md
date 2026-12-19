@@ -38,7 +38,7 @@ MCP23009E 0x20 OK
 GC9A01 screen not started
 ```
 
-La première ligne donne la release et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue)). `Steami.begin()` l'écrit une fois, à la reconnaissance de la carte, et `Steami.print_info()` ne la répète pas, sauf si elle n'a pas pu s'afficher à ce moment (bibliothèque rendue silencieuse par `Steami.set_logger(None)`). Sans code de révision dans la zone de configuration, elle finit par `(detected: BME280 at 0x76)`. Les lignes suivantes, écrites par `Steami.print_info()`, listent les composants I²C de cette release avec leur adresse et leur état :
+La première ligne donne la release et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](#comment-la-carte-est-reconnue)). `Steami.begin()` l'écrit une fois, à la reconnaissance de la carte, et `Steami.print_info()` ne la répète pas, sauf si elle n'a pas pu s'afficher à ce moment (bibliothèque rendue silencieuse par `Steami.set_logger(None)`). Sans code de révision, elle finit par `(detected: BME280 at 0x76, no revision in the board config)` si la zone de configuration existe, et par `(detected: BME280 at 0x76)` si le firmware DAPLink n'en a pas. Les lignes suivantes, écrites par `Steami.print_info()`, listent les composants I²C de cette release avec leur adresse et leur état :
 
 | État             | Signification                                                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -70,6 +70,8 @@ Un programme n'a pas besoin d'appeler `Steami.begin()` : la première classe dé
 | `(read from the board config, revision 131)` | `"config"`        | code de révision de la zone de configuration |
 | `(detected: BME280 at 0x76)`                 | `"probe"`         | capteur trouvé sur le bus I²C interne        |
 | `(nothing detected)`                         | `"none"`          | release inconnue (message `E01`)             |
+
+Quand la zone de configuration se lit mais ne contient pas de code de révision, `(detected: …)` et `(nothing detected)` se terminent par `, no revision in the board config`, par exemple `(detected: BME280 at 0x76, no revision in the board config)`. Sans cette mention, la bibliothèque n'a lu aucune zone de configuration : le firmware DAPLink n'en a pas (le [mettre à jour](../preparer/mettre-a-jour-daplink.md#mise-à-jour-du-firmware)), le pont DAPLink ne répond pas, ou la zone est illisible. Une fois le code [écrit dans la zone](#corriger-le-code-de-révision), la carte est reconnue sans interroger ses capteurs.
 
 Un code de révision d'indice 0 ajoute `, prototype` : `(read from the board config, revision 130, prototype)`. `Steami.revision()` donne le code lu dans la zone de configuration, ou `None` s'il n'y en a pas, et `Steami.is_prototype()` vaut `True` pour un prototype.
 

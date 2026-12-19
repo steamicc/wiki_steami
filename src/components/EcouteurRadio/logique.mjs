@@ -1,7 +1,7 @@
 // Logique pure du composant <EcouteurRadio> (sans DOM ni WebUSB/Web Bluetooth),
 // testable directement par `node --test`.
 
-import { etatWebUSB } from '../EssayerExemple/logique.mjs';
+import { etatWebUSB } from '@steamicc/board-connection/carte-logique';
 import { LIBELLES_GENRE, formaterContenu, octetsVersHex } from './decodeur.mjs';
 
 export const LIMITE_MESSAGES = 5000;

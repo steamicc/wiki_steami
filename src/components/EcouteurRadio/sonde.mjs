@@ -1,6 +1,6 @@
 // Pilotage d'une carte sonde USB (MicroPython par le REPL brut ou Arduino
 // précompilé installé par DAPLink) au-dessus de la connexion WebUSB partagée
-// `EssayerExemple/carte.mjs`.
+// `@steamicc/board-connection/carte`.
 //
 // Une seule carte à la fois par page : si un autre bouton de la page utilise
 // déjà la carte, un message explicite l'indique sans perturber l'autre bloc.

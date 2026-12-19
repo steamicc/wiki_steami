@@ -2,7 +2,7 @@
 // MicroPython échoue, texte de l'encart de confirmation, pastille et filtre.
 // Logique pure, testée sans navigateur (choix.test.mjs).
 
-import { statutCarte } from '../EssayerExemple/logique.mjs';
+import { statutCarte } from '@steamicc/board-connection/carte-logique';
 import { VERSION_MIN_FIRMWARE } from './logique.mjs';
 import { ErreurSansMicroPython, ID_ECOUTEUR } from './sonde.mjs';
 
