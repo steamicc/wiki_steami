@@ -51,6 +51,13 @@ image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/micropython/communication/jacdac/plusieurs-modules',
 },
+{
+titre: 'Démos',
+texte: 'Quinze jeux, instruments et lampes qui combinent plusieurs modules, l\'anneau et l\'écran.',
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+lien: '/docs/software/micropython/communication/jacdac/demos',
+},
 ];
 
 <!-- cspell:ignore Jacdac jacdac KittenBot Keycap mpremote mpy -->

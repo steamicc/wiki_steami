@@ -1,0 +1,50 @@
+---
+title: Télécran
+sidebar_position: 11
+description: "Démo Jacdac sur la carte STeaMi en MicroPython : dessiner sur l'écran rond avec deux curseurs identiques, un pour chaque direction."
+---
+
+<!-- cspell:ignore Jacdac jacdac Keycap télécran Télécran -->
+
+# Télécran
+
+:::info Bibliothèque à installer
+
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+
+:::
+
+Le jouet à dessin, avec deux curseurs : l'un déplace le crayon de gauche à droite, l'autre de haut en bas, et le trait reste sur l'écran. Le bouton carré efface le dessin.
+
+Les deux curseurs sont identiques. Au démarrage, l'écran demande de bouger le curseur horizontal, puis le vertical : le programme sait ainsi lequel est lequel, quel que soit leur ordre sur le câble.
+
+## Matériel
+
+- deux [curseurs](../curseur.md) (Slider) : le kit A n'en contient qu'un ;
+- [bouton carré](../boutons.md) (Keycap Button).
+
+## Le programme
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-telecran/main.py norun
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-telecran" />.
+
+## Comment ça marche
+
+- `Slider.choose(texte)` attend qu'un curseur bouge et rend l'objet attaché à ce curseur-là. Le second appel ne peut plus choisir le premier curseur (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
+- Les deux positions, de 0 à 100 %, donnent le point du crayon dans la feuille carrée qui tient dans l'écran rond.
+- Le programme trace une ligne entre le point précédent et le nouveau avec `line()`, et ne l'efface jamais : chaque `show()` envoie le dessin complet, trait compris.
+- Rien n'est envoyé à l'écran tant que le crayon ne bouge pas.
+
+:::tip[Sans Jacdac, il faudrait…]
+
+Câbler deux potentiomètres sur deux entrées analogiques et noter laquelle est la verticale. Avec Jacdac, les deux modules identiques se branchent sans réglage, et le programme les distingue quand on les bouge.
+
+:::
+
+## Pour aller plus loin
+
+- Changer la couleur du trait avec un bouton rotatif.
+- Effacer en secouant la carte, comme le vrai jouet, avec l'accéléromètre de la carte.

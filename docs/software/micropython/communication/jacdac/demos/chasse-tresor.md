@@ -1,0 +1,51 @@
+---
+title: Chasse au trésor
+sidebar_position: 9
+description: "Démo Jacdac sur la carte STeaMi en MicroPython : trouver un aimant caché sous des gobelets avec le capteur d'aimant comme sonde, guidé par l'anneau de LED et le buzzer."
+---
+
+<!-- cspell:ignore Jacdac jacdac Keycap -->
+
+# Chasse au trésor
+
+:::info Bibliothèque à installer
+
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware : l'[installer](../index.md#installer) sur la carte, puis lancer le programme avec mpremote ou Thonny.
+
+:::
+
+Un joueur cache un aimant sous l'un de plusieurs gobelets retournés, pendant que l'autre ne regarde pas. Le chercheur promène le capteur d'aimant au-dessus des gobelets, au bout de son câble, comme une sonde : plus l'aimant est proche, plus l'anneau de LED se remplit, du vert au rouge, plus la jauge de l'écran monte et plus les bips du buzzer se rapprochent. Au-dessus de 80 %, le trésor est trouvé. Un appui sur le bouton carré relance une chasse.
+
+## Matériel
+
+- [capteur d'aimant](../aimant.md) (Magnet Sensor), un aimant et quelques gobelets opaques ;
+- [anneau de LED](../anneau.md) (RGB Ring) ;
+- [bouton carré](../boutons.md) (Keycap Button).
+
+Le capteur ignore les champs faibles : sa force vaut 0 en dessous d'environ 12 %. Le trésor se cherche donc de près, à quelques centimètres.
+
+## Le programme
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-chasse-tresor/main.py norun
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-chasse-tresor" />.
+
+## Comment ça marche
+
+- `strength()` donne la force du champ magnétique, en pourcentage. `round(force * 8 / 100)` donne le nombre de LED à allumer.
+- La couleur de chaque LED glisse du vert au rouge avec son numéro : les dernières LED, rouges, ne s'allument que tout près de l'aimant.
+- Le délai entre deux bips vaut `1000 - force * 9` ms : un bip par seconde à peine détecté, presque continu tout près. La note monte aussi avec la force.
+- `ticks_add()` et `ticks_diff()` programment le bip suivant sans arrêter la boucle : l'anneau suit la sonde entre deux bips.
+
+:::tip[Sans Jacdac, il faudrait…]
+
+Rallonger les fils d'un capteur à effet Hall pour le promener loin de la carte, en gardant un signal analogique propre au bout du fil. Ici, le capteur est un module au bout d'un câble Jacdac, qui envoie sa mesure déjà convertie.
+
+:::
+
+## Pour aller plus loin
+
+- Compter le temps de recherche et l'afficher quand le trésor est trouvé.
+- Cacher deux aimants, et compter les trésors trouvés.
