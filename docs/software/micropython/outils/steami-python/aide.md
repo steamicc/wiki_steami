@@ -1,7 +1,7 @@
 ---
 title: Aide et référence
 sidebar_position: 4
-description: Écrire un programme MicroPython avec l'aide de l'éditeur STeaMi Python, noms proposés pendant la frappe, paramètres, explication au survol et onglet Référence.
+description: Écrire un programme MicroPython avec l'aide de l'éditeur STeaMi Python, noms et valeurs proposés pendant la frappe, paramètres, explication au survol et onglet Référence.
 ---
 
 <!-- cspell:ignore Échap -->
@@ -29,7 +29,7 @@ Une liste de noms s'ouvre après un point, ou après deux lettres. Les plus util
 | Échap                  | fermer la liste                 |
 | Ctrl+Espace            | ouvrir la liste sans rien taper |
 
-Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du programme, par exemple de la ligne `capteur = Distance()`. Quand il ne peut pas le savoir, il ne propose rien.
+Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du programme, par exemple de la ligne `capteur = Distance()`. Les textes et les listes de Python sont aussi reconnus : après `noms = ["Ana", "Leo"]`, `noms.` propose `append()`, `pop()`, `insert()`, etc. Quand l'éditeur ne reconnaît pas l'objet, il ne propose rien.
 
 ## Les paramètres d'une fonction
 
@@ -37,9 +37,30 @@ Entre les parenthèses d'une fonction connue, une bulle rappelle ses paramètres
 
 ![Le code « ecran.text("Bonjour", » et la bulle dessous : text(text, at='CENTER', color=WHITE, scale=1), avec at en gras, et la phrase « Écrit un texte au centre, ou vers un bord »](/img/software/steami-python/parametres.png)
 
+## Les valeurs attendues
+
+Quand une fonction attend une valeur parmi quelques-unes, la liste s'ouvre seule et les propose :
+
+![Le code « ecran.title("Bonjour", color= » et la liste ouverte dessous : RED est choisi, avec la mention « Rouge », puis GREEN, BLUE, YELLOW, WHITE, LIGHT, GRAY, DARK et BLACK](/img/software/steami-python/valeurs.png)
+
+| Code                      | Valeurs proposées                        |
+| ------------------------- | ---------------------------------------- |
+| `ecran.title("…", color=` | les couleurs de l'écran : `RED`, etc.    |
+| `led.on(`                 | les couleurs de la LED : `Led.RED`, etc. |
+| `boutons.is_pressed(`     | les noms des boutons : `'A'`, etc.       |
+| `Pin("P0", mode=`         | les modes d'une broche : `Pin.OUT`, etc. |
+
+Si la valeur choisie n'est pas encore importée, l'éditeur ajoute l'import en haut du programme. Ctrl+Z retire les deux d'un coup.
+
+La liste s'ouvre aussi après `==`, quand l'éditeur connaît les résultats possibles : `if geste.read() ==` propose `Gesture.LEFT`, `Gesture.RIGHT`, etc. (le capteur de gestes n'existe que sur les V1a et V1b).
+
+Ces propositions sont une aide, pas un contrôle : l'éditeur ne signale pas une valeur qui ne convient pas.
+
 ## Comprendre un nom du programme
 
 Laisser la souris sur un nom du programme affiche ses paramètres et ce qu'il fait. Cela marche aussi dans l'aperçu d'un [exemple](./exemples.md). **Voir dans la référence** ouvre la fiche correspondante.
+
+Sur une variable, la bulle dit ce qu'elle contient : « Nombre entier » pour `mesure = capteur.read()`, « Liste de textes » pour `noms = ["Ana", "Leo"]`.
 
 ![La souris sur title, dans ecran.title("Temperature") : une bulle affiche title(text, color=GRAY), « Écrit un titre en haut », et le lien Voir dans la référence](/img/software/steami-python/survol.png)
 
