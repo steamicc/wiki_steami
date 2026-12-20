@@ -1,6 +1,6 @@
 ---
 title: L'analyseur logique
-sidebar_position: 7
+sidebar_position: 8
 description: Observer l'état des broches de la carte STeaMi au fil du temps avec l'analyseur logique de l'éditeur STeaMi Python.
 ---
 
@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 # L'analyseur logique
 
 L'onglet **Analyseur logique**, sous le code, montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes.
+
+Il demande une vraie carte : le [simulateur](./simulateur.md) n'a pas d'analyseur.
 
 Il lit des niveaux logiques, pas des tensions : il dit 0 ou 1, jamais 1,7 V.
 

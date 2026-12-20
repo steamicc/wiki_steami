@@ -1,6 +1,6 @@
 ---
 title: Aide et référence
-sidebar_position: 4
+sidebar_position: 5
 description: Écrire un programme MicroPython avec l'aide de l'éditeur STeaMi Python, noms et valeurs proposés pendant la frappe, paramètres, explication au survol et onglet Référence.
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Essayer et envoyer sur la carte
-sidebar_position: 2
+sidebar_position: 3
 description: Connecter la carte STeaMi à l'éditeur STeaMi Python, essayer un programme, l'enregistrer sur la carte, installer MicroPython et gérer les fichiers de la carte.
 ---
 
@@ -10,18 +10,20 @@ import TOCInline from '@theme/TOCInline';
 
 # Essayer et envoyer sur la carte
 
+Cette page concerne la vraie carte. Pour lancer un programme sans elle, voir [Le simulateur](./simulateur.md).
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Connecter la carte
 
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données.
 2. Fermer Thonny, `mpremote` et les autres pages qui utilisent la carte : un seul programme à la fois peut lui parler.
-3. Cliquer sur l'état de la carte, en haut à droite, puis sur **Connecter la carte**. Cliquer directement sur **Essayer** la connecte aussi.
+3. Cliquer sur l'état de la carte, en haut à droite, puis sur **Connecter la carte**. **Essayer** la connecte aussi quand **Carte** est choisi à sa gauche.
 4. Dans la fenêtre du navigateur, choisir la carte, puis cliquer sur **Connexion** (voir [la capture du premier essai](../../premier-essai.md)).
 
 ![Le haut de la page : un clic sur l'état « Carte non connectée » ouvre une boîte avec le bouton Connecter la carte](/img/software/steami-python/connexion.png)
 
-L'état passe à **Carte connectée**. Dans la même boîte, **Déconnecter** libère la carte pour un autre outil.
+L'état passe à **Carte connectée**, et **Essayer** lance désormais les programmes sur la carte. Dans la même boîte, **Déconnecter** libère la carte pour un autre outil.
 
 ## Essayer ou envoyer
 
@@ -36,7 +38,7 @@ Deux boutons lancent le programme, avec une différence importante :
 
 ## Essayer
 
-**Essayer** lance `main.py` avec les autres fichiers du projet. Ce que le programme affiche avec `print()` apparaît dans la [console](./console.md). Un programme déjà en cours est arrêté avant.
+Quand **Carte** est choisi, **Essayer** lance `main.py` avec les autres fichiers du projet. Ce que le programme affiche avec `print()` apparaît dans la [console](./console.md). Un programme déjà en cours est arrêté avant.
 
 **Arrêter**, le carré à côté d'**Essayer**, interrompt le programme, comme Ctrl-C.
 
