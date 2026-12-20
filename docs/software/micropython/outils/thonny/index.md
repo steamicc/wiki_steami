@@ -76,7 +76,7 @@ Thonny lance d'abord le code avec le Python de l'ordinateur. Pour qu'il parle à
 
 <!-- CAPTURE-BANC: T1, onglet Interpréteur avec MicroPython (générique) et la liste des ports ouverte -->
 
-La liste **Port** nomme chaque port série par son fabricant et son nom système. La carte STeaMi y apparaît comme un port **DAPLink CMSIS-DAP**, présenté par son interface USB (voir [Interface USB](../../../reference/daplink/index.md)) :
+La liste **Port** nomme chaque port série par son fabricant et son nom système. La carte STeaMi y apparaît sous le nom **STeaMi CMSIS-DAP**, celui de son interface USB (voir [Interface USB](../../../reference/daplink/index.md)) :
 
 | Système | Nom du port         |
 | ------- | ------------------- |
