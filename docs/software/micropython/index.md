@@ -154,7 +154,7 @@ En MicroPython, 17 pilotes couvrent tous les capteurs et périphériques de la c
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/index.md) et [en blocs](../blocs/index.md).
-- [Premiers pas avec mpremote](./outils/getting-started.md) : premier programme
+- [Premiers pas avec mpremote](./outils/mpremote/premiers-pas.md) : premier programme
 - [Interface USB (DAPLink)](../reference/daplink/index.md) : flash externe et config persistante
 - [Pilotes bas niveau](./drivers.md) : les 17 pilotes, leurs exemples et leurs conventions
 - [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les pilotes

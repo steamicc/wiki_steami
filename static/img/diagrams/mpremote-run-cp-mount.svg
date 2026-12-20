@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois façons de donner un programme à la carte : run, cp et mount</title>
+  <desc id="desc">run envoie le fichier de l'ordinateur dans la mémoire vive de la carte, qui l'exécute : rien n'est écrit sur la carte, et le programme disparaît au redémarrage. cp copie le fichier dans le système de fichiers /flash de la carte : il y reste après un redémarrage, et un fichier nommé main.py démarre seul à chaque mise sous tension. mount fait voir à la carte un dossier de l'ordinateur sous le nom /remote, tant que mpremote tourne : la carte y lit les fichiers et les modules importés, sans rien copier.</desc>
+  <defs>
+    <style>
+      .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc   { stroke-width: 1.5; }
+      .sch-pc     { fill: #f6f8fa; stroke: #57606a; }
+      .sch-ram    { fill: #fff1e5; stroke: #bc4c00; }
+      .sch-flash  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-remote { fill: #e8eaf6; stroke: #303f9f; stroke-dasharray: 6 4; }
+      .sch-colonne { font-size: 13px; font-weight: 700; fill: #57606a; letter-spacing: 0.5px; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 12px; fill: #57606a; }
+      .sch-garde  { font-size: 12px; font-weight: 600; }
+      .sch-code   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #1f2328; }
+      .sch-cmd    { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .sch-lien   { fill: none; stroke: #1f2328; stroke-width: 2.5; stroke-linecap: round; }
+      .sch-sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="469" rx="12"/>
+  <text class="sch-titre" x="24" y="40">run, cp, mount : où va le programme ?</text>
+
+  <text class="sch-colonne" x="134" y="76" text-anchor="middle">ORDINATEUR</text>
+  <text class="sch-colonne" x="520" y="76" text-anchor="middle">CARTE</text>
+  <text class="sch-colonne" x="706" y="76" text-anchor="middle">APRÈS UN RESET</text>
+
+  <!-- run -->
+  <text class="sch-cmd" x="24" y="122">run</text>
+  <rect class="sch-bloc sch-pc" x="80" y="96" width="140" height="44" rx="6"/>
+  <text class="sch-code" x="150" y="123" text-anchor="middle">bonjour.py</text>
+  <path class="sch-lien" d="M222 118 H418" marker-end="url(#fl)"/>
+  <text class="sch-detail" x="320" y="110" text-anchor="middle">envoyé à chaque fois</text>
+  <rect class="sch-bloc sch-ram" x="420" y="92" width="200" height="52" rx="6"/>
+  <text class="sch-nom" x="520" y="114" text-anchor="middle">mémoire vive</text>
+  <text class="sch-detail" x="520" y="132" text-anchor="middle">exécuté, rien n'est écrit</text>
+  <text class="sch-garde" x="706" y="114" text-anchor="middle" fill="#bc4c00">disparu</text>
+  <text class="sch-detail" x="706" y="132" text-anchor="middle">pour essayer</text>
+
+  <line class="sch-sep" x1="24" y1="168" x2="776" y2="168"/>
+
+  <!-- cp -->
+  <text class="sch-cmd" x="24" y="222">cp</text>
+  <rect class="sch-bloc sch-pc" x="80" y="196" width="140" height="44" rx="6"/>
+  <text class="sch-code" x="150" y="223" text-anchor="middle">main.py</text>
+  <path class="sch-lien" d="M222 218 H418" marker-end="url(#fl)"/>
+  <text class="sch-detail" x="320" y="210" text-anchor="middle">copié une fois</text>
+  <rect class="sch-bloc sch-flash" x="420" y="188" width="200" height="60" rx="6"/>
+  <text class="sch-nom" x="520" y="210" text-anchor="middle">/flash</text>
+  <text class="sch-code" x="520" y="232" text-anchor="middle">/flash/main.py</text>
+  <text class="sch-garde" x="706" y="210" text-anchor="middle" fill="#00796b">gardé</text>
+  <text class="sch-detail" x="706" y="228" text-anchor="middle">main.py démarre seul</text>
+  <text class="sch-detail" x="706" y="244" text-anchor="middle">pour installer</text>
+
+  <line class="sch-sep" x1="24" y1="272" x2="776" y2="272"/>
+
+  <!-- mount -->
+  <text class="sch-cmd" x="24" y="346">mount</text>
+  <rect class="sch-bloc sch-pc" x="80" y="296" width="140" height="108" rx="6"/>
+  <text class="sch-nom" x="150" y="318" text-anchor="middle">dossier</text>
+  <text class="sch-code" x="150" y="344" text-anchor="middle">main.py</text>
+  <text class="sch-code" x="150" y="364" text-anchor="middle">mesure.py</text>
+  <text class="sch-code" x="150" y="384" text-anchor="middle">donnees.csv</text>
+  <path class="sch-lien" d="M222 350 H418" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="sch-detail" x="320" y="342" text-anchor="middle">lu et écrit à distance</text>
+  <text class="sch-detail" x="320" y="370" text-anchor="middle">tant que mpremote tourne</text>
+  <rect class="sch-bloc sch-remote" x="420" y="296" width="200" height="108" rx="6"/>
+  <text class="sch-nom" x="520" y="320" text-anchor="middle">/remote</text>
+  <text class="sch-detail" x="520" y="340" text-anchor="middle">le dossier de l'ordinateur,</text>
+  <text class="sch-detail" x="520" y="356" text-anchor="middle">vu par la carte ;</text>
+  <text class="sch-detail" x="520" y="372" text-anchor="middle">import y trouve mesure.py</text>
+  <text class="sch-detail" x="520" y="392" text-anchor="middle">rien n'est copié</text>
+  <text class="sch-garde" x="706" y="340" text-anchor="middle" fill="#303f9f">plus visible</text>
+  <text class="sch-detail" x="706" y="358" text-anchor="middle">pour mettre au point</text>
+  <text class="sch-detail" x="706" y="374" text-anchor="middle">un projet à plusieurs</text>
+  <text class="sch-detail" x="706" y="390" text-anchor="middle">fichiers</text>
+
+  <text class="sch-detail" x="24" y="446">Les fichiers de la carte se notent avec deux-points : :main.py est /flash/main.py, : seul désigne /flash.</text>
+</svg>

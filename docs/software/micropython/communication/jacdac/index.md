@@ -94,13 +94,13 @@ La bibliothèque `jacdac` n'est pas incluse dans le firmware MicroPython : ses f
 
 **Avec le bouton**, il n'y a rien à faire : **Essayer sur la carte** l'installe la première fois, en quelques secondes, puis lance le programme. Les essais suivants ne l'installent plus. Les autres fichiers de la carte ne sont pas touchés. L'ordinateur doit être connecté à Internet pour cette installation. L'éditeur [STeaMi Python](../../outils/steami-python/carte.md#bibliotheques) fait de même avec tout programme qui importe `jacdac`.
 
-**Avec [mpremote](../../outils/mpremote.md)**, l'installer avant de lancer un programme :
+**Avec [mpremote](../../outils/mpremote/index.md)**, l'installer avant de lancer un programme :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 ```
 
-Lancer ensuite le programme avec `mpremote mount . run main.py`, depuis son dossier. `mip` installe les fichiers `.mpy` de la dernière release de micropython-steami-lib, compilés pour le firmware de cette release.
+Lancer ensuite le programme depuis son dossier, avec `mpremote mount . repl` puis `import main` à l'invite : Ctrl-C l'arrête, Ctrl-] quitte (voir [Un programme sans fin avec mount](../../outils/mpremote/commandes.md#un-programme-sans-fin-avec-mount)). `mip` installe les fichiers `.mpy` de la dernière release de micropython-steami-lib, compilés pour le firmware de cette release.
 
 **Avec [Thonny](../../outils/thonny.md)**, télécharger ces fichiers `jacdac*.mpy` depuis la [page des releases](https://github.com/steamicc/micropython-steami-lib/releases/latest) et les copier dans le dossier `/flash/lib` de la carte, à créer s'il n'existe pas.
 

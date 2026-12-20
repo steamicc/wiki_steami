@@ -107,7 +107,7 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 
 ## Préparer la carte et l'ordinateur
 
-- [Premiers pas avec mpremote](./micropython/outils/getting-started.md) : brancher la carte, installer mpremote et lancer un premier programme MicroPython.
+- [Premiers pas avec mpremote](./micropython/outils/mpremote/premiers-pas.md) : brancher la carte, installer mpremote et lancer un premier programme MicroPython.
 - [Préparer et dépanner](./preparer/index.md) : la pile radio Bluetooth, la mise à jour de l'interface USB, l'accès à la carte sous Linux, et une page [Dépannage](./preparer/depannage.md) classée par symptôme.
 
 ## Référence

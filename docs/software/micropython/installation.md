@@ -21,7 +21,7 @@ La carte STeaMi apparaît comme un disque USB (STEAMI) grâce au firmware DAPLin
 
 Chaque fichier déposé sur le disque STEAMI efface toute la mémoire flash de la carte avant d'être écrit, qu'il s'agisse d'un firmware MicroPython ou d'un croquis Arduino. Les fichiers enregistrés sur la carte (`main.py`, `boot.py`, bibliothèques copiées dans `lib/`…) sont donc perdus : MicroPython recrée un système de fichiers vide au premier démarrage.
 
-Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny.md#gérer-les-fichiers) ou avec [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte) (`mpremote cp :main.py .`).
+Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny.md#gérer-les-fichiers) ou avec [mpremote](./outils/mpremote/commandes.md#copier) (`mpremote cp :main.py .`).
 
 :::
 
@@ -50,7 +50,7 @@ print(sys.platform)
 ## Voir aussi
 
 - La même page [en Arduino](../arduino/installation.md) et [en blocs](../blocs/installation.md).
-- [Premiers pas avec mpremote](./outils/getting-started.md) : guide de démarrage rapide
-- [mpremote](./outils/mpremote.md) : outil en ligne de commande
+- [Premiers pas avec mpremote](./outils/mpremote/premiers-pas.md) : guide de démarrage rapide
+- [mpremote](./outils/mpremote/index.md) : outil en ligne de commande
 - [Mettre à jour l'interface USB (DAPLink)](../preparer/mettre-a-jour-daplink.md) : mise à jour du firmware de l'interface USB
 - [Dépannage](../preparer/depannage.md) : les problèmes courants de branchement, de connexion et de mise à jour, classés par symptôme

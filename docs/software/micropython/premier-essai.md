@@ -24,7 +24,7 @@ Le bouton d'installation affiche la version de MicroPython retenue par le wiki a
 
 - une carte STeaMi ;
 - un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
-- un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md).
+- un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, le bouton est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote/index.md).
 
 Rien à installer sur l'ordinateur, sauf sous Linux : une règle `udev` donne au navigateur l'accès à la carte (voir [Linux : accès à la carte](../preparer/linux-udev.md)). Fermer Thonny et `mpremote` s'ils sont ouverts : ils occupent la carte.
 
@@ -58,7 +58,7 @@ Le wiki affiche le code d'une version précise de la bibliothèque MicroPython S
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../preparer/pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny.md#gérer-les-fichiers) ou [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../preparer/pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](./outils/thonny.md#gérer-les-fichiers) ou [mpremote](./outils/mpremote/commandes.md#copier).
 
 :::
 
@@ -92,7 +92,7 @@ Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton *
 
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Premiers pas avec mpremote](./outils/getting-started.md#lire-un-capteur) et tous ceux des pages [Exemples à essayer](./exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Fichiers et bibliothèques avec mpremote](./outils/mpremote/fichiers.md#essayer-une-version-modifiée-dun-pilote) et tous ceux des pages [Exemples à essayer](./exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels ;
 - les programmes des [Activités](./activites/index.md), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
 - les programmes des modules [Jacdac](./communication/jacdac/index.md), du même dépôt, avec la bibliothèque `jacdac` que le bouton installe ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs.
@@ -109,7 +109,7 @@ Les programmes Jacdac font exception : ils ont besoin de la bibliothèque `jacda
 
 **Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.
 
-Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote.md#copier-des-fichiers-sur-la-carte).
+Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote/commandes.md#copier).
 
 ## Programmes qui modifient la carte
 
@@ -164,11 +164,11 @@ Le DAPLink ne peut pas se mettre à jour lui-même : **Mettre à jour…** affic
 
 ### En dernier recours
 
-Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote.md) : ils passent par le port série de la carte, sans WebUSB.
+Si le bouton ne fonctionne toujours pas, lancer le programme avec [Thonny](./outils/thonny.md) ou [mpremote](./outils/mpremote/index.md) : ils passent par le port série de la carte, sans WebUSB.
 
 ## Sans Chrome ni Edge
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Ouvrir dans Vittascience** reste disponible, sauf sous les programmes Jacdac (voir [Ouvrir dans Vittascience](./outils/vittascience.md#tester-sur-vittascience)).
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./outils/thonny.md) et [mpremote](./outils/mpremote/index.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Ouvrir dans Vittascience** reste disponible, sauf sous les programmes Jacdac (voir [Ouvrir dans Vittascience](./outils/vittascience.md#tester-sur-vittascience)).
 
 Le lien **Ouvrir dans STeaMi Python** ouvre le programme dans un nouvel onglet, dans [cet éditeur en ligne](./outils/steami-python/exemples.md), avec ou sans WebUSB.
 
