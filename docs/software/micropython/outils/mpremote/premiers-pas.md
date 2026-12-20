@@ -56,7 +56,7 @@ Le nom du port dépend de l'ordinateur (voir [Trouver la carte](./index.md#trouv
 
 Taper quelques lignes après l'invite `>>>` :
 
-```python
+```text
 >>> 2 ** 10
 1024
 >>> from steami import Temperature

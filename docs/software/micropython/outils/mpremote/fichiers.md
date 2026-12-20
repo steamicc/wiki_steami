@@ -145,7 +145,7 @@ cd micropython-steami-sample/examples/activites/battery-screen
 mpremote mount . repl
 ```
 
-```python
+```text
 >>> import main
 ```
 

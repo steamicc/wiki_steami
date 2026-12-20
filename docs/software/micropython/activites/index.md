@@ -117,7 +117,7 @@ cd examples/activites/snake
 mpremote mount . repl
 ```
 
-```python
+```text
 >>> import main
 ```
 

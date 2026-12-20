@@ -126,7 +126,7 @@ Pour un programme qui tourne sans fin, monter le dossier et ouvrir la console, p
 mpremote mount . repl
 ```
 
-```python
+```text
 >>> import main
 ```
 
