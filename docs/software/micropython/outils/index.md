@@ -7,7 +7,7 @@ sidebar_position: 12
 
 Quatre outils permettent d'écrire un programme MicroPython et de l'envoyer sur la carte STeaMi :
 
-- [**mpremote**](./mpremote.md) : outil en ligne de commande (recommandé), pour copier des fichiers sur la carte, lancer un script et ouvrir le REPL. Le guide [Premiers pas avec mpremote](./getting-started.md) propose un premier programme et une lecture de capteur.
+- [**mpremote**](./mpremote/index.md) : outil en ligne de commande, pour lancer un programme de l'ordinateur, copier des fichiers sur la carte et ouvrir sa console depuis un terminal. Commencer par [Premiers pas avec mpremote](./mpremote/premiers-pas.md).
 - [**Thonny**](./thonny.md) : éditeur graphique avec REPL intégré.
 - [**Vittascience**](./vittascience.md) : éditeur en ligne, en MicroPython ou en blocs (voir la section [Blocs](../../blocs/index.md)).
 - [**STeaMi Python**](./steami-python/index.md) : éditeur en ligne dédié à la carte, sur [python.steami.cc](https://python.steami.cc), sans rien installer. Il range les fichiers d'un projet en onglets, lance le programme sur la carte ou dans un [simulateur](./steami-python/simulateur.md), propose des exemples, trace des courbes et explique les erreurs Python. Parler à la carte demande Chrome ou Edge ; avec un autre navigateur, écrire, simuler, enregistrer et partager un projet restent possibles.

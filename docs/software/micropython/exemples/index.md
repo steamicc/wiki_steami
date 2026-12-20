@@ -30,11 +30,11 @@ Pour un premier essai, le guide [Premier essai pas à pas](../premier-essai.md) 
 
 L'exemple tourne dans la mémoire vive de la carte, sans être enregistré : le `main.py` de la carte et ses fichiers ne sont pas touchés, et la carte retrouve son propre programme au prochain démarrage (voir [Un programme lancé sans être enregistré](../premier-essai.md#un-programme-lancé-sans-être-enregistré)). Seuls quelques exemples modifient la carte de façon durable : ils demandent une confirmation (voir [Exemples qui modifient la carte](#exemples-qui-modifient-la-carte)).
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un renvoi vers [Thonny](../outils/thonny.md) et [mpremote](../outils/mpremote.md) : copier l'exemple dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Un exemple sans bouton se lance de la même façon.
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un renvoi vers [Thonny](../outils/thonny.md) et [mpremote](../outils/mpremote/index.md) : copier l'exemple dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Un exemple sans bouton se lance de la même façon.
 
 Si le bouton ne fonctionne pas, la page [Dépannage du bouton Essayer sur la carte](../premier-essai.md#dépannage) donne les causes connues : carte absente de la fenêtre de connexion, accès refusé sous Linux sans règle `udev`, carte occupée par un autre onglet ou par un autre outil.
 
-Pour modifier un exemple, le copier dans [Thonny](../outils/thonny.md#écrire-et-exécuter-du-code), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote.md#exécuter-un-script). Pour qu'il démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py` (voir [Un programme lancé sans être enregistré](../premier-essai.md#un-programme-lancé-sans-être-enregistré)).
+Pour modifier un exemple, le copier dans [Thonny](../outils/thonny.md#écrire-et-exécuter-du-code), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote/commandes.md#run--lancer-un-fichier). Pour qu'il démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py` (voir [Un programme lancé sans être enregistré](../premier-essai.md#un-programme-lancé-sans-être-enregistré)).
 
 ## Les composants
 

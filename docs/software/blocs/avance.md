@@ -89,7 +89,7 @@ Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre 
 - `nom is None` est la façon habituelle en Python de tester **nul**.
 - `print('Bouton', nom)` écrit plusieurs valeurs séparées par une espace, sans les coller avec `+` ni passer par `str()`.
 
-Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du site ou avec [mpremote](../micropython/outils/mpremote.md) : les bus I2C et SPI, les timers et les interruptions, la mise en veille, plusieurs tâches à la fois. Voir [Mémoire, timers et veille](../micropython/avance/index.md).
+Ce que les blocs ne font pas se programme en MicroPython, dans le mode code du site ou avec [mpremote](../micropython/outils/mpremote/index.md) : les bus I2C et SPI, les timers et les interruptions, la mise en veille, plusieurs tâches à la fois. Voir [Mémoire, timers et veille](../micropython/avance/index.md).
 
 ## Voir aussi
 

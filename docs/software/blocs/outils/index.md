@@ -62,7 +62,7 @@ Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête.
 
 ## Le REPL
 
-Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote.md) et [Thonny](../../micropython/outils/thonny.md) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
+Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote/index.md) et [Thonny](../../micropython/outils/thonny.md) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
 
 ## Les fichiers de la carte
 

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Ce que mpremote fait au programme de la carte</title>
+  <desc id="desc">La carte exécute son main.py. À la première commande, mpremote l'interrompt comme Ctrl-C, puis redémarre MicroPython à chaud : boot.py est exécuté, main.py ne l'est pas. mpremote exécute ensuite ses commandes. Quand il se termine, la carte attend dans la console : main.py ne repart qu'au prochain redémarrage complet, par le bouton Reset ou par mpremote reset. La commande mpremote repl, seule, n'interrompt rien : elle affiche ce que le programme écrit.</desc>
+  <defs>
+    <style>
+      .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc   { stroke-width: 1.5; }
+      .sch-prog   { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mpr    { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-stop   { fill: #fff1e5; stroke: #bc4c00; }
+      .sch-attente { fill: #f6f8fa; stroke: #57606a; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 12px; fill: #57606a; }
+      .sch-code   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+      .sch-lien   { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sch-retour { fill: none; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .sch-note   { fill: #fff8c5; stroke: #d4a72c; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+    <marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="299" rx="12"/>
+  <text class="sch-titre" x="24" y="40">Ce que mpremote fait au programme de la carte</text>
+
+  <rect class="sch-bloc sch-prog" x="24" y="64" width="160" height="72" rx="6"/>
+  <text class="sch-nom" x="104" y="88" text-anchor="middle">main.py tourne</text>
+  <text class="sch-detail" x="104" y="108" text-anchor="middle">lancé à la mise</text>
+  <text class="sch-detail" x="104" y="124" text-anchor="middle">sous tension</text>
+
+  <path class="sch-lien" d="M186 100 H214" marker-end="url(#fl)"/>
+
+  <rect class="sch-bloc sch-stop" x="216" y="64" width="176" height="72" rx="6"/>
+  <text class="sch-nom" x="304" y="88" text-anchor="middle">interrompu</text>
+  <text class="sch-detail" x="304" y="108" text-anchor="middle">comme Ctrl-C, puis</text>
+  <text class="sch-detail" x="304" y="124" text-anchor="middle">redémarrage à chaud</text>
+
+  <path class="sch-lien" d="M394 100 H422" marker-end="url(#fl)"/>
+
+  <rect class="sch-bloc sch-mpr" x="424" y="64" width="160" height="72" rx="6"/>
+  <text class="sch-nom" x="504" y="88" text-anchor="middle">commandes</text>
+  <text class="sch-code" x="504" y="108" text-anchor="middle">run, cp, ls…</text>
+  <text class="sch-detail" x="504" y="124" text-anchor="middle">main.py n'est pas relancé</text>
+
+  <path class="sch-lien" d="M586 100 H614" marker-end="url(#fl)"/>
+
+  <rect class="sch-bloc sch-attente" x="616" y="64" width="160" height="72" rx="6"/>
+  <text class="sch-nom" x="696" y="88" text-anchor="middle">la carte attend</text>
+  <text class="sch-detail" x="696" y="108" text-anchor="middle">dans la console,</text>
+  <text class="sch-detail" x="696" y="124" text-anchor="middle">sans programme</text>
+
+  <path class="sch-retour" d="M696 138 V176 H104 V140" marker-end="url(#fl-gris)"/>
+  <text class="sch-detail" x="400" y="196" text-anchor="middle">bouton Reset ou mpremote reset : main.py repart</text>
+
+  <rect class="sch-bloc sch-note" x="24" y="220" width="752" height="56" rx="6"/>
+  <text class="sch-nom" x="40" y="243">mpremote repl, seul, n'interrompt rien</text>
+  <text class="sch-detail" x="40" y="262">Il affiche ce que le programme écrit avec print(). Ctrl-C l'arrête et donne l'invite >>>.</text>
+</svg>

@@ -92,7 +92,7 @@ L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateu
 
 - d'écrire un programme, de le lancer dans le [simulateur](./simulateur.md), de l'enregistrer dans un fichier et de le partager ;
 - de télécharger le firmware MicroPython avec **Télécharger le firmware**, pour l'installer en le copiant sur le lecteur **STEAMI** (voir [Installation du firmware](../../installation.md)) ;
-- de lancer le fichier enregistré avec [Thonny](../thonny.md) ou [mpremote](../mpremote.md).
+- de lancer le fichier enregistré avec [Thonny](../thonny.md) ou [mpremote](../mpremote/index.md).
 
 ## Voir aussi
 

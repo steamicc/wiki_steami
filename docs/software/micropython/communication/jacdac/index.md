@@ -94,7 +94,7 @@ La bibliothèque `jacdac` n'est pas incluse dans le firmware MicroPython : ses f
 
 **Avec le bouton**, il n'y a rien à faire : **Essayer sur la carte** l'installe la première fois, en quelques secondes, puis lance le programme. Les essais suivants ne l'installent plus. Les autres fichiers de la carte ne sont pas touchés. L'ordinateur doit être connecté à Internet pour cette installation. L'éditeur [STeaMi Python](../../outils/steami-python/carte.md#bibliotheques) fait de même avec tout programme qui importe `jacdac`.
 
-**Avec [mpremote](../../outils/mpremote.md)**, l'installer avant de lancer un programme :
+**Avec [mpremote](../../outils/mpremote/index.md)**, l'installer avant de lancer un programme :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac

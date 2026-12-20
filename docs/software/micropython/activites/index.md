@@ -110,14 +110,14 @@ git clone https://github.com/steamicc/micropython-steami-sample.git
 cd micropython-steami-sample
 ```
 
-Chaque exemple est un dossier autonome, qui contient tous les modules dont il a besoin. Pour essayer un programme, carte branchée, monter son dossier et lancer `main.py` : les modules d'aide du dossier deviennent importables, sans rien copier sur la carte (voir [Monter un dossier local](../outils/mpremote.md#monter-un-dossier-local)). La console de mpremote affiche les messages du programme ; Ctrl+C l'arrête.
+Chaque exemple est un dossier autonome, qui contient tous les modules dont il a besoin. Pour essayer un programme, carte branchée, monter son dossier et lancer `main.py` : les modules d'aide du dossier deviennent importables, sans rien copier sur la carte (voir [Monter un dossier local](../outils/mpremote/commandes.md#mount--prêter-un-dossier-à-la-carte)). La console de mpremote affiche les messages du programme ; Ctrl+C l'arrête.
 
 ```bash
 cd examples/activites/snake
 mpremote mount . run main.py
 ```
 
-Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote.md#copier-des-fichiers-sur-la-carte)).
+Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote/commandes.md#copier)).
 
 ```bash
 cd examples/activites/snake

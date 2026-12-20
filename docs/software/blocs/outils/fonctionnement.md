@@ -37,7 +37,7 @@ Le navigateur parle à la carte par le câble USB, de deux façons :
 
 Firefox et Safari n'ont ni Web Serial ni WebUSB : le site ne fonctionne qu'avec Chrome ou Edge.
 
-Sur la carte, le port série aboutit à la console de MicroPython, le REPL, la même que celle de [Thonny](../../micropython/outils/thonny.md) ou de [mpremote](../../micropython/outils/mpremote.md). Le site y tape des commandes MicroPython comme le ferait une personne au clavier, et lit les réponses. Un seul outil à la fois peut tenir ce port : Thonny, `mpremote` ou un autre onglet ouvert sur la carte empêchent le site de s'y connecter.
+Sur la carte, le port série aboutit à la console de MicroPython, le REPL, la même que celle de [Thonny](../../micropython/outils/thonny.md) ou de [mpremote](../../micropython/outils/mpremote/index.md). Le site y tape des commandes MicroPython comme le ferait une personne au clavier, et lit les réponses. Un seul outil à la fois peut tenir ce port : Thonny, `mpremote` ou un autre onglet ouvert sur la carte empêchent le site de s'y connecter.
 
 ## Ce que fait Téléverser
 

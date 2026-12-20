@@ -1,0 +1,160 @@
+---
+title: Fichiers et bibliothèques avec mpremote
+sidebar_label: Fichiers et bibliothèques
+sidebar_position: 3
+description: Avec mpremote, installer un programme qui démarre seul sur la carte STeaMi, mettre au point un projet en plusieurs fichiers sans rien copier, installer une bibliothèque, essayer une version modifiée d'un pilote, sauvegarder les fichiers de la carte.
+---
+
+<!-- cspell:ignore mesures moyenne -->
+
+import TOCInline from '@theme/TOCInline';
+
+# Fichiers et bibliothèques avec mpremote
+
+Cette page suit la vie d'un projet : on le met au point depuis l'ordinateur, puis on l'installe sur la carte. Elle suppose connues les commandes de [Premiers pas](./premiers-pas.md).
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+## Ce que contient la carte
+
+```bash
+mpremote tree
+```
+
+<!-- SORTIE-REELLE: tree -->
+
+La carte range ses fichiers dans `/flash`, environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../stockage/fichiers.md)). Deux noms y ont un rôle particulier :
+
+| Fichier   | Rôle                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| `boot.py` | exécuté au démarrage, avant tout ; créé par MicroPython, il prépare la carte. Ne pas le modifier |
+| `main.py` | exécuté ensuite, à chaque démarrage : c'est le programme de la carte                             |
+
+Les modules de la carte, `steami`, `steami_screen` et les pilotes des capteurs, n'occupent pas de place dans `/flash` : ils sont **intégrés au firmware** MicroPython (voir [Drivers](../../drivers.md)). Un programme les importe sans rien installer.
+
+## Un projet en plusieurs fichiers
+
+Un projet grossit vite : mieux vaut ranger les fonctions réutilisables dans un module à part. Exemple avec deux fichiers dans le dossier de travail.
+
+```python title="mesure.py"
+from time import sleep_ms
+
+
+def moyenne(capteur, n=10):
+    """Moyenne de n lectures du capteur, une toutes les 50 ms."""
+    total = 0
+    for _ in range(n):
+        total += capteur.read()
+        sleep_ms(50)
+    return total / n
+```
+
+```python title="main.py"
+from time import sleep
+
+from mesure import moyenne
+from steami import Temperature
+
+temperature = Temperature()
+while True:
+    print("Température moyenne : {:.2f} °C".format(moyenne(temperature)))
+    sleep(1)
+```
+
+### Mettre au point avec mount
+
+`mpremote run main.py` échouerait sur `ImportError: no module named 'mesure'` : `run` n'envoie que `main.py`, et `mesure.py` reste sur l'ordinateur. `mount` prête le dossier entier à la carte :
+
+```bash
+mpremote mount . run main.py
+```
+
+<!-- SORTIE-REELLE: mount projet -->
+
+La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer la même commande : rien n'est copié, rien ne s'accumule sur la carte.
+
+### Installer sur la carte
+
+Une fois le projet au point, copier les deux fichiers, puis redémarrer :
+
+```bash
+mpremote cp mesure.py :mesure.py + cp main.py :main.py + reset
+```
+
+Copier les modules avant `main.py` : si la carte redémarrait entre les deux copies, `main.py` ne trouverait pas `mesure`. Pour un dossier de nombreux fichiers, `mpremote cp -r projet/ :` copie tout le dossier `projet` sur la carte.
+
+Les modules du projet peuvent aussi aller dans `/flash/lib`, pour ne garder à la racine que `main.py` : MicroPython cherche les modules dans le dossier courant (`/flash` au démarrage), puis dans `/flash/lib`.
+
+```bash
+mpremote mkdir :lib
+mpremote cp mesure.py :lib/mesure.py
+```
+
+Si le dossier existe déjà, `mkdir` affiche une erreur : passer directement à la copie.
+
+## Installer une bibliothèque
+
+La seule bibliothèque de la carte qui ne soit pas dans le firmware est [`jacdac`](../../communication/jacdac/index.md#installer). `mip` la télécharge sur l'ordinateur, puis copie ses fichiers dans `/flash/lib` :
+
+```bash
+mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
+```
+
+L'ordinateur doit être connecté à Internet ; la carte, non. `mip` installe de même un paquet de [micropython-lib](https://github.com/micropython/micropython-lib), par son nom : `mpremote mip install nom-du-paquet`.
+
+## Essayer une version modifiée d'un pilote
+
+Pour corriger ou étendre un pilote de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), il faut que la carte charge **la copie modifiée**, et non la version intégrée au firmware. L'ordre de recherche des modules décide :
+
+| Ordre | Où MicroPython cherche                                             | Une copie posée là…                                        |
+| ----- | ------------------------------------------------------------------ | ---------------------------------------------------------- |
+| 1     | le dossier courant : `/flash` au démarrage, `/remote` avec `mount` | **passe avant** la version du firmware                     |
+| 2     | les modules intégrés au firmware                                   |                                                            |
+| 3     | `/flash`                                                           |                                                            |
+| 4     | `/flash/lib`                                                       | **est ignorée** : la version du firmware est trouvée avant |
+
+Une copie dans `/flash/lib` ne sert donc à rien pour un pilote déjà intégré au firmware (voir [Modules intégrés et mémoire](../../avance/memoire.md)).
+
+**Sans rien copier**, depuis la racine d'un clone de micropython-steami-lib, monter le dossier du pilote et lancer un de ses exemples :
+
+```bash
+mpremote mount lib/ism330dl run lib/ism330dl/examples/basic_read.py
+```
+
+`/remote` contient alors le dossier `ism330dl` du pilote : `import ism330dl` le trouve avant la version du firmware.
+
+**Pour l'installer**, copier le dossier entier du paquet à la racine de `/flash`, pas dans `/flash/lib` :
+
+```bash
+mpremote cp -r lib/ism330dl/ism330dl :
+```
+
+Pour revenir à la version du firmware, supprimer la copie : `mpremote rm -r :ism330dl`.
+
+Un module `.py` copié ou monté est compilé dans la mémoire vive de la carte à chaque import, alors qu'un module du firmware ne l'est pas. Plusieurs gros pilotes en `.py` peuvent épuiser la mémoire (`MemoryError`) : n'en charger qu'un ou deux à la fois, ou les précompiler en `.mpy` (voir [Modules intégrés et mémoire](../../avance/memoire.md)).
+
+## Sauvegarder les fichiers de la carte
+
+[Installer MicroPython](../../installation.md) efface tout `/flash`, `main.py` et fichiers de mesures compris. Avant, rapatrier ce qui compte dans le dossier courant de l'ordinateur :
+
+```bash
+mpremote cp :main.py :mesures.csv .
+```
+
+Plusieurs fichiers de la carte se copient d'un coup vers un même dossier de l'ordinateur, ici `.`. Les remettre ensuite avec `mpremote cp main.py :main.py`.
+
+## Place et mémoire
+
+```bash
+mpremote df
+```
+
+<!-- SORTIE-REELLE: df -->
+
+`df` donne la place totale, occupée et libre de `/flash`, en octets. Pour la mémoire vive libre pendant un programme, voir [Mémoire](../../avance/memoire.md) : `gc.mem_free()`.
+
+## Voir aussi
+
+- [Les commandes](./commandes.md) : toutes les commandes de fichiers
+- [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers depuis un programme
+- [Drivers](../../drivers.md) : les pilotes intégrés au firmware

@@ -98,7 +98,7 @@ T: 24.3°C [############--------] | P:1008.4hPa [#########-----------]
 
 La barre de température va de 15 °C (vide) à 30 °C (pleine) : chaque `#` vaut 0,75 °C. Celle de pression va de 960 à 1060 hPa : chaque `#` vaut 5 hPa, soit une quarantaine de mètres d'altitude, si bien qu'elle ne bouge presque pas dans une pièce.
 
-Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaque affichage par un retour chariot (`\r`), qui ramène au début de la même ligne. Dans un terminal, par exemple avec [mpremote](../outils/mpremote.md), la ligne se réécrit donc sur place. La console de cette page, elle, traite le retour chariot comme un saut de ligne : chaque mesure s'y affiche sur une nouvelle ligne.
+Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaque affichage par un retour chariot (`\r`), qui ramène au début de la même ligne. Dans un terminal, par exemple avec [mpremote](../outils/mpremote/index.md), la ligne se réécrit donc sur place. La console de cette page, elle, traite le retour chariot comme un saut de ligne : chaque mesure s'y affiche sur une nouvelle ligne.
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/temp_pressure_display.py
 
