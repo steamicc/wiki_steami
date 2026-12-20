@@ -67,7 +67,15 @@ Voir [Linux : accès à la carte](../../../preparer/linux-udev.md#le-port-série
 
 ## Le port est occupé par un autre programme
 
-<!-- SORTIE-REELLE: T9, message de Thonny quand mpremote repl occupe le port (attendu : Could not exclusively lock port … puis If you have serial connection to the device from another program, then disconnect it there first.) -->
+Sous Linux, avec mpremote ouvert dans un terminal :
+
+```text
+Unable to connect to /dev/ttyACM0: [Errno 11] Could not exclusively lock port /dev/ttyACM0: [Errno 11] Resource temporarily unavailable
+
+If you have serial connection to the device from another program, then disconnect it there first.
+
+Process ended with exit code 1.
+```
 
 Le port série n'accepte qu'un programme à la fois. Un autre outil le garde ouvert :
 

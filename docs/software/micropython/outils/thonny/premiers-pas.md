@@ -37,7 +37,13 @@ True
 >>> capteur.read()
 ```
 
-<!-- SORTIE-REELLE: capteur.begin() et capteur.read() dans la console -->
+```text
+[STeaMi] Board V1c (detected: BME280 at 0x76, no revision in the board config)
+True
+22.85
+```
+
+La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)). `begin()` renvoie `True` quand le capteur répond, `read()` la température en °C.
 
 <!-- CAPTURE-BANC: T5, console avec t = 21 puis t * 2, et la lecture de la température -->
 
@@ -80,7 +86,13 @@ Le programme n'a pas besoin d'être enregistré pour être lancé. Pour le garde
 
 Une erreur s'affiche dans la console, avec le numéro de la ligne fautive. Remplacer `print` par `prin` et relancer :
 
-<!-- SORTIE-REELLE: traceback NameError de prin lancé par F5 -->
+```text
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+NameError: name 'prin' isn't defined
+```
+
+`line 4` est la ligne fautive dans l'éditeur.
 
 ## 3. Mesurer la température, l'humidité et la pression
 
@@ -131,7 +143,7 @@ Le Grapheur commence à tracer dès que deux lignes de suite ont la même forme,
 | **Arrêter** ou Ctrl+F2       | le programme s'arrête, MicroPython redémarre avec une mémoire vide ; `main.py` n'est pas lancé |
 | Ctrl+C                       | le programme s'arrête ; les variables restent, à lire dans la console                          |
 | Ctrl+D, à l'invite `>>>`     | MicroPython redémarre et lance `boot.py` puis `main.py`, comme à la mise sous tension          |
-| bouton **Reset** de la carte | la carte redémarre et lance `main.py` <!-- A-VERIFIER-BANC: T11 comportement de Thonny -->     |
+| bouton **Reset** de la carte | la carte redémarre et lance `main.py`                                                          |
 | **Exécuter › Déconnecter**   | Thonny libère le port ; le programme en cours continue sur la carte                            |
 
 ## 6. Un programme qui démarre seul

@@ -76,7 +76,7 @@ Thonny lance d'abord le code avec le Python de l'ordinateur. Pour qu'il parle à
 
 <!-- CAPTURE-BANC: T1, onglet Interpréteur avec MicroPython (générique) et la liste des ports ouverte -->
 
-La liste **Port** nomme chaque port série par son fabricant et son nom système. La carte STeaMi y apparaît sous le nom **STeaMi CMSIS-DAP**, celui de son interface USB (voir [Interface USB](../../../reference/daplink/index.md)) :
+La liste **Port** nomme chaque port par l'appareil et le nom système : la carte STeaMi y apparaît comme **STeaMi CMSIS-DAP @ /dev/ttyACM0**, du nom de son interface USB (voir [Interface USB](../../../reference/daplink/index.md)) :
 
 | Système | Nom du port         |
 | ------- | ------------------- |
@@ -84,7 +84,7 @@ La liste **Port** nomme chaque port série par son fabricant et son nom système
 | macOS   | `/dev/cu.usbmodem…` |
 | Linux   | `/dev/ttyACM0`…     |
 
-Pour retrouver la carte parmi plusieurs ports, regarder la liste, débrancher la carte, rouvrir la liste : la ligne disparue est la sienne. Le choix **< Essayer de détecter le port automatiquement >** convient quand une seule carte MicroPython est branchée.
+Un micro:bit apparaît comme **BBC micro:bit CMSIS-DAP**, et sous Linux les lignes **n/a @ /dev/ttyS…** sont les ports internes de l'ordinateur, à ignorer. Plusieurs cartes STeaMi portent toutes le même nom : seul le nom du port les distingue. Pour retrouver la sienne, regarder la liste, débrancher la carte, rouvrir la liste : la ligne disparue est la sienne. Le choix **< Essayer de détecter le port automatiquement >** convient quand une seule carte MicroPython est branchée.
 
 Les cases sous la liste se laissent cochées :
 
@@ -95,7 +95,7 @@ Les cases sous la liste se laissent cochées :
 | Utiliser l'heure locale pour l'horloge en temps réel  | l'heure réglée est celle du fuseau de l'ordinateur, pas l'heure universelle                                                      |
 | redémarrer l'interpréteur avant exécuter le script    | à chaque **F5**, la carte repart d'une mémoire vide : les variables et les modules d'un essai précédent ne gênent pas le suivant |
 
-Le réglage est gardé : aux lancements suivants, Thonny se connecte directement à la carte. Le nom de l'interpréteur, en bas à droite de la fenêtre, ouvre un menu pour passer d'un interpréteur ou d'un port à l'autre, par exemple pour revenir au Python de l'ordinateur.
+Le même onglet s'ouvre aussi par **Exécuter › Configurer l'interpréteur…**. Le réglage est gardé : aux lancements suivants, Thonny se connecte directement à la carte, et la barre d'état affiche **MicroPython (générique) • STeaMi CMSIS-DAP @ /dev/ttyACM0**. Le nom de l'interpréteur, en bas à droite de la fenêtre, ouvre un menu pour passer d'un interpréteur ou d'un port à l'autre, par exemple pour revenir au Python de l'ordinateur.
 
 ## La fenêtre de Thonny
 

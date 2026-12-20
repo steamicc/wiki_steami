@@ -18,7 +18,7 @@ import TOCInline from '@theme/TOCInline';
 Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Il a deux parties :
 
 - en haut, **Cet ordinateur** : un dossier de l'ordinateur, choisi en cliquant sur son chemin ;
-- en bas, **appareil MicroPython** : la mémoire `/flash` de la carte, 240 Ko où MicroPython garde les fichiers (voir [Fichiers sur la carte](../../stockage/fichiers.md)).
+- en bas, **appareil MicroPython / flash** : la mémoire `/flash` de la carte, 240 Ko où MicroPython garde les fichiers (voir [Fichiers sur la carte](../../stockage/fichiers.md)).
 
 <!-- CAPTURE-BANC: T2, panneau Fichiers avec les deux parties -->
 
@@ -31,18 +31,18 @@ Une carte qui sort de l'installation de MicroPython contient seulement `boot.py`
 | `lib/`             | dossier des bibliothèques installées (par exemple Jacdac)                                                              |
 | autres `.py`       | modules du projet, à importer depuis `main.py`                                                                         |
 
-Un clic droit sur un fichier ou dans le vide ouvre son menu : **Nouveau dossier**, **Renommer**, **Supprimer**, **Actualiser**. Sur la carte, **Espace de stockage** indique la place libre.
+Un clic droit sur un fichier ou dans le vide ouvre son menu : **Nouveau dossier**, **Renommer**, **Supprimer**, **Actualiser**. Pour un fichier de la carte, **Supprimer** demande une confirmation en anglais, `Are you sure want to delete '…'? NB! Trash bin won't be used (no way to undelete)!` : le fichier est effacé pour de bon, sans corbeille. Répondre **Oui**. Sur la carte, **Espace de stockage** indique la place libre.
 
 ## Copier entre l'ordinateur et la carte
 
 Copier un fichier de l'ordinateur vers la carte :
 
 1. dans la partie **appareil MicroPython**, ouvrir le dossier de destination (double-clic) ;
-2. dans la partie **Cet ordinateur**, clic droit sur le fichier, puis **Téléversement vers /** (le chemin nomme le dossier ouvert sur la carte).
+2. dans la partie **Cet ordinateur**, clic droit sur le fichier, puis **Téléversement vers /flash** (le chemin nomme le dossier ouvert sur la carte).
 
 <!-- CAPTURE-BANC: T7, clic droit sur un fichier de l'ordinateur, Téléversement vers -->
 
-Copier un fichier de la carte vers l'ordinateur : clic droit sur le fichier dans la partie **appareil MicroPython**, puis **Téléchargement vers …**, qui nomme le dossier ouvert sur l'ordinateur.
+Copier un fichier de la carte vers l'ordinateur : clic droit sur le fichier dans la partie **appareil MicroPython**, puis **Téléchargement vers …**, qui nomme le dossier ouvert sur l'ordinateur, par exemple `Téléchargement vers /home/eleve/steami`.
 
 <!-- CAPTURE-BANC: T8, clic droit sur un fichier de la carte, Téléchargement vers -->
 
@@ -111,7 +111,7 @@ Le lien **Dossier**, sous le code de l'exemple, ouvre son dossier dans le dépô
 
 1. sur la [page du dépôt](https://github.com/steamicc/micropython-steami-sample), cliquer sur le bouton **Code**, puis **Download ZIP**, et décompresser l'archive. Le dossier `micropython-steami-sample-main` contient tous les exemples, un dossier par exemple dans `examples/<thème>/<exemple>/` ;
 2. dans la partie **Cet ordinateur** du panneau **Fichiers**, ouvrir le dossier de l'exemple, par exemple `examples/activites/calibration-temperature/` ;
-3. sélectionner ses modules d'aide (Ctrl+clic), **sans** `main.py`, puis clic droit et **Téléversement vers /** : ils sont copiés à la racine de la carte ;
+3. sélectionner ses modules d'aide (Ctrl+clic), **sans** `main.py`, puis clic droit et **Téléversement vers /flash** : ils sont copiés à la racine de la carte ;
 4. double-cliquer sur `main.py` pour l'ouvrir, puis **F5**.
 
 Les modules d'aide restent sur la carte. Avant de passer à un autre exemple, les supprimer (partie **appareil MicroPython**, clic droit, **Supprimer**) : deux exemples peuvent avoir un module de même nom mais de contenu différent.
@@ -158,7 +158,7 @@ MicroPython cherche un module dans cet ordre :
 Un pilote copié dans `lib/` est donc **ignoré** : la version du firmware passe avant. Pour essayer une version modifiée, copier son dossier à la **racine** de la carte. Pour le pilote ISM330DL, depuis un clone de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) :
 
 1. dans la partie **Cet ordinateur**, ouvrir `lib/ism330dl/` ;
-2. clic droit sur le dossier `ism330dl` (celui qui contient `__init__.py` et `device.py`), puis **Téléversement vers /** ;
+2. clic droit sur le dossier `ism330dl` (celui qui contient `__init__.py` et `device.py`), puis **Téléversement vers /flash** ;
 3. lancer un exemple, par exemple `lib/ism330dl/examples/basic_read.py`, ouvert dans Thonny, avec **F5**.
 
 Pour revenir au pilote du firmware, supprimer le dossier `ism330dl` de la racine de la carte.
