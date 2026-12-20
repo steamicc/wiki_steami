@@ -1,6 +1,6 @@
 ---
 title: Les exemples
-sidebar_position: 3
+sidebar_position: 4
 description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'essayer sur la carte et en faire un projet.
 ---
 
@@ -15,8 +15,8 @@ L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dép
 1. **Chercher** un mot (1) : le nom d'un capteur, d'un jeu, d'un composant. Les accents et les majuscules ne comptent pas. Avec plusieurs mots, seuls les exemples qui les contiennent tous restent.
 2. Cliquer sur un exemple (2). Son **aperçu** remplace le code du projet à l'écran, sans le modifier : ce que fait le programme, le matériel nécessaire, une page pour aller plus loin, et le code en lecture seule (5).
 3. Choisir la suite :
-   - **Essayer sur la carte** (4) lance l'exemple tel quel, sans rien enregistrer ;
-   - **Ouvrir dans un nouveau projet** (3) en fait une copie à modifier ;
+   - **Essayer sur la carte** (4) lance l'exemple tel quel sur la carte branchée, sans rien enregistrer ;
+   - **Ouvrir dans un nouveau projet** (3) en fait une copie à modifier, ou à lancer sans carte dans le [simulateur](./simulateur.md) ;
    - **Fermer l'aperçu** (6) revient au projet.
 
 Après **Ouvrir dans un nouveau projet**, un message propose de revenir au projet précédent, qui reste enregistré dans le navigateur.
