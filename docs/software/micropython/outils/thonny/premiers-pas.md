@@ -19,7 +19,7 @@ Ce parcours prend un quart d'heure. Il suppose Thonny installé et réglé sur l
 
 La console, en bas de la fenêtre, est celle de MicroPython sur la carte. Cliquer après `>>>`, taper une instruction, puis **Entrée** : la carte l'exécute et affiche la réponse.
 
-```python
+```text
 >>> 2 + 3
 5
 >>> t = 21
@@ -29,7 +29,7 @@ La console, en bas de la fenêtre, est celle de MicroPython sur la carte. Clique
 
 Une variable reste en mémoire jusqu'au prochain redémarrage de MicroPython. Lire la température de la carte :
 
-```python
+```text
 >>> from steami import Temperature
 >>> capteur = Temperature()
 >>> capteur.begin()

@@ -145,7 +145,7 @@ AttributeError: … has no attribute …
 
 Le programme utilise une classe ou une fonction que le firmware de la carte ne connaît pas encore : il a été écrit pour un firmware plus récent. L'en-tête des exemples de micropython-steami-sample donne la version minimale (`Firmware STeaMi MicroPython v… ou plus récent`). Lire la version installée dans la console :
 
-```python
+```text
 >>> from steami.version import VERSION
 >>> VERSION
 ```

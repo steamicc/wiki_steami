@@ -128,7 +128,7 @@ Les programmes des pages [Jacdac](../../communication/jacdac/index.md) importent
 
 L'en-tête des programmes de micropython-steami-sample donne la version minimale du firmware, par exemple `Firmware STeaMi MicroPython v0.70.0 ou plus récent.` La version installée sur la carte se lit dans la console :
 
-```python
+```text
 >>> from steami.version import VERSION
 >>> VERSION
 ```
@@ -171,7 +171,7 @@ Un module `.py` copié sur la carte est compilé dans la mémoire vive à chaque
 
 Clic droit dans la partie **appareil MicroPython**, puis **Espace de stockage** : la place libre dans `/flash`. Dans la console, la mémoire vive libre :
 
-```python
+```text
 >>> import gc
 >>> gc.mem_free()
 ```
