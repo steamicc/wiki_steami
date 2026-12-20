@@ -96,9 +96,21 @@ mpremote eval "1 + 1"
 
 ### Arrêter un programme
 
-Ctrl-C dans le terminal arrête mpremote. <!-- SORTIE-REELLE: ctrl-c run -->
+Ctrl-C dans le terminal arrête **mpremote**, pas le programme : après `mpremote run main.py`, le programme continue de tourner sur la carte, et `mpremote repl` montre ses lignes qui défilent encore.
 
-Pour arrêter à coup sûr le programme de la carte, lancer n'importe quelle autre commande mpremote, par exemple `mpremote exec "pass"` : avant sa première commande, mpremote interrompt le programme en cours (voir [Ce que mpremote fait au programme de la carte](./index.md#ce-que-mpremote-fait-au-programme-de-la-carte)).
+Pour arrêter le programme de la carte, lancer n'importe quelle autre commande mpremote, par exemple :
+
+```bash
+mpremote exec "pass"
+```
+
+Avant sa première commande, mpremote interrompt le programme en cours (voir [Ce que mpremote fait au programme de la carte](./index.md#ce-que-mpremote-fait-au-programme-de-la-carte)).
+
+:::warning Pas de Ctrl-C après `mount`
+
+Un programme qui ne s'arrête jamais, lancé avec `mpremote mount . run main.py`, ne s'arrête pas proprement par Ctrl-C : mpremote veut alors démonter le dossier en envoyant une commande à la carte, mais le programme tourne toujours, et mpremote reste bloqué. <!-- A-VERIFIER-BANC: tests C1 à C4, méthode d'arrêt sûre et récupération -->
+
+:::
 
 ## mount : prêter un dossier à la carte
 

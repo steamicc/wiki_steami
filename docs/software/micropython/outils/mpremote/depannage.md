@@ -27,7 +27,7 @@ mpremote n'a trouvé **aucun port série USB qu'il puisse ouvrir**. Vérifier, d
 2. **Le port est-il occupé ?** Sans `connect`, mpremote passe sous silence les ports qu'il ne peut pas ouvrir. Une carte tenue par un autre programme donne donc ce message, et non `failed to access`. Voir [la section suivante](#mpremote-failed-to-access--it-may-be-in-use-by-another-program).
 3. **Sous Linux, les droits.** Sans accès au port série, mpremote le passe aussi sous silence. Ajouter l'utilisateur au groupe `dialout` (ou `uucp` sous Arch Linux), puis rouvrir la session (voir [Linux : accès à la carte](../../../preparer/linux-udev.md#le-port-série)).
 
-`mpremote connect list` montre si le port existe : une ligne avec l'identifiant `0d28:0204` est une carte STeaMi.
+`mpremote connect list` montre si le port existe : une ligne `0d28:0204 Arm STeaMi CMSIS-DAP` est une carte STeaMi (voir [Trouver la carte](./index.md#trouver-la-carte)).
 
 ## `mpremote: failed to access … (it may be in use by another program)`
 
@@ -42,6 +42,8 @@ Le port existe, mais mpremote ne peut pas l'ouvrir. Un seul programme à la fois
 - **un moniteur série** (Arduino IDE, PlatformIO, `screen`, PuTTY) : le fermer ;
 - **un autre mpremote** encore ouvert, dans un autre terminal, une console `mpremote repl` par exemple : le quitter avec Ctrl-].
 
+Sous Linux, un programme qui ouvre le port sans le réserver, comme certains moniteurs série, n'empêche pas mpremote de l'ouvrir : aucun message ne s'affiche, mais les deux programmes se partagent alors ce que la carte envoie, et les commandes peuvent échouer de façon imprévisible. Fermer tout autre programme qui utilise la carte avant de lancer mpremote.
+
 Sous Linux, le même message s'affiche quand l'utilisateur n'a pas les droits sur un port nommé explicitement (`mpremote connect /dev/ttyACM0 …`) : voir le groupe `dialout` [ci-dessus](#mpremote-no-device-found).
 
 Sous Windows, vérifier aussi le numéro du port dans le Gestionnaire de périphériques, rubrique **Ports (COM et LPT)** : un numéro faux donne ce message.
@@ -52,7 +54,7 @@ Avec plusieurs cartes branchées, `mpremote` sans `connect` prend le premier por
 
 ```bash
 mpremote connect list
-mpremote connect id:0839000012345678 ls
+mpremote connect id:08390001066eff565165485067121221a5a5a5a597969908 ls
 ```
 
 ## `mpremote: could not enter raw repl`
@@ -117,7 +119,10 @@ Si elle est plus ancienne, [mettre à jour le firmware](../../installation.md), 
 
 ## `No such file or directory`
 
-<!-- SORTIE-REELLE: absent -->
+```text
+mpremote: cat: absent.py: No such file or directory.
+mpremote: cp: No such file or directory: No such file or directory.
+```
 
 Le fichier n'existe pas à l'endroit indiqué. Le plus souvent, il manque ou il y a en trop le deux-points du chemin : `main.py` désigne l'ordinateur, `:main.py` la carte. `mpremote ls` montre les fichiers de la carte, `ls` (ou `dir` sous Windows) ceux du dossier courant de l'ordinateur.
 

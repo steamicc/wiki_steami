@@ -85,9 +85,15 @@ Brancher la carte avec un câble USB qui transporte les données, puis lister le
 mpremote connect list
 ```
 
-<!-- SORTIE-REELLE: connect list -->
+Sur un ordinateur Linux où la carte est branchée sur `/dev/ttyACM4` :
 
-Chaque ligne décrit un port : son nom, le numéro de série de l'appareil, son identifiant USB, puis son fabricant et son nom. Une carte STeaMi a l'identifiant **`0d28:0204`**, celui de l'interface DAPLink, sur toutes ses versions.
+```text
+/dev/ttyACM4 08390001066eff565165485067121221a5a5a5a597969908 0d28:0204 Arm STeaMi CMSIS-DAP
+/dev/ttyS0 None 0000:0000 None None
+/dev/ttyS1 None 0000:0000 None None
+```
+
+Chaque ligne décrit un port : son nom, le numéro de série de l'appareil, son identifiant USB, puis son fabricant et son nom. Une carte STeaMi a l'identifiant **`0d28:0204`** et le nom **STeaMi CMSIS-DAP**, ceux de son interface DAPLink. Un micro:bit, qui a aussi une interface DAPLink, a le même identifiant : avec plusieurs cartes, seul le numéro de série les distingue à coup sûr. Sous Linux, les lignes `/dev/ttyS…` sans identifiant (`None`) sont les ports série internes de l'ordinateur : les ignorer.
 
 Le nom du port dépend du système :
 
@@ -111,7 +117,7 @@ mpremote connect COM4 run bonjour.py
 Le nom du port peut changer d'un branchement à l'autre. Le **numéro de série**, affiché par `mpremote connect list`, reste celui de la carte : `connect id:` le désigne.
 
 ```bash
-mpremote connect id:0839000012345678 run bonjour.py
+mpremote connect id:08390001066eff565165485067121221a5a5a5a597969908 run bonjour.py
 ```
 
 Des raccourcis désignent les premiers ports : `a0` pour `/dev/ttyACM0`, `a1` pour `/dev/ttyACM1`, `c3` pour `COM3`. Par exemple, `mpremote a1 ls` liste les fichiers de la carte branchée sur `/dev/ttyACM1`.
