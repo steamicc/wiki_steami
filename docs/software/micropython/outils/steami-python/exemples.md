@@ -1,7 +1,7 @@
 ---
 title: Les exemples
 sidebar_position: 4
-description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'essayer sur la carte et en faire un projet.
+description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'essayer dans le simulateur ou sur la carte et en faire un projet.
 ---
 
 # Les exemples
@@ -10,14 +10,14 @@ L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dép
 
 ## Chercher et essayer
 
-![L'onglet Exemples avec 6 pastilles : 1 la recherche « distance », 2 l'exemple choisi, Mesurer une distance, 3 le bouton Ouvrir dans un nouveau projet, 4 le bouton Essayer sur la carte, 5 le code en lecture seule, 6 le bouton Fermer l'aperçu](/img/software/steami-python/exemples.png)
+![L'onglet Exemples avec 7 pastilles : 1 la recherche « thermomètre », 2 l'exemple choisi, Afficher un thermomètre très lisible, 3 le bouton Ouvrir dans un nouveau projet, 4 le choix Simulateur ou Carte, 5 le bouton Essayer, 6 le code en lecture seule, 7 le bouton Fermer l'aperçu](/img/software/steami-python/exemples.png)
 
 1. **Chercher** un mot (1) : le nom d'un capteur, d'un jeu, d'un composant. Les accents et les majuscules ne comptent pas. Avec plusieurs mots, seuls les exemples qui les contiennent tous restent.
-2. Cliquer sur un exemple (2). Son **aperçu** remplace le code du projet à l'écran, sans le modifier : ce que fait le programme, le matériel nécessaire, une page pour aller plus loin, et le code en lecture seule (5).
+2. Cliquer sur un exemple (2). Son **aperçu** remplace le code du projet à l'écran, sans le modifier : ce que fait le programme, le matériel nécessaire, une page pour aller plus loin, et le code en lecture seule (6).
 3. Choisir la suite :
-   - **Essayer sur la carte** (4) lance l'exemple tel quel sur la carte branchée, sans rien enregistrer ;
-   - **Ouvrir dans un nouveau projet** (3) en fait une copie à modifier, ou à lancer sans carte dans le [simulateur](./simulateur.md) ;
-   - **Fermer l'aperçu** (6) revient au projet.
+   - **Essayer** (5) lance l'exemple tel quel, sans créer de projet ni rien enregistrer. Le choix **Simulateur / Carte** (4), juste à côté, dit où : dans le [simulateur](./simulateur.md), sans carte, ou sur la carte branchée ;
+   - **Ouvrir dans un nouveau projet** (3) en fait une copie à modifier ;
+   - **Fermer l'aperçu** (7) revient au projet.
 
 Après **Ouvrir dans un nouveau projet**, un message propose de revenir au projet précédent, qui reste enregistré dans le navigateur.
 
@@ -25,13 +25,15 @@ Après **Ouvrir dans un nouveau projet**, un message propose de revenir au proje
 
 L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 
-| Ce que dit l'aperçu                                | Ce qu'il faut faire                                                                                      |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| L'exemple est réservé à une ou deux révisions      | Ne le lancer que sur la carte indiquée (voir [Révisions de la carte](../../../../hardware/revisions.md)) |
-| Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                      |
-| Essai direct impossible : fichiers trop volumineux | L'ouvrir dans un nouveau projet, puis cliquer sur [Envoyer](./carte.md#envoyer-sur-la-carte)             |
+| Ce que dit l'aperçu                                | Ce qu'il faut faire                                                                                                                            |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| L'exemple est réservé à une ou deux révisions      | Ne le lancer que sur la carte indiquée (voir [Révisions de la carte](../../../../hardware/revisions.md))                                       |
+| Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                                                            |
+| Essai direct impossible : fichiers trop volumineux | L'essayer dans le simulateur ; ou, pour la carte, l'ouvrir dans un nouveau projet, puis cliquer sur [Envoyer](./carte.md#envoyer-sur-la-carte) |
 
-Les exemples Jacdac se lancent comme les autres : l'éditeur [installe la bibliothèque](./carte.md#bibliotheques) sur la carte.
+Le simulateur ne connaît pas encore tous les composants : quand un exemple utilise le capteur de distance ou la radio, par exemple, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé).
+
+Les exemples Jacdac demandent la vraie carte et se lancent comme les autres : l'éditeur [installe la bibliothèque](./carte.md#bibliotheques) sur la carte.
 
 ## Depuis une page du wiki
 
