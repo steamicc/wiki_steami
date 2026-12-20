@@ -85,23 +85,41 @@ recuperer() {
   fi
 }
 
+# hors_du_firmware DOSSIER : sortie 0 si lib/DOSSIER/.not-frozen existe au tag
+# épinglé (le pilote n'est plus gelé), 1 s'il n'existe pas (HTTP 404, ou fichier
+# absent pour une adresse file://). Toute autre réponse arrête le script : un doute
+# ne doit pas retirer un pilote.
+hors_du_firmware() {
+  local url="${BIB_BASE}/steamicc/micropython-steami-lib/${MPY_VERSION}/lib/$1/.not-frozen"
+  local code statut=0
+  code=$(curl -fsL --retry 3 -o /dev/null -w '%{http_code}' "$url") || statut=$?
+  if [ "$statut" = 0 ]; then return 0; fi
+  if { [ "$statut" = 22 ] && [ "$code" = 404 ]; } || [ "$statut" = 37 ]; then return 1; fi
+  echo "Erreur : réponse inattendue pour ${url} (curl ${statut}, HTTP ${code})" >&2
+  exit 1
+}
+
 # preparer_bibliotheques STAGE : noms des fichiers lus dans le package.json de
 # chaque bibliothèque au tag épinglé, empreintes dans le SHA256SUMS de la
-# release, accepté seulement s'il porte le sha256 épinglé du firmware.
+# release, accepté seulement s'il porte le sha256 épinglé du firmware. Un pilote
+# V1a/V1b n'est servi que hors du firmware ; ses fichiers, joints à plat à la
+# release (wsen_pads.device.mpy), sont rangés dans leur dossier.
 preparer_bibliotheques() {
-  local stage="$1" dl="$TMP/bib" nom sha fichier
+  local stage="$1" dl="$TMP/bib" source nom condition sha fichier
   mkdir -p "$dl" "$stage"
   echo "Téléchargement des bibliothèques MicroPython ${MPY_VERSION}..."
   recuperer "SHA256SUMS de MicroPython ${MPY_VERSION}" "$MPY_RELEASE/SHA256SUMS" "$dl/SHA256SUMS"
   node "$BIB_OUTIL" noms > "$dl/noms"
-  while read -r nom; do
+  while read -r source nom condition; do
+    if [ "$condition" = v1ab ] && ! hors_du_firmware "$source"; then continue; fi
     recuperer "package.json de la bibliothèque ${nom}" \
-      "${BIB_BASE}/steamicc/micropython-steami-lib/${MPY_VERSION}/lib/${nom}/package.json" \
+      "${BIB_BASE}/steamicc/micropython-steami-lib/${MPY_VERSION}/lib/${source}/package.json" \
       "$dl/package.json"
     node "$BIB_OUTIL" liste "$dl/package.json" "$dl/SHA256SUMS" "$MPY_VERSION" "$MPY_SHA" > "$dl/liste"
     mkdir "$stage/$nom"
     while read -r sha fichier; do
-      recuperer "fichier ${fichier} de la bibliothèque ${nom}" "$MPY_RELEASE/$fichier" "$stage/$nom/$fichier"
+      mkdir -p "$(dirname "$stage/$nom/$fichier")"
+      recuperer "fichier ${fichier} de la bibliothèque ${nom}" "$MPY_RELEASE/${fichier//\//.}" "$stage/$nom/$fichier"
       if ! echo "${sha}  ${stage}/${nom}/${fichier}" | sha256sum -c --status -; then
         echo "Erreur : sha256 de ${fichier} (bibliothèque ${nom}) différent de celui de SHA256SUMS" >&2
         exit 1

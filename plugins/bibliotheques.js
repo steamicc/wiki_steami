@@ -2,12 +2,13 @@
 // carte » : absentes du firmware, il les installe dans /flash/lib. Leurs fichiers
 // et leur index sont préparés par le prebuild (scripts/fetch-firmwares.sh) :
 //   static/micropython/lib/<bibliothèque>/<fichier>.mpy
+//   static/micropython/lib/<pilote>/<paquet>/<fichier>.mpy
 //   static/micropython/lib/index.json
-//     { version, bibliotheques: [{ nom, fichiers: [{ nom, taille, sha256 }] }] }
+//     { version, bibliotheques: [{ nom, condition?, fichiers: [{ nom, taille, sha256 }] }] }
 //
-// Ce plugin publie l'index en données globales
-// (usePluginData('wiki-bibliotheques'), { "<bibliothèque>": [{ nom, sha256 }] }) :
-// EssayerMicroPython connaît les empreintes sans requête. Sans le prebuild, aucune
+// Ce plugin publie l'index en données globales (usePluginData('wiki-bibliotheques'),
+// { bibliotheques: { "<nom>": [{ nom, sha256 }] }, pilotes: { … } }) : EssayerMicroPython
+// connaît les empreintes sans requête. Sans le prebuild, aucune
 // bibliothèque ; un index abîmé fait échouer le build.
 //
 // La liste des bibliothèques et la lecture du package.json d'un programme sont
@@ -19,10 +20,23 @@ const path = require('node:path');
 // micropython-steami-lib dont les .mpy sont joints à chaque release.
 const BIBLIOTHEQUES = ['jacdac'];
 
+// Pilotes des cartes V1a et V1b (dossier de lib/, nom du paquet). Servis avec la
+// condition 'v1ab' dès que la release épinglée les sort du firmware
+// (lib/<dossier>/.not-frozen à son tag) ; @steamicc/board-connection ne les installe
+// que sur ces cartes, quel que soit le programme.
+const PILOTES_V1AB = [
+  { dossier: 'apds9960', nom: 'apds9960' },
+  { dossier: 'wsen-hids', nom: 'wsen_hids' },
+  { dossier: 'wsen-pads', nom: 'wsen_pads' },
+];
+
 const SOURCE = 'github:steamicc/micropython-steami-lib/lib/';
 
-/** Un module à la racine de /flash/lib : aucun autre nom de fichier n'est accepté. */
-const FICHIER_VALIDE = /^[A-Za-z_][A-Za-z0-9_]*\.mpy$/;
+/**
+ * Un module de /flash/lib, à sa racine ou dans un dossier de paquet
+ * (wsen_pads/device.mpy) : aucun autre nom de fichier n'est accepté.
+ */
+const FICHIER_VALIDE = /^(?:[A-Za-z_][A-Za-z0-9_]*\/)?[A-Za-z_][A-Za-z0-9_]*\.mpy$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
 const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -59,13 +73,25 @@ function dependancesDeclarees(texte, ou) {
   return noms;
 }
 
-/** L'index décrit exactement les bibliothèques servies, avec des noms et des empreintes valides. */
+/**
+ * L'index décrit exactement les bibliothèques servies, puis des pilotes connus dans
+ * leur ordre, avec la condition 'v1ab', des noms et des empreintes valides.
+ */
 function indexValide(index) {
+  if (!estObjet(index) || !Array.isArray(index.bibliotheques)) return false;
+  const nb = BIBLIOTHEQUES.length;
+  const pilotes = index.bibliotheques.slice(nb);
+  const ordre = PILOTES_V1AB.map((p) => p.nom);
+  const rangs = pilotes.map((b) => ordre.indexOf(b?.nom));
   return (
-    estObjet(index) &&
     typeof index.version === 'string' &&
-    Array.isArray(index.bibliotheques) &&
-    index.bibliotheques.map((b) => b?.nom).join() === BIBLIOTHEQUES.join() &&
+    index.bibliotheques
+      .slice(0, nb)
+      .map((b) => b?.nom)
+      .join() === BIBLIOTHEQUES.join() &&
+    index.bibliotheques.slice(0, nb).every((b) => !('condition' in b)) &&
+    pilotes.every((b) => b.condition === 'v1ab') &&
+    rangs.every((rang, i) => rang >= 0 && (i === 0 || rang > rangs[i - 1])) &&
     index.bibliotheques.every(
       ({ fichiers }) =>
         Array.isArray(fichiers) &&
@@ -77,13 +103,16 @@ function indexValide(index) {
   );
 }
 
-/** { "<bibliothèque>": [{ nom, sha256 }] } lu dans l'index ; vide s'il est absent. */
+/**
+ * { bibliotheques: { "<nom>": [{ nom, sha256 }] }, pilotes: { … } } lu dans l'index ;
+ * vide s'il est absent.
+ */
 function lireBibliotheques(fichier) {
   let texte;
   try {
     texte = fs.readFileSync(fichier, 'utf-8');
   } catch (err) {
-    if (err.code === 'ENOENT') return {};
+    if (err.code === 'ENOENT') return { bibliotheques: {}, pilotes: {} };
     throw err;
   }
   let index;
@@ -95,12 +124,17 @@ function lireBibliotheques(fichier) {
   if (!indexValide(index)) {
     throw new Error(`${fichier} : index inattendu, relancer "npm run prebuild"`);
   }
-  return Object.fromEntries(
-    index.bibliotheques.map(({ nom, fichiers }) => [
-      nom,
-      fichiers.map((f) => ({ nom: f.nom, sha256: f.sha256 })),
-    ]),
-  );
+  const publier = (liste) =>
+    Object.fromEntries(
+      liste.map(({ nom, fichiers }) => [
+        nom,
+        fichiers.map((f) => ({ nom: f.nom, sha256: f.sha256 })),
+      ]),
+    );
+  return {
+    bibliotheques: publier(index.bibliotheques.filter((b) => !b.condition)),
+    pilotes: publier(index.bibliotheques.filter((b) => b.condition)),
+  };
 }
 
 module.exports = function pluginBibliotheques(context) {
@@ -120,6 +154,7 @@ module.exports = function pluginBibliotheques(context) {
 };
 module.exports.BIBLIOTHEQUES = BIBLIOTHEQUES;
 module.exports.FICHIER_VALIDE = FICHIER_VALIDE;
+module.exports.PILOTES_V1AB = PILOTES_V1AB;
 module.exports.dependancesDeclarees = dependancesDeclarees;
 module.exports.indexValide = indexValide;
 module.exports.lireBibliotheques = lireBibliotheques;

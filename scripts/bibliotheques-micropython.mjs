@@ -2,22 +2,43 @@
 // scripts/fetch-firmwares.sh (voir plugins/bibliotheques.js). Aucun accès au
 // réseau : le script shell télécharge, ce fichier lit et vérifie.
 //
-//   noms                                     bibliothèques à servir, une par ligne
+//   noms                                     « <dossier> <nom> <condition> » par ligne :
+//                                            dossier de lib/ dans micropython-steami-lib,
+//                                            dossier servi, « - » ou « v1ab » (pilote
+//                                            servi seulement s'il a un .not-frozen)
 //   liste PAQUET SHA256SUMS VERSION SHA      « <sha256> <fichier> » par ligne : les
 //                                            fichiers du package.json PAQUET, refusés si
 //                                            SHA256SUMS ne porte pas l'empreinte SHA du
-//                                            firmware de la release VERSION
+//                                            firmware de la release VERSION ; un fichier
+//                                            de dossier (a/b.mpy) y est joint sous le nom
+//                                            aplati a.b.mpy
 //   index DOSSIER VERSION                    écrit DOSSIER/index.json
 //   a-jour DOSSIER VERSION                   sortie 0 si DOSSIER est celui de VERSION et
 //                                            que chaque fichier a l'empreinte de l'index
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const { BIBLIOTHEQUES, FICHIER_VALIDE, indexValide } = require('../plugins/bibliotheques.js');
+const {
+  BIBLIOTHEQUES,
+  FICHIER_VALIDE,
+  PILOTES_V1AB,
+  indexValide,
+} = require('../plugins/bibliotheques.js');
+
+/** Lignes de la commande noms. */
+export function aServir() {
+  return [
+    ...BIBLIOTHEQUES.map((nom) => `${nom} ${nom} -`),
+    ...PILOTES_V1AB.map(({ dossier, nom }) => `${dossier} ${nom} v1ab`),
+  ];
+}
+
+/** Nom d'un fichier dans la release : sans dossier (wsen_pads.device.mpy). */
+export const nomPublie = (nom) => nom.replace('/', '.');
 
 const empreinte = (octets) => createHash('sha256').update(octets).digest('hex');
 
@@ -73,23 +94,38 @@ export function fichiersAttendus(paquet, sommes, version, shaFirmware) {
     throw new Error(`SHA256SUMS de ${version} : ce n'est pas celui du firmware épinglé`);
   }
   return nomsDuPaquet(paquet).map((nom) => {
-    const sha256 = empreintes.get(nom);
-    if (!sha256) throw new Error(`${nom} : absent du SHA256SUMS de ${version}`);
+    const sha256 = empreintes.get(nomPublie(nom));
+    if (!sha256) throw new Error(`${nomPublie(nom)} : absent du SHA256SUMS de ${version}`);
     return { nom, sha256 };
   });
 }
 
-/** Index des fichiers présents (déjà vérifiés) sous dossier/<bibliothèque>/. */
+/** Fichiers sous un dossier, sous-dossiers compris, en chemins à « / ». */
+function fichiersSous(racine) {
+  return readdirSync(racine, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => path.relative(racine, path.join(e.parentPath, e.name)).split(path.sep).join('/'))
+    .sort();
+}
+
+/**
+ * Index des fichiers présents (déjà vérifiés) sous dossier/<bibliothèque>/ : les
+ * bibliothèques, puis les pilotes dont le dossier existe, avec leur condition.
+ */
 export function creerIndex(dossier, version) {
-  const bibliotheques = BIBLIOTHEQUES.map((nom) => ({
-    nom,
-    fichiers: readdirSync(path.join(dossier, nom))
-      .sort()
-      .map((fichier) => {
-        const octets = readFileSync(path.join(dossier, nom, fichier));
-        return { nom: fichier, taille: octets.length, sha256: empreinte(octets) };
-      }),
-  }));
+  const decrire = (nom) =>
+    fichiersSous(path.join(dossier, nom)).map((fichier) => {
+      const octets = readFileSync(path.join(dossier, nom, fichier));
+      return { nom: fichier, taille: octets.length, sha256: empreinte(octets) };
+    });
+  const bibliotheques = [
+    ...BIBLIOTHEQUES.map((nom) => ({ nom, fichiers: decrire(nom) })),
+    ...PILOTES_V1AB.filter(({ nom }) => existsSync(path.join(dossier, nom))).map(({ nom }) => ({
+      nom,
+      condition: 'v1ab',
+      fichiers: decrire(nom),
+    })),
+  ];
   const index = { version, bibliotheques };
   if (!indexValide(index)) throw new Error(`${dossier} : fichiers inattendus`);
   return index;
@@ -107,7 +143,7 @@ export function aJour(dossier, version) {
 
 function principal([commande, ...args]) {
   if (commande === 'noms') {
-    console.log(BIBLIOTHEQUES.join('\n'));
+    console.log(aServir().join('\n'));
   } else if (commande === 'liste') {
     const [paquet, sommes, version, sha] = args;
     const lire = (fichier) => readFileSync(fichier, 'utf-8');

@@ -107,26 +107,34 @@ async function telecharger(url, recuperer) {
   return new Uint8Array(await reponse.arrayBuffer());
 }
 
-// `dependances` d'essayer() (@steamicc/board-connection) pour ces noms. index :
-// { "<bibliothèque>": [{ nom, sha256 }] } (données de plugins/bibliotheques.js) ;
+// `dependances` d'essayer() (@steamicc/board-connection) pour ces noms, suivies des
+// pilotes V1a/V1b servis : ceux-ci vont avec chaque envoi, et le paquet ne les
+// installe que sur ces cartes (condition 'v1ab'). index : { bibliotheques, pilotes },
+// chacun { "<nom>": [{ nom, sha256 }] } (données de plugins/bibliotheques.js) ;
 // base : adresse de /micropython/lib/. Rien n'est téléchargé avant lire(), et le
 // paquet vérifie les empreintes. Une bibliothèque absente de l'index lève une
 // erreur, qui fait échouer le build.
 export function dependancesPour(noms, index, base, recuperer = (...a) => globalThis.fetch(...a)) {
-  return noms.map((nom) => {
-    if (!Object.hasOwn(index ?? {}, nom)) {
+  const fichiersDe = (nom, fichiers) =>
+    fichiers.map((f) => ({
+      nom: f.nom,
+      sha256: f.sha256,
+      lire: () => telecharger(`${base}${nom}/${f.nom}`, recuperer),
+    }));
+  const bibliotheques = index?.bibliotheques ?? {};
+  const importees = noms.map((nom) => {
+    if (!Object.hasOwn(bibliotheques, nom)) {
       throw new Error(
         `EssayerMicroPython : bibliothèque ${nom} absente de static/micropython/lib, ` +
           'lancer "npm run prebuild"',
       );
     }
-    return {
-      nom,
-      fichiers: index[nom].map((f) => ({
-        nom: f.nom,
-        sha256: f.sha256,
-        lire: () => telecharger(`${base}${nom}/${f.nom}`, recuperer),
-      })),
-    };
+    return { nom, fichiers: fichiersDe(nom, bibliotheques[nom]) };
   });
+  const pilotes = Object.entries(index?.pilotes ?? {}).map(([nom, fichiers]) => ({
+    nom,
+    condition: 'v1ab',
+    fichiers: fichiersDe(nom, fichiers),
+  }));
+  return [...importees, ...pilotes];
 }

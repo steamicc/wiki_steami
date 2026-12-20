@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const pluginBibliotheques = require('./bibliotheques.js');
-const { dependancesDeclarees, indexValide } = pluginBibliotheques;
+const { dependancesDeclarees, indexValide, PILOTES_V1AB } = pluginBibliotheques;
 
 const SHA = 'a'.repeat(64);
 const index = (fichier = {}, reste = {}) => ({
@@ -37,12 +37,56 @@ async function donnees(contenu) {
 
 test('index publié par bibliothèque, avec nom et empreinte', async () => {
   assert.deepEqual(await donnees(JSON.stringify(index())), {
-    jacdac: [{ nom: 'jacdac.mpy', sha256: SHA }],
+    bibliotheques: { jacdac: [{ nom: 'jacdac.mpy', sha256: SHA }] },
+    pilotes: {},
   });
 });
 
+const PILOTE = {
+  nom: 'wsen_pads',
+  condition: 'v1ab',
+  fichiers: [{ nom: 'wsen_pads/device.mpy', taille: 3, sha256: SHA }],
+};
+const avecPilotes = (...pilotes) => {
+  const i = index();
+  i.bibliotheques.push(...pilotes);
+  return i;
+};
+
+test('les pilotes V1a/V1b, nommés une fois', () => {
+  assert.deepEqual(PILOTES_V1AB, [
+    { dossier: 'apds9960', nom: 'apds9960' },
+    { dossier: 'wsen-hids', nom: 'wsen_hids' },
+    { dossier: 'wsen-pads', nom: 'wsen_pads' },
+  ]);
+});
+
+test('un pilote hors du firmware : publié à part, fichiers dans leur dossier', async () => {
+  assert.deepEqual(await donnees(JSON.stringify(avecPilotes(PILOTE))), {
+    bibliotheques: { jacdac: [{ nom: 'jacdac.mpy', sha256: SHA }] },
+    pilotes: { wsen_pads: [{ nom: 'wsen_pads/device.mpy', sha256: SHA }] },
+  });
+});
+
+test('indexValide : pilotes connus, dans l’ordre, avec la condition, un dossier au plus', () => {
+  const apds = { ...PILOTE, nom: 'apds9960' };
+  assert.equal(indexValide(avecPilotes(apds, PILOTE)), true);
+  for (const refuse of [
+    avecPilotes(PILOTE, apds),
+    avecPilotes(PILOTE, PILOTE),
+    avecPilotes({ ...PILOTE, nom: 'autre' }),
+    avecPilotes({ ...PILOTE, condition: undefined }),
+    avecPilotes({ ...PILOTE, condition: 'v1c' }),
+    avecPilotes({ ...PILOTE, fichiers: [{ ...PILOTE.fichiers[0], nom: 'a/b/c.mpy' }] }),
+    avecPilotes({ ...PILOTE, fichiers: [{ ...PILOTE.fichiers[0], nom: '../c.mpy' }] }),
+    index({}, { bibliotheques: [{ ...index().bibliotheques[0], condition: 'v1ab' }] }),
+  ]) {
+    assert.equal(indexValide(refuse), false, JSON.stringify(refuse));
+  }
+});
+
 test('sans le prebuild : aucune bibliothèque ; index abîmé : erreur', async () => {
-  assert.deepEqual(await donnees(), {});
+  assert.deepEqual(await donnees(), { bibliotheques: {}, pilotes: {} });
   await assert.rejects(donnees('{'), /JSON invalide/);
   await assert.rejects(donnees('{}'), /index inattendu/);
 });

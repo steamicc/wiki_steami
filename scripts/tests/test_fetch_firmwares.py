@@ -67,9 +67,10 @@ class TestFetchFirmwares(unittest.TestCase):
             (self.pile_dir / nom).write_bytes(contenu)
         self.pin(sha(MPY_BIN), sha(DAP_BIN))
 
-    def ecrire_sommes(self, firmware=MPY_BIN):
+    def ecrire_sommes(self, firmware=MPY_BIN, autres=None):
         empreintes = {f"steami-micropython-firmware-{MPY_VERSION}.bin": sha(firmware)}
         empreintes.update({nom: sha(contenu) for nom, contenu in BIB_FICHIERS.items()})
+        empreintes.update({nom: sha(contenu) for nom, contenu in (autres or {}).items()})
         (self.mpy_dir / "SHA256SUMS").write_text(
             "".join(f"{somme}  {nom}\n" for nom, somme in empreintes.items())
         )
@@ -337,6 +338,59 @@ class TestFetchFirmwares(unittest.TestCase):
         res = self.run_script()
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual([p.name for p in (self.lib() / "jacdac").iterdir()], ["jacdac.mpy"])
+
+    def sortir_du_firmware(self, dossier, fichiers):
+        """Le pilote a un .not-frozen au tag épinglé ; ses fichiers sont joints à plat."""
+        lib = self.bib_base / "steamicc/micropython-steami-lib" / MPY_VERSION / "lib" / dossier
+        lib.mkdir(parents=True)
+        (lib / ".not-frozen").write_text("")
+        (lib / "package.json").write_text(
+            json.dumps({"urls": [[n, f"file:///absent/{n}"] for n in fichiers]})
+        )
+        aplatis = {nom.replace("/", "."): contenu for nom, contenu in fichiers.items()}
+        for nom, contenu in aplatis.items():
+            (self.mpy_dir / nom).write_bytes(contenu)
+        self.ecrire_sommes(autres=aplatis)
+
+    def test_pilote_gele_non_servi(self):
+        res = self.run_script()
+        self.assertEqual(res.returncode, 0, res.stderr)
+        index = json.loads((self.lib() / "index.json").read_text())
+        self.assertEqual([b["nom"] for b in index["bibliotheques"]], ["jacdac"])
+        self.assertFalse((self.lib() / "wsen_pads").exists())
+
+    def test_pilote_hors_du_firmware_servi_dans_son_dossier(self):
+        pads = {"wsen_pads/__init__.mpy": b"M\x06init", "wsen_pads/device.mpy": b"M\x06device"}
+        self.sortir_du_firmware("wsen-pads", pads)
+        res = self.run_script()
+        self.assertEqual(res.returncode, 0, res.stderr)
+        for nom, contenu in pads.items():
+            self.assertEqual((self.lib() / "wsen_pads" / nom).read_bytes(), contenu)
+        index = json.loads((self.lib() / "index.json").read_text())
+        self.assertEqual(
+            index["bibliotheques"][1],
+            {
+                "nom": "wsen_pads",
+                "condition": "v1ab",
+                "fichiers": [
+                    {"nom": nom, "taille": len(contenu), "sha256": sha(contenu)}
+                    for nom, contenu in pads.items()
+                ],
+            },
+        )
+        # Déjà là : rien n'est retéléchargé.
+        self.retirer_de_la_release()
+        res = self.run_script()
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertNotIn("Téléchargement", res.stdout)
+
+    def test_pilote_absent_des_sommes_ne_remplace_rien(self):
+        self.sortir_du_firmware("wsen-pads", {"wsen_pads/device.mpy": b"M\x06device"})
+        self.ecrire_sommes()
+        res = self.run_script()
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("wsen_pads.device.mpy", res.stderr)
+        self.assertFalse((self.work / "static/micropython").exists())
 
     def test_forcer_retelecharge(self):
         self.assertEqual(self.run_script().returncode, 0)
