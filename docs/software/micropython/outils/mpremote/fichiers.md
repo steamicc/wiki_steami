@@ -87,7 +87,9 @@ Température moyenne : 22.07 °C
 Température moyenne : 22.07 °C
 ```
 
-La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer la même commande : rien n'est copié, rien ne s'accumule sur la carte.
+La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer : rien n'est copié, rien ne s'accumule sur la carte.
+
+Ce programme tourne sans fin : ne pas l'arrêter par Ctrl-C, qui bloquerait mpremote. Le lancer plutôt depuis la console, `mpremote mount . repl` puis `import main`, où Ctrl-C l'arrête et Ctrl-] quitte (voir [Un programme sans fin avec mount](./commandes.md#un-programme-sans-fin-avec-mount)).
 
 ### Installer sur la carte
 
@@ -136,12 +138,18 @@ git clone https://github.com/steamicc/micropython-steami-sample.git
 
 Sans git : sur la [page du dépôt](https://github.com/steamicc/micropython-steami-sample), bouton **Code**, puis **Download ZIP**, et décompresser l'archive ; le dossier s'appelle alors `micropython-steami-sample-main`.
 
-Chaque exemple est un dossier autonome, dans `examples/<thème>/<exemple>/`, qui contient tous ses modules. Monter ce dossier et lancer `main.py` : les modules d'aide deviennent importables sans rien copier sur la carte.
+Chaque exemple est un dossier autonome, dans `examples/<thème>/<exemple>/`, qui contient tous ses modules. Monter ce dossier : les modules d'aide deviennent importables sans rien copier sur la carte. La plupart des exemples tournent sans fin : les lancer depuis la console, où Ctrl-C les arrête.
 
 ```bash
-cd micropython-steami-sample/examples/activites/calibration-temperature
-mpremote mount . run main.py
+cd micropython-steami-sample/examples/activites/battery-screen
+mpremote mount . repl
 ```
+
+```python
+>>> import main
+```
+
+Ctrl-C arrête l'exemple, Ctrl-] quitte mpremote (voir [Un programme sans fin avec mount](./commandes.md#un-programme-sans-fin-avec-mount)). Un exemple qui se termine seul se lance aussi d'une commande : `mpremote mount . run main.py`.
 
 Pour installer un tel exemple sur la carte, copier `main.py` **et** ses modules (voir [Installer sur la carte](#installer-sur-la-carte)).
 

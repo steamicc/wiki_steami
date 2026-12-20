@@ -116,11 +116,31 @@ mpremote exec "pass"
 
 Avant sa première commande, mpremote interrompt le programme en cours (voir [Ce que mpremote fait au programme de la carte](./index.md#ce-que-mpremote-fait-au-programme-de-la-carte)).
 
-:::warning Pas de Ctrl-C après `mount`
+### Un programme sans fin avec mount
 
-Un programme qui ne s'arrête jamais, lancé avec `mpremote mount . run main.py`, ne s'arrête pas proprement par Ctrl-C : mpremote veut alors démonter le dossier en envoyant une commande à la carte, mais le programme tourne toujours, et mpremote reste bloqué. <!-- A-VERIFIER-BANC: tests C1 à C4, méthode d'arrêt sûre et récupération -->
+Avec `mount`, Ctrl-C **bloque mpremote** si le programme ne s'est pas terminé, que ce soit après `mount . run main.py` ou `mount . exec "import main"`. mpremote veut démonter le dossier en envoyant une commande à la carte, mais le programme tourne toujours et ne répond pas.
 
-:::
+Pour un programme qui tourne sans fin, monter le dossier et ouvrir la console, puis importer le programme :
+
+```bash
+mpremote mount . repl
+```
+
+```python
+>>> import main
+```
+
+Dans la console, les touches vont à la carte :
+
+| Touche | Effet                                                                                         |
+| ------ | --------------------------------------------------------------------------------------------- |
+| Ctrl-C | arrête le programme (`KeyboardInterrupt`) et rend l'invite `>>>`                              |
+| Ctrl-D | redémarre MicroPython ; mpremote remonte le dossier (`Remount local directory ./ at /remote`) |
+| Ctrl-] | quitte mpremote, même pendant que le programme tourne ; le dossier est démonté proprement     |
+
+Pour relancer le programme après une modification : Ctrl-C, Ctrl-D, puis de nouveau `import main` (un second `import` sans redémarrage ne relit pas le fichier).
+
+Si mpremote est déjà bloqué après un Ctrl-C, fermer le terminal, ou appuyer sur le bouton **Reset** de la carte : mpremote s'arrête alors seul au bout d'une dizaine de secondes, sur une erreur `could not enter raw repl`. La commande suivante fonctionne normalement, sans débrancher la carte, et le dossier `/remote` a disparu.
 
 ## mount : prêter un dossier à la carte
 
@@ -147,7 +167,7 @@ Composant : BME280
 
 C'est la façon la plus simple de mettre au point un projet en plusieurs fichiers : modifier un fichier, relancer la commande, sans copie. Les fichiers passent par le câble à chaque lecture : un gros fichier se charge plus lentement que depuis `/flash`. Quand mpremote se termine, `/remote` disparaît. Voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers).
 
-Après `mount`, une console ouverte dans la même commande garde le dossier : `mpremote mount . repl`, puis `import mesure` à l'invite.
+Après `mount`, une console ouverte dans la même commande garde le dossier : `mpremote mount . repl`, puis `import mesure` à l'invite. C'est aussi la bonne façon de lancer un programme sans fin (voir [Un programme sans fin avec mount](#un-programme-sans-fin-avec-mount)).
 
 ## Les fichiers de la carte
 
