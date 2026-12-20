@@ -204,7 +204,7 @@
 }
 
 .lienSuite {
-  color: var(--ifm-color-primary-darker);
+  color: var(--ifm-color-primary-darkest);
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -223,7 +223,7 @@
 
 .titreCarte {
   display: block;
-  color: var(--ifm-color-primary-darker);
+  color: var(--ifm-color-primary-darkest);
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: 0.98rem;
   font-weight: 600;
@@ -572,7 +572,7 @@
 }
 
 .liensTechniques a:hover {
-  color: var(--ifm-color-primary-darker);
+  color: var(--ifm-color-primary-darkest);
 }
 
 :global([data-theme='dark']) .liensTechniques a:hover {
