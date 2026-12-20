@@ -187,8 +187,7 @@ Un programme qui marche dans le simulateur reste à essayer sur la carte :
 
 - **les mesures** réelles varient sans cesse ;
 - **la mémoire** de la carte est plus petite que celle d'un ordinateur ;
-- **la vitesse** n'est pas la même : mettre à jour l'écran avec `show()` prend environ 75 ms sur la carte, presque rien dans le simulateur. Une animation sans `sleep()` y va donc beaucoup trop vite ;
-- **les nombres à virgule** ont moins de chiffres sur la carte : `print(0.1 + 0.2)` y affiche `0.3`, et `0.30000000000000004` dans le simulateur. Arrondir avec `round()` avant d'afficher, et comparer avec `<` ou `>` plutôt qu'avec `==`.
+- **la vitesse** n'est pas la même : mettre à jour l'écran avec `show()` prend environ 75 ms sur la carte, presque rien dans le simulateur. Une animation sans `sleep()` y va donc beaucoup trop vite.
 
 ## Simulateur ou carte
 
@@ -254,7 +253,7 @@ Dans une fenêtre large, le simulateur est à droite du code, et le dernier bout
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | « Impossible de charger le simulateur »                                       | Vérifier la connexion à internet, puis cliquer sur **Réessayer**                                       |
 | « Le simulateur ne peut pas démarrer dans une page intégrée à un autre site » | Ouvrir [python.steami.cc](https://python.steami.cc) dans son propre onglet                             |
-| « le navigateur a refusé un réglage dont il a besoin »                        | Recharger la page ; si le message revient, quitter la navigation privée ou essayer un autre navigateur |
+| « Le simulateur n'a pas pu démarrer : recharger la page »                     | Recharger la page ; si le message revient, quitter la navigation privée ou essayer un autre navigateur |
 
 ## Voir aussi
 
