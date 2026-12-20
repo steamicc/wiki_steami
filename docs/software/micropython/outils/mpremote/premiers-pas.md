@@ -140,4 +140,5 @@ mpremote rm :main.py
 
 - [Les commandes](./commandes.md) : lister, lire, copier et supprimer les fichiers de la carte, enchaîner plusieurs commandes
 - [Fichiers et bibliothèques](./fichiers.md) : un projet en plusieurs fichiers, essayé sans rien copier
+- [Lancer un exemple du wiki](./fichiers.md#lancer-un-exemple-du-wiki) : un exemple avec ses modules d'aide, un exemple Jacdac, un firmware trop ancien
 - [Capteurs](../../capteurs/index.md) : des programmes pour chaque capteur de la carte, à lancer de la même façon

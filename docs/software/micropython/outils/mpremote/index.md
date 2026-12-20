@@ -20,7 +20,7 @@ Les pages de cette catégorie :
 
 1. [Premiers pas](./premiers-pas.md) : un premier programme, puis une mesure des capteurs, en dix minutes ;
 2. [Les commandes](./commandes.md) : chaque commande, avec ce qu'elle affiche et ce qu'elle laisse sur la carte ;
-3. [Fichiers et bibliothèques](./fichiers.md) : installer un programme qui démarre seul, organiser un projet en plusieurs fichiers, modifier un pilote ;
+3. [Fichiers et bibliothèques](./fichiers.md) : lancer n'importe quel exemple du wiki, installer un programme qui démarre seul, organiser un projet en plusieurs fichiers, modifier un pilote ;
 4. [Dépannage](./depannage.md) : carte introuvable ou occupée, programme qui ne rend pas la main.
 
 Sur cette page :

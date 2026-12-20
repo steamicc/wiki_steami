@@ -96,8 +96,24 @@ ImportError: no module named 'mesure'
 Le programme importe un module que la carte ne trouve pas.
 
 - **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)).
-- **Un module de la carte**, `steami` par exemple : le firmware MicroPython est trop ancien ou n'est pas celui de la STeaMi. Vérifier sa version avec `mpremote exec "import sys; print(sys.version)"`, puis [installer la dernière](../../installation.md).
+- **Un module d'aide d'un exemple du wiki** (`show_lines`, `servo`, `calibration`, `mesh`…) : récupérer le dossier complet de l'exemple et le monter (voir [Un exemple avec des modules d'aide](./fichiers.md#un-exemple-avec-des-modules-daide)).
+- **Un module de la carte**, `steami` par exemple : le firmware n'est pas celui de la STeaMi, ou il est trop ancien (voir [Un nom inconnu du firmware](#un-nom-inconnu-du-firmware)).
 - **`jacdac`** : seule bibliothèque hors du firmware, elle s'installe à part (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)).
+
+## Un nom inconnu du firmware
+
+```text
+ImportError: can't import name …
+AttributeError: … has no attribute …
+```
+
+Le programme utilise une classe ou une fonction que le firmware de la carte ne connaît pas encore : il a été écrit pour un firmware plus récent. L'en-tête des exemples de micropython-steami-sample donne la version minimale (`Firmware STeaMi MicroPython v… ou plus récent`). Lire la version installée :
+
+```bash
+mpremote exec "from steami.version import VERSION; print(VERSION)"
+```
+
+Si elle est plus ancienne, [mettre à jour le firmware](../../installation.md), après avoir [sauvegardé les fichiers de la carte](./fichiers.md#sauvegarder-les-fichiers-de-la-carte). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
 
 ## `No such file or directory`
 
