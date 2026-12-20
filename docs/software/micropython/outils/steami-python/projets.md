@@ -63,7 +63,7 @@ Le fichier porte le nom du projet : mieux vaut en donner un clair avant, d'un cl
 | `.zip`                  | un nouveau projet, avec les fichiers `.py`, `.txt`, `.json` et `.csv` de l'archive |
 | `.txt`, `.json`, `.csv` | un fichier de données ajouté au projet affiché                                     |
 
-**Nouveau** crée un projet avec un court programme de départ. Ouvrir ou créer un projet ne remplace jamais le précédent : il reste dans la liste.
+**Nouveau** crée un projet avec un court programme de départ. Ouvrir ou créer un projet ne remplace jamais le précédent : il reste dans la liste. Un projet ouvert sous un nom déjà pris dans le navigateur, depuis un fichier, un exemple, une archive ou un lien, est numéroté : « Station météo (2) », puis « Station météo (3) ».
 
 ## Partager par lien
 
