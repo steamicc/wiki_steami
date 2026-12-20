@@ -128,7 +128,10 @@ test('lireDependances : attribut du plugin, absent ou mal formé', () => {
   }
 });
 
-const INDEX = { jacdac: [{ nom: 'jacdac.mpy', sha256: 'a'.repeat(64) }] };
+const INDEX = {
+  bibliotheques: { jacdac: [{ nom: 'jacdac.mpy', sha256: 'a'.repeat(64) }] },
+  pilotes: {},
+};
 
 test('dependancesPour : le tableau attendu par le paquet, sans requête avant lire()', async () => {
   const appels = [];
@@ -148,8 +151,33 @@ test('dependancesPour : le tableau attendu par le paquet, sans requête avant li
 
 test('dependancesPour : aucune bibliothèque, ou absente de l’index', () => {
   assert.deepEqual(dependancesPour([], undefined, '/'), []);
-  assert.throws(() => dependancesPour(['jacdac'], {}, '/'), /prebuild/);
+  assert.throws(
+    () => dependancesPour(['jacdac'], { bibliotheques: {}, pilotes: {} }, '/'),
+    /prebuild/,
+  );
   assert.throws(() => dependancesPour(['toString'], INDEX, '/'), /absente/);
+});
+
+test('dependancesPour : les pilotes V1a/V1b vont avec chaque envoi, avec leur condition', async () => {
+  const appels = [];
+  const recuperer = async (url) => {
+    appels.push(url);
+    return new Response(new Uint8Array([4]));
+  };
+  const avec = {
+    ...INDEX,
+    pilotes: { wsen_pads: [{ nom: 'wsen_pads/device.mpy', sha256: 'b'.repeat(64) }] },
+  };
+  for (const noms of [[], ['jacdac']]) {
+    const liste = dependancesPour(noms, avec, '/micropython/lib/', recuperer);
+    assert.deepEqual(
+      liste.map((d) => [d.nom, d.condition]),
+      [...noms.map((n) => [n, undefined]), ['wsen_pads', 'v1ab']],
+    );
+    await liste.at(-1).fichiers[0].lire();
+    assert.equal(appels.at(-1), '/micropython/lib/wsen_pads/wsen_pads/device.mpy');
+  }
+  assert.deepEqual(dependancesPour([], undefined, '/'), []);
 });
 
 // Messages du paquet pour une carte sans la bibliothèque.
