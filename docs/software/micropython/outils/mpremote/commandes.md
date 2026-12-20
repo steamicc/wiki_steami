@@ -77,7 +77,12 @@ mpremote repl
 mpremote run bonjour.py
 ```
 
-<!-- SORTIE-REELLE: run bonjour -->
+```text
+Bonjour depuis pyboard
+2 + 3 = 5
+```
+
+C'est la sortie de `bonjour.py`, le programme des [premiers pas](./premiers-pas.md#3-lancer-un-premier-programme).
 
 Le fichier est envoyé à la carte à chaque lancement, puis exécuté dans sa mémoire vive. mpremote attend la fin du programme en affichant ce qu'il écrit. Avec `--no-follow`, mpremote rend la main aussitôt et le programme continue seul sur la carte.
 
@@ -90,7 +95,12 @@ mpremote exec "import os; print(os.uname())"
 mpremote eval "1 + 1"
 ```
 
-<!-- SORTIE-REELLE: exec eval -->
+```text
+(sysname='pyboard', nodename='pyboard', release='1.29.0', version='v0.78.0 on 2026-12-20', machine='STEAM32-WB55 with STM32WB55RGV6')
+2
+```
+
+`version` donne la version du firmware STeaMi installé, et `release` celle de MicroPython sur laquelle il repose.
 
 `exec` exécute des instructions, séparées par des points-virgules. `eval` affiche la valeur d'une expression : `mpremote eval "x"` équivaut à `mpremote exec "print(x)"`.
 
@@ -118,7 +128,16 @@ Un programme qui ne s'arrête jamais, lancé avec `mpremote mount . run main.py`
 mpremote mount . run main.py
 ```
 
-<!-- SORTIE-REELLE: mount -->
+```text
+Local directory . is mounted at /remote
+[STeaMi] Board V1c (detected: BME280 at 0x76, no revision in the board config)
+Composant : BME280
+Composant : BME280
+Composant : BME280
+22.1 °C  37 %  989.4 hPa  201 m
+22.1 °C  37 %  989.4 hPa  201 m
+22.1 °C  36 %  989.3 hPa  201 m
+```
 
 `mount .` fait voir à la carte le dossier courant de l'ordinateur sous le nom `/remote`, et en fait son dossier courant. Tant que mpremote tourne :
 
@@ -140,7 +159,24 @@ mpremote ls :lib
 mpremote tree
 ```
 
-<!-- SORTIE-REELLE: ls tree -->
+```text
+ls :
+         326 boot.py
+           0 lib/
+```
+
+```text
+tree :
+:/flash
+├── boot.py
+└── lib
+    ├── jacdac.mpy
+    ├── jacdac_choose.mpy
+    …
+    └── jacdac_slider.mpy
+```
+
+Cette carte a la bibliothèque Jacdac dans `lib/` (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)) ; `tree` abrège ici sa liste de dix fichiers.
 
 `ls` donne la taille en octets puis le nom ; un nom qui finit par `/` est un dossier. `tree` montre tous les dossiers d'un coup.
 
@@ -150,7 +186,12 @@ mpremote tree
 mpremote df
 ```
 
-<!-- SORTIE-REELLE: df -->
+```text
+filesystem     size     used    avail use% mounted on
+<VfsFat>     227840    16896   210944    7 /flash
+```
+
+Les tailles sont en octets : ici 210 944 octets libres sur 227 840.
 
 ### Lire un fichier
 
@@ -168,7 +209,7 @@ mpremote cp :mesures.csv .
 mpremote cp -r projet/ :
 ```
 
-<!-- SORTIE-REELLE: cp -->
+mpremote rappelle chaque copie, par exemple `cp bonjour.py :bonjour.py`.
 
 La première ligne copie vers la carte, la deuxième depuis la carte vers le dossier courant de l'ordinateur. `-r` copie un dossier et tout ce qu'il contient. Une copie **remplace sans prévenir** un fichier du même nom. Un fichier identique à celui de la carte n'est pas recopié, ce qui accélère la copie d'un dossier dont un seul fichier a changé ; `-f` force la copie.
 

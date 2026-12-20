@@ -7,7 +7,7 @@ jumelle: aucune
 description: En dix minutes avec mpremote, taper une commande dans la console de la carte STeaMi, lancer un premier programme, mesurer la température, puis installer le programme pour qu'il démarre seul.
 ---
 
-<!-- cspell:ignore usbmodem -->
+<!-- cspell:ignore usbmodem pyboard -->
 
 import TOCInline from '@theme/TOCInline';
 
@@ -46,7 +46,13 @@ mpremote eval "2 + 3"
 mpremote
 ```
 
-<!-- SORTIE-REELLE: repl -->
+```text
+Connected to MicroPython at /dev/ttyACM0
+Use Ctrl-] or Ctrl-x to exit this shell
+>>>
+```
+
+Le nom du port dépend de l'ordinateur (voir [Trouver la carte](./index.md#trouver-la-carte)).
 
 Taper quelques lignes après l'invite `>>>` :
 
@@ -80,7 +86,12 @@ Puis le lancer sur la carte :
 mpremote run bonjour.py
 ```
 
-<!-- SORTIE-REELLE: run bonjour -->
+```text
+Bonjour depuis pyboard
+2 + 3 = 5
+```
+
+`sys.platform` vaut `pyboard` sur toutes les cartes du portage STM32 de MicroPython, dont la STeaMi.
 
 `run` envoie le fichier à la carte, qui l'exécute aussitôt dans sa mémoire vive, et affiche ce que le programme écrit. **Rien n'est enregistré sur la carte** : pour essayer une modification, enregistrer le fichier et relancer la même commande.
 
@@ -98,7 +109,17 @@ Le lancer :
 mpremote run main.py
 ```
 
-<!-- SORTIE-REELLE: run meteo -->
+```text
+[STeaMi] Board V1c (detected: BME280 at 0x76, no revision in the board config)
+Composant : BME280
+Composant : BME280
+Composant : BME280
+22.1 °C  37 %  989.4 hPa  201 m
+22.1 °C  37 %  989.4 hPa  201 m
+22.1 °C  36 %  989.3 hPa  201 m
+```
+
+La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)).
 
 Le programme affiche le composant de chaque mesure, puis une ligne par seconde, sans fin. **Ctrl-C** arrête mpremote ; la prochaine commande mpremote arrêtera aussi le programme sur la carte (voir [Arrêter un programme](./commandes.md#arrêter-un-programme)).
 

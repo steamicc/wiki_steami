@@ -21,7 +21,18 @@ Cette page suit la vie d'un projet : on le met au point depuis l'ordinateur, pui
 mpremote tree
 ```
 
-<!-- SORTIE-REELLE: tree -->
+```text
+tree :
+:/flash
+├── boot.py
+└── lib
+    ├── jacdac.mpy
+    ├── jacdac_choose.mpy
+    …
+    └── jacdac_slider.mpy
+```
+
+Cette carte a reçu la bibliothèque Jacdac, dans `lib/` (la liste de ses dix fichiers est abrégée ici). Une carte qui sort de l'installation de MicroPython ne contient que `boot.py`.
 
 La carte range ses fichiers dans `/flash`, environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../stockage/fichiers.md)). Deux noms y ont un rôle particulier :
 
@@ -69,7 +80,12 @@ while True:
 mpremote mount . run main.py
 ```
 
-<!-- SORTIE-REELLE: mount projet -->
+```text
+Local directory . is mounted at /remote
+[STeaMi] Board V1c (detected: BME280 at 0x76, no revision in the board config)
+Température moyenne : 22.07 °C
+Température moyenne : 22.07 °C
+```
 
 La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer la même commande : rien n'est copié, rien ne s'accumule sur la carte.
 
@@ -200,7 +216,10 @@ Plusieurs fichiers de la carte se copient d'un coup vers un même dossier de l'o
 mpremote df
 ```
 
-<!-- SORTIE-REELLE: df -->
+```text
+filesystem     size     used    avail use% mounted on
+<VfsFat>     227840    16896   210944    7 /flash
+```
 
 `df` donne la place totale, occupée et libre de `/flash`, en octets. Pour la mémoire vive libre pendant un programme, voir [Mémoire](../../avance/memoire.md) : `gc.mem_free()`.
 
