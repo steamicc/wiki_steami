@@ -20,7 +20,7 @@ Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Il a deux partie
 - en haut, **Cet ordinateur** : un dossier de l'ordinateur, choisi en cliquant sur son chemin ;
 - en bas, **appareil MicroPython / flash** : la mémoire `/flash` de la carte, 240 Ko où MicroPython garde les fichiers (voir [Fichiers sur la carte](../../stockage/fichiers.md)).
 
-<!-- CAPTURE-BANC: T2, panneau Fichiers avec les deux parties -->
+![Le panneau Fichiers de Thonny : en haut Cet ordinateur, /home/eleve, avec ses dossiers ; en bas appareil MicroPython, /flash, avec lib et boot.py](/img/software/thonny/panneau-fichiers.png)
 
 Une carte qui sort de l'installation de MicroPython contient seulement `boot.py`, créé par MicroPython : il prépare la carte, ne pas le modifier. Les pilotes des composants et le paquet `steami` n'apparaissent pas : ils sont figés dans le firmware, pas dans `/flash`.
 
@@ -40,11 +40,11 @@ Copier un fichier de l'ordinateur vers la carte :
 1. dans la partie **appareil MicroPython**, ouvrir le dossier de destination (double-clic) ;
 2. dans la partie **Cet ordinateur**, clic droit sur le fichier, puis **Téléversement vers /flash** (le chemin nomme le dossier ouvert sur la carte).
 
-<!-- CAPTURE-BANC: T7, clic droit sur un fichier de l'ordinateur, Téléversement vers -->
+![Le menu du clic droit sur bonjour.py dans la partie Cet ordinateur, avec la commande Téléversement vers /flash](/img/software/thonny/menu-televerser.png)
 
 Copier un fichier de la carte vers l'ordinateur : clic droit sur le fichier dans la partie **appareil MicroPython**, puis **Téléchargement vers …**, qui nomme le dossier ouvert sur l'ordinateur, par exemple `Téléchargement vers /home/eleve/steami`.
 
-<!-- CAPTURE-BANC: T8, clic droit sur un fichier de la carte, Téléchargement vers -->
+![Le menu du clic droit sur boot.py dans la partie appareil MicroPython, avec les commandes Téléchargement vers /home/eleve/steami et Supprimer](/img/software/thonny/menu-telecharger.png)
 
 Une sélection de plusieurs fichiers (Ctrl+clic, Maj+clic) ou un dossier entier se copie de la même façon. Si le fichier existe déjà à l'arrivée, Thonny demande s'il faut le remplacer.
 
@@ -113,6 +113,8 @@ Le lien **Dossier**, sous le code de l'exemple, ouvre son dossier dans le dépô
 2. dans la partie **Cet ordinateur** du panneau **Fichiers**, ouvrir le dossier de l'exemple, par exemple `examples/activites/calibration-temperature/` ;
 3. sélectionner ses modules d'aide (Ctrl+clic), **sans** `main.py`, puis clic droit et **Téléversement vers /flash** : ils sont copiés à la racine de la carte ;
 4. double-cliquer sur `main.py` pour l'ouvrir, puis **F5**.
+
+![L'exemple battery-screen lancé depuis Thonny : show_lines.py, téléversé, apparaît dans /flash à côté de lib et boot.py ; main.py est ouvert dans l'éditeur et la console montre ce qu'il affiche sur une carte sans batterie](/img/software/thonny/exemple-modules.png)
 
 Les modules d'aide restent sur la carte. Avant de passer à un autre exemple, les supprimer (partie **appareil MicroPython**, clic droit, **Supprimer**) : deux exemples peuvent avoir un module de même nom mais de contenu différent.
 
