@@ -1,22 +1,22 @@
 ---
 title: Le simulateur
 sidebar_position: 2
-description: Lancer un programme MicroPython sans carte dans le simulateur de l'éditeur STeaMi Python, appuyer sur ses boutons et régler ses capteurs.
+description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, trouver une erreur.
 ---
 
 import TOCInline from '@theme/TOCInline';
 
 # Le simulateur
 
-Le simulateur lance le programme dans la page, sur une carte STeaMi V1c dessinée à l'écran. Il sert à essayer un programme sans carte, à préparer une séance, ou à vérifier un affichage avant de passer sur la carte.
+Le simulateur lance le programme dans la page, sur une carte STeaMi V1c dessinée à l'écran. Quelques petits programmes suffisent pour le prendre en main, sans carte ni câble.
 
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-## Un premier essai
+## Lancer un premier programme
 
-Ce programme affiche la température et allume la LED en rouge au-dessus de 25 °C :
+Ce programme surveille une serre : il affiche la température et allume la LED en rouge au-dessus de 25 °C.
 
 ```python run
 from time import sleep
@@ -39,41 +39,155 @@ while True:
     ecran.title("Serre")
     ecran.value(t, unit="C")
     ecran.show()
-    sleep(1)
+    sleep(0.2)
 ```
 
 1. Cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du programme.
-2. Dans la barre du haut, vérifier que **Simulateur** est choisi, puis cliquer sur **Essayer**. Le premier lancement charge le simulateur : il demande internet et peut prendre quelques secondes.
-3. Faire glisser le curseur **Température** au-dessus de 25 °C : l'écran change et la LED devient rouge.
-4. Cliquer sur **Arrêter**, le carré, pour finir.
+2. Dans la barre du haut, vérifier que **Simulateur** est choisi, puis cliquer sur **Essayer**. Le premier lancement demande internet et peut prendre quelques secondes.
+3. Sous la carte dessinée, faire glisser le curseur **Température** au-dessus de 25 °C : l'écran change et la LED devient rouge.
+4. Redescendre sous 25 °C : la LED s'éteint.
+5. Cliquer sur **Arrêter**, le carré, pour finir.
 
-Le programme n'est pas modifié pour le simulateur : le même tourne ensuite sur la carte.
+Pour aller plus loin, changer le seuil dans la ligne `if t > 25:`, puis cliquer de nouveau sur **Essayer**.
 
-## La carte simulée
+## Dessiner une courbe avec le curseur
 
-<img src="/img/software/steami-python/simulateur.png" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec l'humidité et la pression" width="373" />
+Le programme de la serre écrit aussi la température avec `print()` : l'éditeur peut la tracer.
 
-| N°  | Élément             | À quoi il sert                                                                    |
-| --- | ------------------- | --------------------------------------------------------------------------------- |
-| 1   | **Écran**           | montre ce que dessine le programme                                                |
-| 2   | **LED**             | s'allume dans la couleur demandée ; deux couleurs allumées ensemble se mélangent  |
-| 3   | **Croix**           | les quatre directions : haut, bas, gauche, droite                                 |
-| 4   | **MENU**            | le bouton MENU                                                                    |
-| 5   | **A** et **B**      | les deux boutons                                                                  |
-| 6   | **Curseurs**        | donnent la valeur que lit un capteur ; ceux que le programme utilise sont en tête |
-| 7   | **Autres capteurs** | déplie les curseurs que le programme n'utilise pas                                |
+1. Relancer le programme et ouvrir l'onglet **Courbes**, sous le code.
+2. Choisir **10 s**, puis faire monter et descendre lentement le curseur **Température**.
 
-Un bouton reste appuyé tant que la souris ou le doigt le tient. Au clavier, l'atteindre avec Tab, puis tenir Espace ou Entrée. Sur un écran tactile, plusieurs doigts tiennent plusieurs boutons à la fois.
+![Le programme de la serre dans le simulateur : la courbe temp monte de 21,5 à 29 °C, descend à 17 °C puis remonte à 26,5 °C, en suivant le curseur ; la carte affiche 26.5 C et sa LED est rouge](/img/software/steami-python/simulateur-courbe.png)
 
-Trois grandeurs se règlent, à tout moment, même pendant que le programme tourne :
+La courbe montre à quel moment le seuil est franchi. Elle s'enregistre pour un tableur : voir [Les courbes](./courbes.md#lire-et-exporter).
 
-| Curseur         | De      | À        |
-| --------------- | ------- | -------- |
-| **Température** | −10 °C  | 50 °C    |
-| **Humidité**    | 0 %     | 100 %    |
-| **Pression**    | 950 hPa | 1050 hPa |
+## Utiliser les boutons
 
-Dans une fenêtre large, le simulateur est à droite du code, et le dernier bouton de la barre du haut le masque. Dans une fenêtre étroite, il devient le premier onglet du bas.
+Ce programme compte des points : A en ajoute un, B remet le compteur à zéro.
+
+```python run
+from time import sleep_ms
+from steami import Buttons, Screen
+
+ecran = Screen()
+ecran.begin()
+boutons = Buttons()
+boutons.begin()
+points = 0
+
+while True:
+    if boutons.was_pressed("A"):
+        points = points + 1
+    if boutons.was_pressed("B"):
+        points = 0
+    ecran.clear()
+    ecran.title("Points")
+    ecran.value(points)
+    ecran.show()
+    sleep_ms(50)
+```
+
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**.
+2. Cliquer trois fois sur le bouton **A** de la carte dessinée : l'écran affiche 3.
+3. Cliquer sur **B** : le compteur revient à 0.
+
+Modification à essayer : faire perdre un point avec la croix, vers le bas (`"DOWN"`), sans jamais descendre sous 0.
+
+<details>
+<summary>Une solution</summary>
+
+Ajouter ces deux lignes juste avant celle qui efface l'écran :
+
+```python norun
+    if boutons.was_pressed("DOWN") and points > 0:
+        points = points - 1
+```
+
+</details>
+
+## Voir le signal d'un bouton
+
+L'[analyseur logique](./analyseur.md) ne marche que sur la vraie carte : dans le simulateur, **Capturer** demande d'en connecter une. Pour des gestes lents comme un appui, les courbes montrent la même idée. Ce programme écrit 1 quand un bouton est appuyé, 0 sinon :
+
+```python run
+from time import sleep_ms
+from steami import Buttons
+
+boutons = Buttons()
+boutons.begin()
+
+while True:
+    a = int(boutons.is_pressed("A"))
+    b = int(boutons.is_pressed("B"))
+    print("A:", a, "B:", b)
+    sleep_ms(20)
+```
+
+1. Lancer le programme, ouvrir l'onglet **Courbes** et choisir **10 s**.
+2. Appuyer deux fois brièvement sur **A**, garder **B** appuyé une seconde, puis appuyer plus longtemps sur **A**.
+3. Cliquer sur **Pause** et retrouver chaque appui : plus il a duré, plus le créneau est large.
+
+![L'onglet Courbes en pause : le graphique A montre deux créneaux courts puis un plus long, le graphique B un seul créneau long](/img/software/steami-python/simulateur-boutons.png)
+
+Le programme regarde les boutons environ 50 fois par seconde : un changement plus rapide lui échappe. Sur la carte, l'analyseur logique lit jusqu'à un million de fois par seconde et montre par exemple les rebonds du bouton A : voir [Première capture](./analyseur.md#première-capture--le-bouton-a). Le signal y est inversé, car la broche vaut 1 au repos et 0 pendant l'appui.
+
+## Trouver une erreur avec les curseurs
+
+Les curseurs donnent en quelques secondes des températures difficiles à obtenir dans une classe. Ils aident à vérifier chaque cas d'un programme. Celui-ci devrait allumer la LED en rouge quand il fait chaud, en bleu quand il fait froid, et l'éteindre entre les deux. Il contient une erreur :
+
+```python run
+from time import sleep
+from steami import Led, Temperature
+
+led = Led()
+capteur = Temperature()
+capteur.begin()
+
+while True:
+    t = capteur.read()
+    print("temp:", t)
+    if t > 25:
+        led.on(Led.RED)
+    elif t < 18:
+        led.on(Led.BLUE)
+    sleep(0.2)
+```
+
+Le lancer, puis suivre ce tableau dans l'ordre :
+
+| Curseur | LED attendue | LED obtenue |
+| ------- | ------------ | ----------- |
+| 30 °C   | rouge        | rouge       |
+| 21 °C   | éteinte      | **rouge**   |
+| 10 °C   | bleue        | **magenta** |
+
+Chercher ce qui manque avant d'ouvrir la solution.
+
+<details>
+<summary>La solution</summary>
+
+Le programme allume des couleurs, mais n'en éteint jamais. Le rouge reste donc allumé à 21 °C, et se mélange au bleu à 10 °C. Il faut tout éteindre avant de choisir la couleur, en ajoutant une ligne avant `if t > 25:` :
+
+```python norun
+    led.off()
+```
+
+Relancer, puis refaire les trois essais du tableau.
+
+</details>
+
+Pour un autre programme, essayer de la même façon une valeur de chaque côté d'un seuil, le seuil lui-même, puis les deux bouts du curseur.
+
+## Passer sur la carte
+
+Le même programme tourne sur la carte, sans rien changer :
+
+1. Arrêter la simulation, puis brancher et [connecter la carte](./carte.md#connecter-la-carte). Le choix passe seul sur **Carte**.
+2. Cliquer sur **Essayer**.
+3. Refaire les mêmes essais. La carte chauffe un peu : elle mesure quelques degrés de plus que l'air de la pièce, et un seuil réglé dans le simulateur peut être à ajuster.
+4. Quand tout marche, cliquer sur **Envoyer** pour que la carte garde le programme.
+
+Un programme qui marche dans le simulateur reste à essayer sur la carte : les mesures réelles varient sans cesse, et la carte a moins de mémoire qu'un ordinateur.
 
 ## Simulateur ou carte
 
@@ -103,7 +217,31 @@ Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et
 
 **Essayer sur la carte** lance alors le même programme sur la carte branchée.
 
-Un programme qui marche dans le simulateur reste à essayer sur la carte : les mesures réelles varient, et la carte a moins de mémoire qu'un ordinateur.
+## Repères sur la carte simulée
+
+<img src="/img/software/steami-python/simulateur.png" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec l'humidité et la pression" width="373" />
+
+| N°  | Élément             | À quoi il sert                                                                    |
+| --- | ------------------- | --------------------------------------------------------------------------------- |
+| 1   | **Écran**           | montre ce que dessine le programme                                                |
+| 2   | **LED**             | s'allume dans la couleur demandée ; deux couleurs allumées ensemble se mélangent  |
+| 3   | **Croix**           | les quatre directions : haut, bas, gauche, droite                                 |
+| 4   | **MENU**            | le bouton MENU                                                                    |
+| 5   | **A** et **B**      | les deux boutons                                                                  |
+| 6   | **Curseurs**        | donnent la valeur que lit un capteur ; ceux que le programme utilise sont en tête |
+| 7   | **Autres capteurs** | déplie les curseurs que le programme n'utilise pas                                |
+
+Un bouton reste appuyé tant que la souris ou le doigt le tient. Au clavier, l'atteindre avec Tab, puis tenir Espace ou Entrée. Sur un écran tactile, plusieurs doigts tiennent plusieurs boutons à la fois.
+
+Trois grandeurs se règlent, à tout moment, même pendant que le programme tourne :
+
+| Curseur         | De      | À        |
+| --------------- | ------- | -------- |
+| **Température** | −10 °C  | 50 °C    |
+| **Humidité**    | 0 %     | 100 %    |
+| **Pression**    | 950 hPa | 1050 hPa |
+
+Dans une fenêtre large, le simulateur est à droite du code, et le dernier bouton de la barre du haut le masque. Dans une fenêtre étroite, il devient le premier onglet du bas.
 
 ## En cas de problème
 
