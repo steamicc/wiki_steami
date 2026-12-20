@@ -50,6 +50,8 @@ while True:
 
 Pour aller plus loin, changer le seuil dans la ligne `if t > 25:`, puis cliquer de nouveau sur **Essayer**.
 
+Pour un programme tout prêt, ouvrir un [exemple](./exemples.md) : son aperçu a aussi le choix **Simulateur / Carte** et le bouton **Essayer**, sans créer de projet.
+
 ## Dessiner une courbe avec le curseur
 
 Le programme de la serre écrit aussi la température avec `print()` : l'éditeur peut la tracer.
@@ -203,13 +205,14 @@ La console et les courbes montrent la sortie du choix en cours. Celles du simula
 
 ## Ce qui n'est pas simulé
 
-| Fonction                                                              | Dans le simulateur                                                                    |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Distance, proximité, mouvement, boussole, batterie, microphone, radio | pas encore simulés                                                                    |
-| Pastilles tactiles, PWM et entrées analogiques du connecteur          | pas encore simulées                                                                   |
-| Son                                                                   | le programme continue, sans bruit ; la console le signale une fois                    |
-| Lumière, couleur, geste                                               | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md)) |
-| Fichiers écrits par le programme                                      | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet     |
+| Fonction                                                       | Dans le simulateur                                                                    |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Distance, proximité, mouvement, boussole, batterie, microphone | pas encore simulés                                                                    |
+| Radio, Bluetooth, modules Jacdac                               | pas encore simulés                                                                    |
+| Pastilles tactiles, PWM et entrées analogiques du connecteur   | pas encore simulées                                                                   |
+| Son                                                            | le programme continue, sans bruit ; la console le signale une fois                    |
+| Lumière, couleur, geste                                        | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md)) |
+| Fichiers écrits par le programme                               | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet     |
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 
