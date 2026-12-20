@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 L'onglet **Analyseur logique**, sous le code, montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes.
 
-Il demande une vraie carte : le [simulateur](./simulateur.md) n'a pas d'analyseur.
+Sans carte, il observe les boutons A et B du [simulateur](./simulateur.md#voir-le-signal-dun-bouton) : de quoi apprendre à lire et à mesurer un signal. Les autres broches demandent la vraie carte.
 
 Il lit des niveaux logiques, pas des tensions : il dit 0 ou 1, jamais 1,7 V.
 
@@ -28,9 +28,9 @@ Ne relier que des signaux de 0 à 3,3 V, **jamais de 5 V** : une tension trop ha
 
 ## Première capture : le bouton A
 
-Aucun montage n'est nécessaire : la broche **P5** est reliée au bouton A de la carte. Elle vaut 1 au repos et 0 pendant l'appui.
+Cette capture se fait sur la vraie carte. Aucun montage n'est nécessaire : la broche **P5** est reliée au bouton A de la carte. Elle vaut 1 au repos et 0 pendant l'appui.
 
-1. Connecter la carte et arrêter le programme en cours : pendant une capture, le programme de la carte ne tourne pas.
+1. Connecter la carte, vérifier que **Carte** est choisi et arrêter le programme en cours : pendant une capture, le programme de la carte ne tourne pas.
 2. Ouvrir l'onglet **Analyseur logique**. Cocher **P5** et décocher **P1**.
 3. Choisir la fréquence **10 kHz** et la durée **1 s**.
 4. Dans **Déclenchement**, choisir **P5 passe à 0**.
