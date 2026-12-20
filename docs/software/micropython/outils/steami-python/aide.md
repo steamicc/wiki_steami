@@ -29,7 +29,11 @@ Une liste de noms s'ouvre après un point, ou après deux lettres. Les plus util
 | Échap                  | fermer la liste                 |
 | Ctrl+Espace            | ouvrir la liste sans rien taper |
 
-Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du programme, par exemple de la ligne `capteur = Distance()`. Les textes et les listes de Python sont aussi reconnus : après `noms = ["Ana", "Leo"]`, `noms.` propose `append()`, `pop()`, `insert()`, etc. Les classes des autres fichiers du projet le sont également.
+Quand le nom est déjà écrit en entier, comme `print`, **Entrée** passe simplement à la ligne, sauf après un point, où elle le choisit. **Tab** choisit toujours le nom : il ajoute les parenthèses et, s'il manque, l'import.
+
+En début de ligne, la liste ne garde que ce qui peut y servir seul : `print()` y est proposé, mais `len()` ne l'est qu'à l'intérieur d'une ligne, par exemple après `=`.
+
+Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du programme, par exemple de la ligne `capteur = Distance()`. Les textes et les listes de Python sont aussi reconnus : après `noms = ["Ana", "Leo"]`, `noms.` propose `append()`, `pop()`, `insert()`, etc. Les classes écrites dans le programme ou dans un autre fichier du projet le sont également : après `r = Robot()`, `r.` propose les méthodes de `Robot`, et `self.` fait de même à l'intérieur de la classe.
 
 Quand l'éditeur ne reconnaît pas l'objet, par exemple le paramètre d'une fonction, la liste ne s'ouvre pas après le point. Écrire deux lettres de plus propose alors ce que savent faire les textes, les listes et les dictionnaires.
 
@@ -38,8 +42,6 @@ Quand l'éditeur ne reconnaît pas l'objet, par exemple le paramètre d'une fonc
 La liste propose aussi des noms que le programme n'a pas encore importés, avec leur module écrit en gris à droite. Choisir un de ces noms ajoute l'import en haut du programme ; Ctrl+Z retire les deux d'un coup.
 
 ![Le code « ecran = Scr » et la liste ouverte dessous : Screen(), avec le module steami à droite et la phrase « Affiche du texte, des mesures et des dessins »](/img/software/steami-python/imports.png)
-
-Quand le nom est déjà écrit en entier, **Tab** ajoute l'import, alors qu'**Entrée** passe simplement à la ligne.
 
 Les noms des autres fichiers du projet sont proposés de la même façon : si `robot.py` contient la classe `Robot`, la choisir ajoute `from robot import Robot`.
 
