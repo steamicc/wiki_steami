@@ -20,7 +20,7 @@ Sur cette page :
 
 Une liste de noms s'ouvre après un point, ou après deux lettres. Les plus utiles viennent en premier, et une phrase explique le nom choisi.
 
-![Le code « capteur. » et la liste ouverte dessous : read() est choisi, avec la phrase « Donne la distance en millimètres, ou -1 sans objet en vue », puis cm(), begin(), chip(), error(), is_available() et status()](/img/software/steami-python/completion.png)
+![Le code « capteur. » et la liste ouverte dessous : read() est choisi, avec la phrase « Donne la distance en millimètres, ou -1 sans objet en vue », puis error(), cm(), begin(), chip(), is_available() et status()](/img/software/steami-python/completion.png)
 
 | Touche                 | Effet                           |
 | ---------------------- | ------------------------------- |
@@ -29,7 +29,19 @@ Une liste de noms s'ouvre après un point, ou après deux lettres. Les plus util
 | Échap                  | fermer la liste                 |
 | Ctrl+Espace            | ouvrir la liste sans rien taper |
 
-Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du programme, par exemple de la ligne `capteur = Distance()`. Les textes et les listes de Python sont aussi reconnus : après `noms = ["Ana", "Leo"]`, `noms.` propose `append()`, `pop()`, `insert()`, etc. Quand l'éditeur ne reconnaît pas l'objet, il ne propose rien.
+Après un point, l'éditeur propose ce que sait faire l'objet : il le déduit du programme, par exemple de la ligne `capteur = Distance()`. Les textes et les listes de Python sont aussi reconnus : après `noms = ["Ana", "Leo"]`, `noms.` propose `append()`, `pop()`, `insert()`, etc. Les classes des autres fichiers du projet le sont également.
+
+Quand l'éditeur ne reconnaît pas l'objet, par exemple le paramètre d'une fonction, la liste ne s'ouvre pas après le point. Écrire deux lettres de plus propose alors ce que savent faire les textes, les listes et les dictionnaires.
+
+### Les noms à importer
+
+La liste propose aussi des noms que le programme n'a pas encore importés, avec leur module écrit en gris à droite. Choisir un de ces noms ajoute l'import en haut du programme ; Ctrl+Z retire les deux d'un coup.
+
+![Le code « ecran = Scr » et la liste ouverte dessous : Screen(), avec le module steami à droite et la phrase « Affiche du texte, des mesures et des dessins »](/img/software/steami-python/imports.png)
+
+Quand le nom est déjà écrit en entier, **Tab** ajoute l'import, alors qu'**Entrée** passe simplement à la ligne.
+
+Les noms des autres fichiers du projet sont proposés de la même façon : si `robot.py` contient la classe `Robot`, la choisir ajoute `from robot import Robot`.
 
 ## Les paramètres d'une fonction
 
@@ -41,7 +53,7 @@ Entre les parenthèses d'une fonction connue, une bulle rappelle ses paramètres
 
 Quand une fonction attend une valeur parmi quelques-unes, la liste s'ouvre seule et les propose :
 
-![Le code « ecran.title("Bonjour", color= » et la liste ouverte dessous : RED est choisi, avec la mention « Rouge », puis GREEN, BLUE, YELLOW, WHITE, LIGHT, GRAY, DARK et BLACK](/img/software/steami-python/valeurs.png)
+![Le code « ecran.title("Bonjour", color= » et la liste ouverte dessous : RED est choisi, avec la mention « Rouge », puis GREEN, BLUE, YELLOW, WHITE, LIGHT, GRAY, DARK et BLACK, chacune avec le module steami_screen à droite](/img/software/steami-python/valeurs.png)
 
 | Code                      | Valeurs proposées                        |
 | ------------------------- | ---------------------------------------- |
@@ -50,7 +62,7 @@ Quand une fonction attend une valeur parmi quelques-unes, la liste s'ouvre seule
 | `boutons.is_pressed(`     | les noms des boutons : `'A'`, etc.       |
 | `Pin("P0", mode=`         | les modes d'une broche : `Pin.OUT`, etc. |
 
-Si la valeur choisie n'est pas encore importée, l'éditeur ajoute l'import en haut du programme. Ctrl+Z retire les deux d'un coup.
+Si la valeur choisie n'est pas encore importée, l'éditeur ajoute aussi son [import](#les-noms-à-importer).
 
 La liste s'ouvre aussi après `==`, quand l'éditeur connaît les résultats possibles : `if geste.read() ==` propose `Gesture.LEFT`, `Gesture.RIGHT`, etc. (le capteur de gestes n'existe que sur les V1a et V1b).
 
