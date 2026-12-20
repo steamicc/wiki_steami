@@ -38,7 +38,7 @@ Cette capture se fait sur la vraie carte. Aucun montage n'est nécessaire : la b
 
 ![L'onglet Analyseur logique avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.png)
 
-Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, plusieurs passages rapides entre 0 et 1 sont parfois visibles : ce sont les **rebonds** du bouton, dont les contacts se touchent plusieurs fois avant de se stabiliser.
+Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1, quand les contacts d'un bouton se touchent plusieurs fois avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun.
 
 ## Les réglages
 
@@ -49,12 +49,12 @@ Après une capture, les réglages se replient derrière un bouton qui les résum
 - **Durée** : les choix dépendent de la fréquence, car la mémoire de la carte limite le nombre de lectures.
 - **Déclenchement** : **Tout de suite**, ou au moment où une broche observée passe à 0 ou à 1. Dans ce cas, la capture attend au plus 10 secondes, et l'instant 0 du tracé est celui du changement.
 
-| Fréquence | Durées possibles  | Pour observer                                         |
-| --------- | ----------------- | ----------------------------------------------------- |
-| 1 kHz     | de 2 s à 20 s     | des gestes : boutons, interrupteurs                   |
-| 10 kHz    | de 200 ms à 2 s   | les rebonds d'un bouton, la commande d'un servomoteur |
-| 100 kHz   | de 20 ms à 200 ms | un signal PWM, une liaison UART à 9 600 bauds         |
-| 1 MHz     | de 2 ms à 20 ms   | des échanges rapides, comme un bus I²C à 100 kHz      |
+| Fréquence | Durées possibles  | Pour observer                                    |
+| --------- | ----------------- | ------------------------------------------------ |
+| 1 kHz     | de 2 s à 20 s     | des gestes : boutons, interrupteurs              |
+| 10 kHz    | de 200 ms à 2 s   | un appui en détail, la commande d'un servomoteur |
+| 100 kHz   | de 20 ms à 200 ms | un signal PWM, une liaison UART à 9 600 bauds    |
+| 1 MHz     | de 2 ms à 20 ms   | des échanges rapides, comme un bus I²C à 100 kHz |
 
 Pendant la capture, les broches cochées servent d'entrées : un signal à observer doit venir d'un montage, d'un module ou d'une autre carte.
 

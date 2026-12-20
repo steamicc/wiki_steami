@@ -125,7 +125,7 @@ Deux mesures à essayer, en gardant les mêmes réglages :
 - la durée de l'appui le plus court possible sur A ;
 - le temps qui sépare le début de deux appuis rapides sur A.
 
-Sur la vraie carte, le signal est moins net : un bouton peut **rebondir**, c'est-à-dire passer plusieurs fois de 0 à 1 en quelques millisecondes. L'analyseur y observe aussi d'autres broches : voir [Première capture](./analyseur.md#première-capture--le-bouton-a).
+Sur la vraie carte, l'analyseur observe aussi d'autres broches, et la même capture permet de chercher d'éventuels **rebonds** du bouton : voir [Première capture](./analyseur.md#première-capture--le-bouton-a).
 
 ## Trouver une erreur avec les curseurs
 
@@ -183,7 +183,12 @@ Le même programme tourne sur la carte, sans rien changer :
 3. Refaire les mêmes essais. La carte chauffe un peu : elle mesure quelques degrés de plus que l'air de la pièce, et un seuil réglé dans le simulateur peut être à ajuster.
 4. Quand tout marche, cliquer sur **Envoyer** pour que la carte garde le programme.
 
-Un programme qui marche dans le simulateur reste à essayer sur la carte : les mesures réelles varient sans cesse, et la carte a moins de mémoire qu'un ordinateur.
+Un programme qui marche dans le simulateur reste à essayer sur la carte :
+
+- **les mesures** réelles varient sans cesse ;
+- **la mémoire** de la carte est plus petite que celle d'un ordinateur ;
+- **la vitesse** n'est pas la même : mettre à jour l'écran avec `show()` prend environ 75 ms sur la carte, presque rien dans le simulateur. Une animation sans `sleep()` y va donc beaucoup trop vite ;
+- **les nombres à virgule** ont moins de chiffres sur la carte : `print(0.1 + 0.2)` y affiche `0.3`, et `0.30000000000000004` dans le simulateur. Arrondir avec `round()` avant d'afficher, et comparer avec `<` ou `>` plutôt qu'avec `==`.
 
 ## Simulateur ou carte
 
