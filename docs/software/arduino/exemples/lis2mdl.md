@@ -28,7 +28,7 @@ Les exemples créent tous le driver de la même façon et vérifient qu'il répo
 
 - `SteamiLIS2MDL magnetometer(Steami.wire());` crée le driver sur le [bus I²C interne](../installation.md#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x1E`.
 - `begin()` lit l'identifiant du capteur (`0x40`) et renvoie `false` s'il ne le trouve pas : les exemples écrivent alors `LIS2MDL not detected. Check the internal I2C bus.` (`LIS2MDL non détecté. Vérifier le bus I2C interne.` pour FieldLogger, MetalDetector et DigitalCompass) et s'arrêtent. Sinon, il redémarre le capteur et le règle en **mode continu** à 10 mesures par seconde, avec la compensation en température du capteur activée. Après `begin()`, le capteur mesure déjà, tout seul.
-- `setContinuous(hz)` choisit le nombre de mesures par seconde (10, 20, 50 ou 100 ; toute autre valeur donne 10) et laisse le capteur en mode continu.
+- `setContinuous(hz)` choisit le nombre de mesures par seconde (10, 20, 50 ou 100), laisse le capteur en mode continu et renvoie `true`. Pour toute autre valeur, elle renvoie `false` et le réglage ne change pas.
 
 Pour lire les mesures :
 
