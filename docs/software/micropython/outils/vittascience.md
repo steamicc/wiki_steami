@@ -40,4 +40,4 @@ Le programme s'ouvre dans la version de l'interface STeaMi de Vittascience en co
 
 - [Utiliser Vittascience](../../blocs/outils/index.md) : console, graphique, REPL et fichiers de la carte.
 - [mpremote](./mpremote/index.md) : outil en ligne de commande.
-- [Thonny](./thonny.md) : éditeur graphique local.
+- [Thonny](./thonny/index.md) : éditeur graphique local.

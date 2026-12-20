@@ -108,13 +108,13 @@ Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaqu
 
 `bar_graph()` dessine ensuite chaque barre. Elle ramène d'abord la valeur entre les deux bornes : une température sous 15 °C donne une barre vide, au-dessus de 30 °C une barre pleine. Elle calcule ensuite la part de l'intervalle que représente la valeur, puis remplit autant de cases sur 20 (`width`), en arrondissant vers le bas avec `int()` : 24,3 °C représentent 62 % de l'intervalle de 15 à 30 °C, soit 12,4 cases, donc 12 `#`.
 
-`format()` met en forme les nombres avec une décimale, sur 5 caractères pour la température et 6 pour la pression, et `print("\r" + line, end="")` envoie la ligne sans saut de ligne. Pour changer les bornes des barres, copier le programme dans [Thonny](../outils/thonny.md) et y modifier `TEMP_MIN`, `TEMP_MAX`, `PRESS_MIN` et `PRESS_MAX` : des bornes de 1000 et 1020 hPa, par exemple, rendent la barre de pression cinq fois plus sensible.
+`format()` met en forme les nombres avec une décimale, sur 5 caractères pour la température et 6 pour la pression, et `print("\r" + line, end="")` envoie la ligne sans saut de ligne. Pour changer les bornes des barres, copier le programme dans [Thonny](../outils/thonny/index.md) et y modifier `TEMP_MIN`, `TEMP_MAX`, `PRESS_MIN` et `PRESS_MAX` : des bornes de 1000 et 1020 hPa, par exemple, rendent la barre de pression cinq fois plus sensible.
 
 ## `threshold_alert.py` {#threshold_alert}
 
 **Ce qu'on observe** : au démarrage, la console écrit `Pressure monitor started` puis `Alert threshold: 1000 hPa`. Ensuite, elle n'écrit rien tant que la pression reste au-dessus du seuil : le programme n'affiche jamais la pression elle-même. Quand la pression passe sous 1000 hPa, la console écrit une fois `ALERT: pressure dropped below 1000 hPa` ; quand elle repasse au-dessus, une fois `INFO: pressure back above 1000 hPa`. Si la pression est déjà sous le seuil au démarrage, ce qui est courant à plus d'une centaine de mètres d'altitude, l'alerte s'affiche dès la première lecture. Juste après le branchement de la carte, la première lecture peut valoir 0 hPa (voir [Le driver en bref](#le-driver-en-bref)) : la console écrit alors une fausse alerte, suivie une seconde plus tard de la ligne `INFO` si la pression réelle est au-dessus du seuil.
 
-Pour voir l'alerte sans attendre une tempête, copier le programme dans [Thonny](../outils/thonny.md) et remplacer le seuil `PRESSURE_ALERT_HPA` par le nombre entier juste en dessous de la pression du moment, lue par exemple avec [`basic_reader.py`](#basic_reader). Avec une pression de 1008,42 hPa et un seuil de 1008, monter la carte d'environ 3,5 m, un peu plus d'un étage, suffit à passer sous le seuil (1 hPa correspond à environ 8 m d'altitude).
+Pour voir l'alerte sans attendre une tempête, copier le programme dans [Thonny](../outils/thonny/index.md) et remplacer le seuil `PRESSURE_ALERT_HPA` par le nombre entier juste en dessous de la pression du moment, lue par exemple avec [`basic_reader.py`](#basic_reader). Avec une pression de 1008,42 hPa et un seuil de 1008, monter la carte d'environ 3,5 m, un peu plus d'un étage, suffit à passer sous le seuil (1 hPa correspond à environ 8 m d'altitude).
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/threshold_alert.py
 
@@ -142,7 +142,7 @@ Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voi
 
 `get_trend()` coupe ensuite l'historique en deux moitiés, les valeurs les plus anciennes et les plus récentes (avec un nombre impair de valeurs, la moitié récente en a une de plus), et compare leurs moyennes. Si l'écart est inférieur à 0,5 hPa (`THRESHOLD`), la tendance est `stable` ; sinon, elle est `rising` si la moyenne récente est la plus haute, `falling` si elle est la plus basse. Comparer des moyennes plutôt que deux mesures isolées atténue les petites variations d'une mesure à l'autre. Un écart de 0,5 hPa correspond à environ 4 m d'altitude : un seul étage, environ 0,36 hPa, ne suffit pas à changer la tendance.
 
-Les dix valeurs couvrent une minute et demie, et les milieux des deux moitiés sont à 50 secondes l'un de l'autre. Une évolution météo se mesure en hPa par heure, rarement plus de quelques-uns : sur 50 secondes, elle reste loin de 0,5 hPa. Pour suivre la météo, copier le programme dans [Thonny](../outils/thonny.md) et remplacer `sleep(10)` par `sleep(1200)` (20 minutes), pour que les dix valeurs couvrent trois heures.
+Les dix valeurs couvrent une minute et demie, et les milieux des deux moitiés sont à 50 secondes l'un de l'autre. Une évolution météo se mesure en hPa par heure, rarement plus de quelques-uns : sur 50 secondes, elle reste loin de 0,5 hPa. Pour suivre la météo, copier le programme dans [Thonny](../outils/thonny/index.md) et remplacer `sleep(10)` par `sleep(1200)` (20 minutes), pour que les dix valeurs couvrent trois heures.
 
 ## `altitude.py` {#altitude}
 
@@ -160,7 +160,7 @@ altitude (m) = 44330 × (1 − (P / P0)^0,1903)
 
 avec `P0` = 1013,25 hPa (`SEA_LEVEL_PRESSURE`) et l'exposant 0,1903 (`EXPONENT`). Par exemple, 1000 hPa donnent environ 111 m. Près du niveau de la mer, un écart de 1 hPa correspond à environ 8 m d'altitude.
 
-La pression de référence `P0` est la vraie limite de cet exemple. La pression au niveau de la mer n'est pas toujours de 1013,25 hPa : elle change avec la météo, et chaque hPa d'écart décale l'altitude affichée de 8 m environ. L'altitude affichée est trop basse par temps anticyclonique (haute pression), trop haute par temps dépressionnaire. Pour une altitude juste un jour donné, copier le programme dans [Thonny](../outils/thonny.md) et remplacer `SEA_LEVEL_PRESSURE` par la pression du jour ramenée au niveau de la mer (le **QNH**), donnée par une station météo proche. Les écarts d'altitude, eux, restent justes sans réglage, tant que la météo ne change pas entre les deux mesures.
+La pression de référence `P0` est la vraie limite de cet exemple. La pression au niveau de la mer n'est pas toujours de 1013,25 hPa : elle change avec la météo, et chaque hPa d'écart décale l'altitude affichée de 8 m environ. L'altitude affichée est trop basse par temps anticyclonique (haute pression), trop haute par temps dépressionnaire. Pour une altitude juste un jour donné, copier le programme dans [Thonny](../outils/thonny/index.md) et remplacer `SEA_LEVEL_PRESSURE` par la pression du jour ramenée au niveau de la mer (le **QNH**), donnée par une station météo proche. Les écarts d'altitude, eux, restent justes sans réglage, tant que la météo ne change pas entre les deux mesures.
 
 ## `altitude_calibration.py` {#altitude_calibration}
 
@@ -190,7 +190,7 @@ avec _h_ = `KNOWN_ALTITUDE`. Avec 1008,4 hPa mesurés à 12 m, `P0` vaut environ
 
 Le programme n'appelle pas `set_continuous()` : le capteur reste en veille, et chaque appel de `pressure_hpa()` lui demande une mesure unique. Si le capteur ne répond pas à temps, `WSENPADSTimeout` arrête le programme. Les nombres sont mis en forme sur 6 caractères, d'où les espaces devant une altitude courte.
 
-`KNOWN_ALTITUDE` vaut 12 m dans l'exemple : pour une altitude juste, copier le programme dans [Thonny](../outils/thonny.md) et y mettre l'altitude du lieu où la carte se trouve, donnée par une carte topographique ou un GPS. Lancé depuis cette page, le programme garde 12 m : l'altitude affichée vaut alors 12 m au démarrage, quel que soit le lieu, et seuls ses écarts ont un sens.
+`KNOWN_ALTITUDE` vaut 12 m dans l'exemple : pour une altitude juste, copier le programme dans [Thonny](../outils/thonny/index.md) et y mettre l'altitude du lieu où la carte se trouve, donnée par une carte topographique ou un GPS. Lancé depuis cette page, le programme garde 12 m : l'altitude affichée vaut alors 12 m au démarrage, quel que soit le lieu, et seuls ses écarts ont un sens.
 
 La calibration repose sur une seule mesure, faite au démarrage, et suppose que la carte se trouve à ce moment-là à l'altitude `KNOWN_ALTITUDE`. Relancer le programme ailleurs refait la calibration avec la même altitude, donc une calibration fausse. Comme pour [`floor_detector.py`](#floor_detector), la référence ne change plus ensuite : si la météo fait varier la pression, l'altitude dérive d'environ 8 m par hPa. Pour recaler l'altitude, revenir au lieu d'altitude connue, cliquer sur **Arrêter**, puis relancer le programme.
 

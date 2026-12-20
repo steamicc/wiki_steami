@@ -42,7 +42,7 @@ Revenu en mode mixte, `import gc` devient un bloc **Code non traduit**. Les deux
 
 ## Télécharger le programme
 
-Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle enregistre le programme MicroPython dans un fichier sur l'ordinateur, à ouvrir ensuite avec [Thonny](../../micropython/outils/thonny.md) ou à lancer avec [mpremote](../../micropython/outils/mpremote/index.md).
+Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle enregistre le programme MicroPython dans un fichier sur l'ordinateur, à ouvrir ensuite avec [Thonny](../../micropython/outils/thonny/index.md) ou à lancer avec [mpremote](../../micropython/outils/mpremote/index.md).
 
 ## Voir aussi
 

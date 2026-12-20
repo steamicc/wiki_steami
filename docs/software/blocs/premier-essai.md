@@ -89,7 +89,7 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 
 ## Sans Chrome ni Edge
 
-Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](./outils/index.md#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny.md) ou [mpremote](../micropython/outils/mpremote/index.md).
+Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](./outils/index.md#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../micropython/outils/thonny/index.md) ou [mpremote](../micropython/outils/mpremote/index.md).
 
 ## Voir aussi
 
