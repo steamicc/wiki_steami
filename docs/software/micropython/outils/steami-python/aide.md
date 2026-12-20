@@ -29,7 +29,7 @@ Une liste de noms s'ouvre après un point, ou après deux lettres. Les plus util
 | Échap                  | fermer la liste                 |
 | Ctrl+Espace            | ouvrir la liste sans rien taper |
 
-Quand le nom est déjà écrit en entier, comme `print`, **Entrée** passe simplement à la ligne. **Tab** choisit toujours le nom : il ajoute les parenthèses et, s'il manque, l'import.
+Quand le nom est déjà écrit en entier, comme `print`, **Entrée** passe simplement à la ligne, sauf après un point, où elle le choisit. **Tab** choisit toujours le nom : il ajoute les parenthèses et, s'il manque, l'import.
 
 En début de ligne, la liste ne garde que ce qui peut y servir seul : `print()` y est proposé, mais `len()` ne l'est qu'à l'intérieur d'une ligne, par exemple après `=`.
 
