@@ -1,7 +1,7 @@
 ---
 title: Le simulateur
 sidebar_position: 2
-description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, trouver une erreur.
+description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur.
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -109,29 +109,23 @@ Ajouter ces deux lignes juste avant celle qui efface l'écran :
 
 ## Voir le signal d'un bouton
 
-L'[analyseur logique](./analyseur.md) ne marche que sur la vraie carte : dans le simulateur, **Capturer** demande d'en connecter une. Pour des gestes lents comme un appui, les courbes montrent la même idée. Ce programme écrit 1 quand un bouton est appuyé, 0 sinon :
+L'[analyseur logique](./analyseur.md) montre si une broche vaut 0 ou 1 au fil du temps. Dans le simulateur, il observe les boutons **A** (broche P5) et **B** (broche P11). Aucun programme n'est nécessaire : s'il y en a un en cours, **Capturer** l'arrête.
 
-```python run
-from time import sleep_ms
-from steami import Buttons
+1. Vérifier que **Simulateur** est choisi, puis ouvrir l'onglet **Analyseur logique**, sous le code. P5 est déjà cochée : cocher aussi **P11**.
+2. Cliquer sur **Capturer**. La capture attend un appui sur A pendant 10 secondes au plus, puis dure 2 secondes.
+3. Sur la carte dessinée, tenir **A** environ une demi-seconde, le relâcher, puis appuyer brièvement sur **B**.
+4. Mesurer l'appui sur A : cliquer sur la ligne de P5 au début de l'appui, puis Maj+clic à la fin. La durée s'affiche en dessous.
 
-boutons = Buttons()
-boutons.begin()
+![L'onglet Analyseur logique dans le simulateur : la ligne de P5, le bouton A, reste en bas pendant 625 ms entre les repères A et B, puis remonte ; celle de P11, le bouton B, descend un peu plus tard pendant environ 300 ms](/img/software/steami-python/simulateur-analyseur.png)
 
-while True:
-    a = int(boutons.is_pressed("A"))
-    b = int(boutons.is_pressed("B"))
-    print("A:", a, "B:", b)
-    sleep_ms(20)
-```
+La ligne est en bas pendant l'appui : la broche vaut 1 au repos et 0 quand le bouton est appuyé.
 
-1. Lancer le programme, ouvrir l'onglet **Courbes** et choisir **10 s**.
-2. Appuyer deux fois brièvement sur **A**, garder **B** appuyé une seconde, puis appuyer plus longtemps sur **A**.
-3. Cliquer sur **Pause** et retrouver chaque appui : plus il a duré, plus le créneau est large.
+Deux mesures à essayer, en gardant les mêmes réglages :
 
-![L'onglet Courbes en pause : le graphique A montre deux créneaux courts puis un plus long, le graphique B un seul créneau long](/img/software/steami-python/simulateur-boutons.png)
+- la durée de l'appui le plus court possible sur A ;
+- le temps qui sépare le début de deux appuis rapides sur A.
 
-Le programme regarde les boutons environ 50 fois par seconde : un changement plus rapide lui échappe. Sur la carte, l'analyseur logique lit jusqu'à un million de fois par seconde et montre par exemple les rebonds du bouton A : voir [Première capture](./analyseur.md#première-capture--le-bouton-a). Le signal y est inversé, car la broche vaut 1 au repos et 0 pendant l'appui.
+Sur la vraie carte, le signal est moins net : un bouton peut **rebondir**, c'est-à-dire passer plusieurs fois de 0 à 1 en quelques millisecondes. L'analyseur y observe aussi d'autres broches : voir [Première capture](./analyseur.md#première-capture--le-bouton-a).
 
 ## Trouver une erreur avec les curseurs
 
@@ -201,7 +195,9 @@ Le choix **Simulateur / Carte**, à gauche d'**Essayer**, dit où le programme v
 
 La console et les courbes montrent la sortie du choix en cours. Celles du simulateur et de la carte ne se mélangent pas.
 
-**Envoyer**, la ligne de commande `>>>`, les fichiers de la carte et l'[analyseur logique](./analyseur.md) concernent toujours la vraie carte.
+L'[analyseur logique](./analyseur.md) suit lui aussi ce choix : le simulateur et la carte ont chacun leurs réglages et leur capture.
+
+**Envoyer**, la ligne de commande `>>>` et les fichiers de la carte concernent toujours la vraie carte.
 
 ## Ce qui n'est pas simulé
 
@@ -209,6 +205,7 @@ La console et les courbes montrent la sortie du choix en cours. Celles du simula
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Distance, proximité, mouvement, boussole, batterie, microphone | pas encore simulés                                                                    |
 | Radio, Bluetooth, modules Jacdac                               | pas encore simulés                                                                    |
+| Analyseur logique                                              | boutons A et B seulement, sans rebonds                                                |
 | Pastilles tactiles, PWM et entrées analogiques du connecteur   | pas encore simulées                                                                   |
 | Son                                                            | le programme continue, sans bruit ; la console le signale une fois                    |
 | Lumière, couleur, geste                                        | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md)) |
