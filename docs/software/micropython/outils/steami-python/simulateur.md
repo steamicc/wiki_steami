@@ -107,11 +107,11 @@ Un programme qui marche dans le simulateur reste à essayer sur la carte : les m
 
 ## En cas de problème
 
-| Message                                                                       | Solution                                                                   |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| « Impossible de charger le simulateur »                                       | Vérifier la connexion à internet, puis cliquer sur **Réessayer**           |
-| « Le simulateur ne peut pas démarrer dans une page intégrée à un autre site » | Ouvrir [python.steami.cc](https://python.steami.cc) dans son propre onglet |
-| « le navigateur a refusé un réglage dont il a besoin »                        | Quitter la navigation privée, ou essayer un autre navigateur               |
+| Message                                                                       | Solution                                                                                               |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| « Impossible de charger le simulateur »                                       | Vérifier la connexion à internet, puis cliquer sur **Réessayer**                                       |
+| « Le simulateur ne peut pas démarrer dans une page intégrée à un autre site » | Ouvrir [python.steami.cc](https://python.steami.cc) dans son propre onglet                             |
+| « le navigateur a refusé un réglage dont il a besoin »                        | Recharger la page ; si le message revient, quitter la navigation privée ou essayer un autre navigateur |
 
 ## Voir aussi
 
