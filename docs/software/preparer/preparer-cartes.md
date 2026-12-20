@@ -1,7 +1,7 @@
 ---
 title: Préparer une série de cartes
 sidebar_position: 5
-description: Mettre à niveau plusieurs cartes STeaMi à la suite depuis l'éditeur python.steami.cc (DAPLink, pile radio, MicroPython), avec un récapitulatif de la série.
+description: Mettre à niveau plusieurs cartes STeaMi à la suite depuis l'éditeur python.steami.cc (DAPLink, pile radio, MicroPython, code de révision), avec un récapitulatif de la série.
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -12,7 +12,8 @@ L'éditeur en ligne [STeaMi Python](../micropython/outils/steami-python/index.md
 
 1. le **DAPLink**, l'interface USB de la carte (voir [Mettre à jour l'interface USB](./mettre-a-jour-daplink.md)) ;
 2. la **pile radio** Bluetooth du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio.md)) ;
-3. **MicroPython**, le firmware qui exécute les programmes Python.
+3. **MicroPython**, le firmware qui exécute les programmes Python ;
+4. le **code de révision** des cartes V1c, qui permet aux programmes de reconnaître la carte sans interroger ses capteurs (voir [Codes de révision usine](../../hardware/revisions.md#codes-de-révision-usine)).
 
 Les versions installées sont celles que suit l'éditeur. Un récapitulatif garde, pour chaque carte, son numéro de série, ses versions avant et après, et le résultat.
 
@@ -24,6 +25,7 @@ Sur cette page :
 
 - Utiliser **Chrome** ou **Edge** : l'écran parle à la carte par WebUSB, que les autres navigateurs n'ont pas. Sous Linux, la [règle udev](./linux-udev.md) doit être installée.
 - La préparation **efface le programme et les fichiers** de chaque carte dont la pile radio ou MicroPython doit être installé. Copier avant les fichiers à garder.
+- Le nom de la carte et ses étalonnages sont conservés (voir [Code de révision](#code-de-révision)).
 - Le DAPLink ne peut pas se mettre à jour depuis le navigateur : quand il est trop ancien, l'écran donne des étapes à faire à la main, avec le bouton **Reset** de la carte.
 
 ## Ouvrir l'écran
@@ -38,25 +40,25 @@ Le projet ouvert dans l'éditeur n'est pas touché : le lien **Retour à l'édit
 
 1. Cliquer sur **Commencer la série**. C'est la seule confirmation avant les installations : les cartes suivantes sont préparées sans autre question.
 
-   ![Écran « Préparer les cartes » avant la série : texte qui rappelle l'ordre DAPLink, pile radio, MicroPython, avertissement sur l'effacement du programme et des fichiers, bouton « Commencer la série »](/img/software/preparer-cartes-01-depart.png)
+   ![Écran « Préparer les cartes » avant la série : texte qui rappelle l'ordre DAPLink, pile radio, MicroPython, code de révision, avertissement sur l'effacement du programme et des fichiers, bouton « Commencer la série »](/img/software/preparer-cartes-01-depart.png)
 
 2. Choisir la carte dans la fenêtre du navigateur. L'écran lit les versions de la carte, puis installe ce qui manque. Pendant une installation, un bandeau le rappelle : **ne pas débrancher la carte, ne pas appuyer sur Reset, ne pas fermer la page**. Fermer l'onglet à ce moment demande une confirmation.
 
-   ![Carte en cours de préparation : DAPLink et pile radio à jour, MicroPython « installation en cours… », bandeau « Installation en cours : ne pas débrancher la carte, ne pas appuyer sur Reset, ne pas fermer la page. », et récapitulatif avec la carte « en cours »](/img/software/preparer-cartes-02-installation-micropython.png)
+   ![Carte en cours de préparation : DAPLink et pile radio à jour, MicroPython « installation en cours… », révision « à vérifier », bandeau « Installation en cours : ne pas débrancher la carte, ne pas appuyer sur Reset, ne pas fermer la page. », et récapitulatif avec la carte « en cours »](/img/software/preparer-cartes-02-installation-micropython.png)
 
 3. Quand la carte est prête, l'écran l'écrit en vert et l'ajoute au récapitulatif. Une carte déjà à jour est prête sans être effacée.
 
-   ![Carte prête : DAPLink et pile radio à jour, MicroPython installé, message « Carte prête. » puis « Débrancher la carte, brancher la suivante, puis cliquer sur « Connecter une carte ». », et récapitulatif avec la carte « prête »](/img/software/preparer-cartes-03-prete.png)
+   ![Carte prête : DAPLink et pile radio à jour, MicroPython installé, révision « écrite (131) », message « Carte prête. » puis « Débrancher la carte, brancher la suivante, puis cliquer sur « Connecter une carte ». », et récapitulatif avec la carte « prête »](/img/software/preparer-cartes-03-prete.png)
 
 4. Débrancher la carte, brancher la suivante, puis cliquer sur **Connecter une carte**. Le navigateur demande de choisir chaque nouvelle carte.
 
 Le compteur du récapitulatif donne le nombre de cartes et de cartes prêtes. Une carte qui demande une intervention est marquée dans la colonne **Résultat** (voir [Cas particuliers](#cas-particuliers)), et la série continue avec la suivante.
 
-![Récapitulatif d'une série de trois cartes : deux « prête », dont MicroPython a été installé, et une « à mettre de côté : DapLink-EasyFlash (FUS 1.1.0 trop ancien) » ; compteur « 3 cartes · 2 prêtes »](/img/software/preparer-cartes-04-serie.png)
+![Récapitulatif d'une série de trois cartes : une « prête », dont MicroPython et le code de révision ont été installés, une « prête (carte V1a ou V1b sans code de révision) » et une « à mettre de côté : DapLink-EasyFlash (FUS 1.1.0 trop ancien) » ; compteur « 3 cartes · 2 prêtes »](/img/software/preparer-cartes-04-serie.png)
 
 ## Le récapitulatif
 
-Le récapitulatif a une ligne par carte : numéro de série, versions du DAPLink, de la pile radio et de MicroPython (avant → après, ou « inchangée »), et résultat. Il reste dans le navigateur, même si la page est rechargée, jusqu'à **Nouvelle série**, qui l'efface après confirmation.
+Le récapitulatif a une ligne par carte : numéro de série, versions du DAPLink, de la pile radio et de MicroPython, code de révision (avant → après, ou « inchangée »), et résultat. Il reste dans le navigateur, même si la page est rechargée, jusqu'à **Nouvelle série**, qui l'efface après confirmation.
 
 - **Copier** le place dans le presse-papiers, une carte par ligne.
 - **Télécharger en CSV** l'enregistre dans le fichier `preparation-cartes.csv`, pour un tableur.
@@ -65,9 +67,9 @@ Le récapitulatif a une ligne par carte : numéro de série, versions du DAPLink
 
 ### DAPLink à mettre à jour
 
-Quand le DAPLink de la carte n'est pas celui que suit l'éditeur, rien d'autre n'est fait sur la carte, ni pile radio ni MicroPython, tant qu'il n'est pas mis à jour : il n'y a pas de bouton pour passer cette étape. L'écran affiche les étapes de la mise à jour, les mêmes que sur la page [Mettre à jour l'interface USB](./mettre-a-jour-daplink.md) : télécharger le firmware, redémarrer la carte sur le lecteur **MAINTENANCE**, y copier le fichier. Une fois le lecteur de la carte revenu, cliquer sur **Reconnecter la carte** et choisir la même carte : la préparation reprend.
+Quand le DAPLink de la carte n'est pas celui que suit l'éditeur, rien d'autre n'est fait sur la carte, ni pile radio, ni MicroPython, ni code de révision, tant qu'il n'est pas mis à jour : il n'y a pas de bouton pour passer cette étape. L'écran affiche les étapes de la mise à jour, les mêmes que sur la page [Mettre à jour l'interface USB](./mettre-a-jour-daplink.md) : télécharger le firmware, redémarrer la carte sur le lecteur **MAINTENANCE**, y copier le fichier. Une fois le lecteur de la carte revenu, cliquer sur **Reconnecter la carte** et choisir la même carte : la préparation reprend.
 
-![Carte au DAPLink ancien : ligne DAPLink « à mettre à jour », pile radio et MicroPython « en attente du DAPLink », étapes numérotées de la mise à jour avec le lien « Télécharger le firmware », recours START_BL.ACT, bouton « Reconnecter la carte » ; en haut, « Retour à l'éditeur » grisé et « Finir la carte en cours avant de revenir à l'éditeur. »](/img/software/preparer-cartes-06-daplink.png)
+![Carte au DAPLink ancien : ligne DAPLink « à mettre à jour », pile radio, MicroPython et révision « en attente du DAPLink », étapes numérotées de la mise à jour avec le lien « Télécharger le firmware », recours START_BL.ACT, bouton « Reconnecter la carte » ; en haut, « Retour à l'éditeur » grisé et « Finir la carte en cours avant de revenir à l'éditeur. »](/img/software/preparer-cartes-06-daplink.png)
 
 Brancher une autre carte à la place laisse la première « inachevée : DAPLink » dans le récapitulatif. La rebrancher plus tard reprend sa préparation là où elle s'était arrêtée.
 
@@ -84,11 +86,29 @@ L'écran n'installe pas la pile radio quand le FUS de la carte est trop ancien o
 - FUS trop ancien (0.5, 1.0 ou 1.1) : « à mettre de côté : DapLink-EasyFlash ». Installer la pile avec DapLink-EasyFlash, qui met d'abord le FUS à jour (voir [Pile radio Bluetooth](./pile-radio.md#installer-la-pile)), puis repasser la carte dans l'écran.
 - FUS d'une autre version, ou illisible : « à mettre de côté : FUS … non pris en charge », son traitement reste à définir (voir les [limites de la vérification](./pile-radio.md#limites)).
 
+### Code de révision
+
+L'écran écrit le code `131` dans la [zone de configuration](../micropython/stockage/configuration.md) d'une **V1c** qui n'en a pas. Il la reconnaît à son capteur BME280. Les autres réglages de la zone, comme le nom de la carte et les étalonnages, sont conservés.
+
+Dans les autres cas, rien n'est écrit. Une note à côté du résultat dit pourquoi, et la carte reste **prête** :
+
+| Note                                                                      | Explication                                                                                                            |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| « carte V1a ou V1b sans code de révision »                                | les capteurs ne permettent pas de distinguer ces deux versions                                                         |
+| « code de révision … contraire aux capteurs »                             | le code enregistré ne correspond pas aux capteurs trouvés                                                              |
+| « code de révision … inconnu »                                            | le code ne figure pas dans la liste des [codes de révision usine](../../hardware/revisions.md#codes-de-révision-usine) |
+| « … aucun capteur ne répond »                                             | la version de la carte ne peut pas être vérifiée                                                                       |
+| « zone de configuration illisible », « pleine », « non lue »              | le code ne peut pas être ajouté sans risque pour les réglages de la carte                                              |
+| « DAPLink sans zone de configuration »                                    | le DAPLink de la carte n'a pas d'emplacement pour ce code                                                              |
+| « … ce navigateur ne peut pas garder une copie des réglages de la carte » | quitter la navigation privée ou libérer de la place, puis choisir **Recommencer**                                      |
+
+Pendant l'écriture, une copie des réglages est gardée dans le navigateur. Si la carte est débranchée à ce moment, elle est marquée « inachevée : code de révision » : la rebrancher sur **le même ordinateur**, dans le même navigateur, et reprendre sa préparation. Ses réglages sont alors remis en place, même après **Nouvelle série**.
+
 ### Carte déjà préparée
 
-Une carte déjà **prête** dans le récapitulatif, reconnue à son numéro de série, est signalée : **Laisser telle quelle** la garde comme elle est ; **Recommencer** refait sa préparation. Une carte qui y figure avec un autre résultat (inachevée, à mettre de côté, échec) n'est pas signalée : sa préparation reprend directement, avec la mention « Cette carte est déjà dans le récapitulatif ».
+Une carte déjà **prête** dans le récapitulatif, reconnue à son numéro de série, est signalée : ses lignes donnent l'état noté lors de sa préparation, sans relire la carte. **Laisser telle quelle** la garde comme elle est ; **Recommencer** la relit et refait sa préparation. Une carte qui y figure avec un autre résultat (inachevée, à mettre de côté, échec) n'est pas signalée : sa préparation reprend directement, avec la mention « Cette carte est déjà dans le récapitulatif ».
 
-![Carte déjà dans le récapitulatif : message « La carte … est déjà préparée : recommencer sa préparation ? » avec les boutons « Recommencer » et « Laisser telle quelle »](/img/software/preparer-cartes-05-deja-preparee.png)
+![Carte déjà dans le récapitulatif : les quatre lignes « à jour lors de la préparation », message « La carte … est déjà préparée : recommencer sa préparation ? » avec les boutons « Recommencer » et « Laisser telle quelle »](/img/software/preparer-cartes-05-deja-preparee.png)
 
 ### Carte qui n'est pas une STeaMi
 
@@ -98,4 +118,4 @@ Une carte qui n'est pas une STeaMi, reconnue à son numéro de série, est refus
 
 ### Quitter l'écran pendant une préparation
 
-Tant qu'une carte est en cours de préparation, **Retour à l'éditeur** est grisé, avec la mention « Finir la carte en cours avant de revenir à l'éditeur. ». En dehors d'une installation, par exemple pendant les étapes du DAPLink, quitter quand même l'écran (par l'historique du navigateur) demande une confirmation, et la carte devient « inachevée » dans le récapitulatif (« inachevée : DAPLink » pendant les étapes du DAPLink). Pendant une installation de la pile radio ou de MicroPython, l'écran ne se quitte pas.
+Tant qu'une carte est en cours de préparation, **Retour à l'éditeur** est grisé, avec la mention « Finir la carte en cours avant de revenir à l'éditeur. ». En dehors d'une installation, par exemple pendant les étapes du DAPLink, quitter quand même l'écran (par l'historique du navigateur) demande une confirmation, et la carte devient « inachevée » dans le récapitulatif (« inachevée : DAPLink » pendant les étapes du DAPLink). Pendant une installation de la pile radio ou de MicroPython, ou l'écriture du code de révision, l'écran ne se quitte pas.
