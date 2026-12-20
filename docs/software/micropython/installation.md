@@ -21,7 +21,7 @@ La carte STeaMi apparaît comme un disque USB (STEAMI) grâce au firmware DAPLin
 
 Chaque fichier déposé sur le disque STEAMI efface toute la mémoire flash de la carte avant d'être écrit, qu'il s'agisse d'un firmware MicroPython ou d'un croquis Arduino. Les fichiers enregistrés sur la carte (`main.py`, `boot.py`, bibliothèques copiées dans `lib/`…) sont donc perdus : MicroPython recrée un système de fichiers vide au premier démarrage.
 
-Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny.md#gérer-les-fichiers) ou avec [mpremote](./outils/mpremote/commandes.md#copier) (`mpremote cp :main.py .`).
+Avant d'installer ou de mettre à jour le firmware, copier ces fichiers sur l'ordinateur, avec le panneau **Fichiers** de [Thonny](./outils/thonny/fichiers.md#copier-entre-lordinateur-et-la-carte) ou avec [mpremote](./outils/mpremote/commandes.md#copier) (`mpremote cp :main.py .`).
 
 :::
 

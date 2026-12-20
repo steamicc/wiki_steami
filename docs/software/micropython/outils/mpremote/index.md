@@ -32,7 +32,7 @@ Sur cette page :
 | Outil                                      | Pour qui, pour quoi                                                                                                           |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | [STeaMi Python](../steami-python/index.md) | débuter, en classe : rien à installer, simulateur, exemples, courbes. Chrome ou Edge                                          |
-| [Thonny](../thonny.md)                     | un éditeur graphique installé sur l'ordinateur, avec la console de la carte et ses fichiers à côté du code                    |
+| [Thonny](../thonny/index.md)               | un éditeur graphique installé sur l'ordinateur, avec la console de la carte et ses fichiers à côté du code                    |
 | **mpremote**                               | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'un mot ; automatiser ; tout navigateur et tout système |
 
 mpremote convient quand le programme vit dans des fichiers de l'ordinateur, que l'on modifie dans son éditeur habituel et que l'on lance d'une commande. Il sert aussi dans les scripts : la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) l'utilise pour lancer ses exemples et ses tests sur la carte.
@@ -134,4 +134,4 @@ Avant sa première commande, mpremote **interrompt le programme** qui tourne sur
 
 - [Premiers pas](./premiers-pas.md), pour commencer
 - [Documentation officielle de mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html), en anglais : toutes les options
-- [STeaMi Python](../steami-python/index.md) et [Thonny](../thonny.md), les deux autres façons de programmer la carte en MicroPython
+- [STeaMi Python](../steami-python/index.md) et [Thonny](../thonny/index.md), les deux autres façons de programmer la carte en MicroPython
