@@ -240,6 +240,7 @@
       "rotate": ["rotate"],
       "scroll": ["dx", "dy"],
       "show": [],
+      "show_rows": ["y", "h"],
       "soft_reset": [],
       "text": ["s", "x", "y", "i"]
     }
@@ -443,6 +444,7 @@
       "rotate": ["rotate"],
       "scroll": ["dx", "dy"],
       "show": [],
+      "show_rows": ["y", "h"],
       "text": ["string", "x", "y", "col"],
       "write_cmd": [],
       "write_data": []
@@ -601,6 +603,35 @@
       "is_near": ["threshold_mm"],
       "read": []
     },
+    "Radio": {
+      "__init__": [],
+      "advertise": ["name", "value", "size"],
+      "begin": [],
+      "devices": ["prefix"],
+      "end": [],
+      "listen": ["on"],
+      "name": [],
+      "receive": [],
+      "receive_frame": [],
+      "received": ["name"],
+      "rssi": ["name"],
+      "scan": ["duration_ms"],
+      "send": ["text"],
+      "send_value": ["name", "value"],
+      "sending": [],
+      "set_group": ["group"],
+      "set_interval": ["ms"],
+      "set_max_age": ["ms"],
+      "show_activity": ["screen", "on"],
+      "sniff": ["on"],
+      "stop_advertising": [],
+      "value": ["name"]
+    },
+    "Reassembler": {
+      "__init__": ["max_age_ms"],
+      "feed": ["data", "now_ms"],
+      "reset": []
+    },
     "Screen": {
       "__init__": [],
       "begin": [],
@@ -614,6 +645,7 @@
     "UsbFile": {
       "__init__": [],
       "clear": [],
+      "is_empty": [],
       "set_name": ["name", "ext"],
       "write_line": ["text"]
     }
@@ -669,6 +701,7 @@
       "pixel": ["x", "y", "color"],
       "rect": ["x", "y", "w", "h", "color"],
       "show": [],
+      "show_rows": ["y", "h"],
       "text": ["string", "x", "y", "color"]
     },
     "SSD1327Display": {
@@ -681,6 +714,7 @@
       "pixel": ["x", "y", "color"],
       "rect": ["x", "y", "w", "h", "color"],
       "show": [],
+      "show_rows": ["y", "h"],
       "text": ["string", "x", "y", "color"]
     },
     "Screen": {
@@ -701,6 +735,7 @@
       "pixel": ["x", "y", "color"],
       "radius": [],
       "rect": ["x", "y", "w", "h", "color", "fill"],
+      "scroll": ["text", "delay_ms", "color"],
       "show": [],
       "subtitle": ["*lines", "color"],
       "text": ["text", "at", "color", "scale"],
@@ -721,6 +756,7 @@
       "distance_mm": [],
       "power_off": [],
       "power_on": [],
+      "range_status": [],
       "read": [],
       "reset": [],
       "start_ranging": [],
