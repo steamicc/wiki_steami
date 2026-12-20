@@ -5,7 +5,7 @@ sidebar_position: 2
 description: Gérer les fichiers de la carte STeaMi avec Thonny, copier entre l'ordinateur et la carte, organiser un projet en plusieurs fichiers, installer la bibliothèque Jacdac et essayer un pilote modifié.
 ---
 
-<!-- cspell:ignore jacdac Téléversement enregister -->
+<!-- cspell:ignore jacdac Téléversement enregister xiaomi activites -->
 
 import TOCInline from '@theme/TOCInline';
 
@@ -90,6 +90,48 @@ ImportError: no module named 'mesure'
 Après une modification de `mesure.py`, l'enregistrer de nouveau sur la carte (Ctrl+S si son onglet est `[ mesure.py ]`) : **F5** sur `main.py` redémarre MicroPython, qui relit alors le module à jour.
 
 Pour ranger les modules dans un dossier, créer `lib` sur la carte (clic droit, **Nouveau dossier**) et y placer `mesure.py` : MicroPython cherche aussi les modules dans `/flash/lib`.
+
+## Lancer un exemple du wiki
+
+Les programmes des pages du wiki viennent de deux dépôts : les exemples des pilotes, dans [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et les programmes en français, dans [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample). Le bouton **Essayer sur la carte** s'occupe de tout ; avec Thonny, quatre cas se présentent.
+
+### Un exemple en un seul fichier
+
+C'est le cas le plus courant. Copier le code (bouton de copie en haut à droite du bloc), le coller dans un nouvel onglet de Thonny (Ctrl+N), puis **F5**.
+
+### Un exemple avec des modules d'aide
+
+Certains programmes importent un module placé à côté d'eux : `show_lines.py` (consommation, calibrations), `calibration.py`, `servo.py` et `ks4034f.py` (robot), `mesh.py` (scénarios Bluetooth), `xiaomi_ble.py`, ou les dix fichiers de la démo à menus. La page du wiki ne montre que `main.py`. Lancé seul, il s'arrête sur :
+
+```text
+ImportError: no module named 'show_lines'
+```
+
+Le lien **Dossier**, sous le code de l'exemple, ouvre son dossier dans le dépôt et liste ses fichiers. Pour le lancer :
+
+1. sur la [page du dépôt](https://github.com/steamicc/micropython-steami-sample), cliquer sur le bouton **Code**, puis **Download ZIP**, et décompresser l'archive. Le dossier `micropython-steami-sample-main` contient tous les exemples, un dossier par exemple dans `examples/<thème>/<exemple>/` ;
+2. dans la partie **Cet ordinateur** du panneau **Fichiers**, ouvrir le dossier de l'exemple, par exemple `examples/activites/calibration-temperature/` ;
+3. sélectionner ses modules d'aide (Ctrl+clic), **sans** `main.py`, puis clic droit et **Téléversement vers /** : ils sont copiés à la racine de la carte ;
+4. double-cliquer sur `main.py` pour l'ouvrir, puis **F5**.
+
+Les modules d'aide restent sur la carte. Avant de passer à un autre exemple, les supprimer (partie **appareil MicroPython**, clic droit, **Supprimer**) : deux exemples peuvent avoir un module de même nom mais de contenu différent.
+
+Pour que l'exemple démarre seul, enregistrer aussi `main.py` sur la carte (voir [Un programme qui démarre seul](./premiers-pas.md#6-un-programme-qui-démarre-seul)).
+
+### Un exemple Jacdac
+
+Les programmes des pages [Jacdac](../../communication/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
+
+### Un exemple qui demande un firmware plus récent
+
+L'en-tête des programmes de micropython-steami-sample donne la version minimale du firmware, par exemple `Firmware STeaMi MicroPython v0.70.0 ou plus récent.` La version installée sur la carte se lit dans la console :
+
+```python
+>>> from steami.version import VERSION
+>>> VERSION
+```
+
+Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un message comme `ImportError: can't import name …` ou `AttributeError: … has no attribute …`. Télécharger d'abord les fichiers de la carte sur l'ordinateur (voir [Copier entre l'ordinateur et la carte](#copier-entre-lordinateur-et-la-carte)), [mettre à jour le firmware](../../installation.md), puis relancer l'exemple.
 
 ## Installer une bibliothèque
 

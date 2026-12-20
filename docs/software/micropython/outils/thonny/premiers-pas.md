@@ -165,4 +165,5 @@ Pour retirer le programme, dans le panneau **Fichiers**, partie **appareil Micro
 
 - [Fichiers et bibliothèques](./fichiers.md) : un projet en plusieurs fichiers, la bibliothèque Jacdac, un pilote modifié ;
 - [Exemples MicroPython](../../exemples/index.md) : un programme par composant, à copier dans Thonny ;
+- [Lancer un exemple du wiki](./fichiers.md#lancer-un-exemple-du-wiki) : un exemple avec ses modules d'aide, un exemple Jacdac, un firmware trop ancien ;
 - [Dépannage](./depannage.md) si la carte ne répond pas.

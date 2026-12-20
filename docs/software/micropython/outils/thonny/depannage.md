@@ -124,7 +124,25 @@ ImportError: no module named 'mesure'
 
 Sur la carte, un module n'existe ni dans le firmware ni dans `/flash`. **F5** n'envoie que l'onglet ouvert : les autres modules du projet doivent être enregistrés sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)). Pour `jacdac`, installer la bibliothèque (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)) ; elle disparaît à chaque installation du firmware.
 
+Pour un module d'aide d'un exemple du wiki (`show_lines`, `servo`, `calibration`, `mesh`…), téléverser les modules de son dossier (voir [Un exemple avec des modules d'aide](./fichiers.md#un-exemple-avec-des-modules-daide)).
+
 Un nom de pilote mal écrit donne le même message : les noms des modules sont en minuscules (`ism330dl`, `steami`).
+
+## Un nom inconnu du firmware
+
+```text
+ImportError: can't import name …
+AttributeError: … has no attribute …
+```
+
+Le programme utilise une classe ou une fonction que le firmware de la carte ne connaît pas encore : il a été écrit pour un firmware plus récent. L'en-tête des exemples de micropython-steami-sample donne la version minimale (`Firmware STeaMi MicroPython v… ou plus récent`). Lire la version installée dans la console :
+
+```python
+>>> from steami.version import VERSION
+>>> VERSION
+```
+
+Si elle est plus ancienne, télécharger les fichiers de la carte sur l'ordinateur, puis [mettre à jour le firmware](../../installation.md). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
 
 ## MemoryError
 

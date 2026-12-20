@@ -15,7 +15,7 @@ import TOCInline from '@theme/TOCInline';
 Les pages de cette catégorie :
 
 1. [Premiers pas](./premiers-pas.md) : la console, un premier programme, une mesure des capteurs, une courbe, puis un programme qui démarre seul ;
-2. [Fichiers et bibliothèques](./fichiers.md) : copier des fichiers, organiser un projet en plusieurs fichiers, installer une bibliothèque, modifier un pilote ;
+2. [Fichiers et bibliothèques](./fichiers.md) : lancer n'importe quel exemple du wiki, copier des fichiers, organiser un projet en plusieurs fichiers, installer une bibliothèque, modifier un pilote ;
 3. [Dépannage](./depannage.md) : carte introuvable ou occupée, programme qui ne rend pas la main, module introuvable.
 
 Sur cette page :
