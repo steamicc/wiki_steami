@@ -212,7 +212,8 @@ Sans ces pilotes, la bibliothèque `steami` ne s'arrête pas : la console écrit
 ```text
 [STeaMi] Humidity: the driver wsen_hids is not on this board. Send the program from https://python.steami.cc to install it. (E21)
 ```
- Le bouton **Essayer sur la carte** du wiki et l'éditeur [STeaMi Python](../steami-python/index.md) installent ces pilotes tout seuls, et seulement sur une V1a ou une V1b.
+
+Le bouton **Essayer sur la carte** du wiki et l'éditeur [STeaMi Python](../steami-python/index.md) installent ces pilotes tout seuls, et seulement sur une V1a ou une V1b.
 
 ## Essayer une version modifiée d'un pilote
 
