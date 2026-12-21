@@ -38,7 +38,7 @@ La carte n'est pas nécessaire pour commencer : le [simulateur](./simulateur.md)
 
 ## Vue d'ensemble
 
-![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 17 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, le choix Simulateur ou Carte, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide, le bouton Présentation et les boutons des panneaux ; à gauche les onglets Fichiers, Exemples et Référence, et la section Sur la carte ; au centre les onglets des fichiers et le code ; en bas les onglets Console, Courbes et Analyseur logique, le bouton Agrandir et la ligne de commande ; à droite le simulateur, dont l'écran affiche la température](/img/software/steami-python/interface.webp)
+![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 17 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, le choix Simulateur ou Carte, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide, les boutons des panneaux et l'icône Présentation ; à gauche les onglets Fichiers, Exemples et Référence, et la section Sur la carte ; au centre les onglets des fichiers et le code ; en bas les onglets Console, Courbes et Analyseur logique, le bouton Agrandir et la ligne de commande ; à droite le simulateur, dont l'écran affiche la température](/img/software/steami-python/interface.webp)
 
 Passer la souris sur une icône affiche son nom.
 
@@ -51,8 +51,8 @@ Passer la souris sur une icône affiche son nom.
 | 5   | **Envoyer**                                                    | enregistrer le programme sur la carte : voir [Essayer et envoyer](./carte.md)                                                                      |
 | 6   | **État de la carte**                                           | carte non connectée, carte connectée, programme en cours… ; cliquer dessus pour [connecter ou déconnecter la carte](./carte.md#connecter-la-carte) |
 | 7   | **Aide**                                                       | ce que fait **Essayer**, et la version de l'éditeur                                                                                                |
-| 8   | **Présentation**                                               | agrandir l'éditeur pour le projeter en classe : voir [Projeter en classe](#projeter-en-classe)                                                     |
-| 9   | **Panneaux**                                                   | afficher ou masquer les panneaux de gauche, du bas et de droite                                                                                    |
+| 8   | **Panneaux**                                                   | afficher ou masquer les panneaux de gauche, du bas et de droite                                                                                    |
+| 9   | **Présentation**                                               | agrandir l'éditeur pour le projeter en classe (icône d'écran de projection) : voir [Projeter en classe](#projeter-en-classe)                       |
 | 10  | **Fichiers**, **Exemples**, **Référence**                      | les fichiers du projet, les [exemples](./exemples.md) à essayer, ou les [fonctions de la carte](./aide.md#longlet-référence)                       |
 | 11  | **Sur la carte · /flash**                                      | les [fichiers enregistrés sur la carte](./carte.md#les-fichiers-de-la-carte)                                                                       |
 | 12  | **Onglets des fichiers**                                       | passer d'un fichier du projet à l'autre                                                                                                            |
@@ -66,7 +66,7 @@ Les messages de l'éditeur (programme terminé, fichier envoyé, carte à mettre
 
 ## Adapter l'affichage
 
-Les panneaux se redimensionnent en glissant leur bord, et se masquent avec les boutons en haut à droite (9) ou au clavier :
+Les panneaux se redimensionnent en glissant leur bord, et se masquent avec les boutons en haut à droite (8) ou au clavier :
 
 | Panneau                                | Windows et Linux | macOS |
 | -------------------------------------- | ---------------- | ----- |
@@ -83,11 +83,11 @@ Dans une fenêtre plus étroite encore, le panneau de gauche se masque de lui-m�
 
 Le mode **Présentation** agrandit tout l'éditeur pour qu'un programme projeté se lise du fond de la classe.
 
-1. Cliquer sur **Présentation** (8), en haut à droite. Le texte devient deux fois plus grand.
+1. Cliquer sur l'icône **Présentation** (9), un écran de projection sur pied, en haut à droite, après les boutons des panneaux. Le texte devient deux fois plus grand.
 2. Régler la taille avec **A−** et **A+**, apparus à côté : de 1,5 à 3 fois.
-3. Cliquer de nouveau sur **Présentation** pour revenir à l'affichage habituel.
+3. Cliquer de nouveau sur l'icône **Présentation**, surlignée pendant le mode, pour revenir à l'affichage habituel.
 
-![L'éditeur en mode Présentation, texte deux fois plus grand, avec une carte connectée : le code du programme de la serre à gauche, la console de la carte en dessous avec quatre lignes temp: 21.5, et à droite le simulateur, sa carte dessinée, son écran copié en grand à côté, la légende Simulateur : le même programme, piloté ici, et le curseur Température ; dans la barre du haut, les boutons A−, A+ et Présentation, enfoncé](/img/software/steami-python/presentation.webp)
+![L'éditeur en mode Présentation, texte deux fois plus grand, avec une carte connectée : le code du programme de la serre à gauche, la console de la carte en dessous avec quatre lignes temp: 21.5, et à droite le simulateur, sa carte dessinée, son écran copié en grand à côté, la légende Simulateur : le même programme, piloté ici, et le curseur Température ; dans la barre du haut, les boutons A− et A+, et l'icône Présentation surlignée](/img/software/steami-python/presentation.webp)
 
 Dans ce mode, le code garde au moins 55 % de la largeur, et la console montre au moins quatre lignes. L'écran du simulateur est copié en grand à côté de la carte dessinée, et l'état de la carte (6) ne montre plus que son point de couleur. Les panneaux se règlent comme d'habitude : le navigateur retient à part leur disposition en mode Présentation, la taille du texte, et si le mode était actif.
 
