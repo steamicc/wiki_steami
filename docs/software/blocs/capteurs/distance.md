@@ -19,7 +19,7 @@ Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle m
 
 Avec un objet devant le capteur :
 
-![Écran rond de 240 pixels d'une V1c : Distance en titre, 128 mm au centre](/img/software/blocs/distance-mesure-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Distance en titre, 128 mm au centre](/img/software/blocs/distance-mesure-v1c.webp)
 
 La console écrit une mesure tous les cinquièmes de seconde, à quelques millimètres près :
 

@@ -89,12 +89,12 @@ Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : reste 15 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1b.png)
+![Écran rond de 128 pixels d'une V1b : reste 15 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : reste 17 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : reste 17 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1c.webp)
 
 </Release>
 </ReleaseTabs>
@@ -110,7 +110,7 @@ Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, 
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : reste 14 s en haut, une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE, DROITE) à 0, et Tapez ! en bas](/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : reste 14 s en haut, une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE, DROITE) à 0, et Tapez ! en bas](/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.webp)
 
 </Release>
 </ReleaseTabs>

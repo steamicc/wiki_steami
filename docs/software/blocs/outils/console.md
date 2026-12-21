@@ -14,7 +14,7 @@ Sous l'espace de travail, la console montre ce que la carte envoie à l'ordinate
 
 ## La console
 
-![La console pendant le premier programme : le message de succès du téléversement, la carte reconnue, puis une température par ligne ; (1) Console, (2) Graphique, (3) Son, (4) Effacer ; (5) la zone de message ; (6) Exporter, (7) Variables, (8) Fichiers, (9) REPL](/img/software/blocs/outils-console.png)
+![La console pendant le premier programme : le message de succès du téléversement, la carte reconnue, puis une température par ligne ; (1) Console, (2) Graphique, (3) Son, (4) Effacer ; (5) la zone de message ; (6) Exporter, (7) Variables, (8) Fichiers, (9) REPL](/img/software/blocs/outils-console.webp)
 
 | N°  | Élément                          | Ce qu'il fait                                                         |
 | --- | -------------------------------- | --------------------------------------------------------------------- |
@@ -41,11 +41,11 @@ Elle défile toute seule pour montrer les dernières lignes.
 
 Le bloc **tracer le graphe** (Communication › Connexion série) envoie des valeurs nommées. Le bouton **Graphique** les dessine en courbes, une par nom, avec l'heure en abscisse. Exemple : ce programme envoie la température chaque seconde.
 
-![Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur [BME280] température, attendre 1 seconde](/img/software/blocs/communication-console.png)
+![Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur [BME280] température, attendre 1 seconde](/img/software/blocs/communication-console.webp)
 
 Dans le simulateur, en déplaçant le curseur du capteur de température, la courbe suit :
 
-![Le graphique : la température passe de 20 à 64 °C puis redescend à 5 °C, en paliers ; (1) le bouton Graphique, (2) le bouton Exporter](/img/software/blocs/outils-graphique.png)
+![Le graphique : la température passe de 20 à 64 °C puis redescend à 5 °C, en paliers ; (1) le bouton Graphique, (2) le bouton Exporter](/img/software/blocs/outils-graphique.webp)
 
 Le bouton **Exporter** enregistre les valeurs du graphique dans un fichier.
 
@@ -55,7 +55,7 @@ Sur la carte, le graphique prend aussi les nombres que le site écrit dans la co
 
 Les blocs **jouer la note … sur l'ordinateur**, **jouer la fréquence … sur l'ordinateur** et **terminer la note sur l'ordinateur** (Communication › Connexion série) font sonner l'ordinateur, et non le buzzer de la carte. Le bouton **Son** de la console ouvre un petit synthétiseur, qui règle la façon dont la note sonne :
 
-![Le panneau du son : Note avec Arrêter et Tester, Son (Tenu ou Percussif), Volume, Octave, Forme d'onde (Triangulaire, Sinusoïdale, Carrée, Dent de scie), Effets (Réverbération, Délai, BitCrusher, Vibrato, Distorsion) et un oscilloscope qui montre l'onde](/img/software/blocs/outils-son.png)
+![Le panneau du son : Note avec Arrêter et Tester, Son (Tenu ou Percussif), Volume, Octave, Forme d'onde (Triangulaire, Sinusoïdale, Carrée, Dent de scie), Effets (Réverbération, Délai, BitCrusher, Vibrato, Distorsion) et un oscilloscope qui montre l'onde](/img/software/blocs/outils-son.webp)
 
 Exemple : ce programme joue Do, Mi et Sol, une demi-seconde chacune, puis se tait une seconde.
 

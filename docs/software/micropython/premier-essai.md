@@ -40,11 +40,11 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 Ouvrir la page [Température, humidité, pression](./capteurs/environnement.md). Le premier programme est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
-![Encadré du programme de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.png)
+![Encadré du programme de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.webp)
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
-![Fenêtre du navigateur « wiki.steami.cc souhaite se connecter » : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/micropython/essayer-micropython-02-choix-carte.png)
+![Fenêtre du navigateur « wiki.steami.cc souhaite se connecter » : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/micropython/essayer-micropython-02-choix-carte.webp)
 
 La carte n'est choisie qu'une fois. Ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans cette fenêtre, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci. La connexion redémarre la carte : le programme qu'elle exécutait, par exemple son `main.py`, repart de zéro, puis le wiki l'interrompt.
 
@@ -54,7 +54,7 @@ L'état passe à « Carte : connexion… », puis à « Carte : connectée ». L
 
 Le wiki affiche le code d'une version précise de la bibliothèque MicroPython STeaMi, celle du firmware qu'il propose d'installer. Une carte qui a cette version de MicroPython, ou une plus récente, passe directement à l'étape 4. Sinon (carte neuve, programme Arduino, version plus ancienne), un encart propose d'installer MicroPython.
 
-![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.63.11 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.63.11 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.png)
+![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.63.11 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.63.11 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.webp)
 
 :::warning
 
@@ -66,7 +66,7 @@ Rien n'est installé sans un clic sur **Installer MicroPython**. Si MicroPython 
 
 Après le clic, une barre de progression suit l'envoi du firmware. L'installation prend moins d'une minute (37 secondes sur une V1c). Pendant ce temps, ne pas débrancher la carte ni fermer la page, sinon la carte reste sans firmware. Après une installation interrompue, débrancher la carte (et sa batterie, s'il y en a une), la rebrancher, puis relancer l'installation.
 
-![Encadré pendant l'installation : état « Carte : installation », barre de progression à 35 % et message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… » au-dessus du code](/img/software/micropython/essayer-micropython-04-installation.png)
+![Encadré pendant l'installation : état « Carte : installation », barre de progression à 35 % et message « Installation de MicroPython (moins d'une minute) : ne pas débrancher la carte ni fermer la page… » au-dessus du code](/img/software/micropython/essayer-micropython-04-installation.webp)
 
 À la fin, la carte redémarre et le programme est lancé.
 
@@ -74,7 +74,7 @@ Après le clic, une barre de progression suit l'envoi du firmware. L'installatio
 
 Quand le programme tourne, l'état devient « Carte : programme en cours » et la console s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit avec `print()` : d'abord le composant de chaque mesure, `BME280` trois fois sur une V1c, puis une ligne de mesures chaque seconde.
 
-![Encadré pendant l'exécution : boutons « Essayer sur la carte », « Arrêter », « Déconnecter » et lien « Voir la console », état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec trois lignes « Composant : BME280 » et des lignes « 25.4 °C  26 %  1016.2 hPa  -24 m »](/img/software/micropython/essayer-micropython-05-console.png)
+![Encadré pendant l'exécution : boutons « Essayer sur la carte », « Arrêter », « Déconnecter » et lien « Voir la console », état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec trois lignes « Composant : BME280 » et des lignes « 25.4 °C  26 %  1016.2 hPa  -24 m »](/img/software/micropython/essayer-micropython-05-console.webp)
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
@@ -84,7 +84,7 @@ Le programme tourne dans la mémoire vive de la carte, sans être enregistré : 
 
 Ce programme ne s'arrête pas seul. Cliquer sur **Arrêter** : le message devient « Programme arrêté. » et la console garde ce qu'elle a reçu.
 
-![Encadré après un clic sur Arrêter : lien « Voir la console », état « Carte : connectée », message « Programme arrêté. », le code, puis la console avec les dernières mesures](/img/software/micropython/essayer-micropython-06-arret.png)
+![Encadré après un clic sur Arrêter : lien « Voir la console », état « Carte : connectée », message « Programme arrêté. », le code, puis la console avec les dernières mesures](/img/software/micropython/essayer-micropython-06-arret.webp)
 
 Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.
 
@@ -115,13 +115,13 @@ Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous ten
 
 Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration (voir [Exemples qui modifient la carte](./exemples/index.md#exemples-qui-modifient-la-carte)). Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
 
-![Encadré avec encart de confirmation au-dessus du code (ici sur un programme d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.png)
+![Encadré avec encart de confirmation au-dessus du code (ici sur un programme d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.webp)
 
 ## Quand le programme s'arrête sur une erreur
 
 Une erreur Python arrête le programme. Le message « Le programme s'est arrêté sur une erreur : lire le message dans la console. » s'affiche, et la console montre le message d'erreur (_traceback_) en rouge, sous les lignes écrites par le programme avant l'erreur.
 
-![Encadré d'un programme d'essai qui lit valeurs[10] dans une liste de trois éléments : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge de « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range »](/img/software/micropython/essayer-micropython-08-erreur.png)
+![Encadré d'un programme d'essai qui lit valeurs[10] dans une liste de trois éléments : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge de « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range »](/img/software/micropython/essayer-micropython-08-erreur.webp)
 
 La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où l'erreur s'est produite.
 

@@ -19,7 +19,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : deux lignes vertes en croix, un carré bleu autour d'un disque jaune plein et un petit carré blanc plein en bas à droite](/img/software/arduino/jumelles/ecran-formes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : deux lignes vertes en croix, un carré bleu autour d'un disque jaune plein et un petit carré blanc plein en bas à droite](/img/software/arduino/jumelles/ecran-formes-v1c.webp)
 
 </Release>
 </ReleaseTabs>

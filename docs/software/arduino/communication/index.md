@@ -10,7 +10,7 @@ export const cartes = [
 {
 titre: 'Radio et Bluetooth',
 texte: "Messages radio par groupe, écouteur radio, annonces entre cartes avec SteamiRadio, téléphone et STM32duinoBLE.",
-image: '/img/software/arduino/activites/ble-steami-adv-v1c.png',
+image: '/img/software/arduino/activites/ble-steami-adv-v1c.webp',
 alt: "L'écran de la carte STeaMi V1c affiche son nom Bluetooth et la valeur qu'elle annonce, Moi : 112",
 lien: '/docs/software/arduino/communication/radio-bluetooth',
 ancres: ['bluetooth-low-energy', 'la-pile-radio', 'bluetooth-entre-cartes', 'appeler-update-dans-loop', 'exemple-radio', 'steamiradio-micropython-blocs', 'limites-bluetooth', 'chercher-les-appareils-voisins', 'publier-une-mesure', 'aller-plus-loin'],

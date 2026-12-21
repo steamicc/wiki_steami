@@ -20,7 +20,7 @@ Une rose des vents remplit l'écran : deux cercles gris foncé, huit graduations
 
 La console ne reçoit que les lignes de la bibliothèque. Si le magnétomètre ne répond pas, elle reçoit le message `E10` de `SteamiCompass`, et l'écran affiche la rose avec `N` en haut, sans aiguille.
 
-![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.png)
+![Écran rond d'une V1c pendant l'exemple ScreenCompass : une rose des vents à deux cercles et huit graduations, N en blanc à gauche, E en haut, S à droite et W en bas ; la moitié claire de l'aiguille pointe vers N, l'autre moitié, grise, vers S](/img/software/arduino/steami-board-screen-compass.webp)
 
 Sur la capture, le haut de l'écran pointe vers l'est : `N` est à gauche.
 

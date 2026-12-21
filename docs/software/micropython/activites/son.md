@@ -29,12 +29,12 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : SON en haut d'une jauge en arc graduée de 30 à 100, remplie sur son premier tiers, le niveau 62 en grands chiffres, dB SPL en dessous et max 62 en bas](/img/software/micropython/activites/sound-meter-v1b.png)
+![Écran rond de 128 pixels d'une V1b : SON en haut d'une jauge en arc graduée de 30 à 100, remplie sur son premier tiers, le niveau 62 en grands chiffres, dB SPL en dessous et max 62 en bas](/img/software/micropython/activites/sound-meter-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SON en haut d'une jauge en arc graduée de 30 à 100, remplie en vert sur son premier tiers, le niveau 59 en grands chiffres, dB SPL en dessous et max 59 en bas](/img/software/micropython/activites/sound-meter-v1c.png)
+![Écran rond de 240 pixels d'une V1c : SON en haut d'une jauge en arc graduée de 30 à 100, remplie en vert sur son premier tiers, le niveau 59 en grands chiffres, dB SPL en dessous et max 59 en bas](/img/software/micropython/activites/sound-meter-v1c.webp)
 
 </Release>
 </ReleaseTabs>
@@ -60,12 +60,12 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : CLAQUEMENTS en haut, OFF en grands caractères gris, puis Nombre : 0 et Applaudir en gris](/img/software/micropython/activites/clap-led-v1b.png)
+![Écran rond de 128 pixels d'une V1b : CLAQUEMENTS en haut, OFF en grands caractères gris, puis Nombre : 0 et Applaudir en gris](/img/software/micropython/activites/clap-led-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : CLAQUEMENTS en haut, OFF en grands caractères gris, puis Nombre : 0 et Taper des mains en gris](/img/software/micropython/activites/clap-led-v1c.png)
+![Écran rond de 240 pixels d'une V1c : CLAQUEMENTS en haut, OFF en grands caractères gris, puis Nombre : 0 et Taper des mains en gris](/img/software/micropython/activites/clap-led-v1c.webp)
 
 </Release>
 </ReleaseTabs>
@@ -91,12 +91,12 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : ACCORDEUR en haut, la note C7 au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1b.png)
+![Écran rond de 128 pixels d'une V1b : ACCORDEUR en haut, la note C7 au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : ACCORDEUR en haut, la note C7 en vert au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1c.png)
+![Écran rond de 240 pixels d'une V1c : ACCORDEUR en haut, la note C7 en vert au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1c.webp)
 
 </Release>
 </ReleaseTabs>
@@ -117,7 +117,7 @@ La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec
 
 **Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. La console donne, pour chaque son, la fréquence mesurée, le niveau et le verdict.
 
-![Écran rond de 240 pixels d'une V1c après le test : TEST BUZZER en haut, OK en grands caractères verts, puis 3/3 sons et RESET : refaire en gris](/img/software/micropython/activites/buzzer-self-test-v1c.png)
+![Écran rond de 240 pixels d'une V1c après le test : TEST BUZZER en haut, OK en grands caractères verts, puis 3/3 sons et RESET : refaire en gris](/img/software/micropython/activites/buzzer-self-test-v1c.webp)
 
 Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne, moins précis que le quartz.
 

@@ -12,12 +12,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cercle, un carré, une ligne horizontale et un triangle, centrés, en blanc](/img/software/blocs/ecran-formes-v1c.webp)
 
 </Release>
 </ReleaseTabs>

@@ -18,12 +18,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Pression en titre, 1003 au-dessus d'un graphe gradué 1050, 1k et 950 à l'intérieur du cadre, une courbe plate, WSEN-PADS en bas](/img/software/micropython/jumelles/ecran-graphe-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Pression en titre, 1003 au-dessus d'un graphe gradué 1050, 1k et 950 à l'intérieur du cadre, une courbe plate, WSEN-PADS en bas](/img/software/micropython/jumelles/ecran-graphe-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Pression en titre, 1005 au-dessus d'un graphe gradué 950, 1k et 1050 avec une courbe plate, BME280 en bas](/img/software/micropython/jumelles/ecran-graphe-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Pression en titre, 1005 au-dessus d'un graphe gradué 950, 1k et 1050 avec une courbe plate, BME280 en bas](/img/software/micropython/jumelles/ecran-graphe-v1c.webp)
 
 </Release>
 </ReleaseTabs>

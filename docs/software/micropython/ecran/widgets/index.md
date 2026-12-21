@@ -24,12 +24,12 @@ Pour afficher une mesure sans calculer de coordonnées, `Screen` place elle-mêm
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, 30.5 % au centre, une barre remplie au quart et WSEN-HIDS en bas](/img/software/micropython/jumelles/ecran-humidite-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, 30.5 % au centre, une barre remplie au quart et WSEN-HIDS en bas](/img/software/micropython/jumelles/ecran-humidite-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Humidité en titre, 21.8 % au centre, une barre remplie au quart et BME280 en bas](/img/software/micropython/jumelles/ecran-humidite-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, 21.8 % au centre, une barre remplie au quart et BME280 en bas](/img/software/micropython/jumelles/ecran-humidite-v1c.webp)
 
 </Release>
 </ReleaseTabs>

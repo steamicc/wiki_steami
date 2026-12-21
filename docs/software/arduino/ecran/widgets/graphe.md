@@ -21,7 +21,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Pression en titre, 1003 au-dessus d'un graphe gradué de 950 à 1050 avec une courbe plate, BME280 en bas](/img/software/arduino/jumelles/ecran-graphe-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Pression en titre, 1003 au-dessus d'un graphe gradué de 950 à 1050 avec une courbe plate, BME280 en bas](/img/software/arduino/jumelles/ecran-graphe-v1c.webp)
 
 </Release>
 </ReleaseTabs>

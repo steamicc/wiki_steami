@@ -30,7 +30,7 @@ Sur cette page :
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un cercle vert le long du bord et Bonjour ! au centre](/img/software/arduino/jumelles/ecran-bonjour-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cercle vert le long du bord et Bonjour ! au centre](/img/software/arduino/jumelles/ecran-bonjour-v1c.webp)
 
 </Release>
 </ReleaseTabs>

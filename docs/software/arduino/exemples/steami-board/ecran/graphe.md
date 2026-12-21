@@ -22,7 +22,7 @@ La pression ne change presque pas en 20 secondes : la courbe reste plate, comme 
 
 La console ne reçoit que les lignes de la bibliothèque. Sur une V1c, il n'y a pas de message `E20` : l'exemple ne cherche pas le capteur de lumière sur une carte qui n'en a pas. Si le capteur de lumière d'une V1a ou d'une V1b ne répond pas au démarrage, l'exemple trace la pression. Si aucun capteur ne répond, chaque mesure vaut `NAN` : la courbe a un trou à sa place, l'écran affiche `--` à la place de la dernière valeur, et aucun nom de capteur en bas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 1000 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.png)
+![Écran rond d'une V1c pendant l'exemple ScreenGraph : Pressure en haut, 1000 en blanc, un cadre avec 1050 en haut à gauche et 950 en bas à gauche, une courbe plate en gris clair au milieu, puis BME280 et 20s window en gris foncé en bas](/img/software/arduino/steami-board-screen-graph.webp)
 
 ## Le programme
 

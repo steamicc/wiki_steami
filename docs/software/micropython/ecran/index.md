@@ -35,12 +35,12 @@ Sur cette page :
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : STeaMi en titre, TEMP au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : STeaMi en titre, TEMP en petit au-dessus de 21.5 °C au centre, Bonjour ! en gris en bas](/img/software/micropython/jumelles/ecran-premier-programme-v1c.webp)
 
 </Release>
 </ReleaseTabs>

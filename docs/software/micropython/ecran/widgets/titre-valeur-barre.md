@@ -16,12 +16,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Temp en titre, TEMP au-dessus de 29.7 C, une barre remplie aux trois quarts](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Temp en titre, TEMP au-dessus de 29.7 C, une barre remplie aux trois quarts](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Temp en titre, TEMP au-dessus de 28.8 C, une barre verte remplie aux trois quarts](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Temp en titre, TEMP au-dessus de 28.8 C, une barre verte remplie aux trois quarts](/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1c.webp)
 
 </Release>
 </ReleaseTabs>

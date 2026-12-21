@@ -19,12 +19,12 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un visage souriant en gros carrés jaunes](/img/software/arduino/jumelles/ecran-visages-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un visage souriant en gros carrés jaunes](/img/software/arduino/jumelles/ecran-visages-v1c.webp)
 
 </Release>
 </ReleaseTabs>
 
-![Les sept visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, un cœur et une tête de mort](/img/software/arduino/steami-board-screen-faces-seven.png)
+![Les sept visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, un cœur et une tête de mort](/img/software/arduino/steami-board-screen-faces-seven.webp)
 
 Écran pendant l'exemple ScreenFaces de la bibliothèque, qui montre les sept visages l'un après l'autre.
 

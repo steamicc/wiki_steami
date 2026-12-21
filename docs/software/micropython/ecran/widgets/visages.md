@@ -16,12 +16,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant en gros carrés presque blancs, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant en gros carrés presque blancs, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un visage souriant en gros carrés jaunes, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un visage souriant en gros carrés jaunes, le premier de la galerie](/img/software/micropython/jumelles/ecran-face-gallery-v1c.webp)
 
 </Release>
 </ReleaseTabs>

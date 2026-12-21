@@ -26,7 +26,7 @@ pio --version`}</CodeBlock>
 
 La dernière commande doit afficher <code>PlatformIO Core, version {outils['platformio-core']}</code>. La deuxième empêche PlatformIO de proposer une mise à jour : la refuser si elle s'affiche quand même.
 
-![Vue Extensions de Visual Studio Code : la recherche « platformio » affiche l'extension PlatformIO IDE, éditée par PlatformIO](/img/software/arduino/platformio-01-extension.png)
+![Vue Extensions de Visual Studio Code : la recherche « platformio » affiche l'extension PlatformIO IDE, éditée par PlatformIO](/img/software/arduino/platformio-01-extension.webp)
 
 Au premier projet, PlatformIO télécharge tout seul le compilateur, le paquet STM32 et les bibliothèques : prévoir quelques minutes et un accès à Internet.
 
@@ -61,7 +61,7 @@ lib_deps =
 - `lib_deps` installe la bibliothèque STeaMi, qui contient les drivers de la carte, dans la version indiquée après `#` (voir les [versions publiées](https://github.com/steamicc/arduino-steami/releases)). PlatformIO installe aussi la bibliothèque STM32duinoBLE, dont elle dépend.
 - D'autres bibliothèques s'ajoutent sur des lignes suivantes de `lib_deps`, avec leur nom dans le [registre PlatformIO](https://registry.platformio.org/) (par exemple `adafruit/Adafruit NeoPixel`).
 
-![Projet STeaMi ouvert dans Visual Studio Code : l'explorateur montre boards/steami.json, src/main.cpp et platformio.ini, affiché dans l'éditeur](/img/software/arduino/platformio-02-projet.png)
+![Projet STeaMi ouvert dans Visual Studio Code : l'explorateur montre boards/steami.json, src/main.cpp et platformio.ini, affiché dans l'éditeur](/img/software/arduino/platformio-02-projet.webp)
 
 ### boards/steami.json
 
@@ -96,7 +96,7 @@ Autre différence avec l'Arduino IDE : une fonction doit être déclarée avant 
 
 Ouvrir le dossier du projet dans Visual Studio Code (**Fichier → Ouvrir le dossier**). La barre d'état, en bas de la fenêtre, propose alors :
 
-![Barre d'état de Visual Studio Code avec les boutons de PlatformIO : accueil, compiler (info-bulle « PlatformIO: Build »), téléverser, nettoyer, tester, moniteur série, terminal, environnement et port](/img/software/arduino/platformio-03-barre-etat.png)
+![Barre d'état de Visual Studio Code avec les boutons de PlatformIO : accueil, compiler (info-bulle « PlatformIO: Build »), téléverser, nettoyer, tester, moniteur série, terminal, environnement et port](/img/software/arduino/platformio-03-barre-etat.webp)
 
 | Bouton          | Action                                  | Commande équivalente |
 | --------------- | --------------------------------------- | -------------------- |
@@ -106,7 +106,7 @@ Ouvrir le dossier du projet dans Visual Studio Code (**Fichier → Ouvrir le dos
 
 Le téléversement passe par l'interface **CMSIS-DAP** du DAPLink de la carte. Le moniteur série se ferme avec `Ctrl+C`.
 
-![Terminal de Visual Studio Code après un téléversement : Programming Finished, Verified OK, puis SUCCESS](/img/software/arduino/platformio-04-televersement.png)
+![Terminal de Visual Studio Code après un téléversement : Programming Finished, Verified OK, puis SUCCESS](/img/software/arduino/platformio-04-televersement.webp)
 
 ### Téléverser par le disque STEAMI
 
@@ -132,7 +132,7 @@ L'interface CMSIS-DAP du DAPLink sert aussi de sonde de débogage : pas besoin d
 3. Le programme s'arrête une première fois tout au début, dans le fichier `main.cpp` du core STM32, avant `setup()`. Cliquer sur **Continuer** (premier bouton de la barre de débogage, en haut de l'éditeur).
 4. Le programme s'arrête sur le point d'arrêt. Les boutons de la barre de débogage avancent ligne par ligne, et le panneau de gauche affiche les variables et la pile des appels.
 
-![Session PIO Debug arrêtée sur un point d'arrêt à la ligne 10 de loop() : la ligne est surlignée, la barre de débogage est en haut, la pile des appels montre loop puis main](/img/software/arduino/platformio-05-debogage.png)
+![Session PIO Debug arrêtée sur un point d'arrêt à la ligne 10 de loop() : la ligne est surlignée, la barre de débogage est en haut, la pile des appels montre loop puis main](/img/software/arduino/platformio-05-debogage.webp)
 
 Le bouton carré rouge de la barre de débogage arrête la session.
 

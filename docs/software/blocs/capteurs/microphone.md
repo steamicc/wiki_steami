@@ -21,7 +21,7 @@ description: Mesurer le niveau sonore et la fréquence dominante avec le microph
 
 Dans une pièce calme, avec un ordinateur qui tourne à côté :
 
-![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.webp)
 
 ### Ce que vaut l'estimation
 

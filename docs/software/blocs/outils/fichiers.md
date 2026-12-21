@@ -10,7 +10,7 @@ MicroPython garde des fichiers dans la mémoire de la carte, dans le dossier `/f
 
 ## Le panneau Fichiers
 
-![Le panneau Fichiers de la carte : (1) Importer, (2) Nouveau fichier, (3) Nouveau dossier, (4) Renommer, (5) Télécharger, (6) Supprimer ; (7) l'espace utilisé, 4 sur 223 kB ; (8) la liste des fichiers boot.py, main.py et variables_getter.py ; (9) la zone où s'ouvre un fichier](/img/software/blocs/outils-fichiers.png)
+![Le panneau Fichiers de la carte : (1) Importer, (2) Nouveau fichier, (3) Nouveau dossier, (4) Renommer, (5) Télécharger, (6) Supprimer ; (7) l'espace utilisé, 4 sur 223 kB ; (8) la liste des fichiers boot.py, main.py et variables_getter.py ; (9) la zone où s'ouvre un fichier](/img/software/blocs/outils-fichiers.webp)
 
 | N°  | Bouton ou zone                              | Ce qu'il fait                                                                                |
 | --- | ------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -35,7 +35,7 @@ Les fichiers les plus courants :
 
 Un double clic sur un fichier l'ouvre dans la zone d'édition, avec ses numéros de ligne :
 
-![Le fichier main.py ouvert dans le panneau : le MicroPython du premier programme, avec les boutons Enregistrer le fichier et Exécuter en bas](/img/software/blocs/outils-fichier-ouvert.png)
+![Le fichier main.py ouvert dans le panneau : le MicroPython du premier programme, avec les boutons Enregistrer le fichier et Exécuter en bas](/img/software/blocs/outils-fichier-ouvert.webp)
 
 - **Enregistrer le fichier** écrit les modifications sur la carte ;
 - **Exécuter** lance le fichier ouvert ;

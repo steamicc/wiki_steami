@@ -28,11 +28,11 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 Ouvrir la page [Température, humidité, pression](./capteurs/environnement.md). Le premier croquis est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
-![Encadré du croquis de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.png)
+![Encadré du croquis de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.webp)
 
 Cliquer sur **Essayer sur la carte**. La première fois, le navigateur ouvre une fenêtre qui liste les cartes branchées. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
-![Fenêtre du navigateur « wiki.steami.cc souhaite se connecter » : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/arduino/essayer-exemple-02-choix-carte.png)
+![Fenêtre du navigateur « wiki.steami.cc souhaite se connecter » : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion](/img/software/arduino/essayer-exemple-02-choix-carte.webp)
 
 La carte n'est choisie qu'une fois : ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans la fenêtre de choix, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Essayer sur la carte** remplacerait le programme de la carte reprise. Une fois la carte connectée, un bouton **Déconnecter** apparaît à côté de **Essayer sur la carte**.
 
@@ -44,7 +44,7 @@ Si le DAPLink de la carte (son firmware d'interface USB) est plus ancien que cel
 
 Une fois la carte connectée, le téléversement démarre aussitôt. Le message « Téléversement en cours… » s'affiche et les boutons restent grisés pendant l'envoi, qui dure moins de dix secondes. Dans chaque encadré, l'état passe à « Carte : téléversement ». Dans l'encadré choisi, une barre de progression apparaît. Pendant les premières secondes, la carte se prépare (téléchargement de l'exemple, effacement de la mémoire) : la barre défile sans valeur, avec le texte « Préparation de la carte… ». Dès que l'écriture du programme commence, un pourcentage la remplace ; la barre disparaît à la fin de l'envoi, qu'il ait réussi ou non.
 
-![Encadré du croquis de la température pendant l'envoi : boutons Essayer sur la carte et Déconnecter grisés, état « Carte : téléversement », barre de progression à 42 % et message « Téléversement en cours… » au-dessus du code](/img/software/arduino/essayer-exemple-03-televersement.png)
+![Encadré du croquis de la température pendant l'envoi : boutons Essayer sur la carte et Déconnecter grisés, état « Carte : téléversement », barre de progression à 42 % et message « Téléversement en cours… » au-dessus du code](/img/software/arduino/essayer-exemple-03-televersement.webp)
 
 L'exemple remplace le programme qui était sur la carte, MicroPython compris : pour revenir à MicroPython, réinstaller son firmware (voir [Installation du firmware MicroPython](/docs/software/micropython/installation)).
 
@@ -52,7 +52,7 @@ L'exemple remplace le programme qui était sur la carte, MicroPython compris : p
 
 Quand « Programme téléversé. » apparaît, l'exemple tourne sur la carte. L'état devient « Carte : programme en cours » dans cet encadré, et reste « Carte : connectée » dans les autres. La console série s'ouvre sous le code. Cliquer sur **Voir la console** pour y accéder depuis les commandes. Elle affiche ce que le programme écrit : ici, une ligne de mesures chaque seconde. Le voyant « Réception série » clignote à chaque arrivée de données, au plus dix fois par seconde ; si le système demande de réduire les animations, il reste allumé.
 
-![Encadré du croquis de la température après le téléversement : boutons Essayer sur la carte, Déconnecter et lien « Voir la console », état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », puis le code et la console avec des lignes « Température : 25.46 °C  Humidité : 26.11 %  Pression : 1016.19 hPa  Altitude : -23.79 m »](/img/software/arduino/essayer-exemple-04-console.png)
+![Encadré du croquis de la température après le téléversement : boutons Essayer sur la carte, Déconnecter et lien « Voir la console », état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », puis le code et la console avec des lignes « Température : 25.46 °C  Humidité : 26.11 %  Pression : 1016.19 hPa  Altitude : -23.79 m »](/img/software/arduino/essayer-exemple-04-console.webp)
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, il suffit de la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
@@ -68,7 +68,7 @@ En quittant les pages d'exemples, la carte est libérée au bout d'une seconde e
 
 Si la connexion ou l'envoi échoue, un message en rouge s'affiche, le plus souvent avec ce qu'il faut faire, et un lien **Télécharger le .bin** apparaît dessous. Par exemple, après avoir fermé la fenêtre de choix sans sélectionner la carte :
 
-![Encadré de l'exemple après une connexion annulée : message « Aucune carte choisie. », puis le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-05-erreur.png)
+![Encadré de l'exemple après une connexion annulée : message « Aucune carte choisie. », puis le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-05-erreur.webp)
 
 Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](./outils/codespace.md#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](./outils/codespace.md#5-envoyer-le-programme-sur-la-carte)).
 
@@ -78,7 +78,7 @@ Quand la connexion ou l'envoi échoue en cours de route sur une erreur de la bib
 
 Firefox et Safari ne savent pas parler à la carte par USB. Le bouton est alors remplacé par le lien **Télécharger le .bin** :
 
-![Encadré de l'exemple dans un navigateur sans WebUSB : seulement le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-06-sans-webusb.png)
+![Encadré de l'exemple dans un navigateur sans WebUSB : seulement le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-06-sans-webusb.webp)
 
 Glisser le fichier sur le lecteur **STEAMI** : la carte redémarre et exécute l'exemple. La page ne peut pas afficher la console dans ce cas : pour lire ce qu'écrit l'exemple, ouvrir le moniteur série de l'Arduino IDE à 115200 bauds.
 

@@ -18,7 +18,7 @@ Cette page fait le tour de l'interface de [vittascience.steami.cc](https://vitta
 
 ## Vue d'ensemble
 
-![L'interface du site, avec 17 pastilles numérotées : en haut les boutons Annuler et Rétablir, Téléverser et son menu, plein écran, paramètres, les trois modes et le simulateur ; à gauche la recherche et les palettes ; au centre l'espace de travail avec le premier programme, le sac à dos, les outils de zoom et la corbeille ; en bas la console, ses boutons, la zone de message et les boutons Exporter, Variables, Fichiers et REPL](/img/software/blocs/outils-ensemble.png)
+![L'interface du site, avec 17 pastilles numérotées : en haut les boutons Annuler et Rétablir, Téléverser et son menu, plein écran, paramètres, les trois modes et le simulateur ; à gauche la recherche et les palettes ; au centre l'espace de travail avec le premier programme, le sac à dos, les outils de zoom et la corbeille ; en bas la console, ses boutons, la zone de message et les boutons Exporter, Variables, Fichiers et REPL](/img/software/blocs/outils-ensemble.webp)
 
 | N°  | Élément                                                      | À quoi il sert                                                                                            |
 | --- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -56,7 +56,7 @@ Le bouton **Graphique**, à droite de la console, dessine en courbes les valeurs
 
 Le bouton **Variables**, sous la console, affiche les variables globales du programme qui tourne sur la carte : leur nom, leur valeur, coupée après 17 caractères, et leur type. Le tableau se met à jour environ une fois par seconde. Pour lire les variables, le site relance le programme depuis le début.
 
-![Le panneau des variables : un tableau Nom de la variable, Valeur et Type, avec compteur 8 int, temperature 25.47 float et texte tour 9 str](/img/software/blocs/ui-variables.png)
+![Le panneau des variables : un tableau Nom de la variable, Valeur et Type, avec compteur 8 int, temperature 25.47 float et texte tour 9 str](/img/software/blocs/ui-variables.webp)
 
 Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête. Ouvert, le panneau le reste d'un téléversement à l'autre : il se vide au téléversement, puis montre les variables du nouveau programme. Le simulateur a son propre panneau de variables : voir [Le simulateur](./simulateur.md#les-variables).
 

@@ -48,7 +48,7 @@ preuve par le code, sans détailler l'interface. Ton neutre du wiki (infinitif, 
    `main-vittascience.py`) et arduino-steami-sample (`jauge.ino`).
 3. **Toutes les cartes, en images** : les captures du même programme sur l'écran en gris de
    la V1b et l'écran couleur de la V1c, côte à côte (captures existantes :
-   `static/img/software/micropython/jumelles/ecran-jauge-v1b.png` et `-v1c.png`).
+   `static/img/software/micropython/jumelles/ecran-jauge-v1b.webp` et `-v1c.png`).
 4. **Quand une fonction manque** : deux ou trois phrases, sans code : la V1c n'a pas de
    capteur de lumière ; la classe le signale (message codé `E20`, valeur d'absence) au lieu
    de planter, et le programme continue. C'est présenté comme une force de la couche.

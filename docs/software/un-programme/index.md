@@ -81,11 +81,11 @@ Le même programme, sur l'écran en niveaux de gris d'une V1b et sur l'écran co
 
 <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0 1.25rem' }}>
   <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src={'/img/software/micropython/jumelles/ecran-jauge-v1b.png'} alt="Écran rond de 128 pixels d'une V1b : le titre Humidité, sans accent sur cet écran, une jauge en arc gris clair remplie sur le premier tiers, de 0 à 100, et 31.2 % au centre" loading="lazy" style={{ width: '220px', height: 'auto' }} />
+    <img src={'/img/software/micropython/jumelles/ecran-jauge-v1b.webp'} alt="Écran rond de 128 pixels d'une V1b : le titre Humidité, sans accent sur cet écran, une jauge en arc gris clair remplie sur le premier tiers, de 0 à 100, et 31.2 % au centre" loading="lazy" style={{ width: '220px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1b</strong><br />128 pixels, niveaux de gris</figcaption>
   </figure>
   <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src={'/img/software/micropython/jumelles/ecran-jauge-v1c.png'} alt="Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 21.7 % au centre" loading="lazy" style={{ width: '220px', height: 'auto' }} />
+    <img src={'/img/software/micropython/jumelles/ecran-jauge-v1c.webp'} alt="Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 21.7 % au centre" loading="lazy" style={{ width: '220px', height: 'auto' }} />
     <figcaption style={{ fontSize: '0.85rem' }}><strong>V1c</strong><br />240 pixels, couleur</figcaption>
   </figure>
 </div>

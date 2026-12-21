@@ -25,7 +25,7 @@ Pour afficher une mesure sans calculer de coordonnées, `SteamiScreen` place ell
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Humidité en titre, 23.7 % au centre, une barre remplie au quart et BME280 en bas](/img/software/arduino/jumelles/ecran-humidite-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, 23.7 % au centre, une barre remplie au quart et BME280 en bas](/img/software/arduino/jumelles/ecran-humidite-v1c.webp)
 
 </Release>
 </ReleaseTabs>

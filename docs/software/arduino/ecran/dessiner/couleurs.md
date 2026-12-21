@@ -38,7 +38,7 @@ Ce programme dessine neuf bandes, dont une orange, qui n'a pas de constante : `S
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : des bandes horizontales : blanc, trois gris, rouge, vert, bleu, jaune et orange](/img/software/arduino/jumelles/ecran-couleurs-v1c.png)
+![Écran rond de 240 pixels d'une V1c : des bandes horizontales : blanc, trois gris, rouge, vert, bleu, jaune et orange](/img/software/arduino/jumelles/ecran-couleurs-v1c.webp)
 
 </Release>
 </ReleaseTabs>

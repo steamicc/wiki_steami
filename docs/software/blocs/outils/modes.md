@@ -8,7 +8,7 @@ description: Passer des blocs au MicroPython et retour sur vittascience.steami.c
 
 Trois boutons, en haut à droite, choisissent ce que montre l'éditeur :
 
-![Le mode mixte : (1) le bouton Mode blocs, (2) Mode hybride, actif, (3) Mode code ; (4) les blocs à gauche, (5) le MicroPython correspondant à droite](/img/software/blocs/outils-mixte.png)
+![Le mode mixte : (1) le bouton Mode blocs, (2) Mode hybride, actif, (3) Mode code ; (4) les blocs à gauche, (5) le MicroPython correspondant à droite](/img/software/blocs/outils-mixte.webp)
 
 | N°  | Bouton                   | Ce qu'il montre                                                                                |
 | --- | ------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -38,7 +38,7 @@ print(t.read())
 
 Revenu en mode mixte, `import gc` devient un bloc **Code non traduit**. Les deux `print()` deviennent des blocs **écrire dans la console**, avec la température dans le second :
 
-![Le code traduit en blocs : Au démarrage, un bloc gris Code non traduit qui contient import gc, puis écrire dans la console gc.mem_free(), puis écrire dans la console [BME280] température](/img/software/blocs/outils-non-traduit.png)
+![Le code traduit en blocs : Au démarrage, un bloc gris Code non traduit qui contient import gc, puis écrire dans la console gc.mem_free(), puis écrire dans la console [BME280] température](/img/software/blocs/outils-non-traduit.webp)
 
 ## Télécharger le programme
 

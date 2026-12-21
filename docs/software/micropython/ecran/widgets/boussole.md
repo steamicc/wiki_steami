@@ -18,12 +18,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : une rose des vents à deux cercles, N en bas à gauche, E en haut à gauche, S en haut à droite et W en bas à droite, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : une rose des vents à deux cercles, N en bas à gauche, E en haut à gauche, S en haut à droite et W en bas à droite, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1c.png)
+![Écran rond de 240 pixels d'une V1c : une rose des vents à deux cercles, N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/micropython/jumelles/ecran-boussole-v1c.webp)
 
 </Release>
 </ReleaseTabs>
