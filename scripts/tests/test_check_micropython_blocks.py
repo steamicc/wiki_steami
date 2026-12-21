@@ -142,6 +142,14 @@ class TestVerifier(unittest.TestCase):
             self.assertEqual(len(erreurs), 1)
             self.assertIn("gc9a01", erreurs[0])
 
+    def test_pilote_v1ab_non_gele_garde_son_bouton(self):
+        # Le bouton installe les pilotes V1a/V1b : leur .not-frozen ne bloque rien.
+        with Racine() as r:
+            r.ecrire(f"{LIB}/wsen-pads/.not-frozen", "Not frozen.\n")
+            r.ecrire(f"{LIB}/wsen-pads/examples/pression.py", "from wsen_pads import WSEN_PADS\n")
+            self.assertEqual(r.verifier(bloc(f"run file={LIB}/wsen-pads/examples/pression.py")), [])
+            self.assertNotIn("wsen_pads", check.modules_non_geles(r.racine / LIB))
+
     def test_exemple_gele_ok(self):
         with Racine() as r:
             self.assertEqual(r.verifier(bloc(f"file={LIB}/ism330dl/examples/basic_read.py")), [])
