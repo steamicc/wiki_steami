@@ -6,6 +6,8 @@ description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi 
 
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore onewire -->
+
 # Le simulateur
 
 Le simulateur lance le programme dans la page, sur une carte STeaMi V1c dessinée à l'écran. Quelques petits programmes suffisent pour le prendre en main, sans carte ni câble.
@@ -174,6 +176,42 @@ Relancer, puis refaire les trois essais du tableau.
 
 Pour un autre programme, essayer de la même façon une valeur de chaque côté d'un seuil, le seuil lui-même, puis les deux bouts du curseur.
 
+## Essayer d'autres capteurs
+
+Chaque capteur de la carte V1c a son curseur : distance, bruit, direction, inclinaison, aimant, batterie. Ce programme fait une alarme : la LED devient rouge quand un objet passe à moins de 20 cm, et bleue quand le bruit dépasse 70 dB, le seuil de `is_loud()`.
+
+```python run
+from time import sleep
+from steami import Distance, Led, Microphone
+
+led = Led()
+distance = Distance()
+distance.begin()
+micro = Microphone()
+micro.begin()
+
+while True:
+    d = distance.read()
+    print("distance:", d)
+    led.off()
+    if micro.is_loud():
+        led.on(Led.BLUE)
+    elif 0 <= d < 200:
+        led.on(Led.RED)
+    sleep(0.2)
+```
+
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. Les curseurs **Distance**, **Bruit** et **Fréquence du son** apparaissent en tête.
+2. Faire glisser **Distance** sous 200 mm : la LED devient rouge.
+3. Monter **Bruit** au-dessus de 70 dB : la LED devient bleue, car le bruit passe en premier dans le programme. Le redescendre : elle redevient rouge.
+4. Cliquer sur **Taper dans les mains** : la LED passe un court instant en bleu.
+
+![Le programme d'alarme dans le simulateur : la console affiche distance: 150 à chaque tour, la LED de la carte dessinée est rouge, et les curseurs Distance à 150 mm, Bruit à 40 dB et Fréquence du son à 440 Hz sont en tête, au-dessus du bouton Taper dans les mains](/img/software/steami-python/simulateur-capteurs.png)
+
+Au bout du curseur, à 2000 mm, il n'y a « rien devant » : `distance.read()` renvoie −1. C'est pourquoi le programme vérifie `0 <= d`.
+
+Le micro du simulateur entend aussi le buzzer : une note jouée par le programme fait monter le bruit mesuré.
+
 ## Passer sur la carte
 
 Le même programme tourne sur la carte, sans rien changer :
@@ -205,25 +243,26 @@ L'[analyseur logique](./analyseur.md) suit lui aussi ce choix : le simulateur et
 
 ## Ce qui n'est pas simulé
 
-| Fonction                                                       | Dans le simulateur                                                                    |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Distance, proximité, mouvement, boussole, batterie, microphone | pas encore simulés                                                                    |
-| Radio, Bluetooth, modules Jacdac                               | pas encore simulés                                                                    |
-| Analyseur logique                                              | boutons A et B seulement, sans rebonds                                                |
-| Pastilles tactiles, PWM et entrées analogiques du connecteur   | pas encore simulées                                                                   |
-| Son                                                            | le programme continue, sans bruit ; la console le signale une fois                    |
-| Lumière, couleur, geste                                        | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md)) |
-| Fichiers écrits par le programme                               | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet     |
+| Fonction                                                         | Dans le simulateur                                                                     |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Radio, Bluetooth, modules Jacdac                                 | pas encore simulés                                                                     |
+| Analyseur logique                                                | boutons A et B seulement, sans rebonds                                                 |
+| Pastilles tactiles, PWM et entrées analogiques du connecteur     | pas encore simulées                                                                    |
+| Zone de configuration, fichier du disque USB                     | pas encore simulés                                                                     |
+| Modules `pyb`, `stm`, `dht`, `onewire`, code `native` ou `viper` | pas simulés                                                                            |
+| Son                                                              | le programme continue, sans bruit ; la console le signale une fois ; le micro l'entend |
+| Lumière, couleur, geste                                          | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md))  |
+| Fichiers écrits par le programme                                 | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet      |
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 
-![Un programme qui lit la distance, arrêté dans le simulateur : le message « Ligne 3 : le capteur de distance n'existe pas dans le simulateur. Le programme est juste, mais il lui faut une vraie carte », avec les boutons Voir la ligne 3 de main.py et Essayer sur la carte](/img/software/steami-python/simulateur-absent.png)
+![Un programme qui utilise la radio, arrêté dans le simulateur : le message « Ligne 3 : la radio n'existe pas dans le simulateur. Le programme est juste, mais il lui faut une vraie carte », avec les boutons Voir la ligne 3 de main.py et Essayer sur la carte](/img/software/steami-python/simulateur-absent.png)
 
 **Essayer sur la carte** lance alors le même programme sur la carte branchée.
 
 ## Repères sur la carte simulée
 
-<img src="/img/software/steami-python/simulateur.png" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec l'humidité et la pression" width="373" />
+<img src="/img/software/steami-python/simulateur.png" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec tous les autres curseurs et les boutons Retourner, Brancher l'USB, Tourner dans tous les sens, Secouer, Faire tomber et Taper dans les mains" width="373" />
 
 | N°  | Élément             | À quoi il sert                                                                    |
 | --- | ------------------- | --------------------------------------------------------------------------------- |
@@ -237,13 +276,34 @@ Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et
 
 Un bouton reste appuyé tant que la souris ou le doigt le tient. Au clavier, l'atteindre avec Tab, puis tenir Espace ou Entrée. Sur un écran tactile, plusieurs doigts tiennent plusieurs boutons à la fois.
 
-Trois grandeurs se règlent, à tout moment, même pendant que le programme tourne :
+Les curseurs se règlent à tout moment, même pendant que le programme tourne :
 
-| Curseur         | De      | À        |
-| --------------- | ------- | -------- |
-| **Température** | −10 °C  | 50 °C    |
-| **Humidité**    | 0 %     | 100 %    |
-| **Pression**    | 950 hPa | 1050 hPa |
+| Curseur                         | De              | À                         |
+| ------------------------------- | --------------- | ------------------------- |
+| **Température**                 | −10 °C          | 50 °C                     |
+| **Humidité**                    | 0 %             | 100 %                     |
+| **Pression**                    | 950 hPa         | 1050 hPa                  |
+| **Direction**                   | 0° (nord)       | 359°                      |
+| **Inclinaison avant / arrière** | −180°           | 180° (écran vers le bas)  |
+| **Inclinaison gauche / droite** | −90°            | 90°                       |
+| **Aimant**                      | 0 µT (« loin ») | 120 µT                    |
+| **Distance**                    | 0 mm            | 2000 mm (« rien devant ») |
+| **Batterie**                    | 0 %             | 100 %                     |
+| **Bruit**                       | 30 dB           | 110 dB                    |
+| **Fréquence du son**            | 50 Hz           | 4000 Hz                   |
+
+Les boutons sous les curseurs jouent un geste complet :
+
+| Bouton                         | Ce que la carte simulée ressent                        |
+| ------------------------------ | ------------------------------------------------------ |
+| **Retourner**                  | l'écran passe vers le bas, ou revient vers le haut     |
+| **Brancher l'USB**             | le câble est branché ou débranché : la batterie charge |
+| **Tourner dans tous les sens** | 25 secondes de rotations, pour étalonner la boussole   |
+| **Secouer**                    | une secousse                                           |
+| **Faire tomber**               | une chute libre                                        |
+| **Taper dans les mains**       | un claquement bref et fort, entendu par le micro       |
+
+Le courant consommé, que lit la jauge de batterie, suit la LED, l'écran et le buzzer. Ce courant, comme le niveau sonore du buzzer et du claquement, est une estimation du simulateur, pas une mesure de la carte.
 
 Dans une fenêtre large, le simulateur est à droite du code, et le dernier bouton de la barre du haut le masque. Dans une fenêtre étroite, il devient le premier onglet du bas.
 
