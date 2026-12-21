@@ -53,13 +53,13 @@ Les blocs de **Communication › Bluetooth** (et **Radio**) permettent aux carte
 
 ## Choisir les bons blocs
 
-| Besoin                                                                            | Page à suivre                                   | Blocs utilisés                                                       |
-| --------------------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------- |
-| Envoyer un message ponctuel (texte, nombre, mesure) dans un groupe                | [Messages radio](./messages-radio.md)           | Blocs **[Radio]** (`configurer Groupe`, `envoyer`, `si … est reçue`) |
-| Voir en direct les messages qui circulent dans la salle                           | [Écouteur radio](./ecouteur-radio.md)           | Composant interactif dans le navigateur + carte sonde                |
-| Diffuser une valeur en continu, mesurer la proximité ou tester dans le simulateur | [Annonces et proximité](./annonces-radio.md)    | Blocs **annoncer** / **écouter** + mode multicarte                   |
-| Lire la température ou échanger du texte avec un téléphone                        | [Communiquer avec un téléphone](./telephone.md) | **thermomètre Bluetooth** ou **[Bluetooth] envoyer des données**     |
-| Aller vers des services GATT, des connexions ou l'écoute brute                    | [Bluetooth LE avancé](./ble-avance.md)          | Passage en MicroPython ou Arduino                                    |
+| Besoin                                                                            | Page à suivre                                   | Blocs utilisés                                                                |
+| --------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| Envoyer un message ponctuel (texte, nombre, mesure) dans un groupe                | [Messages radio](./messages-radio.md)           | Blocs **[Radio]** (`choisir le groupe`, `envoyer`, `si … est reçu`)           |
+| Voir en direct les messages qui circulent dans la salle                           | [Écouteur radio](./ecouteur-radio.md)           | Composant interactif dans le navigateur + carte sonde                         |
+| Diffuser une valeur en continu, mesurer la proximité ou tester dans le simulateur | [Annonces et proximité](./annonces-radio.md)    | Blocs **[Bluetooth] diffuser** / **démarrer l'écoute** + mode multicarte      |
+| Lire la température ou échanger du texte avec un téléphone                        | [Communiquer avec un téléphone](./telephone.md) | **[Bluetooth] publier la température** ou **[Bluetooth] envoyer des données** |
+| Aller vers des services GATT, des connexions ou l'écoute brute                    | [Bluetooth LE avancé](./ble-avance.md)          | Passage en MicroPython ou Arduino                                             |
 
 ## La pile radio {#la-pile-radio}
 

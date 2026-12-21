@@ -12,7 +12,7 @@ Aucun bloc n'écrit dans les fichiers de la carte ; le panneau **Fichiers** du s
 
 ## Le fichier du disque USB
 
-Les blocs d'**Enregistrement de données** écrivent un fichier de mesures que l'ordinateur ouvre dans un tableur. La page [Fichier du disque USB](./disque-usb.md) les décrit, avec un programme d'exemple et la lecture du fichier.
+Les blocs **[Fichier USB]**, dans **Communication › Log**, écrivent un fichier de mesures que l'ordinateur ouvre dans un tableur. La page [Fichier du disque USB](./disque-usb.md) les décrit, avec un programme d'exemple et la lecture du fichier.
 
 ## La zone de configuration
 

@@ -5,24 +5,25 @@ sidebar_position: 2
 
 # Fichier du disque USB
 
-Quand la carte est branchée, l'ordinateur voit un lecteur **STEAMI**. Un programme peut y écrire un fichier de mesures, à ouvrir ensuite dans un tableur. Les blocs sont dans **Communication › Enregistrement de données** :
+Quand la carte est branchée, l'ordinateur voit un lecteur **STEAMI**. Un programme peut y écrire un fichier de mesures, à ouvrir ensuite dans un tableur. Les blocs **[Fichier USB]** sont dans **Communication › Log** :
 
-| Bloc                                               | Ce qu'il fait                                                                                              |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **nommer le fichier USB … extension …**            | choisit le nom du fichier : 8 caractères au plus, extension de 3 caractères (par exemple `MESURES`, `CSV`) |
-| **ajouter une ligne au fichier USB**               | écrit un texte à la fin du fichier, suivi d'un retour à la ligne                                           |
-| **effacer le fichier USB**                         | vide le fichier                                                                                            |
-| **effacer le fichier USB et vérifier le résultat** | vide le fichier et renvoie vrai si l'effacement a réussi                                                   |
+| Bloc                                              | Ce qu'il fait                                                                                                                |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **[Fichier USB] nommer le fichier … extension …** | choisit le nom du fichier : 8 caractères au plus, extension de 3 caractères (par exemple `MESURES`, `CSV`)                   |
+| **[Fichier USB] écrire la ligne …**               | écrit un texte à la fin du fichier, suivi d'un retour à la ligne                                                             |
+| **[Fichier USB] effacer le fichier**              | vide le fichier                                                                                                              |
+| **[Fichier USB] le fichier est vide**             | vrai si le fichier est vide                                                                                                  |
+| **[Fichier USB] effacer le fichier : réussi**     | vide le fichier et renvoie vrai s'il est bien vide ; **[Fichier USB] nommer le fichier … : réussi** fait de même pour le nom |
 
 ## Écrire avec `UsbFile`
 
 Ce programme vide le fichier, puis y ajoute la température toutes les deux secondes :
 
-<Blocs sample="stockage/usb" confirmation="Efface puis écrit le fichier du disque USB" alt="Programme en blocs : au démarrage, nommer le fichier USB MESURES extension CSV, effacer le fichier USB ; répéter indéfiniment, ajouter une ligne au fichier USB température (°C), écrire la température dans la console, attendre 2 secondes" />
+<Blocs sample="stockage/usb" confirmation="Efface puis écrit le fichier du disque USB" alt="Programme en blocs : au démarrage, nommer le fichier MESURES extension CSV, effacer le fichier ; répéter indéfiniment, écrire la ligne température du BME280 dans le fichier, écrire la température dans la console, attendre 2 secondes" />
 
 ## Lire le fichier
 
-Le lecteur STEAMI ne montre le nouveau contenu, et le nom choisi par **nommer le fichier USB**, qu'après un redémarrage de la carte : débrancher puis rebrancher le câble. Éjecter puis remonter le lecteur ne suffit pas : il garde l'ancien nom et l'ancienne taille, et le fichier lu est coupé.
+Le lecteur STEAMI ne montre le nouveau contenu, et le nom choisi par **[Fichier USB] nommer le fichier …**, qu'après un redémarrage de la carte : débrancher puis rebrancher le câble. Éjecter puis remonter le lecteur ne suffit pas : il garde l'ancien nom et l'ancienne taille, et le fichier lu est coupé.
 
 Après le redémarrage, le fichier `MESURES.CSV` contient une température par ligne :
 

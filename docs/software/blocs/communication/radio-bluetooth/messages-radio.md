@@ -16,9 +16,9 @@ Les blocs **[Radio]** sont la façon la plus simple de faire communiquer deux ca
 
 ## Comment ça fonctionne
 
-- **Groupes de `0` à `255`** : **[Radio] configurer Groupe …** choisit le groupe de la carte (`0` par défaut). Seules les cartes d'un même groupe s'entendent. En classe, attribuer un groupe par équipe évite que les messages ne se mélangent.
+- **Groupes de `0` à `255`** : **[Radio] choisir le groupe …** choisit le groupe de la carte (`0` par défaut). Seules les cartes d'un même groupe s'entendent. En classe, attribuer un groupe par équipe évite que les messages ne se mélangent.
 - **Écoute automatique** : pas besoin de bloc pour démarrer l'écoute ; les blocs `[Radio]` écoutent automatiquement en arrière-plan.
-- **Icône d'activité** : **[Radio] afficher l'activité radio** affiche une petite icône d'ondes dans une bande en haut de l'écran dès qu'un message part ou arrive.
+- **Icône d'activité** : **[Radio] afficher l'activité de la radio sur l'écran** affiche une petite icône d'ondes dans une bande en haut de l'écran dès qu'un message part ou arrive.
 
 Les exemples ci-dessous demandent la [pile radio](./index.md#la-pile-radio) et un firmware MicroPython à jour (v0.70.0 ou plus récent).
 
@@ -26,12 +26,12 @@ Les exemples ci-dessous demandent la [pile radio](./index.md#la-pile-radio) et u
 
 Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Dans le groupe `1`, le bouton **A** envoie `"Bonjour !"` et le bouton **B** envoie `"Salut !"`. À la réception, chaque carte écrit le texte dans la console et le fait défiler sur son écran.
 
-<Blocs sample="communication/radio-texte" alt="Programme en blocs : au démarrage, configurer le groupe radio à 1, afficher le titre Radio texte et le nom Bluetooth de la carte, afficher l'activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la chaîne Bonjour !, si le bouton B a été appuyé envoyer la chaîne Salut !, et si une chaîne est reçue l'écrire dans la console et la faire défiler à l'écran" />
+<Blocs sample="communication/radio-texte" alt="Programme en blocs : au démarrage, choisir le groupe 1, afficher le titre Radio texte et le nom par défaut de la carte, afficher l'activité de la radio ; dans la boucle, si le bouton A a été appuyé envoyer le texte Bonjour !, si le bouton B a été appuyé envoyer le texte Salut !, et si un texte est reçu l'écrire dans la console et la faire défiler à l'écran" />
 
 Points clés à retenir :
 
-- L'envoi d'un message bloque la carte pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser le bloc **si le bouton A a été appuyé** plutôt que **est appuyé** pour ne manquer aucun appui.
-- Le bloc **[Radio] si une chaîne est reçue dans … alors** n'exécute ses blocs que lorsqu'une chaîne est arrivée, et range le texte dans la variable choisie.
+- L'envoi d'un message bloque la carte pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser le choix **a été appuyé** du bloc **le bouton A …** plutôt que **est appuyé** pour ne manquer aucun appui.
+- Le bloc **[Radio] si un texte est reçu dans …** n'exécute ses blocs que lorsqu'un texte est arrivé, et range le texte dans la variable choisie.
 
 ## 2. Envoyer et recevoir un nombre (dé radio)
 
@@ -53,16 +53,16 @@ Un numéro de groupe évite les interférences entre équipes, mais ne protège 
 
 ## Récapitulatif des blocs `[Radio]`
 
-| Bloc                                               | Ce qu'il fait                                                                                       |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **[Radio] configurer Groupe …**                    | Choisit le groupe des messages radio, de `0` à `255` (`0` au départ).                               |
-| **[Radio] envoyer la chaîne …**                    | Envoie un texte (128 octets au plus). Bloque le programme pendant l'envoi.                          |
-| **[Radio] envoyer le nombre …**                    | Envoie un nombre entier ou décimal.                                                                 |
-| **[Radio] envoyer la valeur … = …**                | Envoie une paire composée d'un nom et d'une valeur (nombre ou texte).                               |
-| **[Radio] si une chaîne est reçue dans … alors**   | Exécute ses blocs lorsqu'un texte arrive, rangé dans la variable choisie.                           |
-| **[Radio] si un nombre est reçu dans … alors**     | Exécute ses blocs lorsqu'un nombre arrive, rangé dans la variable choisie.                          |
-| **[Radio] si une valeur est reçue dans … … alors** | Exécute ses blocs lorsqu'une paire nom/valeur arrive, rangée dans les deux variables choisies.      |
-| **[Radio] afficher l'activité radio**              | Affiche une petite icône d'ondes en haut de l'écran pendant l'envoi ou à la réception d'un message. |
+| Bloc                                                    | Ce qu'il fait                                                                                                                                |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[Radio] choisir le groupe …**                         | Choisit le groupe des messages radio, de `0` à `255` (`0` au départ).                                                                        |
+| **[Radio] envoyer le texte …**                          | Envoie un texte (128 octets au plus). Bloque le programme pendant l'envoi.                                                                   |
+| **[Radio] envoyer le nombre …**                         | Envoie un nombre entier ou décimal.                                                                                                          |
+| **[Radio] envoyer la valeur … = …**                     | Envoie une paire composée d'un nom et d'une valeur (nombre ou texte).                                                                        |
+| **[Radio] si un texte est reçu dans …**                 | Exécute ses blocs lorsqu'un texte arrive, rangé dans la variable choisie.                                                                    |
+| **[Radio] si un nombre est reçu dans …**                | Exécute ses blocs lorsqu'un nombre arrive, rangé dans la variable choisie.                                                                   |
+| **[Radio] si une valeur est reçue dans … = …**          | Exécute ses blocs lorsqu'une paire nom/valeur arrive, rangée dans les deux variables choisies.                                               |
+| **[Radio] afficher l'activité de la radio sur l'écran** | Affiche une petite icône d'ondes en haut de l'écran pendant l'envoi ou à la réception d'un message ; le choix **ne pas afficher** la retire. |
 
 ## Limites à connaître
 
