@@ -306,7 +306,7 @@ Un programme qui marche dans le simulateur reste à essayer sur la carte :
 Le choix **Simulateur / Carte**, à gauche d'**Essayer**, dit où le programme va tourner :
 
 - sans carte connectée, **Simulateur** est choisi ;
-- dès qu'une carte est connectée, le choix passe sur **Carte**. Il revient sur **Simulateur** quand elle est débranchée ;
+- dès qu'une carte est connectée, le choix passe sur **Carte**. Il y reste quand elle est débranchée ou déconnectée : **Essayer** la reconnecte, en ouvrant au besoin la fenêtre de choix de la carte. Pour revenir au simulateur, cliquer sur **Simulateur** ;
 - un clic change de choix à tout moment.
 
 La console et les courbes montrent la sortie du choix en cours. Celles du simulateur et de la carte ne se mélangent pas.
