@@ -58,6 +58,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DESTRUCTIFS_DEFAUT = Path(__file__).resolve().parent / "micropython-exemples-destructifs.txt"
 LISTEUR = Path(__file__).resolve().parent / "blocs-micropython.mjs"
+BIBLIOTHEQUES_JS = Path(__file__).resolve().parent.parent / "plugins" / "bibliotheques.js"
 DOSSIER_LIB = ".external/micropython-steami-lib/lib"
 EXEMPLE_LIB = re.compile(r"^\.external/micropython-steami-lib/lib/([^/]+/examples/[^/]+\.py)$")
 DOSSIER_SAMPLE = ".external/micropython-steami-sample"
@@ -90,11 +91,22 @@ def modules_du_driver(dossier):
     return noms or {dossier.name.replace("-", "_")}
 
 
+def dossiers_pilotes_v1ab():
+    """Dossiers de lib/ des pilotes V1a/V1b, lus dans plugins/bibliotheques.js."""
+    code = "process.stdout.write(JSON.stringify(require(process.argv[1]).PILOTES_V1AB.map((p) => p.dossier)))"
+    sortie = subprocess.run(
+        ["node", "-e", code, str(BIBLIOTHEQUES_JS)], capture_output=True, text=True, check=True
+    )
+    return set(json.loads(sortie.stdout))
+
+
 def modules_non_geles(lib):
-    """Noms importables des drivers marqués .not-frozen (comme le plugin)."""
+    """Noms importables des drivers marqués .not-frozen, hors pilotes V1a/V1b que le
+    bouton installe sur ces cartes (comme le plugin)."""
+    pilotes = dossiers_pilotes_v1ab()
     modules = set()
     for driver in sorted(Path(lib).iterdir()):
-        if driver.is_dir() and (driver / ".not-frozen").exists():
+        if driver.is_dir() and (driver / ".not-frozen").exists() and driver.name not in pilotes:
             modules |= modules_du_driver(driver)
     return modules
 

@@ -115,6 +115,20 @@ test('exemple de la lib gelé → bouton, imports cités dans un commentaire ou 
   assert.match(attributs(enfants[1]).code, /from ism330dl import ISM330DL/);
 });
 
+test('pilote V1a/V1b marqué .not-frozen → bouton gardé (le bouton l’installe)', () => {
+  const racine = creerRacine();
+  fs.writeFileSync(path.join(racine, LIB, 'wsen-pads/.not-frozen'), 'Not frozen.\n');
+  fs.writeFileSync(
+    path.join(racine, LIB, 'wsen-pads/examples/pression.py'),
+    'from wsen_pads import WSEN_PADS\n',
+  );
+  const enfants = transformer(
+    page(racine, { lang: 'python', meta: `file=${LIB}/wsen-pads/examples/pression.py`, value: '' }),
+  );
+  assert.equal(enfants.length, 2);
+  assert.ok(!modulesNonGeles(racine).has('wsen_pads'));
+});
+
 test('exemple de la lib qui importe hts221 → rien (import simple ou entre parenthèses)', () => {
   const racine = creerRacine();
   const enfants = transformer(
