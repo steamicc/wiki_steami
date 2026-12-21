@@ -20,7 +20,7 @@ L'écran affiche `Comfort` en haut, puis deux valeurs côte à côte, de part et
 
 La console ne reçoit que les lignes de la bibliothèque. Si un capteur ne répond pas, elle reçoit le message `E11` ou `E10` de sa classe, selon d'où vient la release, comme pour [ScreenTemperature](./temperature.md), et l'écran affiche `--` à la place de sa valeur et `Uncomfortable` ; sans capteur d'humidité, le nom du capteur n'apparaît pas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenComfort : Comfort en haut ; à gauche d'un trait vertical, TEMP, 26.9 et °C ; à droite, HUM, 24.8 et % ; en bas, Uncomfortable et BME280 en vert](/img/software/arduino/steami-board-screen-comfort.png)
+![Écran rond d'une V1c pendant l'exemple ScreenComfort : Comfort en haut ; à gauche d'un trait vertical, TEMP, 26.9 et °C ; à droite, HUM, 24.8 et % ; en bas, Uncomfortable et BME280 en vert](/img/software/arduino/steami-board-screen-comfort.webp)
 
 Sur la capture, l'humidité de 24,8 % est sous 40 % : l'écran affiche `Uncomfortable`.
 

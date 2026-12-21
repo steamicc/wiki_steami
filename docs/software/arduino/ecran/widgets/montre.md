@@ -19,7 +19,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un cadran avec 12, 3, 6 et 9 et ses trois aiguilles](/img/software/arduino/jumelles/ecran-montre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cadran avec 12, 3, 6 et 9 et ses trois aiguilles](/img/software/arduino/jumelles/ecran-montre-v1c.webp)
 
 </Release>
 </ReleaseTabs>

@@ -80,12 +80,12 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1b : LED Allumée(s) au centre et, en dessous, - LED Bleu](/img/software/micropython/activites/led-blink-v1b.png)
+![Écran rond de 128 pixels d'une V1b : LED Allumée(s) au centre et, en dessous, - LED Bleu](/img/software/micropython/activites/led-blink-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/micropython/activites/led-blink-v1c.png)
+![Écran rond de 240 pixels d'une V1c : LED Allumée(s) au centre et, en dessous, Toutes les LEDs](/img/software/micropython/activites/led-blink-v1c.webp)
 
 </Release>
 </ReleaseTabs>

@@ -29,7 +29,7 @@ Vidéo de la V1c pendant le programme : l'écran rond montre les sept visages ja
 </Release>
 </ReleaseTabs>
 
-![Les sept visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, un cœur et une tête de mort](/img/software/arduino/steami-board-screen-faces-seven.png)
+![Les sept visages de l'exemple ScreenFaces, capturés l'un après l'autre sur l'écran d'une V1c, de gauche à droite : souriant, triste, surpris à la bouche ronde, endormi aux yeux en traits, en colère aux sourcils froncés, un cœur et une tête de mort](/img/software/arduino/steami-board-screen-faces-seven.webp)
 
 ## Le programme
 

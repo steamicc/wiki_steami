@@ -10,7 +10,7 @@ export const cartes = [
 {
 titre: 'Boutons et D-PAD',
 texte: 'Les sept boutons A, B, MENU et les quatre flèches du D-PAD : lecture, appuis brefs, comptage des tapes.',
-image: '/img/software/arduino/jumelles/io-compteur-de-tapes-v1c.png',
+image: '/img/software/arduino/jumelles/io-compteur-de-tapes-v1c.webp',
 alt: "L'écran rond compte les appuis sur chaque bouton, avec le temps restant",
 lien: '/docs/software/arduino/io/boutons',
 ancres: ['boutons-et-d-pad', 'attendre-un-appui', 'les-appuis-brefs-entre-deux-appels', 'compter-les-tapes', 'le-d-pad-et-les-callbacks-de-lextenseur', 'avec-le-driver-mcp23009e'],

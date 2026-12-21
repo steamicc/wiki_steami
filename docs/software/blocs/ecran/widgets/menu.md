@@ -14,12 +14,12 @@ Le premier élément de la liste a le n° 0 : ici, le n° 1 sélectionne Affiche
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Menu en titre, puis Mesurer, Afficher surligné en gris avec une flèche, et Quitter](/img/software/blocs/ecran-menu-v1c.webp)
 
 </Release>
 </ReleaseTabs>

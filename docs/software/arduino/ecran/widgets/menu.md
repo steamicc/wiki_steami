@@ -21,7 +21,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/arduino/jumelles/ecran-menu-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Menu en titre, Température surligné avec une flèche, puis Humidité, Pression et Boussole](/img/software/arduino/jumelles/ecran-menu-v1c.webp)
 
 </Release>
 </ReleaseTabs>

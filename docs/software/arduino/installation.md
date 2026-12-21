@@ -85,7 +85,7 @@ Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duin
 
 Les exemples des pilotes STeaMi sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → MagnetCompass**, ou **STeaMi → BLE → BleBeacon** pour le Bluetooth. Dans le menu, STeaMi apparaît dans la section « Exemples des librairies personnalisées ».
 
-![Menu Fichier → Exemples de l'Arduino IDE : sous « Exemples des librairies personnalisées », le sous-menu STeaMi liste les composants, d'APDS9960 à WSEN-PADS, et LIS2MDL ses exemples BasicReader, DoorSensor, FieldMap, LowPowerOneShot, MagnetCompass, MagneticCalibration et TiltCompensatedHeading](/img/software/arduino/bibliotheques-03-exemples.png)
+![Menu Fichier → Exemples de l'Arduino IDE : sous « Exemples des librairies personnalisées », le sous-menu STeaMi liste les composants, d'APDS9960 à WSEN-PADS, et LIS2MDL ses exemples BasicReader, DoorSensor, FieldMap, LowPowerOneShot, MagnetCompass, MagneticCalibration et TiltCompensatedHeading](/img/software/arduino/bibliotheques-03-exemples.webp)
 Les pages [Capteurs](./capteurs/index.md) et [Écran](./ecran/index.md) donnent un programme minimal pour chaque fonction de la carte, avec sa classe par fonction puis avec le pilote du composant.
 
 ## Le bus I²C interne

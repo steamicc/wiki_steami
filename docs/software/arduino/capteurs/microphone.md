@@ -38,7 +38,7 @@ Sur cette page :
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 61.2 dB SPL au centre](/img/software/arduino/jumelles/microphone-sonometre-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 61.2 dB SPL au centre](/img/software/arduino/jumelles/microphone-sonometre-v1c.webp)
 
 </Release>
 </ReleaseTabs>
@@ -78,7 +78,7 @@ Une version plus courte du sonomètre affiche le niveau arrondi à l'unité, en 
 
 Dans une pièce calme, avec un ordinateur qui tourne à côté, l'écran montre :
 
-![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.webp)
 
 Quand le microphone ne répond pas, l'écran écrit `--` et le moniteur série `nan`. Le moniteur écrit le niveau avec deux décimales.
 
@@ -197,7 +197,7 @@ Composant IMP34DT05, présent sur toutes les releases. Driver : bibliothèque ST
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.3 dB SPL au centre](/img/software/arduino/jumelles/microphone-driver-imp34dt05-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 56.3 dB SPL au centre](/img/software/arduino/jumelles/microphone-driver-imp34dt05-v1c.webp)
 
 </Release>
 </ReleaseTabs>

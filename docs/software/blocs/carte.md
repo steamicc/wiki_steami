@@ -43,7 +43,7 @@ Ce programme écrit la révision dans la console et sur l'écran, puis dit si la
 
 Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`, et l'écran montre :
 
-![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
+![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.webp)
 
 ### La forme commune
 

@@ -28,11 +28,11 @@ Le Codespace s'ouvre sur un dépôt GitHub : **le vôtre**, copie du modèle `ar
 1. Ouvrir le modèle : [github.com/steamicc/arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter).
 2. Cliquer sur **Use this template**, puis sur **Create a new repository**.
 
-   ![Page du modèle arduino-steami-starter sur GitHub, avec le bouton « Use this template » déplié : les choix « Create a new repository » et « Open in a codespace »](/img/software/arduino/codespace-01-use-this-template.png)
+   ![Page du modèle arduino-steami-starter sur GitHub, avec le bouton « Use this template » déplié : les choix « Create a new repository » et « Open in a codespace »](/img/software/arduino/codespace-01-use-this-template.webp)
 
 3. Choisir un nom pour le dépôt, laisser le propriétaire (votre compte), puis cliquer sur **Create repository**.
 
-   ![Formulaire « Create a new repository » prérempli avec le modèle steamicc/arduino-steami-starter, un propriétaire, un nom de dépôt et la visibilité Public](/img/software/arduino/codespace-02-nouveau-depot.png)
+   ![Formulaire « Create a new repository » prérempli avec le modèle steamicc/arduino-steami-starter, un propriétaire, un nom de dépôt et la visibilité Public](/img/software/arduino/codespace-02-nouveau-depot.webp)
 
 :::warning Ne pas choisir « Open in a codespace » ici
 Cette entrée du même menu ouvre un Codespace sur le modèle lui-même : il n'est pas à vous et vous ne pourriez pas y sauvegarder votre travail. Passez toujours par **Create a new repository**.
@@ -42,18 +42,18 @@ Cette entrée du même menu ouvre un Codespace sur le modèle lui-même : il n'e
 
 1. Dans **votre** nouveau dépôt, cliquer sur **Code**, ouvrir l'onglet **Codespaces**, puis cliquer sur **Create codespace on main**.
 
-   ![Menu « Code » d'un dépôt GitHub, onglet Codespaces, avec le bouton « Create codespace on main »](/img/software/arduino/codespace-03-creer-codespace.png)
+   ![Menu « Code » d'un dépôt GitHub, onglet Codespaces, avec le bouton « Create codespace on main »](/img/software/arduino/codespace-03-creer-codespace.webp)
 
 2. Attendre. La création prend environ **2 minutes** (114 à 127 secondes mesurées sur 2 cœurs). Les fois suivantes, la reprise d'un Codespace arrêté prend environ 30 secondes.
 3. Si VS Code demande « Faites-vous confiance aux auteurs des fichiers de ce dossier ? », cliquer sur **Approuver le dossier et continuer** : c'est votre propre dépôt.
 
-   ![Boîte de dialogue de VS Code « Faites-vous confiance aux auteurs des fichiers de ce dossier ? » avec le bouton vert « Approuver le dossier et continuer »](/img/software/arduino/codespace-04-confiance-auteurs.png)
+   ![Boîte de dialogue de VS Code « Faites-vous confiance aux auteurs des fichiers de ce dossier ? » avec le bouton vert « Approuver le dossier et continuer »](/img/software/arduino/codespace-04-confiance-auteurs.webp)
 
 ## 3. Le Codespace ouvert
 
 Le Codespace affiche VS Code dans le navigateur : l'explorateur de fichiers à gauche, le `README.md` au centre et un **terminal** en bas. Le terminal affiche un message de bienvenue qui rappelle les commandes `steami-*`.
 
-![Codespace ouvert : explorateur de fichiers, aperçu du README et terminal avec le message de bienvenue qui liste les commandes steami-exemples, steami-compiler, steami-copier, steami-televerser et steami-sauver](/img/software/arduino/codespace-05-codespace-ouvert.png)
+![Codespace ouvert : explorateur de fichiers, aperçu du README et terminal avec le message de bienvenue qui liste les commandes steami-exemples, steami-compiler, steami-copier, steami-televerser et steami-sauver](/img/software/arduino/codespace-05-codespace-ouvert.webp)
 
 Toutes les actions de ce tutoriel se font avec ces commandes, tapées dans le terminal :
 
@@ -105,7 +105,7 @@ Une vingtaine de secondes plus tard, la compilation se termine par :
 
 La capture montre les deux commandes : la liste des exemples du magnétomètre, puis la compilation, avec la bibliothèque `STeaMi` dans le graphe des dépendances, la taille occupée, `[SUCCESS]` et le message final. Le dossier `.steami/` apparaît alors dans l'explorateur ; il contient `firmware.bin`, le programme prêt à être envoyé.
 
-![Terminal zsh : steami-exemples lis2mdl liste les sept exemples du magnétomètre, de LIS2MDL/BasicReader à LIS2MDL/TiltCompensatedHeading, puis steami-compiler LIS2MDL/BasicReader affiche la dépendance STeaMi, la ligne [SUCCESS] et le message « LIS2MDL/BasicReader compilé : firmware.bin prêt »](/img/software/arduino/codespace-07-compilation.png)
+![Terminal zsh : steami-exemples lis2mdl liste les sept exemples du magnétomètre, de LIS2MDL/BasicReader à LIS2MDL/TiltCompensatedHeading, puis steami-compiler LIS2MDL/BasicReader affiche la dépendance STeaMi, la ligne [SUCCESS] et le message « LIS2MDL/BasicReader compilé : firmware.bin prêt »](/img/software/arduino/codespace-07-compilation.webp)
 
 Sans argument, `steami-compiler` compile le programme de votre dossier `src/`. Au départ, c'est le programme du modèle : il fait clignoter la LED verte et écrit `Bonjour STeaMi !`, puis un compteur, sur la liaison série.
 
@@ -146,23 +146,23 @@ Cette méthode envoie le programme directement depuis le navigateur par USB (Web
 
    Vous pouvez aussi ouvrir l'onglet **Ports** du panneau du bas, repérer la ligne du port **8080** (processus `steami_serveur.py`) et cliquer sur l'icône en forme de globe, **Ouvrir dans un navigateur**.
 
-   ![Onglet Ports de VS Code : la ligne du port 8080 avec le processus steami_serveur.py et l'icône « Ouvrir dans un navigateur »](/img/software/arduino/codespace-06-onglet-ports.png)
+   ![Onglet Ports de VS Code : la ligne du port 8080 avec le processus steami_serveur.py et l'icône « Ouvrir dans un navigateur »](/img/software/arduino/codespace-06-onglet-ports.webp)
 
 2. La page Téléverser doit s'ouvrir **dans un onglet de Chrome ou d'Edge**. Son bandeau indique le dernier programme compilé, sa taille et l'heure de compilation.
 
-   ![Page Téléverser avant la connexion : bandeau « Programme prêt : src, 19 Ko », bouton Connecter la carte, boutons Déconnecter, Téléverser et Redémarrer la carte grisés, et Effacer la console, état « Carte non connectée » et console série vide](/img/software/arduino/codespace-14-page-prete.png)
+   ![Page Téléverser avant la connexion : bandeau « Programme prêt : src, 19 Ko », bouton Connecter la carte, boutons Déconnecter, Téléverser et Redémarrer la carte grisés, et Effacer la console, état « Carte non connectée » et console série vide](/img/software/arduino/codespace-14-page-prete.webp)
 
 3. Brancher la carte en USB, puis cliquer sur **Connecter la carte**. Chrome ouvre une fenêtre : choisir **STeaMi CMSIS-DAP** et cliquer sur **Connexion**. Si un encart propose une mise à jour du DAPLink, voir [Mettre à jour le DAPLink depuis la page](#mettre-à-jour-le-daplink-depuis-la-page) ; on peut aussi cliquer sur **Plus tard** et continuer.
 
-   ![Fenêtre de Chrome « … souhaite se connecter » (adresse floutée) avec le périphérique STeaMi CMSIS-DAP dans la liste et les boutons Annuler et Connexion, devant la page « Téléverser sur la STeaMi »](/img/software/arduino/codespace-08-connecter-carte.png)
+   ![Fenêtre de Chrome « … souhaite se connecter » (adresse floutée) avec le périphérique STeaMi CMSIS-DAP dans la liste et les boutons Annuler et Connexion, devant la page « Téléverser sur la STeaMi »](/img/software/arduino/codespace-08-connecter-carte.webp)
 
 4. Cliquer sur **Téléverser**. Une barre de progression avance, avec le message « Téléversement en cours… ».
 
-   ![Page Téléverser pendant l'envoi : état « Carte connectée », barre de progression à environ 10 % et message « Téléversement en cours… »](/img/software/arduino/codespace-09-televersement-en-cours.png)
+   ![Page Téléverser pendant l'envoi : état « Carte connectée », barre de progression à environ 10 % et message « Téléversement en cours… »](/img/software/arduino/codespace-09-televersement-en-cours.webp)
 
 5. Quand le message « Programme téléversé. » apparaît, la carte redémarre toute seule et exécute le nouveau programme. La **console série** affiche ce que le programme écrit avec `Serial.print()`. Avec `LIS2MDL/BasicReader`, ce sont les mesures du magnétomètre ; sur la capture ci-dessous, c'est le programme du modèle (`steami-compiler` sans argument), qui écrit `Bonjour STeaMi !`, puis un compteur.
 
-   ![Page Téléverser terminée : barre de progression pleine, message « Programme téléversé. » et console série affichant « Bonjour STeaMi ! » puis 0 et 1](/img/software/arduino/codespace-10-programme-televerse.png)
+   ![Page Téléverser terminée : barre de progression pleine, message « Programme téléversé. » et console série affichant « Bonjour STeaMi ! » puis 0 et 1](/img/software/arduino/codespace-10-programme-televerse.webp)
 
 6. Pour relancer le programme depuis le début sans débrancher la carte, par exemple pour revoir ses premières lignes dans la console, cliquer sur **Redémarrer la carte**. Si la page répond que le DAPLink est trop ancien, voir [le dépannage](#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
 
@@ -179,7 +179,7 @@ Cliquer sur **Mettre à jour…** affiche les étapes :
 
 Dans un Codespace plus ancien, la page propose plutôt à l'étape 2 de créer un fichier vide `START_BL.ACT` : cette méthode fonctionne aussi.
 
-![Page Téléverser pendant la mise à jour, carte connectée : encart « Une mise à jour du DAPLink de cette carte est disponible » avec le bouton Plus tard, les quatre étapes (Télécharger le firmware, rebrancher le câble en maintenant le bouton Reset et débrancher aussi une batterie, copie sur MAINTENANCE, reconnexion) et le secours START_BL.ACT, aussi pour ne pas débrancher la batterie, suivi du lien « Plus d'aide sur le wiki »](/img/software/arduino/codespace-15-mise-a-jour-daplink.png)
+![Page Téléverser pendant la mise à jour, carte connectée : encart « Une mise à jour du DAPLink de cette carte est disponible » avec le bouton Plus tard, les quatre étapes (Télécharger le firmware, rebrancher le câble en maintenant le bouton Reset et débrancher aussi une batterie, copie sur MAINTENANCE, reconnexion) et le secours START_BL.ACT, aussi pour ne pas débrancher la batterie, suivi du lien « Plus d'aide sur le wiki »](/img/software/arduino/codespace-15-mise-a-jour-daplink.webp)
 
 Cette mise à jour n'efface pas le programme de la carte. Si le lecteur **MAINTENANCE** n'apparaît pas, ou pour ne pas débrancher la batterie, créer un fichier vide nommé `START_BL.ACT` sur le lecteur de la carte (**STEAMI**) : la carte redémarre sur le lecteur **MAINTENANCE**. Voir aussi [le dépannage](#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
 
@@ -189,15 +189,15 @@ Cette méthode fonctionne avec n'importe quel navigateur. Elle ne passe pas par 
 
 1. Dans l'explorateur du Codespace, déplier le dossier `.steami`, faire un clic droit sur `firmware.bin` et choisir **Télécharger…** (**Download…** en anglais).
 
-   ![Menu contextuel du fichier .steami/firmware.bin dans l'explorateur de VS Code, avec l'entrée « Télécharger… » en surbrillance](/img/software/arduino/codespace-11-telecharger-firmware.png)
+   ![Menu contextuel du fichier .steami/firmware.bin dans l'explorateur de VS Code, avec l'entrée « Télécharger… » en surbrillance](/img/software/arduino/codespace-11-telecharger-firmware.webp)
 
 2. Brancher la carte : elle apparaît comme un lecteur nommé **STEAMI**, qui contient seulement `STEAMI.HTM` et `DETAILS.TXT`.
 
-   ![Gestionnaire de fichiers montrant le lecteur STEAMI avec les deux fichiers STEAMI.HTM et DETAILS.TXT](/img/software/arduino/codespace-12-lecteur-steami.png)
+   ![Gestionnaire de fichiers montrant le lecteur STEAMI avec les deux fichiers STEAMI.HTM et DETAILS.TXT](/img/software/arduino/codespace-12-lecteur-steami.webp)
 
 3. Glisser `firmware.bin` (dans le dossier des téléchargements du navigateur) sur ce lecteur. Une fois la copie terminée, la carte redémarre toute seule.
 
-   ![Lecteur STEAMI après la copie : le fichier firmware.bin est présent à côté de STEAMI.HTM et DETAILS.TXT](/img/software/arduino/codespace-13-firmware-copie.png)
+   ![Lecteur STEAMI après la copie : le fichier firmware.bin est présent à côté de STEAMI.HTM et DETAILS.TXT](/img/software/arduino/codespace-13-firmware-copie.webp)
 
 Cette méthode n'affiche pas de console série (voir [Lire la sortie série](#lire-la-sortie-série)).
 

@@ -19,7 +19,7 @@ lien: '/docs/software/micropython/activites/robot-ks4034f',
 {
 titre: 'Pinces crocodile, LED et servo',
 texte: 'Brancher sans soudure sur les anneaux 0, 1, 2, 3V, GND ou sur les pads autour de l’écran.',
-image: '/img/software/micropython/activites/led-blink-v1c.png',
+image: '/img/software/micropython/activites/led-blink-v1c.webp',
 alt: 'Activité LED clignotante sur STeaMi',
 lien: '/docs/software/micropython/io/leds',
 },

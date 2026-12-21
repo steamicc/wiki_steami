@@ -104,7 +104,7 @@ Ce croquis écrit la révision de la carte dans la console et sur l'écran, puis
 
 `Steami.releaseName()` donne la release en texte, et `Steami.has(SteamiFunction::DISTANCE)` dit si elle possède la fonction. Sur une V1c, le moniteur série écrit `V1c` et l'écran montre `V1c` en titre et « distance : oui » en bas :
 
-![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.png)
+![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.webp)
 
 Le croquis ne s'exécute qu'une fois, et la console n'écrit la release qu'à ce moment : ouvrir le moniteur série après le démarrage ne montre rien, un appui sur Reset le relance.
 

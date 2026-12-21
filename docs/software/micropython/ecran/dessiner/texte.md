@@ -18,12 +18,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Nord en haut, Lundi et Ete au-dessus de 23° C en grand, Sud en bas](/img/software/micropython/jumelles/ecran-texte-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Nord en haut, Lundi et Ete au-dessus de 23° C en grand, Sud en bas](/img/software/micropython/jumelles/ecran-texte-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en gris en bas](/img/software/micropython/jumelles/ecran-texte-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Nord en jaune en haut, Lundi, Été et 23°C en grand au centre, Sud en gris en bas](/img/software/micropython/jumelles/ecran-texte-v1c.webp)
 
 </Release>
 </ReleaseTabs>

@@ -74,21 +74,21 @@ const usages = [
     titre: 'Mesurer & afficher',
     lien: '/docs/software/blocs/capteurs/',
     description: 'Température, distance, boussole, son et graphiques sur l’écran rond.',
-    image: '/img/software/micropython/jumelles/ecran-jauge-v1c.png',
+    image: '/img/software/micropython/jumelles/ecran-jauge-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant une jauge d’humidité à 25,1 %',
   },
   {
     titre: 'Des blocs au code',
     lien: '/docs/software/blocs/avance',
     description: 'Suivre le passage des blocs visuels au code MicroPython.',
-    image: '/img/software/blocs/premier-programme-v1c.png',
+    image: '/img/software/blocs/premier-programme-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant le titre Bonjour et la température 25,2 °C, produits par le programme en blocs',
   },
   {
     titre: 'Communiquer en BLE',
     lien: '/docs/software/micropython/activites/bluetooth',
     description: 'Échanger des mesures entre cartes ou avec un smartphone.',
-    image: '/img/software/micropython/activites/ble-beacon-v1c.png',
+    image: '/img/software/micropython/activites/ble-beacon-v1c.webp',
     alt: 'Écran rond de la STeaMi pendant l’activité BLE Beacon : la valeur 25,5 au centre et, en bas, le nom de la carte STeaMi-37DE avec Advertising',
   },
   {
@@ -97,7 +97,7 @@ const usages = [
     externe: true,
     etiquette: 'Wiki@LAB',
     description: 'Expériences ExAO et séquences pédagogiques prêtes à l’emploi.',
-    image: '/img/software/micropython/jumelles/ecran-graphe-v1c.png',
+    image: '/img/software/micropython/jumelles/ecran-graphe-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant le graphe de la pression au cours du temps, avec 1016 en titre et BME280 en bas',
   },
 ];

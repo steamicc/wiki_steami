@@ -12,12 +12,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Humidité en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, un arc de jauge gris clair rempli au quart, de 0 à 100](/img/software/blocs/ecran-jauge-v1c.webp)
 
 </Release>
 </ReleaseTabs>

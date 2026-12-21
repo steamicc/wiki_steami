@@ -20,12 +20,12 @@ Les fonctions de dessin sont décrites dans [Dessiner](./index.md#les-fonctions-
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : un cercle le long du bord, deux lignes en croix, un carré gris autour d'un disque plein et un petit carré blanc plein en bas à droite, en niveaux de gris](/img/software/micropython/jumelles/ecran-formes-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : un cercle le long du bord, deux lignes en croix, un carré gris autour d'un disque plein et un petit carré blanc plein en bas à droite, en niveaux de gris](/img/software/micropython/jumelles/ecran-formes-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque jaune plein et un petit carré blanc plein en bas à droite](/img/software/micropython/jumelles/ecran-formes-v1c.png)
+![Écran rond de 240 pixels d'une V1c : un cercle blanc le long du bord, deux lignes vertes en croix, un carré bleu autour d'un disque jaune plein et un petit carré blanc plein en bas à droite](/img/software/micropython/jumelles/ecran-formes-v1c.webp)
 
 </Release>
 </ReleaseTabs>

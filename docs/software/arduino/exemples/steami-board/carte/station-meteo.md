@@ -29,13 +29,13 @@ La pression est mesurée à chaque tour de la boucle, quelle que soit la page af
 
 Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STeaMi is a V1c, it has no gesture sensor (APDS-9960 is on V1a/V1b only). read() will return NONE. (E20)` : le programme continue avec les boutons seuls. Elle reçoit ensuite la liste des composants de la carte, comme dans [BoardInfo](./reconnaitre-la-carte.md) : `OK` pour ceux que l'exemple utilise, `not tried` pour les autres (mouvement, distance, batterie), `, calibrated` après un composant qui a reçu une calibration de la zone de configuration, et `GC9A01 screen OK` (`SSD1327 screen OK` sur une V1a ou une V1b). Si un capteur ne répond pas, sa page affiche `--` à la place de la valeur, la courbe de la pression a des trous, et la rose n'a pas d'aiguille.
 
-![Écran rond d'une V1c pendant l'exemple WeatherStation, page Température : Température en haut, 27.0 en grands chiffres blancs et °C en dessous](/img/software/arduino/steami-board-screen-weather-temperature.png)
+![Écran rond d'une V1c pendant l'exemple WeatherStation, page Température : Température en haut, 27.0 en grands chiffres blancs et °C en dessous](/img/software/arduino/steami-board-screen-weather-temperature.webp)
 
-![Page Humidité : une jauge bleue remplie depuis le bas à gauche sur un fond gris, 0 et 100 à ses deux bouts, Humidité en haut, 24.6 en grands chiffres blancs et % en dessous](/img/software/arduino/steami-board-screen-weather-humidity.png)
+![Page Humidité : une jauge bleue remplie depuis le bas à gauche sur un fond gris, 0 et 100 à ses deux bouts, Humidité en haut, 24.6 en grands chiffres blancs et % en dessous](/img/software/arduino/steami-board-screen-weather-humidity.webp)
 
-![Page Pression : Pression en haut, 1000 en blanc, un cadre avec 1050 en haut et 950 en bas, une courbe rouge plate au milieu et hPa en bas](/img/software/arduino/steami-board-screen-weather-pressure.png)
+![Page Pression : Pression en haut, 1000 en blanc, un cadre avec 1050 en haut et 950 en bas, une courbe rouge plate au milieu et hPa en bas](/img/software/arduino/steami-board-screen-weather-pressure.webp)
 
-![Page Boussole : la rose des vents seule, avec son aiguille, sans autre texte que les lettres N, E, S et W](/img/software/arduino/steami-board-screen-weather-compass.png)
+![Page Boussole : la rose des vents seule, avec son aiguille, sans autre texte que les lettres N, E, S et W](/img/software/arduino/steami-board-screen-weather-compass.webp)
 
 ## Le programme
 

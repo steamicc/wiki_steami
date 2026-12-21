@@ -20,7 +20,7 @@ L'écran affiche `Battery` en haut, puis la charge de la batterie en grands chif
 
 Comme pour [ScreenTemperature](./temperature.md), la console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jauge ne répond pas : la console écrit le message `E10` de `SteamiBattery` (voir [Battery](../batterie-son/batterie.md)), et l'écran affiche `0`, une barre vide, dont seul le fond gris très foncé apparaît, et `--` à la place de la tension. Brancher la batterie, puis appuyer sur le bouton Reset.
 
-![Écran rond d'une V1c pendant l'exemple ScreenBattery : Battery en haut, 100 en grands chiffres blancs, % en dessous, une barre verte pleine sur toute sa largeur, puis 4170 mV et BQ27441 en gris foncé en bas](/img/software/arduino/steami-board-screen-battery.png)
+![Écran rond d'une V1c pendant l'exemple ScreenBattery : Battery en haut, 100 en grands chiffres blancs, % en dessous, une barre verte pleine sur toute sa largeur, puis 4170 mV et BQ27441 en gris foncé en bas](/img/software/arduino/steami-board-screen-battery.webp)
 
 **Matériel** : une batterie branchée sur la carte.
 

@@ -22,9 +22,9 @@ Comme pour [Microphone](../batterie-son/microphone.md), le niveau est une estima
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis le message `E10` de `SteamiMicrophone` si le microphone n'envoie aucun son (voir [Microphone](../batterie-son/microphone.md)) : l'anneau reste alors vide, l'écran affiche `--` à la place du niveau, sans nom en bas.
 
-![Écran rond d'une V1c pendant l'exemple ScreenSoundLevel, dans le calme : Sound level en haut, 57.2 en grands chiffres blancs et dB en dessous ; l'anneau, de 30 en bas à gauche à 100 en bas à droite, est rempli de gris clair sur son premier tiers ; le nom du microphone, IMP34DT05, en gris en bas](/img/software/arduino/steami-board-screen-sound-level.png)
+![Écran rond d'une V1c pendant l'exemple ScreenSoundLevel, dans le calme : Sound level en haut, 57.2 en grands chiffres blancs et dB en dessous ; l'anneau, de 30 en bas à gauche à 100 en bas à droite, est rempli de gris clair sur son premier tiers ; le nom du microphone, IMP34DT05, en gris en bas](/img/software/arduino/steami-board-screen-sound-level.webp)
 
-![Le même écran pendant un son de 1 kHz joué fort par le haut-parleur d'un ordinateur : 73.4, et l'anneau rempli au-delà du haut](/img/software/arduino/steami-board-screen-sound-level-fort.png)
+![Le même écran pendant un son de 1 kHz joué fort par le haut-parleur d'un ordinateur : 73.4, et l'anneau rempli au-delà du haut](/img/software/arduino/steami-board-screen-sound-level-fort.webp)
 
 ## Le programme
 

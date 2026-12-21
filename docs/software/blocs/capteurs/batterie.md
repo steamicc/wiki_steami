@@ -30,7 +30,7 @@ Le bloc **[BQ27441] en charge** vaut vrai pendant la charge par le câble USB.
 
 Batterie pleine et câble USB branché :
 
-![Écran rond de 240 pixels d'une V1c : Batterie en titre, une jauge circulaire remplie de 0 à 100](/img/software/blocs/batterie-charge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Batterie en titre, une jauge circulaire remplie de 0 à 100](/img/software/blocs/batterie-charge-v1c.webp)
 
 La console écrit la tension en volts, puis `False` : la batterie pleine ne charge plus.
 

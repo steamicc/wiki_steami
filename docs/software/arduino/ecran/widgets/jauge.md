@@ -19,7 +19,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 23.6 % au centre](/img/software/arduino/jumelles/ecran-jauge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 23.6 % au centre](/img/software/arduino/jumelles/ecran-jauge-v1c.webp)
 
 </Release>
 </ReleaseTabs>

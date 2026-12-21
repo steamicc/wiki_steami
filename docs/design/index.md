@@ -16,7 +16,7 @@ lien: '/docs/design/power',
 {
 titre: 'Interface utilisateur',
 texte: 'Écran rond, LED, boutons et buzzer : l\'affichage, les signaux lumineux, les commandes et le son.',
-image: '/img/software/micropython/jumelles/ecran-menu-v1c.png',
+image: '/img/software/micropython/jumelles/ecran-menu-v1c.webp',
 alt: "L'écran rond de la carte affiche un menu",
 lien: '/docs/design/user-interface',
 },

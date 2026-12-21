@@ -20,7 +20,7 @@ L'écran affiche `Temperature` en gris en haut, la température en grands chiffr
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, puis un message codé si l'écran ou le capteur manque.
 
-![Écran rond d'une V1c pendant l'exemple ScreenTemperature : Temperature en gris en haut, 27.0 en grands chiffres blancs au centre, °C juste en dessous et BME280 en gris foncé en bas](/img/software/arduino/steami-board-screen-temperature.png)
+![Écran rond d'une V1c pendant l'exemple ScreenTemperature : Temperature en gris en haut, 27.0 en grands chiffres blancs au centre, °C juste en dessous et BME280 en gris foncé en bas](/img/software/arduino/steami-board-screen-temperature.webp)
 
 ## Le programme
 

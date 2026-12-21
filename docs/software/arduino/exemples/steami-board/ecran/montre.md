@@ -20,7 +20,7 @@ Une montre à aiguilles. Le cadran gris foncé porte douze graduations, plus lon
 
 La console ne reçoit que les lignes de la bibliothèque : l'exemple n'utilise aucun capteur.
 
-![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.png)
+![Écran rond d'une V1c pendant l'exemple ScreenWatch : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9, les aiguilles des heures et des minutes en gris clair vers 10 h 10 et une trotteuse grise vers le bas à gauche](/img/software/arduino/steami-board-screen-watch.webp)
 
 ## Le programme
 

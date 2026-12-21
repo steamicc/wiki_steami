@@ -79,7 +79,7 @@ Ce dernier croquis utilise la [bibliothèque STeaMi](./installation.md), contrai
 
 Sur une V1c, l'écran montre « Bonjour » en haut et la température au centre :
 
-![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.webp)
 
 Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux décimales :
 

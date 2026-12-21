@@ -28,7 +28,7 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 L'espace de travail contient déjà deux blocs verts : **Au démarrage**, exécuté une fois, et **Répéter indéfiniment**, exécuté en boucle. Les blocs se prennent dans la boîte à outils, à gauche, et se glissent dans ces deux blocs.
 
-![L'espace de travail du site : la boîte à outils à gauche avec ses catégories, le programme au centre, la console en bas](/img/software/blocs/ui-espace.png)
+![L'espace de travail du site : la boîte à outils à gauche avec ses catégories, le programme au centre, la console en bas](/img/software/blocs/ui-espace.webp)
 
 Le programme, bloc par bloc :
 
@@ -45,13 +45,13 @@ Le programme, bloc par bloc :
 
 Cliquer sur **Téléverser**, en haut. La première fois, le navigateur ouvre une fenêtre qui liste les ports série. Cliquer sur **STeaMi CMSIS-DAP**, puis sur **Connexion**.
 
-![Fenêtre du navigateur « vittascience.steami.cc tente de se connecter à un port de série » : la liste contient STeaMi CMSIS-DAP (ttyACM0, ici sous Linux), avec les boutons Annuler et Connexion](/img/software/blocs/choix-port.png)
+![Fenêtre du navigateur « vittascience.steami.cc tente de se connecter à un port de série » : la liste contient STeaMi CMSIS-DAP (ttyACM0, ici sous Linux), avec les boutons Annuler et Connexion](/img/software/blocs/choix-port.webp)
 
 Si la carte n'a pas encore MicroPython, ou une version ancienne, le site propose de l'installer : voir [Installation](./installation.md).
 
 La console affiche « Programme python envoyé avec succès dans la carte ! », puis l'écran de la carte montre la température :
 
-![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Bonjour en haut, 26.4 °C au centre](/img/software/blocs/premier-programme-v1c.webp)
 
 ## 4. Lire la console
 

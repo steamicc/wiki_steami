@@ -18,12 +18,12 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, une jauge en arc gris clair remplie sur le premier tiers, de 0 à 100, et 31.2 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1b.png)
+![Écran rond de 128 pixels d'une V1a ou V1b : Humidite en titre, une jauge en arc gris clair remplie sur le premier tiers, de 0 à 100, et 31.2 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 21.7 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1c.png)
+![Écran rond de 240 pixels d'une V1c : Humidité en titre, une jauge en arc remplie en bleu sur le premier quart, de 0 à 100, et 21.7 % au centre](/img/software/micropython/jumelles/ecran-jauge-v1c.webp)
 
 </Release>
 </ReleaseTabs>
