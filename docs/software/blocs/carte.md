@@ -51,7 +51,7 @@ Un bloc de capteur démarre de lui-même sa fonction à sa première lecture. **
 
 ### Quel composant pour quelle fonction
 
-Les blocs des capteurs affichent le nom du composant de la carte pour laquelle l'éditeur est ouvert : **[BME280] humidité** pour une V1c, **[WSEN_HIDS] humidité** pour une V1a ou une V1b. L'éditeur s'ouvre pour une V1c ; pour une V1a ou une V1b, ouvrir l'adresse <https://vittascience.steami.cc/steami/?board=v1a> (ou `?board=v1b`). Les blocs du capteur de lumière, de couleur et de gestes (**[APDS9960] …**) n'apparaissent que pour ces deux révisions. Le programme, lui, ne dépend pas de ce choix : le même bloc lit le bon capteur sur les trois révisions. Le tableau des composants utilisés pour chaque fonction et chaque révision est dans [Quel composant pour quelle fonction](../micropython/carte.md#quel-composant-pour-quelle-fonction), en MicroPython.
+Les blocs des capteurs affichent le nom du composant de la carte pour laquelle l'éditeur est ouvert : **[BME280] humidité** pour une V1c, **[WSEN_HIDS] humidité** pour une V1a ou une V1b. L'éditeur s'ouvre pour une V1c ; pour une V1a ou une V1b, ouvrir [l'éditeur pour une V1a](https://vittascience.steami.cc/steami/?board=v1a) ou [pour une V1b](https://vittascience.steami.cc/steami/?board=v1b). Les blocs du capteur de lumière, de couleur et de gestes (**[APDS9960] …**) n'apparaissent que pour ces deux révisions. Le programme, lui, ne dépend pas de ce choix : le même bloc lit le bon capteur sur les trois révisions. Le tableau des composants utilisés pour chaque fonction et chaque révision est dans [Quel composant pour quelle fonction](../micropython/carte.md#quel-composant-pour-quelle-fonction), en MicroPython.
 
 ### Quand une fonction manque
 
