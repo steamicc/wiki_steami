@@ -112,7 +112,7 @@ Si le dossier existe déjà, `mkdir` affiche une erreur : passer directement à 
 
 ## Lancer un exemple du wiki
 
-Les programmes des pages du wiki viennent de deux dépôts : les exemples des pilotes, dans [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et les programmes en français, dans [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample). Le bouton **Essayer sur la carte** s'occupe de tout ; avec mpremote, quatre cas se présentent.
+Les programmes des pages du wiki viennent de deux dépôts : les exemples des pilotes, dans [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et les programmes en français, dans [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample). Le bouton **Essayer sur la carte** s'occupe de tout ; avec mpremote, cinq cas se présentent.
 
 ### Un exemple en un seul fichier
 
@@ -157,6 +157,10 @@ Pour installer un tel exemple sur la carte, copier `main.py` **et** ses modules 
 
 Les programmes des pages [Jacdac](../../communication/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
 
+### Un exemple pour V1a ou V1b
+
+Les pilotes des capteurs propres aux V1a et V1b ne sont plus dans le firmware : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) et `wsen_pads` (pression). Sur ces cartes, les installer une fois (voir [Les pilotes des V1a et V1b](#les-pilotes-des-v1a-et-v1b)), puis lancer l'exemple normalement. Une V1c n'en a pas besoin : elle n'a pas ces capteurs.
+
 ### Un exemple qui demande un firmware plus récent
 
 L'en-tête des programmes de micropython-steami-sample donne la version minimale du firmware, par exemple `Firmware STeaMi MicroPython v0.70.0 ou plus récent.` La version installée sur la carte se lit ainsi :
@@ -169,13 +173,47 @@ Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un mess
 
 ## Installer une bibliothèque
 
-La seule bibliothèque de la carte qui ne soit pas dans le firmware est [`jacdac`](../../communication/jacdac/index.md#installer). `mip` la télécharge sur l'ordinateur, puis copie ses fichiers dans `/flash/lib` :
+Deux sortes de bibliothèques de la carte ne sont pas dans le firmware : [`jacdac`](../../communication/jacdac/index.md#installer), et les pilotes des V1a et V1b. `mip` les télécharge sur l'ordinateur, puis copie leurs fichiers dans `/flash/lib` :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 ```
 
 L'ordinateur doit être connecté à Internet ; la carte, non. `mip` installe de même un paquet de [micropython-lib](https://github.com/micropython/micropython-lib), par son nom : `mpremote mip install nom-du-paquet`.
+
+Comme le reste de `/flash`, ces bibliothèques disparaissent à chaque installation du firmware : les réinstaller ensuite.
+
+### Les pilotes des V1a et V1b
+
+Sur une V1a ou une V1b, les trois pilotes de ses capteurs propres s'installent de la même façon :
+
+```bash
+mpremote mip install github:steamicc/micropython-steami-lib/lib/apds9960
+mpremote mip install github:steamicc/micropython-steami-lib/lib/wsen-hids
+mpremote mip install github:steamicc/micropython-steami-lib/lib/wsen-pads
+```
+
+Le chemin GitHub garde le tiret (`wsen-hids`), le dossier installé prend un tiret bas :
+
+```text
+Install github:steamicc/micropython-steami-lib/lib/wsen-hids
+Installing github:steamicc/micropython-steami-lib/lib/wsen-hids/package.json to /flash/lib
+Installing: /flash/lib/wsen_hids/__init__.mpy
+Installing: /flash/lib/wsen_hids/const.mpy
+Installing: /flash/lib/wsen_hids/device.mpy
+Installing: /flash/lib/wsen_hids/exceptions.mpy
+Done
+```
+
+Chacun arrive dans son propre dossier : `/flash/lib/apds9960`, `/flash/lib/wsen_hids` et `/flash/lib/wsen_pads`, avec quatre fichiers `.mpy` précompilés. `mip` prend ceux de la dernière version de la bibliothèque : [mettre à jour le firmware](../../installation.md) d'abord, car un fichier `.mpy` doit venir de la même version que le firmware.
+
+Sans ces pilotes, la bibliothèque `steami` ne s'arrête pas : la console écrit une fois, pour chaque fonction concernée, un message comme celui-ci, et les mesures valent `nan` :
+
+```text
+[STeaMi] Humidity: the driver wsen_hids is not on this board. Send the program from https://python.steami.cc to install it. (E21)
+```
+
+Le bouton **Essayer sur la carte** du wiki et l'éditeur [STeaMi Python](../steami-python/index.md) installent ces pilotes tout seuls, et seulement sur une V1a ou une V1b.
 
 ## Essayer une version modifiée d'un pilote
 
