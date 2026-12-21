@@ -130,11 +130,15 @@ Le message commence par `ModuleNotFoundError` : le programme a été lancé par 
 ImportError: no module named 'mesure'
 ```
 
-Sur la carte, un module n'existe ni dans le firmware ni dans `/flash`. **F5** n'envoie que l'onglet ouvert : les autres modules du projet doivent être enregistrés sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)). Pour `jacdac`, installer la bibliothèque (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)) ; elle disparaît à chaque installation du firmware.
+Sur la carte, un module n'existe ni dans le firmware ni dans `/flash`. **F5** n'envoie que l'onglet ouvert : les autres modules du projet doivent être enregistrés sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)). Pour `jacdac`, ou sur une V1a ou une V1b pour `apds9960`, `wsen_hids` et `wsen_pads`, installer la bibliothèque (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)) ; elle disparaît à chaque installation du firmware.
 
 Pour un module d'aide d'un exemple du wiki (`show_lines`, `servo`, `calibration`, `mesh`…), téléverser les modules de son dossier (voir [Un exemple avec des modules d'aide](./fichiers.md#un-exemple-avec-des-modules-daide)).
 
 Un nom de pilote mal écrit donne le même message : les noms des modules sont en minuscules (`ism330dl`, `steami`).
+
+## the driver … is not on this board (E21)
+
+Sur une V1a ou une V1b, le pilote d'un capteur propre à ces cartes n'est pas installé : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) ou `wsen_pads` (pression). Le programme continue, mais ces mesures valent `nan`. Installer les pilotes (voir [Les pilotes des V1a et V1b](./fichiers.md#les-pilotes-des-v1a-et-v1b)), puis relancer.
 
 ## Un nom inconnu du firmware
 

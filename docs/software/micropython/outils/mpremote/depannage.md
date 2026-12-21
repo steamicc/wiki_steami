@@ -100,7 +100,11 @@ Le programme importe un module que la carte ne trouve pas.
 - **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)).
 - **Un module d'aide d'un exemple du wiki** (`show_lines`, `servo`, `calibration`, `mesh`…) : récupérer le dossier complet de l'exemple et le monter (voir [Un exemple avec des modules d'aide](./fichiers.md#un-exemple-avec-des-modules-daide)).
 - **Un module de la carte**, `steami` par exemple : le firmware n'est pas celui de la STeaMi, ou il est trop ancien (voir [Un nom inconnu du firmware](#un-nom-inconnu-du-firmware)).
-- **`jacdac`** : seule bibliothèque hors du firmware, elle s'installe à part (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)).
+- **`jacdac`**, ou sur une V1a ou une V1b **`apds9960`**, **`wsen_hids`**, **`wsen_pads`** : ces bibliothèques ne sont pas dans le firmware et s'installent à part (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)).
+
+## `the driver … is not on this board` (E21)
+
+Sur une V1a ou une V1b, le pilote d'un capteur propre à ces cartes n'est pas installé : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) ou `wsen_pads` (pression). Le programme continue, mais ces mesures valent `nan`. Installer les pilotes (voir [Les pilotes des V1a et V1b](./fichiers.md#les-pilotes-des-v1a-et-v1b)), puis relancer.
 
 ## Un nom inconnu du firmware
 

@@ -2,7 +2,7 @@
 title: Fichiers et bibliothèques avec Thonny
 sidebar_label: Fichiers et bibliothèques
 sidebar_position: 2
-description: Gérer les fichiers de la carte STeaMi avec Thonny, copier entre l'ordinateur et la carte, organiser un projet en plusieurs fichiers, installer la bibliothèque Jacdac et essayer un pilote modifié.
+description: Gérer les fichiers de la carte STeaMi avec Thonny, copier entre l'ordinateur et la carte, organiser un projet en plusieurs fichiers, installer la bibliothèque Jacdac et les pilotes des V1a et V1b, essayer un pilote modifié.
 ---
 
 <!-- cspell:ignore jacdac Téléversement enregister xiaomi activites -->
@@ -124,6 +124,10 @@ Pour que l'exemple démarre seul, enregistrer aussi `main.py` sur la carte (voir
 
 Les programmes des pages [Jacdac](../../communication/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
 
+### Un exemple pour V1a ou V1b
+
+Les pilotes des capteurs propres aux V1a et V1b ne sont plus dans le firmware : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) et `wsen_pads` (pression). Sur ces cartes, les installer une fois (voir [Les pilotes des V1a et V1b](#les-pilotes-des-v1a-et-v1b)), puis lancer l'exemple normalement. Une V1c n'en a pas besoin : elle n'a pas ces capteurs.
+
 ### Un exemple qui demande un firmware plus récent
 
 L'en-tête des programmes de micropython-steami-sample donne la version minimale du firmware, par exemple `Firmware STeaMi MicroPython v0.70.0 ou plus récent.` La version installée sur la carte se lit dans la console :
@@ -137,13 +141,41 @@ Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un mess
 
 ## Installer une bibliothèque
 
-Le firmware contient déjà les pilotes et le paquet `steami`. La seule bibliothèque à installer à part est **Jacdac**, pour les modules KittenBot :
+Le firmware contient déjà le paquet `steami` et les pilotes des capteurs de la V1c. Deux sortes de bibliothèques s'installent à part : **Jacdac**, pour les modules KittenBot, et les [pilotes des V1a et V1b](#les-pilotes-des-v1a-et-v1b). Pour Jacdac :
 
 1. télécharger les fichiers `jacdac*.mpy` depuis la [dernière release de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/releases/latest) ;
 2. sur la carte, créer le dossier `lib` s'il n'existe pas ;
 3. y téléverser les fichiers `jacdac*.mpy`.
 
 Le détail est sur la page [Jacdac](../../communication/jacdac/index.md#installer). Installer le firmware efface la bibliothèque : la réinstaller ensuite.
+
+### Les pilotes des V1a et V1b
+
+Sur une V1a ou une V1b, trois pilotes sont à installer : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) et `wsen_pads` (pression). Chacun est un dossier de quatre fichiers `.mpy`, dans `/flash/lib` :
+
+```text
+lib
+├── apds9960
+│   ├── __init__.mpy
+│   ├── const.mpy
+│   ├── device.mpy
+│   └── exceptions.mpy
+├── wsen_hids
+│   └── … (les quatre mêmes noms)
+└── wsen_pads
+    └── … (les quatre mêmes noms)
+```
+
+1. [Mettre à jour le firmware](../../installation.md) : les fichiers `.mpy` doivent venir de la même version que lui.
+2. Depuis la [dernière release de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/releases/latest), télécharger les douze fichiers `apds9960.*.mpy`, `wsen_hids.*.mpy` et `wsen_pads.*.mpy`. Leur nom porte celui du dossier : `wsen_pads.device.mpy` doit devenir `device.mpy`, dans un dossier `wsen_pads`.
+3. Sur l'ordinateur, ranger et renommer les fichiers comme dans l'arbre ci-dessus.
+4. Sur la carte, créer le dossier `lib` s'il n'existe pas, puis y téléverser les trois dossiers.
+
+Le plus simple reste d'envoyer une fois un programme avec le bouton **Essayer sur la carte** du wiki ou l'éditeur [STeaMi Python](../steami-python/index.md) : ils installent ces pilotes tout seuls, et seulement sur une V1a ou une V1b. En ligne de commande, `mpremote mip install` le fait aussi (voir [Les pilotes des V1a et V1b avec mpremote](../mpremote/fichiers.md#les-pilotes-des-v1a-et-v1b)).
+
+Sans ces pilotes, la bibliothèque `steami` ne s'arrête pas : la console écrit une fois, pour chaque fonction concernée, un message qui se termine par `the driver … is not on this board. Send the program from https://python.steami.cc to install it. (E21)`, et les mesures valent `nan`. Installer le firmware efface ces pilotes : les réinstaller ensuite.
+
+### Les paquets de Thonny
 
 Le menu **Outils › Gérer les paquets** de Thonny installe des paquets publiés sur PyPI : il ne sert pas pour la carte STeaMi, dont les bibliothèques sont dans le firmware ou dans les releases de micropython-steami-lib.
 
