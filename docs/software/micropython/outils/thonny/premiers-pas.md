@@ -45,7 +45,7 @@ True
 
 La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)). `begin()` renvoie `True` quand le capteur répond, `read()` la température en °C.
 
-![La console de Thonny après la lecture du capteur : la ligne [STeaMi] Board V1c, puis True après capteur.begin(), puis 22.85 après capteur.read()](/img/software/thonny/console-temperature.png)
+![La console de Thonny après la lecture du capteur : la ligne [STeaMi] Board V1c, puis True après capteur.begin(), puis 22.85 après capteur.read()](/img/software/thonny/console-temperature.webp)
 
 La flèche **haut** rappelle les instructions précédentes. La touche **Tab** complète un nom : `capteur.re` puis **Tab** donne `capteur.read`.
 
@@ -78,7 +78,7 @@ Fini
 >>>
 ```
 
-![bonjour.py dans l'éditeur de Thonny ; la console montre %Run -c $EDITOR_CONTENT, le redémarrage de MicroPython, puis Bonjour depuis pyboard et 2 + 3 = 5](/img/software/thonny/premier-programme.png)
+![bonjour.py dans l'éditeur de Thonny ; la console montre %Run -c $EDITOR_CONTENT, le redémarrage de MicroPython, puis Bonjour depuis pyboard et 2 + 3 = 5](/img/software/thonny/premier-programme.webp)
 
 `%Run -c $EDITOR_CONTENT` dit ce que fait Thonny : il redémarre MicroPython, puis lui envoie le **contenu de l'éditeur**, qui s'exécute dans la mémoire vive de la carte. Rien n'est enregistré sur la carte : après une coupure de courant, le programme a disparu. Pour qu'il reste, voir l'[étape 6](#6-un-programme-qui-démarre-seul).
 
@@ -128,11 +128,11 @@ while True:
     sleep(0.5)
 ```
 
-![Le Grapheur de Thonny ouvert à droite de la console : la console affiche des lignes température et humidité, et le Grapheur trace deux courbes, la température vers 23 et l'humidité vers 35](/img/software/thonny/grapheur.png)
+![Le Grapheur de Thonny ouvert à droite de la console : la console affiche des lignes température et humidité, et le Grapheur trace deux courbes, la température vers 23 et l'humidité vers 35](/img/software/thonny/grapheur.webp)
 
 Le Grapheur prend le texte placé devant chaque nombre comme légende. Souffler sur la carte : les deux courbes montent. Il trace toutes les courbes sur la même échelle : avec l'exemple météo, la pression (autour de 1000 hPa) aplatit la température (20 °C) et l'humidité. Afficher séparément les grandeurs d'ordres très différents, ou les tracer une par une.
 
-![Le Grapheur pendant l'exemple météo : la pression, autour de 990, et l'altitude, autour de 200, écrasent la température et l'humidité, tracées presque à plat près de zéro](/img/software/thonny/grapheur-meteo.png)
+![Le Grapheur pendant l'exemple météo : la pression, autour de 990, et l'altitude, autour de 200, écrasent la température et l'humidité, tracées presque à plat près de zéro](/img/software/thonny/grapheur-meteo.webp)
 
 Le Grapheur commence à tracer dès que deux lignes de suite ont la même forme, et chacune de ses colonnes correspond à une ligne de la console. Arrêter le programme fige la courbe ; remonter dans la console fait défiler la courbe en arrière.
 
@@ -154,9 +154,9 @@ Au démarrage, la carte lance le fichier `main.py` qu'elle contient. Pour instal
 2. Thonny demande **Où enregister ?** : cliquer sur **appareil MicroPython** ;
 3. dans la fenêtre des fichiers de la carte, taper le nom `main.py`, puis **OK**.
 
-![La question de Thonny à l'enregistrement : deux boutons, Cet ordinateur et appareil MicroPython](/img/software/thonny/enregistrer-ou.png)
+![La question de Thonny à l'enregistrement : deux boutons, Cet ordinateur et appareil MicroPython](/img/software/thonny/enregistrer-ou.webp)
 
-![La fenêtre d'enregistrement sur la carte : le dossier /flash de l'appareil MicroPython, avec lib et boot.py, et un champ Nom de fichier](/img/software/thonny/enregistrer-carte.png)
+![La fenêtre d'enregistrement sur la carte : le dossier /flash de l'appareil MicroPython, avec lib et boot.py, et un champ Nom de fichier](/img/software/thonny/enregistrer-carte.webp)
 
 L'onglet s'appelle maintenant `[ main.py ]` : les crochets désignent un fichier de la carte. **Ctrl+S** l'enregistre de nouveau sur la carte après une modification.
 

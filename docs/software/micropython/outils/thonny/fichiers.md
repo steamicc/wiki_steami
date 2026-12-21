@@ -20,7 +20,7 @@ Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Il a deux partie
 - en haut, **Cet ordinateur** : un dossier de l'ordinateur, choisi en cliquant sur son chemin ;
 - en bas, **appareil MicroPython / flash** : la mémoire `/flash` de la carte, 240 Ko où MicroPython garde les fichiers (voir [Fichiers sur la carte](../../stockage/fichiers.md)).
 
-![Le panneau Fichiers de Thonny : en haut Cet ordinateur, /home/eleve, avec ses dossiers ; en bas appareil MicroPython, /flash, avec lib et boot.py](/img/software/thonny/panneau-fichiers.png)
+![Le panneau Fichiers de Thonny : en haut Cet ordinateur, /home/eleve, avec ses dossiers ; en bas appareil MicroPython, /flash, avec lib et boot.py](/img/software/thonny/panneau-fichiers.webp)
 
 Une carte qui sort de l'installation de MicroPython contient seulement `boot.py`, créé par MicroPython : il prépare la carte, ne pas le modifier. Les pilotes des composants et le paquet `steami` n'apparaissent pas : ils sont figés dans le firmware, pas dans `/flash`.
 
@@ -40,11 +40,11 @@ Copier un fichier de l'ordinateur vers la carte :
 1. dans la partie **appareil MicroPython**, ouvrir le dossier de destination (double-clic) ;
 2. dans la partie **Cet ordinateur**, clic droit sur le fichier, puis **Téléversement vers /flash** (le chemin nomme le dossier ouvert sur la carte).
 
-![Le menu du clic droit sur bonjour.py dans la partie Cet ordinateur, avec la commande Téléversement vers /flash](/img/software/thonny/menu-televerser.png)
+![Le menu du clic droit sur bonjour.py dans la partie Cet ordinateur, avec la commande Téléversement vers /flash](/img/software/thonny/menu-televerser.webp)
 
 Copier un fichier de la carte vers l'ordinateur : clic droit sur le fichier dans la partie **appareil MicroPython**, puis **Téléchargement vers …**, qui nomme le dossier ouvert sur l'ordinateur, par exemple `Téléchargement vers /home/eleve/steami`.
 
-![Le menu du clic droit sur boot.py dans la partie appareil MicroPython, avec les commandes Téléchargement vers /home/eleve/steami et Supprimer](/img/software/thonny/menu-telecharger.png)
+![Le menu du clic droit sur boot.py dans la partie appareil MicroPython, avec les commandes Téléchargement vers /home/eleve/steami et Supprimer](/img/software/thonny/menu-telecharger.webp)
 
 Une sélection de plusieurs fichiers (Ctrl+clic, Maj+clic) ou un dossier entier se copie de la même façon. Si le fichier existe déjà à l'arrivée, Thonny demande s'il faut le remplacer.
 
@@ -114,7 +114,7 @@ Le lien **Dossier**, sous le code de l'exemple, ouvre son dossier dans le dépô
 3. sélectionner ses modules d'aide (Ctrl+clic), **sans** `main.py`, puis clic droit et **Téléversement vers /flash** : ils sont copiés à la racine de la carte ;
 4. double-cliquer sur `main.py` pour l'ouvrir, puis **F5**.
 
-![L'exemple battery-screen lancé depuis Thonny : show_lines.py, téléversé, apparaît dans /flash à côté de lib et boot.py ; main.py est ouvert dans l'éditeur et la console montre ce qu'il affiche sur une carte sans batterie](/img/software/thonny/exemple-modules.png)
+![L'exemple battery-screen lancé depuis Thonny : show_lines.py, téléversé, apparaît dans /flash à côté de lib et boot.py ; main.py est ouvert dans l'éditeur et la console montre ce qu'il affiche sur une carte sans batterie](/img/software/thonny/exemple-modules.webp)
 
 Les modules d'aide restent sur la carte. Avant de passer à un autre exemple, les supprimer (partie **appareil MicroPython**, clic droit, **Supprimer**) : deux exemples peuvent avoir un module de même nom mais de contenu différent.
 
@@ -172,7 +172,7 @@ lib
 4. Dans la partie **appareil MicroPython**, créer le dossier `lib` s'il n'existe pas, puis l'ouvrir d'un double-clic : le chemin affiché devient `/ flash / lib`. Thonny téléverse toujours vers le dossier ouvert côté carte.
 5. Dans la partie **Cet ordinateur**, clic droit sur un des trois dossiers, puis **Téléversement vers /flash/lib**. Thonny copie le dossier entier, avec ses fichiers ; une fenêtre non traduite, « Uploading 5 items to /flash/lib », dure quelques secondes. Recommencer pour les deux autres dossiers.
 
-![Le menu du clic droit sur le dossier wsen_pads de l'ordinateur, avec la commande Téléversement vers /flash/lib ; côté carte, le dossier /flash/lib contient déjà apds9960 et wsen_hids](/img/software/thonny/televerser-pilote.png)
+![Le menu du clic droit sur le dossier wsen_pads de l'ordinateur, avec la commande Téléversement vers /flash/lib ; côté carte, le dossier /flash/lib contient déjà apds9960 et wsen_hids](/img/software/thonny/televerser-pilote.webp)
 
 **Téléversement vers** copie de l'ordinateur vers la carte ; **Téléchargement vers**, dans le menu d'un fichier de la carte, copie dans l'autre sens. Le chemin qui suit dit où va la copie.
 

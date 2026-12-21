@@ -36,7 +36,7 @@ Cette capture se fait sur la vraie carte. Aucun montage n'est nécessaire : la b
 4. Dans **Déclenchement**, choisir **P5 passe à 0**.
 5. Cliquer sur **Capturer**, puis appuyer brièvement sur le bouton A dans les 10 secondes.
 
-![L'onglet Analyseur logique avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.png)
+![L'onglet Analyseur logique avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.webp)
 
 Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1, quand les contacts d'un bouton se touchent plusieurs fois avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun.
 
@@ -60,7 +60,7 @@ Pendant la capture, les broches cochées servent d'entrées : un signal à obser
 
 ## Lire et mesurer
 
-![Une capture de P1 et P3 à 100 kHz : le bouton qui résume les réglages, Capturer et les outils, puis les chronogrammes des deux broches ; les repères A et B, placés sur deux montées de P1, donnent 1,000 ms, soit 1,00 kHz si c'est une période, et P1 à 1 pendant 25 % du temps](/img/software/steami-python/analyseur.png)
+![Une capture de P1 et P3 à 100 kHz : le bouton qui résume les réglages, Capturer et les outils, puis les chronogrammes des deux broches ; les repères A et B, placés sur deux montées de P1, donnent 1,000 ms, soit 1,00 kHz si c'est une période, et P1 à 1 pendant 25 % du temps](/img/software/steami-python/analyseur.webp)
 
 Chaque broche a son **chronogramme** : la ligne est en haut quand la broche vaut 1, en bas quand elle vaut 0.
 

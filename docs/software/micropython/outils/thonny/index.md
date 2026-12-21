@@ -59,7 +59,7 @@ Thonny ne demande rien d'autre : le firmware MicroPython de la carte contient d�
 
 Au premier lancement, Thonny demande la langue et le réglage de départ. Choisir **Français** et le réglage **Standard**, puis cliquer sur **Let's go!**.
 
-![La fenêtre du premier lancement de Thonny : une liste Language réglée sur Français, une liste Initial settings réglée sur Standard et un bouton Let's go!](/img/software/thonny/premier-lancement.png)
+![La fenêtre du premier lancement de Thonny : une liste Language réglée sur Français, une liste Initial settings réglée sur Standard et un bouton Let's go!](/img/software/thonny/premier-lancement.webp)
 
 La langue se change ensuite dans **Outils › Options › Général** ; Thonny doit être redémarré pour l'appliquer.
 
@@ -74,7 +74,7 @@ Thonny lance d'abord le code avec le Python de l'ordinateur. Pour qu'il parle à
 5. dans la liste **Port**, choisir la ligne de la carte (voir ci-dessous) ;
 6. cliquer sur **OK**.
 
-![L'onglet Interpréteur des options de Thonny : MicroPython (générique) est choisi, et la liste Port ouverte montre quatre lignes STeaMi CMSIS-DAP, de /dev/ttyACM0 à /dev/ttyACM4, une ligne BBC micro:bit CMSIS-DAP sur /dev/ttyACM2, puis des lignes n/a pour les ports /dev/ttyS de l'ordinateur](/img/software/thonny/interpreteur.png)
+![L'onglet Interpréteur des options de Thonny : MicroPython (générique) est choisi, et la liste Port ouverte montre quatre lignes STeaMi CMSIS-DAP, de /dev/ttyACM0 à /dev/ttyACM4, une ligne BBC micro:bit CMSIS-DAP sur /dev/ttyACM2, puis des lignes n/a pour les ports /dev/ttyS de l'ordinateur](/img/software/thonny/interpreteur.webp)
 
 La liste **Port** nomme chaque port par l'appareil et le nom système : la carte STeaMi y apparaît comme **STeaMi CMSIS-DAP @ /dev/ttyACM0**, du nom de son interface USB (voir [Interface USB](../../../reference/daplink/index.md)) :
 
@@ -99,7 +99,7 @@ Le même onglet s'ouvre aussi par **Exécuter › Configurer l'interpréteur…*
 
 ## La fenêtre de Thonny
 
-![La fenêtre de Thonny connectée à la carte : à gauche le panneau Fichiers, avec en haut le dossier de l'ordinateur et en bas l'appareil MicroPython, /flash, qui contient lib et boot.py ; au centre l'éditeur avec bonjour.py ; en bas la console, qui affiche la version de MicroPython et l'invite ; en bas à droite, la barre d'état MicroPython (générique) et le port de la carte](/img/software/thonny/fenetre.png)
+![La fenêtre de Thonny connectée à la carte : à gauche le panneau Fichiers, avec en haut le dossier de l'ordinateur et en bas l'appareil MicroPython, /flash, qui contient lib et boot.py ; au centre l'éditeur avec bonjour.py ; en bas la console, qui affiche la version de MicroPython et l'invite ; en bas à droite, la barre d'état MicroPython (générique) et le port de la carte](/img/software/thonny/fenetre.webp)
 
 | Zone                           | Rôle                                                                                                      |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -113,7 +113,7 @@ Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Le menu **Affich
 
 Le menu **Exécuter** regroupe les commandes qui agissent sur la carte :
 
-![Le menu Exécuter de Thonny : Configurer l'interpréteur, Exécuter le script courant (F5), des commandes de débogage grisées avec MicroPython, puis Arrêter/redémarrer l'interpréteur (Ctrl+F2), Interrompre l'exécution (Ctrl+C), Envoyer le symbole EOF / Redémarrer (Ctrl+D) et Déconnecter](/img/software/thonny/menu-executer.png)
+![Le menu Exécuter de Thonny : Configurer l'interpréteur, Exécuter le script courant (F5), des commandes de débogage grisées avec MicroPython, puis Arrêter/redémarrer l'interpréteur (Ctrl+F2), Interrompre l'exécution (Ctrl+C), Envoyer le symbole EOF / Redémarrer (Ctrl+D) et Déconnecter](/img/software/thonny/menu-executer.webp)
 
 | Commande                            | Raccourci | Effet sur la carte                                                                             |
 | ----------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
