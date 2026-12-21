@@ -12,12 +12,12 @@ Les programmes de cette page fonctionnent à l'identique sur les V1a, V1b et V1c
 
 ## Les blocs de la carte
 
-| Élément de la carte | Bloc                                    | Palette                         |
-| ------------------- | --------------------------------------- | ------------------------------- |
-| LED RGB             | **allumer la LED**, **éteindre la LED** | Affichage › STeaMi              |
-| boutons A, B, MENU  | **bouton … appuyé ?**                   | Entrées/Sorties › STeaMi        |
-| buzzer              | **jouer un son de … Hz pendant … ms**   | Entrées/Sorties › STeaMi        |
-| console             | **écrire dans la console**              | Communication › Connexion série |
+| Élément de la carte | Bloc                                                    | Palette                         |
+| ------------------- | ------------------------------------------------------- | ------------------------------- |
+| LED RGB             | **[LED] allumer la LED …**, **[LED] éteindre la LED …** | Affichage › STeaMi              |
+| boutons A, B, MENU  | **le bouton … est appuyé**                              | Entrées/Sorties › STeaMi        |
+| buzzer              | **[Buzzer STeaMi] jouer … Hz pendant … ms**             | Actionneurs › Musique           |
+| console             | **écrire dans la console**                              | Communication › Connexion série |
 
 Les blocs **si … alors** viennent de la palette Logique, **attendre** de Entrées/Sorties › Temps. Les quatre flèches du D-PAD se choisissent dans le même menu que A, B et MENU (voir [Entrées et sorties](./io/boutons.md)).
 
@@ -31,17 +31,17 @@ En allumant deux couleurs en même temps, on obtient du jaune (rouge + vert), du
 
 ## Lire les boutons
 
-**bouton … appuyé ?** est vrai tant que le bouton est enfoncé. Chaque bouton allume sa couleur quand il est appuyé, et l'éteint quand il est relâché.
+**le bouton … est appuyé** est vrai tant que le bouton est enfoncé. Chaque bouton allume sa couleur quand il est appuyé, et l'éteint quand il est relâché.
 
-<Blocs sample="io/lire-boutons" alt="Programme en blocs : répéter indéfiniment, si bouton A appuyé alors allumer la LED rouge sinon éteindre la LED rouge ; la même chose avec le bouton B et la LED verte, puis avec le bouton Menu et la LED bleue" />
+<Blocs sample="io/lire-boutons" alt="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors allumer la LED rouge sinon éteindre la LED rouge ; la même chose avec le bouton B et la LED verte, puis avec le bouton Menu et la LED bleue" />
 
 ## Jouer un son
 
-**jouer un son de … Hz pendant … ms** lance le son et passe aussitôt au bloc suivant ; le son s'arrête seul à la fin de sa durée. Tant que A est appuyé, le programme relance une note de 100 ms toutes les 100 ms : le son paraît continu, et il s'arrête au plus 100 ms après le relâchement.
+**[Buzzer STeaMi] jouer … Hz pendant … ms** lance le son et passe aussitôt au bloc suivant ; le son s'arrête seul à la fin de sa durée. Tant que A est appuyé, le programme relance une note de 100 ms toutes les 100 ms : le son paraît continu, et il s'arrête au plus 100 ms après le relâchement.
 
-<Blocs sample="io/jouer-son" alt="Programme en blocs : répéter indéfiniment, si bouton A appuyé alors jouer un son de 440 Hz pendant 100 ms, attendre 100 millisecondes" />
+<Blocs sample="io/jouer-son" alt="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors jouer 440 Hz pendant 100 ms, attendre 100 millisecondes" />
 
-Pour jouer une mélodie, enchaîner des blocs **jouer un son**, chacun suivi d'un bloc **attendre** de la même durée (voir [Buzzer](./io/buzzer.md)).
+Pour jouer une mélodie, enchaîner des blocs **[Buzzer STeaMi] jouer … Hz pendant … ms**, chacun suivi d'un bloc **attendre** de la même durée (voir [Buzzer](./io/buzzer.md)).
 
 ## Étapes suivantes
 

@@ -20,7 +20,7 @@ Un petit cadenas, au-dessus du bouton **Mode code**, le **verrouille** : l'édit
 
 ## Lire le MicroPython
 
-Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **dessiner le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../avance.md) explique ce texte ligne par ligne.
+Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **[Écran] afficher le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../avance.md) explique ce texte ligne par ligne.
 
 ## Du code aux blocs
 
@@ -38,7 +38,7 @@ print(t.read())
 
 Revenu en mode mixte, `import gc` devient un bloc **Code non traduit**. Les deux `print()` deviennent des blocs **écrire dans la console**, avec la température dans le second :
 
-![Le code traduit en blocs : Au démarrage, un bloc gris Code non traduit qui contient import gc, puis écrire dans la console gc.mem_free(), puis écrire dans la console température (°C)](/img/software/blocs/outils-non-traduit.png)
+![Le code traduit en blocs : Au démarrage, un bloc gris Code non traduit qui contient import gc, puis écrire dans la console gc.mem_free(), puis écrire dans la console [BME280] température](/img/software/blocs/outils-non-traduit.png)
 
 ## Télécharger le programme
 

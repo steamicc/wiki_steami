@@ -18,7 +18,7 @@ Sur cette page, comme dans toute la section, les onglets **Blocs** et **MicroPyt
 
 Le mode mixte (voir [Utiliser Vittascience](./outils/index.md#les-modes-blocs-mixte-et-code)) montre aussi le code à côté des blocs. Voici le [premier programme](./premier-essai.md), à lire dans ses deux onglets :
 
-<Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
+<Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Bonjour, afficher la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
 
 Son code a trois parties :
 
@@ -26,7 +26,7 @@ Son code a trois parties :
 2. **La préparation** : `steami_screen = Screen()` crée l'objet qui dessine, puis `steami_screen.begin()` allume l'écran. Le site ajoute ces lignes une seule fois, même si plusieurs blocs utilisent l'écran.
 3. **Le programme** : les blocs de **Au démarrage** s'exécutent une fois, puis ceux de **Répéter indéfiniment** dans une boucle `while True:`. Ici, **Au démarrage** est vide : le code passe directement à la boucle.
 
-Chaque bloc de la carte devient un appel de méthode : **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../micropython/ecran/index.md), [`Temperature`](../micropython/capteurs/environnement.md).
+Chaque bloc de la carte devient un appel de méthode : **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../micropython/ecran/index.md), [`Temperature`](../micropython/capteurs/environnement.md).
 
 ## Bloc par bloc
 
@@ -49,22 +49,22 @@ En Python, l'indentation, c'est-à-dire le décalage des lignes vers la droite, 
 
 ### Si … sinon
 
-<Blocs sample="io/lire-boutons" alt="Programme en blocs : répéter indéfiniment, si bouton A appuyé alors allumer la LED rouge sinon éteindre la LED rouge ; la même chose avec le bouton B et la LED verte, puis avec le bouton Menu et la LED bleue" />
+<Blocs sample="io/lire-boutons" alt="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors allumer la LED rouge sinon éteindre la LED rouge ; la même chose avec le bouton B et la LED verte, puis avec le bouton Menu et la LED bleue" />
 
 Le bloc **si … alors … sinon** devient `if …:` suivi des lignes à exécuter quand la condition est vraie, puis `else:` suivi des autres. Les choix d'un menu deviennent des valeurs du code : le bouton **A** devient le texte `'A'`, la LED **rouge** devient la constante `Led.RED`.
 
 ### Variable, nul et sortie de boucle
 
-<Blocs sample="io/attendre-un-appui" alt="Programme en blocs : au démarrage, écrire Appuyer sur un bouton (MENU pour finir) dans la console ; répéter indéfiniment, affecter à nom la valeur attendre l'appui sur un bouton (délai 10000 ms), si nom = nul alors écrire Aucun appui depuis 10 s : fin et quitter la boucle, écrire Bouton suivi du nom dans la console, si nom = MENU alors quitter la boucle" />
+<Blocs sample="io/attendre-un-appui" alt="Programme en blocs : au démarrage, écrire Appuyer sur un bouton (MENU pour finir) dans la console ; répéter indéfiniment, affecter à nom la valeur attendre un appui pendant 10000 ms et renvoyer le bouton, si nom = nul alors écrire Aucun appui depuis 10 s : fin et quitter la boucle, écrire Bouton suivi du nom dans la console, si nom = MENU alors quitter la boucle" />
 
 - **affecter à nom la valeur …** devient `nom = ...` : la variable garde le nom du bouton appuyé.
-- **nul** devient `None`, la valeur que donne **attendre l'appui sur un bouton** quand le délai passe sans appui.
+- **nul** devient `None`, la valeur que donne **attendre un appui pendant … ms et renvoyer le bouton** quand le délai passe sans appui.
 - **quitter la boucle** devient `break` : la boucle `while True:` s'arrête, et le programme avec elle.
 - **créer le texte** colle les morceaux avec `+`. `str(nom)` transforme la valeur en texte avant de la coller.
 
 ### Fonction et retour
 
-<Blocs sample="boussole/inclinee" alt="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, écrire Boussole prête dans la console ; répéter indéfiniment, si le bouton Menu a été appuyé, étalonner la boussole pendant 12 s et écrire le résultat dans la console, affecter à a_plat le cap de la boussole, affecter à compense le cap de la boussole compensé de l'inclinaison, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" />
+<Blocs sample="boussole/inclinee" alt="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, écrire Boussole prête dans la console ; répéter indéfiniment, si le bouton Menu a été appuyé, écrire la consigne dans la console puis, si calibrer la boussole pendant 12 s sans enregistrer a réussi, écrire Calibration terminée, sinon écrire qu'un axe n'a pas assez tourné ; affecter à a_plat le cap, affecter à compense le cap corrigé de l'inclinaison, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" />
 
 - Le bloc **définir** de la fonction `degres`, avec son paramètre `cap`, devient `def degres(cap):`, et le bloc **retour** devient `return`. Le programme appelle ensuite `degres(a_plat)` et `degres(compense)` : la même mise en forme sert pour les deux caps.
 - Le bloc **test … si vrai … si faux** tient sur une ligne : `'nan' if cap != cap else ...`.

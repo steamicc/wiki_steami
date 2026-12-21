@@ -23,22 +23,22 @@ Un bloc posé en dehors de ces deux blocs ne fait rien : il doit s'emboîter dan
 
 À gauche, la boîte à outils range les blocs par palettes : Affichage, Entrées/Sorties, Communication, Capteurs et Actionneurs pour la carte, puis Logique, Boucles, Math, Texte, Variables, Listes, Fonctions et Exceptions pour la programmation. Une flèche à droite d'une palette ouvre ses sous-catégories. Un clic sur une catégorie déplie ses blocs dans un volet, d'où ils se glissent sur l'espace de travail.
 
-![La palette Capteurs ouverte : (1) la catégorie Capteurs, (2) la sous-catégorie STeaMi, (3) le volet avec les blocs température, humidité relative, pression, distance, batterie, accélération, vitesse angulaire, champ magnétique, carte secouée et cap de la boussole](/img/software/blocs/outils-palette.png)
+![La palette Capteurs ouverte : (1) la catégorie Capteurs, (2) la sous-catégorie STeaMi, (3) le volet avec les blocs de la carte rangés par composant : Distance (VL53L1X : distance, objet à moins de … mm), puis Mouvement (ISM330DL : accélération, valeurs des 3 axes, force totale, orientation, position de la carte, carte secouée, chute libre)](/img/software/blocs/outils-palette.png)
 
 Les blocs propres à la carte sont dans les sous-catégories **STeaMi** (1 et 2 sur l'image). Les autres sous-catégories, comme Gaz ou Météo, servent aux modules Grove à brancher. La forme d'un bloc dit où il se place :
 
 - un bloc avec une encoche en haut et une languette en bas (**effacer l'écran**) est une instruction : il s'empile avec les autres ;
-- un bloc arrondi aux deux bouts (**température (°C)**) donne une valeur : il se glisse dans le trou d'un autre bloc.
+- un bloc arrondi aux deux bouts (**[VL53L1X] distance**) donne une valeur : il se glisse dans le trou d'un autre bloc.
 
 Les palettes propres à la carte et la page qui décrit leurs blocs :
 
 | Palette         | Ce qu'on y trouve                                                | Page                                                                         |
 | --------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../ecran/index.md), [Entrées et sorties](../io/leds.md)              |
-| Entrées/Sorties | boutons, buzzer, pads, version de la carte, temps, broches       | [Entrées et sorties](../io/index.md), [Reconnaître la carte](../carte.md)    |
+| Entrées/Sorties | boutons, pads, version de la carte, temps, broches               | [Entrées et sorties](../io/index.md), [Reconnaître la carte](../carte.md)    |
 | Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Communication](../communication/index.md), [Stockage](../stockage/index.md) |
 | Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Capteurs](../capteurs/index.md)                                             |
-| Actionneurs     | servomoteurs et relais à brancher                                | [Entrées et sorties](../io/broches.md)                                       |
+| Actionneurs     | buzzer de la carte (Musique), servomoteurs et relais à brancher  | [Buzzer](../io/buzzer.md), [Entrées et sorties](../io/broches.md)            |
 
 ## Rechercher un bloc
 
@@ -50,15 +50,15 @@ Le champ **Rechercher** (1), en haut de la boîte à outils, filtre les palettes
 
 Le programme du [premier essai](../premier-essai.md) s'assemble en trois étapes, dans **Répéter indéfiniment**.
 
-**1. Effacer et écrire un titre.** Glisser **effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **dessiner le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
+**1. Effacer et écrire un titre.** Glisser **[Écran] effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **[Écran] afficher le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
 
-![Étape 1 : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour](/img/software/blocs/construire-1.svg)
+![Étape 1 : répéter indéfiniment effacer l'écran, afficher le titre Bonjour en blanc](/img/software/blocs/construire-1.svg)
 
-**2. Afficher la température.** Ajouter **dessiner la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **température (°C)** (Capteurs › STeaMi) dans le trou de l'arrondi. Écrire « °C » dans le trou qui suit « en ». Les entrées **étiquette** et **couleur** restent vides : rien ne s'écrit au-dessus de la valeur, et elle garde la couleur par défaut. Finir par **actualiser l'écran**, sans quoi rien n'apparaît.
+**2. Afficher la température.** Ajouter **[Écran] afficher la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **[BME280] humidité** (Capteurs › STeaMi) dans le trou de l'arrondi, et choisir **température** dans son menu. Écrire « °C » dans l'entrée **unité**. L'entrée **nom** reste vide : rien ne s'écrit au-dessus de la valeur. La position reste au centre et la couleur, blanche. Finir par **[Écran] actualiser l'écran**, sans quoi rien n'apparaît.
 
-![Étape 2 : on ajoute dessiner la valeur arrondie de la température avec 1 décimale en °C, étiquette et couleur vides, puis actualiser l'écran](/img/software/blocs/construire-2.svg)
+![Étape 2 : on ajoute afficher la valeur arrondie de la température avec 1 décimale, unité °C, nom vide, position centre, couleur blanche, puis actualiser l'écran](/img/software/blocs/construire-2.svg)
 
-**3. Écrire dans la console et attendre.** Ajouter **écrire dans la console** (Communication › Connexion série) avec un second bloc **température (°C)**, puis **attendre 1 seconde(s)** (Entrées/Sorties › Temps).
+**3. Écrire dans la console et attendre.** Ajouter **écrire dans la console** (Communication › Connexion série) avec un second bloc **[BME280] température**, puis **attendre 1 seconde(s)** (Entrées/Sorties › Temps).
 
 ![Étape 3 : on ajoute écrire dans la console la température, puis attendre 1 seconde](/blocs/carte__premier-programme.svg)
 

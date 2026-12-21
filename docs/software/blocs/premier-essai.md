@@ -32,12 +32,12 @@ L'espace de travail contient déjà deux blocs verts : **Au démarrage**, exécu
 
 Le programme, bloc par bloc :
 
-<Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Bonjour, dessiner la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
+<Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Bonjour, afficher la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
 
-- **effacer l'écran** (Affichage › STeaMi) : repart d'un écran noir à chaque tour, sinon les chiffres se superposent ;
-- **dessiner le titre** et **dessiner la valeur** (Affichage › STeaMi) : le titre en haut, la valeur au centre avec son unité ;
-- **température (°C)** (Capteurs › STeaMi) et **arrondir … avec 1 décimale(s)** (Math › Arrondis) ;
-- **actualiser l'écran** : montre ce qui vient d'être dessiné ;
+- **[Écran] effacer l'écran** (Affichage › STeaMi) : repart d'un écran noir à chaque tour, sinon les chiffres se superposent ;
+- **[Écran] afficher le titre** et **[Écran] afficher la valeur** (Affichage › STeaMi) : le titre en haut, la valeur au centre avec son unité ;
+- **[BME280] température** (Capteurs › STeaMi : le bloc **[BME280] humidité**, avec **température** choisi dans son menu) et **arrondir … avec 1 décimale(s)** (Math › Arrondis) ;
+- **[Écran] actualiser l'écran** : montre ce qui vient d'être dessiné ;
 - **écrire dans la console** (Communication › Connexion série) ;
 - **attendre 1 seconde(s)** (Entrées/Sorties › Temps).
 

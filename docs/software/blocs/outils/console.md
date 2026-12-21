@@ -41,7 +41,7 @@ Elle défile toute seule pour montrer les dernières lignes.
 
 Le bloc **tracer le graphe** (Communication › Connexion série) envoie des valeurs nommées. Le bouton **Graphique** les dessine en courbes, une par nom, avec l'heure en abscisse. Exemple : ce programme envoie la température chaque seconde.
 
-![Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur température (°C), attendre 1 seconde](/img/software/blocs/communication-console.png)
+![Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur [BME280] température, attendre 1 seconde](/img/software/blocs/communication-console.png)
 
 Dans le simulateur, en déplaçant le curseur du capteur de température, la courbe suit :
 
