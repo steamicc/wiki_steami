@@ -7,9 +7,9 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Menu
 
-Le rang choisi commence à 1 :
+Le premier élément de la liste a le n° 0 : ici, le n° 1 sélectionne Afficher.
 
-<Blocs sample="ecran/menu" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Menu, dessiner le menu de la liste Mesurer, Afficher, Quitter avec le rang 2 choisi, actualiser l'écran" />
+<Blocs sample="ecran/menu" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre Menu, afficher le menu de la liste Mesurer, Afficher, Quitter avec l'élément n° 1 sélectionné, actualiser l'écran" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

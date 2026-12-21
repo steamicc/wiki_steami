@@ -9,7 +9,7 @@ Les blocs de widgets dessinent en un bloc un élément complet, placé pour l'é
 
 ## Mettre en page avec Screen
 
-Les blocs **dessiner le titre**, **dessiner la valeur**, **dessiner le sous-titre** et les widgets placent eux-mêmes le texte sur l'écran, sans coordonnées à calculer : le titre en haut, la valeur au centre, le sous-titre en bas. Ils s'adaptent à l'écran rond de la V1c comme à l'écran carré des V1a et V1b.
+Les blocs **[Écran] afficher le titre …**, **[Écran] afficher la valeur …**, **[Écran] afficher le sous-titre …** et les widgets placent eux-mêmes le texte sur l'écran, sans coordonnées à calculer : le titre en haut, la valeur au centre, le sous-titre en bas. Ils s'adaptent à l'écran rond de la V1c comme à l'écran carré des V1a et V1b.
 
 ## Les widgets
 

@@ -7,7 +7,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Graphe
 
-<Blocs sample="ecran/graphe" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Graphe, dessiner le graphique de la liste 10, 20, 15, 30, 25, 40 de 0 à 50, actualiser l'écran" />
+<Blocs sample="ecran/graphe" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre Graphe, afficher le graphique de la liste 10, 20, 15, 30, 25, 40 avec min 0 et max 50, actualiser l'écran" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

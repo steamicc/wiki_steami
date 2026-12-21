@@ -7,7 +7,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Les formes
 
-<Blocs sample="ecran/formes" alt="Programme en blocs : au démarrage, effacer l'écran, tracer un cercle en x 64 y 64 de rayon 40, tracer un rectangle en x 34 y 34 de largeur 60 et hauteur 60, tracer une ligne de (24, 64) à (104, 64), dessiner un triangle (64, 24), (29, 84), (99, 84) vide, actualiser l'écran" />
+<Blocs sample="ecran/formes" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner un cercle vide de centre x 64 y 64 et de rayon 40, dessiner un rectangle vide en x 34 y 34 de largeur 60 et hauteur 60, dessiner une ligne de (24, 64) à (104, 64), dessiner un triangle vide (64, 24), (29, 84), (99, 84), actualiser l'écran" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -22,4 +22,4 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-D'autres blocs tracent un arc et mettent un pixel à l'état allumé ou éteint.
+Le cercle, le rectangle et le triangle ont le choix **vide** ou **plein**. D'autres blocs dessinent un arc (**[Écran] dessiner un arc …**) et allument un pixel (**[Écran] allumer le pixel …**).

@@ -7,9 +7,9 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Visages
 
-Sept expressions : heureux, triste, surpris, endormi, en colère, amoureux et tête de mort, en taille normale ou compacte (pour laisser la place à un titre et un sous-titre).
+Le bloc **[Écran] afficher le visage …** a sept choix : content, triste, surpris, endormi, en colère, cœur et tête de mort, en taille **grand** ou **petit** (pour laisser la place à un titre et un sous-titre). **[Écran] afficher le dessin …** affiche un dessin de 8 × 8 pixels, qu'un clic sur le dessin modifie.
 
-<Blocs sample="ecran/visages" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner un visage heureux taille normale, actualiser l'écran" />
+<Blocs sample="ecran/visages" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le visage content en taille grand, actualiser l'écran" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

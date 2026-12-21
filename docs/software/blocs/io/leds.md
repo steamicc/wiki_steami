@@ -8,9 +8,9 @@ import TOCInline from '@theme/TOCInline';
 
 <TOCInline toc={toc} />
 
-<Blocs sample="io/led" alt="Programme en blocs : répéter indéfiniment allumer la LED bleue, attendre 500 millisecondes, éteindre la LED bleue, attendre 500 millisecondes" />
+<Blocs sample="io/led" alt="Programme en blocs : répéter indéfiniment, allumer la LED bleue, attendre 500 millisecondes, éteindre la LED bleue, attendre 500 millisecondes" />
 
-Le bloc **éteindre la LED** a aussi le choix **toutes couleurs**.
+Le bloc **[LED] allumer la LED …** a les choix **allumer**, **éteindre** et **inverser**, et une couleur : rouge, vert ou bleu. **[LED] éteindre toutes les LED** éteint les trois à la fois.
 
 ## Avec les broches
 
@@ -36,10 +36,10 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 
 **Matériel** : une carte.
 
-<Blocs sample="activites/led-blink" alt="Programme en blocs : deux fonctions, afficher qui efface l'écran, dessine le titre LED Allumée(s) et le sous-titre d'une ligne, et afficher_deux qui dessine le même titre et un sous-titre de deux lignes, puis actualise l'écran ; répéter indéfiniment, sept étapes écrites l'une après l'autre : afficher - LED Rouge, allumer la LED rouge, attendre 500 millisecondes, l'éteindre, attendre 500 millisecondes ; de même pour la verte et la bleue ; puis afficher_deux avec les paires rouge et verte, rouge et bleue, verte et bleue en allumant et éteignant les deux LED ; enfin afficher Toutes les LEDs avec les trois LED allumées puis éteintes" />
+<Blocs sample="activites/led-blink" alt="Programme en blocs : deux fonctions, afficher qui efface l'écran, affiche le titre LED Allumée(s) et le sous-titre d'une ligne, et afficher_deux qui affiche le même titre et un sous-titre de deux lignes, puis actualise l'écran ; répéter indéfiniment, sept étapes écrites l'une après l'autre : afficher - LED Rouge, allumer la LED rouge, attendre 500 millisecondes, l'éteindre, attendre 500 millisecondes ; de même pour la verte et la bleue ; puis afficher_deux avec les paires rouge et verte, rouge et bleue, verte et bleue en allumant et éteignant les deux LED ; enfin afficher Toutes les LEDs avec les trois LED allumées puis éteintes" />
 
 L'écran affiche « LED Allumée(s) » et, en dessous, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
 
-**Différences avec MicroPython** : les blocs n'ont pas de tableaux de couleurs : les sept étapes sont écrites l'une après l'autre. Le texte est placé par le bloc **sous-titre**, une ligne par couleur, au lieu d'être centré ligne par ligne. Il n'y a pas de bloc pour éteindre les LED à l'arrêt : après une interruption, la LED qui était allumée reste allumée. Voir [Faire clignoter les LED en MicroPython](/docs/software/micropython/io/leds#led-blink).
+**Différences avec MicroPython** : les blocs n'ont pas de tableaux de couleurs : les sept étapes sont écrites l'une après l'autre. Le texte est placé par le bloc **[Écran] afficher le sous-titre …**, une ligne par couleur, au lieu d'être centré ligne par ligne. Il n'y a pas de bloc pour éteindre les LED à l'arrêt : après une interruption, la LED qui était allumée reste allumée. Voir [Faire clignoter les LED en MicroPython](/docs/software/micropython/io/leds#led-blink).
 
 <a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur est sur la page [Servomoteur](/docs/software/blocs/activites/servomoteur#pwm-servo-sweep).

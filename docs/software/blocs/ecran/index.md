@@ -16,7 +16,7 @@ Sur cette page :
 
 ## Premier programme
 
-Les blocs qui dessinent (**tracer un cercle**, **dessiner le titre**…) préparent l'image en mémoire. **actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **afficher le texte**, **effacer l'écran**, **remplir l'écran**, **tracer une ligne** et **mettre le pixel**.
+Les blocs qui dessinent (**[Écran] dessiner un cercle …**, **[Écran] afficher le titre …**, **[Écran] afficher le texte …**…) préparent l'image en mémoire. **[Écran] actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **[Écran] effacer l'écran**, **[Écran] définir le fond en …**, **[Écran] contrôler le pixel …** et **[Écran] faire défiler le texte …**.
 
 ### Si l'écran ne démarre pas
 
@@ -24,12 +24,12 @@ Le code produit par les blocs démarre l'écran au début du programme (`steami_
 
 ### Si l'écran ne change pas
 
-- Il manque **actualiser l'écran** après les blocs qui dessinent.
-- Dans **Répéter indéfiniment**, il manque **effacer l'écran** en début de boucle : le nouveau dessin se superpose à l'ancien, et des chiffres se mélangent.
+- Il manque **[Écran] actualiser l'écran** après les blocs qui dessinent.
+- Dans **Répéter indéfiniment**, il manque **[Écran] effacer l'écran** en début de boucle : le nouveau dessin se superpose à l'ancien, et des chiffres se mélangent.
 
 ## Rafraîchir l'écran
 
-**actualiser l'écran** envoie toute l'image à l'écran, même si un seul point a changé. Dans **Répéter indéfiniment**, le plus simple est de refaire toute l'image à chaque tour : **effacer l'écran**, les blocs de dessin, puis **actualiser l'écran**, comme dans les programmes de cette catégorie.
+**[Écran] actualiser l'écran** envoie toute l'image à l'écran, même si un seul point a changé. Dans **Répéter indéfiniment**, le plus simple est de refaire toute l'image à chaque tour : **[Écran] effacer l'écran**, les blocs de dessin, puis **[Écran] actualiser l'écran**, comme dans les programmes de cette catégorie.
 
 ## Performances
 
