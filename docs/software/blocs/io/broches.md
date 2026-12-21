@@ -12,15 +12,15 @@ Les blocs de **Entrées/Sorties › Broches** lisent et écrivent les broches du
 
 ## Sortie numérique
 
-**écrire l'état HAUT (1) sur la broche numérique …** met la broche à 3,3 V, l'état BAS (0) à 0 V.
+**écrire l'état … sur la broche numérique …**, avec le bloc **HAUT (1)**, met la broche à 3,3 V ; avec **BAS (0)**, à 0 V.
 
 ## Entrée numérique
 
-**état de la broche numérique …** vaut 1 ou 0 selon la tension sur la broche.
+**état de la broche numérique …** vaut 1 ou 0 selon la tension sur la broche. Pour un bouton branché entre la broche et GND, **lire l'état de la broche … avec résistance de tirage** (P0 à P7, dans **Entrées/Sorties › STeaMi**) tire la broche vers le haut : elle vaut 1 au repos et 0 quand le bouton est appuyé. **lire l'impulsion (μs) de l'état … sur la broche …** mesure la durée d'une impulsion.
 
 ## Entrée analogique
 
-**lire la broche analogique …** donne une valeur de 0 à 4095, et **convertir … sur 12 bits en tension** la change en volts :
+**lire la broche analogique …** donne une valeur de 0 à 4095, et **convertir … sur 12 bits en tension** la change en volts (le choix **16** bits sert aux valeurs de 0 à 65535) :
 
 <Blocs sample="io/entree-analogique" alt="Programme en blocs : répéter indéfiniment, écrire dans la console convertir lire la broche analogique P0 sur 12 bits en tension, attendre 1 seconde" />
 

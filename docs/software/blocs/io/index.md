@@ -59,7 +59,7 @@ ancres: ['broches-du-connecteur-edge', 'sortie-numérique', 'entrée-numérique'
 | ----------------------------------------------- | ------------------------- |
 | 7 boutons : A, B, Menu et les quatre directions | Entrées/Sorties › STeaMi  |
 | LED rouge, verte et bleue                       | Affichage › STeaMi        |
-| Buzzer                                          | Entrées/Sorties › STeaMi  |
+| Buzzer                                          | Actionneurs › Musique     |
 | 4 pads : P24, P25, P28 et P29                   | Entrées/Sorties › STeaMi  |
 | Broches du connecteur edge : P0 à P16           | Entrées/Sorties › Broches |
 

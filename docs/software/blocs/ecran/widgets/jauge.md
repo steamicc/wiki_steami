@@ -7,7 +7,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Jauge
 
-<Blocs sample="ecran/jauge" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde" />
+<Blocs sample="ecran/jauge" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Humidité, afficher la jauge de l'humidité arrondie avec min 0 et max 100, actualiser l'écran, attendre 1 seconde" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

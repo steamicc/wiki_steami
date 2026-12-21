@@ -22,4 +22,6 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-Les blocs **largeur du texte** et **hauteur du texte** donnent la place que prend un texte, pour le centrer. **centre de l'écran** et **largeur de l'écran** donnent les dimensions de l'écran.
+Les blocs **[Écran] largeur du texte … (pixels)** et **[Écran] hauteur du texte … (pixels)** donnent la place que prend un texte, pour le centrer. **[Écran] centre (x, y)** donne le centre de l'écran, et **[Écran] largeur (pixels)** ses dimensions, avec les choix hauteur, rayon, caractères par ligne et x ou y du centre.
+
+D'autres blocs écrivent un texte : **[Écran] afficher le texte … position …** à une position nommée (centre, haut, bas droite…), **[Écran] afficher le texte … au pixel x … y …** en vrais pixels, et **[Écran] faire défiler le texte …** qui le fait défiler sur l'écran.
