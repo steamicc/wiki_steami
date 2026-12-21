@@ -18,7 +18,7 @@ Les programmes en blocs restent courts : la valeur de référence s'écrit dans 
 
 :::note Ce que les programmes modifient
 
-Les programmes en blocs de cette page n'écrivent rien sur la carte, sauf le dernier bloc de la [boussole](#boussole-enseignant) quand le choix **enregistrer sur la carte** y est fait.
+Les programmes en blocs de cette page n'écrivent rien sur la carte, sauf le dernier bloc de la [boussole](#boussole-enseignant) quand le choix **enregistrer dans la carte** y est fait.
 
 Les blocs des capteurs appliquent la calibration déjà enregistrée sur la carte (voir [Les calibrations des capteurs](../stockage/calibrations.md)). Une carte neuve n'en a aucune : les blocs donnent alors la mesure du capteur seul. Sur une carte déjà calibrée, la mesure est déjà corrigée, et l'écart trouvé est proche de zéro. Faire l'activité avec les élèves d'abord, enregistrer ensuite.
 
@@ -70,7 +70,7 @@ La moyenne réduit le bruit de mesure : la dispersion (l'écart-type) de N mesur
 
 Assembler le programme, le téléverser, poser la carte à plat, écran vers le haut, puis appuyer sur **A** sans toucher la carte. Le programme fait la moyenne de 50 mesures de l'axe z, en une seconde environ.
 
-<Blocs sample="activites/calibration-accelerometre" alt="Programme en blocs : au démarrage, reference vaut -1 et ecart 0 ; répéter indéfiniment, mesure reçoit l'accélération z ; si le bouton A a été appuyé, somme reçoit 0, répéter 50 fois ajouter à somme l'accélération z et attendre 20 millisecondes, puis ecart reçoit somme divisée par 50 moins reference ; effacer l'écran, dessiner le titre Axe z, dessiner la valeur mesure moins ecart arrondie à 2 décimales en g, actualiser l'écran, attendre 200 millisecondes" />
+<Blocs sample="activites/calibration-accelerometre" alt="Programme en blocs : au démarrage, reference vaut -1 et ecart 0 ; répéter indéfiniment, mesure reçoit l'accélération z ; si le bouton A a été appuyé, somme reçoit 0, répéter 50 fois ajouter à somme l'accélération z et attendre 20 millisecondes, puis ecart reçoit somme divisée par 50 moins reference ; effacer l'écran, afficher le titre Axe z, afficher la valeur mesure moins ecart arrondie à 2 décimales en g, actualiser l'écran, attendre 200 millisecondes" />
 
 ### Corriger la mesure {#accelerometre-corriger}
 
@@ -88,7 +88,7 @@ Avec la mesure de z écran vers le haut et celle écran vers le bas, deux points
 
 ### Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre. L'outil MicroPython `calibrate_accelerometer.py` le fait, carte à plat écran vers le haut, et le bloc **accélération x / y / z** applique ensuite la correction de lui-même : voir [Enregistrer la calibration de l'accéléromètre](../../micropython/activites/calibration.md#accelerometre-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre. L'outil MicroPython `calibrate_accelerometer.py` le fait, carte à plat écran vers le haut, et le bloc **[ISM330DL] accélération X / Y / Z** applique ensuite la correction de lui-même : voir [Enregistrer la calibration de l'accéléromètre](../../micropython/activites/calibration.md#accelerometre-enseignant).
 
 ## Température {#temperature}
 
@@ -104,7 +104,7 @@ Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre
 
 Téléverser le programme : l'écran affiche la température mesurée. Attendre qu'elle ne bouge plus, puis lire le thermomètre, écrire sa valeur dans le bloc **affecter à reference** (23,1 °C dans l'exemple) et téléverser de nouveau. Attendre que la mesure se stabilise encore, puis appuyer sur **A** : le programme fait la moyenne de 10 mesures, en 5 secondes.
 
-<Blocs sample="activites/calibration-temperature" alt="Programme en blocs : au démarrage, reference vaut 23.1 et ecart 0 ; répéter indéfiniment, mesure reçoit la température ; si le bouton A a été appuyé, somme reçoit 0, répéter 10 fois ajouter à somme la température et attendre 500 millisecondes, puis ecart reçoit somme divisée par 10 moins reference ; effacer l'écran, dessiner le titre Temperature, dessiner la valeur mesure moins ecart arrondie à 1 décimale en C, actualiser l'écran, attendre 1 seconde" />
+<Blocs sample="activites/calibration-temperature" alt="Programme en blocs : au démarrage, reference vaut 23.1 et ecart 0 ; répéter indéfiniment, mesure reçoit la température ; si le bouton A a été appuyé, somme reçoit 0, répéter 10 fois ajouter à somme la température et attendre 500 millisecondes, puis ecart reçoit somme divisée par 10 moins reference ; effacer l'écran, afficher le titre Temperature, afficher la valeur mesure moins ecart arrondie à 1 décimale en C, actualiser l'écran, attendre 1 seconde" />
 
 ### Corriger la température {#temperature-corriger}
 
@@ -124,7 +124,7 @@ Placer ensuite la carte et le thermomètre dans un lieu nettement plus chaud ou 
 
 ### Enregistrer la correction de la température {#temperature-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la correction de la température. Le programme MicroPython de l'enseignant le fait, après confirmation, et le bloc **température (°C)** applique ensuite la correction de lui-même : voir [Enregistrer la correction de la température](../../micropython/activites/calibration.md#temperature-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la correction de la température. Le programme MicroPython de l'enseignant le fait, après confirmation, et le bloc **[BME280] température** applique ensuite la correction de lui-même : voir [Enregistrer la correction de la température](../../micropython/activites/calibration.md#temperature-enseignant).
 
 ## Boussole {#boussole}
 
@@ -142,29 +142,29 @@ Le programme garde le minimum et le maximum du champ sur x et sur y, dans quatre
 
 Téléverser le programme, poser la carte à plat, appuyer sur **A** pour repartir de zéro, puis tourner lentement la carte à plat sur la table, sur au moins un tour complet. Le centre bouge pendant le premier tour, puis se stabilise.
 
-<Blocs sample="activites/calibration-boussole" alt="Programme en blocs : au démarrage, x_min et y_min valent 1000, x_max et y_max -1000 ; répéter indéfiniment, si le bouton A a été appuyé, les quatre variables reprennent ces valeurs ; x et y reçoivent le champ magnétique x et y ; si x est plus petit que x_min, x_min reçoit x, et de même pour x_max, y_min et y_max ; centre_x reçoit x_min plus x_max divisé par 2, centre_y de même ; effacer l'écran, dessiner le titre Centre x, dessiner la valeur centre_x arrondi en uT, dessiner le sous-titre y : centre_y arrondi uT, actualiser l'écran, attendre 100 millisecondes" />
+<Blocs sample="activites/calibration-boussole" alt="Programme en blocs : au démarrage, x_min et y_min valent 1000, x_max et y_max -1000 ; répéter indéfiniment, si le bouton A a été appuyé, les quatre variables reprennent ces valeurs ; x et y reçoivent le champ magnétique x et y ; si x est plus petit que x_min, x_min reçoit x, et de même pour x_max, y_min et y_max ; centre_x reçoit x_min plus x_max divisé par 2, centre_y de même ; effacer l'écran, afficher le titre Centre x, afficher la valeur centre_x arrondi en uT, afficher le sous-titre y : centre_y arrondi uT, actualiser l'écran, attendre 100 millisecondes" />
 
 ### Corriger le champ {#boussole-corriger}
 
-Le champ corrigé est la mesure moins le centre, sur chaque axe. C'est ce que fait le bloc **étalonner la boussole jusqu'au redémarrage** : pendant 12 secondes, il garde le minimum et le maximum de chaque axe, en déduit le centre, puis le retire à chaque mesure. Le bloc **cap de la boussole** utilise ensuite le champ corrigé.
+Le champ corrigé est la mesure moins le centre, sur chaque axe. C'est ce que fait le bloc **[LIS2MDL] calibrer (boussole) pendant … s et ne pas enregistrer** : pendant 12 secondes, il garde le minimum et le maximum de chaque axe, en déduit le centre, puis le retire à chaque mesure. Le bloc **[LIS2MDL] cap (°)** utilise ensuite le champ corrigé.
 
 ### Vérifier le cap {#boussole-verifier}
 
 Ce programme lance l'étalonnage au démarrage : pendant les 12 secondes où l'écran affiche « Tourner », tourner lentement la carte dans toutes les directions. Il dessine ensuite une rose des vents qui suit le cap. Pointer le haut de l'écran vers des directions connues, avec une boussole ou un plan de la salle : la rose doit les suivre.
 
-<Blocs sample="activites/calibration-verifier-cap" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner le titre Tourner, actualiser l'écran, étalonner la boussole jusqu'au redémarrage ; répéter indéfiniment, effacer l'écran, dessiner une boussole au cap de la boussole, actualiser l'écran, attendre 200 millisecondes" />
+<Blocs sample="activites/calibration-verifier-cap" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre Tourner, actualiser l'écran, calibrer la boussole pendant 12 s sans enregistrer ; répéter indéfiniment, effacer l'écran, afficher la boussole au cap (°), actualiser l'écran, attendre 200 millisecondes" />
 
 Le cap vise le nord magnétique, qui s'écarte du nord géographique de quelques degrés au plus en France métropolitaine (voir [Boussole](../capteurs/boussole.md#nord-géographique)).
 
 :::tip Au lycée
 
-Le demi-axe, (maximum − minimum) / 2, de chaque axe donne le rayon du cercle. Des demi-axes différents sur x et y montrent un cercle écrasé en ellipse, par des pièces métalliques de la carte : un facteur d'échelle par axe le corrige. Le bloc **étalonner la boussole** calcule aussi ces facteurs, sur les trois axes.
+Le demi-axe, (maximum − minimum) / 2, de chaque axe donne le rayon du cercle. Des demi-axes différents sur x et y montrent un cercle écrasé en ellipse, par des pièces métalliques de la carte : un facteur d'échelle par axe le corrige. Le bloc **[LIS2MDL] calibrer** calcule aussi ces facteurs, sur les trois axes.
 
 :::
 
 ### Enregistrer la calibration de la boussole {#boussole-enseignant}
 
-Pour l'enseignant : dans le programme précédent, choisir **enregistrer sur la carte** dans le bloc **étalonner la boussole**. La correction est alors écrite dans la zone de configuration de la carte et appliquée à chaque démarrage, sans refaire l'étalonnage (voir [Enregistrer la calibration](../capteurs/boussole.md#enregistrer-la-calibration)).
+Pour l'enseignant : dans le programme précédent, choisir **enregistrer dans la carte** dans le bloc **[LIS2MDL] calibrer**. La correction est alors écrite dans la zone de configuration de la carte et appliquée à chaque démarrage, sans refaire l'étalonnage (voir [Enregistrer la calibration](../capteurs/boussole.md#enregistrer-la-calibration)).
 
 ## Microphone {#microphone}
 
@@ -180,7 +180,7 @@ Pour l'enseignant : dans le programme précédent, choisir **enregistrer sur la 
 
 Jouer le son et lire le niveau du sonomètre, puis l'écrire dans le bloc **affecter à reference** (70 dB dans l'exemple) et téléverser le programme. Jouer de nouveau le même son, sans changer le volume, et appuyer sur **A** : le programme fait la moyenne de 25 mesures, en 5 secondes.
 
-<Blocs sample="activites/calibration-microphone" alt="Programme en blocs : au démarrage, reference vaut 70 et ecart 0 ; répéter indéfiniment, mesure reçoit le niveau sonore ; si le bouton A a été appuyé, somme reçoit 0, répéter 25 fois ajouter à somme le niveau sonore et attendre 200 millisecondes, puis ecart reçoit somme divisée par 25 moins reference ; effacer l'écran, dessiner le titre Son, dessiner la valeur mesure moins ecart arrondie en dB, actualiser l'écran, attendre 200 millisecondes" />
+<Blocs sample="activites/calibration-microphone" alt="Programme en blocs : au démarrage, reference vaut 70 et ecart 0 ; répéter indéfiniment, mesure reçoit le niveau sonore ; si le bouton A a été appuyé, somme reçoit 0, répéter 25 fois ajouter à somme le niveau sonore et attendre 200 millisecondes, puis ecart reçoit somme divisée par 25 moins reference ; effacer l'écran, afficher le titre Son, afficher la valeur mesure moins ecart arrondie en dB, actualiser l'écran, attendre 200 millisecondes" />
 
 ### Corriger le niveau {#microphone-corriger}
 
@@ -198,7 +198,7 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 ### Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outil MicroPython `calibrate_microphone.py` le fait, et le bloc **niveau sonore (dB SPL)** applique ensuite la correction de lui-même : voir [Enregistrer la calibration du microphone](../../micropython/activites/calibration.md#microphone-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outil MicroPython `calibrate_microphone.py` le fait, et le bloc **[IMP34DT05] niveau sonore (dB)** applique ensuite la correction de lui-même : voir [Enregistrer la calibration du microphone](../../micropython/activites/calibration.md#microphone-enseignant).
 
 ## Voir aussi
 

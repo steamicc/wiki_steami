@@ -39,7 +39,7 @@ Le détail est dans [Comment la carte est reconnue en MicroPython](../micropytho
 
 Ce programme écrit la révision dans la console et sur l'écran, puis dit si la carte mesure la distance :
 
-<Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, dessiner la version en titre, si la carte a la fonction distance, dessiner le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
+<Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, afficher la version en titre, si la carte a la fonction distance, afficher le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
 
 Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`, et l'écran montre :
 

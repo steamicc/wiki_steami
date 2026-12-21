@@ -26,7 +26,7 @@ Trois acteurs travaillent ensemble :
 
 Chaque bloc correspond à une ou deux lignes de MicroPython. Le site assemble ces lignes au fur et à mesure que les blocs sont posés : le mode mixte montre le résultat à côté des blocs (voir [Utiliser Vittascience](./index.md#les-modes-blocs-mixte-et-code)). Le programme envoyé à la carte est ce texte, et non les blocs : la carte ne connaît que MicroPython.
 
-Le code produit utilise la bibliothèque `steami`, déjà présente dans le firmware MicroPython de la carte. **dessiner le titre** devient `steami_screen.title(...)`, **température (°C)** devient `steami_temperature.read()`. Le détail est dans [Des blocs au code](../avance.md).
+Le code produit utilise la bibliothèque `steami`, déjà présente dans le firmware MicroPython de la carte. **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Le détail est dans [Des blocs au code](../avance.md).
 
 ## Du navigateur à la carte
 
