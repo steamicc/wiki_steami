@@ -2,8 +2,6 @@ from steami import Led
 from steami import Microphone
 from steami import Screen
 import utime
-from steami_screen import BLUE
-from steami_screen import GRAY
 
 steami_screen = Screen()
 steami_screen.begin()
@@ -14,9 +12,9 @@ def dessiner(allumee, claquements):
     steami_screen.clear()
     steami_screen.title('CLAQUEMENTS')
     if allumee:
-        steami_screen.value('ON', unit='', color=BLUE)
+        steami_screen.value('ON', unit='', color=(85, 85, 255))
     else:
-        steami_screen.value('OFF', unit='', color=GRAY)
+        steami_screen.value('OFF', unit='', color=(153, 153, 153))
     steami_screen.subtitle(*str('Nombre : ' + str(claquements) + '\n' + str(CONSIGNE)).split('\n'))
     steami_screen.show()
 

@@ -1,9 +1,6 @@
 from steami import Microphone
 from steami import Screen
 import utime
-from steami_screen import RED
-from steami_screen import YELLOW
-from steami_screen import GREEN
 
 steami_screen = Screen()
 steami_screen.begin()
@@ -11,10 +8,10 @@ steami_microphone = Microphone()
 
 def couleur(db):
     if db >= SEUIL_TRES_FORT_DB:
-        return RED
+        return (255, 85, 85)
     if db >= SEUIL_FORT_DB:
-        return YELLOW
-    return GREEN
+        return (255, 255, 85)
+    return (119, 255, 119)
 
 def dessiner(db, le_plus_fort):
     steami_screen.clear()

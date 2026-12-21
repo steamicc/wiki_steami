@@ -1,9 +1,5 @@
 from steami import Screen
 from steami import Buttons
-from steami_screen import RED
-from steami_screen import YELLOW
-from steami_screen import BLACK
-from steami_screen import WHITE
 import math
 import utime
 
@@ -47,7 +43,7 @@ def dans_cercle(px, py):
     return dx * dx + dy * dy <= RAYON * RAYON
 
 def trait(x0, y0, x1, y1):
-    steami_screen.triangle(steami_screen.u(x0), steami_screen.u(y0), steami_screen.u(x1), steami_screen.u(y1), steami_screen.u(x1), steami_screen.u(y1), color=RED, fill=False)
+    steami_screen.triangle(steami_screen.u(x0), steami_screen.u(y0), steami_screen.u(x1), steami_screen.u(y1), steami_screen.u(x1), steami_screen.u(y1), color=(255, 85, 85), fill=False)
 
 def dessiner_case(x, y, joueur):
     px = DECALAGE_X + x * CASE
@@ -58,24 +54,24 @@ def dessiner_case(x, y, joueur):
                 trait(px + d, py, px + (FIN + d), py + FIN)
                 trait(px + d, py + FIN, px + (FIN + d), py)
         elif joueur == ROND:
-            steami_screen.circle(steami_screen.u(px + CASE / 2), steami_screen.u(py + CASE / 2), steami_screen.u(5), color=YELLOW, fill=True)
-            steami_screen.circle(steami_screen.u(px + CASE / 2), steami_screen.u(py + CASE / 2), steami_screen.u(4), color=BLACK, fill=True)
+            steami_screen.circle(steami_screen.u(px + CASE / 2), steami_screen.u(py + CASE / 2), steami_screen.u(5), color=(255, 255, 85), fill=True)
+            steami_screen.circle(steami_screen.u(px + CASE / 2), steami_screen.u(py + CASE / 2), steami_screen.u(4), color=(0, 0, 0), fill=True)
 
 def dessiner_curseur(col):
     px = DECALAGE_X + col * CASE
-    steami_screen.rect(steami_screen.u(px), steami_screen.u(DECALAGE_Y - 2), steami_screen.u(CASE), steami_screen.u(1.1), color=WHITE, fill=True)
-    steami_screen.rect(steami_screen.u(px), steami_screen.u(BAS_PLATEAU + 1), steami_screen.u(CASE), steami_screen.u(1.1), color=WHITE, fill=True)
+    steami_screen.rect(steami_screen.u(px), steami_screen.u(DECALAGE_Y - 2), steami_screen.u(CASE), steami_screen.u(1.1), fill=True)
+    steami_screen.rect(steami_screen.u(px), steami_screen.u(BAS_PLATEAU + 1), steami_screen.u(CASE), steami_screen.u(1.1), fill=True)
 
 def dessiner_numeros():
     haut_chiffre = steami_screen.text_height()
     py = steami_screen.u(DECALAGE_Y - 3) - haut_chiffre
     for col in range(0, COLONNES, 1):
         px = steami_screen.u(MILIEU_X + col * CASE) - 4
-        steami_screen.text(str(col + 1), at=(px, py), color=WHITE)
+        steami_screen.text(str(col + 1), at=(px, py))
     px = steami_screen.u(DECALAGE_X - 2) - 8
     for ligne in range(0, LIGNES, 1):
         py = steami_screen.u(MILIEU_Y + ligne * CASE) - math.floor(haut_chiffre / 2)
-        steami_screen.text(str(ligne + 1), at=(px, py), color=WHITE)
+        steami_screen.text(str(ligne + 1), at=(px, py))
 
 def aligne(x, y, dx, dy, joueur):
     for i in range(0, 4, 1):
@@ -115,7 +111,7 @@ def partie():
     col_curseur = 0
     gagnant = 0
     while gagnant == 0:
-        steami_screen.rect(steami_screen.u(0), steami_screen.u(0), steami_screen.u(128), steami_screen.u(128), color=BLACK, fill=True)
+        steami_screen.rect(steami_screen.u(0), steami_screen.u(0), steami_screen.u(128), steami_screen.u(128), color=(0, 0, 0), fill=True)
         dessiner_numeros()
         place = 0
         for jeton in plateau:
