@@ -10,7 +10,7 @@ L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dép
 
 ## Chercher et essayer
 
-![L'onglet Exemples avec 7 pastilles : 1 la recherche « thermomètre », 2 l'exemple choisi, Afficher un thermomètre très lisible, 3 le bouton Ouvrir dans un nouveau projet, 4 le choix Simulateur ou Carte, 5 le bouton Essayer, 6 le code en lecture seule, 7 le bouton Fermer l'aperçu](/img/software/steami-python/exemples.png)
+![L'onglet Exemples avec 7 pastilles : 1 la recherche « thermomètre », 2 l'exemple choisi, Afficher un thermomètre très lisible, 3 le bouton Ouvrir dans un nouveau projet, 4 le choix Simulateur ou Carte, 5 le bouton Essayer, 6 le code en lecture seule, 7 le bouton Fermer l'aperçu](/img/software/steami-python/exemples.webp)
 
 1. **Chercher** un mot (1) : le nom d'un capteur, d'un jeu, d'un composant. Les accents et les majuscules ne comptent pas. Avec plusieurs mots, seuls les exemples qui les contiennent tous restent.
 2. Cliquer sur un exemple (2). Son **aperçu** remplace le code du projet à l'écran, sans le modifier : ce que fait le programme, le matériel nécessaire, une page pour aller plus loin, et le code en lecture seule (6).

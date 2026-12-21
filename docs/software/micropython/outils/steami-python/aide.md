@@ -20,7 +20,7 @@ Sur cette page :
 
 Une liste de noms s'ouvre après un point, ou après deux lettres. Les plus utiles viennent en premier, et une phrase explique le nom choisi.
 
-![Le code « capteur. » et la liste ouverte dessous : read() est choisi, avec la phrase « Donne la distance en millimètres, ou -1 sans objet en vue », puis error(), cm(), begin(), chip(), is_available() et status()](/img/software/steami-python/completion.png)
+![Le code « capteur. » et la liste ouverte dessous : read() est choisi, avec la phrase « Donne la distance en millimètres, ou -1 sans objet en vue », puis error(), cm(), begin(), chip(), is_available() et status()](/img/software/steami-python/completion.webp)
 
 | Touche                 | Effet                           |
 | ---------------------- | ------------------------------- |
@@ -41,7 +41,7 @@ Quand l'éditeur ne reconnaît pas l'objet, par exemple le paramètre d'une fonc
 
 La liste propose aussi des noms que le programme n'a pas encore importés, avec leur module écrit en gris à droite. Choisir un de ces noms ajoute l'import en haut du programme ; Ctrl+Z retire les deux d'un coup.
 
-![Le code « ecran = Scr » et la liste ouverte dessous : Screen(), avec le module steami à droite et la phrase « Affiche du texte, des mesures et des dessins »](/img/software/steami-python/imports.png)
+![Le code « ecran = Scr » et la liste ouverte dessous : Screen(), avec le module steami à droite et la phrase « Affiche du texte, des mesures et des dessins »](/img/software/steami-python/imports.webp)
 
 Les noms des autres fichiers du projet sont proposés de la même façon : si `robot.py` contient la classe `Robot`, la choisir ajoute `from robot import Robot`.
 
@@ -49,13 +49,13 @@ Les noms des autres fichiers du projet sont proposés de la même façon : si `r
 
 Entre les parenthèses d'une fonction connue, une bulle rappelle ses paramètres. Celui qui est en train d'être écrit est en gras. Un paramètre suivi de `=` a déjà une valeur : il peut être omis. Une fois les paramètres obligatoires écrits, la liste propose les autres par leur nom, par exemple `color=` avec la mention « Facultatif : GRAY par défaut. »
 
-![Le code « ecran.text("Bonjour", » et la bulle dessous : text(text, at='CENTER', color=WHITE, scale=1), avec at en gras, et la phrase « Écrit un texte au centre, ou vers un bord »](/img/software/steami-python/parametres.png)
+![Le code « ecran.text("Bonjour", » et la bulle dessous : text(text, at='CENTER', color=WHITE, scale=1), avec at en gras, et la phrase « Écrit un texte au centre, ou vers un bord »](/img/software/steami-python/parametres.webp)
 
 ## Les valeurs attendues
 
 Quand une fonction attend une valeur parmi quelques-unes, la liste s'ouvre seule et les propose :
 
-![Le code « ecran.title("Bonjour", color= » et la liste ouverte dessous : RED est choisi, avec la mention « Rouge », puis GREEN, BLUE, YELLOW, WHITE, LIGHT, GRAY, DARK et BLACK, chacune avec le module steami_screen à droite](/img/software/steami-python/valeurs.png)
+![Le code « ecran.title("Bonjour", color= » et la liste ouverte dessous : RED est choisi, avec la mention « Rouge », puis GREEN, BLUE, YELLOW, WHITE, LIGHT, GRAY, DARK et BLACK, chacune avec le module steami_screen à droite](/img/software/steami-python/valeurs.webp)
 
 | Code                      | Valeurs proposées                        |
 | ------------------------- | ---------------------------------------- |
@@ -76,23 +76,23 @@ Laisser la souris sur un nom du programme affiche ses paramètres et ce qu'il fa
 
 Sur une variable, la bulle dit ce qu'elle contient : « Nombre entier » pour `mesure = capteur.read()`, « Liste de textes » pour `noms = ["Ana", "Leo"]`.
 
-![La souris sur title, dans ecran.title("Temperature") : une bulle affiche title(text, color=GRAY), « Écrit un titre en haut », et le lien Voir dans la référence](/img/software/steami-python/survol.png)
+![La souris sur title, dans ecran.title("Temperature") : une bulle affiche title(text, color=GRAY), « Écrit un titre en haut », et le lien Voir dans la référence](/img/software/steami-python/survol.webp)
 
 ## L'onglet Référence
 
 L'onglet **Référence**, dans le panneau de gauche, range les fonctions par usage : écran, boutons, LED et son, capteurs, radio et fichiers, temps, modules Jacdac, bases de Python.
 
-<img src="/img/software/steami-python/reference.png" alt="L'onglet Référence : le champ « Que doit faire la carte ? », puis les groupes Écran, Boutons, LED et son, et Capteurs, avec leurs fiches" width="232" />
+<img src="/img/software/steami-python/reference.webp" alt="L'onglet Référence : le champ « Que doit faire la carte ? », puis les groupes Écran, Boutons, LED et son, et Capteurs, avec leurs fiches" width="232" />
 
 Cliquer sur une ligne ouvre sa **fiche** : les fonctions, leurs paramètres, une phrase pour chacune et un lien vers la page du wiki. **En savoir plus** et **Autres fonctions** déplient le reste.
 
-<img src="/img/software/steami-python/reference-fiche.png" alt="La fiche Distance : le lien Toutes les fonctions, les fonctions read() et cm() avec un bouton Insérer chacune, et un lien vers la page Distance du wiki STeaMi" width="232" />
+<img src="/img/software/steami-python/reference-fiche.webp" alt="La fiche Distance : le lien Toutes les fonctions, les fonctions read() et cm() avec un bouton Insérer chacune, et un lien vers la page Distance du wiki STeaMi" width="232" />
 
 La mention **V1a et V1b** signale un composant absent de la V1c (voir [Révisions de la carte](../../../../hardware/revisions.md)).
 
 ## Chercher et insérer une ligne
 
-![La recherche « distance » et son résultat inséré, avec 4 pastilles : 1 le champ de recherche, 2 le bouton Insérer de read(), 3 le message « Ligne ajoutée au curseur. Ajouté aussi : l'import de Distance et la ligne distance = Distance() », 4 le bouton Annuler ; dans le code, les trois lignes changées sont surlignées](/img/software/steami-python/insertion.png)
+![La recherche « distance » et son résultat inséré, avec 4 pastilles : 1 le champ de recherche, 2 le bouton Insérer de read(), 3 le message « Ligne ajoutée au curseur. Ajouté aussi : l'import de Distance et la ligne distance = Distance() », 4 le bouton Annuler ; dans le code, les trois lignes changées sont surlignées](/img/software/steami-python/insertion.webp)
 
 1. Dans le code, placer le curseur là où la ligne doit aller.
 2. Écrire dans le champ **Que doit faire la carte ?** (1) un verbe, un capteur ou le nom d'une fonction : « allumer », « distance », « title ». Les accents ne comptent pas.

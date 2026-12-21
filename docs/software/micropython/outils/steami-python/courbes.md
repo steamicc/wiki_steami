@@ -53,7 +53,7 @@ Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/
 
 ## Lire et exporter
 
-![L'onglet Courbes : à droite des onglets, les durées 10 s, 30 s, 1 min et Tout, puis les icônes Pause, Télécharger, Effacer et Agrandir ; un graphique temp avec une courbe, et un graphique accel avec les courbes x, y et z, chacune avec sa dernière valeur](/img/software/steami-python/courbes.png)
+![L'onglet Courbes : à droite des onglets, les durées 10 s, 30 s, 1 min et Tout, puis les icônes Pause, Télécharger, Effacer et Agrandir ; un graphique temp avec une courbe, et un graphique accel avec les courbes x, y et z, chacune avec sa dernière valeur](/img/software/steami-python/courbes.webp)
 
 Les outils sont à droite des onglets, dans cet ordre :
 

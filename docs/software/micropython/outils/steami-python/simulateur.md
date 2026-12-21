@@ -61,7 +61,7 @@ Le programme de la serre écrit aussi la température avec `print()` : l'éditeu
 1. Relancer le programme et ouvrir l'onglet **Courbes**, sous le code.
 2. Choisir **10 s**, puis faire monter et descendre lentement le curseur **Température**.
 
-![Le programme de la serre dans le simulateur : la courbe temp monte de 21,5 à 29 °C, descend à 17 °C puis remonte à 26,5 °C, en suivant le curseur ; la carte affiche 26.5 C et sa LED est rouge](/img/software/steami-python/simulateur-courbe.png)
+![Le programme de la serre dans le simulateur : la courbe temp monte de 21,5 à 29 °C, descend à 17 °C puis remonte à 26,5 °C, en suivant le curseur ; la carte affiche 26.5 C et sa LED est rouge](/img/software/steami-python/simulateur-courbe.webp)
 
 La courbe montre à quel moment le seuil est franchi. Elle s'enregistre pour un tableur : voir [Les courbes](./courbes.md#lire-et-exporter).
 
@@ -118,7 +118,7 @@ L'[analyseur logique](./analyseur.md) montre si une broche vaut 0 ou 1 au fil du
 3. Sur la carte dessinée, tenir **A** environ une demi-seconde, le relâcher, puis appuyer brièvement sur **B**.
 4. Mesurer l'appui sur A : cliquer sur la ligne de P5 au début de l'appui, puis Maj+clic à la fin. La durée s'affiche en dessous.
 
-![L'onglet Analyseur logique dans le simulateur : la ligne de P5, le bouton A, reste en bas pendant 625 ms entre les repères A et B, puis remonte ; celle de P11, le bouton B, descend un peu plus tard pendant environ 300 ms](/img/software/steami-python/simulateur-analyseur.png)
+![L'onglet Analyseur logique dans le simulateur : la ligne de P5, le bouton A, reste en bas pendant 625 ms entre les repères A et B, puis remonte ; celle de P11, le bouton B, descend un peu plus tard pendant environ 300 ms](/img/software/steami-python/simulateur-analyseur.webp)
 
 La ligne est en bas pendant l'appui : la broche vaut 1 au repos et 0 quand le bouton est appuyé.
 
@@ -206,7 +206,7 @@ while True:
 3. Monter **Bruit** au-dessus de 70 dB : la LED devient bleue, car le bruit passe en premier dans le programme. Le redescendre : elle redevient rouge.
 4. Cliquer sur **Taper dans les mains** : la LED passe un court instant en bleu.
 
-![Le programme d'alarme dans le simulateur : la console affiche distance: 150 à chaque tour, la LED de la carte dessinée est rouge, et les curseurs Distance à 150 mm, Bruit à 40 dB et Fréquence du son à 440 Hz sont en tête, au-dessus du bouton Taper dans les mains](/img/software/steami-python/simulateur-capteurs.png)
+![Le programme d'alarme dans le simulateur : la console affiche distance: 150 à chaque tour, la LED de la carte dessinée est rouge, et les curseurs Distance à 150 mm, Bruit à 40 dB et Fréquence du son à 440 Hz sont en tête, au-dessus du bouton Taper dans les mains](/img/software/steami-python/simulateur-capteurs.webp)
 
 Au bout du curseur, à 2000 mm, il n'y a « rien devant » : `distance.read()` renvoie −1. C'est pourquoi le programme vérifie `0 <= d`.
 
@@ -239,7 +239,7 @@ while True:
 3. Faire glisser **Tension de P2** : la ligne de P10 suit, de 0 % à 0 V jusqu'à 100 % à 3,3 V. La console écrit la valeur lue, de 0 à 65535.
 4. Cliquer de nouveau sur **P1 relié à GND** : l'interrupteur s'ouvre et la ligne revient à 0 %.
 
-![Le bloc Broches utilisées par ce programme pendant le variateur : le curseur Tension de P2 à 2,48 V, le bouton P1 relié à GND enfoncé et la ligne P10 : PWM 1 kHz, 75 %](/img/software/steami-python/simulateur-broches.png)
+![Le bloc Broches utilisées par ce programme pendant le variateur : le curseur Tension de P2 à 2,48 V, le bouton P1 relié à GND enfoncé et la ligne P10 : PWM 1 kHz, 75 %](/img/software/steami-python/simulateur-broches.webp)
 
 Le bloc n'apparaît que si le programme utilise des broches du connecteur :
 
@@ -278,7 +278,7 @@ print("fini")
 3. Quand la console affiche `fini`, cliquer sur **Télécharger** pour enregistrer le fichier sur l'ordinateur, puis l'ouvrir dans un tableur.
 4. Relancer le programme : les nouvelles lignes s'ajoutent après les premières, comme sur la carte. **Effacer** vide le fichier.
 
-![Les blocs Fichier du disque USB et Zone de configuration après le relevé : SERRE.CSV, 91 octets, ses dernières lignes de 3;21.5 à 9;24.5, les boutons Télécharger et Effacer, puis la zone de configuration, qui contient le code de révision 131](/img/software/steami-python/simulateur-stockage.png)
+![Les blocs Fichier du disque USB et Zone de configuration après le relevé : SERRE.CSV, 91 octets, ses dernières lignes de 3;21.5 à 9;24.5, les boutons Télécharger et Effacer, puis la zone de configuration, qui contient le code de révision 131](/img/software/steami-python/simulateur-stockage.webp)
 
 Ces blocs apparaissent dès que le programme utilise le fichier ou la zone de configuration. **Télécharger** et **Effacer** restent grisés tant que le fichier est vide.
 
@@ -334,13 +334,13 @@ En [mode Présentation](./index.md#montrer-la-carte-sur-lécran), le simulateur 
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 
-![Un programme qui utilise la radio, arrêté dans le simulateur : le message « Ligne 3 : la radio n'existe pas dans le simulateur. Le programme est juste, mais il lui faut une vraie carte », avec les boutons Voir la ligne 3 de main.py et Essayer sur la carte](/img/software/steami-python/simulateur-absent.png)
+![Un programme qui utilise la radio, arrêté dans le simulateur : le message « Ligne 3 : la radio n'existe pas dans le simulateur. Le programme est juste, mais il lui faut une vraie carte », avec les boutons Voir la ligne 3 de main.py et Essayer sur la carte](/img/software/steami-python/simulateur-absent.webp)
 
 **Essayer sur la carte** lance alors le même programme sur la carte branchée.
 
 ## Repères sur la carte simulée
 
-<img src="/img/software/steami-python/simulateur.png" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec tous les autres curseurs et les boutons Retourner, Brancher l'USB, Tourner dans tous les sens, Secouer, Faire tomber et Taper dans les mains" width="373" />
+<img src="/img/software/steami-python/simulateur.webp" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec tous les autres curseurs et les boutons Retourner, Brancher l'USB, Tourner dans tous les sens, Secouer, Faire tomber et Taper dans les mains" width="373" />
 
 | N°  | Élément             | À quoi il sert                                                                    |
 | --- | ------------------- | --------------------------------------------------------------------------------- |

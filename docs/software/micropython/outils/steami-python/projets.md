@@ -26,7 +26,7 @@ Enregistrer le projet dans un fichier avec **Enregistrer**, ou créer un lien av
 
 ## Les fichiers du projet
 
-![Le panneau Fichiers : le projet contient main.py, capteurs.py et reglages.json ; capteurs.py est ouvert dans le code, et son menu « … » propose Renommer et Supprimer](/img/software/steami-python/fichiers.png)
+![Le panneau Fichiers : le projet contient main.py, capteurs.py et reglages.json ; capteurs.py est ouvert dans le code, et son menu « … » propose Renommer et Supprimer](/img/software/steami-python/fichiers.webp)
 
 Dans l'onglet **Fichiers** :
 
@@ -53,7 +53,7 @@ Le fichier porte le nom du projet : mieux vaut en donner un clair avant, d'un cl
 
 **Ouvrir** montre les projets gardés par ce navigateur, du plus récent au plus ancien :
 
-![La fenêtre Ouvrir un projet : la liste des projets du navigateur (Station météo, affiché, Code Morse et Boussole), chacun avec un bouton Supprimer, puis le bouton Ouvrir un fichier et son aide](/img/software/steami-python/ouvrir.png)
+![La fenêtre Ouvrir un projet : la liste des projets du navigateur (Station météo, affiché, Code Morse et Boussole), chacun avec un bouton Supprimer, puis le bouton Ouvrir un fichier et son aide](/img/software/steami-python/ouvrir.webp)
 
 **Ouvrir un fichier…** lit un fichier de l'ordinateur :
 
@@ -71,7 +71,7 @@ Le fichier porte le nom du projet : mieux vaut en donner un clair avant, d'un cl
 2. Cliquer sur **Copier**.
 3. Coller le lien dans un message, un document ou l'espace numérique de travail. Il est assez court pour être recopié à la main, en respectant les majuscules et les minuscules.
 
-![La fenêtre Partager « Station météo » après la création du lien : le champ Lien de la copie et le bouton Copier, le rappel que la copie est figée, le lien Partage et données, puis les boutons Supprimer cette copie et Fermer](/img/software/steami-python/partager.png)
+![La fenêtre Partager « Station météo » après la création du lien : le champ Lien de la copie et le bouton Copier, le rappel que la copie est figée, le lien Partage et données, puis les boutons Supprimer cette copie et Fermer](/img/software/steami-python/partager.webp)
 
 Le lien ouvre une **copie du projet, figée** au moment où il est créé. La personne qui l'ouvre reçoit son propre projet, dont le nom finit par « (partagé) » : ses modifications ne changent pas l'original, et les modifications faites ensuite dans l'original ne lui parviennent pas. Pour les transmettre, créer un nouveau lien.
 
@@ -85,7 +85,7 @@ La copie est gardée au moins un an après sa création ou sa dernière ouvertur
 
 **Partager le lien** montre aussi les copies déjà créées pour le projet, avec leur date. **Copier le lien** redonne le lien d'une copie ; **Supprimer** l'efface du service, et son lien ne s'ouvre plus.
 
-![La fenêtre Partager « Station météo » d'un projet déjà partagé : les explications sur la copie, puis la liste Copies déjà créées pour ce projet, avec une copie datée et ses boutons Copier le lien et Supprimer, et le bouton Créer le lien](/img/software/steami-python/partager-copies.png)
+![La fenêtre Partager « Station météo » d'un projet déjà partagé : les explications sur la copie, puis la liste Copies déjà créées pour ce projet, avec une copie datée et ses boutons Copier le lien et Supprimer, et le bouton Créer le lien](/img/software/steami-python/partager-copies.webp)
 
 Cette liste est gardée **dans le navigateur qui a créé les liens**. Deux conséquences :
 

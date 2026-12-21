@@ -21,7 +21,7 @@ Cette page concerne la vraie carte. Pour lancer un programme sans elle, voir [Le
 3. Cliquer sur l'état de la carte, en haut à droite, puis sur **Connecter la carte**. **Essayer** la connecte aussi quand **Carte** est choisi à sa gauche.
 4. Dans la fenêtre du navigateur, choisir la carte, puis cliquer sur **Connexion** (voir [la capture du premier essai](../../premier-essai.md)).
 
-![Le haut de la page : un clic sur l'état « Carte non connectée » ouvre une boîte avec le bouton Connecter la carte](/img/software/steami-python/connexion.png)
+![Le haut de la page : un clic sur l'état « Carte non connectée » ouvre une boîte avec le bouton Connecter la carte](/img/software/steami-python/connexion.webp)
 
 L'état passe à **Carte connectée**, et **Essayer** lance désormais les programmes sur la carte. Dans la même boîte, **Déconnecter** libère la carte pour un autre outil.
 
@@ -58,7 +58,7 @@ Elle reste ensuite sur la carte : les essais suivants démarrent sans attendre. 
 
 Les fichiers de la carte qui ne font pas partie du projet ne sont pas touchés. Quand l'envoi remplacerait un fichier que ce projet n'a pas lui-même envoyé, l'éditeur demande quoi faire :
 
-![La fenêtre Remplacer des fichiers de la carte : la carte contient déjà un fichier main.py différent de celui du projet ; boutons Télécharger d'abord, Annuler, Remplacer et envoyer](/img/software/steami-python/remplacer.png)
+![La fenêtre Remplacer des fichiers de la carte : la carte contient déjà un fichier main.py différent de celui du projet ; boutons Télécharger d'abord, Annuler, Remplacer et envoyer](/img/software/steami-python/remplacer.webp)
 
 **Télécharger d'abord** enregistre sur l'ordinateur les fichiers qui vont être remplacés. C'est le bon choix avec une carte partagée : le programme présent est peut-être celui d'un autre groupe.
 
@@ -68,7 +68,7 @@ Ne pas débrancher la carte pendant l'envoi. Si cela arrive, la rebrancher et en
 
 Quand la carte n'a pas MicroPython, ou une version plus ancienne que celle de l'éditeur, **Essayer** et **Envoyer** proposent de l'installer :
 
-![La fenêtre Installer MicroPython : la carte ne semble pas avoir MicroPython, l'installation dure moins d'une minute, elle efface tout ce que contient la carte ; boutons Annuler et Installer MicroPython](/img/software/steami-python/installation.png)
+![La fenêtre Installer MicroPython : la carte ne semble pas avoir MicroPython, l'installation dure moins d'une minute, elle efface tout ce que contient la carte ; boutons Annuler et Installer MicroPython](/img/software/steami-python/installation.webp)
 
 L'installation dure moins d'une minute, sans débrancher la carte ni fermer la page. **Elle efface les fichiers de la carte.**
 
@@ -83,7 +83,7 @@ Le bouton indique la version installée, celle que suit l'éditeur. Une ligne so
 
 La section **Sur la carte · /flash**, sous les fichiers du projet, montre ce que la carte garde. Cliquer sur **Lire les fichiers** : la lecture arrête le programme en cours.
 
-<img src="/img/software/steami-python/fichiers-carte.png" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, leur taille, et pour chacun un menu « … » qui propose Télécharger et Supprimer ; en bas, le bouton Tout télécharger" width="218" />
+<img src="/img/software/steami-python/fichiers-carte.webp" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, leur taille, et pour chacun un menu « … » qui propose Télécharger et Supprimer ; en bas, le bouton Tout télécharger" width="218" />
 
 | Action                           | Ce qu'elle fait                                                                     |
 | -------------------------------- | ----------------------------------------------------------------------------------- |
