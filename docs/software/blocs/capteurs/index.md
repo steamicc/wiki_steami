@@ -6,7 +6,7 @@ description: Les blocs des capteurs de la carte STeaMi, rangés par fonction.
 
 # Capteurs en blocs
 
-Les blocs des capteurs de la carte sont dans **Capteurs › STeaMi**. Chacun donne une mesure, à brancher dans un autre bloc : **dessiner la valeur**, **écrire dans la console**, une condition **si**, un calcul.
+Les blocs des capteurs de la carte sont dans **Capteurs › STeaMi**. Chacun donne une mesure, à brancher dans un autre bloc : **[Écran] afficher la valeur**, **écrire dans la console**, une condition **si**, un calcul.
 
 ## Avant de commencer
 
@@ -14,11 +14,11 @@ Une mesure est lue au moment où le bloc s'exécute. Pour suivre une mesure qui 
 
 ## Quel composant répond selon la release
 
-Les blocs ne nomment pas les composants : le même bloc **température (°C)** lit le bon capteur sur une V1a, une V1b ou une V1c. Le tableau des composants de chaque révision est dans [Capteurs en MicroPython](../../micropython/capteurs/index.md#quel-composant-répond-selon-la-release).
+Les blocs portent le nom du composant de la carte pour laquelle l'éditeur est ouvert, par exemple **[BME280] humidité** pour une V1c et **[WSEN_HIDS] humidité** pour une V1a ou une V1b (voir [Quel composant pour quelle fonction](../carte.md#quel-composant-pour-quelle-fonction)). Le programme, lui, lit le bon capteur sur les trois révisions. Le tableau des composants de chaque révision est dans [Capteurs en MicroPython](../../micropython/capteurs/index.md#quel-composant-répond-selon-la-release).
 
 ### Reconnaître la carte
 
-Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b. Sur une V1c, ses blocs renvoient 0 : voir [Reconnaître la carte](../carte.md).
+Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b : ses blocs n'apparaissent que dans l'éditeur ouvert pour ces révisions. Lancés sur une V1c, ils renvoient 0 : voir [Reconnaître la carte](../carte.md).
 
 ## Les pages par fonction
 
@@ -26,11 +26,11 @@ Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b.
 | ----------------------------------------------------- | ------------------------------------------------------------------------ |
 | [Mouvement](./mouvement.md)                           | accélération, vitesse angulaire, orientation, carte secouée, chute libre |
 | [Boussole](./boussole.md)                             | cap, direction, champ magnétique, étalonnage                             |
-| [Distance](./distance.md)                             | distance, proximité, objet proche                                        |
+| [Distance](./distance.md)                             | distance, objet proche                                                   |
 | [Température, humidité, pression](./environnement.md) | température, humidité, pression et altitude, point de rosée              |
 | [Lumière, couleur et gestes](./lumiere.md)            | lumière ambiante, couleur, geste (V1a et V1b)                            |
-| [Batterie](./batterie.md)                             | charge, tension, courant, capacité, santé, autonomie, charge en cours    |
-| [Microphone](./microphone.md)                         | niveau sonore, son fort, fréquence dominante                             |
+| [Batterie](./batterie.md)                             | charge, tension, courant, capacité, santé, temps restant, en charge      |
+| [Microphone](./microphone.md)                         | niveau sonore, son fort, fréquence, durée de mesure, échantillons        |
 
 ## Calibration
 
@@ -38,7 +38,7 @@ Les calibrations enregistrées dans la carte (température, accéléromètre, bo
 
 ## Aller plus loin : les pilotes
 
-Chaque composant a aussi son pilote dans la bibliothèque MicroPython, inclus dans le firmware. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, réglages. Les pilotes n'ont pas de bloc : voir [Aller plus loin : les pilotes](../../micropython/capteurs/index.md#aller-plus-loin--les-pilotes), et la section « Avec le pilote » en bas de chaque page.
+Chaque composant a aussi son pilote dans la bibliothèque MicroPython, inclus dans le firmware, sauf ceux des composants propres aux V1a et V1b, qui s'installent à part. Il donne accès à tout ce que le composant sait faire : modes de mesure, filtres, réglages. Les pilotes n'ont pas de bloc : voir [Aller plus loin : les pilotes](../../micropython/capteurs/index.md#aller-plus-loin--les-pilotes), et la section « Avec le pilote » en bas de chaque page.
 
 ## Les capteurs Grove
 

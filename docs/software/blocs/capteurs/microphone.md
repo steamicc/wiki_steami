@@ -6,15 +6,18 @@ description: Mesurer le niveau sonore et la fréquence dominante avec le microph
 
 # Microphone
 
-| Bloc (Capteurs › STeaMi)            | Ce qu'il donne                               |
-| ----------------------------------- | -------------------------------------------- |
-| **niveau sonore (dB SPL)**          | une estimation du niveau sonore, en décibels |
-| **son fort ?**                      | vrai quand le niveau dépasse un seuil        |
-| **fréquence sonore dominante (Hz)** | la fréquence la plus présente dans le son    |
+| Bloc (Capteurs › STeaMi)                                                                                | Ce qu'il donne                                                                                          |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **[IMP34DT05] niveau sonore (dB)**                                                                      | une estimation du niveau sonore, en dB SPL ; autres choix : niveau numérique (dBFS), amplitude maximale |
+| **[IMP34DT05] son plus fort que … dB**                                                                  | vrai quand le niveau dépasse le seuil                                                                   |
+| **[IMP34DT05] fréquence du son (Hz) à partir de … dB**                                                  | la fréquence la plus présente dans le son, ou `nan` quand le son est plus faible que le seuil           |
+| **[IMP34DT05] mesurer le niveau sur … ms**                                                              | règle la fenêtre, décrite plus bas                                                                      |
+| **[IMP34DT05] nouvelle mesure disponible**                                                              | vrai quand un niveau a été mesuré depuis la dernière lecture                                            |
+| **[IMP34DT05] liste de … échantillons**, **tampon de … échantillons**, **lire les échantillons dans …** | les échantillons du son, décrits plus bas                                                               |
 
 ## Le niveau sonore
 
-<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Son, dessiner la valeur arrondie du niveau sonore avec 0 décimale en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
+<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
 
 Dans une pièce calme, avec un ordinateur qui tourne à côté :
 
@@ -26,7 +29,7 @@ Le niveau est une estimation, pas la mesure d'un sonomètre. Il va d'environ 30 
 
 ### La fenêtre
 
-Le niveau est calculé sur une courte durée de son, la fenêtre. Les blocs gardent la fenêtre par défaut. La raccourcir, pour attraper un claquement de mains, se fait en MicroPython : voir [La fenêtre](../../micropython/capteurs/microphone.md#la-fenêtre).
+Le niveau est calculé sur une courte durée de son, la fenêtre : 100 ms par défaut. Le bloc **[IMP34DT05] mesurer le niveau sur … ms** la règle, de 1 à 4000 ms ; la raccourcir aide à attraper un claquement de mains. Voir [La fenêtre](../../micropython/capteurs/microphone.md#la-fenêtre).
 
 ### Le volume
 
@@ -38,11 +41,11 @@ Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le n
 
 ## Afficher le niveau sur l'écran
 
-Le programme ci-dessus affiche déjà le niveau. Pour une jauge, remplacer **dessiner la valeur** par **dessiner une jauge … de 30 à 100**, la plage de lecture : voir [Jauge](../ecran/widgets/jauge.md).
+Le programme ci-dessus affiche déjà le niveau. Pour une jauge, remplacer **[Écran] afficher la valeur** par **[Écran] afficher la jauge**, avec min 30 et max 100, la plage de lecture : voir [Jauge](../ecran/widgets/jauge.md).
 
 ## La fréquence dominante
 
-<Blocs sample="microphone/frequence" alt="Programme en blocs : répéter indéfiniment, écrire la fréquence sonore dominante dans la console, attendre 1 seconde" />
+<Blocs sample="microphone/frequence" alt="Programme en blocs : répéter indéfiniment, écrire la fréquence du son à partir de 50 dB dans la console, attendre 1 seconde" />
 
 Avec un son pur de 1000 Hz joué par le haut-parleur d'un ordinateur posé à côté, la console écrit :
 
@@ -52,11 +55,11 @@ Avec un son pur de 1000 Hz joué par le haut-parleur d'un ordinateur posé à c�
 1000.2369
 ```
 
-Dans le silence, la valeur change au hasard et ne veut rien dire.
+Quand le son est plus faible que le seuil, ici 50 dB, le bloc renvoie `nan` : il n'y a pas de fréquence à lire.
 
 ## Les échantillons
 
-Les échantillons du son, une suite de nombres qui suit la pression de l'air, ne se lisent pas avec les blocs : voir [Les échantillons](../../micropython/capteurs/microphone.md#les-échantillons) en MicroPython.
+Les échantillons du son forment une suite de nombres qui suit la pression de l'air, de -32768 à 32767, 16 000 par seconde. **[IMP34DT05] liste de … échantillons** enregistre le son et renvoie la liste. Pour lire sans cesse, **[IMP34DT05] tampon de … échantillons** crée un tableau (1600 échantillons font 100 ms), que **[IMP34DT05] lire les échantillons dans …** remplit. Voir [Les échantillons](../../micropython/capteurs/microphone.md#les-échantillons) en MicroPython.
 
 ## La mémoire et l'arrêt
 

@@ -6,18 +6,20 @@ description: Mesurer la température, l'humidité, la pression et le point de ro
 
 # Température, humidité, pression
 
-| Bloc (Capteurs › STeaMi)          | Ce qu'il donne                                                |
-| --------------------------------- | ------------------------------------------------------------- |
-| **température (°C)**              | la température de l'air près de la carte                      |
-| **humidité relative (%)**         | de 0 à 100 %                                                  |
-| **pression (hPa) / altitude (m)** | la pression de l'air, ou l'altitude qu'on en déduit           |
-| **point de rosée (°C)**           | la température à laquelle l'humidité de l'air se condenserait |
+| Bloc (Capteurs › STeaMi)                                                 | Ce qu'il donne                                                                        |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| **[BME280] humidité**, choix **humidité** ou **température**             | l'humidité relative, de 0 à 100 %, ou la température de l'air près de la carte, en °C |
+| **[BME280] pression**, choix **pression** ou **température**             | la pression de l'air, en hPa, ou la température                                       |
+| **[BME280] altitude (m) pour une pression au niveau de la mer de … hPa** | l'altitude qu'on déduit de la pression                                                |
+| **[BME280] point de rosée (°C)**                                         | la température à laquelle l'humidité de l'air se condenserait                         |
+
+Sur une V1a ou une V1b, les mêmes blocs s'appellent **[WSEN_HIDS] humidité** et **[WSEN_PADS] pression** : voir [Quel composant pour quelle fonction](../carte.md#quel-composant-pour-quelle-fonction).
 
 ## Mesurer la température, l’humidité et la pression
 
 Ce programme affiche la température et une barre d'humidité, et écrit les trois mesures dans la console toutes les deux secondes :
 
-<Blocs sample="environnement/meteo" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Météo, dessiner la valeur arrondie de la température avec 1 décimale en °C, dessiner une barre humidité sur 100, actualiser l'écran, écrire dans la console la température, l'humidité et la pression, attendre 2 secondes" />
+<Blocs sample="environnement/meteo" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Météo, afficher la valeur arrondie de la température avec 1 décimale en °C, afficher la barre humidité sur 100, actualiser l'écran, écrire dans la console la température, l'humidité et la pression, attendre 2 secondes" />
 
 ![Écran rond de 240 pixels d'une V1c : Météo en titre, 26.8 °C au centre, une barre remplie au quart en bas](/img/software/blocs/environnement-mesures-v1c.png)
 
