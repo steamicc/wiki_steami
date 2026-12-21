@@ -1,7 +1,7 @@
 ---
 title: Le simulateur
 sidebar_position: 2
-description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier.
+description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac.
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -286,6 +286,33 @@ Le bloc **Zone de configuration** montre le contenu de la zone, en lecture seule
 
 Le fichier et la zone restent d'un programme à l'autre, jusqu'au rechargement de la page. Sur la carte, ils restent même après un redémarrage, et le lecteur **STEAMI** ne montre les nouvelles lignes qu'une fois la carte débranchée et rebranchée.
 
+## Brancher des modules Jacdac
+
+Le simulateur branche aussi les modules du kit Jacdac A de KittenBot que le programme utilise (voir [Jacdac](../../communication/jacdac/index.md)). Dans cet exemple, le curseur règle le bleu de l'anneau de LED, et débrancher le curseur éteint l'anneau :
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-curseur/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-curseur" />.
+
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. En tête du panneau, le bloc **Modules Jacdac** montre les deux modules du programme : **Slider** et **RGB Ring**, avec le dessin de ses 8 LED.
+2. Faire glisser **Slider : position** : l'anneau passe du noir au bleu. Il reste sombre, car l'anneau démarre vers 10 % de luminosité, comme le vrai module.
+3. Cliquer sur **Débrancher**, sous **Slider** : l'anneau s'éteint, car `is_connected()` renvoie `False`. **Brancher** remet le curseur.
+
+![Le bloc Modules Jacdac pendant l'exemple : Slider à 75 % et RGB Ring dont les 8 LED sont bleu sombre ; chaque module a son bouton Débrancher](/img/software/steami-python/simulateur-jacdac.webp)
+
+Le simulateur branche les modules que le programme crée : deux d'un même type si le programme en crée deux, et les six du kit A s'il ne fait que les lister avec `devices()`.
+
+| Module                                          | Dans le simulateur                                                                                        |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Keycap Button**                               | **Appuyer**, tenu tant que la souris ou le doigt le tient                                                 |
+| **Rotary Button**                               | sa position en crans, **Tourner à gauche** et **Tourner à droite** (un cran, 20 par tour), et **Appuyer** |
+| **Slider**, **Light Sensor**, **Magnet Sensor** | un curseur de 0 à 100 % ; la lumière part de 50 %                                                         |
+| **RGB Ring**                                    | le dessin des 8 LED, à la luminosité réglée par le programme                                              |
+
+Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../communication/jacdac/index.md#module-absent)). Il est rebranché au lancement suivant. `identify()` fait clignoter la ligne du module dans le bloc.
+
 ## Passer sur la carte
 
 Le même programme tourne sur la carte, sans rien changer :
@@ -321,10 +348,10 @@ En [mode Présentation](./index.md#montrer-la-carte-sur-lécran), le simulateur 
 
 | Fonction                                                                          | Dans le simulateur                                                                     |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Radio, Bluetooth, modules Jacdac                                                  | pas encore simulés                                                                     |
+| Radio, Bluetooth                                                                  | pas encore simulés                                                                     |
 | Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                 |
 | Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                             |
-| UART du connecteur                                                                | pas encore simulé                                                                      |
+| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                      |
 | Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                            |
 | `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                            |
 | Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                     |
