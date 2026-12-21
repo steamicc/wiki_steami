@@ -2,9 +2,6 @@ from steami import Screen
 import utime
 from steami import Buttons
 from steami import Radio
-from steami_screen import RED
-from steami_screen import LIGHT
-from steami_screen import GRAY
 import math
 
 steami_screen = Screen()
@@ -20,10 +17,10 @@ def rssi_vers_proximite(rssi):
 
 def couleur_proximite(proximite):
     if proximite > 70:
-        return RED
+        return (255, 85, 85)
     if proximite > 40:
-        return LIGHT
-    return GRAY
+        return (187, 187, 187)
+    return (153, 153, 153)
 
 def moyenne_rssi(rssi):
     mesures_rssi.append(rssi)

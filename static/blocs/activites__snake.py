@@ -2,10 +2,6 @@ from steami import Screen
 from steami import Buttons
 import math
 import random
-from steami_screen import BLACK
-from steami_screen import DARK
-from steami_screen import WHITE
-from steami_screen import RED
 import utime
 
 steami_screen = Screen()
@@ -89,11 +85,11 @@ def partie():
             else:
                 serpent.pop(0)
         if not fin:
-            steami_screen.rect(steami_screen.u(0), steami_screen.u(0), steami_screen.u(128), steami_screen.u(128), color=BLACK, fill=True)
-            steami_screen.text(str(score), at='S', color=DARK)
+            steami_screen.rect(steami_screen.u(0), steami_screen.u(0), steami_screen.u(128), steami_screen.u(128), color=(0, 0, 0), fill=True)
+            steami_screen.text(str(score), at='S', color=(102, 102, 102))
             for morceau in serpent:
-                dessiner_case(morceau, WHITE)
-            dessiner_case(pomme, RED)
+                dessiner_case(morceau, (255, 255, 255))
+            dessiner_case(pomme, (255, 85, 85))
             steami_screen.show()
             utime.sleep_ms(VITESSE_MS)
     return score

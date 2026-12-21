@@ -1,8 +1,5 @@
 from steami import Screen
 from steami import Buttons
-from steami_screen import WHITE
-from steami_screen import GREEN
-from steami_screen import BLACK
 import utime
 
 steami_screen = Screen()
@@ -24,30 +21,30 @@ def pave(x, y, largeur, hauteur, couleur):
 def dessiner_steami(x, y):
     px = steami_screen.u(x)
     py = SOL_PX - (steami_screen.u(BAS_STEAMI - y) + 11 * PIX)
-    pave(px + 2 * PIX, py, 4 * PIX, PIX, WHITE)
-    pave(px + PIX, py + PIX, 6 * PIX, PIX, WHITE)
-    pave(px, py + 2 * PIX, 8 * PIX, PIX, WHITE)
-    pave(px, py + 3 * PIX, 2 * PIX, PIX, WHITE)
-    pave(px + 3 * PIX, py + 3 * PIX, 3 * PIX, PIX, WHITE)
-    pave(px + 7 * PIX, py + 3 * PIX, PIX, PIX, WHITE)
-    pave(px, py + 4 * PIX, PIX, PIX, WHITE)
-    pave(px + 2 * PIX, py + 4 * PIX, PIX, PIX, WHITE)
-    pave(px + 4 * PIX, py + 4 * PIX, PIX, PIX, WHITE)
-    pave(px + 6 * PIX, py + 4 * PIX, PIX, PIX, WHITE)
-    pave(px, py + 5 * PIX, 8 * PIX, 2 * PIX, WHITE)
-    pave(px + PIX, py + 7 * PIX, 6 * PIX, PIX, WHITE)
-    pave(px + 2 * PIX, py + 8 * PIX, 4 * PIX, PIX, WHITE)
-    pave(px + PIX, py + 9 * PIX, 6 * PIX, PIX, WHITE)
-    pave(px, py + 10 * PIX, 8 * PIX, PIX, WHITE)
+    pave(px + 2 * PIX, py, 4 * PIX, PIX, (255, 255, 255))
+    pave(px + PIX, py + PIX, 6 * PIX, PIX, (255, 255, 255))
+    pave(px, py + 2 * PIX, 8 * PIX, PIX, (255, 255, 255))
+    pave(px, py + 3 * PIX, 2 * PIX, PIX, (255, 255, 255))
+    pave(px + 3 * PIX, py + 3 * PIX, 3 * PIX, PIX, (255, 255, 255))
+    pave(px + 7 * PIX, py + 3 * PIX, PIX, PIX, (255, 255, 255))
+    pave(px, py + 4 * PIX, PIX, PIX, (255, 255, 255))
+    pave(px + 2 * PIX, py + 4 * PIX, PIX, PIX, (255, 255, 255))
+    pave(px + 4 * PIX, py + 4 * PIX, PIX, PIX, (255, 255, 255))
+    pave(px + 6 * PIX, py + 4 * PIX, PIX, PIX, (255, 255, 255))
+    pave(px, py + 5 * PIX, 8 * PIX, 2 * PIX, (255, 255, 255))
+    pave(px + PIX, py + 7 * PIX, 6 * PIX, PIX, (255, 255, 255))
+    pave(px + 2 * PIX, py + 8 * PIX, 4 * PIX, PIX, (255, 255, 255))
+    pave(px + PIX, py + 9 * PIX, 6 * PIX, PIX, (255, 255, 255))
+    pave(px, py + 10 * PIX, 8 * PIX, PIX, (255, 255, 255))
 
 def dessiner_cactus(x):
     px = steami_screen.u(x)
     py = SOL_PX - 6 * PIX
-    pave(px + 2 * PIX, py, PIX, 6 * PIX, GREEN)
-    pave(px + 4 * PIX, py + PIX, PIX, 2 * PIX, GREEN)
-    pave(px + 3 * PIX, py + 2 * PIX, PIX, PIX, GREEN)
-    pave(px, py + 2 * PIX, PIX, 2 * PIX, GREEN)
-    pave(px + PIX, py + 3 * PIX, PIX, PIX, GREEN)
+    pave(px + 2 * PIX, py, PIX, 6 * PIX, (119, 255, 119))
+    pave(px + 4 * PIX, py + PIX, PIX, 2 * PIX, (119, 255, 119))
+    pave(px + 3 * PIX, py + 2 * PIX, PIX, PIX, (119, 255, 119))
+    pave(px, py + 2 * PIX, PIX, 2 * PIX, (119, 255, 119))
+    pave(px + PIX, py + 3 * PIX, PIX, PIX, (119, 255, 119))
 
 def appui(nom):
     vu = steami_buttons.was_pressed(nom)
@@ -62,8 +59,8 @@ def partie():
     gravite = 0.5
     perdu = False
     while not perdu:
-        steami_screen.rect(steami_screen.u(0), steami_screen.u(0), steami_screen.u(128), steami_screen.u(128), color=BLACK, fill=True)
-        pave(0, SOL_PX, LARGEUR_ECRAN, PIX, WHITE)
+        steami_screen.rect(steami_screen.u(0), steami_screen.u(0), steami_screen.u(128), steami_screen.u(128), color=(0, 0, 0), fill=True)
+        pave(0, SOL_PX, LARGEUR_ECRAN, PIX, (255, 255, 255))
         pos_cactus = pos_cactus - vitesse_cactus
         if pos_cactus < POS_MIN:
             pos_cactus = 128

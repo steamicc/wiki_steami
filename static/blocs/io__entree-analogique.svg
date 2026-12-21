@@ -1330,6 +1330,24 @@ input[type=number] {
 }
 
 
+.blocklyAngleDial { display: block; margin: 4px; touch-action: none; cursor: pointer; }
+.blocklyAngleFace { fill: #fff; stroke: #999; }
+.blocklyAngleTick { stroke: #999; stroke-width: 1; }
+.blocklyAngleNeedle { stroke: #555; stroke-width: 3; stroke-linecap: round; }
+.blocklyAngleHandle { fill: #555; }
+.blocklyAngleLabel { fill: #fff; font: bold 12px sans-serif; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+
+
+.blocklyPixelArt { padding: 6px; user-select: none; }
+.blocklyPixelArtGrid { display: grid; gap: 1px; background: #444; border: 1px solid #444; touch-action: none; cursor: crosshair; }
+.blocklyPixelArtGrid &gt; div { background: #000; }
+.blocklyPixelArtPalette { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; max-width: 240px; }
+.blocklyPixelArtPalette button { width: 22px; height: 22px; border: 2px solid #fff; border-radius: 4px; padding: 0; cursor: pointer; }
+.blocklyPixelArtPalette button.blocklyPixelArtSelected { outline: 3px solid #000; }
+.blocklyPixelArtPalette .blocklyPixelArtEraser { background: repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
+.blocklyPixelArtPalette .blocklyPixelArtClear { width: auto; padding: 0 6px; background: #fff; color: #333; }
+
+
 .blocklyBackpack {
   opacity: 0.4;
 }
