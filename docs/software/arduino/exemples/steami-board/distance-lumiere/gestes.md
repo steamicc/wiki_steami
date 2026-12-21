@@ -36,4 +36,4 @@ Le driver connaît aussi `NEAR` et `FAR`, que cite le commentaire en tête de l'
 
 ## En MicroPython
 
-Le même exemple s'appelle [Gesture](../../../../micropython/exemples/steami-board/distance-lumiere/gestes.md) dans la couche `steami` de MicroPython : `Gesture` à la place de `SteamiGesture`, les mêmes messages sur une V1c. La page MicroPython décrit aussi les gestes `NEAR` et `FAR`.
+Le même exemple s'appelle [Gesture](../../../../micropython/exemples/steami-board/distance-lumiere/gestes.md) dans la couche `steami` de MicroPython : `Gesture` à la place de `SteamiGesture`, les mêmes messages sur une V1c, les mêmes gestes et la même limite de 200 ms.
