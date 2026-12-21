@@ -6,23 +6,27 @@ description: Lire la charge, la tension et l'état de la batterie de la carte ST
 
 # Batterie
 
-La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans batterie, quand la carte vit sur l'USB seul, la jauge ne répond pas et ses blocs renvoient 0. Le bloc **batterie** a un menu qui choisit la mesure.
+La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans batterie, quand la carte vit sur l'USB seul, la jauge ne répond pas et ses blocs renvoient 0. Deux blocs de **Capteurs › STeaMi** ont un menu qui choisit la mesure.
 
-| Choix du bloc **batterie**                              | Ce qu'il donne                                                                                      |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| charge (%)                                              | de 0 à 100 %                                                                                        |
-| tension (V)                                             | autour de 4,2 V batterie pleine                                                                     |
-| courant (mA)                                            | positif en charge, négatif en décharge                                                              |
-| capacité restante (mAh), capacité à pleine charge (mAh) | l'énergie disponible                                                                                |
-| état de santé (%)                                       | la capacité de la batterie comparée à celle d'une batterie neuve                                    |
-| température (°C)                                        | la température de la batterie                                                                       |
-| autonomie restante (min)                                | le temps avant la décharge complète, au courant du moment ; -1 quand la batterie ne se décharge pas |
+| Choix du bloc **[BQ27441] état de charge (%)** | Ce qu'il donne                         |
+| ---------------------------------------------- | -------------------------------------- |
+| état de charge (%)                             | de 0 à 100 %                           |
+| tension (mV)                                   | autour de 4200 mV batterie pleine      |
+| courant moyen (mA)                             | positif en charge, négatif en décharge |
+| capacité totale (mAh), capacité restante (mAh) | l'énergie disponible                   |
 
-Le bloc **batterie en charge ?** vaut vrai quand le courant est positif, pendant la charge par le câble USB.
+| Choix du bloc **[BQ27441] tension (V)** | Ce qu'il donne                                                                                      |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| tension (V)                             | autour de 4,2 V batterie pleine                                                                     |
+| temps restant (min)                     | le temps avant la décharge complète, au courant du moment ; -1 quand la batterie ne se décharge pas |
+| état de santé (%)                       | la capacité de la batterie comparée à celle d'une batterie neuve                                    |
+| température                             | la température de la batterie, en °C                                                                |
+
+Le bloc **[BQ27441] en charge** vaut vrai pendant la charge par le câble USB.
 
 ## Lire la charge, la tension et l'état de charge
 
-<Blocs sample="batterie/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Batterie, dessiner une jauge de la charge en % de 0 à 100, actualiser l'écran, écrire la tension dans la console, écrire batterie en charge dans la console, attendre 2 secondes" />
+<Blocs sample="batterie/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Batterie, afficher la jauge de l'état de charge en % de 0 à 100, actualiser l'écran, écrire la tension en V dans la console, écrire en charge dans la console, attendre 2 secondes" />
 
 Batterie pleine et câble USB branché :
 
@@ -37,7 +41,7 @@ False
 
 ## Capacité, santé et temps restant
 
-Les autres choix du bloc **batterie** se lisent de la même façon. L'autonomie restante n'a de sens que câble USB débranché, quand la carte vit sur sa batterie : branchée et pleine, elle vaut -1.
+Les autres choix des deux blocs se lisent de la même façon. Le temps restant n'a de sens que câble USB débranché, quand la carte vit sur sa batterie : branchée et pleine, elle vaut -1.
 
 ## Avec le pilote BQ27441
 

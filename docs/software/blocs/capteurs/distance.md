@@ -8,15 +8,14 @@ description: Mesurer une distance et détecter un objet proche avec le capteur d
 
 Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle met à revenir : il donne la distance de l'objet qui lui fait face, jusqu'à environ 4 m.
 
-| Bloc (Capteurs › STeaMi)    | Ce qu'il donne                                 |
-| --------------------------- | ---------------------------------------------- |
-| **distance (mm / cm / m)**  | la distance, dans l'unité choisie              |
-| **proximité (0 à 255)**     | une valeur qui grandit quand l'objet approche  |
-| **objet à moins de … mm ?** | vrai quand un objet est plus près que le seuil |
+| Bloc (Capteurs › STeaMi)            | Ce qu'il donne                                                 |
+| ----------------------------------- | -------------------------------------------------------------- |
+| **[VL53L1X] distance (…)**          | la distance, dans l'unité choisie : mm, cm ou m                |
+| **[VL53L1X] objet à moins de … mm** | vrai quand un objet est plus près que le seuil, 255 mm au plus |
 
 ## Mesurer la distance
 
-<Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Distance, dessiner la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes" />
+<Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes" />
 
 Avec un objet devant le capteur :
 
@@ -30,7 +29,7 @@ La console écrit une mesure tous les cinquièmes de seconde, à quelques millim
 161
 ```
 
-Quand aucun objet n'est à portée, la mesure n'est pas valable : le bloc **distance** renvoie alors -1.
+Quand aucun objet n'est à portée, la mesure n'est pas valable : le bloc **[VL53L1X] distance** renvoie alors -1.
 
 ## Mesurer la proximité
 
