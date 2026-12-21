@@ -288,35 +288,19 @@ Le fichier et la zone restent d'un programme à l'autre, jusqu'au rechargement d
 
 ## Brancher des modules Jacdac
 
-Le simulateur branche aussi les modules du kit Jacdac A de KittenBot que le programme utilise (voir [Jacdac](../../communication/jacdac/index.md)). Ce programme fait une lampe : le curseur règle la lumière bleue de l'anneau de LED, et le bouton carré la passe en rouge tant qu'il est appuyé.
+Le simulateur branche aussi les modules du kit Jacdac A de KittenBot que le programme utilise (voir [Jacdac](../../communication/jacdac/index.md)). Dans cet exemple, le curseur règle le bleu de l'anneau de LED, et débrancher le curseur éteint l'anneau :
 
-```python run
-from time import sleep_ms
-from jacdac import KeycapButton, RgbRing, Slider
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-curseur/main.py
 
-anneau = RgbRing()
-curseur = Slider()
-bouton = KeycapButton()
-anneau.set_brightness(50)
-
-while True:
-    niveau = round(curseur.position() * 255 / 100)
-    print("niveau:", niveau)
-    if not curseur.is_connected():
-        anneau.clear()
-    elif bouton.is_pressed():
-        anneau.fill((niveau, 0, 0))
-    else:
-        anneau.fill((0, 0, niveau))
-    sleep_ms(50)
 ```
 
-1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. En tête du panneau, le bloc **Modules Jacdac** montre les trois modules du programme : **Keycap Button**, **Slider** et **RGB Ring**, avec le dessin de ses 8 LED.
-2. Faire glisser **Slider : position** : l'anneau passe du noir au bleu.
-3. Tenir **Appuyer**, sous **Keycap Button** : l'anneau devient rouge, puis redevient bleu au relâchement.
-4. Cliquer sur **Débrancher**, sous **Slider** : l'anneau s'éteint, car `is_connected()` renvoie `False`. **Brancher** remet le curseur.
+**Dossier** : <LienSample id="communication/jacdac-curseur" />.
 
-![Le bloc Modules Jacdac pendant la lampe : Keycap Button avec son bouton Appuyer enfoncé, Slider à 75 %, et RGB Ring dont les 8 LED sont rouges ; chaque module a son bouton Débrancher](/img/software/steami-python/simulateur-jacdac.webp)
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. En tête du panneau, le bloc **Modules Jacdac** montre les deux modules du programme : **Slider** et **RGB Ring**, avec le dessin de ses 8 LED.
+2. Faire glisser **Slider : position** : l'anneau passe du noir au bleu. Il reste sombre, car l'anneau démarre vers 10 % de luminosité, comme le vrai module.
+3. Cliquer sur **Débrancher**, sous **Slider** : l'anneau s'éteint, car `is_connected()` renvoie `False`. **Brancher** remet le curseur.
+
+![Le bloc Modules Jacdac pendant l'exemple : Slider à 75 % et RGB Ring dont les 8 LED sont bleu sombre ; chaque module a son bouton Débrancher](/img/software/steami-python/simulateur-jacdac.webp)
 
 Le simulateur branche les modules que le programme crée : deux d'un même type si le programme en crée deux, et les six du kit A s'il ne fait que les lister avec `devices()`.
 
