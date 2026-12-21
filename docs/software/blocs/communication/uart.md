@@ -18,7 +18,7 @@ Le connecteur Jacdac n'a pas de bloc : voir [Connecteur Jacdac (USART1)](/docs/s
 
 **tracer le graphe** envoie des valeurs nommées que le site dessine en courbes, avec le bouton **Graphique** à droite de la console (voir [Utiliser Vittascience](/docs/software/blocs/outils/#le-graphique)) :
 
-<Blocs sample="communication/console" alt="Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la valeur température (°C), attendre 1 seconde" />
+<Blocs sample="communication/console" alt="Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la température du BME280, attendre 1 seconde" />
 
 Dans la console, chaque valeur du graphe passe sous une forme que le site reconnaît :
 

@@ -14,11 +14,11 @@ Au-delà des échanges entre cartes, les blocs de **Communication › Bluetooth*
 
 ## Thermomètre Bluetooth {#thermometre-bluetooth}
 
-**publier la température … comme thermomètre Bluetooth** présente la carte comme un thermomètre : elle annonce le service standard Environmental Sensing (`0x181A`), dont la caractéristique Temperature (`0x2A6E`) contient la température en centièmes de degré. Au premier passage, le bloc démarre l'annonce ; aux suivants, il met la valeur à jour. Il se place donc dans une boucle.
+**[Bluetooth] publier la température … °C** présente la carte comme un thermomètre : elle annonce le service standard Environmental Sensing (`0x181A`), dont la caractéristique Temperature (`0x2A6E`) contient la température en centièmes de degré. Au premier passage, le bloc démarre l'annonce ; aux suivants, il met la valeur à jour. Il se place donc dans une boucle.
 
-<Blocs sample="communication/ble-temperature" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment publier la température (°C) comme thermomètre Bluetooth et attendre 1000 millisecondes" />
+<Blocs sample="communication/ble-temperature" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment publier la température du BME280 en °C et attendre 1000 millisecondes" />
 
-La carte s'annonce sous le nom `STeaMi-` suivi de 4 caractères tirés de son adresse, le même que **nom Bluetooth de la carte**. Pour lire la valeur depuis un téléphone :
+La carte s'annonce sous le nom `STeaMi-` suivi de 4 caractères tirés de son adresse, le même que **[Bluetooth] nom par défaut de la carte**. Pour lire la valeur depuis un téléphone :
 
 1. Ouvrir une application de test Bluetooth, par exemple **nRF Connect** ou **LightBlue**.
 2. Chercher les appareils et se connecter à `STeaMi-…`.
@@ -37,7 +37,7 @@ Limites du bloc :
 
 **[Bluetooth] envoyer des données** envoie un texte à un téléphone ou un ordinateur connecté à la carte en Bluetooth, comme une liaison série. **[Bluetooth] si message reçu** exécute ses blocs quand un message arrive, rangé dans la variable `bluetoothData`.
 
-<Blocs sample="communication/ble-telephone" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment [Bluetooth] envoyer des données avec la température (°C)" />
+<Blocs sample="communication/ble-telephone" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment [Bluetooth] envoyer des données avec la température du BME280" />
 
 Au téléversement, le site envoie aussi le module `stm32_ble_uart`, puis redémarre la carte. La console écrit l'adresse de la carte :
 
