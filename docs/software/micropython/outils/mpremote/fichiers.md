@@ -193,9 +193,26 @@ mpremote mip install github:steamicc/micropython-steami-lib/lib/wsen-hids
 mpremote mip install github:steamicc/micropython-steami-lib/lib/wsen-pads
 ```
 
+Le chemin GitHub garde le tiret (`wsen-hids`), le dossier installé prend un tiret bas :
+
+```text
+Install github:steamicc/micropython-steami-lib/lib/wsen-hids
+Installing github:steamicc/micropython-steami-lib/lib/wsen-hids/package.json to /flash/lib
+Installing: /flash/lib/wsen_hids/__init__.mpy
+Installing: /flash/lib/wsen_hids/const.mpy
+Installing: /flash/lib/wsen_hids/device.mpy
+Installing: /flash/lib/wsen_hids/exceptions.mpy
+Done
+```
+
 Chacun arrive dans son propre dossier : `/flash/lib/apds9960`, `/flash/lib/wsen_hids` et `/flash/lib/wsen_pads`, avec quatre fichiers `.mpy` précompilés. `mip` prend ceux de la dernière version de la bibliothèque : [mettre à jour le firmware](../../installation.md) d'abord, car un fichier `.mpy` doit venir de la même version que le firmware.
 
-Sans ces pilotes, la bibliothèque `steami` ne s'arrête pas : la console écrit une fois, pour chaque fonction concernée, un message qui se termine par `the driver … is not on this board. Send the program from https://python.steami.cc to install it. (E21)`, et les mesures valent `nan`. Le bouton **Essayer sur la carte** du wiki et l'éditeur [STeaMi Python](../steami-python/index.md) installent ces pilotes tout seuls, et seulement sur une V1a ou une V1b.
+Sans ces pilotes, la bibliothèque `steami` ne s'arrête pas : la console écrit une fois, pour chaque fonction concernée, un message comme celui-ci, et les mesures valent `nan` :
+
+```text
+[STeaMi] Humidity: the driver wsen_hids is not on this board. Send the program from https://python.steami.cc to install it. (E21)
+```
+ Le bouton **Essayer sur la carte** du wiki et l'éditeur [STeaMi Python](../steami-python/index.md) installent ces pilotes tout seuls, et seulement sur une V1a ou une V1b.
 
 ## Essayer une version modifiée d'un pilote
 
