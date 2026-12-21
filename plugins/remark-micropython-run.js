@@ -12,7 +12,8 @@
  *   ```python norun                             → jamais de bouton (l'emporte)
  *   ```python file=.external/micropython-steami-lib/lib/<driver>/examples/<nom>.py
  *                                               → bouton si aucun import ne vise
- *                                                 un driver marqué .not-frozen
+ *                                                 un driver marqué .not-frozen (sauf les
+ *                                                 pilotes V1a/V1b, que le bouton installe)
  *   ```python file=.external/micropython-steami-sample/examples/<page>/<exemple>/main.py
  *                                               → bouton sauf `norun` ; les autres .py
  *                                                 du dossier sont les annexes (files=
@@ -44,7 +45,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file');
 const { encoderProjet } = require('./projet-editeur');
-const { BIBLIOTHEQUES, dependancesDeclarees } = require('./bibliotheques');
+const { BIBLIOTHEQUES, dependancesDeclarees, PILOTES_V1AB } = require('./bibliotheques');
 
 const NOM = 'remark-micropython-run';
 const DOSSIER_LIB = '.external/micropython-steami-lib/lib';
@@ -173,13 +174,17 @@ function modulesDuDriver(racine, driver) {
   return noms.length > 0 ? noms : [driver.replaceAll('-', '_')];
 }
 
-/** Noms importables des drivers de la bibliothèque marqués .not-frozen. */
+/**
+ * Noms importables des drivers de la bibliothèque marqués .not-frozen, hors pilotes
+ * V1a/V1b : le bouton les installe sur ces cartes (PILOTES_V1AB).
+ */
 function modulesNonGeles(racine) {
   const lib = path.join(racine, DOSSIER_LIB);
   const modules = new Set();
   for (const driver of fs.readdirSync(lib, { withFileTypes: true })) {
     if (!driver.isDirectory()) continue;
     if (!fs.existsSync(path.join(lib, driver.name, '.not-frozen'))) continue;
+    if (PILOTES_V1AB.some((p) => p.dossier === driver.name)) continue;
     modulesDuDriver(racine, driver.name).forEach((nom) => modules.add(nom));
   }
   return modules;
