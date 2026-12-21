@@ -43,7 +43,6 @@ import {
 } from '../PileRadio/etat.mjs';
 import {
   SESSION_INITIALE,
-  TEXTE_ACCES_REFUSE_MICROPYTHON,
   TEXTE_AUTRE_CAUSE,
   abandonnerBloc,
   arreter,
@@ -399,7 +398,7 @@ function Controles({
           {message && <p className={communs.statut}>{message}</p>}
           {erreur && <p className={communs.erreur}>{erreur}</p>}
           {erreurCarte && <p className={communs.erreur}>{erreurCarte}</p>}
-          {erreurCarte === TEXTE_ACCES_REFUSE_MICROPYTHON && (
+          {erreurCarte && etatCarte.raison === 'acces-refuse' && (
             <p>
               <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
             </p>

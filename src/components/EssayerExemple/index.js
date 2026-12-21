@@ -38,7 +38,6 @@ import {
 } from '../PileRadio/etat.mjs';
 import {
   LIBELLES_STATUT,
-  TEXTE_ACCES_REFUSE,
   affichageProgression,
   etatWebUSB,
   messageStatut,
@@ -366,7 +365,7 @@ function Controles({ id, source, href, confirmation, children }) {
         <div className={styles.messages} aria-live="polite">
           {statut && <p className={styles.statut}>{statut}</p>}
           {erreur && <p className={styles.erreur}>{erreur}</p>}
-          {erreur === TEXTE_ACCES_REFUSE && (
+          {erreur && etat.raison === 'acces-refuse' && (
             <p>
               <Link to={URL_REGLES_UDEV}>Linux : accès à la carte</Link>
             </p>
