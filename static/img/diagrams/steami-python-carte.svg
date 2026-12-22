@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 562" width="800" height="562"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">STeaMi Python ne parle pas à la carte : par où commencer ?</title>
+  <desc id="desc">Quatre questions dans l'ordre. Le navigateur est-il Chrome ou Edge ? Non : ouvrir la page dans Chrome ou Edge, en attendant, le simulateur marche partout. La carte est-elle dans la fenêtre du navigateur ? Non : changer de câble, un lecteur STEAMI doit apparaître. Un message dit-il que la carte est déjà utilisée ? Oui : fermer Thonny et mpremote, déconnecter les autres onglets. Un message dit-il que l'accès est refusé ? Oui : sous Linux, installer la règle udev. Sinon, appuyer sur Reset puis cliquer sur Essayer : l'éditeur propose d'installer MicroPython s'il manque.</desc>
+  <defs>
+    <style>
+      .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc   { stroke-width: 1.5; }
+      .sch-prog   { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mpr    { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-stop   { fill: #fff1e5; stroke: #bc4c00; }
+      .sch-attente { fill: #f6f8fa; stroke: #57606a; }
+      .sch-note   { fill: #fff8c5; stroke: #d4a72c; }
+      .sch-term   { fill: #1f2328; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 12px; fill: #57606a; }
+      .sch-code   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+      .sch-cmd    { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #7ee787; }
+      .sch-bien   { font-size: 13px; font-weight: 700; fill: #00796b; }
+      .sch-mal    { font-size: 13px; font-weight: 700; fill: #bc4c00; }
+      .sch-num    { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .sch-pastille { fill: #303f9f; }
+      .sch-lien   { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sch-retour { fill: none; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .sch-sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+    <marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="561" rx="12"/>
+  <text class="sch-titre" x="24" y="40">STeaMi Python ne parle pas à la carte : par où commencer ?</text>
+
+  <rect class="sch-bloc sch-mpr" x="24" y="66" width="270" height="68" rx="6"/>
+  <text class="sch-nom" x="159.0" y="96" text-anchor="middle">le navigateur est Chrome ou Edge ?</text>
+  <text class="sch-detail" x="159.0" y="114" text-anchor="middle">sinon, les boutons sont grisés</text>
+  <path class="sch-lien" d="M296 100 H408" marker-end="url(#fl)"/>
+  <text class="sch-mal" x="350" y="92" text-anchor="middle">non</text>
+  <rect class="sch-bloc sch-stop" x="410" y="66" width="366" height="68" rx="6"/>
+  <text class="sch-nom" x="593.0" y="87" text-anchor="middle">changer de navigateur</text>
+  <text class="sch-detail" x="593.0" y="105" text-anchor="middle">Chrome ou Edge, sur un ordinateur ;</text>
+  <text class="sch-detail" x="593.0" y="123" text-anchor="middle">en attendant, le simulateur marche partout</text>
+  <path class="sch-lien" d="M159 136 V168" marker-end="url(#fl)"/>
+  <text class="sch-bien" x="173" y="157">oui</text>
+  <rect class="sch-bloc sch-mpr" x="24" y="170" width="270" height="68" rx="6"/>
+  <text class="sch-nom" x="159.0" y="200" text-anchor="middle">la carte est dans la fenêtre ?</text>
+  <text class="sch-detail" x="159.0" y="218" text-anchor="middle">STeaMi CMSIS-DAP</text>
+  <path class="sch-lien" d="M296 204 H408" marker-end="url(#fl)"/>
+  <text class="sch-mal" x="350" y="196" text-anchor="middle">non</text>
+  <rect class="sch-bloc sch-stop" x="410" y="170" width="366" height="68" rx="6"/>
+  <text class="sch-nom" x="593.0" y="191" text-anchor="middle">changer de câble</text>
+  <text class="sch-detail" x="593.0" y="209" text-anchor="middle">il doit transporter les données :</text>
+  <text class="sch-detail" x="593.0" y="227" text-anchor="middle">un lecteur STEAMI apparaît alors sur l'ordinateur</text>
+  <path class="sch-lien" d="M159 240 V272" marker-end="url(#fl)"/>
+  <text class="sch-bien" x="173" y="261">oui</text>
+  <rect class="sch-bloc sch-mpr" x="24" y="274" width="270" height="68" rx="6"/>
+  <text class="sch-nom" x="159.0" y="304" text-anchor="middle">« déjà utilisée » ?</text>
+  <text class="sch-detail" x="159.0" y="322" text-anchor="middle">le message de l'éditeur</text>
+  <path class="sch-lien" d="M296 308 H408" marker-end="url(#fl)"/>
+  <text class="sch-mal" x="350" y="300" text-anchor="middle">oui</text>
+  <rect class="sch-bloc sch-stop" x="410" y="274" width="366" height="68" rx="6"/>
+  <text class="sch-nom" x="593.0" y="295" text-anchor="middle">libérer la carte</text>
+  <text class="sch-detail" x="593.0" y="313" text-anchor="middle">fermer Thonny et mpremote, cliquer sur</text>
+  <text class="sch-detail" x="593.0" y="331" text-anchor="middle">Déconnecter dans les autres onglets</text>
+  <path class="sch-lien" d="M159 344 V376" marker-end="url(#fl)"/>
+  <text class="sch-bien" x="173" y="365">non</text>
+  <rect class="sch-bloc sch-mpr" x="24" y="378" width="270" height="68" rx="6"/>
+  <text class="sch-nom" x="159.0" y="408" text-anchor="middle">« accès refusé » ?</text>
+  <text class="sch-detail" x="159.0" y="426" text-anchor="middle">le plus souvent sous Linux</text>
+  <path class="sch-lien" d="M296 412 H408" marker-end="url(#fl)"/>
+  <text class="sch-mal" x="350" y="404" text-anchor="middle">oui</text>
+  <rect class="sch-bloc sch-stop" x="410" y="378" width="366" height="68" rx="6"/>
+  <text class="sch-nom" x="593.0" y="399" text-anchor="middle">donner l'accès à la carte</text>
+  <text class="sch-detail" x="593.0" y="417" text-anchor="middle">installer la règle udev, une seule fois,</text>
+  <text class="sch-detail" x="593.0" y="435" text-anchor="middle">puis rebrancher la carte</text>
+  <path class="sch-lien" d="M159 448 V480" marker-end="url(#fl)"/>
+  <text class="sch-bien" x="173" y="469">non</text>
+  <rect class="sch-bloc sch-prog" x="24" y="482" width="752" height="56" rx="6"/>
+  <text class="sch-nom" x="400.0" y="506" text-anchor="middle">appuyer sur Reset, puis cliquer sur Essayer</text>
+  <text class="sch-detail" x="400.0" y="524" text-anchor="middle">si la carte n'a pas MicroPython, l'éditeur propose de l'installer</text>
+</svg>

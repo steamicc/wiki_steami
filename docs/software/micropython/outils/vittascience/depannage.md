@@ -11,6 +11,10 @@ import TOCInline from '@theme/TOCInline';
 
 # Dépannage de Vittascience
 
+Quand la carte ne répond pas, suivre d'abord ce schéma ; les sections suivantes détaillent chaque cas :
+
+[![Quatre questions dans l'ordre. Le navigateur est-il Chrome ou Edge ? Non : ouvrir la page dans Chrome ou Edge ; en attendant, le simulateur marche partout. La carte est-elle dans la fenêtre du navigateur ? Non : changer de câble, un lecteur STEAMI doit apparaître. Est-ce sous Linux, sans accès installé ? Oui : installer l'accès à la carte. Un autre outil tient-il la carte ? Oui : fermer Thonny et mpremote, déconnecter les autres onglets. Sinon, appuyer sur Reset puis cliquer sur Téléverser : le site propose d'installer MicroPython s'il manque.](/img/diagrams/vittascience-carte.svg)](pathname:///img/diagrams/vittascience-carte.svg)
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## La carte n'apparaît pas dans la fenêtre du navigateur
