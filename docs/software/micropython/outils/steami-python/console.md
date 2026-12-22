@@ -57,6 +57,7 @@ Pour lire le message, placer le curseur sur la ligne, passer la souris dessus, o
 | « Décaler cette ligne de quatre espaces… »                                      | appuyer sur Tab au début de la ligne                                             |
 | « Nom inconnu : sleep. Il manque peut-être un import : from time import sleep » | ajouter cette ligne en haut du programme                                         |
 | « Nom inconnu : … Le créer avant de s'en servir… »                              | créer la variable plus haut, ou mettre le mot entre guillemets si c'est un texte |
+| « Nom inconnu après led : onn. Peut-être on ? »                                 | corriger le nom écrit après le point                                             |
 
 La marque apparaît environ une demi-seconde après la frappe, un peu plus tard si la ligne est encore en cours d'écriture. Une seule erreur est signalée à la fois, les rouges d'abord : la corriger fait apparaître la suivante. **Essayer** et **Envoyer** restent possibles.
 
