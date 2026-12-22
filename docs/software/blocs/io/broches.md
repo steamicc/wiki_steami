@@ -31,7 +31,7 @@ Quand un programme utilise une broche à plusieurs endroits, la ranger dans une 
 
 Exemple : une LED branchée sur P0, en série avec une résistance de 220 ohms, vers GND, clignote.
 
-<img src="/img/software/blocs/io-broche-nommee.webp" alt="Programme en blocs : au démarrage, affecter à led la valeur broche P0 en sortie ; répéter indéfiniment, allumer la broche led, attendre 500 millisecondes, éteindre la broche led, attendre 500 millisecondes" width="420" />
+<img src="/img/software/blocs/io-broche-variable.webp" alt="Programme en blocs : au démarrage, affecter à led la valeur broche P0 en sortie ; répéter indéfiniment, allumer la broche led, attendre 500 millisecondes, éteindre la broche led, attendre 500 millisecondes" width="420" />
 
 Le même programme en MicroPython, à ouvrir en blocs avec **Ouvrir dans Vittascience** :
 
