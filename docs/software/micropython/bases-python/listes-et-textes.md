@@ -38,7 +38,7 @@ rang = 0
 preferees = []
 ```
 
-Puis, dans la boucle, juste avant `ecran.clear()`, ajouter la planète si elle n'y est pas déjà :
+Puis, dans la boucle, juste avant d'effacer l'écran, ajouter la planète si elle n'y est pas déjà :
 
 ```python norun
     planete = planetes[rang]
