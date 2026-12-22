@@ -65,7 +65,8 @@ Pendant la capture, les broches cochées servent d'entrées : un signal à obser
 Chaque broche a son **chronogramme** : la ligne est en haut quand la broche vaut 1, en bas quand elle vaut 0.
 
 - Les loupes **+** et **−** agrandissent ou réduisent ; **Tout voir**, la double flèche, revient à la capture entière.
-- Un clic sur un chronogramme place le repère **A**, Maj+clic le repère **B**. Au clavier, les flèches déplacent le repère sélectionné.
+- Un clic sur un chronogramme place le repère **A**, Maj+clic le repère **B**.
+- Au clavier, atteindre **A** ou **B** avec Tab. Les flèches déplacent le repère ; Maj+flèche droite ou gauche le pose exactement sur le **front** suivant ou précédent, le moment où une des broches change de niveau.
 - Sous les chronogrammes s'affichent le temps entre A et B, la fréquence si cet intervalle est une période, et la part du temps que chaque broche passe à 1.
 
 Sur la capture, A et B sont placés sur deux montées successives de P1 : le signal dure 1 ms, soit 1 kHz, et reste à 1 pendant 25 % du temps. C'est le **rapport cyclique** d'un signal PWM.
