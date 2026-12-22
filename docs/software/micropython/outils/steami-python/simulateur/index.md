@@ -99,7 +99,7 @@ Pour un programme tout prêt, ouvrir un [exemple](../exemples.md) : son aperçu 
 
 ## Repères sur la carte simulée
 
-<img src="/img/software/steami-python/simulateur.webp" alt="Le panneau Simulateur avec 7 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec tous les autres curseurs et les boutons Retourner, Brancher l'USB, Tourner dans tous les sens, Secouer, Faire tomber et Taper dans les mains" width="373" />
+<img src="/img/software/steami-python/simulateur.webp" alt="Le panneau Simulateur avec 8 pastilles : la carte STeaMi dont l'écran (1) affiche Serre et 27.3 C, la LED (2) rouge, la croix (3), le bouton MENU (4), les boutons A et B (5), le curseur Température à 27,3 °C (6) et la section Autres capteurs dépliée (7), avec tous les autres curseurs et les boutons Retourner, Brancher l'USB, Tourner dans tous les sens, Secouer, Faire tomber, Taper dans les mains et ceux des pads ; en haut à droite, le bouton du son (8)" width="373" />
 
 | N°  | Élément             | À quoi il sert                                                                                                                                                                    |
 | --- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -110,6 +110,7 @@ Pour un programme tout prêt, ouvrir un [exemple](../exemples.md) : son aperçu 
 | 5   | **A** et **B**      | les deux boutons                                                                                                                                                                  |
 | 6   | **Curseurs**        | donnent la valeur que lit un capteur ; ceux que le programme utilise sont en tête (voir [Tous les curseurs et les gestes](./capteurs-boutons.md#tous-les-curseurs-et-les-gestes)) |
 | 7   | **Autres capteurs** | déplie les curseurs que le programme n'utilise pas                                                                                                                                |
+| 8   | **Activer le son**  | fait entendre le buzzer (voir [Écouter le buzzer](./capteurs-boutons.md#écouter-le-buzzer)) ; le même bouton le coupe                                                             |
 
 Un bouton reste appuyé tant que la souris ou le doigt le tient. Au clavier, l'atteindre avec Tab, puis tenir Espace ou Entrée. Sur un écran tactile, plusieurs doigts tiennent plusieurs boutons à la fois.
 
