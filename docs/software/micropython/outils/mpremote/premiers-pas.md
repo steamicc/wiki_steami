@@ -51,12 +51,11 @@ mpremote
 ```text
 Connected to MicroPython at /dev/ttyACM0
 Use Ctrl-] or Ctrl-x to exit this shell
->>>
 ```
 
-Le nom du port dépend de l'ordinateur (voir [Connecter la carte](./index.md#connecter-la-carte)).
+Appuyer sur **Entrée** : l'invite `>>>` s'affiche. Le nom du port dépend de l'ordinateur (voir [Connecter la carte](./index.md#connecter-la-carte)).
 
-Taper quelques lignes après l'invite `>>>` :
+Taper ensuite quelques lignes :
 
 ```text
 >>> 2 ** 10
@@ -64,12 +63,15 @@ Taper quelques lignes après l'invite `>>>` :
 >>> from steami import Temperature
 >>> t = Temperature()
 >>> t.read()
+[STeaMi] Board V1c (read from the board config, revision 131)
 23.47
 ```
 
-La température lue dépend de la pièce et de la carte. Les flèches haut et bas rappellent les lignes déjà tapées ; la touche Tab complète un nom.
+La ligne `[STeaMi]` s'affiche à la première mesure : la carte dit quelle version elle est (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)). Sa fin change d'une carte à l'autre. La température lue dépend de la pièce et de la carte. Les flèches haut et bas rappellent les lignes déjà tapées ; la touche Tab complète un nom.
 
-Pour quitter la console, appuyer sur **Ctrl-]** (Ctrl et la touche du crochet fermant) ou sur **Ctrl-X**. Le programme mpremote se termine, la carte reste branchée.
+Pour quitter la console, appuyer sur **Ctrl-]** (Ctrl et la touche du crochet fermant) ou sur **Ctrl-X**. Le programme mpremote se termine, la carte reste branchée, et l'invite du terminal revient sur la même ligne que `>>>`.
+
+![La session complète dans un terminal : mpremote, une ligne vide après Entrée, le calcul qui donne 1024, la lecture de la température qui affiche la ligne Board V1c puis 24.59, et l'invite du terminal une fois la console quittée](/img/software/mpremote/console.webp)
 
 ## 3. Lancer un premier programme
 
@@ -125,6 +127,8 @@ La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue 
 
 Le programme affiche le composant de chaque mesure, puis une ligne par seconde, sans fin. **Ctrl-C** arrête mpremote ; la prochaine commande mpremote arrêtera aussi le programme sur la carte (voir [Arrêter un programme](./commandes.md#arrêter-un-programme)).
 
+![Dans un terminal, mpremote run bonjour.py affiche Bonjour depuis pyboard et 2 + 3 = 5, puis mpremote run main.py affiche les composants et une ligne de mesures par seconde, jusqu'à Ctrl-C](/img/software/mpremote/run.webp)
+
 ## 5. Installer le programme pour qu'il démarre seul
 
 Au démarrage, MicroPython exécute le fichier `main.py` enregistré sur la carte. Copier le programme sur la carte sous ce nom, puis redémarrer la carte :
@@ -140,7 +144,9 @@ Le deux-points désigne la carte : `:main.py` est le fichier `main.py` de la car
 mpremote repl
 ```
 
-`repl` n'interrompt pas le programme : les lignes de mesure défilent. Ctrl-C l'arrête et donne l'invite `>>>` ; Ctrl-] quitte la console.
+`repl` n'interrompt pas le programme : les lignes de mesure défilent. La première peut être coupée, car le programme écrivait déjà avant l'ouverture de la console. Ctrl-C arrête le programme : MicroPython affiche `KeyboardInterrupt`, sa version, puis l'invite `>>>`. Ctrl-] quitte la console.
+
+![Dans un terminal : mpremote cp main.py :main.py, mpremote reset, puis mpremote repl, où les mesures du programme installé défilent ; Ctrl-C affiche Traceback, KeyboardInterrupt et la version de MicroPython, avant de quitter la console](/img/software/mpremote/installer.webp)
 
 Pour que la carte ne lance plus rien au démarrage, supprimer le fichier :
 

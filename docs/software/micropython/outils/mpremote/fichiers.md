@@ -32,7 +32,7 @@ tree :
     └── jacdac_slider.mpy
 ```
 
-Cette carte a reçu la bibliothèque Jacdac, dans `lib/` (la liste de ses dix fichiers est abrégée ici). Une carte qui sort de l'installation de MicroPython ne contient que `boot.py`.
+Cette carte a reçu la bibliothèque Jacdac, dans `lib/` (la liste de ses dix fichiers est abrégée ici). Une carte qui sort de l'installation de MicroPython contient `boot.py` et un `main.py` vide, à un commentaire près.
 
 La carte range ses fichiers dans `/flash`, environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../stockage/fichiers.md)). Deux noms y ont un rôle particulier :
 
@@ -93,7 +93,9 @@ Température moyenne : 22.07 °C
 
 La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer : rien n'est copié, rien ne s'accumule sur la carte.
 
-Ce programme tourne sans fin : ne pas l'arrêter par Ctrl-C, qui bloquerait mpremote. Le lancer plutôt depuis la console, `mpremote mount . repl` puis `import main`, où Ctrl-C l'arrête et Ctrl-] quitte (voir [Un programme sans fin avec mount](./commandes.md#un-programme-sans-fin-avec-mount)).
+Ce programme tourne sans fin : ne pas l'arrêter par Ctrl-C, qui bloquerait mpremote. Le lancer plutôt depuis la console, `mpremote mount . repl` puis `import main`, où Ctrl-C l'arrête et Ctrl-] quitte (voir [Un programme sans fin avec mount](./commandes.md#un-programme-sans-fin-avec-mount)). `mpremote tree` montre ensuite que rien n'a été copié :
+
+![Dans un terminal : mpremote mount . repl, import main, quatre lignes Température moyenne, l'arrêt par Ctrl-C, puis mpremote tree, qui ne montre que boot.py dans /flash](/img/software/mpremote/mount.webp)
 
 ### Installer sur la carte
 
