@@ -19,7 +19,7 @@ L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dép
 1. **Chercher** un mot (1) : le nom d'un capteur, d'un jeu, d'un composant. Les accents et les majuscules ne comptent pas. Avec plusieurs mots, seuls les exemples qui les contiennent tous restent.
 2. Cliquer sur un exemple (2). Son **aperçu** remplace le code du projet à l'écran, sans le modifier : ce que fait le programme, le matériel nécessaire, une page pour aller plus loin, et le code en lecture seule (6).
 3. Choisir la suite :
-   - **Essayer** (5) lance l'exemple tel quel, sans créer de projet ni rien enregistrer. Le choix **Simulateur / Carte** (4), juste à côté, dit où : dans le [simulateur](./simulateur.md), sans carte, ou sur la carte branchée ;
+   - **Essayer** (5) lance l'exemple tel quel, sans créer de projet ni rien enregistrer. Le choix **Simulateur / Carte** (4), juste à côté, dit où : dans le [simulateur](./simulateur/index.md), sans carte, ou sur la carte branchée ;
    - **Ouvrir dans un nouveau projet** (3) en fait une copie à modifier ;
    - **Fermer l'aperçu** (7) revient au projet.
 
@@ -35,11 +35,11 @@ L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 | Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                                                            |
 | Essai direct impossible : fichiers trop volumineux | L'essayer dans le simulateur ; ou, pour la carte, l'ouvrir dans un nouveau projet, puis cliquer sur [Envoyer](./carte.md#envoyer-sur-la-carte) |
 
-Le simulateur ne connaît pas encore tous les composants : quand un exemple utilise une fonction qui n'est pas simulée, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé).
+Le simulateur ne connaît pas encore tous les composants : quand un exemple utilise une fonction qui n'est pas simulée, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur/vers-la-carte.md#ce-qui-nest-pas-simulé).
 
-Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)). Ceux qui écoutent un thermomètre Xiaomi s'essaient avec un [thermomètre virtuel](./simulateur.md#ajouter-un-thermomètre-bluetooth), et ceux qui attendent un téléphone, avec un [téléphone virtuel](./simulateur.md#connecter-un-téléphone).
+Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur/radio-bluetooth.md#faire-communiquer-deux-cartes)). Ceux qui écoutent un thermomètre Xiaomi s'essaient avec un [thermomètre virtuel](./simulateur/radio-bluetooth.md#ajouter-un-thermomètre-bluetooth), et ceux qui attendent un téléphone, avec un [téléphone virtuel](./simulateur/radio-bluetooth.md#connecter-un-téléphone).
 
-Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur.md#brancher-des-modules-jacdac)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
+Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur/connecteur-modules.md#brancher-des-modules-jacdac)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
 
 ## Depuis une page du wiki
 

@@ -30,7 +30,7 @@ while True:
     sleep_ms(100)
 ```
 
-Cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du programme. Dans l'éditeur, cliquer sur **Essayer**, puis ouvrir l'onglet **Courbes**. Avec la carte, poser un doigt près du capteur de température : la courbe monte. Dans le [simulateur](./simulateur.md), faire glisser le curseur **Température**.
+Cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du programme. Dans l'éditeur, cliquer sur **Essayer**, puis ouvrir l'onglet **Courbes**. Avec la carte, poser un doigt près du capteur de température : la courbe monte. Dans le [simulateur](./simulateur/index.md), faire glisser le curseur **Température**.
 
 ## Ce que le programme doit afficher
 

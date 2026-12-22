@@ -156,6 +156,6 @@ Pour que la carte ne lance plus rien au démarrage, cliquer sur **Arrêter**, pu
 ## Étapes suivantes
 
 - [Projets et fichiers](./projets.md) : un projet en plusieurs fichiers, à enregistrer ou à partager par lien ;
-- [Le simulateur](./simulateur.md) : les boutons, les capteurs, le connecteur, la radio, sans carte ;
+- [Le simulateur](./simulateur/index.md) : les boutons, les capteurs, le connecteur, la radio, sans carte ;
 - [Les exemples](./exemples.md) : un programme prêt à lancer pour chaque composant ;
 - [Dépannage](./depannage.md) si la carte ou le simulateur ne répond pas.

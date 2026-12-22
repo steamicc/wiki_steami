@@ -20,7 +20,7 @@ Seules les 2 000 dernières lignes restent : un programme qui affiche sans pause
 
 ## Taper une commande
 
-Quand aucun programme ne tourne, la ligne `>>>` sous la console envoie une commande à la carte, qui répond aussitôt. Elle ne marche pas avec le [simulateur](./simulateur.md) : elle affiche alors « Seulement sur la carte ». C'est le **REPL**, la console interactive de MicroPython.
+Quand aucun programme ne tourne, la ligne `>>>` sous la console envoie une commande à la carte, qui répond aussitôt. Elle ne marche pas avec le [simulateur](./simulateur/index.md) : elle affiche alors « Seulement sur la carte ». C'est le **REPL**, la console interactive de MicroPython.
 
 ![La console : la commande print('Bonjour') a affiché Bonjour, 20 + 22 a donné 42 ; dans la ligne de commande, une boucle for de deux lignes est prête à partir](/img/software/steami-python/console.webp)
 
