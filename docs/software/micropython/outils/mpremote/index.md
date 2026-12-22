@@ -29,11 +29,12 @@ Sur cette page :
 
 ## Quand choisir mpremote
 
-| Outil                                      | Pour qui, pour quoi                                                                                                                        |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [STeaMi Python](../steami-python/index.md) | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte           |
-| [Thonny](../thonny/index.md)               | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code |
-| **mpremote**                               | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                         |
+| Outil                                      | Pour qui, pour quoi                                                                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [STeaMi Python](../steami-python/index.md) | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte                        |
+| [Thonny](../thonny/index.md)               | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code              |
+| **mpremote**                               | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                                      |
+| [Vittascience](../vittascience/index.md)   | passer des blocs au texte et inversement : le même programme dans les deux formes, rien à installer, simulateur ; Chrome ou Edge pour parler à la carte |
 
 mpremote convient quand le programme vit dans des fichiers de l'ordinateur, que l'on modifie dans son éditeur habituel et que l'on lance d'une commande. Il sert aussi dans les scripts : la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) l'utilise pour lancer ses exemples et ses tests sur la carte.
 
@@ -133,5 +134,5 @@ Avant sa première commande, mpremote **interrompt le programme** qui tourne sur
 ## Voir aussi
 
 - [Premiers pas](./premiers-pas.md), pour commencer
-- [STeaMi Python](../steami-python/index.md) et [Thonny](../thonny/index.md), les deux autres façons de programmer la carte en MicroPython
+- [STeaMi Python](../steami-python/index.md), [Thonny](../thonny/index.md) et [Vittascience](../vittascience/index.md), les autres façons de programmer la carte en MicroPython
 - [Documentation officielle de mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html), en anglais : toutes les options
