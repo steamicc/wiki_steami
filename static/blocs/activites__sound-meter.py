@@ -18,10 +18,10 @@ def dessiner(db, le_plus_fort):
     steami_screen.gauge(db, JAUGE_MIN, JAUGE_MAX, color=couleur(db))
     steami_screen.title('SON')
     if db == db:
-        steami_screen.value(str(round(db)), unit='dB SPL')
+        steami_screen.value('{:.0f}'.format(db), unit='dB SPL')
     else:
         steami_screen.value('--', unit='dB SPL')
-    steami_screen.subtitle(*str('max ' + str(round(le_plus_fort))).split('\n'))
+    steami_screen.subtitle(*str('max ' + '{:.0f}'.format(le_plus_fort)).split('\n'))
     steami_screen.show()
 
 FENETRE_MS = 200
@@ -46,6 +46,6 @@ while True:
         db = steami_microphone.read()
         if db > le_plus_fort:
             le_plus_fort = db
-        print(str(round(db, 1)) + ' dB SPL (max ' + str(round(le_plus_fort, 1)) + ')')
+        print('{:.1f}'.format(db) + ' dB SPL (max ' + '{:.1f}'.format(le_plus_fort) + ')')
         dessiner(db, le_plus_fort)
     utime.sleep_ms(10)
