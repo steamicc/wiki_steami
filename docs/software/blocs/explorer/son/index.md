@@ -18,7 +18,7 @@ lien: '/docs/software/blocs/explorer/son/buzzer',
 },
 {
 titre: 'Microphone',
-texte: 'Mesurer le niveau sonore et la fréquence dominante, lire les échantillons.',
+texte: 'Mesurer le niveau sonore et la fréquence dominante.',
 image: '/img/software/blocs/microphone-niveau-v1c.webp',
 alt: "L'écran rond affiche le niveau sonore",
 lien: '/docs/software/blocs/explorer/son/microphone',
@@ -33,5 +33,5 @@ La carte produit des sons avec son buzzer et les mesure avec son microphone. Les
 
 ## Voir aussi
 
-- [Musique et sons](../../projets/musique.md) : des projets avec le buzzer et le microphone.
+- [Musique et sons](../../projets/musique/index.md) : des projets avec le buzzer et le microphone.
 - La même page [en MicroPython](../../../micropython/explorer/son/index.md) et [en Arduino](../../../arduino/explorer/son/index.md).

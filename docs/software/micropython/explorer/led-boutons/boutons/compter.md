@@ -1,0 +1,36 @@
+---
+title: Compter les tapes
+sidebar_position: 3
+description: 'Combien de tapes en 20 secondes, bouton par bouton ?'
+---
+
+import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
+
+<!-- cspell:ignore activites projets -->
+
+# Compter les tapes
+
+Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Après un compte à rebours 3-2-1, l'écran donne une ligne par bouton (A, B, MENU, HAUT, BAS, GAUCHE et DROITE), en gris tant que le bouton n'a aucune tape, et les secondes restantes dans le titre (« reste 12 s »). Les tapes faites pendant le compte à rebours ne sont pas comptées. À la fin, le titre devient `TOTAL` suivi du nombre de tapes, et les lignes gardent les totaux. Un appui sur MENU recommence au compte à rebours ; les autres boutons ne font rien. La console reçoit une ligne à chaque nouvelle tape (`A +2 (total 5)`, le nombre de tapes lues d'un coup, puis le total du bouton), puis les totaux. Le programme n'utilise ni LED ni buzzer.
+
+**À l'écran**, quelques secondes après le lancement, carte seule :
+
+<ReleaseTabs>
+<Release releases="v1a v1b">
+
+![Écran rond de 128 pixels d'une V1b : reste 15 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1b.webp)
+
+</Release>
+<Release releases="v1c">
+
+![Écran rond de 240 pixels d'une V1c : reste 17 s en haut, puis les compteurs des boutons A, B, MENU, HAUT, BAS, GAUCHE et DROITE, tous à 0, et Tapez ! en bas](/img/software/micropython/activites/compteur-de-tapes-v1c.webp)
+
+</Release>
+</ReleaseTabs>
+
+```python file=.external/micropython-steami-sample/examples/io/compteur-de-tapes/main.py
+
+```
+
+**Dossier** : <LienSample id="io/compteur-de-tapes" />.
+
+Les comptes viennent de `get_presses()` : chaque appel rend les appuis faits sur ce bouton depuis l'appel précédent, si bien que plusieurs tapes entre deux lectures comptent toutes, là où `was_pressed()` n'en rendrait qu'une. Juste avant les 20 secondes, un `get_presses()` par bouton oublie les tapes faites pendant le compte à rebours. Dessiner l'écran prend du temps : le programme ne le redessine que quand un compte change ou que la seconde affichée change, lit les boutons toutes les 5 ms environ entre deux dessins, et une dernière fois après la fin des 20 secondes, pour garder les tapes faites pendant le dernier dessin. Pendant un dessin, A, B et MENU ne perdent aucune tape ; en revanche, deux tapes sur les flèches pendant un même dessin n'en donnent qu'une (voir [Ne perdre aucun appui](/docs/software/micropython/explorer/led-boutons/boutons/appuis-brefs)).

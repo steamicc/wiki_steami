@@ -4,9 +4,9 @@ sidebar_position: 9
 description: Écrire dans la console, tracer un graphique, jouer un son sur l'ordinateur, faire communiquer des cartes en Bluetooth et envoyer des données à un téléphone avec les blocs de la carte STeaMi.
 ---
 
-<!-- cspell:ignore multicarte -->
-
 import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+<!-- cspell:ignore multicarte -->
 
 export const cartes = [
 {
@@ -64,5 +64,5 @@ Les blocs des broches du connecteur edge sont dans **Entrées/Sorties › Broche
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/broches) et [en Arduino](/docs/software/arduino/explorer/broches).
 - [Broches et bus en MicroPython](/docs/software/micropython/explorer/broches) : les bus I2C et SPI, les liaisons série.
-- [Activités Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise, proximité, réseau de cartes et scénarios à plusieurs cartes.
-- [Activités Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes).
+- [Programmes Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise et détecteur de proximité.
+- [Programmes Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes).

@@ -78,4 +78,5 @@ Les blocs Radio reposent sur `steami.Radio` : une carte programmée en **Blocs**
 ## Voir aussi
 
 - La même section [en MicroPython](/docs/software/micropython/explorer/radio) et [en Arduino](/docs/software/arduino/explorer/radio).
-- [Activités Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise, détecteur de proximité, réseau de cartes.
+- [Programmes Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise et détecteur de proximité.
+- [À plusieurs cartes](/docs/software/blocs/projets/plusieurs) : des programmes en blocs pour plusieurs cartes.

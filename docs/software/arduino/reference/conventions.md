@@ -10,7 +10,7 @@ Les pilotes de [arduino-steami-lib](https://github.com/steamicc/arduino-steami-l
 
 Chaque pilote est une classe `Steami<Composant>` déclarée dans l'en-tête du même nom : `SteamiWsenHids` dans `<SteamiWsenHids.h>`, `SteamiBME280` dans `<SteamiBME280.h>`… Le préfixe `Steami` évite les conflits avec les bibliothèques du gestionnaire qui portent le nom du composant (BME280, VL53L1X…).
 
-Les exemples de la bibliothèque, sauf cinq exemples BLE, incluent en plus `<STeaMi.h>`, juste avant leur premier `#include <Steami…h>` : `<STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui suivent nomment les classes et les pilotes que l'exemple utilise (voir [Les pilotes des composants](../demarrer/installation.md#les-drivers-des-composants)).
+Les exemples de la bibliothèque, sauf l'exemple BleRssiProximity, incluent en plus `<STeaMi.h>`, juste avant leur premier `#include <Steami…h>` : `<STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui suivent nomment les classes et les pilotes que l'exemple utilise (voir [Les pilotes des composants](../demarrer/installation.md#les-drivers-des-composants)).
 
 Les exemples passent aux pilotes le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](../demarrer/installation.md#le-bus-ic-interne)) :
 

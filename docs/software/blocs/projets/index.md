@@ -56,7 +56,7 @@ Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque 
 
 <AccueilCartes cartes={cartes} />
 
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : quiz, podomètre, bougie à souffler, [simulations](../../micropython/projets/modeles.md) et jeux de radio.
+D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : quiz, podomètre, bougie à souffler, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
 
 ## Voir aussi
 

@@ -16,16 +16,16 @@ Sur cette page :
 
 Sa portée va jusqu'à 4 m dans de bonnes conditions. Elle diminue avec un objet sombre ou en plein soleil (le soleil contient aussi de l'infrarouge), mais la distance mesurée dépend peu de la couleur de l'objet. Le capteur ne vise pas un point : il voit un cône d'environ 27°, et la distance donnée est celle de ce qui occupe ce cône. Ses caractéristiques, sa fiche technique et son schéma sont sur la page [Capteur de distance VL53L1X](/docs/hardware/main-components/sensors/vl53l1x).
 
-Le VL53L1X est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les six exemples de cette page marchent sur toutes les cartes. Il se trouve sur la face avant, sur le bord de la partie ronde, juste à droite de l'écran : c'est le petit boîtier à deux fenêtres marqué U11, l'une pour l'émetteur, l'autre pour le récepteur. À travers une webcam, on voit son émetteur infrarouge briller pendant les mesures, alors qu'il reste invisible à l'œil nu.
+Le VL53L1X est monté sur les trois releases de la carte, **V1a, V1b et V1c** (voir [Révisions de la carte](/docs/hardware/revisions)) : les trois exemples de cette page marchent sur toutes les cartes. Il se trouve sur la face avant, sur le bord de la partie ronde, juste à droite de l'écran : c'est le petit boîtier à deux fenêtres marqué U11, l'une pour l'émetteur, l'autre pour le récepteur. À travers une webcam, on voit son émetteur infrarouge briller pendant les mesures, alors qu'il reste invisible à l'œil nu.
 
-Cette page présente deux familles d'exemples. [BasicDistance](#basicdistance), [ObjectCounter](#objectcounter) et [GestureDetection](#gesturedetection) sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → VL53L1X** de l'Arduino IDE ; ils écrivent leurs messages en anglais. [ProximityAlarm](#proximityalarm), [ParkingSensor](#parkingsensor) et [RadarScreen](#radarscreen) viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) et écrivent leurs messages en français. Seul [RadarScreen](#radarscreen) utilise l'écran ; les autres n'y touchent pas : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Capteurs](../../explorer/distance.md) donne la façon la plus simple de lire la distance, avec la classe `SteamiDistance` ; ici, les exemples utilisent directement le driver du composant.
+Ces exemples, [BasicDistance](#basicdistance), [ObjectCounter](#objectcounter) et [GestureDetection](#gesturedetection), sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → VL53L1X** de l'Arduino IDE ; ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Distance](../../explorer/distance/index.md) donne la façon la plus simple de lire la distance, avec la classe `SteamiDistance` ; ici, les exemples utilisent directement le driver du composant.
 
 ## Le driver en bref
 
-Les six exemples suivent le même schéma et n'utilisent que quatre fonctions du driver `SteamiVL53L1X` :
+Les trois exemples suivent le même schéma et n'utilisent que quatre fonctions du driver `SteamiVL53L1X` :
 
 - `SteamiVL53L1X sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x29`.
-- `begin()` redémarre le capteur, vérifie qu'il répond avec son identifiant (`0xEACC`), puis lui envoie la configuration par défaut fournie par STMicroelectronics : mode longue distance et toute la surface du récepteur. Cette configuration se termine par l'ordre de démarrer les mesures : après `begin()`, le capteur mesure déjà. Si le capteur ne répond pas, `begin()` renvoie `false` et les exemples écrivent un message d'absence (`VL53L1X not detected` pour ceux de la bibliothèque, `VL53L1X absent. Vérifier le bus I2C interne.` pour ceux du sample) puis s'arrêtent.
+- `begin()` redémarre le capteur, vérifie qu'il répond avec son identifiant (`0xEACC`), puis lui envoie la configuration par défaut fournie par STMicroelectronics : mode longue distance et toute la surface du récepteur. Cette configuration se termine par l'ordre de démarrer les mesures : après `begin()`, le capteur mesure déjà. Si le capteur ne répond pas, `begin()` renvoie `false` et les exemples écrivent `VL53L1X not detected. Check the internal I2C bus.` puis s'arrêtent.
 - `startRanging()` demande des mesures en continu. Juste après `begin()`, il ne change rien, puisque le capteur mesure déjà : il rend ce démarrage explicite dans le programme, et sert surtout à relancer les mesures après un `stopRanging()`. Le capteur mesure ensuite tout seul, à son propre rythme : environ cinq mesures par seconde avec cette configuration.
 - `dataReady()` demande au capteur si une nouvelle mesure est prête depuis la dernière lecture.
 - `distanceMm()` lit la dernière mesure, en millimètres, puis l'acquitte : `dataReady()` reste faux jusqu'à la mesure suivante. Si aucune mesure n'est prête, la fonction relance d'abord les mesures, comme `startRanging()`, puis en attend une, jusqu'à une seconde environ, et renvoie `0` si rien n'arrive. Après un `stopRanging()`, un simple appel à `distanceMm()` remet donc le capteur en mesure.
@@ -44,43 +44,11 @@ Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption rel
 
 ```
 
-**Comment ça marche** : c'est le squelette des six exemples. Dans `setup()`, `begin()` vérifie et configure le capteur, qui mesure déjà, et `startRanging()` rend ce démarrage explicite. Dans `loop()`, le programme vient voir toutes les 50 ms si une mesure est prête, et ne la lit que dans ce cas.
+**Comment ça marche** : c'est le squelette des trois exemples. Dans `setup()`, `begin()` vérifie et configure le capteur, qui mesure déjà, et `startRanging()` rend ce démarrage explicite. Dans `loop()`, le programme vient voir toutes les 50 ms si une mesure est prête, et ne la lit que dans ce cas.
 
 Le capteur et le programme ont chacun leur rythme. Sans le test `dataReady()`, `distanceMm()` trouverait le plus souvent la mesure déjà lue : elle relancerait les mesures et attendrait la suivante, et le programme resterait bloqué dans cette attente au lieu de faire autre chose. Avec le test, chaque mesure est lue une seule fois, au premier tour de `loop()` qui suit son arrivée, et la console reçoit une ligne par mesure.
 
 <EssayerExemple id="VL53L1X/BasicDistance" />
-
-## ProximityAlarm {#proximityalarm}
-
-**Ce qu'on observe** : la console affiche les distances mesurées, sous la forme `Distance : 87 mm`. Quand un doigt s'approche du capteur et que la distance lue tombe à 30 mm ou moins, le buzzer sonne ; il se tait dès qu'elle remonte au-dessus.
-
-```cpp file=.external/arduino-steami-sample/examples/vl53l1x/proximity-alert/proximity-alert.ino
-
-```
-
-**Comment ça marche** : à chaque nouvelle mesure, le programme compare la distance à un seuil, `ALARM_THRESHOLD_MM` (sonne si `distance <= 30`), et décide en tout ou rien : son continu ou silence. `tone(SPEAKER, ALARM_TONE_HZ)`, sans durée, fait sonner le buzzer jusqu'au `noTone()` suivant (voir [Jouer un son](../../apprendre/premiers-programmes.md#jouer-un-son)).
-
-Attention, ce seuil est très près du capteur : ST ne garantit ses mesures qu'à partir de 4 cm environ, et dans les tout premiers centimètres la distance lue peut être fausse, donc l'alarme peut ne pas sonner ou se couper.
-
-La condition `distance > 0` traite `0` comme une absence de mesure, comme dans les autres exemples. Ici, `distanceMm()` n'est appelée qu'après `dataReady()` : l'attente du driver ne peut pas expirer, et un `0` lu à ce moment vient d'une mesure que le capteur déclare non valable, par exemple quand rien n'est à portée.
-
-<EssayerExemple id="vl53l1x/proximity-alert" source="sample" />
-
-## ParkingSensor {#parkingsensor}
-
-**Ce qu'on observe** : quand la main est à 20 cm ou moins du capteur, le buzzer bipe, de plus en plus vite à mesure que la main se rapproche, comme le radar de recul d'une voiture. Au-delà, il se tait. La console affiche chaque distance mesurée, sous la forme `Distance : 87 mm`.
-
-```cpp file=.external/arduino-steami-sample/examples/vl53l1x/parking-sensor/parking-sensor.ino
-
-```
-
-**Comment ça marche** : là où ProximityAlarm décide en tout ou rien, ParkingSensor transforme la distance en rythme. `constrain()` ramène d'abord la distance entre 10 et 200 mm, puis `map()` la convertit en pause entre deux bips, proportionnellement : 10 ms à 10 mm, 700 ms à 200 mm, et par exemple 355 ms à mi-chemin.
-
-Le programme ne s'arrête jamais avec `delay()` pour attendre le bip suivant. Il note l'heure du dernier bip avec `millis()` et, à chaque mesure, regarde si la pause est écoulée. `tone(SPEAKER, BEEP_TONE_HZ, BEEP_DURATION_MS)` joue un bip de 20 ms qui s'arrête tout seul, sans bloquer le programme : la lecture du capteur continue pendant le bip et pendant la pause.
-
-Comme la décision de biper est prise à l'arrivée de chaque mesure, les bips ne peuvent pas être plus rapprochés que les mesures du capteur, environ 200 ms. En dessous de 6 cm environ, la pause calculée devient plus courte que cet intervalle, et le buzzer bipe alors à chaque mesure, environ cinq fois par seconde.
-
-<EssayerExemple id="vl53l1x/parking-sensor" source="sample" />
 
 ## ObjectCounter {#objectcounter}
 
@@ -114,29 +82,14 @@ Comme le capteur voit un cône et non un fin faisceau, un objet peut être compt
 - Loin veut dire plus de 250 mm (`FAR_MM`), ou une lecture à `0`, comptée comme une absence de mesure. De 150 à 250 mm, l'état ne change pas : c'est la même hystérésis que dans [ObjectCounter](#objectcounter).
 - Le passage de proche à loin bascule la LED seulement s'il arrive au plus 600 ms (`WAVE_MAX_MS`) après la première mesure proche. Au-delà, la main est considérée comme posée devant le capteur, pas comme un geste.
 
-À environ cinq mesures par seconde, les deux mesures proches et la mesure loin occupent déjà 0,4 s environ : la fenêtre de 600 ms laisse peu de marge, et un geste trop rapide passe entre deux mesures sans être vu. C'est pourquoi le programme lit chaque mesure dès qu'elle est prête : il n'attend 10 ms que quand aucune mesure n'est disponible. `LED_BLUE` est le canal bleu de la LED RGB (voir [Noms des broches](../../apprendre/premiers-programmes.md#noms-des-broches)).
+À environ cinq mesures par seconde, les deux mesures proches et la mesure loin occupent déjà 0,4 s environ : la fenêtre de 600 ms laisse peu de marge, et un geste trop rapide passe entre deux mesures sans être vu. C'est pourquoi le programme lit chaque mesure dès qu'elle est prête : il n'attend 10 ms que quand aucune mesure n'est disponible. `LED_BLUE` est le canal bleu de la LED RGB (voir [Noms des broches](../../apprendre/premiers-programmes/index.md#noms-des-broches)).
 
 <EssayerExemple id="VL53L1X/GestureDetection" />
 
-## RadarScreen {#radarscreen}
+## Pour aller plus loin
 
-**Ce qu'on observe** : un radar de recul sur l'écran rond. `RADAR` s'écrit en gris en haut, la distance en grands chiffres blancs au centre, par exemple `412`, avec `mm` en dessous, et `Proximité` en gris foncé en bas. Un anneau gris foncé, ouvert en bas, suit le bord de l'écran : il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, à mesure que la main s'approche du capteur. Il est vide à 1 m et se remplit presque entièrement quand la main arrive tout contre le capteur. Sa couleur suit la proximité : gris de 1 m à 600 mm, gris clair de 599 à 300 mm, rouge en dessous de 300 mm. Au-delà de 1 m, ou quand la distance lue vaut `0`, l'anneau reste vide et l'écran affiche `----` au-dessus de `mm`, puis `Hors de portée` en bas. L'image est refaite à chaque nouvelle mesure, environ cinq fois par seconde.
+D'autres croquis, plus complets, se servent de ce composant :
 
-`0` et `1000` s'écrivent en petits chiffres gris aux deux bouts de l'anneau : ce sont les bornes de la proximité, pas celles de la distance. `0`, au bout où l'anneau commence, correspond à un objet à 1 m ; `1000`, au bout où il finit, à un objet contre le capteur.
-
-Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels. Les trois couleurs de l'anneau s'y distinguent à peine : le gris et le rouge y deviennent le même gris, et le gris clair n'a qu'un niveau de plus, sur 16. La longueur de l'anneau reste alors le seul repère.
-
-La console écrit seulement `VL53L1X : jauge sur l'écran` au démarrage : les distances ne s'affichent que sur l'écran. Si le capteur ne répond pas, la console écrit `VL53L1X absent. Vérifier le bus I2C interne.`, l'écran affiche `RADAR`, puis `VL53L1X` et `absent` en rouge en bas, et l'exemple s'arrête.
-
-```cpp file=.external/arduino-steami-sample/examples/vl53l1x/radar-screen/radar-screen.ino
-
-```
-
-**Comment ça marche** : la lecture du capteur suit le squelette de [BasicDistance](#basicdistance), avec un test `dataReady()` toutes les 5 ms. Le dessin utilise la classe `SteamiScreen`, présentée dans [ScreenTemperature](./steami-board/ecran/temperature.md) : chaque nouvelle mesure refait toute l'image, de `clear()` à `show()`, puis le programme fait une pause de 50 ms (`LOOP_MS`). `screen.begin()` vient en premier dans `setup()`, avant `sensor.begin()` : sur une V1c, l'image de l'écran occupe 115 200 octets d'un seul bloc, plus faciles à trouver tant que la mémoire est encore libre (voir [Drawing](./steami-board/ecran/formes.md)). L'exemple ne teste pas ce que renvoie `screen.begin()`.
-
-- `proximity = MAX_DISTANCE_MM - distance` retourne la distance : la proximité vaut 0 pour un objet à 1 m et grandit quand il s'approche. `gauge(proximity, 0, MAX_DISTANCE_MM, couleur)` trace l'anneau de [ScreenGauge](./steami-board/ecran/jauge.md) et en remplit la fraction `proximity / 1000`. `gauge(distance, MAX_DISTANCE_MM, 0, couleur)`, avec la borne basse plus grande que la borne haute, remplirait l'anneau de la même façon, mais écrirait `1000` et `0`, les bornes de la distance.
-- `proximityColor()` choisit la couleur du remplissage à chaque image : `STEAMI_RED` quand la proximité dépasse 700 mm (`RED_PROXIMITY_MM`), `STEAMI_LIGHT` quand elle dépasse 400 mm (`LIGHT_PROXIMITY_MM`), `STEAMI_GRAY` sinon. Sur l'écran en niveaux de gris, la partie remplie est éclaircie au besoin pour rester au moins 4 niveaux au-dessus du fond gris foncé : c'est ce qui rend le gris et le rouge identiques sur une V1a ou une V1b.
-- `outOfRange` traite `0` comme une absence de mesure, comme les autres exemples, et toute distance au-delà de 1 m comme hors de portée. L'anneau est alors tracé avec une proximité de 0 : il reste vide, et sa couleur, `STEAMI_DARK`, ne se voit pas. `value("----", "mm")` montre que `value()` accepte aussi un texte, écrit tel quel à la place du nombre.
-- La jauge vient juste après `clear()`, comme dans ScreenGauge : le titre, la valeur et le sous-titre s'écrivent ensuite par-dessus l'anneau. `distance` est un entier : `value(distance, "mm")` l'écrit sans décimale.
-
-<EssayerExemple id="vl53l1x/radar-screen" source="sample" />
+- [Une alarme de proximité](/docs/software/arduino/explorer/distance/alarme) : le buzzer sonne quand la main s'approche ;
+- [Une jauge de distance à l'écran](/docs/software/arduino/explorer/distance/jauge) : la distance à l'écran, avec un anneau qui se remplit ;
+- [Le radar de recul](/docs/software/arduino/projets/instruments/parking-sensor) : des bips de plus en plus rapides à mesure que la main se rapproche.

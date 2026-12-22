@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 L'écran rond de la STeaMi change avec la release (voir [Les écrans de la carte](/docs/hardware/main-components/display) et [Révisions](/docs/hardware/revisions)) : un OLED de 128 × 128 pixels en 16 niveaux de gris (contrôleur SSD1327) sur une V1a ou une V1b, un TFT couleur de 240 × 240 pixels (contrôleur GC9A01) sur une V1c. En MicroPython, la classe `Screen` du paquet [`steami`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami) reconnaît la release et pilote l'écran de la carte : le même programme dessine la même image sur les deux écrans, mise à l'échelle.
 
-`steami.Screen` offre toute l'interface de la bibliothèque [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : des formes et du texte en pixels, et des widgets qui se placent seuls sur l'écran rond (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages). Les drivers `ssd1327` et `gc9a01`, présentés dans [Pilotes SSD1327 et GC9A01](./pilotes.md), ne servent que pour ce que la classe n'offre pas.
+`steami.Screen` offre toute l'interface de la bibliothèque [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen) : des formes et du texte en pixels, et des widgets qui se placent seuls sur l'écran rond (titre, valeur, barre, jauge, graphe, menu, boussole, montre, visages). Les drivers `ssd1327` et `gc9a01`, présentés dans [Pilotes SSD1327 et GC9A01](./pilotes/index.md), ne servent que pour ce que la classe n'offre pas.
 
 Si un programme s'arrête sur une fonction inconnue, par exemple `text_height()`, le firmware MicroPython de la carte est trop ancien : le bouton **Essayer sur la carte** propose au besoin d'installer la version suivie par le wiki (voir [Installer MicroPython, si la carte le demande](../../demarrer/premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Un programme qui utilise directement le driver `ssd1327` reste réservé aux V1a et V1b.
 
@@ -69,7 +69,7 @@ print("Écran :", screen.chip())  # GC9A01 sur une V1c, SSD1327 sur une V1a ou u
 
 ## Rafraîchir l'écran
 
-`show()` envoie toute l'image à l'écran, même si un seul pixel a changé. Dans une boucle, le plus simple est de refaire toute l'image à chaque tour, comme les programmes de cette catégorie : `clear()`, les dessins, puis `show()`. Pour ne changer qu'une zone, l'effacer d'abord avec un rectangle plein de la couleur du fond, `rect(x, y, w, h, BLACK, fill=True)`, puis la redessiner : `show()` envoie quand même toute l'image. Pour une animation qui ne touche qu'une bande de l'écran, deux solutions sont plus rapides : `scroll()` pour un [texte défilant](./widgets/texte-defilant.md), ou `show_rows()` avec [le driver de l'écran](./pilotes.md).
+`show()` envoie toute l'image à l'écran, même si un seul pixel a changé. Dans une boucle, le plus simple est de refaire toute l'image à chaque tour, comme les programmes de cette catégorie : `clear()`, les dessins, puis `show()`. Pour ne changer qu'une zone, l'effacer d'abord avec un rectangle plein de la couleur du fond, `rect(x, y, w, h, BLACK, fill=True)`, puis la redessiner : `show()` envoie quand même toute l'image. Pour une animation qui ne touche qu'une bande de l'écran, deux solutions sont plus rapides : `scroll()` pour un [texte défilant](./widgets/texte-defilant.md), ou `show_rows()` avec [le driver de l'écran](./pilotes/index.md).
 
 La durée de `show()` limite la vitesse d'une animation :
 
@@ -99,7 +99,7 @@ L'image fait 8 192 octets (deux pixels par octet), envoyés sur le bus SPI à 10
 
 - [Dessiner](./dessiner/index.md) : coordonnées et mise à l'échelle, formes, texte et couleurs, en pixels.
 - [Widgets](./widgets/index.md) : mettre en page sans coordonnées, puis une page par widget : titre, valeur et barre, jauge, graphe, menu, boussole, montre, visages, texte défilant.
-- [Pilotes SSD1327 et GC9A01](./pilotes.md) : les drivers des deux écrans, pour ce que `Screen` n'offre pas.
+- [Pilotes SSD1327 et GC9A01](./pilotes/index.md) : les drivers des deux écrans, pour ce que `Screen` n'offre pas.
 
 ## Voir aussi
 

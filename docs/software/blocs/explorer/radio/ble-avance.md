@@ -19,7 +19,8 @@ Pour des usages plus techniques, il faut passer au code texte (en basculant dans
 
 ## Activités et projets pour aller plus loin {#aller-plus-loin}
 
-- [Activités Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise, détecteur de proximité, réseau de cartes, chaînes capteur, relais et actionneur.
+- [Programmes Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise et détecteur de proximité.
+- [À plusieurs cartes](/docs/software/blocs/projets/plusieurs) : des programmes en blocs pour plusieurs cartes.
 - [Kit cybersécurité avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/c00-kit-cybersecurite) : progression complète en blocs autour des messages radio, de l'écoute, du chiffrement César et de RSA.
 - Les pages jumelles [Bluetooth LE avancé en MicroPython](/docs/software/micropython/explorer/radio/ble-avance) et [en Arduino](/docs/software/arduino/explorer/radio/ble-avance).
-- Les [activités Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes) et [en Arduino](/docs/software/arduino/explorer/radio/programmes).
+- Les [programmes Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes) et [en Arduino](/docs/software/arduino/explorer/radio/programmes).

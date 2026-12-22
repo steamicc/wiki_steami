@@ -1,0 +1,59 @@
+---
+title: Boutons et D-PAD
+sidebar_position: 2
+description: Lire les sept boutons de la carte STeaMi avec les blocs, y compris le nombre d'appuis et l'attente d'un appui.
+---
+
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+export const cartes = [
+{
+titre: 'Attendre un appui',
+texte: "Arrêter le programme jusqu'à ce qu'un bouton soit pressé.",
+image: '/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.webp',
+alt: "L'écran rond compte les appuis sur chaque bouton",
+lien: '/docs/software/blocs/explorer/led-boutons/boutons/attendre',
+ancres: ['attendre-un-appui'],
+},
+{
+titre: 'Compter les tapes',
+texte: 'Compter chaque appui sur A et changer la LED verte à chaque fois.',
+image: '/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.webp',
+alt: "L'écran rond compte les appuis sur chaque bouton",
+lien: '/docs/software/blocs/explorer/led-boutons/boutons/compter',
+ancres: ['compter-les-tapes'],
+},
+];
+
+La carte a sept boutons : A, B et Menu, et les quatre flèches du D-PAD. Les mêmes blocs les lisent tous.
+
+<AccueilCartes cartes={cartes} />
+
+## Lire les sept boutons
+
+Les blocs de boutons ont un menu qui choisit le bouton : A, B, Menu, et les quatre flèches Haut, Bas, Gauche et Droite.
+
+## Les méthodes
+
+| Bloc                                                                        | Ce qu'il donne                                                                         |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **le bouton … est appuyé**                                                  | vrai tant que le bouton est enfoncé                                                    |
+| **le bouton … a été appuyé** (même bloc, autre choix)                       | vrai si le bouton a été appuyé depuis la dernière question, même brièvement            |
+| **le bouton … a été relâché** (même bloc, autre choix)                      | vrai si le bouton a été relâché depuis la dernière question                            |
+| **nombre d'appuis sur le bouton …**                                         | le nombre d'appuis depuis la dernière question                                         |
+| **attendre l'appui sur un bouton**                                          | arrête le programme jusqu'à un appui                                                   |
+| **attendre un appui pendant … ms et renvoyer le bouton**                    | attend un appui au plus ce temps, et donne le nom du bouton                            |
+| **si le bouton … appuyé alors**                                             | exécute les blocs qu'il contient quand le bouton est appuyé (ou, autre choix, relâché) |
+| **le bouton nommé … est appuyé**, **nombre d'appuis sur le bouton nommé …** | les mêmes, pour un bouton dont le nom vient d'une variable ou d'un calcul              |
+
+## Les appuis brefs entre deux appels
+
+Un programme ne lit pas toujours les boutons au bon moment : il dessine, attend une mesure ou dort. Le choix **a été appuyé** retrouve quand même, à la question suivante, un appui bref fait entre-temps. Le choix **est appuyé** le manquerait, puisqu'il ne dit que si le bouton est enfoncé au moment de la question.
+
+## Le D-PAD et les callbacks de l'expandeur
+
+Les quatre flèches passent par l'expandeur de la carte, que la bibliothèque surveille elle-même. Les blocs les lisent comme A, B et Menu. Les callbacks, qui appellent une fonction à chaque changement, n'ont pas de bloc : voir [Réagir au D-PAD avec des fonctions](/docs/software/micropython/explorer/led-boutons/boutons/dpad), en MicroPython.
+
+## Voir aussi
+
+- La même page [en MicroPython](/docs/software/micropython/explorer/led-boutons/boutons) et [en Arduino](/docs/software/arduino/explorer/led-boutons/boutons).

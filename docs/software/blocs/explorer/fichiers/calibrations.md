@@ -7,4 +7,4 @@ sidebar_position: 4
 
 ## Une calibration appliquée sans rien faire
 
-Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Les outils qui mesurent et enregistrent ces calibrations sont décrits dans [Les calibrations des capteurs](../../../micropython/explorer/fichiers/calibrations.md). L'activité [Calibrer les capteurs](../../parcours/calibrer.md) explique la démarche, capteur par capteur.
+Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme. Les outils qui mesurent et enregistrent ces calibrations sont décrits dans [Calibrations des capteurs](../../../micropython/explorer/fichiers/calibrations.md). L'activité [Calibrer les capteurs](../../parcours/calibrer/index.md) explique la démarche, capteur par capteur.

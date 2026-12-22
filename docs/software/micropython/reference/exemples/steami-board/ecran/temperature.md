@@ -26,7 +26,7 @@ La console ne reçoit que les lignes de la bibliothèque. Si aucun capteur de te
 
 ## Comment ça marche
 
-`Temperature` utilise le BME280 sur une V1c, le WSEN-HIDS, puis le WSEN-PADS si le premier ne répond pas, sur une V1a ou une V1b (voir [Pression, humidité et température](../../../../explorer/environnement.md)). `read()` renvoie des degrés Celsius, ou `nan` quand la mesure manque : `math.isnan()` le reconnaît, et le programme écrit alors `--` sans tracer la barre. Les widgets sont décrits dans [Titre, valeur et barre](../../../../explorer/ecran/widgets/titre-valeur-barre.md) ; voici ce que cet exemple y règle.
+`Temperature` utilise le BME280 sur une V1c, le WSEN-HIDS, puis le WSEN-PADS si le premier ne répond pas, sur une V1a ou une V1b (voir [Pression, humidité et température](../../../../explorer/environnement/index.md)). `read()` renvoie des degrés Celsius, ou `nan` quand la mesure manque : `math.isnan()` le reconnaît, et le programme écrit alors `--` sans tracer la barre. Les widgets sont décrits dans [Titre, valeur et barre](../../../../explorer/ecran/widgets/titre-valeur-barre.md) ; voici ce que cet exemple y règle.
 
 - `title("Temp")` écrit une ligne centrée en haut de l'écran, en gris (`GRAY`) par défaut.
 - `value(temp, unit="C", label="TEMP")` écrit la valeur au centre, en blanc, son unité centrée en dessous, en gris clair, et l'étiquette au-dessus, en petites lettres grises. `value()` écrit le nombre tel que `str()` le donne : `round(celsius, 1)` le limite donc à un chiffre après le point.

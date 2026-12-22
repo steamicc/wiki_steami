@@ -32,7 +32,7 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 <EssayerExemple id="stockage/lire-configuration" source="sample" />
 
-`boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](../avance/carte.md#comment-la-carte-est-reconnue)).
+`boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](../avance/carte/index.md#comment-la-carte-est-reconnue)).
 
 L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : révision décodée, nom, calibrations et compteur de démarrages. Il ne modifie rien. Ce programme crée lui-même le pont et la configuration (`SteamiConfig config(bridge)`) ; sans la classe `Steami`, il faut appeler `bridge.hasConfigZone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont. `Steami.config()` fait ce test.
 

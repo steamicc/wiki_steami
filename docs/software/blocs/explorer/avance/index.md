@@ -26,7 +26,7 @@ Son code a trois parties :
 2. **La préparation** : `steami_screen = Screen()` crée l'objet qui dessine, puis `steami_screen.begin()` allume l'écran. Le site ajoute ces lignes une seule fois, même si plusieurs blocs utilisent l'écran.
 3. **Le programme** : les blocs de **Au démarrage** s'exécutent une fois, puis ceux de **Répéter indéfiniment** dans une boucle `while True:`. Ici, **Au démarrage** est vide : le code passe directement à la boucle.
 
-Chaque bloc de la carte devient un appel de méthode : **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../../../micropython/explorer/ecran/index.md), [`Temperature`](../../../micropython/explorer/environnement.md).
+Chaque bloc de la carte devient un appel de méthode : **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Les pages MicroPython décrivent ces méthodes : [`Screen`](../../../micropython/explorer/ecran/index.md), [`Temperature`](../../../micropython/explorer/environnement/index.md).
 
 ## Bloc par bloc
 
@@ -79,7 +79,7 @@ Le bouton **Ouvrir dans Vittascience** des pages MicroPython du wiki ouvre leur 
 
 ## Aller plus loin en MicroPython
 
-Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre un appui](../../../micropython/explorer/led-boutons/boutons.md#attendre-un-appui) en MicroPython. Il fait la même chose, mais s'écrit un peu autrement :
+Le programme qui attend un appui existe aussi écrit à la main, dans [Attendre un appui](/docs/software/micropython/explorer/led-boutons/boutons/attendre) en MicroPython. Il fait la même chose, mais s'écrit un peu autrement :
 
 ```python file=.external/micropython-steami-sample/examples/io/attendre-un-appui/main.py
 

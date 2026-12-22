@@ -1,0 +1,5 @@
+# Programmes montrés hors de leur rubrique, et pourquoi (voir scripts/classement.mjs).
+# Une ligne : langage id
+arduino installation/bus-interne   # accompagne l'installation de la bibliothèque
+arduino io/led                     # variante de la fiche i01-led, montrée dans LEDs
+blocs io/led                       # variante de la fiche i01-led, montrée dans LEDs

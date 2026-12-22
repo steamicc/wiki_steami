@@ -28,7 +28,7 @@ La console écrit `Compass ready. Press MENU to calibrate (12 s).`, puis deux fo
 
 `direction()` refait une mesure et renvoie l'un des huit secteurs de 45° (`N`, `NE`, `E`…) : près d'une limite entre deux secteurs, la direction peut ne pas correspondre au cap écrit juste avant. L'exemple arrondit le cap au degré, puis le ramène sous 360 : 359,6 s'écrit 0. Si le capteur ne répond pas, `heading()` renvoie `nan` et l'exemple écrit `no heading`. La boucle lit le bouton et le temps comme dans [magnetometer](./magnetometre.md).
 
-La déclinaison magnétique et le cap d'une carte tenue inclinée sont décrits dans [Boussole](../../../../explorer/mouvement/boussole.md).
+La déclinaison magnétique et le cap d'une carte tenue inclinée sont décrits dans [Boussole](../../../../explorer/mouvement/boussole/index.md).
 
 ## En Arduino
 

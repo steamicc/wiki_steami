@@ -16,15 +16,15 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-MicroPython tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../../explorer/broches/i2c.md#bus-interne-i2c1) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
+MicroPython tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../../explorer/broches/i2c/index.md#bus-interne-i2c1) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le fonctionnement de ces exemples reste à vérifier sur carte. Ce qui compte surtout, c'est le firmware du DAPLink : la relecture du fichier demande un firmware de mars 2026 ou plus récent (voir [Le driver en bref](#le-driver-en-bref)).
 
-Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/daplink_flash/examples`}><code>lib/daplink_flash/examples</code></a>, sauf [`sensor_log.py`](#sensor_log), qui est un programme du dépôt micropython-steami-sample, dans son dossier <LienSample id="daplink-flash/sensor-log" />. Les exemples de la bibliothèque écrivent leurs messages en anglais, `sensor_log.py` les siens en français, tous dans la console. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La section [Le fichier du disque USB](../../explorer/fichiers/disque-usb.md) de la page Stockage donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
+Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/daplink_flash/examples`}><code>lib/daplink_flash/examples</code></a>. Ils écrivent leurs messages en anglais, dans la console. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Le fichier du disque USB](../../explorer/fichiers/disque-usb/index.md) donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
 
-Deux exemples ne font que lire : [`flash_info.py`](#flash_info) affiche ce que le DAPLink dit du fichier, et [`read_file.py`](#read_file) affiche son contenu. [`data_logger.py`](#data_logger) **ajoute des lignes** au fichier sans effacer les précédentes : une mesure toutes les 10 secondes. Deux exemples **renomment le fichier et l'effacent** avant d'y écrire : [`write_csv.py`](#write_csv), quatre lignes fixes dans **DATA.CSV**, et [`sensor_log.py`](#sensor_log), 200 lignes de mesures simulées dans **SENSORS.CSV**, dont il calcule ensuite les statistiques. Le dernier, [`erase_flash.py`](#erase_flash), **efface le fichier**, sans rien demander.
+Deux exemples ne font que lire : [`flash_info.py`](#flash_info) affiche ce que le DAPLink dit du fichier, et [`read_file.py`](#read_file) affiche son contenu. [`data_logger.py`](#data_logger) **ajoute des lignes** au fichier sans effacer les précédentes : une mesure toutes les 10 secondes. [`write_csv.py`](#write_csv) **renomme le fichier et l'efface** avant d'y écrire quatre lignes fixes, dans **DATA.CSV**. Le dernier, [`erase_flash.py`](#erase_flash), **efface le fichier**, sans rien demander.
 
-Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Seul `data_logger.py` ne s'arrête pas de lui-même : il tourne jusqu'à un clic sur **Arrêter**. Les quatre exemples qui modifient la carte, `data_logger.py`, `write_csv.py`, `sensor_log.py` et `erase_flash.py`, demandent une confirmation avant de se lancer.
+Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Seul `data_logger.py` ne s'arrête pas de lui-même : il tourne jusqu'à un clic sur **Arrêter**. Les trois exemples qui modifient la carte, `data_logger.py`, `write_csv.py` et `erase_flash.py`, demandent une confirmation avant de se lancer.
 
 ## Le driver en bref
 
@@ -113,7 +113,7 @@ Les autres messages possibles :
 
 **Comment ça marche** : c'est l'équivalent du croquis Arduino [data_logger](../../../arduino/reference/exemples/daplink-flash.md#data_logger), avec les mêmes messages et le même fichier. Le programme note l'heure de son lancement avec `ticks_ms()`, puis vérifie que le DAPLink répond avec l'identifiant `0x4C`, la constante `DAPLINK_BRIDGE_WHO_AM_I_VAL` ; une `OSError` du bus compte comme une absence. Il prépare ensuite le fichier en trois temps.
 
-1. **Le nom.** `get_filename()` demande le nom actuel. S'il existe, l'exemple le garde et l'affiche ; sinon, c'est-à-dire si `get_filename()` lève une `ValueError` (la `UnicodeError` d'une zone du nom effacée en est une), `set_filename("LOG", "CSV")` nomme le fichier **LOG.CSV**. L'exemple ne renomme donc jamais un fichier qui a déjà un nom : si un autre programme l'a appelé, par exemple, `TEMP.CSV` (le nom que donne le programme de la section [Écrire dans le fichier](../../explorer/fichiers/disque-usb.md#écrire-dans-le-fichier)), les lignes s'ajoutent à ce fichier-là, sous ce nom.
+1. **Le nom.** `get_filename()` demande le nom actuel. S'il existe, l'exemple le garde et l'affiche ; sinon, c'est-à-dire si `get_filename()` lève une `ValueError` (la `UnicodeError` d'une zone du nom effacée en est une), `set_filename("LOG", "CSV")` nomme le fichier **LOG.CSV**. L'exemple ne renomme donc jamais un fichier qui a déjà un nom : si un autre programme l'a appelé, par exemple, `TEMP.CSV` (le nom que donne le programme de la section [Écrire dans le fichier](../../explorer/fichiers/disque-usb/index.md#écrire-dans-le-fichier)), les lignes s'ajoutent à ce fichier-là, sous ce nom.
 2. **La relecture.** `read(1024)` lit exactement les 1024 premiers octets, soit quatre secteurs, `split(b"\xff")[0]` les coupe au premier `0xFF`, la fin du fichier, et l'exemple recopie le reste sur la console.
 3. **L'en-tête.** Si le fichier est vide (0 octet lu), l'exemple écrit la ligne d'en-tête `seconds,light`, les noms des deux colonnes du fichier CSV. Si le fichier contient déjà des lignes, il n'écrit pas d'en-tête et les nouvelles lignes s'ajoutent à la suite.
 
@@ -201,49 +201,6 @@ Le programme n'intercepte aucune erreur : un DAPLink absent l'arrête sur une `O
 
 Contrairement au croquis Arduino, l'exemple ne vérifie ni le nom ni l'effacement. Les colonnes sont séparées par des points-virgules, et non par des virgules comme dans [`data_logger.py`](#data_logger), et les nombres ont un point décimal. Selon ses réglages régionaux, le tableur peut demander de préciser ces deux séparateurs à l'ouverture du fichier.
 
-## `sensor_log.py` {#sensor_log}
-
-:::warning Cet exemple efface le fichier à chaque lancement
-
-Il renomme le fichier du lecteur **STEAMI** en **SENSORS.CSV** et **efface tout son contenu**, par exemple un relevé de [`data_logger.py`](#data_logger), avant d'y écrire ses 200 lignes. Copier d'abord le fichier sur l'ordinateur s'il compte.
-
-:::
-
-**Ce qu'on observe** : d'après le code de l'exemple, la console écrit d'abord :
-
-```text
-WHO_AM_I du DAPLink Flash : 0x4C
-Écriture de 200 lignes dans SENSORS.CSV ...
-```
-
-puis plus rien pendant de longues secondes : le programme efface le fichier, puis y écrit une ligne d'en-tête et 200 lignes de mesures simulées. Chaque ajout attend que le DAPLink ait fini le précédent, et le DAPLink cherche la fin du fichier avant chaque ajout : l'écriture prend de l'ordre d'une minute. Viennent ensuite `Écriture terminée.` et `Relecture...`, puis, après quelques secondes de lecture, `200 lignes de données lues.` et le tableau des statistiques :
-
-```text
-=== Statistiques (200 lignes) ===
-               Min      Moy      Max
-Temp (°C) :    20.0     25.0     29.9
-Hum (%) :      30.0     49.0     70.0
-Pres (hPa) :  990.0   1014.3   1039.7
-```
-
-Chaque ligne donne, pour la température, l'humidité et la pression, la plus petite valeur, la moyenne et la plus grande, avec une décimale. La dernière ligne de la console donne la taille du fichier, `Taille du fichier : 4094 octets` d'après le code. Le programme s'arrête ensuite.
-
-Les valeurs ne viennent d'aucun capteur : un générateur pseudo-aléatoire les tire entre 20 et 30 °C pour la température, 30 et 70 % pour l'humidité, 990 et 1040 hPa pour la pression. Comme il part toujours de la même valeur, chaque lancement écrit les mêmes lignes et affiche les mêmes statistiques. Après un débranchement puis un rebranchement de la carte, le fichier **SENSORS.CSV** apparaît sur le lecteur **STEAMI** : l'en-tête `id;temperature;humidite;pression`, puis une ligne par mesure, avec son numéro (de 0 à 199) et les trois valeurs, séparés par des points-virgules.
-
-Le programme n'intercepte aucune erreur : un DAPLink absent l'arrête sur une `OSError` avant toute modification, une écriture refusée sur une `OSError`. Avec un firmware DAPLink trop ancien pour relire le fichier (voir [Le driver en bref](#le-driver-en-bref)), la console écrit `0 lignes de données lues.`, le titre et l'en-tête du tableau, puis le programme s'arrête sur une `ZeroDivisionError` : il calcule une moyenne sur 0 ligne.
-
-```python file=.external/micropython-steami-sample/examples/daplink-flash/sensor-log/main.py confirm="Renomme SENSORS.CSV le fichier du disque USB, efface tout son contenu dans la mémoire flash externe, puis y écrit 201 lignes de valeurs simulées : le contenu précédent est perdu"
-
-```
-
-**Dossier** : <LienSample id="daplink-flash/sensor-log" />.
-
-**Comment ça marche** : c'est l'équivalent du croquis Arduino [sensor_log](../../../arduino/reference/exemples/daplink-flash.md#sensor_log), avec les mêmes messages et les mêmes lignes. Le pont s'obtient avec `DaplinkBridge(Steami.i2c())`, le bus interne de la couche `steami`. Le nom vient des constantes `NOM_FICHIER` et `EXTENSION`, le nombre de lignes de `NB_LIGNES`. Après `set_filename()` et `clear_flash()`, comme [`write_csv.py`](#write_csv), le programme écrit l'en-tête avec `write_line()`.
-
-Pour chaque ligne, le programme tire trois nombres pseudo-aléatoires avec un générateur congruentiel linéaire : `graine = (graine × 1103515245 + 12345)`, gardé sur 31 bits par `& 0x7FFFFFFF`, en partant de 12345. Le reste de la division par 1000, 4000 ou 5000, divisé par 100, s'ajoute à 20, 30 ou 990. `format()` assemble la ligne avec une décimale par valeur (`{:.1f}`), et `write()` l'envoie avec son retour à la ligne, en une seule commande : chaque ligne fait moins de 30 octets.
-
-`read()` relit ensuite tout le fichier, 4094 octets en 16 secteurs. Le programme le découpe aux retours à la ligne, saute l'en-tête et les lignes vides, puis découpe chaque ligne aux points-virgules. Il ignore une ligne qui n'a pas exactement quatre champs et convertit les trois valeurs avec `float()`. Il garde pour chaque colonne la plus petite valeur, la plus grande et la somme, d'où la moyenne, écrite sur 7 caractères avec une décimale (`{:7.1f}`).
-
 ## `erase_flash.py` {#erase_flash}
 
 :::danger Cet exemple efface le fichier du lecteur USB
@@ -272,3 +229,9 @@ Sur un fichier qui n'a jamais reçu de nom, le programme s'arrête sur une `Unic
 **Comment ça marche** : `get_filename()` affiche le nom, puis `clear_flash()` envoie la commande d'effacement et rend la main aussitôt. `sleep_ms(1000)` attend une seconde, puis `_error()` lit le registre d'erreur. L'effacement va jusqu'à la fin du fichier : de moins d'une seconde pour un petit fichier à une vingtaine de secondes pour une mémoire pleine. Il garde le nom du fichier, et ne touche pas la zone de configuration, qui se trouve dans la flash interne du STM32F103 et non dans la W25Q64.
 
 Le croquis Arduino qui efface le fichier, [gated_clear_flash](../../../arduino/reference/exemples/daplink-flash.md#gated_clear_flash), demande d'abord d'envoyer le mot `ERASE` par le moniteur série, et vérifie ensuite que le fichier est vide. Cet exemple MicroPython ne demande rien : la seule protection est la confirmation du bouton **Essayer sur la carte**. Enregistré comme `main.py`, il effacerait le fichier à chaque démarrage de la carte.
+
+## Pour aller plus loin
+
+Un autre programme se sert de ce fichier :
+
+- [Un journal de mesures](/docs/software/micropython/explorer/fichiers/disque-usb/journal) : 200 lignes de mesures simulées, écrites dans **SENSORS.CSV** après un effacement, puis relues pour en calculer les statistiques.

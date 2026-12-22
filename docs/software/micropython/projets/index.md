@@ -8,12 +8,12 @@ parite_sections_seules:
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore dino activites projets -->
+<!-- cspell:ignore dino activites projets Tamagotchi -->
 
 export const cartes = [
 {
 titre: 'Jeux et défis',
-texte: 'Dé, quiz, tir à la corde, Snake, Dino Steam et Puissance 4.',
+texte: 'Dé, quiz, tir à la corde, Snake, Puissance 4, labyrinthe à incliner : quinze jeux.',
 image: '/img/software/micropython/projets/quiz-tables.webp',
 alt: 'Écran rond de la carte : une multiplication et deux réponses, A et B',
 lien: '/docs/software/micropython/projets/jeux',
@@ -21,7 +21,7 @@ ancres: ['snake', 'dino-steam', 'tic-tac-toe'],
 },
 {
 titre: 'Instruments de mesure',
-texte: 'Podomètre, étages, thermomètre mini-maxi, isolants, vitesse et sonomètre.',
+texte: 'Podomètre, vitesse, station météo, sonomètre, niveau à bulle, détecteur de métaux.',
 image: '/img/software/micropython/projets/thermometre-mini-maxi.webp',
 alt: 'Écran rond de la carte : un cadran gradué et trois aiguilles',
 lien: '/docs/software/micropython/projets/instruments',
@@ -29,7 +29,7 @@ ancres: ['sound-meter'],
 },
 {
 titre: 'Musique et sons',
-texte: 'Un métronome et un accordeur.',
+texte: 'Mélodies, piano, lecteur de musique, métronome, accordeur et décodeur Morse.',
 image: '/img/software/micropython/activites/tuner-v1c.webp',
 alt: "L'accordeur sur l'écran rond : la note entendue et son écart en cents",
 lien: '/docs/software/micropython/projets/musique',
@@ -37,7 +37,7 @@ ancres: ['tuner'],
 },
 {
 titre: 'Objets et animations',
-texte: 'Badge, bougie à souffler, tortue qui dessine, tour de magie, lampe à claquements.',
+texte: 'Badge, bougie à souffler, tortue qui dessine, tour de magie, serrure à code, Tamagotchi.',
 image: '/img/software/micropython/projets/bougie.webp',
 alt: 'Écran rond de la carte : une bougie allumée',
 lien: '/docs/software/micropython/projets/objets',
@@ -67,28 +67,28 @@ Des programmes complets, à lancer tels quels puis à transformer. La plupart ne
 
 ## Choisir un projet
 
-| Envie                             | Projets                                                                                                                                                    |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Commencer par un programme court  | [sept secondes](./jeux.md#sept-secondes), [la boule magique](./jeux.md#boule-magique), [la respiration](./objets.md#respiration)                           |
-| Jouer à deux avec une seule carte | [le tir à la corde](./jeux.md#tir-a-la-corde), [le mot sur le front](./jeux.md#mot-sur-le-front)                                                           |
-| Faire une expérience de sciences  | [les isolants phoniques](./instruments.md#isolant-phonique), [la vitesse](./instruments.md#vitesse), [les états de la matière](./modeles.md#etats-matiere) |
-| Réviser les maths                 | [le quiz des tables](./jeux.md#quiz-tables), [le dé](./jeux.md#de), [pi au hasard](./modeles.md#pi-au-hasard), [la tortue](./objets.md#tortue)             |
-| Faire participer toute la classe  | [l'épidémie](./plusieurs.md#epidemie), [les lucioles](./plusieurs.md#lucioles), [la patate chaude](./plusieurs.md#patate-chaude)                           |
+| Envie                             | Projets                                                                                                                                                                                                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Commencer par un programme court  | [sept secondes](/docs/software/micropython/projets/jeux/sept-secondes), [la boule magique](/docs/software/micropython/projets/jeux/boule-magique), [la respiration](/docs/software/micropython/projets/objets/respiration)                                             |
+| Jouer à deux avec une seule carte | [le tir à la corde](/docs/software/micropython/projets/jeux/tir-a-la-corde), [le mot sur le front](/docs/software/micropython/projets/jeux/mot-sur-le-front)                                                                                                           |
+| Faire une expérience de sciences  | [les isolants phoniques](/docs/software/micropython/projets/instruments/isolant-phonique), [la vitesse](/docs/software/micropython/projets/instruments/vitesse), [les états de la matière](/docs/software/micropython/projets/modeles/etats-matiere)                   |
+| Réviser les maths                 | [le quiz des tables](/docs/software/micropython/projets/jeux/quiz-tables), [le dé](/docs/software/micropython/projets/jeux/de), [pi au hasard](/docs/software/micropython/projets/modeles/pi-au-hasard), [la tortue](/docs/software/micropython/projets/objets/tortue) |
+| Faire participer toute la classe  | [l'épidémie](/docs/software/micropython/projets/plusieurs/epidemie), [les lucioles](/docs/software/micropython/projets/plusieurs/lucioles), [la patate chaude](/docs/software/micropython/projets/plusieurs/patate-chaude)                                             |
 
 Les notions utilisées (listes, fonctions, boucles) sont expliquées une par une dans [Bases de Python](../apprendre/bases/index.md).
 
 ## Du programme au projet
 
-1. **Lancer** le programme avec **Ouvrir dans STeaMi Python**, d'abord sur la carte simulée. Dans l'éditeur, ces projets sont aussi dans l'onglet **Exemples**, groupe **Petits projets**.
+1. **Lancer** le programme avec **Ouvrir dans STeaMi Python**, d'abord sur la carte simulée. Dans l'éditeur, les programmes sont aussi dans l'onglet **Exemples**.
 2. **Changer les constantes**, les noms en majuscules au début du code : une durée, un seuil, une liste de mots.
-3. **Relever le défi**, puis comparer avec la solution repliée.
+3. **Relever le défi**, quand la page en propose un, puis comparer avec la solution repliée.
 4. **Garder le programme sur la carte** : **Envoyer sur la carte** l'enregistre, et il démarre seul sur batterie (voir [Essayer et envoyer sur la carte](../outils/steami-python/carte.md)).
 
 ## Lancer un programme depuis l'ordinateur {#lancer-un-programme}
 
-Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](../demarrer/installation.md)). Les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](../explorer/radio/index.md#la-pile-radio)).
+Si un programme s'arrête sur un module ou une fonction inconnue, le firmware MicroPython de la carte est trop ancien : le mettre à jour (voir [Installation du firmware](../demarrer/installation.md)). Les projets et les activités Bluetooth demandent la pile radio du second cœur (voir [La pile radio](../explorer/radio/index.md#la-pile-radio)).
 
-Sous le code d'une activité, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Premier essai pas à pas](../demarrer/premier-essai.md)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
+Au-dessus du code, le bouton **Essayer sur la carte** lance le programme sur la carte branchée, avec ses modules d'aide, sans rien installer (voir [Premier essai pas à pas](../demarrer/premier-essai.md)). Les activités qui modifient la carte demandent d'abord une confirmation. La démo à menus est trop grosse pour le bouton : la lancer avec `mpremote`.
 
 Avec `mpremote`, récupérer le dépôt, par exemple avec git :
 
@@ -110,7 +110,7 @@ mpremote mount . repl
 
 La console affiche les messages du programme ; Ctrl-C l'arrête, Ctrl-] quitte mpremote. Ne pas lancer un programme sans fin par `mpremote mount . run main.py` : Ctrl-C y bloquerait mpremote (voir [Un programme sans fin avec mount](../outils/mpremote/commandes.md#un-programme-sans-fin-avec-mount)).
 
-Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier des fichiers sur la carte](../outils/mpremote/commandes.md#copier)).
+Pour qu'un programme tourne sans ordinateur, l'installer sur la carte : copiés à la racine, les fichiers du dossier restent sur la carte, et `main.py` démarre à chaque mise sous tension. C'est le cas des activités de consommation, qui ne mesurent que câble USB débranché, du robot, qui roule loin de l'ordinateur, et des activités à plusieurs cartes. `mpremote rm :main.py` retire le programme de démarrage (voir [Copier](../outils/mpremote/commandes.md#copier)).
 
 ```bash
 cd examples/activites/snake
@@ -122,7 +122,7 @@ Les modules d'aide d'un exemple (`show_lines.py`, `ks4034f.py`, `servo.py`, `mes
 
 :::note Pas encore essayés sur une carte
 
-Ces programmes et les solutions des défis ont été essayés dans le simulateur de STeaMi Python, pas encore sur une carte. Les seuils qui dépendent d'un capteur (pas, souffle, aimant, signal radio) sont à ajuster.
+Les projets avec un **Défi**, et leurs solutions, ont été essayés dans le simulateur de STeaMi Python, pas encore sur une carte. Les seuils qui dépendent d'un capteur (pas, souffle, aimant, signal radio) sont à ajuster.
 
 :::
 

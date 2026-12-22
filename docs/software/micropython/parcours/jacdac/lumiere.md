@@ -42,4 +42,4 @@ Comme tous les objets de module, il a aussi `is_connected()`, `identify()` et `d
 ## Voir aussi
 
 - [Anneau de LED](./anneau.md) : un programme qui colore l'anneau selon la lumière.
-- [Lumière, couleur et gestes](../../explorer/lumiere.md) : le capteur de lumière de la carte elle-même, sur les V1a et V1b.
+- [Lumière, couleur et gestes](../../explorer/lumiere/index.md) : le capteur de lumière de la carte elle-même, sur les V1a et V1b.

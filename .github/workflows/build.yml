@@ -163,6 +163,9 @@ jobs:
       - name: Check blocks products
         run: npm run lint:blocs
 
+      - name: Check that each classified program is on a page of its group
+        run: npm run lint:classement
+
       # Sans relancer le prebuild (npm run lint:examples le relance) : celui de
       # « Build site » a déjà récupéré les exemples et écrit leurs index.
       - name: Validate code examples

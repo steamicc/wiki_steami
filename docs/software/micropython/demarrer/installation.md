@@ -19,7 +19,7 @@ Le firmware MicroPython est le programme qui permet à la carte STeaMi de lire d
 
 L'installation efface toute la mémoire flash de la carte, quelle que soit la méthode. Les fichiers enregistrés sur la carte (`main.py`, `boot.py`, bibliothèques copiées dans `lib/`…) sont perdus.
 
-Si la carte a déjà MicroPython, copier d'abord ces fichiers sur l'ordinateur, depuis [STeaMi Python](../outils/steami-python/carte.md#les-fichiers-de-la-carte), avec le panneau **Fichiers** de [Thonny](../outils/thonny/fichiers.md#copier-entre-lordinateur-et-la-carte) ou avec [mpremote](../outils/mpremote/commandes.md#copier).
+Si la carte a déjà MicroPython, copier d'abord ces fichiers sur l'ordinateur, depuis [STeaMi Python](../outils/steami-python/carte.md#les-fichiers-de-la-carte), avec le panneau **Fichiers** de [Thonny](../outils/thonny/fichiers/index.md#copier-entre-lordinateur-et-la-carte) ou avec [mpremote](../outils/mpremote/commandes.md#copier).
 
 :::
 

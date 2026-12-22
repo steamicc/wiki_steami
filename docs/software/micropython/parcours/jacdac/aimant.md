@@ -45,4 +45,4 @@ Comme tous les objets de module, il a aussi `is_connected()`, `identify()` et `d
 
 ## Voir aussi
 
-- [Boussole](../../explorer/mouvement/boussole.md) : le magnétomètre de la carte elle-même, qui mesure le champ terrestre.
+- [Boussole](../../explorer/mouvement/boussole/index.md) : le magnétomètre de la carte elle-même, qui mesure le champ terrestre.

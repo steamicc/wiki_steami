@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Premiers programmes',
-texte: 'LED, boutons et son : trois programmes courts pour faire réagir la carte.',
+texte: 'LED, boutons, son et écran : quatre programmes courts pour faire réagir la carte.',
 image: '/img/software/io/leds-v1c.webp',
 alt: 'La carte STeaMi V1c avec sa LED RGB allumée en jaune',
 lien: '/docs/software/blocs/apprendre/premiers-programmes',

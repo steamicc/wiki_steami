@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le premier programme de la page [Température, humidité, pression](../explorer/environnement.md) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en Arduino](../../arduino/demarrer/premier-essai.md) et [en blocs](../../blocs/demarrer/premier-essai.md). Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](../reference/exemples/index.md). Compter cinq minutes, une de plus si MicroPython doit être installé.
+Ce guide montre, écran par écran, comment lancer un programme MicroPython du wiki sur la carte, depuis le navigateur, et lire ce qu'il affiche. Il prend pour exemple le programme de la page [Mesurer la température, l'humidité et la pression](../explorer/environnement/mesurer.md) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en Arduino](../../arduino/demarrer/premier-essai.md) et [en blocs](../../blocs/demarrer/premier-essai.md). Le même parcours vaut pour tous les programmes qui ont le bouton **Essayer sur la carte**, dont les exemples de la bibliothèque présentés dans [Exemples à essayer](../reference/exemples/index.md). Compter cinq minutes, une de plus si MicroPython doit être installé.
 
 Sur cette page :
 
@@ -38,7 +38,7 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 ## 2. Lancer l'essai
 
-Ouvrir la page [Température, humidité, pression](../explorer/environnement.md). Le premier programme est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir la page [Mesurer la température, l'humidité et la pression](../explorer/environnement/mesurer.md). Au-dessus du code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
 ![Encadré du programme de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/micropython/essayer-micropython-01-bouton.webp)
 
@@ -58,7 +58,7 @@ Le wiki affiche le code d'une version précise de la bibliothèque MicroPython S
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../../preparer/pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](../outils/thonny/fichiers.md#copier-entre-lordinateur-et-la-carte) ou [mpremote](../outils/mpremote/commandes.md#copier).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris : avant d'écrire le firmware, elle efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../../preparer/pile-radio.md) reste en place. Copier ces fichiers avant sur l'ordinateur, avec [Thonny](../outils/thonny/fichiers/index.md#copier-entre-lordinateur-et-la-carte) ou [mpremote](../outils/mpremote/commandes.md#copier).
 
 :::
 
@@ -92,7 +92,7 @@ Lancer un autre programme de la page arrête aussi celui qui tourne. Le bouton *
 
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple celui de l'accéléromètre dans [Fichiers et bibliothèques avec mpremote](../outils/mpremote/fichiers.md#essayer-une-version-modifiée-dun-pilote) et tous ceux des pages [Exemples à essayer](../reference/exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple ceux des pages [Exemples à essayer](../reference/exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels ;
 - les programmes de [Réaliser un projet](../projets/index.md), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
 - les programmes des modules [Jacdac](../parcours/jacdac/index.md), du même dépôt, avec la bibliothèque `jacdac` que le bouton installe ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs.

@@ -83,5 +83,5 @@ Sur la capture, A et B sont placés sur deux montées successives de P1 : le sig
 
 ## Voir aussi
 
-- [Broches du connecteur Edge](../../explorer/broches/connecteur.md) : entrées, sorties et PWM.
+- [Broches du connecteur Edge](../../explorer/broches/connecteur/index.md) : entrées, sorties et PWM.
 - [Broches et bus](../../explorer/broches/index.md) : I²C, SPI et UART.

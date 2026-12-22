@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore activites -->
 
-Un croquis sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec la bibliothèque `Servo` du cœur STM32duino. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les croquis qui pilotent les LED sont dans la page [Entrées et sorties](../explorer/led-boutons/leds.md).
+Un croquis sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec la bibliothèque `Servo` du cœur STM32duino. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les croquis qui pilotent les LED sont dans la page [LEDs](../explorer/led-boutons/leds.md).
 
 Sur cette page :
 
@@ -24,7 +24,7 @@ Le croquis balaie un servomoteur de −90° à +90° par pas de 10°, revient à
 
 Comme dans le programme MicroPython, le signal sort sur P0 et l'impulsion est réglée à la microseconde. Écart avec le programme MicroPython : P0 n'a pas de canal de timer, et le programme MicroPython produit les impulsions en logiciel, par interruptions du Timer 2 (module `servo.py`) ; la bibliothèque `Servo` n'a pas besoin de cette recherche d'un timer et d'un canal PWM pour la broche.
 
-**En MicroPython** : <LienSample id="activites/pwm-servo-sweep" />.
+**En MicroPython** : [Balayage d'un servomoteur](/docs/software/micropython/apprendre/montages#pwm-servo-sweep).
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/pwm-servo-sweep/pwm-servo-sweep.ino
 

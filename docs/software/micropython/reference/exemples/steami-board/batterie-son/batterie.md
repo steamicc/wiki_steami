@@ -41,7 +41,7 @@ La jauge mesure elle-même la tension et le courant de la batterie, et en dédui
 
 `capacity()` donne la capacité restante, en mAh, et `full_capacity()` celle de la batterie pleine, telle que la jauge l'a apprise. `health()` compare la capacité de la batterie à celle d'une batterie neuve, en %, et `temperature()` donne la température mesurée par la jauge, en degrés Celsius. `minutes_left()` estime les minutes avant que la batterie soit vide, au courant moyen du moment, et renvoie `-1` quand elle ne se décharge pas : l'exemple écrit alors `not discharging`, sinon les heures et les minutes, `minutes // 60` et `minutes % 60`.
 
-Le détail de la classe est dans [Batterie](../../../../explorer/batterie.md).
+Le détail de la classe est dans [Batterie](../../../../explorer/batterie/index.md).
 
 ## En Arduino
 

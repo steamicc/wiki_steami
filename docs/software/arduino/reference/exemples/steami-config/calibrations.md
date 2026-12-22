@@ -54,9 +54,9 @@ Si la zone a été écrite mais ne peut pas être relue, le programme écrit `Th
 
 Le programme lit une première fois chaque capteur, puis attend 200 ms pour laisser au LIS2MDL et à l'ISM330DL le temps de préparer une mesure. Il lit ensuite la référence, une seule fois, et lui donne la calibration neutre : gain 1, décalage 0. Il retire aussi la clé historique `hts` : sur une V1a ou une V1b, la carte l'appliquerait au WSEN-HIDS à la place de `hid`, quand celle-ci est neutre. Pour chacun des autres capteurs, il fait une seule mesure et calcule `décalage = référence − mesure`, avec un gain de 1 : corrigée, la mesure du capteur vaut celle de la référence. Après `save()`, il relit la zone avec `load()`, applique à chaque driver sa calibration avec `applyTemperatureCalibration()`, et refait une mesure.
 
-Chaque décalage repose sur une seule mesure de chaque capteur : un écart passager, par exemple une main posée près de la carte, se retrouve dans le décalage, et la calibration est alors à refaire. L'exemple ne corrige pas la référence elle-même : il aligne les capteurs de la carte sur elle. Pour corriger la référence d'après un thermomètre, enregistrer son gain et son décalage avec `setTemperatureCalibration()` puis `save()` (voir [Calibrations](../../../explorer/avance/carte.md#calibrations)).
+Chaque décalage repose sur une seule mesure de chaque capteur : un écart passager, par exemple une main posée près de la carte, se retrouve dans le décalage, et la calibration est alors à refaire. L'exemple ne corrige pas la référence elle-même : il aligne les capteurs de la carte sur elle. Pour corriger la référence d'après un thermomètre, enregistrer son gain et son décalage avec `setTemperatureCalibration()` puis `save()` (voir [Calibrations](../../../explorer/avance/carte/index.md#calibrations)).
 
-Les classes par fonction appliquent les calibrations `bme`, `hid` et `pad` (voir [Calibrations](../../../explorer/avance/carte.md#calibrations)). Aucune n'applique celles de `mag` et `ism` : elles servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `applyTemperatureCalibration()`. Sur une V1c, l'exemple ne change donc pas la température donnée par `SteamiTemperature`, sauf si le BME280 avait déjà une calibration : l'exemple la remplace par la calibration neutre.
+Les classes par fonction appliquent les calibrations `bme`, `hid` et `pad` (voir [Calibrations](../../../explorer/avance/carte/index.md#calibrations)). Aucune n'applique celles de `mag` et `ism` : elles servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `applyTemperatureCalibration()`. Sur une V1c, l'exemple ne change donc pas la température donnée par `SteamiTemperature`, sauf si le BME280 avait déjà une calibration : l'exemple la remplace par la calibration neutre.
 
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_temperature"
@@ -137,7 +137,7 @@ Avant de calculer ces décalages, le programme vérifie avec `isFlatScreenUp()` 
 
 La vérification se fait dans la même position que la mesure : elle ne révèle pas une carte un peu penchée, puisque les mesures corrigées affichent quand même environ (0, 0, −1 g). Si `ox` ou `oy` dépasse nettement quelques centièmes de g, poser la carte sur une table plane et refaire la calibration.
 
-La classe `SteamiAccelerometer` applique cette calibration au démarrage (voir [Calibrations](../../../explorer/avance/carte.md#calibrations)).
+La classe `SteamiAccelerometer` applique cette calibration au démarrage (voir [Calibrations](../../../explorer/avance/carte/index.md#calibrations)).
 
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_accelerometer"
@@ -154,7 +154,7 @@ Il **remplace** la calibration du microphone déjà enregistrée (clé `mi`), le
 
 **Avant de le lancer** : il faut un **sonomètre de référence** et un son stable, joué par un haut-parleur, pas une voix. L'en-tête de l'exemple accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Tenir le sonomètre à côté de la carte, lire le niveau du son en dB SPL, l'écrire dans la constante `REFERENCE_DB_SPL` en tête du croquis, puis téléverser le croquis sans changer le son. Dans l'exemple, cette constante vaut 70 dB SPL : le bouton **Essayer sur la carte** de cette page envoie cette version, qui ne convient qu'à un son mesuré à 70 dB SPL. Pour une autre valeur, modifier le croquis dans l'Arduino IDE avant de le téléverser.
 
-La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](../../../explorer/son/microphone.md#ce-que-vaut-lestimation).
+La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](/docs/software/arduino/explorer/son/microphone/niveau#ce-que-vaut-lestimation).
 
 **Ce qu'on observe** : au démarrage, le programme écrit dans la console la référence, puis mesure le niveau sonore pendant 5 secondes. Il écrit la moyenne mesurée et le décalage calculé, enregistre ce décalage, relit la zone, l'applique et mesure de nouveau pendant 5 secondes : la moyenne affichée après la calibration doit être proche de la référence. Par exemple (valeurs données pour l'exemple) :
 
@@ -193,7 +193,7 @@ La fonction `averageLevel()` lit `read()` à chaque fenêtre terminée (`levelRe
 
 La vérification se fait avec le même son : elle montre que le décalage a été enregistré et appliqué, pas que la référence était juste. Un son qui change pendant la mesure, une voix ou un bruit de la pièce entrent dans la moyenne, et donc dans le décalage : refaire alors la calibration.
 
-La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](../../../explorer/son/microphone.md#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
+La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](/docs/software/arduino/explorer/son/microphone/niveau#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
 
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_microphone"

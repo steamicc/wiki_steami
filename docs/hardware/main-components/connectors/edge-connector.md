@@ -69,9 +69,9 @@ La liaison série de la carte (`SERIAL_TX` et `SERIAL_RX`) ne sort pas sur le co
 
 ## Programmer les broches
 
-- En MicroPython : [Broches du connecteur edge](../../../software/micropython/explorer/broches/connecteur.md) (sortie et entrée numériques, entrée analogique, PWM).
-- En Arduino : [Broches du connecteur edge](../../../software/arduino/explorer/broches/connecteur.md).
-- En blocs : [Broches du connecteur edge](../../../software/blocs/explorer/broches/connecteur.md).
+- En MicroPython : [Broches du connecteur edge](../../../software/micropython/explorer/broches/connecteur/index.md) (sortie et entrée numériques, entrée analogique, PWM).
+- En Arduino : [Broches du connecteur edge](../../../software/arduino/explorer/broches/connecteur/index.md).
+- En blocs : [Broches du connecteur edge](../../../software/blocs/explorer/broches/connecteur/index.md).
 
 ## Tableaux par groupe de broches
 

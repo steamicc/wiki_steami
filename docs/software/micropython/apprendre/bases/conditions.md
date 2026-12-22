@@ -1,20 +1,14 @@
 ---
-title: Conditions
-sidebar_position: 2
-description: 'Choisir ce que fait la carte STeaMi avec if, elif, else, and, or et not, en MicroPython.'
+title: Si, sinon si, sinon
+sidebar_position: 5
+description: 'Une couleur de LED selon la température.'
 ---
-
-import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore bases elif -->
 
-# Conditions
+# Si, sinon si, sinon
 
 Une condition pose une question dont la réponse est vrai ou faux : la température dépasse-t-elle 25 °C ? le bouton est-il appuyé ? Selon la réponse, le programme exécute certaines lignes ou les saute.
-
-<TOCInline toc={toc} />
-
-## Si, sinon si, sinon {#conditions}
 
 `if` (si), `elif` (sinon si) et `else` (sinon) choisissent une branche parmi plusieurs. La LED devient bleue sous 19 °C, rouge au-dessus de 25 °C et verte entre les deux.
 
@@ -60,42 +54,3 @@ La nouvelle branche se place **avant** celle des 25 °C. Après elle, elle ne se
 </details>
 
 **Dossier** : <LienSample id="bases/conditions" />.
-
-## Et, ou, non {#et-ou-non}
-
-`and` (et), `or` (ou) et `not` (non) combinent des conditions. La LED est verte quand A et B sont appuyés ensemble, bleue quand un seul l'est.
-
-```python file=.external/micropython-steami-sample/examples/bases/et-ou-non/main.py
-
-```
-
-| A      | B      | `a and b` | `a or b` | `not a` |
-| ------ | ------ | --------- | -------- | ------- |
-| lâché  | lâché  | faux      | faux     | vrai    |
-| appuyé | lâché  | faux      | vrai     | faux    |
-| lâché  | appuyé | faux      | vrai     | vrai    |
-| appuyé | appuyé | vrai      | vrai     | faux    |
-
-L'ordre des questions compte. `a or b` est vrai aussi quand les deux boutons sont appuyés : poser cette question en premier empêcherait la LED de devenir verte.
-
-**Défi** : allumer la LED en rouge quand aucun bouton n'est appuyé.
-
-<details>
-<summary>Une solution</summary>
-
-Ajouter une branche à la fin :
-
-```python norun
-    if a and b:
-        led.on(Led.GREEN)
-    elif a or b:
-        led.on(Led.BLUE)
-    elif not a and not b:
-        led.on(Led.RED)
-```
-
-`else:` suffirait ici : quand les deux premières conditions sont fausses, aucun bouton n'est appuyé.
-
-</details>
-
-**Dossier** : <LienSample id="bases/et-ou-non" />.

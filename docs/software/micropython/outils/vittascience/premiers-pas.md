@@ -67,7 +67,7 @@ Pour parler à la carte dans sa console, cliquer sur **REPL**, en bas à droite 
 
 ## 3. Mesurer la température, l'humidité et la pression
 
-Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement.md). L'ouvrir dans Vittascience, puis démarrer le simulateur ou cliquer sur **Téléverser** :
+Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement/index.md). L'ouvrir dans Vittascience, puis démarrer le simulateur ou cliquer sur **Téléverser** :
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py title="main.py"
 
@@ -108,7 +108,7 @@ Il n'y a rien de plus à faire : le programme téléversé est dans le `main.py`
 
 Pour que la carte ne lance plus rien au démarrage, cliquer sur **Fichiers**, sous la console, sélectionner `main.py`, puis cliquer sur **Supprimer**.
 
-Le programme n'est gardé que dans la page et sur la carte. **Recharger ou fermer la page le perd** : l'enregistrer avant avec la disquette (voir [Enregistrer et rouvrir un projet](./fichiers.md#enregistrer-et-rouvrir-un-projet)).
+Le programme n'est gardé que dans la page et sur la carte. **Recharger ou fermer la page le perd** : l'enregistrer avant avec la disquette (voir [Enregistrer et rouvrir un projet](./fichiers/index.md#enregistrer-et-rouvrir-un-projet)).
 
 ## Ce qu'il faut retenir
 
@@ -124,7 +124,7 @@ Le programme n'est gardé que dans la page et sur la carte. **Recharger ou ferme
 
 ## Étapes suivantes
 
-- [Fichiers et bibliothèques](./fichiers.md) : rouvrir un projet, copier des modules et des données sur la carte ;
+- [Fichiers et bibliothèques](./fichiers/index.md) : rouvrir un projet, copier des modules et des données sur la carte ;
 - [Blocs, mixte et code](../../../blocs/outils/modes.md) : passer d'une forme à l'autre ;
 - [Exemples MicroPython](../../reference/exemples/index.md) : un programme par composant, à ouvrir dans Vittascience ;
 - [Dépannage](./depannage.md) si la carte ou le simulateur ne répond pas.

@@ -20,7 +20,7 @@ En Arduino, il n'y a pas de système de fichiers `/flash`. La page [Fichiers de 
 
 ## Le fichier du disque USB {#fichier-sur-le-disque-usb}
 
-Un seul fichier de la flash externe de 8 Mo est visible sur le disque USB **STeaMi**. La page [Fichier du disque USB](./disque-usb.md) décrit l'écriture avec `SteamiUsbFile` et avec le driver `SteamiDaplinkFlash`.
+Un seul fichier de la flash externe de 8 Mo est visible sur le disque USB **STeaMi**. La page [Fichier du disque USB](./disque-usb/index.md) décrit l'écriture avec `SteamiUsbFile` et avec le driver `SteamiDaplinkFlash`.
 
 ## La zone de configuration
 

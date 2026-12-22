@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Premiers montages
 
-Un programme sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec le module `servo.py`. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les programmes qui pilotent les LED sont dans la page [Entrées et sorties](../explorer/led-boutons/leds.md).
+Un programme sans bibliothèque de capteur : le balayage d'un servomoteur branché sur le connecteur edge, avec le module `servo.py`. Matériel : une carte, un servomoteur et une alimentation 5 V externe. Les programmes qui pilotent les LED sont dans la page [LEDs](../explorer/led-boutons/leds.md).
 
 Sur cette page :
 

@@ -28,7 +28,7 @@ La console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jaug
 
 ## Comment ça marche
 
-`Battery` utilise la [jauge BQ27441](/docs/hardware/main-components/power/bq27441), présente sur les trois releases et alimentée par la batterie : sans batterie, elle ne répond pas (voir [Batterie](../../../../explorer/batterie.md)). `percent()` renvoie un nombre entier de 0 à 100, ou `0` sans jauge, d'où le `0` à l'écran, et non `--`. `voltage()` renvoie la tension en volts, ou `nan` sans jauge : le programme prépare lui-même le texte de la première ligne du bas, la tension arrondie en millivolts suivie de `mV`, ou `--`.
+`Battery` utilise la [jauge BQ27441](/docs/hardware/main-components/power/bq27441), présente sur les trois releases et alimentée par la batterie : sans batterie, elle ne répond pas (voir [Batterie](../../../../explorer/batterie/index.md)). `percent()` renvoie un nombre entier de 0 à 100, ou `0` sans jauge, d'où le `0` à l'écran, et non `--`. `voltage()` renvoie la tension en volts, ou `nan` sans jauge : le programme prépare lui-même le texte de la première ligne du bas, la tension arrondie en millivolts suivie de `mV`, ou `--`.
 
 Les widgets sont décrits dans [Titre, valeur et barre](../../../../explorer/ecran/widgets/titre-valeur-barre.md) ; voici ce que cet exemple y règle.
 

@@ -106,5 +106,5 @@ Une page par composant ou par fonction, avec un croquis minimal à essayer puis 
 
 ## Voir aussi
 
-- [Calibrer les capteurs](../parcours/calibrer.md) : la démarche complète, capteur par capteur.
+- [Calibrer les capteurs](../parcours/calibrer/index.md) : la démarche complète, capteur par capteur.
 - La même page [en MicroPython](../../micropython/explorer/index.md) et [en blocs](../../blocs/explorer/index.md).

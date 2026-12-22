@@ -37,6 +37,8 @@ ancres: ['pads-de-lexpandeur', 'les-pads-avec-le-driver-mcp23009e'],
 
 # LED, boutons et pads
 
+Les boutons servent à commander un programme, la LED à montrer son état, et les pads à brancher un montage avec des pinces crocodile. Le [buzzer](/docs/software/blocs/explorer/son/buzzer) et les [broches du connecteur edge](/docs/software/blocs/explorer/broches/connecteur) ont leur page.
+
 ## Ce qui est sur la carte
 
 | Élément                                         | Blocs                     |
@@ -54,4 +56,3 @@ ancres: ['pads-de-lexpandeur', 'les-pads-avec-le-driver-mcp23009e'],
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/led-boutons) et [en Arduino](/docs/software/arduino/explorer/led-boutons).
-- [LED, boutons et pads en MicroPython](/docs/software/micropython/explorer/led-boutons) : les boutons, la LED, le buzzer, les pads et les broches en détail.

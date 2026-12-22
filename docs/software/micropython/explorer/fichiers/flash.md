@@ -7,7 +7,7 @@ sidebar_position: 1
 
 MicroPython range ses fichiers dans un système de fichiers monté sous `/flash`, dans 240 Ko de la flash interne du STM32WB55 (à partir de l'adresse `0x08088000`, d'après le [script d'édition de liens de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/stm32wb55xg_steami.ld)). Au démarrage, MicroPython exécute `boot.py` puis `main.py` s'ils s'y trouvent (voir [Un programme lancé sans être enregistré](../../demarrer/premier-essai.md#un-programme-lancé-sans-être-enregistré)). Les drivers de la bibliothèque STeaMi ne prennent pas de place dans `/flash` : ils sont intégrés au firmware.
 
-Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](./disque-usb.md). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](../../outils/thonny/fichiers.md#copier-entre-lordinateur-et-la-carte)) ou par mpremote ([Lister les fichiers sur la carte](../../outils/mpremote/commandes.md#lister)).
+Ces fichiers ne sont pas visibles sur le lecteur **STEAMI** : ce lecteur, présenté par le DAPLink, ne montre que ses fichiers d'information (comme `DETAILS.TXT`) et le [fichier de la W25Q64](./disque-usb/index.md). Pour les voir depuis l'ordinateur, passer par Thonny ([Gérer les fichiers](../../outils/thonny/fichiers/index.md#copier-entre-lordinateur-et-la-carte)) ou par mpremote ([Lister les fichiers sur la carte](../../outils/mpremote/commandes.md#lister)).
 
 ## Lister les fichiers et la place libre
 
@@ -65,6 +65,6 @@ except OSError:
     print("Pas encore de fichier /flash/mesures.csv")
 ```
 
-Pour copier le fichier sur l'ordinateur : `mpremote cp :mesures.csv .` (voir [mpremote](../../outils/mpremote/commandes.md#copier)), ou le menu **Fichiers** de [Thonny](../../outils/thonny/fichiers.md#copier-entre-lordinateur-et-la-carte). `mpremote rm :mesures.csv` le supprime.
+Pour copier le fichier sur l'ordinateur : `mpremote cp :mesures.csv .` (voir [mpremote](../../outils/mpremote/commandes.md#copier)), ou le menu **Fichiers** de [Thonny](../../outils/thonny/fichiers/index.md#copier-entre-lordinateur-et-la-carte). `mpremote rm :mesures.csv` le supprime.
 
 Le bouton **Essayer sur la carte** dépose les fichiers annexes d'un programme dans un disque en mémoire vive, `/ram`, qui disparaît au redémarrage (voir [Un programme lancé sans être enregistré](../../demarrer/premier-essai.md#un-programme-lancé-sans-être-enregistré)). Rien de ce qui est écrit dans `/ram` ne survit à un redémarrage.

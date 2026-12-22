@@ -165,7 +165,7 @@ Composant : BME280
 - `open("donnees.csv", "w")` écrit dans le dossier de l'ordinateur ;
 - rien n'est copié sur la carte.
 
-C'est la façon la plus simple de mettre au point un projet en plusieurs fichiers : modifier un fichier, relancer la commande, sans copie. Les fichiers passent par le câble à chaque lecture : un gros fichier se charge plus lentement que depuis `/flash`. Quand mpremote se termine, `/remote` disparaît. Voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers).
+C'est la façon la plus simple de mettre au point un projet en plusieurs fichiers : modifier un fichier, relancer la commande, sans copie. Les fichiers passent par le câble à chaque lecture : un gros fichier se charge plus lentement que depuis `/flash`. Quand mpremote se termine, `/remote` disparaît. Voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet).
 
 Après `mount`, une console ouverte dans la même commande garde le dossier : `mpremote mount . repl`, puis `import mesure` à l'invite. C'est aussi la bonne façon de lancer un programme sans fin (voir [Un programme sans fin avec mount](#un-programme-sans-fin-avec-mount)).
 
@@ -196,7 +196,7 @@ tree :
     └── jacdac_slider.mpy
 ```
 
-Cette carte a la bibliothèque Jacdac dans `lib/` (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)) ; `tree` abrège ici sa liste de dix fichiers.
+Cette carte a la bibliothèque Jacdac dans `lib/` (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)) ; `tree` abrège ici sa liste de dix fichiers.
 
 `ls` donne la taille en octets puis le nom ; un nom qui finit par `/` est un dossier. `tree` montre tous les dossiers d'un coup.
 
@@ -295,6 +295,6 @@ mpremote a1 ls
 
 ## Voir aussi
 
-- [Fichiers et bibliothèques](./fichiers.md) : organiser un projet, installer un programme, modifier un pilote
+- [Fichiers et bibliothèques](./fichiers/index.md) : organiser un projet, installer un programme, modifier un pilote
 - [Dépannage](./depannage.md) : les messages d'erreur de mpremote
 - [Documentation officielle de mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html), en anglais : toutes les options

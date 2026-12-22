@@ -28,7 +28,7 @@ La console écrit `Humidity sensor: BME280` sur une V1c, puis l'humidité et le 
 
 `dew_point()` donne le **point de rosée**, en degrés Celsius : la température à laquelle la vapeur d'eau de l'air commencerait à se déposer, comme la buée sur une vitre froide. La classe le calcule avec la formule de Magnus, la même sur les trois releases, à partir d'un nouveau `read()` et de la température de `Temperature`, calibration `tc` comprise. Quand l'une des deux manque, `dew_point()` renvoie `nan` et la ligne ne donne que l'humidité.
 
-Voir aussi [Le point de rosée](../../../../explorer/environnement.md#le-point-de-rosée).
+Voir aussi [Le point de rosée](/docs/software/micropython/explorer/environnement/point-de-rosee).
 
 ## En Arduino
 

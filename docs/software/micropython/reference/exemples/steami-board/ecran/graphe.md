@@ -28,7 +28,7 @@ La console ne reçoit que les lignes de la bibliothèque. Si le capteur ne répo
 
 ## Comment ça marche
 
-`Distance` utilise le VL53L1X, présent sur les trois releases (voir [Distance](../../../../explorer/distance.md)). `read()` renvoie des millimètres, ou `-1` quand le capteur ne répond pas, qu'aucune cible n'est vue ou que l'attente expire : le programme ne garde que les valeurs positives ou nulles.
+`Distance` utilise le VL53L1X, présent sur les trois releases (voir [Distance](../../../../explorer/distance/index.md)). `read()` renvoie des millimètres, ou `-1` quand le capteur ne répond pas, qu'aucune cible n'est vue ou que l'attente expire : le programme ne garde que les valeurs positives ou nulles.
 
 Le widget est décrit dans [Graphe](../../../../explorer/ecran/widgets/graphe.md) ; voici ce que cet exemple y règle.
 

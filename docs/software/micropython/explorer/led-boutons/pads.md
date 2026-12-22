@@ -42,4 +42,4 @@ Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s
 
 Si l'expandeur ne répond pas, le programme affiche `No MCP23009E expander` et s'arrête. Le pad P28 repasse à 1 à la fin (`finally`), ce qui éteint la LED.
 
-En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage. Le driver donne aussi les interruptions de l'expandeur (voir [Le D-PAD et les callbacks de l'expandeur](/docs/software/micropython/explorer/led-boutons/boutons#le-d-pad-et-les-callbacks-de-lexpandeur)).
+En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage. Le driver donne aussi les interruptions de l'expandeur (voir [Réagir au D-PAD avec des fonctions](/docs/software/micropython/explorer/led-boutons/boutons/dpad)).

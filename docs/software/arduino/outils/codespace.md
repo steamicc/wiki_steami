@@ -333,6 +333,6 @@ La page Téléverser propose elle-même la mise à jour : voir [Mettre à jour l
 ## Aller plus loin
 
 - Le modèle [arduino-steami-starter](https://github.com/steamicc/arduino-steami-starter) et l'image du Codespace, [arduino-steami-devcontainer](https://github.com/steamicc/arduino-steami-devcontainer), sont publiés sur GitHub.
-- [Premiers programmes](../apprendre/premiers-programmes.md) : LEDs, boutons et buzzer.
+- [Premiers programmes](../apprendre/premiers-programmes/index.md) : LEDs, boutons et buzzer.
 - [Bibliothèques STeaMi](../demarrer/installation.md) : les drivers des capteurs.
 - [Installer l'Arduino IDE](./arduino-ide.md) : l'alternative avec une installation locale.

@@ -17,4 +17,4 @@ Certains programmes écoutent un appareil du commerce. Le simulateur a un thermo
 
 ![Le simulateur : l'écran de la carte trace la température du thermomètre ATC_, montée de 21 à 30 °C ; dessous, l'onglet Voisins montre le Thermomètre Xiaomi avec sa distance, son nom et les curseurs Température, Humidité et Pile](/img/software/steami-python/simulateur-xiaomi.webp)
 
-Le vrai thermomètre demande une préparation avant de parler à la carte : voir [Relevé de thermomètres Xiaomi](../../../../explorer/radio/programmes.md#ble-thermometer-scanner).
+Le vrai thermomètre demande une préparation avant de parler à la carte : voir [Relevé de thermomètres Xiaomi](/docs/software/micropython/explorer/radio/programmes/thermometres).

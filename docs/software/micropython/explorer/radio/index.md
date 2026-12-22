@@ -83,5 +83,6 @@ Changer de firmware MicroPython ou [installer MicroPython depuis le wiki](/docs/
 ## Voir aussi
 
 - La même section [en Blocs](/docs/software/blocs/explorer/radio) et [en Arduino](/docs/software/arduino/explorer/radio).
-- [Activités Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes) : balise, proximité, chaud-froid, trilatération.
+- [Programmes Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes) : balise, proximité, dialogue entre deux cartes, thermomètres.
+- [À plusieurs cartes](/docs/software/micropython/projets/plusieurs) : chaud-froid, trilatération et relevé du signal dans une salle.
 - [Exemples BLE](/docs/software/micropython/reference/exemples/ble) : les exemples Bluetooth de la bibliothèque.

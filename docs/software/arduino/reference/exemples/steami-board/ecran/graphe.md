@@ -34,11 +34,11 @@ La console ne reçoit que les lignes de la bibliothèque. Sur une V1c, il n'y a 
 
 ## Comment ça marche
 
-`SteamiHistory`, `graph()` et leurs options sont décrits dans [Graphe et historique](../../../../explorer/ecran/widgets/graphe.md). Ici, `Steami.has(SteamiFunction::LIGHT)` dit si la release de la carte a un capteur de lumière, sans écrire de message (voir [Quand une fonction manque](../../../../explorer/avance/carte.md#quand-une-fonction-manque)). Sur une V1c, il vaut `false`, et `&&` n'appelle pas `light.begin()` : `hasLight` vaut `false`, et le programme lit la pression. Sur une V1a ou une V1b, `hasLight` vaut ce que renvoie `light.begin()`.
+`SteamiHistory`, `graph()` et leurs options sont décrits dans [Graphe et historique](../../../../explorer/ecran/widgets/graphe.md). Ici, `Steami.has(SteamiFunction::LIGHT)` dit si la release de la carte a un capteur de lumière, sans écrire de message (voir [Quand une fonction manque](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes#quand-une-fonction-manque)). Sur une V1c, il vaut `false`, et `&&` n'appelle pas `light.begin()` : `hasLight` vaut `false`, et le programme lit la pression. Sur une V1a ou une V1b, `hasLight` vaut ce que renvoie `light.begin()`.
 
 - `SteamiHistory<20> history;` garde les 20 dernières mesures. Un `NAN` est gardé, et laisse un trou dans la courbe.
 - `graph(history, 950, 1050)` dessine tout le reste du graphe : la partie entière de la dernière valeur au-dessus du cadre, les deux bornes à l'intérieur, la ligne pointillée du milieu, les axes et la courbe. Il ne faut pas y ajouter de `value()`, qui écrirait la valeur une seconde fois. Une valeur hors des bornes reste sur le bord du cadre : une lumière au-dessus de 1000 reste en haut. Avec moins de 2 mesures, le cadre s'affiche sans courbe.
-- Un quatrième argument facultatif change la couleur de la courbe, gris clair (`STEAMI_LIGHT`) par défaut, comme le rouge de [WeatherStation](../carte/station-meteo.md).
+- Un quatrième argument facultatif change la couleur de la courbe, gris clair (`STEAMI_LIGHT`) par défaut, comme le rouge de la [station météo](/docs/software/arduino/projets/instruments/weather-station).
 - `subtitle(..., "20s window")` écrit deux lignes en bas : le nom du capteur, puis la durée que montre la courbe.
 
 ## En MicroPython

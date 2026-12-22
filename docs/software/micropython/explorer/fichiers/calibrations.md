@@ -23,7 +23,7 @@ La zone de configuration peut garder une calibration pour plusieurs capteurs :
 
 La température corrigée vaut `mesure × gain + décalage`.
 
-L'activité [Calibrer les capteurs](../../parcours/calibrer.md) explique la démarche capteur par capteur, pour la classe, et comment mesurer chacune de ces calibrations.
+L'activité [Calibrer les capteurs](../../parcours/calibrer/index.md) explique la démarche capteur par capteur, pour la classe, et comment mesurer chacune de ces calibrations.
 
 ## Une calibration appliquée sans rien faire
 
@@ -101,18 +101,18 @@ L'outil [`calibrate_accelerometer.py`](../../reference/exemples/steami-config/ca
 
 ## Calibrer la boussole
 
-`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](../../reference/exemples/steami-board/mouvement/calibration-boussole.md) le fait après un appui sur A (voir [Enregistrer la calibration](../mouvement/boussole.md#enregistrer-la-calibration)).
+`Compass.calibrate()` et `Magnetometer.calibrate()` de la couche `steami` mesurent le champ pendant que la carte tourne dans toutes les directions, 12 secondes par défaut, et gardent le résultat en mémoire jusqu'au redémarrage. Avec `save=True`, ils l'écrivent aussi sous la clé `cm`, décalages et échelles : rien n'est écrit quand la carte n'a pas été assez tournée sur un axe, et les autres réglages de la zone sont gardés. L'exemple [`compass_calibration.py`](../../reference/exemples/steami-board/mouvement/calibration-boussole.md) le fait après un appui sur A (voir [Enregistrer la calibration](/docs/software/micropython/explorer/mouvement/boussole/a-plat#enregistrer-la-calibration)).
 
 ## Calibrer le microphone
 
-L'outil [`calibrate_microphone.py`](../../reference/exemples/steami-config/calibrations.md#calibrate_microphone) corrige l'[estimation du niveau sonore](../son/microphone.md#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
+L'outil [`calibrate_microphone.py`](../../reference/exemples/steami-config/calibrations.md#calibrate_microphone) corrige l'[estimation du niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau#ce-que-vaut-lestimation) d'après un sonomètre de référence. Il demande un son stable, joué par un haut-parleur, pas une voix. Son en-tête accepte un son pur ou un bruit, mais un bruit limité à une bande autour de 1 kHz est plus sûr (voir plus bas). Avec un sonomètre tenu à côté de la carte :
 
 1. lire le niveau du son sur le sonomètre et l'écrire dans le programme, à la ligne `REFERENCE_DB_SPL = 70.0` ;
 2. lancer le programme sans changer le son.
 
 L'outil retire d'abord le décalage enregistré par un essai précédent, puis fait la moyenne de `read()` pendant 5 secondes, une fenêtre de 200 ms à la fois. Il enregistre l'écart entre la référence et cette moyenne, en dB, sous la clé `mi` : `{"mi": {"o": <décalage>}}`. Il relit ensuite la zone, applique le décalage relu et mesure de nouveau pendant 5 secondes : la moyenne affichée doit être proche de la référence.
 
-La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](../son/microphone.md#ce-que-vaut-lestimation).
+La carte ne pondère pas le son, alors qu'un sonomètre réglé en dB(A) atténue les sons graves. Autour de 1 kHz, la pondération A change peu le niveau : prendre un bruit limité à une bande autour de 1 kHz, et pas un son pur, dont les réflexions de la pièce faussent la comparaison. Les conseils pour étalonner et le résultat d'un étalonnage sur une V1c sont dans [Ce que vaut l'estimation](/docs/software/micropython/explorer/son/microphone/niveau#ce-que-vaut-lestimation).
 
 ```python file=.external/micropython-steami-lib/lib/steami_config/examples/calibrate_microphone.py confirm="Réécrit toute la zone de configuration : décalage du microphone (clé mi) calculé d'après REFERENCE_DB_SPL"
 

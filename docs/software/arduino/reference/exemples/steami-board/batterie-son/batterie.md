@@ -38,7 +38,7 @@ La jauge mesure elle-même la tension et le courant de la batterie, et en dédui
 
 `capacity()` donne la capacité restante, en mAh, et `fullCapacity()` celle de la batterie pleine, telle que la jauge l'a apprise. `health()` compare `fullCapacity()` à la capacité d'une batterie neuve, en %, et `temperature()` donne la température mesurée par la jauge, en degrés Celsius. `minutesLeft()` estime les minutes avant que la batterie soit vide, au courant moyen du moment, et renvoie `-1` quand elle ne se décharge pas : en charge, ou pleine sur l'USB.
 
-Le détail de la classe est dans [Batterie](../../../../explorer/batterie.md).
+Le détail de la classe est dans [Batterie](../../../../explorer/batterie/index.md).
 
 ## En MicroPython
 
