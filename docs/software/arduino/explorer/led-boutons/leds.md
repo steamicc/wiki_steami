@@ -93,4 +93,4 @@ Vidéo de la V1c pendant le programme : la LED RGB passe par le rouge, le vert, 
 
 <EssayerExemple id="activites/led-blink" source="sample" />
 
-<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](/docs/software/arduino/apprendre/montages#pwm-servo-sweep).
+<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](/docs/software/arduino/apprendre/montages/servomoteur#pwm-servo-sweep).

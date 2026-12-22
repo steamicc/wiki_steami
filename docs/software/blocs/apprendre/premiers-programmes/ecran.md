@@ -1,10 +1,12 @@
 ---
 title: Afficher la température à l'écran
-sidebar_position: 4
+sidebar_position: 5
 description: "Une mesure sur l'écran rond."
 ---
 
 # Afficher la température à l'écran
+
+[Écrire à l'écran](/docs/software/blocs/apprendre/premiers-programmes/texte) montre comment placer un texte. Ici, le texte est une mesure, et il change.
 
 Chaque seconde, ce programme efface l'écran, dessine le titre « Bonjour » et la température au centre, puis l'écrit dans la console. Poser un doigt sur le capteur : la valeur monte.
 
@@ -15,3 +17,5 @@ Chaque seconde, ce programme efface l'écran, dessine le titre « Bonjour » et 
 Trois blocs vont toujours ensemble : **effacer l'écran**, les blocs qui dessinent, puis **actualiser l'écran**. Sans le premier, les chiffres se superposent d'un tour à l'autre. Sans le dernier, rien n'apparaît.
 
 Pour aller plus loin, [Titre, valeur et barre](/docs/software/blocs/explorer/ecran/widgets/titre-valeur-barre) montre les autres façons d'afficher une mesure.
+
+La page [Un thermomètre très lisible](/docs/software/blocs/apprendre/mesurer/thermometre) ajoute une jauge et un message de confort.

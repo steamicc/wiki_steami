@@ -149,6 +149,16 @@ lien: '/docs/software/micropython/apprendre/bases/erreurs',
 },
 ];
 
+export const cartes6 = [
+{
+titre: 'Mini-projet : rouge ou bleu ?',
+texte: 'Parier contre la carte, avec les notions principales.',
+image: '/img/software/fiches/led-rouge.webp',
+alt: 'La carte STeaMi V1c vue de face, sa LED allumée en rouge',
+lien: '/docs/software/micropython/apprendre/bases/mini-projet',
+},
+];
+
 # Bases de Python
 
 Dix-huit programmes courts, une notion chacun. Ils se lisent en une minute et se servent de l'écran, des boutons, de la LED ou d'un capteur, sans aucun montage. Aucune connaissance de Python n'est nécessaire.
@@ -184,6 +194,12 @@ Les cartes ci-dessous se suivent, de la plus simple à la plus avancée. Trois p
 ## Fonctions et erreurs
 
 <AccueilCartes cartes={cartes5} />
+
+## Tout réunir
+
+Un dernier programme, un petit jeu, réutilise les notions principales des pages précédentes.
+
+<AccueilCartes cartes={cartes6} />
 
 ## Et après ?
 

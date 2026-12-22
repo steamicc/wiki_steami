@@ -1,6 +1,6 @@
 ---
 title: La serrure à combinaison
-sidebar_position: 7
+sidebar_position: 9
 description: 'Un code secret à saisir au D-PAD.'
 ---
 

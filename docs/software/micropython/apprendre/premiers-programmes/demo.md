@@ -1,6 +1,6 @@
 ---
 title: Le tour de la carte en un programme
-sidebar_position: 5
+sidebar_position: 6
 description: 'Une démo à menus : LED, boutons, buzzer, capteurs, écran et Bluetooth.'
 ---
 

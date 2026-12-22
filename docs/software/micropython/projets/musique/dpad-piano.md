@@ -1,6 +1,6 @@
 ---
 title: Le piano au D-PAD
-sidebar_position: 5
+sidebar_position: 8
 description: "Une note par direction, jouée tant qu'elle est tenue."
 ---
 

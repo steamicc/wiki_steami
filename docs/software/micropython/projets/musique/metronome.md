@@ -1,6 +1,6 @@
 ---
 title: Un métronome
-sidebar_position: 3
+sidebar_position: 6
 description: "Donner la mesure, au son et à l'écran."
 ---
 

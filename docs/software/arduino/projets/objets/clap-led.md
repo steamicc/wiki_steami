@@ -1,6 +1,6 @@
 ---
 title: Interrupteur à claquement
-sidebar_position: 6
+sidebar_position: 7
 description: "Taper dans les mains allume la LED, recommencer l'éteint."
 ---
 

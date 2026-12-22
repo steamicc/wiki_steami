@@ -1,6 +1,6 @@
 ---
 title: Trois mélodies
-sidebar_position: 1
+sidebar_position: 2
 description: 'Joyeuse, triste ou épique, au choix des boutons A, B et MENU.'
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Le décodeur Morse
-sidebar_position: 7
+sidebar_position: 10
 description: 'Un appui court, un appui long : la carte écrit la lettre.'
 ---
 
@@ -23,6 +23,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 Le code en cours est une chaîne de caractères, `code`, à laquelle chaque appui ajoute `.` ou `-`. Le bouton bas la cherche dans la table `kMorseTable`, qui associe chaque code à sa lettre, puis la vide. Le programme attend ensuite que le bouton bas soit relâché : un appui long ne décode qu'une fois.
 
 Contre les rebonds, le programme attend 50 ms (`kDebounceDelayMs`) après chaque relâchement. Il ne fait pas de pause à l'appui : un rebond à ce moment serait vu comme un appui très bref, donc comme un point en trop.
+
+**Dans l'autre sens** : [Envoyer du Morse](/docs/software/arduino/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun.
 
 **En MicroPython** : [Le décodeur Morse](/docs/software/micropython/projets/musique/morse-code) se sert des boutons droite et gauche, avec un seuil de 0,4 s, et assemble les lettres en un texte.
 

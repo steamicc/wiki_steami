@@ -1,6 +1,6 @@
 ---
 title: Le lecteur de musique
-sidebar_position: 6
+sidebar_position: 9
 description: 'Choisir une des quatre mélodies avec le D-PAD.'
 ---
 

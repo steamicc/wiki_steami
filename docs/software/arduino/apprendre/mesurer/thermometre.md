@@ -1,0 +1,67 @@
+---
+title: Un thermomètre très lisible
+sidebar_position: 1
+description: 'La température avec une jauge, un grand nombre et un message de confort.'
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore constexpr ecran Novmicro -->
+
+# Un thermomètre très lisible
+
+Un réfrigérateur arrête son moteur quand il fait assez froid, un four signale la fin du préchauffage, une station météo annonce 25 °C dans le jardin. Un **capteur de température** se cache dans chacun de ces objets.
+
+La STeaMi en a un aussi. Il reste à rendre la mesure facile à lire : une jauge, un grand nombre et quelques mots.
+
+**Matériel** : la carte seule, aucun montage. **Durée** : environ 20 minutes.
+
+## Le programme
+
+Deux fois par seconde environ, la carte mesure la température. Elle dessine une jauge de 0 à 50 °C, écrit la valeur au centre et un message de confort en bas.
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i11-thermometre/i11-thermometre.ino
+
+```
+
+<EssayerExemple id="inovmicro/i11-thermometre" source="sample" />
+
+<video src="/img/software/fiches/i11-thermometre.webm" autoPlay loop muted playsInline style={{maxWidth: '280px', width: '100%'}} aria-label="Écran de la STeaMi V1c : la jauge et la température passent de 14 à 28 degrés, et le message de Trop froid à Un peu chaud"></video>
+
+Pour voir la valeur monter, souffler doucement sur la carte ou poser un doigt sur le capteur.
+
+## Comment ça marche
+
+- **Les réglages** : les bornes de la jauge et les seuils de confort sont écrits en haut du croquis, pour les changer facilement. `constexpr` indique que leur valeur ne change jamais.
+- **La fonction `confort()`** reçoit une température et renvoie un message. Dès qu'une condition est vraie, `return` donne le message et la fonction s'arrête. Un nombre devient ainsi une information que tout le monde comprend.
+- **La mesure** : `capteur.read()` donne la température en degrés Celsius. `float` désigne un nombre à virgule.
+- **Le dessin** : `ecran.gauge()` trace la jauge, `ecran.value()` écrit le nombre avec un chiffre après la virgule, `ecran.subtitle()` écrit le message. La jauge vient en premier pour rester derrière le texte. `ecran.show()` montre le tout.
+
+### Pourquoi la valeur est trop haute
+
+Le capteur est soudé sur la carte, et l'électronique chauffe en fonctionnant. Il mesure donc la température **de la carte**, plus chaude que l'air. Sur la V1c, l'écart est d'environ 4,7 °C. Il change un peu d'une carte à l'autre.
+
+## À essayer
+
+1. Changer les seuils pour un réfrigérateur : trop froid sous 2 °C, confortable jusqu'à 6 °C.
+2. Resserrer la jauge, par exemple de 15 à 35 °C : elle bouge davantage.
+3. Corriger l'écart. Laisser la carte allumée quelques minutes, puis lire un vrai thermomètre posé à côté. Ajouter la correction juste après `capteur.begin();` :
+
+```cpp
+// La carte affiche 28,7 °C, le thermomètre 24,0 °C
+capteur.setOffset(24.0f - 28.7f);
+```
+
+La page [Calibrer la température](/docs/software/arduino/parcours/calibrer/temperature) va plus loin.
+
+**Défi** : montrer la température pendant 2 secondes, puis la pression de l'air pendant 2 secondes, et recommencer. La pression se situe en général entre 980 et 1040 hPa.
+
+La page [Mesurer la température, l'humidité et la pression](/docs/software/arduino/explorer/environnement/mesurer) présente les trois mesures.
+
+## Pour comprendre
+
+- [Température](https://fr.wikipedia.org/wiki/Temp%C3%A9rature) : ce que mesure un thermomètre, l'agitation des molécules.
+- [Effet Joule](https://fr.wikipedia.org/wiki/Effet_Joule) : pourquoi un circuit électrique chauffe.
+- [Pression atmosphérique](https://fr.wikipedia.org/wiki/Pression_atmosph%C3%A9rique) : son lien avec le temps qu'il fait.
+
+_D'après la fiche [Afficher un thermomètre très lisible](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i11-thermometre-lisible) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
