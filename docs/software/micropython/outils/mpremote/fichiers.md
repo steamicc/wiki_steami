@@ -72,6 +72,10 @@ while True:
     sleep(1)
 ```
 
+Selon la commande, la carte reçoit un fichier, voit tout le dossier ou le garde :
+
+[![Le dossier de l'ordinateur contient main.py et mesure.py. mpremote run main.py n'envoie que main.py : import mesure échoue sur ImportError. mpremote mount . prête le dossier entier, vu par la carte sous /remote : le programme marche, rien n'est copié. mpremote cp copie les deux fichiers dans /flash : le programme marche et démarre seul.](/img/diagrams/mpremote-projet.svg)](pathname:///img/diagrams/mpremote-projet.svg)
+
 ### Mettre au point avec mount
 
 `mpremote run main.py` échouerait sur `ImportError: no module named 'mesure'` : `run` n'envoie que `main.py`, et `mesure.py` reste sur l'ordinateur. `mount` prête le dossier entier à la carte :
@@ -218,6 +222,8 @@ Le bouton **Essayer sur la carte** du wiki et l'éditeur [STeaMi Python](../stea
 ## Essayer une version modifiée d'un pilote
 
 Pour corriger ou étendre un pilote de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), il faut que la carte charge **la copie modifiée**, et non la version intégrée au firmware. L'ordre de recherche des modules décide :
+
+[![import ism330dl cherche le module dans quatre endroits, dans l'ordre, et s'arrête au premier trouvé : 1, le dossier courant, /flash au démarrage ou /remote avec mount ; 2, les modules du firmware ; 3, /flash ; 4, /flash/lib. Une copie modifiée posée dans le dossier courant passe donc avant le pilote du firmware ; posée dans /flash/lib, elle est ignorée.](/img/diagrams/mpremote-recherche-modules.svg)](pathname:///img/diagrams/mpremote-recherche-modules.svg)
 
 | Ordre | Où MicroPython cherche                                             | Une copie posée là…                                        |
 | ----- | ------------------------------------------------------------------ | ---------------------------------------------------------- |

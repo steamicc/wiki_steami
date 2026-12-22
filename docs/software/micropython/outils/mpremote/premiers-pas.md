@@ -15,6 +15,8 @@ import TOCInline from '@theme/TOCInline';
 
 Cette page fait faire, dans l'ordre, ce qui sert tous les jours avec [mpremote](./index.md) : parler à la carte, lancer un programme de l'ordinateur, puis l'installer sur la carte pour qu'il démarre seul. Compter une dizaine de minutes.
 
+[![Écrire le programme sur l'ordinateur, l'essayer avec mpremote run, corriger et recommencer autant de fois que nécessaire : rien n'est écrit sur la carte. Quand il est prêt, mpremote cp main.py :main.py puis mpremote reset l'installent : la carte le lance seule à chaque démarrage, même débranchée de l'ordinateur.](/img/diagrams/mpremote-essayer-installer.svg)](pathname:///img/diagrams/mpremote-essayer-installer.svg)
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Ce qu'il faut
