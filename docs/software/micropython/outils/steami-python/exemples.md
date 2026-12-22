@@ -37,7 +37,7 @@ L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 
 Le simulateur ne connaît pas encore tous les composants : quand un exemple utilise une fonction qui n'est pas simulée, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé).
 
-Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)). Ceux qui écoutent un thermomètre Xiaomi s'essaient avec un [thermomètre virtuel](./simulateur.md#ajouter-un-thermomètre-bluetooth).
+Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)). Ceux qui écoutent un thermomètre Xiaomi s'essaient avec un [thermomètre virtuel](./simulateur.md#ajouter-un-thermomètre-bluetooth), et ceux qui attendent un téléphone, avec un [téléphone virtuel](./simulateur.md#connecter-un-téléphone).
 
 Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur.md#brancher-des-modules-jacdac)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
 

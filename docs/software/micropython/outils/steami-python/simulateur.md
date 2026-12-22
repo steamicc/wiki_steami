@@ -1,7 +1,7 @@
 ---
 title: Le simulateur
 sidebar_position: 3
-description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac, faire communiquer deux cartes par radio, ajouter un thermomètre Bluetooth.
+description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac, faire communiquer deux cartes par radio, ajouter un thermomètre Bluetooth, connecter un téléphone.
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -423,6 +423,22 @@ Certains programmes écoutent un appareil du commerce. Le simulateur a un thermo
 
 Le vrai thermomètre demande une préparation avant de parler à la carte : voir [Relevé de thermomètres Xiaomi](../../activites/bluetooth.md#ble-thermometer-scanner).
 
+## Connecter un téléphone
+
+Un programme peut transformer la carte en appareil Bluetooth, auquel un téléphone se connecte. Le simulateur a un téléphone virtuel pour l'essayer.
+
+1. Ouvrir l'exemple [Thermomètre Bluetooth](https://python.steami.cc/?exemple=communication/ble-temperature) et cliquer sur **Essayer** : la carte s'annonce sous le nom `STeaMi-temp`.
+2. Dans le bloc **Appareils voisins**, cliquer sur **+ Ajouter**, puis sur **Téléphone**.
+3. Cliquer sur **Chercher**. `STeaMi-temp` apparaît sous **Appareils trouvés** : cliquer sur **Se connecter**.
+4. Le téléphone affiche la température de la carte. Faire glisser le curseur **Température** de la carte : la valeur suit sur le téléphone.
+5. Cliquer sur **Se déconnecter**, ou arrêter le programme de la carte : la connexion se ferme.
+
+![Deux états du téléphone virtuel. À gauche, connecté à STeaMi-temp, il affiche Température : 30 °C. À droite, connecté à WB55-UART, il affiche sous Textes les températures reçues et le texte envoyé Bonjour, au-dessus du champ Envoyer un texte](/img/software/steami-python/simulateur-telephone.webp)
+
+Le téléphone ne montre que ce que la carte propose. Avec l'exemple [Liaison avec un téléphone](https://python.steami.cc/?exemple=communication/ble-telephone), il reçoit des textes et peut en envoyer, à droite sur l'image.
+
+Avec un vrai téléphone, il faut une application de test Bluetooth : voir [Communiquer avec un téléphone](../../communication/radio-bluetooth/telephone.md).
+
 ## Ajouter l'appareil d'un enseignant
 
 Un appareil virtuel est une **extension** : un fichier `extension.mjs`, que chacun peut écrire en JavaScript et partager. Pour en ajouter une :
@@ -468,18 +484,18 @@ En [mode Présentation](./index.md#montrer-la-carte-sur-lécran), le simulateur 
 
 ## Ce qui n'est pas simulé
 
-| Fonction                                                                          | Dans le simulateur                                                                          |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Téléphone, appairage Bluetooth                                                    | pas encore simulés ; la radio, les connexions entre cartes et le thermomètre Xiaomi le sont |
-| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                      |
-| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                  |
-| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                           |
-| Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                 |
-| `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                 |
-| Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                          |
-| Son                                                                               | le programme continue, sans bruit ; la console le signale une fois ; le micro l'entend      |
-| Lumière, couleur, geste                                                           | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md))       |
-| Fichiers écrits par le programme                                                  | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet           |
+| Fonction                                                                          | Dans le simulateur                                                                              |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Appairage Bluetooth                                                               | pas encore simulé ; les annonces, les connexions, le téléphone et le thermomètre Xiaomi le sont |
+| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                          |
+| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                      |
+| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                               |
+| Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                     |
+| `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                     |
+| Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                              |
+| Son                                                                               | le programme continue, sans bruit ; la console le signale une fois ; le micro l'entend          |
+| Lumière, couleur, geste                                                           | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md))           |
+| Fichiers écrits par le programme                                                  | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet               |
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 
