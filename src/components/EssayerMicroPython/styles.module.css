@@ -24,3 +24,70 @@
   color: var(--ifm-font-color-base);
   text-decoration: none;
 }
+
+/* Ligne « >>> » sous la console. Le bouton Interrompre n'apparaît que si la
+   commande dure : une commande rapide ne le ferait que clignoter. */
+.saisie {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-top: 0;
+  border-radius: 0 0 var(--ifm-global-radius) var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+}
+
+.saisie:focus-within {
+  outline: 2px solid var(--ifm-color-primary-darkest);
+  outline-offset: -2px;
+}
+
+.invite {
+  line-height: 1.6;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.champ {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  line-height: 1.6;
+  resize: none;
+}
+
+.champ::placeholder {
+  color: var(--ifm-color-emphasis-700);
+  opacity: 1;
+}
+
+.interrompre {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  animation: apparaitre 0s 0.5s both;
+}
+
+@keyframes apparaitre {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* La console et la ligne forment un seul cadre. Classe doublée : elle passe
+   devant celle d'EssayerExemple. */
+.consoleOuverte.consoleOuverte.consoleOuverte {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.dansLeBloc {
+  border-width: 1px 0 0;
+}
