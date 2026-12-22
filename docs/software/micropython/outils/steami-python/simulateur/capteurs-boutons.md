@@ -1,7 +1,7 @@
 ---
 title: Capteurs et boutons
 sidebar_position: 1
-description: "Régler les capteurs et appuyer sur les boutons de la carte STeaMi simulée, dans l'éditeur STeaMi Python : curseurs, gestes, boutons A et B, croix."
+description: "Régler les capteurs et appuyer sur les boutons de la carte STeaMi simulée, dans l'éditeur STeaMi Python : curseurs, gestes, boutons A et B, croix, son du buzzer."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -92,7 +92,29 @@ while True:
 
 Au bout du curseur, à 2000 mm, il n'y a « rien devant » : `distance.read()` renvoie −1. C'est pourquoi le programme vérifie `0 <= d`.
 
-Le micro du simulateur entend aussi le buzzer : une note jouée par le programme fait monter le bruit mesuré.
+## Écouter le buzzer
+
+Ce programme joue une gamme :
+
+```python run
+from time import sleep_ms
+from steami import tone
+
+gamme = [262, 294, 330, 349, 392, 440, 494, 523]
+
+for note in gamme:
+    print("note:", note)
+    tone(note, 250)
+    sleep_ms(300)
+```
+
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer** : les notes défilent dans la console, mais rien ne s'entend. Le son est coupé à chaque ouverture de la page, pour ne pas surprendre une classe, et la console le signale.
+2. Cliquer sur **Activer le son**, le haut-parleur à droite du titre **Simulateur** ([repère 8](./index.md#repères-sur-la-carte-simulée)).
+3. Cliquer de nouveau sur **Essayer** : la gamme se joue. Le même bouton coupe le son.
+
+Le micro du simulateur entend le buzzer, même quand le son est coupé : une note jouée par le programme fait monter le bruit mesuré.
+
+Pour des mélodies complètes, voir [Buzzer](../../../io/buzzer.md).
 
 ## Tous les curseurs et les gestes
 
@@ -114,13 +136,14 @@ Les curseurs se règlent à tout moment, même pendant que le programme tourne :
 
 Les boutons sous les curseurs jouent un geste complet :
 
-| Bouton                         | Ce que la carte simulée ressent                        |
-| ------------------------------ | ------------------------------------------------------ |
-| **Retourner**                  | l'écran passe vers le bas, ou revient vers le haut     |
-| **Brancher l'USB**             | le câble est branché ou débranché : la batterie charge |
-| **Tourner dans tous les sens** | 25 secondes de rotations, pour étalonner la boussole   |
-| **Secouer**                    | une secousse                                           |
-| **Faire tomber**               | une chute libre                                        |
-| **Taper dans les mains**       | un claquement bref et fort, entendu par le micro       |
+| Bouton                                           | Ce que la carte simulée ressent                                                                      |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **Retourner**                                    | l'écran passe vers le bas, ou revient vers le haut                                                   |
+| **Brancher l'USB**                               | le câble est branché ou débranché : la batterie charge                                               |
+| **Tourner dans tous les sens**                   | 25 secondes de rotations, pour étalonner la boussole                                                 |
+| **Secouer**                                      | une secousse                                                                                         |
+| **Faire tomber**                                 | une chute libre                                                                                      |
+| **Taper dans les mains**                         | un claquement bref et fort, entendu par le micro                                                     |
+| **P24**, **P25**, **P28** ou **P29 relié à GND** | un doigt ou un fil relie le pad à la masse, jusqu'au clic suivant (voir [Pads](../../../io/pads.md)) |
 
 Le courant consommé, que lit la jauge de batterie, suit la LED, l'écran et le buzzer. Ce courant, comme le niveau sonore du buzzer et du claquement, est une estimation du simulateur, pas une mesure de la carte.

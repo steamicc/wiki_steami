@@ -49,18 +49,18 @@ En [mode Présentation](../index.md#montrer-la-carte-sur-lécran), le simulateur
 
 ## Ce qui n'est pas simulé
 
-| Fonction                                                                          | Dans le simulateur                                                                              |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Appairage Bluetooth                                                               | pas encore simulé ; les annonces, les connexions, le téléphone et le thermomètre Xiaomi le sont |
-| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                          |
-| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                      |
-| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                               |
-| Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                     |
-| `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                     |
-| Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                              |
-| Son                                                                               | le programme continue, sans bruit ; la console le signale une fois ; le micro l'entend          |
-| Lumière, couleur, geste                                                           | absents, comme sur la carte V1c (voir [Révisions](../../../../../hardware/revisions.md))        |
-| Fichiers écrits par le programme                                                  | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet               |
+| Fonction                                                                          | Dans le simulateur                                                                                                                       |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Appairage Bluetooth                                                               | pas encore simulé ; les annonces, les connexions, le téléphone et le thermomètre Xiaomi le sont                                          |
+| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                                                                   |
+| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                                                               |
+| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                                                                        |
+| Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                                                              |
+| `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                                                              |
+| Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                                                                       |
+| Son du buzzer                                                                     | joué une fois le son activé (voir [Écouter le buzzer](./capteurs-boutons.md#écouter-le-buzzer)) ; son timbre n'est pas celui de la carte |
+| Lumière, couleur, geste                                                           | absents, comme sur la carte V1c (voir [Révisions](../../../../../hardware/revisions.md))                                                 |
+| Fichiers écrits par le programme                                                  | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet                                                        |
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 
