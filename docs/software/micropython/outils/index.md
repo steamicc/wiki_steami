@@ -14,6 +14,6 @@ Quatre outils permettent d'écrire un programme MicroPython et de l'envoyer sur 
 | [**mpremote**](./mpremote/index.md)           | travailler dans son propre éditeur de code et lancer d'une commande dans un terminal ; automatiser                                                                                                                                          | [Premiers pas](./mpremote/premiers-pas.md)      |
 | [**Vittascience**](./vittascience.md)         | éditeur en ligne, en MicroPython ou en blocs (voir la section [Blocs](../../blocs/index.md)) ; Chrome ou Edge                                                                                                                               | [Utilisation](./vittascience.md#utilisation)    |
 
-Les trois premiers suivent le même parcours : les « Premiers pas » y font les mêmes étapes avec les mêmes programmes, et chaque catégorie finit par une page de dépannage. Un projet passe donc sans peine de l'un à l'autre.
+Les trois premiers suivent le même parcours : les « Premiers pas » y font les mêmes étapes, d'un premier programme à un programme qui démarre seul, et chaque catégorie finit par une page de dépannage.
 
 Pour lancer un programme du wiki sur la carte sans rien installer, voir [Premier essai pas à pas](../premier-essai.md). Les exemples de la bibliothèque sont réunis dans [Exemples à essayer](../exemples/index.md).
