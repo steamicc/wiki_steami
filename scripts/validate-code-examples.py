@@ -16,6 +16,7 @@ import glob
 import re
 import sys
 import os
+import textwrap
 from pathlib import Path
 
 
@@ -28,7 +29,9 @@ def extract_python_blocks(md_path):
         r"```python(?:[ \t]+([^\n]*))?\n(.*?)```", re.DOTALL
     )
     for match in pattern.finditer(content):
-        meta, code = match.group(1) or "", match.group(2).strip()
+        meta, code = match.group(1) or "", match.group(2)
+        # A fragment taken inside a loop keeps its indentation on the page
+        code = textwrap.dedent(code).strip()
         # Skip file= blocks (they are validated by the source repo)
         if re.search(r"(?:^|\s)file=", meta):
             continue
