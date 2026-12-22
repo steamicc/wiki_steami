@@ -66,6 +66,7 @@ Les pages se suivent, de la plus simple à la plus avancée. Trois programmes pe
 
 ## Et après ?
 
+- [Petits projets](../petits-projets/index.md) réunit ces notions dans des jeux, des mesures et des animations.
 - [Entrées et sorties](../io/index.md), [Écran](../ecran/index.md) et [Capteurs](../capteurs/index.md) présentent en détail ce que ces programmes utilisent.
 - [STeaMi Python](../outils/steami-python/index.md) aide pendant l'écriture : fiches de l'onglet **Référence**, complétion et erreurs soulignées.
 

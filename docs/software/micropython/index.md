@@ -43,6 +43,13 @@ alt: "L'écran rond rempli par un damier jaune et bleu, dessiné par une boucle 
 lien: '/docs/software/micropython/bases-python/',
 },
 {
+titre: 'Petits projets',
+texte: '26 programmes sans montage : jeux, mesures, animations, modèles et projets à plusieurs cartes, avec un défi chacun.',
+image: '/img/software/micropython/projets/bougie.webp',
+alt: "L'écran rond affiche une bougie allumée, à éteindre en soufflant sur la carte",
+lien: '/docs/software/micropython/petits-projets/',
+},
+{
 titre: 'Activités',
 texte: 'Les programmes de micropython-steami-sample (jeux, son, Bluetooth, robot) et les fiches pédagogiques du Wiki@LAB.',
 image: '/img/software/micropython/activites/dino-steam-v1c.webp',
