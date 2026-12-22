@@ -48,11 +48,21 @@ Bonjour 4
 Fini
 ```
 
-Le programme a tourné sur la carte dessinée à droite, dans la page. Une erreur s'affiche dans la même console, expliquée en français. Remplacer `print` par `prin` à la ligne 4, puis cliquer de nouveau sur **Essayer** : l'éditeur annonce un nom inconnu, et le bouton **Voir la ligne 4 de main.py** y mène (voir [Comprendre une erreur](./console.md#comprendre-une-erreur)). Corriger avant de continuer.
+![STeaMi Python après l'essai : le programme au centre, la console en dessous avec les lignes Bonjour 0 à Bonjour 4 puis Fini, et la carte simulée à droite](/img/software/steami-python/premiers-pas-bonjour.webp)
+
+Le programme a tourné sur la carte dessinée à droite, dans la page.
+
+Une erreur s'affiche dans la même console, expliquée en français. Remplacer `print` par `prin` à la ligne 4, puis cliquer de nouveau sur **Essayer** : l'éditeur annonce un nom inconnu, et le bouton **Voir la ligne 4 de main.py** y mène (voir [Comprendre une erreur](./console.md#comprendre-une-erreur)).
+
+![La même fenêtre avec prin à la ligne 4 : la console affiche Nom inconnu : prin, le conseil de vérifier l'orthographe et le bouton Voir la ligne 4 de main.py ; la ligne 4 est surlignée en rouge dans le code](/img/software/steami-python/premiers-pas-erreur.webp)
+
+Corriger avant de continuer.
 
 ## 2. Parler à la carte dans sa console
 
 Brancher la carte, fermer Thonny et mpremote s'ils sont ouverts, puis cliquer sur **Carte non connectée**, en haut à droite, et sur **Connecter la carte**. Choisir la carte dans la fenêtre du navigateur (voir [Connecter la carte](./carte.md#connecter-la-carte)).
+
+![Le haut de la page : un clic sur l'état « Carte non connectée » ouvre une boîte avec le bouton Connecter la carte](/img/software/steami-python/connexion.webp)
 
 L'état passe à **Carte connectée**, et le choix **Simulateur / Carte** passe sur **Carte**. La ligne `>>>`, sous la console, est celle de MicroPython sur la carte : elle exécute chaque ligne dès qu'on appuie sur Entrée.
 
@@ -89,7 +99,9 @@ Le programme suivant est celui du [premier essai](../../premier-essai.md) : il l
 
 Ce programme ne s'arrête jamais (`while True`). Pour l'arrêter, cliquer sur **Arrêter**, le carré à côté d'**Essayer**. Un nouvel **Essayer** arrête aussi le programme en cours avant de lancer le suivant.
 
-Dans le simulateur, les curseurs **Température**, **Humidité** et **Pression**, sous la carte, changent les mesures.
+Dans le simulateur, les curseurs **Température**, **Humidité** et **Pression**, sous la carte, changent les mesures :
+
+![L'exemple météo dans le simulateur : la console affiche une ligne par seconde, 21.5 °C, 45 %, 1013.0 hPa et 2 m, et les trois curseurs sont sous la carte simulée](/img/software/steami-python/premiers-pas-mesures.webp)
 
 ## 5. Tracer une courbe
 
@@ -112,6 +124,8 @@ while True:
 
 Ouvrir le programme, cliquer sur **Essayer**, puis ouvrir l'onglet **Courbes**. Souffler sur la carte, ou bouger les curseurs du simulateur : les deux courbes suivent.
 
+![L'onglet Courbes : deux graphiques, temp et hum, montent puis redescendent avec les curseurs Température et Humidité](/img/software/steami-python/premiers-pas-courbes.webp)
+
 L'onglet ne trace que les lignes faites de nombres, avec ou sans nom. Les lignes de l'étape 4, qui contiennent des unités, restent dans la console (voir [Ce que le programme doit afficher](./courbes.md#ce-que-le-programme-doit-afficher)).
 
 ## 6. Installer le programme pour qu'il démarre seul
@@ -123,7 +137,9 @@ Au démarrage, la carte lance le fichier `main.py` qu'elle contient. **Envoyer**
 
 La carte redémarre et lance le programme ; la console affiche ses mesures. Elle le lancera aussi débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour les afficher : pour une carte autonome, afficher les mesures sur l'écran (voir [Écran](../../ecran/index.md)).
 
-Pour que la carte ne lance plus rien au démarrage, cliquer sur **Arrêter**, puis, dans la section **Sur la carte · /flash** du panneau **Fichiers**, sur **Lire les fichiers**. Le menu **…** de `main.py` propose **Supprimer**.
+Pour que la carte ne lance plus rien au démarrage, cliquer sur **Arrêter**, puis, dans la section **Sur la carte · /flash** du panneau **Fichiers**, sur **Lire les fichiers**. Le menu **…** de `main.py` propose **Supprimer** :
+
+<img src="/img/software/steami-python/fichiers-carte.webp" alt="Le panneau Fichiers avec, sous le projet, la section Sur la carte : boot.py, capteurs.py, main.py et mesures.csv, et pour chacun un menu « … » qui propose Télécharger et Supprimer" width="218" />
 
 ## Ce qu'il faut retenir
 
