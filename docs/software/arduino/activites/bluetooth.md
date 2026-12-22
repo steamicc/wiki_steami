@@ -196,7 +196,7 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 
 ## Réseau de cartes qui partagent leur distance {#ble-steami-adv}
 
-Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des 4 cartes entendues le plus récemment. Elle alterne 200 ms d'écoute, 250 ms de pause, 200 ms d'annonce non connectable et 200 ms de pause. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste), et vaut −1 quand le capteur ne voit rien.
+Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des 4 cartes entendues le plus récemment. Elle alterne une écoute de 200 à 711 ms, 250 ms de pause, 200 ms d'annonce non connectable et 200 ms de pause. La durée de chaque écoute est tirée au hasard : sans cela, deux cartes démarrées ensemble annonceraient en même temps et pourraient ne jamais s'entendre. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste), et vaut −1 quand le capteur ne voit rien.
 
 **Matériel** : deux cartes ou plus, V1a, V1b ou V1c. Le mode ÉMETTRE de la [Démo à menus](./jeux-et-demo.md#demo) parle le même format.
 
