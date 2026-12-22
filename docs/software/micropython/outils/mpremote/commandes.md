@@ -57,7 +57,7 @@ La carte range ses fichiers dans `/flash`, un espace d'environ 240 Ko de sa mém
 mpremote repl
 ```
 
-`mpremote` sans commande fait la même chose. La console affiche ce que le programme en cours écrit, sans l'interrompre, puis l'invite `>>>` quand aucun programme ne tourne.
+`mpremote` sans commande fait la même chose. La console affiche ce que le programme en cours écrit, sans l'interrompre, puis l'invite `>>>` quand aucun programme ne tourne. Si elle n'apparaît pas, appuyer sur Entrée.
 
 | Touche              | Effet                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------ |

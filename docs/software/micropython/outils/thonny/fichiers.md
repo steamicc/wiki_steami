@@ -24,7 +24,7 @@ Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Il a deux partie
 
 ![Le panneau Fichiers de Thonny : en haut Cet ordinateur, /home/eleve, avec ses dossiers ; en bas appareil MicroPython, /flash, avec lib et boot.py](/img/software/thonny/panneau-fichiers.webp)
 
-Une carte qui sort de l'installation de MicroPython contient seulement `boot.py`, créé par MicroPython : il prépare la carte, ne pas le modifier. Les pilotes des composants et le paquet `steami` n'apparaissent pas : ils sont figés dans le firmware, pas dans `/flash`.
+Une carte qui sort de l'installation de MicroPython contient `boot.py`, qui prépare la carte (ne pas le modifier), et un `main.py` vide, à un commentaire près. Les pilotes des composants et le paquet `steami` n'apparaissent pas : ils sont figés dans le firmware, pas dans `/flash`.
 
 | Fichier ou dossier | Rôle                                                                                                                                   |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
