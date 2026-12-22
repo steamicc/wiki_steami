@@ -237,7 +237,7 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 
 Le scénario 3 est un petit maillage de six cartes : trois périphériques, `STeaMi-P1` à `STeaMi-P3`, et trois relais, `STeaMi-R1` à `STeaMi-R3`. P1 envoie sa distance à P2, P2 à P3 et P3 à P1, à travers les relais : un message arrive même quand le destinataire est hors de portée de l'émetteur. Les messages font 6 octets (émetteur, destinataire, numéro de séquence, nombre de relais traversés, distance en mm), masqués par un XOR avec 0x5A, après l'identifiant de fabricant 0xFFFF. Le format est dans `mesh.py`, le code commun des périphériques dans `peripheral_base.py`, copiés dans le dossier de chacune des six cartes (voir par exemple <LienSample id="activites/scenario-3-peripheral-1" />). Une annonce BLE tient en 31 octets au plus : le message est codé en binaire plutôt qu'en JSON, et le XOR n'est pas un vrai chiffrement.
 
-Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de la chaîne, puis écoute les relais 1 s. Il allume sa LED quand la distance reçue du précédent est sous 300 mm, et l'éteint sinon, y compris pour −1 (rien à portée, donc loin). La LED de P1 est la verte.
+Chaque périphérique mesure la distance et l'annonce 500 ms pour le suivant de la chaîne, puis écoute les relais environ 1 s. Il allume sa LED quand la distance reçue du précédent est sous 300 mm, et l'éteint sinon, y compris pour −1 (rien à portée, donc loin). La LED de P1 est la verte.
 
 **Matériel** : six cartes, V1a, V1b ou V1c : les trois périphériques ([P2](#scenario-3-peripheral-2), [P3](#scenario-3-peripheral-3)) et les trois relais ([R1](#scenario-3-relay-1), [R2](#scenario-3-relay-2), [R3](#scenario-3-relay-3)).
 
@@ -330,7 +330,7 @@ Le périphérique P3 reçoit la distance de P2 et envoie la sienne à P1. Sa LED
 
 ## Scénario 3 : relais R1 {#scenario-3-relay-1}
 
-Chaque relais écoute 800 ms toutes les cartes du maillage, puis réannonce 300 ms sous son nom chaque nouveau message, avec un relais de plus dans son compte. Il jette un message déjà passé par 3 relais (`MAX_HOPS`) ou déjà vu : il retient le dernier numéro de séquence de chaque émetteur. Le code commun des relais est dans `relay_base.py`, copié dans chaque dossier ; les trois relais ne diffèrent que par leur nom. L'écran montre le nom du relais et « Relais maillé ».
+Chaque relais écoute environ 800 ms toutes les cartes du maillage (un court temps au hasard évite que les cartes restent calées ensemble), puis réannonce 300 ms sous son nom chaque nouveau message, avec un relais de plus dans son compte. Il jette un message déjà passé par 3 relais (`MAX_HOPS`) ou déjà vu : il retient le dernier numéro de séquence de chaque émetteur. Le code commun des relais est dans `relay_base.py`, copié dans chaque dossier ; les trois relais ne diffèrent que par leur nom. L'écran montre le nom du relais et « Relais maillé ».
 
 **Matériel** : six cartes, V1a, V1b ou V1c (voir [Scénario 3 : périphérique P1](#scenario-3-peripheral-1)).
 
