@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="system-ui, sans-serif" role="img">
+<title>Ce que lit l'accéléromètre selon la position de la carte</title>
+<rect width="900" height="640" rx="12" fill="#ffffff"/>
+<rect x="10" y="20" width="280" height="290" rx="10" fill="#f6f7f8" stroke="#d5d8dc"/>
+<text x="150" y="50" text-anchor="middle" font-size="17" font-weight="600" fill="#222">Debout, connecteur en bas</text>
+<g transform="translate(150 132) rotate(0)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><circle cx="-9" cy="-20" r="4" fill="#ffbf23"/><circle cx="9" cy="-20" r="4" fill="#ffbf23"/><path d="M-9 -8 Q0 0 9 -8" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+<line x1="65" y1="200" x2="235" y2="200" stroke="#888" stroke-width="2"/><text x="242" y="205" font-size="12" fill="#666">sol</text>
+<text x="150" y="247" text-anchor="middle" font-size="24" font-weight="700" fill="#916700">x = −1 g</text>
+<text x="150" y="282" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" fill="#333">BOTTOM_EDGE_DOWN</text>
+<rect x="310" y="20" width="280" height="290" rx="10" fill="#f6f7f8" stroke="#d5d8dc"/>
+<text x="450" y="50" text-anchor="middle" font-size="17" font-weight="600" fill="#222">Tête en bas</text>
+<g transform="translate(450 132) rotate(180)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><circle cx="-9" cy="-20" r="4" fill="#ffbf23"/><circle cx="9" cy="-20" r="4" fill="#ffbf23"/><path d="M-9 -8 Q0 0 9 -8" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+<line x1="365" y1="200" x2="535" y2="200" stroke="#888" stroke-width="2"/><text x="542" y="205" font-size="12" fill="#666">sol</text>
+<text x="450" y="247" text-anchor="middle" font-size="24" font-weight="700" fill="#916700">x = +1 g</text>
+<text x="450" y="282" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" fill="#333">TOP_EDGE_DOWN</text>
+<rect x="610" y="20" width="280" height="290" rx="10" fill="#f6f7f8" stroke="#d5d8dc"/>
+<text x="750" y="50" text-anchor="middle" font-size="17" font-weight="600" fill="#222">Sur le bord droit</text>
+<g transform="translate(750 132) rotate(90)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><circle cx="-9" cy="-20" r="4" fill="#ffbf23"/><circle cx="9" cy="-20" r="4" fill="#ffbf23"/><path d="M-9 -8 Q0 0 9 -8" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+<line x1="665" y1="200" x2="835" y2="200" stroke="#888" stroke-width="2"/><text x="842" y="205" font-size="12" fill="#666">sol</text>
+<text x="750" y="247" text-anchor="middle" font-size="24" font-weight="700" fill="#916700">y = +1 g</text>
+<text x="750" y="282" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" fill="#333">RIGHT_EDGE_DOWN</text>
+<rect x="10" y="330" width="280" height="290" rx="10" fill="#f6f7f8" stroke="#d5d8dc"/>
+<text x="150" y="360" text-anchor="middle" font-size="17" font-weight="600" fill="#222">Sur le bord gauche</text>
+<g transform="translate(150 442) rotate(-90)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><circle cx="-9" cy="-20" r="4" fill="#ffbf23"/><circle cx="9" cy="-20" r="4" fill="#ffbf23"/><path d="M-9 -8 Q0 0 9 -8" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+<line x1="65" y1="510" x2="235" y2="510" stroke="#888" stroke-width="2"/><text x="242" y="515" font-size="12" fill="#666">sol</text>
+<text x="150" y="557" text-anchor="middle" font-size="24" font-weight="700" fill="#916700">y = −1 g</text>
+<text x="150" y="592" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" fill="#333">LEFT_EDGE_DOWN</text>
+<rect x="310" y="330" width="280" height="290" rx="10" fill="#f6f7f8" stroke="#d5d8dc"/>
+<text x="450" y="360" text-anchor="middle" font-size="17" font-weight="600" fill="#222">À plat, écran vers le haut</text>
+<g transform="translate(450 442)"><rect x="-56" y="-5" width="112" height="10" rx="2" fill="#2b2b2b"/><rect x="34" y="-5" width="22" height="10" fill="#d9a441"/><rect x="-46" y="-11" width="58" height="6" rx="2" fill="#555"/><text x="-17" y="-20" text-anchor="middle" font-size="13" fill="#555">écran</text></g>
+<line x1="365" y1="510" x2="535" y2="510" stroke="#888" stroke-width="2"/><text x="542" y="515" font-size="12" fill="#666">sol</text>
+<text x="450" y="557" text-anchor="middle" font-size="24" font-weight="700" fill="#916700">z = −1 g</text>
+<text x="450" y="592" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" fill="#333">SCREEN_UP</text>
+<rect x="610" y="330" width="280" height="290" rx="10" fill="#f6f7f8" stroke="#d5d8dc"/>
+<text x="750" y="360" text-anchor="middle" font-size="17" font-weight="600" fill="#222">À plat, écran vers le bas</text>
+<g transform="translate(750 442)"><rect x="-56" y="-5" width="112" height="10" rx="2" fill="#2b2b2b"/><rect x="34" y="-5" width="22" height="10" fill="#d9a441"/><rect x="-46" y="5" width="58" height="6" rx="2" fill="#555"/><text x="-17" y="28" text-anchor="middle" font-size="13" fill="#555">écran</text></g>
+<line x1="665" y1="510" x2="835" y2="510" stroke="#888" stroke-width="2"/><text x="842" y="515" font-size="12" fill="#666">sol</text>
+<text x="750" y="557" text-anchor="middle" font-size="24" font-weight="700" fill="#916700">z = +1 g</text>
+<text x="750" y="592" text-anchor="middle" font-size="14" font-family="ui-monospace, monospace" fill="#333">SCREEN_DOWN</text>
+</svg>

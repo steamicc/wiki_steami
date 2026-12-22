@@ -28,6 +28,14 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 `begin()` règle l'accéléromètre sur ±8 g, sinon une secousse de plus de 2 g ne serait jamais vue. `strength()` est la norme des trois axes, environ 1 g au repos ; `isShaken()` vaut `true` quand elle dépasse 2 g, et `isShaken(3.0)` change ce seuil. `SteamiAccelerometer` applique aussi la calibration `ca` de la zone de configuration du DAPLink, si elle existe (voir [Calibrations](../carte.md#calibrations)). Si le capteur ne répond pas, les lectures renvoient `NAN` (affiché `nan`), et `isShaken()` renvoie `false`.
 
+## Les axes de la carte
+
+Au repos, l'accéléromètre ne mesure que la pesanteur, 1 g. L'axe qui la lit dépend de la position de la carte. Sous chaque valeur, le schéma donne le texte que renvoie `orientation()` :
+
+![Six positions de la carte et ce que lit l'accéléromètre : debout, connecteur en bas, x vaut -1 g ; tête en bas, x vaut +1 g ; sur le bord droit, y vaut +1 g ; sur le bord gauche, y vaut -1 g ; à plat, écran vers le haut, z vaut -1 g ; écran vers le bas, z vaut +1 g](/img/diagrams/axes-carte.svg)
+
+Entre deux positions, la pesanteur se partage entre les axes. Carte à plat, écran vers le haut, la pencher **vers la droite** fait monter `y`, et la pencher **vers le haut de l'écran** fait monter `x`. Un jeu qui se pilote en penchant la carte lit ces deux axes.
+
 ## Orientation et chute
 
 Ces deux exemples de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → Orientation** et **FreeFall** dans l'Arduino IDE, écrivent leurs messages en anglais. Le premier écrit l'orientation de la carte chaque fois qu'elle change :
