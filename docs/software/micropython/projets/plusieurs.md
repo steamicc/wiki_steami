@@ -13,7 +13,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 Ces projets demandent au moins deux cartes, avec le **même programme** sur chacune et la [pile radio](../../preparer/pile-radio.md) installée. [Pierre, feuille, ciseaux](./jeux.md#pierre-feuille-ciseaux) se joue aussi à deux cartes.
 
-Sans carte, ouvrir le même programme dans deux onglets de STeaMi Python : les cartes simulées s'entendent (voir [Avec un deuxième onglet](../outils/steami-python/simulateur/radio-bluetooth.md#avec-un-deuxième-onglet)).
+Sans carte, ouvrir le même programme dans deux onglets de STeaMi Python : les cartes simulées s'entendent (voir [Avec un deuxième onglet](../outils/steami-python/simulateur/radio-bluetooth/deux-cartes.md#avec-un-deuxième-onglet)).
 
 Chaque carte répète sans arrêt ce qu'elle sait, au lieu de l'envoyer une seule fois. Une annonce perdue n'a donc pas d'importance : la suivante dit la même chose.
 

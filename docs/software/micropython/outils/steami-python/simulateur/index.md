@@ -112,6 +112,14 @@ Pour un programme tout prêt, ouvrir un [exemple](../exemples.md) : son aperçu 
 | 7   | **Autres capteurs** | déplie les curseurs que le programme n'utilise pas                                                                                                                                |
 | 8   | **Activer le son**  | fait entendre le buzzer (voir [Écouter le buzzer](./capteurs-boutons.md#écouter-le-buzzer)) ; le même bouton le coupe                                                             |
 
+Sous la carte dessinée, les réglages se rangent en onglets, qui n'apparaissent que s'ils servent :
+
+- **Capteurs** : les curseurs et les gestes, les [broches et les modules Jacdac](./connecteur-modules.md) ;
+- **Voisins** : les [appareils avec qui parle la radio](./radio-bluetooth/index.md) ;
+- **Stockage** : le [fichier du disque USB et la zone de configuration](./connecteur-modules.md#garder-des-mesures-dans-un-fichier).
+
+Avec les capteurs seuls, comme sur l'image, il n'y a pas d'onglets.
+
 Un bouton reste appuyé tant que la souris ou le doigt le tient. Au clavier, l'atteindre avec Tab, puis tenir Espace ou Entrée. Sur un écran tactile, plusieurs doigts tiennent plusieurs boutons à la fois.
 
 Dans une fenêtre large, le simulateur est à droite du code, et le dernier bouton de la barre du haut le masque. Dans une fenêtre étroite, il devient le premier onglet du bas.

@@ -116,6 +116,6 @@ Une valeur trop grande, un texte trop long ou un intervalle trop court lèvent `
 
 ## Voir aussi
 
-- Essayer un échange d'annonces sans carte, entre deux onglets : [le simulateur de STeaMi Python](../../outils/steami-python/simulateur/radio-bluetooth.md#faire-communiquer-deux-cartes), ou [le mode multicarte (en Blocs)](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+- Essayer un échange d'annonces sans carte, entre deux onglets : [le simulateur de STeaMi Python](../../outils/steami-python/simulateur/radio-bluetooth/deux-cartes.md), ou [le mode multicarte (en Blocs)](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
 - [Messages radio](./messages-radio.md) : envoyer des textes ou mesures ponctuels par groupe.
 - La même page [en Blocs](/docs/software/blocs/explorer/radio/annonces-radio) et [en Arduino](/docs/software/arduino/explorer/radio/annonces-radio).
