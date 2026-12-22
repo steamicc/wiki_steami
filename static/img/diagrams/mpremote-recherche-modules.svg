@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Où MicroPython cherche un module, dans l'ordre</title>
+  <desc id="desc">import ism330dl cherche le module dans quatre endroits, dans l'ordre, et s'arrête au premier trouvé : 1, le dossier courant, /flash au démarrage ou /remote avec mount ; 2, les modules du firmware ; 3, /flash ; 4, /flash/lib. Une copie modifiée posée dans le dossier courant passe donc avant le pilote du firmware ; posée dans /flash/lib, elle est ignorée.</desc>
+  <defs>
+    <style>
+      .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc   { stroke-width: 1.5; }
+      .sch-prog   { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mpr    { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-stop   { fill: #fff1e5; stroke: #bc4c00; }
+      .sch-attente { fill: #f6f8fa; stroke: #57606a; }
+      .sch-note   { fill: #fff8c5; stroke: #d4a72c; }
+      .sch-term   { fill: #1f2328; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 12px; fill: #57606a; }
+      .sch-code   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+      .sch-cmd    { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #7ee787; }
+      .sch-bien   { font-size: 13px; font-weight: 700; fill: #00796b; }
+      .sch-mal    { font-size: 13px; font-weight: 700; fill: #bc4c00; }
+      .sch-num    { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .sch-pastille { fill: #303f9f; }
+      .sch-lien   { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sch-retour { fill: none; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .sch-sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+    <marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="299" rx="12"/>
+  <text class="sch-titre" x="24" y="40">Où MicroPython cherche un module, dans l'ordre</text>
+
+  <rect class="sch-term" x="24" y="62" width="180" height="28" rx="4"/>
+  <text class="sch-cmd" x="34" y="80">import ism330dl</text>
+  <text class="sch-detail" x="222" y="81">s'arrête au premier endroit où il trouve le module</text>
+  <rect class="sch-bloc sch-mpr" x="24" y="124" width="176" height="84" rx="6"/>
+  <text class="sch-nom" x="112.0" y="153" text-anchor="middle">dossier courant</text>
+  <text class="sch-detail" x="112.0" y="171" text-anchor="middle">/flash au démarrage,</text>
+  <text class="sch-detail" x="112.0" y="189" text-anchor="middle">/remote avec mount</text>
+  <circle class="sch-pastille" cx="112" cy="124" r="13"/>
+  <text class="sch-num" x="112" y="129" text-anchor="middle">1</text>
+  <path class="sch-lien" d="M202 166 H214" marker-end="url(#fl)"/>
+  <rect class="sch-bloc sch-prog" x="216" y="124" width="176" height="84" rx="6"/>
+  <text class="sch-nom" x="304.0" y="153" text-anchor="middle">firmware</text>
+  <text class="sch-detail" x="304.0" y="171" text-anchor="middle">pilotes intégrés,</text>
+  <text class="sch-detail" x="304.0" y="189" text-anchor="middle">avec steami</text>
+  <circle class="sch-pastille" cx="304" cy="124" r="13"/>
+  <text class="sch-num" x="304" y="129" text-anchor="middle">2</text>
+  <path class="sch-lien" d="M394 166 H406" marker-end="url(#fl)"/>
+  <rect class="sch-bloc sch-attente" x="408" y="124" width="176" height="84" rx="6"/>
+  <text class="sch-nom" x="496.0" y="162" text-anchor="middle">/flash</text>
+  <text class="sch-detail" x="496.0" y="180" text-anchor="middle">racine de la carte</text>
+  <circle class="sch-pastille" cx="496" cy="124" r="13"/>
+  <text class="sch-num" x="496" y="129" text-anchor="middle">3</text>
+  <path class="sch-lien" d="M586 166 H598" marker-end="url(#fl)"/>
+  <rect class="sch-bloc sch-attente" x="600" y="124" width="176" height="84" rx="6"/>
+  <text class="sch-nom" x="688.0" y="153" text-anchor="middle">/flash/lib</text>
+  <text class="sch-detail" x="688.0" y="171" text-anchor="middle">bibliothèques</text>
+  <text class="sch-detail" x="688.0" y="189" text-anchor="middle">installées</text>
+  <circle class="sch-pastille" cx="688" cy="124" r="13"/>
+  <text class="sch-num" x="688" y="129" text-anchor="middle">4</text>
+  <text class="sch-bien" x="112" y="236" text-anchor="middle">copie modifiée ici :</text>
+  <text class="sch-detail" x="112" y="254" text-anchor="middle">elle passe avant le firmware</text>
+  <text class="sch-mal" x="688" y="236" text-anchor="middle">copie modifiée ici :</text>
+  <text class="sch-detail" x="688" y="254" text-anchor="middle">ignorée : le pilote du firmware</text>
+  <text class="sch-detail" x="688" y="270" text-anchor="middle">est trouvé avant</text>
+</svg>

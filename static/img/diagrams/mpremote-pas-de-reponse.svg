@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La carte ne répond pas : par où commencer ?</title>
+  <desc id="desc">mpremote connect list affiche-t-il une ligne STeaMi CMSIS-DAP ? Non : vérifier le câble, qui doit transporter les données, puis, sous Linux, les droits sur le port série. Oui : un autre outil tient-il la carte ? Oui : fermer Thonny, déconnecter STeaMi Python ou le wiki. Non : appuyer sur Reset et relancer la commande ; si MicroPython ne répond toujours pas, l'installer.</desc>
+  <defs>
+    <style>
+      .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc   { stroke-width: 1.5; }
+      .sch-prog   { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mpr    { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-stop   { fill: #fff1e5; stroke: #bc4c00; }
+      .sch-attente { fill: #f6f8fa; stroke: #57606a; }
+      .sch-note   { fill: #fff8c5; stroke: #d4a72c; }
+      .sch-term   { fill: #1f2328; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 12px; fill: #57606a; }
+      .sch-code   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+      .sch-cmd    { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #7ee787; }
+      .sch-bien   { font-size: 13px; font-weight: 700; fill: #00796b; }
+      .sch-mal    { font-size: 13px; font-weight: 700; fill: #bc4c00; }
+      .sch-num    { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .sch-pastille { fill: #303f9f; }
+      .sch-lien   { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sch-retour { fill: none; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .sch-sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+    <marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="399" rx="12"/>
+  <text class="sch-titre" x="24" y="40">La carte ne répond pas : par où commencer ?</text>
+
+  <rect class="sch-term" x="24" y="62" width="240" height="28" rx="4"/>
+  <text class="sch-cmd" x="34" y="80">$ mpremote connect list</text>
+  <path class="sch-lien" d="M144 92 V114" marker-end="url(#fl)"/>
+  <rect class="sch-bloc sch-mpr" x="24" y="116" width="240" height="68" rx="6"/>
+  <text class="sch-nom" x="144.0" y="146" text-anchor="middle">la carte est dans la liste ?</text>
+  <text class="sch-detail" x="144.0" y="164" text-anchor="middle">ligne STeaMi CMSIS-DAP</text>
+  <path class="sch-lien" d="M266 150 H398" marker-end="url(#fl)"/>
+  <text class="sch-mal" x="332" y="142" text-anchor="middle">non</text>
+  <rect class="sch-bloc sch-stop" x="400" y="110" width="376" height="80" rx="6"/>
+  <text class="sch-nom" x="588.0" y="137" text-anchor="middle">le câble, puis les droits</text>
+  <text class="sch-detail" x="588.0" y="155" text-anchor="middle">un câble qui transporte les données ; un lecteur STEAMI doit</text>
+  <text class="sch-detail" x="588.0" y="173" text-anchor="middle">apparaître. Sous Linux, le groupe dialout ou uucp</text>
+  <path class="sch-lien" d="M144 186 V222" marker-end="url(#fl)"/>
+  <text class="sch-bien" x="158" y="210">oui</text>
+  <rect class="sch-bloc sch-mpr" x="24" y="224" width="240" height="68" rx="6"/>
+  <text class="sch-nom" x="144.0" y="254" text-anchor="middle">un autre outil tient la carte ?</text>
+  <text class="sch-detail" x="144.0" y="272" text-anchor="middle">Thonny, STeaMi Python, le wiki</text>
+  <path class="sch-lien" d="M266 258 H398" marker-end="url(#fl)"/>
+  <text class="sch-mal" x="332" y="250" text-anchor="middle">oui</text>
+  <rect class="sch-bloc sch-stop" x="400" y="224" width="376" height="68" rx="6"/>
+  <text class="sch-nom" x="588.0" y="254" text-anchor="middle">libérer la carte</text>
+  <text class="sch-detail" x="588.0" y="272" text-anchor="middle">fermer Thonny, cliquer sur Déconnecter dans l'éditeur ou le wiki</text>
+  <path class="sch-lien" d="M144 294 V326" marker-end="url(#fl)"/>
+  <text class="sch-bien" x="158" y="316">non</text>
+  <rect class="sch-bloc sch-prog" x="24" y="328" width="752" height="52" rx="6"/>
+  <text class="sch-nom" x="400.0" y="350" text-anchor="middle">appuyer sur Reset, puis relancer la commande</text>
+  <text class="sch-detail" x="400.0" y="368" text-anchor="middle">si rien ne change : débrancher et rebrancher la carte, puis installer MicroPython s'il manque</text>
+</svg>

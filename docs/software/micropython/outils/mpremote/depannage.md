@@ -13,6 +13,10 @@ import TOCInline from '@theme/TOCInline';
 
 Chaque section part du message affiché dans le terminal. Les messages de mpremote commencent par `mpremote:` ; les autres viennent de MicroPython, sur la carte.
 
+Quand la carte ne répond pas du tout, suivre d'abord ce schéma :
+
+[![mpremote connect list affiche-t-il une ligne STeaMi CMSIS-DAP ? Non : vérifier le câble, qui doit transporter les données, puis, sous Linux, les droits sur le port série. Oui : un autre outil tient-il la carte ? Oui : fermer Thonny, déconnecter STeaMi Python ou le wiki. Non : appuyer sur Reset et relancer la commande ; si MicroPython ne répond toujours pas, l'installer.](/img/diagrams/mpremote-pas-de-reponse.svg)](pathname:///img/diagrams/mpremote-pas-de-reponse.svg)
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## `mpremote: no device found`
