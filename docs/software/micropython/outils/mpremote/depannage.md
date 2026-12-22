@@ -27,7 +27,7 @@ mpremote n'a trouvé **aucun port série USB qu'il puisse ouvrir**. Vérifier, d
 2. **Le port est-il occupé ?** Sans `connect`, mpremote passe sous silence les ports qu'il ne peut pas ouvrir. Une carte tenue par un autre programme donne donc ce message, et non `failed to access`. Voir [la section suivante](#mpremote-failed-to-access--it-may-be-in-use-by-another-program).
 3. **Sous Linux, les droits.** Sans accès au port série, mpremote le passe aussi sous silence. Ajouter l'utilisateur au groupe `dialout` (ou `uucp` sous Arch Linux), puis rouvrir la session (voir [Linux : accès à la carte](../../../preparer/linux-udev.md#le-port-série)).
 
-`mpremote connect list` montre si le port existe : une ligne `0d28:0204 Arm STeaMi CMSIS-DAP` est une carte STeaMi (voir [Trouver la carte](./index.md#trouver-la-carte)).
+`mpremote connect list` montre si le port existe : une ligne `0d28:0204 Arm STeaMi CMSIS-DAP` est une carte STeaMi (voir [Connecter la carte](./index.md#connecter-la-carte)).
 
 ## `mpremote: failed to access … (it may be in use by another program)`
 
@@ -163,6 +163,7 @@ Une commande `run` ou `repl` qui reste muette :
 
 ## Voir aussi
 
+- [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
 - [Premier essai : dépannage](../../premier-essai.md#dépannage), pour le bouton **Essayer sur la carte**
 - [Linux : accès à la carte](../../../preparer/linux-udev.md)
 - [Installer MicroPython](../../installation.md)

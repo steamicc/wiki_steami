@@ -11,11 +11,18 @@ import TOCInline from '@theme/TOCInline';
 
 # Premiers pas avec Thonny
 
-Ce parcours prend un quart d'heure. Il suppose Thonny installé et réglé sur la carte (voir [Thonny](./index.md#choisir-la-carte-comme-interpréteur)) : la barre d'état, en bas à droite, affiche **MicroPython (générique)** et la console se termine par `>>>`.
+Ce parcours prend un quart d'heure. Il fait faire, dans l'ordre, ce qui sert tous les jours avec [Thonny](./index.md) : parler à la carte, lancer le programme de l'éditeur, puis l'enregistrer sur la carte pour qu'il démarre seul.
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-## 1. Parler à la carte dans la console
+## Ce qu'il faut
+
+- Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../installation.md).
+- Un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)).
+- Thonny installé, et sous Linux l'accès au port série : voir [Installer Thonny](./index.md#installer-thonny).
+- Thonny réglé sur la carte (voir [Connecter la carte](./index.md#connecter-la-carte)) : la barre d'état, en bas à droite, affiche **MicroPython (générique)** et la console se termine par `>>>`.
+
+## 1. Parler à la carte dans sa console
 
 La console, en bas de la fenêtre, est celle de MicroPython sur la carte. Cliquer après `>>>`, taper une instruction, puis **Entrée** : la carte l'exécute et affiche la réponse.
 
@@ -51,7 +58,7 @@ La flèche **haut** rappelle les instructions précédentes. La touche **Tab** c
 
 La console convient pour essayer une instruction. Pour plusieurs lignes, écrire un programme dans l'éditeur.
 
-## 2. Un premier programme
+## 2. Lancer un premier programme
 
 Dans l'éditeur, en haut, écrire :
 
@@ -80,9 +87,9 @@ Fini
 
 ![bonjour.py dans l'éditeur de Thonny ; la console montre %Run -c $EDITOR_CONTENT, le redémarrage de MicroPython, puis Bonjour depuis pyboard et 2 + 3 = 5](/img/software/thonny/premier-programme.webp)
 
-`%Run -c $EDITOR_CONTENT` dit ce que fait Thonny : il redémarre MicroPython, puis lui envoie le **contenu de l'éditeur**, qui s'exécute dans la mémoire vive de la carte. Rien n'est enregistré sur la carte : après une coupure de courant, le programme a disparu. Pour qu'il reste, voir l'[étape 6](#6-un-programme-qui-démarre-seul).
+`%Run -c $EDITOR_CONTENT` dit ce que fait Thonny : il redémarre MicroPython, puis lui envoie le **contenu de l'éditeur**, qui s'exécute dans la mémoire vive de la carte. Rien n'est enregistré sur la carte : après une coupure de courant, le programme a disparu. Pour qu'il reste, voir l'[étape 6](#6-installer-le-programme-pour-quil-démarre-seul).
 
-Le programme n'a pas besoin d'être enregistré pour être lancé. Pour le garder, **Ctrl+S** demande où l'enregistrer (voir l'[étape 6](#6-un-programme-qui-démarre-seul)).
+Le programme n'a pas besoin d'être enregistré pour être lancé. Pour le garder, **Ctrl+S** demande où l'enregistrer (voir l'[étape 6](#6-installer-le-programme-pour-quil-démarre-seul)).
 
 Une erreur s'affiche dans la console, avec le numéro de la ligne fautive. Remplacer `print` par `prin` et relancer :
 
@@ -146,7 +153,7 @@ Le Grapheur commence à tracer dès que deux lignes de suite ont la même forme,
 | bouton **Reset** de la carte | la carte redémarre et lance `main.py`                                                          |
 | **Exécuter › Déconnecter**   | Thonny libère le port ; le programme en cours continue sur la carte                            |
 
-## 6. Un programme qui démarre seul
+## 6. Installer le programme pour qu'il démarre seul
 
 Au démarrage, la carte lance le fichier `main.py` qu'elle contient. Pour installer l'exemple Météo de l'étape 3 :
 

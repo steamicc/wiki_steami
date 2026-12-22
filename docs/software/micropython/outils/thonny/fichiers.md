@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Fichiers et bibliothèques avec Thonny
 
+Cette page suit la vie d'un projet : ses fichiers sur l'ordinateur et sur la carte, ses modules et ses bibliothèques. Elle suppose connues les étapes de [Premiers pas](./premiers-pas.md).
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Le panneau Fichiers
@@ -24,12 +26,12 @@ Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Il a deux partie
 
 Une carte qui sort de l'installation de MicroPython contient seulement `boot.py`, créé par MicroPython : il prépare la carte, ne pas le modifier. Les pilotes des composants et le paquet `steami` n'apparaissent pas : ils sont figés dans le firmware, pas dans `/flash`.
 
-| Fichier ou dossier | Rôle                                                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `boot.py`          | lancé en premier à chaque démarrage ; créé par MicroPython                                                             |
-| `main.py`          | lancé ensuite : le programme qui démarre seul (voir [Premiers pas](./premiers-pas.md#6-un-programme-qui-démarre-seul)) |
-| `lib/`             | dossier des bibliothèques installées (par exemple Jacdac)                                                              |
-| autres `.py`       | modules du projet, à importer depuis `main.py`                                                                         |
+| Fichier ou dossier | Rôle                                                                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `boot.py`          | lancé en premier à chaque démarrage ; créé par MicroPython                                                                             |
+| `main.py`          | lancé ensuite : le programme qui démarre seul (voir [Premiers pas](./premiers-pas.md#6-installer-le-programme-pour-quil-démarre-seul)) |
+| `lib/`             | dossier des bibliothèques installées (par exemple Jacdac)                                                                              |
+| autres `.py`       | modules du projet, à importer depuis `main.py`                                                                                         |
 
 Un clic droit sur un fichier ou dans le vide ouvre son menu : **Nouveau dossier**, **Renommer**, **Supprimer**, **Actualiser**. Pour un fichier de la carte, **Supprimer** demande une confirmation en anglais, `Are you sure want to delete '…'? NB! Trash bin won't be used (no way to undelete)!` : le fichier est effacé pour de bon, sans corbeille. Répondre **Oui**. Sur la carte, **Espace de stockage** indique la place libre.
 
@@ -49,8 +51,6 @@ Copier un fichier de la carte vers l'ordinateur : clic droit sur le fichier dans
 Une sélection de plusieurs fichiers (Ctrl+clic, Maj+clic) ou un dossier entier se copie de la même façon. Si le fichier existe déjà à l'arrivée, Thonny demande s'il faut le remplacer.
 
 Un double-clic sur un fichier de la carte l'ouvre dans l'éditeur, avec son nom entre crochets (`[ main.py ]`) : **Ctrl+S** l'enregistre directement sur la carte, sans passer par l'ordinateur.
-
-Avant de [mettre à jour le firmware](../../installation.md), qui efface `/flash`, sélectionner tous les fichiers de la carte et les télécharger dans un dossier de l'ordinateur.
 
 ## Un projet en plusieurs fichiers
 
@@ -118,7 +118,7 @@ Le lien **Dossier**, sous le code de l'exemple, ouvre son dossier dans le dépô
 
 Les modules d'aide restent sur la carte. Avant de passer à un autre exemple, les supprimer (partie **appareil MicroPython**, clic droit, **Supprimer**) : deux exemples peuvent avoir un module de même nom mais de contenu différent.
 
-Pour que l'exemple démarre seul, enregistrer aussi `main.py` sur la carte (voir [Un programme qui démarre seul](./premiers-pas.md#6-un-programme-qui-démarre-seul)).
+Pour que l'exemple démarre seul, enregistrer aussi `main.py` sur la carte (voir [Un programme qui démarre seul](./premiers-pas.md#6-installer-le-programme-pour-quil-démarre-seul)).
 
 ### Un exemple Jacdac
 
@@ -204,6 +204,10 @@ Pour revenir au pilote du firmware, supprimer le dossier `ism330dl` de la racine
 
 Un module `.py` copié sur la carte est compilé dans la mémoire vive à chaque import, alors qu'un module du firmware ne l'est pas. Plusieurs gros pilotes en `.py` peuvent épuiser la mémoire (`MemoryError`) : n'en copier qu'un ou deux à la fois, ou les précompiler en `.mpy` (voir [Modules intégrés et mémoire](../../avance/memoire.md)).
 
+## Sauvegarder les fichiers de la carte
+
+[Installer MicroPython](../../installation.md) efface tout `/flash`, `main.py` et fichiers de mesures compris. Avant, sélectionner les fichiers dans la partie **appareil MicroPython**, puis les télécharger dans un dossier de l'ordinateur (voir [Copier entre l'ordinateur et la carte](#copier-entre-lordinateur-et-la-carte)). Les remettre ensuite par **Téléversement vers /flash**.
+
 ## Place et mémoire
 
 Clic droit dans la partie **appareil MicroPython**, puis **Espace de stockage** : la place libre dans `/flash`. Dans la console, la mémoire vive libre :
@@ -214,3 +218,8 @@ Clic droit dans la partie **appareil MicroPython**, puis **Espace de stockage** 
 ```
 
 Voir [Fichiers sur la carte](../../stockage/fichiers.md) pour les limites de `/flash` et l'enregistrement de mesures dans un fichier.
+
+## Voir aussi
+
+- [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers depuis un programme
+- [Drivers](../../drivers.md) : les pilotes intégrés au firmware

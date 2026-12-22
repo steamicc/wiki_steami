@@ -1,7 +1,7 @@
 ---
 title: Essayer et envoyer sur la carte
-sidebar_position: 3
-description: Connecter la carte STeaMi à l'éditeur STeaMi Python, essayer un programme, l'enregistrer sur la carte, installer MicroPython et gérer les fichiers de la carte.
+sidebar_position: 4
+description: Connecter la carte STeaMi à l'éditeur STeaMi Python, essayer un programme, l'enregistrer sur la carte, installer MicroPython ou une bibliothèque et gérer les fichiers de la carte.
 ---
 
 <!-- cspell:ignore jacdac -->
@@ -46,11 +46,14 @@ Un programme essayé peut tout de même écrire dans les fichiers de la carte, s
 
 Les fichiers autres que `main.py` passent par un petit disque en mémoire. S'ils n'y tiennent pas, l'éditeur le signale : réduire le projet, ou l'envoyer sur la carte.
 
-## La bibliothèque Jacdac {#bibliotheques}
+## Installer une bibliothèque {#bibliotheques}
 
-Les modules de la carte sont déjà dans MicroPython, sauf la bibliothèque `jacdac`. Quand le programme l'importe, **Essayer** et **Envoyer** l'installent d'abord dans `/flash/lib`, ou la mettent à jour. Le message « Installation de jacdac… » s'affiche pendant la copie.
+Presque toutes les bibliothèques de la carte sont déjà dans MicroPython. L'éditeur installe lui-même les autres dans `/flash/lib`, ou les met à jour, au moment d'**Essayer** ou d'**Envoyer** :
 
-Elle reste ensuite sur la carte : les essais suivants démarrent sans attendre. L'ordinateur doit être connecté à internet pour l'installer.
+- **`jacdac`**, quand le programme l'importe. Le message « Installation de jacdac… » s'affiche pendant la copie ;
+- **les pilotes des V1a et V1b** (`apds9960`, `wsen_hids`, `wsen_pads`), sur ces cartes seulement.
+
+Elles restent ensuite sur la carte : les essais suivants démarrent sans attendre. L'ordinateur doit être connecté à internet pour les installer.
 
 ## Envoyer sur la carte
 
@@ -97,18 +100,8 @@ Laisser `boot.py` en place : il fait partie du démarrage de MicroPython.
 
 Modifier un fichier ouvert depuis la carte ne change pas la carte : il faut l'y envoyer de nouveau.
 
-## En cas de problème
-
-| Symptôme                                              | Solution                                                                                                        |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| La carte n'apparaît pas dans la fenêtre du navigateur | Essayer un autre câble USB ; sous Linux, installer la [règle udev](../../../preparer/linux-udev.md)             |
-| « MicroPython ne répond pas sur cette carte »         | Appuyer sur le bouton **Reset** de la carte, puis réessayer                                                     |
-| « Le programme de la carte redémarre en boucle »      | Laisser l'éditeur tenter de l'interrompre, page visible ; retirer ensuite le `sys.exit()` à la fin du programme |
-| La carte a été déconnectée pendant une action         | La rebrancher, puis recommencer l'action                                                                        |
-
-Les autres cas sont dans le [Dépannage](../../../preparer/depannage.md).
-
 ## Voir aussi
 
 - [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers dans un programme.
 - [Console et erreurs](./console.md) : suivre le programme lancé.
+- [Dépannage](./depannage.md) : carte introuvable ou occupée, MicroPython qui ne répond pas.

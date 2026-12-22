@@ -34,7 +34,7 @@ Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari),
 
 Si le bouton ne fonctionne pas, la page [Dépannage du bouton Essayer sur la carte](../premier-essai.md#dépannage) donne les causes connues : carte absente de la fenêtre de connexion, accès refusé sous Linux sans règle `udev`, carte occupée par un autre onglet ou par un autre outil.
 
-Pour modifier un exemple, le copier dans [Thonny](../outils/thonny/premiers-pas.md#2-un-premier-programme), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote/commandes.md#run--lancer-un-fichier). Pour qu'il démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py` (voir [Un programme lancé sans être enregistré](../premier-essai.md#un-programme-lancé-sans-être-enregistré)).
+Pour modifier un exemple, le copier dans [Thonny](../outils/thonny/premiers-pas.md#2-lancer-un-premier-programme), ou l'enregistrer dans un fichier et le lancer avec [mpremote](../outils/mpremote/commandes.md#run--lancer-un-fichier). Pour qu'il démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py` (voir [Un programme lancé sans être enregistré](../premier-essai.md#un-programme-lancé-sans-être-enregistré)).
 
 ## Les composants
 

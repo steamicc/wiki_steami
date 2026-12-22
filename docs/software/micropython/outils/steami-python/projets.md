@@ -1,6 +1,6 @@
 ---
 title: Projets et fichiers
-sidebar_position: 1
+sidebar_position: 2
 description: Créer, enregistrer, rouvrir et partager un projet MicroPython dans l'éditeur en ligne STeaMi Python.
 ---
 

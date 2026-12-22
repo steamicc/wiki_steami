@@ -1,6 +1,6 @@
 ---
 title: Thonny
-sidebar_position: 8
+sidebar_position: 2
 description: Programmer la carte STeaMi en MicroPython avec Thonny, un éditeur Python installé sur l'ordinateur. Installation, réglage de l'interpréteur MicroPython, choix du port et tour de la fenêtre.
 ---
 
@@ -24,11 +24,11 @@ Sur cette page :
 
 ## Quand choisir Thonny
 
-| Outil                                      | Pour qui, pour quoi                                                                                                         |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| [STeaMi Python](../steami-python/index.md) | débuter, en classe : rien à installer, simulateur, exemples, courbes. Chrome ou Edge                                        |
-| **Thonny**                                 | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, avec la console et les fichiers à côté |
-| [mpremote](../mpremote/index.md)           | travailler dans son propre éditeur de code et lancer d'une commande ; automatiser                                           |
+| Outil                                      | Pour qui, pour quoi                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [STeaMi Python](../steami-python/index.md) | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte           |
+| **Thonny**                                 | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code |
+| [mpremote](../mpremote/index.md)           | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                         |
 
 Thonny convient quand STeaMi Python n'est pas utilisable : navigateur sans WebUSB (Firefox, Safari), salle sans accès à Internet, ou besoin de voir et de copier les fichiers de la carte. Il convient aussi pour passer ensuite à Python sur l'ordinateur : c'est le même éditeur, réglé sur un autre interpréteur.
 
@@ -63,7 +63,7 @@ Au premier lancement, Thonny demande la langue et le réglage de départ. Choisi
 
 La langue se change ensuite dans **Outils › Options › Général** ; Thonny doit être redémarré pour l'appliquer.
 
-## Choisir la carte comme interpréteur
+## Connecter la carte
 
 Thonny lance d'abord le code avec le Python de l'ordinateur. Pour qu'il parle à la carte :
 
@@ -127,8 +127,7 @@ Thonny ne propose pas son débogueur pas à pas avec MicroPython : les commandes
 
 ## Voir aussi
 
-- [Premiers pas avec Thonny](./premiers-pas.md)
-- [STeaMi Python](../steami-python/index.md) : l'éditeur dans le navigateur, avec simulateur
-- [mpremote](../mpremote/index.md) : la même chose depuis un terminal
-- [Documentation de Thonny](https://github.com/thonny/thonny/wiki) (en anglais)
+- [Premiers pas](./premiers-pas.md), pour commencer
+- [STeaMi Python](../steami-python/index.md) et [mpremote](../mpremote/index.md), les deux autres façons de programmer la carte en MicroPython
+- [Documentation de Thonny](https://github.com/thonny/thonny/wiki), en anglais
 - La fiche [Découverte de Thonny](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/t03-decouverte-thonny) du wiki du Lab Aix Bidouille

@@ -52,7 +52,7 @@ Use Ctrl-] or Ctrl-x to exit this shell
 >>>
 ```
 
-Le nom du port dépend de l'ordinateur (voir [Trouver la carte](./index.md#trouver-la-carte)).
+Le nom du port dépend de l'ordinateur (voir [Connecter la carte](./index.md#connecter-la-carte)).
 
 Taper quelques lignes après l'invite `>>>` :
 
@@ -123,7 +123,7 @@ La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue 
 
 Le programme affiche le composant de chaque mesure, puis une ligne par seconde, sans fin. **Ctrl-C** arrête mpremote ; la prochaine commande mpremote arrêtera aussi le programme sur la carte (voir [Arrêter un programme](./commandes.md#arrêter-un-programme)).
 
-## 5. L'installer pour qu'il démarre seul
+## 5. Installer le programme pour qu'il démarre seul
 
 Au démarrage, MicroPython exécute le fichier `main.py` enregistré sur la carte. Copier le programme sur la carte sous ce nom, puis redémarrer la carte :
 
@@ -163,3 +163,4 @@ mpremote rm :main.py
 - [Fichiers et bibliothèques](./fichiers.md) : un projet en plusieurs fichiers, essayé sans rien copier
 - [Lancer un exemple du wiki](./fichiers.md#lancer-un-exemple-du-wiki) : un exemple avec ses modules d'aide, un exemple Jacdac, un firmware trop ancien
 - [Capteurs](../../capteurs/index.md) : des programmes pour chaque capteur de la carte, à lancer de la même façon
+- [Dépannage](./depannage.md) si la carte ne répond pas

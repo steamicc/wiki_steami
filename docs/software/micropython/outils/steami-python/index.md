@@ -1,42 +1,64 @@
 ---
-title: Utiliser STeaMi Python
-sidebar_label: STeaMi Python
+title: STeaMi Python
 sidebar_position: 1
-description: Apprendre à utiliser python.steami.cc, l'éditeur MicroPython en ligne de la carte STeaMi, élément par élément, avec des captures annotées.
+description: Programmer la carte STeaMi en MicroPython avec STeaMi Python, l'éditeur en ligne python.steami.cc. Quand le choisir, l'ouvrir, connecter la carte, tour de la fenêtre élément par élément.
 ---
 
 <!-- cspell:ignore Échap -->
 
 import TOCInline from '@theme/TOCInline';
 
-# Utiliser STeaMi Python
+# STeaMi Python
 
 [python.steami.cc](https://python.steami.cc) est l'éditeur MicroPython en ligne de la carte STeaMi. Il s'ouvre dans le navigateur, sans installation ni compte : écrire un programme, l'essayer dans le simulateur ou sur la carte, lire ce qu'il affiche, le garder ou le partager se font dans la même page.
 
-Cette page fait le tour de l'écran. Les suivantes détaillent chaque partie :
+Les pages de cette catégorie :
 
-1. [Projets et fichiers](./projets.md) : créer, enregistrer, rouvrir et partager un projet ;
-2. [Le simulateur](./simulateur.md) : lancer un programme sans carte ;
-3. [Essayer et envoyer sur la carte](./carte.md) : connecter la carte, lancer un programme, l'enregistrer sur la carte ;
-4. [Les exemples](./exemples.md) : chercher un programme prêt à lancer et partir de lui ;
-5. [Aide et référence](./aide.md) : écrire avec les noms proposés par l'éditeur, trouver une fonction et l'insérer ;
-6. [Console et erreurs](./console.md) : lire la sortie, taper des commandes, comprendre une erreur ;
-7. [Les courbes](./courbes.md) : tracer les nombres qu'affiche un programme ;
-8. [L'analyseur logique](./analyseur.md) : observer l'état des broches au fil du temps.
+1. [Premiers pas](./premiers-pas.md) : un premier programme dans le simulateur puis sur la carte, une mesure des capteurs, une courbe, puis un programme qui démarre seul ;
+2. [Projets et fichiers](./projets.md) : créer, enregistrer, rouvrir et partager un projet ;
+3. [Le simulateur](./simulateur.md) : lancer un programme sans carte ;
+4. [Essayer et envoyer sur la carte](./carte.md) : connecter la carte, lancer un programme, l'enregistrer sur la carte, installer une bibliothèque ;
+5. [Les exemples](./exemples.md) : chercher un programme prêt à lancer et partir de lui ;
+6. [Aide et référence](./aide.md) : écrire avec les noms proposés par l'éditeur, trouver une fonction et l'insérer ;
+7. [Console et erreurs](./console.md) : lire la sortie, taper des commandes, comprendre une erreur ;
+8. [Les courbes](./courbes.md) : tracer les nombres qu'affiche un programme ;
+9. [L'analyseur logique](./analyseur.md) : observer l'état des broches au fil du temps ;
+10. [Dépannage](./depannage.md) : carte introuvable ou occupée, programme qui redémarre en boucle, simulateur qui ne démarre pas.
 
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-## Ce qu'il faut
+## Quand choisir STeaMi Python
 
-- Un ordinateur avec **Chrome** ou **Edge**. Avec un autre navigateur, l'édition, le simulateur, l'enregistrement et le partage marchent, mais la page ne peut pas parler à la carte (voir [Sans Chrome ni Edge](#sans-chrome-ni-edge)).
-- Une carte STeaMi et un câble USB qui transporte les données.
-- Sous Linux, une règle `udev` à installer une fois : voir [Linux : accès à la carte](../../../preparer/linux-udev.md).
+| Outil                            | Pour qui, pour quoi                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **STeaMi Python**                | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte           |
+| [Thonny](../thonny/index.md)     | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code |
+| [mpremote](../mpremote/index.md) | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                         |
 
-La carte n'est pas nécessaire pour commencer : le [simulateur](./simulateur.md) lance déjà les programmes qui utilisent l'écran, la LED, les boutons, la température, l'humidité ou la pression.
+STeaMi Python convient pour commencer : il ne demande ni installation ni compte, et le simulateur remplace la carte tant qu'elle n'est pas là. Tout se fait dans la même page, du premier programme à la courbe de mesures. Un projet se partage par un lien, et le mode **Présentation** l'agrandit pour la classe.
 
-## Vue d'ensemble
+## Ouvrir STeaMi Python
+
+Aller sur [python.steami.cc](https://python.steami.cc) avec **Chrome** ou **Edge**, sur un ordinateur. Il n'y a rien à installer. Avec un autre navigateur, l'édition, le simulateur, l'enregistrement et le partage marchent, mais la page ne peut pas parler à la carte (voir [Sans Chrome ni Edge](#sans-chrome-ni-edge)).
+
+Sous **Linux**, une règle `udev` donne au navigateur l'accès à la carte. L'installer une seule fois (voir [Linux : accès à la carte](../../../preparer/linux-udev.md)).
+
+Si la carte n'a pas encore MicroPython, l'éditeur propose de l'installer au premier essai (voir [Installer ou mettre à jour MicroPython](./carte.md#installer-ou-mettre-à-jour-micropython)).
+
+## Connecter la carte
+
+La carte n'est pas nécessaire pour commencer : le [simulateur](./simulateur.md) lance déjà les programmes. Pour parler à la vraie carte :
+
+1. brancher la carte avec un câble USB qui transporte les données ;
+2. fermer tout autre outil qui utilise la carte : Thonny, mpremote, un autre onglet. Un seul programme à la fois peut lui parler ;
+3. cliquer sur l'état de la carte, en haut à droite, puis sur **Connecter la carte** ;
+4. choisir la carte dans la fenêtre du navigateur, puis cliquer sur **Connexion**.
+
+La page [Essayer et envoyer sur la carte](./carte.md#connecter-la-carte) montre ces étapes en images.
+
+## La fenêtre de STeaMi Python
 
 ![L'éditeur STeaMi Python pendant l'exécution d'un programme, avec 17 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, le choix Simulateur ou Carte, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide, les boutons des panneaux et l'icône Présentation ; à gauche les onglets Fichiers, Exemples et Référence, et la section Sur la carte ; au centre les onglets des fichiers et le code ; en bas les onglets Console, Courbes et Analyseur logique, le bouton Agrandir et la ligne de commande ; à droite le simulateur, dont l'écran affiche la température](/img/software/steami-python/interface.webp)
 
@@ -117,6 +139,7 @@ L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateu
 
 ## Voir aussi
 
-- [Premier essai pas à pas](../../premier-essai.md) : lancer un programme depuis une page du wiki.
-- [Préparer une série de cartes](../../../preparer/preparer-cartes.md) : mettre à niveau les cartes d'une classe avec cet éditeur.
-- [Éditeurs et outils](../index.md) : les autres outils.
+- [Premiers pas](./premiers-pas.md), pour commencer
+- [Thonny](../thonny/index.md) et [mpremote](../mpremote/index.md), les deux autres façons de programmer la carte en MicroPython
+- [Premier essai pas à pas](../../premier-essai.md) : lancer un programme depuis une page du wiki
+- [Préparer une série de cartes](../../../preparer/preparer-cartes.md) : mettre à niveau les cartes d'une classe avec cet éditeur

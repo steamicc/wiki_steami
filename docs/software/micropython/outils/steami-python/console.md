@@ -1,6 +1,6 @@
 ---
 title: Console et erreurs
-sidebar_position: 6
+sidebar_position: 7
 description: Lire la sortie d'un programme, taper des commandes MicroPython et comprendre une erreur dans l'éditeur STeaMi Python.
 ---
 
