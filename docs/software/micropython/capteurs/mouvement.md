@@ -21,6 +21,14 @@ import TOCInline from '@theme/TOCInline';
 
 `begin()` règle l'accéléromètre sur ±8 g, sinon une secousse de plus de 2 g ne serait jamais vue. `strength()` est la norme des trois axes, environ 1 g au repos ; `is_shaken()` vaut `True` quand elle dépasse 2 g, et `is_shaken(3)` change ce seuil. Chaque appel fait sa propre mesure : dans le programme, `is_shaken()` ne relit pas les valeurs affichées juste avant. Si le capteur ne répond pas, les lectures renvoient `nan` (trois `nan` pour `read()`), et `is_shaken()` renvoie `False`.
 
+## Les axes de la carte
+
+Au repos, l'accéléromètre ne mesure que la pesanteur, 1 g. L'axe qui la lit dépend de la position de la carte. Sous chaque valeur, le schéma donne le texte que renvoie `orientation()` :
+
+![Six positions de la carte et ce que lit l'accéléromètre : debout, connecteur en bas, x vaut -1 g ; tête en bas, x vaut +1 g ; sur le bord droit, y vaut +1 g ; sur le bord gauche, y vaut -1 g ; à plat, écran vers le haut, z vaut -1 g ; écran vers le bas, z vaut +1 g](/img/diagrams/axes-carte.svg)
+
+Entre deux positions, la pesanteur se partage entre les axes. Carte à plat, écran vers le haut, la pencher **vers la droite** fait monter `y`, et la pencher **vers le haut de l'écran** fait monter `x`. C'est ce qu'utilise [la course à l'œuf](../petits-projets/jeux.md#oeuf-cuillere) pour faire rouler son œuf.
+
 ## Orientation et chute
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/orientation.py

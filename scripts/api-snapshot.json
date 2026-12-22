@@ -15,7 +15,7 @@
       "enable_gesture_sensor": ["interrupts"],
       "enable_light_sensor": ["interrupts"],
       "enable_proximity_sensor": ["interrupts"],
-      "gesture": [],
+      "gesture": ["timeout_ms"],
       "get_ambient_light_gain": [],
       "get_ambient_light_int_enable": [],
       "get_gesture_enter_thresh": [],
