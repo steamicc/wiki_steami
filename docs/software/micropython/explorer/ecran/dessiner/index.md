@@ -1,6 +1,7 @@
 ---
 title: Dessiner
 sidebar_position: 1
+description: "Placer des formes, du texte et des couleurs sur l'écran."
 ---
 
 import TOCInline from '@theme/TOCInline';

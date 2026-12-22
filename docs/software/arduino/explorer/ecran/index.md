@@ -3,6 +3,7 @@ title: Écran
 sidebar_position: 3
 parite_sections_seules:
   - De MicroPython à Arduino
+description: "Dessiner et écrire sur l'écran rond de la carte."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
@@ -82,7 +83,9 @@ Les widgets de `SteamiScreen` reprennent ceux de la [bibliothèque MicroPython d
 
 - [Dessiner](./dessiner/index.md) : `SteamiDisplay`, les formes, les couleurs et le texte, en pixels.
 - [Widgets](./widgets/index.md) : mettre en page avec `SteamiScreen`, puis une page par widget : titre, valeur et barre, jauge, graphe et historique, menu, boussole, montre, visages, texte défilant.
-- [Pilotes SSD1327 et GC9A01](./pilotes/index.md) : les drivers des deux écrans, pour ce que la classe n'offre pas.
+- [Pilotes SSD1327 et GC9A01](./pilotes/index.md) : les pilotes des deux écrans, pour ce que la classe n'offre pas.
+
+**En faire un projet** : [Snake](/docs/software/arduino/projets/jeux/snake), [Dino Steam](/docs/software/arduino/projets/jeux/dino-steam).
 
 ## Voir aussi
 

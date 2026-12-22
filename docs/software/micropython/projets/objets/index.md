@@ -1,7 +1,7 @@
 ---
 title: 'Objets et animations'
 sidebar_position: 4
-description: 'Dix projets en MicroPython pour la carte STeaMi : badge, bougie à souffler, respiration guidée, tortue, tour de magie, alarme, claquements, minuteur, serrure et Tamagotchi.'
+description: 'Onze projets en MicroPython pour la carte STeaMi : badge, bougie à souffler, respiration guidée, tortue, tour de magie, alarme, claquements, minuteur, serrure, Tamagotchi et une démo à menus.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -78,6 +78,13 @@ texte: 'Une créature à nourrir et à distraire, qui grandit quand la batterie 
 image: '/img/software/micropython/projets/tamagotchi.webp',
 alt: "Écran rond : l'animal dit « J'ai faim »",
 lien: '/docs/software/micropython/projets/objets/tamagotchi',
+},
+{
+titre: 'Le tour de la carte en un programme',
+texte: 'Une démo à menus : LED, boutons, buzzer, capteurs, écran et Bluetooth.',
+image: '/img/software/micropython/activites/demo-v1c.webp',
+alt: "Écran rond de 240 pixels d'une V1c : MENU en haut, puis LED, sélectionné, BOUTONS, BUZZER, CAPTEURS et GESTES",
+lien: '/docs/software/micropython/projets/objets/demo',
 },
 ];
 

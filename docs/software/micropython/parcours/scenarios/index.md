@@ -1,7 +1,6 @@
 ---
-title: Scénarios à plusieurs cartes
+title: Réseaux de cartes
 sidebar_position: 3
-sidebar_label: Réseaux de cartes
 description: 'Trois scénarios en MicroPython où des cartes STeaMi forment un réseau par Bluetooth : capteurs, relais et actionneurs.'
 ---
 

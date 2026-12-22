@@ -27,3 +27,5 @@ while True:
 ```
 
 Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, chacun suivi d'un `sleep_ms()` de la même durée (voir [Buzzer](/docs/software/micropython/explorer/son/buzzer)).
+
+**La suite** : [Écrire à l'écran](/docs/software/micropython/apprendre/premiers-programmes/texte)

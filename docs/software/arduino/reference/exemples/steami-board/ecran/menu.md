@@ -1,6 +1,7 @@
 ---
-title: 'Menu'
+title: 'Exemple ScreenMenu : menu'
 sidebar_position: 9
+sidebar_label: 'Menu'
 description: "Exemple ScreenMenu de la bibliothèque STeaMi : déplacer la sélection d'une liste avec le D-PAD."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Menu
+# Exemple ScreenMenu : menu
 
 Exemple **ScreenMenu** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

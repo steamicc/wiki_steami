@@ -1,6 +1,7 @@
 ---
 title: Buzzer
 sidebar_position: 1
+description: 'Jouer une note ou une mélodie avec le buzzer de la carte.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -24,3 +25,5 @@ Un nouveau `tone()` remplace le son en cours. Pour enchaîner des notes, attendr
 <EssayerExemple id="io/au-clair-de-la-lune" source="sample" />
 
 Pour aller plus loin : [trois mélodies](/docs/software/arduino/projets/musique/melodie) au choix des boutons, et [une mélodie qui accélère](/docs/software/arduino/projets/musique/roi-de-la-montagne).
+
+**En faire un projet** : [La mélodie de Tetris](/docs/software/arduino/projets/musique/melodie-tetris), [Le lecteur de musique](/docs/software/arduino/projets/musique/music-player), [Envoyer du Morse](/docs/software/arduino/projets/musique/envoyer-du-morse).

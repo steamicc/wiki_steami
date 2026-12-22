@@ -1,7 +1,7 @@
 ---
 title: Objets et animations
 sidebar_position: 4
-description: 'Cinq objets en Arduino pour la carte STeaMi : une alarme, une lampe à claquements, un minuteur, une serrure à code et un Tamagotchi.'
+description: 'Six programmes en Arduino pour la carte STeaMi : une alarme, une lampe à claquements, un minuteur, une serrure à code, un Tamagotchi et une démo à menus.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -43,6 +43,13 @@ texte: 'Une créature à nourrir et à distraire, qui grandit quand la batterie 
 image: '/img/software/micropython/projets/tamagotchi.webp',
 alt: "Écran rond : l'animal dit « J'ai faim »",
 lien: '/docs/software/arduino/projets/objets/tamagotchi',
+},
+{
+titre: 'Le tour de la carte en un programme',
+texte: 'Une démo à menus : LED, boutons, buzzer, capteurs, écran et Bluetooth.',
+image: '/img/software/arduino/activites/demo-v1c.webp',
+alt: "Écran rond de 240 pixels d'une V1c : MENU en haut, puis LED, sélectionné avec une flèche sur une barre claire, BOUTONS, BUZZER, CAPTEURS, GESTES et ÉCRAN",
+lien: '/docs/software/arduino/projets/objets/demo',
 },
 ];
 

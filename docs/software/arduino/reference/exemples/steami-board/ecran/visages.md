@@ -1,6 +1,7 @@
 ---
-title: 'Visages'
+title: 'Exemple ScreenFaces : visages'
 sidebar_position: 12
+sidebar_label: 'Visages'
 description: 'Exemple ScreenFaces de la bibliothèque STeaMi : afficher les sept visages intégrés en pixel art, en grand puis en plus petit.'
 ---
 
@@ -9,7 +10,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Visages
+# Exemple ScreenFaces : visages
 
 Exemple **ScreenFaces** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

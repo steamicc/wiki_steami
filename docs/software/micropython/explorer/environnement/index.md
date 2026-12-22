@@ -1,6 +1,7 @@
 ---
 title: Température, humidité, pression
 sidebar_position: 6
+description: "Mesurer la température, l'humidité et la pression de l'air."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -67,6 +68,8 @@ ancres: ['avec-les-pilotes-bme280-wsen-hids-et-wsen-pads'],
 La carte mesure la température, l'humidité et la pression de l'air. Le BME280 fait les trois mesures sur une V1c ; sur une V1a ou une V1b, le WSEN-HIDS donne la température et l'humidité, et le WSEN-PADS la pression. Les classes `Temperature`, `Humidity` et `Pressure` choisissent le bon composant.
 
 <AccueilCartes cartes={cartes} />
+
+**En faire un projet** : [Un thermomètre mini-maxi](/docs/software/micropython/projets/instruments/thermometre-mini-maxi), [Une station climat](/docs/software/micropython/projets/instruments/station-env), [Une station météo](/docs/software/micropython/projets/instruments/weather-station).
 
 ## Voir aussi
 

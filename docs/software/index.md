@@ -59,34 +59,6 @@ image: '/img/software/micropython/jumelles/ecran-graphe-v1c.webp',
 alt: "L'écran rond affiche le titre Pression, la dernière valeur, 1016, et la courbe des mesures entre 950 et 1050",
 lien: '/docs/software/micropython/explorer/ecran/widgets/graphe',
 },
-{
-titre: 'Un menu aux boutons',
-sousTitre: 'Écran, boutons',
-image: '/img/software/micropython/jumelles/ecran-menu-v1c.webp',
-alt: "L'écran rond affiche un menu à quatre choix, Température, Humidité, Pression et Boussole, avec Température sélectionné",
-lien: '/docs/software/micropython/explorer/ecran/widgets/menu',
-},
-{
-titre: 'Une montre',
-sousTitre: 'Écran',
-image: '/img/software/micropython/jumelles/ecran-montre-v1c.webp',
-alt: "L'écran rond affiche une horloge à aiguilles avec ses graduations",
-lien: '/docs/software/micropython/explorer/ecran/widgets/montre',
-},
-{
-titre: 'Un sonomètre',
-sousTitre: 'Capteurs',
-image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.webp',
-alt: "L'écran rond affiche Son en titre et le niveau sonore, 56,2 dB SPL, sur une jauge graduée de 30 à 100",
-lien: '/docs/software/micropython/explorer/son/microphone/niveau#afficher-le-niveau-sur-lécran',
-},
-{
-titre: 'Du texte mis en page',
-sousTitre: 'Écran',
-image: '/img/software/micropython/jumelles/ecran-texte-v1c.webp',
-alt: "L'écran rond affiche Nord en haut, Lundi, Été et 23 °C au centre, Sud en bas",
-lien: '/docs/software/micropython/explorer/ecran/dessiner/texte',
-},
 ];
 
 # Programmation
@@ -99,6 +71,26 @@ Le même programme tourne sur toutes les cartes et s'écrit presque pareil dans 
 
 <AccueilCartes cartes={cartes} />
 
+## Choisir ce que l'on veut faire
+
+Dans chaque langage, les pages sont rangées de la même façon.
+
+### Apprendre {#apprendre}
+
+Des programmes courts, une notion à la fois, à suivre dans l'ordre. C'est par là que commence un débutant : [en blocs](./blocs/apprendre/index.md), [en MicroPython](./micropython/apprendre/index.md), [en Arduino](./arduino/apprendre/index.md).
+
+### Explorer la carte {#explorer}
+
+Une page par composant, pour savoir ce qu'il mesure ou commande : [en blocs](./blocs/explorer/index.md), [en MicroPython](./micropython/explorer/index.md), [en Arduino](./arduino/explorer/index.md).
+
+### Réaliser un projet {#projets}
+
+Des jeux, des instruments de mesure, de la musique et des projets à plusieurs cartes : [en MicroPython](./micropython/projets/index.md), où ils sont les plus nombreux, [en Arduino](./arduino/projets/index.md), [en blocs](./blocs/projets/index.md).
+
+### Suivre un parcours {#parcours}
+
+Des activités sur un même thème, à mener sur plusieurs séances : [en MicroPython](./micropython/parcours/index.md), [en Arduino](./arduino/parcours/index.md), [en blocs](./blocs/parcours/index.md). La page [Pour la classe](./pour-la-classe/index.md) aide à préparer une séance.
+
 ## Mesurer, afficher, réagir
 
 Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même exemple dans un autre langage, choisir ensuite **Arduino** ou **Blocs** dans le sélecteur en haut de la page.
@@ -107,7 +99,7 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 
 ## Préparer la carte et l'ordinateur
 
-- [Premiers pas avec mpremote](./micropython/outils/mpremote/premiers-pas.md) : brancher la carte, installer mpremote et lancer un premier programme MicroPython.
+- **Démarrer** : préparer la carte et lancer un premier programme, [en blocs](./blocs/demarrer/index.md), [en MicroPython](./micropython/demarrer/index.md) ou [en Arduino](./arduino/demarrer/index.md).
 - [Préparer et dépanner](./preparer/index.md) : la pile radio Bluetooth, la mise à jour de l'interface USB, l'accès à la carte sous Linux, et une page [Dépannage](./preparer/depannage.md) classée par symptôme.
 
 ## Référence

@@ -97,3 +97,5 @@ La page [Mesurer la température, l'humidité et la pression](/docs/software/mic
 - [Pression atmosphérique](https://fr.wikipedia.org/wiki/Pression_atmosph%C3%A9rique) : son lien avec le temps qu'il fait.
 
 _D'après la fiche [Afficher un thermomètre très lisible](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i11-thermometre-lisible) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Mesurer l'inclinaison](/docs/software/micropython/apprendre/mesurer/inclinaison)

@@ -1,6 +1,7 @@
 ---
-title: 'Texte défilant'
+title: 'Exemple scroll_text.py : texte défilant'
 sidebar_position: 13
+sidebar_label: 'Texte défilant'
 description: "Exemple scroll_text.py de la bibliothèque steami_screen de MicroPython : faire défiler un texte de droite à gauche, d'abord en blanc, puis plus vite et en vert."
 ---
 
@@ -8,7 +9,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Texte défilant
+# Exemple scroll_text.py : texte défilant
 
 Exemple `scroll_text.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

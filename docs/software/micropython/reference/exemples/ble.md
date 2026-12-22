@@ -33,7 +33,7 @@ L'exemple rssi_proximity.py demande **deux cartes** : une balise qui émet, et u
 | beacon.py         | balise           | émet `STeaMi-Beacon`, ou le nom choisi | 1 par balise                        |
 | rssi_proximity.py | récepteur        | cherche `STeaMi-Beacon`                | 2 : une balise beacon.py + celle-ci |
 
-Le nom émis par beacon.py est la constante `BEACON_NAME`, en tête du programme : `STeaMi-Beacon`, celui que cherche rssi_proximity.py. Le programme lancé depuis cette page garde ce nom : pour le changer, enregistrer le programme sur l'ordinateur et le modifier, dans [Thonny](../../outils/thonny/index.md) ou dans un éditeur de texte. D'après le code d'[aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), le nom va dans l'annonce elle-même tant qu'il y tient, sinon dans la réponse au scan, que rssi_proximity.py ne demande pas (voir [Le driver en bref](#le-driver-en-bref)) : garder un nom court, comme celui de l'exemple.
+Le nom émis par beacon.py est la constante `BEACON_NAME`, en tête du programme : `STeaMi-Beacon`, celui que cherche rssi_proximity.py. Le programme lancé depuis cette page garde ce nom : pour le changer, enregistrer le programme sur l'ordinateur et le modifier, dans [Thonny](../../outils/thonny/index.md) ou dans un éditeur de texte. D'après le code d'[aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), le nom va dans l'annonce elle-même tant qu'il y tient, sinon dans la réponse au scan, que rssi_proximity.py ne demande pas (voir [Le pilote en bref](#le-driver-en-bref)) : garder un nom court, comme celui de l'exemple.
 
 Dans une salle où plusieurs groupes travaillent en même temps, toutes les balises beacon.py émettent le même nom, et un récepteur mélange alors leurs signaux dans une seule moyenne. Donner à chaque groupe ses propres noms, à la fois dans la balise (`BEACON_NAME` de beacon.py) et dans le récepteur (`BEACON_NAME` de rssi_proximity.py) : les programmes lancés depuis cette page gardent les noms d'origine.
 
@@ -48,7 +48,7 @@ Une carte ainsi programmée garde son programme : il suffit ensuite de l'aliment
 
 Les deux exemples tournent sans fin : cliquer sur **Arrêter** pour les interrompre. **Arrêter** redémarre MicroPython ; d'après le code de MicroPython, ce redémarrage éteint aussi la radio : une balise lancée depuis cette page cesse alors d'émettre.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Le dossier `lib/ble` n'est pas un driver : il ne contient que des exemples, et son fichier `.not-frozen` indique qu'il n'y a rien à ajouter au firmware. Les exemples utilisent les modules déjà présents dans le firmware MicroPython de la STeaMi : [`bluetooth`](https://docs.micropython.org/en/latest/library/bluetooth.html), le module de bas niveau, [aioble](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), qui simplifie le Bluetooth avec `asyncio`, et `steami`, pour la température. Rien n'est à installer, et le bouton **Essayer sur la carte** les lance tels quels.
 
@@ -96,7 +96,7 @@ Une annonce transporte peu d'octets. Plutôt qu'un nombre à virgule sur quatre 
 
 ## rssi_proximity.py {#blerssiproximity}
 
-**Ce qu'on observe** : après `BLE RSSI Proximity Scanner`, `Looking for: STeaMi-Beacon` et `Scanning...`, la console écrit une ligne à chaque annonce de la balise qui apporte du nouveau (voir [Le driver en bref](#le-driver-en-bref)), plusieurs fois par seconde, sous forme de jauge : `RSSI: -52 dBm | [===========>        ] 63%`. Quand les deux cartes se rapprochent, le RSSI monte vers -30 dBm et la jauge se remplit ; quand elles s'éloignent, ou qu'une main ou un corps passe entre elles, elle se vide. Tant que la balise n'est pas reçue, rien ne s'affiche après `Scanning...`.
+**Ce qu'on observe** : après `BLE RSSI Proximity Scanner`, `Looking for: STeaMi-Beacon` et `Scanning...`, la console écrit une ligne à chaque annonce de la balise qui apporte du nouveau (voir [Le pilote en bref](#le-driver-en-bref)), plusieurs fois par seconde, sous forme de jauge : `RSSI: -52 dBm | [===========>        ] 63%`. Quand les deux cartes se rapprochent, le RSSI monte vers -30 dBm et la jauge se remplit ; quand elles s'éloignent, ou qu'une main ou un corps passe entre elles, elle se vide. Tant que la balise n'est pas reçue, rien ne s'affiche après `Scanning...`.
 
 **Matériel** : deux cartes, de n'importe quelle release. L'une exécute [beacon.py](#blebeacon), avec son nom d'origine `STeaMi-Beacon` ; l'autre exécute rssi_proximity.py.
 

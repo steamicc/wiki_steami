@@ -1,6 +1,7 @@
 ---
 title: Graphe
 sidebar_position: 3
+description: "Tracer la courbe des dernières mesures sur l'écran."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

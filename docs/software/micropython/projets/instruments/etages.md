@@ -33,3 +33,5 @@ Chaque étage compte pour `ETAGE_M` mètres :
 </details>
 
 **Dossier** : <LienSample id="projets/etages" />.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

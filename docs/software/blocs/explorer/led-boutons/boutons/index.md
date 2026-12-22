@@ -54,6 +54,8 @@ Un programme ne lit pas toujours les boutons au bon moment : il dessine, attend 
 
 Les quatre flèches passent par l'expandeur de la carte, que la bibliothèque surveille elle-même. Les blocs les lisent comme A, B et Menu. Les callbacks, qui appellent une fonction à chaque changement, n'ont pas de bloc : voir [Réagir au D-PAD avec des fonctions](/docs/software/micropython/explorer/led-boutons/boutons/dpad), en MicroPython.
 
+**En faire un projet** : [Snake](/docs/software/blocs/projets/jeux/snake), [Puissance 4](/docs/software/blocs/projets/jeux/tic-tac-toe).
+
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/led-boutons/boutons) et [en Arduino](/docs/software/arduino/explorer/led-boutons/boutons).

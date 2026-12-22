@@ -10,13 +10,17 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Enregistrer le champ magnétique
 
+Ce croquis mesure le champ magnétique chaque seconde pendant une minute et note les mesures dans un fichier du disque USB, à ouvrir ensuite avec un tableur.
+
+**Matériel** : la carte seule.
+
 **Ce qu'on observe** : la console écrit la ligne de titres `secondes,x_ut,y_ut,z_ut,norme_ut,temperature_c`, puis une ligne par seconde environ avec six nombres séparés par des virgules : les secondes depuis le démarrage de l'enregistrement, le champ sur x, y et z en µT, son intensité en µT et la température du capteur en °C. Chaque ligne est aussi ajoutée au fichier **LIS2MDL.CSV** du lecteur **STEAMI**. Après 60 secondes, la console écrit `Enregistrement terminé.` et `Le fichier CSV est disponible sur le disque USB du DAPLink.`, puis plus rien.
 
 ```cpp file=.external/arduino-steami-sample/examples/lis2mdl/field-logger/field-logger.ino
 
 ```
 
-**Comment ça marche** : le programme crée trois drivers sur le [bus I²C interne](/docs/software/arduino/demarrer/installation#le-bus-ic-interne) : celui du LIS2MDL, le pont vers le DAPLink, `SteamiDaplinkBridge`, et le driver du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête.
+**Comment ça marche** : le programme crée trois pilotes sur le [bus I²C interne](/docs/software/arduino/explorer/broches/i2c#le-bus-ic-interne) : celui du LIS2MDL, le pont vers le DAPLink, `SteamiDaplinkBridge`, et le pilote du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête.
 
 Dans `setup()`, `setFilename("LIS2MDL", "CSV")` nomme le fichier **LIS2MDL.CSV**, à chaque démarrage. Le disque USB n'a qu'un fichier : contrairement à [data_logger](/docs/software/arduino/reference/exemples/daplink-flash#data_logger), qui garde un nom déjà donné, cet exemple renomme le fichier, sans effacer les lignes qu'il contient. Si le nommage échoue, le programme écrit `Nommage du fichier impossible.` et s'arrête. Il ajoute ensuite la ligne de titres au fichier, elle aussi à chaque démarrage : dans le fichier, chaque série commence par elle.
 
@@ -33,3 +37,5 @@ La constante `ERASE_FLASH_ON_START` vaut `false`. En la passant à `true`, le pr
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en LIS2MDL.CSV, puis y ajoute une ligne de titres et une ligne par seconde pendant 60 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
 />
+
+**Voir aussi** : [Boussole](/docs/software/arduino/explorer/mouvement/boussole).

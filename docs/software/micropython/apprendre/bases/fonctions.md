@@ -1,6 +1,6 @@
 ---
 title: Les fonctions
-sidebar_position: 15
+sidebar_position: 13
 description: 'Donner un nom à quelques lignes.'
 ---
 
@@ -43,3 +43,5 @@ clignoter(Led.BLUE, fois=2, duree=1000)
 </details>
 
 **Dossier** : <LienSample id="bases/fonctions" />.
+
+**La suite** : [Une fonction qui donne un résultat](/docs/software/micropython/apprendre/bases/fonctions-resultat)

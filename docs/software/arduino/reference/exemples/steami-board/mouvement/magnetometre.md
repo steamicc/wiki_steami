@@ -1,6 +1,7 @@
 ---
-title: 'Magnétomètre'
+title: 'Exemple Magnetometer : magnétomètre'
 sidebar_position: 5
+sidebar_label: 'Magnétomètre'
 description: 'Exemple Magnetometer de la bibliothèque Arduino STeaMi : lire le champ magnétique sur trois axes et le calibrer avec le bouton MENU.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Magnétomètre
+# Exemple Magnetometer : magnétomètre
 
 Exemple **Magnetometer** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

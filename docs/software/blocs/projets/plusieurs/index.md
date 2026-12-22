@@ -24,6 +24,15 @@ Plusieurs cartes partagent leur distance par Bluetooth. Les annonces ont le mêm
 
 <AccueilCartes cartes={cartes} />
 
+## Pour une classe, en MicroPython
+
+Quatre autres projets demandent plusieurs cartes. Ils n'existent qu'en MicroPython : un enseignant peut les installer sur les cartes de la classe, sans que les élèves écrivent le code.
+
+- [Simuler une épidémie par radio](/docs/software/micropython/projets/plusieurs/epidemie) : la classe entière devient un modèle de contagion.
+- [Des lucioles qui s'accordent](/docs/software/micropython/projets/plusieurs/lucioles) : chaque carte se règle sur ses voisines, sans chef.
+- [La patate chaude](/docs/software/micropython/projets/plusieurs/patate-chaude) : la passer avant la fin du temps, par radio.
+- [Une alarme de porte](/docs/software/micropython/projets/plusieurs/alarme-porte) : une carte sur la porte, une autre qui prévient.
+
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/projets/plusieurs) et [en Arduino](/docs/software/arduino/projets/plusieurs).

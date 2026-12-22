@@ -1,7 +1,7 @@
 ---
 title: Broches et bus
 sidebar_position: 9
-description: Écrire dans la console, tracer un graphique, jouer un son sur l'ordinateur, faire communiquer des cartes en Bluetooth et envoyer des données à un téléphone avec les blocs de la carte STeaMi.
+description: 'Utiliser les broches et les liaisons de la carte STeaMi avec les blocs.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -15,22 +15,6 @@ texte: 'Lire et commander les broches P0 à P16 avec les blocs.',
 image: '/img/software/io/broches-v1c.webp',
 alt: 'Le connecteur edge de la carte STeaMi V1c : les cinq grandes pastilles percées et les contacts fins dorés, avec leurs noms imprimés au-dessus',
 lien: '/docs/software/blocs/explorer/broches/connecteur',
-},
-{
-titre: 'Bus I2C',
-texte: "Le bus interne des capteurs et le bus externe, qui n'a pas de bloc.",
-image: '/img/diagrams/bus-i2c-v1c.svg',
-alt: "Schéma du bus I2C interne de la V1c : le microcontrôleur, les capteurs, l'expandeur et le pont DAPLink, avec leurs adresses",
-lien: '/docs/software/blocs/explorer/broches/i2c',
-ancres: ['bus-i2c'],
-},
-{
-titre: 'Bus SPI',
-texte: "Le bus SPI interne de l'écran et le bus SPI externe, qui n'a pas de bloc.",
-image: '/img/diagrams/ecran-spi-v1c.svg',
-alt: "Schéma du bus SPI1 de la V1c entre le microcontrôleur et l'écran GC9A01, avec les signaux SCK, MOSI et CS",
-lien: '/docs/software/blocs/explorer/broches/spi',
-ancres: ['bus-spi'],
 },
 {
 titre: 'Liaisons série (UART)',
@@ -60,9 +44,17 @@ Les blocs des broches du connecteur edge sont dans **Entrées/Sorties › Broche
 
 <AccueilCartes cartes={cartes} />
 
+## Bus I2C {#bus-i2c}
+
+La carte a deux bus I2C : le bus interne, qui relie les capteurs, et le bus externe, pour les modules branchés sur la carte. Les blocs des capteurs passent par le bus interne sans qu'il y ait rien à régler. Le bus lui-même n'a pas de bloc : voir [Bus I2C](/docs/software/micropython/explorer/broches/i2c) en MicroPython.
+
+## Bus SPI {#bus-spi}
+
+Le bus SPI interne relie l'écran, que les blocs d'affichage pilotent. Le bus SPI externe, sur les broches P13 à P16, n'a pas de bloc : voir [Bus SPI](/docs/software/micropython/explorer/broches/spi) en MicroPython.
+
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/broches) et [en Arduino](/docs/software/arduino/explorer/broches).
-- [Broches et bus en MicroPython](/docs/software/micropython/explorer/broches) : les bus I2C et SPI, les liaisons série.
+- [Animer un servomoteur](/docs/software/blocs/apprendre/montages/servomoteur) : brancher un servomoteur et le faire tourner, pas à pas.
 - [Programmes Bluetooth en blocs](/docs/software/blocs/explorer/radio/programmes) : balise et détecteur de proximité.
 - [Programmes Bluetooth en MicroPython](/docs/software/micropython/explorer/radio/programmes).

@@ -20,7 +20,7 @@ L'écran montre alors `Dominante :` en haut, le nom de la couleur qui domine en 
 
 **Dossier** : <LienSample id="apds9960/color-lamp" />.
 
-**Comment ça marche** : `Screen()` et `screen.begin()` viennent en premier, tant que la mémoire est encore libre : l'image de l'écran occupe 8 192 octets d'un seul bloc sur une V1a ou une V1b (voir [Si l'écran ne démarre pas](/docs/software/micropython/explorer/ecran#si-lécran-ne-démarre-pas)). Le programme crée ensuite le driver, sur le bus I²C interne `Steami.i2c()`, et lance les mesures de lumière avec `enable_light_sensor()`. Sur une V1c, il s'arrête à la création du driver, avant de rien dessiner.
+**Comment ça marche** : `Screen()` et `screen.begin()` viennent en premier, tant que la mémoire est encore libre : l'image de l'écran occupe 8 192 octets d'un seul bloc sur une V1a ou une V1b (voir [Si l'écran ne démarre pas](/docs/software/micropython/explorer/ecran#si-lécran-ne-démarre-pas)). Le programme crée ensuite le pilote, sur le bus I²C interne `Steami.i2c()`, et lance les mesures de lumière avec `enable_light_sensor()`. Sur une V1c, il s'arrête à la création du pilote, avant de rien dessiner.
 
 Les positions du dessin sont données pour l'écran de 128 pixels. La fonction `texte_en()` les convertit avec `screen.u()` (voir [Coordonnées et mise à l'échelle](/docs/software/micropython/explorer/ecran/dessiner#coordonnées-et-mise-à-léchelle)). La fonction `texte_centre()` calcule la position horizontale d'un texte centré à partir de la largeur de l'écran et de `screen.max_chars`, le nombre de caractères qui tiennent dans cette largeur : un caractère fait 8 pixels de large.
 

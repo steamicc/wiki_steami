@@ -1,6 +1,7 @@
 ---
 title: Boutons et D-PAD
 sidebar_position: 2
+description: "Lire les boutons de la carte : appui, maintien, nombre d'appuis."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -50,7 +51,7 @@ lien: '/docs/software/arduino/explorer/led-boutons/boutons/menu',
 },
 {
 titre: 'Sans les classes de la bibliothèque',
-texte: "Lire les flèches du D-PAD par le driver de l'extenseur.",
+texte: "Lire les flèches du D-PAD par le pilote de l'extenseur.",
 image: '/img/software/micropython/jumelles/io-compteur-de-tapes-v1c.webp',
 alt: "L'écran rond compte les appuis sur chaque bouton",
 lien: '/docs/software/arduino/explorer/led-boutons/boutons/pilote',
@@ -100,6 +101,8 @@ Si l'extenseur du D-PAD ne répond pas, `begin()` renvoie `false` avec le messag
 Un contact mécanique rebondit : pendant quelques millisecondes, il s'ouvre et se ferme plusieurs fois. La bibliothèque prend un changement tout de suite, puis ignore les rebonds des 20 ms qui suivent, si bien qu'un appui ne compte qu'une fois.
 
 L'exemple [**STeaMi → STEAMI_BOARD → Buttons**](/docs/software/arduino/reference/exemples/steami-board/entrees-sorties/boutons) affiche chaque appui et chaque relâchement des sept boutons.
+
+**En faire un projet** : [Le jeu de Simon](/docs/software/arduino/projets/jeux/simon), [Le chronomètre de réaction](/docs/software/arduino/projets/jeux/reaction-timer), [Snake](/docs/software/arduino/projets/jeux/snake).
 
 ## Voir aussi
 

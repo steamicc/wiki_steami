@@ -46,7 +46,7 @@ L'humidité relative dépend de la température : à côté d'un hygromètre, la
 
 :::tip Au lycée
 
-Après le premier point, placer la carte et le thermomètre dans un lieu nettement plus chaud ou plus froid, au moins 5 °C d'écart (dehors, près d'un radiateur), attendre de nouveau, puis appuyer sur **MENU** pour un second point. Le croquis calcule le gain et le décalage, valeur corrigée = mesure × gain + décalage, puis corrige avec eux. Deux points trop proches sont refusés. Un troisième appui recommence avec un seul point. Les drivers ont aussi une méthode pour cette correction à deux points, `calibrateTemperature(refLow, measuredLow, refHigh, measuredHigh)` (voir [les drivers](/docs/software/arduino/explorer/environnement/pilote)).
+Après le premier point, placer la carte et le thermomètre dans un lieu nettement plus chaud ou plus froid, au moins 5 °C d'écart (dehors, près d'un radiateur), attendre de nouveau, puis appuyer sur **MENU** pour un second point. Le croquis calcule le gain et le décalage, valeur corrigée = mesure × gain + décalage, puis corrige avec eux. Deux points trop proches sont refusés. Un troisième appui recommence avec un seul point. Les pilotes ont aussi une méthode pour cette correction à deux points, `calibrateTemperature(refLow, measuredLow, refHigh, measuredHigh)` (voir [les pilotes](/docs/software/arduino/explorer/environnement/pilote)).
 
 :::
 

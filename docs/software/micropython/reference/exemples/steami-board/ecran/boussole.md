@@ -1,12 +1,13 @@
 ---
-title: "Boussole à l'écran"
+title: "Exemple compass_demo.py : boussole à l'écran"
 sidebar_position: 10
+sidebar_label: "Boussole à l'écran"
 description: 'Exemple compass_demo.py de la bibliothèque steami_screen de MicroPython : une rose des vents qui tourne avec le cap du magnétomètre, après une calibration au démarrage.'
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Boussole à l'écran
+# Exemple compass_demo.py : boussole à l'écran
 
 Exemple `compass_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

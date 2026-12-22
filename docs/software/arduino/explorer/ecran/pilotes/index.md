@@ -1,6 +1,7 @@
 ---
 title: Pilotes SSD1327 et GC9A01
 sidebar_position: 3
+description: "Commander l'écran directement par le pilote de son composant."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -26,12 +27,12 @@ lien: '/docs/software/arduino/explorer/ecran/pilotes/oeil',
 
 # Pilotes SSD1327 et GC9A01
 
-Le driver de l'écran de chaque release offre ce que la classe `SteamiScreen` n'a pas, comme les 16 niveaux de gris en valeurs brutes ou les couleurs RGB565 du GC9A01. Il ne marche que sur une carte qui a cet écran.
+Le pilote de l'écran de chaque release offre ce que la classe `SteamiScreen` n'a pas, comme les 16 niveaux de gris en valeurs brutes ou les couleurs RGB565 du GC9A01. Il ne marche que sur une carte qui a cet écran.
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-Écran OLED rond 128 × 128, 16 niveaux de gris (contrôleur SSD1327). Driver : bibliothèque STeaMi.
+Écran OLED rond 128 × 128, 16 niveaux de gris (contrôleur SSD1327). Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/driver-ssd1327/driver-ssd1327.ino
 
@@ -46,7 +47,7 @@ Exemples à essayer sur la carte : [Exemples SSD1327](/docs/software/arduino/ref
 </Release>
 <Release releases="v1c">
 
-Écran TFT rond 240 × 240 en couleur (contrôleur GC9A01). Driver : bibliothèque STeaMi.
+Écran TFT rond 240 × 240 en couleur (contrôleur GC9A01). Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/driver-gc9a01/driver-gc9a01.ino
 
@@ -71,6 +72,6 @@ Exemples à essayer sur la carte : [Exemples GC9A01](/docs/software/arduino/refe
 
 ## Deux animations
 
-Le cube dessine avec `SteamiScreen`, sur l'écran de toutes les cartes ; l'œil utilise le driver SSD1327, donc une V1a ou une V1b.
+Le cube dessine avec `SteamiScreen`, sur l'écran de toutes les cartes ; l'œil utilise le pilote SSD1327, donc une V1a ou une V1b.
 
 <AccueilCartes cartes={cartes} />

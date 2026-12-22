@@ -1,6 +1,7 @@
 ---
 title: LED, boutons et pads
 sidebar_position: 1
+description: Les boutons, la LED RGB et les pads de la carte STeaMi en Arduino, avec le nom de leurs broches.
 ---
 
 import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
@@ -45,6 +46,26 @@ Cette page présente les entrées et les sorties de la carte : les sept boutons,
 
 <DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-entrees-sorties.svg" width={1000} height={1060} alt="Carte STeaMi V1c. Face avant : boutons A, B et MENU, pavé directionnel D-PAD, LED RGB, pastilles crocodile et connecteur de bord micro:bit. Face arrière, en petit : buzzer." />
 
+## Noms des broches
+
+La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. La définition de la carte fournit des noms prêts à l'emploi : il est inutile de connaître les numéros de broches du microcontrôleur.
+
+| Nom Arduino   | Élément de la carte          | Logique                        |
+| ------------- | ---------------------------- | ------------------------------ |
+| `LED_RED`     | LED RGB, canal rouge         | `HIGH` = allumée               |
+| `LED_GREEN`   | LED RGB, canal vert          | `HIGH` = allumée               |
+| `LED_BLUE`    | LED RGB, canal bleu          | `HIGH` = allumée               |
+| `LED_BLE`     | LED bleue Bluetooth          | `HIGH` = allumée               |
+| `A_BUTTON`    | bouton A (partagé avec P5)   | `LOW` = appuyé, pull-up        |
+| `B_BUTTON`    | bouton B (partagé avec P11)  | `LOW` = appuyé, pull-up        |
+| `MENU_BUTTON` | bouton MENU                  | `LOW` = appuyé, pull-up        |
+| `SPEAKER`     | buzzer                       | `tone()` / `noTone()`          |
+| `Serial`      | port série USB (via DAPLink) | 115200 bauds dans les exemples |
+
+`LED_BUILTIN` désigne le canal bleu de la LED RGB.
+
+Les quatre boutons directionnels (D-PAD) ne sont pas reliés directement au microcontrôleur : ils passent par un circuit d'extension d'entrées-sorties. Ils se lisent avec la classe `SteamiButtons` ou le pilote `SteamiMCP23009E` de la bibliothèque STeaMi (voir [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons)).
+
 ## Les pages
 
 <AccueilCartes cartes={cartes} />
@@ -52,6 +73,6 @@ Cette page présente les entrées et les sorties de la carte : les sept boutons,
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/led-boutons) et [en blocs](/docs/software/blocs/explorer/led-boutons).
-- [Premiers programmes](/docs/software/arduino/apprendre/premiers-programmes) : la LED RGB, les boutons et le buzzer
+- [Premiers programmes](/docs/software/arduino/apprendre/premiers-programmes) : la LED, les boutons, le son et l'écran, pour débuter
 - [Broches et bus](/docs/software/arduino/explorer/broches) : bus I²C et SPI du connecteur edge, liaisons série
 - [Boutons](/docs/hardware/main-components/buttons-audio), [LEDs](/docs/hardware/main-components/leds) et [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : le câblage de la carte

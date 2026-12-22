@@ -47,3 +47,5 @@ Enfin dans `donner()`, avant le tirage. `or autres` garde toutes les cartes si l
 </details>
 
 **Dossier** : <LienSample id="projets/patate-chaude" />.
+
+**Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

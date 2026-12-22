@@ -25,3 +25,5 @@ Le programme ne s'arrête jamais avec `sleep_ms()` pour attendre le bip suivant.
 Une distance de `0`, ou supérieure à 200 mm, coupe le son avec `no_tone()`. Comme la décision de biper est prise à l'arrivée de chaque mesure, les bips ne peuvent pas être plus rapprochés que les mesures du capteur, environ 200 ms. En dessous de 6 cm environ, la pause calculée devient plus courte que cet intervalle, et le buzzer bipe alors à chaque mesure, environ cinq fois par seconde. Après **Arrêter**, le bloc `finally` coupe le buzzer.
 
 **En Arduino** : [Le radar de recul](/docs/software/arduino/projets/instruments/parking-sensor).
+
+**Pour comprendre** : [Mesurer la distance](/docs/software/micropython/explorer/distance/mesurer).

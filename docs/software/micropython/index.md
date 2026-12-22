@@ -50,7 +50,7 @@ lien: '/docs/software/micropython/demarrer/premier-essai',
 },
 {
 titre: 'Premiers programmes',
-texte: 'LED RGB, boutons et buzzer par leurs broches, avec machine.Pin.',
+texte: 'LED, boutons, son, texte et mesure à l’écran : des programmes courts, dans l’ordre.',
 lien: '/docs/software/micropython/apprendre/premiers-programmes',
 },
 ];

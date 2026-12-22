@@ -1,12 +1,13 @@
 ---
-title: "Température à l'écran"
+title: "Exemple comfort_bar_demo.py : température à l'écran"
 sidebar_position: 3
+sidebar_label: "Température à l'écran"
 description: "Exemple comfort_bar_demo.py de la bibliothèque steami_screen de MicroPython : afficher la température de la carte en grands chiffres, avec une barre qui se remplit jusqu'à 40 °C."
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Température à l'écran
+# Exemple comfort_bar_demo.py : température à l'écran
 
 Exemple `comfort_bar_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

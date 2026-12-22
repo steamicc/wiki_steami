@@ -1,6 +1,7 @@
 ---
 title: Conventions de l'API des pilotes
 sidebar_position: 4
+description: 'Retrouver les règles de nommage communes à tous les pilotes.'
 ---
 
 # Conventions de l'API des pilotes MicroPython

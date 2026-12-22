@@ -18,7 +18,7 @@ Sur cette page :
 
 MicroPython tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../../explorer/broches/i2c/index.md#bus-interne-i2c1) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Interface USB (DAPLink)](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
-Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le fonctionnement de ces exemples reste à vérifier sur carte. Ce qui compte surtout, c'est le firmware du DAPLink : la relecture du fichier demande un firmware de mars 2026 ou plus récent (voir [Le driver en bref](#le-driver-en-bref)).
+Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le fonctionnement de ces exemples reste à vérifier sur carte. Ce qui compte surtout, c'est le firmware du DAPLink : la relecture du fichier demande un firmware de mars 2026 ou plus récent (voir [Le pilote en bref](#le-driver-en-bref)).
 
 Ces exemples sont ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/daplink_flash/examples`}><code>lib/daplink_flash/examples</code></a>. Ils écrivent leurs messages en anglais, dans la console. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Le fichier du disque USB](../../explorer/fichiers/disque-usb/index.md) donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
 
@@ -26,7 +26,7 @@ Deux exemples ne font que lire : [`flash_info.py`](#flash_info) affiche ce que l
 
 Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Seul `data_logger.py` ne s'arrête pas de lui-même : il tourne jusqu'à un clic sur **Arrêter**. Les trois exemples qui modifient la carte, `data_logger.py`, `write_csv.py` et `erase_flash.py`, demandent une confirmation avant de se lancer.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Le fichier se pilote avec deux classes de la bibliothèque, l'une posée sur l'autre :
 
@@ -69,7 +69,7 @@ Filename: LOG.CSV
 Le programme s'arrête plus tôt dans deux cas :
 
 - le STM32F103 ne répond pas sur le bus I²C : le programme s'arrête sur une `OSError` dès la ligne `WHO_AM_I` ;
-- le fichier n'a jamais reçu de nom : le programme s'arrête sur une `UnicodeError` à la place de la ligne `Filename:` (voir [Le driver en bref](#le-driver-en-bref)).
+- le fichier n'a jamais reçu de nom : le programme s'arrête sur une `UnicodeError` à la place de la ligne `Filename:` (voir [Le pilote en bref](#le-driver-en-bref)).
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/flash_info.py
 
@@ -97,7 +97,7 @@ Logged: 11,520
 
 Le fichier garde son nom : l'exemple ne l'appelle **LOG.CSV** que s'il n'en a pas encore, et dans ce cas la ligne `File: …` n'apparaît pas. La première ligne enregistrée peut valoir 1 seconde plutôt que 0 : la relecture du début du fichier prend près d'une seconde. Les valeurs de cet extrait sont données pour l'exemple. Le programme tourne jusqu'à un clic sur **Arrêter**.
 
-Quand le fichier contient déjà des lignes, la console en recopie le début (1024 octets au plus) : à chaque lancement, on y retrouve le début du relevé, c'est-à-dire l'en-tête et les premières lignes enregistrées. Dès que le fichier dépasse 1024 octets, ce ne sont donc plus les lignes les plus récentes qui s'affichent. `first 0 bytes` signifie que le fichier est vide, ou que le firmware DAPLink est trop ancien pour le relire (voir [Le driver en bref](#le-driver-en-bref)).
+Quand le fichier contient déjà des lignes, la console en recopie le début (1024 octets au plus) : à chaque lancement, on y retrouve le début du relevé, c'est-à-dire l'en-tête et les premières lignes enregistrées. Dès que le fichier dépasse 1024 octets, ce ne sont donc plus les lignes les plus récentes qui s'affichent. `first 0 bytes` signifie que le fichier est vide, ou que le firmware DAPLink est trop ancien pour le relire (voir [Le pilote en bref](#le-driver-en-bref)).
 
 Les autres messages possibles :
 
@@ -157,7 +157,7 @@ hello
 6 bytes
 ```
 
-La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur, et c'est aussi ce qu'affiche un firmware DAPLink trop ancien pour relire le fichier (voir [Le driver en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde par kilo-octet. Comme pour [`flash_info.py`](#flash_info), un fichier qui n'a jamais reçu de nom arrête le programme sur une `UnicodeError`, et un DAPLink absent sur une `OSError`.
+La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur, et c'est aussi ce qu'affiche un firmware DAPLink trop ancien pour relire le fichier (voir [Le pilote en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde par kilo-octet. Comme pour [`flash_info.py`](#flash_info), un fichier qui n'a jamais reçu de nom arrête le programme sur une `UnicodeError`, et un DAPLink absent sur une `OSError`.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/read_file.py
 
@@ -220,7 +220,7 @@ ERROR: 0x00
 
 `Done. Flash is empty.` s'affiche une seconde après `Erasing flash...`, sans vérification : pour un gros fichier, le DAPLink continue d'effacer après la fin du programme, une vingtaine de secondes au plus pour une mémoire pleine. Après un débranchement puis un rebranchement de la carte, le fichier n'apparaît plus sur le lecteur **STEAMI** : un fichier vide n'y est pas montré. Il garde pourtant son nom, que la prochaine écriture réutilise.
 
-Sur un fichier qui n'a jamais reçu de nom, le programme s'arrête sur une `UnicodeError` à la place de la ligne `Current file:`, avant d'avoir rien effacé (voir [Le driver en bref](#le-driver-en-bref)). Un DAPLink absent l'arrête de même sur une `OSError`.
+Sur un fichier qui n'a jamais reçu de nom, le programme s'arrête sur une `UnicodeError` à la place de la ligne `Current file:`, avant d'avoir rien effacé (voir [Le pilote en bref](#le-driver-en-bref)). Un DAPLink absent l'arrête de même sur une `OSError`.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/erase_flash.py confirm="Efface tout le contenu du fichier du disque USB dans la mémoire flash externe, sans rien demander ; son nom reste. L'effacement est définitif"
 

@@ -34,3 +34,5 @@ Il faut ensuite refaire la suite avec le D-PAD, un bouton à la fois. Chaque bou
 **En MicroPython** : [Le jeu de Simon](/docs/software/micropython/projets/jeux/simon) écrit la suite dans la console, sans la LED, et s'arrête à la première erreur.
 
 <EssayerExemple id="mcp23009e/simon" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

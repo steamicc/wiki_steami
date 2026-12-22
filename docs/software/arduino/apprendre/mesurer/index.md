@@ -38,7 +38,4 @@ Les trois programmes se suivent. Le premier affiche une mesure de façon lisible
 
 <AccueilCartes cartes={cartes} />
 
-## Étapes suivantes
-
-- [Premiers montages](/docs/software/arduino/apprendre/montages) : ajouter un capteur ou un moteur sur le connecteur de la carte.
-- [Explorer la carte](/docs/software/arduino/explorer) : tous les capteurs, un par un.
+**La suite** : [Premiers montages](/docs/software/arduino/apprendre/montages), pour ajouter un capteur ou un moteur sur le connecteur de la carte.

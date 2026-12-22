@@ -1,6 +1,7 @@
 ---
 title: LEDs
 sidebar_position: 1
+description: Allumer, mélanger et faire clignoter les couleurs de la LED de la carte STeaMi en MicroPython.
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
@@ -36,6 +37,32 @@ La LED RGB et la LED bleue Bluetooth se pilotent aussi avec `machine.Pin`, en so
 | `LED_GREEN`   | LED RGB, canal vert  | PC11                |
 | `LED_BLUE`    | LED RGB, canal bleu  | PC10                |
 | `LED_BLE`     | LED bleue Bluetooth  | PH3                 |
+
+Ce programme fait passer la LED du rouge au vert puis au bleu, et écrit la couleur dans la console :
+
+```python run
+# Fait clignoter la LED RGB en rouge, vert puis bleu.
+from machine import Pin
+from time import sleep_ms
+
+rouge = Pin("LED_RED", Pin.OUT)
+vert = Pin("LED_GREEN", Pin.OUT)
+bleu = Pin("LED_BLUE", Pin.OUT)
+
+while True:
+    rouge.on()
+    print("Rouge")
+    sleep_ms(500)
+    rouge.off()
+    vert.on()
+    print("Vert")
+    sleep_ms(500)
+    vert.off()
+    bleu.on()
+    print("Bleu")
+    sleep_ms(500)
+    bleu.off()
+```
 
 Le programme suivant affiche les sept couleurs que donnent les trois canaux de la LED RGB, allumés ou éteints :
 

@@ -1,12 +1,13 @@
 ---
-title: 'Accéléromètre'
+title: 'Exemple accelerometer.py : accéléromètre'
 sidebar_position: 1
+sidebar_label: 'Accéléromètre'
 description: "Exemple accelerometer.py de la couche steami de MicroPython : lire l'accélération de la carte sur trois axes, sa norme et détecter une secousse."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Accéléromètre
+# Exemple accelerometer.py : accéléromètre
 
 Exemple `accelerometer.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

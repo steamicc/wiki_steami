@@ -29,3 +29,5 @@ Contre les rebonds, le programme attend 50 ms (`kDebounceDelayMs`) après chaque
 **En MicroPython** : [Le décodeur Morse](/docs/software/micropython/projets/musique/morse-code) se sert des boutons droite et gauche, avec un seuil de 0,4 s, et assemble les lettres en un texte.
 
 <EssayerExemple id="mcp23009e/morse-code" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

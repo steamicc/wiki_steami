@@ -1,6 +1,6 @@
 ---
 title: Les lettres sont des nombres
-sidebar_position: 14
+sidebar_position: 18
 description: 'Chiffrer un message.'
 ---
 
@@ -41,3 +41,5 @@ Un code qui n'a que 25 clés ne protège rien.
 </details>
 
 **Dossier** : <LienSample id="bases/code-secret" />.
+
+**La suite** : [Cosinus et sinus](/docs/software/micropython/apprendre/bases/trigonometrie)

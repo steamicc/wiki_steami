@@ -42,3 +42,5 @@ Puis l'augmenter quand la porte s'ouvre :
 </details>
 
 **Dossier** : <LienSample id="projets/alarme-porte" />.
+
+**Pour comprendre** : [Le champ magnétique](/docs/software/micropython/explorer/mouvement/boussole/champ-magnetique) et [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

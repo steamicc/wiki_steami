@@ -1,6 +1,7 @@
 ---
 title: Broches et bus
 sidebar_position: 9
+description: 'Choisir la liaison qui convient pour brancher un module sur la carte.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -74,10 +75,11 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/broches) et [en blocs](/docs/software/blocs/explorer/broches).
+- [Animer un servomoteur](/docs/software/arduino/apprendre/montages/servomoteur) : brancher un servomoteur et le faire tourner, pas à pas.
 - [Radio et Bluetooth en blocs](/docs/software/blocs/explorer/radio) : les blocs Radio, qui s'entendent avec `SteamiRadio`
 - [Pile radio Bluetooth](/docs/software/preparer/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/arduino/reference/exemples/ble) : les exemples Bluetooth de la bibliothèque STeaMi
 - [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet
 - [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus) : composants du bus I2C1 et de l'écran
-- [Le bus I²C interne](/docs/software/arduino/demarrer/installation#le-bus-ic-interne) : passer `Steami.wire()` aux drivers et aux bibliothèques tierces
+- [Le bus I²C interne](/docs/software/arduino/explorer/broches/i2c#le-bus-ic-interne) : passer `Steami.wire()` aux pilotes et aux bibliothèques tierces
 - Documentation Arduino : [`Wire`](https://docs.arduino.cc/language-reference/en/functions/communication/wire/), [`SPI`](https://docs.arduino.cc/language-reference/en/functions/communication/SPI/), [`Serial`](https://docs.arduino.cc/language-reference/en/functions/communication/serial/) ; bibliothèque [STM32duinoBLE](https://github.com/stm32duino/STM32duinoBLE)

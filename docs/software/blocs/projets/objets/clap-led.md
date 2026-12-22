@@ -17,3 +17,5 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 Un claquement de mains près de la carte allume la LED bleue, le suivant l'éteint. Dans une pièce bruyante, monter le seuil de 80 dB SPL ; pour un claquement lointain, le baisser. Il doit rester bien au-dessus du niveau de la pièce, que montre le [sonomètre](/docs/software/blocs/projets/instruments/sound-meter).
 
 **Différences avec MicroPython** : le programme est le même. Voir l'[interrupteur à claquement en MicroPython](/docs/software/micropython/projets/objets/clap-led).
+
+**Pour comprendre** : [Le niveau sonore](/docs/software/blocs/explorer/son/microphone/niveau).

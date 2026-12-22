@@ -1,12 +1,13 @@
 ---
-title: 'Pads'
+title: 'Exemple pads.py : pads'
 sidebar_position: 3
+sidebar_label: 'Pads'
 description: 'Exemple pads.py de la couche steami de MicroPython : allumer une LED et faire sonner le buzzer quand un pad est relié à la masse.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Pads
+# Exemple pads.py : pads
 
 Exemple `pads.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

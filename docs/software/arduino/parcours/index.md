@@ -37,13 +37,6 @@ image: '/img/software/arduino/jumelles/ecran-boussole-v1c.webp',
 alt: "Boussole sur l'écran rond : cadran gradué avec les points cardinaux et une aiguille",
 lien: '/docs/software/arduino/parcours/calibrer',
 },
-{
-titre: 'Fiches du Wiki@LAB',
-texte: 'Les fiches pédagogiques I-novmicro du LAB, de la prise en main à l’ExAO.',
-image: '/img/software/arduino/jumelles/ecran-humidite-v1c.webp',
-alt: "Une mesure de l'air sur l'écran rond, au-dessus d'une barre",
-lien: '/docs/software/arduino/parcours/fiches-lab',
-},
 ];
 
 # Suivre un parcours
@@ -53,6 +46,8 @@ Des séries d'activités sur un même thème, à suivre sur plusieurs séances. 
 <AccueilCartes cartes={cartes} />
 
 Les [modules Jacdac](../../micropython/parcours/jacdac/index.md) se programment en MicroPython seulement.
+
+Pour choisir une activité selon sa durée et son matériel, voir [Pour la classe](../../pour-la-classe/index.md).
 
 ## Voir aussi
 

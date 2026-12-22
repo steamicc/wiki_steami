@@ -35,3 +35,5 @@ Le microphone entend le souffle comme un bruit fort. Un claquement de mains est 
 </details>
 
 **Dossier** : <LienSample id="projets/bougie" />.
+
+**Pour comprendre** : [Le niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau).

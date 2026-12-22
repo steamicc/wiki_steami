@@ -1,6 +1,7 @@
 ---
 title: Timers et interruptions
 sidebar_position: 2
+description: "Lancer une action à intervalle régulier ou dès qu'une broche change."
 ---
 
 import TOCInline from '@theme/TOCInline';

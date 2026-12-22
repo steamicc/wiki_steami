@@ -1,6 +1,7 @@
 ---
-title: 'Point de rosée'
+title: 'Exemple DewPoint : point de rosée'
 sidebar_position: 4
+sidebar_label: 'Point de rosée'
 description: "Exemple DewPoint de la bibliothèque STeaMi pour Arduino : afficher l'humidité et le point de rosée, avec le même croquis sur toutes les releases."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Point de rosée
+# Exemple DewPoint : point de rosée
 
 Exemple **DewPoint** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

@@ -1,6 +1,6 @@
 ---
 title: Écrire une valeur dans un texte
-sidebar_position: 13
+sidebar_position: 12
 description: 'Une phrase avec une mesure dedans.'
 ---
 
@@ -45,3 +45,5 @@ Puis ajouter une phrase dans la boucle. Les accolades acceptent aussi un appel d
 </details>
 
 **Dossier** : <LienSample id="bases/texte-formate" />.
+
+**La suite** : [Les fonctions](/docs/software/micropython/apprendre/bases/fonctions)

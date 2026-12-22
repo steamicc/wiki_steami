@@ -1,6 +1,6 @@
 ---
 title: Compter en binaire
-sidebar_position: 4
+sidebar_position: 17
 description: "Écrire un nombre avec huit ronds à l'écran."
 ---
 
@@ -33,3 +33,5 @@ Remplacer la dernière ligne. Le rond de droite change à chaque seconde, le sui
 </details>
 
 **Dossier** : <LienSample id="bases/binaire" />.
+
+**La suite** : [Les lettres sont des nombres](/docs/software/micropython/apprendre/bases/code-secret)

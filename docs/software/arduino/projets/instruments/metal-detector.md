@@ -31,3 +31,5 @@ Le champ n'est pas calibré : la référence contient le champ propre de la cart
 **En MicroPython** : [Le détecteur de métaux](/docs/software/micropython/projets/instruments/metal-detector).
 
 <EssayerExemple id="lis2mdl/metal-detector" source="sample" />
+
+**Pour comprendre** : [Boussole](/docs/software/arduino/explorer/mouvement/boussole).

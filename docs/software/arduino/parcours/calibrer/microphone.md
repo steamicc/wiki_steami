@@ -46,6 +46,12 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 :::
 
+## Un exemple mesuré {#microphone-exemple}
+
+Sur une V1c, un étalonnage fait le 2 décembre 2026 a pris pour référence le sonomètre d'un téléphone, réglé en dB(A) et posé à côté du microphone. La source était un bruit blanc filtré en bande de tiers d'octave autour de 1 kHz, joué par un haut-parleur : dans cette bande, la pondération A change le niveau de moins de 1 dB, et les dB(A) du sonomètre se comparent donc aux dB SPL non pondérés de la carte. Avant l'étalonnage, la carte lisait de 86,5 à 86,8 dB SPL pour 82,5 dB(A) au sonomètre : elle surestimait le niveau d'environ 4 dB. Un décalage de −3,95 dB, l'écart entre la référence et la moyenne mesurée pendant l'étalonnage, a été enregistré comme [calibration `mi`](/docs/software/arduino/explorer/son/microphone/reglages#le-décalage-et-la-calibration). À la vérification, après relecture de la zone de configuration, la carte lisait 82,2 dB SPL pour 82,5 dB(A).
+
+Lors de cet étalonnage, un son pur de 1 kHz a donné un écart faux de 9 dB, à cause des réflexions de la pièce. Un bruit large bande, comme un bruit rose, ne convient pas non plus avec un sonomètre réglé en dB(A) : la pondération A en atténue les graves, que la carte compte en entier.
+
 ## Enregistrer la calibration du microphone {#microphone-enseignant}
 
 Pour l'enseignant : l'exemple [`calibrate_microphone`](/docs/software/arduino/reference/exemples/steami-config/calibrations#calibrate_microphone) de la bibliothèque STeaMi fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le croquis avant de le téléverser. La classe `SteamiMicrophone` applique ensuite cette correction d'elle-même.

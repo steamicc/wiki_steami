@@ -15,3 +15,5 @@ Le buzzer joue un la, 440 Hz, tant que le bouton A est appuyé.
 <Blocs sample="io/jouer-son" alt="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors jouer 440 Hz pendant 100 ms, attendre 100 millisecondes" />
 
 Pour jouer une mélodie, enchaîner des blocs **[Buzzer STeaMi] jouer … Hz pendant … ms**, chacun suivi d'un bloc **attendre** de la même durée (voir [Buzzer](/docs/software/blocs/explorer/son/buzzer)).
+
+**La suite** : [Écrire à l'écran](/docs/software/blocs/apprendre/premiers-programmes/texte)

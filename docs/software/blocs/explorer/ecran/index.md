@@ -39,7 +39,12 @@ L'image de l'écran occupe 28 800 octets de mémoire vive sur une V1c, et 8 192 
 
 - [Dessiner](./dessiner/index.md) : coordonnées et mise à l'échelle, formes, texte et couleurs.
 - [Widgets](./widgets/index.md) : mettre en page sans coordonnées, puis une page par widget : titre, valeur et barre, jauge, graphe, menu, boussole, montre, visages.
-- [Pilotes SSD1327 et GC9A01](./pilotes.md) : les pilotes des écrans, qui n'ont pas de bloc.
+
+## Les pilotes des écrans
+
+Les pilotes des écrans (GC9A01 sur la V1c, SSD1327 sur les V1a et V1b) offrent ce que les blocs n'ont pas, comme le réglage du contraste. Ils n'ont pas de bloc : voir [Pilotes SSD1327 et GC9A01](/docs/software/micropython/explorer/ecran/pilotes) en MicroPython.
+
+**En faire un projet** : [Snake](/docs/software/blocs/projets/jeux/snake), [Dino Steam](/docs/software/blocs/projets/jeux/dino-steam).
 
 ## Voir aussi
 

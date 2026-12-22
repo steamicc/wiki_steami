@@ -23,3 +23,5 @@ Trois lignes vont toujours ensemble : `clear()` efface l'image, les fonctions co
 Pour aller plus loin, [Écran](/docs/software/micropython/explorer/ecran) présente les formes, les couleurs et les affichages tout prêts.
 
 La page [Un thermomètre très lisible](/docs/software/micropython/apprendre/mesurer/thermometre) ajoute une jauge et un message de confort.
+
+**La suite** : [Bases de Python](/docs/software/micropython/apprendre/bases)

@@ -1,12 +1,13 @@
 ---
-title: 'Proximité'
+title: 'Exemple proximity.py : proximité'
 sidebar_position: 2
+sidebar_label: 'Proximité'
 description: "Exemple proximity.py de la couche steami de MicroPython : afficher la proximité d'une main sous forme de jauge de 20 caractères."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Proximité
+# Exemple proximity.py : proximité
 
 Exemple `proximity.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

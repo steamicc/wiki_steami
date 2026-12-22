@@ -23,7 +23,7 @@ Des pièces de quatre carrés tombent dans une grille : les ranger pour former d
 **Comment ça marche** : à chaque tour de boucle, environ toutes les 30 ms plus le temps du dessin, le programme lit l'accélération une fois et s'en sert de deux façons :
 
 - **Pencher** : si l'axe y dépasse +0,35 g, soit une pente de 20° environ, la pièce va d'une colonne à droite, et en dessous de −0,35 g d'une colonne à gauche. Un déplacement au plus toutes les 180 ms : en gardant la carte penchée, la pièce avance de colonne en colonne.
-- **Secouer** : si la longueur du vecteur accélération, √(x² + y² + z²), dépasse 1,8 g, la pièce tourne d'un quart de tour. Au repos, cette longueur vaut environ 1 g : seule une secousse franche la fait monter au-dessus de 1,8 g, sous le plafond de 2 g par axe de la plage du driver. Une rotation au plus toutes les 400 ms, et le bouton B partage ce délai.
+- **Secouer** : si la longueur du vecteur accélération, √(x² + y² + z²), dépasse 1,8 g, la pièce tourne d'un quart de tour. Au repos, cette longueur vaut environ 1 g : seule une secousse franche la fait monter au-dessus de 1,8 g, sous le plafond de 2 g par axe de la plage du pilote. Une rotation au plus toutes les 400 ms, et le bouton B partage ce délai.
 
 Les boutons A et B sont lus avec `Buttons.is_pressed()`, de la couche `steami`. Une rotation qui ferait sortir la pièce de la grille ou chevaucher une case occupée est refusée : la pièce garde sa position.
 
@@ -36,3 +36,5 @@ Les couleurs des pièces sont celles de la palette de 16 couleurs de la V1c ; l'
 Ce programme n'a pas de bloc `finally` : après **Arrêter**, l'écran garde la dernière image du jeu.
 
 **En Arduino** : [Les blocs qui tombent](/docs/software/arduino/projets/jeux/falling-blocks).
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

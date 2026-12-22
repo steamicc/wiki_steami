@@ -67,35 +67,7 @@ finally:
 
 </details>
 
-## Par les broches
-
-Sans la bibliothèque, chaque couleur est une broche de sortie. Ce programme fait passer la LED du rouge au vert puis au bleu, et écrit la couleur dans la console.
-
-```python run
-# Fait clignoter la LED RGB en rouge, vert puis bleu.
-from machine import Pin
-from time import sleep_ms
-
-rouge = Pin("LED_RED", Pin.OUT)
-vert = Pin("LED_GREEN", Pin.OUT)
-bleu = Pin("LED_BLUE", Pin.OUT)
-
-while True:
-    rouge.on()
-    print("Rouge")
-    sleep_ms(500)
-    rouge.off()
-    vert.on()
-    print("Vert")
-    sleep_ms(500)
-    vert.off()
-    bleu.on()
-    print("Bleu")
-    sleep_ms(500)
-    bleu.off()
-```
-
-La page [LEDs](/docs/software/micropython/explorer/led-boutons/leds) présente les deux façons de faire et les sept couleurs.
+<a id="par-les-broches"></a>La page [LEDs](/docs/software/micropython/explorer/led-boutons/leds) montre les sept couleurs, et comment commander la LED sans la bibliothèque.
 
 ## Pour comprendre
 
@@ -103,3 +75,5 @@ La page [LEDs](/docs/software/micropython/explorer/led-boutons/leds) présente l
 - [Shuji Nakamura](https://fr.wikipedia.org/wiki/Shuji_Nakamura), prix Nobel de physique 2014 : sans sa LED bleue, pas d'ampoule à LED blanche.
 
 _D'après la fiche [Faire clignoter une LED](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i01-led) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Lire les boutons](/docs/software/micropython/apprendre/premiers-programmes/boutons)

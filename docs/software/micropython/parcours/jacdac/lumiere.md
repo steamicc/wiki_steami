@@ -1,12 +1,13 @@
 ---
-title: Capteur de lumière
+title: 'Le capteur de lumière Jacdac'
+sidebar_label: Capteur de lumière
 sidebar_position: 1
 description: 'Le module Jacdac Light Sensor sur la carte STeaMi en MicroPython : lire la lumière ambiante en pourcentage.'
 ---
 
 <!-- cspell:ignore Jacdac jacdac KittenBot -->
 
-# Capteur de lumière
+# Le capteur de lumière Jacdac
 
 :::info Bibliothèque installée par le bouton
 

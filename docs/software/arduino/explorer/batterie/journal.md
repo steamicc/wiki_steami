@@ -10,6 +10,10 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un journal de la batterie
 
+Ce croquis note l'état de la batterie chaque minute dans un fichier du disque USB, pour voir combien de temps dure une charge.
+
+**Matériel** : la carte et sa batterie.
+
 **Ce qu'on observe** : la console écrit `Journal dans BATTERY.CSV, une ligne par minute.`, puis une ligne `Enregistré : …` tout de suite et une autre toutes les minutes environ. Chaque ligne donne, séparés par des virgules, le nombre de secondes depuis le démarrage du programme, la tension de la batterie (en mV), l'état de charge (en %), le courant moyen (en mA, négatif quand la batterie se décharge) et la capacité restante (en mAh). Chacune de ces lignes est ajoutée au fichier du lecteur **STEAMI**, que l'exemple nomme **BATTERY.CSV**.
 
 Le relevé sert à suivre la décharge de la batterie, pour savoir combien de temps dure une charge : après le téléversement, débrancher le câble USB et laisser la carte tourner sur sa batterie pendant toute la durée de l'essai. La console de cette page s'arrête avec le câble ; le relevé continue dans le fichier. Tant que l'USB est branché, la batterie se recharge et le courant est positif ou nul.
@@ -20,7 +24,7 @@ Si l'exemple ne peut pas travailler, il écrit un message et s'arrête : `BQ2744
 
 ```
 
-**Comment ça marche** : l'exemple utilise deux composants du [bus I²C interne](/docs/software/arduino/demarrer/installation#le-bus-ic-interne) : la jauge, à l'adresse `0x55`, et le DAPLink, à l'adresse `0x3B`, que pilote le driver `SteamiDaplinkBridge`. Le driver du fichier, `SteamiDaplinkFlash`, passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash#le-driver-en-bref)). `flash.begin()` vérifie que le DAPLink répond avec son identifiant. `setup()` prépare ensuite le fichier en trois temps :
+**Comment ça marche** : l'exemple utilise deux composants du [bus I²C interne](/docs/software/arduino/explorer/broches/i2c#le-bus-ic-interne) : la jauge, à l'adresse `0x55`, et le DAPLink, à l'adresse `0x3B`, que pilote le pilote `SteamiDaplinkBridge`. Le pilote du fichier, `SteamiDaplinkFlash`, passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash#le-driver-en-bref)). `flash.begin()` vérifie que le DAPLink répond avec son identifiant. `setup()` prépare ensuite le fichier en trois temps :
 
 1. **L'effacement, s'il est demandé.** Avec `ERASE_ON_START` à `false`, la valeur du code, rien n'est effacé. À `true`, `clearFlash()` vide le fichier à chaque démarrage, en gardant son nom ; d'après le commentaire du code, effacer une mémoire pleine prend une vingtaine de secondes. En cas d'échec, l'exemple écrit `Effacement du fichier impossible.` et s'arrête.
 2. **Le nom.** `setFilename("BATTERY", "CSV")` nomme le fichier **BATTERY.CSV** à chaque démarrage, même s'il avait déjà un autre nom, sans effacer son contenu. Contrairement à [data_logger](/docs/software/arduino/reference/exemples/daplink-flash#data_logger), qui garde un nom existant, l'exemple renomme donc le fichier : si un autre programme y avait déjà écrit, ses lignes restent en tête du fichier, sous le nouveau nom, et les lignes de batterie les suivent directement, sans ligne d'en-tête (voir le point suivant).
@@ -53,3 +57,5 @@ La première ligne est l'en-tête, écrite quand le fichier était vide. Chaque 
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en BATTERY.CSV et y ajoute une ligne toutes les minutes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
 />
+
+**Voir aussi** : [Batterie](/docs/software/arduino/explorer/batterie).

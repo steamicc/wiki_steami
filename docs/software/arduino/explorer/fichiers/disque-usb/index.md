@@ -1,6 +1,7 @@
 ---
 title: Fichier du disque USB
 sidebar_position: 2
+description: "Écrire des mesures dans un fichier et l'ouvrir sur l'ordinateur."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -18,7 +19,7 @@ lien: '/docs/software/arduino/explorer/fichiers/disque-usb/journal',
 
 # Fichier du disque USB
 
-Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disque USB **STeaMi**, garde un seul fichier dans la mémoire flash externe de 8 Mo. Un programme peut y ajouter des lignes de texte, par exemple un relevé de mesures au format CSV, que l'ordinateur ouvre ensuite comme un fichier ordinaire. Il y écrit avec la classe `SteamiUsbFile`, ou avec le driver `SteamiDaplinkFlash`.
+Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disque USB **STeaMi**, garde un seul fichier dans la mémoire flash externe de 8 Mo. Un programme peut y ajouter des lignes de texte, par exemple un relevé de mesures au format CSV, que l'ordinateur ouvre ensuite comme un fichier ordinaire. Il y écrit avec la classe `SteamiUsbFile`, ou avec le pilote `SteamiDaplinkFlash`.
 
 <AccueilCartes cartes={cartes} />
 
@@ -62,9 +63,9 @@ Le fichier contient ensuite une température par ligne, avec deux décimales :
 
 La température écrite dans le fichier et dans le moniteur est la même valeur, lue une seule fois par tour.
 
-## Écrire avec le driver
+## Écrire avec le pilote {#écrire-avec-le-driver}
 
-Ce croquis fait de même avec le driver `SteamiDaplinkFlash`, sans effacer le fichier. Driver : bibliothèque STeaMi.
+Ce croquis fait de même avec le pilote `SteamiDaplinkFlash`, sans effacer le fichier. Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/stockage/fichier-disque-usb/fichier-disque-usb.ino
 

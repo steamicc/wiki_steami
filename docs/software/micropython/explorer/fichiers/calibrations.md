@@ -1,6 +1,7 @@
 ---
 title: Calibrations des capteurs
 sidebar_position: 4
+description: 'Comprendre comment la carte corrige ses capteurs avec les calibrations enregistrées.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -35,7 +36,7 @@ Les classes de la couche `steami` appliquent ces calibrations automatiquement, u
 
 **Dossier** : <LienSample id="stockage/calibration-appliquee" />.
 
-Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un driver créé dans le programme, comme `BME280(I2C("I2CINT"))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur driver et `config.apply_temperature_calibration(driver)`. Le décalage `mi` du microphone va au pilote partagé, `Steami.imp34dt05()` : tous les objets `Microphone` le lisent, et `Microphone.set_offset()` s'y ajoute.
+Sans zone de configuration, ou sans calibration pour un capteur, les mesures ne changent pas. Un pilote créé dans le programme, comme `BME280(I2C("I2CINT"))`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de `steami`, ou le pilote partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)`. Les décalages de température de `mag` et `ism` ne sont appliqués par aucune classe : ils servent aux programmes qui lisent la température du LIS2MDL ou de l'ISM330DL avec leur pilote et `config.apply_temperature_calibration(driver)`. Le décalage `mi` du microphone va au pilote partagé, `Steami.imp34dt05()` : tous les objets `Microphone` le lisent, et `Microphone.set_offset()` s'y ajoute.
 
 Les outils de calibration sont dans [lib/steami_config/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config/examples), présentés un par un dans [Exemples STEAMI_CONFIG](../../reference/exemples/steami-config/index.md). Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](./configuration.md#modifier-la-configuration) avant de les lancer.
 

@@ -29,3 +29,5 @@ Au démarrage, le programme fait la moyenne de 30 intensités lues avec `magnitu
 Le champ n'est pas calibré : la référence contient le champ propre de la carte. Comme dans [`basic_read.py`](/docs/software/micropython/reference/exemples/lis2mdl#basicreader), l'intensité mesurée change avec l'orientation de la carte, puisque ce champ propre n'est pas retiré. Pencher ou retourner la carte, surtout, fait bouger par rapport à elle la forte composante verticale du champ terrestre, et peut suffire à déclencher l'alerte sans aucun objet. Pour que la détection ait un sens, garder la carte dans l'orientation qu'elle avait pendant la mesure de la référence et approcher l'objet d'elle. L'effet d'un objet en fer diminue très vite avec la distance : l'approcher tout près de la carte, en cherchant l'endroit où la réaction est la plus forte.
 
 **En Arduino** : [Le détecteur de métaux](/docs/software/arduino/projets/instruments/metal-detector).
+
+**Pour comprendre** : [Le champ magnétique](/docs/software/micropython/explorer/mouvement/boussole/champ-magnetique).

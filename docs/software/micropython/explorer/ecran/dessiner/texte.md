@@ -1,6 +1,7 @@
 ---
 title: Le texte
 sidebar_position: 3
+description: "Écrire du texte sur l'écran, où l'on veut et à la taille voulue."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

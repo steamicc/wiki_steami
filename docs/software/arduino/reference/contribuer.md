@@ -2,6 +2,7 @@
 title: Développer les drivers (contributeurs)
 sidebar_position: 5
 jumelle: aucune
+description: 'Compiler, tester et modifier les pilotes de la bibliothèque STeaMi.'
 ---
 
 # Développer les drivers avec PlatformIO

@@ -41,13 +41,16 @@ Les boutons servent à commander un programme, la LED à montrer son état, et l
 
 ## Ce qui est sur la carte
 
-| Élément                                         | Blocs                     |
-| ----------------------------------------------- | ------------------------- |
-| 7 boutons : A, B, Menu et les quatre directions | Entrées/Sorties › STeaMi  |
-| LED rouge, verte et bleue                       | Affichage › STeaMi        |
-| Buzzer                                          | Actionneurs › Musique     |
-| 4 pads : P24, P25, P28 et P29                   | Entrées/Sorties › STeaMi  |
-| Broches du connecteur edge : P0 à P16           | Entrées/Sorties › Broches |
+| Élément                                         | Bloc                                                             | Catégorie                       |
+| ----------------------------------------------- | ---------------------------------------------------------------- | ------------------------------- |
+| 7 boutons : A, B, Menu et les quatre directions | **le bouton … est appuyé**                                       | Entrées/Sorties › STeaMi        |
+| LED rouge, verte et bleue                       | **[LED] allumer la LED …**, **[LED] éteindre la LED …**          | Affichage › STeaMi              |
+| Buzzer                                          | **[Buzzer STeaMi] jouer … Hz pendant … ms**                      | Actionneurs › Musique           |
+| 4 pads : P24, P25, P28 et P29                   | voir [Pads](/docs/software/blocs/explorer/led-boutons/pads)      | Entrées/Sorties › STeaMi        |
+| Broches du connecteur edge : P0 à P16           | voir [Broches](/docs/software/blocs/explorer/broches/connecteur) | Entrées/Sorties › Broches       |
+| Console                                         | **écrire dans la console**                                       | Communication › Connexion série |
+
+Les blocs **si … alors** viennent de la catégorie Logique, **attendre** de Entrées/Sorties › Temps. Les quatre flèches du D-PAD se choisissent dans le même menu que A, B et MENU.
 
 ## Les pages
 

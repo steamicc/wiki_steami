@@ -1,6 +1,7 @@
 ---
 title: Broches et bus
 sidebar_position: 9
+description: 'Choisir la liaison qui convient pour brancher un module sur la carte.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -86,6 +87,7 @@ Sur le connecteur edge, la broche P19 porte SCL (PC0) et P20 porte SDA (PC1), co
 ## Voir aussi
 
 - La même page [en Arduino](/docs/software/arduino/explorer/broches) et [en blocs](/docs/software/blocs/explorer/broches).
+- [Animer un servomoteur](/docs/software/micropython/apprendre/montages/servomoteur) : brancher un servomoteur et le faire tourner, pas à pas.
 - [Pile radio Bluetooth](/docs/software/preparer/pile-radio) : installer et vérifier la pile du second cœur
 - [Exemples BLE](/docs/software/micropython/reference/exemples/ble) : les exemples Bluetooth de la bibliothèque
 - [STEMMA/Qwiic](/docs/hardware/main-components/connectors/stemma-qwiic), [Jacdac](/docs/hardware/main-components/connectors/jacdac) et [connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : brochage complet

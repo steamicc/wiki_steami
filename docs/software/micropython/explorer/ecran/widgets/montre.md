@@ -1,6 +1,7 @@
 ---
 title: Montre
 sidebar_position: 6
+description: "Dessiner une montre à aiguilles sur l'écran."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

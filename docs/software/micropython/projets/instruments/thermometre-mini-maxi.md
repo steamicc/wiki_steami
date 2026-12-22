@@ -38,3 +38,5 @@ from steami import Buttons, Screen, Temperature, tone
 </details>
 
 **Dossier** : <LienSample id="projets/thermometre-mini-maxi" />.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

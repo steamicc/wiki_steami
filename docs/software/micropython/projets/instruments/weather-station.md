@@ -53,3 +53,5 @@ La boucle ne lit les boutons qu'une fois par tour. Un appui bref fait entre deux
 ## En Arduino
 
 Dans le croquis [Une station météo](/docs/software/arduino/projets/instruments/weather-station), l'unité de la température est `°C`, et le graphe n'a que deux repères.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

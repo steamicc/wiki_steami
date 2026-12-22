@@ -22,11 +22,11 @@ Le WSEN-HIDS équipe les **V1a et V1b**. Il est retiré sur la **V1c**, où le B
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → WSEN-HIDS** de l'Arduino IDE ; ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Température, humidité, pression](../../explorer/environnement/index.md) donne la façon la plus simple de lire l'humidité et la température, avec les classes `SteamiHumidity` et `SteamiTemperature`, qui marchent sur les trois releases ; ici, les exemples utilisent directement le driver du composant.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Les six exemples n'utilisent que quelques fonctions du driver `SteamiWsenHids`. Les trois premiers, de [BasicReader](#basicreader) à [DewPointMonitor](#dewpointmonitor), suivent le même schéma et laissent le capteur mesurer en continu ; les trois suivants le laissent en veille et le réveillent pour une seule mesure à la fois, avec `readOneShot()` :
 
-- `SteamiWsenHids sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x5F`.
+- `SteamiWsenHids sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../../explorer/broches/i2c/index.md#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x5F`.
 - `begin()` lit le registre d'identité du capteur (`WHO_AM_I`), qui vaut toujours `0xBC` sur un WSEN-HIDS. Si la valeur lue est différente, par exemple parce qu'aucun composant ne répond, `begin()` renvoie `false` et les exemples écrivent `WSEN-HIDS not detected — check wiring and I2C address.` puis attendent sans fin. Sinon, `begin()` remet la moyenne interne à sa valeur par défaut et efface les commandes en cours (mesure unique, chauffage intégré) : le capteur a sa propre alimentation et n'est pas redémarré avec le microcontrôleur, il pourrait donc garder les réglages du programme précédent. Il lit ensuite la calibration d'usine du capteur (voir plus bas), puis le met en veille.
 - `deviceId()` renvoie la valeur de ce registre d'identité, `0xBC`.
 - `setContinuous(WSEN_HIDS_ODR_1_HZ)` réveille le capteur et lui fait mesurer tout seul, une fois par seconde. Le driver propose aussi 7 et 12,5 mesures par seconde (`WSEN_HIDS_ODR_7_HZ`, `WSEN_HIDS_ODR_12_5_HZ`). Il active en même temps le blocage des registres de sortie pendant une lecture (_Block Data Update_) : les deux octets d'une valeur viennent toujours de la même mesure.
@@ -118,7 +118,7 @@ Le `2` de `Serial.print(reading.humidity, 2)` fixe le nombre de chiffres après 
 
 La température mesurée monte parce que le capteur chauffe. L'humidité baisse pour la raison donnée en haut de cette page : l'humidité relative compare la vapeur d'eau de l'air au maximum qu'il pourrait contenir **à cette température**. L'air qui touche le capteur réchauffé contient autant de vapeur qu'avant, mais il pourrait en contenir davantage : son humidité relative baisse. Aucune des deux valeurs mesurées pendant le chauffage n'est celle de la pièce.
 
-Le capteur n'est pas redémarré avec le microcontrôleur : juste après un appui sur Reset, il est peut-être encore chaud, et la mesure `Before heater:` l'est aussi. Attendre un moment avant de relancer l'exemple. Si le programme est interrompu chauffage allumé, le `begin()` du programme suivant qui utilise le driver l'éteint (voir [Le driver en bref](#le-driver-en-bref)).
+Le capteur n'est pas redémarré avec le microcontrôleur : juste après un appui sur Reset, il est peut-être encore chaud, et la mesure `Before heater:` l'est aussi. Attendre un moment avant de relancer l'exemple. Si le programme est interrompu chauffage allumé, le `begin()` du programme suivant qui utilise le driver l'éteint (voir [Le pilote en bref](#le-driver-en-bref)).
 
 <EssayerExemple id="WSEN-HIDS/HeaterDemo" />
 

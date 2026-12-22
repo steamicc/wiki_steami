@@ -66,9 +66,9 @@ Les calibrations enregistrées dans la zone de configuration de la carte (tempé
 
 Aucun bloc n'impose la révision : sur une carte qui n'est pas reconnue, un programme MicroPython le fait avec `Steami.begin("V1c")` (voir [Forcer la release en MicroPython](/docs/software/micropython/explorer/avance/carte/forcer)).
 
-## Utiliser ses propres drivers
+## Utiliser ses propres pilotes
 
-Un programme MicroPython peut aussi créer lui-même le pilote d'un composant, par exemple d'un module branché sur la carte. Les blocs ne le font pas : voir [Utiliser ses propres drivers](/docs/software/micropython/explorer/avance/carte/drivers).
+Un programme MicroPython peut aussi créer lui-même le pilote d'un composant, par exemple d'un module branché sur la carte. Les blocs ne le font pas : voir [Utiliser ses propres pilotes](/docs/software/micropython/explorer/avance/carte/pilotes).
 
 ## Étapes suivantes
 

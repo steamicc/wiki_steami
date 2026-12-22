@@ -1,6 +1,7 @@
 ---
-title: 'Accéléromètre'
+title: 'Exemple Accelerometer : accéléromètre'
 sidebar_position: 1
+sidebar_label: 'Accéléromètre'
 description: "Exemple Accelerometer de la bibliothèque Arduino STeaMi : lire l'accélération de la carte sur trois axes, sa norme et détecter une secousse."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Accéléromètre
+# Exemple Accelerometer : accéléromètre
 
 Exemple **Accelerometer** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

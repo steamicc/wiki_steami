@@ -1,6 +1,7 @@
 ---
 title: Reconnaître la carte
 sidebar_position: 0.5
+description: 'Savoir quelle version de la carte exécute le programme.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -31,11 +32,11 @@ lien: '/docs/software/arduino/explorer/avance/carte/forcer',
 ancres: ['forcer-la-release'],
 },
 {
-titre: 'Utiliser ses propres drivers',
-texte: "Créer soi-même le driver d'un composant, sur le bus de la carte.",
+titre: 'Utiliser ses propres pilotes',
+texte: "Créer soi-même le pilote d'un composant, sur le bus de la carte.",
 image: '/img/software/carte-v1c-dessus.webp',
 alt: 'La carte STeaMi V1c vue de dessus',
-lien: '/docs/software/arduino/explorer/avance/carte/drivers',
+lien: '/docs/software/arduino/explorer/avance/carte/pilotes',
 ancres: ['utiliser-ses-propres-drivers'],
 },
 {
@@ -55,7 +56,7 @@ ancres: ['les-messages'],
 Les releases V1a, V1b et V1c de la STeaMi n'ont pas les mêmes capteurs d'environnement ni le même écran (voir [Révisions de la carte](/docs/hardware/revisions)). La bibliothèque STeaMi fournit l'objet `Steami`, qui :
 
 - reconnaît la release de la carte sur laquelle tourne le programme ;
-- crée une seule fois, à la première demande, le driver des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les drivers partagés](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes#aller-plus-loin--les-drivers-partagés)), sur le bus I²C interne, et le partage avec tout le programme ;
+- crée une seule fois, à la première demande, le pilote des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les pilotes partagés](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes#aller-plus-loin--les-drivers-partagés)), sur le bus I²C interne, et le partage avec tout le programme ;
 - signale les problèmes par de courts messages codés, comme `E01`.
 
 Des classes par fonction s'appuient sur cet objet : `SteamiTemperature`, par exemple, lit la température avec le capteur de la carte, quelle que soit sa release. Il y en a pour les capteurs, le mouvement, la boussole, la lumière, le microphone, les boutons et l'écran (`SteamiDisplay`, et `SteamiScreen` pour mettre en page titres, valeurs et widgets). Un même programme peut ainsi tourner sur toutes les cartes. Les pages [Explorer la carte](/docs/software/arduino/explorer) et [Écran](/docs/software/arduino/explorer/ecran) donnent le programme de chaque classe ; cette page et ses sous-pages décrivent ce qu'elles ont en commun.
@@ -110,19 +111,19 @@ Elle peut aussi contenir une calibration de l'accéléromètre, une du magnétom
 
 `SteamiMagnetometer` ne retire que les décalages `hx`, `hy` et `hz` ; `SteamiCompass` utilise aussi les échelles `sx`, `sy` et `sz` pour le cap. L'exemple [calibrate_microphone](/docs/software/arduino/reference/exemples/steami-config/calibrations#calibrate_microphone) mesure celle du microphone d'après un sonomètre.
 
-Les classes par fonction appliquent ces calibrations automatiquement, dans `begin()`, une fois par composant, même quand la release est forcée : le programme n'a rien à faire. `Steami.printInfo()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le microphone reçoit la sienne au démarrage de son driver partagé, par `SteamiMicrophone::begin()` ou `steamiImp34dt05()` ; `printInfo()` n'a pas de ligne pour lui.
+Les classes par fonction appliquent ces calibrations automatiquement, dans `begin()`, une fois par composant, même quand la release est forcée : le programme n'a rien à faire. `Steami.printInfo()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le microphone reçoit la sienne au démarrage de son pilote partagé, par `SteamiMicrophone::begin()` ou `steamiImp34dt05()` ; `printInfo()` n'a pas de ligne pour lui.
 
 `Steami.calibrate(SteamiChip::BME280)` applique la calibration d'un composant sans passer par une classe (`SteamiChip::ISM330DL` pour `ca`, `SteamiChip::LIS2MDL` pour `cm`), et `Steami.calibrated(SteamiChip::BME280)` indique si elle a été appliquée. `Steami.calibrate(SteamiChip::IMP34DT05)`, pour `mi`, renvoie `false` tant que le microphone n'a pas démarré.
 
-Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire());` dans [Explorer la carte](/docs/software/arduino/explorer), ne reçoit pas cette calibration : pour des températures calibrées, utiliser une classe par fonction, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
+Un pilote créé dans le programme, comme `SteamiBME280 bme(Steami.wire());` dans [Explorer la carte](/docs/software/arduino/explorer), ne reçoit pas cette calibration : pour des températures calibrées, utiliser une classe par fonction, ou le pilote partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
 Une calibration s'écrit dans la zone de configuration comme le code de révision (voir [Corriger le code de révision](/docs/software/arduino/explorer/avance/carte/messages#corriger-le-code-de-révision)), avec `config->setTemperatureCalibration(STEAMI_CONFIG_SENSOR_BME280, gain, offset)` avant `config->save()` : la température corrigée vaut `mesure × gain + offset`. Les calibrations `ca`, `cm` et `mi` s'écrivent de même, avec `config->setAccelerometerCalibration(ox, oy, oz)`, `config->setMagnetometerCalibration(hx, hy, hz, sx, sy, sz)` et `config->setMicrophoneCalibration(o)`. Pour la boussole, `calibrate(12, true)` de `SteamiCompass` ou de `SteamiMagnetometer` mesure la calibration, puis l'écrit sous la clé `cm` en gardant les autres réglages de la zone (voir [Enregistrer la calibration](/docs/software/arduino/explorer/mouvement/boussole/a-plat#enregistrer-la-calibration)).
 
 ## Étapes suivantes
 
-- [Explorer la carte](/docs/software/arduino/explorer) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
-- [Écran](/docs/software/arduino/explorer/ecran) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
-- [Conventions de l'API](/docs/software/arduino/reference/conventions) : ce que les drivers ont en commun.
+- [Explorer la carte](/docs/software/arduino/explorer) : un programme minimal pour chaque fonction, avec sa classe puis avec le pilote du composant.
+- [Écran](/docs/software/arduino/explorer/ecran) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le pilote de l'écran.
+- [Conventions de l'API](/docs/software/arduino/reference/conventions) : ce que les pilotes ont en commun.
 - Le [README de SteamiBoard](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/steami_board/README.md), dans le dépôt arduino-steami-lib, liste toutes les méthodes de `Steami` et des classes par fonction.
 
 ## Voir aussi

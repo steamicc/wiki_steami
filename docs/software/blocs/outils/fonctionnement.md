@@ -26,7 +26,7 @@ Trois acteurs travaillent ensemble :
 
 Chaque bloc correspond à une ou deux lignes de MicroPython. Le site assemble ces lignes au fur et à mesure que les blocs sont posés : le mode mixte montre le résultat à côté des blocs (voir [Utiliser Vittascience](./index.md#les-modes-blocs-mixte-et-code)). Le programme envoyé à la carte est ce texte, et non les blocs : la carte ne connaît que MicroPython.
 
-Le code produit utilise la bibliothèque `steami`, déjà présente dans le firmware MicroPython de la carte. **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Le détail est dans [Des blocs au code](../explorer/avance/index.md).
+Le code produit utilise la bibliothèque `steami`, déjà présente dans le firmware MicroPython de la carte. **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Le détail est dans [Des blocs au code](../apprendre/des-blocs-au-code.md).
 
 ## Du navigateur à la carte
 
@@ -80,5 +80,5 @@ Le projet en blocs, lui, n'est que dans la page : la carte ne reçoit que le Mic
 ## Voir aussi
 
 - [Utiliser Vittascience](./index.md) : console, graphique, variables, REPL et fichiers.
-- [Des blocs au code](../explorer/avance/index.md) : lire le MicroPython produit.
+- [Des blocs au code](../apprendre/des-blocs-au-code.md) : lire le MicroPython produit.
 - [Prendre en main la STeaMi sur l'éditeur Vittascience](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/t05-vittascience) : fiche pédagogique du Wiki@LAB (projet I-NOVMICRO #2).

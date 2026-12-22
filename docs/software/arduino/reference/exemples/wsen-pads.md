@@ -18,11 +18,11 @@ Le WSEN-PADS (repère U12) équipe les **V1a et V1b** (voir [Révisions de la ca
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → WSEN-PADS** de l'Arduino IDE ; ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Aucun n'écrit sur la carte. La page [Température, humidité, pression](../../explorer/environnement/index.md) donne la façon la plus simple de lire la pression, avec la classe `SteamiPressure`, qui marche aussi sur une V1c ; ici, les exemples utilisent directement le driver du composant. Comme ils créent eux-mêmes ce driver, une calibration de température du WSEN-PADS enregistrée sur la carte ne s'applique pas à la température qu'ils affichent (voir [Calibrations](../../explorer/avance/carte/index.md#calibrations)) ; `setTemperatureOffset()` ou `calibrateTemperature()` permettent de la corriger à la main.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Les exemples n'utilisent que quelques fonctions du driver `SteamiWsenPads` :
 
-- `SteamiWsenPads sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x5D`.
+- `SteamiWsenPads sensor(Steami.wire());` crée le driver sur le [bus I²C interne](../../explorer/broches/i2c/index.md#le-bus-ic-interne) de la carte, où le capteur répond à l'adresse `0x5D`.
 - `begin()` attend 5 ms, vérifie que le capteur répond sur le bus, attend qu'il ait fini de démarrer (20 ms au plus), puis contrôle son identifiant (`0xB3`). Il le configure ensuite et le laisse **en veille** : après `begin()`, le capteur ne mesure pas encore. Si l'une de ces étapes échoue, `begin()` renvoie `false`, et les exemples écrivent `WSEN-PADS not detected — check wiring.` puis s'arrêtent.
 - `setContinuous(ODR_1_HZ)` lance les mesures en continu, au rythme choisi : ici une mesure par seconde, dix avec `ODR_10_HZ` (`ODR` pour _output data rate_, le débit de mesures ; le capteur va jusqu'à `ODR_200_HZ`). Le capteur mesure ensuite tout seul, à son rythme. Comme `begin()`, elle active aussi la **mise à jour par bloc** : le capteur ne remplace pas une mesure pendant que le programme est en train de la lire, ce qui évite de mélanger les octets de deux mesures.
 - `dataReady()` demande au capteur si une nouvelle mesure de pression **et** une nouvelle mesure de température sont prêtes.

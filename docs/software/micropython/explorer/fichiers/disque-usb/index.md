@@ -1,6 +1,7 @@
 ---
 title: Fichier du disque USB
 sidebar_position: 2
+description: "Écrire des mesures dans un fichier et l'ouvrir sur l'ordinateur."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -17,7 +18,7 @@ lien: '/docs/software/micropython/explorer/fichiers/disque-usb/journal',
 
 # Fichier du disque USB
 
-Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le driver [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le driver passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes drivers, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink : Protocole I2C](/docs/software/reference/daplink/protocole-i2c).
+Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur **STEAMI** sur l'ordinateur. Il garde un seul fichier dans la flash externe W25Q64 de 8 Mo. Un programme MicroPython y ajoute des lignes avec la classe `UsbFile` de la couche `steami`, ou avec le pilote [`daplink_flash`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash), et l'ordinateur ouvre ensuite ce fichier depuis le lecteur, par exemple dans un tableur. Le pilote passe par le pont [`daplink_bridge`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge), sur le bus I²C interne de la carte, `Steami.i2c()` ; `UsbFile` utilise ces mêmes pilotes, partagés par `Steami.daplink_bridge()` et `Steami.daplink_flash()`. Le protocole entre les deux microcontrôleurs est décrit dans [DAPLink : Protocole I2C](/docs/software/reference/daplink/protocole-i2c).
 
 <AccueilCartes cartes={cartes} />
 
@@ -35,7 +36,7 @@ Cet exemple de la bibliothèque nomme le fichier `TEMP.CSV` et y ajoute une mesu
 - `write_line(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet.
 - `clear()` efface le contenu du fichier et garde son nom. Il attend la fin de l'effacement, environ 0,4 s pour un petit fichier et jusqu'à 20 s pour un fichier plein (5 min au plus), puis relit le début du fichier : il renvoie `True` seulement si l'effacement est confirmé.
 
-Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond pas ou si l'écriture a échoué (fichier plein). `UsbFile` ne lit pas le fichier : la lecture passe par le driver, ci-dessous. Ce qu'il faut savoir sur le fichier, son nom et son effacement est détaillé dans [Écrire dans le fichier](#écrire-dans-le-fichier).
+Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond pas ou si l'écriture a échoué (fichier plein). `UsbFile` ne lit pas le fichier : la lecture passe par le pilote, ci-dessous. Ce qu'il faut savoir sur le fichier, son nom et son effacement est détaillé dans [Écrire dans le fichier](#écrire-dans-le-fichier).
 
 ## Lire le fichier
 
@@ -49,7 +50,7 @@ La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un fi
 
 ## Écrire dans le fichier
 
-Ce programme écrit dans le même fichier que celui de [`UsbFile`](#écrire-avec-usbfile), mais avec le driver `daplink_flash`, et s'arrête au bout de 30 secondes : il ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
+Ce programme écrit dans le même fichier que celui de [`UsbFile`](#écrire-avec-usbfile), mais avec le pilote `daplink_flash`, et s'arrête au bout de 30 secondes : il ajoute trente mesures de température au fichier, une par seconde, et le nomme `TEMP.CSV` :
 
 ```python file=.external/micropython-steami-sample/examples/stockage/fichier-disque-usb/main.py confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute 31 lignes"
 
@@ -72,7 +73,7 @@ Supprimer le fichier sur le lecteur **STEAMI**, ou le mettre à la corbeille, ef
 
 `clear_flash()` ne touche ni aux fichiers de `/flash`, ni à la zone de configuration.
 
-## Autres exemples du driver
+## Autres exemples du pilote {#autres-exemples-du-driver}
 
 Dans [lib/daplink_flash/examples](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash/examples), présentés un par un dans [Exemples DAPLINK_FLASH](/docs/software/micropython/reference/exemples/daplink-flash) :
 

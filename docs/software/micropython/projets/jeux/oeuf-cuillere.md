@@ -34,3 +34,5 @@ Calculer l'élan à chaque image. Il double en dix secondes et triple en vingt :
 </details>
 
 **Dossier** : <LienSample id="projets/oeuf-cuillere" />.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

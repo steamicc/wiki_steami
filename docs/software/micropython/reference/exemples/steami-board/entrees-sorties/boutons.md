@@ -1,12 +1,13 @@
 ---
-title: 'Boutons'
+title: 'Exemple buttons.py : boutons'
 sidebar_position: 1
+sidebar_label: 'Boutons'
 description: 'Exemple buttons.py de la couche steami de MicroPython : écrire chaque appui et chaque relâchement des sept boutons de la carte.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Boutons
+# Exemple buttons.py : boutons
 
 Exemple `buttons.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

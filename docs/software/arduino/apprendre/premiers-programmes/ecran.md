@@ -34,4 +34,4 @@ Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux dé
 25.22
 ```
 
-La page [Un thermomètre très lisible](/docs/software/arduino/apprendre/mesurer/thermometre) ajoute une jauge et un message de confort.
+**La suite** : [Mesurer avec les capteurs](/docs/software/arduino/apprendre/mesurer)

@@ -1,6 +1,7 @@
 ---
 title: Économie d'énergie
 sidebar_position: 4
+description: 'Faire attendre le processeur pour économiser la batterie.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -31,7 +32,7 @@ Le cœur STM32duino n'offre qu'un niveau d'attente :
 
 Avec `__WFI()`, la boucle fait un tour par milliseconde : sur une V1c, elle a compté 1 000 réveils en une seconde, un par interruption système. Sans `__WFI()`, elle tourne sans arrêt et a fait plus d'un million de tours, un nombre qui dépend de la fréquence du processeur. `Serial.flush()` attend la fin de l'envoi du message : sans lui, les interruptions de la liaison série réveilleraient aussi le processeur.
 
-Seul le microcontrôleur STM32WB55 s'arrête : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `powerOff()` des drivers de capteurs (voir [Alimentation](../../reference/conventions.md#alimentation) dans les conventions des drivers). Le wiki ne donne pas de consommation mesurée.
+Seul le microcontrôleur STM32WB55 s'arrête : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `powerOff()` des pilotes de capteurs (voir [Alimentation](../../reference/conventions.md#alimentation) dans les conventions des pilotes). Le wiki ne donne pas de consommation mesurée.
 
 ## Veille légère
 

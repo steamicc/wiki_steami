@@ -24,7 +24,7 @@ La page [Mouvement](../../explorer/mouvement/index.md) donne la façon la plus s
 
 Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Aucun ne modifie la carte de façon durable, et aucun ne s'arrête de lui-même : tous tournent jusqu'à un clic sur **Arrêter**.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Les trois exemples créent le driver de la même façon et utilisent ces fonctions du driver `ISM330DL` :
 

@@ -1,10 +1,11 @@
 ---
-title: 'Messages radio'
+title: 'Exemple radio_messages.py : messages radio'
 sidebar_position: 3
+sidebar_label: 'Messages radio'
 description: 'Exemple radio_messages.py de la couche steami : envoyer un compteur au bouton A et lire les messages reçus en Bluetooth.'
 ---
 
-# Messages radio
+# Exemple radio_messages.py : messages radio
 
 Exemple `radio_messages.py` de la couche `steami` de MicroPython.
 

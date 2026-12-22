@@ -86,6 +86,8 @@ La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile ra
 
 <AccueilCartes cartes={cartes} />
 
+**En faire un projet** : [Chasse au trésor chaud-froid](/docs/software/arduino/projets/plusieurs/ble-hot-cold), [Réseau de cartes qui partagent leur distance](/docs/software/arduino/projets/plusieurs/ble-steami-adv).
+
 ## Voir aussi
 
 - La même section [en Blocs](/docs/software/blocs/explorer/radio) et [en MicroPython](/docs/software/micropython/explorer/radio).

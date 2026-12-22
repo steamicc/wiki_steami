@@ -1,12 +1,16 @@
 ---
-title: Boussole
+title: Afficher une boussole
 sidebar_position: 5
+sidebar_label: Boussole
+description: "Dessiner une rose des vents qui suit le nord, sur l'écran de la carte."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-# Boussole
+# Afficher une boussole
+
+Ce croquis dessine une rose des vents qui tourne avec la carte.
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/boussole/boussole.ino
 

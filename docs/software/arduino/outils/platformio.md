@@ -152,7 +152,7 @@ Vérifier `monitor_speed = 115200` dans `platformio.ini`. Les messages écrits d
 
 ## Voir aussi
 
-- [Bibliothèques STeaMi](../demarrer/installation.md) : les drivers de chaque composant et le bus I²C interne.
+- [Pilotes bas niveau](../reference/pilotes.md) et [bus I²C interne](../explorer/broches/i2c/index.md#le-bus-ic-interne) : la classe de chaque composant, et le bus à lui passer.
 - [Explorer la carte](../explorer/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
 - [Écran](../explorer/ecran/index.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
 - [Développer les drivers](../reference/contribuer.md) : pour modifier la bibliothèque STeaMi elle-même.

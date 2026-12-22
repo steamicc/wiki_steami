@@ -27,3 +27,5 @@ Comme la décision de biper est prise à l'arrivée de chaque mesure, les bips n
 **En MicroPython** : [Le radar de recul](/docs/software/micropython/projets/instruments/parking-sensor).
 
 <EssayerExemple id="vl53l1x/parking-sensor" source="sample" />
+
+**Pour comprendre** : [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer).

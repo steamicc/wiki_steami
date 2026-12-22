@@ -1,6 +1,7 @@
 ---
 title: Jauge
 sidebar_position: 2
+description: 'Afficher une mesure sur un anneau qui se remplit.'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

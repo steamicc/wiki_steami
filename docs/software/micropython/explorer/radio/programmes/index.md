@@ -1,6 +1,7 @@
 ---
 title: Programmes Bluetooth
 sidebar_position: 6
+description: 'Essayer des programmes où la carte annonce, écoute ou dialogue par Bluetooth.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';

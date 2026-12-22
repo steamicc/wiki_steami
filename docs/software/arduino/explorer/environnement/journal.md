@@ -10,6 +10,10 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un journal d'humidité et de température
 
+Ce croquis note l'humidité et la température toutes les 5 secondes dans un fichier du disque USB, à ouvrir ensuite avec un tableur.
+
+**Matériel** : une V1a ou une V1b seule. Leur capteur WSEN-HIDS n'est pas sur la V1c.
+
 **Ce qu'on observe** : la console écrit l'en-tête `secondes,humidite,temperature`, puis, toutes les 5 secondes environ, une ligne de mesure, par exemple `0,45.12,23.48` puis `5,45.20,23.47` : le nombre de secondes depuis le démarrage, l'humidité en % et la température en °C. Chacune de ces lignes est aussi ajoutée au fichier **DATA.CSV** du lecteur **STEAMI**. Si l'écriture dans le fichier échoue, la console écrit en plus `Écriture impossible (flash pleine ?).`.
 
 Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont DAPLink opérationnel](/docs/software/arduino/reference/exemples/daplink-flash). Le fonctionnement de cet exemple reste à vérifier sur ces deux révisions. Si le DAPLink ne répond pas, la console écrit `Pont DAPLink introuvable.` et l'exemple ne fait plus rien. Sur une V1c, l'exemple s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
@@ -18,7 +22,7 @@ Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont D
 
 ```
 
-**Comment ça marche** : le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI**. L'exemple le pilote avec les drivers `SteamiDaplinkBridge` et `SteamiDaplinkFlash`, décrits sur la page [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash#le-driver-en-bref). `setup()` prépare le fichier :
+**Comment ça marche** : le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI**. L'exemple le pilote avec les pilotes `SteamiDaplinkBridge` et `SteamiDaplinkFlash`, décrits sur la page [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash#le-driver-en-bref). `setup()` prépare le fichier :
 
 1. **Le nom.** `setFilename("DATA", "CSV")` nomme le fichier **DATA.CSV** à chaque démarrage, même s'il avait déjà un autre nom. Changer le nom n'efface pas le contenu : si un autre programme a déjà écrit dans le fichier, par exemple [data_logger](/docs/software/arduino/reference/exemples/daplink-flash#data_logger), ses lignes restent au début, sous le nouveau nom. Si le nommage échoue, l'exemple écrit `Nommage du fichier impossible.` et ne fait plus rien.
 2. **L'en-tête.** Le fichier s'arrête au premier octet `0xFF` d'une flash effacée : `read(&first, 1)` lit un seul octet, et 0 octet lu signifie que le fichier est vide. Dans ce cas seulement, l'exemple y écrit l'en-tête `secondes,humidite,temperature`, les noms des trois colonnes. Il l'écrit toujours sur la console.
@@ -34,3 +38,5 @@ Pour lire le fichier, le lecteur **STEAMI** ne montre les lignes ajoutées qu'ap
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en DATA.CSV, puis y ajoute une ligne toutes les 5 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
 />
+
+**Voir aussi** : [Mesurer la température, l'humidité et la pression](/docs/software/arduino/explorer/environnement/mesurer).

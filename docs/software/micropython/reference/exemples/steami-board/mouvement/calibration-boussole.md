@@ -1,12 +1,13 @@
 ---
-title: 'Calibration de la boussole'
+title: 'Exemple compass_calibration.py : calibration de la boussole'
 sidebar_position: 7
+sidebar_label: 'Calibration de la boussole'
 description: 'Exemple compass_calibration.py de la couche steami de MicroPython : calibrer la boussole avec le bouton A et enregistrer la calibration dans la zone de configuration.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Calibration de la boussole
+# Exemple compass_calibration.py : calibration de la boussole
 
 Exemple `compass_calibration.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

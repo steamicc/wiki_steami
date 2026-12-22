@@ -31,6 +31,8 @@ La carte produit des sons avec son buzzer et les mesure avec son microphone. Les
 
 <AccueilCartes cartes={cartes} />
 
+**En faire un projet** : [La mélodie de Tetris](/docs/software/blocs/projets/musique/melodie-tetris), [Sonomètre](/docs/software/blocs/projets/instruments/sound-meter).
+
 ## Voir aussi
 
 - [Musique et sons](../../projets/musique/index.md) : des projets avec le buzzer et le microphone.

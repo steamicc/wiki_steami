@@ -43,3 +43,5 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 **Dossier** : <LienSample id="activites/ble-room-mapper" />.
 
 **En Arduino** : [Relevé du RSSI dans une salle](/docs/software/arduino/projets/plusieurs/ble-room-mapper).
+
+**Pour comprendre** : [Détecteur de proximité](/docs/software/micropython/explorer/radio/programmes/proximite).

@@ -1,6 +1,7 @@
 ---
 title: Fichiers et réglages
 sidebar_position: 11
+description: 'Choisir où garder des mesures et des réglages, carte éteinte.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -16,11 +17,11 @@ Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer
 
 ## Les fichiers de la carte (/flash)
 
-En Arduino, il n'y a pas de système de fichiers `/flash`. La page [Fichiers de la carte](./flash.md) explique pourquoi et renvoie vers le fichier du disque USB.
+En MicroPython, la flash interne du microcontrôleur principal garde un petit système de fichiers (`/flash`). Il n'a pas d'équivalent en Arduino : le cœur STM32duino n'a pas de système de fichiers pour la carte. Pour garder un fichier d'un démarrage à l'autre, utiliser le [fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-usb).
 
 ## Le fichier du disque USB {#fichier-sur-le-disque-usb}
 
-Un seul fichier de la flash externe de 8 Mo est visible sur le disque USB **STeaMi**. La page [Fichier du disque USB](./disque-usb/index.md) décrit l'écriture avec `SteamiUsbFile` et avec le driver `SteamiDaplinkFlash`.
+Un seul fichier de la flash externe de 8 Mo est visible sur le disque USB **STeaMi**. La page [Fichier du disque USB](./disque-usb/index.md) décrit l'écriture avec `SteamiUsbFile` et avec le pilote `SteamiDaplinkFlash`.
 
 ## La zone de configuration
 

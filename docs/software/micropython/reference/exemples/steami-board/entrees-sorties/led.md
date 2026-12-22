@@ -1,12 +1,13 @@
 ---
-title: 'LED'
+title: 'Exemple led.py : LED'
 sidebar_position: 2
+sidebar_label: 'LED'
 description: 'Exemple led.py de la couche steami de MicroPython : allumer la LED RGB dans chaque couleur, puis faire clignoter le bleu.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# LED
+# Exemple led.py : LED
 
 Exemple `led.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

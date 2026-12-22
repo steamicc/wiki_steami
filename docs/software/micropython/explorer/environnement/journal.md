@@ -8,6 +8,10 @@ description: 'Une mesure toutes les 5 secondes dans un fichier du disque USB (V1
 
 # Un journal d'humidité et de température
 
+Ce programme note l'humidité et la température toutes les 5 secondes dans un fichier du disque USB, à ouvrir ensuite avec un tableur.
+
+**Matériel** : une V1a ou une V1b seule. Leur capteur WSEN-HIDS n'est pas sur la V1c.
+
 **Ce qu'on observe** : la console écrit l'en-tête `secondes,humidite,temperature`, puis, toutes les 5 secondes environ, une ligne de mesure, par exemple `0,45.12,23.48` puis `5,45.20,23.47` : le nombre de secondes depuis le démarrage, l'humidité en % et la température en °C. L'en-tête et chacune de ces lignes sont aussi ajoutés au fichier **DATA.CSV** du lecteur **STEAMI**.
 
 Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont DAPLink opérationnel](/docs/software/micropython/reference/exemples/daplink-flash). Le fonctionnement de cet exemple reste à vérifier sur ces deux révisions. Si le DAPLink ne répond pas, le programme s'arrête sur une erreur `OSError` avant d'écrire l'en-tête. Sur une V1c, il s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
@@ -18,7 +22,7 @@ Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont D
 
 **Dossier** : <LienSample id="wsen-hids/data-logger" />.
 
-**Comment ça marche** : le croquis Arduino de la page [Un journal d'humidité et de température](/docs/software/arduino/explorer/environnement/journal) écrit le même fichier. Le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI** (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)). L'exemple le pilote avec les drivers `daplink_bridge` et `daplink_flash`, créés sur le même bus I²C que le capteur, `Steami.i2c()`.
+**Comment ça marche** : le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI** (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)). L'exemple le pilote avec les pilotes `daplink_bridge` et `daplink_flash`, créés sur le même bus I²C que le capteur, `Steami.i2c()`.
 
 `set_filename("DATA", "CSV")` nomme le fichier **DATA.CSV** à chaque lancement, même s'il avait déjà un autre nom. Changer le nom n'efface pas le contenu : si un autre programme a déjà écrit dans le fichier, ses lignes restent au début, sous le nouveau nom. Le programme écrit ensuite l'en-tête `secondes,humidite,temperature`, les noms des trois colonnes, sur la console et dans le fichier, à chaque lancement : contrairement au croquis Arduino, il ne vérifie pas que le fichier est vide. Chaque lancement ajoute donc ses lignes à la suite des précédentes, après un nouvel en-tête.
 
@@ -27,3 +31,7 @@ Dans la boucle, `read_one_shot()` fait une mesure, `ticks_diff()` calcule les mi
 La constante `EFFACER_AU_DEMARRAGE` vaut `False` : l'exemple n'efface jamais le fichier. Mise à `True`, elle fait appeler `clear_flash()` au démarrage, qui efface **tout** le contenu du fichier, puis écrire `Flash effacée.` : copier d'abord sur l'ordinateur ce qui doit être gardé. Après **Arrêter**, les lignes déjà écrites restent dans le fichier.
 
 Pour lire le fichier, le lecteur **STEAMI** ne montre les lignes ajoutées qu'après un redémarrage du DAPLink : débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Écrire dans le fichier](/docs/software/micropython/explorer/fichiers/disque-usb#écrire-dans-le-fichier)). Le fichier s'ouvre ensuite avec un éditeur de texte ou un tableur.
+
+**En Arduino** : le croquis Arduino de la page [Un journal d'humidité et de température](/docs/software/arduino/explorer/environnement/journal) écrit le même fichier.
+
+**Voir aussi** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

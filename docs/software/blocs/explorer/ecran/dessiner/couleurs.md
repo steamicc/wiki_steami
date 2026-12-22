@@ -1,6 +1,7 @@
 ---
 title: Les couleurs
 sidebar_position: 2
+description: "Choisir la couleur d'un dessin ou d'un texte."
 ---
 
 # Les couleurs

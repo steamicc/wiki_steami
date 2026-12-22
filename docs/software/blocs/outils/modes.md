@@ -20,7 +20,7 @@ Un petit cadenas, au-dessus du bouton **Mode code**, le **verrouille** : l'édit
 
 ## Lire le MicroPython
 
-Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **[Écran] afficher le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../explorer/avance/index.md) explique ce texte ligne par ligne.
+Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **[Écran] afficher le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../apprendre/des-blocs-au-code.md) explique ce texte ligne par ligne.
 
 ## Du code aux blocs
 
@@ -46,5 +46,5 @@ Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Tél�
 
 ## Voir aussi
 
-- [Des blocs au code](../explorer/avance/index.md) : lire le MicroPython produit par les blocs.
+- [Des blocs au code](../apprendre/des-blocs-au-code.md) : lire le MicroPython produit par les blocs.
 - [L'éditeur de blocs](./editeur.md).

@@ -2,6 +2,7 @@
 title: Mouvement
 sidebar_position: 4
 sidebar_label: Mouvement et boussole
+description: 'Savoir si la carte bouge, tourne, penche ou tombe.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -48,6 +49,8 @@ Au repos, l'accéléromètre ne mesure que la pesanteur, 1 g. L'axe qui la lit d
 ![Six positions de la carte et ce que lit l'accéléromètre : debout, connecteur en bas, x vaut -1 g ; tête en bas, x vaut +1 g ; sur le bord droit, y vaut +1 g ; sur le bord gauche, y vaut -1 g ; à plat, écran vers le haut, z vaut -1 g ; écran vers le bas, z vaut +1 g](/img/diagrams/axes-carte.svg)
 
 Entre deux positions, la pesanteur se partage entre les axes. Carte à plat, écran vers le haut, la pencher **vers la droite** fait monter `y`, et la pencher **vers le haut de l'écran** fait monter `x`. C'est ce qu'utilise [La course à l'œuf](/docs/software/micropython/projets/jeux/oeuf-cuillere) pour faire rouler son œuf.
+
+**En faire un projet** : [Un podomètre](/docs/software/micropython/projets/instruments/podometre), [Le niveau à bulle](/docs/software/micropython/projets/instruments/spirit-level), [Le labyrinthe à incliner](/docs/software/micropython/projets/jeux/maze-game).
 
 ## Voir aussi
 

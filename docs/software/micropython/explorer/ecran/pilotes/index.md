@@ -1,6 +1,7 @@
 ---
 title: Pilotes SSD1327 et GC9A01
 sidebar_position: 3
+description: "Commander l'écran directement par le pilote de son composant."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -28,12 +29,12 @@ lien: '/docs/software/micropython/explorer/ecran/pilotes/oeil',
 
 # Pilotes SSD1327 et GC9A01
 
-Le driver de l'écran de chaque release offre ce que `steami.Screen` n'a pas, comme les niveaux de gris en valeurs brutes, les méthodes complètes de `framebuf` ou le réglage du contraste. Il ne marche que sur une carte qui a cet écran. Un programme utilise soit `steami.Screen`, soit le driver : les deux à la fois réserveraient deux images en mémoire pour le même écran.
+Le pilote de l'écran de chaque release offre ce que `steami.Screen` n'a pas, comme les niveaux de gris en valeurs brutes, les méthodes complètes de `framebuf` ou le réglage du contraste. Il ne marche que sur une carte qui a cet écran. Un programme utilise soit `steami.Screen`, soit le pilote : les deux à la fois réserveraient deux images en mémoire pour le même écran.
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-Écran OLED rond 128 × 128, 16 niveaux de gris (contrôleur SSD1327). Driver : [`ssd1327`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327). Ce programme ne s'adresse qu'à une V1a ou une V1b : l'écran d'une V1c a un autre contrôleur, et sur une V1c le programme s'arrête sans erreur et sans effet durable, mais n'affiche rien d'utile : cet écran est un GC9A01.
+Écran OLED rond 128 × 128, 16 niveaux de gris (contrôleur SSD1327). Pilote : [`ssd1327`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327). Ce programme ne s'adresse qu'à une V1a ou une V1b : l'écran d'une V1c a un autre contrôleur, et sur une V1c le programme s'arrête sans erreur et sans effet durable, mais n'affiche rien d'utile : cet écran est un GC9A01.
 
 ```python file=.external/micropython-steami-lib/lib/ssd1327/examples/shades.py
 
@@ -45,14 +46,14 @@ Le driver de l'écran de chaque release offre ce que `steami.Screen` n'a pas, co
 
 Le programme crée l'écran, remplit 16 bandes de 8 pixels de haut, une par niveau de gris, de `0` (noir) en haut à `15` (blanc) en bas, avec `display.framebuf.fill_rect()`, puis appelle `show()`. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `fill_rect`, `text`, `scroll`, et toutes les méthodes de `display.framebuf`, comme `ellipse`) ; rien n'apparaît avant l'appel à `show()`. Quand seule une bande horizontale a changé, `show_rows(y, h)` n'envoie que les `h` lignes à partir de la ligne `y` : l'affichage est plus rapide. Les couleurs sont les niveaux de gris, de `0` (noir) à `15` (blanc). `contrast(0…255)`, `invert(True)` et `rotate(True)` règlent l'affichage, `power_off()` et `power_on()` éteignent et rallument l'écran.
 
-Les [16 exemples du driver](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327/examples) (texte, formes, défilement, image, cube en 3D…) ne tournent que sur une V1a ou une V1b.
+Les [16 exemples du pilote](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327/examples) (texte, formes, défilement, image, cube en 3D…) ne tournent que sur une V1a ou une V1b.
 
 Exemples à essayer sur la carte : [Exemples SSD1327](/docs/software/micropython/reference/exemples/ssd1327).
 
 </Release>
 <Release releases="v1c">
 
-Écran TFT rond 240 × 240 en couleur (contrôleur GC9A01). Driver : [`gc9a01`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01).
+Écran TFT rond 240 × 240 en couleur (contrôleur GC9A01). Pilote : [`gc9a01`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/gc9a01).
 
 ```python file=.external/micropython-steami-lib/lib/gc9a01/examples/palette.py
 
@@ -64,7 +65,7 @@ Exemples à essayer sur la carte : [Exemples SSD1327](/docs/software/micropython
 
 Créer l'objet ne touche ni aux broches ni au bus : `init()` démarre l'écran et l'efface. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `rect`, `fill_rect`, `text`, `blit`, et toutes les méthodes de `display.framebuf`) ; rien n'apparaît avant l'appel à `show()`. Quand seule une bande horizontale a changé, `show_rows(y, h)` n'envoie que les `h` lignes à partir de la ligne `y` : l'affichage est plus rapide. Les couleurs sont les indices de la palette, de 0 à 15, et non des triplets : ce programme les affiche toutes. `text()` écrit avec la police de 8 × 8 pixels de `framebuf`, sans accents. `power_off()` et `power_on()` éteignent et rallument l'écran ; le rétroéclairage reste toujours allumé. Ce programme est expliqué dans [Exemples GC9A01](/docs/software/micropython/reference/exemples/gc9a01#color_palette).
 
-Les huit autres <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/gc9a01/examples`}>exemples du driver</a> ne tournent que sur une V1c. Ce sont les équivalents des [exemples Arduino du GC9A01](/docs/software/arduino/reference/exemples/gc9a01) :
+Les huit autres <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/gc9a01/examples`}>exemples du pilote</a> ne tournent que sur une V1c. Ce sont les équivalents des [exemples Arduino du GC9A01](/docs/software/arduino/reference/exemples/gc9a01) :
 
 - [framebuf_pixels.py](/docs/software/micropython/reference/exemples/gc9a01#framebuf_pixels) allume un pixel blanc au centre et quatre pixels de couleur ([framebuf_pixels](/docs/software/arduino/reference/exemples/gc9a01#framebuf_pixels) en Arduino) ;
 - [framebuf_rects.py](/docs/software/micropython/reference/exemples/gc9a01#framebuf_rects) dessine cinq carrés de couleur emboîtés ([framebuf_rects](/docs/software/arduino/reference/exemples/gc9a01#framebuf_rects)) ;

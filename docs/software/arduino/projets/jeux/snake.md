@@ -36,3 +36,5 @@ Comme dans le programme MicroPython : le serpent peut entrer dans la case que sa
 ```
 
 <EssayerExemple id="activites/snake" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

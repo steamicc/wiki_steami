@@ -47,3 +47,5 @@ Ces limites varient d'un métronome à l'autre.
 </details>
 
 **Dossier** : <LienSample id="projets/metronome" />.
+
+**Pour comprendre** : [Buzzer](/docs/software/micropython/explorer/son/buzzer).

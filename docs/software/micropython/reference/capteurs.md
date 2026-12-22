@@ -1,6 +1,7 @@
 ---
 title: 'Les capteurs : classes et composants'
 sidebar_position: 1
+description: 'Trouver la classe et le composant de chaque capteur de la carte.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -95,7 +96,7 @@ Sans calibration enregistrée, les mesures restent celles du composant. Trois r�
 
 - `Compass.calibrate()` et `Magnetometer.calibrate()`, sans `save=True` (voir [Boussole](../explorer/mouvement/boussole/index.md)) ;
 - `Temperature.set_offset()` (voir [Température, humidité, pression](../explorer/environnement/index.md)) ;
-- `Microphone.set_offset()` (voir [Microphone](/docs/software/micropython/explorer/son/microphone/niveau#le-décalage-et-la-calibration)).
+- `Microphone.set_offset()` (voir [Microphone](/docs/software/micropython/explorer/son/microphone/reglages#le-décalage-et-la-calibration)).
 
 Ils sont perdus au redémarrage du programme. Pour qu'une calibration reste sur la carte, l'écrire dans la zone de configuration : `calibrate(12, save=True)` le fait pour la boussole (voir [Enregistrer la calibration](/docs/software/micropython/explorer/mouvement/boussole/a-plat#enregistrer-la-calibration)), et le module `steami_config` pour toutes les calibrations : ses exemples [`calibrate_temperature.py`](./exemples/steami-config/calibrations.md#calibrate_temperature), [`calibrate_accelerometer.py`](./exemples/steami-config/calibrations.md#calibrate_accelerometer) et [`calibrate_microphone.py`](./exemples/steami-config/calibrations.md#calibrate_microphone) mesurent, puis enregistrent le résultat. Ils modifient la carte de façon durable : la page [Calibrations des capteurs](../explorer/fichiers/calibrations.md) décrit cet enregistrement et ses précautions. L'activité [Calibrer les capteurs](../parcours/calibrer/index.md) explique la démarche capteur par capteur, pour la classe.
 

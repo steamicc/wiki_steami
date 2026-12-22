@@ -1,6 +1,7 @@
 ---
 title: LEDs
 sidebar_position: 1
+description: Allumer, mélanger et faire clignoter les couleurs de la LED de la carte STeaMi en Arduino.
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
@@ -37,7 +38,17 @@ Le plus court des programmes fait clignoter la LED bleue, 500 ms allumée puis 5
 
 ## Avec les broches
 
-La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue Bluetooth s'appelle `LED_BLE`. Elles s'utilisent comme n'importe quelle broche, avec `pinMode()` et `digitalWrite()`, et sont actives à l'état haut : `HIGH` allume, `LOW` éteint. Le programme suivant affiche les sept couleurs que donnent les trois canaux, allumés ou éteints, puis éteint la LED :
+La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue Bluetooth s'appelle `LED_BLE`. Elles s'utilisent comme n'importe quelle broche, avec `pinMode()` et `digitalWrite()`, et sont actives à l'état haut : `HIGH` allume, `LOW` éteint. Ces fonctions se passent de bibliothèque.
+
+Ce croquis fait passer la LED du rouge au vert puis au bleu, et écrit la couleur dans le moniteur série :
+
+```cpp file=.external/arduino-steami-sample/examples/io/clignoter-led/clignoter-led.ino
+
+```
+
+<EssayerExemple id="io/clignoter-led" source="sample" />
+
+Le programme suivant affiche les sept couleurs que donnent les trois canaux, allumés ou éteints, puis éteint la LED :
 
 ```cpp file=.external/arduino-steami-sample/examples/io/sept-couleurs/sept-couleurs.ino
 
@@ -49,7 +60,7 @@ Pour commander ces trois couleurs avec les boutons, voir [Allumer une LED par bo
 
 ## Allumer les LED une fois {#led-basic-toggle}
 
-Le croquis allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune. Tout se passe dans `setup()`, et `loop()` ne fait rien : le bouton RESET relance la séquence. Le croquis [Clignoter une LED](/docs/software/arduino/apprendre/premiers-programmes) fait la même chose en boucle.
+Le croquis allume les trois LED de la carte l'une après l'autre, une seule fois : bleue, rouge puis verte, une demi-seconde chacune. Tout se passe dans `setup()`, et `loop()` ne fait rien : le bouton RESET relance la séquence. Le croquis [du rouge au vert puis au bleu](#avec-les-broches) fait la même chose en boucle.
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 

@@ -32,7 +32,7 @@ Ils n'utilisent pas l'écran : il garde l'image laissée par le programme préc�
 
 Ce pilote n'est pas dans le firmware MicroPython. Sur une V1a ou une V1b, le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes, comme l'éditeur [STeaMi Python](../../outils/steami-python/index.md) ; une V1c n'en a pas besoin, puisqu'elle n'a pas ce capteur. Avec mpremote ou Thonny, l'installer à la main (voir [mpremote](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b) ou [Thonny](/docs/software/micropython/outils/thonny/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b)). Chaque exemple a un bouton **Essayer sur la carte**, qui le lance (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Quatre exemples s'arrêtent d'eux-mêmes ; [`comfort_monitor.py`](#comfort_monitor) et [`low_power_sampling.py`](#lowpowersampling) tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. Aucun n'écrit sur la carte.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Les six exemples n'utilisent que quelques fonctions de la classe `WSEN_HIDS`. Comme en Arduino, deux façons de mesurer coexistent : [`continuous_mode.py`](#basicreader) laisse le capteur mesurer en continu ; les autres le laissent en veille et le réveillent pour une seule mesure à la fois, avec `read_one_shot()`.
 
@@ -121,7 +121,7 @@ Le `.2f` de `"{:.2f}"` fixe le nombre de chiffres après la virgule : les deux v
 
 La température mesurée monte parce que le capteur chauffe. L'humidité baisse pour la raison donnée en haut de cette page : l'humidité relative compare la vapeur d'eau de l'air au maximum qu'il pourrait contenir **à cette température**. L'air qui touche le capteur réchauffé contient autant de vapeur qu'avant, mais il pourrait en contenir davantage : son humidité relative baisse. Aucune des deux valeurs mesurées pendant le chauffage n'est celle de la pièce.
 
-Le capteur n'est redémarré ni par **Arrêter** ni par **Reset** : juste après un premier essai, il est peut-être encore chaud, et la mesure `Before heater:` l'est aussi. Attendre un moment avant de relancer l'exemple. Si le programme est arrêté pendant la seconde de chauffage, le chauffage reste allumé jusqu'à la prochaine création du driver, qui l'éteint (voir [Le driver en bref](#le-driver-en-bref)) : lancer par exemple [`humidity_temperature.py`](#humiditytemperature).
+Le capteur n'est redémarré ni par **Arrêter** ni par **Reset** : juste après un premier essai, il est peut-être encore chaud, et la mesure `Before heater:` l'est aussi. Attendre un moment avant de relancer l'exemple. Si le programme est arrêté pendant la seconde de chauffage, le chauffage reste allumé jusqu'à la prochaine création du driver, qui l'éteint (voir [Le pilote en bref](#le-driver-en-bref)) : lancer par exemple [`humidity_temperature.py`](#humiditytemperature).
 
 ## `low_power_sampling.py` {#lowpowersampling}
 

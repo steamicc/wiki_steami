@@ -1,6 +1,7 @@
 ---
 title: Boutons et D-PAD
 sidebar_position: 2
+description: "Lire les boutons de la carte : appui, maintien, nombre d'appuis."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -110,6 +111,8 @@ L'exemple est détaillé dans [Exemples STEAMI](/docs/software/micropython/refer
 `was_pressed()` et `was_released()` sont des drapeaux : plusieurs appuis entre deux questions n'en donnent qu'un. `get_presses()` compte chaque appui, indépendamment de `was_pressed()` et de `wait_for_press()` : c'est lui qu'utilise le programme de [Lire les sept boutons](#lire-les-sept-boutons). L'anti-rebond est le même qu'en Arduino : un changement est pris tout de suite, puis les rebonds des 20 ms qui suivent sont ignorés.
 
 Exemples à essayer sur la carte : [Exemples MCP23009E](/docs/software/micropython/reference/exemples/mcp23009e).
+
+**En faire un projet** : [Le jeu de Simon](/docs/software/micropython/projets/jeux/simon), [Le chronomètre de réaction](/docs/software/micropython/projets/jeux/reaction-timer), [Snake](/docs/software/micropython/projets/jeux/snake).
 
 ## Voir aussi
 

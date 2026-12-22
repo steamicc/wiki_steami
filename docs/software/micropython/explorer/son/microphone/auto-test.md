@@ -1,6 +1,6 @@
 ---
 title: Auto-test du buzzer
-sidebar_position: 6
+sidebar_position: 8
 description: "La carte joue trois sons et vérifie qu'elle les entend."
 ---
 

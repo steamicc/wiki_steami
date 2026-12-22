@@ -1,6 +1,7 @@
 ---
-title: 'Boutons'
+title: 'Exemple Buttons : boutons'
 sidebar_position: 1
+sidebar_label: 'Boutons'
 description: 'Exemple Buttons de la bibliothèque STeaMi pour Arduino : écrire chaque appui et chaque relâchement des sept boutons de la carte.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Boutons
+# Exemple Buttons : boutons
 
 Exemple **Buttons** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

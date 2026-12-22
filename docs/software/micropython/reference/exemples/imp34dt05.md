@@ -24,7 +24,7 @@ Ces exemples, `sound_level.py`, `clap_detector.py` et `frequency_meter.py`, sont
 
 Le driver fait partie du firmware MicroPython de la carte, avec son module écrit en C, `_im34dt05` : chaque exemple a un bouton **Essayer sur la carte**, qui propose au besoin d'installer la version suivie par le wiki (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Ils tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. Ils arrêtent alors le microphone dans leur bloc `finally`. Aucun n'écrit sur la carte.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../../explorer/broches/i2c/index.md#bus-interne-i2c1), et le driver se crée sans argument, `IMP34DT05()`. Le constructeur ne touche pas à la carte. Tout passe par deux broches du STM32WB55 :
 
@@ -62,7 +62,7 @@ Au volume par défaut, la lecture va d'environ 30 dB SPL, le bruit propre du mic
 Trois points comptent pour les exemples :
 
 - **Une carte, un microphone.** Le module `_im34dt05` n'a qu'un flot : un programme utilise soit le driver, soit la classe `Microphone`, pas les deux.
-- **Pas de calibration.** Un driver créé dans le programme, comme dans ces exemples, ne reçoit pas la calibration `mi` enregistrée dans la zone de configuration : ses dB SPL sont l'estimation brute. `set_level_offset(dB)` ajoute une correction fixe ; les exemples ne s'en servent pas (voir [Le décalage et la calibration](/docs/software/micropython/explorer/son/microphone/niveau#le-décalage-et-la-calibration)).
+- **Pas de calibration.** Un driver créé dans le programme, comme dans ces exemples, ne reçoit pas la calibration `mi` enregistrée dans la zone de configuration : ses dB SPL sont l'estimation brute. `set_level_offset(dB)` ajoute une correction fixe ; les exemples ne s'en servent pas (voir [Le décalage et la calibration](/docs/software/micropython/explorer/son/microphone/reglages#le-décalage-et-la-calibration)).
 - **La mémoire.** `begin()` prend plusieurs kilo-octets de mémoire vive pour les tampons du DMA, l'anneau des échantillons et le filtre (voir [La mémoire et l'arrêt](../../explorer/son/microphone/index.md#la-mémoire-et-larrêt)). L'anneau garde 1024 échantillons, soit 64 ms de son : un programme qui lit les échantillons doit le faire plus souvent, sinon des échantillons se perdent.
 
 ## `sound_level.py` {#soundlevel}

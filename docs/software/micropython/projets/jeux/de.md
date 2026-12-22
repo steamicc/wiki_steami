@@ -36,3 +36,5 @@ from random import choice
 </details>
 
 **Dossier** : <LienSample id="projets/de" />.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

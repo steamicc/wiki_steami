@@ -1,12 +1,13 @@
 ---
-title: 'Gestes'
+title: 'Exemple gesture.py : gestes'
 sidebar_position: 5
+sidebar_label: 'Gestes'
 description: "Exemple gesture.py de la couche steami de MicroPython : reconnaître le geste d'une main au-dessus du capteur sur les V1a et V1b."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Gestes
+# Exemple gesture.py : gestes
 
 Exemple `gesture.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

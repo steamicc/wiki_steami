@@ -38,3 +38,5 @@ Malgré le nom de son dossier, `tic-tac-toe`, le programme est un Puissance 4 po
 **Dossier** : <LienSample id="activites/tic-tac-toe" />.
 
 **En Arduino** : [Puissance 4](/docs/software/arduino/projets/jeux/tic-tac-toe).
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

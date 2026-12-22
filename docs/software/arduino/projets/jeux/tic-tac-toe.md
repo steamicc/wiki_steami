@@ -36,3 +36,5 @@ Comme dans le programme MicroPython : MENU sur une colonne pleine ne pose rien e
 ```
 
 <EssayerExemple id="activites/tic-tac-toe" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

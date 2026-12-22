@@ -1,6 +1,7 @@
 ---
 title: Visages
 sidebar_position: 7
+description: 'Afficher un visage content, triste ou surpris.'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

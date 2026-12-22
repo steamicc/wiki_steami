@@ -1,5 +1,5 @@
 ---
-title: Démos
+title: 'Démos Jacdac'
 sidebar_label: Démos
 sidebar_position: 7
 description: "Quinze démos Jacdac sur la carte STeaMi en MicroPython : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."

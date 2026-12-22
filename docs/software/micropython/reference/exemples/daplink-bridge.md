@@ -20,7 +20,7 @@ Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/p
 
 Ces exemples sont ceux de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/daplink_bridge/examples`}><code>lib/daplink_bridge/examples</code></a>, à la version suivie par le wiki. Chacun se lance depuis cette page avec le bouton **Essayer sur la carte** placé au-dessus de son code (voir [Premier essai pas à pas](/docs/software/micropython/demarrer/premier-essai)) : la console s'ouvre sous le programme. Ils écrivent leurs messages en anglais, une seule fois, puis s'arrêtent d'eux-mêmes. Ils n'utilisent pas l'écran. Ils ne font que lire : rien n'est écrit dans la flash externe ni dans la zone de configuration, et le bouton les lance sans demander de confirmation.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 `DaplinkBridge(I2C("I2CINT"))` crée le pont sur le bus I²C interne de la carte, où le STM32F103 répond à l'adresse `0x3B`, la valeur par défaut du paramètre `address`. Les exemples créent eux-mêmes ce bus avec `I2C("I2CINT")` ; un programme qui se sert aussi des classes de la couche `steami` passe plutôt au pont `Steami.i2c()`, qui renvoie ce même bus (voir [Bus interne (I2C1)](/docs/software/micropython/explorer/broches/i2c#bus-interne-i2c1)). Les exemples appellent ensuite ces méthodes :
 

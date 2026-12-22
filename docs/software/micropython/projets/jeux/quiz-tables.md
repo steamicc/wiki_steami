@@ -37,3 +37,5 @@ TABLE = 7
 </details>
 
 **Dossier** : <LienSample id="projets/quiz-tables" />.
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

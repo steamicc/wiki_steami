@@ -1,6 +1,6 @@
 ---
 title: Les échantillons
-sidebar_position: 3
+sidebar_position: 5
 description: "Le son brut, pour le tracer ou l'enregistrer."
 ---
 
@@ -22,4 +22,4 @@ Le microphone transforme le son en une suite de nombres, les échantillons, qui 
 
 Le programme n'appelle pas `begin()` : la première lecture démarre le microphone. Chaque échantillon prend deux octets : une seconde de son prend 32 000 octets de mémoire vive.
 
-Pendant `readInto()`, le programme ne fait rien d'autre. Entre deux appels, les échantillons attendent dans un anneau du driver de 1024 échantillons, soit 64 ms, puis se perdent. Pour traiter le son en continu, lire plutôt le driver partagé au moins toutes les 64 ms, avec `available()` et `read()` : `overruns()` compte les échantillons perdus (voir [Avec le pilote IMP34DT05](/docs/software/arduino/explorer/son/microphone/pilote)).
+Pendant `readInto()`, le programme ne fait rien d'autre. Entre deux appels, les échantillons attendent dans un anneau du pilote de 1024 échantillons, soit 64 ms, puis se perdent. Pour traiter le son en continu, lire plutôt le pilote partagé au moins toutes les 64 ms, avec `available()` et `read()` : `overruns()` compte les échantillons perdus (voir [Avec le pilote IMP34DT05](/docs/software/arduino/explorer/son/microphone/pilote)).

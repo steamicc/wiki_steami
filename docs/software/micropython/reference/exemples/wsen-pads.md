@@ -24,7 +24,7 @@ Ils n'utilisent pas l'écran : ce qu'il affiche ne vient pas de l'exemple. Aucun
 
 Ce pilote n'est pas dans le firmware MicroPython. Sur une V1a ou une V1b, le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes, comme l'éditeur [STeaMi Python](../../outils/steami-python/index.md) ; une V1c n'en a pas besoin, puisqu'elle n'a pas ce capteur. Avec mpremote ou Thonny, l'installer à la main (voir [mpremote](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b) ou [Thonny](/docs/software/micropython/outils/thonny/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b)). Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). `basic_reader.py`, `continuous_reader.py`, `one_shot_reader.py` et `altitude.py` s'arrêtent d'eux-mêmes après dix lectures ; les cinq autres tournent jusqu'à un clic sur **Arrêter**.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Les exemples n'utilisent que quelques fonctions du driver `WSEN_PADS` :
 
@@ -61,7 +61,7 @@ La page Arduino n'a pas d'exemple `basic_reader` : son premier exemple, [read_pr
 
 ## `continuous_reader.py` {#continuous_reader}
 
-**Ce qu'on observe** : la console écrit dix lignes, une par demi-seconde environ, avec la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`, puis le programme s'arrête. Juste après le branchement de la carte, la première ligne peut afficher `P: 0.0 hPa  T: 0.0 °C` (voir [Le driver en bref](#le-driver-en-bref)).
+**Ce qu'on observe** : la console écrit dix lignes, une par demi-seconde environ, avec la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`, puis le programme s'arrête. Juste après le branchement de la carte, la première ligne peut afficher `P: 0.0 hPa  T: 0.0 °C` (voir [Le pilote en bref](#le-driver-en-bref)).
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/continuous_reader.py
 
@@ -109,7 +109,7 @@ Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaqu
 
 ## `threshold_alert.py` {#threshold_alert}
 
-**Ce qu'on observe** : au démarrage, la console écrit `Pressure monitor started` puis `Alert threshold: 1000 hPa`. Ensuite, elle n'écrit rien tant que la pression reste au-dessus du seuil : le programme n'affiche jamais la pression elle-même. Quand la pression passe sous 1000 hPa, la console écrit une fois `ALERT: pressure dropped below 1000 hPa` ; quand elle repasse au-dessus, une fois `INFO: pressure back above 1000 hPa`. Si la pression est déjà sous le seuil au démarrage, ce qui est courant à plus d'une centaine de mètres d'altitude, l'alerte s'affiche dès la première lecture. Juste après le branchement de la carte, la première lecture peut valoir 0 hPa (voir [Le driver en bref](#le-driver-en-bref)) : la console écrit alors une fausse alerte, suivie une seconde plus tard de la ligne `INFO` si la pression réelle est au-dessus du seuil.
+**Ce qu'on observe** : au démarrage, la console écrit `Pressure monitor started` puis `Alert threshold: 1000 hPa`. Ensuite, elle n'écrit rien tant que la pression reste au-dessus du seuil : le programme n'affiche jamais la pression elle-même. Quand la pression passe sous 1000 hPa, la console écrit une fois `ALERT: pressure dropped below 1000 hPa` ; quand elle repasse au-dessus, une fois `INFO: pressure back above 1000 hPa`. Si la pression est déjà sous le seuil au démarrage, ce qui est courant à plus d'une centaine de mètres d'altitude, l'alerte s'affiche dès la première lecture. Juste après le branchement de la carte, la première lecture peut valoir 0 hPa (voir [Le pilote en bref](#le-driver-en-bref)) : la console écrit alors une fausse alerte, suivie une seconde plus tard de la ligne `INFO` si la pression réelle est au-dessus du seuil.
 
 Pour voir l'alerte sans attendre une tempête, copier le programme dans [Thonny](../../outils/thonny/index.md) et remplacer le seuil `PRESSURE_ALERT_HPA` par le nombre entier juste en dessous de la pression du moment, lue par exemple avec [`basic_reader.py`](#basic_reader). Avec une pression de 1008,42 hPa et un seuil de 1008, monter la carte d'environ 3,5 m, un peu plus d'un étage, suffit à passer sous le seuil (1 hPa correspond à environ 8 m d'altitude).
 
@@ -129,7 +129,7 @@ Le capteur mesure la pression du lieu, pas la pression ramenée au niveau de la 
 
 Avec les réglages d'origine, la tendance reste `stable` sur une carte immobile : l'exemple ne compare que des mesures prises à moins de deux minutes d'écart, trop peu pour une évolution météo (voir plus bas). Pour la voir changer, emporter la carte au moins deux étages plus haut et l'y laisser : quelques dizaines de secondes plus tard, la ligne se termine par `falling`, puis revient à `stable` quand les valeurs gardées ont surtout été mesurées à la nouvelle hauteur. En redescendant, la console écrit de même `rising`.
 
-Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le driver en bref](#le-driver-en-bref)), la tendance affiche `rising` jusqu'à ce que cette valeur sorte de l'historique, à la onzième ligne, une centaine de secondes après le lancement.
+Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le pilote en bref](#le-driver-en-bref)), la tendance affiche `rising` jusqu'à ce que cette valeur sorte de l'historique, à la onzième ligne, une centaine de secondes après le lancement.
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/pressure_trend.py
 
@@ -211,7 +211,7 @@ L'écart d'altitude se calcule avec la formule de [`altitude.py`](#altitude), en
 
 Contrairement au croquis Arduino [floor_detector](../../../arduino/reference/exemples/wsen-pads.md#floor_detector), l'exemple n'a pas d'**hystérésis** : quand l'écart reste près de la limite entre deux étages, vers 1,5 m, les petites variations de la mesure peuvent faire alterner `Floor Change` entre deux valeurs. Le croquis Arduino compte aussi avec des étages de 2,8 m.
 
-La référence est mesurée une seule fois, au démarrage. Si la pression extérieure change avec la météo, l'écart dérive : une baisse d'environ 0,18 hPa (1,5 m d'écart) suffit à faire « monter » la carte d'un étage sans qu'elle bouge. Le comptage reste donc fiable sur un trajet court, pas sur une journée ; pour repartir de l'étage actuel, cliquer sur **Arrêter**, puis relancer le programme. Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le driver en bref](#le-driver-en-bref)), la référence est trop basse d'un vingtième, environ 50 hPa, et la console affiche des écarts de plusieurs centaines de mètres : relancer alors le programme.
+La référence est mesurée une seule fois, au démarrage. Si la pression extérieure change avec la météo, l'écart dérive : une baisse d'environ 0,18 hPa (1,5 m d'écart) suffit à faire « monter » la carte d'un étage sans qu'elle bouge. Le comptage reste donc fiable sur un trajet court, pas sur une journée ; pour repartir de l'étage actuel, cliquer sur **Arrêter**, puis relancer le programme. Juste après le branchement de la carte, si la première lecture vaut 0 hPa (voir [Le pilote en bref](#le-driver-en-bref)), la référence est trop basse d'un vingtième, environ 50 hPa, et la console affiche des écarts de plusieurs centaines de mètres : relancer alors le programme.
 
 ## Pour aller plus loin
 

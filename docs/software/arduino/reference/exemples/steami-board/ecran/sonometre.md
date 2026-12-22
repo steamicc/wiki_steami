@@ -1,6 +1,7 @@
 ---
-title: 'Sonomètre'
+title: 'Exemple ScreenSoundLevel : sonomètre'
 sidebar_position: 14
+sidebar_label: 'Sonomètre'
 description: 'Exemple ScreenSoundLevel de la bibliothèque STeaMi : afficher le niveau sonore du microphone dans un anneau qui passe au rouge au-dessus de 85 dB.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Sonomètre
+# Exemple ScreenSoundLevel : sonomètre
 
 Exemple **ScreenSoundLevel** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 
@@ -44,7 +45,7 @@ L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la lign
 - `value(db, "dB")` écrit le niveau avec un chiffre après le point, et `--` pour `NAN`.
 - `subtitle(microphone.chip())` écrit `IMP34DT05` en bas ; quand le microphone manque, `chip()` renvoie un texte vide, que `subtitle()` n'écrit pas.
 
-La conversion du son tourne en continu pendant que l'écran se dessine : elle ralentit un peu le dessin (voir [Le driver en bref](../../imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
+La conversion du son tourne en continu pendant que l'écran se dessine : elle ralentit un peu le dessin (voir [Le pilote en bref](../../imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
 
 ## En MicroPython
 

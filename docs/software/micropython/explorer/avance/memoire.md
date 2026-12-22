@@ -1,6 +1,7 @@
 ---
 title: Mémoire
 sidebar_position: 1
+description: "Mesurer la mémoire libre et l'économiser."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
@@ -62,18 +63,18 @@ Un tas plein donne l'erreur `MemoryError: memory allocation failed, allocating N
 
 ## Le code gelé dans le firmware
 
-Les drivers de la carte et le paquet `steami` sont **gelés** dans le firmware : compilés en bytecode au moment de la construction du firmware et rangés dans la mémoire flash. Le [manifeste de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/manifest.py) gèle :
+Les pilotes de la carte et le paquet `steami` sont **gelés** dans le firmware : compilés en bytecode au moment de la construction du firmware et rangés dans la mémoire flash. Le [manifeste de la carte](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/manifest.py) gèle :
 
-- 14 paquets de micropython-steami-lib, dont `steami`, `steami_screen`, `ssd1327`, `gc9a01` et les drivers des capteurs de la V1c (la liste est dans le [tableau des drivers](/docs/software/micropython/reference/pilotes#drivers-disponibles)). Le driver du microphone, `im34dt05`, en fait partie : son module en C, `_im34dt05`, est compilé dans le firmware. Les drivers des capteurs propres aux V1a et V1b, `apds9960`, `wsen_hids` et `wsen_pads`, ne sont pas gelés : ils s'installent en `.mpy` dans `/flash/lib` sur ces cartes seulement, et prennent alors 19 à 23 Ko de tas de plus que gelés ;
+- 14 paquets de micropython-steami-lib, dont `steami`, `steami_screen`, `ssd1327`, `gc9a01` et les pilotes des capteurs de la V1c (la liste est dans le [tableau des pilotes](/docs/software/micropython/reference/pilotes#drivers-disponibles)). Le pilote du microphone, `im34dt05`, en fait partie : son module en C, `_im34dt05`, est compilé dans le firmware. Les pilotes des capteurs propres aux V1a et V1b, `apds9960`, `wsen_hids` et `wsen_pads`, ne sont pas gelés : ils s'installent en `.mpy` dans `/flash/lib` sur ces cartes seulement, et prennent alors 19 à 23 Ko de tas de plus que gelés ;
 - `asyncio` et `aioble` (Bluetooth), et les modules `time`, `dht` et `onewire` de micropython-lib.
 
-Importer un module gelé ne coûte que les objets qu'il crée (fonctions, classes, constantes) : son bytecode reste dans la flash. Un fichier `.py` copié sur la carte, au contraire, est compilé dans la RAM à chaque import, et le compilateur a lui-même besoin de mémoire pendant ce temps. C'est ce qui arrivait dans le problème [#175](https://github.com/steamicc/micropython-steami-lib/issues/175) de micropython-steami-lib : les drivers étaient alors lus depuis l'ordinateur (`mpremote mount`) et compilés dans la RAM de la carte, et l'import de `lis2mdl`, après cinq autres drivers, échouait avec une `MemoryError`. Gelés, ils ne passent plus par cette compilation.
+Importer un module gelé ne coûte que les objets qu'il crée (fonctions, classes, constantes) : son bytecode reste dans la flash. Un fichier `.py` copié sur la carte, au contraire, est compilé dans la RAM à chaque import, et le compilateur a lui-même besoin de mémoire pendant ce temps. C'est ce qui arrivait dans le problème [#175](https://github.com/steamicc/micropython-steami-lib/issues/175) de micropython-steami-lib : les pilotes étaient alors lus depuis l'ordinateur (`mpremote mount`) et compilés dans la RAM de la carte, et l'import de `lis2mdl`, après cinq autres pilotes, échouait avec une `MemoryError`. Gelés, ils ne passent plus par cette compilation.
 
 Les modules gelés sont compilés avec l'option `-O3` de `mpy-cross` ([mpconfigboard.mk](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/mpconfigboard.mk)) : leurs `assert` sont retirés. La zone de la flash réservée au firmware fait 544 Ko ; le système de fichiers de la carte (`/flash`) a 240 Ko.
 
-L'ordre de recherche des modules est `sys.path` : `['', '.frozen', '/flash', '/flash/lib']`, où `''` désigne le dossier courant, `/flash` au démarrage. Un module posé à la racine de `/flash` passe donc **avant** la version gelée, ce qui permet d'essayer une version modifiée d'un driver ; dans `/flash/lib`, il serait ignoré, car la version gelée est trouvée d'abord.
+L'ordre de recherche des modules est `sys.path` : `['', '.frozen', '/flash', '/flash/lib']`, où `''` désigne le dossier courant, `/flash` au démarrage. Un module posé à la racine de `/flash` passe donc **avant** la version gelée, ce qui permet d'essayer une version modifiée d'un pilote ; dans `/flash/lib`, il serait ignoré, car la version gelée est trouvée d'abord.
 
-La plupart des drivers sont des paquets de plusieurs fichiers, et non un fichier unique : `steami_screen`, par exemple, en a huit (`__init__.py`, `device.py`, `gc9a01.py`, `ssd1327.py`, `fonts.py`, `spleen.py`, `colors.py`, `const.py`). Pour en essayer une version modifiée, copier **tout le dossier du paquet**, ici [`lib/steami_screen/steami_screen/`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/steami_screen), à la racine de `/flash`, pour obtenir `/flash/steami_screen/`. Un fichier `steami_screen.py` seul masquerait tout le paquet gelé : ses sous-modules ne seraient plus trouvés, et `steami.Screen`, qui importe `steami_screen`, ne marcherait plus. Pour revenir à la version gelée, supprimer le dossier.
+La plupart des pilotes sont des paquets de plusieurs fichiers, et non un fichier unique : `steami_screen`, par exemple, en a huit (`__init__.py`, `device.py`, `gc9a01.py`, `ssd1327.py`, `fonts.py`, `spleen.py`, `colors.py`, `const.py`). Pour en essayer une version modifiée, copier **tout le dossier du paquet**, ici [`lib/steami_screen/steami_screen/`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/steami_screen), à la racine de `/flash`, pour obtenir `/flash/steami_screen/`. Un fichier `steami_screen.py` seul masquerait tout le paquet gelé : ses sous-modules ne seraient plus trouvés, et `steami.Screen`, qui importe `steami_screen`, ne marcherait plus. Pour revenir à la version gelée, supprimer le dossier.
 
 Pour un gros programme personnel, deux moyens d'économiser la RAM de compilation :
 
@@ -82,7 +83,7 @@ Pour un gros programme personnel, deux moyens d'économiser la RAM de compilatio
 
 ## Économiser la mémoire
 
-- **N'importer que ce qui sert.** Le paquet `steami` charge ses modules à la demande : `from steami import Temperature` ne charge que la carte, les constantes et la température, avec le driver du capteur de la carte. `from steami import *` n'importe rien : nommer les classes voulues.
+- **N'importer que ce qui sert.** Le paquet `steami` charge ses modules à la demande : `from steami import Temperature` ne charge que la carte, les constantes et la température, avec le pilote du capteur de la carte. `from steami import *` n'importe rien : nommer les classes voulues.
 - **Réserver les gros tampons en premier.** L'image de l'écran est le plus gros objet d'un programme courant, et il lui faut un bloc d'un seul tenant. `steami.Screen()` ne réserve rien ; `begin()`, ou le premier dessin, réserve l'image. Appeler `screen.begin()` au tout début du programme, avant que le tas ne se morcelle. Si l'image ne trouve pas sa place, le message d'erreur E31 s'affiche sur la console et les dessins ne font rien.
 - **Réutiliser les tampons.** Créer un `bytearray` une fois, puis le remplir avec les méthodes `readinto()` (SPI, UART, fichiers) ou `readfrom_mem_into()` (I²C) au lieu de créer un nouvel objet à chaque lecture ; découper un tampon avec `memoryview(tampon)[a:b]` plutôt qu'avec `tampon[a:b]`, qui copie.
 - **Éviter les objets créés en boucle.** Une concaténation de chaînes ou une f-string crée une nouvelle chaîne ; un nombre à virgule (`float`) est lui aussi un objet du tas, créé à chaque calcul.
@@ -99,7 +100,7 @@ La taille de l'image de l'écran dépend de la release :
 </Release>
 <Release releases="v1c">
 
-Écran GC9A01 de 240 × 240 pixels : l'image fait **28 800 octets**, avec 16 couleurs (deux pixels par octet). Le driver y ajoute une bande de conversion de 7 680 octets, réservée en même temps. Une image en couleurs complètes (RGB565) ferait 115 200 octets et ne tiendrait pas à côté du Bluetooth. Voir la section Memory du [README de gc9a01](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md#memory).
+Écran GC9A01 de 240 × 240 pixels : l'image fait **28 800 octets**, avec 16 couleurs (deux pixels par octet). Le pilote y ajoute une bande de conversion de 7 680 octets, réservée en même temps. Une image en couleurs complètes (RGB565) ferait 115 200 octets et ne tiendrait pas à côté du Bluetooth. Voir la section Memory du [README de gc9a01](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md#memory).
 
 </Release>
 </ReleaseTabs>

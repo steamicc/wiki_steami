@@ -24,7 +24,7 @@ Ces exemples, `distance.py`, `object_counter.py` et `gesture_detection.py`, sont
 
 Chaque exemple a un bouton **Essayer sur la carte** (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Aucun ne modifie la carte. Aucun ne s'arrête de lui-même, sauf quand le capteur ne répond pas, sur une erreur ou, pour `object_counter.py`, quand la calibration échoue : ils tournent jusqu'à un clic sur **Arrêter**. Ce bouton interrompt le programme comme un Ctrl-C, par une exception `KeyboardInterrupt` : `gesture_detection.py` éteint d'abord la LED, dans son bloc `finally`. Le capteur, lui, continue de mesurer tout seul : le redémarrage de MicroPython qui suit ne le touche pas, et c'est la création du driver, au lancement suivant, qui le redémarre.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Les trois exemples suivent le même schéma et n'utilisent que quelques fonctions du driver `VL53L1X` :
 

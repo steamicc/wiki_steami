@@ -1,6 +1,7 @@
 ---
-title: 'Pression'
+title: 'Exemple Pressure : pression'
 sidebar_position: 3
+sidebar_label: 'Pression'
 description: "Exemple Pressure de la bibliothèque STeaMi pour Arduino : afficher la pression de l'air et l'altitude qu'on en déduit, avec le même croquis sur toutes les releases."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Pression
+# Exemple Pressure : pression
 
 Exemple **Pressure** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

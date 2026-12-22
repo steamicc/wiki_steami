@@ -1,6 +1,7 @@
 ---
 title: Installer l'Arduino IDE
 sidebar_position: 1
+description: Installer l'Arduino IDE et le paquet STM32, choisir la carte STeaMi et téléverser un premier programme.
 ---
 
 # Installer l'Arduino IDE
@@ -113,5 +114,5 @@ sudo usermod -aG dialout $USER
 
 ## Étapes suivantes
 
-- [Premiers programmes](../apprendre/premiers-programmes/index.md) : LEDs, boutons et buzzer, sans bibliothèque.
-- [Bibliothèques STeaMi](../demarrer/installation.md) : installer la bibliothèque STeaMi, qui contient les drivers des capteurs.
+- [Installer la bibliothèque STeaMi](../demarrer/installation.md#installer-la-bibliothèque-steami) : elle contient les pilotes de l'écran et des capteurs.
+- [Premiers programmes](../apprendre/premiers-programmes/index.md) : la LED, les boutons, le son et l'écran.

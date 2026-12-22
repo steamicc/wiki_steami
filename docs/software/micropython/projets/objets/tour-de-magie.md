@@ -35,3 +35,5 @@ et, plus bas, `elif sorti and aimant:`.
 </details>
 
 **Dossier** : <LienSample id="projets/tour-de-magie" />.
+
+**Pour comprendre** : [Le champ magnétique](/docs/software/micropython/explorer/mouvement/boussole/champ-magnetique).

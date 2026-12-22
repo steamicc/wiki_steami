@@ -29,13 +29,14 @@ a.option:focus-visible {
   outline-offset: -2px;
 }
 
-.actif {
+/* Deux classes : la minification du build peut placer .actif avant .option. */
+.option.actif {
   color: var(--ifm-color-black);
   background: var(--ifm-color-primary);
   font-weight: var(--ifm-font-weight-semibold);
 }
 
-.absent {
+.option.absent {
   color: var(--ifm-color-emphasis-500);
   cursor: default;
 }

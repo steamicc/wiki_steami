@@ -19,3 +19,5 @@ Le bloc **[IMP34DT05] fréquence du son (Hz) à partir de … dB** enregistre 51
 Sous 100 Hz, la note n'est pas lue : les cases de 31 Hz de la mesure sont trop larges pour lire juste une note plus grave, et le mi grave de la guitare n'est pas affiché. Une note n'apparaît que si deux mesures consécutives donnent la même : l'affichage a donc une mesure de retard. Quand le son est trop faible ou instable, l'écran montre « -- ».
 
 **Différences avec MicroPython** : la note reste en blanc, sans passer au vert ou au jaune selon l'écart. Le seuil du son est celui par défaut du bloc, 50 dB SPL, au lieu de 60, car le bloc n'a pas d'entrée pour le régler : dans une pièce qui n'est pas silencieuse, des notes graves ou fausses apparaissent plus souvent, car le bruit de fond passe le seuil. Voir l'[accordeur en MicroPython](/docs/software/micropython/projets/musique/tuner).
+
+**Pour comprendre** : [La fréquence dominante](/docs/software/blocs/explorer/son/microphone/frequence).

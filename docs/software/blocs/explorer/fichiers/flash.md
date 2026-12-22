@@ -1,6 +1,7 @@
 ---
 title: Fichiers de la carte
 sidebar_position: 1
+description: 'Savoir où garder un fichier quand on programme en blocs.'
 ---
 
 # Fichiers de la carte

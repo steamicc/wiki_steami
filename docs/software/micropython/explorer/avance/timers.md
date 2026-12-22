@@ -1,6 +1,7 @@
 ---
 title: Timers et interruptions
 sidebar_position: 2
+description: "Lancer une action à intervalle régulier ou dès qu'une broche change."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -55,7 +56,7 @@ Les interruptions de broche passent par les lignes EXTI du microcontrôleur : un
 | 7     | `A_BUTTON` (PA7), qui est aussi la broche `P5` du connecteur          |
 | 8     | `B_BUTTON` (PA8), qui est aussi la broche `P11` du connecteur         |
 
-Les flèches ne sont pas reliées au microcontrôleur : elles passent par l'expandeur MCP23009E, qui signale un changement sur `INT_EXPANDER` (voir le [driver mcp23009e](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e)). Une interruption sur cette broche prend donc la ligne 0, celle du bouton Menu.
+Les flèches ne sont pas reliées au microcontrôleur : elles passent par l'expandeur MCP23009E, qui signale un changement sur `INT_EXPANDER` (voir le [pilote mcp23009e](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e)). Une interruption sur cette broche prend donc la ligne 0, celle du bouton Menu.
 
 ## Les règles des callbacks
 

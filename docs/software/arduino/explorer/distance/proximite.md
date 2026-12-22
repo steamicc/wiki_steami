@@ -18,7 +18,7 @@ Savoir si un objet est proche demande moins de code que mesurer sa distance : `S
 
 Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board/distance-lumiere/proximite), qui le présente en détail.
 
-`SteamiProximity` lit le capteur VL53L1X, comme `SteamiDistance` (voir [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer)), avec le même driver partagé, sur les trois releases. `read()` donne un nombre de 0 à 255 qui augmente quand un objet s'approche : 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254, à 1 mm. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
+`SteamiProximity` lit le capteur VL53L1X, comme `SteamiDistance` (voir [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer)), avec le même pilote partagé, sur les trois releases. `read()` donne un nombre de 0 à 255 qui augmente quand un objet s'approche : 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254, à 1 mm. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
 
 `isNear()` vaut `true` quand une cible est à moins de 100 mm ; `isNear(50)` change ce seuil, en millimètres. Il vaut `false` quand le capteur ne voit pas de cible ou ne répond pas. Comme pour `SteamiDistance`, chaque appel fait sa propre mesure : la valeur affichée et le mot `near` viennent de deux mesures.
 
@@ -30,4 +30,4 @@ Un second croquis allume la LED rouge quand un objet passe à moins de 10 cm (10
 
 <EssayerExemple id="distance/proximite" source="sample" />
 
-Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son driver (voir [Lumière, couleur et gestes : avec le pilote du composant](/docs/software/arduino/explorer/lumiere/pilote)).
+Sur la V1a et la V1b, l'APDS-9960 mesure lui aussi une proximité, par la lumière infrarouge renvoyée : elle se lit avec son pilote (voir [Lumière, couleur et gestes : avec le pilote du composant](/docs/software/arduino/explorer/lumiere/pilote)).

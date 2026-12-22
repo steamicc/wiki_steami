@@ -21,3 +21,5 @@ Un petit piano de quatre notes : haut joue do, droite ré, bas mi et gauche fa, 
 **Comment ça marche** : `Buttons` lit à la fois le D-PAD et le bouton MENU : `boutons.is_pressed("MENU")` dit si MENU est appuyé. Toutes les 20 ms, le programme lit d'abord MENU, puis la liste des flèches enfoncées, `boutons_appuyes()`, dans l'ordre du tuple `NOMS` : haut, droite, bas, gauche. `choisir_frequence()` prend le premier bouton de la liste, dans `NOTES_GRAVES` s'il est seul, dans `NOTES_AIGUES` sinon. `tone(fréquence)` sans durée lance un son qui dure jusqu'à `no_tone()`. Le programme ne relance le son et n'écrit une ligne que quand la note ou l'octave change, et appelle `no_tone()` quand plus aucun bouton n'est enfoncé. Après un appui sur MENU, il attend le relâchement du bouton (`attendre_relachement_menu()`) avant de sortir. Le bloc `finally` coupe le buzzer à la sortie, quelle qu'en soit la raison.
 
 **En Arduino** : [Le piano au D-PAD](/docs/software/arduino/projets/musique/dpad-piano).
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

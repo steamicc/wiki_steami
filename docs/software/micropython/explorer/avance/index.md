@@ -2,6 +2,7 @@
 title: Mémoire, timers et veille
 sidebar_position: 12
 sidebar_label: Aller plus loin
+description: 'Trouver quoi faire quand un programme grossit : mémoire, timers, veille, plusieurs tâches.'
 ---
 
 import TOCInline from '@theme/TOCInline';

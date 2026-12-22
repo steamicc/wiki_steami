@@ -1,6 +1,6 @@
 ---
 title: Avec le pilote IMP34DT05
-sidebar_position: 7
+sidebar_position: 9
 description: 'Tout ce que le composant sait faire, sans passer par la classe.'
 ---
 

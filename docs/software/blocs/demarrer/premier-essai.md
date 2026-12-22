@@ -91,6 +91,12 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 
 Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](../outils/index.md#les-modes-blocs-mixte-et-code)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../../micropython/outils/thonny/index.md) ou [mpremote](../../micropython/outils/mpremote/index.md).
 
+## La suite
+
+Le premier programme tourne. La suite apprend à commander la carte, un composant à la fois.
+
+- [Premiers programmes](../apprendre/premiers-programmes/index.md) : la LED, les boutons, le son et l'écran, un programme court à la fois.
+
 ## Voir aussi
 
 - La même page [en MicroPython](../../micropython/demarrer/premier-essai.md) et [en Arduino](../../arduino/demarrer/premier-essai.md).

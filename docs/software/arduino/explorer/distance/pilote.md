@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis lit le capteur directement avec `SteamiVL53L1X`, sans passer par `SteamiDistance` ni `SteamiProximity`, et écrit chaque nouvelle distance dans le moniteur série.
 
-Composant VL53L1X, présent sur toutes les releases. Driver : bibliothèque STeaMi.
+Composant VL53L1X, présent sur toutes les releases. Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/distance/driver-vl53l1x/driver-vl53l1x.ino
 

@@ -1,12 +1,13 @@
 ---
-title: 'Montre'
+title: 'Exemple watch.py : montre'
 sidebar_position: 11
+sidebar_label: 'Montre'
 description: "Exemple watch.py de la bibliothèque steami_screen de MicroPython : une montre à aiguilles qui indique l'heure de l'horloge interne de la carte."
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Montre
+# Exemple watch.py : montre
 
 Exemple `watch.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

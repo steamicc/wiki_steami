@@ -1,6 +1,7 @@
 ---
-title: 'Texte défilant'
+title: 'Exemple ScreenScroll : texte défilant'
 sidebar_position: 13
+sidebar_label: 'Texte défilant'
 description: "Exemple ScreenScroll de la bibliothèque STeaMi : faire défiler un texte sur l'écran rond, à deux vitesses et en deux couleurs."
 ---
 
@@ -9,7 +10,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Texte défilant
+# Exemple ScreenScroll : texte défilant
 
 Exemple **ScreenScroll** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

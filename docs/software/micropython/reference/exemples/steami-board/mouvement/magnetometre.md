@@ -1,12 +1,13 @@
 ---
-title: 'Magnétomètre'
+title: 'Exemple magnetometer.py : magnétomètre'
 sidebar_position: 5
+sidebar_label: 'Magnétomètre'
 description: 'Exemple magnetometer.py de la couche steami de MicroPython : lire le champ magnétique sur trois axes et le calibrer avec le bouton MENU.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Magnétomètre
+# Exemple magnetometer.py : magnétomètre
 
 Exemple `magnetometer.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

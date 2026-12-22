@@ -25,3 +25,5 @@ Les noms se comparent avec `strcmp()`, qui compare les textes. `==` comparerait 
 **En MicroPython** : [La serrure à combinaison](/docs/software/micropython/projets/objets/combination-lock), avec le même code secret ; les noms des boutons y sont en anglais (`UP-UP-DOWN`).
 
 <EssayerExemple id="mcp23009e/combination-lock" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

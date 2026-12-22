@@ -8,7 +8,7 @@ description: 'Le même programme sur V1a, V1b et V1c.'
 
 # Un programme pour toutes les cartes
 
-Dix-sept classes lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Proximity`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons`, `Pad`, `UsbFile` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le driver que `Steami` a déjà créé. `Screen` fait de même pour l'écran : elle dessine sur le SSD1327 d'une V1a ou d'une V1b, ou sur le GC9A01 d'une V1c, et y place titres, valeurs et widgets (voir [Écran](/docs/software/micropython/explorer/ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
+Dix-sept classes lisent ou pilotent une fonction de la carte sans qu'il faille choisir le capteur : `Temperature`, `Humidity`, `Pressure`, `Distance`, `Proximity`, `Battery`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `Compass`, `Light`, `Color`, `Gesture`, `Buttons`, `Pad`, `UsbFile` et `Microphone`. Chacune prend le composant qui sert cette fonction sur la release de la carte et partage le pilote que `Steami` a déjà créé. `Screen` fait de même pour l'écran : elle dessine sur le SSD1327 d'une V1a ou d'une V1b, ou sur le GC9A01 d'une V1c, et y place titres, valeurs et widgets (voir [Écran](/docs/software/micropython/explorer/ecran)). Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur une V1a, une V1b ou une V1c :
 
 ```python file=.external/micropython-steami-sample/examples/carte/toutes-les-cartes/main.py
 
@@ -70,7 +70,7 @@ Créer l'objet d'une classe ne touche pas au matériel. Une lecture faite avant 
 
 Quand la release est inconnue (message `E01`), la classe essaie chaque composant possible : pour la température, le BME280, puis le WSEN-HIDS, puis le WSEN-PADS ; pour la lumière, la couleur et les gestes, l'APDS-9960.
 
-Plusieurs classes partagent un composant : `Accelerometer` et `Gyroscope` utilisent le même ISM330DL, `Magnetometer` et `Compass` le même LIS2MDL, `Distance` et `Proximity` le même VL53L1X, `Buttons` et `Pad` le même MCP23009E, `Light`, `Color` et `Gesture` le même APDS-9960. Le driver de ce composant n'est créé qu'une fois.
+Plusieurs classes partagent un composant : `Accelerometer` et `Gyroscope` utilisent le même ISM330DL, `Magnetometer` et `Compass` le même LIS2MDL, `Distance` et `Proximity` le même VL53L1X, `Buttons` et `Pad` le même MCP23009E, `Light`, `Color` et `Gesture` le même APDS-9960. Le pilote de ce composant n'est créé qu'une fois.
 
 ## Quand une fonction manque
 
@@ -106,9 +106,9 @@ Une fonction qui a échoué n'est pas réessayée avant un redémarrage du progr
 
 Le détail de chaque classe est donné dans sa page d'[Explorer la carte](/docs/software/micropython/explorer), ou dans [LED, boutons et pads](/docs/software/micropython/explorer/led-boutons) pour les boutons et les pads, et celui de l'écran sur la page [Écran](/docs/software/micropython/explorer/ecran).
 
-## Aller plus loin : les drivers partagés
+## Aller plus loin : les pilotes partagés {#aller-plus-loin--les-drivers-partagés}
 
-Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou la plage de mesure du gyroscope, le programme passe par le driver partagé du composant. `Steami.is_v1c()` et `Steami.is_v1ab()` testent la release. `Steami.claim()` prépare le driver d'un composant à la première demande et indique s'il répond : `Status.OK` ou `Status.NOT_RESPONDING`. Le driver s'obtient par son accesseur, qui fait lui-même ce `claim()` et renvoie `None` si le composant ne répond pas (`from steami import Chip, Status, Steami`) :
+Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou la plage de mesure du gyroscope, le programme passe par le pilote partagé du composant. `Steami.is_v1c()` et `Steami.is_v1ab()` testent la release. `Steami.claim()` prépare le pilote d'un composant à la première demande et indique s'il répond : `Status.OK` ou `Status.NOT_RESPONDING`. Le pilote s'obtient par son accesseur, qui fait lui-même ce `claim()` et renvoie `None` si le composant ne répond pas (`from steami import Chip, Status, Steami`) :
 
 | Composant           | Valeur pour `Steami.claim()` | Accesseur                 |
 | ------------------- | ---------------------------- | ------------------------- |
@@ -123,7 +123,7 @@ Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglag
 | MCP23009E           | `Chip.MCP23009E`             | `Steami.mcp23009e()`      |
 | pont I²C du DAPLink | `Chip.DAPLINK`               | `Steami.daplink_bridge()` |
 
-`Steami.daplink_flash()` donne le driver du fichier du disque USB, sur ce pont. Le microphone IMP34DT05 n'est pas sur le bus I²C : son driver partagé s'obtient avec `Steami.imp34dt05()`, qui le démarre et renvoie `None` s'il n'envoie aucun son (voir [Microphone : avec le pilote du composant](/docs/software/micropython/explorer/son/microphone/pilote)).
+`Steami.daplink_flash()` donne le pilote du fichier du disque USB, sur ce pont. Le microphone IMP34DT05 n'est pas sur le bus I²C : son pilote partagé s'obtient avec `Steami.imp34dt05()`, qui le démarre et renvoie `None` s'il n'envoie aucun son (voir [Microphone : avec le pilote du composant](/docs/software/micropython/explorer/son/microphone/pilote)).
 
 Ce programme fait à la main l'essentiel de ce que fait `Temperature`, sans calibration ni repli sur le WSEN-PADS : il affiche la température chaque seconde, avec le BME280 sur une V1c et le WSEN-HIDS sur une V1a ou une V1b :
 
@@ -137,6 +137,6 @@ Si le capteur ne répond pas, ou si une lecture échoue, la ligne affiche `nan` 
 
 `Steami.has()` indique si la carte possède un composant pour une fonction : `Function.TEMPERATURE`, `HUMIDITY`, `PRESSURE`, `DISTANCE`, `ACCELEROMETER`, `GYROSCOPE`, `MAGNETOMETER`, `COMPASS`, `LIGHT`, `COLOR`, `GESTURE`, `BATTERY`, `BUTTONS`, `SCREEN`, `MICROPHONE`, `PROXIMITY`, `PADS` ou `USB_FILE`. Sur une V1c, `Steami.has(Function.LIGHT)` vaut `False` : la carte n'a pas de capteur de lumière, de couleur ni de gestes.
 
-Un accesseur qui renvoie `None` garde ce résultat jusqu'au redémarrage : le tester avant d'utiliser le driver (`capteur = Steami.bme280()`, puis `if capteur is not None:`). Tester `Steami.claim()` d'abord, comme dans l'exemple ci-dessus, revient au même. L'écran partagé s'obtient avec `Steami.display()`, mais un programme passe d'ordinaire par `Screen` (voir [Écran](/docs/software/micropython/explorer/ecran)).
+Un accesseur qui renvoie `None` garde ce résultat jusqu'au redémarrage : le tester avant d'utiliser le pilote (`capteur = Steami.bme280()`, puis `if capteur is not None:`). Tester `Steami.claim()` d'abord, comme dans l'exemple ci-dessus, revient au même. L'écran partagé s'obtient avec `Steami.display()`, mais un programme passe d'ordinaire par `Screen` (voir [Écran](/docs/software/micropython/explorer/ecran)).
 
-Les classes par fonction utilisent ces mêmes drivers. Au démarrage d'une classe dont le composant a une calibration dans la zone de configuration (voir [Calibrations](/docs/software/micropython/explorer/avance/carte#calibrations)), cette calibration est appliquée au driver partagé : ce driver renvoie alors des mesures calibrées. De même, une fois la classe `Accelerometer` démarrée, `Steami.ism330dl()` mesure l'accélération sur la plage de ±8 g.
+Les classes par fonction utilisent ces mêmes pilotes. Au démarrage d'une classe dont le composant a une calibration dans la zone de configuration (voir [Calibrations](/docs/software/micropython/explorer/avance/carte#calibrations)), cette calibration est appliquée au pilote partagé : ce pilote renvoie alors des mesures calibrées. De même, une fois la classe `Accelerometer` démarrée, `Steami.ism330dl()` mesure l'accélération sur la plage de ±8 g.

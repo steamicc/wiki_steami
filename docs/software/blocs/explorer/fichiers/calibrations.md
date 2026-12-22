@@ -1,6 +1,7 @@
 ---
 title: Calibrations des capteurs
 sidebar_position: 4
+description: 'Comprendre comment la carte corrige ses capteurs avec les calibrations enregistrées.'
 ---
 
 # Calibrations des capteurs

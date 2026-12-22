@@ -36,3 +36,5 @@ Siffler, chanter ou jouer une note près de la carte : l'écran donne son nom et
 ```
 
 <EssayerExemple id="activites/tuner" source="sample" />
+
+**Pour comprendre** : [La fréquence dominante](/docs/software/arduino/explorer/son/microphone/frequence).

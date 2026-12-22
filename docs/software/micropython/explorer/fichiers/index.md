@@ -1,6 +1,7 @@
 ---
 title: Fichiers et réglages
 sidebar_position: 11
+description: 'Choisir où garder des mesures et des réglages, carte éteinte.'
 ---
 
 import TOCInline from '@theme/TOCInline';

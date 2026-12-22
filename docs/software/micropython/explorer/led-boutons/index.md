@@ -1,6 +1,7 @@
 ---
 title: LED, boutons et pads
 sidebar_position: 1
+description: Les boutons, la LED RGB et les pads de la carte STeaMi en MicroPython, avec le nom de leurs broches.
 ---
 
 import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
@@ -54,6 +55,14 @@ Les boutons, les LEDs, le buzzer, les pads et le connecteur edge sont câblés d
 | [Pads P24, P25, P28 et P29](/docs/software/micropython/explorer/led-boutons/pads)        | `steami.Pad`, ou le driver `mcp23009e`      | GP2, GP3, GP0 et GP1 de l'expandeur MCP23009E                            |
 | [Connecteur edge](/docs/software/micropython/explorer/broches/connecteur)                | `machine.Pin`, `machine.ADC`, `machine.PWM` | `P0` à `P16`                                                             |
 
+### Noms des broches
+
+Le firmware donne un nom à chaque broche : `Pin("LED_RED")` suffit, sans connaître son numéro sur le microcontrôleur STM32WB55. Ce sont les mêmes noms qu'en Arduino.
+
+- **LED** (`LED_RED`, `LED_GREEN`, `LED_BLUE`, `LED_BLE`) : `1` allume, `0` éteint.
+- **Boutons** (`A_BUTTON`, `B_BUTTON`, `MENU_BUTTON`) : la lecture donne `0` quand le bouton est appuyé, avec la résistance de tirage interne (`Pin.PULL_UP`). Le bouton A partage sa broche avec P5, le bouton B avec P11.
+- **Port série USB** : `print()` écrit dans la console, à 115200 bauds, à travers l'interface USB (DAPLink).
+
 Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/main-components/leds), celles du connecteur dans [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector).
 
 ## Les pages
@@ -63,7 +72,7 @@ Les broches des boutons et des LEDs sont détaillées dans [Boutons](/docs/hardw
 ## Voir aussi
 
 - La même page [en Arduino](/docs/software/arduino/explorer/led-boutons) et [en blocs](/docs/software/blocs/explorer/led-boutons).
-- [Premiers programmes](/docs/software/micropython/apprendre/premiers-programmes) : la LED RGB, les boutons et le buzzer par leurs broches
+- [Premiers programmes](/docs/software/micropython/apprendre/premiers-programmes) : la LED, les boutons, le son et l'écran, pour débuter
 - [Timers et interruptions](/docs/software/micropython/explorer/avance/timers) : timers, interruptions de broche et règles des callbacks
 - [Écran](/docs/software/micropython/explorer/ecran) : afficher l'état des boutons ou une mesure
 - [Broches et bus](/docs/software/micropython/explorer/broches) : bus I²C et SPI du connecteur edge, liaisons série

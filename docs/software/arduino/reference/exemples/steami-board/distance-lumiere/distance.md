@@ -1,6 +1,7 @@
 ---
-title: 'Distance'
+title: 'Exemple Distance : distance'
 sidebar_position: 1
+sidebar_label: 'Distance'
 description: 'Exemple Distance de la bibliothèque Arduino STeaMi : écrire chaque seconde la distance mesurée par le capteur de la carte, en millimètres et en centimètres.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Distance
+# Exemple Distance : distance
 
 Exemple **Distance** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

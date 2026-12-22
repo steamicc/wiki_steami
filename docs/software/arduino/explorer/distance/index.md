@@ -1,6 +1,7 @@
 ---
 title: Distance
 sidebar_position: 5
+description: "Mesurer la distance d'un objet devant la carte, sans le toucher."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -55,6 +56,8 @@ Les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steam
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/reference/capteurs#avant-de-commencer) sur la page Les capteurs : classes et composants.
 
 <AccueilCartes cartes={cartes} />
+
+**En faire un projet** : [Le radar de recul](/docs/software/arduino/projets/instruments/parking-sensor), [Un thérémine](/docs/software/arduino/projets/musique/theremine).
 
 ## Voir aussi
 

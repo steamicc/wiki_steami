@@ -1,12 +1,13 @@
 ---
-title: 'Sonomètre'
+title: 'Exemple sound_level_demo.py : sonomètre'
 sidebar_position: 14
+sidebar_label: 'Sonomètre'
 description: 'Exemple sound_level_demo.py de la bibliothèque steami_screen de MicroPython : un sonomètre qui affiche le niveau sonore du microphone sur une jauge en anneau.'
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Sonomètre
+# Exemple sound_level_demo.py : sonomètre
 
 Exemple `sound_level_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

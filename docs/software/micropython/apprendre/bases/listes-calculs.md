@@ -1,6 +1,6 @@
 ---
 title: Calculer avec une liste
-sidebar_position: 11
+sidebar_position: 10
 description: 'Moyenne, minimum et maximum.'
 ---
 
@@ -42,3 +42,5 @@ print('Médiane :', round((triees[4] + triees[5]) / 2, 2))
 </details>
 
 **Dossier** : <LienSample id="bases/listes-calculs" />.
+
+**La suite** : [Découper un texte](/docs/software/micropython/apprendre/bases/texte)

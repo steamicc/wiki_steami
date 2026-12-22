@@ -40,6 +40,8 @@ Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle m
 
 Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote VL53L1X donne accès à ce qu'elle ne propose pas, comme le statut de chaque mesure. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote VL53L1X](/docs/software/micropython/explorer/distance/pilote).
 
+**En faire un projet** : [Un thérémine](/docs/software/blocs/projets/musique/theremine).
+
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/distance) et [en Arduino](/docs/software/arduino/explorer/distance).

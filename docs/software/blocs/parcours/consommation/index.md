@@ -1,5 +1,5 @@
 ---
-title: Consommation électrique
+title: Mesurer la consommation
 sidebar_position: 5
 description: "Des activités en blocs qui mesurent le courant que la carte STeaMi tire de sa batterie pendant que les LED, le buzzer, l'écran, un capteur ou la radio travaillent."
 ---
@@ -59,7 +59,7 @@ ancres: ['battery-ble-scan-adv'],
 
 <!-- cspell:ignore activites -->
 
-# Consommation électrique
+# Mesurer la consommation
 
 Ces activités mesurent le courant que la carte tire de sa batterie avec le bloc **batterie** (voir [Batterie](/docs/software/blocs/explorer/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, écran, capteur, radio. Chaque activité compare un témoin, la carte au repos, aux autres cas.
 

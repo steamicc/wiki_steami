@@ -1,12 +1,13 @@
 ---
-title: 'Humidité'
+title: 'Exemple humidity.py : humidité'
 sidebar_position: 2
+sidebar_label: 'Humidité'
 description: "Exemple humidity.py de la couche steami de MicroPython : afficher l'humidité relative et le point de rosée, avec le même programme sur toutes les releases."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Humidité
+# Exemple humidity.py : humidité
 
 Exemple `humidity.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

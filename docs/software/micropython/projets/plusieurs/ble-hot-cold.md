@@ -45,3 +45,5 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de 
 **Dossier** : <LienSample id="activites/ble-hot-cold" />.
 
 **En Arduino** : [Chasse au trésor chaud-froid](/docs/software/arduino/projets/plusieurs/ble-hot-cold).
+
+**Pour comprendre** : [Détecteur de proximité](/docs/software/micropython/explorer/radio/programmes/proximite).

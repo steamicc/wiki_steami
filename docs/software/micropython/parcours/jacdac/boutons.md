@@ -1,12 +1,13 @@
 ---
-title: Boutons
+title: 'Les boutons Jacdac'
+sidebar_label: Boutons
 sidebar_position: 3
 description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STeaMi en MicroPython : appuis, position du bouton rotatif.'
 ---
 
 <!-- cspell:ignore Jacdac jacdac KittenBot Keycap -->
 
-# Boutons
+# Les boutons Jacdac
 
 :::info Bibliothèque installée par le bouton
 

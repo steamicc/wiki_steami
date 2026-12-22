@@ -1,6 +1,7 @@
 ---
-title: 'Lumière'
+title: 'Exemple Light : lumière'
 sidebar_position: 3
+sidebar_label: 'Lumière'
 description: "Exemple Light de la bibliothèque Arduino STeaMi : lire le niveau de lumière ambiante sur les V1a et V1b, et signaler l'absence de capteur sur une V1c."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Lumière
+# Exemple Light : lumière
 
 Exemple **Light** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

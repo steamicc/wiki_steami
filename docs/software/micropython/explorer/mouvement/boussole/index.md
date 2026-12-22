@@ -1,6 +1,7 @@
 ---
 title: Boussole
 sidebar_position: 1
+description: 'Mesurer le champ magnétique et trouver le nord.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -61,6 +62,8 @@ ancres: ['avec-le-pilote-lis2mdl'],
 Le magnétomètre LIS2MDL mesure le champ magnétique autour de la carte : `Compass` en déduit la direction du nord. Pour un cap juste, il faut d'abord calibrer la boussole, comme l'explique [Le cap, carte à plat](/docs/software/micropython/explorer/mouvement/boussole/a-plat#calibration). Le même programme marche sur les trois releases.
 
 <AccueilCartes cartes={cartes} />
+
+**En faire un projet** : [Le détecteur de métaux](/docs/software/micropython/projets/instruments/metal-detector), [Un tour de magie](/docs/software/micropython/projets/objets/tour-de-magie), [Une alarme de porte](/docs/software/micropython/projets/plusieurs/alarme-porte).
 
 ## Voir aussi
 

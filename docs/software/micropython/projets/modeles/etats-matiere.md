@@ -32,3 +32,5 @@ Solide : chaque particule tremble autour de sa place. Liquide : elles se déplac
 </details>
 
 **Dossier** : <LienSample id="projets/etats-matiere" />.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

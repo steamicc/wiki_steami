@@ -1,6 +1,7 @@
 ---
-title: 'Calibration de la boussole'
+title: 'Exemple CompassCalibration : calibration de la boussole'
 sidebar_position: 7
+sidebar_label: 'Calibration de la boussole'
 description: 'Exemple CompassCalibration de la bibliothèque Arduino STeaMi : calibrer la boussole avec les boutons A et B, avec ou sans enregistrement dans la zone de configuration.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Calibration de la boussole
+# Exemple CompassCalibration : calibration de la boussole
 
 Exemple **CompassCalibration** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

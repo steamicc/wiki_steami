@@ -22,9 +22,9 @@ L'IMP34DT05 est monté sur les trois releases de la carte, **V1a, V1b et V1c** (
 
 Les exemples de cette page, [SoundLevel](#soundlevel), [ClapDetector](#clapdetector) et [FrequencyMeter](#frequencymeter), sont ceux de la bibliothèque STeaMi. Dans l'Arduino IDE, ils sont rangés dans **Fichier → Exemples → STeaMi → IM34DT05**, sans le P : le dossier du driver a gardé ce nom pour des raisons historiques, mais l'en-tête, la classe et les constantes portent le vrai nom du composant (`SteamiIMP34DT05.h`, `SteamiIMP34DT05`, `IMP34DT05_…`). Ils écrivent leurs messages en anglais. Ils n'utilisent pas l'écran : il garde l'image du programme précédent, ce n'est pas une panne. La page [Microphone](../../explorer/son/microphone/index.md) donne la façon la plus simple de lire le son, avec la classe `SteamiMicrophone` ; ici, les exemples utilisent directement le driver du composant.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
-Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne), et le driver se crée sans argument, `SteamiIMP34DT05 mic;`. Tout passe par deux broches du STM32WB55 :
+Le microphone n'a ni registre, ni adresse I²C, ni identifiant : il n'est pas sur le [bus I²C interne](../../explorer/broches/i2c/index.md#le-bus-ic-interne), et le driver se crée sans argument, `SteamiIMP34DT05 mic;`. Tout passe par deux broches du STM32WB55 :
 
 - `MIC_CLK` (broche PA3) porte l'horloge du microphone, à **1,28 MHz** ;
 - `MIC_IN` (broche PA10) reçoit le flot de bits, un bit par période d'horloge : 1,28 million de bits par seconde.
@@ -95,7 +95,7 @@ Les trois valeurs de la ligne se déduisent l'une de l'autre. Avec une valeur ef
 
 Le bruit de fond, `background`, est une moyenne lente de la valeur efficace des fenêtres : à chaque fenêtre sans claquement, il ne fait que 2 % (`BACKGROUND_SMOOTHING`) du chemin vers la nouvelle valeur. Il suit ainsi les changements du bruit de la pièce en une demi-seconde environ (50 fenêtres de 10 ms), sans être emporté par un claquement isolé.
 
-Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) : l'écho du claquement sur les murs, et sa fin, ne comptent pas une deuxième fois. Si la pièce est bruyante ou si les claquements sont trop loin, ajuster `PEAK_MIN` et `PEAK_RATIO`. `LED_BLUE` est le canal bleu de la LED RGB (voir [Noms des broches](../../apprendre/premiers-programmes/index.md#noms-des-broches)).
+Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) : l'écho du claquement sur les murs, et sa fin, ne comptent pas une deuxième fois. Si la pièce est bruyante ou si les claquements sont trop loin, ajuster `PEAK_MIN` et `PEAK_RATIO`. `LED_BLUE` est le canal bleu de la LED RGB (voir [Noms des broches](../../explorer/led-boutons/index.md#noms-des-broches)).
 
 <EssayerExemple id="IM34DT05/ClapDetector" />
 

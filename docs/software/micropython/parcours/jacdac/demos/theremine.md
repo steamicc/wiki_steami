@@ -1,12 +1,13 @@
 ---
-title: Thérémine
+title: 'Thérémine avec des modules Jacdac'
+sidebar_label: Thérémine
 sidebar_position: 6
 description: 'Démo Jacdac sur la carte STeaMi en MicroPython : un instrument de musique, le curseur choisit la note et la main au-dessus du capteur de lumière la fait trembler.'
 ---
 
 <!-- cspell:ignore Jacdac jacdac Keycap thérémine divmod frequence -->
 
-# Thérémine
+# Thérémine avec des modules Jacdac
 
 :::info Bibliothèque installée par le bouton
 

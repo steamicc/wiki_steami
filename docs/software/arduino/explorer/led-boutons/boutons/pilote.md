@@ -1,7 +1,7 @@
 ---
 title: Sans les classes de la bibliothèque
 sidebar_position: 6
-description: "Lire les flèches du D-PAD par le driver de l'extenseur."
+description: "Lire les boutons A, B et MENU par leurs broches, et les flèches du D-PAD par le pilote de l'extenseur."
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -10,7 +10,23 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Sans les classes de la bibliothèque
 
-Les boutons A, B et MENU se lisent aussi avec `digitalRead()`, sans bibliothèque (voir [Premiers programmes](/docs/software/arduino/apprendre/premiers-programmes)). Les quatre boutons directionnels passent par le circuit d'extension MCP23009E, présent sur toutes les releases. Driver : bibliothèque STeaMi.
+La classe `SteamiButtons` suffit dans presque tous les programmes. Cette page montre comment s'en passer.
+
+## Les boutons A, B et MENU
+
+Chaque bouton est une broche d'entrée, lue avec `digitalRead()`, sans bibliothèque. Un bouton appuyé relie sa broche à la masse : la lecture donne `LOW`. Il faut activer la résistance de tirage interne avec `INPUT_PULLUP`, sinon la broche « flotte » quand le bouton est relâché : sa valeur change toute seule.
+
+Ce croquis allume la LED en rouge avec A, en vert avec B et en bleu avec MENU, tant que le bouton est appuyé :
+
+```cpp file=.external/arduino-steami-sample/examples/io/lire-boutons/lire-boutons.ino
+
+```
+
+<EssayerExemple id="io/lire-boutons" source="sample" />
+
+## Les flèches du D-PAD
+
+Les quatre boutons directionnels passent par le circuit d'extension MCP23009E, présent sur toutes les releases. Driver : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/io/driver-mcp23009e/driver-mcp23009e.ino
 

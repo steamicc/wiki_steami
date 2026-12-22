@@ -1,6 +1,6 @@
 ---
 title: Rattraper une erreur
-sidebar_position: 18
+sidebar_position: 15
 description: "Continuer quand un texte n'est pas un nombre."
 ---
 
@@ -44,3 +44,5 @@ Nommer l'erreur attendue est important. `except:` seul cacherait aussi les faute
 </details>
 
 **Dossier** : <LienSample id="bases/erreurs" />.
+
+**La suite** : [Mini-projet : rouge ou bleu ?](/docs/software/micropython/apprendre/bases/mini-projet)

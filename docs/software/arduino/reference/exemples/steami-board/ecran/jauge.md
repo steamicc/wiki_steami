@@ -1,6 +1,7 @@
 ---
-title: 'Jauge'
+title: 'Exemple ScreenGauge : jauge'
 sidebar_position: 7
+sidebar_label: 'Jauge'
 description: 'Exemple ScreenGauge de la bibliothèque STeaMi : afficher la distance mesurée par le capteur ToF dans un anneau qui se remplit.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Jauge
+# Exemple ScreenGauge : jauge
 
 Exemple **ScreenGauge** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

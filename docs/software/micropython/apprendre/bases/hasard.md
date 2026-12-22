@@ -39,3 +39,5 @@ Puis remplacer le texte du bas, après le tirage. `str()` change le nombre en te
 </details>
 
 **Dossier** : <LienSample id="bases/hasard" />.
+
+**La suite** : [Si, sinon si, sinon](/docs/software/micropython/apprendre/bases/conditions)

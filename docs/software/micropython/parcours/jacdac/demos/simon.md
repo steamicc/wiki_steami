@@ -1,12 +1,13 @@
 ---
-title: Simon
+title: 'Simon avec des modules Jacdac'
+sidebar_label: Simon
 sidebar_position: 7
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : le jeu de mémoire Simon sur l'anneau de LED, joué avec le bouton rotatif."
 ---
 
 <!-- cspell:ignore Jacdac jacdac -->
 
-# Simon
+# Simon avec des modules Jacdac
 
 :::info Bibliothèque installée par le bouton
 

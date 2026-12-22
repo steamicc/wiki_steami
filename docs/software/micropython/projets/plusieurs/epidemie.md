@@ -50,3 +50,5 @@ Enfin, remplacer `random() < RISQUE` par `random() < risque`.
 </details>
 
 **Dossier** : <LienSample id="projets/epidemie" />.
+
+**Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

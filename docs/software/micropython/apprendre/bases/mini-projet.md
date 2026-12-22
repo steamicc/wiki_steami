@@ -1,6 +1,6 @@
 ---
 title: 'Mini-projet : rouge ou bleu ?'
-sidebar_position: 19
+sidebar_position: 16
 description: 'Un petit jeu de hasard qui réunit les notions principales de Python.'
 ---
 
@@ -77,12 +77,13 @@ Puis remplacer les quatre lignes de la comparaison. Un [texte précédé de f](/
 
 </details>
 
-Pour aller encore plus loin, arrêter la partie après cinq victoires **ou** dix manches, avec [et, ou, non](/docs/software/micropython/apprendre/bases/et-ou-non). Quatre pages ne servent pas ici : [une boucle dans une boucle](/docs/software/micropython/apprendre/bases/boucles-imbriquees), [compter en binaire](/docs/software/micropython/apprendre/bases/binaire), [les lettres sont des nombres](/docs/software/micropython/apprendre/bases/code-secret) et [cosinus et sinus](/docs/software/micropython/apprendre/bases/trigonometrie). Elles attendent un autre projet.
+Pour aller encore plus loin, arrêter la partie après cinq victoires **ou** dix manches, avec [et, ou, non](/docs/software/micropython/apprendre/bases/et-ou-non). Une seule notion ne sert pas ici : [une boucle dans une boucle](/docs/software/micropython/apprendre/bases/boucles-imbriquees). Elle attend un autre projet.
 
 ## Pour comprendre
 
 - [Python](https://fr.wikipedia.org/wiki/Python_%28langage%29) : un langage créé par Guido van Rossum, et nommé d'après les Monty Python, pas d'après le serpent.
 - [MicroPython](https://fr.wikipedia.org/wiki/MicroPython) : le Python des petites cartes électroniques.
-- [Réaliser un projet](/docs/software/micropython/projets) : d'autres programmes complets à transformer.
 
 _D'après la fiche [Découvrir les bases de MicroPython](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/t06-bases-micropython) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Sept secondes, pile](/docs/software/micropython/projets/jeux/sept-secondes), un premier projet court, avec un défi. Tous les autres sont dans [Réaliser un projet](/docs/software/micropython/projets).

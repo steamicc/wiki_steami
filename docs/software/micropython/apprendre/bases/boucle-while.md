@@ -1,6 +1,6 @@
 ---
 title: La boucle while
-sidebar_position: 8
+sidebar_position: 7
 description: 'Attendre une main devant la carte.'
 ---
 
@@ -34,3 +34,5 @@ while distance < 100 or distance > 200:
 </details>
 
 **Dossier** : <LienSample id="bases/boucle-while" />.
+
+**La suite** : [Une boucle dans une boucle](/docs/software/micropython/apprendre/bases/boucles-imbriquees)

@@ -30,6 +30,13 @@ image: '/img/diagrams/montage-feu-tricolore.svg',
 alt: 'Schéma du montage : trois LED sur P6, P7 et P8, chacune avec sa résistance',
 lien: '/docs/software/blocs/apprendre/montages',
 },
+{
+titre: 'Des blocs au code',
+texte: 'Lire le MicroPython produit par les blocs, pour passer au texte.',
+image: '/blocs/carte__premier-programme.svg',
+alt: 'Un programme en blocs qui affiche un titre et la température',
+lien: '/docs/software/blocs/apprendre/des-blocs-au-code',
+},
 ];
 
 # Apprendre
@@ -40,7 +47,7 @@ Des programmes courts, une notion à la fois, à suivre dans l'ordre. Aucun pré
 
 Les variables, les conditions, les boucles et les fonctions sont expliquées une par une [en MicroPython](../../micropython/apprendre/bases/index.md) seulement.
 
-Plusieurs de ces pages sont adaptées des fiches I-novmicro du Wiki@LAB, qui proposent aussi un déroulé pour la classe : voir [Fiches du Wiki@LAB](../../micropython/parcours/fiches-lab.md).
+Plusieurs de ces pages sont adaptées des fiches I-novmicro du Wiki@LAB, qui proposent aussi un déroulé pour la classe : voir [Pour la classe](../../pour-la-classe/index.md).
 
 ## Voir aussi
 

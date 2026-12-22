@@ -1,6 +1,7 @@
 ---
-title: 'Température'
+title: 'Exemple Temperature : température'
 sidebar_position: 1
+sidebar_label: 'Température'
 description: 'Exemple Temperature de la bibliothèque STeaMi pour Arduino : afficher la température de la carte, quel que soit le capteur qui la mesure.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Température
+# Exemple Temperature : température
 
 Exemple **Temperature** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

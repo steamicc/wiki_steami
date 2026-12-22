@@ -18,4 +18,4 @@ Trois blocs vont toujours ensemble : **effacer l'écran**, les blocs qui dessine
 
 Pour aller plus loin, [Titre, valeur et barre](/docs/software/blocs/explorer/ecran/widgets/titre-valeur-barre) montre les autres façons d'afficher une mesure.
 
-La page [Un thermomètre très lisible](/docs/software/blocs/apprendre/mesurer/thermometre) ajoute une jauge et un message de confort.
+**La suite** : [Mesurer avec les capteurs](/docs/software/blocs/apprendre/mesurer)

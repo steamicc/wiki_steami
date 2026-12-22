@@ -1,6 +1,9 @@
 # Programmes montrés hors de leur rubrique, et pourquoi (voir scripts/classement.mjs).
 # Une ligne : langage id
-arduino installation/bus-interne   # accompagne l'installation de la bibliothèque
+arduino io/clignoter-led           # la LED par ses broches, montrée dans LEDs
+arduino io/lire-boutons            # les boutons par leurs broches, montrés dans Boutons
+micropython activites/demo         # dix fichiers : un projet, montré dans Objets et animations
+arduino activites/demo             # plusieurs fichiers : un projet, montré dans Objets et animations
 arduino io/led                     # variante de la fiche i01-led, montrée dans LEDs
 blocs io/led                       # variante de la fiche i01-led, montrée dans LEDs
 

@@ -1,6 +1,7 @@
 ---
-title: 'Gyroscope'
+title: 'Exemple Gyroscope : gyroscope'
 sidebar_position: 4
+sidebar_label: 'Gyroscope'
 description: 'Exemple Gyroscope de la bibliothèque Arduino STeaMi : lire la vitesse de rotation de la carte autour des trois axes.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Gyroscope
+# Exemple Gyroscope : gyroscope
 
 Exemple **Gyroscope** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

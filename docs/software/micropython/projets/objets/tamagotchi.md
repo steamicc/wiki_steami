@@ -41,3 +41,5 @@ Avec une batterie pleine et l'USB branché, la créature reste donc petite et le
 L'état de charge est lu une seule fois par manche, au début. Le test de fin de partie se fait à la fin de la manche, avec cette valeur. Si la jauge cesse de répondre en cours de route, la lecture lève une erreur `OSError` et le programme s'arrête. La boucle du jeu est placée dans un bloc `try` … `finally` : à la fin de la partie, sur une erreur ou quand le programme est interrompu (Ctrl-C ou **Arrêter**), le buzzer se tait.
 
 **En Arduino** : [Le Tamagotchi de la batterie](/docs/software/arduino/projets/objets/tamagotchi).
+
+**Pour comprendre** : [Lire la charge, la tension et le courant](/docs/software/micropython/explorer/batterie/charge).

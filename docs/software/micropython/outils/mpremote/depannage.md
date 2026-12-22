@@ -168,6 +168,6 @@ Une commande `run` ou `repl` qui reste muette :
 ## Voir aussi
 
 - [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
-- [Premier essai : dépannage](../../demarrer/premier-essai.md#dépannage), pour le bouton **Essayer sur la carte**
+- [Premier essai : dépannage](../essayer-sur-la-carte.md#dépannage), pour le bouton **Essayer sur la carte**
 - [Linux : accès à la carte](../../../preparer/linux-udev.md)
 - [Installer MicroPython](../../demarrer/installation.md)

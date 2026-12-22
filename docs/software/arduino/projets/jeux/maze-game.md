@@ -37,3 +37,5 @@ Le labyrinthe tient dans le plus grand carré qui rentre dans l'écran rond, de 
 **En MicroPython** : [Le labyrinthe à incliner](/docs/software/micropython/projets/jeux/maze-game), avec le même labyrinthe de 11 × 11 cases, le même seuil de 0,3 g et le même score sur 1000 points ; le joueur y avance toutes les 200 ms.
 
 <EssayerExemple id="ism330dl/maze-game" source="sample" />
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/arduino/explorer/mouvement/acceleration).

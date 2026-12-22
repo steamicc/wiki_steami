@@ -39,7 +39,7 @@ const parcours = [
       'Assembler des blocs dans le navigateur sans rien installer, avec simulateur et code Python côte à côte.',
     liens: [
       { titre: 'Premier essai', lien: '/docs/software/blocs/demarrer/premier-essai' },
-      { titre: 'Simulateur', lien: '/docs/software/blocs/outils/simulateur' },
+      { titre: 'Apprendre', lien: '/docs/software/blocs/apprendre' },
     ],
   },
   {
@@ -52,7 +52,7 @@ const parcours = [
       'Écrire en Python et lancer les exemples du wiki directement sur la carte depuis le navigateur.',
     liens: [
       { titre: 'Premier essai', lien: '/docs/software/micropython/demarrer/premier-essai' },
-      { titre: 'Explorer la carte', lien: '/docs/software/micropython/explorer/' },
+      { titre: 'Apprendre', lien: '/docs/software/micropython/apprendre' },
     ],
   },
   {
@@ -64,39 +64,37 @@ const parcours = [
     description: 'Programmer en C++ depuis le wiki, avec Arduino IDE, PlatformIO ou un Codespace.',
     liens: [
       { titre: 'Premier essai', lien: '/docs/software/arduino/demarrer/premier-essai' },
-      { titre: 'Installation', lien: '/docs/software/arduino/demarrer/installation' },
+      { titre: 'Apprendre', lien: '/docs/software/arduino/apprendre' },
     ],
   },
 ];
 
 const usages = [
   {
-    titre: 'Mesurer & afficher',
-    lien: '/docs/software/blocs/explorer/',
-    description: 'Température, distance, boussole, son et graphiques sur l’écran rond.',
+    titre: 'Apprendre à programmer',
+    lien: '/docs/software#apprendre',
+    description: 'Des programmes courts, dans l’ordre : LED, boutons, écran, mesures et montages.',
+    image: '/img/software/micropython/bases/boucles-imbriquees.webp',
+    alt: 'Écran rond de la STeaMi rempli par un damier jaune et bleu, dessiné par une boucle dans une boucle',
+  },
+  {
+    titre: 'Explorer la carte',
+    lien: '/docs/software#explorer',
+    description: 'Température, distance, boussole, son, radio : une page par composant.',
     image: '/img/software/micropython/jumelles/ecran-jauge-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant une jauge d’humidité à 25,1 %',
   },
   {
-    titre: 'Des blocs au code',
-    lien: '/docs/software/blocs/explorer/avance',
-    description: 'Suivre le passage des blocs visuels au code MicroPython.',
-    image: '/img/software/blocs/premier-programme-v1c.webp',
-    alt: 'Écran rond de la STeaMi affichant le titre Bonjour et la température 25,2 °C, produits par le programme en blocs',
+    titre: 'Réaliser un projet',
+    lien: '/docs/software#projets',
+    description: 'Jeux, instruments de mesure, musique et projets à plusieurs cartes.',
+    image: '/img/software/micropython/projets/bougie.webp',
+    alt: 'Écran rond de la STeaMi affichant une bougie allumée, à éteindre en soufflant',
   },
   {
-    titre: 'Communiquer en BLE',
-    lien: '/docs/software/micropython/explorer/radio/programmes',
-    description: 'Échanger des mesures entre cartes ou avec un smartphone.',
-    image: '/img/software/micropython/activites/ble-beacon-v1c.webp',
-    alt: 'Écran rond de la STeaMi pendant l’activité BLE Beacon : la valeur 25,5 au centre et, en bas, le nom de la carte STeaMi-37DE avec Advertising',
-  },
-  {
-    titre: 'Fiches de classe',
-    lien: 'https://wiki.labaixbidouille.com/projets/inovmicro-exao',
-    externe: true,
-    etiquette: 'Wiki@LAB',
-    description: 'Expériences ExAO et séquences pédagogiques prêtes à l’emploi.',
+    titre: 'Préparer une séance',
+    lien: '/docs/software/pour-la-classe',
+    description: 'Fiches pour la classe, activités à plusieurs cartes et préparation du matériel.',
     image: '/img/software/micropython/jumelles/ecran-graphe-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant le graphe de la pression au cours du temps, avec 1016 en titre et BME280 en bas',
   },
@@ -349,8 +347,8 @@ export default function Home() {
         <section className={styles.section} aria-labelledby="que-faire-carte">
           <div className={styles.enteteLigne}>
             <h2 id="que-faire-carte">Que voulez-vous faire avec la carte ?</h2>
-            <Link to="/docs/software/micropython/projets/" className={styles.lienSuite}>
-              Tous les projets <span aria-hidden="true">→</span>
+            <Link to="/docs/software" className={styles.lienSuite}>
+              Toute la programmation <span aria-hidden="true">→</span>
             </Link>
           </div>
           <ul className={styles.grilleUsages}>

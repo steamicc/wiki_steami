@@ -1,12 +1,13 @@
 ---
-title: 'Formes'
+title: 'Exemple drawing_demo.py : formes'
 sidebar_position: 1
+sidebar_label: 'Formes'
 description: 'Exemple drawing_demo.py de la bibliothèque steami_screen de MicroPython : une galerie de formes dessinée avec les fonctions de dessin de Screen.'
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Formes
+# Exemple drawing_demo.py : formes
 
 Exemple `drawing_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

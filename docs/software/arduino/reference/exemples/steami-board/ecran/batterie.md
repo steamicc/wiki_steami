@@ -1,6 +1,7 @@
 ---
-title: "Batterie à l'écran"
+title: "Exemple ScreenBattery : batterie à l'écran"
 sidebar_position: 5
+sidebar_label: "Batterie à l'écran"
 description: 'Exemple ScreenBattery de la bibliothèque STeaMi : afficher la charge de la batterie, sa tension et une barre de remplissage.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Batterie à l'écran
+# Exemple ScreenBattery : batterie à l'écran
 
 Exemple **ScreenBattery** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

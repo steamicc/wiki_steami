@@ -1,6 +1,7 @@
 ---
-title: 'Couleur'
+title: 'Exemple Color : couleur'
 sidebar_position: 4
+sidebar_label: 'Couleur'
 description: 'Exemple Color de la bibliothèque Arduino STeaMi : lire les trois composantes rouge, vert et bleu de la lumière sur les V1a et V1b.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Couleur
+# Exemple Color : couleur
 
 Exemple **Color** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 
