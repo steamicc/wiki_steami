@@ -36,6 +36,13 @@ alt: "Un exemple du wiki en cours d'exécution sur la carte : son code MicroPyth
 lien: '/docs/software/micropython/exemples/',
 },
 {
+titre: 'Bases de Python',
+texte: 'Variables, conditions, boucles, listes et fonctions : 18 programmes courts, chacun avec un défi et sa solution.',
+image: '/img/software/micropython/bases/boucles-imbriquees.webp',
+alt: "L'écran rond rempli par un damier jaune et bleu, dessiné par une boucle dans une boucle",
+lien: '/docs/software/micropython/bases-python/',
+},
+{
 titre: 'Activités',
 texte: 'Les programmes de micropython-steami-sample (jeux, son, Bluetooth, robot) et les fiches pédagogiques du Wiki@LAB.',
 image: '/img/software/micropython/activites/dino-steam-v1c.webp',
