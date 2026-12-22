@@ -43,7 +43,7 @@ Check the connection (making sure the device is not in bootloader mode) or choos
 to select specific port or another interpreter.
 ```
 
-Le port est réglé sur **< Essayer de détecter le port automatiquement >**, et Thonny n'a trouvé aucun port, ou en a trouvé plusieurs (il les nomme alors sous `Likely candidates are`). Choisir le port de la carte dans la liste (voir [Choisir la carte comme interpréteur](./index.md#choisir-la-carte-comme-interpréteur)).
+Le port est réglé sur **< Essayer de détecter le port automatiquement >**, et Thonny n'a trouvé aucun port, ou en a trouvé plusieurs (il les nomme alors sous `Likely candidates are`). Choisir le port de la carte dans la liste (voir [Connecter la carte](./index.md#connecter-la-carte)).
 
 ## Permission denied
 
@@ -122,7 +122,7 @@ while True:
 ModuleNotFoundError: No module named 'steami'
 ```
 
-Le message commence par `ModuleNotFoundError` : le programme a été lancé par le **Python de l'ordinateur**, pas par la carte. La barre d'état, en bas à droite, ne dit pas **MicroPython (générique)**. Cliquer dessus et choisir la carte (voir [Choisir la carte comme interpréteur](./index.md#choisir-la-carte-comme-interpréteur)).
+Le message commence par `ModuleNotFoundError` : le programme a été lancé par le **Python de l'ordinateur**, pas par la carte. La barre d'état, en bas à droite, ne dit pas **MicroPython (générique)**. Cliquer dessus et choisir la carte (voir [Connecter la carte](./index.md#connecter-la-carte)).
 
 ## ImportError: no module named …
 
@@ -172,6 +172,7 @@ La mémoire vive de la carte est pleine : trop de données gardées dans des lis
 
 ## Voir aussi
 
-- [Thonny](./index.md)
-- [Fichiers sur la carte](../../stockage/fichiers.md)
-- [Dépannage de mpremote](../mpremote/depannage.md) : les mêmes causes, vues depuis un terminal
+- [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
+- [Linux : accès à la carte](../../../preparer/linux-udev.md)
+- [Installer MicroPython](../../installation.md)
+- [Mémoire](../../avance/memoire.md) : quand la mémoire de la carte est pleine

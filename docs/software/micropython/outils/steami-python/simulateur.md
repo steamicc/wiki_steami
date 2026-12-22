@@ -1,6 +1,6 @@
 ---
 title: Le simulateur
-sidebar_position: 2
+sidebar_position: 3
 description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac, faire communiquer deux cartes par radio.
 ---
 
@@ -456,16 +456,9 @@ Le courant consommé, que lit la jauge de batterie, suit la LED, l'écran et le 
 
 Dans une fenêtre large, le simulateur est à droite du code, et le dernier bouton de la barre du haut le masque. Dans une fenêtre étroite, il devient le premier onglet du bas.
 
-## En cas de problème
-
-| Message                                                                       | Solution                                                                                               |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| « Impossible de charger le simulateur »                                       | Vérifier la connexion à internet, puis cliquer sur **Réessayer**                                       |
-| « Le simulateur ne peut pas démarrer dans une page intégrée à un autre site » | Ouvrir [python.steami.cc](https://python.steami.cc) dans son propre onglet                             |
-| « Le simulateur n'a pas pu démarrer : recharger la page »                     | Recharger la page ; si le message revient, quitter la navigation privée ou essayer un autre navigateur |
-
 ## Voir aussi
 
 - [Essayer et envoyer sur la carte](./carte.md) : passer du simulateur à la carte.
 - [Les courbes](./courbes.md) : tracer une mesure pendant que le curseur bouge.
+- [Dépannage](./depannage.md#le-simulateur-ne-démarre-pas) : quand le simulateur ne démarre pas.
 - [Le simulateur des blocs](../../../blocs/outils/simulateur.md) : celui de Vittascience.
