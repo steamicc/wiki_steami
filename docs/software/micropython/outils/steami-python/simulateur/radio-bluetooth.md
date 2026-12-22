@@ -150,4 +150,4 @@ Un appareil virtuel est une **extension** : un fichier `extension.mjs`, que chac
 
 L'extension reste ensuite dans le menu, sous **Mes extensions**. Elle s'exécute à part, sans accès aux projets ni à Internet.
 
-Pour écrire la sienne, suivre le [guide des auteurs](https://github.com/steamicc/steami-simulator-extensions/blob/main/docs/interface.md). Pendant l'écriture, **Ouvrir un fichier…** charge l'extension depuis l'ordinateur, et **Recharger** relit le fichier après une modification.
+Pour écrire la sienne, suivre le tutoriel [Créer une extension](https://github.com/steamicc/steami-simulator-extensions/blob/main/docs/creer-une-extension.md), qui part d'un [modèle](https://github.com/steamicc/steami-simulator-extensions/tree/main/modele) prêt à modifier. Le [guide des auteurs](https://github.com/steamicc/steami-simulator-extensions/blob/main/docs/interface.md) décrit ensuite tout ce qu'une extension peut utiliser. Pendant l'écriture, **Ouvrir un fichier…** charge l'extension depuis l'ordinateur, et **Recharger** relit le fichier après une modification.
