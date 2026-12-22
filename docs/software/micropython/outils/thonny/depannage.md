@@ -109,7 +109,7 @@ Thonny a ouvert le port, mais MicroPython ne lui répond pas. Dans l'ordre :
 
 1. cliquer sur **Arrêter** (Ctrl+F2) : Thonny interrompt le programme et redémarre MicroPython ;
 2. appuyer sur le bouton **Reset** de la carte, puis de nouveau sur **Arrêter** ;
-3. vérifier que la carte a MicroPython : une carte qui a reçu un programme Arduino, MakeCode ou un autre firmware ne répond pas. Dans ce cas, [installer MicroPython](../../installation.md) ;
+3. vérifier que la carte a MicroPython : une carte qui a reçu un programme Arduino, MakeCode ou un autre firmware ne répond pas. Dans ce cas, [installer MicroPython](../../demarrer/installation.md) ;
 4. un programme qui intercepte toutes les exceptions (`except:` sans type, dans une boucle) ignore aussi l'interruption. Le corriger pour laisser passer `KeyboardInterrupt` :
 
 ```python
@@ -158,7 +158,7 @@ Le programme utilise une classe ou une fonction que le firmware de la carte ne c
 >>> VERSION
 ```
 
-Si elle est plus ancienne, télécharger les fichiers de la carte sur l'ordinateur, puis [mettre à jour le firmware](../../installation.md). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
+Si elle est plus ancienne, télécharger les fichiers de la carte sur l'ordinateur, puis [mettre à jour le firmware](../../demarrer/installation.md). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
 
 ## MemoryError
 
@@ -166,7 +166,7 @@ Si elle est plus ancienne, télécharger les fichiers de la carte sur l'ordinate
 MemoryError: memory allocation failed, allocating 4096 bytes
 ```
 
-La mémoire vive de la carte est pleine : trop de données gardées dans des listes, ou trop de modules `.py` copiés sur la carte (voir [Essayer une version modifiée d'un pilote](./fichiers.md#essayer-une-version-modifiée-dun-pilote) et [Modules intégrés et mémoire](../../avance/memoire.md)). Cliquer sur **Arrêter** pour repartir d'une mémoire vide, puis alléger le programme.
+La mémoire vive de la carte est pleine : trop de données gardées dans des listes, ou trop de modules `.py` copiés sur la carte (voir [Essayer une version modifiée d'un pilote](./fichiers.md#essayer-une-version-modifiée-dun-pilote) et [Modules intégrés et mémoire](../../explorer/avance/memoire.md)). Cliquer sur **Arrêter** pour repartir d'une mémoire vide, puis alléger le programme.
 
 ## Le programme ne s'affiche pas dans la console
 
@@ -178,5 +178,5 @@ La mémoire vive de la carte est pleine : trop de données gardées dans des lis
 
 - [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
 - [Linux : accès à la carte](../../../preparer/linux-udev.md)
-- [Installer MicroPython](../../installation.md)
-- [Mémoire](../../avance/memoire.md) : quand la mémoire de la carte est pleine
+- [Installer MicroPython](../../demarrer/installation.md)
+- [Mémoire](../../explorer/avance/memoire.md) : quand la mémoire de la carte est pleine

@@ -120,7 +120,7 @@ chore: remove old requirements section
 
 <!-- cspell:ignore activites bibliotheques jacdac -->
 
-Le bouton **Essayer sur la carte** lance un programme MicroPython d'une page sur la carte branchée (voir [Premier essai pas à pas](https://wiki.steami.cc/docs/software/micropython/premier-essai)). Un bloc de code Python d'une page reçoit le bouton s'il est marqué `run` après le nom du langage :
+Le bouton **Essayer sur la carte** lance un programme MicroPython d'une page sur la carte branchée (voir [Premier essai pas à pas](https://wiki.steami.cc/docs/software/micropython/demarrer/premier-essai)). Un bloc de code Python d'une page reçoit le bouton s'il est marqué `run` après le nom du langage :
 
 ````markdown
 ```python run

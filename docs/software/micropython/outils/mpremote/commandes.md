@@ -49,7 +49,7 @@ Dans les commandes de fichiers, **un chemin qui commence par deux-points désign
 | `:lib/`    | le dossier `/flash/lib` de la carte                     |
 | `:`        | le dossier courant de la carte, `/flash` au démarrage   |
 
-La carte range ses fichiers dans `/flash`, un espace d'environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../stockage/fichiers.md)).
+La carte range ses fichiers dans `/flash`, un espace d'environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../explorer/fichiers/flash.md)).
 
 ## La console
 
@@ -281,7 +281,7 @@ mpremote exec "x = 21" eval "x * 2"
 | `mpremote soft-reset` | redémarre MicroPython à chaud : variables effacées, `main.py` non relancé             |
 | `mpremote reset`      | redémarre la carte comme le bouton **Reset** : `boot.py` puis `main.py` sont exécutés |
 
-Ni l'un ni l'autre n'efface les fichiers de la carte. La commande `mpremote bootloader` ne sert pas avec la STeaMi : MicroPython s'installe par le lecteur **STEAMI** (voir [Installer MicroPython](../../installation.md)).
+Ni l'un ni l'autre n'efface les fichiers de la carte. La commande `mpremote bootloader` ne sert pas avec la STeaMi : MicroPython s'installe par le lecteur **STEAMI** (voir [Installer MicroPython](../../demarrer/installation.md)).
 
 ## Choisir la carte
 

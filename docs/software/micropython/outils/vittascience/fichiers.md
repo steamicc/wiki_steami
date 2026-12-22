@@ -123,5 +123,5 @@ Installer MicroPython efface tout `/flash`, `main.py` et fichiers de mesures com
 
 ## Voir aussi
 
-- [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers depuis un programme
-- [Drivers](../../drivers.md) : les pilotes intégrés au firmware
+- [Fichiers de la carte](../../explorer/fichiers/flash.md) : lire et écrire des fichiers depuis un programme
+- [Drivers](../../reference/pilotes.md) : les pilotes intégrés au firmware

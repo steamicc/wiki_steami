@@ -114,7 +114,7 @@ for note in gamme:
 
 Le micro du simulateur entend le buzzer, même quand le son est coupé : une note jouée par le programme fait monter le bruit mesuré.
 
-Pour des mélodies complètes, voir [Buzzer](../../../io/buzzer.md).
+Pour des mélodies complètes, voir [Buzzer](../../../explorer/son/buzzer.md).
 
 ## Tous les curseurs et les gestes
 
@@ -136,14 +136,14 @@ Les curseurs se règlent à tout moment, même pendant que le programme tourne :
 
 Les boutons sous les curseurs jouent un geste complet :
 
-| Bouton                                           | Ce que la carte simulée ressent                                                                      |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| **Retourner**                                    | l'écran passe vers le bas, ou revient vers le haut                                                   |
-| **Brancher l'USB**                               | le câble est branché ou débranché : la batterie charge                                               |
-| **Tourner dans tous les sens**                   | 25 secondes de rotations, pour étalonner la boussole                                                 |
-| **Secouer**                                      | une secousse                                                                                         |
-| **Faire tomber**                                 | une chute libre                                                                                      |
-| **Taper dans les mains**                         | un claquement bref et fort, entendu par le micro                                                     |
-| **P24**, **P25**, **P28** ou **P29 relié à GND** | un doigt ou un fil relie le pad à la masse, jusqu'au clic suivant (voir [Pads](../../../io/pads.md)) |
+| Bouton                                           | Ce que la carte simulée ressent                                                                                        |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Retourner**                                    | l'écran passe vers le bas, ou revient vers le haut                                                                     |
+| **Brancher l'USB**                               | le câble est branché ou débranché : la batterie charge                                                                 |
+| **Tourner dans tous les sens**                   | 25 secondes de rotations, pour étalonner la boussole                                                                   |
+| **Secouer**                                      | une secousse                                                                                                           |
+| **Faire tomber**                                 | une chute libre                                                                                                        |
+| **Taper dans les mains**                         | un claquement bref et fort, entendu par le micro                                                                       |
+| **P24**, **P25**, **P28** ou **P29 relié à GND** | un doigt ou un fil relie le pad à la masse, jusqu'au clic suivant (voir [Pads](../../../explorer/led-boutons/pads.md)) |
 
 Le courant consommé, que lit la jauge de batterie, suit la LED, l'écran et le buzzer. Ce courant, comme le niveau sonore du buzzer et du claquement, est une estimation du simulateur, pas une mesure de la carte.

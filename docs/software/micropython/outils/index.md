@@ -1,6 +1,6 @@
 ---
 title: Éditeurs et outils
-sidebar_position: 12
+sidebar_position: 6
 ---
 
 # Éditeurs et outils
@@ -16,4 +16,4 @@ Quatre outils permettent d'écrire un programme MicroPython et de l'envoyer sur 
 
 Les quatre suivent le même parcours : les « Premiers pas » y font les mêmes étapes, d'un premier programme à un programme qui démarre seul, et chaque catégorie finit par une page de dépannage.
 
-Pour lancer un programme du wiki sur la carte sans rien installer, voir [Premier essai pas à pas](../premier-essai.md). Les exemples de la bibliothèque sont réunis dans [Exemples à essayer](../exemples/index.md).
+Pour lancer un programme du wiki sur la carte sans rien installer, voir [Premier essai pas à pas](../demarrer/premier-essai.md). Les exemples de la bibliothèque sont réunis dans [Exemples à essayer](../reference/exemples/index.md).

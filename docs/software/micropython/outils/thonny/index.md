@@ -54,7 +54,7 @@ sudo usermod -aG dialout $USER
 
 Sans cela, Thonny ne peut pas ouvrir le port (voir [Dépannage](./depannage.md#permission-denied)).
 
-Thonny ne demande rien d'autre : le firmware MicroPython de la carte contient déjà les pilotes des composants et le paquet `steami`. Si la carte n'a pas encore MicroPython, l'installer d'abord (voir [Installer MicroPython](../../installation.md)).
+Thonny ne demande rien d'autre : le firmware MicroPython de la carte contient déjà les pilotes des composants et le paquet `steami`. Si la carte n'a pas encore MicroPython, l'installer d'abord (voir [Installer MicroPython](../../demarrer/installation.md)).
 
 ## Premier lancement
 

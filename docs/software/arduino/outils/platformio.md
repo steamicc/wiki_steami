@@ -71,7 +71,7 @@ Ce fichier décrit la carte : microcontrôleur, mémoire, variante du core STM32
 
 ### src/main.cpp
 
-Les programmes des pages [Capteurs](../capteurs/index.md) et [Écran](../ecran/index.md) fonctionnent tels quels, avec une différence : un fichier `.cpp` doit commencer par `#include <Arduino.h>`, que l'Arduino IDE ajoute en coulisses.
+Les programmes des pages [Explorer la carte](../explorer/index.md) et [Écran](../explorer/ecran/index.md) fonctionnent tels quels, avec une différence : un fichier `.cpp` doit commencer par `#include <Arduino.h>`, que l'Arduino IDE ajoute en coulisses.
 
 ```cpp norun
 #include <Arduino.h>
@@ -152,8 +152,8 @@ Vérifier `monitor_speed = 115200` dans `platformio.ini`. Les messages écrits d
 
 ## Voir aussi
 
-- [Bibliothèques STeaMi](../installation.md) : les drivers de chaque composant et le bus I²C interne.
-- [Capteurs](../capteurs/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
-- [Écran](../ecran/index.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
-- [Développer les drivers](../contribuer.md) : pour modifier la bibliothèque STeaMi elle-même.
+- [Bibliothèques STeaMi](../demarrer/installation.md) : les drivers de chaque composant et le bus I²C interne.
+- [Explorer la carte](../explorer/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
+- [Écran](../explorer/ecran/index.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le driver de l'écran.
+- [Développer les drivers](../reference/contribuer.md) : pour modifier la bibliothèque STeaMi elle-même.
 - [Documentation PlatformIO](https://docs.platformio.org/) : référence de `platformio.ini` et des commandes.

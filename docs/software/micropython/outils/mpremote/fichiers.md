@@ -34,14 +34,14 @@ tree :
 
 Cette carte a reçu la bibliothèque Jacdac, dans `lib/` (la liste de ses dix fichiers est abrégée ici). Une carte qui sort de l'installation de MicroPython contient `boot.py` et un `main.py` vide, à un commentaire près.
 
-La carte range ses fichiers dans `/flash`, environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../stockage/fichiers.md)). Deux noms y ont un rôle particulier :
+La carte range ses fichiers dans `/flash`, environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](../../explorer/fichiers/flash.md)). Deux noms y ont un rôle particulier :
 
 | Fichier   | Rôle                                                                                             |
 | --------- | ------------------------------------------------------------------------------------------------ |
 | `boot.py` | exécuté au démarrage, avant tout ; créé par MicroPython, il prépare la carte. Ne pas le modifier |
 | `main.py` | exécuté ensuite, à chaque démarrage : c'est le programme de la carte                             |
 
-Les modules de la carte, `steami`, `steami_screen` et les pilotes des capteurs, n'occupent pas de place dans `/flash` : ils sont **intégrés au firmware** MicroPython (voir [Drivers](../../drivers.md)). Un programme les importe sans rien installer.
+Les modules de la carte, `steami`, `steami_screen` et les pilotes des capteurs, n'occupent pas de place dans `/flash` : ils sont **intégrés au firmware** MicroPython (voir [Drivers](../../reference/pilotes.md)). Un programme les importe sans rien installer.
 
 ## Un projet en plusieurs fichiers
 
@@ -161,7 +161,7 @@ Pour installer un tel exemple sur la carte, copier `main.py` **et** ses modules 
 
 ### Un exemple Jacdac
 
-Les programmes des pages [Jacdac](../../communication/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
+Les programmes des pages [Jacdac](../../parcours/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
 
 ### Un exemple pour V1a ou V1b
 
@@ -175,11 +175,11 @@ L'en-tête des programmes de micropython-steami-sample donne la version minimale
 mpremote exec "from steami.version import VERSION; print(VERSION)"
 ```
 
-Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un message comme `ImportError: can't import name …` ou `AttributeError: … has no attribute …`. [Mettre à jour le firmware](../../installation.md), après avoir [sauvegardé les fichiers de la carte](#sauvegarder-les-fichiers-de-la-carte), puis relancer l'exemple.
+Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un message comme `ImportError: can't import name …` ou `AttributeError: … has no attribute …`. [Mettre à jour le firmware](../../demarrer/installation.md), après avoir [sauvegardé les fichiers de la carte](#sauvegarder-les-fichiers-de-la-carte), puis relancer l'exemple.
 
 ## Installer une bibliothèque
 
-Deux sortes de bibliothèques de la carte ne sont pas dans le firmware : [`jacdac`](../../communication/jacdac/index.md#installer), et les pilotes des V1a et V1b. `mip` les télécharge sur l'ordinateur, puis copie leurs fichiers dans `/flash/lib` :
+Deux sortes de bibliothèques de la carte ne sont pas dans le firmware : [`jacdac`](../../parcours/jacdac/index.md#installer), et les pilotes des V1a et V1b. `mip` les télécharge sur l'ordinateur, puis copie leurs fichiers dans `/flash/lib` :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
@@ -211,7 +211,7 @@ Installing: /flash/lib/wsen_hids/exceptions.mpy
 Done
 ```
 
-Chacun arrive dans son propre dossier : `/flash/lib/apds9960`, `/flash/lib/wsen_hids` et `/flash/lib/wsen_pads`, avec quatre fichiers `.mpy` précompilés. `mip` prend ceux de la dernière version de la bibliothèque : [mettre à jour le firmware](../../installation.md) d'abord, car un fichier `.mpy` doit venir de la même version que le firmware.
+Chacun arrive dans son propre dossier : `/flash/lib/apds9960`, `/flash/lib/wsen_hids` et `/flash/lib/wsen_pads`, avec quatre fichiers `.mpy` précompilés. `mip` prend ceux de la dernière version de la bibliothèque : [mettre à jour le firmware](../../demarrer/installation.md) d'abord, car un fichier `.mpy` doit venir de la même version que le firmware.
 
 Sans ces pilotes, la bibliothèque `steami` ne s'arrête pas : la console écrit une fois, pour chaque fonction concernée, un message comme celui-ci, et les mesures valent `nan` :
 
@@ -234,7 +234,7 @@ Pour corriger ou étendre un pilote de [micropython-steami-lib](https://github.c
 | 3     | `/flash`                                                           |                                                            |
 | 4     | `/flash/lib`                                                       | **est ignorée** : la version du firmware est trouvée avant |
 
-Une copie dans `/flash/lib` ne sert donc à rien pour un pilote déjà intégré au firmware (voir [Modules intégrés et mémoire](../../avance/memoire.md)).
+Une copie dans `/flash/lib` ne sert donc à rien pour un pilote déjà intégré au firmware (voir [Modules intégrés et mémoire](../../explorer/avance/memoire.md)).
 
 **Sans rien copier**, depuis la racine d'un clone de micropython-steami-lib, monter le dossier du pilote et lancer un de ses exemples :
 
@@ -252,11 +252,11 @@ mpremote cp -r lib/ism330dl/ism330dl :
 
 Pour revenir à la version du firmware, supprimer la copie : `mpremote rm -r :ism330dl`.
 
-Un module `.py` copié ou monté est compilé dans la mémoire vive de la carte à chaque import, alors qu'un module du firmware ne l'est pas. Plusieurs gros pilotes en `.py` peuvent épuiser la mémoire (`MemoryError`) : n'en charger qu'un ou deux à la fois, ou les précompiler en `.mpy` (voir [Modules intégrés et mémoire](../../avance/memoire.md)).
+Un module `.py` copié ou monté est compilé dans la mémoire vive de la carte à chaque import, alors qu'un module du firmware ne l'est pas. Plusieurs gros pilotes en `.py` peuvent épuiser la mémoire (`MemoryError`) : n'en charger qu'un ou deux à la fois, ou les précompiler en `.mpy` (voir [Modules intégrés et mémoire](../../explorer/avance/memoire.md)).
 
 ## Sauvegarder les fichiers de la carte
 
-[Installer MicroPython](../../installation.md) efface tout `/flash`, `main.py` et fichiers de mesures compris. Avant, rapatrier ce qui compte dans le dossier courant de l'ordinateur :
+[Installer MicroPython](../../demarrer/installation.md) efface tout `/flash`, `main.py` et fichiers de mesures compris. Avant, rapatrier ce qui compte dans le dossier courant de l'ordinateur :
 
 ```bash
 mpremote cp :main.py :mesures.csv .
@@ -275,10 +275,10 @@ filesystem     size     used    avail use% mounted on
 <VfsFat>     227840    16896   210944    7 /flash
 ```
 
-`df` donne la place totale, occupée et libre de `/flash`, en octets. Pour la mémoire vive libre pendant un programme, voir [Mémoire](../../avance/memoire.md) : `gc.mem_free()`.
+`df` donne la place totale, occupée et libre de `/flash`, en octets. Pour la mémoire vive libre pendant un programme, voir [Mémoire](../../explorer/avance/memoire.md) : `gc.mem_free()`.
 
 ## Voir aussi
 
 - [Les commandes](./commandes.md) : toutes les commandes de fichiers
-- [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers depuis un programme
-- [Drivers](../../drivers.md) : les pilotes intégrés au firmware
+- [Fichiers de la carte](../../explorer/fichiers/flash.md) : lire et écrire des fichiers depuis un programme
+- [Drivers](../../reference/pilotes.md) : les pilotes intégrés au firmware

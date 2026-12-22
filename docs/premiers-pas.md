@@ -23,7 +23,7 @@ lien: '/docs/premiers-pas#choisir-un-premier-essai',
 {
 titre: 'Lancer le premier programme',
 texte: 'Brancher la carte en USB et afficher la température à l’écran en cinq minutes.',
-lien: '/docs/software/blocs/premier-essai',
+lien: '/docs/software/blocs/demarrer/premier-essai',
 },
 ];
 
@@ -33,7 +33,7 @@ titre: 'Blocs avec Vittascience',
 niveau: 'Débutant · Collège',
 texte:
 'Pour débuter sans rien installer : assembler des blocs dans le navigateur, tester dans le simulateur et voir le code Python à côté.',
-lien: '/docs/software/blocs/premier-essai',
+lien: '/docs/software/blocs/demarrer/premier-essai',
 image: '/blocs/carte__premier-programme.svg',
 alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
 },
@@ -42,7 +42,7 @@ titre: 'MicroPython',
 niveau: 'Intermédiaire · Lycée',
 texte:
 'Pour programmer en Python (lycée, études, projets) : lire un programme et le lancer directement depuis le wiki avec le bouton Essayer sur la carte.',
-lien: '/docs/software/micropython/premier-essai',
+lien: '/docs/software/micropython/demarrer/premier-essai',
 code: codeMicroPython,
 langage: 'python',
 },
@@ -51,7 +51,7 @@ titre: 'Arduino (C++)',
 niveau: 'Avancé · Makers / C++',
 texte:
 'Pour les projets C++ et les makers : téléverser un premier exemple déjà compilé depuis le wiki, puis développer avec Arduino IDE, PlatformIO ou un Codespace.',
-lien: '/docs/software/arduino/premier-essai',
+lien: '/docs/software/arduino/demarrer/premier-essai',
 code: codeArduino,
 langage: 'cpp',
 },
@@ -63,28 +63,28 @@ titre: "Une jauge d'humidité",
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-jauge-v1c.webp',
 alt: "L'écran rond affiche une jauge d'humidité graduée de 0 à 100, à 25,1 %",
-lien: '/docs/software/micropython/ecran/widgets/jauge',
+lien: '/docs/software/micropython/explorer/ecran/widgets/jauge',
 },
 {
 titre: 'Une boussole',
 sousTitre: 'Capteurs',
 image: '/img/software/blocs/boussole-cap-v1c.webp',
 alt: "L'écran rond affiche une rose des vents graduée N, E, S, W et son aiguille",
-lien: '/docs/software/blocs/capteurs/boussole',
+lien: '/docs/software/blocs/explorer/mouvement/boussole',
 },
 {
 titre: 'Un graphe en direct',
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-graphe-v1c.webp',
 alt: "L'écran rond affiche le titre Pression, la dernière valeur et la courbe des mesures",
-lien: '/docs/software/micropython/ecran/widgets/graphe',
+lien: '/docs/software/micropython/explorer/ecran/widgets/graphe',
 },
 {
 titre: 'Des visages',
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-face-gallery-v1c.webp',
 alt: "L'écran rond affiche un visage souriant en gros pixels",
-lien: '/docs/software/micropython/ecran/widgets/visages',
+lien: '/docs/software/micropython/explorer/ecran/widgets/visages',
 },
 ];
 
@@ -118,9 +118,9 @@ Les trois parcours ci-dessous réalisent la même première expérience : lire l
 
 <ParcoursLangages parcours={parcoursEssai} />
 
-- [**Blocs**](./software/blocs/premier-essai.md) : navigateur (`vittascience.steami.cc`), aucune installation. Idéal pour le collège, la découverte et les ateliers.
-- [**MicroPython**](./software/micropython/premier-essai.md) : navigateur (bouton **Essayer sur la carte**), aucune installation. Idéal pour le lycée, l'initiation à Python et l'ExAO.
-- [**Arduino (C++)**](./software/arduino/premier-essai.md) : navigateur, Arduino IDE ou PlatformIO, aucune installation pour le premier essai. Idéal pour les projets avancés, les makers et le C++.
+- [**Blocs**](./software/blocs/demarrer/premier-essai.md) : navigateur (`vittascience.steami.cc`), aucune installation. Idéal pour le collège, la découverte et les ateliers.
+- [**MicroPython**](./software/micropython/demarrer/premier-essai.md) : navigateur (bouton **Essayer sur la carte**), aucune installation. Idéal pour le lycée, l'initiation à Python et l'ExAO.
+- [**Arduino (C++)**](./software/arduino/demarrer/premier-essai.md) : navigateur, Arduino IDE ou PlatformIO, aucune installation pour le premier essai. Idéal pour les projets avancés, les makers et le C++.
 
 ## Essayer sans carte {#essayer-sans-carte}
 
@@ -208,5 +208,5 @@ Une fois le premier programme lancé, voici quelques pistes pour continuer à ex
 <AccueilGalerie photos={photosSuite} />
 
 - [Programmation](./software/index.md) : retrouver tous les guides par capteur, écran, boutons et Bluetooth.
-- [Des blocs au code](./software/blocs/avance.md) : comprendre comment passer des blocs Vittascience au MicroPython.
-- [Activités](./software/micropython/activites/index.md) et [fiches pédagogiques du Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : expériences ExAO, jeux, sonomètre, robot et communication sans fil.
+- [Des blocs au code](./software/blocs/explorer/avance/index.md) : comprendre comment passer des blocs Vittascience au MicroPython.
+- [Réaliser un projet](./software/micropython/projets/index.md) et [fiches pédagogiques du Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : expériences ExAO, jeux, sonomètre, robot et communication sans fil.

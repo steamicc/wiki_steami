@@ -17,7 +17,7 @@ Ce parcours prend un quart d'heure. Il fait faire, dans l'ordre, ce qui sert tou
 
 ## Ce qu'il faut
 
-- Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../installation.md).
+- Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../demarrer/installation.md).
 - Un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)).
 - Thonny installé, et sous Linux l'accès au port série : voir [Installer Thonny](./index.md#installer-thonny).
 - Thonny réglé sur la carte (voir [Connecter la carte](./index.md#connecter-la-carte)) : la barre d'état, en bas à droite, affiche **MicroPython (générique)** et la console se termine par `>>>`.
@@ -50,7 +50,7 @@ True
 22.85
 ```
 
-La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)). `begin()` renvoie `True` quand le capteur répond, `read()` la température en °C.
+La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../explorer/avance/carte.md#afficher-la-carte-détectée)). `begin()` renvoie `True` quand le capteur répond, `read()` la température en °C.
 
 ![La console de Thonny après la lecture du capteur : la ligne [STeaMi] Board V1c, puis True après capteur.begin(), puis 22.85 après capteur.read()](/img/software/thonny/console-temperature.webp)
 
@@ -103,7 +103,7 @@ NameError: name 'prin' isn't defined
 
 ## 3. Mesurer la température, l'humidité et la pression
 
-Le programme suivant est celui du [premier essai](../../premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../capteurs/environnement.md). Le copier dans un nouvel onglet (**Fichier › Nouveau**, Ctrl+N), puis **F5** :
+Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement.md). Le copier dans un nouvel onglet (**Fichier › Nouveau**, Ctrl+N), puis **F5** :
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py title="main.py"
 
@@ -167,7 +167,7 @@ Au démarrage, la carte lance le fichier `main.py` qu'elle contient. Pour instal
 
 L'onglet s'appelle maintenant `[ main.py ]` : les crochets désignent un fichier de la carte. **Ctrl+S** l'enregistre de nouveau sur la carte après une modification.
 
-Appuyer sur le bouton **Reset** de la carte, ou sur **Ctrl+D** dans la console : les mesures défilent sans **F5**. Elles défilent aussi carte débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour les afficher : pour une carte autonome, afficher les mesures sur l'écran (voir [Écran](../../ecran/index.md)).
+Appuyer sur le bouton **Reset** de la carte, ou sur **Ctrl+D** dans la console : les mesures défilent sans **F5**. Elles défilent aussi carte débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour les afficher : pour une carte autonome, afficher les mesures sur l'écran (voir [Écran](../../explorer/ecran/index.md)).
 
 Pour retirer le programme, dans le panneau **Fichiers**, partie **appareil MicroPython**, clic droit sur `main.py`, puis **Supprimer**. À la connexion, Thonny arrête le programme qui tourne : il n'est jamais nécessaire de supprimer `main.py` pour reprendre la main sur la carte.
 
@@ -185,6 +185,6 @@ Pour retirer le programme, dans le panneau **Fichiers**, partie **appareil Micro
 ## Étapes suivantes
 
 - [Fichiers et bibliothèques](./fichiers.md) : un projet en plusieurs fichiers, la bibliothèque Jacdac, un pilote modifié ;
-- [Exemples MicroPython](../../exemples/index.md) : un programme par composant, à copier dans Thonny ;
+- [Exemples MicroPython](../../reference/exemples/index.md) : un programme par composant, à copier dans Thonny ;
 - [Lancer un exemple du wiki](./fichiers.md#lancer-un-exemple-du-wiki) : un exemple avec ses modules d'aide, un exemple Jacdac, un firmware trop ancien ;
 - [Dépannage](./depannage.md) si la carte ne répond pas.

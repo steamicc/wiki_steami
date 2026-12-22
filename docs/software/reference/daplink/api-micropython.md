@@ -44,7 +44,7 @@ print("Config zone :", bridge.has_config_zone())
 
 Les anciens firmwares DAPLink n'ont pas de config zone et se bloquent sur les commandes de configuration. Appeler `has_config_zone()` avant `read_config()`, `write_config()` ou `clear_config()`. Une fois connu, le résultat est gardé en mémoire et le test ne repasse pas sur le bus ; un pont qui ne répond pas (occupé, pas de réponse) donne False et sera testé de nouveau au prochain appel. `SteamiConfig` ne fait pas ce test lui-même.
 
-L'exemple <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/daplink_bridge/examples/bridge_info.py`}><code>bridge_info.py</code></a> de la bibliothèque affiche ce que rapporte le pont : son adresse, WHO_AM_I, l'indicateur d'occupation, le registre d'erreur, la présence de la config zone, puis le texte qu'elle contient (le JSON de `SteamiConfig` sur une carte configurée), avec un point à la place de chaque octet non imprimable. Il ne fait que lire, et ne lit pas la config zone d'un firmware qui ne l'a pas. C'est l'équivalent du croquis Arduino [bridge_info](../../arduino/exemples/daplink-bridge.md#bridge_info).
+L'exemple <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/daplink_bridge/examples/bridge_info.py`}><code>bridge_info.py</code></a> de la bibliothèque affiche ce que rapporte le pont : son adresse, WHO_AM_I, l'indicateur d'occupation, le registre d'erreur, la présence de la config zone, puis le texte qu'elle contient (le JSON de `SteamiConfig` sur une carte configurée), avec un point à la place de chaque octet non imprimable. Il ne fait que lire, et ne lit pas la config zone d'un firmware qui ne l'a pas. C'est l'équivalent du croquis Arduino [bridge_info](../../arduino/reference/exemples/daplink-bridge.md#bridge_info).
 
 ### Lire la version du firmware
 
@@ -168,7 +168,7 @@ Les méthodes `set_*` et `increment_boot_count()` ne modifient que la copie en m
 | `bme` | BME280                                           |
 | `hts` | WSEN-HIDS (ancienne clé, lue pour compatibilité) |
 
-La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom la calibration du capteur d'humidité à l'adresse `0x5F`. Ce capteur est le WSEN-HIDS : aucune carte STeaMi ne porte de HTS221. `steami_config` lit et écrit toujours cette clé sous le nom `hts221`, pour relire les zones déjà écrites. Le driver [`steami`](../../micropython/drivers.md#drivers-disponibles) s'en sert pour le WSEN-HIDS quand la clé `hid` manque ou ne contient que la calibration neutre (gain 1, décalage 0).
+La clé `hts` vient d'anciens outils de calibration, qui rangeaient sous ce nom la calibration du capteur d'humidité à l'adresse `0x5F`. Ce capteur est le WSEN-HIDS : aucune carte STeaMi ne porte de HTS221. `steami_config` lit et écrit toujours cette clé sous le nom `hts221`, pour relire les zones déjà écrites. Le driver [`steami`](../../micropython/reference/pilotes.md#drivers-disponibles) s'en sert pour le WSEN-HIDS quand la clé `hid` manque ou ne contient que la calibration neutre (gain 1, décalage 0).
 
 ### Format JSON de la config zone
 

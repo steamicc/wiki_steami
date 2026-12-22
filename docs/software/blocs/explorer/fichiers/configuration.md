@@ -1,0 +1,30 @@
+---
+title: Zone de configuration
+sidebar_position: 3
+---
+
+# Zone de configuration
+
+La zone de configuration garde les réglages de la carte : son code de révision, son nom et les calibrations des capteurs. Elle se trouve dans le second microcontrôleur de la carte : ni l'installation de MicroPython ni l'effacement des fichiers ne la touchent.
+
+Les blocs de la zone sont dans **Entrées/Sorties › STeaMi**, sauf le dernier, dans **Capteurs › STeaMi** :
+
+| Bloc                                                      | Ce qu'il fait                                                                                                                                                                                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[STeaMi] …**, choix **nom**                             | renvoie le nom écrit dans la zone, ou un texte vide quand la zone n'a pas de nom ou que le DAPLink n'a pas de zone de configuration                                                                               |
+| **[STeaMi] enregistrer le nom …**                         | écrit le nom dans la zone ; le reste de la zone (révision, étalonnages) est gardé                                                                                                                                 |
+| **[Capteur] calibration enregistrée pour le composant …** | vrai si la zone garde un étalonnage pour ce composant : LIS2MDL (boussole et magnétomètre), ISM330DL (accéléromètre), IMP34DT05 (microphone), ou température du BME280, du WSEN-HIDS ou du WSEN-PADS ; faux sinon |
+
+## Lire la configuration
+
+Ce programme écrit dans la console le nom de la carte, puis, pour la boussole, l'accéléromètre et le microphone, si un étalonnage est enregistré. Il ne modifie rien :
+
+<Blocs sample="stockage/lire-configuration" alt="Programme en blocs : au démarrage, écrire dans la console Nom : suivi du nom de la carte STeaMi, puis Boussole :, Accéléromètre : et Micro : suivis de calibration enregistrée pour le LIS2MDL, l'ISM330DL et l'IMP34DT05" />
+
+Sur une carte sans nom ni étalonnage, la console affiche un nom vide et `False` trois fois. **calibration enregistrée** dit seulement si la zone garde un étalonnage : les blocs des capteurs l'appliquent d'eux-mêmes (voir [Une calibration appliquée sans rien faire](./calibrations.md#une-calibration-appliquée-sans-rien-faire)).
+
+## Modifier la configuration
+
+**[STeaMi] enregistrer le nom** écrit dans la zone de la puce DAPLink : le nom reste après un redémarrage, une mise à jour du programme et une réinstallation de MicroPython. L'écriture efface puis réécrit toute la zone et dure environ une seconde : le bloc se place au démarrage, jamais dans une boucle. Sans zone de configuration (ancien firmware DAPLink), le bloc arrête le programme avec une erreur : voir [Interface USB (DAPLink)](../../../reference/daplink/index.md) pour la mise à jour. Dans le simulateur, le bloc n'écrit rien sur une vraie carte.
+
+Les blocs d'étalonnage de la boussole et du magnétomètre écrivent aussi dans la zone, avec le choix **enregistrer dans la carte** (voir [Boussole](../mouvement/boussole.md#enregistrer-la-calibration)). Les autres réglages, comme le code de révision, se modifient en MicroPython : voir [Modifier la configuration](../../../micropython/explorer/fichiers/configuration.md#modifier-la-configuration).

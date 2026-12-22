@@ -62,7 +62,7 @@ while True:
 
 **Envoyer une valeur** ajoute un nom au message : avec le nom `temperature`, le message `21` arrive comme `radio.send_value('temperature', 21)` l'enverrait. La croix retire la carte radio.
 
-Les programmes de la page [Messages radio](../../../communication/radio-bluetooth/messages-radio.md) s'essaient de la même façon.
+Les programmes de la page [Messages radio](../../../explorer/radio/messages-radio.md) s'essaient de la même façon.
 
 ### Avec un deuxième onglet
 
@@ -106,7 +106,7 @@ while True:
 
 La distance se règle de 0,1 à 10 m ; elle est de 1 m au départ. La force du signal est une estimation : environ −75 dBm à 1 m, sans obstacle ni message perdu. Sur de vraies cartes, elle varie sans cesse, et un seuil réglé dans le simulateur est à ajuster.
 
-Pour essayer deux programmes différents, un émetteur et un récepteur par exemple, ouvrir un projet dans chaque fenêtre. Les programmes de la page [Annonces et proximité](../../../communication/radio-bluetooth/annonces-radio.md) s'essaient de la même façon.
+Pour essayer deux programmes différents, un émetteur et un récepteur par exemple, ouvrir un projet dans chaque fenêtre. Les programmes de la page [Annonces et proximité](../../../explorer/radio/annonces-radio.md) s'essaient de la même façon.
 
 Deux onglets peuvent aussi ouvrir une **connexion Bluetooth**, comme les exemples <LienSample id="activites/ble-steami-talk-central" /> et <LienSample id="activites/ble-steami-talk-peripheral" />. Le bloc écrit alors « connectée » sous le nom de l'autre carte.
 
@@ -122,7 +122,7 @@ Certains programmes écoutent un appareil du commerce. Le simulateur a un thermo
 
 ![Le simulateur : l'écran de la carte trace la température du thermomètre ATC_, montée de 21 à 30 °C ; dessous, le bloc Appareils voisins montre le Thermomètre Xiaomi avec sa distance, son nom et les curseurs Température, Humidité et Pile](/img/software/steami-python/simulateur-xiaomi.webp)
 
-Le vrai thermomètre demande une préparation avant de parler à la carte : voir [Relevé de thermomètres Xiaomi](../../../activites/bluetooth.md#ble-thermometer-scanner).
+Le vrai thermomètre demande une préparation avant de parler à la carte : voir [Relevé de thermomètres Xiaomi](../../../explorer/radio/programmes.md#ble-thermometer-scanner).
 
 ## Connecter un téléphone
 
@@ -138,7 +138,7 @@ Un programme peut transformer la carte en appareil Bluetooth, auquel un téléph
 
 Le téléphone ne montre que ce que la carte propose. Avec l'exemple [Liaison avec un téléphone](https://python.steami.cc/?exemple=communication/ble-telephone), il reçoit des textes et peut en envoyer, à droite sur l'image.
 
-Avec un vrai téléphone, il faut une application de test Bluetooth : voir [Communiquer avec un téléphone](../../../communication/radio-bluetooth/telephone.md).
+Avec un vrai téléphone, il faut une application de test Bluetooth : voir [Communiquer avec un téléphone](../../../explorer/radio/telephone.md).
 
 ## Ajouter l'appareil d'un enseignant
 

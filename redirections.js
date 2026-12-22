@@ -4,16 +4,28 @@
 // redirection recopie l'ancre (#…) et la chaîne de requête (?…) vers la cible.
 // Vérifié par scripts/redirections.test.mjs et scripts/redirections-build.test.mjs.
 
+// Le 2026-12-22, les dossiers de docs/software sont passés au rangement par intention
+// (Démarrer, Apprendre, Explorer la carte, Réaliser un projet, Suivre un parcours) :
+// l'ancienne et la nouvelle adresse de chaque page sont dans redirections-dossiers.json.
+const dossiers = require('./redirections-dossiers.json');
+
 /** @type {{ from: string, to: string }[]} */
 module.exports = [
+  ...Object.entries(dossiers).map(([from, to]) => ({ from, to })),
   // Premier essai pas à pas : même place des deux côtés.
   {
     from: '/docs/software/arduino/exemples/premier-essai',
-    to: '/docs/software/arduino/premier-essai',
+    to: '/docs/software/arduino/demarrer/premier-essai',
   },
   // Installer le logiciel de la carte.
-  { from: '/docs/software/micropython/install', to: '/docs/software/micropython/installation' },
-  { from: '/docs/software/arduino/bibliotheques', to: '/docs/software/arduino/installation' },
+  {
+    from: '/docs/software/micropython/install',
+    to: '/docs/software/micropython/demarrer/installation',
+  },
+  {
+    from: '/docs/software/arduino/bibliotheques',
+    to: '/docs/software/arduino/demarrer/installation',
+  },
   // Outils, rangés sous outils/ des deux côtés.
   { from: '/docs/software/micropython/thonny', to: '/docs/software/micropython/outils/thonny' },
   { from: '/docs/software/micropython/mpremote', to: '/docs/software/micropython/outils/mpremote' },
@@ -32,22 +44,22 @@ module.exports = [
   // Essayer le code sur la carte, fondu dans Premier essai pas à pas.
   {
     from: '/docs/software/micropython/essayer',
-    to: '/docs/software/micropython/premier-essai',
+    to: '/docs/software/micropython/demarrer/premier-essai',
   },
   // LED séparées du servomoteur : les programmes LED sont dans Entrées et sorties,
   // le balayage du servomoteur a sa propre page (l'ancre #pwm-servo-sweep est
   // recopiée : un renvoi vers la page Servomoteur l'attend dans chaque io).
   {
     from: '/docs/software/arduino/activites/led-et-servomoteur',
-    to: '/docs/software/arduino/io',
+    to: '/docs/software/arduino/explorer/led-boutons',
   },
   {
     from: '/docs/software/micropython/activites/led-et-servomoteur',
-    to: '/docs/software/micropython/io',
+    to: '/docs/software/micropython/explorer/led-boutons',
   },
   {
     from: '/docs/software/blocs/activites/led-et-servomoteur',
-    to: '/docs/software/blocs/io',
+    to: '/docs/software/blocs/explorer/led-boutons',
   },
   // Brochage détaillé : le brochage de chaque composant est sur sa page Composants principaux.
   {
@@ -77,14 +89,14 @@ module.exports = [
   // Bluetooth Low Energy renommé et découpé en sous-pages Radio et Bluetooth.
   {
     from: '/docs/software/micropython/communication/bluetooth',
-    to: '/docs/software/micropython/communication/radio-bluetooth',
+    to: '/docs/software/micropython/explorer/radio',
   },
   {
     from: '/docs/software/arduino/communication/bluetooth',
-    to: '/docs/software/arduino/communication/radio-bluetooth',
+    to: '/docs/software/arduino/explorer/radio',
   },
   {
     from: '/docs/software/blocs/communication/bluetooth',
-    to: '/docs/software/blocs/communication/radio-bluetooth',
+    to: '/docs/software/blocs/explorer/radio',
   },
 ];

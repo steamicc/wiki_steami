@@ -57,7 +57,7 @@ Corriger avant de continuer.
 
 ## 2. Lancer le programme sur la carte
 
-Brancher la carte, fermer Thonny et mpremote s'ils sont ouverts, puis cliquer sur **Téléverser**. Choisir **STeaMi CMSIS-DAP** dans la fenêtre du navigateur. Si la carte n'a pas MicroPython, ou une version ancienne, le site propose de l'installer ; l'installation efface les fichiers de la carte (voir [Installation](../../../blocs/installation.md)).
+Brancher la carte, fermer Thonny et mpremote s'ils sont ouverts, puis cliquer sur **Téléverser**. Choisir **STeaMi CMSIS-DAP** dans la fenêtre du navigateur. Si la carte n'a pas MicroPython, ou une version ancienne, le site propose de l'installer ; l'installation efface les fichiers de la carte (voir [Installation](../../../blocs/demarrer/installation.md)).
 
 La console affiche « Programme python envoyé avec succès dans la carte ! », puis les lignes du programme.
 
@@ -67,7 +67,7 @@ Pour parler à la carte dans sa console, cliquer sur **REPL**, en bas à droite 
 
 ## 3. Mesurer la température, l'humidité et la pression
 
-Le programme suivant est celui du [premier essai](../../premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../capteurs/environnement.md). L'ouvrir dans Vittascience, puis démarrer le simulateur ou cliquer sur **Téléverser** :
+Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement.md). L'ouvrir dans Vittascience, puis démarrer le simulateur ou cliquer sur **Téléverser** :
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py title="main.py"
 
@@ -104,7 +104,7 @@ Les valeurs d'une même ligne donnent chacune leur courbe. Dans des `print()` s�
 
 ## 5. Installer le programme pour qu'il démarre seul
 
-Il n'y a rien de plus à faire : le programme téléversé est dans le `main.py` de la carte, qui le lance à chaque démarrage. Appuyer sur le bouton **Reset** de la carte pour le vérifier. Il tourne aussi carte débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour afficher ses mesures : pour une carte autonome, les afficher sur l'écran (voir [Écran](../../ecran/index.md)).
+Il n'y a rien de plus à faire : le programme téléversé est dans le `main.py` de la carte, qui le lance à chaque démarrage. Appuyer sur le bouton **Reset** de la carte pour le vérifier. Il tourne aussi carte débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour afficher ses mesures : pour une carte autonome, les afficher sur l'écran (voir [Écran](../../explorer/ecran/index.md)).
 
 Pour que la carte ne lance plus rien au démarrage, cliquer sur **Fichiers**, sous la console, sélectionner `main.py`, puis cliquer sur **Supprimer**.
 
@@ -126,5 +126,5 @@ Le programme n'est gardé que dans la page et sur la carte. **Recharger ou ferme
 
 - [Fichiers et bibliothèques](./fichiers.md) : rouvrir un projet, copier des modules et des données sur la carte ;
 - [Blocs, mixte et code](../../../blocs/outils/modes.md) : passer d'une forme à l'autre ;
-- [Exemples MicroPython](../../exemples/index.md) : un programme par composant, à ouvrir dans Vittascience ;
+- [Exemples MicroPython](../../reference/exemples/index.md) : un programme par composant, à ouvrir dans Vittascience ;
 - [Dépannage](./depannage.md) si la carte ou le simulateur ne répond pas.

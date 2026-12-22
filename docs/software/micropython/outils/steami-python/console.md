@@ -89,4 +89,4 @@ Les erreurs les plus courantes :
 ## Voir aussi
 
 - [Les courbes](./courbes.md) : tracer les nombres de la console.
-- [Mémoire](../../avance/memoire.md) : quand la mémoire de la carte est pleine.
+- [Mémoire](../../explorer/avance/memoire.md) : quand la mémoire de la carte est pleine.

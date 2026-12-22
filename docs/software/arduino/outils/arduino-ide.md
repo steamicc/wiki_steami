@@ -113,5 +113,5 @@ sudo usermod -aG dialout $USER
 
 ## Étapes suivantes
 
-- [Premiers programmes](../premiers-programmes.md) : LEDs, boutons et buzzer, sans bibliothèque.
-- [Bibliothèques STeaMi](../installation.md) : installer la bibliothèque STeaMi, qui contient les drivers des capteurs.
+- [Premiers programmes](../apprendre/premiers-programmes.md) : LEDs, boutons et buzzer, sans bibliothèque.
+- [Bibliothèques STeaMi](../demarrer/installation.md) : installer la bibliothèque STeaMi, qui contient les drivers des capteurs.
