@@ -13,6 +13,10 @@ import TOCInline from '@theme/TOCInline';
 
 Les messages de l'éditeur sont en français et disent quoi faire. Cette page donne la cause et les autres pistes. Les erreurs d'un programme sont dans [Comprendre une erreur](./console.md#comprendre-une-erreur).
 
+Quand la carte ne répond pas, suivre d'abord ce schéma ; les sections suivantes détaillent chaque cas :
+
+[![Quatre questions dans l'ordre. Le navigateur est-il Chrome ou Edge ? Non : ouvrir la page dans Chrome ou Edge, en attendant, le simulateur marche partout. La carte est-elle dans la fenêtre du navigateur ? Non : changer de câble, un lecteur STEAMI doit apparaître. Un message dit-il que la carte est déjà utilisée ? Oui : fermer Thonny et mpremote, déconnecter les autres onglets. Un message dit-il que l'accès est refusé ? Oui : sous Linux, installer la règle udev. Sinon, appuyer sur Reset puis cliquer sur Essayer : l'éditeur propose d'installer MicroPython s'il manque.](/img/diagrams/steami-python-carte.svg)](pathname:///img/diagrams/steami-python-carte.svg)
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Les boutons de la carte sont grisés

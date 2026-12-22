@@ -13,6 +13,10 @@ import TOCInline from '@theme/TOCInline';
 
 Les messages de Thonny sont en anglais, même avec l'interface en français. Chercher le début du message dans cette page.
 
+Quand la carte ne répond pas, suivre d'abord ce schéma ; les sections suivantes détaillent chaque cas :
+
+[![Quatre questions dans l'ordre. La carte est-elle dans la liste Port des options ? Non : changer de câble, un lecteur STEAMI doit apparaître, puis rouvrir les options. Le message contient-il Permission denied ? Oui : sous Linux, s'ajouter au groupe dialout et rouvrir la session. Le message contient-il Could not exclusively lock port ? Oui : un autre outil tient la carte, le fermer ou le déconnecter. Le message contient-il No such file or directory ? Oui : le port a changé, choisir le nouveau dans les options. Sinon, cliquer sur Arrêter, appuyer sur Reset et recommencer, puis installer MicroPython s'il manque.](/img/diagrams/thonny-carte.svg)](pathname:///img/diagrams/thonny-carte.svg)
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## La carte n'apparaît pas dans la liste des ports
