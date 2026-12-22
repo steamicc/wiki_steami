@@ -1,7 +1,7 @@
 ---
 title: Le simulateur
 sidebar_position: 2
-description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac.
+description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac, faire communiquer deux cartes par radio.
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -313,6 +313,50 @@ Le simulateur branche les modules que le programme crée : deux d'un même type 
 
 Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../communication/jacdac/index.md#module-absent)). Il est rebranché au lancement suivant. `identify()` fait clignoter la ligne du module dans le bloc.
 
+## Faire communiquer deux cartes
+
+Chaque onglet de l'éditeur est une carte, et les cartes des onglets d'un même navigateur s'entendent par radio. Avec ce programme, chaque carte annonce sa température et affiche celle de la carte la plus proche :
+
+```python run
+from time import sleep_ms
+from steami import Radio, Screen, Temperature
+
+ecran = Screen()
+ecran.begin()
+capteur = Temperature()
+capteur.begin()
+radio = Radio()
+radio.listen()
+
+while True:
+    radio.advertise(value=round(capteur.read()))
+    ecran.clear()
+    ecran.title("Voisine")
+    voisines = radio.devices("STeaMi-")
+    if voisines:
+        nom = voisines[0]
+        signal = radio.rssi(nom)
+        print("signal:", signal)
+        ecran.value(radio.value(nom), unit="C")
+        ecran.subtitle(nom, str(signal) + " dBm")
+    else:
+        ecran.subtitle("Personne")
+    ecran.show()
+    sleep_ms(300)
+```
+
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. L'écran affiche « Personne », et le bloc **Cartes voisines** indique qu'aucune autre carte n'émet.
+2. Ouvrir [python.steami.cc](https://python.steami.cc) dans une deuxième fenêtre du même navigateur, à côté de la première. Le même projet s'y ouvre, en lecture seule : cela suffit pour l'essayer. Cliquer sur **Essayer**.
+3. Dans la deuxième fenêtre, faire glisser **Température** : le nombre change sur l'écran de la première.
+4. Dans le bloc **Cartes voisines**, faire glisser **Distance de STeaMi-…** : plus la carte est loin, plus la force du signal, en dBm, diminue. La distance est la même dans les deux fenêtres.
+5. Arrêter le programme de la deuxième fenêtre : au bout de quelques secondes, la première affiche de nouveau « Personne ».
+
+![Les simulateurs de deux onglets côte à côte, à 0,5 m l'un de l'autre : l'écran de gauche affiche 28 C, la température réglée à droite, et celui de droite 22 C, celle de gauche ; chacun affiche le nom de l'autre carte et −63 dBm](/img/software/steami-python/simulateur-voisines.webp)
+
+La distance se règle de 0,1 à 10 m ; elle est de 1 m au départ. La force du signal est une estimation : environ −75 dBm à 1 m, sans obstacle ni message perdu. Sur de vraies cartes, elle varie sans cesse, et un seuil réglé dans le simulateur est à ajuster.
+
+Pour essayer deux programmes différents, un émetteur et un récepteur par exemple, ouvrir un projet dans chaque fenêtre. Les programmes des pages [Messages radio](../../communication/radio-bluetooth/messages-radio.md) et [Annonces et proximité](../../communication/radio-bluetooth/annonces-radio.md) s'essaient de la même façon.
+
 ## Passer sur la carte
 
 Le même programme tourne sur la carte, sans rien changer :
@@ -348,7 +392,7 @@ En [mode Présentation](./index.md#montrer-la-carte-sur-lécran), le simulateur 
 
 | Fonction                                                                          | Dans le simulateur                                                                     |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Radio, Bluetooth                                                                  | pas encore simulés                                                                     |
+| Connexions Bluetooth, téléphone                                                   | pas encore simulés ; les messages radio et les annonces le sont                        |
 | Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                 |
 | Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                             |
 | UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                      |
@@ -361,7 +405,7 @@ En [mode Présentation](./index.md#montrer-la-carte-sur-lécran), le simulateur 
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 
-![Un programme qui utilise la radio, arrêté dans le simulateur : le message « Ligne 3 : la radio n'existe pas dans le simulateur. Le programme est juste, mais il lui faut une vraie carte », avec les boutons Voir la ligne 3 de main.py et Essayer sur la carte](/img/software/steami-python/simulateur-absent.webp)
+![Un programme qui utilise le module dht, arrêté dans le simulateur : le message « Ligne 1 : le module dht n'existe pas dans le simulateur. Le programme est juste, mais il lui faut une vraie carte », avec les boutons Voir la ligne 1 de main.py et Essayer sur la carte](/img/software/steami-python/simulateur-absent.webp)
 
 **Essayer sur la carte** lance alors le même programme sur la carte branchée.
 
