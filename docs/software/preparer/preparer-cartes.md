@@ -55,7 +55,7 @@ Le projet ouvert dans l'éditeur n'est pas touché : le lien **Retour à l'édit
 
 Entre deux cartes, le bouton **Déconnecter** libère la carte sans la débrancher, par exemple pour l'utiliser avec mpremote ou dans un autre onglet. Son résultat reste dans le récapitulatif, et **Connecter une carte** continue la série. Le bouton n'apparaît que si une carte est connectée et qu'aucune préparation n'est en cours.
 
-Le compteur du récapitulatif donne le nombre de cartes et de cartes prêtes. Une carte qui demande une intervention est marquée dans la colonne **Résultat** (voir [Cas particuliers](#cas-particuliers)), et la série continue avec la suivante. Si cette colonne n'est pas visible, faire défiler le tableau vers la droite.
+Le compteur du récapitulatif donne le nombre de cartes et de cartes prêtes. Une carte qui demande une intervention est marquée dans la colonne **Résultat** (voir [Cas particuliers](#cas-particuliers)), et la série continue avec la suivante.
 
 ![Récapitulatif d'une série de trois cartes : une « prête », dont MicroPython et le code de révision ont été installés, une « prête (carte V1a ou V1b sans code de révision) », dont les pilotes ont été installés, et une « à mettre de côté : DapLink-EasyFlash (FUS 1.1.0 trop ancien) » ; compteur « 3 cartes · 2 prêtes »](/img/software/preparer-cartes-04-serie.webp)
 
