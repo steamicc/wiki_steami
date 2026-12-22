@@ -62,7 +62,7 @@ Le simulateur branche aussi les modules du kit Jacdac A de KittenBot que le prog
 
 **Dossier** : <LienSample id="communication/jacdac-curseur" />.
 
-1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. En tête du panneau, le bloc **Modules Jacdac** montre les deux modules du programme : **Slider** et **RGB Ring**, avec le dessin de ses 8 LED.
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. Sous la carte dessinée, le bloc **Modules Jacdac** montre les deux modules du programme : **Slider** et **RGB Ring**, avec le dessin de ses 8 LED.
 2. Faire glisser **Slider : position** : l'anneau passe du noir au bleu. Il reste sombre, car l'anneau démarre vers 10 % de luminosité, comme le vrai module.
 3. Cliquer sur **Débrancher**, sous **Slider** : l'anneau s'éteint, car `is_connected()` renvoie `False`. **Brancher** remet le curseur.
 
@@ -102,15 +102,15 @@ for seconde in range(10):
 print("fini")
 ```
 
-1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. Sous la carte dessinée, le bloc **Fichier du disque USB** donne le nom du fichier, `SERRE.CSV`, sa taille et ses dernières lignes.
-2. Pendant le relevé, monter le curseur **Température** : les lignes suivantes changent.
-3. Quand la console affiche `fini`, cliquer sur **Télécharger** pour enregistrer le fichier sur l'ordinateur, puis l'ouvrir dans un tableur.
+1. Ouvrir le programme dans STeaMi Python et cliquer sur **Essayer**. L'onglet **Stockage** apparaît sous la carte dessinée. L'ouvrir : le bloc **Fichier du disque USB** donne le nom du fichier, `SERRE.CSV`, sa taille et ses dernières lignes.
+2. Pendant le relevé, dans l'onglet **Capteurs**, monter le curseur **Température** : les lignes suivantes changent.
+3. Quand la console affiche `fini`, revenir à **Stockage** et cliquer sur **Télécharger** pour enregistrer le fichier sur l'ordinateur, puis l'ouvrir dans un tableur.
 4. Relancer le programme : les nouvelles lignes s'ajoutent après les premières, comme sur la carte. **Effacer** vide le fichier.
 
-![Les blocs Fichier du disque USB et Zone de configuration après le relevé : SERRE.CSV, 91 octets, ses dernières lignes de 3;21.5 à 9;24.5, les boutons Télécharger et Effacer, puis la zone de configuration, qui contient le code de révision 131](/img/software/steami-python/simulateur-stockage.webp)
+![L'onglet Stockage, avec les blocs Fichier du disque USB et Zone de configuration après le relevé : SERRE.CSV, 91 octets, ses dernières lignes de 3;21.5 à 9;24.5, les boutons Télécharger et Effacer, puis la zone de configuration, qui contient le code de révision 131](/img/software/steami-python/simulateur-stockage.webp)
 
-Ces blocs apparaissent dès que le programme utilise le fichier ou la zone de configuration. **Télécharger** et **Effacer** restent grisés tant que le fichier est vide.
+L'onglet **Stockage** apparaît dès qu'un programme a écrit dans le fichier ou dans la zone de configuration. **Télécharger** et **Effacer** restent grisés tant que le fichier est vide.
 
 Le bloc **Zone de configuration** montre le contenu de la zone, en lecture seule. Au départ, elle contient `{"rev":131}`, comme une carte V1c préparée (voir [Zone de configuration](../../../explorer/fichiers/configuration.md)). Un programme qui y enregistre une calibration, par exemple, le modifie.
 
-Le fichier et la zone restent d'un programme à l'autre, jusqu'au rechargement de la page. Sur la carte, ils restent même après un redémarrage, et le lecteur **STEAMI** ne montre les nouvelles lignes qu'une fois la carte débranchée et rebranchée.
+Le fichier, la zone et leur onglet restent d'un programme à l'autre, jusqu'au rechargement de la page. Sur la carte, ils restent même après un redémarrage, et le lecteur **STEAMI** ne montre les nouvelles lignes qu'une fois la carte débranchée et rebranchée.
