@@ -31,11 +31,12 @@ Sur cette page :
 
 ## Quand choisir STeaMi Python
 
-| Outil                            | Pour qui, pour quoi                                                                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **STeaMi Python**                | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte           |
-| [Thonny](../thonny/index.md)     | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code |
-| [mpremote](../mpremote/index.md) | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                         |
+| Outil                                    | Pour qui, pour quoi                                                                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **STeaMi Python**                        | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte                        |
+| [Thonny](../thonny/index.md)             | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code              |
+| [mpremote](../mpremote/index.md)         | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                                      |
+| [Vittascience](../vittascience/index.md) | passer des blocs au texte et inversement : le même programme dans les deux formes, rien à installer, simulateur ; Chrome ou Edge pour parler à la carte |
 
 STeaMi Python convient pour commencer : il ne demande ni installation ni compte, et le simulateur remplace la carte tant qu'elle n'est pas là. Tout se fait dans la même page, du premier programme à la courbe de mesures. Un projet se partage par un lien, et le mode **Présentation** l'agrandit pour la classe.
 
@@ -140,6 +141,6 @@ L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateu
 ## Voir aussi
 
 - [Premiers pas](./premiers-pas.md), pour commencer
-- [Thonny](../thonny/index.md) et [mpremote](../mpremote/index.md), les deux autres façons de programmer la carte en MicroPython
+- [Thonny](../thonny/index.md), [mpremote](../mpremote/index.md) et [Vittascience](../vittascience/index.md), les autres façons de programmer la carte en MicroPython
 - [Premier essai pas à pas](../../premier-essai.md) : lancer un programme depuis une page du wiki
 - [Préparer une série de cartes](../../../preparer/preparer-cartes.md) : mettre à niveau les cartes d'une classe avec cet éditeur

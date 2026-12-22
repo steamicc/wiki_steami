@@ -24,11 +24,12 @@ Sur cette page :
 
 ## Quand choisir Thonny
 
-| Outil                                      | Pour qui, pour quoi                                                                                                                        |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [STeaMi Python](../steami-python/index.md) | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte           |
-| **Thonny**                                 | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code |
-| [mpremote](../mpremote/index.md)           | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                         |
+| Outil                                      | Pour qui, pour quoi                                                                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [STeaMi Python](../steami-python/index.md) | débuter, en classe, essayer sans carte : rien à installer, simulateur, exemples, courbes ; Chrome ou Edge pour parler à la carte                        |
+| **Thonny**                                 | un éditeur installé sur l'ordinateur, qui marche hors ligne et avec tout navigateur, la console et les fichiers de la carte à côté du code              |
+| [mpremote](../mpremote/index.md)           | travailler dans son propre éditeur de code (VS Code, Vim…) et lancer d'une commande dans un terminal ; automatiser                                      |
+| [Vittascience](../vittascience/index.md)   | passer des blocs au texte et inversement : le même programme dans les deux formes, rien à installer, simulateur ; Chrome ou Edge pour parler à la carte |
 
 Thonny convient quand STeaMi Python n'est pas utilisable : navigateur sans WebUSB (Firefox, Safari), salle sans accès à Internet, ou besoin de voir et de copier les fichiers de la carte. Il convient aussi pour passer ensuite à Python sur l'ordinateur : c'est le même éditeur, réglé sur un autre interpréteur.
 
@@ -128,6 +129,6 @@ Thonny ne propose pas son débogueur pas à pas avec MicroPython : les commandes
 ## Voir aussi
 
 - [Premiers pas](./premiers-pas.md), pour commencer
-- [STeaMi Python](../steami-python/index.md) et [mpremote](../mpremote/index.md), les deux autres façons de programmer la carte en MicroPython
+- [STeaMi Python](../steami-python/index.md), [mpremote](../mpremote/index.md) et [Vittascience](../vittascience/index.md), les autres façons de programmer la carte en MicroPython
 - [Documentation de Thonny](https://github.com/thonny/thonny/wiki), en anglais
 - La fiche [Découverte de Thonny](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/t03-decouverte-thonny) du wiki du Lab Aix Bidouille

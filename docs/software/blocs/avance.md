@@ -75,7 +75,7 @@ Le bloc **si … alors … sinon** devient `if …:` suivi des lignes à exécut
 
 En mode code, le texte se modifie à la main. Le site traduit alors le code en blocs : il y parvient pour le code qu'il sait produire, mais pas pour tout le Python. Une ligne sans bloc équivalent devient un bloc **Code non traduit**, qui garde la ligne telle quelle.
 
-Le bouton **Ouvrir dans Vittascience** des pages MicroPython du wiki ouvre leur programme sur ce site, traduit de la même façon : voir [Ouvrir dans Vittascience](../micropython/outils/vittascience.md#tester-sur-vittascience).
+Le bouton **Ouvrir dans Vittascience** des pages MicroPython du wiki ouvre leur programme sur ce site, traduit de la même façon : voir [Ouvrir dans Vittascience](../micropython/outils/vittascience/index.md#tester-sur-vittascience).
 
 ## Aller plus loin en MicroPython
 
