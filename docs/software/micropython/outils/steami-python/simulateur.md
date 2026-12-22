@@ -1,7 +1,7 @@
 ---
 title: Le simulateur
 sidebar_position: 3
-description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac, faire communiquer deux cartes par radio.
+description: Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python, pas à pas - régler un capteur, tracer une courbe, utiliser les boutons, voir leur signal, trouver une erreur, brancher sur le connecteur, garder des mesures dans un fichier, brancher des modules Jacdac, faire communiquer deux cartes par radio, ajouter un thermomètre Bluetooth.
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -409,6 +409,32 @@ Pour essayer deux programmes différents, un émetteur et un récepteur par exem
 
 Deux onglets peuvent aussi ouvrir une **connexion Bluetooth**, comme les exemples <LienSample id="activites/ble-steami-talk-central" /> et <LienSample id="activites/ble-steami-talk-peripheral" />. Le bloc écrit alors « connectée » sous le nom de l'autre carte.
 
+## Ajouter un thermomètre Bluetooth
+
+Certains programmes écoutent un appareil du commerce. Le simulateur a un thermomètre Xiaomi virtuel, qui annonce ses mesures en Bluetooth comme le vrai.
+
+1. Ouvrir l'exemple [Relevé de thermomètres Xiaomi](https://python.steami.cc/?exemple=activites/ble-thermometer-scanner) : son aperçu suffit, sans créer de projet.
+2. Dans le bloc **Appareils voisins**, cliquer sur **+ Ajouter**, puis sur **Thermomètre Xiaomi**. Le menu met en premier l'appareil utile au programme.
+3. Cliquer sur **Essayer**. Au bout de quelques secondes, l'écran affiche la température du thermomètre.
+4. Faire glisser **Température** dans le bloc du thermomètre : la courbe suit. Le thermomètre annonce ses mesures toutes les 2,5 secondes : le changement n'est pas immédiat.
+5. Ajouter un second thermomètre. Le **Nom** de chacun, `ATC_` et la fin de son adresse, dit lequel on règle.
+
+![Le simulateur : l'écran de la carte trace la température du thermomètre ATC_, montée de 21 à 30 °C ; dessous, le bloc Appareils voisins montre le Thermomètre Xiaomi avec sa distance, son nom et les curseurs Température, Humidité et Pile](/img/software/steami-python/simulateur-xiaomi.webp)
+
+Le vrai thermomètre demande une préparation avant de parler à la carte : voir [Relevé de thermomètres Xiaomi](../../activites/bluetooth.md#ble-thermometer-scanner).
+
+## Ajouter l'appareil d'un enseignant
+
+Un appareil virtuel est une **extension** : un fichier `extension.mjs`, que chacun peut écrire en JavaScript et partager. Pour en ajouter une :
+
+1. Dans le bloc **Appareils voisins**, cliquer sur **+ Ajouter**, puis sur **Ajouter par une adresse…**
+2. Coller l'adresse du dépôt donnée par l'enseignant, puis cliquer sur **Ajouter**. Les dépôts publics de GitHub, GitLab, Codeberg et de la forge des communs numériques éducatifs (`forge.apps.education.fr`) sont acceptés.
+3. L'appareil apparaît avec la mention **Extension personnelle** et l'adresse d'où il vient. **Mettre à jour** charge sa dernière version.
+
+L'extension reste ensuite dans le menu, sous **Mes extensions**. Elle s'exécute à part, sans accès aux projets ni à Internet.
+
+Pour écrire la sienne, suivre le [guide des auteurs](https://github.com/steamicc/steami-simulator-extensions/blob/main/docs/interface.md). Pendant l'écriture, **Ouvrir un fichier…** charge l'extension depuis l'ordinateur, et **Recharger** relit le fichier après une modification.
+
 ## Passer sur la carte
 
 Le même programme tourne sur la carte, sans rien changer :
@@ -442,18 +468,18 @@ En [mode Présentation](./index.md#montrer-la-carte-sur-lécran), le simulateur 
 
 ## Ce qui n'est pas simulé
 
-| Fonction                                                                          | Dans le simulateur                                                                     |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Téléphone et appareils Bluetooth du commerce, appairage                           | pas encore simulés ; la radio et les connexions entre cartes le sont                   |
-| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                 |
-| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                             |
-| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                      |
-| Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                            |
-| `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                            |
-| Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                     |
-| Son                                                                               | le programme continue, sans bruit ; la console le signale une fois ; le micro l'entend |
-| Lumière, couleur, geste                                                           | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md))  |
-| Fichiers écrits par le programme                                                  | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet      |
+| Fonction                                                                          | Dans le simulateur                                                                          |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Téléphone, appairage Bluetooth                                                    | pas encore simulés ; la radio, les connexions entre cartes et le thermomètre Xiaomi le sont |
+| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                      |
+| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                  |
+| UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                           |
+| Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                 |
+| `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                 |
+| Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                          |
+| Son                                                                               | le programme continue, sans bruit ; la console le signale une fois ; le micro l'entend      |
+| Lumière, couleur, geste                                                           | absents, comme sur la carte V1c (voir [Révisions](../../../../hardware/revisions.md))       |
+| Fichiers écrits par le programme                                                  | gardés jusqu'à la fin de l'essai ; le suivant repart des seuls fichiers du projet           |
 
 Quand le programme utilise une fonction qui n'est pas simulée, il s'arrête, et la console indique la ligne :
 

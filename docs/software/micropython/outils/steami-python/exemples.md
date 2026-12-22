@@ -6,7 +6,11 @@ description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'es
 
 # Les exemples
 
-L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) : LED et boutons, écran, capteurs, jeux, radio, modules Jacdac, fiches pour la classe. Le groupe **Pour commencer** rassemble les plus simples.
+L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) : LED et boutons, écran, capteurs, jeux, radio, modules Jacdac, fiches pour la classe. Trois groupes aident à choisir :
+
+- **Pour commencer** rassemble les plus simples ;
+- **Bases de Python** montre une notion par programme : variables, conditions, boucles, listes, fonctions. Le wiki les explique, avec un défi pour chacun (voir [Bases de Python](../../bases-python/index.md)) ;
+- **Petits projets** propose des jeux, des mesures et des animations sans montage (voir [Petits projets](../../petits-projets/index.md)).
 
 ## Chercher et essayer
 
@@ -33,7 +37,7 @@ L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 
 Le simulateur ne connaît pas encore tous les composants : quand un exemple utilise une fonction qui n'est pas simulée, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé).
 
-Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)).
+Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)). Ceux qui écoutent un thermomètre Xiaomi s'essaient avec un [thermomètre virtuel](./simulateur.md#ajouter-un-thermomètre-bluetooth).
 
 Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur.md#brancher-des-modules-jacdac)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
 
@@ -46,4 +50,5 @@ L'adresse d'un exemple peut aussi se donner à une classe : elle a la forme `htt
 ## Voir aussi
 
 - [Exemples à essayer](../../exemples/index.md) : les exemples de la bibliothèque, expliqués dans le wiki.
+- [Bases de Python](../../bases-python/index.md) et [Petits projets](../../petits-projets/index.md) : des programmes courts, avec un défi et sa solution.
 - [Activités](../../activites/index.md) : des programmes plus complets.
