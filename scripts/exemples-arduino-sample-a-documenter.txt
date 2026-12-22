@@ -45,3 +45,4 @@ inovmicro/i14-minuteur
 inovmicro/i15-collecte-donnees
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
+io/roi-de-la-montagne
