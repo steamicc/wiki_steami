@@ -18,6 +18,38 @@ Les blocs de **Entrées/Sorties › Broches** lisent et écrivent les broches du
 
 **état de la broche numérique …** vaut 1 ou 0 selon la tension sur la broche. Pour un bouton branché entre la broche et GND, **lire l'état de la broche … avec résistance de tirage** (P0 à P7, dans **Entrées/Sorties › STeaMi**) tire la broche vers le haut : elle vaut 1 au repos et 0 quand le bouton est appuyé. **lire l'impulsion (μs) de l'état … sur la broche …** mesure la durée d'une impulsion.
 
+## Donner un nom à une broche
+
+Quand un programme utilise une broche à plusieurs endroits, la ranger dans une variable au démarrage : le nom dit à quoi elle sert, et le numéro n'est écrit qu'une fois. Ces blocs sont dans **Entrées/Sorties › STeaMi**, groupe **Broches** :
+
+| Bloc                                                   | Ce qu'il fait                                                           |
+| ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| **affecter à** `led` **la valeur broche P0 en sortie** | range la broche dans la variable `led` ; à placer dans **Au démarrage** |
+| **allumer la broche …**, **éteindre la broche …**      | met la sortie à 1 ou à 0                                                |
+| **mettre la broche … à …**                             | met la sortie à la valeur donnée, 0 ou 1                                |
+| **niveau de la broche …**                              | donne l'état de la broche, 0 ou 1                                       |
+
+Exemple : une LED branchée sur P0, en série avec une résistance de 220 ohms, vers GND, clignote.
+
+<img src="/img/software/blocs/io-broche-nommee.webp" alt="Programme en blocs : au démarrage, affecter à led la valeur broche P0 en sortie ; répéter indéfiniment, allumer la broche led, attendre 500 millisecondes, éteindre la broche led, attendre 500 millisecondes" width="420" />
+
+Le même programme en MicroPython, à ouvrir en blocs avec **Ouvrir dans Vittascience** :
+
+```python run
+from machine import Pin
+import utime
+
+led = Pin('P0', Pin.OUT)
+
+while True:
+    led.on()
+    utime.sleep_ms(500)
+    led.off()
+    utime.sleep_ms(500)
+```
+
+Pour une entrée, choisir un autre mode à la place de **sortie** dans le bloc **broche**, puis lire **niveau de la broche**.
+
 ## Entrée analogique
 
 **lire la broche analogique …** donne une valeur de 0 à 4095, et **convertir … sur 12 bits en tension** la change en volts (le choix **16** bits sert aux valeurs de 0 à 65535) :
