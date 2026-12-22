@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 L'onglet **Analyseur logique**, sous le code, montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes.
 
-Sans carte, il observe les boutons A et B du [simulateur](./simulateur.md#voir-le-signal-dun-bouton) : de quoi apprendre à lire et à mesurer un signal. Les autres broches demandent la vraie carte.
+Sans carte, il observe les boutons A et B du [simulateur](./simulateur/observer.md#voir-le-signal-dun-bouton) : de quoi apprendre à lire et à mesurer un signal. Les autres broches demandent la vraie carte.
 
 Il lit des niveaux logiques, pas des tensions : il dit 0 ou 1, jamais 1,7 V.
 

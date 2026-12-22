@@ -92,7 +92,7 @@ Une valeur invalide (groupe hors `0..255`, message de plus de 128 octets) lève 
 
 ## Suite du parcours
 
-- Essayer ces programmes sans carte, avec une carte radio virtuelle ou entre deux onglets : [le simulateur de STeaMi Python](../../outils/steami-python/simulateur.md#faire-communiquer-deux-cartes).
+- Essayer ces programmes sans carte, avec une carte radio virtuelle ou entre deux onglets : [le simulateur de STeaMi Python](../../outils/steami-python/simulateur/radio-bluetooth.md#faire-communiquer-deux-cartes).
 - Observer en direct ce qui circule dans l'air : [Écouteur radio](./ecouteur-radio.md).
 - Diffuser une mesure en continu et mesurer la proximité (RSSI) : [Annonces et proximité](./annonces-radio.md).
 - Exemple de la bibliothèque (compteur `ping` au bouton A) : [`radio_messages.py`](/docs/software/micropython/exemples/steami-board/carte/radio-messages).

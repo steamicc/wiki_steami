@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Essayer et envoyer sur la carte
 
-Cette page concerne la vraie carte. Pour lancer un programme sans elle, voir [Le simulateur](./simulateur.md).
+Cette page concerne la vraie carte. Pour lancer un programme sans elle, voir [Le simulateur](./simulateur/index.md).
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 

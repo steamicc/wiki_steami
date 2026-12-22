@@ -16,7 +16,7 @@ Les pages de cette catégorie :
 
 1. [Premiers pas](./premiers-pas.md) : un premier programme dans le simulateur puis sur la carte, une mesure des capteurs, une courbe, puis un programme qui démarre seul ;
 2. [Projets et fichiers](./projets.md) : créer, enregistrer, rouvrir et partager un projet ;
-3. [Le simulateur](./simulateur.md) : lancer un programme sans carte ;
+3. [Le simulateur](./simulateur/index.md) : lancer un programme sans carte, régler les capteurs, brancher un montage, essayer la radio et le Bluetooth ;
 4. [Essayer et envoyer sur la carte](./carte.md) : connecter la carte, lancer un programme, l'enregistrer sur la carte, installer une bibliothèque ;
 5. [Les exemples](./exemples.md) : chercher un programme prêt à lancer et partir de lui ;
 6. [Aide et référence](./aide.md) : écrire avec les noms proposés par l'éditeur, trouver une fonction et l'insérer ;
@@ -50,7 +50,7 @@ Si la carte n'a pas encore MicroPython, l'éditeur propose de l'installer au pre
 
 ## Connecter la carte
 
-La carte n'est pas nécessaire pour commencer : le [simulateur](./simulateur.md) lance déjà les programmes. Pour parler à la vraie carte :
+La carte n'est pas nécessaire pour commencer : le [simulateur](./simulateur/index.md) lance déjà les programmes. Pour parler à la vraie carte :
 
 1. brancher la carte avec un câble USB qui transporte les données ;
 2. fermer tout autre outil qui utilise la carte : Thonny, mpremote, un autre onglet. Un seul programme à la fois peut lui parler ;
@@ -69,7 +69,7 @@ Passer la souris sur une icône affiche son nom.
 | --- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | **Nom du projet**                                              | cliquer dessus pour renommer le projet ; la coche indique que le projet est enregistré dans le navigateur                                          |
 | 2   | **Nouveau**, **Ouvrir**, **Enregistrer**, **Partager le lien** | gérer les projets, dans cet ordre de gauche à droite : voir [Projets et fichiers](./projets.md)                                                    |
-| 3   | **Simulateur / Carte**                                         | choisir où **Essayer** lance le programme : voir [Simulateur ou carte](./simulateur.md#simulateur-ou-carte)                                        |
+| 3   | **Simulateur / Carte**                                         | choisir où **Essayer** lance le programme : voir [Simulateur ou carte](./simulateur/vers-la-carte.md#simulateur-ou-carte)                          |
 | 4   | **Essayer**, puis **Arrêter** (le carré)                       | lancer le programme, l'arrêter                                                                                                                     |
 | 5   | **Envoyer**                                                    | enregistrer le programme sur la carte : voir [Essayer et envoyer](./carte.md)                                                                      |
 | 6   | **État de la carte**                                           | carte non connectée, carte connectée, programme en cours… ; cliquer dessus pour [connecter ou déconnecter la carte](./carte.md#connecter-la-carte) |
@@ -83,7 +83,7 @@ Passer la souris sur une icône affiche son nom.
 | 14  | **Console**, **Courbes**, **Analyseur logique**                | lire la [sortie du programme](./console.md), [la tracer](./courbes.md), [observer les broches](./analyseur.md)                                     |
 | 15  | **Agrandir le panneau du bas**                                 | donner toute la place à la console, aux courbes ou à l'analyseur                                                                                   |
 | 16  | **Ligne de commande**                                          | taper une [commande Python](./console.md#taper-une-commande) pour la carte                                                                         |
-| 17  | **Simulateur**                                                 | la [carte simulée](./simulateur.md), ses boutons et les réglages de ses capteurs                                                                   |
+| 17  | **Simulateur**                                                 | la [carte simulée](./simulateur/index.md), ses boutons et les réglages de ses capteurs                                                             |
 
 Les messages de l'éditeur (programme terminé, fichier envoyé, carte à mettre à jour) s'affichent sous le code ou sous la barre du haut.
 
@@ -116,7 +116,7 @@ Dans ce mode, le code garde au moins 55 % de la largeur, et la console montre au
 
 ### Montrer la carte sur l'écran
 
-La classe voit l'écran projeté, pas la carte posée sur le bureau. En mode Présentation, quand une carte est connectée et que **Carte** est choisi, **Essayer** et **Envoyer** lancent le programme sur la carte et, en même temps, dans le [simulateur](./simulateur.md), légendé « Simulateur : le même programme, piloté ici ». **Arrêter** arrête les deux.
+La classe voit l'écran projeté, pas la carte posée sur le bureau. En mode Présentation, quand une carte est connectée et que **Carte** est choisi, **Essayer** et **Envoyer** lancent le programme sur la carte et, en même temps, dans le [simulateur](./simulateur/index.md), légendé « Simulateur : le même programme, piloté ici ». **Arrêter** arrête les deux.
 
 Le simulateur ne lit pas les capteurs de la carte : pour montrer à la classe ce que fait le programme, régler ses curseurs et appuyer sur ses boutons à la main. La console montre la sortie de la carte.
 
@@ -134,7 +134,7 @@ Tab sert au code, et à accepter le nom proposé : pour sortir de la zone de cod
 
 L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateurs de la même famille connaissent. Dans un autre navigateur, l'état de la carte, en haut à droite, le signale, et les boutons de la carte sont grisés. Il reste possible :
 
-- d'écrire un programme, de le lancer dans le [simulateur](./simulateur.md), de l'enregistrer dans un fichier et de le partager ;
+- d'écrire un programme, de le lancer dans le [simulateur](./simulateur/index.md), de l'enregistrer dans un fichier et de le partager ;
 - de télécharger le firmware MicroPython avec **Télécharger le firmware**, pour l'installer en le copiant sur le lecteur **STEAMI** (voir [Installation du firmware](../../installation.md)) ;
 - de lancer le fichier enregistré avec [Thonny](../thonny/index.md) ou [mpremote](../mpremote/index.md).
 

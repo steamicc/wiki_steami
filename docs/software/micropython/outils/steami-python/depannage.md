@@ -61,7 +61,7 @@ La rebrancher, puis recommencer l'action. Pendant un envoi, le fichier interromp
 
 ## Une fonction n'existe pas dans le simulateur
 
-Le programme est juste, mais il lui faut une vraie carte. La brancher, puis cliquer sur **Essayer sur la carte** (voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé)).
+Le programme est juste, mais il lui faut une vraie carte. La brancher, puis cliquer sur **Essayer sur la carte** (voir [Ce qui n'est pas simulé](./simulateur/vers-la-carte.md#ce-qui-nest-pas-simulé)).
 
 ## Le simulateur ne démarre pas
 
