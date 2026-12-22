@@ -1,8 +1,10 @@
 ---
 title: Console et erreurs
 sidebar_position: 7
-description: Lire la sortie d'un programme, taper des commandes MicroPython et comprendre une erreur dans l'éditeur STeaMi Python.
+description: Lire la sortie d'un programme, taper des commandes MicroPython, repérer une erreur pendant la frappe et la comprendre au lancement dans l'éditeur STeaMi Python.
 ---
+
+<!-- cspell:ignore pritn -->
 
 import TOCInline from '@theme/TOCInline';
 
@@ -34,11 +36,37 @@ Les boutons **Ctrl-C** et **Ctrl-D** font la même chose à la souris.
 
 Après un essai, les variables du programme sont encore en mémoire : une fois le programme arrêté, taper leur nom donne leur dernière valeur.
 
+## Repérer une erreur avant de lancer
+
+L'éditeur relit le programme pendant la frappe. Il souligne la première erreur trouvée, avec une marque dans la marge et un bouton en bas à droite du code. Deux couleurs disent si le programme peut démarrer.
+
+**En rouge**, une erreur d'écriture : le programme ne peut pas démarrer.
+
+![Une parenthèse jamais fermée à la ligne 8 : un triangle rouge dans la marge, la ligne soulignée en rouge, le message « Cette parenthèse n'est jamais fermée. » et le bouton Erreur ligne 8](/img/software/steami-python/erreur-ecriture.webp)
+
+**En orange**, un nom que rien ne crée dans le programme : il peut démarrer, mais s'arrêtera en arrivant à cette ligne.
+
+![pritn écrit à la place de print à la ligne 8 : un rond orange avec un point d'interrogation dans la marge, le message « Nom inconnu : pritn. Peut-être print ? » et le bouton Nom inconnu ligne 8](/img/software/steami-python/erreur-nom.webp)
+
+Pour lire le message, placer le curseur sur la ligne, passer la souris dessus, ou cliquer sur le bouton en bas à droite. Il propose souvent la correction :
+
+| Message                                                                         | À faire                                                                          |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| « Il manque : à la fin de cette ligne. »                                        | ajouter les deux-points après `if`, `for`, `while` ou `def`                      |
+| « Pour comparer, écrire == (deux signes égal). »                                | remplacer `=` par `==` dans la condition                                         |
+| « Décaler cette ligne de quatre espaces… »                                      | appuyer sur Tab au début de la ligne                                             |
+| « Nom inconnu : sleep. Il manque peut-être un import : from time import sleep » | ajouter cette ligne en haut du programme                                         |
+| « Nom inconnu : … Le créer avant de s'en servir… »                              | créer la variable plus haut, ou mettre le mot entre guillemets si c'est un texte |
+
+La marque apparaît environ une demi-seconde après la frappe, un peu plus tard si la ligne est encore en cours d'écriture. Une seule erreur est signalée à la fois, les rouges d'abord : la corriger fait apparaître la suivante. **Essayer** et **Envoyer** restent possibles.
+
+L'éditeur ne voit pas tout. Un nom faux après un point, comme `led.onn()`, n'est pas signalé, ni les noms d'un fichier qui contient `import *`. L'erreur apparaît alors dans la console, au lancement.
+
 ## Comprendre une erreur
 
-Quand un programme s'arrête sur une erreur, la carte envoie un message en anglais. L'éditeur l'explique en français au-dessus, avec ce qu'il faut vérifier :
+Quand un programme s'arrête sur une erreur, la carte ou le simulateur envoie un message en anglais. L'éditeur l'explique en français au-dessus, avec ce qu'il faut vérifier :
 
-![Une erreur expliquée : sur fond rouge, « Nom inconnu : temp », le conseil de vérifier l'orthographe et le bouton Voir la ligne 8 de main.py ; dessous, le message d'origine NameError ; au-dessus, la ligne 8 du code est surlignée](/img/software/steami-python/erreur.webp)
+![Une erreur expliquée : sur fond rouge, « Nom inconnu : temp », le conseil de vérifier l'orthographe et le bouton Voir la ligne 8 de main.py ; dessous, le message d'origine NameError ; au-dessus, la ligne 8 du code est surlignée, et le nom temp marqué en orange](/img/software/steami-python/erreur.webp)
 
 **Voir la ligne …** ouvre le bon fichier et surligne la ligne. Dans cet exemple, le programme range la température dans `t`, puis l'affiche sous le nom `temp`, qui n'existe pas.
 

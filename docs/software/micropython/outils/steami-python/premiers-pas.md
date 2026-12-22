@@ -52,9 +52,9 @@ Fini
 
 Le programme a tourné sur la carte dessinée à droite, dans la page.
 
-Une erreur s'affiche dans la même console, expliquée en français. Remplacer `print` par `prin` à la ligne 4, puis cliquer de nouveau sur **Essayer** : l'éditeur annonce un nom inconnu, et le bouton **Voir la ligne 4 de main.py** y mène (voir [Comprendre une erreur](./console.md#comprendre-une-erreur)).
+L'éditeur aide à trouver une erreur. Remplacer `print` par `prin` à la ligne 4 : le nom est souligné en orange, et le message « Nom inconnu : prin. Peut-être print ? » s'affiche. Cliquer quand même sur **Essayer** : le programme s'arrête à cette ligne, la console explique l'erreur en français, et le bouton **Voir la ligne 4 de main.py** y mène (voir [Repérer une erreur avant de lancer](./console.md#repérer-une-erreur-avant-de-lancer)).
 
-![La même fenêtre avec prin à la ligne 4 : la console affiche Nom inconnu : prin, le conseil de vérifier l'orthographe et le bouton Voir la ligne 4 de main.py ; la ligne 4 est surlignée en rouge dans le code](/img/software/steami-python/premiers-pas-erreur.webp)
+![La même fenêtre avec prin à la ligne 4 : le mot est marqué en orange dans le code, avec le bouton Nom inconnu ligne 4 ; la console affiche Nom inconnu : prin, Peut-être print ? et le bouton Voir la ligne 4 de main.py](/img/software/steami-python/premiers-pas-erreur.webp)
 
 Corriger avant de continuer.
 

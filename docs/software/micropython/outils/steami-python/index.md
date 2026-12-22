@@ -126,7 +126,7 @@ Au premier essai, le simulateur met quelques secondes à se charger : la carte t
 
 L'éditeur colore le Python, garde le décalage d'une ligne à la suivante et numérote les lignes. Tab décale une ligne de quatre espaces, Maj+Tab la ramène. Ctrl+Z annule la dernière modification ; chaque fichier a son propre historique.
 
-Pendant la frappe, l'éditeur [propose les noms](./aide.md) des fonctions et les explique.
+Pendant la frappe, l'éditeur [propose les noms](./aide.md) des fonctions et les explique. Il souligne aussi les [erreurs](./console.md#repérer-une-erreur-avant-de-lancer) : en rouge ce qui empêche le programme de démarrer, en orange un nom inconnu.
 
 Tab sert au code, et à accepter le nom proposé : pour sortir de la zone de code au clavier, appuyer sur Échap, puis sur Tab.
 
