@@ -31,9 +31,9 @@ L'aperçu prévient quand un exemple ne se lance pas comme les autres :
 | Ce programme modifie la carte de façon durable     | Lire ce qui sera modifié avant de cliquer sur **Lancer quand même**                                                                            |
 | Essai direct impossible : fichiers trop volumineux | L'essayer dans le simulateur ; ou, pour la carte, l'ouvrir dans un nouveau projet, puis cliquer sur [Envoyer](./carte.md#envoyer-sur-la-carte) |
 
-Le simulateur ne connaît pas encore tous les composants : quand un exemple ouvre une connexion Bluetooth, par exemple, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé).
+Le simulateur ne connaît pas encore tous les composants : quand un exemple utilise une fonction qui n'est pas simulée, la console le dit et propose **Essayer sur la carte**. Voir [Ce qui n'est pas simulé](./simulateur.md#ce-qui-nest-pas-simulé).
 
-Les exemples de radio s'essaient avec un deuxième onglet, qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)).
+Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur.md#faire-communiquer-deux-cartes)).
 
 Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur.md#brancher-des-modules-jacdac)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
 
