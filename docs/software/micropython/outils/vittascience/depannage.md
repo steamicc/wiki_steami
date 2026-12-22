@@ -33,7 +33,7 @@ Appuyer sur le bouton **Reset** de la carte, puis téléverser de nouveau. Si la
 
 ## Le programme a disparu
 
-Le site n'enregistre pas le programme : un rechargement de la page l'efface. S'il a été téléversé, il est encore sur la carte : cliquer sur **Fichiers**, sous la console, puis ouvrir `main.py` d'un double clic. Ensuite, l'enregistrer sur l'ordinateur à chaque étape importante (voir [Enregistrer et rouvrir un projet](./fichiers.md#enregistrer-et-rouvrir-un-projet)).
+Le site n'enregistre pas le programme : un rechargement de la page l'efface. S'il a été téléversé, il est encore sur la carte : cliquer sur **Fichiers**, sous la console, puis ouvrir `main.py` d'un double clic. Ensuite, l'enregistrer sur l'ordinateur à chaque étape importante (voir [Enregistrer et rouvrir un projet](./fichiers/index.md#enregistrer-et-rouvrir-un-projet)).
 
 ## Le programme précédent de la carte a été remplacé
 
@@ -41,7 +41,7 @@ Le site n'enregistre pas le programme : un rechargement de la page l'efface. S'i
 
 ## `ImportError: no module named …`
 
-- Un module du projet : l'importer sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)). Dans le simulateur, un tel module n'existe pas.
+- Un module du projet : l'importer sur la carte (voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/vittascience/fichiers/projet)). Dans le simulateur, un tel module n'existe pas.
 - Un module de l'ordinateur, comme `numpy` : il n'existe pas sur la carte.
 - Un nom que le firmware de la carte ne connaît pas encore : mettre à jour MicroPython.
 

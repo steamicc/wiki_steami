@@ -26,7 +26,7 @@ La console écrit `Proximity sensor: VL53L1X`, puis deux fois par seconde une ja
 
 `Proximity` utilise le même VL53L1X que `Distance`, avec le même pilote partagé, sur les trois releases. `read()` renvoie 255 moins la distance en millimètres, et 0 à 255 mm et au-delà : la valeur augmente quand la main s'approche. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas. `value * GAUGE_WIDTH // 255` donne le nombre de `#` de la jauge.
 
-`is_near()` refait une mesure et vaut `True` sous 100 mm ; `is_near(50)` change ce seuil. Voir aussi [Mesurer la proximité](../../../../explorer/distance.md#mesurer-la-proximité).
+`is_near()` refait une mesure et vaut `True` sous 100 mm ; `is_near(50)` change ce seuil. Voir aussi [Mesurer la proximité](/docs/software/micropython/explorer/distance/proximite).
 
 ## En Arduino
 

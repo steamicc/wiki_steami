@@ -16,11 +16,11 @@ La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropytho
 - **Comment ça marche** : les fonctions du pilote qu'il appelle et ce qu'elles montrent du composant ;
 - un bouton pour le lancer sur la carte depuis la page.
 
-Il n'y a rien à installer à la main : les pilotes sont déjà dans le firmware MicroPython de la carte, et le code affiché vient de la version de la bibliothèque gelée dans le firmware que le wiki propose d'installer. Les pages se lisent aussi sans carte.
+Il n'y a rien à installer à la main : les pilotes sont déjà dans le firmware MicroPython de la carte, sauf ceux des capteurs propres aux V1a et V1b, que le bouton installe la première fois, et le code affiché vient de la version de la bibliothèque gelée dans le firmware que le wiki propose d'installer. Les pages se lisent aussi sans carte.
 
 ## Essayer un exemple
 
-Pour un premier essai, le guide [Premier essai pas à pas](../../demarrer/premier-essai.md) montre chaque étape en images, et la page [Premier essai pas à pas](../../demarrer/premier-essai.md) décrit le bouton en détail. En résumé, avec **Chrome** ou **Edge** sur un ordinateur :
+Pour un premier essai, le guide [Premier essai pas à pas](../../demarrer/premier-essai.md) montre chaque étape en images et décrit le bouton en détail. En résumé, avec **Chrome** ou **Edge** sur un ordinateur :
 
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données (certains câbles ne servent qu'à la charge).
 2. Fermer Thonny ou `mpremote` s'ils sont ouverts : ils occupent la carte.
@@ -83,15 +83,17 @@ Quelques exemples écrivent ou effacent une mémoire de la carte qui survit au r
 
 Ces exemples gardent le bouton, mais le clic ouvre d'abord un encart qui dit ce qui sera modifié. L'exemple n'est lancé qu'après **Lancer quand même** ; **Annuler** l'abandonne sans rien envoyer à la carte. Avant de lancer un exemple qui touche la zone de configuration, noter ce qu'affiche `show_config.py` (page [STEAMI_CONFIG](./steami-config/index.md)), pour pouvoir réécrire les valeurs ensuite.
 
-| Page                                      | Exemples                                                                                                                                      | Ce qui est modifié                                                                                                                               |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [STEAMI_CONFIG](./steami-config/index.md) | `calibrate_accelerometer.py`, `calibrate_microphone.py`, `calibrate_temperature.py`                                                           | zone de configuration : une calibration y est enregistrée                                                                                        |
-| [STEAMI_CONFIG](./steami-config/index.md) | `boot_counter.py`                                                                                                                             | zone de configuration : le compteur de démarrages y est réécrit                                                                                  |
-| [STEAMI_CONFIG](./steami-config/index.md) | `populate_demo_config.py`, `erase_config.py`                                                                                                  | zone de configuration : remplacée par des valeurs de démonstration, ou effacée, après un appui sur le bouton A                                   |
-| [DAPLINK_FLASH](./daplink-flash.md)       | `erase_flash.py`                                                                                                                              | flash externe effacée                                                                                                                            |
-| [DAPLINK_FLASH](./daplink-flash.md)       | `write_csv.py`, `sensor_log.py`, `data_logger.py`                                                                                             | flash externe : un fichier y est écrit, après effacement (`data_logger.py` ajoute ses lignes sans effacer)                                       |
-| Capteurs                                  | `weather_station.py` de [BME280](./bme280.md) et de [WSEN-PADS](./wsen-pads.md)                                                               | flash externe : des mesures sont ajoutées au fichier, qui n'est jamais effacé                                                                    |
-| Capteurs                                  | `field_logger.py` de [LIS2MDL](./lis2mdl.md), `data_logger.py` de [WSEN-HIDS](./wsen-hids.md), `battery_logger.py` de [BQ27441](./bq27441.md) | flash externe : des mesures sont ajoutées au fichier, effacé d'abord seulement si `EFFACER_AU_DEMARRAGE` vaut `True` (`False` dans les exemples) |
-| Capteurs                                  | `sound_logger.py` de [IMP34DT05](./imp34dt05.md)                                                                                              | flash externe : des mesures sont ajoutées au fichier, effacé d'abord si le bouton A est maintenu au lancement                                    |
+| Page                                      | Exemples                                                                            | Ce qui est modifié                                                                                                           |
+| ----------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [STEAMI_CONFIG](./steami-config/index.md) | `calibrate_accelerometer.py`, `calibrate_microphone.py`, `calibrate_temperature.py` | zone de configuration : une calibration y est enregistrée                                                                    |
+| [STEAMI_CONFIG](./steami-config/index.md) | `boot_counter.py`                                                                   | zone de configuration : le compteur de démarrages y est réécrit                                                              |
+| [STEAMI_CONFIG](./steami-config/index.md) | `populate_demo_config.py`, `erase_config.py`                                        | zone de configuration : remplacée par des valeurs de démonstration, ou effacée, après un appui sur le bouton A               |
+| [DAPLINK_FLASH](./daplink-flash.md)       | `erase_flash.py`                                                                    | flash externe effacée                                                                                                        |
+| [DAPLINK_FLASH](./daplink-flash.md)       | `write_csv.py`, `data_logger.py`                                                    | flash externe : un fichier y est écrit, après effacement (`data_logger.py` ajoute ses lignes sans effacer)                   |
+| [STEAMI_BOARD](./steami-board/index.md)   | `compass_calibration.py`, `usb_file.py`                                             | zone de configuration : la calibration de la boussole y est enregistrée ; flash externe : le fichier du disque USB est écrit |
 
 Les autres exemples lisent les composants, dessinent sur l'écran ou écrivent dans la console, sans rien enregistrer sur la carte.
+
+## Pour aller plus loin
+
+Les programmes plus complets, stations météo, journaux de mesures ou jeux, ont chacun leur page dans [Explorer la carte](/docs/software/micropython/explorer) ou dans [Projets](/docs/software/micropython/projets). La page de chaque composant cite ceux qui s'en servent. Ceux qui enregistrent des mesures écrivent eux aussi dans le fichier du disque USB.

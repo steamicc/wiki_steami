@@ -103,7 +103,7 @@ titre: 'Un sonomètre',
 sousTitre: 'Capteurs',
 image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.webp',
 alt: "L'écran rond affiche Son en titre et le niveau sonore, 56,2 dB SPL, sur une jauge graduée de 30 à 100",
-lien: '/docs/software/micropython/explorer/son/microphone#afficher-le-niveau-sur-lécran',
+lien: '/docs/software/micropython/explorer/son/microphone/niveau#afficher-le-niveau-sur-lécran',
 },
 {
 titre: 'Du texte mis en page',
@@ -134,7 +134,7 @@ En MicroPython, 17 pilotes couvrent tous les capteurs et périphériques de la c
 
 - [Éditeurs et outils](./outils/index.md) : écrire un programme et l'envoyer sur la carte avec [STeaMi Python](./outils/steami-python/index.md), Thonny, mpremote ou Vittascience.
 - [Référence](./reference/index.md) : classes, pilotes, conventions et exemples de la bibliothèque.
-- [Reconnaître la carte](./explorer/avance/carte.md) : écrire un seul programme pour les V1a, V1b et V1c.
+- [Reconnaître la carte](./explorer/avance/carte/index.md) : écrire un seul programme pour les V1a, V1b et V1c.
 
 ## Voir aussi
 

@@ -30,7 +30,7 @@ La console écrit la ligne de la release, puis le capteur utilisé (`Temperature
 
 Si aucun capteur ne répond, la console reçoit un message codé de `Temperature` : `E11` quand la release vient de la zone de configuration ou de `Steami.begin()`, `E10` sinon. L'exemple écrit ensuite `No temperature sensor: no answer`, puis plus rien.
 
-Le détail de la classe est dans [Température, humidité, pression](../../../../explorer/environnement.md).
+Le détail de la classe est dans [Température, humidité, pression](../../../../explorer/environnement/index.md).
 
 ## En Arduino
 

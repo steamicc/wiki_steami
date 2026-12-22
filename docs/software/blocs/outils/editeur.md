@@ -32,13 +32,13 @@ Les blocs propres à la carte sont dans les sous-catégories **STeaMi** (1 et 2 
 
 Les palettes propres à la carte et la page qui décrit leurs blocs :
 
-| Palette         | Ce qu'on y trouve                                                | Page                                                                                                          |
-| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../explorer/ecran/index.md), [Entrées et sorties](../explorer/led-boutons/leds.md)                    |
-| Entrées/Sorties | boutons, pads, version de la carte, temps, broches               | [LED, boutons et pads](../explorer/led-boutons/index.md), [Reconnaître la carte](../explorer/avance/carte.md) |
-| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Broches et bus](../explorer/broches/index.md), [Fichiers et réglages](../explorer/fichiers/index.md)         |
-| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Explorer la carte](../explorer/index.md)                                                                     |
-| Actionneurs     | buzzer de la carte (Musique), servomoteurs et relais à brancher  | [Buzzer](../explorer/son/buzzer.md), [Entrées et sorties](../explorer/broches/connecteur.md)                  |
+| Palette         | Ce qu'on y trouve                                                | Page                                                                                                                |
+| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../explorer/ecran/index.md), [Entrées et sorties](../explorer/led-boutons/leds.md)                          |
+| Entrées/Sorties | boutons, pads, version de la carte, temps, broches               | [LED, boutons et pads](../explorer/led-boutons/index.md), [Reconnaître la carte](../explorer/avance/carte/index.md) |
+| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Broches et bus](../explorer/broches/index.md), [Fichiers et réglages](../explorer/fichiers/index.md)               |
+| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Explorer la carte](../explorer/index.md)                                                                           |
+| Actionneurs     | buzzer de la carte (Musique), servomoteurs et relais à brancher  | [Buzzer](../explorer/son/buzzer.md), [Entrées et sorties](../explorer/broches/connecteur/index.md)                  |
 
 ## Rechercher un bloc
 

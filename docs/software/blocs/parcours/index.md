@@ -38,7 +38,7 @@ Des séries d'activités sur un même thème, à suivre sur plusieurs séances. 
 
 <AccueilCartes cartes={cartes} />
 
-Les [modules Jacdac](../../micropython/parcours/jacdac/index.md), le [robot KS4034F](../../micropython/parcours/robot.md) et les [fiches du Wiki@LAB](../../micropython/parcours/fiches-lab.md) sont décrits en MicroPython.
+Les [modules Jacdac](../../micropython/parcours/jacdac/index.md), le [robot KS4034F](../../micropython/parcours/robot/index.md) et les [fiches du Wiki@LAB](../../micropython/parcours/fiches-lab.md) sont décrits en MicroPython.
 
 ## Voir aussi
 

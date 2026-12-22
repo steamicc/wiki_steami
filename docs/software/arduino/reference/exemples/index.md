@@ -64,3 +64,7 @@ La V1c est la carte diffusée aujourd'hui. Elle a les composants communs aux tro
 | [APDS9960](./apds9960.md)   | lumière, couleur, proximité et gestes          | V1a, V1b |
 | [WSEN-HIDS](./wsen-hids.md) | humidité et température                        | V1a, V1b |
 | [WSEN-PADS](./wsen-pads.md) | pression                                       | V1a, V1b |
+
+## Pour aller plus loin
+
+Les croquis plus complets, stations météo, journaux de mesures ou jeux, ont chacun leur page dans [Explorer la carte](/docs/software/arduino/explorer) ou dans [Projets](/docs/software/arduino/projets). La page de chaque composant cite ceux qui s'en servent.

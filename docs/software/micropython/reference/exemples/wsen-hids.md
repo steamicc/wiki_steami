@@ -18,28 +18,25 @@ Sur cette page :
 
 Ses caractéristiques, sa fiche technique et son schéma (repère U13) sont sur la page [Capteur d'humidité et température WSEN-HIDS](/docs/hardware/main-components/sensors/wsen-hids).
 
-Le WSEN-HIDS n'est **pas monté sur la V1c** : le BME280 y mesure l'humidité et la température (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Sur une V1c, `humidity_alert.py` écrit `WSEN-HIDS non détecté : vérifier le câblage et l'adresse I2C.` puis s'arrête ; les sept autres exemples s'arrêtent dès la création du driver, avant d'écrire quoi que ce soit : la console affiche une trace d'erreur (_traceback_) qui se termine par la ligne suivante, car aucun composant ne répond à l'adresse du capteur.
+Le WSEN-HIDS n'est **pas monté sur la V1c** : le BME280 y mesure l'humidité et la température (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). Sur une V1c, les six exemples s'arrêtent dès la création du driver, avant d'écrire quoi que ce soit : la console affiche une trace d'erreur (_traceback_) qui se termine par la ligne suivante, car aucun composant ne répond à l'adresse du capteur.
 
 ```text
 WSENHIDSCommunicationError: Unable to read register 0x0F
 ```
 
-Le WSEN-HIDS équipe les **V1a et V1b**. Les exemples du BME280 en sont les équivalents pour la V1c (voir [Température, humidité, pression](../../explorer/environnement.md)).
+Le WSEN-HIDS équipe les **V1a et V1b**. Les exemples du BME280 en sont les équivalents pour la V1c (voir [Température, humidité, pression](../../explorer/environnement/index.md)).
 
-Cette page présente deux familles d'exemples :
+Cette page présente les six exemples du driver `wsen_hids`, ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-hids/examples`}><code>lib/wsen-hids/examples</code></a>, à la version <code>{micropython.version}</code> que suit ce wiki : `continuous_mode.py`, `comfort_monitor.py`, `dew_point.py`, `humidity_temperature.py`, `heater_demo.py` et `low_power_sampling.py`. Ils écrivent leurs messages en anglais.
 
-- six exemples du driver `wsen_hids`, ceux de la bibliothèque micropython-steami-lib, dans le dossier <a href={`https://github.com/steamicc/micropython-steami-lib/tree/${micropython.version}/lib/wsen-hids/examples`}><code>lib/wsen-hids/examples</code></a>, à la version <code>{micropython.version}</code> que suit ce wiki : `continuous_mode.py`, `comfort_monitor.py`, `dew_point.py`, `humidity_temperature.py`, `heater_demo.py` et `low_power_sampling.py` ; ils écrivent leurs messages en anglais ;
-- deux programmes du dépôt d'exemples [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), chacun dans son dossier, que le lien **Dossier** sous son code ouvre : `humidity_alert.py` et `data_logger.py` (les dossiers portent les mêmes noms avec des tirets, par exemple `humidity-alert`) ; ils écrivent leurs messages en français.
+Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Température, humidité, pression](../../explorer/environnement/index.md) donne la façon la plus simple de lire l'humidité et la température, avec les classes `Humidity` et `Temperature` de la couche `steami`, qui marchent sur toutes les releases ; ici, les exemples utilisent directement le driver du composant.
 
-Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Température, humidité, pression](../../explorer/environnement.md) donne la façon la plus simple de lire l'humidité et la température, avec les classes `Humidity` et `Temperature` de la couche `steami`, qui marchent sur toutes les releases ; ici, les exemples utilisent directement le driver du composant.
-
-Ce pilote n'est pas dans le firmware MicroPython. Sur une V1a ou une V1b, le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes, comme l'éditeur [STeaMi Python](../../outils/steami-python/index.md) ; une V1c n'en a pas besoin, puisqu'elle n'a pas ce capteur. Avec mpremote ou Thonny, l'installer à la main (voir [mpremote](../../outils/mpremote/fichiers.md#les-pilotes-des-v1a-et-v1b) ou [Thonny](../../outils/thonny/fichiers.md#les-pilotes-des-v1a-et-v1b)). Chaque exemple a un bouton **Essayer sur la carte**, qui le lance (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Quatre exemples s'arrêtent d'eux-mêmes ; [`humidity_alert.py`](#humidityalert), [`comfort_monitor.py`](#comfort_monitor), [`data_logger.py`](#datalogger) et [`low_power_sampling.py`](#lowpowersampling) tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. `data_logger.py` demande en plus une confirmation, car il écrit dans le fichier du disque USB de la carte.
+Ce pilote n'est pas dans le firmware MicroPython. Sur une V1a ou une V1b, le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes, comme l'éditeur [STeaMi Python](../../outils/steami-python/index.md) ; une V1c n'en a pas besoin, puisqu'elle n'a pas ce capteur. Avec mpremote ou Thonny, l'installer à la main (voir [mpremote](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b) ou [Thonny](/docs/software/micropython/outils/thonny/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b)). Chaque exemple a un bouton **Essayer sur la carte**, qui le lance (voir [Premier essai pas à pas](../../demarrer/premier-essai.md)). Quatre exemples s'arrêtent d'eux-mêmes ; [`comfort_monitor.py`](#comfort_monitor) et [`low_power_sampling.py`](#lowpowersampling) tournent jusqu'à un clic sur **Arrêter**, qui les interrompt comme Ctrl-C dans le REPL, puis redémarre MicroPython. Aucun n'écrit sur la carte.
 
 ## Le driver en bref
 
-Les huit exemples n'utilisent que quelques fonctions de la classe `WSEN_HIDS`. Comme en Arduino, deux façons de mesurer coexistent : [`continuous_mode.py`](#basicreader) et [`humidity_alert.py`](#humidityalert) laissent le capteur mesurer en continu ; les autres le laissent en veille et le réveillent pour une seule mesure à la fois, avec `read_one_shot()`.
+Les six exemples n'utilisent que quelques fonctions de la classe `WSEN_HIDS`. Comme en Arduino, deux façons de mesurer coexistent : [`continuous_mode.py`](#basicreader) laisse le capteur mesurer en continu ; les autres le laissent en veille et le réveillent pour une seule mesure à la fois, avec `read_one_shot()`.
 
-- `WSEN_HIDS(I2C("I2CINT"))` crée le driver sur le [bus I²C interne](../../explorer/broches/i2c.md#bus-interne-i2c1) de la carte, où le capteur répond à l'adresse `0x5F`. La création lit le registre d'identité du capteur (`WHO_AM_I`), qui vaut toujours `0xBC` sur un WSEN-HIDS ; si la valeur lue est différente, elle lève `WSENHIDSDeviceIDError`, et si aucun composant ne répond, `WSENHIDSCommunicationError`. Ces erreurs du driver sont des `OSError` : c'est ce que `humidity_alert.py` intercepte avec `except OSError`.
+- `WSEN_HIDS(I2C("I2CINT"))` crée le driver sur le [bus I²C interne](../../explorer/broches/i2c/index.md#bus-interne-i2c1) de la carte, où le capteur répond à l'adresse `0x5F`. La création lit le registre d'identité du capteur (`WHO_AM_I`), qui vaut toujours `0xBC` sur un WSEN-HIDS ; si la valeur lue est différente, elle lève `WSENHIDSDeviceIDError`, et si aucun composant ne répond, `WSENHIDSCommunicationError`. Ces erreurs du driver sont des `OSError` : un programme peut les intercepter avec `except OSError`, ce que ces exemples ne font pas.
 - La création efface ensuite les commandes en cours (mesure unique, chauffage intégré) et met le capteur en veille : le capteur a sa propre alimentation et n'est redémarré ni par le bouton **Arrêter** ni par le bouton **Reset**, il pourrait donc garder les réglages du programme précédent. Elle règle la moyenne interne, active le blocage des registres de sortie pendant une lecture (_Block Data Update_ : les deux octets d'une valeur viennent toujours de la même mesure), puis lit la calibration d'usine du capteur (voir plus bas).
 - `set_continuous(WSEN_HIDS.ODR_1_HZ)` réveille le capteur et lui fait mesurer tout seul, une fois par seconde. Le driver propose aussi 7 et 12,5 mesures par seconde (`WSEN_HIDS.ODR_7_HZ`, `WSEN_HIDS.ODR_12_5_HZ`) ; toute autre valeur lève `ValueError`.
 - `data_ready()` lit le registre d'état du capteur et n'est vrai que si ses deux indicateurs, nouvelle humidité et nouvelle température, sont levés.
@@ -65,25 +62,9 @@ Deux points comptent pour comprendre les exemples :
 
 **Comment ça marche** : c'est le pendant du croquis Arduino [BasicReader](../../../arduino/reference/exemples/wsen-hids.md#basicreader), limité à dix lectures. `set_continuous(WSEN_HIDS.ODR_1_HZ)` fait mesurer le capteur tout seul, une fois par seconde ; chaque `read()` lit alors sa dernière mesure, sans attendre, puis `sleep(1)` attend une seconde.
 
-Contrairement à BasicReader, le programme ne demande pas si une nouvelle mesure est prête (`data_ready()`) : il lit au rythme de sa propre pause, qui n'est pas calée sur celui du capteur. La première lecture a lieu juste après `set_continuous()`, avant la première mesure : elle peut donc donner une mesure faite avant le lancement, ou des valeurs sans rapport avec l'air de la pièce. [`humidity_alert.py`](#humidityalert) montre la lecture calée sur `data_ready()`.
+Contrairement à BasicReader, le programme ne demande pas si une nouvelle mesure est prête (`data_ready()`) : il lit au rythme de sa propre pause, qui n'est pas calée sur celui du capteur. La première lecture a lieu juste après `set_continuous()`, avant la première mesure : elle peut donc donner une mesure faite avant le lancement, ou des valeurs sans rapport avec l'air de la pièce. [`humidity_alert.py`](/docs/software/micropython/explorer/environnement/alarme) montre la lecture calée sur `data_ready()`.
 
 Le programme ne remet pas le capteur en veille : il continue à mesurer une fois par seconde après la fin, jusqu'à la prochaine création du driver.
-
-## `humidity_alert.py` {#humidityalert}
-
-**Ce qu'on observe** : la console écrit `Alerte d'humidité lancée.`, puis, environ une fois par seconde, la température et l'humidité, par exemple `T = 22.41 C  |  H = 46.3 %`. Quand l'humidité dépasse 70 %, par exemple en soufflant de près sur la carte, la console écrit en plus `Attention : humidité trop haute (risque de moisissure).` et le buzzer fait deux bips ; il recommence à chaque ligne affichée, tant que l'humidité reste au-dessus de 70 %.
-
-```python file=.external/micropython-steami-sample/examples/wsen-hids/humidity-alert/main.py
-
-```
-
-**Dossier** : <LienSample id="wsen-hids/humidity-alert" />.
-
-**Comment ça marche** : c'est le portage du croquis Arduino [HumidityAlert](../../../arduino/reference/exemples/wsen-hids.md#humidityalert), qui écrit les mêmes messages. La création du driver est entourée de `try` : si elle échoue, le programme écrit `WSEN-HIDS non détecté : vérifier le câblage et l'adresse I2C.` et s'arrête avec `raise SystemExit`. Le driver est créé sur le bus I²C interne, `Steami.i2c()`.
-
-Le capteur mesure en continu, une fois par seconde. Dans la boucle, tant que `data_ready()` est faux, le programme attend 10 ms et redemande. Quand une mesure est prête, il la lit avec `read()`, l'affiche, la compare à `SEUIL_HUMIDITE`, puis attend une seconde avec `sleep_ms(1000)` : à son retour, la mesure suivante est prête ou sur le point de l'être, et l'attente par pas de 10 ms ne couvre que ce reste. Le code voit au-dessus de 70 % un risque de moisissures : dans une pièce où l'air reste longtemps aussi humide, l'eau peut se déposer sur les murs froids.
-
-`bipper()` joue deux bips de 200 ms à 1500 Hz avec `tone()` de la couche `steami` (voir [Buzzer](../../explorer/son/buzzer.md)). `tone(1500, 200)` lance un bip qui s'arrête tout seul, sans bloquer le programme : c'est le `sleep_ms(300)` qui sépare les deux bips, avec 100 ms de silence entre eux. Ce délai s'ajoute à la pause de la boucle : pendant l'alerte, une ligne s'affiche toutes les 1,3 s environ.
 
 ## `comfort_monitor.py` {#comfort_monitor}
 
@@ -142,28 +123,6 @@ La température mesurée monte parce que le capteur chauffe. L'humidité baisse 
 
 Le capteur n'est redémarré ni par **Arrêter** ni par **Reset** : juste après un premier essai, il est peut-être encore chaud, et la mesure `Before heater:` l'est aussi. Attendre un moment avant de relancer l'exemple. Si le programme est arrêté pendant la seconde de chauffage, le chauffage reste allumé jusqu'à la prochaine création du driver, qui l'éteint (voir [Le driver en bref](#le-driver-en-bref)) : lancer par exemple [`humidity_temperature.py`](#humiditytemperature).
 
-## `data_logger.py` {#datalogger}
-
-**Ce qu'on observe** : la console écrit l'en-tête `secondes,humidite,temperature`, puis, toutes les 5 secondes environ, une ligne de mesure, par exemple `0,45.12,23.48` puis `5,45.20,23.47` : le nombre de secondes depuis le démarrage, l'humidité en % et la température en °C. L'en-tête et chacune de ces lignes sont aussi ajoutés au fichier **DATA.CSV** du lecteur **STEAMI**.
-
-Le WSEN-HIDS équipe les V1a et V1b. L’écriture du CSV exige aussi un [pont DAPLink opérationnel](./daplink-flash.md). Le fonctionnement de cet exemple reste à vérifier sur ces deux révisions. Si le DAPLink ne répond pas, le programme s'arrête sur une erreur `OSError` avant d'écrire l'en-tête. Sur une V1c, il s'arrête avant, faute de WSEN-HIDS, sans toucher au fichier.
-
-```python file=.external/micropython-steami-sample/examples/wsen-hids/data-logger/main.py confirm="Renomme DATA.CSV le fichier du disque USB de la carte, puis y ajoute un en-tête et une ligne toutes les 5 secondes dans la mémoire flash externe, jusqu'à l'arrêt du programme ; les lignes déjà écrites restent"
-
-```
-
-**Dossier** : <LienSample id="wsen-hids/data-logger" />.
-
-**Comment ça marche** : c'est l'équivalent du croquis Arduino [DataLogger](../../../arduino/reference/exemples/wsen-hids.md#datalogger), qui écrit les mêmes titres et les mêmes messages. Le fichier est celui que le DAPLink garde dans sa mémoire flash externe et montre sur le lecteur **STEAMI** (voir [Le fichier du disque USB](../../explorer/fichiers/disque-usb.md)). L'exemple le pilote avec les drivers `daplink_bridge` et `daplink_flash`, créés sur le même bus I²C que le capteur, `Steami.i2c()`.
-
-`set_filename("DATA", "CSV")` nomme le fichier **DATA.CSV** à chaque lancement, même s'il avait déjà un autre nom. Changer le nom n'efface pas le contenu : si un autre programme a déjà écrit dans le fichier, ses lignes restent au début, sous le nouveau nom. Le programme écrit ensuite l'en-tête `secondes,humidite,temperature`, les noms des trois colonnes, sur la console et dans le fichier, à chaque lancement : contrairement au croquis Arduino, il ne vérifie pas que le fichier est vide. Chaque lancement ajoute donc ses lignes à la suite des précédentes, après un nouvel en-tête.
-
-Dans la boucle, `read_one_shot()` fait une mesure, `ticks_diff()` calcule les millisecondes écoulées depuis le départ, divisées par 1000 sans reste pour donner des secondes entières, et la même ligne est écrite sur la console et ajoutée au fichier avec `write_line()`, qui ajoute le retour à la ligne. Puis `sleep_ms(5000)` attend 5 secondes : avec le temps de la mesure et de l'écriture, l'intervalle entre deux lignes est un peu plus long, et le compteur saute parfois d'une seconde de plus. Si le DAPLink signale une erreur d'écriture, `write_line()` lève une `OSError` qui arrête le programme.
-
-La constante `EFFACER_AU_DEMARRAGE` vaut `False` : l'exemple n'efface jamais le fichier. Mise à `True`, elle fait appeler `clear_flash()` au démarrage, qui efface **tout** le contenu du fichier, puis écrire `Flash effacée.` : copier d'abord sur l'ordinateur ce qui doit être gardé. Après **Arrêter**, les lignes déjà écrites restent dans le fichier.
-
-Pour lire le fichier, le lecteur **STEAMI** ne montre les lignes ajoutées qu'après un redémarrage du DAPLink : débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher ; le bouton **Reset** ne suffit pas (voir [Écrire dans le fichier](../../explorer/fichiers/disque-usb.md#écrire-dans-le-fichier)). Le fichier s'ouvre ensuite avec un éditeur de texte ou un tableur.
-
 ## `low_power_sampling.py` {#lowpowersampling}
 
 **Ce qu'on observe** : toutes les 10 secondes environ, la console écrit l'humidité, la température, la mémoire libre et la durée de la mesure, sur quatre lignes suivies d'une ligne vide, par exemple `Humidity:    46.30 %RH`, `Temperature: 22.41 C`, `Free RAM:` suivi d'un nombre d'octets, puis `Measurement:` suivi de la durée en millisecondes.
@@ -179,3 +138,10 @@ Cette durée comprend surtout l'attente de la mesure par `read_one_shot()`, et a
 `gc.collect()`, au début de chaque tour, libère la mémoire que le programme n'utilise plus ; `gc.mem_free()` donne ensuite le nombre d'octets libres pour les programmes MicroPython. Un nombre stable d'un tour à l'autre montre que la boucle ne garde pas de mémoire.
 
 `read_one_shot()` remet déjà le capteur dans l'état où il l'a trouvé : sans `power_on()` ni `power_off()`, il finirait aussi en veille. Les deux appels rendent le réveil et la mise en veille visibles dans le code. Seul le capteur est mis en veille : pendant `sleep(10)`, le microcontrôleur reste éveillé, et l'exemple ne le met pas en sommeil.
+
+## Pour aller plus loin
+
+D'autres programmes, plus complets, se servent de ce composant, sur une V1a ou une V1b :
+
+- [Une alarme d'humidité](/docs/software/micropython/explorer/environnement/alarme) : prévenir quand l'humidité dépasse un seuil ;
+- [Un journal d'humidité et de température](/docs/software/micropython/explorer/environnement/journal) : une ligne toutes les 5 secondes, dans la console et dans le fichier du disque USB.

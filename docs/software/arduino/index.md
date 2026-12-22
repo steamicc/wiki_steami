@@ -103,7 +103,7 @@ titre: 'Un sonomètre',
 sousTitre: 'Capteurs',
 image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.webp',
 alt: "L'écran rond affiche le titre Son et le niveau sonore, 56,2 dB SPL, sur une jauge graduée de 30 à 100",
-lien: '/docs/software/arduino/explorer/son/microphone#le-niveau-sonore',
+lien: '/docs/software/arduino/explorer/son/microphone/niveau',
 },
 {
 titre: 'Du texte mis en page',
@@ -134,7 +134,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 
 - [Éditeurs et outils](./outils/index.md) : l'Arduino IDE, PlatformIO ou un [Codespace](./outils/codespace.md), sans rien installer.
 - [Référence](./reference/index.md) : classes, pilotes, conventions et exemples de la bibliothèque.
-- [Reconnaître la carte](./explorer/avance/carte.md) : écrire un seul programme pour les V1a, V1b et V1c.
+- [Reconnaître la carte](./explorer/avance/carte/index.md) : écrire un seul programme pour les V1a, V1b et V1c.
 
 ## Voir aussi
 

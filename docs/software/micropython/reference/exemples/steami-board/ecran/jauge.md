@@ -32,7 +32,7 @@ La console ne reçoit que la ligne de la release : l'exemple n'écrit rien. Si l
 
 ## Comment ça marche
 
-Le programme crée lui-même le driver `VL53L1X` sur le bus I²C interne, `I2C("I2CINT")`, sans passer par la classe `Distance` (voir [Distance](../../../../explorer/distance.md)). `sensor.read()` renvoie la distance en millimètres ; le driver attend au besoin la mesure suivante du capteur, si bien que l'écran change au rythme des mesures plutôt qu'au rythme de la pause de 30 ms. Quand le capteur ne donne pas de mesure à temps, `read()` lève une `OSError` : le programme s'arrête, après avoir effacé l'écran dans son bloc `finally`.
+Le programme crée lui-même le driver `VL53L1X` sur le bus I²C interne, `I2C("I2CINT")`, sans passer par la classe `Distance` (voir [Distance](../../../../explorer/distance/index.md)). `sensor.read()` renvoie la distance en millimètres ; le driver attend au besoin la mesure suivante du capteur, si bien que l'écran change au rythme des mesures plutôt qu'au rythme de la pause de 30 ms. Quand le capteur ne donne pas de mesure à temps, `read()` lève une `OSError` : le programme s'arrête, après avoir effacé l'écran dans son bloc `finally`.
 
 Le widget est décrit dans [Jauge](../../../../explorer/ecran/widgets/jauge.md) ; voici ce que cet exemple y règle.
 

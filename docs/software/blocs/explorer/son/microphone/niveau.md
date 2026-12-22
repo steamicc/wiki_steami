@@ -1,0 +1,37 @@
+---
+title: Le niveau sonore
+sidebar_position: 1
+description: "Mesurer le bruit en dB et l'afficher."
+---
+
+<!-- cspell:ignore activites projets -->
+
+# Le niveau sonore
+
+Ce programme affiche le bruit autour de la carte sur l'écran, en décibels, et l'écrit dans la console deux fois par seconde :
+
+<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
+
+Dans une pièce calme, avec un ordinateur qui tourne à côté :
+
+![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.webp)
+
+## Ce que vaut l'estimation
+
+Le niveau est une estimation, pas la mesure d'un sonomètre. Il va d'environ 30 dB SPL, le bruit propre du microphone, à 100 dB SPL, où le signal sature. La sensibilité varie d'un microphone à l'autre, et le niveau n'est pas pondéré comme les dB(A) d'un sonomètre : un son grave lit plus fort. Il sert à comparer deux sons ou à réagir quand le bruit monte. Le détail est dans [Ce que vaut l'estimation](/docs/software/micropython/explorer/son/microphone/niveau#ce-que-vaut-lestimation).
+
+## La fenêtre
+
+Le niveau est calculé sur une courte durée de son, la fenêtre : 100 ms par défaut. Le bloc **[IMP34DT05] mesurer le niveau sur … ms** la règle, de 1 à 4000 ms ; la raccourcir aide à attraper un claquement de mains. Voir [La fenêtre](/docs/software/micropython/explorer/son/microphone/niveau#la-fenêtre).
+
+## Le volume
+
+Le volume, un gain numérique, n'a pas de bloc : les blocs gardent le volume par défaut. Le baisser repousse la saturation dans un lieu très bruyant : voir [Le volume](/docs/software/micropython/explorer/son/microphone/niveau#le-volume).
+
+## Le décalage et la calibration
+
+Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le niveau sans rien faire : les blocs l'appliquent comme les programmes MicroPython. Voir [Le décalage et la calibration](/docs/software/micropython/explorer/son/microphone/niveau#le-décalage-et-la-calibration).
+
+## Afficher le niveau sur l'écran
+
+Le programme du haut de la page affiche le niveau en chiffres. Pour une jauge, remplacer **[Écran] afficher la valeur** par **[Écran] afficher la jauge**, avec min 30 et max 100, la plage de lecture : voir [Jauge](/docs/software/blocs/explorer/ecran/widgets/jauge).

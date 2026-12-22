@@ -27,3 +27,13 @@ Le firmware utilise le chien de garde indépendant (IWDG) du microcontrôleur ([
 - une fois lancé, il **ne s'arrête plus** jusqu'au redémarrage de la carte : ni `del wdt`, ni Ctrl-C, ni un redémarrage logiciel (Ctrl-D, **Arrêter** sur le wiki) ne l'arrêtent. C'est pourquoi ce programme n'a pas de bouton **Essayer** : après l'arrêt du programme, la carte redémarrerait toute seule ;
 - après un redémarrage par le chien de garde, `machine.reset_cause()` vaut `machine.WDT_RESET` ;
 - ne pas mettre la carte en veille plus longtemps que le délai : nourrir le chien de garde avant chaque `lightsleep()`, et garder des veilles plus courtes que `timeout`.
+
+## Voir le chien de garde agir
+
+Tant que tout va bien, la boucle de ce programme nourrit le chien de garde. Un appui sur A imite un blocage : cinq secondes plus tard, la carte redémarre. Relancer le programme : il annonce que le dernier démarrage vient du chien de garde.
+
+```python file=.external/micropython-steami-sample/examples/avance/chien-de-garde/main.py confirm="La carte redémarre 5 secondes après l'arrêt du programme"
+
+```
+
+**Arrêter** ne suffit pas à éteindre le chien de garde : la carte redémarre aussi après l'arrêt du programme. C'est normal.

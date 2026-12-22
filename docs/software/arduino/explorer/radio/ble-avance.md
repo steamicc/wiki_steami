@@ -46,7 +46,7 @@ Un RSSI proche de −40 dBm signale un appareil tout près ; vers −90 dBm, il 
 
 ## Aller plus loin {#aller-plus-loin}
 
-Les exemples de la bibliothèque STeaMi sont dans **Fichier → Exemples → STeaMi → BLE** : l'exemple **BleBeacon** diffuse le nom de la carte et sa température (`SteamiTemperature`), sur les trois releases, et **BleRssiProximity** estime la proximité d'une balise par la force du signal. Le jeu du chaud-froid, le relevé du RSSI et la trilatération sont des croquis des [activités Bluetooth](/docs/software/arduino/explorer/radio/programmes). Le croquis **ReferenceXiaomi** compare la température et l'humidité de la carte à celles d'un thermomètre Xiaomi LYWSD03MMC reçues dans ses annonces.
+Les exemples de la bibliothèque STeaMi sont dans **Fichier → Exemples → STeaMi → BLE** : l'exemple **BleBeacon** diffuse le nom de la carte et sa température (`SteamiTemperature`), sur les trois releases, et **BleRssiProximity** estime la proximité d'une balise par la force du signal. Le jeu du chaud-froid, le relevé du RSSI et la trilatération sont des projets [À plusieurs cartes](/docs/software/arduino/projets/plusieurs). Le croquis **ReferenceXiaomi** compare la température et l'humidité de la carte à celles d'un thermomètre Xiaomi LYWSD03MMC reçues dans ses annonces.
 
 Exemples à essayer sur la carte : [Exemples BLE](/docs/software/arduino/reference/exemples/ble).
 

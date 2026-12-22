@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Premier essai pas à pas
 
-Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple le premier croquis de la page [Température, humidité, pression](../explorer/environnement.md) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en MicroPython](../../micropython/demarrer/premier-essai.md) et [en blocs](../../blocs/demarrer/premier-essai.md). Le même parcours vaut pour tous les exemples. Compter cinq minutes.
+Ce guide montre, écran par écran, comment envoyer un exemple sur la carte depuis le wiki et lire ce qu'il affiche. Il prend pour exemple le premier croquis de la page [Mesurer la température, l'humidité et la pression](../explorer/environnement/mesurer.md) : la carte y mesure la température, l'humidité et la pression une fois par seconde. C'est le même exemple que le premier essai [en MicroPython](../../micropython/demarrer/premier-essai.md) et [en blocs](../../blocs/demarrer/premier-essai.md). Le même parcours vaut pour tous les exemples. Compter cinq minutes.
 
 ## Ce qu'il faut
 
@@ -26,7 +26,7 @@ Le capteur de température de la V1c, le BME280 (repère U14 du schéma), est le
 
 ## 2. Lancer l'essai
 
-Ouvrir la page [Température, humidité, pression](../explorer/environnement.md). Le premier croquis est celui de la section **Mesurer la température, l'humidité et la pression**. Au-dessus de son code, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
+Ouvrir la page [Mesurer la température, l'humidité et la pression](../explorer/environnement/mesurer.md). Au-dessus du code du premier croquis, l'encadré montre le bouton **Essayer sur la carte** et l'état de la carte, « Carte : déconnectée ».
 
 ![Encadré du croquis de la température : bouton orange « Essayer sur la carte » et état « Carte : déconnectée » au-dessus du code](/img/software/arduino/essayer-exemple-01-connecter.webp)
 

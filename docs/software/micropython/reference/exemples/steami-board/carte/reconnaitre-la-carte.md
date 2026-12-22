@@ -43,7 +43,7 @@ La boucle `for` appelle ensuite `Steami.claim()` pour les neuf composants I²C p
 
 Quand une classe répond `no answer`, cet exemple montre quel composant ne répond pas. La ligne `# Steami.begin("V1c")`, en commentaire, force la release une fois décommentée : la première ligne devient `[STeaMi] Board V1c (forced by Steami.begin())`. Le bouton **Essayer sur la carte** lance le programme tel quel : pour forcer la release, lancer une copie modifiée avec Thonny ou mpremote.
 
-Ce programme ouvre aussi la page [Reconnaître la carte](../../../../explorer/avance/carte.md).
+Ce programme ouvre aussi la page [Reconnaître la carte](../../../../explorer/avance/carte/index.md).
 
 ## En Arduino
 

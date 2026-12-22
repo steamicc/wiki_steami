@@ -91,7 +91,7 @@ Le projet, lui, est enregistré dans le navigateur à chaque modification. Pour 
 
 ## 4. Mesurer la température, l'humidité et la pression
 
-Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement.md). L'ouvrir dans STeaMi Python, puis cliquer sur **Essayer** :
+Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement/index.md). L'ouvrir dans STeaMi Python, puis cliquer sur **Essayer** :
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py title="main.py"
 

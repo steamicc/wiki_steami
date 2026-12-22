@@ -45,13 +45,7 @@ La LED RGB a trois canaux, `LED_RED`, `LED_GREEN` et `LED_BLUE`, et la LED bleue
 
 <EssayerExemple id="io/sept-couleurs" source="sample" />
 
-Le croquis `io/leds-boutons` allume ou éteint chaque canal avec les boutons A (rouge), B (vert) et MENU (bleu) :
-
-```cpp file=.external/arduino-steami-sample/examples/io/leds-boutons/leds-boutons.ino
-
-```
-
-<EssayerExemple id="io/leds-boutons" source="sample" />
+Pour commander ces trois couleurs avec les boutons, voir [Allumer une LED par bouton](/docs/software/arduino/explorer/led-boutons/boutons/allumer).
 
 ## Allumer les LED une fois {#led-basic-toggle}
 
@@ -63,7 +57,7 @@ Le croquis allume les trois LED de la carte l'une après l'autre, une seule fois
 
 Les LED se désignent toujours par leur nom, `LED_RED`, `LED_GREEN` et `LED_BLUE` : en MicroPython, `pyb.LED(1)` est la rouge, alors qu'en Arduino `LED1` est la bleue.
 
-**En MicroPython** : <LienSample id="activites/led-basic-toggle" />.
+**En MicroPython** : [Allumer les LED une fois](/docs/software/micropython/explorer/led-boutons/leds#led-basic-toggle).
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/led-basic-toggle/led-basic-toggle.ino
 
@@ -79,7 +73,7 @@ Le croquis fait clignoter en boucle chaque LED seule (rouge, verte, bleue), puis
 
 **Ce qu'on observe** : l'écran affiche « LED Allumée(s) » et, au centre, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Le texte est centré ligne par ligne et passe à la ligne entre deux mots quand il est trop large. Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
 
-**En MicroPython** : <LienSample id="activites/led-blink" />.
+**En MicroPython** : [Faire clignoter les LED](/docs/software/micropython/explorer/led-boutons/leds#led-blink).
 
 **L'animation** montre, à chaque étape, la LED RGB et l'écran de la carte :
 

@@ -6,12 +6,12 @@ description: 'Jeux, instruments de mesure, musique, animations et projets à plu
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore dino activites projets -->
+<!-- cspell:ignore dino activites projets Tamagotchi -->
 
 export const cartes = [
 {
 titre: 'Jeux et défis',
-texte: "Snake, Dino Steam et Puissance 4 sur l'écran rond.",
+texte: "Snake, Dino Steam, Puissance 4, labyrinthe à incliner, Simon et réflexes.",
 image: '/img/software/arduino/activites/dino-steam-partie-v1c.webp',
 alt: 'Une partie de Dino Steam : le personnage saute, un cactus arrive par la droite',
 lien: '/docs/software/arduino/projets/jeux',
@@ -19,7 +19,7 @@ ancres: ['snake', 'dino-steam', 'tic-tac-toe'],
 },
 {
 titre: 'Instruments de mesure',
-texte: 'Un sonomètre avec sa jauge de couleur.',
+texte: 'Station météo, sonomètre, niveau à bulle, détecteur de métaux et radar de recul.',
 image: '/img/software/arduino/activites/sound-meter-v1c.webp',
 alt: "Sonomètre sur l'écran rond : jauge verte du niveau sonore",
 lien: '/docs/software/arduino/projets/instruments',
@@ -27,7 +27,7 @@ ancres: ['sound-meter'],
 },
 {
 titre: 'Musique et sons',
-texte: 'Un accordeur qui écoute une note.',
+texte: 'Mélodies, piano, lecteur de musique, accordeur et décodeur Morse.',
 image: '/img/software/arduino/activites/tuner-v1c.webp',
 alt: "L'accordeur sur l'écran rond : la note entendue et son écart en cents",
 lien: '/docs/software/arduino/projets/musique',
@@ -35,7 +35,7 @@ ancres: ['tuner'],
 },
 {
 titre: 'Objets et animations',
-texte: "Une lampe qui s'allume en tapant dans les mains.",
+texte: "Une lampe à claquements, une serrure à code et un Tamagotchi.",
 image: '/img/software/arduino/activites/clap-led-v1c.webp',
 alt: "L'écran rond affiche l'état de la lampe et le nombre de claquements",
 lien: '/docs/software/arduino/projets/objets',
@@ -59,16 +59,16 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 ## Bon à savoir avant de commencer
 
 - **Écran** : ces projets tournent sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../explorer/ecran/index.md)). Sauf mention contraire, le moniteur série est à 115200 bauds.
-- **Avec des cartes en MicroPython** : chaque croquis reprend les boutons, les seuils, les textes et les trames Bluetooth du programme [en MicroPython](../../micropython/projets/index.md). Une carte Arduino et une carte MicroPython peuvent jouer ensemble un même projet à plusieurs cartes.
-- **Sources** : les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (licence GPL-3.0). Pour les compiler sur l'ordinateur, installer la bibliothèque STeaMi : voir [Installation](../demarrer/installation.md).
+- **Avec des cartes en MicroPython** : la plupart des croquis reprennent les boutons, les seuils et les textes du programme [en MicroPython](../../micropython/projets/index.md). Le chronomètre de réaction, le jeu de Simon, le décodeur Morse et le niveau à bulle s'en écartent, et leur page dit en quoi. Les trames Bluetooth, elles, sont les mêmes : une carte Arduino et une carte MicroPython peuvent jouer ensemble un même projet à plusieurs cartes.
+- **Sources** : les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (licence GPL-3.0). Pour les compiler sur l'ordinateur, installer la bibliothèque STeaMi : voir [Bibliothèques STeaMi](../demarrer/installation.md).
 
 :::note Pas encore essayés sur une carte
 
-Les descriptions de ces projets viennent de la lecture du code des croquis. Aucun n'a encore été essayé sur une carte.
+Snake, Dino Steam, Puissance 4, le sonomètre, l'accordeur, l'interrupteur à claquement et les projets à plusieurs cartes n'ont pas encore été essayés sur une carte. Leurs descriptions viennent de la lecture du code des croquis.
 
 :::
 
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : quiz, podomètre, bougie à souffler, [simulations](../../micropython/projets/modeles.md) et jeux de radio.
+D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : quiz, podomètre, bougie à souffler, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
 
 ## Voir aussi
 

@@ -89,5 +89,6 @@ La radio est pilotée par le second cœur du STM32WB55, qui exécute une pile ra
 ## Voir aussi
 
 - La même section [en Blocs](/docs/software/blocs/explorer/radio) et [en MicroPython](/docs/software/micropython/explorer/radio).
-- [Activités Bluetooth en Arduino](/docs/software/arduino/explorer/radio/programmes) : balise, proximité, chaud-froid, trilatération.
+- [Programmes Bluetooth en Arduino](/docs/software/arduino/explorer/radio/programmes) : balise, proximité, dialogue entre deux cartes, thermomètres.
+- [À plusieurs cartes](/docs/software/arduino/projets/plusieurs) : chaud-froid, trilatération et relevé du signal dans une salle.
 - [Exemples BLE](/docs/software/arduino/reference/exemples/ble) : les exemples Bluetooth de la bibliothèque.

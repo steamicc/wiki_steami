@@ -68,7 +68,7 @@ titre: 'Une boussole',
 sousTitre: 'Capteurs',
 image: '/img/software/blocs/boussole-cap-v1c.webp',
 alt: "L'écran rond affiche une rose des vents graduée N, E, S, W et son aiguille",
-lien: '/docs/software/blocs/explorer/mouvement/boussole#carte-tenue-à-plat',
+lien: '/docs/software/blocs/explorer/mouvement/boussole/a-plat',
 },
 {
 titre: 'Des visages',
@@ -89,14 +89,14 @@ titre: 'Mesurer une distance',
 sousTitre: 'Capteurs',
 image: '/img/software/blocs/distance-mesure-v1c.webp',
 alt: "L'écran rond affiche le titre Distance et la mesure en millimètres",
-lien: '/docs/software/blocs/explorer/distance#mesurer-la-distance',
+lien: '/docs/software/blocs/explorer/distance/mesurer',
 },
 {
 titre: 'Le niveau sonore',
 sousTitre: 'Capteurs',
 image: '/img/software/blocs/microphone-niveau-v1c.webp',
 alt: "L'écran rond affiche le titre Son et le niveau sonore, 63 dB",
-lien: '/docs/software/blocs/explorer/son/microphone#le-niveau-sonore',
+lien: '/docs/software/blocs/explorer/son/microphone/niveau',
 },
 {
 titre: 'Une montre',
@@ -134,7 +134,7 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 
 - [Utiliser Vittascience](./outils/index.md) : l'éditeur, le simulateur, la console et les fichiers.
 - [Référence](./reference/index.md) : les composants des capteurs et leur calibration.
-- [Reconnaître la carte](./explorer/avance/carte.md) : écrire un seul programme pour les V1a, V1b et V1c.
+- [Reconnaître la carte](./explorer/avance/carte/index.md) : écrire un seul programme pour les V1a, V1b et V1c.
 
 ## Voir aussi
 

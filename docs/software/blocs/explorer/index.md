@@ -105,5 +105,5 @@ Une page par composant ou par fonction, avec un programme minimal à essayer pui
 
 ## Voir aussi
 
-- [Calibrer les capteurs](../parcours/calibrer.md) : la démarche complète, capteur par capteur.
+- [Calibrer les capteurs](../parcours/calibrer/index.md) : la démarche complète, capteur par capteur.
 - La même page [en MicroPython](../../micropython/explorer/index.md) et [en Arduino](../../arduino/explorer/index.md).

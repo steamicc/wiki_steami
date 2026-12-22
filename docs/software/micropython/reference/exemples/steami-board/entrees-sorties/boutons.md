@@ -29,11 +29,11 @@ La console écrit `Buttons ready.`, puis une ligne à chaque appui et à chaque 
 - `get_presses(name)` renvoie le nombre d'appuis faits depuis son appel précédent pour ce bouton, puis repart de 0. Elle compte chaque appui, jusqu'à 255 : c'est pourquoi l'exemple s'en sert pour les appuis.
 - `was_released(name)` ne renvoie `True` qu'une fois par relâchement : la classe retient le relâchement, et l'appel le « consomme ». C'est un drapeau : plusieurs relâchements faits entre deux appels n'en donnent qu'un. `was_pressed(name)` fait de même pour l'appui.
 
-Un appui bref fait entre deux appels n'est pas perdu : A, B et MENU sont suivis par une interruption, le D-PAD par le registre de capture de l'extenseur (voir [Les appuis brefs entre deux appels](../../../../explorer/led-boutons/boutons.md#les-appuis-brefs-entre-deux-appels)). Ici, la boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Avec une boucle plus lente, `get_presses()` compte encore chaque tape de A, B et MENU ; sur le D-PAD, deux tapes faites entre deux appels ne comptent que pour une, car l'extenseur ne garde que le premier changement (voir [Compter les tapes](../../../../explorer/led-boutons/boutons.md#compter-les-tapes)). Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
+Un appui bref fait entre deux appels n'est pas perdu : A, B et MENU sont suivis par une interruption, le D-PAD par le registre de capture de l'extenseur (voir [Les appuis brefs entre deux appels](/docs/software/micropython/explorer/led-boutons/boutons/appuis-brefs)). Ici, la boucle lit tous les boutons puis n'attend que 5 ms : chaque ligne s'écrit juste après l'appui ou le relâchement. Avec une boucle plus lente, `get_presses()` compte encore chaque tape de A, B et MENU ; sur le D-PAD, deux tapes faites entre deux appels ne comptent que pour une, car l'extenseur ne garde que le premier changement (voir [Compter les tapes](/docs/software/micropython/explorer/led-boutons/boutons/compter)). Un contact mécanique rebondit : la classe prend un changement d'état tout de suite, puis ignore les suivants pendant 20 ms, si bien qu'un appui ne compte qu'une fois.
 
 Si l'extenseur ne répond pas, la console écrit `[STeaMi] Buttons: the MCP23009E D-PAD expander (I2C 0x20) did not answer. The A, B and MENU buttons still work. (E10)`, puis `D-pad unavailable: no answer` : A, B et MENU marchent quand même, et les flèches restent relâchées.
 
-Le détail de la classe est dans [Boutons](../../../../explorer/led-boutons/boutons.md).
+Le détail de la classe est dans [Boutons](../../../../explorer/led-boutons/boutons/index.md).
 
 ## En Arduino
 

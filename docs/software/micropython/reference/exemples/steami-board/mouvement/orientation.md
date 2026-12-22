@@ -30,7 +30,7 @@ Si l'accéléromètre ne répond pas, l'exemple écrit `No accelerometer: no ans
 
 `is_falling()` vaut `True` quand `strength()` passe sous 0,3 g : pendant une chute libre, l'accéléromètre ne mesure presque plus la pesanteur. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle mesure toutes les 10 ms pour ne pas la manquer, et une même chute écrit donc plusieurs lignes `Falling!`. `is_falling(0.5)` change le seuil.
 
-Le détail est dans [Orientation et chute](../../../../explorer/mouvement/index.md#orientation-et-chute).
+Le détail est dans [Orientation et chute](/docs/software/micropython/explorer/mouvement/orientation).
 
 ## En Arduino
 

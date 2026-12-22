@@ -28,7 +28,7 @@ Sur une V1a ou une V1b seulement, la console écrit `Gesture sensor: APDS-9960`,
 
 Le driver connaît aussi `NEAR` et `FAR`, mais il ne les donne qu'après au moins douze lots de mesures où cet équilibre change à peine, séparés par une pause de 30 ms. Or `read(200)` lit sept lots au plus et remet ces compteurs à zéro à chaque appel : avec cet exemple, `NEAR` et `FAR` ne peuvent pas apparaître.
 
-`read(200)` renvoie `Gesture.NONE` tout de suite s'il n'y a pas de geste en cours, sans attendre qu'un geste commence ; sinon, il suit le geste pendant 200 ms au plus, même si la main reste au-dessus du capteur. La boucle l'appelle donc presque sans pause : `sleep(0.01)` évite seulement d'occuper le bus I²C sans arrêt. Les directions sont des textes (`Gesture.LEFT == "LEFT"`), et `Gesture.name()` renvoie ce texte. Pendant qu'une main est suivie, la lumière et la couleur ne sont plus mesurées. Les gestes n'ont pas été essayés sur une carte pour cette page : la V1c n'a pas d'APDS-9960 (voir [Lumière, couleur et gestes](../../../../explorer/lumiere.md)).
+`read(200)` renvoie `Gesture.NONE` tout de suite s'il n'y a pas de geste en cours, sans attendre qu'un geste commence ; sinon, il suit le geste pendant 200 ms au plus, même si la main reste au-dessus du capteur. La boucle l'appelle donc presque sans pause : `sleep(0.01)` évite seulement d'occuper le bus I²C sans arrêt. Les directions sont des textes (`Gesture.LEFT == "LEFT"`), et `Gesture.name()` renvoie ce texte. Pendant qu'une main est suivie, la lumière et la couleur ne sont plus mesurées. Les gestes n'ont pas été essayés sur une carte pour cette page : la V1c n'a pas d'APDS-9960 (voir [Lumière, couleur et gestes](../../../../explorer/lumiere/index.md)).
 
 ## En Arduino
 

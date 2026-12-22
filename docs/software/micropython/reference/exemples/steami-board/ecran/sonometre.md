@@ -16,7 +16,7 @@ Exemple `sound_level_demo.py` de la bibliothèque `steami_screen` ([micropython-
 
 Un anneau gris foncé, ouvert en bas, suit le bord de l'écran, de `30` à `100` : il se remplit de gris clair en proportion du niveau sonore, et passe au rouge au-dessus de 85 dB. À l'intérieur, `Sound level` en haut, le niveau en grands chiffres blancs, par exemple `55.3`, avec `dB` en dessous, et `IMP34DT05` en gris foncé en bas. L'image est refaite moins de cinq fois par seconde : la pause de 200 ms s'ajoute au temps de dessiner l'image et de l'envoyer, environ 74 ms pour l'envoi seul sur une V1c. Une voix près de la carte remplit l'anneau ; dans le silence, il redescend. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, et le rouge y devient un gris à peine différent du gris clair : le passage des 85 dB s'y voit mal.
 
-Le niveau est une estimation en dB SPL, corrigée seulement si la carte a reçu un étalonnage du microphone (voir [Ce que vaut l'estimation](../../../../explorer/son/microphone.md#ce-que-vaut-lestimation)). Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur une V1c posée à côté d'un ordinateur allumé, le calme donne plutôt 50 à 53 dB.
+Le niveau est une estimation en dB SPL, corrigée seulement si la carte a reçu un étalonnage du microphone (voir [Ce que vaut l'estimation](/docs/software/micropython/explorer/son/microphone/niveau#ce-que-vaut-lestimation)). Le commentaire de l'exemple donne 30 à 50 dB pour une pièce calme ; sur une V1c posée à côté d'un ordinateur allumé, le calme donne plutôt 50 à 53 dB.
 
 L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la ligne de la release, puis, si le microphone n'envoie aucun son, `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)` : l'anneau reste alors vide, et l'écran affiche `--` à la place du niveau, sans nom en bas.
 
@@ -28,7 +28,7 @@ L'exemple n'écrit rien dans la console. Seule la bibliothèque y écrit la lign
 
 ## Comment ça marche
 
-`Microphone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (voir [Microphone](../../../../explorer/son/microphone.md)). L'écran est créé et démarré avant le microphone, qui réserve lui aussi de la mémoire vive pour ses tampons (voir [La mémoire et l'arrêt](../../../../explorer/son/microphone.md#la-mémoire-et-larrêt)). `set_window(200)` mesure ensuite le niveau sur des fenêtres de 200 ms.
+`Microphone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (voir [Microphone](../../../../explorer/son/microphone/index.md)). L'écran est créé et démarré avant le microphone, qui réserve lui aussi de la mémoire vive pour ses tampons (voir [La mémoire et l'arrêt](../../../../explorer/son/microphone/index.md#la-mémoire-et-larrêt)). `set_window(200)` mesure ensuite le niveau sur des fenêtres de 200 ms.
 
 À chaque tour, le programme lit une seule fois le niveau, dans `db` : l'anneau et le nombre viennent de la même mesure. `read()` n'attend pas, sauf au premier appel : il rend le niveau de la dernière fenêtre terminée, ou `nan` sans microphone.
 

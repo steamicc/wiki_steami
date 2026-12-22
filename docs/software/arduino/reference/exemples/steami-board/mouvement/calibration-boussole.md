@@ -35,7 +35,7 @@ Cet exemple **modifie la carte** : un appui sur A écrit la calibration de la bo
 
 `compass.calibrate(12, save)` fait la même calibration que `calibrate(12)` dans [Compass](./boussole.md). Avec `save` à `true`, il l'enregistre ensuite dans la zone de configuration : après un redémarrage, `SteamiCompass` et `SteamiMagnetometer` l'appliquent d'eux-mêmes dans `begin()`, et la boussole est juste sans nouvelle calibration. Avec `false`, la calibration reste en mémoire vive jusqu'au redémarrage.
 
-La bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `false`, avec ou sans `save`, et rien n'est écrit. Avec `save` à `true`, il renvoie aussi `false` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](../../../../explorer/mouvement/boussole.md#enregistrer-la-calibration).
+La bibliothèque vérifie que chaque axe a assez varié pendant la mesure : sinon, `calibrate()` renvoie `false`, avec ou sans `save`, et rien n'est écrit. Avec `save` à `true`, il renvoie aussi `false` sans zone de configuration, quand la zone ne se lit pas ou quand l'écriture échoue. La zone est relue avant l'écriture, pour garder le nom de la carte, sa révision et les autres calibrations. Voir [Enregistrer la calibration](/docs/software/arduino/explorer/mouvement/boussole/a-plat#enregistrer-la-calibration).
 
 La boucle lit les boutons toutes les 5 ms environ, et n'écrit le cap que si une seconde s'est écoulée depuis la ligne précédente. Si le capteur ne répond pas, la console écrit `No compass: no answer`, et le cap ne s'écrit pas.
 

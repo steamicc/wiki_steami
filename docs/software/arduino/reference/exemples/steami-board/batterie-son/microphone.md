@@ -53,7 +53,7 @@ La carte peut garder un décalage d'étalonnage. L'exemple [`calibrate_microphon
 
 Quand `begin()` échoue, `levelReady()` renvoie toujours `false` : la boucle n'écrit rien. `read()` renverrait `NAN`, et `frequency()` aussi.
 
-Le détail de la classe est dans [Microphone](../../../../explorer/son/microphone.md).
+Le détail de la classe est dans [Microphone](../../../../explorer/son/microphone/index.md).
 
 ## En MicroPython
 

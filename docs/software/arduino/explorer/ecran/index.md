@@ -52,9 +52,9 @@ Sur cette page :
 
 ### Si l'écran ne démarre pas
 
-Si `begin()` échoue, la bibliothèque écrit un message codé dans le moniteur série (voir [Les messages](../avance/carte.md#les-messages)), `error()` le résume, et les fonctions de dessin et `show()` ne font plus rien :
+Si `begin()` échoue, la bibliothèque écrit un message codé dans le moniteur série (voir [Les messages](/docs/software/arduino/explorer/avance/carte/messages)), `error()` le résume, et les fonctions de dessin et `show()` ne font plus rien :
 
-- `E30`, quand la release reste inconnue : `[STeaMi] SteamiDisplay: cannot tell if this board is a V1a/V1b or a V1c. Add #define STEAMI_BOARD_V1C (or V1B) before #include <STeaMi.h>. (E30)`, et `error()` vaut `unknown board`. Forcer alors la release (voir [Forcer la release](../avance/carte.md#forcer-la-release)).
+- `E30`, quand la release reste inconnue : `[STeaMi] SteamiDisplay: cannot tell if this board is a V1a/V1b or a V1c. Add #define STEAMI_BOARD_V1C (or V1B) before #include <STeaMi.h>. (E30)`, et `error()` vaut `unknown board`. Forcer alors la release (voir [Forcer la release](/docs/software/arduino/explorer/avance/carte/forcer)).
 - `E31`, sur une V1c, quand l'image de l'écran couleur ne trouve pas 115 200 octets de mémoire vive d'un seul bloc : `[STeaMi] SteamiDisplay: not enough RAM for the colour screen (115200 bytes in one block). Call screen.begin() first in setup(). (E31)`, et `error()` vaut `no memory`. Une V1a ou une V1b, dont l'image ne fait que 8 192 octets, n'écrit jamais ce message.
 
 C'est pourquoi `begin()` s'appelle au tout début de `setup()`, tant que la mémoire est encore libre, et jamais dans l'initialisation d'une variable globale. Si le programme dessine sans avoir appelé `begin()`, le premier dessin démarre l'écran. Avec `SteamiScreen`, les messages commencent par `SteamiScreen:` au lieu de `SteamiDisplay:`.
@@ -82,12 +82,12 @@ Les widgets de `SteamiScreen` reprennent ceux de la [bibliothèque MicroPython d
 
 - [Dessiner](./dessiner/index.md) : `SteamiDisplay`, les formes, les couleurs et le texte, en pixels.
 - [Widgets](./widgets/index.md) : mettre en page avec `SteamiScreen`, puis une page par widget : titre, valeur et barre, jauge, graphe et historique, menu, boussole, montre, visages, texte défilant.
-- [Pilotes SSD1327 et GC9A01](./pilotes.md) : les drivers des deux écrans, pour ce que la classe n'offre pas.
+- [Pilotes SSD1327 et GC9A01](./pilotes/index.md) : les drivers des deux écrans, pour ce que la classe n'offre pas.
 
 ## Voir aussi
 
 - La même page [en MicroPython](../../../micropython/explorer/ecran/index.md) et [en blocs](../../../blocs/explorer/ecran/index.md).
 - [Explorer la carte](../index.md) : un programme minimal pour chaque capteur de la carte.
-- [Reconnaître la carte](../avance/carte.md) : la reconnaissance de la release, les calibrations et les messages.
+- [Reconnaître la carte](../avance/carte/index.md) : la reconnaissance de la release, les calibrations et les messages.
 - [Exemples STEAMI_BOARD](../../reference/exemples/steami-board/index.md) : les exemples de `SteamiDisplay` et `SteamiScreen`, avec une capture de l'écran.
 - [Les écrans de la carte](/docs/hardware/main-components/display) : le matériel des deux écrans.

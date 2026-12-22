@@ -24,6 +24,6 @@ Sur une V1c, le croquis a tourné 30 secondes puis écrit `Fin`, sans message d'
 Ce qu'il faut savoir :
 
 - les tâches se partagent le temps de façon **coopérative**, comme avec `asyncio` : une tâche qui appelle `delay()` ou attend dans une boucle bloque toutes les autres. Un appel long, comme le dessin de l'écran par `show()`, retarde d'autant les autres tâches ;
-- `getPresses()` compte aussi les appuis faits pendant le dessin de l'écran : les boutons A, B et MENU ont leurs interruptions dans `SteamiButtons` (voir [Les appuis brefs entre deux appels](../led-boutons/boutons.md#les-appuis-brefs-entre-deux-appels)). Il joue le rôle du `ThreadSafeFlag` de la version MicroPython ;
+- `getPresses()` compte aussi les appuis faits pendant le dessin de l'écran : les boutons A, B et MENU ont leurs interruptions dans `SteamiButtons` (voir [Ne perdre aucun appui](/docs/software/arduino/explorer/led-boutons/boutons/appuis-brefs)). Il joue le rôle du `ThreadSafeFlag` de la version MicroPython ;
 - écrire les tests sous la forme `maintenant - dernier >= intervalle`, avec des `unsigned long` : `millis()` repasse à 0 après environ 49,7 jours, et cette différence reste juste par-dessus ce passage, alors qu'un test comme `maintenant >= prochain` se tromperait à ce moment-là ;
 - le Bluetooth suit le même modèle : `BLE.poll()`, appelé à chaque tour de `loop()`, traite les échanges en attente (voir [Radio et Bluetooth](../radio/index.md)).

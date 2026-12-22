@@ -50,7 +50,7 @@ Le bloc n'apparaît que si le programme utilise des broches du connecteur :
 - **une broche pilotée** a une ligne qui dit ce qu'elle reçoit : un signal PWM, ou la commande d'un servomoteur, par exemple « P0 : servo 1,5 ms ». Le simulateur ne dessine ni la LED ni le servomoteur ;
 - **les pads P24, P25, P28 et P29**, lus avec la classe `Pad`, ont aussi leur bouton « relié à GND » (voir [Pads](../../../explorer/led-boutons/pads.md)).
 
-Le montage sur la vraie carte, avec le potentiomètre, la LED et sa résistance, est décrit dans [Broches](../../../explorer/broches/connecteur.md).
+Le montage sur la vraie carte, avec le potentiomètre, la LED et sa résistance, est décrit dans [Broches](../../../explorer/broches/connecteur/index.md).
 
 ## Brancher des modules Jacdac
 
@@ -81,7 +81,7 @@ Un module débranché répond comme un module absent sur la carte : la console �
 
 ## Garder des mesures dans un fichier
 
-Sur la carte, un programme peut écrire ses mesures dans le fichier du disque USB, que l'ordinateur ouvre ensuite dans un tableur (voir [Fichier du disque USB](../../../explorer/fichiers/disque-usb.md)). Le simulateur garde lui aussi ce fichier. Ce programme y écrit dix températures, une par seconde :
+Sur la carte, un programme peut écrire ses mesures dans le fichier du disque USB, que l'ordinateur ouvre ensuite dans un tableur (voir [Fichier du disque USB](../../../explorer/fichiers/disque-usb/index.md)). Le simulateur garde lui aussi ce fichier. Ce programme y écrit dix températures, une par seconde :
 
 ```python run confirm="Renomme le fichier du disque USB en SERRE.CSV et y ajoute 11 lignes"
 from time import sleep

@@ -33,5 +33,5 @@ La carte produit des sons avec son buzzer et les mesure avec son microphone. Les
 
 ## Voir aussi
 
-- [Musique et sons](../../projets/musique.md) : des projets avec le buzzer et le microphone.
+- [Musique et sons](../../projets/musique/index.md) : des projets avec le buzzer et le microphone.
 - La même page [en MicroPython](../../../micropython/explorer/son/index.md) et [en blocs](../../../blocs/explorer/son/index.md).

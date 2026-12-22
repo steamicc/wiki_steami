@@ -32,8 +32,8 @@ Le **point de rosée** est la température à laquelle la vapeur d'eau de l'air 
 
 `read()` et `dewPoint()` font chacun leur mesure. La boucle teste `isAvailable()` avant d'écrire : sans capteur, elle n'écrit rien ; une lecture manquée s'écrit `nan`.
 
-Voir aussi [Le point de rosée](../../../../explorer/environnement.md#le-point-de-rosée).
+Voir aussi [Le point de rosée](/docs/software/arduino/explorer/environnement/point-de-rosee).
 
 ## En MicroPython
 
-Il n'existe pas d'exemple MicroPython du même nom : le point de rosée y est écrit par l'exemple [humidity.py](../../../../../micropython/reference/exemples/steami-board/environnement/humidite.md), avec `dew_point()` de la classe `Humidity`. La fonction est décrite dans [Le point de rosée](../../../../../micropython/explorer/environnement.md#le-point-de-rosée).
+Il n'existe pas d'exemple MicroPython du même nom : le point de rosée y est écrit par l'exemple [humidity.py](../../../../../micropython/reference/exemples/steami-board/environnement/humidite.md), avec `dew_point()` de la classe `Humidity`. La fonction est décrite dans [Le point de rosée](/docs/software/micropython/explorer/environnement/point-de-rosee).

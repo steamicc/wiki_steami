@@ -41,7 +41,7 @@ Les croquis de ces pages, sauf les exemples **Led** et **Pads** de la bibliothè
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/reference/capteurs#avant-de-commencer) sur la page Les capteurs : classes et composants.
 
-Cette page présente les entrées et les sorties de la carte : les sept boutons, la LED RGB et les pads pour pinces crocodile de l'extenseur. Le [buzzer](/docs/software/arduino/explorer/son/buzzer) et les [broches du connecteur edge](/docs/software/arduino/explorer/broches/connecteur) ont leur page. Les boutons, les LEDs, le buzzer, les pads et le connecteur edge sont câblés de la même façon sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)) : les programmes de ces pages tournent tels quels sur la V1a, la V1b et la V1c. Les noms de broches (`P0`, `LED_RED`, `SPEAKER`…) viennent de la variante STeaMi du cœur STM32duino. Le même contenu existe en [MicroPython](/docs/software/micropython/explorer/led-boutons).
+Cette page présente les entrées et les sorties de la carte : les sept boutons, la LED RGB et les pads pour pinces crocodile de l'extenseur. Le [buzzer](/docs/software/arduino/explorer/son/buzzer) et les [broches du connecteur edge](/docs/software/arduino/explorer/broches/connecteur) ont leur page. Les boutons, les LEDs, le buzzer, les pads et le connecteur edge sont câblés de la même façon sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)) : les programmes de ces pages tournent tels quels sur la V1a, la V1b et la V1c. Les noms de broches (`P0`, `LED_RED`, `SPEAKER`…) viennent de la variante STeaMi du cœur STM32duino.
 
 <DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-entrees-sorties.svg" width={1000} height={1060} alt="Carte STeaMi V1c. Face avant : boutons A, B et MENU, pavé directionnel D-PAD, LED RGB, pastilles crocodile et connecteur de bord micro:bit. Face arrière, en petit : buzzer." />
 
@@ -53,6 +53,5 @@ Cette page présente les entrées et les sorties de la carte : les sept boutons,
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/led-boutons) et [en blocs](/docs/software/blocs/explorer/led-boutons).
 - [Premiers programmes](/docs/software/arduino/apprendre/premiers-programmes) : la LED RGB, les boutons et le buzzer
-- [LED, boutons et pads en MicroPython](/docs/software/micropython/explorer/led-boutons) : la page jumelle
 - [Broches et bus](/docs/software/arduino/explorer/broches) : bus I²C et SPI du connecteur edge, liaisons série
 - [Boutons](/docs/hardware/main-components/buttons-audio), [LEDs](/docs/hardware/main-components/leds) et [Broches du connecteur edge](/docs/hardware/main-components/connectors/edge-connector) : le câblage de la carte

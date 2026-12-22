@@ -70,7 +70,7 @@ mpremote: could not enter raw repl
 Avant chaque commande, mpremote interrompt la carte comme avec Ctrl-C et attend que MicroPython réponde. Ce message dit que **MicroPython n'a pas répondu**. Trois causes :
 
 1. **La carte n'est pas sous MicroPython.** Après un croquis Arduino ou un firmware de test, rien ne répond sur le port série en MicroPython. Le vérifier en ouvrant le lecteur **STEAMI** : sans MicroPython, [l'installer](../../demarrer/installation.md).
-2. **Le programme de la carte ignore Ctrl-C.** Un `main.py` qui attrape toutes les exceptions (`except:` sans nom, ou `except KeyboardInterrupt`) ne se laisse pas interrompre. Appuyer sur le bouton **Reset** de la carte et relancer la commande dans la seconde, pendant que le programme démarre ; sinon, installer MicroPython de nouveau, ce qui efface `main.py` (voir [Sauvegarder les fichiers de la carte](./fichiers.md#sauvegarder-les-fichiers-de-la-carte)).
+2. **Le programme de la carte ignore Ctrl-C.** Un `main.py` qui attrape toutes les exceptions (`except:` sans nom, ou `except KeyboardInterrupt`) ne se laisse pas interrompre. Appuyer sur le bouton **Reset** de la carte et relancer la commande dans la seconde, pendant que le programme démarre ; sinon, installer MicroPython de nouveau, ce qui efface `main.py` (voir [Sauvegarder les fichiers de la carte](/docs/software/micropython/outils/mpremote/fichiers/sauvegarder)).
 3. **Un autre programme écrit sur le port en même temps.** Fermer les autres outils, comme pour `failed to access`.
 
 Pour éviter le cas 2, un programme qui doit tourner sans fin laisse passer `KeyboardInterrupt` :
@@ -101,14 +101,14 @@ ImportError: no module named 'mesure'
 
 Le programme importe un module que la carte ne trouve pas.
 
-- **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](./fichiers.md#un-projet-en-plusieurs-fichiers)).
-- **Un module d'aide d'un exemple du wiki** (`show_lines`, `servo`, `calibration`, `mesh`…) : récupérer le dossier complet de l'exemple et le monter (voir [Un exemple avec des modules d'aide](./fichiers.md#un-exemple-avec-des-modules-daide)).
+- **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet)).
+- **Un module d'aide d'un exemple du wiki** (`show_lines`, `servo`, `calibration`, `mesh`…) : récupérer le dossier complet de l'exemple et le monter (voir [Un exemple avec des modules d'aide](/docs/software/micropython/outils/mpremote/fichiers/exemple#un-exemple-avec-des-modules-daide)).
 - **Un module de la carte**, `steami` par exemple : le firmware n'est pas celui de la STeaMi, ou il est trop ancien (voir [Un nom inconnu du firmware](#un-nom-inconnu-du-firmware)).
-- **`jacdac`**, ou sur une V1a ou une V1b **`apds9960`**, **`wsen_hids`**, **`wsen_pads`** : ces bibliothèques ne sont pas dans le firmware et s'installent à part (voir [Installer une bibliothèque](./fichiers.md#installer-une-bibliothèque)).
+- **`jacdac`**, ou sur une V1a ou une V1b **`apds9960`**, **`wsen_hids`**, **`wsen_pads`** : ces bibliothèques ne sont pas dans le firmware et s'installent à part (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)).
 
 ## `the driver … is not on this board` (E21)
 
-Sur une V1a ou une V1b, le pilote d'un capteur propre à ces cartes n'est pas installé : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) ou `wsen_pads` (pression). Le programme continue, mais ces mesures valent `nan`. Installer les pilotes (voir [Les pilotes des V1a et V1b](./fichiers.md#les-pilotes-des-v1a-et-v1b)), puis relancer.
+Sur une V1a ou une V1b, le pilote d'un capteur propre à ces cartes n'est pas installé : `apds9960` (lumière, couleur, gestes), `wsen_hids` (humidité) ou `wsen_pads` (pression). Le programme continue, mais ces mesures valent `nan`. Installer les pilotes (voir [Les pilotes des V1a et V1b](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b)), puis relancer.
 
 ## Un nom inconnu du firmware
 
@@ -123,7 +123,7 @@ Le programme utilise une classe ou une fonction que le firmware de la carte ne c
 mpremote exec "from steami.version import VERSION; print(VERSION)"
 ```
 
-Si elle est plus ancienne, [mettre à jour le firmware](../../demarrer/installation.md), après avoir [sauvegardé les fichiers de la carte](./fichiers.md#sauvegarder-les-fichiers-de-la-carte). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
+Si elle est plus ancienne, [mettre à jour le firmware](../../demarrer/installation.md), après avoir [sauvegardé les fichiers de la carte](/docs/software/micropython/outils/mpremote/fichiers/sauvegarder). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
 
 ## `No such file or directory`
 

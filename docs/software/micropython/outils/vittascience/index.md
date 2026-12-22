@@ -15,7 +15,7 @@ Cette catégorie décrit le site comme éditeur de MicroPython, en **mode code**
 Les pages de cette catégorie :
 
 1. [Premiers pas](./premiers-pas.md) : un premier programme dans le simulateur puis sur la carte, une mesure des capteurs, une courbe, puis un programme qui démarre seul ;
-2. [Fichiers et bibliothèques](./fichiers.md) : enregistrer et rouvrir un projet, copier des fichiers sur la carte, lancer un exemple du wiki ;
+2. [Fichiers et bibliothèques](./fichiers/index.md) : enregistrer et rouvrir un projet, copier des fichiers sur la carte, lancer un exemple du wiki ;
 3. [Dépannage](./depannage.md) : carte introuvable ou occupée, programme disparu, erreur du simulateur.
 
 Sur cette page :

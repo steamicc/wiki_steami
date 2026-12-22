@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { controler, lireAttente, programmesDe, rubriques } from './classement.mjs';
+
+const classement = {
+  entrees: [
+    {
+      cle: 'explorer',
+      rubriques: [{ cle: 'distance', programmes: ['distance/mesure', 'vl53l1x/jauge'] }],
+    },
+    { cle: 'projet', rubriques: [{ cle: 'jeux', programmes: ['activites/snake'] }] },
+    { cle: 'apprendre', rubriques: [{ cle: 'premiers', programmes: ['io/led'] }] },
+  ],
+  variantes: { 'activites/snake-radio': 'activites/snake' },
+  arduino: { 'distance/driver': 'distance' },
+};
+const montre = (id) =>
+  '```python file=.external/micropython-steami-sample/examples/' + id + '/main.py\n\n```';
+const controle = (pages, attente = '', attendus = {}) =>
+  controler({ classement, pages, attendus, attente: lireAttente(attente) });
+
+test('la place vient des clés du classement', () => {
+  const places = rubriques(classement);
+  assert.equal(places.get('activites/snake'), 'projets/jeux');
+  assert.equal(places.get('activites/snake-radio'), 'projets/jeux');
+  assert.equal(places.get('distance/driver'), 'explorer/distance');
+  assert.equal(places.get('io/led'), 'apprendre/premiers-programmes');
+});
+
+test('un lien vers un programme ne le montre pas', () => {
+  assert.deepEqual(programmesDe('micropython', '<LienSample id="activites/snake" />'), []);
+  assert.deepEqual(programmesDe('micropython', montre('activites/snake')), ['activites/snake']);
+  assert.deepEqual(programmesDe('blocs', '<Blocs sample="io/led" alt="…" />'), ['io/led']);
+});
+
+test('la page de la rubrique, ou une de ses sous-pages, convient', () => {
+  const r = controle({
+    micropython: {
+      'explorer/distance': montre('distance/mesure'),
+      'explorer/distance/jauge': montre('vl53l1x/jauge'),
+    },
+  });
+  assert.deepEqual(r.manquants, []);
+});
+
+test('un dossier au nom voisin ne convient pas', () => {
+  const r = controle({ micropython: { 'projets/jeux-anciens': montre('activites/snake') } });
+  assert.equal(r.manquants[0].montre, true);
+});
+
+test('montré ailleurs : la page et la rubrique attendue sont nommées', () => {
+  const r = controle({ micropython: { 'reference/exemples/vl53l1x': montre('vl53l1x/jauge') } });
+  assert.deepEqual(r.manquants, [
+    {
+      montre: true,
+      message:
+        'micropython : vl53l1x/jauge est dans reference/exemples/vl53l1x, sa rubrique est explorer/distance',
+    },
+  ]);
+});
+
+test('montré nulle part : signalé sans bloquer', () => {
+  const r = controle({}, '', { micropython: new Set(['io/led']) });
+  assert.equal(r.manquants[0].montre, false);
+});
+
+test('une page de blocs montre aussi le MicroPython produit', () => {
+  const r = controle(
+    { blocs: { 'apprendre/premiers-programmes/led': '<Blocs sample="io/led" alt="…" />' } },
+    '',
+    { micropython: new Set(['io/led']) },
+  );
+  assert.deepEqual(r.manquants, []);
+});
+
+test("la liste d'attente excuse un écart, et signale ses lignes périmées", () => {
+  const pages = { arduino: {} };
+  pages.arduino['demarrer/installation'] =
+    'file=.external/arduino-steami-sample/examples/distance/driver/driver.ino';
+  const r = controle(pages, 'arduino distance/driver # raison\nblocs io/led\n');
+  assert.deepEqual(r.manquants, []);
+  assert.deepEqual(r.perimes, ['blocs io/led']);
+});

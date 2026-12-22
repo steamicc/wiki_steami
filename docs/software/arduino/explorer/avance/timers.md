@@ -64,7 +64,7 @@ Les interruptions de broche passent par les lignes EXTI du microcontrôleur : un
 | 13    | P13 (PB13) et `INT_ACC` (PC13, interruption de l'accéléromètre)                   |
 | 15    | P8 (PA15) et P15 (PB15)                                                           |
 
-`SteamiButtons` met déjà ses propres interruptions sur A, B et MENU, sur les deux fronts (voir [Les appuis brefs entre deux appels](../led-boutons/boutons.md#les-appuis-brefs-entre-deux-appels)) : dans un croquis qui l'utilise, ne pas appeler `attachInterrupt()` sur ces boutons, ni sur P5 et P11, car le nouvel appel remplacerait leur interruption et `SteamiButtons` ne verrait plus les appuis.
+`SteamiButtons` met déjà ses propres interruptions sur A, B et MENU, sur les deux fronts (voir [Ne perdre aucun appui](/docs/software/arduino/explorer/led-boutons/boutons/appuis-brefs)) : dans un croquis qui l'utilise, ne pas appeler `attachInterrupt()` sur ces boutons, ni sur P5 et P11, car le nouvel appel remplacerait leur interruption et `SteamiButtons` ne verrait plus les appuis.
 
 ## Les règles des callbacks
 

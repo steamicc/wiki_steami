@@ -51,7 +51,7 @@ Chaque pilote de STeaMi porte le préfixe `Steami`, dans son en-tête comme dans
 
 Les types définis dans une classe suivent son nom (`ISM330DL::Vector3` devient `SteamiISM330DL::Vector3`). Les constantes (`MCP23009_BTN_UP`, `WSEN_HIDS_ODR_1_HZ`…) ne changent pas.
 
-Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les pilotes de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](../explorer/ecran/pilotes.md)).
+Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les pilotes de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](../explorer/ecran/pilotes/index.md)).
 
 Les dépôts d'élèves créés dans un [Codespace](../outils/codespace.md) gardent la version des pilotes de leur création : les plus anciens utilisent encore les anciens noms.
 
@@ -111,11 +111,11 @@ L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de l
 
 La même règle vaut pour les bibliothèques tierces : elles reçoivent elles aussi `Steami.wire()` à la place de `Wire` (`&Steami.wire()` pour celles qui attendent un pointeur).
 
-Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les anciens programmes créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Reconnaître la carte](../explorer/avance/carte.md#utiliser-ses-propres-drivers)).
+Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les anciens programmes créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Reconnaître la carte](/docs/software/arduino/explorer/avance/carte/drivers)).
 
 ## Étapes suivantes
 
-- [Reconnaître la carte](../explorer/avance/carte.md) : savoir sur quelle release tourne le programme et partager les pilotes.
+- [Reconnaître la carte](../explorer/avance/carte/index.md) : savoir sur quelle release tourne le programme et partager les pilotes.
 - [Explorer la carte](../explorer/index.md) : un programme minimal pour chaque fonction, avec sa classe puis avec le pilote du composant.
 - [Écran](../explorer/ecran/index.md) : dessiner sur l'écran rond, avec `SteamiDisplay`, `SteamiScreen` et ses widgets, ou avec le pilote de l'écran.
 - [Conventions de l'API](../reference/conventions.md) : ce que les pilotes ont en commun.

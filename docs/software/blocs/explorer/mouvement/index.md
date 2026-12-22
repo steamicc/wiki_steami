@@ -5,7 +5,32 @@ description: Lire l'accélération, la vitesse de rotation, l'orientation et la 
 sidebar_label: Mouvement et boussole
 ---
 
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+<!-- cspell:ignore laccélération -->
+
+export const cartes = [
+{
+titre: 'Accélération et vitesse de rotation',
+texte: "L'accélération sur l'écran, avec l'orientation de la carte.",
+image: '/img/software/blocs/mouvement-acceleration-v1c.webp',
+alt: "Écran rond de 240 pixels d'une V1c : Accélération en titre, -0.99 g au centre, SCREEN_UP en bas",
+lien: '/docs/software/blocs/explorer/mouvement/acceleration',
+ancres: ['lire-laccélération-et-la-vitesse-de-rotation'],
+},
+{
+titre: 'Orientation et chute',
+texte: 'Savoir comment la carte est posée, détecter une chute libre.',
+image: '/img/diagrams/axes-carte.svg',
+alt: 'Les trois axes de la carte',
+lien: '/docs/software/blocs/explorer/mouvement/orientation',
+ancres: ['orientation-et-chute'],
+},
+];
+
 # Mouvement : accéléromètre et gyroscope
+
+Le capteur ISM330DL réunit un accéléromètre et un gyroscope : il mesure les mouvements de la carte et sa position par rapport à la pesanteur. La direction du nord, elle, se lit avec la [Boussole](/docs/software/blocs/explorer/mouvement/boussole).
 
 | Bloc (Capteurs › STeaMi)                                        | Ce qu'il donne                                                                                                         |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -18,27 +43,13 @@ sidebar_label: Mouvement et boussole
 | **[ISM330DL] carte secouée (seuil … g)**                        | vrai quand l'accélération dépasse le seuil, 2 g par défaut                                                             |
 | **[ISM330DL] carte en chute libre (seuil … g)**                 | vrai pendant une chute, quand l'accélération passe sous le seuil, 0,3 g par défaut                                     |
 
-## Lire l’accélération et la vitesse de rotation
-
-Ce programme affiche l'accélération sur l'axe z, arrondie à deux décimales, et l'orientation :
-
-<Blocs sample="mouvement/imu" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Accélération, afficher la valeur arrondie de l'accélération Z avec 2 décimales en g, afficher le sous-titre orientation de la carte, actualiser l'écran, écrire l'orientation dans la console, attendre 500 millisecondes" />
-
-Carte posée à plat, écran vers le haut :
-
-![Écran rond de 240 pixels d'une V1c : Accélération en titre, -0.99 g au centre, SCREEN_UP en bas](/img/software/blocs/mouvement-acceleration-v1c.webp)
-
-## Orientation et chute
-
-Ce programme joue un son aigu quand la carte tombe. Une chute de quelques centimètres sur un coussin suffit. Pendant la chute, la carte ne mesure presque plus la pesanteur : le bloc **[ISM330DL] carte en chute libre (seuil 0.3 g)** devient vrai quand l'intensité passe sous 0,3 g.
-
-<Blocs sample="mouvement/chute" alt="Programme en blocs : répéter indéfiniment, si carte en chute libre avec un seuil de 0,3 g, jouer 880 Hz pendant 300 ms" />
+<AccueilCartes cartes={cartes} />
 
 ## Avec le pilote ISM330DL
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote ISM330DL donne accès à ce qu'elle ne propose pas, comme les plages de mesure, les jeux qui se pilotent en penchant la carte. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote ISM330DL](../../../micropython/explorer/mouvement/index.md#avec-le-pilote-ism330dl).
+Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote ISM330DL donne accès à ce qu'elle ne propose pas, comme les plages de mesure. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote ISM330DL](/docs/software/micropython/explorer/mouvement/pilote).
 
 ## Voir aussi
 
-- La même page [en MicroPython](../../../micropython/explorer/mouvement/index.md) et [en Arduino](../../../arduino/explorer/mouvement/index.md).
-- [Mouvement en MicroPython](../../../micropython/explorer/mouvement/index.md) : les axes de la carte et le pilote ISM330DL.
+- La même page [en MicroPython](/docs/software/micropython/explorer/mouvement) et [en Arduino](/docs/software/arduino/explorer/mouvement).
+- Le schéma des [axes de la carte](/docs/software/micropython/explorer/mouvement#les-axes-de-la-carte), sur la page MicroPython.

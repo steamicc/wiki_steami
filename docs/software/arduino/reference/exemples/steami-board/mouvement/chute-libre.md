@@ -34,4 +34,4 @@ Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no an
 
 ## En MicroPython
 
-Il n'existe pas d'exemple jumeau en MicroPython. La détection de chute y est dans l'exemple [Orientation](../../../../../micropython/reference/exemples/steami-board/mouvement/orientation.md), qui écrit `Falling!` avec `is_falling()`, plusieurs fois pour une même chute. La fonction est décrite dans [Orientation et chute](../../../../../micropython/explorer/mouvement/index.md#orientation-et-chute).
+Il n'existe pas d'exemple jumeau en MicroPython. La détection de chute y est dans l'exemple [Orientation](../../../../../micropython/reference/exemples/steami-board/mouvement/orientation.md), qui écrit `Falling!` avec `is_falling()`, plusieurs fois pour une même chute. La fonction est décrite dans [Orientation et chute](/docs/software/micropython/explorer/mouvement/orientation).

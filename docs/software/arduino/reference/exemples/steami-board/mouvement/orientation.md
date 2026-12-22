@@ -32,7 +32,7 @@ Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no an
 
 `orientation()` cherche un axe qui mesure plus de 0,75 g, c'est-à-dire la direction de la pesanteur, et renvoie la face ou le bord de la carte tourné vers le sol, sous forme de texte. Aucun axe ne dépasse 0,75 g quand la carte est inclinée entre deux positions ou secouée : `MOVING`. La boucle compare le texte au précédent avec `strcmp()` et n'écrit une ligne que quand il change. Garder le pointeur `last` est sûr : les textes renvoyés sont des constantes du driver.
 
-Le détail est dans [Orientation et chute](../../../../explorer/mouvement/index.md#orientation-et-chute).
+Le détail est dans [Orientation et chute](/docs/software/arduino/explorer/mouvement/orientation).
 
 ## En MicroPython
 

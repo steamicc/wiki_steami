@@ -19,7 +19,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](./calibrations.md) (`tc`, `cm`, `ca`, `mi`) ;
 - un compteur de démarrages (`bc`).
 
-Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../../reference/daplink/api-micropython.md#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../../../arduino/explorer/avance/carte.md#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../../reference/daplink/api-micropython.md#format-json-de-la-config-zone). Les bibliothèques MicroPython et [Arduino](../../../arduino/explorer/avance/carte/index.md#calibrations) lisent les mêmes clés : une calibration faite avec l'une sert à l'autre.
 
 ## Lire la configuration
 

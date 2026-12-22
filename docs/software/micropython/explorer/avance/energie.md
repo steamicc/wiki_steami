@@ -25,6 +25,16 @@ Sans argument, `lightsleep()` et `deepsleep()` n'ont pas de délai : sans autre 
 
 Seul le microcontrôleur STM32WB55 s'endort : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `power_off()` des drivers de capteurs (voir les [conventions des drivers](../../reference/conventions.md)). Le wiki ne donne pas de consommation mesurée dans ces modes.
 
+## `idle` : attendre sans travailler
+
+Ce programme compte deux fois pendant une seconde. La première fois, `idle()` arrête le processeur jusqu'à la prochaine interruption : la boucle ne fait qu'un millier de tours, car le système compte le temps avec une interruption par milliseconde. La seconde fois, le processeur tourne sans arrêt, pour rien.
+
+```python file=.external/micropython-steami-sample/examples/avance/attente/main.py
+
+```
+
+`sleep_ms()` attend de cette façon : une boucle qui se termine par un `sleep_ms()` ménage donc déjà la batterie.
+
 ## `lightsleep` : veille légère
 
 Pendant `lightsleep()`, la RAM est conservée et le programme reprend à la ligne suivante. Le code du firmware ([powerctrl.c](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/powerctrl.c)) entraîne ces effets :

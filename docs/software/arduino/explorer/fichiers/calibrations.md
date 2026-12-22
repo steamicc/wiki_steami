@@ -7,7 +7,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Calibrations des capteurs
 
-La zone de configuration peut garder une calibration pour plusieurs capteurs : la température (`tc`, gain et décalage par capteur), l'accéléromètre (`ca`), la boussole (`cm`) et le microphone (`mi`). Les clés et leur sens sont les mêmes qu'en [MicroPython](../../../micropython/explorer/fichiers/calibrations.md). Écrire une calibration et les outils pour la mesurer : voir [Reconnaître la carte](../avance/carte.md#calibrations) et les exemples **STeaMi → STEAMI_CONFIG**. Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](./configuration.md#modifier-la-configuration) avant de les lancer. L'activité [Calibrer les capteurs](../../parcours/calibrer.md) explique la démarche, capteur par capteur.
+La zone de configuration peut garder une calibration pour plusieurs capteurs : la température (`tc`, gain et décalage par capteur), l'accéléromètre (`ca`), la boussole (`cm`) et le microphone (`mi`). Les clés et leur sens sont les mêmes qu'en [MicroPython](../../../micropython/explorer/fichiers/calibrations.md). Écrire une calibration et les outils pour la mesurer : voir [Reconnaître la carte](../avance/carte/index.md#calibrations) et les exemples **STeaMi → STEAMI_CONFIG**. Ils **écrivent dans la zone de configuration** avec `save()` : lire les mises en garde de [Modifier la configuration](./configuration.md#modifier-la-configuration) avant de les lancer. L'activité [Calibrer les capteurs](../../parcours/calibrer/index.md) explique la démarche, capteur par capteur.
 
 ## Une calibration appliquée sans rien faire
 

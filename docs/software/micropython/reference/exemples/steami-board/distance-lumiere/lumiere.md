@@ -28,7 +28,7 @@ Sur une V1c, la console écrit `[STeaMi] Light: this STeaMi is a V1c, it has no 
 
 `Light` utilise l'[APDS-9960](/docs/hardware/main-components/sensors/apds9960) des V1a et V1b. `read()` renvoie le nombre brut de son canal « clair », une photodiode sans filtre de couleur : ce n'est pas une valeur en lux, mais il augmente avec la lumière reçue. Le premier `read()` met en marche la mesure de lumière et attend son premier résultat, une demi-seconde au plus.
 
-L'exemple ne teste pas ce que renvoie `begin()`, mais `is_available()`, qui dit la même chose. Sans capteur, il arrête le programme avec `raise SystemExit`. Sur une V1c, `begin()` sait par la release que la fonction manque : il écrit le message `E20` sans chercher l'APDS-9960 sur le bus I²C. `read()` renverrait ensuite `0`, qu'on ne distingue pas de l'obscurité totale : d'où ce test. `Steami.has(Function.LIGHT)` le dit aussi, sans message (voir [Lumière, couleur et gestes](../../../../explorer/lumiere.md)).
+L'exemple ne teste pas ce que renvoie `begin()`, mais `is_available()`, qui dit la même chose. Sans capteur, il arrête le programme avec `raise SystemExit`. Sur une V1c, `begin()` sait par la release que la fonction manque : il écrit le message `E20` sans chercher l'APDS-9960 sur le bus I²C. `read()` renverrait ensuite `0`, qu'on ne distingue pas de l'obscurité totale : d'où ce test. `Steami.has(Function.LIGHT)` le dit aussi, sans message (voir [Lumière, couleur et gestes](../../../../explorer/lumiere/index.md)).
 
 ## En Arduino
 

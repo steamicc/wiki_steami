@@ -18,11 +18,11 @@ Sur cette page :
 
 Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Protocole I2C](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
-Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)),.
+Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)).
 
-Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → DAPLINK_FLASH** de l'Arduino IDE, sauf [sensor_log](#sensor_log), qui vient du dépôt des croquis du wiki, [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample). Ils écrivent leurs messages en anglais, `sensor_log` en français, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La section [Fichier sur le disque USB](../../explorer/fichiers/disque-usb.md) de la page Stockage donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
+Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → DAPLINK_FLASH** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. La page [Le fichier du disque USB](../../explorer/fichiers/disque-usb/index.md) donne un programme plus court qui écrit dans le même fichier, et les règles à connaître sur son nom, sa mise à jour sur le lecteur et son effacement.
 
-[flash_info](#flash_info) ne fait que lire : il affiche ce que le DAPLink dit du fichier. Deux exemples **ajoutent des lignes** au fichier sans effacer les précédentes : [data_logger](#data_logger), qui enregistre une mesure toutes les 10 secondes, et [read_back](#read_back), qui ajoute chaque ligne envoyée par le moniteur série et la relit pour la vérifier. Deux exemples **renomment le fichier et l'effacent à chaque démarrage** avant d'y écrire : [write_csv](#write_csv), quatre lignes fixes dans **DATA.CSV**, et [sensor_log](#sensor_log), 200 lignes de mesures simulées dans **SENSORS.CSV**, dont il calcule ensuite les statistiques. Le dernier, [gated_clear_flash](#gated_clear_flash), **efface le fichier**, mais seulement après l'envoi du mot `ERASE`.
+[flash_info](#flash_info) ne fait que lire : il affiche ce que le DAPLink dit du fichier. Deux exemples **ajoutent des lignes** au fichier sans effacer les précédentes : [data_logger](#data_logger), qui enregistre une mesure toutes les 10 secondes, et [read_back](#read_back), qui ajoute chaque ligne envoyée par le moniteur série et la relit pour la vérifier. [write_csv](#write_csv) **renomme le fichier et l'efface à chaque démarrage** avant d'y écrire quatre lignes fixes, dans **DATA.CSV**. Le dernier, [gated_clear_flash](#gated_clear_flash), **efface le fichier**, mais seulement après l'envoi du mot `ERASE`.
 
 ## Le driver en bref
 
@@ -100,15 +100,15 @@ Quand le fichier contient déjà des lignes, la console en recopie le début (10
 
 **Comment ça marche** : `setup()` prépare le fichier en trois temps.
 
-1. **Le nom.** `getFilename()` demande le nom actuel. S'il existe, l'exemple le garde et l'affiche ; sinon, c'est-à-dire si la zone du nom est encore effacée, `setFilename("LOG", "CSV")` nomme le fichier **LOG.CSV**. L'exemple ne renomme donc jamais un fichier qui a déjà un nom : si un autre programme l'a appelé, par exemple, `MESURES.CSV` (le nom que donne le programme de la section [Fichier sur le disque USB](../../explorer/fichiers/disque-usb.md)), les lignes s'ajoutent à ce fichier-là, sous ce nom. Si le nommage échoue, l'exemple écrit `Could not name the file.` et ne fait plus rien.
+1. **Le nom.** `getFilename()` demande le nom actuel. S'il existe, l'exemple le garde et l'affiche ; sinon, c'est-à-dire si la zone du nom est encore effacée, `setFilename("LOG", "CSV")` nomme le fichier **LOG.CSV**. L'exemple ne renomme donc jamais un fichier qui a déjà un nom : si un autre programme l'a appelé, par exemple, `MESURES.CSV` (le nom que donne le programme de la section [Fichier sur le disque USB](../../explorer/fichiers/disque-usb/index.md)), les lignes s'ajoutent à ce fichier-là, sous ce nom. Si le nommage échoue, l'exemple écrit `Could not name the file.` et ne fait plus rien.
 2. **La relecture.** `read()` lit au plus les 1024 premiers octets du fichier, soit quatre secteurs, et l'exemple les recopie sur la console.
 3. **L'en-tête.** Si le fichier est vide (0 octet lu), l'exemple écrit la ligne d'en-tête `seconds,light`, les noms des deux colonnes du fichier CSV. Si le fichier contient déjà des lignes, il n'écrit pas d'en-tête et les nouvelles lignes s'ajoutent à la suite.
 
 Ensuite, `loop()` fabrique une ligne `secondes,valeur` avec `snprintf()` : `millis() / 1000` donne le temps écoulé depuis le démarrage du programme, en secondes, et `analogRead(A0)` la tension de la broche : l'exemple ne change pas la résolution du convertisseur, donc avec la résolution par défaut de 10 bits, un nombre de 0 à 1023, proportionnel à la tension entre 0 V et la tension de référence de la carte (3,3 V attendus). Sur la carte STeaMi, `A0` est la broche **P3** du connecteur de bord : malgré le nom de la colonne, `light`, la carte ne mesure ici aucune lumière par elle-même. `writeLine()` ajoute la ligne au fichier. L'exemple compare le nombre d'octets écrits à la longueur de la ligne plus un (le retour à la ligne) : s'ils sont égaux, il écrit `Logged: …`, sinon `Write failed (flash full?).`. Puis `delay(10000)` attend 10 secondes. Comme chaque écriture attend le DAPLink, l'intervalle entre deux lignes est un peu plus long que 10 secondes.
 
-À chaque démarrage, le compteur de secondes repart de 0, mais aucun nouvel en-tête n'est écrit : dans le fichier, une nouvelle série se reconnaît à ce retour à 0. L'exemple n'efface jamais le fichier. Tant qu'il reste sur la carte, chaque mise sous tension ajoute des lignes ; à environ une dizaine d'octets toutes les 10 secondes, il faudrait plusieurs mois de fonctionnement continu pour remplir la mémoire. Pour repartir d'un fichier vide, un programme doit appeler `flash.clearFlash()` (voir [Fichier sur le disque USB](../../explorer/fichiers/disque-usb.md)) : l'exemple [gated_clear_flash](#gated_clear_flash) le fait après confirmation.
+À chaque démarrage, le compteur de secondes repart de 0, mais aucun nouvel en-tête n'est écrit : dans le fichier, une nouvelle série se reconnaît à ce retour à 0. L'exemple n'efface jamais le fichier. Tant qu'il reste sur la carte, chaque mise sous tension ajoute des lignes ; à environ une dizaine d'octets toutes les 10 secondes, il faudrait plusieurs mois de fonctionnement continu pour remplir la mémoire. Pour repartir d'un fichier vide, un programme doit appeler `flash.clearFlash()` (voir [Fichier sur le disque USB](../../explorer/fichiers/disque-usb/index.md)) : l'exemple [gated_clear_flash](#gated_clear_flash) le fait après confirmation.
 
-**Avec un ancien firmware DAPLink** : le driver demande chaque secteur par un numéro sur deux octets, que les anciens firmwares refusent (ils attendent un seul octet). Avec un tel firmware, `read()` renvoie 0 : la console affiche `Current content (first 0 bytes):` à chaque démarrage, et l'exemple réécrit l'en-tête `seconds,light` dans le fichier à chaque fois. La page [Stockage](../../explorer/fichiers/disque-usb.md) indique la version de firmware nécessaire, et la page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) comment le mettre à jour.
+**Avec un ancien firmware DAPLink** : le driver demande chaque secteur par un numéro sur deux octets, que les anciens firmwares refusent (ils attendent un seul octet). Avec un tel firmware, `read()` renvoie 0 : la console affiche `Current content (first 0 bytes):` à chaque démarrage, et l'exemple réécrit l'en-tête `seconds,light` dans le fichier à chaque fois. La page [Stockage](../../explorer/fichiers/disque-usb/index.md) indique la version de firmware nécessaire, et la page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) comment le mettre à jour.
 
 :::info Le fichier du relevé sur le lecteur STEAMI
 
@@ -226,45 +226,6 @@ Les colonnes sont séparées par des points-virgules, et non par des virgules co
   confirmation="Renomme le fichier du disque USB de la carte en DATA.CSV, efface tout son contenu dans la mémoire flash externe puis y écrit quatre lignes, à chaque démarrage du programme. L'ancien contenu est perdu."
 />
 
-## sensor_log {#sensor_log}
-
-:::warning Cet exemple efface le fichier à chaque démarrage
-
-À chaque démarrage (téléversement, bouton Reset, rebranchement), il renomme le fichier du lecteur **STEAMI** en **SENSORS.CSV** et **efface tout son contenu**, par exemple un relevé de [data_logger](#data_logger), avant d'y écrire ses 200 lignes. Copier d'abord le fichier sur l'ordinateur s'il compte.
-
-:::
-
-**Ce qu'on observe** : d'après le code de l'exemple, la console écrit d'abord :
-
-```text
-WHO_AM_I du DAPLink Flash : 0x4C
-Écriture de 200 lignes dans SENSORS.CSV ...
-```
-
-puis plus rien pendant une minute environ : le programme efface le fichier, puis y écrit une ligne d'en-tête et 200 lignes de mesures simulées. Chaque ajout prend environ 0,2 seconde, un peu plus à mesure que le fichier grandit, car le DAPLink cherche la fin du fichier avant chaque ajout. Viennent ensuite `Écriture terminée.` et `Relecture...`, puis, quelques secondes plus tard, `200 lignes de données lues.` et le tableau `=== Statistiques (200 lignes) ===` : pour la température (`Temp (°C)`), l'humidité (`Hum (%)`) et la pression (`Pres (hPa)`), la plus petite valeur, la moyenne et la plus grande, avec une décimale. La dernière ligne donne la taille du fichier, `Taille du fichier : 4094 octets` d'après le code. Le programme ne fait plus rien ensuite.
-
-Les valeurs ne viennent d'aucun capteur : un générateur pseudo-aléatoire les tire entre 20 et 30 °C pour la température, 30 et 70 % pour l'humidité, 990 et 1040 hPa pour la pression. Comme il part toujours de la même valeur, chaque démarrage écrit les mêmes lignes et affiche les mêmes statistiques. Après un débranchement puis un rebranchement de la carte, le fichier **SENSORS.CSV** apparaît sur le lecteur **STEAMI** : l'en-tête `id;temperature;humidite;pression`, puis une ligne par mesure, avec son numéro (de 0 à 199) et les trois valeurs, séparés par des points-virgules. Le rebranchement relance l'exemple, qui efface le fichier et le réécrit.
-
-Les messages `Pont DAPLink introuvable.`, `Nom de fichier refusé.`, `Échec de l'effacement : le fichier n'est pas vide.` et `Échec de l'écriture (flash pleine ?).` ont le même sens que pour [write_csv](#write_csv), et le programme s'arrête de même. `Aucune ligne de données pour calculer les statistiques.` signifie qu'aucune ligne de mesure n'a pu être relue.
-
-```cpp file=.external/arduino-steami-sample/examples/daplink-flash/sensor-log/sensor-log.ino
-
-```
-
-**Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le nom vient des constantes `NOM_FICHIER` et `EXTENSION`, le nombre de lignes de `NB_LIGNES`. Après `setFilename()` et `clearFlash()`, comme [write_csv](#write_csv), le programme écrit l'en-tête avec `writeLine()`.
-
-Pour chaque ligne, la fonction `graineSuivante()` de l'exemple donne trois nombres pseudo-aléatoires : un générateur congruentiel linéaire, `graine = (graine × 1103515245 + 12345)` gardé sur 31 bits, qui part de 12345. Le reste de la division par 1000, 4000 ou 5000, divisé par 100, s'ajoute à 20, 30 ou 990. Avec la bibliothèque C par défaut (Newlib Nano), `snprintf()` n'écrit pas les nombres à virgule : `dtostrf()` les met en texte avec une décimale, puis `snprintf()` assemble la ligne, retour à la ligne compris. Le programme l'envoie avec `write()`, en une seule commande, alors que `writeLine()` en aurait envoyé deux.
-
-`read(contenu, sizeof(contenu) - 1)` relit ensuite tout le fichier dans le tableau `contenu` de 5120 octets, qui garde une place pour le caractère nul de fin : 4094 octets, en 16 secteurs. Le programme découpe ce texte aux retours à la ligne, saute l'en-tête, et la fonction `lireLigne()` découpe chaque ligne aux points-virgules. Elle refuse une ligne qui n'a pas exactement quatre champs et convertit les trois valeurs avec `strtof()`. Le programme garde pour chaque colonne la plus petite valeur, la plus grande et la somme, d'où la moyenne. La fonction `ecrireStatistique()` écrit chaque ligne du tableau avec `dtostrf()`, sur 7 caractères et une décimale.
-
-L'exemple MicroPython équivalent est [sensor_log.py](../../../micropython/reference/exemples/daplink-flash.md#sensor_log), avec les mêmes messages.
-
-<EssayerExemple
-  id="daplink-flash/sensor-log"
-  source="sample"
-  confirmation="Renomme le fichier du disque USB de la carte en SENSORS.CSV, efface tout son contenu dans la mémoire flash externe puis y écrit 201 lignes de valeurs simulées, à chaque démarrage du programme. L'ancien contenu est perdu."
-/>
-
 ## gated_clear_flash {#gated_clear_flash}
 
 :::danger Cet exemple efface le fichier du lecteur USB
@@ -313,3 +274,9 @@ La fonction `erase()` de l'exemple appelle `flash.clearFlash()` et mesure sa dur
   id="DAPLINK_FLASH/gated_clear_flash"
   confirmation="Après l'envoi du mot ERASE par le moniteur série, efface tout le contenu du fichier du disque USB de la carte, dans la mémoire flash externe ; son nom reste. L'effacement est définitif."
 />
+
+## Pour aller plus loin
+
+Un autre croquis se sert de ce fichier :
+
+- [Un journal de mesures](/docs/software/arduino/explorer/fichiers/disque-usb/journal) : 200 lignes de mesures simulées, écrites dans **SENSORS.CSV** après un effacement, puis relues pour en calculer les statistiques.
