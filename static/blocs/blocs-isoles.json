@@ -1,76 +1,76 @@
 {
   "communication_steami_usbWrite": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[Fichier USB] écrire la ligne Bonjour !",
     "page": "software/un-programme/index.md"
   },
   "display_steami_controlLed": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[LED] allumer la LED rouge",
     "page": "software/un-programme/index.md"
   },
   "display_steami_refreshScreen": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[Écran] actualiser l'écran",
     "page": "software/un-programme/index.md"
   },
   "display_steami_showGauge": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[Écran] afficher la jauge valeur 50 min 0 max 100 couleur",
     "page": "software/un-programme/index.md"
   },
   "display_steami_showTitle": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[Écran] afficher le titre STeaMi couleur",
     "page": "software/un-programme/index.md"
   },
   "io_steami_getButtonState": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "le bouton A est appuyé",
     "page": "software/un-programme/index.md"
   },
   "io_steami_readPad": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "lire l'état de la broche P24",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_apds9960_readData": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[APDS9960] lumière ambiante",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_bq27441_readData": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[BQ27441] état de charge (%)",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_getHeading": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[LIS2MDL] cap (°)",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_getHumidityData": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[BME280] humidité",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_getPressureData": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[BME280] pression",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_getSoundLevel": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[IMP34DT05] niveau sonore (dB)",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_ism330dl_readData": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[ISM330DL] accélération X",
     "page": "software/un-programme/index.md"
   },
   "sensors_steami_vl53l1x_read": {
-    "interfaces": "6cd6beeb5c315da578d7c01ab6f6b1a782766e63",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d",
     "texte": "[VL53L1X] distance ( mm )",
     "page": "software/un-programme/index.md"
   }
