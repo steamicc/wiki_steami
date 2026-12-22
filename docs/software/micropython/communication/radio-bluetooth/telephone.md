@@ -26,6 +26,10 @@ La température vient de `steami.Temperature`, qui choisit automatiquement le ca
 
 **Dossier** : <LienSample id="communication/ble-temperature" />.
 
+### Essayer sans téléphone
+
+Le simulateur de STeaMi Python a un téléphone virtuel, qui cherche la carte, s'y connecte et affiche la température. Ni carte, ni pile radio, ni application ne sont nécessaires : voir [Connecter un téléphone](../../outils/steami-python/simulateur.md#connecter-un-téléphone).
+
 ### Lire la valeur depuis un téléphone
 
 1. Ouvrir une application de test Bluetooth, par exemple **nRF Connect** ou **LightBlue**.
