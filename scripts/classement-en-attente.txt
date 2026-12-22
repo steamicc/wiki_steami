@@ -3,3 +3,18 @@
 arduino installation/bus-interne   # accompagne l'installation de la bibliothèque
 arduino io/led                     # variante de la fiche i01-led, montrée dans LEDs
 blocs io/led                       # variante de la fiche i01-led, montrée dans LEDs
+
+# Au Wiki@LAB : les autres airs de la fiche i07, la fiche de découverte, le thérémine sans écran.
+micropython inovmicro/i07-musique-kirby
+micropython inovmicro/i07-musique-mario
+micropython inovmicro/i07-musique-pacman
+micropython inovmicro/i07-musique-zelda
+micropython inovmicro/premier-programme
+arduino inovmicro/i07-musique-kirby
+arduino inovmicro/i07-musique-mario
+arduino inovmicro/i07-musique-pacman
+arduino inovmicro/i07-musique-zelda
+arduino inovmicro/premier-programme
+arduino inovmicro/i08-theremine
+arduino inovmicro/t06-bases-micropython  # les bases sont en MicroPython seulement
+micropython io/led                       # variante de la fiche i01-led

@@ -1,6 +1,6 @@
 ---
 title: Accordeur
-sidebar_position: 4
+sidebar_position: 7
 description: 'Trouver la note jouée et de combien elle est fausse.'
 ---
 

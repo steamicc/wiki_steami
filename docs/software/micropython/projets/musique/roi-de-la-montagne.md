@@ -1,6 +1,6 @@
 ---
 title: Une mélodie qui accélère
-sidebar_position: 2
+sidebar_position: 5
 description: "« Dans l'antre du roi de la montagne », de plus en plus vite et haut."
 ---
 

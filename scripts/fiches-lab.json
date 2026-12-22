@@ -1,0 +1,66 @@
+{
+  "i01-led": {
+    "page": "apprendre/premiers-programmes/led",
+    "version": "507855967ec0296f10b1a1b840c677da1e6509f0"
+  },
+  "i02-premier-circuit-breadboard": {
+    "page": "apprendre/montages/premier-circuit",
+    "version": "f42accb8c2df3cb16008913be6e352f95d5a647c"
+  },
+  "i03-boutons": {
+    "page": "apprendre/premiers-programmes/boutons",
+    "version": "b444c9509c137f8d5222eaf3ab8d8402e39dad34"
+  },
+  "i04-capteur-lumiere": {
+    "page": "apprendre/montages/capteur-lumiere",
+    "version": "50b50ab985c1748cc5b2233f3e7c72e5850264a9"
+  },
+  "i05-potentiometre": {
+    "page": "apprendre/montages/potentiometre",
+    "version": "68222b6fa5f6fc1572acab416250746857ec4365"
+  },
+  "i06-code-morse": {
+    "page": "projets/musique/envoyer-du-morse",
+    "version": "d4e80ae34aaa2081f20f657e9a036eddb891b225"
+  },
+  "i07-musique": {
+    "page": "projets/musique/melodie-tetris",
+    "version": "7088281eaa6a87b4a4979a388b8ce9c9377f8066"
+  },
+  "i08-theremine": {
+    "page": "projets/musique/theremine",
+    "version": "74caf9556b3b29c7d6612601f1575e21a57e13e4"
+  },
+  "i09-inclinaison-accelerometre": {
+    "page": "apprendre/mesurer/inclinaison",
+    "version": "c4bcbe5419681a2f280f773f8afcc6890009fa36"
+  },
+  "i10-texte-oled": {
+    "page": "apprendre/premiers-programmes/texte",
+    "version": "26bf5d1a2ea5969f153b7de043863c0fda1bf4b2"
+  },
+  "i11-thermometre-lisible": {
+    "page": "apprendre/mesurer/thermometre",
+    "version": "1e74fab85fbdbca3c755e72bd786ccd166b5587f"
+  },
+  "i12-alarme-mouvement": {
+    "page": "projets/objets/alarme-mouvement",
+    "version": "175f3d560b1dd4f3f1fbb4b6bdd10203bd193c44"
+  },
+  "i13-servomoteur": {
+    "page": "apprendre/montages/servomoteur",
+    "version": "623125cc253531a0f4c63556b31e892da7e3170b"
+  },
+  "i14-minuteur-electronique": {
+    "page": "projets/objets/minuteur",
+    "version": "364b1cc54e4621e43f83dd5c24e81b7708ffa3a3"
+  },
+  "i15-collecter-donnees": {
+    "page": "apprendre/mesurer/collecter-donnees",
+    "version": "960a14cbd5e1bf914a7692d4ea8751a2bbe145da"
+  },
+  "t06-bases-micropython": {
+    "page": "apprendre/bases/mini-projet",
+    "version": "77c48c39130dc71da589dd0018ccd081e39268bc"
+  }
+}

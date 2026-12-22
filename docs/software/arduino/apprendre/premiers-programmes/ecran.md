@@ -1,6 +1,6 @@
 ---
 title: Afficher la température à l'écran
-sidebar_position: 4
+sidebar_position: 5
 description: "Une mesure sur l'écran rond."
 ---
 
@@ -9,6 +9,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 <!-- cspell:ignore activites projets -->
 
 # Afficher la température à l'écran
+
+[Écrire à l'écran](/docs/software/arduino/apprendre/premiers-programmes/texte) montre comment placer un texte. Ici, le texte est une mesure, et il change.
 
 Chaque seconde, ce croquis efface l'écran, dessine le titre « Bonjour » en haut et la température au centre, avec une décimale, puis l'écrit dans le moniteur série. Poser un doigt sur le capteur : la valeur monte.
 
@@ -31,3 +33,5 @@ Le moniteur série, à 115200 bauds, écrit une ligne par seconde, avec deux dé
 25.23
 25.22
 ```
+
+La page [Un thermomètre très lisible](/docs/software/arduino/apprendre/mesurer/thermometre) ajoute une jauge et un message de confort.

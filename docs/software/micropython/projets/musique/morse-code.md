@@ -1,6 +1,6 @@
 ---
 title: Le décodeur Morse
-sidebar_position: 7
+sidebar_position: 10
 description: 'Un appui court, un appui long : la carte écrit la lettre.'
 ---
 
@@ -21,5 +21,7 @@ description: 'Un appui court, un appui long : la carte écrit la lettre.'
 **Comment ça marche** : chaque tour de la boucle principale, toutes les 10 ms, regarde les quatre boutons avec `boutons.is_pressed()`, dans l'ordre droite, gauche, haut, bas, et traite le premier trouvé enfoncé. `attendre_appui_et_relachement()` attend l'appui, note l'heure avec `ticks_ms()`, lit le bouton toutes les 10 ms jusqu'à son relâchement, et renvoie la durée de l'appui, calculée par `ticks_diff()`. Le programme la compare au seuil `APPUI_LONG_MS` (400 ms). La durée n'est connue qu'au relâchement : rien ne signale, pendant l'appui, que le seuil est dépassé. `Buttons` ignore les rebonds pendant 20 ms : la durée est mesurée entre la détection de l'appui et celle du relâchement.
 
 Le code en cours est une chaîne de caractères, `symbole_en_cours`, à laquelle chaque appui sur droite ajoute `.` ou `-`. Le bouton gauche la cherche dans le dictionnaire `TABLE_MORSE`, qui associe chaque code à sa lettre (`get()` rend `?` pour un code absent), ajoute la lettre à `texte_decode`, puis vide le code en cours.
+
+**Dans l'autre sens** : [Envoyer du Morse](/docs/software/micropython/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun.
 
 **En Arduino** : [Le décodeur Morse](/docs/software/arduino/projets/musique/morse-code) fait le même décodage avec d'autres boutons (haut pour les signaux, bas pour terminer la lettre), un seuil de 300 ms et une pause de 50 ms contre les rebonds ; il n'assemble pas de texte.

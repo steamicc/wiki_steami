@@ -1,20 +1,41 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Sept projets musicaux en MicroPython pour la carte STeaMi : mélodies, métronome, accordeur, piano et décodeur Morse.'
+description: 'Dix projets musicaux en MicroPython pour la carte STeaMi : mélodies, thérémine, métronome, accordeur, piano et code Morse.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore activites projets -->
+<!-- cspell:ignore activites projets Tetris -->
 
 export const cartes = [
+{
+titre: 'La mélodie de Tetris',
+texte: 'Une partition écrite note par note, jouée en boucle.',
+image: '/img/software/fiches/buzzer.webp',
+alt: 'Le dos de la carte STeaMi, avec le buzzer au centre',
+lien: '/docs/software/micropython/projets/musique/melodie-tetris',
+},
 {
 titre: 'Trois mélodies',
 texte: 'Joyeuse, triste ou épique, au choix des boutons A, B et MENU.',
 image: '/img/software/io/buzzer-v1c.svg',
 alt: 'Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond',
 lien: '/docs/software/micropython/projets/musique/melodie',
+},
+{
+titre: 'Envoyer du Morse',
+texte: 'A pour un point, B pour un trait.',
+image: '/img/software/fiches/morse-international.svg',
+alt: 'Tableau du code Morse international',
+lien: '/docs/software/micropython/projets/musique/envoyer-du-morse',
+},
+{
+titre: 'Un thérémine',
+texte: 'Jouer de la musique sans toucher la carte.',
+image: '/img/software/fiches/mouvement.webp',
+alt: "La face avant de la carte STeaMi, avec le capteur de distance à droite de l'écran",
+lien: '/docs/software/micropython/projets/musique/theremine',
 },
 {
 titre: 'Une mélodie qui accélère',
@@ -62,7 +83,7 @@ lien: '/docs/software/micropython/projets/musique/morse-code',
 
 # Musique et sons
 
-Jouer des mélodies, accompagner un morceau ou reconnaître une note, avec le buzzer, les boutons et le microphone de la carte.
+Jouer des mélodies, inventer un instrument, envoyer un message en Morse ou reconnaître une note, avec le buzzer, les boutons, le capteur de distance et le microphone de la carte.
 
 Le bouton **Essayer sur la carte** lance un programme depuis le navigateur ; pour qu'il démarre seul, sur batterie, voir [Lancer un programme depuis l'ordinateur](/docs/software/micropython/projets#lancer-un-programme).
 

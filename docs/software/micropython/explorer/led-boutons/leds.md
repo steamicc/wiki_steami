@@ -98,4 +98,4 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 
 **En Arduino** : [Faire clignoter les LED](/docs/software/arduino/explorer/led-boutons/leds#led-blink).
 
-<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](/docs/software/micropython/apprendre/montages#pwm-servo-sweep).
+<a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur branché sur le connecteur edge a sa propre page : [Servomoteur](/docs/software/micropython/apprendre/montages/servomoteur#pwm-servo-sweep).

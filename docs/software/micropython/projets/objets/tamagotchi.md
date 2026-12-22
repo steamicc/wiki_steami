@@ -1,6 +1,6 @@
 ---
 title: Le Tamagotchi de la batterie
-sidebar_position: 8
+sidebar_position: 10
 description: 'Une créature à nourrir et à distraire, qui grandit quand la batterie se vide.'
 ---
 

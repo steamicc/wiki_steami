@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Premiers programmes',
-texte: 'LED, boutons, son et écran, puis une démo qui fait le tour de la carte.',
+texte: "LED, boutons, son, texte et mesure à l'écran, puis une démo qui fait le tour de la carte.",
 image: '/img/software/io/leds-v1c.webp',
 alt: 'La carte STeaMi V1c avec sa LED RGB allumée en jaune',
 lien: '/docs/software/micropython/apprendre/premiers-programmes',
@@ -24,10 +24,17 @@ alt: "L'écran rond rempli par un damier jaune et bleu, dessiné par une boucle 
 lien: '/docs/software/micropython/apprendre/bases',
 },
 {
+titre: 'Mesurer avec les capteurs',
+texte: "Un thermomètre, un détecteur d'inclinaison et un relevé à ouvrir dans un tableur.",
+image: '/img/software/fiches/i15-mesure.webp',
+alt: 'Écran rond de la STeaMi V1c : le titre Mesure 1, 25.6 °C au centre, puis 1002.8 hPa et 23.4 % en bas',
+lien: '/docs/software/micropython/apprendre/mesurer',
+},
+{
 titre: 'Premiers montages',
-texte: 'Brancher un servomoteur sur le connecteur edge et le faire tourner.',
-image: '/img/diagrams/edge-connector.svg',
-alt: 'Schéma du connecteur de bord compatible micro:bit de la carte STeaMi',
+texte: 'Brancher des LED, un potentiomètre, une photorésistance et un servomoteur.',
+image: '/img/diagrams/montage-feu-tricolore.svg',
+alt: 'Schéma du montage : trois LED sur P6, P7 et P8, chacune avec sa résistance',
 lien: '/docs/software/micropython/apprendre/montages',
 },
 ];
@@ -38,7 +45,7 @@ Des programmes courts, une notion à la fois, à suivre dans l'ordre. Aucun pré
 
 <AccueilCartes cartes={cartes} />
 
-Les fiches I-novmicro du Wiki@LAB suivent la même progression, avec un déroulé pour la classe : voir [Fiches du Wiki@LAB](../parcours/fiches-lab.md).
+Plusieurs de ces pages sont adaptées des fiches I-novmicro du Wiki@LAB, qui proposent aussi un déroulé pour la classe : voir [Fiches du Wiki@LAB](../parcours/fiches-lab.md).
 
 ## Voir aussi
 

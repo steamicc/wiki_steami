@@ -1,7 +1,7 @@
 ---
 title: Premiers programmes
 sidebar_position: 1
-description: 'Faire clignoter la LED RGB, lire les boutons, jouer un son et afficher la température en Arduino sur la carte STeaMi.'
+description: "Faire clignoter la LED RGB, lire les boutons, jouer un son, écrire à l'écran et afficher la température en Arduino sur la carte STeaMi."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -17,9 +17,9 @@ ancres: ['faire-clignoter-la-led-rgb'],
 },
 {
 titre: 'Lire les boutons',
-texte: 'Allumer une couleur par bouton.',
-image: '/img/software/carte-v1c-dessus.webp',
-alt: 'La carte STeaMi V1c vue de dessus, avec ses boutons',
+texte: 'Un duel de réflexes : le premier qui appuie allume sa LED.',
+image: '/img/software/fiches/bouton.webp',
+alt: "La carte STeaMi vue de face, avec l'emplacement de ses boutons",
 lien: '/docs/software/arduino/apprendre/premiers-programmes/boutons',
 ancres: ['lire-les-boutons'],
 },
@@ -30,6 +30,13 @@ image: '/img/software/io/buzzer-v1c.svg',
 alt: 'Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond',
 lien: '/docs/software/arduino/apprendre/premiers-programmes/son',
 ancres: ['jouer-un-son'],
+},
+{
+titre: "Écrire à l'écran",
+texte: 'Un titre, un cœur et une ligne de tirets.',
+image: '/img/software/fiches/i10-texte.webp',
+alt: 'Écran rond de la STeaMi V1c : Hello World en haut, <3 au centre, une ligne de tirets en bas',
+lien: '/docs/software/arduino/apprendre/premiers-programmes/texte',
 },
 {
 titre: "Afficher la température à l'écran",
@@ -53,9 +60,9 @@ ancres: ['demo'],
 
 # Premiers programmes
 
-La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. Les trois premiers croquis s'en servent avec les fonctions Arduino habituelles (`pinMode`, `digitalWrite`, `digitalRead`, `tone`, `Serial`), sans aucune bibliothèque à installer. Le quatrième affiche une mesure à l'écran et la démo fait le tour de la carte : tous deux demandent la [bibliothèque STeaMi](/docs/software/arduino/demarrer/installation).
+Six croquis, à suivre dans l'ordre. Le premier fait clignoter une LED ; la démo, à la fin, fait le tour de la carte. Presque tous demandent la [bibliothèque STeaMi](/docs/software/arduino/demarrer/installation). Les pages sur la LED, les boutons et le son montrent aussi les fonctions Arduino habituelles (`pinMode`, `digitalWrite`, `digitalRead`, `tone`), qui se passent de bibliothèque.
 
-Les quatre premiers croquis fonctionnent de la même façon sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les envoie déjà compilés. Pour les compiler soi-même, configurer d'abord l'Arduino IDE (voir [Installer l'Arduino IDE](/docs/software/arduino/outils/arduino-ide)).
+Les cinq premiers croquis fonctionnent de la même façon sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les envoie déjà compilés. Pour les compiler soi-même, configurer d'abord l'Arduino IDE (voir [Installer l'Arduino IDE](/docs/software/arduino/outils/arduino-ide)).
 
 Les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), sous licence GPL-3.0.
 
@@ -63,7 +70,7 @@ Les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steam
 
 ## Noms des broches
 
-La définition de la carte fournit des noms prêts à l'emploi. Il est inutile de connaître les numéros de broches du microcontrôleur.
+La LED RGB, les boutons A, B et MENU, le buzzer et le port série sont reliés directement au microcontrôleur STM32WB55. La définition de la carte fournit des noms prêts à l'emploi. Il est inutile de connaître les numéros de broches du microcontrôleur.
 
 | Nom Arduino   | Élément de la carte          | Logique                        |
 | ------------- | ---------------------------- | ------------------------------ |

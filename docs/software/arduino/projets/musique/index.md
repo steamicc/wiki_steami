@@ -1,20 +1,41 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Six projets musicaux en Arduino pour la carte STeaMi : mélodies, accordeur, piano, lecteur de musique et décodeur Morse.'
+description: 'Neuf projets musicaux en Arduino pour la carte STeaMi : mélodies, thérémine, accordeur, piano, lecteur de musique et code Morse.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore activites projets -->
+<!-- cspell:ignore activites projets Tetris -->
 
 export const cartes = [
+{
+titre: 'La mélodie de Tetris',
+texte: 'Une partition écrite note par note, jouée en boucle.',
+image: '/img/software/fiches/buzzer.webp',
+alt: 'Le dos de la carte STeaMi, avec le buzzer au centre',
+lien: '/docs/software/arduino/projets/musique/melodie-tetris',
+},
 {
 titre: 'Trois mélodies',
 texte: 'Joyeuse, triste ou épique, au choix des boutons A, B et MENU.',
 image: '/img/software/io/buzzer-v1c.svg',
 alt: 'Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond',
 lien: '/docs/software/arduino/projets/musique/melodie',
+},
+{
+titre: 'Envoyer du Morse',
+texte: 'A pour un point, B pour un trait.',
+image: '/img/software/fiches/morse-international.svg',
+alt: 'Tableau du code Morse international',
+lien: '/docs/software/arduino/projets/musique/envoyer-du-morse',
+},
+{
+titre: 'Un thérémine',
+texte: 'Jouer de la musique sans toucher la carte.',
+image: '/img/software/fiches/mouvement.webp',
+alt: "La face avant de la carte STeaMi, avec le capteur de distance à droite de l'écran",
+lien: '/docs/software/arduino/projets/musique/theremine',
 },
 {
 titre: 'Une mélodie qui accélère',
@@ -55,7 +76,7 @@ lien: '/docs/software/arduino/projets/musique/morse-code',
 
 # Musique et sons
 
-Jouer des mélodies, accorder un instrument ou décoder du Morse, avec le buzzer, les boutons et le microphone de la carte.
+Jouer des mélodies, accorder un instrument, envoyer ou décoder du Morse, avec le buzzer, les boutons, le capteur de distance et le microphone de la carte.
 
 <AccueilCartes cartes={cartes} />
 

@@ -1,0 +1,41 @@
+# Chaque lundi, compare les fiches I-Novmicro du Wiki@LAB à la version reprise dans ce
+# wiki (scripts/fiches-lab.json) et tient à jour une seule issue tant qu'il y a un écart.
+# Rien n'est modifié dans les pages : la mise à jour se fait à la main.
+name: Suivre les fiches du Wiki@LAB
+
+on:
+  schedule:
+    - cron: '30 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  fiches:
+    if: github.repository == 'steamicc/wiki_steami'
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TITRE: 'Fiches I-Novmicro modifiées au Wiki@LAB'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare les fiches et met à jour l'issue
+        run: |
+          set -euo pipefail
+          node scripts/suivre-fiches-lab.mjs > "$RUNNER_TEMP/rapport.md"
+          if [ ! -s "$RUNNER_TEMP/rapport.md" ]; then
+            echo "Toutes les fiches sont à jour." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/rapport.md" >> "$GITHUB_STEP_SUMMARY"
+          numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITRE\"" --json number,title \
+            --jq "map(select(.title == env.TITRE)) | .[0].number // empty")
+          if [ -n "$numero" ]; then
+            gh issue edit "$numero" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/rapport.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITRE" --body-file "$RUNNER_TEMP/rapport.md"
+          fi

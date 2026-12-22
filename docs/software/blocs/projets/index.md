@@ -6,7 +6,7 @@ description: 'Jeux, instruments de mesure, musique, animations et projets à plu
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore dino activites projets -->
+<!-- cspell:ignore dino activites projets Tetris -->
 
 export const cartes = [
 {
@@ -27,7 +27,7 @@ ancres: ['sound-meter'],
 },
 {
 titre: 'Musique et sons',
-texte: 'Un accordeur qui écoute une note.',
+texte: 'La mélodie de Tetris, un émetteur Morse, un thérémine et un accordeur.',
 image: '/img/software/micropython/activites/tuner-v1c.webp',
 alt: "L'accordeur sur l'écran rond : la note entendue et son écart en cents",
 lien: '/docs/software/blocs/projets/musique',
@@ -35,7 +35,7 @@ ancres: ['tuner'],
 },
 {
 titre: 'Objets et animations',
-texte: "Une lampe qui s'allume en tapant dans les mains.",
+texte: "Une alarme, un minuteur et une lampe qui s'allume en tapant dans les mains.",
 image: '/img/software/micropython/activites/clap-led-v1c.webp',
 alt: "L'écran rond affiche l'état de la lampe et le nombre de claquements",
 lien: '/docs/software/blocs/projets/objets',

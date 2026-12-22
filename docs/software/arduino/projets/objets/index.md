@@ -1,7 +1,7 @@
 ---
 title: Objets et animations
 sidebar_position: 4
-description: 'Trois objets en Arduino pour la carte STeaMi : une lampe à claquements, une serrure à code et un Tamagotchi.'
+description: 'Cinq objets en Arduino pour la carte STeaMi : une alarme, une lampe à claquements, un minuteur, une serrure à code et un Tamagotchi.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -10,11 +10,25 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 
 export const cartes = [
 {
+titre: 'Une alarme de mouvement',
+texte: "La carte sonne si quelqu'un la bouge ou s'en approche.",
+image: '/img/software/fiches/accelerometre.webp',
+alt: "Le dos de la carte STeaMi, avec l'accéléromètre près du centre",
+lien: '/docs/software/arduino/projets/objets/alarme-mouvement',
+},
+{
 titre: 'Interrupteur à claquement',
 texte: "Taper dans les mains allume la LED, recommencer l'éteint.",
 image: '/img/software/arduino/activites/clap-led-v1c.webp',
 alt: "L'écran rond : l'état de la lampe et le nombre de claquements",
 lien: '/docs/software/arduino/projets/objets/clap-led',
+},
+{
+titre: 'Un minuteur',
+texte: 'Un compte à rebours pour cuire un œuf.',
+image: '/img/software/fiches/i14-decompte.webp',
+alt: 'Écran rond : Temps restant 02:59 et une barre presque pleine',
+lien: '/docs/software/arduino/projets/objets/minuteur',
 },
 {
 titre: 'La serrure à combinaison',
@@ -34,7 +48,7 @@ lien: '/docs/software/arduino/projets/objets/tamagotchi',
 
 # Objets et animations
 
-La carte devient un objet qui réagit : à un claquement de mains, à un code secret, à l'état de sa batterie.
+La carte devient un objet qui réagit : à un mouvement, à un claquement de mains, au temps qui passe, à un code secret, à l'état de sa batterie.
 
 <AccueilCartes cartes={cartes} />
 
