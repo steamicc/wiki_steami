@@ -159,7 +159,7 @@ Dix-huit programmes courts, une notion chacun. Ils se lisent en une minute et se
 2. **Changer** une valeur dans le code (un nombre, une couleur, un texte) et relancer, pour voir ce qu'elle fait.
 3. **Relever le défi**. Une solution est repliée juste en dessous : l'ouvrir seulement après avoir cherché.
 
-Dans STeaMi Python, ces programmes sont aussi dans l'onglet **Exemples**, groupe **Bases de Python**.
+Dans STeaMi Python, ces programmes sont aussi dans l'onglet **Exemples**, entrée **Apprendre**, rubrique **Bases de la programmation**.
 
 ## Dans quel ordre ?
 

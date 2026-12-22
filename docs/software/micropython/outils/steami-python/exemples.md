@@ -6,22 +6,32 @@ description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'es
 
 # Les exemples
 
-L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) : LED et boutons, écran, capteurs, jeux, radio, modules Jacdac, fiches pour la classe. Trois groupes aident à choisir :
+L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample). Ils sont rangés selon ce que l'on veut faire, comme les pages de ce wiki :
 
-- **Pour commencer** rassemble les plus simples ;
-- **Bases de Python** montre une notion par programme : variables, conditions, boucles, listes, fonctions. Le wiki les explique, avec un défi pour chacun (voir [Bases de Python](../../apprendre/bases/index.md)) ;
-- **Petits projets** propose des jeux, des mesures et des animations sans montage (voir [Réaliser un projet](../../projets/index.md)).
+| Entrée                 | Pour                                              | Ce qu'elle contient                                                                                                                                 |
+| ---------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Apprendre**          | débuter, dans l'ordre                             | premiers programmes, bases de la programmation, mesures, premiers montages (voir [Apprendre](/docs/software/micropython/apprendre))                 |
+| **Explorer la carte**  | savoir comment marche un composant                | LED et boutons, son, écran, capteurs, broches, radio, fichiers (voir [Explorer la carte](/docs/software/micropython/explorer))                      |
+| **Réaliser un projet** | fabriquer quelque chose                           | jeux, instruments de mesure, musique, objets animés, modèles (voir [Réaliser un projet](/docs/software/micropython/projets))                        |
+| **Suivre un parcours** | travailler plusieurs séances, ou avec un matériel | cybersécurité, modules Jacdac, réseaux de cartes, robot, consommation, calibration (voir [Suivre un parcours](/docs/software/micropython/parcours)) |
+
+![L'onglet Exemples au départ : la recherche, le choix d'un composant, la case Rien à ajouter à la carte, puis l'entrée Apprendre dépliée sur les Premiers programmes](/img/software/steami-python/exemples-entrees.webp)
+
+Un clic sur une entrée montre ses rubriques, un clic sur une rubrique ses programmes. Au départ, **Premiers programmes** est ouverte : c'est par là qu'un débutant peut commencer.
 
 ## Chercher et essayer
 
 ![L'onglet Exemples avec 7 pastilles : 1 la recherche « thermomètre », 2 l'exemple choisi, Afficher un thermomètre très lisible, 3 le bouton Ouvrir dans un nouveau projet, 4 le choix Simulateur ou Carte, 5 le bouton Essayer, 6 le code en lecture seule, 7 le bouton Fermer l'aperçu](/img/software/steami-python/exemples.webp)
 
 1. **Chercher** un mot (1) : le nom d'un capteur, d'un jeu, d'un composant. Les accents et les majuscules ne comptent pas. Avec plusieurs mots, seuls les exemples qui les contiennent tous restent.
+   Deux filtres aident aussi : **Composant** ne garde que les programmes qui l'utilisent, et **Rien à ajouter à la carte** écarte ceux qui demandent un montage, un module ou une deuxième carte.
 2. Cliquer sur un exemple (2). Son **aperçu** remplace le code du projet à l'écran, sans le modifier : ce que fait le programme, le matériel nécessaire, une page pour aller plus loin, et le code en lecture seule (6).
 3. Choisir la suite :
    - **Essayer** (5) lance l'exemple tel quel, sans créer de projet ni rien enregistrer. Le choix **Simulateur / Carte** (4), juste à côté, dit où : dans le [simulateur](./simulateur/index.md), sans carte, ou sur la carte branchée ;
    - **Ouvrir dans un nouveau projet** (3) en fait une copie à modifier ;
    - **Fermer l'aperçu** (7) revient au projet.
+
+Certains programmes existent en plusieurs versions très proches. La liste n'en montre qu'une ; l'aperçu mène aux autres, sous **Autres versions**.
 
 Après **Ouvrir dans un nouveau projet**, un message propose de revenir au projet précédent, qui reste enregistré dans le navigateur.
 
@@ -51,4 +61,3 @@ L'adresse d'un exemple peut aussi se donner à une classe : elle a la forme `htt
 
 - [Exemples à essayer](../../reference/exemples/index.md) : les exemples de la bibliothèque, expliqués dans le wiki.
 - [Bases de Python](../../apprendre/bases/index.md) et [Réaliser un projet](../../projets/index.md) : des programmes courts, avec un défi et sa solution.
-- [Réaliser un projet](../../projets/index.md) : des programmes plus complets.
