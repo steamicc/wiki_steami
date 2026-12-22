@@ -51,7 +51,7 @@ Dans le [simulateur](/docs/software/blocs/outils/simulateur), une carte simulée
 
 La [page à deux éditeurs](https://vittascience.steami.cc/multi/?iframe1=steami&iframe2=steami&simu=1) place deux éditeurs STeaMi côte à côte, chacun avec son programme et sa carte simulée. Le lien **Un seul éditeur**, en haut de la page, revient à un éditeur seul.
 
-![Page à deux éditeurs : en haut, STeaMi : deux éditeurs et Deux cartes simulées côte à côte, qui se parlent par steami.Radio ; dessous, deux éditeurs STeaMi, chacun avec le bouton Téléverser et une carte STeaMi V1c simulée](/img/software/blocs/multicarte-deux-editeurs.webp)
+![Page à deux éditeurs : en haut, STeaMi : deux éditeurs et Deux cartes simulées côte à côte, qui se parlent par steami.Radio ; dessous, deux éditeurs STeaMi, chacun avec les boutons Ouvrir, Enregistrer et Téléverser et une carte STeaMi V1c simulée](/img/software/blocs/multicarte-deux-editeurs.webp)
 
 Pour essayer un échange :
 
