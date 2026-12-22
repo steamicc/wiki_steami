@@ -9,8 +9,8 @@ description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'es
 L'onglet **Exemples**, dans le panneau de gauche, réunit les programmes du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample) : LED et boutons, écran, capteurs, jeux, radio, modules Jacdac, fiches pour la classe. Trois groupes aident à choisir :
 
 - **Pour commencer** rassemble les plus simples ;
-- **Bases de Python** montre une notion par programme : variables, conditions, boucles, listes, fonctions. Le wiki les explique, avec un défi pour chacun (voir [Bases de Python](../../bases-python/index.md)) ;
-- **Petits projets** propose des jeux, des mesures et des animations sans montage (voir [Petits projets](../../petits-projets/index.md)).
+- **Bases de Python** montre une notion par programme : variables, conditions, boucles, listes, fonctions. Le wiki les explique, avec un défi pour chacun (voir [Bases de Python](../../apprendre/bases/index.md)) ;
+- **Petits projets** propose des jeux, des mesures et des animations sans montage (voir [Réaliser un projet](../../projets/index.md)).
 
 ## Chercher et essayer
 
@@ -49,6 +49,6 @@ L'adresse d'un exemple peut aussi se donner à une classe : elle a la forme `htt
 
 ## Voir aussi
 
-- [Exemples à essayer](../../exemples/index.md) : les exemples de la bibliothèque, expliqués dans le wiki.
-- [Bases de Python](../../bases-python/index.md) et [Petits projets](../../petits-projets/index.md) : des programmes courts, avec un défi et sa solution.
-- [Activités](../../activites/index.md) : des programmes plus complets.
+- [Exemples à essayer](../../reference/exemples/index.md) : les exemples de la bibliothèque, expliqués dans le wiki.
+- [Bases de Python](../../apprendre/bases/index.md) et [Réaliser un projet](../../projets/index.md) : des programmes courts, avec un défi et sa solution.
+- [Réaliser un projet](../../projets/index.md) : des programmes plus complets.

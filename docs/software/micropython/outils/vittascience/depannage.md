@@ -29,7 +29,7 @@ Un seul programme à la fois peut parler à la carte. Fermer Thonny et mpremote,
 
 ## MicroPython ne répond pas
 
-Appuyer sur le bouton **Reset** de la carte, puis téléverser de nouveau. Si la carte n'a pas MicroPython, le site propose de l'installer (voir [Installation](../../../blocs/installation.md)).
+Appuyer sur le bouton **Reset** de la carte, puis téléverser de nouveau. Si la carte n'a pas MicroPython, le site propose de l'installer (voir [Installation](../../../blocs/demarrer/installation.md)).
 
 ## Le programme a disparu
 
@@ -56,5 +56,5 @@ Le message, sous la carte dessinée, finit par `on line` et le numéro de la lig
 ## Voir aussi
 
 - [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
-- [Installer MicroPython](../../installation.md)
-- [Mémoire](../../avance/memoire.md) : quand la mémoire de la carte est pleine
+- [Installer MicroPython](../../demarrer/installation.md)
+- [Mémoire](../../explorer/avance/memoire.md) : quand la mémoire de la carte est pleine

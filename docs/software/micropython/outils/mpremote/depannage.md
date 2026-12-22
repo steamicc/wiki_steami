@@ -69,7 +69,7 @@ mpremote: could not enter raw repl
 
 Avant chaque commande, mpremote interrompt la carte comme avec Ctrl-C et attend que MicroPython réponde. Ce message dit que **MicroPython n'a pas répondu**. Trois causes :
 
-1. **La carte n'est pas sous MicroPython.** Après un croquis Arduino ou un firmware de test, rien ne répond sur le port série en MicroPython. Le vérifier en ouvrant le lecteur **STEAMI** : sans MicroPython, [l'installer](../../installation.md).
+1. **La carte n'est pas sous MicroPython.** Après un croquis Arduino ou un firmware de test, rien ne répond sur le port série en MicroPython. Le vérifier en ouvrant le lecteur **STEAMI** : sans MicroPython, [l'installer](../../demarrer/installation.md).
 2. **Le programme de la carte ignore Ctrl-C.** Un `main.py` qui attrape toutes les exceptions (`except:` sans nom, ou `except KeyboardInterrupt`) ne se laisse pas interrompre. Appuyer sur le bouton **Reset** de la carte et relancer la commande dans la seconde, pendant que le programme démarre ; sinon, installer MicroPython de nouveau, ce qui efface `main.py` (voir [Sauvegarder les fichiers de la carte](./fichiers.md#sauvegarder-les-fichiers-de-la-carte)).
 3. **Un autre programme écrit sur le port en même temps.** Fermer les autres outils, comme pour `failed to access`.
 
@@ -123,7 +123,7 @@ Le programme utilise une classe ou une fonction que le firmware de la carte ne c
 mpremote exec "from steami.version import VERSION; print(VERSION)"
 ```
 
-Si elle est plus ancienne, [mettre à jour le firmware](../../installation.md), après avoir [sauvegardé les fichiers de la carte](./fichiers.md#sauvegarder-les-fichiers-de-la-carte). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
+Si elle est plus ancienne, [mettre à jour le firmware](../../demarrer/installation.md), après avoir [sauvegardé les fichiers de la carte](./fichiers.md#sauvegarder-les-fichiers-de-la-carte). Un nom mal écrit dans le programme donne le même message : vérifier aussi l'orthographe et les majuscules.
 
 ## `No such file or directory`
 
@@ -140,7 +140,7 @@ Le fichier n'existe pas à l'endroit indiqué. Le plus souvent, il manque ou il 
 MemoryError: memory allocation failed, allocating 2048 bytes
 ```
 
-La mémoire vive de la carte est pleine. Un programme `.py` lancé ou monté depuis l'ordinateur est compilé dans cette mémoire, avec ses modules : plusieurs gros modules en `.py` peuvent suffire à la remplir. Voir [Mémoire](../../avance/memoire.md) pour la mesurer et l'économiser.
+La mémoire vive de la carte est pleine. Un programme `.py` lancé ou monté depuis l'ordinateur est compilé dans cette mémoire, avec ses modules : plusieurs gros modules en `.py` peuvent suffire à la remplir. Voir [Mémoire](../../explorer/avance/memoire.md) pour la mesurer et l'économiser.
 
 ## `mpremote` : commande introuvable
 
@@ -168,6 +168,6 @@ Une commande `run` ou `repl` qui reste muette :
 ## Voir aussi
 
 - [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
-- [Premier essai : dépannage](../../premier-essai.md#dépannage), pour le bouton **Essayer sur la carte**
+- [Premier essai : dépannage](../../demarrer/premier-essai.md#dépannage), pour le bouton **Essayer sur la carte**
 - [Linux : accès à la carte](../../../preparer/linux-udev.md)
-- [Installer MicroPython](../../installation.md)
+- [Installer MicroPython](../../demarrer/installation.md)

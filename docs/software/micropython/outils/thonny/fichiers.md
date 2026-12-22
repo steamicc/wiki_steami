@@ -20,7 +20,7 @@ Cette page suit la vie d'un projet : ses fichiers sur l'ordinateur et sur la car
 Le panneau **Fichiers** s'ouvre par **Affichage › Fichiers**. Il a deux parties :
 
 - en haut, **Cet ordinateur** : un dossier de l'ordinateur, choisi en cliquant sur son chemin ;
-- en bas, **appareil MicroPython / flash** : la mémoire `/flash` de la carte, 240 Ko où MicroPython garde les fichiers (voir [Fichiers sur la carte](../../stockage/fichiers.md)).
+- en bas, **appareil MicroPython / flash** : la mémoire `/flash` de la carte, 240 Ko où MicroPython garde les fichiers (voir [Fichiers sur la carte](../../explorer/fichiers/flash.md)).
 
 ![Le panneau Fichiers de Thonny : en haut Cet ordinateur, /home/eleve, avec ses dossiers ; en bas appareil MicroPython, /flash, avec lib et boot.py](/img/software/thonny/panneau-fichiers.webp)
 
@@ -122,7 +122,7 @@ Pour que l'exemple démarre seul, enregistrer aussi `main.py` sur la carte (voir
 
 ### Un exemple Jacdac
 
-Les programmes des pages [Jacdac](../../communication/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
+Les programmes des pages [Jacdac](../../parcours/jacdac/index.md) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](#installer-une-bibliothèque)), puis lancer l'exemple comme un fichier seul.
 
 ### Un exemple pour V1a ou V1b
 
@@ -137,7 +137,7 @@ L'en-tête des programmes de micropython-steami-sample donne la version minimale
 >>> VERSION
 ```
 
-Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un message comme `ImportError: can't import name …` ou `AttributeError: … has no attribute …`. Télécharger d'abord les fichiers de la carte sur l'ordinateur (voir [Copier entre l'ordinateur et la carte](#copier-entre-lordinateur-et-la-carte)), [mettre à jour le firmware](../../installation.md), puis relancer l'exemple.
+Un firmware trop ancien s'arrête sur un nom qu'il ne connaît pas, avec un message comme `ImportError: can't import name …` ou `AttributeError: … has no attribute …`. Télécharger d'abord les fichiers de la carte sur l'ordinateur (voir [Copier entre l'ordinateur et la carte](#copier-entre-lordinateur-et-la-carte)), [mettre à jour le firmware](../../demarrer/installation.md), puis relancer l'exemple.
 
 ## Installer une bibliothèque
 
@@ -147,7 +147,7 @@ Le firmware contient déjà le paquet `steami` et les pilotes des capteurs de la
 2. sur la carte, créer le dossier `lib` s'il n'existe pas ;
 3. y téléverser les fichiers `jacdac*.mpy`.
 
-Le détail est sur la page [Jacdac](../../communication/jacdac/index.md#installer). Installer le firmware efface la bibliothèque : la réinstaller ensuite.
+Le détail est sur la page [Jacdac](../../parcours/jacdac/index.md#installer). Installer le firmware efface la bibliothèque : la réinstaller ensuite.
 
 ### Les pilotes des V1a et V1b
 
@@ -166,7 +166,7 @@ lib
     └── … (les quatre mêmes noms)
 ```
 
-1. [Mettre à jour le firmware](../../installation.md) : les fichiers `.mpy` doivent venir de la même version que lui.
+1. [Mettre à jour le firmware](../../demarrer/installation.md) : les fichiers `.mpy` doivent venir de la même version que lui.
 2. Depuis la [dernière release de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/releases/latest), télécharger les douze fichiers `apds9960.*.mpy`, `wsen_hids.*.mpy` et `wsen_pads.*.mpy`. Leur nom porte celui du dossier : `wsen_pads.device.mpy` doit devenir `device.mpy`, dans un dossier `wsen_pads`.
 3. Sur l'ordinateur, ranger et renommer les fichiers comme dans l'arbre ci-dessus : un dossier `apds9960`, un dossier `wsen_hids` et un dossier `wsen_pads`, chacun avec ses quatre fichiers.
 4. Dans la partie **appareil MicroPython**, créer le dossier `lib` s'il n'existe pas, puis l'ouvrir d'un double-clic : le chemin affiché devient `/ flash / lib`. Thonny téléverse toujours vers le dossier ouvert côté carte.
@@ -202,11 +202,11 @@ Un pilote copié dans `lib/` est donc **ignoré** : la version du firmware passe
 
 Pour revenir au pilote du firmware, supprimer le dossier `ism330dl` de la racine de la carte.
 
-Un module `.py` copié sur la carte est compilé dans la mémoire vive à chaque import, alors qu'un module du firmware ne l'est pas. Plusieurs gros pilotes en `.py` peuvent épuiser la mémoire (`MemoryError`) : n'en copier qu'un ou deux à la fois, ou les précompiler en `.mpy` (voir [Modules intégrés et mémoire](../../avance/memoire.md)).
+Un module `.py` copié sur la carte est compilé dans la mémoire vive à chaque import, alors qu'un module du firmware ne l'est pas. Plusieurs gros pilotes en `.py` peuvent épuiser la mémoire (`MemoryError`) : n'en copier qu'un ou deux à la fois, ou les précompiler en `.mpy` (voir [Modules intégrés et mémoire](../../explorer/avance/memoire.md)).
 
 ## Sauvegarder les fichiers de la carte
 
-[Installer MicroPython](../../installation.md) efface tout `/flash`, `main.py` et fichiers de mesures compris. Avant, sélectionner les fichiers dans la partie **appareil MicroPython**, puis les télécharger dans un dossier de l'ordinateur (voir [Copier entre l'ordinateur et la carte](#copier-entre-lordinateur-et-la-carte)). Les remettre ensuite par **Téléversement vers /flash**.
+[Installer MicroPython](../../demarrer/installation.md) efface tout `/flash`, `main.py` et fichiers de mesures compris. Avant, sélectionner les fichiers dans la partie **appareil MicroPython**, puis les télécharger dans un dossier de l'ordinateur (voir [Copier entre l'ordinateur et la carte](#copier-entre-lordinateur-et-la-carte)). Les remettre ensuite par **Téléversement vers /flash**.
 
 ## Place et mémoire
 
@@ -217,9 +217,9 @@ Clic droit dans la partie **appareil MicroPython**, puis **Espace de stockage** 
 >>> gc.mem_free()
 ```
 
-Voir [Fichiers sur la carte](../../stockage/fichiers.md) pour les limites de `/flash` et l'enregistrement de mesures dans un fichier.
+Voir [Fichiers sur la carte](../../explorer/fichiers/flash.md) pour les limites de `/flash` et l'enregistrement de mesures dans un fichier.
 
 ## Voir aussi
 
-- [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers depuis un programme
-- [Drivers](../../drivers.md) : les pilotes intégrés au firmware
+- [Fichiers de la carte](../../explorer/fichiers/flash.md) : lire et écrire des fichiers depuis un programme
+- [Drivers](../../reference/pilotes.md) : les pilotes intégrés au firmware

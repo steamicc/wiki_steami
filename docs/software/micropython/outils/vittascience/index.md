@@ -41,7 +41,7 @@ Cliquer ensuite sur **Mode code**, `</>` en haut à droite : le texte prend tout
 
 Avec un autre navigateur, l'édition et le simulateur marchent, mais la page ne peut pas parler à la carte. Sous **Linux**, l'accès à la carte s'installe une seule fois (voir [Linux : accès à la carte](../../../preparer/linux-udev.md)).
 
-Si la carte n'a pas encore MicroPython, le site propose de l'installer au premier téléversement (voir [Installation](../../../blocs/installation.md)).
+Si la carte n'a pas encore MicroPython, le site propose de l'installer au premier téléversement (voir [Installation](../../../blocs/demarrer/installation.md)).
 
 ## Connecter la carte
 

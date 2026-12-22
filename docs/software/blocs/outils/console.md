@@ -67,9 +67,9 @@ répéter indéfiniment :
   terminer la note sur l'ordinateur, attendre 1 s
 ```
 
-Pour le buzzer de la carte, voir [Buzzer](../io/buzzer.md).
+Pour le buzzer de la carte, voir [Buzzer](../explorer/son/buzzer.md).
 
 ## Voir aussi
 
-- [Communication](../communication/index.md) : les blocs de la console et du graphique.
+- [Broches et bus](../explorer/broches/index.md) : les blocs de la console et du graphique.
 - [Le simulateur](./simulateur.md).

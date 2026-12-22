@@ -19,18 +19,18 @@ Sur cette page :
 | Symptôme                                                                                | Cause probable                                            | Solution                                                                                                         |
 | --------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Le lecteur **STEAMI** n'apparaît pas sur l'ordinateur                                   | Câble qui ne transporte que la charge, ou mauvais contact | Changer de câble ou de port USB, puis rebrancher la carte                                                        |
-| La carte n'est pas proposée dans la fenêtre de connexion du navigateur                  | Même cause, ou navigateur sans WebUSB (ni Chrome ni Edge) | [La carte n'apparaît pas dans la fenêtre de connexion](../micropython/premier-essai.md#dépannage)                |
+| La carte n'est pas proposée dans la fenêtre de connexion du navigateur                  | Même cause, ou navigateur sans WebUSB (ni Chrome ni Edge) | [La carte n'apparaît pas dans la fenêtre de connexion](../micropython/demarrer/premier-essai.md#dépannage)       |
 | Un fichier `FAIL.TXT` apparaît sur le lecteur après la copie d'un fichier `.hex`/`.bin` | La copie a échoué ; le fichier en donne la cause          | Recommencer la copie (voir [Firmware MicroPython](/docs/manufacturing/preparation/micropython#résultat-attendu)) |
 
 ## Se connecter depuis le navigateur
 
-| Symptôme                                                                 | Cause probable                                                                   | Solution                                                                    |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| « Accès à la carte refusé par le système »                               | Sous Linux : règle udev absente. Ailleurs : carte ouverte par un autre programme | [Linux : accès à la carte](./linux-udev.md), sinon fermer l'autre programme |
-| « La carte est déjà utilisée par un autre onglet »                       | Une seule page à la fois peut se connecter à la carte                            | Cliquer sur **Déconnecter** dans l'autre onglet, ou le fermer               |
-| La carte ne répond pas, ou est signalée occupée                          | Thonny ou `mpremote` utilise la carte, ou le programme ignore Ctrl-C             | [La carte ne répond pas](../micropython/premier-essai.md#dépannage)         |
-| La page **Téléverser** reste blanche, ou affiche « WebUSB indisponible » | Navigateur sans WebUSB                                                           | [Dépannage du Codespace](../arduino/outils/codespace.md#dépannage)          |
-| `Error: unable to find CMSIS-DAP device` (PlatformIO, Linux)             | Règle udev absente                                                               | [Linux : accès à la carte](./linux-udev.md)                                 |
+| Symptôme                                                                 | Cause probable                                                                   | Solution                                                                     |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| « Accès à la carte refusé par le système »                               | Sous Linux : règle udev absente. Ailleurs : carte ouverte par un autre programme | [Linux : accès à la carte](./linux-udev.md), sinon fermer l'autre programme  |
+| « La carte est déjà utilisée par un autre onglet »                       | Une seule page à la fois peut se connecter à la carte                            | Cliquer sur **Déconnecter** dans l'autre onglet, ou le fermer                |
+| La carte ne répond pas, ou est signalée occupée                          | Thonny ou `mpremote` utilise la carte, ou le programme ignore Ctrl-C             | [La carte ne répond pas](../micropython/demarrer/premier-essai.md#dépannage) |
+| La page **Téléverser** reste blanche, ou affiche « WebUSB indisponible » | Navigateur sans WebUSB                                                           | [Dépannage du Codespace](../arduino/outils/codespace.md#dépannage)           |
+| `Error: unable to find CMSIS-DAP device` (PlatformIO, Linux)             | Règle udev absente                                                               | [Linux : accès à la carte](./linux-udev.md)                                  |
 
 ## Mettre à jour l'interface USB
 
@@ -43,13 +43,13 @@ Sur cette page :
 
 ## Bluetooth et écran
 
-| Symptôme                                                            | Cause probable                                    | Solution                                                                                   |
-| ------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Le Bluetooth ne démarre pas ; en Arduino, `BLE.begin()` renvoie `0` | Aucune pile radio sur le second cœur du STM32WB55 | [Vérifier la pile installée](./pile-radio.md#vérifier-la-pile-installée), puis l'installer |
-| L'écran reste noir, la console affiche un code comme `E30`          | Release de la carte non reconnue                  | [Si l'écran ne démarre pas](../micropython/ecran/index.md#si-lécran-ne-démarre-pas)        |
+| Symptôme                                                            | Cause probable                                    | Solution                                                                                     |
+| ------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Le Bluetooth ne démarre pas ; en Arduino, `BLE.begin()` renvoie `0` | Aucune pile radio sur le second cœur du STM32WB55 | [Vérifier la pile installée](./pile-radio.md#vérifier-la-pile-installée), puis l'installer   |
+| L'écran reste noir, la console affiche un code comme `E30`          | Release de la carte non reconnue                  | [Si l'écran ne démarre pas](../micropython/explorer/ecran/index.md#si-lécran-ne-démarre-pas) |
 
 ## Le programme
 
-| Symptôme                                     | Cause probable                  | Solution                                                                                                                |
-| -------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| « Le programme s'est arrêté sur une erreur » | Erreur Python dans le programme | [Quand le programme s'arrête sur une erreur](../micropython/premier-essai.md#quand-le-programme-sarrête-sur-une-erreur) |
+| Symptôme                                     | Cause probable                  | Solution                                                                                                                         |
+| -------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| « Le programme s'est arrêté sur une erreur » | Erreur Python dans le programme | [Quand le programme s'arrête sur une erreur](../micropython/demarrer/premier-essai.md#quand-le-programme-sarrête-sur-une-erreur) |

@@ -48,13 +48,13 @@ Le bloc n'apparaît que si le programme utilise des broches du connecteur :
 - **une broche lue avec `machine.ADC`** a son curseur de tension, de 0 à 3,3 V ;
 - **une broche mise en entrée** a son bouton « relié à GND », sauf P5 et P11, qui sont les boutons A et B. Bouton enfoncé, la broche lit 0 ; relâché, avec `Pin.PULL_UP`, elle lit 1 ;
 - **une broche pilotée** a une ligne qui dit ce qu'elle reçoit : un signal PWM, ou la commande d'un servomoteur, par exemple « P0 : servo 1,5 ms ». Le simulateur ne dessine ni la LED ni le servomoteur ;
-- **les pads P24, P25, P28 et P29**, lus avec la classe `Pad`, ont aussi leur bouton « relié à GND » (voir [Pads](../../../io/pads.md)).
+- **les pads P24, P25, P28 et P29**, lus avec la classe `Pad`, ont aussi leur bouton « relié à GND » (voir [Pads](../../../explorer/led-boutons/pads.md)).
 
-Le montage sur la vraie carte, avec le potentiomètre, la LED et sa résistance, est décrit dans [Broches](../../../io/broches.md).
+Le montage sur la vraie carte, avec le potentiomètre, la LED et sa résistance, est décrit dans [Broches](../../../explorer/broches/connecteur.md).
 
 ## Brancher des modules Jacdac
 
-Le simulateur branche aussi les modules du kit Jacdac A de KittenBot que le programme utilise (voir [Jacdac](../../../communication/jacdac/index.md)). Dans cet exemple, le curseur règle le bleu de l'anneau de LED, et débrancher le curseur éteint l'anneau :
+Le simulateur branche aussi les modules du kit Jacdac A de KittenBot que le programme utilise (voir [Jacdac](../../../parcours/jacdac/index.md)). Dans cet exemple, le curseur règle le bleu de l'anneau de LED, et débrancher le curseur éteint l'anneau :
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-curseur/main.py
 
@@ -77,11 +77,11 @@ Le simulateur branche les modules que le programme crée : deux d'un même type 
 | **Slider**, **Light Sensor**, **Magnet Sensor** | un curseur de 0 à 100 % ; la lumière part de 50 %                                                         |
 | **RGB Ring**                                    | le dessin des 8 LED, à la luminosité réglée par le programme                                              |
 
-Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../../communication/jacdac/index.md#module-absent)). Il est rebranché au lancement suivant. `identify()` fait clignoter la ligne du module dans le bloc.
+Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../../parcours/jacdac/index.md#module-absent)). Il est rebranché au lancement suivant. `identify()` fait clignoter la ligne du module dans le bloc.
 
 ## Garder des mesures dans un fichier
 
-Sur la carte, un programme peut écrire ses mesures dans le fichier du disque USB, que l'ordinateur ouvre ensuite dans un tableur (voir [Fichier du disque USB](../../../stockage/disque-usb.md)). Le simulateur garde lui aussi ce fichier. Ce programme y écrit dix températures, une par seconde :
+Sur la carte, un programme peut écrire ses mesures dans le fichier du disque USB, que l'ordinateur ouvre ensuite dans un tableur (voir [Fichier du disque USB](../../../explorer/fichiers/disque-usb.md)). Le simulateur garde lui aussi ce fichier. Ce programme y écrit dix températures, une par seconde :
 
 ```python run confirm="Renomme le fichier du disque USB en SERRE.CSV et y ajoute 11 lignes"
 from time import sleep
@@ -111,6 +111,6 @@ print("fini")
 
 Ces blocs apparaissent dès que le programme utilise le fichier ou la zone de configuration. **Télécharger** et **Effacer** restent grisés tant que le fichier est vide.
 
-Le bloc **Zone de configuration** montre le contenu de la zone, en lecture seule. Au départ, elle contient `{"rev":131}`, comme une carte V1c préparée (voir [Zone de configuration](../../../stockage/configuration.md)). Un programme qui y enregistre une calibration, par exemple, le modifie.
+Le bloc **Zone de configuration** montre le contenu de la zone, en lecture seule. Au départ, elle contient `{"rev":131}`, comme une carte V1c préparée (voir [Zone de configuration](../../../explorer/fichiers/configuration.md)). Un programme qui y enregistre une calibration, par exemple, le modifie.
 
 Le fichier et la zone restent d'un programme à l'autre, jusqu'au rechargement de la page. Sur la carte, ils restent même après un redémarrage, et le lecteur **STEAMI** ne montre les nouvelles lignes qu'une fois la carte débranchée et rebranchée.

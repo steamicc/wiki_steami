@@ -91,7 +91,7 @@ Le projet, lui, est enregistré dans le navigateur à chaque modification. Pour 
 
 ## 4. Mesurer la température, l'humidité et la pression
 
-Le programme suivant est celui du [premier essai](../../premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../capteurs/environnement.md). L'ouvrir dans STeaMi Python, puis cliquer sur **Essayer** :
+Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md) : il lit les capteurs de la carte chaque seconde, avec la [couche `steami`](../../explorer/environnement.md). L'ouvrir dans STeaMi Python, puis cliquer sur **Essayer** :
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py title="main.py"
 
@@ -135,7 +135,7 @@ Au démarrage, la carte lance le fichier `main.py` qu'elle contient. **Envoyer**
 1. rouvrir le projet de l'étape 4 : cliquer sur **Ouvrir**, l'icône de dossier de la barre du haut, puis sur le projet ;
 2. avec la carte connectée, cliquer sur **Envoyer**. Si la carte contient déjà un autre `main.py`, l'éditeur demande avant de le remplacer.
 
-La carte redémarre et lance le programme ; la console affiche ses mesures. Elle le lancera aussi débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour les afficher : pour une carte autonome, afficher les mesures sur l'écran (voir [Écran](../../ecran/index.md)).
+La carte redémarre et lance le programme ; la console affiche ses mesures. Elle le lancera aussi débranchée de l'ordinateur, sur batterie ou sur un chargeur USB, mais sans console pour les afficher : pour une carte autonome, afficher les mesures sur l'écran (voir [Écran](../../explorer/ecran/index.md)).
 
 Pour que la carte ne lance plus rien au démarrage, cliquer sur **Arrêter**, puis, dans la section **Sur la carte · /flash** du panneau **Fichiers**, sur **Lire les fichiers**. Le menu **…** de `main.py` propose **Supprimer** :
 

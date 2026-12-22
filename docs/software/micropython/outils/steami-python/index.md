@@ -135,12 +135,12 @@ Tab sert au code, et à accepter le nom proposé : pour sortir de la zone de cod
 L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateurs de la même famille connaissent. Dans un autre navigateur, l'état de la carte, en haut à droite, le signale, et les boutons de la carte sont grisés. Il reste possible :
 
 - d'écrire un programme, de le lancer dans le [simulateur](./simulateur/index.md), de l'enregistrer dans un fichier et de le partager ;
-- de télécharger le firmware MicroPython avec **Télécharger le firmware**, pour l'installer en le copiant sur le lecteur **STEAMI** (voir [Installation du firmware](../../installation.md)) ;
+- de télécharger le firmware MicroPython avec **Télécharger le firmware**, pour l'installer en le copiant sur le lecteur **STEAMI** (voir [Installation du firmware](../../demarrer/installation.md)) ;
 - de lancer le fichier enregistré avec [Thonny](../thonny/index.md) ou [mpremote](../mpremote/index.md).
 
 ## Voir aussi
 
 - [Premiers pas](./premiers-pas.md), pour commencer
 - [Thonny](../thonny/index.md), [mpremote](../mpremote/index.md) et [Vittascience](../vittascience/index.md), les autres façons de programmer la carte en MicroPython
-- [Premier essai pas à pas](../../premier-essai.md) : lancer un programme depuis une page du wiki
+- [Premier essai pas à pas](../../demarrer/premier-essai.md) : lancer un programme depuis une page du wiki
 - [Préparer une série de cartes](../../../preparer/preparer-cartes.md) : mettre à niveau les cartes d'une classe avec cet éditeur

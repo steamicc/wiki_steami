@@ -19,7 +19,7 @@ Cette page concerne la vraie carte. Pour lancer un programme sans elle, voir [Le
 1. Brancher la carte à l'ordinateur avec un câble USB qui transporte les données.
 2. Fermer Thonny, `mpremote` et les autres pages qui utilisent la carte : un seul programme à la fois peut lui parler.
 3. Cliquer sur l'état de la carte, en haut à droite, puis sur **Connecter la carte**. **Essayer** la connecte aussi quand **Carte** est choisi à sa gauche.
-4. Dans la fenêtre du navigateur, choisir la carte, puis cliquer sur **Connexion** (voir [la capture du premier essai](../../premier-essai.md)).
+4. Dans la fenêtre du navigateur, choisir la carte, puis cliquer sur **Connexion** (voir [la capture du premier essai](../../demarrer/premier-essai.md)).
 
 ![Le haut de la page : un clic sur l'état « Carte non connectée » ouvre une boîte avec le bouton Connecter la carte](/img/software/steami-python/connexion.webp)
 
@@ -102,6 +102,6 @@ Modifier un fichier ouvert depuis la carte ne change pas la carte : il faut l'y 
 
 ## Voir aussi
 
-- [Fichiers de la carte](../../stockage/fichiers.md) : lire et écrire des fichiers dans un programme.
+- [Fichiers de la carte](../../explorer/fichiers/flash.md) : lire et écrire des fichiers dans un programme.
 - [Console et erreurs](./console.md) : suivre le programme lancé.
 - [Dépannage](./depannage.md) : carte introuvable ou occupée, MicroPython qui ne répond pas.

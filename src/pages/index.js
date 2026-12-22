@@ -38,7 +38,7 @@ const parcours = [
     description:
       'Assembler des blocs dans le navigateur sans rien installer, avec simulateur et code Python côte à côte.',
     liens: [
-      { titre: 'Premier essai', lien: '/docs/software/blocs/premier-essai' },
+      { titre: 'Premier essai', lien: '/docs/software/blocs/demarrer/premier-essai' },
       { titre: 'Simulateur', lien: '/docs/software/blocs/outils/simulateur' },
     ],
   },
@@ -51,8 +51,8 @@ const parcours = [
     description:
       'Écrire en Python et lancer les exemples du wiki directement sur la carte depuis le navigateur.',
     liens: [
-      { titre: 'Premier essai', lien: '/docs/software/micropython/premier-essai' },
-      { titre: 'Capteurs', lien: '/docs/software/micropython/capteurs/' },
+      { titre: 'Premier essai', lien: '/docs/software/micropython/demarrer/premier-essai' },
+      { titre: 'Explorer la carte', lien: '/docs/software/micropython/explorer/' },
     ],
   },
   {
@@ -63,8 +63,8 @@ const parcours = [
     langage: 'cpp',
     description: 'Programmer en C++ depuis le wiki, avec Arduino IDE, PlatformIO ou un Codespace.',
     liens: [
-      { titre: 'Premier essai', lien: '/docs/software/arduino/premier-essai' },
-      { titre: 'Installation', lien: '/docs/software/arduino/installation' },
+      { titre: 'Premier essai', lien: '/docs/software/arduino/demarrer/premier-essai' },
+      { titre: 'Installation', lien: '/docs/software/arduino/demarrer/installation' },
     ],
   },
 ];
@@ -72,21 +72,21 @@ const parcours = [
 const usages = [
   {
     titre: 'Mesurer & afficher',
-    lien: '/docs/software/blocs/capteurs/',
+    lien: '/docs/software/blocs/explorer/',
     description: 'Température, distance, boussole, son et graphiques sur l’écran rond.',
     image: '/img/software/micropython/jumelles/ecran-jauge-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant une jauge d’humidité à 25,1 %',
   },
   {
     titre: 'Des blocs au code',
-    lien: '/docs/software/blocs/avance',
+    lien: '/docs/software/blocs/explorer/avance',
     description: 'Suivre le passage des blocs visuels au code MicroPython.',
     image: '/img/software/blocs/premier-programme-v1c.webp',
     alt: 'Écran rond de la STeaMi affichant le titre Bonjour et la température 25,2 °C, produits par le programme en blocs',
   },
   {
     titre: 'Communiquer en BLE',
-    lien: '/docs/software/micropython/activites/bluetooth',
+    lien: '/docs/software/micropython/explorer/radio/programmes',
     description: 'Échanger des mesures entre cartes ou avec un smartphone.',
     image: '/img/software/micropython/activites/ble-beacon-v1c.webp',
     alt: 'Écran rond de la STeaMi pendant l’activité BLE Beacon : la valeur 25,5 au centre et, en bas, le nom de la carte STeaMi-37DE avec Advertising',
@@ -349,8 +349,8 @@ export default function Home() {
         <section className={styles.section} aria-labelledby="que-faire-carte">
           <div className={styles.enteteLigne}>
             <h2 id="que-faire-carte">Que voulez-vous faire avec la carte ?</h2>
-            <Link to="/docs/software/micropython/activites/" className={styles.lienSuite}>
-              Toutes les activités <span aria-hidden="true">→</span>
+            <Link to="/docs/software/micropython/projets/" className={styles.lienSuite}>
+              Tous les projets <span aria-hidden="true">→</span>
             </Link>
           </div>
           <ul className={styles.grilleUsages}>

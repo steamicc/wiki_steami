@@ -104,7 +104,7 @@ Un projet ne se modifie que dans un onglet à la fois. Dans le second, il s'ouvr
 
 ## Limites
 
-Un projet contient au plus 50 fichiers et 1 Mo en tout. La place sur la carte est plus petite : voir [Fichiers de la carte](../../stockage/fichiers.md).
+Un projet contient au plus 50 fichiers et 1 Mo en tout. La place sur la carte est plus petite : voir [Fichiers de la carte](../../explorer/fichiers/flash.md).
 
 ## Voir aussi
 

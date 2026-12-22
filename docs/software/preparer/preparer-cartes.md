@@ -91,7 +91,7 @@ L'écran n'installe pas la pile radio quand le FUS de la carte est trop ancien o
 
 ### Code de révision
 
-L'écran écrit le code `131` dans la [zone de configuration](../micropython/stockage/configuration.md) d'une **V1c** qui n'en a pas. Il la reconnaît à son capteur BME280. Les autres réglages de la zone, comme le nom de la carte et les étalonnages, sont conservés.
+L'écran écrit le code `131` dans la [zone de configuration](../micropython/explorer/fichiers/configuration.md) d'une **V1c** qui n'en a pas. Il la reconnaît à son capteur BME280. Les autres réglages de la zone, comme le nom de la carte et les étalonnages, sont conservés.
 
 Dans les autres cas, rien n'est écrit. Une note à côté du résultat dit pourquoi, et la carte reste **prête** :
 

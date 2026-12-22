@@ -39,7 +39,7 @@ Une pile radio en `(0, 0, 0, 0, 0)` signifie qu'aucune pile n'est installée.
 
 ## Depuis le wiki
 
-Au-dessus du code de chaque [exemple BLE Arduino](/docs/software/arduino/exemples/ble), le bouton **Vérifier la pile radio** lit la pile installée sur la carte et, si besoin, installe la pile BLE HCI Layer 1.20.0, sans autre outil que le navigateur. Il apparaît sous la barre de commandes du bouton **Essayer sur la carte** (complété par **Déconnecter** une fois la carte connectée), dans un navigateur compatible WebUSB (Chrome ou Edge). Si la carte n'est pas encore connectée, le bouton la connecte à la volée après la première confirmation.
+Au-dessus du code de chaque [exemple BLE Arduino](/docs/software/arduino/reference/exemples/ble), le bouton **Vérifier la pile radio** lit la pile installée sur la carte et, si besoin, installe la pile BLE HCI Layer 1.20.0, sans autre outil que le navigateur. Il apparaît sous la barre de commandes du bouton **Essayer sur la carte** (complété par **Déconnecter** une fois la carte connectée), dans un navigateur compatible WebUSB (Chrome ou Edge). Si la carte n'est pas encore connectée, le bouton la connecte à la volée après la première confirmation.
 
 ![Encadré d'un exemple BLE, carte déconnectée : bouton orange « Essayer sur la carte », état « Carte : déconnectée » et bouton « Vérifier la pile radio » au-dessus du code](/img/software/pile-radio-wiki-01-bouton.webp)
 

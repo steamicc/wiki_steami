@@ -14,7 +14,7 @@ Le simulateur exécute le programme dans le navigateur, sur une carte dessinée 
 
 ## Lancer le simulateur
 
-Le bouton **Démarrer le simulateur**, en haut à droite (le triangle), ouvre le panneau du simulateur et lance le programme. Avec le [premier programme](../premier-essai.md), l'écran simulé affiche « Bonjour » et la température :
+Le bouton **Démarrer le simulateur**, en haut à droite (le triangle), ouvre le panneau du simulateur et lance le programme. Avec le [premier programme](../demarrer/premier-essai.md), l'écran simulé affiche « Bonjour » et la température :
 
 ![Le simulateur : (1) la carte dessinée, dont l'écran affiche Bonjour et 20 °C ; (2) le choix de la révision, V1c ; (3) Lecture, (4) Pause, (5) Recharger, (6) Débogage, (7) Variables, (8) Plein écran ; (9) le module Température avec son curseur ; (10) réduire le panneau, (11) mode câblage, (12) décrire l'état de la carte](/img/software/blocs/outils-simulateur.webp)
 

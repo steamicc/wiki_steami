@@ -14,14 +14,14 @@ titre: 'Accessoires micro:bit et robots',
 texte: 'Glisser le connecteur doré en bas de la carte dans un robot (ex. KS4034F) ou une carte d’extension micro:bit.',
 image: '/img/diagrams/edge-connector.svg',
 alt: 'Schéma du connecteur de bord compatible micro:bit de la carte STeaMi',
-lien: '/docs/software/micropython/activites/robot-ks4034f',
+lien: '/docs/software/micropython/parcours/robot',
 },
 {
 titre: 'Pinces crocodile, LED et servo',
 texte: 'Brancher sans soudure sur les anneaux 0, 1, 2, 3V, GND ou sur les pads autour de l’écran.',
 image: '/img/software/micropython/activites/led-blink-v1c.webp',
 alt: 'Activité LED clignotante sur STeaMi',
-lien: '/docs/software/micropython/io/leds',
+lien: '/docs/software/micropython/explorer/led-boutons/leds',
 },
 {
 titre: 'Capteurs I2C externes',
@@ -49,7 +49,7 @@ La carte STeaMi peut piloter des accessoires externes sans soudure grâce à son
 
 :::
 
-Pour programmer directement les broches, pads et boutons : voir **Entrées et sorties** en [Blocs](../software/blocs/io/index.md), en [MicroPython](../software/micropython/io/index.md) ou en [Arduino](../software/arduino/io/index.md).
+Pour programmer directement les broches, pads et boutons : voir **Entrées et sorties** en [Blocs](../software/blocs/explorer/led-boutons/index.md), en [MicroPython](../software/micropython/explorer/led-boutons/index.md) ou en [Arduino](../software/arduino/explorer/led-boutons/index.md).
 
 ## Brochage du connecteur de bord
 

@@ -1,6 +1,6 @@
 ---
 title: Utiliser Vittascience
-sidebar_position: 3
+sidebar_position: 6
 description: Apprendre à utiliser l'interface de vittascience.steami.cc, élément par élément, avec des captures annotées.
 ---
 

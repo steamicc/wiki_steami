@@ -107,4 +107,4 @@ La ligne insérée est un point de départ : `mesure = distance.read()` lit la d
 
 - [Les exemples](./exemples.md) : partir d'un programme complet plutôt que d'une ligne.
 - [Console et erreurs](./console.md) : comprendre ce qui ne marche pas.
-- [Capteurs en MicroPython](../../capteurs/index.md) : toutes les mesures de la carte, expliquées.
+- [Explorer la carte en MicroPython](../../explorer/index.md) : toutes les mesures de la carte, expliquées.

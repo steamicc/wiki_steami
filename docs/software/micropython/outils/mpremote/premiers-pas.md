@@ -21,7 +21,7 @@ Cette page fait faire, dans l'ordre, ce qui sert tous les jours avec [mpremote](
 
 ## Ce qu'il faut
 
-- Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../installation.md).
+- Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../demarrer/installation.md).
 - Un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)).
 - mpremote installé, et sous Linux l'accès au port série : voir [Installer mpremote](./index.md#installer-mpremote).
 - Un terminal ouvert dans un dossier de travail vide, par exemple `steami`. Les fichiers de cette page y seront créés.
@@ -67,7 +67,7 @@ Taper ensuite quelques lignes :
 23.47
 ```
 
-La ligne `[STeaMi]` s'affiche à la première mesure : la carte dit quelle version elle est (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)). Sa fin change d'une carte à l'autre. La température lue dépend de la pièce et de la carte. Les flèches haut et bas rappellent les lignes déjà tapées ; la touche Tab complète un nom.
+La ligne `[STeaMi]` s'affiche à la première mesure : la carte dit quelle version elle est (voir [Reconnaître la carte](../../explorer/avance/carte.md#afficher-la-carte-détectée)). Sa fin change d'une carte à l'autre. La température lue dépend de la pièce et de la carte. Les flèches haut et bas rappellent les lignes déjà tapées ; la touche Tab complète un nom.
 
 Pour quitter la console, appuyer sur **Ctrl-]** (Ctrl et la touche du crochet fermant) ou sur **Ctrl-X**. Le programme mpremote se termine, la carte reste branchée, et l'invite du terminal revient sur la même ligne que `>>>`.
 
@@ -101,7 +101,7 @@ Bonjour depuis pyboard
 
 ## 4. Mesurer la température, l'humidité et la pression
 
-Le programme suivant est celui du [premier essai](../../premier-essai.md). Il utilise la [couche `steami`](../../capteurs/environnement.md), qui choisit le capteur de la carte : le BME280 sur une V1c, le WSEN-HIDS et le WSEN-PADS sur une V1a ou une V1b. L'enregistrer dans le dossier de travail sous le nom `main.py` :
+Le programme suivant est celui du [premier essai](../../demarrer/premier-essai.md). Il utilise la [couche `steami`](../../explorer/environnement.md), qui choisit le capteur de la carte : le BME280 sur une V1c, le WSEN-HIDS et le WSEN-PADS sur une V1a ou une V1b. L'enregistrer dans le dossier de travail sous le nom `main.py` :
 
 ```python title="main.py" file=.external/micropython-steami-sample/examples/environnement/meteo/main.py
 
@@ -123,7 +123,7 @@ Composant : BME280
 22.1 °C  36 %  989.3 hPa  201 m
 ```
 
-La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../carte.md#afficher-la-carte-détectée)).
+La première ligne vient du paquet `steami`, qui dit quelle carte il a reconnue (voir [Reconnaître la carte](../../explorer/avance/carte.md#afficher-la-carte-détectée)).
 
 Le programme affiche le composant de chaque mesure, puis une ligne par seconde, sans fin. **Ctrl-C** arrête mpremote ; la prochaine commande mpremote arrêtera aussi le programme sur la carte (voir [Arrêter un programme](./commandes.md#arrêter-un-programme)).
 
@@ -170,5 +170,5 @@ mpremote rm :main.py
 - [Les commandes](./commandes.md) : lister, lire, copier et supprimer les fichiers de la carte, enchaîner plusieurs commandes
 - [Fichiers et bibliothèques](./fichiers.md) : un projet en plusieurs fichiers, essayé sans rien copier
 - [Lancer un exemple du wiki](./fichiers.md#lancer-un-exemple-du-wiki) : un exemple avec ses modules d'aide, un exemple Jacdac, un firmware trop ancien
-- [Capteurs](../../capteurs/index.md) : des programmes pour chaque capteur de la carte, à lancer de la même façon
+- [Explorer la carte](../../explorer/index.md) : des programmes pour chaque capteur de la carte, à lancer de la même façon
 - [Dépannage](./depannage.md) si la carte ne répond pas

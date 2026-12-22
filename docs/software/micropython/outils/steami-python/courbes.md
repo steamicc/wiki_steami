@@ -70,5 +70,5 @@ Les outils sont à droite des onglets, dans cet ordre :
 
 ## Voir aussi
 
-- [Capteurs](../../capteurs/index.md) : des mesures à tracer.
-- [Graphe](../../ecran/widgets/graphe.md) : tracer une courbe sur l'écran de la carte.
+- [Explorer la carte](../../explorer/index.md) : des mesures à tracer.
+- [Graphe](../../explorer/ecran/widgets/graphe.md) : tracer une courbe sur l'écran de la carte.
