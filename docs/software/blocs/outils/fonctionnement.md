@@ -75,7 +75,7 @@ Le site garde une copie du firmware MicroPython qu'il recommande. Pour l'install
 | Fichier du disque USB           | les lignes des blocs **[Fichier USB]** (voir [Stockage](../stockage/disque-usb.md)) | le bloc **[Fichier USB] effacer le fichier**                                                                                                                |
 | Zone de configuration           | nom de la carte, calibrations                                                       | seulement ce qui l'écrit : le bloc **[STeaMi] enregistrer le nom**, l'étalonnage de la boussole enregistré sur la carte, ou un outil MicroPython ou Arduino |
 
-Le projet en blocs, lui, reste dans le navigateur : la carte ne reçoit que le MicroPython.
+Le projet en blocs, lui, n'est que dans la page : la carte ne reçoit que le MicroPython, et un rechargement de la page perd les blocs. Pour les garder, [enregistrer le projet](./index.md#ouvrir-et-enregistrer-un-projet).
 
 ## Voir aussi
 

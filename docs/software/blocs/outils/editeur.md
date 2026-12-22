@@ -21,7 +21,7 @@ Un bloc posé en dehors de ces deux blocs ne fait rien : il doit s'emboîter dan
 
 ## Les palettes
 
-À gauche, la boîte à outils range les blocs par palettes : Affichage, Entrées/Sorties, Communication, Capteurs et Actionneurs pour la carte, puis Logique, Boucles, Math, Texte, Variables, Listes, Fonctions et Exceptions pour la programmation. Une flèche à droite d'une palette ouvre ses sous-catégories. Un clic sur une catégorie déplie ses blocs dans un volet, d'où ils se glissent sur l'espace de travail.
+À gauche, la boîte à outils range les blocs par palettes : Affichage, Entrées/Sorties, Communication, Capteurs et Actionneurs pour la carte, IA, puis Logique, Boucles, Math, Texte, Variables, Listes, Fonctions et Exceptions pour la programmation. Une flèche à droite d'une palette ouvre ses sous-catégories. Un clic sur une catégorie déplie ses blocs dans un volet, d'où ils se glissent sur l'espace de travail.
 
 ![La palette Capteurs ouverte : (1) la catégorie Capteurs, (2) la sous-catégorie STeaMi, (3) le volet avec les blocs de la carte rangés par composant : Distance (VL53L1X : distance, objet à moins de … mm), puis Mouvement (ISM330DL : accélération, valeurs des 3 axes, force totale, orientation, position de la carte, carte secouée, chute libre)](/img/software/blocs/outils-palette.webp)
 
@@ -42,9 +42,9 @@ Les palettes propres à la carte et la page qui décrit leurs blocs :
 
 ## Rechercher un bloc
 
-Le champ **Rechercher** (1), en haut de la boîte à outils, filtre les palettes : il ne garde que celles qui contiennent un bloc dont le nom correspond (2). Ici, « température » garde Entrées/Sorties et Capteurs.
+Le champ **Rechercher**, en haut de la boîte à outils, filtre les palettes : il ne garde que celles qui contiennent un bloc dont le nom correspond. Ici, « température » garde Affichage, Entrées/Sorties, Communication et Capteurs.
 
-![La recherche « température » : seules les palettes Entrées/Sorties et Capteurs restent dans la boîte à outils](/img/software/blocs/outils-recherche.webp)
+![La recherche « température » : seules les palettes Affichage, Entrées/Sorties, Communication et Capteurs restent dans la boîte à outils](/img/software/blocs/outils-recherche.webp)
 
 ## Assembler un programme pas à pas
 

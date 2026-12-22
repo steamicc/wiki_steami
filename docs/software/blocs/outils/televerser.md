@@ -23,12 +23,12 @@ La petite flèche à droite de **Téléverser** ouvre un menu :
 
 ![Le menu de Téléverser : Télécharger .py, Installer MicroPython, Télécharger .bin et Déconnecter](/img/software/blocs/outils-menu-televerser.webp)
 
-| Entrée                    | Ce qu'elle fait                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------ |
-| **Télécharger .py**       | enregistre le programme MicroPython dans un fichier sur l'ordinateur                       |
-| **Installer MicroPython** | installe ou réinstalle MicroPython sur la carte (voir plus bas)                            |
-| **Télécharger .bin**      | enregistre le fichier du firmware MicroPython sur l'ordinateur, pour l'installer à la main |
-| **Déconnecter**           | libère la carte, pour qu'un autre outil (Thonny, `mpremote`) puisse s'en servir            |
+| Entrée                    | Ce qu'elle fait                                                                                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Télécharger .py**       | demande un nom, puis enregistre le projet dans un fichier `.py` sur l'ordinateur, comme la disquette (voir [Ouvrir et enregistrer un projet](./index.md#ouvrir-et-enregistrer-un-projet)) |
+| **Installer MicroPython** | installe ou réinstalle MicroPython sur la carte (voir plus bas)                                                                                                                           |
+| **Télécharger .bin**      | enregistre le fichier du firmware MicroPython sur l'ordinateur, pour l'installer à la main                                                                                                |
+| **Déconnecter**           | libère la carte, pour qu'un autre outil (Thonny, `mpremote`) puisse s'en servir                                                                                                           |
 
 ## Installer ou mettre à jour MicroPython
 

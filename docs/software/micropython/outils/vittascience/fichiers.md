@@ -22,7 +22,7 @@ Le site n'enregistre rien de lui-même : recharger ou fermer la page perd le pro
 - **Enregistrer le projet**, la disquette en haut à gauche, demande un nom, puis télécharge un fichier `.py`. Le début de ce fichier garde les blocs, dans un commentaire ; la suite est le programme.
 - **Ouvrir un projet**, le dossier juste à côté, rouvre ce fichier avec ses blocs et son texte. Il ouvre aussi un fichier Python ordinaire, en mode code. Le programme affiché est remplacé, après une question.
 
-Rien n'est envoyé sur internet. Le fichier est un programme Python comme un autre : il s'ouvre aussi dans [Thonny](../thonny/index.md) ou se lance avec [mpremote](../mpremote/index.md).
+**Télécharger .py**, dans le menu à droite de **Téléverser**, fait la même chose que la disquette. Rien n'est envoyé sur internet. Le fichier est un programme Python comme un autre : il s'ouvre aussi dans [Thonny](../thonny/index.md) ou se lance avec [mpremote](../mpremote/index.md).
 
 ## Le panneau Fichiers
 
