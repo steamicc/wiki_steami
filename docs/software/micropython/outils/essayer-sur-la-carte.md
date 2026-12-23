@@ -6,6 +6,8 @@ description: Ce que fait le bouton Essayer sur la carte des programmes MicroPyth
 
 import TOCInline from '@theme/TOCInline';
 
+<!-- cspell:ignore jacdac -->
+
 # Le bouton Essayer sur la carte
 
 Le bouton **Essayer sur la carte** lance un programme du wiki sur la carte, depuis le navigateur. Cette page explique ce qu'il fait et comment le dépanner. Pour s'en servir une première fois, suivre plutôt le [Premier essai pas à pas](../demarrer/premier-essai.md).
@@ -34,6 +36,26 @@ La connexion redémarre la carte : le programme qu'elle exécutait, par exemple 
 Le wiki affiche le code d'une version précise de la bibliothèque MicroPython STeaMi, celle du firmware qu'il propose d'installer. Une carte qui a cette version, ou une plus récente, lance le programme tout de suite. Sinon, un encart propose d'installer MicroPython (voir [Installer MicroPython, si la carte le demande](../demarrer/premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Cette installation efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../../preparer/pile-radio/index.md) reste en place.
 
 Lancer un autre programme de la page arrête celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.
+
+## Taper une commande
+
+Une fois le programme terminé ou arrêté, la ligne `>>>` sous la console envoie des commandes à la carte, qui répond aussitôt. C'est le **REPL**, la console interactive de MicroPython.
+
+![Encadré d'un programme terminé : le code, la console avec sa sortie et, dessous, la ligne >>> « Taper une commande, par exemple 20 + 22, puis Entrée »](/img/software/micropython/essayer-micropython-09-commande.webp)
+
+```text
+>>> 20 + 22
+42
+>>> prenom = 'Camille'
+>>> len(prenom)
+7
+```
+
+- **Entrée** envoie la commande. **↑** et **↓** retrouvent les précédentes.
+- Une ligne finie par `:` ouvre un bloc : écrire la suite, puis une ligne vide pour l'envoyer.
+- **Interrompre**, ou Ctrl+C, arrête une commande trop longue.
+
+Quand le programme s'est terminé seul ou sur une erreur, ses variables sont encore là : taper leur nom donne leur valeur. **Arrêter** et **Interrompre** remettent la mémoire de la carte à zéro.
 
 ## Un programme lancé sans être enregistré
 

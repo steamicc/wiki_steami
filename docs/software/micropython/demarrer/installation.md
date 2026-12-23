@@ -64,6 +64,8 @@ La console s'ouvre sous le programme et donne la version de MicroPython et le no
 
 MicroPython a une console interactive, le **REPL** : la carte exécute chaque ligne dès qu'elle est envoyée, et répond. Son invite est `>>>`.
 
+Sur cette page, après avoir lancé le programme ci-dessus, taper `20 + 22` dans la ligne `>>>` sous sa console, puis appuyer sur Entrée : la carte répond `42` (voir [Taper une commande](../outils/essayer-sur-la-carte.md#taper-une-commande)).
+
 Dans [python.steami.cc](https://python.steami.cc), une fois la carte connectée et le programme arrêté, taper une ligne à côté de `>>>`, sous la console, puis appuyer sur Entrée. La carte calcule et affiche le résultat :
 
 ![La console : la commande print('Bonjour') a affiché Bonjour, 20 + 22 a donné 42 ; dans la ligne de commande, une boucle for de deux lignes est prête à partir](/img/software/steami-python/console.webp)

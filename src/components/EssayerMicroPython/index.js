@@ -58,6 +58,8 @@ import {
   statutPastille,
   texteConsole,
 } from '@steamicc/board-connection/deroulement';
+import { commander, etatSaisie } from './commande.mjs';
+import Saisie from './Saisie';
 import communs from '../EssayerExemple/styles.module.css';
 import styles from './styles.module.css';
 
@@ -70,6 +72,9 @@ const nouveauRepl = () =>
     ecrire: (octets) => carte.ecrireSerie(octets),
     ecouter: (fn) => carte.ecouterSerie(fn),
   });
+
+const TEXTE_INTERROMPUE =
+  'Commande interrompue. La mémoire de la carte est remise à zéro : relancer le programme pour retrouver ses variables.';
 
 // Versions épinglées, lues une fois par page ; relues après un échec.
 let epinglesEnCours = null;
@@ -178,7 +183,7 @@ function QuestionSession({ encart, surReponse, blocRef }) {
 
 // Sortie du programme ; l'erreur Python (traceback) est mise en évidence. La
 // console suit la sortie, sauf si le lecteur est remonté pour relire.
-function Console({ sortie, traceback, consoleRef, avecCode }) {
+function Console({ sortie, traceback, consoleRef, avecCode, avecSaisie }) {
   const colleRef = useRef(true);
   useLayoutEffect(() => {
     const pre = consoleRef.current;
@@ -189,7 +194,7 @@ function Console({ sortie, traceback, consoleRef, avecCode }) {
     // qui ferait lire chaque ligne d'un programme bavard.
     <pre
       ref={consoleRef}
-      className={avecCode ? communs.console : communs.consoleSeule}
+      className={`${avecCode ? communs.console : communs.consoleSeule} ${avecSaisie ? styles.consoleOuverte : ''}`}
       role="region"
       aria-label="Console MicroPython"
       tabIndex={0}
@@ -290,10 +295,21 @@ function Controles({
     );
   }
 
+  // Arrêter remet MicroPython à zéro : les variables sont perdues, il faut le dire.
+  async function interrompreCommande() {
+    const { jeton } = session;
+    if (await arreter({ session })) session.changer(jeton, { message: TEXTE_INTERROMPUE });
+  }
+
+  // Les pages en blocs s'adressent à qui n'écrit pas de Python.
+  const avecSaisie = vittascience !== 'blocs';
   const occupee = estOccupee(etat) || controlesOccupes(etatCarte, etatPile);
   // 'televersement' : la carte est réservée par l'installation de MicroPython.
-  const statut = statutPastille(etatCarte, etat, id);
-  const message = actif ? messageSession(etat) : null;
+  // Une commande de la ligne « >>> » n'est pas un programme : ni pastille ni
+  // bouton Arrêter, qui clignoteraient à chaque commande (Saisie a le sien).
+  const enCommande = actif && Boolean(etat.commande);
+  const statut = statutPastille(etatCarte, enCommande ? { ...etat, etape: 'fini' } : etat, id);
+  const message = actif && !enCommande ? messageSession(etat) : null;
   const erreur = actif ? etat.erreur : null;
   // Erreur de la connexion partagée, avec les mots de ce bouton (voir
   // traduireMessageCarte).
@@ -339,7 +355,7 @@ function Controles({
           {vittascience && (
             <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
           )}
-          {actif && peutArreter(etat) && (
+          {actif && peutArreter(etat) && !enCommande && (
             <button
               type="button"
               className={communs.boutonSecondaire}
@@ -412,6 +428,22 @@ function Controles({
           traceback={etat.traceback}
           consoleRef={consoleRef}
           avecCode={Boolean(children)}
+          avecSaisie={avecSaisie}
+        />
+      )}
+      {montrerConsole && avecSaisie && (
+        <Saisie
+          etat={etatSaisie({ etatCarte, etat, pileOccupee: estOccupeePile(etatPile) })}
+          dansLeBloc={Boolean(children)}
+          envoyer={(texte) =>
+            commander(texte, {
+              carte,
+              session,
+              creerRepl: nouveauRepl,
+              pileOccupee: () => estOccupeePile(relaisPile.etat),
+            })
+          }
+          interrompre={() => void interrompreCommande()}
         />
       )}
     </>
