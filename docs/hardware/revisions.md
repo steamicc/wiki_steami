@@ -78,7 +78,7 @@ La révision et le nom de la carte sont stockés dans la zone de configuration d
 
 `board_name` et `board_revision` valent `None` quand la zone de configuration ne contient pas ces valeurs, par exemple quand elle est vide. La dernière ligne donne la release reconnue et la façon dont elle a été trouvée.
 
-Les cartes déjà distribuées n'ont pas toutes un code de révision : l'écran [Préparer les cartes](../software/preparer/preparer-cartes.md#code-de-révision) l'ajoute aux V1c. Sans ce code, un programme reconnaît la release à ses capteurs (BME280 sur la V1c, WSEN-HIDS, WSEN-PADS et APDS-9960 sur les V1a et V1b). Si le firmware DAPLink de la carte a une zone de configuration, la première ligne `[STeaMi] Board …` des bibliothèques MicroPython et Arduino le signale par `, no revision in the board config`, par exemple `[STeaMi] Board V1c (detected: BME280 at 0x76, no revision in the board config)`.
+Les cartes déjà distribuées n'ont pas toutes un code de révision : l'écran [Préparer les cartes](../software/preparer/preparer-cartes/installations.md#code-de-révision) l'ajoute aux V1c. Sans ce code, un programme reconnaît la release à ses capteurs (BME280 sur la V1c, WSEN-HIDS, WSEN-PADS et APDS-9960 sur les V1a et V1b). Si le firmware DAPLink de la carte a une zone de configuration, la première ligne `[STeaMi] Board …` des bibliothèques MicroPython et Arduino le signale par `, no revision in the board config`, par exemple `[STeaMi] Board V1c (detected: BME280 at 0x76, no revision in the board config)`.
 
 ### Codes de révision usine
 

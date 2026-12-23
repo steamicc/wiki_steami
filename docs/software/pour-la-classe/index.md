@@ -12,7 +12,7 @@ Cette page aide à préparer une séance : choisir une activité, prévoir le ma
 
 ## Avant la séance
 
-- **Mettre les cartes à niveau** : [Préparer une série de cartes](../preparer/preparer-cartes.md) les vérifie l'une après l'autre, depuis le navigateur.
+- **Mettre les cartes à niveau** : [Préparer une série de cartes](../preparer/preparer-cartes/index.md) les vérifie l'une après l'autre, depuis le navigateur.
 - **Calibrer les capteurs**, si la classe compare ses mesures : [Calibrer une série de cartes](../preparer/calibrer-cartes.md).
 - **Vérifier les ordinateurs** : Chrome ou Edge, et des câbles USB qui transportent les données. Sous Linux, une [règle udev](../preparer/linux-udev.md) est à installer une fois.
 - **Prévoir les pannes** : [Dépannage](../preparer/depannage.md) part du symptôme.
