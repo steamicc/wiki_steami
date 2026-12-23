@@ -50,4 +50,4 @@ Lors de cet étalonnage, un son pur de 1 kHz a donné un écart faux de 9 dB, à
 
 ## Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : l'outil [`calibrate_microphone.py`](/docs/software/micropython/reference/exemples/steami-config/calibrations#calibrate_microphone) fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le programme, à la ligne `REFERENCE_DB_SPL`, avant de le lancer (voir [Calibrer le microphone](/docs/software/micropython/explorer/fichiers/calibrations#calibrer-le-microphone)). La classe `Microphone` applique ensuite cette correction d'elle-même.
+Pour l'enseignant : l'outil [`calibrate_microphone.py`](/docs/software/micropython/reference/exemples/steami-config/calibrations#calibrate_microphone) fait la même mesure pendant 5 secondes et enregistre l'écart sur la carte (clé `mi`). Le niveau lu sur le sonomètre s'écrit dans le programme, à la ligne `REFERENCE_DB_SPL`, avant de le lancer. La classe `Microphone` applique ensuite cette correction d'elle-même.

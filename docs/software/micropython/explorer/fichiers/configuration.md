@@ -119,4 +119,4 @@ Deux méthodes aident à ne pas écrire par-dessus une zone mal lue :
 - `load()` relit la zone, mais un texte qui n'est pas du JSON valide lui donne une configuration vide, sans erreur : un `save()` effacerait ensuite tous les réglages. `load_strict()` relit la zone et lève une erreur `ValueError` quand elle ne contient pas un objet JSON valide ; la copie en mémoire reste alors telle qu'elle était. Une zone vide donne une configuration vide, sans erreur.
 - `is_empty()` renvoie `True` quand la copie en mémoire n'a aucune valeur : une zone vide, mais aussi une lecture ratée. La tester avant un `save()`, et relire la zone si elle paraît vide sur une carte qui a des réglages.
 
-Les [outils de calibration](./calibrations.md#ce-que-vérifient-les-outils-de-calibration) suivent ces précautions.
+Les [outils de calibration](../../reference/exemples/steami-config/ecriture.md#les-précautions-des-exemples) suivent ces précautions.

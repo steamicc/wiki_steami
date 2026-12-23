@@ -34,7 +34,7 @@ Le programme s'arrête sur une erreur Python, sans message à lui, quand le STM3
 
 **Comment ça marche** : le programme crée le bus `I2C("I2CINT")`, le pont et la configuration, puis lit la zone avec `load()`. `increment_boot_count()` lit le compteur, compte 0 s'il manque, et y ajoute 1 dans la copie en mémoire ; `save()` réécrit toute la zone avec cette copie ; `get_boot_count()` relit la copie en mémoire, pas la zone. Le programme n'appelle pas `has_config_zone()` avant de lire : sur un firmware DAPLink sans zone de configuration, il envoie quand même la commande de lecture, sur laquelle ces firmwares se bloquent (voir [show_config.py](./lecture.md#show_config)).
 
-Le nom de l'exemple vient de l'usage prévu par son en-tête : enregistré comme `main.py`, il compterait les démarrages de la carte. Il réécrirait alors la zone à chaque démarrage, et la mémoire flash du STM32F103 ne supporte qu'un nombre limité d'effacements (voir [Programmes à éviter sur une carte calibrée](/docs/software/micropython/explorer/fichiers/calibrations#programmes-à-éviter-sur-une-carte-calibrée)).
+Le nom de l'exemple vient de l'usage prévu par son en-tête : enregistré comme `main.py`, il compterait les démarrages de la carte. Il réécrirait alors la zone à chaque démarrage, et la mémoire flash du STM32F103 ne supporte qu'un nombre limité d'effacements.
 
 ## populate_demo_config.py {#populate_demo_config}
 

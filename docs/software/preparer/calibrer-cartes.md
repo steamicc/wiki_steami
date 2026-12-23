@@ -79,7 +79,7 @@ La carte chauffe, et la correction contient cet échauffement : elle vaut pour u
 
 Programme : [calibrate_microphone.py](../micropython/reference/exemples/steami-config/calibrations.md#calibrate_microphone).
 
-1. Jouer un bruit constant autour de 1 kHz sur un haut-parleur, nettement plus fort que la salle, et tenir le sonomètre à côté de la carte. Une voix ou un son pur ne conviennent pas (voir [Calibrer le microphone](../micropython/explorer/fichiers/calibrations.md#calibrer-le-microphone)).
+1. Jouer un bruit constant autour de 1 kHz sur un haut-parleur, nettement plus fort que la salle, et tenir le sonomètre à côté de la carte. Une voix ou un son pur ne conviennent pas (voir [calibrate_microphone.py](../micropython/reference/exemples/steami-config/calibrations.md#calibrate_microphone)).
 2. Écrire le niveau lu sur le sonomètre dans le programme, à la ligne `REFERENCE_DB_SPL`.
 3. Lancer le programme sans changer le son.
 
@@ -103,5 +103,5 @@ Une calibration reste dans la carte quand on change de programme, quand on réin
 
 ## Voir aussi
 
-- [Calibrations des capteurs](../micropython/explorer/fichiers/calibrations.md) : ce que la carte enregistre, et les messages des programmes
+- [Calibrations des capteurs](../micropython/explorer/fichiers/calibrations.md) : ce que la carte enregistre et comment elle l'applique
 - [Calibrer les capteurs](../micropython/parcours/calibrer/index.md) : l'activité pour les élèves
