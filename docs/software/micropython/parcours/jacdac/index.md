@@ -141,6 +141,8 @@ Un programme ne s'arrête jamais parce qu'un module manque ou a été débranch�
 
 Un objet retrouve son module dès qu'il est rebranché.
 
+Le **voyant du module** aide à trouver la cause. Pendant un programme Jacdac, un éclat bref deux fois par seconde dit que le module entend la carte. Un clignotement lent dit qu'il ne l'entend pas : vérifier le câble, et que le programme tourne.
+
 ## Alimentation
 
 Le connecteur fournit le 5 V aux modules. Le schéma de la carte prévoit 100 mA pour ce réseau (`5V_JD_PWR@100mA`), à partager entre tous les modules branchés. La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le module Power du kit Jacdac B.
