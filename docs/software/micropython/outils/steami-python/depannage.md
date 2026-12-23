@@ -1,7 +1,7 @@
 ---
 title: Dépannage de STeaMi Python
 sidebar_label: Dépannage
-sidebar_position: 10
+sidebar_position: 13
 description: Résoudre les problèmes de STeaMi Python avec la carte STeaMi. Carte introuvable ou occupée, MicroPython qui ne répond pas, programme qui redémarre en boucle, simulateur qui ne démarre pas, projet en lecture seule.
 ---
 
@@ -21,7 +21,7 @@ Quand la carte ne répond pas, suivre d'abord ce schéma ; les sections suivante
 
 ## Les boutons de la carte sont grisés
 
-« Ce navigateur ne sait pas parler à la carte » : utiliser **Chrome** ou **Edge**. Dans un autre navigateur, le reste de l'éditeur marche, simulateur compris (voir [Sans Chrome ni Edge](./index.md#sans-chrome-ni-edge)).
+« Ce navigateur ne sait pas parler à la carte » : utiliser **Chrome** ou **Edge**. Dans un autre navigateur, le reste de l'éditeur marche, simulateur compris (voir [Sans Chrome ni Edge](./sans-chrome.md)).
 
 Si le message dit que la page est affichée à l'intérieur d'une autre, ouvrir [python.steami.cc](https://python.steami.cc) dans son propre onglet.
 

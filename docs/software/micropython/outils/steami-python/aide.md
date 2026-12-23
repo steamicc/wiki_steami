@@ -1,6 +1,6 @@
 ---
 title: Aide et référence
-sidebar_position: 6
+sidebar_position: 3
 description: Écrire un programme MicroPython avec l'aide de l'éditeur STeaMi Python, noms et valeurs proposés pendant la frappe, paramètres, explication au survol et onglet Référence.
 ---
 
@@ -102,6 +102,12 @@ La mention **V1a et V1b** signale un composant absent de la V1c (voir [Révision
 La ligne ne va pas toujours exactement au curseur : l'éditeur la place à un endroit où elle s'exécute, par exemple dans une boucle sans fin plutôt qu'après. Quand aucune place ne convient, il n'ajoute rien et explique pourquoi.
 
 La ligne insérée est un point de départ : `mesure = distance.read()` lit la distance, mais ne l'affiche pas. Ajouter `print(mesure)` pour la voir dans la [console](./console.md).
+
+## Les touches du code
+
+L'éditeur colore le Python, garde le décalage d'une ligne à la suivante et numérote les lignes. Tab décale une ligne de quatre espaces, Maj+Tab la ramène. Ctrl+Z annule la dernière modification ; chaque fichier a son propre historique.
+
+Tab sert au code, et à accepter le nom proposé : pour sortir de la zone de code au clavier, appuyer sur Échap, puis sur Tab.
 
 ## Voir aussi
 

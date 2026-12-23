@@ -45,7 +45,7 @@ L'[analyseur logique](../analyseur.md) suit lui aussi ce choix : le simulateur e
 
 **Envoyer**, la ligne de commande `>>>` et les fichiers de la carte concernent toujours la vraie carte.
 
-En [mode Présentation](../index.md#montrer-la-carte-sur-lécran), le simulateur suit aussi la carte : le programme lancé sur la carte tourne en même temps dans le simulateur, pour que la classe le voie à l'écran.
+En [mode Présentation](../presentation.md#montrer-la-carte-sur-lécran), le simulateur suit aussi la carte : le programme lancé sur la carte tourne en même temps dans le simulateur, pour que la classe le voie à l'écran.
 
 ## Ce qui n'est pas simulé
 
