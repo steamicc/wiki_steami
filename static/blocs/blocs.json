@@ -301,7 +301,7 @@
   },
   "carte/premier-programme": {
     "page": "software/blocs/apprendre/des-blocs-au-code.md",
-    "source": "main.py",
+    "source": "main-vittascience.py",
     "empreinte": "8089140a0dbf15a41574bfb3d370fca0f6f382af2a2592e1aed59cb2b4e7168b",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
