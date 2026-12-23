@@ -1,6 +1,6 @@
 ---
 title: Préparer une série de cartes
-sidebar_position: 5
+sidebar_position: 2
 description: Mettre à niveau plusieurs cartes STeaMi à la suite depuis l'éditeur python.steami.cc (DAPLink, pile radio, MicroPython, code de révision, pilotes des V1a et V1b), avec un récapitulatif de la série.
 ---
 
@@ -130,3 +130,7 @@ Une carte qui n'est pas une STeaMi, reconnue à son numéro de série, est refus
 ### Quitter l'écran pendant une préparation
 
 Tant qu'une carte est en cours de préparation, **Retour à l'éditeur** est grisé, avec la mention « Finir la carte en cours avant de revenir à l'éditeur. ». En dehors d'une installation, par exemple pendant les étapes du DAPLink, quitter quand même l'écran (par l'historique du navigateur) demande une confirmation, et la carte devient « inachevée » dans le récapitulatif (« inachevée : DAPLink » pendant les étapes du DAPLink). Pendant une installation de la pile radio, de MicroPython ou des pilotes, ou l'écriture du code de révision, l'écran ne se quitte pas.
+
+## Voir aussi
+
+- [Calibrer une série de cartes](./calibrer-cartes.md) : l'étape suivante, quand la classe compare ses mesures

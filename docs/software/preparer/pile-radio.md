@@ -1,6 +1,6 @@
 ---
 title: Pile radio Bluetooth
-sidebar_position: 2
+sidebar_position: 5
 ---
 
 import TOCInline from '@theme/TOCInline';

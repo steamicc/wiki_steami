@@ -1,6 +1,6 @@
 ---
 title: 'Linux : accès à la carte'
-sidebar_position: 4
+sidebar_position: 6
 ---
 
 import TOCInline from '@theme/TOCInline';

@@ -13,6 +13,7 @@ Cette page aide à préparer une séance : choisir une activité, prévoir le ma
 ## Avant la séance
 
 - **Mettre les cartes à niveau** : [Préparer une série de cartes](../preparer/preparer-cartes.md) les vérifie l'une après l'autre, depuis le navigateur.
+- **Calibrer les capteurs**, si la classe compare ses mesures : [Calibrer une série de cartes](../preparer/calibrer-cartes.md).
 - **Vérifier les ordinateurs** : Chrome ou Edge, et des câbles USB qui transportent les données. Sous Linux, une [règle udev](../preparer/linux-udev.md) est à installer une fois.
 - **Prévoir les pannes** : [Dépannage](../preparer/depannage.md) part du symptôme.
 - **Sans carte pour chacun** : le [simulateur de Vittascience](../blocs/outils/simulateur.md) et celui de [STeaMi Python](../micropython/outils/steami-python/simulateur/index.md) font tourner les mêmes programmes.

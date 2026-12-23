@@ -1,7 +1,7 @@
 ---
 title: "Mettre à jour l'interface USB (DAPLink)"
 sidebar_label: Mettre à jour le DAPLink
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 # Mettre à jour l'interface USB (DAPLink)
