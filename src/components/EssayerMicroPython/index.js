@@ -421,7 +421,7 @@ function Controles({
 function Secours({ code, fichiers, vittascience, exemple, projet, children }) {
   return (
     <>
-      <div className={communs.controles}>
+      <div className={communs.controles} data-pagefind-ignore>
         <OuvrirEditeur exemple={exemple} projet={projet} />
         {vittascience && (
           <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />

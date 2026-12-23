@@ -86,6 +86,8 @@ const config = {
     './plugins/bibliotheques',
     // Sondes MicroPython et Arduino pour le composant <EcouteurRadio>.
     './plugins/sonde-ecouteur',
+    // Index de la recherche, écrit à la fin du build, pour src/components/Recherche.
+    './plugins/recherche',
   ],
 
   themeConfig:
