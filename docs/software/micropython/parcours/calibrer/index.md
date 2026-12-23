@@ -83,6 +83,7 @@ La moyenne réduit le bruit de mesure : la dispersion (l'écart-type) de N mesur
 
 ## Voir aussi
 
+- [Calibrer une série de cartes](/docs/software/preparer/calibrer-cartes) : enregistrer les calibrations des cartes d'une classe.
 - La même activité [en Arduino](/docs/software/arduino/parcours/calibrer) et [en blocs](/docs/software/blocs/parcours/calibrer).
 - [Calibrations des capteurs](/docs/software/micropython/explorer/fichiers/calibrations) : ce que la carte enregistre et comment elle l'applique.
 - [Calibration](/docs/software/micropython/reference/capteurs#calibration) : les calibrations appliquées par les classes de la couche `steami`.
