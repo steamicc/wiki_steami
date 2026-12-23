@@ -1,6 +1,6 @@
 ---
 title: Le simulateur
-sidebar_position: 3
+sidebar_position: 4
 description: Essayer un programme en blocs sans carte avec le simulateur de vittascience.steami.cc, pas à pas et avec ses variables.
 ---
 
@@ -57,7 +57,7 @@ Le bouton **Variables** du simulateur affiche les variables du programme, avec l
 
 ![Le simulateur avec le panneau des variables : l'écran affiche 9 tours, et le tableau Nom de la variable, Valeur, Type donne compteur, 8, int](/img/software/blocs/outils-simulateur-variables.webp)
 
-Sur la carte, le bouton **Variables** sous la console fait le même travail : voir [Le panneau des variables](./index.md#le-panneau-des-variables).
+Sur la carte, le bouton **Variables** sous la console fait le même travail : voir [Le panneau des variables](./console.md#le-panneau-des-variables).
 
 ## Le mode câblage
 

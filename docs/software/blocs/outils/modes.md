@@ -1,6 +1,6 @@
 ---
 title: Blocs, mixte et code
-sidebar_position: 2
+sidebar_position: 7
 description: Passer des blocs au MicroPython et retour sur vittascience.steami.cc, avec les modes blocs, mixte et code.
 ---
 
@@ -42,7 +42,7 @@ Revenu en mode mixte, `import gc` devient un bloc **Code non traduit**. Les deux
 
 ## Télécharger le programme
 
-Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle demande un nom, puis enregistre le programme sur l'ordinateur, comme **Enregistrer le projet** (voir [Ouvrir et enregistrer un projet](./index.md#ouvrir-et-enregistrer-un-projet)). Le fichier contient les blocs, dans un commentaire, et le MicroPython : il s'ouvre de nouveau sur le site. C'est aussi un programme Python ordinaire, à ouvrir avec [Thonny](../../micropython/outils/thonny/index.md) ou à lancer avec [mpremote](../../micropython/outils/mpremote/index.md).
+Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle demande un nom, puis enregistre le programme sur l'ordinateur, comme **Enregistrer le projet** (voir [Ouvrir et enregistrer un projet](./projet.md)). Le fichier contient les blocs, dans un commentaire, et le MicroPython : il s'ouvre de nouveau sur le site. C'est aussi un programme Python ordinaire, à ouvrir avec [Thonny](../../micropython/outils/thonny/index.md) ou à lancer avec [mpremote](../../micropython/outils/mpremote/index.md).
 
 ## Voir aussi
 

@@ -1,6 +1,6 @@
 ---
 title: L'éditeur de blocs
-sidebar_position: 1
+sidebar_position: 2
 description: Les palettes, la recherche et la construction pas à pas d'un programme en blocs sur vittascience.steami.cc.
 ---
 

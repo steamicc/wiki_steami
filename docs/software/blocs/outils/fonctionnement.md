@@ -1,6 +1,6 @@
 ---
 title: Comment fonctionne Vittascience
-sidebar_position: 7
+sidebar_position: 9
 description: Ce qui se passe entre un clic sur vittascience.steami.cc et la carte STeaMi, des blocs au MicroPython, du câble USB à main.py.
 ---
 
@@ -24,7 +24,7 @@ Trois acteurs travaillent ensemble :
 
 ## Des blocs au MicroPython
 
-Chaque bloc correspond à une ou deux lignes de MicroPython. Le site assemble ces lignes au fur et à mesure que les blocs sont posés : le mode mixte montre le résultat à côté des blocs (voir [Utiliser Vittascience](./index.md#les-modes-blocs-mixte-et-code)). Le programme envoyé à la carte est ce texte, et non les blocs : la carte ne connaît que MicroPython.
+Chaque bloc correspond à une ou deux lignes de MicroPython. Le site assemble ces lignes au fur et à mesure que les blocs sont posés : le mode mixte montre le résultat à côté des blocs (voir [Utiliser Vittascience](./modes.md)). Le programme envoyé à la carte est ce texte, et non les blocs : la carte ne connaît que MicroPython.
 
 Le code produit utilise la bibliothèque `steami`, déjà présente dans le firmware MicroPython de la carte. **[Écran] afficher le titre** devient `steami_screen.title(...)`, **[BME280] température** devient `steami_temperature.read()`. Le détail est dans [Des blocs au code](../apprendre/des-blocs-au-code.md).
 
@@ -59,7 +59,7 @@ Le site lit tout ce que la carte écrit sur le port série :
 - **la console** affiche le texte tel quel : les blocs **écrire dans la console**, les messages de la bibliothèque et les erreurs ;
 - **le graphique** reconnaît les lignes de la forme `@Graph:nom:valeur|`, que produit le bloc **tracer le graphe**, et les dessine en courbes (voir [Communication](../explorer/broches/uart.md#console-série-lpuart1)) ;
 - **le son sur l'ordinateur** : les blocs **jouer la note … sur l'ordinateur** écrivent une ligne `@music:…`, et le site joue la note ;
-- **le panneau des variables** relance le programme avec un petit lecteur qui envoie, environ une fois par seconde, le nom, la valeur et le type de ses variables globales (voir [Le panneau des variables](./index.md#le-panneau-des-variables)).
+- **le panneau des variables** relance le programme avec un petit lecteur qui envoie, environ une fois par seconde, le nom, la valeur et le type de ses variables globales (voir [Le panneau des variables](./console.md#le-panneau-des-variables)).
 
 Sur la carte, le site n'a pas de débogueur pas à pas : pour suivre un programme, écrire dans la console les valeurs à surveiller, avec **écrire dans la console**, ou ouvrir le panneau des variables. Le simulateur du site, lui, peut exécuter le programme pas à pas, régler sa vitesse et montrer ses variables.
 
@@ -75,7 +75,7 @@ Le site garde une copie du firmware MicroPython qu'il recommande. Pour l'install
 | Fichier du disque USB           | les lignes des blocs **[Fichier USB]** (voir [Stockage](../explorer/fichiers/disque-usb.md)) | le bloc **[Fichier USB] effacer le fichier**                                                                                                                |
 | Zone de configuration           | nom de la carte, calibrations                                                                | seulement ce qui l'écrit : le bloc **[STeaMi] enregistrer le nom**, l'étalonnage de la boussole enregistré sur la carte, ou un outil MicroPython ou Arduino |
 
-Le projet en blocs, lui, n'est que dans la page : la carte ne reçoit que le MicroPython, et un rechargement de la page perd les blocs. Pour les garder, [enregistrer le projet](./index.md#ouvrir-et-enregistrer-un-projet).
+Le projet en blocs, lui, n'est que dans la page : la carte ne reçoit que le MicroPython, et un rechargement de la page perd les blocs. Pour les garder, [enregistrer le projet](./projet.md).
 
 ## Voir aussi
 

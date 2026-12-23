@@ -1,83 +1,113 @@
 ---
 title: Utiliser Vittascience
 sidebar_position: 6
-description: Apprendre à utiliser l'interface de vittascience.steami.cc, élément par élément, avec des captures annotées.
+description: Programmer la carte STeaMi en blocs avec vittascience.steami.cc. Par où commencer, et une page par usage, de l'éditeur de blocs à la console.
 ---
+
+import { AccueilCartes } from '@site/src/components/AccueilSection';
+
+export const ecrire = [
+{
+titre: 'La fenêtre',
+texte: 'Les boutons, les palettes et la console, repérés sur une capture.',
+image: '/img/software/blocs/vignette-fenetre.webp',
+alt: 'Le coin haut gauche du site, avec ses repères numérotés',
+lien: '/docs/software/blocs/outils/fenetre',
+ancres: ['vue-densemble'],
+},
+{
+titre: "L'éditeur de blocs",
+texte: 'Trouver un bloc et assembler un programme pas à pas.',
+image: '/img/software/blocs/vignette-editeur.webp',
+alt: 'La palette Capteurs et ses blocs',
+lien: '/docs/software/blocs/outils/editeur',
+},
+{
+titre: 'Enregistrer un projet',
+texte: "Garder le programme sur l'ordinateur et le rouvrir.",
+image: '/img/software/blocs/vignette-projet.webp',
+alt: 'Les boutons Ouvrir un projet et Enregistrer le projet',
+lien: '/docs/software/blocs/outils/projet',
+ancres: ['ouvrir-et-enregistrer-un-projet'],
+},
+];
+
+export const essayer = [
+{
+titre: 'Le simulateur',
+texte: 'Essayer un programme sans carte et régler les capteurs.',
+image: '/img/software/blocs/vignette-simulateur.webp',
+alt: 'La carte simulée affiche Bonjour et 20 °C',
+lien: '/docs/software/blocs/outils/simulateur',
+},
+{
+titre: 'Téléverser',
+texte: 'Envoyer le programme à la carte et installer MicroPython.',
+image: '/img/software/blocs/outils-menu-televerser.webp',
+alt: 'Le menu de Téléverser',
+lien: '/docs/software/blocs/outils/televerser',
+},
+{
+titre: 'Console, graphique et son',
+texte: 'Lire ce que la carte écrit, tracer une courbe, suivre les variables.',
+image: '/img/software/blocs/outils-graphique.webp',
+alt: 'Une courbe dans la console',
+lien: '/docs/software/blocs/outils/console',
+ancres: ['la-console', 'le-graphique', 'le-panneau-des-variables', 'le-repl'],
+},
+];
+
+export const approfondir = [
+{
+titre: 'Blocs, mixte et code',
+texte: 'Voir le MicroPython à côté des blocs, et passer de l’un à l’autre.',
+image: '/img/software/blocs/vignette-modes.webp',
+alt: 'Des blocs et le MicroPython correspondant',
+lien: '/docs/software/blocs/outils/modes',
+ancres: ['les-modes-blocs-mixte-et-code'],
+},
+{
+titre: 'Les fichiers de la carte',
+texte: 'Ouvrir, modifier et importer des fichiers.',
+image: '/img/software/blocs/vignette-fichiers.webp',
+alt: 'Le panneau Fichiers et la liste des fichiers',
+lien: '/docs/software/blocs/outils/fichiers',
+ancres: ['les-fichiers-de-la-carte'],
+},
+{
+titre: 'Comment ça fonctionne',
+texte: 'Ce qui se passe entre un clic et la carte.',
+image: '/img/software/blocs/fonctionnement.svg',
+alt: 'Le navigateur, le DAPLink et le microcontrôleur principal',
+lien: '/docs/software/blocs/outils/fonctionnement',
+},
+];
+
+<!-- cspell:ignore densemble -->
 
 # Utiliser Vittascience
 
-Cette page fait le tour de l'interface de [vittascience.steami.cc](https://vittascience.steami.cc/steami/). Chaque partie de l'écran porte un numéro, expliqué dans le tableau. Les pages suivantes détaillent chaque outil, avec des exemples :
+[vittascience.steami.cc](https://vittascience.steami.cc/steami/) est l'éditeur de blocs de la carte STeaMi. Il s'ouvre dans le navigateur, sans installation ni compte.
 
-1. [L'éditeur de blocs](./editeur.md) : les palettes, la recherche et la construction d'un programme ;
-2. [Blocs, mixte et code](./modes.md) : voir et modifier le MicroPython ;
-3. [Le simulateur](./simulateur.md) : essayer un programme sans carte ;
-4. [Console, graphique et son](./console.md) : lire ce que la carte écrit ;
-5. [Les fichiers de la carte](./fichiers.md) : ouvrir, modifier et importer des fichiers ;
-6. [Téléverser et installer MicroPython](./televerser.md) : envoyer le programme et préparer la carte ;
-7. [Comment fonctionne Vittascience](./fonctionnement.md) : ce qui se passe entre un clic et la carte, des blocs au MicroPython, du câble USB à `main.py`.
+## Commencer
 
-## Vue d'ensemble
+1. Ouvrir [vittascience.steami.cc](https://vittascience.steami.cc/steami/) avec **Chrome** ou **Edge** sur un ordinateur ([avec un autre navigateur](../demarrer/premier-essai.md#sans-chrome-ni-edge), le simulateur marche, mais la page ne parle pas à la carte).
+2. Suivre le [Premier essai pas à pas](../demarrer/premier-essai.md).
+3. Ouvrir un programme du wiki avec son bouton **Ouvrir dans Vittascience**, et le modifier.
 
-![L'interface du site, avec 18 pastilles numérotées : en haut les boutons Annuler et Rétablir, Ouvrir et Enregistrer le projet, Téléverser et son menu, plein écran, paramètres, les trois modes et le simulateur ; à gauche la recherche et les palettes ; au centre l'espace de travail avec le premier programme, le sac à dos, les outils de zoom et la corbeille ; en bas la console, ses boutons, la zone de message et les boutons Exporter, Variables, Fichiers et REPL](/img/software/blocs/outils-ensemble.webp)
+## Écrire le programme
 
-| N°  | Élément                                                      | À quoi il sert                                                                                                                               |
-| --- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Annuler**, **Rétablir**                                    | revenir sur la dernière modification des blocs, ou la refaire                                                                                |
-| 2   | **Ouvrir un projet**, **Enregistrer le projet**              | rouvrir un projet de l'ordinateur, y enregistrer celui de la page : voir [Ouvrir et enregistrer un projet](#ouvrir-et-enregistrer-un-projet) |
-| 3   | **Téléverser**                                               | envoyer le programme à la carte : voir [Téléverser](./televerser.md)                                                                         |
-| 4   | menu de **Téléverser**                                       | télécharger le programme ou le firmware, installer MicroPython, déconnecter la carte                                                         |
-| 5   | **Plein écran**                                              | agrandir le site à tout l'écran                                                                                                              |
-| 6   | **Paramètres généraux**                                      | réglages de l'affichage et de la langue                                                                                                      |
-| 7   | **Modes** blocs, mixte et code                               | choisir entre les blocs, le MicroPython, ou les deux : voir [Blocs, mixte et code](./modes.md)                                               |
-| 8   | **Démarrer le simulateur**                                   | essayer le programme sans carte : voir [Le simulateur](./simulateur.md)                                                                      |
-| 9   | **Rechercher**                                               | trouver un bloc par son nom                                                                                                                  |
-| 10  | **Palettes**                                                 | les catégories de blocs (Affichage, Capteurs…)                                                                                               |
-| 11  | **Espace de travail**                                        | là où le programme s'assemble                                                                                                                |
-| 12  | **Sac à dos**                                                | garder des blocs pour les réutiliser dans un autre programme                                                                                 |
-| 13  | **Capture d'écran**, **Recentrer**, **Zoomer**, **Dézoomer** | enregistrer l'image du programme, le ramener au centre, changer sa taille                                                                    |
-| 14  | **Corbeille**                                                | supprimer un bloc en l'y glissant, et retrouver les blocs supprimés                                                                          |
-| 15  | **Console**                                                  | ce que la carte écrit : voir [Console, graphique et son](./console.md)                                                                       |
-| 16  | boutons de la console                                        | console, graphique, son sur l'ordinateur, effacer                                                                                            |
-| 17  | **Message à envoyer à la carte**                             | envoyer une ligne de texte à la carte                                                                                                        |
-| 18  | **Exporter**, **Variables**, **Fichiers**, **REPL**          | exporter le graphique, voir les variables, ouvrir les fichiers de la carte, ouvrir la console MicroPython                                    |
+<AccueilCartes cartes={ecrire} />
 
-## Ouvrir et enregistrer un projet
+## L'essayer
 
-Le site n'enregistre rien de lui-même : **recharger ou fermer la page perd le programme**. Deux boutons, en haut à gauche, le gardent sur l'ordinateur :
+<AccueilCartes cartes={essayer} />
 
-- **Enregistrer le projet**, la disquette, demande un nom, puis télécharge un fichier `.py`. Il contient le programme en MicroPython, précédé des blocs dans un commentaire ;
-- **Ouvrir un projet**, le dossier, rouvre ce fichier avec ses blocs, après une question, car il remplace le programme affiché. Un fichier Python ordinaire s'ouvre en mode code.
+## Aller plus loin
 
-Rien n'est envoyé sur internet. Un programme téléversé reste aussi dans la carte, mais en MicroPython seulement, sans ses blocs.
-
-## Les modes blocs, mixte et code
-
-Trois boutons, en haut à droite, choisissent l'affichage : les blocs seuls, les blocs et le MicroPython côte à côte (mode mixte, ou hybride), ou le MicroPython seul. Voir [Blocs, mixte et code](./modes.md).
-
-## La console
-
-La console, sous l'espace de travail, affiche ce que la carte écrit : les blocs **écrire dans la console**, les messages de MicroPython et les erreurs. Voir [Console, graphique et son](./console.md).
-
-## Le graphique
-
-Le bouton **Graphique**, à droite de la console, dessine en courbes les valeurs envoyées par le bloc **tracer le graphe**. Voir [Le graphique](./console.md#le-graphique).
-
-## Le panneau des variables
-
-Le bouton **Variables**, sous la console, affiche les variables globales du programme qui tourne sur la carte : leur nom, leur valeur, coupée après 17 caractères, et leur type. Le tableau se met à jour environ une fois par seconde. Pour lire les variables, le site relance le programme depuis le début.
-
-![Le panneau des variables : un tableau Nom de la variable, Valeur et Type, avec compteur 8 int, temperature 25.47 float et texte tour 9 str](/img/software/blocs/ui-variables.webp)
-
-Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête. Ouvert, le panneau le reste d'un téléversement à l'autre : il se vide au téléversement, puis montre les variables du nouveau programme. Le simulateur a son propre panneau de variables : voir [Le simulateur](./simulateur.md#les-variables).
-
-## Le REPL
-
-Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote/index.md) et [Thonny](../../micropython/outils/thonny/index.md) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
-
-## Les fichiers de la carte
-
-Le bouton **Fichiers** liste les fichiers de la carte et la place occupée. Voir [Les fichiers de la carte](./fichiers.md).
+<AccueilCartes cartes={approfondir} />
 
 ## Voir aussi
 
-- [Outils en MicroPython](../../micropython/outils/index.md) : mpremote et Thonny, pour programmer en texte.
+- [Dépannage](../../preparer/depannage.md) : carte introuvable ou occupée
+- [Éditeurs et outils en MicroPython](../../micropython/outils/index.md) : programmer en texte
