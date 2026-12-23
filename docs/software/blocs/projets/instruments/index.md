@@ -1,7 +1,7 @@
 ---
 title: Instruments de mesure
 sidebar_position: 2
-description: 'Neuf instruments de mesure en blocs pour la carte STeaMi : podomètre, station météo, niveau à bulle, détecteur de métaux, sonomètre et d’autres.'
+description: 'Onze instruments de mesure en blocs pour la carte STeaMi : podomètre, station météo, niveau à bulle, détecteur de métaux, sonomètre et d’autres.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -71,6 +71,20 @@ texte: 'Des bips de plus en plus rapprochés.',
 image: '/img/software/micropython/projets/radar-screen.webp',
 alt: "L'écran rond d'une jauge de distance",
 lien: '/docs/software/blocs/projets/instruments/parking-sensor',
+},
+{
+titre: 'Quel matériau arrête le mieux le bruit ?',
+texte: 'Comparer des isolants avec le microphone.',
+image: '/img/software/blocs/ecrans/isolant.webp',
+alt: 'Écran rond de la carte : Réf. 80 dB, trois barres vertes de hauteurs différentes et No 3 : -22 dB',
+lien: '/docs/software/blocs/projets/instruments/isolant-phonique',
+},
+{
+titre: 'Une station climat',
+texte: 'Température, humidité et pression, avec un verdict de confort.',
+image: '/img/software/blocs/ecrans/climat.webp',
+alt: "Écran rond de la carte : CLIMAT, 22 C au centre d'une jauge verte, 50 % 1013 hPa et IDEAL",
+lien: '/docs/software/blocs/projets/instruments/station-env',
 },
 ];
 

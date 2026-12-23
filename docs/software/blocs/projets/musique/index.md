@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Huit projets musicaux en blocs pour la carte STeaMi : mélodies, piano, métronome, émetteur Morse, thérémine et accordeur.'
+description: 'Dix projets musicaux en blocs pour la carte STeaMi : mélodies, piano, métronome, émetteur Morse, thérémine et accordeur.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -65,11 +65,25 @@ image: '/img/diagrams/roi-de-la-montagne.svg',
 alt: 'Hauteur des notes au fil du temps, sur 43 secondes : le même dessin revient trois fois, de plus en plus haut et de plus en plus resserré',
 lien: '/docs/software/blocs/projets/musique/roi-de-la-montagne',
 },
+{
+titre: 'Un lecteur de musique',
+texte: 'Quatre airs, un par flèche.',
+image: '/img/software/blocs/ecrans/musique.webp',
+alt: 'Écran rond de la carte : Musique, Choisir, avec la croix',
+lien: '/docs/software/blocs/projets/musique/music-player',
+},
+{
+titre: 'Écrire en Morse',
+texte: 'Un seul bouton pour les points et les traits.',
+image: '/img/software/blocs/ecrans/morse.webp',
+alt: 'Écran rond de la carte : Morse, un point et un trait au centre',
+lien: '/docs/software/blocs/projets/musique/morse-code',
+},
 ];
 
 # Musique et sons
 
-Jouer une mélodie ou du piano, battre la mesure, envoyer un message en Morse, faire de la musique sans toucher la carte ou reconnaître une note. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+Jouer une mélodie ou du piano, battre la mesure, écrire en Morse, faire de la musique sans toucher la carte ou reconnaître une note. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
 
 <AccueilCartes cartes={cartes} />
 

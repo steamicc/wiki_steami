@@ -1,7 +1,7 @@
 ---
 title: Jeux et défis
 sidebar_position: 1
-description: "Onze jeux en blocs pour la carte STeaMi : dé, boule magique, Simon, quiz des tables, tir à la corde, Snake et d'autres, du plus court au plus long."
+description: "Quinze jeux en blocs pour la carte STeaMi : dé, boule magique, Simon, quiz des tables, tir à la corde, Snake et d'autres, du plus court au plus long."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -86,11 +86,39 @@ image: '/img/software/blocs/ecrans/reaction.webp',
 alt: 'Écran rond de la carte : Temps, puis 205 ms',
 lien: '/docs/software/blocs/projets/jeux/reaction-timer',
 },
+{
+titre: "La course à l'œuf",
+texte: "Avancer sans faire tomber l'œuf, la carte tenue à plat.",
+image: '/img/software/blocs/ecrans/oeuf.webp',
+alt: 'Écran rond de la carte : un œuf blanc au jaune visible, dans un grand cercle',
+lien: '/docs/software/blocs/projets/jeux/oeuf-cuillere',
+},
+{
+titre: 'Pierre, feuille, ciseaux',
+texte: 'Jouer contre la carte.',
+image: '/img/software/blocs/ecrans/ciseaux.webp',
+alt: 'Écran rond de la carte : Pierre à gauche, Feuille au centre, Ciseaux à droite et le score 0 - 0',
+lien: '/docs/software/blocs/projets/jeux/pierre-feuille-ciseaux',
+},
+{
+titre: 'Les blocs qui tombent',
+texte: 'Remplir des lignes en inclinant la carte.',
+image: '/img/software/blocs/ecrans/blocs-tombants.webp',
+alt: 'Écran rond de la carte : une grille haute, quelques pièces posées au fond et le score à droite',
+lien: '/docs/software/blocs/projets/jeux/falling-blocks',
+},
+{
+titre: 'Le labyrinthe',
+texte: 'Incliner la carte pour trouver la sortie.',
+image: '/img/software/blocs/ecrans/labyrinthe.webp',
+alt: 'Écran rond de la carte : un labyrinthe gris, un carré jaune en haut à gauche et un carré vert en bas à droite',
+lien: '/docs/software/blocs/projets/jeux/maze-game',
+},
 ];
 
 # Jeux et défis
 
-Huit petits jeux pour commencer, puis trois plus longs, avec les [blocs Écran](/docs/software/blocs/explorer/ecran) et les [blocs Boutons](/docs/software/blocs/explorer/led-boutons/boutons). Ils existent tous [en MicroPython](/docs/software/micropython/projets/jeux), et plusieurs [en Arduino](/docs/software/arduino/projets/jeux).
+Dix petits jeux pour commencer, puis cinq plus longs, avec les [blocs Écran](/docs/software/blocs/explorer/ecran) et les [blocs Boutons](/docs/software/blocs/explorer/led-boutons/boutons). Ils existent tous [en MicroPython](/docs/software/micropython/projets/jeux), et plusieurs [en Arduino](/docs/software/arduino/projets/jeux).
 
 Snake, Dino Steam et Puissance 4 calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c : le même jeu tourne sur les trois releases. Les textes à l'écran sont en français (« MENU : jouer », « PERDU ! »…). Un appui compte une seule fois, même si le bouton reste enfoncé.
 

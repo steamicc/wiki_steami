@@ -23,6 +23,13 @@ alt: "Une rose des vents sur l'écran rond",
 lien: '/docs/software/blocs/explorer/mouvement/boussole/inclinee',
 ancres: ['carte-tenue-inclinée'],
 },
+{
+titre: 'Enregistrer le champ magnétique',
+texte: 'Une ligne par seconde, sur les trois axes.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/mouvement/boussole/journal',
+},
 ];
 
 # Boussole : magnétomètre

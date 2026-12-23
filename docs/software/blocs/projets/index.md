@@ -1,7 +1,7 @@
 ---
 title: Réaliser un projet
 sidebar_position: 4
-description: 'Jeux, instruments de mesure, musique, animations et projets à plusieurs cartes en blocs pour la carte STeaMi.'
+description: 'Jeux, instruments de mesure, musique, animations, simulations et projets à plusieurs cartes en blocs pour la carte STeaMi.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -35,11 +35,18 @@ ancres: ['tuner'],
 },
 {
 titre: 'Objets et animations',
-texte: "Une bougie à souffler, une serrure, un tour de magie, une alarme et un minuteur.",
+texte: "Un badge, un animal virtuel, une bougie à souffler, un tour de magie et d'autres.",
 image: '/img/software/micropython/activites/clap-led-v1c.webp',
 alt: "L'écran rond affiche l'état de la lampe et le nombre de claquements",
 lien: '/docs/software/blocs/projets/objets',
 ancres: ['clap-led'],
+},
+{
+titre: 'Simuler et modéliser',
+texte: 'Les états de la matière, pi au hasard et le jeu de la vie.',
+image: '/img/software/blocs/ecrans/vie.webp',
+alt: 'Écran rond de la carte : des groupes de cellules vertes sur une grille noire',
+lien: '/docs/software/blocs/projets/modeles',
 },
 {
 titre: 'À plusieurs cartes',
@@ -56,7 +63,7 @@ Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque 
 
 <AccueilCartes cartes={cartes} />
 
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : badge animé, animal virtuel, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
+D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : [des jeux de radio à plusieurs cartes](../../micropython/projets/plusieurs/index.md) et des outils de mesure par Bluetooth.
 
 ## Voir aussi
 
