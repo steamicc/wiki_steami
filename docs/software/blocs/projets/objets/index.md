@@ -1,7 +1,7 @@
 ---
 title: Objets et animations
 sidebar_position: 4
-description: 'Trois objets en blocs pour la carte STeaMi : une alarme, une lampe à claquements et un minuteur.'
+description: 'Sept objets en blocs pour la carte STeaMi : une alarme, une bougie à souffler, une serrure, un tour de magie, un minuteur et d’autres.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -30,11 +30,39 @@ image: '/img/software/fiches/i14-decompte.webp',
 alt: 'Écran rond : Temps restant 02:59 et une barre presque pleine',
 lien: '/docs/software/blocs/projets/objets/minuteur',
 },
+{
+titre: 'Une bougie à souffler',
+texte: 'Le microphone entend le souffle.',
+image: '/img/software/blocs/ecrans/bougie.webp',
+alt: 'Écran rond de la carte : une bougie grise et sa flamme rouge et jaune',
+lien: '/docs/software/blocs/projets/objets/bougie',
+},
+{
+titre: 'Une respiration guidée',
+texte: 'Un cercle grandit et rétrécit, au rythme du souffle.',
+image: '/img/software/blocs/ecrans/respiration.webp',
+alt: 'Écran rond de la carte : un grand cercle bleu et le mot Inspire',
+lien: '/docs/software/blocs/projets/objets/respiration',
+},
+{
+titre: 'Un tour de magie',
+texte: 'Un aimant caché commande la carte.',
+image: '/img/software/blocs/ecrans/magie.webp',
+alt: "Écran rond de la carte : un visage jaune sort d'un chapeau gris au ruban rouge",
+lien: '/docs/software/blocs/projets/objets/tour-de-magie',
+},
+{
+titre: 'Une serrure à combinaison',
+texte: 'Un code secret à composer avec la croix.',
+image: '/img/software/blocs/ecrans/serrure.webp',
+alt: 'Écran rond de la carte : Serrure, puis 4 sur 5',
+lien: '/docs/software/blocs/projets/objets/combination-lock',
+},
 ];
 
 # Objets et animations
 
-La carte devient une alarme, une lampe qui s'allume en tapant dans les mains ou un minuteur. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+La carte devient une alarme, une bougie à souffler, une serrure ou un tour de magie. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
 
 <AccueilCartes cartes={cartes} />
 

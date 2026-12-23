@@ -17,6 +17,13 @@ alt: "Écran rond de 240 pixels d'une V1c : Batterie en titre, une jauge circula
 lien: '/docs/software/blocs/explorer/batterie/charge',
 ancres: ['lire-la-charge-la-tension-et-létat-de-charge'],
 },
+{
+titre: 'Une alarme de batterie faible',
+texte: 'La LED clignote à 20 %, le buzzer sonne à 5 %.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/batterie/alarme',
+},
 ];
 
 # Batterie

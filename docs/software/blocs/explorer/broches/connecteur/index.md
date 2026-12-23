@@ -23,6 +23,20 @@ alt: 'Le connecteur edge de la carte STeaMi V1c',
 lien: '/docs/software/blocs/explorer/broches/connecteur/pwm',
 ancres: ['sortie-pwm'],
 },
+{
+titre: 'Sortie numérique',
+texte: 'Mettre une broche à 0 ou à 3,3 V.',
+image: '/img/software/io/broches-v1c.webp',
+alt: 'Le connecteur de la carte STeaMi V1c et ses broches',
+lien: '/docs/software/blocs/explorer/broches/connecteur/sortie-numerique',
+},
+{
+titre: 'Entrée numérique',
+texte: 'Lire un contact branché sur une broche.',
+image: '/img/software/io/broches-v1c.webp',
+alt: 'Le connecteur de la carte STeaMi V1c et ses broches',
+lien: '/docs/software/blocs/explorer/broches/connecteur/entree-numerique',
+},
 ];
 
 Les blocs de **Entrées/Sorties › Broches** lisent et écrivent les broches du connecteur, pour un montage branché sur la carte.

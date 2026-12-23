@@ -33,6 +33,13 @@ alt: 'Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond, avec des
 lien: '/docs/software/blocs/explorer/son/microphone/auto-test',
 ancres: ['buzzer-self-test'],
 },
+{
+titre: 'Compter des claquements',
+texte: 'Compter les claquements de mains avec le microphone.',
+image: '/img/software/micropython/activites/clap-led-v1c.webp',
+alt: "L'écran rond d'un projet qui compte les claquements",
+lien: '/docs/software/blocs/explorer/son/microphone/claquements',
+},
 ];
 
 # Microphone

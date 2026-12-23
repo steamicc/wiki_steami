@@ -25,4 +25,4 @@ Remplacer **distance < 0** par **distance < 100**. -1 est plus petit que 100 : l
 
 </details>
 
-**La suite** : [Les listes](/docs/software/blocs/apprendre/bases/listes)
+**La suite** : [Une boucle dans une boucle](/docs/software/blocs/apprendre/bases/boucles-imbriquees)

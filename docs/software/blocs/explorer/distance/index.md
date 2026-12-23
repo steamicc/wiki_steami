@@ -23,6 +23,20 @@ alt: "L'écran rond affiche une distance en millimètres",
 lien: '/docs/software/blocs/explorer/distance/proximite',
 ancres: ['mesurer-la-proximité'],
 },
+{
+titre: 'Une alarme de proximité',
+texte: 'Le buzzer sonne à moins de 20 cm, de plus en plus aigu.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/distance/alarme',
+},
+{
+titre: "Une jauge de distance à l'écran",
+texte: "Une jauge ronde qui se remplit quand un objet s'approche.",
+image: '/img/software/blocs/ecrans/radar.webp',
+alt: 'Écran rond de la carte : RADAR, une jauge jaune et 450 mm au centre',
+lien: '/docs/software/blocs/explorer/distance/jauge',
+},
 ];
 
 # Distance : capteur de temps de vol

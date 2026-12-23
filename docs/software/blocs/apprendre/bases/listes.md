@@ -1,6 +1,6 @@
 ---
 title: Les listes
-sidebar_position: 8
+sidebar_position: 9
 description: 'Parcourir les planètes.'
 ---
 
@@ -27,4 +27,4 @@ Cliquer sur le **+** du bloc **liste avec les éléments**, puis placer un texte
 
 </details>
 
-**La suite** : [Les fonctions](/docs/software/blocs/apprendre/bases/fonctions)
+**La suite** : [Calculer avec une liste](/docs/software/blocs/apprendre/bases/listes-calculs)
