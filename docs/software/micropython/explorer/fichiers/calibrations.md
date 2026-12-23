@@ -44,7 +44,7 @@ Les outils de calibration sont dans [lib/steami_config/examples](https://github.
 
 Les trois outils ouvrent puis enregistrent la zone avec les mêmes précautions que les exemples Arduino du même nom, et des messages en anglais presque identiques (voir [Exemples STEAMI_CONFIG](../../../arduino/reference/exemples/steami-config/index.md#le-driver-en-bref)). Avant d'écrire :
 
-1. sans zone de configuration, ils s'arrêtent. `calibrate_accelerometer.py` et `calibrate_microphone.py` affichent `No config zone: update the DAPLink firmware of the board.` ; `calibrate_temperature.py` s'arrête sans rien afficher (voir [plus bas](#un-arrêt-sans-message)) ;
+1. sans zone de configuration, ils affichent `No config zone: update the DAPLink firmware of the board.` et s'arrêtent ;
 2. ils relisent la zone avec `load_strict()`, jusqu'à trois fois à 200 ms d'écart tant qu'elle paraît vide. Une zone qui ne contient pas de JSON valide les arrête avec `The config zone does not hold valid JSON: nothing changed.` : ils ne la réécrivent pas tant qu'elle n'a pas été effacée avec [`erase_config.py`](#effacer-la-zone-de-configuration) ;
 3. si la zone paraît toujours vide alors que la carte y a trouvé des réglages au démarrage, ils s'arrêtent sans rien écrire : `The config zone reads empty, but the board read it at startup: nothing changed, reset the board and try again.` ;
 4. une zone vide dès le démarrage est acceptée : `The config zone is empty: a new one is written.`
@@ -56,18 +56,16 @@ Pour enregistrer, ils appellent `save()`. Après un échec, ils affichent `Save 
 
 Chaque outil refuse aussi une mesure ratée, sans rien enregistrer :
 
-| Outil                        | Message                                                                                                                          | Cause                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `calibrate_temperature.py`   | aucun : le programme s'arrête sans rien afficher (voir [Un arrêt sans message](#un-arrêt-sans-message))                          | la release n'est pas reconnue, ou le capteur de référence ne répond pas |
-| `calibrate_accelerometer.py` | `The board is not lying flat, screen up: nothing saved.`, suivi de `It lies screen down: turn it over.` pour une carte retournée | la moyenne s'écarte de plus de 0,15 g de (0, 0, −1 g) sur un axe        |
-| `calibrate_microphone.py`    | `No microphone: no answer`                                                                                                       | le microphone n'envoie aucun son (`no memory` si la mémoire manque)     |
-| `calibrate_microphone.py`    | `No level measured: nothing saved.`                                                                                              | `read()` a renvoyé `nan` pendant les 5 secondes de mesure               |
+| Outil                        | Message                                                                                                                          | Cause                                                               |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `calibrate_temperature.py`   | `Unknown board release: call Steami.begin("V1c") (or "V1b", "V1a").`                                                             | la release n'est pas reconnue                                       |
+| `calibrate_temperature.py`   | `The reference sensor bme280 does not answer.` (ou `wsen_hids`)                                                                  | le capteur de référence ne répond pas                               |
+| `calibrate_temperature.py`   | le nom d'un capteur, puis `read failed, nothing saved.`                                                                          | un capteur présent au démarrage ne donne plus de mesure             |
+| `calibrate_accelerometer.py` | `The board is not lying flat, screen up: nothing saved.`, suivi de `It lies screen down: turn it over.` pour une carte retournée | la moyenne s'écarte de plus de 0,15 g de (0, 0, −1 g) sur un axe    |
+| `calibrate_microphone.py`    | `No microphone: no answer`                                                                                                       | le microphone n'envoie aucun son (`no memory` si la mémoire manque) |
+| `calibrate_microphone.py`    | `No level measured: nothing saved.`                                                                                              | `read()` a renvoyé `nan` pendant les 5 secondes de mesure           |
 
 Ces contrôles n'écartent que les mesures nettement fausses : une carte penchée de quelques degrés, encore dans la tolérance, ou un son qui change pendant la mesure du microphone, donnent une calibration enregistrée mais fausse.
-
-### Un arrêt sans message
-
-`calibrate_temperature.py` donne ses trois messages d'arrêt à `raise SystemExit(...)` au lieu de les afficher : `No config zone: update the DAPLink firmware of the board.`, `Unknown board release: call Steami.begin("V1c") (or "V1b", "V1a").` et `The reference sensor bme280 does not answer.` (ou `wsen_hids`). Or le firmware de la carte n'affiche jamais le texte d'un `SystemExit` : dans le fork MicroPython, [`MICROPY_PYEXEC_ENABLE_EXIT_CODE_HANDLING`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/py/mpconfig.h) vaut 0, et [`pyexec.c`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/shared/runtime/pyexec.c) arrête alors le programme sans rien écrire. Dans ces trois cas, l'outil s'arrête donc sans explication : vérifier la zone de configuration, la release reconnue (`Steami.print_info()`), puis le capteur de référence. Les trois autres outils affichent leur message avant de s'arrêter. Le défaut est signalé dans [micropython-steami-lib#550](https://github.com/steamicc/micropython-steami-lib/issues/550).
 
 ## Calibrer la température
 
