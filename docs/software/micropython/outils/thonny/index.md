@@ -81,7 +81,7 @@ La carte doit déjà avoir MicroPython : sinon, voir [Installer MicroPython](../
 
 ## Quand choisir Thonny
 
-Thonny convient dans une salle sans accès à internet, avec un navigateur qui ne parle pas à la carte (Firefox, Safari), ou pour voir et copier les fichiers de la carte. Il convient aussi pour passer ensuite à Python sur l'ordinateur : c'est le même éditeur, réglé sur un autre interpréteur. La page [Éditeurs et outils](../index.md) compare les quatre outils.
+Thonny convient dans une salle sans accès à internet, sur un ordinateur sans Chrome ni Edge (il n'a pas besoin de navigateur), ou pour voir et copier les fichiers de la carte. Il convient aussi pour passer ensuite à Python sur l'ordinateur : c'est le même éditeur, réglé sur un autre interpréteur. La page [Éditeurs et outils](../index.md) compare les quatre outils.
 
 ## Voir aussi
 
