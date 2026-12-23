@@ -120,43 +120,43 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-1-peripheral-1": {
-    "page": "software/blocs/parcours/scenarios/scenario-1.md",
+    "page": "software/blocs/parcours/scenarios/scenario-1/capteur.md",
     "source": "main-vittascience.py",
     "empreinte": "e9129f5a01f8d4f068c3a482b3fa2080fbdddc21b84bfff718fca2a044a178ad",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-1-peripheral-2": {
-    "page": "software/blocs/parcours/scenarios/scenario-1.md",
+    "page": "software/blocs/parcours/scenarios/scenario-1/actionneur.md",
     "source": "main-vittascience.py",
     "empreinte": "70fde8ada18822376d40851bc9f0e2bc9f087493cb818bf508e782401f5e5596",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-1-relay": {
-    "page": "software/blocs/parcours/scenarios/scenario-1.md",
+    "page": "software/blocs/parcours/scenarios/scenario-1/relais.md",
     "source": "main-vittascience.py",
     "empreinte": "6c9c6c0b334daa7767f1709426a91014bed67132b8cda32d42f638445d92c573",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-2-peripheral-1": {
-    "page": "software/blocs/parcours/scenarios/scenario-2.md",
+    "page": "software/blocs/parcours/scenarios/scenario-2/capteur.md",
     "source": "main-vittascience.py",
     "empreinte": "e9129f5a01f8d4f068c3a482b3fa2080fbdddc21b84bfff718fca2a044a178ad",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-2-peripheral-2": {
-    "page": "software/blocs/parcours/scenarios/scenario-2.md",
+    "page": "software/blocs/parcours/scenarios/scenario-2/actionneur.md",
     "source": "main-vittascience.py",
     "empreinte": "5d0de6b4bc7d24c607d88aaf2a09ca1ea182a0bae35d481d8f9ad5919e6f6174",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-2-relay-1": {
-    "page": "software/blocs/parcours/scenarios/scenario-2.md",
+    "page": "software/blocs/parcours/scenarios/scenario-2/relais-1.md",
     "source": "main-vittascience.py",
     "empreinte": "fbd900889fe4c8015f35b98ea8603971a414797f150ef3a5c4afb06ed92a1a55",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "activites/scenario-2-relay-2": {
-    "page": "software/blocs/parcours/scenarios/scenario-2.md",
+    "page": "software/blocs/parcours/scenarios/scenario-2/relais-2.md",
     "source": "main-vittascience.py",
     "empreinte": "6c7fb48d3406f4d0d817f2ffa5349e93ba12b136868b265710c4008f54f24893",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -192,19 +192,19 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "boussole/cap": {
-    "page": "software/blocs/explorer/mouvement/boussole/a-plat.md",
+    "page": "software/blocs/explorer/ecran/widgets/boussole.md",
     "source": "main.py",
     "empreinte": "7c76f39e748fdc8c6f01e237b1b971e06bca79289d2b8aedadae4884ec7ac648",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "boussole/inclinee": {
-    "page": "software/blocs/explorer/avance/index.md",
+    "page": "software/blocs/apprendre/des-blocs-au-code.md",
     "source": "main.py",
     "empreinte": "cefe9bb65c95ae3b0b1bb634121f3b012c320d2e1a9ffeb0cf66161896950308",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "carte/premier-programme": {
-    "page": "software/blocs/apprendre/premiers-programmes/ecran.md",
+    "page": "software/blocs/apprendre/des-blocs-au-code.md",
     "source": "main.py",
     "empreinte": "8089140a0dbf15a41574bfb3d370fca0f6f382af2a2592e1aed59cb2b4e7168b",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -426,7 +426,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/attendre-un-appui": {
-    "page": "software/blocs/explorer/avance/index.md",
+    "page": "software/blocs/apprendre/des-blocs-au-code.md",
     "source": "main.py",
     "empreinte": "c9280041c7be4ce4ef93a20048b5bff65cb0301b5e24b419cadeba4c50da6663",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -462,7 +462,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/lire-boutons": {
-    "page": "software/blocs/apprendre/premiers-programmes/boutons.md",
+    "page": "software/blocs/apprendre/des-blocs-au-code.md",
     "source": "main.py",
     "empreinte": "6135692a75482869fdbf9a1a7bdac66bc78f7ee3231ab0b906f330aad592e4a4",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
