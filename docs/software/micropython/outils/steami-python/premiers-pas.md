@@ -146,7 +146,7 @@ Pour que la carte ne lance plus rien au démarrage, cliquer sur **Arrêter**, pu
 | Pour…                                   | Faire                                                                    |
 | --------------------------------------- | ------------------------------------------------------------------------ |
 | essayer sans carte                      | choisir **Simulateur**, puis **Essayer**                                 |
-| essayer une instruction                 | la taper dans la console, après `>>>` ; carte seulement                  |
+| essayer une instruction                 | la taper dans la console, après `>>>`                                    |
 | lancer un programme sur la carte        | choisir **Carte**, puis **Essayer** ; rien n'est enregistré sur la carte |
 | arrêter un programme                    | **Arrêter**                                                              |
 | voir des mesures en courbe              | **Essayer**, puis l'onglet **Courbes**                                   |

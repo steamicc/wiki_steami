@@ -128,7 +128,7 @@ Les curseurs se règlent à tout moment, même pendant que le programme tourne :
 | **Direction**                   | 0° (nord)       | 359°                      |
 | **Inclinaison avant / arrière** | −180°           | 180° (écran vers le bas)  |
 | **Inclinaison gauche / droite** | −90°            | 90°                       |
-| **Aimant**                      | 0 µT (« loin ») | 120 µT                    |
+| **Aimant**                      | 0 µT (« loin ») | 3000 µT (contre la carte) |
 | **Distance**                    | 0 mm            | 2000 mm (« rien devant ») |
 | **Batterie**                    | 0 %             | 100 %                     |
 | **Bruit**                       | 30 dB           | 110 dB                    |
