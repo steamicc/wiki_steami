@@ -30,7 +30,7 @@ Quelques exemples modifient la carte de façon durable, par exemple en écrivant
 
 La carte n'est choisie qu'une fois dans la fenêtre du navigateur. Ensuite, même après un rechargement de la page, la carte déjà autorisée est reprise sans cette fenêtre, tant qu'elle est la seule STeaMi autorisée qui est branchée. Pour essayer une autre carte, débrancher d'abord celle-ci : sinon, **Essayer sur la carte** remplacerait le programme de la carte reprise.
 
-Une fois la carte connectée, un bouton **Déconnecter** apparaît. Il libère la carte tout de suite, pour qu'un [Codespace](./codespace.md) ou l'[Arduino IDE](./arduino-ide.md) puisse s'en servir sans fermer l'onglet du wiki. Il est grisé pendant un téléversement, pour ne pas l'interrompre. En quittant les pages d'exemples, la carte est aussi libérée, au bout d'une seconde environ.
+Une fois la carte connectée, un bouton **Déconnecter** apparaît. Il libère la carte tout de suite, pour qu'un [Codespace](./codespace/index.md) ou l'[Arduino IDE](./arduino-ide.md) puisse s'en servir sans fermer l'onglet du wiki. Il est grisé pendant un téléversement, pour ne pas l'interrompre. En quittant les pages d'exemples, la carte est aussi libérée, au bout d'une seconde environ.
 
 ## Ce que disent les voyants
 
@@ -64,7 +64,7 @@ Si la connexion ou l'envoi échoue, un message en rouge s'affiche, le plus souve
 
 ![Encadré de l'exemple après une connexion annulée : message « Aucune carte choisie. », puis le lien « Télécharger le .bin » et la consigne « Glisser ce fichier sur le lecteur STEAMI de la carte. » au-dessus du code](/img/software/arduino/essayer-exemple-05-erreur.webp)
 
-Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](./codespace.md#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](./codespace.md#5-envoyer-le-programme-sur-la-carte)).
+Le fichier téléchargé est le même programme : le glisser sur le lecteur **STEAMI**, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](./codespace/lecteur.md). C'est la solution quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](./codespace/televerser.md)).
 
 ### L'envoi s'arrête en cours de route
 
@@ -74,7 +74,7 @@ La batterie compte : tant qu'elle est branchée, l'interface USB de la carte (so
 
 ### Mise à jour du DAPLink
 
-Si le DAPLink de la carte (le programme de son interface USB) est plus ancien que celui retenu par le wiki, un encart propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./codespace.md#mettre-à-jour-le-daplink-depuis-la-page). Cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et l'exemple est envoyé tout de même.
+Si le DAPLink de la carte (le programme de son interface USB) est plus ancien que celui retenu par le wiki, un encart propose de le mettre à jour, avec les mêmes étapes que [dans le Codespace](./codespace/depannage.md#mettre-à-jour-le-daplink-depuis-la-page). Cette mise à jour peut attendre : **Plus tard** masque l'encart jusqu'au rechargement de la page, et l'exemple est envoyé tout de même.
 
 ## Voir aussi
 

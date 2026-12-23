@@ -26,11 +26,11 @@ Pour un premier essai, le guide [Premier essai pas à pas](../../demarrer/premie
 
 L'exemple remplace le programme qui était sur la carte, MicroPython compris : pour revenir à MicroPython, réinstaller son firmware (voir [Installation du firmware MicroPython](/docs/software/micropython/demarrer/installation)).
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un lien **Télécharger le .bin** : copier ce fichier sur le lecteur **STEAMI** de la carte, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](../../outils/codespace.md#autre-méthode--glisser-le-fichier-sur-le-lecteur-steami). La page ne peut pas afficher la console dans ce cas : pour lire ce qu'écrit l'exemple, ouvrir le moniteur série de l'Arduino IDE à 115200 bauds.
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton est remplacé par un lien **Télécharger le .bin** : copier ce fichier sur le lecteur **STEAMI** de la carte, comme décrit dans [Glisser le fichier sur le lecteur STEAMI](../../outils/codespace/lecteur.md). La page ne peut pas afficher la console dans ce cas : pour lire ce qu'écrit l'exemple, ouvrir le moniteur série de l'Arduino IDE à 115200 bauds.
 
-Si Chrome ou Edge n'arrive pas à se connecter à la carte, un message d'erreur s'affiche au-dessus du code, suivi du lien **Télécharger le .bin** : glisser ce fichier sur le lecteur **STEAMI**, comme avec Firefox. C'est le cas quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](../../outils/codespace.md#5-envoyer-le-programme-sur-la-carte)).
+Si Chrome ou Edge n'arrive pas à se connecter à la carte, un message d'erreur s'affiche au-dessus du code, suivi du lien **Télécharger le .bin** : glisser ce fichier sur le lecteur **STEAMI**, comme avec Firefox. C'est le cas quand l'USB est bloqué sur un poste géré, ou sous Linux sans règle `udev` pour la carte (voir [Envoyer le programme sur la carte](../../outils/codespace/televerser.md)).
 
-Pour modifier un exemple, l'ouvrir dans un [Codespace](../../outils/codespace.md), où la bibliothèque et ses exemples sont déjà installés, ou dans l'[Arduino IDE](../../outils/arduino-ide.md), après avoir installé la [bibliothèque STeaMi](../../demarrer/installation.md).
+Pour modifier un exemple, l'ouvrir dans un [Codespace](../../outils/codespace/index.md), où la bibliothèque et ses exemples sont déjà installés, ou dans l'[Arduino IDE](../../outils/arduino-ide.md), après avoir installé la [bibliothèque STeaMi](../../demarrer/installation.md).
 
 ## Les composants
 

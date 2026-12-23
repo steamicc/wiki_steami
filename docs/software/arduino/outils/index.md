@@ -42,7 +42,7 @@ lien: '/docs/software/arduino/outils/essayer-sur-la-carte',
 
 # Éditeurs et outils
 
-Trois outils permettent d'écrire un croquis Arduino et de le téléverser sur la carte STeaMi. **Pour débuter, choisir l'[Arduino IDE](./arduino-ide.md)**. Si l'ordinateur ne permet pas de l'installer, prendre le [Codespace](./codespace.md).
+Trois outils permettent d'écrire un croquis Arduino et de le téléverser sur la carte STeaMi. **Pour débuter, choisir l'[Arduino IDE](./arduino-ide.md)**. Si l'ordinateur ne permet pas de l'installer, prendre le [Codespace](./codespace/index.md).
 
 Pour découvrir la carte avant d'installer quoi que ce soit, le bouton **Essayer sur la carte** lance les programmes du wiki : voir [Premier essai pas à pas](../demarrer/premier-essai.md).
 
