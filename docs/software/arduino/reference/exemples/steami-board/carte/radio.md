@@ -1,6 +1,7 @@
 ---
-title: 'Radio'
+title: 'Exemple Radio : radio'
 sidebar_position: 3
+sidebar_label: 'Radio'
 description: 'Exemple Radio de la bibliothèque STeaMi pour Arduino : annoncer un compteur en Bluetooth et lister les autres cartes STeaMi entendues, avec la force de leur signal.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Radio
+# Exemple Radio : radio
 
 Exemple **Radio** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

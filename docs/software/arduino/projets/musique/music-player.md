@@ -22,8 +22,10 @@ Chaque bouton du D-PAD joue une courte mélodie, inspirée d'un jeu vidéo : hau
 
 Chaque mélodie est une liste de fréquences, en hertz (`NOTE_A4` vaut 440 Hz, le la du diapason), et une liste de durées, en millisecondes. Pour chaque note, `tone(SPEAKER, fréquence, durée)` lance le son, qui s'arrête seul après la durée, puis `delay(durée * 1.3)` attend 30 % de plus : ce court silence sépare les notes (voir [Jouer un son](/docs/software/arduino/apprendre/premiers-programmes/son)). Dans la mélodie de Mario, une fréquence `0` est un silence. Tant que `delay()` attend, le programme ne lit pas les boutons : c'est pourquoi une mélodie va toujours jusqu'au bout.
 
-Ce croquis appelle `setup()` du composant du D-PAD, le MCP23009E, avant `begin()`. Or `begin()` redémarre le composant, ce qui efface les réglages faits juste avant, dont la résistance de rappel interne. Les boutons restent lisibles grâce aux résistances de rappel de la carte, celles du schéma de la V1b (voir [Le driver en bref](/docs/software/arduino/reference/exemples/mcp23009e#le-driver-en-bref)). Dans un nouveau programme, on appelle `begin()` d'abord, puis `setup()`.
+Ce croquis appelle `setup()` du composant du D-PAD, le MCP23009E, avant `begin()`. Or `begin()` redémarre le composant, ce qui efface les réglages faits juste avant, dont la résistance de rappel interne. Les boutons restent lisibles grâce aux résistances de rappel de la carte, celles du schéma de la V1b (voir [Le pilote en bref](/docs/software/arduino/reference/exemples/mcp23009e#le-driver-en-bref)). Dans un nouveau programme, on appelle `begin()` d'abord, puis `setup()`.
 
 **En MicroPython** : [Le lecteur de musique](/docs/software/micropython/projets/musique/music-player), avec les mêmes mélodies.
 
 <EssayerExemple id="mcp23009e/music-player" source="sample" />
+
+**Pour comprendre** : [Buzzer](/docs/software/arduino/explorer/son/buzzer).

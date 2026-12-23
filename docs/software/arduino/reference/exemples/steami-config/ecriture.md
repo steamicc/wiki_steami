@@ -1,11 +1,12 @@
 ---
-title: Écrire dans la zone
+title: 'Exemples STEAMI_CONFIG : écrire dans la zone'
 sidebar_position: 2
+sidebar_label: 'Écrire dans la zone'
 ---
 
-# Écrire dans la zone
+# Exemples STEAMI_CONFIG : écrire dans la zone
 
-Cette page complète [Le driver en bref](./index.md#le-driver-en-bref) : elle décrit comment le driver enregistre la zone, et les précautions que prennent les exemples qui y écrivent.
+Cette page complète [Le pilote en bref](./index.md#le-driver-en-bref) : elle décrit comment le driver enregistre la zone, et les précautions que prennent les exemples qui y écrivent.
 
 ## Les fonctions d'écriture
 

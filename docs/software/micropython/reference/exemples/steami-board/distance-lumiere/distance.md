@@ -1,12 +1,13 @@
 ---
-title: 'Distance'
+title: 'Exemple distance.py : distance'
 sidebar_position: 1
+sidebar_label: 'Distance'
 description: 'Exemple distance.py de la couche steami de MicroPython : écrire chaque seconde la distance mesurée par le capteur de la carte, en millimètres et en centimètres.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Distance
+# Exemple distance.py : distance
 
 Exemple `distance.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

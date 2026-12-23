@@ -1,12 +1,13 @@
 ---
-title: 'Pression'
+title: 'Exemple pressure.py : pression'
 sidebar_position: 3
+sidebar_label: 'Pression'
 description: "Exemple pressure.py de la couche steami de MicroPython : afficher la pression de l'air et l'altitude qu'on en déduit, avec le même programme sur toutes les releases."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Pression
+# Exemple pressure.py : pression
 
 Exemple `pressure.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

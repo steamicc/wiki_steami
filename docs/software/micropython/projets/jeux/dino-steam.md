@@ -38,3 +38,5 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 **Dossier** : <LienSample id="activites/dino-steam" />.
 
 **En Arduino** : [Dino Steam](/docs/software/arduino/projets/jeux/dino-steam).
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

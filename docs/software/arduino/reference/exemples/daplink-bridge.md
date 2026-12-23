@@ -8,7 +8,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Exemples DAPLINK_BRIDGE : pont I²C du DAPLink
 
-Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal, le STM32WB55. Un programme Arduino lui parle par le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B`, avec le driver `SteamiDaplinkBridge` : le **pont**. Les drivers du fichier du lecteur USB ([DAPLINK_FLASH](./daplink-flash.md)) et de la zone de configuration ([STEAMI_CONFIG](./steami-config/index.md)) passent par lui. Les deux exemples de cette page se servent du pont seul, pour interroger le DAPLink : ce qu'il répond sur le bus, puis la release de son firmware.
+Le DAPLink est le second microcontrôleur de la carte, un STM32F103 : c'est lui qui fait apparaître le lecteur **STEAMI** sur l'ordinateur et qui transmet les programmes au microcontrôleur principal, le STM32WB55. Un programme Arduino lui parle par le [bus I²C interne](../../explorer/broches/i2c/index.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B`, avec le driver `SteamiDaplinkBridge` : le **pont**. Les drivers du fichier du lecteur USB ([DAPLINK_FLASH](./daplink-flash.md)) et de la zone de configuration ([STEAMI_CONFIG](./steami-config/index.md)) passent par lui. Les deux exemples de cette page se servent du pont seul, pour interroger le DAPLink : ce qu'il répond sur le bus, puis la release de son firmware.
 
 Sur cette page :
 
@@ -20,7 +20,7 @@ Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/p
 
 Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples → STeaMi → DAPLINK_BRIDGE** de l'Arduino IDE. Ils écrivent leurs messages en anglais, sur le moniteur série à 115200 bauds. Ils n'utilisent pas l'écran : il garde l'image laissée par le programme précédent, ce n'est pas une panne. Ils ne font que lire : rien n'est écrit dans la flash externe ni dans la zone de configuration.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 `SteamiDaplinkBridge bridge(Steami.wire());` crée le pont sur le bus I²C interne de la carte, où le STM32F103 répond à l'adresse `0x3B`. Les exemples appellent ensuite ces fonctions :
 

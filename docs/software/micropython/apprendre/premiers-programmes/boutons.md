@@ -66,32 +66,7 @@ print('A :', score_a, ' B :', score_b)
 
 </details>
 
-## Par les broches
-
-Sans la bibliothèque, chaque bouton est une broche d'entrée. Ce programme allume la LED en rouge avec A, en vert avec B et en bleu avec MENU, tant que le bouton est appuyé.
-
-Un bouton appuyé relie sa broche à la masse : la lecture donne `0`. Il faut donc activer la résistance de tirage interne avec `Pin.PULL_UP`, sinon la broche « flotte » quand le bouton est relâché.
-
-```python run
-# A allume le rouge, B le vert, MENU le bleu.
-from machine import Pin
-
-rouge = Pin("LED_RED", Pin.OUT)
-vert = Pin("LED_GREEN", Pin.OUT)
-bleu = Pin("LED_BLUE", Pin.OUT)
-
-# Un bouton appuyé relie la broche à la masse : on active le pull-up interne.
-bouton_a = Pin("A_BUTTON", Pin.IN, Pin.PULL_UP)
-bouton_b = Pin("B_BUTTON", Pin.IN, Pin.PULL_UP)
-bouton_menu = Pin("MENU_BUTTON", Pin.IN, Pin.PULL_UP)
-
-while True:
-    rouge.value(bouton_a.value() == 0)
-    vert.value(bouton_b.value() == 0)
-    bleu.value(bouton_menu.value() == 0)
-```
-
-La page [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons) présente les sept boutons de la carte, avec les quatre directions.
+<a id="par-les-broches"></a>La page [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons) présente les sept boutons de la carte, avec les quatre directions. Pour les lire sans la bibliothèque, voir [Sans les classes de la bibliothèque](/docs/software/micropython/explorer/led-boutons/boutons/pilote).
 
 ## Pour comprendre
 
@@ -99,3 +74,5 @@ La page [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/bouto
 - [Automate fini](https://fr.wikipedia.org/wiki/Automate_fini) : un programme qui passe d'un état à l'autre, comme ici « tour libre » et « tour gagné ». Les ascenseurs et les distributeurs fonctionnent ainsi.
 
 _D'après la fiche [Utiliser des boutons-poussoirs](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i03-boutons) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Jouer un son](/docs/software/micropython/apprendre/premiers-programmes/son)

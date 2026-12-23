@@ -1,6 +1,7 @@
 ---
 title: Distance
 sidebar_position: 5
+description: "Mesurer la distance d'un objet devant la carte, sans le toucher."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -51,6 +52,8 @@ ancres: ['avec-le-pilote-vl53l1x'],
 Le capteur VL53L1X envoie une lumière infrarouge invisible et mesure le temps qu'elle met à revenir : il donne la distance de l'objet qui lui fait face. Il est présent sur les trois releases, et le même programme marche sur chacune.
 
 <AccueilCartes cartes={cartes} />
+
+**En faire un projet** : [Le radar de recul](/docs/software/micropython/projets/instruments/parking-sensor), [Mesurer une vitesse sans contact](/docs/software/micropython/projets/instruments/vitesse), [Un thérémine](/docs/software/micropython/projets/musique/theremine).
 
 ## Voir aussi
 

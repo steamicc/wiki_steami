@@ -1,6 +1,7 @@
 ---
 title: Zone de configuration
 sidebar_position: 3
+description: 'Lire et modifier les réglages que la carte garde en mémoire.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -20,7 +21,7 @@ La zone de configuration est une page de 1 Ko de la flash interne du STM32F103, 
 - les [calibrations des capteurs](./calibrations.md) ;
 - un compteur de démarrages.
 
-Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../../reference/daplink/api-micropython.md#format-json-de-la-config-zone). Les bibliothèques [MicroPython](../../../micropython/explorer/fichiers/configuration.md) et Arduino lisent les mêmes clés : une calibration faite avec l'une sert à l'autre. Driver : bibliothèque STeaMi, classe `SteamiConfig`.
+Le détail du format est donné dans [DAPLink : Format JSON de la config zone](../../../reference/daplink/api-micropython.md#format-json-de-la-config-zone). Les bibliothèques [MicroPython](../../../micropython/explorer/fichiers/configuration.md) et Arduino lisent les mêmes clés : une calibration faite avec l'une sert à l'autre. Pilote : bibliothèque STeaMi, classe `SteamiConfig`.
 
 ## Lire la configuration
 

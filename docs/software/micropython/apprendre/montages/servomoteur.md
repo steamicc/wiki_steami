@@ -109,3 +109,5 @@ La page [Sortie PWM](/docs/software/micropython/explorer/broches/connecteur/pwm)
 - [Robot industriel](https://fr.wikipedia.org/wiki/Robot_industriel) : des bras qui reposent sur le même principe.
 
 _D'après la fiche [Animer avec un servomoteur](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i13-servomoteur) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Réaliser un projet](/docs/software/micropython/projets)

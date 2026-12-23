@@ -1,6 +1,7 @@
 ---
-title: 'Pads'
+title: 'Exemple Pads : pads'
 sidebar_position: 3
+sidebar_label: 'Pads'
 description: 'Exemple Pads de la bibliothèque STeaMi pour Arduino : allumer une LED et faire sonner le buzzer quand un pad est relié à la masse.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Pads
+# Exemple Pads : pads
 
 Exemple **Pads** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

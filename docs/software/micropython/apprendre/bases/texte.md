@@ -1,6 +1,6 @@
 ---
 title: Découper un texte
-sidebar_position: 12
+sidebar_position: 11
 description: 'Retourner un prénom.'
 ---
 
@@ -43,3 +43,5 @@ print('Palindrome :', prenom.lower() == envers.lower())
 </details>
 
 **Dossier** : <LienSample id="bases/texte" />.
+
+**La suite** : [Écrire une valeur dans un texte](/docs/software/micropython/apprendre/bases/texte-formate)

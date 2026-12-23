@@ -1,6 +1,7 @@
 ---
-title: "Boussole à l'écran"
+title: "Exemple ScreenCompass : boussole à l'écran"
 sidebar_position: 10
+sidebar_label: "Boussole à l'écran"
 description: 'Exemple ScreenCompass de la bibliothèque STeaMi : dessiner une rose des vents qui tourne avec le cap mesuré par le magnétomètre.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Boussole à l'écran
+# Exemple ScreenCompass : boussole à l'écran
 
 Exemple **ScreenCompass** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

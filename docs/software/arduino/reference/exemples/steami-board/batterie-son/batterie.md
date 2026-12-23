@@ -1,6 +1,7 @@
 ---
-title: 'Batterie'
+title: 'Exemple Battery : batterie'
 sidebar_position: 1
+sidebar_label: 'Batterie'
 description: 'Exemple Battery de la bibliothèque STeaMi pour Arduino : lire la charge, la tension, le courant, la santé et le temps restant de la batterie.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Batterie
+# Exemple Battery : batterie
 
 Exemple **Battery** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

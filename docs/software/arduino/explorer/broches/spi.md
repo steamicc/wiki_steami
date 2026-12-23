@@ -13,7 +13,7 @@ Les croquis sont complets, avec l'installation de la bibliothèque STeaMi : voir
 
 ## Bus interne (SPI1) : l'écran
 
-Le SPI1 relie l'écran : SSD1327 sur les V1a et V1b, GC9A01 sur la V1c. `SteamiScreen` et `SteamiDisplay` ouvrent eux-mêmes ce bus, sur les broches `SPI_INT_*`, et choisissent le driver de la release. Ne pas créer de `SPIClass` sur ces broches dans un croquis qui affiche : voir [Écran](/docs/software/arduino/explorer/ecran).
+Le SPI1 relie l'écran : SSD1327 sur les V1a et V1b, GC9A01 sur la V1c. `SteamiScreen` et `SteamiDisplay` ouvrent eux-mêmes ce bus, sur les broches `SPI_INT_*`, et choisissent le pilote de la release. Ne pas créer de `SPIClass` sur ces broches dans un croquis qui affiche : voir [Écran](/docs/software/arduino/explorer/ecran).
 
 ## Bus externe (SPI2) : P13 à P16
 

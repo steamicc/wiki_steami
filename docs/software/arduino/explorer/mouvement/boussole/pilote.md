@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis lit le magnétomètre directement avec `SteamiLIS2MDL`, sans passer par `SteamiCompass`, et écrit le cap deux fois par seconde.
 
-Composant LIS2MDL, présent sur toutes les releases. Driver : bibliothèque STeaMi.
+Composant LIS2MDL, présent sur toutes les releases. Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/boussole/driver-lis2mdl/driver-lis2mdl.ino
 
@@ -24,6 +24,6 @@ Le cap vaut 0° quand le haut de l'écran (le bord de la carte qui porte, au dos
 
 Le cap n'est fiable qu'après une calibration et loin des objets métalliques : sans calibration, le capteur mesure aussi le champ magnétique de la carte elle-même. L'exemple **STeaMi → LIS2MDL → MagneticCalibration** montre comment calibrer la boussole. `headingWithTiltCompensation(Vec3f{ax, ay, az})` corrige l'inclinaison avec l'accélération de l'ISM330DL, en g. Il suit la même convention que `headingFlatOnly()` et lui est égal carte à plat. Il demande `calibrateMinmax3d()`, pas `calibrateMinmax2d()`. `SteamiCompass::headingTiltCompensated()` fait ce calcul avec l'accéléromètre de la carte (voir [Le cap, carte inclinée](/docs/software/arduino/explorer/mouvement/boussole/inclinee)).
 
-La classe `SteamiCompass` calcule le même cap, avec `headingFlatOnly()` du driver partagé, et lui applique d'elle-même la calibration `cm` de la zone de configuration du DAPLink. Un driver créé dans le programme, comme ci-dessus, ne reçoit pas cette calibration.
+La classe `SteamiCompass` calcule le même cap, avec `headingFlatOnly()` du pilote partagé, et lui applique d'elle-même la calibration `cm` de la zone de configuration du DAPLink. Un pilote créé dans le programme, comme ci-dessus, ne reçoit pas cette calibration.
 
 Exemples à essayer sur la carte : [Exemples LIS2MDL](/docs/software/arduino/reference/exemples/lis2mdl).

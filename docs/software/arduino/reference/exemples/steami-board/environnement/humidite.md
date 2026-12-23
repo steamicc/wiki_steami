@@ -1,6 +1,7 @@
 ---
-title: 'Humidité'
+title: 'Exemple Humidity : humidité'
 sidebar_position: 2
+sidebar_label: 'Humidité'
 description: "Exemple Humidity de la bibliothèque STeaMi pour Arduino : afficher l'humidité relative de l'air, avec le même croquis sur toutes les releases."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Humidité
+# Exemple Humidity : humidité
 
 Exemple **Humidity** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

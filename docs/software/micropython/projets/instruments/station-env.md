@@ -50,3 +50,5 @@ Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé
 ## En Arduino
 
 Le croquis [Une station climat](/docs/software/arduino/projets/instruments/station-env) suit les mêmes règles.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

@@ -38,3 +38,5 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 **Dossier** : <LienSample id="activites/sound-meter" />.
 
 **En Arduino** : [Sonomètre](/docs/software/arduino/projets/instruments/sound-meter).
+
+**Pour comprendre la mesure** : [Le niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau).

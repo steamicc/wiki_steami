@@ -77,3 +77,5 @@ La suite : [Régler avec un potentiomètre](/docs/software/blocs/apprendre/monta
 - [Loi d'Ohm](https://fr.wikipedia.org/wiki/Loi_d%27Ohm) : le calcul qui permet de choisir la résistance.
 
 _D'après la fiche [Construire un premier circuit sur breadboard](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i02-premier-circuit-breadboard) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Régler avec un potentiomètre](/docs/software/blocs/apprendre/montages/potentiometre)

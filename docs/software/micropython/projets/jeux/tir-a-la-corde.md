@@ -33,3 +33,5 @@ Le nœud part de 3 au lieu de 0, donc déjà un peu du côté de B :
 </details>
 
 **Dossier** : <LienSample id="projets/tir-a-la-corde" />.
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

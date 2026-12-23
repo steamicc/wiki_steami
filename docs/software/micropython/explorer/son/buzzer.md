@@ -1,6 +1,7 @@
 ---
 title: Buzzer
 sidebar_position: 1
+description: 'Jouer une note ou une mélodie avec le buzzer de la carte.'
 ---
 
 <!-- cspell:ignore frequence duree -->
@@ -28,3 +29,5 @@ Le simulateur de STeaMi Python fait entendre le buzzer sans carte (voir [Écoute
 Le buzzer est piloté en PWM par le canal 4 du timer 1 du microcontrôleur, créé au premier `tone()` (voir [buzzer.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/steami/buzzer.py)). Les broches P7 et P11 du connecteur passent par le même timer : ne pas utiliser `tone()` en même temps qu'un PWM sur ces broches (voir [Sortie PWM](/docs/software/micropython/explorer/broches/connecteur/pwm)).
 
 Pour aller plus loin : [trois mélodies](/docs/software/micropython/projets/musique/melodie) au choix des boutons, et [une mélodie qui accélère](/docs/software/micropython/projets/musique/roi-de-la-montagne).
+
+**En faire un projet** : [La mélodie de Tetris](/docs/software/micropython/projets/musique/melodie-tetris), [Le lecteur de musique](/docs/software/micropython/projets/musique/music-player), [Envoyer du Morse](/docs/software/micropython/projets/musique/envoyer-du-morse).

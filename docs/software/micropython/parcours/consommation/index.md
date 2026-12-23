@@ -1,5 +1,5 @@
 ---
-title: Consommation électrique
+title: Mesurer la consommation
 sidebar_position: 5
 description: "Des activités en MicroPython qui mesurent le courant que la carte STeaMi tire de sa batterie pendant que les LED, le buzzer, l'écran, un capteur ou la radio travaillent."
 ---
@@ -75,7 +75,7 @@ ancres: ['battery-ble-talk-peripheral', 'battery-ble-talk-central'],
 
 <!-- cspell:ignore lightsleep activites -->
 
-# Consommation électrique
+# Mesurer la consommation
 
 Ces activités mesurent le courant que la carte tire de sa batterie, avec la jauge BQ27441 (`BATTERY.current()`, classe `steami.Battery`, voir [Batterie](/docs/software/micropython/explorer/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, capteur, écran, radio. Chaque activité, sauf celle de la connexion Bluetooth, compare un témoin, la carte au repos, aux autres cas.
 

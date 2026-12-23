@@ -1,6 +1,7 @@
 ---
 title: Broches du connecteur edge
 sidebar_position: 1
+description: 'Lire et commander les broches du connecteur en bas de la carte.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';

@@ -29,7 +29,7 @@ Les boutons A et B sont lus directement sur leurs broches, `A_BUTTON` et `B_BUTT
 À chaque tour de boucle, toutes les 30 ms (`LOOP_MS`) plus le temps du dessin, le programme lit l'accélération une fois et s'en sert de deux façons :
 
 - **Pencher** : si l'axe y dépasse +0,35 g (`TILT_THRESHOLD_G`), soit une pente de 20° environ, la pièce va d'une colonne vers la droite, et en dessous de −0,35 g d'une colonne vers la gauche : elle va vers le bord qui descend. Un déplacement au plus toutes les 180 ms : en gardant la carte penchée, la pièce avance de colonne en colonne.
-- **Secouer** : si la longueur du vecteur accélération, √(x² + y² + z²), dépasse 1,8 g (`SHAKE_THRESHOLD_G`), la pièce tourne d'un quart de tour. Au repos, cette longueur vaut environ 1 g : seule une secousse franche la fait monter au-dessus de 1,8 g, sous le plafond de 2 g par axe de la plage du driver. Une rotation au plus toutes les 400 ms, et le bouton B partage ce délai.
+- **Secouer** : si la longueur du vecteur accélération, √(x² + y² + z²), dépasse 1,8 g (`SHAKE_THRESHOLD_G`), la pièce tourne d'un quart de tour. Au repos, cette longueur vaut environ 1 g : seule une secousse franche la fait monter au-dessus de 1,8 g, sous le plafond de 2 g par axe de la plage du pilote. Une rotation au plus toutes les 400 ms, et le bouton B partage ce délai.
 
 Le bouton A, s'il est enfoncé, pose aussitôt la pièce là où se trouve sa silhouette, puis le programme fait une pause de 150 ms. Garder A enfoncé lâche donc aussi les pièces suivantes, l'une après l'autre. Le bouton B tourne la pièce, puis le programme fait la même pause. Une rotation qui ferait sortir la pièce de la grille ou chevaucher une case occupée est refusée : la pièce garde sa position.
 
@@ -40,3 +40,5 @@ Chaque tour refait toute l'image, puis `show()` l'envoie d'un coup. Les dimensio
 **En MicroPython** : [Les blocs qui tombent](/docs/software/micropython/projets/jeux/falling-blocks), avec la même grille, les mêmes seuils et les mêmes couleurs.
 
 <EssayerExemple id="ism330dl/falling-blocks" source="sample" />
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/arduino/explorer/mouvement/acceleration).

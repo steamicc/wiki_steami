@@ -53,3 +53,5 @@ Si un capteur ne répond pas, la console reçoit le message codé de sa classe ;
 ## En MicroPython
 
 Le programme [Une station climat](/docs/software/micropython/projets/instruments/station-env) suit les mêmes règles.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/arduino/explorer/environnement/mesurer).

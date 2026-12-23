@@ -1,12 +1,13 @@
 ---
-title: 'Boussole'
+title: 'Exemple compass.py : boussole'
 sidebar_position: 6
+sidebar_label: 'Boussole'
 description: 'Exemple compass.py de la couche steami de MicroPython : écrire le cap de la carte en degrés et sa direction (N, NE, E…), avec calibration par le bouton MENU.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Boussole
+# Exemple compass.py : boussole
 
 Exemple `compass.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

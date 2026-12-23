@@ -1,6 +1,6 @@
 ---
 title: La boucle for
-sidebar_position: 7
+sidebar_position: 6
 description: 'Un compte à rebours.'
 ---
 
@@ -36,3 +36,5 @@ Ajouter une ligne **dans** la boucle, donc décalée comme les autres. `tone()` 
 </details>
 
 **Dossier** : <LienSample id="bases/boucle-for" />.
+
+**La suite** : [La boucle while](/docs/software/micropython/apprendre/bases/boucle-while)

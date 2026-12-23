@@ -30,13 +30,6 @@ image: '/img/software/micropython/bases/hasard.webp',
 alt: "Écran rond de la carte : Que faire ?, l'activité tirée au sort et Bouton A",
 lien: '/docs/software/micropython/apprendre/bases/hasard',
 },
-{
-titre: 'Compter en binaire',
-texte: "Écrire un nombre avec huit ronds à l'écran.",
-image: '/img/software/micropython/bases/binaire.webp',
-alt: 'Écran rond de la carte : huit ronds alignés, dont trois jaunes, qui écrivent le nombre 21 en binaire',
-lien: '/docs/software/micropython/apprendre/bases/binaire',
-},
 ];
 
 export const cartes2 = [
@@ -109,13 +102,6 @@ image: '/img/software/steami-python/console.webp',
 alt: 'La console de STeaMi Python',
 lien: '/docs/software/micropython/apprendre/bases/texte-formate',
 },
-{
-titre: 'Les lettres sont des nombres',
-texte: 'Chiffrer un message.',
-image: '/img/software/steami-python/console.webp',
-alt: 'La console de STeaMi Python',
-lien: '/docs/software/micropython/apprendre/bases/code-secret',
-},
 ];
 
 export const cartes5 = [
@@ -132,13 +118,6 @@ texte: 'Convertir des degrés.',
 image: '/img/software/micropython/bases/fonctions-resultat.webp',
 alt: 'Écran rond de la carte : Fahrenheit, 70.7 F en grand et 21.5 C en bas',
 lien: '/docs/software/micropython/apprendre/bases/fonctions-resultat',
-},
-{
-titre: 'Cosinus et sinus',
-texte: 'Faire tourner une aiguille.',
-image: '/img/software/micropython/bases/trigonometrie.webp',
-alt: 'Écran rond de la carte : douze points gris en cercle et une aiguille jaune',
-lien: '/docs/software/micropython/apprendre/bases/trigonometrie',
 },
 {
 titre: 'Rattraper une erreur',
@@ -159,6 +138,30 @@ lien: '/docs/software/micropython/apprendre/bases/mini-projet',
 },
 ];
 
+export const cartes7 = [
+{
+titre: 'Compter en binaire',
+texte: "Écrire un nombre avec huit ronds à l'écran.",
+image: '/img/software/micropython/bases/binaire.webp',
+alt: 'Écran rond de la carte : huit ronds alignés, dont trois jaunes, qui écrivent le nombre 21 en binaire',
+lien: '/docs/software/micropython/apprendre/bases/binaire',
+},
+{
+titre: 'Les lettres sont des nombres',
+texte: 'Chiffrer un message.',
+image: '/img/software/steami-python/console.webp',
+alt: 'La console de STeaMi Python',
+lien: '/docs/software/micropython/apprendre/bases/code-secret',
+},
+{
+titre: 'Cosinus et sinus',
+texte: 'Faire tourner une aiguille.',
+image: '/img/software/micropython/bases/trigonometrie.webp',
+alt: 'Écran rond de la carte : douze points gris en cercle et une aiguille jaune',
+lien: '/docs/software/micropython/apprendre/bases/trigonometrie',
+},
+];
+
 # Bases de Python
 
 Dix-huit programmes courts, une notion chacun. Ils se lisent en une minute et se servent de l'écran, des boutons, de la LED ou d'un capteur, sans aucun montage. Aucune connaissance de Python n'est nécessaire.
@@ -173,7 +176,7 @@ Dans STeaMi Python, ces programmes sont aussi dans l'onglet **Exemples**, entré
 
 ## Dans quel ordre ?
 
-Les cartes ci-dessous se suivent, de la plus simple à la plus avancée. Trois programmes peuvent attendre : [compter en binaire](/docs/software/micropython/apprendre/bases/binaire), [les lettres sont des nombres](/docs/software/micropython/apprendre/bases/code-secret) et [cosinus et sinus](/docs/software/micropython/apprendre/bases/trigonometrie). Rien dans les autres n'en dépend.
+Les cartes ci-dessous se suivent, de la plus simple à la plus avancée. Quinze notions mènent au mini-projet. Les trois dernières, sous [Pour aller plus loin](#pour-aller-plus-loin), peuvent attendre : rien dans les autres n'en dépend.
 
 ## Variables
 
@@ -201,14 +204,16 @@ Un dernier programme, un petit jeu, réutilise les notions principales des pages
 
 <AccueilCartes cartes={cartes6} />
 
-## Et après ?
+## Pour aller plus loin
 
-- [Réaliser un projet](/docs/software/micropython/projets) réunit ces notions dans des jeux, des mesures et des animations.
-- [LED, boutons et pads](/docs/software/micropython/explorer/led-boutons), [Écran](/docs/software/micropython/explorer/ecran) et [Explorer la carte](/docs/software/micropython/explorer) présentent en détail ce que ces programmes utilisent.
-- [STeaMi Python](/docs/software/micropython/outils/steami-python) aide pendant l'écriture : fiches de l'onglet **Référence**, complétion et erreurs soulignées.
+Trois programmes un peu plus mathématiques, à garder pour plus tard.
+
+<AccueilCartes cartes={cartes7} />
 
 :::note Pas encore essayés sur une carte
 
 Ces programmes et les solutions des défis ont été essayés dans le simulateur de STeaMi Python, pas encore sur une carte.
 
 :::
+
+**La suite** : après ces bases, [Mesurer avec les capteurs](/docs/software/micropython/apprendre/mesurer).

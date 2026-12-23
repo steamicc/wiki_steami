@@ -1,6 +1,7 @@
 ---
 title: Calibrations des capteurs
 sidebar_position: 4
+description: 'Comprendre comment la carte corrige ses capteurs avec les calibrations enregistrées.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -19,6 +20,6 @@ Les classes de mesure (`SteamiTemperature`, `SteamiAccelerometer`, `SteamiMagnet
 
 <EssayerExemple id="stockage/calibration-appliquee" source="sample" />
 
-Sans zone de configuration, ou sans calibration pour un composant, les mesures ne changent pas. Un driver créé dans le programme, comme `SteamiBME280 bme(Steami.wire())`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de mesure, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
+Sans zone de configuration, ou sans calibration pour un composant, les mesures ne changent pas. Un pilote créé dans le programme, comme `SteamiBME280 bme(Steami.wire())`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de mesure, ou le pilote partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
 Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](../../reference/exemples/daplink-bridge.md), [Exemples DAPLINK_FLASH](../../reference/exemples/daplink-flash.md) et [Exemples STEAMI_CONFIG](../../reference/exemples/steami-config/index.md).

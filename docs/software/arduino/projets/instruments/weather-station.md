@@ -57,3 +57,5 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] SteamiGesture: this STe
 ## En MicroPython
 
 Dans le programme [Une station météo](/docs/software/micropython/projets/instruments/weather-station), l'unité de la température est `C` au lieu de `°C`, et le graphe a trois repères (`1050`, `1000`, `950`) au lieu de deux.
+
+**Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/arduino/explorer/environnement/mesurer).

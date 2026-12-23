@@ -23,3 +23,5 @@ Chaque bouton du D-PAD joue une courte mélodie, inspirée d'un jeu vidéo : hau
 Chaque mélodie est une suite de paires (fréquence en hertz, durée en millisecondes) : `NOTE_LA4` vaut 440 Hz, le la du diapason. Pour chaque note, `jouer()` appelle `tone(fréquence, durée)` de la couche `steami`, qui lance le son et l'arrête seul après la durée, puis `sleep_ms(duree_ms * 13 // 10)` attend 30 % de plus : ce court silence sépare les notes, et `no_tone()` coupe le buzzer (voir [Buzzer](/docs/software/micropython/explorer/son/buzzer)). Une fréquence `0` est un silence. Tant que `sleep_ms()` attend, le programme ne lit pas les boutons : c'est pourquoi une mélodie va toujours jusqu'au bout. Le réglage des boutons, `boutons.begin()`, est le premier échange avec le composant : s'il échoue, la fonction écrit le message d'absence et s'arrête. Le bloc `try` attrape Ctrl-C (`KeyboardInterrupt`), et le bloc `finally` coupe le buzzer à la sortie.
 
 **En Arduino** : [Le lecteur de musique](/docs/software/arduino/projets/musique/music-player), avec les mêmes mélodies.
+
+**Pour comprendre** : [Buzzer](/docs/software/micropython/explorer/son/buzzer).

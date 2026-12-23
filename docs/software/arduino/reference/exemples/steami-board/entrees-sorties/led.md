@@ -1,6 +1,7 @@
 ---
-title: 'LED'
+title: 'Exemple Led : LED'
 sidebar_position: 2
+sidebar_label: 'LED'
 description: 'Exemple Led de la bibliothèque STeaMi pour Arduino : allumer la LED RGB en rouge, vert et bleu, puis faire clignoter le bleu.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# LED
+# Exemple Led : LED
 
 Exemple **Led** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

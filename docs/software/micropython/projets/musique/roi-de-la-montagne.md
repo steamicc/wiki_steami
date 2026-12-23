@@ -24,3 +24,5 @@ description: "« Dans l'antre du roi de la montagne », de plus en plus vite et 
 Le programme s'arrête tout seul au bout de 43 secondes. Pour l'arranger à sa façon, changer `CROCHE_DEBUT` ou `ACCELERATION`, en haut du programme.
 
 **En Arduino** : [Une mélodie qui accélère](/docs/software/arduino/projets/musique/roi-de-la-montagne).
+
+**Pour comprendre** : [Buzzer](/docs/software/micropython/explorer/son/buzzer).

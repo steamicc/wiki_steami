@@ -82,3 +82,5 @@ La page [Fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-
 - [Comma-separated values](https://fr.wikipedia.org/wiki/Comma-separated_values) : le format CSV, si simple que tous les logiciels le lisent.
 
 _D'après la fiche [Collecter des données avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i15-collecter-donnees) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Premiers montages](/docs/software/arduino/apprendre/montages)

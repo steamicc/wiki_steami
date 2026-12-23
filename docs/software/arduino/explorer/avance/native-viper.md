@@ -1,6 +1,7 @@
 ---
 title: 'Aller plus vite : native et viper'
 sidebar_position: 3
+description: "Mesurer la durée d'un calcul avec micros()."
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';

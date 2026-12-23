@@ -41,3 +41,5 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 ```
 
 <EssayerExemple id="activites/ble-trilateration" source="sample" />
+
+**Pour comprendre** : [Détecteur de proximité](/docs/software/arduino/explorer/radio/programmes/proximite).

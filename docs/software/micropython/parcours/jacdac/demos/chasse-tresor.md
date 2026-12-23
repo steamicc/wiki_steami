@@ -1,12 +1,13 @@
 ---
-title: Chasse au trésor
+title: 'Chasse au trésor avec des modules Jacdac'
+sidebar_label: Chasse au trésor
 sidebar_position: 9
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : trouver un aimant caché sous des gobelets avec le capteur d'aimant comme sonde, guidé par l'anneau de LED et le buzzer."
 ---
 
 <!-- cspell:ignore Jacdac jacdac Keycap -->
 
-# Chasse au trésor
+# Chasse au trésor avec des modules Jacdac
 
 :::info Bibliothèque installée par le bouton
 

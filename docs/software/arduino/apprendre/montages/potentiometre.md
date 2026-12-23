@@ -73,3 +73,5 @@ Les pages [Entrée analogique](/docs/software/arduino/explorer/broches/connecteu
 - [Modulation de largeur d'impulsion](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsions) : régler une lumière en l'allumant et en l'éteignant très vite.
 
 _D'après la fiche [Contrôler avec un potentiomètre](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i05-potentiometre) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Mesurer la lumière](/docs/software/arduino/apprendre/montages/capteur-lumiere)

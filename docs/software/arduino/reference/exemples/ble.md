@@ -37,7 +37,7 @@ Dans une salle où plusieurs groupes travaillent en même temps, toutes les bali
 
 Pour programmer plusieurs cartes depuis cette page, les brancher une par une : brancher la première, cliquer sur **Essayer sur la carte**, puis la débrancher. La page indique que la carte a été débranchée ; brancher la suivante et cliquer de nouveau sur **Essayer sur la carte**. Une carte programmée garde son programme : il suffit ensuite de l'alimenter, par sa batterie ou par un câble USB.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Pour la radio, les exemples ne passent pas par un driver STeaMi : ils utilisent la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`), l'adaptation par ST de la bibliothèque ArduinoBLE, que l'Arduino IDE propose d'installer avec la bibliothèque STeaMi (voir [Bibliothèques STeaMi](../../demarrer/installation.md)). BleBeacon inclut aussi la bibliothèque STeaMi, avec `#include <STeaMi.h>` puis `#include <SteamiTemperature.h>`, pour lire la température. BleRssiProximity n'inclut que `<Arduino.h>` et `<STM32duinoBLE.h>`. STM32duinoBLE fournit l'objet `BLE`, qui représente la radio de la carte, et la classe `BLEDevice`, qui représente un appareil entendu.
 

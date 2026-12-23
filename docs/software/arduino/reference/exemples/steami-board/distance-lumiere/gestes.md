@@ -1,6 +1,7 @@
 ---
-title: 'Gestes'
+title: 'Exemple Gesture : gestes'
 sidebar_position: 5
+sidebar_label: 'Gestes'
 description: "Exemple Gesture de la bibliothèque Arduino STeaMi : reconnaître la direction d'un geste de la main au-dessus du capteur sur les V1a et V1b."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Gestes
+# Exemple Gesture : gestes
 
 Exemple **Gesture** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

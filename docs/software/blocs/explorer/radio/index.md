@@ -75,6 +75,8 @@ Les blocs Radio reposent sur `steami.Radio` : une carte programmée en **Blocs**
 
 <AccueilCartes cartes={cartes} />
 
+**En faire un projet** : [Réseau de cartes qui partagent leur distance](/docs/software/blocs/projets/plusieurs/ble-steami-adv).
+
 ## Voir aussi
 
 - La même section [en MicroPython](/docs/software/micropython/explorer/radio) et [en Arduino](/docs/software/arduino/explorer/radio).

@@ -1,6 +1,7 @@
 ---
 title: Mémoire
 sidebar_position: 1
+description: "Mesurer la mémoire libre et l'économiser."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

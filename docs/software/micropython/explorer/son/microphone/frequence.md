@@ -1,6 +1,6 @@
 ---
 title: La fréquence dominante
-sidebar_position: 2
+sidebar_position: 4
 description: "La hauteur d'un son : un sifflement, une note."
 ---
 

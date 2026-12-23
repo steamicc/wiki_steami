@@ -24,9 +24,9 @@ Ce programme **modifie la carte** : il nomme `WSTATION.CSV` le fichier du disque
 
 **Dossier** : <LienSample id="wsen-pads/weather-station" />.
 
-**Comment ça marche** : le croquis Arduino de la page [Suivre le temps qu'il fait (V1a, V1b)](/docs/software/arduino/explorer/environnement/meteo-wsen-pads) écrit les mêmes titres, mais il efface le fichier à chaque démarrage tant que son réglage `ERASE_ON_START` vaut `true` (sa valeur par défaut). Ici, le fichier n'est jamais effacé.
+**Comment ça marche** : le programme prépare le capteur et le fichier, puis ajoute une ligne toutes les 5 secondes.
 
-1. **Le capteur.** La création du driver vérifie le WSEN-PADS ; sur une V1c, l'exemple s'arrête là. Le programme crée ensuite le pont DAPLink (`DaplinkBridge`) et le fichier (`DaplinkFlash`), sur le bus I²C interne, `Steami.i2c()`, puis `set_continuous(odr=ODR_10_HZ)` met le capteur en mesure continue.
+1. **Le capteur.** La création du pilote vérifie le WSEN-PADS ; sur une V1c, l'exemple s'arrête là. Le programme crée ensuite le pont DAPLink (`DaplinkBridge`) et le fichier (`DaplinkFlash`), sur le bus I²C interne, `Steami.i2c()`, puis `set_continuous(odr=ODR_10_HZ)` met le capteur en mesure continue.
 2. **Le nom.** `set_filename("WSTATION", "CSV")` nomme le fichier **WSTATION.CSV**, sans effacer son contenu.
 3. **Le fichier vide.** `read_sector(0)` lit le premier secteur du fichier, en octets bruts : un fichier vide commence par l'octet `0xFF`. Si la lecture échoue (`OSError`), le programme prend le fichier pour vide.
 4. **L'en-tête.** Seulement si le fichier est vide, `write_line("temperature;pression")` écrit les noms des deux colonnes.
@@ -45,3 +45,5 @@ temperature;pression
 ```
 
 Les valeurs de cet extrait sont données pour l'exemple. Le fichier n'a pas de colonne de temps : les lignes sont espacées d'un peu plus de 5 secondes. Les nombres utilisent le point comme séparateur décimal : selon les réglages régionaux, le tableur peut demander de le préciser.
+
+**Différence avec Arduino** : le croquis Arduino de la page [Suivre le temps qu'il fait (V1a, V1b)](/docs/software/arduino/explorer/environnement/meteo-wsen-pads) écrit les mêmes titres, mais il efface le fichier à chaque démarrage tant que son réglage `ERASE_ON_START` vaut `true` (sa valeur par défaut). Ici, le fichier n'est jamais effacé.

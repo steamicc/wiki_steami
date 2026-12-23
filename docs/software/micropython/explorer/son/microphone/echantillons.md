@@ -1,6 +1,6 @@
 ---
 title: Les échantillons
-sidebar_position: 3
+sidebar_position: 5
 description: "Le son brut, pour le tracer ou l'enregistrer."
 ---
 

@@ -42,3 +42,5 @@ Relancer plusieurs fois : le nombre change beaucoup. Le programme peut tomber su
 </details>
 
 **Dossier** : <LienSample id="projets/pi-au-hasard" />.
+
+**Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

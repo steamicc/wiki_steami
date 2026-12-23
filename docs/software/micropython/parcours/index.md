@@ -44,13 +44,6 @@ image: '/img/software/micropython/jumelles/ecran-boussole-v1c.webp',
 alt: "Boussole sur l'écran rond : cadran gradué avec les points cardinaux et une aiguille",
 lien: '/docs/software/micropython/parcours/calibrer',
 },
-{
-titre: 'Fiches du Wiki@LAB',
-texte: 'Les fiches pédagogiques I-novmicro du LAB, de la prise en main à l’ExAO.',
-image: '/img/software/micropython/jumelles/ecran-comfort-bar-demo-v1c.webp',
-alt: "Une mesure de l'air sur l'écran rond, au-dessus d'une barre",
-lien: '/docs/software/micropython/parcours/fiches-lab',
-},
 ];
 
 # Suivre un parcours
@@ -58,6 +51,8 @@ lien: '/docs/software/micropython/parcours/fiches-lab',
 Des séries d'activités sur un même thème, à suivre sur plusieurs séances. Elles supposent des [bases de programmation](../apprendre/index.md) et, pour certaines, du matériel ou plusieurs cartes.
 
 <AccueilCartes cartes={cartes} />
+
+Pour choisir une activité selon sa durée et son matériel, voir [Pour la classe](../../pour-la-classe/index.md).
 
 ## Voir aussi
 

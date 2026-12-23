@@ -1,6 +1,7 @@
 ---
-title: 'Proximité'
+title: 'Exemple Proximity : proximité'
 sidebar_position: 2
+sidebar_label: 'Proximité'
 description: "Exemple Proximity de la bibliothèque Arduino STeaMi : écrire la proximité d'une main, de 0 à 254, cinq fois par seconde."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Proximité
+# Exemple Proximity : proximité
 
 Exemple **Proximity** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

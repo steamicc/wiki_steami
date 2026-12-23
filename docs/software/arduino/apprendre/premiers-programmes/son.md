@@ -21,3 +21,5 @@ Le buzzer joue un la, 440 Hz, tant que le bouton A est appuyé.
 <EssayerExemple id="io/jouer-son" source="sample" />
 
 Pour jouer une mélodie, enchaîner des appels à `tone()` avec une durée, séparés par des `delay()` un peu plus longs que chaque note.
+
+**La suite** : [Écrire à l'écran](/docs/software/arduino/apprendre/premiers-programmes/texte)

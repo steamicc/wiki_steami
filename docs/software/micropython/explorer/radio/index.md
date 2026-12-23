@@ -80,6 +80,8 @@ Changer de firmware MicroPython ou [installer MicroPython depuis le wiki](/docs/
 
 <AccueilCartes cartes={cartes} />
 
+**En faire un projet** : [Pierre, feuille, ciseaux](/docs/software/micropython/projets/jeux/pierre-feuille-ciseaux), [La patate chaude](/docs/software/micropython/projets/plusieurs/patate-chaude), [Chasse au trésor chaud-froid](/docs/software/micropython/projets/plusieurs/ble-hot-cold).
+
 ## Voir aussi
 
 - La même section [en Blocs](/docs/software/blocs/explorer/radio) et [en Arduino](/docs/software/arduino/explorer/radio).

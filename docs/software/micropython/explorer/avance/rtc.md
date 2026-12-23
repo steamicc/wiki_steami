@@ -1,6 +1,7 @@
 ---
 title: Horloge temps réel (RTC)
 sidebar_position: 5
+description: "Lire et régler la date et l'heure de la carte."
 ---
 
 # Horloge temps réel (RTC)

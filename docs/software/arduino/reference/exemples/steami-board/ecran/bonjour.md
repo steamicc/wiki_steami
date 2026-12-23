@@ -1,6 +1,7 @@
 ---
-title: 'Bonjour'
+title: 'Exemple ScreenHelloWorld : bonjour'
 sidebar_position: 2
+sidebar_label: 'Bonjour'
 description: "Exemple ScreenHelloWorld de la bibliothèque STeaMi : le plus petit programme d'écran, un titre, un compteur et deux lignes de texte."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Bonjour
+# Exemple ScreenHelloWorld : bonjour
 
 Exemple **ScreenHelloWorld** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**). C'est la version Arduino de l'exemple MicroPython [hello_world.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_screen/examples/hello_world.py).
 

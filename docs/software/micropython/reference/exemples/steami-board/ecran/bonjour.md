@@ -1,12 +1,13 @@
 ---
-title: 'Bonjour'
+title: 'Exemple hello_world.py : bonjour'
 sidebar_position: 2
+sidebar_label: 'Bonjour'
 description: "Exemple hello_world.py de la bibliothèque steami_screen de MicroPython : le plus petit programme d'écran, avec un titre, un compteur et deux lignes de texte."
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Bonjour
+# Exemple hello_world.py : bonjour
 
 Exemple `hello_world.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 
@@ -26,7 +27,7 @@ L'exemple n'utilise aucun capteur et n'écrit rien dans la console : seule la bi
 
 ## Comment ça marche
 
-Chaque tour de boucle suit le schéma de [Le driver en bref](./index.md) : `clear()`, les widgets, puis `show()`. Les widgets sont décrits dans [Titre, valeur et barre](../../../../explorer/ecran/widgets/titre-valeur-barre.md).
+Chaque tour de boucle suit le schéma de [Le pilote en bref](./index.md) : `clear()`, les widgets, puis `show()`. Les widgets sont décrits dans [Titre, valeur et barre](../../../../explorer/ecran/widgets/titre-valeur-barre.md).
 
 - `title("HELLO")` écrit le titre en haut, en gris (`GRAY`) par défaut.
 - `subtitle("screen", "Hello world")` écrit deux lignes centrées en bas, dans l'ordre des arguments, en gris foncé (`DARK`) par défaut.

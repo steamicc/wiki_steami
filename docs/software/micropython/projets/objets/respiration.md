@@ -39,3 +39,5 @@ dessiner('Bravo', 1)
 </details>
 
 **Dossier** : <LienSample id="projets/respiration" />.
+
+**Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

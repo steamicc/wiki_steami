@@ -24,6 +24,13 @@ alt: "La carte STeaMi V1c vue de dessus : l'écran rond, la LED RGB, les boutons
 lien: '/docs/software/arduino/reference/pilotes',
 },
 {
+titre: 'La bibliothèque STeaMi',
+texte: "L'installer sans Internet, et mettre à jour un programme écrit avec les anciens noms.",
+image: '/img/software/arduino/bibliotheques-03-exemples.webp',
+alt: "Le menu des exemples de la bibliothèque STeaMi dans l'Arduino IDE",
+lien: '/docs/software/arduino/reference/bibliotheque',
+},
+{
 titre: 'Exemples de la bibliothèque',
 texte: 'Les exemples de chaque pilote, expliqués un par un et à essayer sur la carte.',
 image: '/img/software/arduino/essayer-exemple-04-console.webp',

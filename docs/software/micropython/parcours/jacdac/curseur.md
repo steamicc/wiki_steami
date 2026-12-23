@@ -1,12 +1,13 @@
 ---
-title: Curseur
+title: 'Le curseur Jacdac'
+sidebar_label: Curseur
 sidebar_position: 4
 description: 'Le module Jacdac Slider sur la carte STeaMi en MicroPython : lire la position du curseur.'
 ---
 
 <!-- cspell:ignore Jacdac jacdac KittenBot -->
 
-# Curseur
+# Le curseur Jacdac
 
 :::info Bibliothèque installée par le bouton
 

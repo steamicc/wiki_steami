@@ -1,12 +1,13 @@
 ---
-title: 'Reconnaître la carte'
+title: 'Exemple board_info.py : reconnaître la carte'
 sidebar_position: 1
+sidebar_label: 'Reconnaître la carte'
 description: "Exemple board_info.py de la couche steami de MicroPython : afficher la release reconnue, l'état de chaque composant I²C et celui de l'écran."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Reconnaître la carte
+# Exemple board_info.py : reconnaître la carte
 
 Exemple `board_info.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

@@ -23,3 +23,5 @@ tone(int(880), int(300))
 utime.sleep_ms(300)
 print('fin')
 ```
+
+**En faire un projet** : [La mélodie de Tetris](/docs/software/blocs/projets/musique/melodie-tetris), [Envoyer du Morse](/docs/software/blocs/projets/musique/envoyer-du-morse).

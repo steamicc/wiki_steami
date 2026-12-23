@@ -1,6 +1,7 @@
 ---
 title: Widgets
 sidebar_position: 2
+description: 'Afficher une valeur, une jauge ou une courbe sans calculer de coordonnées.'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

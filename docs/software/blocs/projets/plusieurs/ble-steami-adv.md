@@ -17,3 +17,5 @@ Chaque carte mesure une distance avec son capteur, l'annonce sous son nom Blueto
 Chaque carte annonce et écoute à la fois : la radio alterne les deux d'elle-même, et une distance met jusqu'à 0,6 s environ pour arriver. Une carte muette depuis 3 s disparaît de l'écran.
 
 **Différences avec MicroPython** : une seule boucle, toutes les 200 ms, lit le capteur, met à jour l'annonce et redessine l'écran ; l'écran garde les cartes au signal le plus fort plutôt que les dernières entendues. Voir le [réseau de cartes en MicroPython](/docs/software/micropython/projets/plusieurs/ble-steami-adv).
+
+**Pour comprendre** : [Mesurer la distance](/docs/software/blocs/explorer/distance/mesurer) et [Annonces et proximité](/docs/software/blocs/explorer/radio/annonces-radio).

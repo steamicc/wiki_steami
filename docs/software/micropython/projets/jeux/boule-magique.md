@@ -34,3 +34,5 @@ Créer `reponse = None` avant la boucle principale, puis tirer de nouveau tant q
 </details>
 
 **Dossier** : <LienSample id="projets/boule-magique" />.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

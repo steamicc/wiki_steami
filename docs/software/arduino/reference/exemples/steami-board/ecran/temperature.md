@@ -1,6 +1,7 @@
 ---
-title: "Température à l'écran"
+title: "Exemple ScreenTemperature : température à l'écran"
 sidebar_position: 3
+sidebar_label: "Température à l'écran"
 description: 'Exemple ScreenTemperature de la bibliothèque STeaMi : afficher la température avec SteamiScreen, sans calculer de coordonnées.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Température à l'écran
+# Exemple ScreenTemperature : température à l'écran
 
 Exemple **ScreenTemperature** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

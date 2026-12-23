@@ -1,6 +1,7 @@
 ---
 title: 'Les capteurs : classes et composants'
 sidebar_position: 1
+description: 'Trouver la classe et le composant de chaque capteur de la carte.'
 ---
 
 # Les capteurs : classes et composants
@@ -12,7 +13,7 @@ Les croquis de ces pages viennent du dépôt [arduino-steami-sample](https://git
 ## Avant de commencer
 
 - installer la bibliothèque **STeaMi** depuis le gestionnaire de bibliothèques (voir [Bibliothèques STeaMi](../demarrer/installation.md)). Si la compilation s'arrête sur l'en-tête d'une classe, comme `SteamiAccelerometer.h: No such file or directory`, la bibliothèque installée est trop ancienne : la mettre à jour ;
-- garder en tête que les capteurs sont sur le [bus I²C interne](../demarrer/installation.md#le-bus-ic-interne) : les classes par fonction s'en chargent ; les programmes avec le driver passent au driver le bus `Steami.wire()` de `<SteamiBoard.h>`.
+- garder en tête que les capteurs sont sur le [bus I²C interne](../explorer/broches/i2c/index.md#le-bus-ic-interne) : les classes par fonction s'en chargent ; les programmes avec le driver passent au driver le bus `Steami.wire()` de `<SteamiBoard.h>`.
 
 Chaque rubrique de capteur commence par la **classe par fonction**, comme `SteamiTemperature` ou `SteamiCompass`. Le programme marche tel quel sur une V1a, une V1b ou une V1c : la classe choisit le composant présent sur la carte. Si la carte n'a pas ce composant (lumière, couleur et gestes sur une V1c) ou s'il ne répond pas, `begin()` renvoie `false`, un message s'affiche une fois sur le moniteur série et les lectures renvoient une valeur qui signale l'absence de mesure, donnée dans les pages de chaque fonction. Ce message part au démarrage, souvent avant l'ouverture du moniteur : ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte pour le lire (voir [Les messages](/docs/software/arduino/explorer/avance/carte/messages)).
 

@@ -36,3 +36,5 @@ Comme dans le programme MicroPython : « Pause » s'affiche dès l'appui sur MEN
 ```
 
 <EssayerExemple id="activites/dino-steam" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

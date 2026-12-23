@@ -1,12 +1,13 @@
 ---
-title: 'Couleur'
+title: 'Exemple color.py : couleur'
 sidebar_position: 4
+sidebar_label: 'Couleur'
 description: 'Exemple color.py de la couche steami de MicroPython : lire les trois composantes rouge, vert et bleu de la lumière sur les V1a et V1b.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Couleur
+# Exemple color.py : couleur
 
 Exemple `color.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

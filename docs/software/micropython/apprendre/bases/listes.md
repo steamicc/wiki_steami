@@ -1,6 +1,6 @@
 ---
 title: Les listes
-sidebar_position: 10
+sidebar_position: 9
 description: 'Parcourir les planètes.'
 ---
 
@@ -44,3 +44,5 @@ Puis, dans la boucle, juste avant d'effacer l'écran, ajouter la planète si ell
 </details>
 
 **Dossier** : <LienSample id="bases/listes" />.
+
+**La suite** : [Calculer avec une liste](/docs/software/micropython/apprendre/bases/listes-calculs)

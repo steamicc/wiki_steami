@@ -1,6 +1,7 @@
 ---
-title: 'Microphone'
+title: 'Exemple Microphone : microphone'
 sidebar_position: 2
+sidebar_label: 'Microphone'
 description: 'Exemple Microphone de la bibliothèque STeaMi pour Arduino : mesurer le niveau sonore estimé en dB SPL, le plus fort échantillon et la fréquence dominante.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Microphone
+# Exemple Microphone : microphone
 
 Exemple **Microphone** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 
@@ -38,7 +39,7 @@ Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophon
 
 ## Comment ça marche
 
-`SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](../../imp34dt05.md) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le driver en bref](../../imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
+`SteamiMicrophone` utilise le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases, et le même driver que les [exemples IMP34DT05](../../imp34dt05.md) ; le microphone n'est pas sur le bus I²C, mais relié à deux broches du STM32WB55. `begin()` démarre le microphone et vérifie qu'un flot de son arrive ; le microphone tourne ensuite en continu, et sa conversion occupe environ 17 % du processeur (voir [Le pilote en bref](../../imp34dt05.md#le-driver-en-bref) de la page IMP34DT05).
 
 - `setWindow(200)`, appelé avant `begin()`, règle la **fenêtre** sur laquelle le niveau est mesuré : 100 ms par défaut, de 1 à 4000 ms. Une fenêtre de 200 ms donne un niveau stable, comme un sonomètre ; une fenêtre courte, de 10 ms, attraperait un claquement de mains.
 - `levelReady()` indique qu'une nouvelle fenêtre est terminée depuis la dernière lecture du niveau. La boucle revient tout de suite tant qu'il n'y en a pas : elle écrit donc une ligne toutes les 200 ms.

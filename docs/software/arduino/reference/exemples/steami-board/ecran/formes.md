@@ -1,6 +1,7 @@
 ---
-title: 'Formes'
+title: 'Exemple Drawing : formes'
 sidebar_position: 1
+sidebar_label: 'Formes'
 description: 'Exemple Drawing de la bibliothèque STeaMi : dessiner une galerie de formes et de texte avec SteamiDisplay, le même programme sur les trois releases.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Formes
+# Exemple Drawing : formes
 
 Exemple **Drawing** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

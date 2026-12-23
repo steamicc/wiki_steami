@@ -1,6 +1,7 @@
 ---
-title: 'Fichier du disque USB'
+title: 'Exemple UsbFile : fichier du disque USB'
 sidebar_position: 2
+sidebar_label: 'Fichier du disque USB'
 description: 'Exemple UsbFile de la bibliothèque STeaMi pour Arduino : écrire une minute de températures dans le fichier du disque USB, lisible dans un tableur.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Fichier du disque USB
+# Exemple UsbFile : fichier du disque USB
 
 Exemple **UsbFile** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

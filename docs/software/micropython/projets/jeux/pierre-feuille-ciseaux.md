@@ -35,3 +35,5 @@ Après chaque manche, regarder le plus grand des deux scores :
 </details>
 
 **Dossier** : <LienSample id="projets/pierre-feuille-ciseaux" />.
+
+**Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

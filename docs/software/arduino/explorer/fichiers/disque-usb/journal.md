@@ -12,6 +12,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis montre tout le parcours d'un relevé : écrire des mesures dans le [fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-usb), les relire, puis en calculer le minimum, la moyenne et le maximum. Les mesures sont simulées : aucun capteur n'est lu.
 
+**Matériel** : la carte seule.
+
 :::warning Cet exemple efface le fichier à chaque démarrage
 
 À chaque démarrage (téléversement, bouton Reset, rebranchement), il renomme le fichier du lecteur **STEAMI** en **SENSORS.CSV** et **efface tout son contenu**, par exemple un relevé de [data_logger](/docs/software/arduino/reference/exemples/daplink-flash#data_logger), avant d'y écrire ses 200 lignes. Copier d'abord le fichier sur l'ordinateur s'il compte.
@@ -48,3 +50,5 @@ Le programme MicroPython de la page [Un journal de mesures](/docs/software/micro
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en SENSORS.CSV, efface tout son contenu dans la mémoire flash externe puis y écrit 201 lignes de valeurs simulées, à chaque démarrage du programme. L'ancien contenu est perdu."
 />
+
+**Voir aussi** : [Fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-usb).

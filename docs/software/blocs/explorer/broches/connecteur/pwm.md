@@ -25,3 +25,5 @@ Ce programme allume puis éteint peu à peu, 3 fois, une LED branchée sur P10 (
 Le buzzer utilise le même timer que P7 et P11 : ne pas jouer de son pendant un signal sur ces broches. Le détail est dans [Sortie PWM](/docs/software/micropython/explorer/broches/connecteur/pwm).
 
 **Entrées/Sorties › Entrées externes** et **Actionneurs** lisent des modules Grove (bouton, potentiomètre, joystick) et commandent un servomoteur ou un relais branchés sur ces broches.
+
+Le branchement et un programme complet sont dans [Animer un servomoteur](/docs/software/blocs/apprendre/montages/servomoteur).

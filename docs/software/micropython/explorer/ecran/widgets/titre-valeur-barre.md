@@ -1,6 +1,7 @@
 ---
 title: Titre, valeur et barre
 sidebar_position: 1
+description: 'Afficher une mesure avec un titre, son unité et une barre.'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

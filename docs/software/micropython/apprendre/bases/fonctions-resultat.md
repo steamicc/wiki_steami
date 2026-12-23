@@ -1,6 +1,6 @@
 ---
 title: Une fonction qui donne un résultat
-sidebar_position: 16
+sidebar_position: 14
 description: 'Convertir des degrés.'
 ---
 
@@ -39,3 +39,5 @@ L'appel, dans la boucle. En Python, la virgule d'un nombre s'écrit avec un poin
 </details>
 
 **Dossier** : <LienSample id="bases/fonctions-resultat" />.
+
+**La suite** : [Rattraper une erreur](/docs/software/micropython/apprendre/bases/erreurs)

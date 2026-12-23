@@ -1,6 +1,6 @@
 ---
 title: Enregistrer le niveau sonore
-sidebar_position: 5
+sidebar_position: 7
 description: "Le bruit d'une salle, une ligne toutes les 10 secondes dans un fichier."
 ---
 
@@ -12,13 +12,15 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis mesure le bruit d'une salle et en garde une ligne toutes les 10 secondes. Il **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage.
 
+**Matériel** : la carte seule.
+
 **Ce qu'on observe** : la console écrit le nom du fichier, par exemple `Fichier : SOUND.CSV`, puis `Journal du niveau sonore toutes les 10 s.` Ensuite, toutes les 10 secondes, la LED RGB s'allume en bleu le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne : quatre nombres séparés par des virgules, le temps écoulé en secondes, le niveau moyen et le niveau le plus fort de la période en dB SPL, et le plus fort échantillon. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Bouton A tenu : effacement du fichier...`.
 
 ```cpp file=.external/arduino-steami-sample/examples/imp34dt05/sound-logger/sound-logger.ino
 
 ```
 
-**Comment ça marche** : le programme crée trois drivers : celui du microphone, le pont vers le DAPLink, `SteamiDaplinkBridge`, sur le [bus I²C interne](/docs/software/arduino/demarrer/installation#le-bus-ic-interne), et le driver du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête, avant de démarrer le microphone.
+**Comment ça marche** : le programme crée trois pilotes : celui du microphone, le pont vers le DAPLink, `SteamiDaplinkBridge`, sur le [bus I²C interne](/docs/software/arduino/explorer/broches/i2c#le-bus-ic-interne), et le pilote du fichier, `SteamiDaplinkFlash`, qui passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash)). Si le DAPLink ne répond pas, il écrit `Pont DAPLink introuvable.` et s'arrête, avant de démarrer le microphone.
 
 `setup()` prépare ensuite le fichier en trois temps :
 
@@ -33,7 +35,7 @@ Le programme démarre enfin le microphone avec une fenêtre d'une seconde (`WIND
 - `max_db_spl` : le niveau de la fenêtre d'une seconde la plus forte de la période ;
 - `peak` : le plus fort échantillon de la période, de 0 à 32 768 ; vers 32 767, le signal sature.
 
-Pour convertir ces valeurs efficaces en dB SPL, `toDbSpl()` passe par `rmsToDbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage réglé par `setLevelOffset()`. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](/docs/software/arduino/reference/exemples/imp34dt05#le-driver-en-bref)) : un driver créé dans le programme ne reçoit pas la calibration `mi` enregistrée dans la carte (voir [Avec le pilote IMP34DT05](/docs/software/arduino/explorer/son/microphone/pilote)).
+Pour convertir ces valeurs efficaces en dB SPL, `toDbSpl()` passe par `rmsToDbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage réglé par `setLevelOffset()`. Les niveaux sont des estimations non étalonnées (voir [Le pilote en bref](/docs/software/arduino/reference/exemples/imp34dt05#le-driver-en-bref)) : un pilote créé dans le programme ne reçoit pas la calibration `mi` enregistrée dans la carte (voir [Avec le pilote IMP34DT05](/docs/software/arduino/explorer/son/microphone/pilote)).
 
 Les nombres décimaux sont écrits par `dtostrf()`, puis la ligne est assemblée par `snprintf()` : avec la bibliothèque C utilisée par défaut (Newlib Nano), `snprintf()` n'écrit pas les nombres décimaux. La LED bleue reste allumée pendant `writeLine()`, qui ajoute la ligne à la fin du fichier. D'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet ; le microphone continue de mesurer pendant ce temps, dans son interruption. Si le nombre d'octets écrits ne vaut pas la longueur de la ligne plus un (le retour à la ligne), le programme écrit `Écriture impossible (flash pleine ?).` au lieu de la ligne.
 
@@ -44,3 +46,5 @@ Le fichier se lit comme celui de [data_logger](/docs/software/arduino/reference/
   source="sample"
   confirmation="Nomme le fichier du disque USB de la carte SOUND.CSV s'il n'a pas encore de nom, y écrit une ligne de titres s'il est vide, puis y ajoute une ligne toutes les 10 secondes dans la mémoire flash externe, à chaque démarrage du programme. Bouton A tenu enfoncé au démarrage : efface d'abord tout le contenu du fichier. Sinon, les lignes déjà écrites restent."
 />
+
+**Voir aussi** : [Le niveau sonore](/docs/software/arduino/explorer/son/microphone/niveau).

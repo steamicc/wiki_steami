@@ -25,3 +25,5 @@ Le code en cours est une chaîne de caractères, `symbole_en_cours`, à laquelle
 **Dans l'autre sens** : [Envoyer du Morse](/docs/software/micropython/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun.
 
 **En Arduino** : [Le décodeur Morse](/docs/software/arduino/projets/musique/morse-code) fait le même décodage avec d'autres boutons (haut pour les signaux, bas pour terminer la lettre), un seuil de 300 ms et une pause de 50 ms contre les rebonds ; il n'assemble pas de texte.
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

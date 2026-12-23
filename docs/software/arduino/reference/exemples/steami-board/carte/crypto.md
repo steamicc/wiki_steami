@@ -1,12 +1,13 @@
 ---
-title: 'Chiffrement César et RSA'
+title: 'Exemple Crypto : chiffrement César et RSA'
 sidebar_position: 5
+sidebar_label: 'Chiffrement César et RSA'
 description: "Exemple Crypto de la bibliothèque STeaMi pour Arduino : suivre à l'écran le chiffrement et le déchiffrement de deux textes."
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-# Chiffrement César et RSA
+# Exemple Crypto : chiffrement César et RSA
 
 Exemple **Crypto** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

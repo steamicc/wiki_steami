@@ -10,6 +10,10 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Une jauge de distance à l'écran
 
+Ce croquis fait de la carte un radar de recul : un anneau se remplit sur l'écran quand un objet s'approche, et la distance s'écrit au centre.
+
+**Matériel** : la carte seule.
+
 **Ce qu'on observe** : un radar de recul sur l'écran rond. `RADAR` s'écrit en gris en haut, la distance en grands chiffres blancs au centre, par exemple `412`, avec `mm` en dessous, et `Proximité` en gris foncé en bas. Un anneau gris foncé, ouvert en bas, suit le bord de l'écran : il se remplit depuis le bas à gauche, dans le sens des aiguilles d'une montre, à mesure que la main s'approche du capteur. Il est vide à 1 m et se remplit presque entièrement quand la main arrive tout contre le capteur. Sa couleur suit la proximité : gris de 1 m à 600 mm, gris clair de 599 à 300 mm, rouge en dessous de 300 mm. Au-delà de 1 m, ou quand la distance lue vaut `0`, l'anneau reste vide et l'écran affiche `----` au-dessus de `mm`, puis `Hors de portée` en bas. L'image est refaite à chaque nouvelle mesure, environ cinq fois par seconde.
 
 `0` et `1000` s'écrivent en petits chiffres gris aux deux bouts de l'anneau : ce sont les bornes de la proximité, pas celles de la distance. `0`, au bout où l'anneau commence, correspond à un objet à 1 m ; `1000`, au bout où il finit, à un objet contre le capteur.
@@ -30,3 +34,5 @@ La console écrit seulement `VL53L1X : jauge sur l'écran` au démarrage : les d
 - La jauge vient juste après `clear()` : le titre, la valeur et le sous-titre s'écrivent ensuite par-dessus l'anneau. `distance` est un entier : `value(distance, "mm")` l'écrit sans décimale.
 
 <EssayerExemple id="vl53l1x/radar-screen" source="sample" />
+
+**Voir aussi** : [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer).

@@ -1,6 +1,7 @@
 ---
 title: Zone de configuration
 sidebar_position: 3
+description: 'Lire et modifier les réglages que la carte garde en mémoire.'
 ---
 
 import TOCInline from '@theme/TOCInline';

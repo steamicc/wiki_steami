@@ -1,6 +1,6 @@
 ---
 title: Si, sinon si, sinon
-sidebar_position: 5
+sidebar_position: 4
 description: 'Une couleur de LED selon la température.'
 ---
 
@@ -54,3 +54,5 @@ La nouvelle branche se place **avant** celle des 25 °C. Après elle, elle ne se
 </details>
 
 **Dossier** : <LienSample id="bases/conditions" />.
+
+**La suite** : [Et, ou, non](/docs/software/micropython/apprendre/bases/et-ou-non)

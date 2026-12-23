@@ -1,12 +1,13 @@
 ---
-title: 'Lumière'
+title: 'Exemple light.py : lumière'
 sidebar_position: 3
+sidebar_label: 'Lumière'
 description: "Exemple light.py de la couche steami de MicroPython : lire le niveau de lumière ambiante sur les V1a et V1b, et s'arrêter proprement sur une V1c qui n'a pas de capteur de lumière."
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Lumière
+# Exemple light.py : lumière
 
 Exemple `light.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

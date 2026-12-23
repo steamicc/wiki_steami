@@ -1,6 +1,6 @@
 ---
 title: Une boucle dans une boucle
-sidebar_position: 9
+sidebar_position: 8
 description: 'Dessiner un damier.'
 ---
 
@@ -43,3 +43,5 @@ print(sum(range(CASES + 1)), 'cases')
 </details>
 
 **Dossier** : <LienSample id="bases/boucles-imbriquees" />.
+
+**La suite** : [Les listes](/docs/software/micropython/apprendre/bases/listes)

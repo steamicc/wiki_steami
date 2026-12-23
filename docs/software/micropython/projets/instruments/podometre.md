@@ -39,3 +39,5 @@ Puis une ligne dans `afficher()` :
 </details>
 
 **Dossier** : <LienSample id="projets/podometre" />.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

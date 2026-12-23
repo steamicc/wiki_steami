@@ -1,7 +1,6 @@
 ---
-title: Scénarios à plusieurs cartes
+title: Réseaux de cartes
 sidebar_position: 3
-sidebar_label: Réseaux de cartes
 description: 'Deux scénarios en blocs où des cartes STeaMi forment une chaîne : capteur, relais et actionneur.'
 ---
 
@@ -28,7 +27,7 @@ ancres: ['scenario-2'],
 
 <!-- cspell:ignore activites réannonce réannoncé -->
 
-# Scénarios à plusieurs cartes
+# Réseaux de cartes
 
 Deux scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Téléverser chaque programme sur sa carte, puis débrancher les cartes. Sans deuxième carte, voir [Essayer sans deuxième carte](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
 

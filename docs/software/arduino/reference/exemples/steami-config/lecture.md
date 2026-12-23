@@ -1,15 +1,16 @@
 ---
-title: Lire la zone
+title: 'Exemples STEAMI_CONFIG : lire la zone'
 sidebar_position: 1
+sidebar_label: 'Lire la zone'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-# Lire la zone
+# Exemples STEAMI_CONFIG : lire la zone
 
 ## show_config {#show_config}
 
-**Ce qu'on observe** : au démarrage, le programme écrit une seule fois dans la console le contenu de la zone de configuration, un champ par ligne. Chaque champ absent de la zone est suivi de `(not set)`. Par exemple, avec la zone donnée en exemple dans [Le driver en bref](./index.md#le-driver-en-bref) :
+**Ce qu'on observe** : au démarrage, le programme écrit une seule fois dans la console le contenu de la zone de configuration, un champ par ligne. Chaque champ absent de la zone est suivi de `(not set)`. Par exemple, avec la zone donnée en exemple dans [Le pilote en bref](./index.md#le-driver-en-bref) :
 
 ```text
 Board revision: 131 (V1c, index 1)

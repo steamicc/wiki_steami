@@ -1,6 +1,6 @@
 ---
 title: Détecter la voix
-sidebar_position: 4
+sidebar_position: 6
 description: "La LED verte s'allume tant que quelqu'un parle."
 ---
 
@@ -18,7 +18,7 @@ Ce programme allume la LED verte tant que quelqu'un parle près de la carte, et 
 
 **Dossier** : <LienSample id="imp34dt05/voice-activity-detector" />.
 
-**Comment ça marche** : le programme lit lui-même les échantillons du microphone (voir [Les échantillons](/docs/software/micropython/explorer/son/microphone/echantillons)). Il les range par **trames** de 320 échantillons, soit 20 ms de son, dans un tableau `array('h')`. `readinto(vue[remplis:], True)` remplit la fin de la trame et attend qu'elle soit pleine, 20 ms au plus : le `memoryview` permet d'écrire dans une partie du tableau sans le copier. L'anneau du driver ne garde que 64 ms d'échantillons : le calcul fait sur une trame doit rester nettement plus court, sinon des échantillons se perdent (`overruns()` les compte).
+**Comment ça marche** : le programme lit lui-même les échantillons du microphone (voir [Les échantillons](/docs/software/micropython/explorer/son/microphone/echantillons)). Il les range par **trames** de 320 échantillons, soit 20 ms de son, dans un tableau `array('h')`. `readinto(vue[remplis:], True)` remplit la fin de la trame et attend qu'elle soit pleine, 20 ms au plus : le `memoryview` permet d'écrire dans une partie du tableau sans le copier. L'anneau du pilote ne garde que 64 ms d'échantillons : le calcul fait sur une trame doit rester nettement plus court, sinon des échantillons se perdent (`overruns()` les compte).
 
 Pour chaque trame, `compute_rms()` puis `rms_to_dbfs()` donnent son niveau, et `taux_passages_par_zero()` la part des échantillons consécutifs qui changent de signe. Une trame compte comme de la voix à deux conditions :
 

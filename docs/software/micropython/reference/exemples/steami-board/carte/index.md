@@ -1,11 +1,12 @@
 ---
-title: 'Carte, radio et stockage'
+title: 'Exemples de la couche steami : carte, radio et stockage'
 sidebar_position: 6
+sidebar_label: 'Carte, radio et stockage'
 ---
 
 import DocCardList from '@theme/DocCardList';
 
-# Carte, radio et stockage
+# Exemples de la couche steami : carte, radio et stockage
 
 Les exemples de ce groupe montrent la reconnaissance de la carte, le fichier du disque USB et la radio, avec les classes `Steami`, `UsbFile`, `Radio`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../../un-programme/index.md)). Plusieurs exemples existent aussi [en Arduino](../../../../../arduino/reference/exemples/steami-board/carte/index.md).
 

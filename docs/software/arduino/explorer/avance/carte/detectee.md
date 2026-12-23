@@ -35,7 +35,7 @@ La première ligne donne la release et la façon dont elle a été trouvée (voi
 
 | État             | Signification                                                                                                                                                                                                                                                    |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `OK`             | le composant a répondu et son driver est prêt                                                                                                                                                                                                                    |
+| `OK`             | le composant a répondu et son pilote est prêt                                                                                                                                                                                                                    |
 | `not responding` | le composant ne répond pas : absent, mal soudé ou non alimenté                                                                                                                                                                                                   |
 | `not tried`      | aucune classe par fonction, ni `Steami.claim()`, ni l'accesseur de ce composant ne l'a encore demandé (voir [Un programme pour toutes les cartes](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes)) ; la reconnaissance de la carte ne compte pas |
 

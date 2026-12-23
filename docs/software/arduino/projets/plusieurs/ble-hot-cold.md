@@ -41,3 +41,5 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 ```
 
 <EssayerExemple id="activites/ble-hot-cold" source="sample" />
+
+**Pour comprendre** : [Détecteur de proximité](/docs/software/arduino/explorer/radio/programmes/proximite).

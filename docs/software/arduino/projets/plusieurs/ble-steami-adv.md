@@ -15,7 +15,7 @@ Ce projet existe en deux versions, à lire dans cet ordre. La **version simplifi
 
 Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des 4 cartes entendues le plus récemment. Elle alterne une écoute de 200 à 711 ms, 250 ms de pause, 200 ms d'annonce non connectable et 200 ms de pause. La durée de chaque écoute est tirée au hasard : sans cela, deux cartes démarrées ensemble annonceraient en même temps et pourraient ne jamais s'entendre. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste), et vaut −1 quand le capteur ne voit rien.
 
-**Matériel** : deux cartes ou plus, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio). Le mode ÉMETTRE de la démo à menus, [Le tour de la carte en un programme](/docs/software/arduino/apprendre/premiers-programmes/demo), parle le même format.
+**Matériel** : deux cartes ou plus, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio). Le mode ÉMETTRE de la démo à menus, [Le tour de la carte en un programme](/docs/software/arduino/projets/objets/demo), parle le même format.
 
 **Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. Le moniteur série suit les phases (`Tâche BLE : scan en cours...`, `Tâche BLE : annonce en cours...`) et les distances reçues (`Reçu de STeaMi-… : … mm`).
 
@@ -46,3 +46,5 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 ```
 
 <EssayerExemple id="activites/ble-steami-adv" source="sample" />
+
+**Pour comprendre** : [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer) et [Annonces et proximité](/docs/software/arduino/explorer/radio/annonces-radio).

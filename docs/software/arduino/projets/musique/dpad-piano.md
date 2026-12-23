@@ -25,3 +25,5 @@ Un petit piano de quatre notes : haut joue do, droite ré, bas mi et gauche fa, 
 **En MicroPython** : [Le piano au D-PAD](/docs/software/micropython/projets/musique/dpad-piano), avec les mêmes notes ; la console y donne les noms des boutons en anglais.
 
 <EssayerExemple id="mcp23009e/dpad-piano" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

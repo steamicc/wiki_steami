@@ -1,6 +1,7 @@
 ---
 title: Chien de garde (watchdog)
 sidebar_position: 6
+description: 'Redémarrer la carte quand le programme ne répond plus.'
 ---
 
 import outils from '@site/outils-arduino.json';

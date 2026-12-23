@@ -1,12 +1,13 @@
 ---
-title: 'Jauge'
+title: 'Exemple gauge_demo.py : jauge'
 sidebar_position: 7
+sidebar_label: 'Jauge'
 description: "Exemple gauge_demo.py de la bibliothèque steami_screen de MicroPython : une jauge en anneau dont la couleur et l'épaisseur suivent la distance mesurée par le capteur."
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Jauge
+# Exemple gauge_demo.py : jauge
 
 Exemple `gauge_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

@@ -39,7 +39,7 @@ lien: '/docs/software/blocs/parcours',
 
 export const etapes = [
 {
-titre: 'Brancher la carte',
+titre: 'Installation',
 texte: 'Chrome ou Edge sur ordinateur, un câble USB de données. Le site installe MicroPython tout seul.',
 lien: '/docs/software/blocs/demarrer/installation',
 },
@@ -50,7 +50,7 @@ lien: '/docs/software/blocs/demarrer/premier-essai',
 },
 {
 titre: 'Premiers programmes',
-texte: 'LED, boutons et son.',
+texte: 'LED, boutons, son, texte et mesure à l’écran : des programmes courts, dans l’ordre.',
 lien: '/docs/software/blocs/apprendre/premiers-programmes',
 },
 ];

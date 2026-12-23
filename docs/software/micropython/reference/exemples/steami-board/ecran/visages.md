@@ -1,6 +1,7 @@
 ---
-title: 'Visages'
+title: 'Exemple face_gallery.py : visages'
 sidebar_position: 12
+sidebar_label: 'Visages'
 description: "Exemple face_gallery.py de la bibliothèque steami_screen de MicroPython : les sept visages intégrés défilent à l'écran, en grand puis en compact."
 ---
 
@@ -8,7 +9,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Visages
+# Exemple face_gallery.py : visages
 
 Exemple `face_gallery.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

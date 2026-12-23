@@ -16,31 +16,47 @@ Faire clignoter une LED est souvent le premier programme écrit sur une carte. I
 
 ## Le programme
 
-La LED bleue s'allume une demi-seconde, s'éteint une demi-seconde, et ainsi de suite.
+La LED s'allume en rouge, puis en vert, puis en bleu, une demi-seconde chaque fois. Le programme écrit aussi la couleur dans la console, puis il recommence.
 
-<Blocs sample="inovmicro/i01-led" alt="La variable delai reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend delai millisecondes, la LED s'éteint et le programme attend encore delai millisecondes." />
+<Blocs sample="io/clignoter-led" alt="Programme en blocs : répéter indéfiniment allumer la LED rouge, écrire Rouge dans la console, attendre 500 millisecondes, éteindre la LED rouge, puis la même chose en vert avec Vert, puis en bleu avec Bleu" />
 
 ![La carte STeaMi V1c vue de face, sa LED allumée en bleu](/img/software/fiches/led-bleue.webp)
 
 ## Comment ça marche
 
-- **La variable `delai`** garde la durée de chaque état, en millisecondes. Elle ne se règle qu'à un endroit.
-- **Répéter tant que vrai** recommence sans fin les blocs qu'il contient, puisque « vrai » ne change jamais.
-- **[LED] allumer la LED**, **attendre**, **[LED] éteindre la LED**, **attendre** : la seconde attente est aussi utile que la première. Sans elle, la LED se rallume trop vite pour que l'œil la voie s'éteindre.
-- **Essayer** et **dans tous les cas** entourent la boucle : si le programme est arrêté, **[LED] éteindre toutes les LED** évite de laisser la LED allumée.
+L'espace de travail contient toujours deux grands blocs, déjà vus au [premier essai](/docs/software/blocs/demarrer/premier-essai) :
+
+- **Au démarrage** contient ce qui se fait une seule fois. Ici, il n'y a rien à préparer.
+- **Répéter indéfiniment** contient ce qui recommence sans fin.
+
+Dans **Répéter indéfiniment**, chaque couleur demande quatre blocs :
+
+- **[LED] allumer la LED** allume la couleur choisie dans son menu.
+- **écrire dans la console** affiche le nom de la couleur sous les blocs.
+- **attendre** laisse le temps de la voir : 500 millisecondes font une demi-seconde.
+- **[LED] éteindre la LED** l'éteint, avant de passer à la suivante. Sans ce bloc, les couleurs se mélangeraient.
 
 ## À essayer
 
-1. Donner à `delai` la valeur 100, puis 2000.
-2. Changer la couleur dans les deux blocs **[LED]** de la boucle.
+1. Mettre 100 dans les trois blocs **attendre**, puis 2000.
+2. Enlever le bloc qui éteint la LED rouge : le rouge reste allumé et se mélange aux deux autres couleurs.
 
 **Défi** : programmer un feu de circulation, avec le vert et le rouge pendant quelques secondes et l'orange pour la transition. L'orange s'approche en allumant le rouge et le vert ensemble.
 
-## Les trois couleurs à la suite
+## Régler la vitesse avec une variable
 
-Ce programme passe du rouge au vert puis au bleu, et écrit la couleur dans la console. Le grand bloc **Répéter indéfiniment** y remplace **répéter tant que vrai** : lui aussi recommence sans fin.
+Pour changer la vitesse, il faut corriger trois nombres. Une **variable** évite cela : c'est une boîte qui porte un nom et garde une valeur. Dans ce deuxième programme, la LED bleue clignote, et la variable `delai` garde la durée de chaque attente. Il suffit de la changer à un seul endroit.
 
-<Blocs sample="io/clignoter-led" alt="Programme en blocs : répéter indéfiniment allumer la LED rouge, écrire Rouge dans la console, attendre 500 millisecondes, éteindre la LED rouge, puis la même chose en vert avec Vert, puis en bleu avec Bleu" />
+<Blocs sample="inovmicro/i01-led" alt="La variable delai reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend delai millisecondes, la LED s'éteint et le programme attend encore delai millisecondes." />
+
+Les mots changent un peu, l'idée reste la même :
+
+- **La variable `delai`** reçoit 500 au début. Les deux blocs **attendre** la lisent.
+- **Répéter tant que vrai** recommence sans fin, comme **Répéter indéfiniment** : « vrai » ne change jamais.
+- **Essayer** contient le programme. **Dans tous les cas** contient ce qu'il faut faire à la fin, même si le programme est arrêté au milieu : **[LED] éteindre toutes les LED**. La LED ne reste donc jamais allumée.
+- La seconde attente est aussi utile que la première : sans elle, la LED se rallume trop vite pour que l'œil la voie s'éteindre.
+
+À essayer : donner à `delai` la valeur 100, puis 2000, et changer la couleur dans les deux blocs **[LED]** de la boucle.
 
 ## Pour comprendre
 
@@ -48,3 +64,5 @@ Ce programme passe du rouge au vert puis au bleu, et écrit la couleur dans la c
 - [Shuji Nakamura](https://fr.wikipedia.org/wiki/Shuji_Nakamura), prix Nobel de physique 2014 : sans sa LED bleue, pas d'ampoule à LED blanche.
 
 _D'après la fiche [Faire clignoter une LED](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i01-led) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Lire les boutons](/docs/software/blocs/apprendre/premiers-programmes/boutons)

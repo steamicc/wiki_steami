@@ -34,3 +34,5 @@ Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre, l'�
 ```
 
 <EssayerExemple id="activites/sound-meter" source="sample" />
+
+**Pour comprendre la mesure** : [Le niveau sonore](/docs/software/arduino/explorer/son/microphone/niveau).

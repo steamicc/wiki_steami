@@ -25,7 +25,7 @@ La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la ca
 
 ## Bus interne (I2C1)
 
-Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la couche `steami` l'ouvrent elles-mêmes, et `Steami.i2c()` renvoie ce même bus : un programme qui crée aussi un driver doit lui passer `Steami.i2c()`, plutôt qu'un second `I2C("I2CINT")`.
+Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la couche `steami` l'ouvrent elles-mêmes, et `Steami.i2c()` renvoie ce même bus : un programme qui crée aussi un pilote doit lui passer `Steami.i2c()`, plutôt qu'un second `I2C("I2CINT")`.
 
 Ce programme affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
 
@@ -70,7 +70,7 @@ Sur la V1a, le pont DAPLink (0x3b) peut ne pas répondre : le bus arrive sur d'a
 </Release>
 </ReleaseTabs>
 
-La page [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus#adresses-i2c) détaille ces composants. Ne rien écrire à l'adresse 0x3b sans passer par les drivers `daplink_bridge`, `daplink_flash` ou `steami_config` : le pont DAPLink garde la zone de configuration de la carte et les fichiers du lecteur **STEAMI**.
+La page [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus#adresses-i2c) détaille ces composants. Ne rien écrire à l'adresse 0x3b sans passer par les pilotes `daplink_bridge`, `daplink_flash` ou `steami_config` : le pont DAPLink garde la zone de configuration de la carte et les fichiers du lecteur **STEAMI**.
 
 ## Bus externe (I2C3) : STEMMA QT et Qwiic
 
@@ -101,7 +101,7 @@ Ce programme cherche les modules branchés sur l'I2C3 :
 
 Brancher le module avant de lancer le programme. Sans module, les lignes ne sont tirées nulle part et le résultat n'a pas de sens : une liste vide, ou des adresses qui n'existent pas.
 
-Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventions](/docs/software/micropython/reference/conventions#initialisation)) : ils marchent aussi sur l'I2C3. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le driver `bme280` du firmware :
+Les pilotes de la bibliothèque prennent le bus en premier paramètre ([conventions](/docs/software/micropython/reference/conventions#initialisation)) : ils marchent aussi sur l'I2C3. Par exemple, un module BME280 STEMMA QT ou Qwiic (Adafruit, SparkFun…), à l'adresse 0x77, se lit avec le pilote `bme280` du firmware :
 
 ```python file=.external/micropython-steami-sample/examples/communication/bme280-externe/main.py
 

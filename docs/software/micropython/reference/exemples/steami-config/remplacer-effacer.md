@@ -1,11 +1,12 @@
 ---
-title: Réécrire ou effacer toute la zone
+title: 'Exemples STEAMI_CONFIG : réécrire ou effacer toute la zone'
 sidebar_position: 4
+sidebar_label: 'Réécrire ou effacer toute la zone'
 ---
 
 import TOCInline from '@theme/TOCInline';
 
-# Réécrire ou effacer toute la zone
+# Exemples STEAMI_CONFIG : réécrire ou effacer toute la zone
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 

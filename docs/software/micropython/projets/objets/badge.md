@@ -33,3 +33,5 @@ Une ligne suffit, à côté de celle qui écrit le nom :
 </details>
 
 **Dossier** : <LienSample id="projets/badge" />.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 ## Bus interne (SPI1) : l'écran
 
-Le SPI1 relie l'écran : SSD1327 sur les V1a et V1b, GC9A01 sur la V1c. `steami.Screen` l'ouvre lui-même et choisit le driver de la release. Ne pas créer `SPI(1)` dans un programme qui affiche : voir le driver [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen).
+Le SPI1 relie l'écran : SSD1327 sur les V1a et V1b, GC9A01 sur la V1c. `steami.Screen` l'ouvre lui-même et choisit le pilote de la release. Ne pas créer `SPI(1)` dans un programme qui affiche : voir le pilote [`steami_screen`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen).
 
 ## Bus externe (SPI2) : P13 à P16
 

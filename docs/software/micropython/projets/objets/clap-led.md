@@ -38,3 +38,5 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 **Dossier** : <LienSample id="activites/clap-led" />.
 
 **En Arduino** : [Interrupteur à claquement](/docs/software/arduino/projets/objets/clap-led).
+
+**Pour comprendre** : [Compter des claquements](/docs/software/micropython/explorer/son/microphone/claquements).

@@ -26,3 +26,5 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 Le programme s'arrête tout seul au bout de 43 secondes. Pour l'arranger à sa façon, changer `CROCHE_DEBUT` ou `ACCELERATION`, en haut du croquis.
 
 **En MicroPython** : [Une mélodie qui accélère](/docs/software/micropython/projets/musique/roi-de-la-montagne).
+
+**Pour comprendre** : [Buzzer](/docs/software/arduino/explorer/son/buzzer).

@@ -30,7 +30,32 @@ Pour savoir si un composant répond à une adresse, un croquis lui envoie un mes
 
 ## Bus interne (I2C1)
 
-Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la bibliothèque STeaMi l'ouvrent elles-mêmes, et `Steami.wire()` renvoie ce même bus : un croquis qui crée aussi un driver doit lui passer `Steami.wire()`. Ne jamais créer un second `TwoWire` sur `I2C_INT_SDA` et `I2C_INT_SCL` (voir [Le bus I²C interne](/docs/software/arduino/demarrer/installation#le-bus-ic-interne)).
+Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la bibliothèque STeaMi l'ouvrent elles-mêmes, et `Steami.wire()` renvoie ce même bus : un croquis qui crée aussi un driver doit lui passer `Steami.wire()`.
+
+### Passer le bus à un pilote {#le-bus-ic-interne}
+
+L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de la carte : il correspond au bus externe.
+
+| Bus     | Objet Arduino                 | Broches                      | Usage                                                           |
+| ------- | ----------------------------- | ---------------------------- | --------------------------------------------------------------- |
+| interne | `Steami.wire()` (dans STeaMi) | `I2C_INT_SDA`, `I2C_INT_SCL` | tous les capteurs, le D-PAD et la jauge de batterie de la carte |
+| externe | `Wire` (créé automatiquement) | `I2C_EXT_SDA`, `I2C_EXT_SCL` | connecteurs I²C externes et connecteur de bord                  |
+
+`Steami.wire()` est déclaré dans `<SteamiBoard.h>`. Un programme qui utilise un capteur interne commence donc ainsi :
+
+```cpp file=.external/arduino-steami-sample/examples/installation/bus-interne/bus-interne.ino
+
+```
+
+<EssayerExemple id="installation/bus-interne" source="sample" />
+
+`Steami.wire()` crée et démarre le bus à son premier appel : le pilote peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque pilote. Les bibliothèques tierces le reçoivent aussi à la place de `Wire` (`&Steami.wire()` pour celles qui attendent un pointeur).
+
+Un programme ne doit pas créer son propre objet `TwoWire` sur le bus interne : deux objets `TwoWire` sur ce bus ne fonctionnent pas ensemble, seul le dernier démarré répond, et les échanges de l'autre échouent sans message d'erreur. Les anciens programmes créaient leur propre objet, `TwoWire internalI2C(I2C_INT_SDA, I2C_INT_SCL);` : le remplacer par `Steami.wire()` (voir [Utiliser ses propres drivers](/docs/software/arduino/explorer/avance/carte/pilotes)).
+
+Si la compilation s'arrête sur un en-tête introuvable, par exemple `SteamiBoard.h: No such file or directory`, ou sur une fonction inconnue, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Installer la bibliothèque STeaMi](/docs/software/arduino/demarrer/installation#installer-la-bibliothèque-steami)).
+
+### Chercher les composants du bus interne
 
 Ce croquis affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
 

@@ -31,6 +31,8 @@ La carte produit des sons avec son buzzer et les mesure avec son microphone. Les
 
 <AccueilCartes cartes={cartes} />
 
+**En faire un projet** : [La mélodie de Tetris](/docs/software/arduino/projets/musique/melodie-tetris), [Sonomètre](/docs/software/arduino/projets/instruments/sound-meter).
+
 ## Voir aussi
 
 - [Musique et sons](../../projets/musique/index.md) : des projets avec le buzzer et le microphone.

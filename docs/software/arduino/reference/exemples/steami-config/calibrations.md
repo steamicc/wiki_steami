@@ -1,12 +1,13 @@
 ---
-title: Calibrer les capteurs
+title: 'Exemples STEAMI_CONFIG : calibrer les capteurs'
 sidebar_position: 3
+sidebar_label: 'Calibrer les capteurs'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import TOCInline from '@theme/TOCInline';
 
-# Calibrer les capteurs
+# Exemples STEAMI_CONFIG : calibrer les capteurs
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
@@ -193,7 +194,7 @@ La fonction `averageLevel()` lit `read()` à chaque fenêtre terminée (`levelRe
 
 La vérification se fait avec le même son : elle montre que le décalage a été enregistré et appliqué, pas que la référence était juste. Un son qui change pendant la mesure, une voix ou un bruit de la pièce entrent dans la moyenne, et donc dans le décalage : refaire alors la calibration.
 
-La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](/docs/software/arduino/explorer/son/microphone/niveau#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
+La classe `SteamiMicrophone` applique cette calibration au démarrage du microphone, pour tous ses objets ; `setOffset()` s'y ajoute, en mémoire seulement (voir [Le décalage et la calibration](/docs/software/arduino/explorer/son/microphone/reglages#le-décalage-et-la-calibration)). La bibliothèque MicroPython lit la même clé, sous la même forme : sur la même carte, une calibration enregistrée ici est aussi appliquée à ses programmes, et inversement.
 
 <EssayerExemple
   id="STEAMI_CONFIG/calibrate_microphone"

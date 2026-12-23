@@ -1,6 +1,7 @@
 ---
 title: Menu
 sidebar_position: 4
+description: 'Afficher une liste et y choisir une ligne avec les boutons.'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

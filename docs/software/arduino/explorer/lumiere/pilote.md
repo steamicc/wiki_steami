@@ -14,7 +14,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-Composant APDS-9960. Driver : bibliothèque STeaMi.
+Composant APDS-9960. Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/lumiere/driver-apds9960/driver-apds9960.ino
 

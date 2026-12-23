@@ -36,3 +36,5 @@ Partir d'une grille vide, puis y poser les cinq cellules. Ajouter 6 les éloigne
 </details>
 
 **Dossier** : <LienSample id="projets/jeu-de-la-vie" />.
+
+**Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

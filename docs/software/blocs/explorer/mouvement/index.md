@@ -49,6 +49,8 @@ Le capteur ISM330DL réunit un accéléromètre et un gyroscope : il mesure les 
 
 Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote ISM330DL donne accès à ce qu'elle ne propose pas, comme les plages de mesure. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote ISM330DL](/docs/software/micropython/explorer/mouvement/pilote).
 
+**En faire un projet** : [Une alarme de mouvement](/docs/software/blocs/projets/objets/alarme-mouvement).
+
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/mouvement) et [en Arduino](/docs/software/arduino/explorer/mouvement).

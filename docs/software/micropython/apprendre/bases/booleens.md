@@ -40,3 +40,5 @@ Ajouter deux lignes juste avant `if allumee:` :
 </details>
 
 **Dossier** : <LienSample id="bases/booleens" />.
+
+**La suite** : [Le hasard](/docs/software/micropython/apprendre/bases/hasard)

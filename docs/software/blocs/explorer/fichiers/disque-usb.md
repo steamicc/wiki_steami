@@ -1,6 +1,7 @@
 ---
 title: Fichier du disque USB
 sidebar_position: 2
+description: "Écrire des mesures dans un fichier et l'ouvrir sur l'ordinateur."
 ---
 
 # Fichier du disque USB

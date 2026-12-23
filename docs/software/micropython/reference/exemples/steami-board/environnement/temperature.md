@@ -1,12 +1,13 @@
 ---
-title: Température
+title: 'Exemple temperature.py : température'
 sidebar_position: 1
+sidebar_label: 'Température'
 description: 'Exemple temperature.py de la couche steami de MicroPython : afficher la température de la carte, quel que soit le capteur qui la mesure.'
 ---
 
 <!-- cspell:ignore celsius -->
 
-# Température
+# Exemple temperature.py : température
 
 Exemple `temperature.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

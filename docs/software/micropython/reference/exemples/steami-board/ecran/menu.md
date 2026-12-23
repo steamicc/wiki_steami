@@ -1,12 +1,13 @@
 ---
-title: 'Menu'
+title: 'Exemple ddap_menu.py : menu'
 sidebar_position: 9
+sidebar_label: 'Menu'
 description: "Exemple ddap_menu.py de la bibliothèque steami_screen de MicroPython : un menu dont les boutons UP et DOWN du D-PAD déplacent la sélection, lus directement sur l'extenseur MCP23009E."
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Menu
+# Exemple ddap_menu.py : menu
 
 Exemple `ddap_menu.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

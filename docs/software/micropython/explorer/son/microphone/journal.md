@@ -1,6 +1,6 @@
 ---
 title: Enregistrer le niveau sonore
-sidebar_position: 5
+sidebar_position: 7
 description: "Le bruit d'une salle, une ligne toutes les 10 secondes dans un fichier."
 ---
 
@@ -9,6 +9,8 @@ description: "Le bruit d'une salle, une ligne toutes les 10 secondes dans un fic
 # Enregistrer le niveau sonore
 
 Ce programme mesure le bruit d'une salle et en garde une ligne toutes les 10 secondes. Il **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage. Le bouton **Essayer sur la carte** demande d'abord une confirmation.
+
+**Matériel** : la carte seule.
 
 **Ce qu'on observe** : la console écrit le nom du fichier, par exemple `Fichier : SOUND.CSV`, puis `Journal du niveau sonore toutes les 10 s.` Ensuite, toutes les 10 secondes, la LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, sous la forme `secondes,niveau moyen,niveau le plus fort,plus fort échantillon`. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Bouton A tenu : effacement du fichier...`.
 
@@ -33,6 +35,8 @@ Le programme démarre ensuite le microphone avec une fenêtre d'une seconde, et 
 - `max_db_spl` : le niveau de la fenêtre d'une seconde la plus forte de la période ;
 - `peak` : le plus fort échantillon de la période, de 0 à 32 768 ; vers 32 767, le signal sature.
 
-Pour convertir ces valeurs efficaces en dB SPL, `en_db_spl()` passe par `rms_to_dbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage du driver. Les niveaux sont des estimations non étalonnées (voir [Le driver en bref](/docs/software/micropython/reference/exemples/imp34dt05#le-driver-en-bref)).
+Pour convertir ces valeurs efficaces en dB SPL, `en_db_spl()` passe par `rms_to_dbfs()`, puis ajoute l'écart entre les dB SPL et les dBFS de la dernière fenêtre : cet écart ne dépend que du volume et du décalage du pilote. Les niveaux sont des estimations non étalonnées (voir [Le pilote en bref](/docs/software/micropython/reference/exemples/imp34dt05#le-driver-en-bref)).
 
 `write_line()` ajoute la ligne à la fin du fichier ; d'après le commentaire de l'exemple, l'écriture prend environ 6 ms par octet, pendant lesquelles le microphone continue de mesurer. Si l'écriture échoue, par exemple parce que la flash est pleine, la console écrit `Écriture impossible (flash pleine ?).` Le programme ne s'arrête pas de lui-même : après **Arrêter**, les lignes déjà écrites restent dans le fichier, et la période en cours, pas encore écrite, est perdue.
+
+**Voir aussi** : [Le niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau).

@@ -1,6 +1,7 @@
 ---
 title: Pads
 sidebar_position: 3
+description: 'Réagir quand un doigt touche un pad de la carte.'
 ---
 
 <!-- cspell:ignore pullup -->
@@ -32,9 +33,9 @@ Ce programme de la bibliothèque allume une LED branchée sur P28 tant que P24 e
 
 Si l'expandeur ne répond pas, le programme s'arrête avec un message. Sans câblage, il affiche `P24 open: LED off` et attend. Le pad repasse à 1 à la fin (`finally`), ce qui éteint la LED.
 
-## Les pads avec le driver `mcp23009e`
+## Les pads avec le pilote `mcp23009e` {#les-pads-avec-le-driver-mcp23009e}
 
-Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s'utilise comme `machine.Pin`, sur l'expandeur partagé `Steami.mcp23009e()`. L'exemple `pads_pins` du driver allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage :
+Le pilote `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s'utilise comme `machine.Pin`, sur l'expandeur partagé `Steami.mcp23009e()`. L'exemple `pads_pins` du pilote allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage :
 
 ```python file=.external/micropython-steami-lib/lib/mcp23009e/examples/pads_pins.py
 
@@ -42,4 +43,4 @@ Le driver `mcp23009e` pilote les mêmes pads avec sa classe `MCP23009Pin`, qui s
 
 Si l'expandeur ne répond pas, le programme affiche `No MCP23009E expander` et s'arrête. Le pad P28 repasse à 1 à la fin (`finally`), ce qui éteint la LED.
 
-En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage. Le driver donne aussi les interruptions de l'expandeur (voir [Réagir au D-PAD avec des fonctions](/docs/software/micropython/explorer/led-boutons/boutons/dpad)).
+En entrée, `MCP23009Pin.PULL_UP` active la résistance de tirage. Le pilote donne aussi les interruptions de l'expandeur (voir [Réagir au D-PAD avec des fonctions](/docs/software/micropython/explorer/led-boutons/boutons/dpad)).

@@ -1,6 +1,7 @@
 ---
 title: Les formes
 sidebar_position: 1
+description: "Dessiner des lignes, des cercles et des rectangles sur l'écran."
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';

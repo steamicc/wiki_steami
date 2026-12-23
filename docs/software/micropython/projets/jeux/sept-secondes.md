@@ -47,3 +47,5 @@ Puis afficher la moyenne à la place de « A : rejouer » :
 </details>
 
 **Dossier** : <LienSample id="projets/sept-secondes" />.
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

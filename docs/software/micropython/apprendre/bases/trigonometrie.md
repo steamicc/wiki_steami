@@ -1,6 +1,6 @@
 ---
 title: Cosinus et sinus
-sidebar_position: 17
+sidebar_position: 19
 description: 'Faire tourner une aiguille.'
 ---
 
@@ -39,3 +39,5 @@ Il faut aussi laisser à la petite aiguille le temps de faire un tour complet, d
 </details>
 
 **Dossier** : <LienSample id="bases/trigonometrie" />.
+
+**La suite** : [Mesurer avec les capteurs](/docs/software/micropython/apprendre/mesurer)

@@ -33,3 +33,5 @@ Une heure compte 3 600 secondes et un kilomètre 1 000 mètres : il faut multipl
 </details>
 
 **Dossier** : <LienSample id="projets/vitesse" />.
+
+**Pour comprendre** : [Mesurer la distance](/docs/software/micropython/explorer/distance/mesurer).

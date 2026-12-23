@@ -2,6 +2,7 @@
 title: Conventions de l'API des pilotes
 sidebar_label: Conventions de l'API des pilotes
 sidebar_position: 4
+description: 'Retrouver les règles de nommage communes à tous les pilotes.'
 ---
 
 # Conventions de l'API des pilotes Arduino
@@ -10,9 +11,9 @@ Les pilotes de [arduino-steami-lib](https://github.com/steamicc/arduino-steami-l
 
 Chaque pilote est une classe `Steami<Composant>` déclarée dans l'en-tête du même nom : `SteamiWsenHids` dans `<SteamiWsenHids.h>`, `SteamiBME280` dans `<SteamiBME280.h>`… Le préfixe `Steami` évite les conflits avec les bibliothèques du gestionnaire qui portent le nom du composant (BME280, VL53L1X…).
 
-Les exemples de la bibliothèque, sauf l'exemple BleRssiProximity, incluent en plus `<STeaMi.h>`, juste avant leur premier `#include <Steami…h>` : `<STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui suivent nomment les classes et les pilotes que l'exemple utilise (voir [Les pilotes des composants](../demarrer/installation.md#les-drivers-des-composants)).
+Les exemples de la bibliothèque, sauf l'exemple BleRssiProximity, incluent en plus `<STeaMi.h>`, juste avant leur premier `#include <Steami…h>` : `<STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui suivent nomment les classes et les pilotes que l'exemple utilise (voir [Les pilotes des composants](./pilotes.md#les-drivers-des-composants)).
 
-Les exemples passent aux pilotes le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](../demarrer/installation.md#le-bus-ic-interne)) :
+Les exemples passent aux pilotes le bus I²C interne de la carte, `Steami.wire()` (voir [Le bus I²C interne](../explorer/broches/i2c/index.md#le-bus-ic-interne)) :
 
 ```cpp
 #include <SteamiBoard.h>  // déclare Steami.wire()

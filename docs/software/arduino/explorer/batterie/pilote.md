@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis lit la jauge directement avec `SteamiBQ27441`, sans passer par `SteamiBattery`, et écrit la charge et la tension toutes les 2 secondes.
 
-Composant BQ27441, présent sur toutes les releases. Driver : bibliothèque STeaMi.
+Composant BQ27441, présent sur toutes les releases. Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/batterie/driver-bq27441/driver-bq27441.ino
 

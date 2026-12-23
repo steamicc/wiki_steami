@@ -1,6 +1,7 @@
 ---
-title: 'Montre'
+title: 'Exemple ScreenWatch : montre'
 sidebar_position: 11
+sidebar_label: 'Montre'
 description: "Exemple ScreenWatch de la bibliothèque STeaMi : dessiner une montre à aiguilles dont l'heure part d'une valeur écrite dans le programme."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Montre
+# Exemple ScreenWatch : montre
 
 Exemple **ScreenWatch** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

@@ -60,3 +60,14 @@ export function cibles(cheminCourant, ancre, donnees) {
   });
   return jumelles ? resultat : null;
 }
+
+const DANS_LE_TITRE = { micropython: 'en MicroPython', arduino: 'en Arduino', blocs: 'en blocs' };
+
+/** Titre d'onglet d'une page : le langage est ajouté, sauf s'il y est déjà. */
+export function titreAvecLangage(titre, chemin) {
+  const langage = langageDe(chemin);
+  if (!langage || !titre) return titre;
+  const nom = LANGAGES.find((l) => l.id === langage).libelle;
+  if (titre.toLowerCase().includes(nom.toLowerCase())) return titre;
+  return `${titre} ${DANS_LE_TITRE[langage]}`;
+}

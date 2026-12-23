@@ -1,6 +1,6 @@
 ---
 title: Et, ou, non
-sidebar_position: 6
+sidebar_position: 5
 description: 'Combiner deux boutons.'
 ---
 
@@ -44,3 +44,5 @@ Ajouter une branche à la fin :
 </details>
 
 **Dossier** : <LienSample id="bases/et-ou-non" />.
+
+**La suite** : [La boucle for](/docs/software/micropython/apprendre/bases/boucle-for)

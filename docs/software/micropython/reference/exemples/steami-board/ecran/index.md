@@ -1,13 +1,14 @@
 ---
-title: 'Écran'
+title: 'Exemples de la couche steami : écran'
 sidebar_position: 7
+sidebar_label: 'Écran'
 ---
 
 import DocCardList from '@theme/DocCardList';
 import TOCInline from '@theme/TOCInline';
 import micropython from '@site/micropython.json';
 
-# Écran
+# Exemples de la couche steami : écran
 
 Les exemples de ce groupe montrent l'écran rond : formes, texte et widgets, avec les classes `Screen`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../../un-programme/index.md)). Les mêmes exemples [en Arduino](../../../../../arduino/reference/exemples/steami-board/ecran/index.md).
 

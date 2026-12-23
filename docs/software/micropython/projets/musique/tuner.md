@@ -40,3 +40,5 @@ Siffler, chanter ou jouer une note près de la carte : l'écran donne son nom et
 **Dossier** : <LienSample id="activites/tuner" />.
 
 **En Arduino** : [Accordeur](/docs/software/arduino/projets/musique/tuner).
+
+**Pour comprendre** : [La fréquence dominante](/docs/software/micropython/explorer/son/microphone/frequence).

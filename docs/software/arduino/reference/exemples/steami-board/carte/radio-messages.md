@@ -1,12 +1,13 @@
 ---
-title: 'Messages radio'
+title: 'Exemple RadioMessages : messages radio'
 sidebar_position: 3.5
+sidebar_label: 'Messages radio'
 description: 'Exemple RadioMessages de la bibliothèque STeaMi pour Arduino : envoyer et recevoir des messages en Bluetooth entre cartes.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-# Messages radio
+# Exemple RadioMessages : messages radio
 
 Exemple **RadioMessages** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

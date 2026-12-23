@@ -62,6 +62,8 @@ Le microphone prend environ 6 900 octets de mémoire vive, et l'image de l'écra
 
 Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote IMP34DT05 donne accès à ce qu'elle ne propose pas, comme les échantillons perdus et le niveau en valeur efficace. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote IMP34DT05](/docs/software/micropython/explorer/son/microphone/pilote).
 
+**En faire un projet** : [Sonomètre](/docs/software/blocs/projets/instruments/sound-meter), [Accordeur](/docs/software/blocs/projets/musique/tuner), [Interrupteur à claquement](/docs/software/blocs/projets/objets/clap-led).
+
 ## Voir aussi
 
 - La même page [en MicroPython](/docs/software/micropython/explorer/son/microphone) et [en Arduino](/docs/software/arduino/explorer/son/microphone).

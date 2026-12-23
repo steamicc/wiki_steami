@@ -52,5 +52,6 @@ Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle m
 - [Thérémine](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine) : l'histoire de l'instrument et de son inventeur.
 - [Clara Rockmore](https://fr.wikipedia.org/wiki/Clara_Rockmore) : la grande virtuose du thérémine.
 - [Caméra temps de vol](https://fr.wikipedia.org/wiki/Cam%C3%A9ra_temps_de_vol) : mesurer une distance avec la lumière.
+- [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer) : le capteur de la carte et son programme le plus court.
 
 _D'après la fiche [Fabriquer un thérémine](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i08-theremine) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

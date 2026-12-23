@@ -1,12 +1,13 @@
 ---
-title: 'Gyroscope'
+title: 'Exemple gyroscope.py : gyroscope'
 sidebar_position: 4
+sidebar_label: 'Gyroscope'
 description: 'Exemple gyroscope.py de la couche steami de MicroPython : lire la vitesse de rotation de la carte autour des trois axes.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Gyroscope
+# Exemple gyroscope.py : gyroscope
 
 Exemple `gyroscope.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

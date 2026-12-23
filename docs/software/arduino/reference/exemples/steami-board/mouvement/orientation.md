@@ -1,6 +1,7 @@
 ---
-title: 'Orientation'
+title: 'Exemple Orientation : orientation'
 sidebar_position: 2
+sidebar_label: 'Orientation'
 description: "Exemple Orientation de la bibliothèque Arduino STeaMi : écrire la face ou le bord de la carte tourné vers le sol chaque fois que l'orientation change."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Orientation
+# Exemple Orientation : orientation
 
 Exemple **Orientation** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

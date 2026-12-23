@@ -33,6 +33,18 @@ La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-l
 
 La LED RGB, les boutons A, B et MENU, les pads et la radio Bluetooth entre cartes n'ont pas de pilote de composant : ils passent par les classes `SteamiLed`, `SteamiButtons`, `SteamiPad` et `SteamiRadio` de `steami_board`. La LED Bluetooth, le buzzer et le port série USB s'utilisent avec les fonctions Arduino standard : `digitalWrite()`, `tone()` et `Serial`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
 
+## Inclure un pilote {#les-drivers-des-composants}
+
+L'en-tête à inclure porte le nom de la classe : la classe `SteamiISM330DL` est dans `<SteamiISM330DL.h>`. Tous les pilotes viennent de la bibliothèque STeaMi. Seul le Bluetooth demande une autre bibliothèque, STM32duinoBLE, avec `<STM32duinoBLE.h>`.
+
+Un programme peut inclure seulement les pilotes dont il a besoin. **Croquis → Inclure une bibliothèque → STeaMi** ajoute `#include <STeaMi.h>`, qui inclut tous les pilotes d'un coup.
+
+Les exemples font les deux, sauf cinq exemples BLE qui n'utilisent que STM32duinoBLE : `#include <STeaMi.h>` charge toute la bibliothèque, et les `#include <Steami…h>` qui le suivent nomment les classes et les pilotes que l'exemple utilise. Chaque en-tête n'est lu qu'une fois, même inclus deux fois : ce doublon ne provoque pas d'erreur.
+
+Dans l'Arduino IDE, les exemples sont rangés par composant dans **Fichier → Exemples → STeaMi** : par exemple **STeaMi → LIS2MDL → MagnetCompass**, ou **STeaMi → BLE → BleBeacon** pour le Bluetooth.
+
+La plupart des pilotes reçoivent le bus I²C de la carte, `Steami.wire()` : voir [Bus interne](../explorer/broches/i2c/index.md#bus-interne-i2c1).
+
 ## Conventions de l'API des pilotes {#conventions-api-des-drivers}
 
 Les pilotes reprennent les [conventions de la bibliothèque MicroPython](../../micropython/reference/conventions.md), avec les noms usuels en C++. Elles ne sont pas encore appliquées partout : la page [Conventions de l'API](./conventions.md) indique les pilotes qui suivent chacune.

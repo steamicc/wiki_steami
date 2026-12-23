@@ -1,6 +1,7 @@
 ---
 title: Plusieurs tâches à la fois avec millis()
 sidebar_position: 7
+description: 'Mener plusieurs tâches en même temps dans un programme.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';

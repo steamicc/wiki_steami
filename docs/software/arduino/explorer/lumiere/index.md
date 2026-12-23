@@ -2,6 +2,7 @@
 title: Lumière, couleur et gestes
 sidebar_label: Lumière, couleur et gestes
 sidebar_position: 7
+description: 'Mesurer la lumière, reconnaître une couleur ou un geste, sur la V1a et la V1b.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';

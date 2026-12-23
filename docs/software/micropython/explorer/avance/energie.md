@@ -1,6 +1,7 @@
 ---
 title: Économie d'énergie
 sidebar_position: 4
+description: 'Mettre la carte en veille pour économiser la batterie.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -23,7 +24,7 @@ Le firmware offre trois niveaux d'attente, du plus léger au plus profond :
 
 Sans argument, `lightsleep()` et `deepsleep()` n'ont pas de délai : sans autre réglage de l'horloge RTC, seule une interruption de broche réveille `lightsleep()`, et seul le bouton Reset réveille `deepsleep()`.
 
-Seul le microcontrôleur STM32WB55 s'endort : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `power_off()` des drivers de capteurs (voir les [conventions des drivers](../../reference/conventions.md)). Le wiki ne donne pas de consommation mesurée dans ces modes.
+Seul le microcontrôleur STM32WB55 s'endort : l'écran, les capteurs et le DAPLink restent alimentés. Pour économiser vraiment, éteindre aussi ce qui peut l'être, par exemple avec la méthode `power_off()` des pilotes de capteurs (voir les [conventions des pilotes](../../reference/conventions.md)). Le wiki ne donne pas de consommation mesurée dans ces modes.
 
 ## `idle` : attendre sans travailler
 
@@ -71,7 +72,7 @@ print("Réveil par", "le bouton Menu" if reveil[0] else "la fin du délai")
 print("Durée de la veille : {:.1f} s".format(secondes(apres) - secondes(avant)))
 ```
 
-L'exemple [sleep_on_button.py](../../reference/exemples/mcp23009e.md#sleep_on_button) du driver mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
+L'exemple [sleep_on_button.py](../../reference/exemples/mcp23009e.md#sleep_on_button) du pilote mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
 
 ## `deepsleep` : veille profonde
 

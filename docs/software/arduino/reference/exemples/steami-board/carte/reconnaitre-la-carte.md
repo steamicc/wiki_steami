@@ -1,6 +1,7 @@
 ---
-title: 'Reconnaître la carte'
+title: 'Exemple BoardInfo : reconnaître la carte'
 sidebar_position: 1
+sidebar_label: 'Reconnaître la carte'
 description: "Exemple BoardInfo de la bibliothèque STeaMi pour Arduino : afficher la release reconnue, l'état de chaque composant I²C et celui de l'écran."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Reconnaître la carte
+# Exemple BoardInfo : reconnaître la carte
 
 Exemple **BoardInfo** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

@@ -1,12 +1,13 @@
 ---
-title: Anneau de LED
+title: "L'anneau de LED Jacdac"
+sidebar_label: Anneau de LED
 sidebar_position: 2
 description: 'Le module Jacdac RGB Ring sur la carte STeaMi en MicroPython : couleurs, pixels, luminosité.'
 ---
 
 <!-- cspell:ignore Jacdac jacdac KittenBot -->
 
-# Anneau de LED
+# L'anneau de LED Jacdac
 
 :::info Bibliothèque installée par le bouton
 

@@ -48,19 +48,7 @@ L'arbitre dit « Top ! ». Le premier qui appuie allume sa LED : rouge pour le b
 
 **Défi** : compter les tours gagnés par chaque joueur et écrire le score dans le moniteur série.
 
-## Par les broches
-
-Sans la bibliothèque, chaque bouton est une broche d'entrée. Ce croquis allume la LED en rouge avec A, en vert avec B et en bleu avec MENU, tant que le bouton est appuyé.
-
-Un bouton appuyé relie sa broche à la masse : la lecture donne `LOW`. Il faut donc activer la résistance de tirage interne avec `INPUT_PULLUP`, sinon la broche « flotte » quand le bouton est relâché.
-
-```cpp file=.external/arduino-steami-sample/examples/io/lire-boutons/lire-boutons.ino
-
-```
-
-<EssayerExemple id="io/lire-boutons" source="sample" />
-
-La page [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons) présente les sept boutons de la carte, avec les quatre directions.
+<a id="par-les-broches"></a>La page [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons) présente les sept boutons de la carte, avec les quatre directions. Pour les lire sans la bibliothèque, voir [Sans les classes de la bibliothèque](/docs/software/arduino/explorer/led-boutons/boutons/pilote).
 
 ## Pour comprendre
 
@@ -68,3 +56,5 @@ La page [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons) 
 - [Automate fini](https://fr.wikipedia.org/wiki/Automate_fini) : un programme qui passe d'un état à l'autre, comme ici « tour libre » et « tour gagné ». Les ascenseurs et les distributeurs fonctionnent ainsi.
 
 _D'après la fiche [Utiliser des boutons-poussoirs](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i03-boutons) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Jouer un son](/docs/software/arduino/apprendre/premiers-programmes/son)

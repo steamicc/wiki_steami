@@ -1,6 +1,7 @@
 ---
-title: 'Chute libre'
+title: 'Exemple FreeFall : chute libre'
 sidebar_position: 3
+sidebar_label: 'Chute libre'
 description: 'Exemple FreeFall de la bibliothèque Arduino STeaMi : détecter une chute libre de la carte, la signaler par un bip et compter les chutes.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Chute libre
+# Exemple FreeFall : chute libre
 
 Exemple **FreeFall** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

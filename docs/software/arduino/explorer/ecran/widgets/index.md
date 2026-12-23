@@ -1,6 +1,7 @@
 ---
 title: Widgets
 sidebar_position: 2
+description: 'Afficher une valeur, une jauge ou une courbe sans calculer de coordonnées.'
 ---
 
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
@@ -53,7 +54,7 @@ Les exemples [ScreenTemperature](../../../reference/exemples/steami-board/ecran/
 
 - [Titre, valeur et barre](./titre-valeur-barre.md)
 - [Jauge](./jauge.md)
-- [Graphe et historique](./graphe.md)
+- [Graphe](./graphe.md)
 - [Menu](./menu.md)
 - [Boussole](./boussole.md)
 - [Montre](./montre.md)

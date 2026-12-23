@@ -25,3 +25,5 @@ Le programme ne vérifie pas que le joueur attend la LED : un appui pendant l'at
 **En MicroPython** : [Le chronomètre de réaction](/docs/software/micropython/projets/jeux/reaction-timer) donne le départ dans la console, compte les faux départs et s'arrête après cinq manches.
 
 <EssayerExemple id="mcp23009e/reaction-timer" source="sample" />
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

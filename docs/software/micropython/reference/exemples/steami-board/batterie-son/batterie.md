@@ -1,12 +1,13 @@
 ---
-title: 'Batterie'
+title: 'Exemple battery.py : batterie'
 sidebar_position: 1
+sidebar_label: 'Batterie'
 description: 'Exemple battery.py de la couche steami de MicroPython : lire la charge, la tension, le courant, la santé et le temps restant de la batterie.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Batterie
+# Exemple battery.py : batterie
 
 Exemple `battery.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

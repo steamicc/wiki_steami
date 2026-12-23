@@ -2,6 +2,7 @@
 title: Mémoire, timers et veille
 sidebar_position: 12
 sidebar_label: Aller plus loin
+description: 'Trouver quoi faire quand un programme grossit : mémoire, timers, veille, plusieurs tâches.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -39,7 +40,7 @@ Sans objet en Arduino, où tout le croquis est déjà compilé en code machine ;
 
 ## Horloge temps réel (RTC)
 
-L'horloge temps réel n'est pas dans le cœur : compter l'heure avec `millis()`. Voir [Horloge temps réel (RTC)](./rtc.md).
+L'horloge temps réel du microcontrôleur n'est pas dans le cœur STM32duino : elle vient de la bibliothèque STM32RTC, qui ne fait pas partie des outils de la carte. Pour donner l'heure, un croquis part d'une heure écrite à la main et compte le temps avec `millis()` : l'heure repart de cette valeur à chaque démarrage. C'est ce que fait la montre de la page [Montre](/docs/software/arduino/explorer/ecran/widgets/montre).
 
 ## Chien de garde (watchdog)
 

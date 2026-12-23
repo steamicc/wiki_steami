@@ -1,6 +1,7 @@
 ---
 title: Batterie
 sidebar_position: 8
+description: 'Lire la charge de la batterie et suivre sa décharge.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -58,6 +59,8 @@ ancres: ['avec-le-pilote-bq27441'],
 La jauge BQ27441 mesure la batterie branchée sur la carte : sa charge, sa tension, son courant et son usure. Elle est alimentée par la batterie : sans batterie, quand la carte vit sur l'USB seul, elle ne répond pas. Le même programme marche sur les trois releases.
 
 <AccueilCartes cartes={cartes} />
+
+**En faire un projet** : [Le Tamagotchi de la batterie](/docs/software/micropython/projets/objets/tamagotchi).
 
 ## Voir aussi
 

@@ -63,7 +63,7 @@ titre: "Une jauge d'humidité",
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-jauge-v1c.webp',
 alt: "L'écran rond affiche une jauge d'humidité graduée de 0 à 100, à 25,1 %",
-lien: '/docs/software/micropython/explorer/ecran/widgets/jauge',
+lien: '/docs/software/blocs/explorer/ecran/widgets/jauge',
 },
 {
 titre: 'Une boussole',
@@ -77,14 +77,14 @@ titre: 'Un graphe en direct',
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-graphe-v1c.webp',
 alt: "L'écran rond affiche le titre Pression, la dernière valeur et la courbe des mesures",
-lien: '/docs/software/micropython/explorer/ecran/widgets/graphe',
+lien: '/docs/software/blocs/explorer/ecran/widgets/graphe',
 },
 {
 titre: 'Des visages',
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-face-gallery-v1c.webp',
 alt: "L'écran rond affiche un visage souriant en gros pixels",
-lien: '/docs/software/micropython/explorer/ecran/widgets/visages',
+lien: '/docs/software/blocs/explorer/ecran/widgets/visages',
 },
 ];
 
@@ -203,10 +203,14 @@ Les autres problèmes, classés par symptôme, sont dans la page [Dépannage](./
 
 ## Et ensuite ? {#et-ensuite}
 
-Une fois le premier programme lancé, voici quelques pistes pour continuer à explorer la carte :
+Le premier programme tourne ? La suite s'apprend dans l'ordre, en programmes courts : la LED, les boutons, le son, l'écran, puis les capteurs et les premiers montages.
+
+- **Continuer en blocs** : [Apprendre](./software/blocs/apprendre/index.md)
+- **Continuer en MicroPython** : [Apprendre](./software/micropython/apprendre/index.md), avec les bases de Python
+- **Continuer en Arduino** : [Apprendre](./software/arduino/apprendre/index.md)
+
+Pour essayer autre chose tout de suite, choisir une photo :
 
 <AccueilGalerie photos={photosSuite} />
 
-- [Programmation](./software/index.md) : retrouver tous les guides par capteur, écran, boutons et Bluetooth.
-- [Des blocs au code](./software/blocs/explorer/avance/index.md) : comprendre comment passer des blocs Vittascience au MicroPython.
-- [Réaliser un projet](./software/micropython/projets/index.md) et [fiches pédagogiques du Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : expériences ExAO, jeux, sonomètre, robot et communication sans fil.
+La page [Programmation](./software/index.md) présente tout le reste : une page par composant, des projets et des parcours sur plusieurs séances. Pour préparer une séance, voir [Pour la classe](./software/pour-la-classe/index.md).

@@ -16,7 +16,7 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../../demarrer/installation.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Protocole I2C](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
+Le programme Arduino tourne sur le microcontrôleur principal, le STM32WB55, qui n'est pas relié à cette mémoire : elle est branchée au STM32F103. Le programme ne touche donc jamais la mémoire lui-même. Il envoie des commandes au DAPLink par le [bus I²C interne](../../explorer/broches/i2c/index.md#le-bus-ic-interne) de la carte, à l'adresse `0x3B` (ajouter des octets à la fin du fichier, lire un bloc du fichier…), et c'est le DAPLink qui lit ou écrit la flash. Le protocole et ses commandes sont décrits sur la page [Protocole I2C](/docs/software/reference/daplink/protocole-i2c), la mémoire sur la page [Flash W25Q64](/docs/hardware/main-components/w25q64).
 
 Les trois révisions relient le STM32F103 au [bus I²C interne](/docs/hardware/pin-mapping/internal-bus#bus-i2c-interne-i2c1). Le croquis `data_logger` a été essayé sur V1c. Les essais sur V1a et V1b restent à faire. La relecture du fichier par le programme demande toutefois un firmware DAPLink récent (voir [data_logger](#data_logger)).
 
@@ -24,7 +24,7 @@ Ces exemples sont ceux de la bibliothèque STeaMi, dans **Fichier → Exemples �
 
 [flash_info](#flash_info) ne fait que lire : il affiche ce que le DAPLink dit du fichier. Deux exemples **ajoutent des lignes** au fichier sans effacer les précédentes : [data_logger](#data_logger), qui enregistre une mesure toutes les 10 secondes, et [read_back](#read_back), qui ajoute chaque ligne envoyée par le moniteur série et la relit pour la vérifier. [write_csv](#write_csv) **renomme le fichier et l'efface à chaque démarrage** avant d'y écrire quatre lignes fixes, dans **DATA.CSV**. Le dernier, [gated_clear_flash](#gated_clear_flash), **efface le fichier**, mais seulement après l'envoi du mot `ERASE`.
 
-## Le driver en bref
+## Le pilote en bref {#le-driver-en-bref}
 
 Le fichier se pilote avec deux classes de la bibliothèque STeaMi, l'une posée sur l'autre :
 
@@ -80,7 +80,7 @@ Les autres messages possibles :
 
 **Comment ça marche** : tout se passe dans `setup()`, et `loop()` est vide. Le programme prévoit d'attendre la console série 2 secondes au plus (voir [bridge_info](./daplink-bridge.md#bridge_info)), puis `flash.begin()` vérifie que le DAPLink répond. En cas d'échec, `bridge.deviceId()` relit l'identifiant pour l'afficher. La fonction `printHex()` de l'exemple écrit un octet en hexadécimal sur deux chiffres, précédé de `0x`.
 
-`bridge.busy()` donne la ligne `Busy:`. `bridge.readError()` lit le registre d'erreur, ce qui le remet à 0 : pour chaque bit à 1, le programme ajoute `bad-parameter` (bit 0), `bad-filename` (bit 1, nom refusé), `file-full` (bit 2, fichier plein) ou `command-failed` (bit 7). Le firmware efface ce bit 7 à chaque nouvelle commande, lectures de registre comprises : la ligne affiche donc en général `0x00`. `bridge.hasConfigZone()` fait le test décrit dans [Le driver en bref](#le-driver-en-bref) : il lit au plus le registre d'état et le premier secteur du fichier, et n'envoie aucune commande de configuration. `getFilename()` donne le nom. La capacité est la constante `DAPLINK_FLASH_FILE_SIZE` du driver, et non une valeur lue sur la carte.
+`bridge.busy()` donne la ligne `Busy:`. `bridge.readError()` lit le registre d'erreur, ce qui le remet à 0 : pour chaque bit à 1, le programme ajoute `bad-parameter` (bit 0), `bad-filename` (bit 1, nom refusé), `file-full` (bit 2, fichier plein) ou `command-failed` (bit 7). Le firmware efface ce bit 7 à chaque nouvelle commande, lectures de registre comprises : la ligne affiche donc en général `0x00`. `bridge.hasConfigZone()` fait le test décrit dans [Le pilote en bref](#le-driver-en-bref) : il lit au plus le registre d'état et le premier secteur du fichier, et n'envoie aucune commande de configuration. `getFilename()` donne le nom. La capacité est la constante `DAPLINK_FLASH_FILE_SIZE` du driver, et non une valeur lue sur la carte.
 
 La fonction `scanFileLength()` de l'exemple lit ensuite les secteurs un par un avec `readSector()` et compte les octets jusqu'au premier `0xFF`, la fin du fichier. Chaque lecture prend environ 0,2 seconde : parcourir une mémoire pleine demanderait près de deux heures, d'où la limite de `SCAN_SECTORS` secteurs (40). Pour mesurer plus loin, augmenter cette constante. Le programme ne fait que lire : rien n'est écrit dans la flash externe ni dans la zone de configuration.
 

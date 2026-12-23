@@ -34,3 +34,5 @@ Quand une voisine brille, la carte avance ou recule un peu son propre éclat, de
 </details>
 
 **Dossier** : <LienSample id="projets/lucioles" />.
+
+**Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

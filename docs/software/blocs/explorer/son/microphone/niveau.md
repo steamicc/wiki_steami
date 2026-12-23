@@ -22,15 +22,15 @@ Le niveau est une estimation, pas la mesure d'un sonomètre. Il va d'environ 30 
 
 ## La fenêtre
 
-Le niveau est calculé sur une courte durée de son, la fenêtre : 100 ms par défaut. Le bloc **[IMP34DT05] mesurer le niveau sur … ms** la règle, de 1 à 4000 ms ; la raccourcir aide à attraper un claquement de mains. Voir [La fenêtre](/docs/software/micropython/explorer/son/microphone/niveau#la-fenêtre).
+Le niveau est calculé sur une courte durée de son, la fenêtre : 100 ms par défaut. Le bloc **[IMP34DT05] mesurer le niveau sur … ms** la règle, de 1 à 4000 ms ; la raccourcir aide à attraper un claquement de mains. Voir [La fenêtre](/docs/software/micropython/explorer/son/microphone/reglages#la-fenêtre).
 
 ## Le volume
 
-Le volume, un gain numérique, n'a pas de bloc : les blocs gardent le volume par défaut. Le baisser repousse la saturation dans un lieu très bruyant : voir [Le volume](/docs/software/micropython/explorer/son/microphone/niveau#le-volume).
+Le volume, un gain numérique, n'a pas de bloc : les blocs gardent le volume par défaut. Le baisser repousse la saturation dans un lieu très bruyant : voir [Le volume](/docs/software/micropython/explorer/son/microphone/reglages#le-volume).
 
 ## Le décalage et la calibration
 
-Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le niveau sans rien faire : les blocs l'appliquent comme les programmes MicroPython. Voir [Le décalage et la calibration](/docs/software/micropython/explorer/son/microphone/niveau#le-décalage-et-la-calibration).
+Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le niveau sans rien faire : les blocs l'appliquent comme les programmes MicroPython. Voir [Le décalage et la calibration](/docs/software/micropython/explorer/son/microphone/reglages#le-décalage-et-la-calibration).
 
 ## Afficher le niveau sur l'écran
 

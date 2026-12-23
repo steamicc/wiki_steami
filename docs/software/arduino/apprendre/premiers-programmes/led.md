@@ -44,17 +44,7 @@ La LED bleue s'allume une demi-seconde, s'éteint une demi-seconde, et ainsi de 
 
 **Défi** : programmer un feu de circulation, avec le vert et le rouge pendant quelques secondes et l'orange pour la transition. L'orange s'approche en allumant le rouge et le vert ensemble.
 
-## Par les broches
-
-Sans la bibliothèque, chaque couleur est une broche de sortie. Ce croquis fait passer la LED du rouge au vert puis au bleu, et écrit la couleur dans le moniteur série.
-
-```cpp file=.external/arduino-steami-sample/examples/io/clignoter-led/clignoter-led.ino
-
-```
-
-<EssayerExemple id="io/clignoter-led" source="sample" />
-
-La page [LEDs](/docs/software/arduino/explorer/led-boutons/leds) présente les deux façons de faire.
+<a id="par-les-broches"></a>La page [LEDs](/docs/software/arduino/explorer/led-boutons/leds) montre les sept couleurs, et comment commander la LED sans la bibliothèque.
 
 ## Pour comprendre
 
@@ -62,3 +52,5 @@ La page [LEDs](/docs/software/arduino/explorer/led-boutons/leds) présente les d
 - [Shuji Nakamura](https://fr.wikipedia.org/wiki/Shuji_Nakamura), prix Nobel de physique 2014 : sans sa LED bleue, pas d'ampoule à LED blanche.
 
 _D'après la fiche [Faire clignoter une LED](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i01-led) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
+
+**La suite** : [Lire les boutons](/docs/software/arduino/apprendre/premiers-programmes/boutons)

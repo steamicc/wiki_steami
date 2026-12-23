@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Premiers programmes',
-texte: "LED, boutons, son, texte et mesure à l'écran, puis une démo qui fait le tour de la carte.",
+texte: "LED, boutons, son, texte et mesure à l'écran : cinq programmes courts pour faire réagir la carte.",
 image: '/img/software/io/leds-v1c.webp',
 alt: 'La carte STeaMi V1c avec sa LED RGB allumée en jaune',
 lien: '/docs/software/micropython/apprendre/premiers-programmes',
@@ -45,7 +45,7 @@ Des programmes courts, une notion à la fois, à suivre dans l'ordre. Aucun pré
 
 <AccueilCartes cartes={cartes} />
 
-Plusieurs de ces pages sont adaptées des fiches I-novmicro du Wiki@LAB, qui proposent aussi un déroulé pour la classe : voir [Fiches du Wiki@LAB](../parcours/fiches-lab.md).
+Plusieurs de ces pages sont adaptées des fiches I-novmicro du Wiki@LAB, qui proposent aussi un déroulé pour la classe : voir [Pour la classe](../../pour-la-classe/index.md).
 
 ## Voir aussi
 

@@ -42,3 +42,5 @@ Ajouter enfin `('Maison', maison)` au début de la liste `DESSINS`.
 </details>
 
 **Dossier** : <LienSample id="projets/tortue" />.
+
+**Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

@@ -1,6 +1,7 @@
 ---
 title: Microphone
 sidebar_position: 2
+description: "Mesurer le bruit et la hauteur d'un son avec le microphone de la carte."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -9,11 +10,26 @@ import exemplesArduino from '@site/exemples-arduino.json';
 export const cartes = [
 {
 titre: 'Le niveau sonore',
-texte: "Mesurer le bruit en dB, l'afficher, compter des claquements de mains.",
+texte: "Mesurer le bruit autour de la carte, en dB, et l'afficher.",
 image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.webp',
 alt: "Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 61.2 dB SPL au centre",
 lien: '/docs/software/arduino/explorer/son/microphone/niveau',
 ancres: ['le-niveau-sonore', 'afficher-le-niveau-sur-lécran'],
+},
+{
+titre: 'Compter des claquements',
+texte: 'Repérer un bruit bref et fort : un claquement de mains.',
+image: '/img/software/arduino/activites/clap-led-v1c.webp',
+alt: "Écran rond de 240 pixels d'une V1c : CLAQUEMENTS en haut, OFF en grands caractères, puis Nombre : 0 et Taper des mains",
+lien: '/docs/software/arduino/explorer/son/microphone/claquements',
+},
+{
+titre: 'Régler le microphone',
+texte: 'La fenêtre de mesure, le volume et le décalage.',
+image: '/img/software/arduino/jumelles/microphone-sonometre-v1c.webp',
+alt: "Écran rond de 240 pixels d'une V1c : Son en titre, une jauge en arc de 30 à 100, 61.2 dB SPL au centre",
+lien: '/docs/software/arduino/explorer/son/microphone/reglages',
+ancres: ['la-fenêtre', 'le-volume', 'le-décalage-et-la-calibration'],
 },
 {
 titre: 'La fréquence dominante',
@@ -67,7 +83,7 @@ ancres: ['avec-le-driver-imp34dt05'],
 
 # Microphone
 
-Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `SteamiMicrophone` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Le driver de la bibliothèque convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le driver en bref](/docs/software/arduino/reference/exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La classe se crée donc sans `Steami.wire()`.
+Le [microphone IMP34DT05](/docs/hardware/main-components/sensors/imp34dt05), présent sur les trois releases (V1a, V1b et V1c), mesure le son en continu. La classe `SteamiMicrophone` en donne le niveau sonore, la fréquence la plus forte et les échantillons. Le microphone n'est pas sur le bus I²C : il est relié à deux broches du STM32WB55, `MIC_CLK` (PA3) et `MIC_IN` (PA10), et lu par le périphérique SAI1 avec un canal DMA. Le pilote de la bibliothèque convertit ce flot en échantillons de 16 bits, 16 000 par seconde, à chaque interruption du DMA (voir [Le pilote en bref](/docs/software/arduino/reference/exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La classe se crée donc sans `Steami.wire()`.
 
 Si la compilation s'arrête sur `SteamiMicrophone.h: No such file or directory`, la bibliothèque STeaMi installée est trop ancienne : la mettre à jour (voir [Bibliothèques STeaMi](/docs/software/arduino/demarrer/installation)).
 
@@ -85,7 +101,9 @@ Un microphone qui n'envoie aucun son donne le message `E10` (voir [Le niveau son
 
 `end()` arrête le microphone et libère SAI1, son canal DMA et les broches. L'objet revient à son état de départ, `SteamiStatus::NOT_STARTED` : sa lecture suivante redémarre le microphone. Pendant l'arrêt, les autres objets `SteamiMicrophone` lisent `NAN`, 0 ou `false`, jusqu'à leur propre `begin()`, ou jusqu'à ce qu'un autre objet, ou `steamiImp34dt05()`, redémarre le microphone : ils lisent alors de nouveau le flot partagé. `Steami.end()` arrête aussi le microphone et remet à 0 le décalage de la calibration `mi` ; `Steami.begin()` ne le redémarre pas : seul `micro.begin()`, ou la lecture d'un objet resté dans l'état `SteamiStatus::NOT_STARTED`, le redémarre.
 
-Le driver occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend environ 17 % du processeur tant que le microphone tourne (voir [Le driver en bref](/docs/software/arduino/reference/exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La bibliothèque définit `DMA1_Channel1_IRQHandler()` dans tout croquis qui l'utilise : un croquis ou une autre bibliothèque qui définit cette fonction obtient une erreur `multiple definition` à l'édition des liens. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md#limitations`}>README du driver</a> donne l'option `-DSTEAMI_IMP34DT05_NO_DMA_IRQ_HANDLER` qui retire celle de la bibliothèque.
+Le pilote occupe SAI1, PLLSAI1 et le canal 1 du DMA1, et sa conversion prend environ 17 % du processeur tant que le microphone tourne (voir [Le pilote en bref](/docs/software/arduino/reference/exemples/imp34dt05#le-driver-en-bref) de la page IMP34DT05). La bibliothèque définit `DMA1_Channel1_IRQHandler()` dans tout croquis qui l'utilise : un croquis ou une autre bibliothèque qui définit cette fonction obtient une erreur `multiple definition` à l'édition des liens. Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/im34dt05/README.md#limitations`}>README du pilote</a> donne l'option `-DSTEAMI_IMP34DT05_NO_DMA_IRQ_HANDLER` qui retire celle de la bibliothèque.
+
+**En faire un projet** : [Sonomètre](/docs/software/arduino/projets/instruments/sound-meter), [Accordeur](/docs/software/arduino/projets/musique/tuner), [Interrupteur à claquement](/docs/software/arduino/projets/objets/clap-led).
 
 ## Voir aussi
 

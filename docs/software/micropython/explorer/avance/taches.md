@@ -1,6 +1,7 @@
 ---
 title: 'asyncio : plusieurs tâches à la fois'
 sidebar_position: 7
+description: 'Mener plusieurs tâches en même temps dans un programme.'
 ---
 
 <!-- cspell:ignore asyncio aioble delai -->

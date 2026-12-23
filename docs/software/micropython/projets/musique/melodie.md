@@ -19,3 +19,5 @@ Le bouton A joue une mélodie joyeuse, B une mélodie triste et MENU une mélodi
 Pour composer la sienne, changer les notes et les durées, puis relancer. Le bouton et la fréquence des notes sont expliqués dans [Buzzer](/docs/software/micropython/explorer/son/buzzer).
 
 **En Arduino** : [Trois mélodies](/docs/software/arduino/projets/musique/melodie).
+
+**Pour comprendre** : [Buzzer](/docs/software/micropython/explorer/son/buzzer).

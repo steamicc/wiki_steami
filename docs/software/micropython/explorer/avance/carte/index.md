@@ -1,6 +1,7 @@
 ---
 title: Reconnaître la carte
 sidebar_position: 0.5
+description: 'Savoir quelle version de la carte exécute le programme.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -31,11 +32,11 @@ lien: '/docs/software/micropython/explorer/avance/carte/forcer',
 ancres: ['forcer-la-release'],
 },
 {
-titre: 'Utiliser ses propres drivers',
-texte: "Créer soi-même le driver d'un composant, sur le bus de la carte.",
+titre: 'Utiliser ses propres pilotes',
+texte: "Créer soi-même le pilote d'un composant, sur le bus de la carte.",
 image: '/img/software/carte-v1c-dessus.webp',
 alt: 'La carte STeaMi V1c vue de dessus',
-lien: '/docs/software/micropython/explorer/avance/carte/drivers',
+lien: '/docs/software/micropython/explorer/avance/carte/pilotes',
 ancres: ['utiliser-ses-propres-drivers'],
 },
 {
@@ -55,7 +56,7 @@ ancres: ['les-messages'],
 Les releases V1a, V1b et V1c de la STeaMi n'ont pas les mêmes capteurs d'environnement ni le même écran (voir [Révisions de la carte](/docs/hardware/revisions)). Le paquet `steami`, inclus dans le firmware MicroPython de la carte, fournit l'objet `Steami`, qui :
 
 - reconnaît la release de la carte sur laquelle tourne le programme ;
-- crée une seule fois, à la première demande, le driver des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les drivers partagés](/docs/software/micropython/explorer/avance/carte/toutes-les-cartes#aller-plus-loin--les-drivers-partagés)), sur le bus I²C interne, et le partage avec tout le programme ;
+- crée une seule fois, à la première demande, le pilote des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les pilotes partagés](/docs/software/micropython/explorer/avance/carte/toutes-les-cartes#aller-plus-loin--les-drivers-partagés)), sur le bus I²C interne, et le partage avec tout le programme ;
 - signale les problèmes par de courts messages codés, comme `E01`.
 
 Des classes par fonction s'appuient sur cet objet : `Temperature`, par exemple, lit la température avec le capteur de la carte, quelle que soit sa release. Il y en a pour les capteurs, le mouvement, la boussole, la lumière, le microphone, les boutons et l'écran (`Screen`). Un même programme peut ainsi tourner sur toutes les cartes. Les pages [Explorer la carte](/docs/software/micropython/explorer) et [Écran](/docs/software/micropython/explorer/ecran) donnent le programme de chaque classe ; cette page et ses sous-pages décrivent ce qu'elles ont en commun.
@@ -93,15 +94,15 @@ La zone de configuration du DAPLink peut contenir une calibration de la tempéra
 
 Les classes par fonction appliquent ces calibrations automatiquement, une fois par composant, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le programme de [Capteurs : Calibration](/docs/software/micropython/reference/capteurs#calibration) indique quelles calibrations la carte a reçues.
 
-`Steami.calibrate(Chip.BME280)` applique la calibration d'un composant sans passer par une classe (`Chip.ISM330DL` pour `ca`, `Chip.LIS2MDL` pour `cm`), et `Steami.calibrated(Chip.BME280)` indique si elle a été appliquée. Un driver créé dans le programme, comme `BME280(Steami.i2c())`, ne reçoit pas cette calibration : pour des mesures calibrées, utiliser une classe par fonction, ou le driver partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)` (voir [Une calibration appliquée sans rien faire](/docs/software/micropython/explorer/fichiers/calibrations#une-calibration-appliquée-sans-rien-faire)).
+`Steami.calibrate(Chip.BME280)` applique la calibration d'un composant sans passer par une classe (`Chip.ISM330DL` pour `ca`, `Chip.LIS2MDL` pour `cm`), et `Steami.calibrated(Chip.BME280)` indique si elle a été appliquée. Un pilote créé dans le programme, comme `BME280(Steami.i2c())`, ne reçoit pas cette calibration : pour des mesures calibrées, utiliser une classe par fonction, ou le pilote partagé (`Steami.bme280()`) après `Steami.calibrate(Chip.BME280)` (voir [Une calibration appliquée sans rien faire](/docs/software/micropython/explorer/fichiers/calibrations#une-calibration-appliquée-sans-rien-faire)).
 
 Une calibration s'écrit dans la zone de configuration avec le module `steami_config`, comme le code de révision (voir [Corriger le code de révision](/docs/software/micropython/explorer/avance/carte/messages#corriger-le-code-de-révision)). Pour la boussole, `calibrate(12, save=True)` de `Compass` ou de `Magnetometer` mesure la calibration, puis l'écrit sous la clé `cm` en gardant les autres réglages de la zone (voir [Enregistrer la calibration](/docs/software/micropython/explorer/mouvement/boussole/a-plat#enregistrer-la-calibration)).
 
 ## Étapes suivantes
 
-- [Explorer la carte](/docs/software/micropython/explorer) : un programme minimal pour chaque fonction, avec sa classe puis avec le driver du composant.
+- [Explorer la carte](/docs/software/micropython/explorer) : un programme minimal pour chaque fonction, avec sa classe puis avec le pilote du composant.
 - [Écran](/docs/software/micropython/explorer/ecran) : dessiner sur l'écran rond, avec `Screen` et ses widgets.
-- [Conventions de l'API](/docs/software/micropython/reference/conventions) : ce que les drivers ont en commun.
+- [Conventions de l'API](/docs/software/micropython/reference/conventions) : ce que les pilotes ont en commun.
 - Le [README du paquet `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md), dans le dépôt micropython-steami-lib, liste toutes les méthodes de `Steami` et des classes par fonction.
 
 ## Voir aussi

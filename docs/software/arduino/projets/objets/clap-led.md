@@ -34,3 +34,5 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 ```
 
 <EssayerExemple id="activites/clap-led" source="sample" />
+
+**Pour comprendre** : [Compter des claquements](/docs/software/arduino/explorer/son/microphone/claquements).

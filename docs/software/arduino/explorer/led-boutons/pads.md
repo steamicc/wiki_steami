@@ -1,6 +1,7 @@
 ---
 title: Pads
 sidebar_position: 3
+description: 'Réagir quand un doigt touche un pad de la carte.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -44,6 +45,6 @@ Le croquis suivant, plus court, ne demande aucun câblage. Il lit P24 en entrée
 
 <EssayerExemple id="io/pads" source="sample" />
 
-## Les pads avec le driver MCP23009E
+## Les pads avec le pilote MCP23009E {#les-pads-avec-le-driver-mcp23009e}
 
-L'extenseur partagé `Steami.mcp23009e()` pilote aussi les pads directement, avec les constantes `STEAMI_PAD_*` comme numéros de GPIO : `setup(STEAMI_PAD_P24, MCP23009_DIR_INPUT, MCP23009_PULLUP)` met un pad en entrée avec la résistance de tirage, `getLevel()` le lit et `setLevel()` le pilote. `Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le tester avant de l'utiliser. Le driver est présenté avec les boutons, dans [Sans les classes de la bibliothèque](/docs/software/arduino/explorer/led-boutons/boutons/pilote). Sa classe `MCP23009Pin` règle une broche de l'extenseur et s'utilise comme une broche ordinaire : l'exemple [PadsPins](/docs/software/arduino/reference/exemples/mcp23009e#padspins) allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage.
+L'extenseur partagé `Steami.mcp23009e()` pilote aussi les pads directement, avec les constantes `STEAMI_PAD_*` comme numéros de GPIO : `setup(STEAMI_PAD_P24, MCP23009_DIR_INPUT, MCP23009_PULLUP)` met un pad en entrée avec la résistance de tirage, `getLevel()` le lit et `setLevel()` le pilote. `Steami.mcp23009e()` renvoie `nullptr` si l'extenseur ne répond pas : le tester avant de l'utiliser. Le pilote est présenté avec les boutons, dans [Sans les classes de la bibliothèque](/docs/software/arduino/explorer/led-boutons/boutons/pilote). Sa classe `MCP23009Pin` règle une broche de l'extenseur et s'utilise comme une broche ordinaire : l'exemple [PadsPins](/docs/software/arduino/reference/exemples/mcp23009e#padspins) allume la LED de P28 tant que P24 est relié à la masse, avec le même câblage.

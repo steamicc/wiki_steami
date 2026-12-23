@@ -1,12 +1,13 @@
 ---
-title: 'Graphe'
+title: 'Exemple graph_demo.py : graphe'
 sidebar_position: 8
+sidebar_label: 'Graphe'
 description: 'Exemple graph_demo.py de la bibliothèque steami_screen de MicroPython : tracer la courbe des 20 dernières distances mesurées, une par seconde.'
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Graphe
+# Exemple graph_demo.py : graphe
 
 Exemple `graph_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

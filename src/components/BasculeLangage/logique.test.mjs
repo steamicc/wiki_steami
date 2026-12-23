@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { LANGAGES, cibles, langageDe, normaliserChemin } from './logique.mjs';
+import { LANGAGES, cibles, langageDe, normaliserChemin, titreAvecLangage } from './logique.mjs';
 
 const donnees = {
   '/docs/software/micropython/capteurs/boussole': {
@@ -138,4 +138,22 @@ test('tolère la barre finale', () => {
     '/docs/software/arduino/capteurs',
   );
   assert.equal(normaliserChemin('/'), '/');
+});
+
+test('le titre d’onglet nomme le langage, une seule fois', () => {
+  const base = '/docs/software';
+  assert.equal(
+    titreAvecLangage('Distance', `${base}/micropython/explorer/distance`),
+    'Distance en MicroPython',
+  );
+  assert.equal(
+    titreAvecLangage('Distance', `${base}/blocs/explorer/distance`),
+    'Distance en blocs',
+  );
+  assert.equal(
+    titreAvecLangage('Des blocs au code', `${base}/blocs/apprendre/x`),
+    'Des blocs au code',
+  );
+  assert.equal(titreAvecLangage('Arduino', `${base}/arduino`), 'Arduino');
+  assert.equal(titreAvecLangage('Dépannage', `${base}/preparer/depannage`), 'Dépannage');
 });

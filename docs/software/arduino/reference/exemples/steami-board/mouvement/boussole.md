@@ -1,6 +1,7 @@
 ---
-title: 'Boussole'
+title: 'Exemple Compass : boussole'
 sidebar_position: 6
+sidebar_label: 'Boussole'
 description: 'Exemple Compass de la bibliothèque Arduino STeaMi : écrire le cap de la carte en degrés et sa direction (N, NE, E…), avec calibration par le bouton MENU.'
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Boussole
+# Exemple Compass : boussole
 
 Exemple **Compass** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

@@ -1,12 +1,13 @@
 ---
-title: 'Fichier du disque USB'
+title: 'Exemple usb_file.py : fichier du disque USB'
 sidebar_position: 2
+sidebar_label: 'Fichier du disque USB'
 description: 'Exemple usb_file.py de la couche steami de MicroPython : ajouter une ligne de température toutes les 10 secondes au fichier du disque USB, lisible dans un tableur.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Fichier du disque USB
+# Exemple usb_file.py : fichier du disque USB
 
 Exemple `usb_file.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

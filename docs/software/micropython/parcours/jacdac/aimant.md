@@ -1,12 +1,13 @@
 ---
-title: Capteur d'aimant
+title: "Le capteur d'aimant Jacdac"
+sidebar_label: Capteur d'aimant
 sidebar_position: 5
 description: "Le module Jacdac Magnet Sensor sur la carte STeaMi en MicroPython : force du champ et arrivée d'un aimant."
 ---
 
 <!-- cspell:ignore Jacdac jacdac KittenBot -->
 
-# Capteur d'aimant
+# Le capteur d'aimant Jacdac
 
 :::info Bibliothèque installée par le bouton
 

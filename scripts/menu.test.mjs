@@ -20,6 +20,9 @@ const ENTREES = [
   ['reference', 'Référence'],
 ];
 
+// Rubriques propres à un langage : les autres n'ont pas de page équivalente.
+const PROPRES = { blocs: ['des-blocs-au-code'] };
+
 function entete(fichier) {
   const [, tete] = fs.readFileSync(fichier, 'utf-8').split(/^---$/m, 2);
   const lire = (cle) =>
@@ -59,7 +62,9 @@ for (const entree of ['apprendre', 'explorer', 'projets', 'parcours']) {
   test(`${entree} : les rubriques se suivent dans le même ordre dans les trois langages`, () => {
     const modele = menu(path.join(LOGICIEL, 'micropython', entree)).map((e) => e.cle);
     for (const langage of LANGAGES.slice(1)) {
-      const cles = menu(path.join(LOGICIEL, langage, entree)).map((e) => e.cle);
+      const cles = menu(path.join(LOGICIEL, langage, entree))
+        .map((e) => e.cle)
+        .filter((c) => !PROPRES[langage]?.includes(c));
       assert.deepEqual(
         cles,
         modele.filter((c) => cles.includes(c)),

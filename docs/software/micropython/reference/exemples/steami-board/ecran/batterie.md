@@ -1,12 +1,13 @@
 ---
-title: "Batterie à l'écran"
+title: "Exemple battery_demo.py : batterie à l'écran"
 sidebar_position: 5
+sidebar_label: "Batterie à l'écran"
 description: 'Exemple battery_demo.py de la bibliothèque steami_screen de MicroPython : afficher la charge de la batterie en pourcentage, avec une barre et la tension en millivolts.'
 ---
 
 <!-- cspell:ignore ddap celsius minmax pullup -->
 
-# Batterie à l'écran
+# Exemple battery_demo.py : batterie à l'écran
 
 Exemple `battery_demo.py` de la bibliothèque `steami_screen` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_screen/examples)).
 

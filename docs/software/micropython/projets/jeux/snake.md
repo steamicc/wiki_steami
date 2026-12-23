@@ -38,3 +38,5 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 **Dossier** : <LienSample id="activites/snake" />.
 
 **En Arduino** : [Snake](/docs/software/arduino/projets/jeux/snake).
+
+**Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

@@ -31,3 +31,5 @@ L'écran est redessiné en entier toutes les 20 ms environ, plus le temps du des
 À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Niveau à bulle arrêté.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille avec `power_off()`.
 
 **En Arduino** : [Le niveau à bulle](/docs/software/arduino/projets/instruments/spirit-level) attend un appui sur A pour se mettre à zéro, et affiche l'angle.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

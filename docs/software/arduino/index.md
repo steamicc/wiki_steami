@@ -50,7 +50,7 @@ lien: '/docs/software/arduino/demarrer/premier-essai',
 },
 {
 titre: 'Premiers programmes',
-texte: 'LED RGB, boutons et buzzer, sans bibliothèque.',
+texte: 'LED, boutons, son, texte et mesure à l’écran : des programmes courts, dans l’ordre.',
 lien: '/docs/software/arduino/apprendre/premiers-programmes',
 },
 ];

@@ -35,3 +35,5 @@ B n'agit que si le compteur est encore au-dessus de zéro :
 </details>
 
 **Dossier** : <LienSample id="bases/variables" />.
+
+**La suite** : [Vrai ou faux](/docs/software/micropython/apprendre/bases/booleens)

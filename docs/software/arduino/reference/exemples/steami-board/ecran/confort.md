@@ -1,6 +1,7 @@
 ---
-title: 'Confort'
+title: 'Exemple ScreenComfort : confort'
 sidebar_position: 4
+sidebar_label: 'Confort'
 description: "Exemple ScreenComfort de la bibliothèque STeaMi : afficher la température et l'humidité côte à côte, avec un verdict de confort."
 ---
 
@@ -8,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
 
-# Confort
+# Exemple ScreenComfort : confort
 
 Exemple **ScreenComfort** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi → STEAMI_BOARD**).
 

@@ -32,3 +32,5 @@ Chaque mesure est une moyenne sur trois secondes, car le niveau varie sans cesse
 </details>
 
 **Dossier** : <LienSample id="projets/isolant-phonique" />.
+
+**Pour comprendre** : [Le niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau).

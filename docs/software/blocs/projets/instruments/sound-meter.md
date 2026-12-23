@@ -17,3 +17,5 @@ Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre, l'�
 Parler, taper dans les mains ou jouer de la musique près de la carte : la jauge suit le bruit ambiant en une fenêtre et change de couleur avec lui. Au-dessus d'environ 100 dB SPL, le microphone sature au volume par défaut et la jauge reste pleine.
 
 **Différences avec MicroPython** : le programme est le même. Voir le [sonomètre en MicroPython](/docs/software/micropython/projets/instruments/sound-meter).
+
+**Pour comprendre la mesure** : [Le niveau sonore](/docs/software/blocs/explorer/son/microphone/niveau).

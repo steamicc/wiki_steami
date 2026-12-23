@@ -1,6 +1,7 @@
 ---
 title: Température, humidité, pression
 sidebar_position: 6
+description: "Mesurer la température, l'humidité et la pression de l'air."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -71,6 +72,8 @@ Les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steam
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](/docs/software/arduino/reference/capteurs#avant-de-commencer) sur la page Les capteurs : classes et composants.
 
 <AccueilCartes cartes={cartes} />
+
+**En faire un projet** : [Une station climat](/docs/software/arduino/projets/instruments/station-env), [Une station météo](/docs/software/arduino/projets/instruments/weather-station).
 
 ## Voir aussi
 

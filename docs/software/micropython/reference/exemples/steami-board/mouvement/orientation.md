@@ -1,12 +1,13 @@
 ---
-title: 'Orientation'
+title: 'Exemple orientation.py : orientation'
 sidebar_position: 2
+sidebar_label: 'Orientation'
 description: 'Exemple orientation.py de la couche steami de MicroPython : écrire la face ou le bord de la carte tourné vers le sol et signaler une chute libre.'
 ---
 
 <!-- cspell:ignore celsius colour dbfs isnan pullup -->
 
-# Orientation
+# Exemple orientation.py : orientation
 
 Exemple `orientation.py` de la couche `steami` ([micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami/examples)).
 

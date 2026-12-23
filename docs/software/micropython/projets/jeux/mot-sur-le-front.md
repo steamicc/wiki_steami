@@ -46,3 +46,5 @@ L'afficher quand le temps est écoulé, avant `return` :
 </details>
 
 **Dossier** : <LienSample id="projets/mot-sur-le-front" />.
+
+**Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).
