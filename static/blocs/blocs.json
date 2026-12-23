@@ -204,7 +204,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "bases/boucles-imbriquees": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/apprendre/bases/boucles-imbriquees.md",
     "source": "main-vittascience.py",
     "empreinte": "b9d028887b76c68dfe4a6072f93bc01e1245968365c206736cd66470436750c1",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -228,7 +228,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "bases/fonctions-resultat": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/apprendre/bases/fonctions-resultat.md",
     "source": "main.py",
     "empreinte": "8c2e914c4079ff1bbc8b46f77a7a8dc1ece6ae639a8d421dcdfd3e48f80ad6b1",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -246,13 +246,13 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "bases/listes-calculs": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/apprendre/bases/listes-calculs.md",
     "source": "main-vittascience.py",
     "empreinte": "7028eb386b814a36243534dfead1d89f31924858eb786e3ad54a1ee561051c0e",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "bases/texte-formate": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/apprendre/bases/texte-formate.md",
     "source": "main-vittascience.py",
     "empreinte": "2a3c21881a301daa73ed787c340fd4fc858ee53bdf2d783fd1d83aaaa91dacb8",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -282,7 +282,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "bq27441/low-battery-alert": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/batterie/alarme.md",
     "source": "main-vittascience.py",
     "empreinte": "adf40b9b50ffdcfb35ffe7b73ca668de2a9b4853b03e5639f05a47b302e53a07",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -510,13 +510,13 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "inovmicro/t06-bases-micropython": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/apprendre/bases/mini-projet.md",
     "source": "main-vittascience.py",
     "empreinte": "8511d9f63e5e4081d5f93cd15a6dfdf232636ac42f6bb879848eada115dd4063",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/appuis-boucle-lente": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/led-boutons/boutons/appuis-brefs.md",
     "source": "main-vittascience.py",
     "empreinte": "07c4d5044b3fbfac6d0c6e04d310ee808b89627d2a15016a2b04799f69dc6efa",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -546,7 +546,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/entree-numerique": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/broches/connecteur/entree-numerique.md",
     "source": "main.py",
     "empreinte": "42b33fb34eb092fd1490259844120a6bd83a2a5ae8a2457b5cec6d464294a7ac",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -564,7 +564,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/leds-boutons": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/led-boutons/boutons/allumer.md",
     "source": "main-vittascience.py",
     "empreinte": "a8fdd01b2bf5661555c68c623a59962c7227ca8214d536b5b3e570e6dc18453f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -576,7 +576,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/melodie": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/musique/melodie.md",
     "source": "main-vittascience.py",
     "empreinte": "8a7f0809decd70d69b3318aecbf2def86776590a184a66009e092e767633f298",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -594,25 +594,25 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/roi-de-la-montagne": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/musique/roi-de-la-montagne.md",
     "source": "main-vittascience.py",
     "empreinte": "467bff7f6a73de1a0a30d587c472df30f8e2ec086400fb9d5702f50f762b8f60",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/sortie-numerique": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/broches/connecteur/sortie-numerique.md",
     "source": "main.py",
     "empreinte": "36f30436981dad3fcc14d4d0b69445cec0999983ea190f355e56abffd786e1d9",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "ism330dl/spirit-level": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/spirit-level.md",
     "source": "main-vittascience.py",
     "empreinte": "cc051199a342f54c2975aac65b012a806a1763b3836bc33596cd624e55294c7e",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "lis2mdl/metal-detector": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/metal-detector.md",
     "source": "main-vittascience.py",
     "empreinte": "9e9f0f0df3b8511ddf874b8f0a404303b5ce69d24253e678e2cc319290e9c69a",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -630,37 +630,37 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "mcp23009e/combination-lock": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/objets/combination-lock.md",
     "source": "main-vittascience.py",
     "empreinte": "f8d3195bd733deb41685089e91555df9f8490ff63917f77f4f86ba073a980e16",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "mcp23009e/dpad-piano": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/musique/dpad-piano.md",
     "source": "main-vittascience.py",
     "empreinte": "c1ecf834102abc07c757943f85db6e22293e8a98bd0486b9774dde505a5cebd0",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "mcp23009e/menu-navigation": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/led-boutons/boutons/menu.md",
     "source": "main-vittascience.py",
     "empreinte": "8744ab7df53d3e17bef8e58a303fe5748f72432ccf8cbf940f9b8a34fd2b3f21",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "mcp23009e/reaction-timer": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/jeux/reaction-timer.md",
     "source": "main-vittascience.py",
     "empreinte": "5fb87701d8afc970ac124ca51afb40b9e884b59e64a6fa8b813cef509d537901",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "mcp23009e/simon": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/jeux/simon.md",
     "source": "main-vittascience.py",
     "empreinte": "864ccbae943ad96866caa43e2e8dddcf9550ea0f3e8cb98f01a4a38826a17775",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "microphone/claquements": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/son/microphone/claquements.md",
     "source": "main.py",
     "empreinte": "5a3fa377de7a3cdb6f27f9f5605b64986d1c44b44434db2c1ddb5c1641b5f063",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -690,7 +690,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/bougie": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/objets/bougie.md",
     "source": "main-vittascience.py",
     "empreinte": "221f5695825d30df43727a011daf9b7e0e69ca13321a897e54e294b105c86c9d",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -708,19 +708,19 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/etages": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/etages.md",
     "source": "main-vittascience.py",
     "empreinte": "6ec69be2c73f6797aa3880422e74c2426b3cfa9999e22150647b9ca0805168b3",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/metronome": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/musique/metronome.md",
     "source": "main-vittascience.py",
     "empreinte": "9f2610f3d94da41d66eb35eba338ceae1f8c38196ed9958470e4da8891cea393",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/mot-sur-le-front": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/jeux/mot-sur-le-front.md",
     "source": "main-vittascience.py",
     "empreinte": "606e47cdbb64285652e4094b81f3392aa9b7049826a4965ee45700eae96a62b2",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -738,7 +738,7 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/respiration": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/objets/respiration.md",
     "source": "main-vittascience.py",
     "empreinte": "60b60b8fbe956705c0e083b1269118ea0c4b4ebe6128c8839da195c3878863ac",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -750,31 +750,31 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/thermometre-mini-maxi": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/thermometre-mini-maxi.md",
     "source": "main-vittascience.py",
     "empreinte": "e670674b47f8e929f906e82ce94558db3f55a755bd4155a79f9428586ba6a9b9",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/tir-a-la-corde": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/jeux/tir-a-la-corde.md",
     "source": "main-vittascience.py",
     "empreinte": "c9f779a4c471f19267f1260eedf1c59a59bb34d656e5dfe2c43e995f72e40f06",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/tour-de-magie": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/objets/tour-de-magie.md",
     "source": "main-vittascience.py",
     "empreinte": "7aa31354187eb035b267283f3bf057fb7e0d48e2653d880b0111ee6b8233144b",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/vitesse": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/vitesse.md",
     "source": "main-vittascience.py",
     "empreinte": "96d119271ff3be8b0bb293cd77d2af9ce909f8088e3064cac1879beec595bc42",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "steami-board/weather-station": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/weather-station.md",
     "source": "main-vittascience.py",
     "empreinte": "5bd7cb38b0a07dd9622d79bcb6e104d906b6cf99c0b7a670fff7bb4ea7c4b98d",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
@@ -792,25 +792,25 @@
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "vl53l1x/parking-sensor": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/projets/instruments/parking-sensor.md",
     "source": "main-vittascience.py",
     "empreinte": "e1572cd24fc4863cd43de8fb276da6b7f7b6236f1921136f3df2dcc8c17bf311",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "vl53l1x/proximity-alert": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/distance/alarme.md",
     "source": "main-vittascience.py",
     "empreinte": "07170324f672359ebfb7819d42e792490e91b1301147e27c79c4335facf7723b",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "vl53l1x/radar-screen": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/distance/jauge.md",
     "source": "main-vittascience.py",
     "empreinte": "5037f8569a379f67d440bf30c8e51317282ebee151185ccdbcf0eb77da2f8e54",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "wsen-hids/humidity-alert": {
-    "page": "software/blocs/tmp.md",
+    "page": "software/blocs/explorer/environnement/alarme.md",
     "source": "main-vittascience.py",
     "empreinte": "4a448132dbcdacc7ad6decc020ac1bcf06633afc1a0703e3e85071ffdaea17dc",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
