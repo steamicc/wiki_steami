@@ -1,6 +1,6 @@
 ---
 title: Console, graphique et son
-sidebar_position: 4
+sidebar_position: 6
 description: Lire ce que la carte écrit, tracer des courbes et jouer des notes sur l'ordinateur avec la console de vittascience.steami.cc.
 ---
 
@@ -16,17 +16,17 @@ Sous l'espace de travail, la console montre ce que la carte envoie à l'ordinate
 
 ![La console pendant le premier programme : le message de succès du téléversement, la carte reconnue, puis une température par ligne ; (1) Console, (2) Graphique, (3) Son, (4) Effacer ; (5) la zone de message ; (6) Exporter, (7) Variables, (8) Fichiers, (9) REPL](/img/software/blocs/outils-console.webp)
 
-| N°  | Élément                          | Ce qu'il fait                                                         |
-| --- | -------------------------------- | --------------------------------------------------------------------- |
-| 1   | **Console**                      | affiche le texte que la carte écrit                                   |
-| 2   | **Graphique**                    | dessine les valeurs envoyées par **tracer le graphe**                 |
-| 3   | **Son**                          | joue sur l'ordinateur les notes envoyées par les blocs de son         |
-| 4   | **Effacer**                      | vide la console                                                       |
-| 5   | **Message à envoyer à la carte** | envoie une ligne de texte à la carte, avec la flèche à droite         |
-| 6   | **Exporter**                     | enregistre les données du graphique dans un fichier                   |
-| 7   | **Variables**                    | ouvre le [panneau des variables](./index.md#le-panneau-des-variables) |
-| 8   | **Fichiers**                     | ouvre les [fichiers de la carte](./fichiers.md)                       |
-| 9   | **REPL**                         | ouvre la [console MicroPython](./index.md#le-repl)                    |
+| N°  | Élément                          | Ce qu'il fait                                                 |
+| --- | -------------------------------- | ------------------------------------------------------------- |
+| 1   | **Console**                      | affiche le texte que la carte écrit                           |
+| 2   | **Graphique**                    | dessine les valeurs envoyées par **tracer le graphe**         |
+| 3   | **Son**                          | joue sur l'ordinateur les notes envoyées par les blocs de son |
+| 4   | **Effacer**                      | vide la console                                               |
+| 5   | **Message à envoyer à la carte** | envoie une ligne de texte à la carte, avec la flèche à droite |
+| 6   | **Exporter**                     | enregistre les données du graphique dans un fichier           |
+| 7   | **Variables**                    | ouvre le [panneau des variables](#le-panneau-des-variables)   |
+| 8   | **Fichiers**                     | ouvre les [fichiers de la carte](./fichiers.md)               |
+| 9   | **REPL**                         | ouvre la [console MicroPython](#le-repl)                      |
 
 La console affiche :
 
@@ -68,6 +68,18 @@ répéter indéfiniment :
 ```
 
 Pour le buzzer de la carte, voir [Buzzer](../explorer/son/buzzer.md).
+
+## Le panneau des variables
+
+Le bouton **Variables**, sous la console, affiche les variables globales du programme qui tourne sur la carte : leur nom, leur valeur, coupée après 17 caractères, et leur type. Le tableau se met à jour environ une fois par seconde. Pour lire les variables, le site relance le programme depuis le début.
+
+![Le panneau des variables : un tableau Nom de la variable, Valeur et Type, avec compteur 8 int, temperature 25.47 float et texte tour 9 str](/img/software/blocs/ui-variables.webp)
+
+Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête. Ouvert, le panneau le reste d'un téléversement à l'autre : il se vide au téléversement, puis montre les variables du nouveau programme. Le simulateur a son propre panneau de variables : voir [Le simulateur](./simulateur.md#les-variables).
+
+## Le REPL
+
+Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote/index.md) et [Thonny](../../micropython/outils/thonny/index.md) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
 
 ## Voir aussi
 

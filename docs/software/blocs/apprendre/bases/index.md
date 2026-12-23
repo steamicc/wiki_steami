@@ -111,12 +111,6 @@ Les pages se suivent, de la plus simple à la plus avancée.
 
 <AccueilCartes cartes={ranger} />
 
-:::note Pas encore essayés sur une carte
-
-Ces programmes ont été essayés dans les simulateurs de Vittascience et de STeaMi Python, pas encore sur une carte.
-
-:::
-
 **La suite** : [Mesurer avec les capteurs](/docs/software/blocs/apprendre/mesurer), ou un premier [petit jeu](/docs/software/blocs/projets/jeux).
 
 ## Voir aussi

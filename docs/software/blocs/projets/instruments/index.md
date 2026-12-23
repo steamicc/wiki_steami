@@ -27,7 +27,7 @@ lien: '/docs/software/blocs/projets/instruments/sound-meter',
 
 # Instruments de mesure
 
-La carte devient un instrument de mesure, avec son affichage sur l'écran rond. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)). Le podomètre a été essayé dans les simulateurs de Vittascience et de STeaMi Python, pas encore sur une carte.
+La carte devient un instrument de mesure, avec son affichage sur l'écran rond. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
 
 <AccueilCartes cartes={cartes} />
 

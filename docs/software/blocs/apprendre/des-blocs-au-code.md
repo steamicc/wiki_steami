@@ -16,7 +16,7 @@ Sur cette page, comme dans toute la section, les onglets **Blocs** et **MicroPyt
 
 ## Lire le code produit
 
-Le mode mixte (voir [Utiliser Vittascience](../outils/index.md#les-modes-blocs-mixte-et-code)) montre aussi le code à côté des blocs. Voici le [premier programme](../demarrer/premier-essai.md), à lire dans ses deux onglets :
+Le mode mixte (voir [Utiliser Vittascience](../outils/modes.md)) montre aussi le code à côté des blocs. Voici le [premier programme](../demarrer/premier-essai.md), à lire dans ses deux onglets :
 
 <Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Bonjour, afficher la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
 

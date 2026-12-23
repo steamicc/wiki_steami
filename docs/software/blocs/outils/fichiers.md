@@ -1,6 +1,6 @@
 ---
 title: Les fichiers de la carte
-sidebar_position: 5
+sidebar_position: 8
 description: Lister, ouvrir, modifier, importer et télécharger les fichiers de la carte STeaMi avec le panneau Fichiers de vittascience.steami.cc.
 ---
 
@@ -28,7 +28,7 @@ Les fichiers les plus courants :
 
 - `main.py` : le programme téléversé, que MicroPython lance à chaque démarrage ;
 - `boot.py` : le fichier de démarrage de MicroPython, à laisser tel quel ;
-- `variables_getter.py` : le lecteur du [panneau des variables](./index.md#le-panneau-des-variables), copié sur la carte la première fois que ce panneau s'ouvre ;
+- `variables_getter.py` : le lecteur du [panneau des variables](./console.md#le-panneau-des-variables), copié sur la carte la première fois que ce panneau s'ouvre ;
 - des modules copiés avec un programme qui en a besoin, comme celui du Bluetooth.
 
 ## Ouvrir et modifier un fichier
