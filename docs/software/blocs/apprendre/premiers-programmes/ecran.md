@@ -18,4 +18,4 @@ Trois blocs vont toujours ensemble : **effacer l'écran**, les blocs qui dessine
 
 Pour aller plus loin, [Titre, valeur et barre](/docs/software/blocs/explorer/ecran/widgets/titre-valeur-barre) montre les autres façons d'afficher une mesure.
 
-**La suite** : [Mesurer avec les capteurs](/docs/software/blocs/apprendre/mesurer)
+**La suite** : [Bases de la programmation](/docs/software/blocs/apprendre/bases)

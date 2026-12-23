@@ -185,6 +185,60 @@
     "empreinte": "65443d9db6f53ae6343ea6f37396c85656ea9d5e0edf9f21f6ea0194423d0b2f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
+  "bases/booleens": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main.py",
+    "empreinte": "a019ed85d221089ac750707a552049d22679db2f6da1930a961cc11bd3ade551",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/boucle-for": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "88f061c0e2a66ed7172815853857475ef6a657cd21413408bdb788c3e47511f2",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/boucle-while": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "5e831cebc1111e5690581511716803c6e8460389522c190d78b3acbcf4c523fc",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/conditions": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main.py",
+    "empreinte": "50e076a20db8aaa020cc9eef70aaaf9122606b35c807ddf1507786f0390c4cf2",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/et-ou-non": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main.py",
+    "empreinte": "73444b3a6592fba3b9b3635d3c0b2d910c5bdff16d9da70f153e22626f7661d5",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/fonctions": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "2b29de6de783fc60f3751d671e5ee9eeb9792286933147d7a7e876b9feea3d19",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/hasard": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "82b9ecade8e9cd2f9f17cbb7b744526cd1871cf7b61afdfc351bb3e65bfdb069",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/listes": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "613fa17b3362ebbaf0fce9aacc17479a4c337c72628d2b5a886b09a85aec0d26",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "bases/variables": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "0beb67853290fc905225ef7791e7593b4ef07a10ccaeb6072fd81a58b1521a25",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
   "batterie/niveau": {
     "page": "software/blocs/explorer/batterie/charge.md",
     "source": "main-vittascience.py",
@@ -513,6 +567,36 @@
     "page": "software/blocs/explorer/mouvement/acceleration.md",
     "source": "main-vittascience.py",
     "empreinte": "183905ba558fc90a85580869508b0b7b36910e041acc4c1e06a257d2dfb94374",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/boule-magique": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "04a5bf62989f63e8a952e90ba478910f0659d8200773fced9b47376f5183dc2f",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/de": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ccf477469fd70118bce64c3a8c55412d19e9868d14aa7eac37f0a7eff5470249",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/podometre": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "21ba896bb3b6f31989cf1ac615d20f1a632f960de2fd876f24fa88fd1401f0a1",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/quiz-tables": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "c912985da21c7ab4e7a71e643bfa7258e26cacaf30d3dbaa6339e4b0544b3dfb",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/sept-secondes": {
+    "page": "software/blocs/apprendre/bases/tmp.md",
+    "source": "main-vittascience.py",
+    "empreinte": "cbbf10b028b702d8e158ceb9e14d815951edd247d6451bbd6c45427b8911da40",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "stockage/lire-configuration": {

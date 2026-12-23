@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Jeux et défis',
-texte: "Snake, Dino Steam et Puissance 4 sur l'écran rond.",
+texte: "Un dé, une boule magique, un quiz, Snake, Dino Steam et Puissance 4.",
 image: '/img/software/micropython/activites/snake-v1c.webp',
 alt: "Écran d'accueil du jeu Serpent rond",
 lien: '/docs/software/blocs/projets/jeux',
@@ -19,7 +19,7 @@ ancres: ['snake', 'dino-steam', 'tic-tac-toe'],
 },
 {
 titre: 'Instruments de mesure',
-texte: 'Un sonomètre avec sa jauge de couleur.',
+texte: 'Un podomètre et un sonomètre avec sa jauge de couleur.',
 image: '/img/software/micropython/activites/sound-meter-v1c.webp',
 alt: "Sonomètre sur l'écran rond : jauge verte du niveau sonore",
 lien: '/docs/software/blocs/projets/instruments',
@@ -56,7 +56,7 @@ Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque 
 
 <AccueilCartes cartes={cartes} />
 
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : quiz, podomètre, bougie à souffler, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
+D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : bougie à souffler, métronome, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
 
 ## Voir aussi
 
