@@ -120,9 +120,9 @@ mpremote reset
 
 Les modules d'aide d'un exemple (`show_lines.py`, `ks4034f.py`, `servo.py`, `mesh.py`…) sont copiés dans chaque dossier : un exemple ne dépend d'aucun fichier d'un autre dossier. Seule la démo à menus a un `pins.py`, qui crée l'écran et les capteurs de ses dix fichiers.
 
-:::note Pas encore essayés sur une carte
+:::tip Un seuil à régler ?
 
-Les projets avec un **Défi**, et leurs solutions, ont été essayés dans le simulateur de STeaMi Python, pas encore sur une carte. Les seuils qui dépendent d'un capteur (pas, souffle, aimant, signal radio) sont à ajuster.
+Un pas, un souffle, un aimant ou un signal radio ne donnent pas la même mesure partout. Si un projet réagit trop, ou pas assez, changer son seuil, écrit en majuscules au début du programme.
 
 :::
 

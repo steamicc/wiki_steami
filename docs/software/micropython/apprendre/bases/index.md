@@ -210,10 +210,4 @@ Trois programmes un peu plus mathématiques, à garder pour plus tard.
 
 <AccueilCartes cartes={cartes7} />
 
-:::note Pas encore essayés sur une carte
-
-Ces programmes et les solutions des défis ont été essayés dans le simulateur de STeaMi Python, pas encore sur une carte.
-
-:::
-
 **La suite** : après ces bases, [Mesurer avec les capteurs](/docs/software/micropython/apprendre/mesurer).

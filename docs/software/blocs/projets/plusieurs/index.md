@@ -1,7 +1,7 @@
 ---
 title: À plusieurs cartes
 sidebar_position: 6
-description: 'Un projet en blocs où plusieurs cartes STeaMi partagent leur distance par Bluetooth.'
+description: 'Cinq projets en blocs où plusieurs cartes STeaMi se parlent par Bluetooth : patate chaude, lucioles, alarme de porte, épidémie et partage de distances.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -9,6 +9,34 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 <!-- cspell:ignore activites projets -->
 
 export const cartes = [
+{
+titre: 'La patate chaude',
+texte: 'La passer avant la fin du temps, par radio.',
+image: '/img/software/blocs/ecrans/patate.webp',
+alt: 'Écran rond de la carte : BC46, un grand disque jaune, la patate, et A : passer !',
+lien: '/docs/software/blocs/projets/plusieurs/patate-chaude',
+},
+{
+titre: "Des lucioles qui s'accordent",
+texte: 'Chaque carte se règle sur ses voisines, sans chef.',
+image: '/img/software/blocs/ecrans/luciole.webp',
+alt: 'Écran rond de la carte : une luciole au ventre jaune allumé et Voisines : 1',
+lien: '/docs/software/blocs/projets/plusieurs/lucioles',
+},
+{
+titre: 'Une alarme de porte',
+texte: 'Une carte sur la porte, une autre qui prévient.',
+image: '/img/software/blocs/ecrans/alarme.webp',
+alt: 'Écran rond de la carte : Alarme et Ouverte en rouge',
+lien: '/docs/software/blocs/projets/plusieurs/alarme-porte',
+},
+{
+titre: 'Simuler une épidémie par radio',
+texte: 'La classe entière devient un modèle de contagion.',
+image: '/img/software/blocs/ecrans/epidemie.webp',
+alt: 'Écran rond de la carte : un grand disque rouge, Malade, et Malades : 1 sur 1',
+lien: '/docs/software/blocs/projets/plusieurs/epidemie',
+},
 {
 titre: 'Réseau de cartes qui partagent leur distance',
 texte: 'Chaque carte annonce sa mesure et affiche celles des autres.',
@@ -20,18 +48,9 @@ lien: '/docs/software/blocs/projets/plusieurs/ble-steami-adv',
 
 # À plusieurs cartes
 
-Plusieurs cartes partagent leur distance par Bluetooth. Les annonces ont le même format dans les trois langages : une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+Des cartes qui jouent, s'accordent, préviennent ou se contaminent, par Bluetooth. Chaque projet se fait à partir de deux cartes, avec le même programme sur chacune. Les annonces ont le même format dans les trois langages : une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
 
 <AccueilCartes cartes={cartes} />
-
-## Pour une classe, en MicroPython
-
-Quatre autres projets demandent plusieurs cartes. Ils n'existent qu'en MicroPython : un enseignant peut les installer sur les cartes de la classe, sans que les élèves écrivent le code.
-
-- [Simuler une épidémie par radio](/docs/software/micropython/projets/plusieurs/epidemie) : la classe entière devient un modèle de contagion.
-- [Des lucioles qui s'accordent](/docs/software/micropython/projets/plusieurs/lucioles) : chaque carte se règle sur ses voisines, sans chef.
-- [La patate chaude](/docs/software/micropython/projets/plusieurs/patate-chaude) : la passer avant la fin du temps, par radio.
-- [Une alarme de porte](/docs/software/micropython/projets/plusieurs/alarme-porte) : une carte sur la porte, une autre qui prévient.
 
 ## Voir aussi
 

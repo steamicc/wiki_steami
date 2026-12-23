@@ -50,7 +50,7 @@ lien: '/docs/software/blocs/projets/modeles',
 },
 {
 titre: 'À plusieurs cartes',
-texte: 'Des cartes qui partagent leur distance par Bluetooth.',
+texte: 'La patate chaude, des lucioles, une alarme de porte, une épidémie.',
 image: '/img/software/micropython/activites/ble-steami-adv-v1c.webp',
 alt: "L'écran rond d'une carte qui annonce son nom et sa distance",
 lien: '/docs/software/blocs/projets/plusieurs',
@@ -62,8 +62,6 @@ lien: '/docs/software/blocs/projets/plusieurs',
 Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque page montre les blocs à assembler et, dessous, le MicroPython qu'ils produisent.
 
 <AccueilCartes cartes={cartes} />
-
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : [des jeux de radio à plusieurs cartes](../../micropython/projets/plusieurs/index.md) et des outils de mesure par Bluetooth.
 
 ## Voir aussi
 
