@@ -15,7 +15,7 @@ La pile radio est le firmware Bluetooth du second cœur du STM32WB55. La STeaMi 
 
 La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), dans sa dernière version, <a href={easyflashTag}>{easyflash.release}</a> (version recommandée), en suivant [Installer la pile](/docs/software/preparer/pile-radio/easyflash). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
 
-- **Wireless Stack** : **BLE HCI Layer**. Les v1.4.0 et suivantes la présélectionnent ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
+- **Wireless Stack** : **BLE HCI Layer**. Ne pas la confondre avec **BLE HCI Layer extended**, qui marche aussi mais qui est plus grosse.
 - **Serial port** : le port série de la carte (`/dev/ttyACM0` sous Linux, `COM…` sous Windows). Ce choix ne détermine que le port des commandes de l'opérateur, pas la carte que l'outil programme : une seule carte branchée.
 
 Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même passage fait l'[étape 3](./fus.md), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)) :
@@ -33,8 +33,6 @@ Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même
 Avec la v1.4.1, `Wireless stack v1.20.0 is now flashed !` marque la fin de l'installation : l'outil ne l'affiche qu'une fois la pile 1.20.0 relue en marche. Sur une V1c, `VERSION` a été envoyée de 5,19 à 5,25 s après `UPGRADE`, et il s'est écoulé de 36 à 43 s entre le clic sur **Start** et cette ligne (trois installations) : l'[étape 5](./micropython.md) peut suivre aussitôt. Si la pile ne tourne pas à la fin de la relecture alors que le FUS l'indique installée, l'outil envoie de lui-même `START` ; aucune commande n'est à envoyer à la main (voir [Installer la pile](/docs/software/preparer/pile-radio/easyflash)).
 
 Un ou deux avertissements (`Delete attempt #1 failed. … Operation timed out`, parfois suivi du même avec `#2`) sont apparus sous `Delete current wireless stack` à chaque installation (deux sur deux installations, un seul sur la troisième) : ils n'ont pas empêché l'installation.
-
-Avec la v1.4.0 et les versions antérieures, `Wireless stack is now flashed !` (sans numéro de version) s'affiche dès que le FUS a accepté la commande `UPGRADE`, avant la fin de l'installation : attendre alors encore une minute avant de débrancher la carte, d'appuyer sur **Reset** ou de lancer l'[étape 5](./micropython.md), dont la copie redémarre le STM32WB55.
 
 L'outil laisse l'opérateur sur le premier cœur : l'[étape 5](./micropython.md) le remplace par MicroPython.
 

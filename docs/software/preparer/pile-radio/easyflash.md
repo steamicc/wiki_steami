@@ -12,15 +12,13 @@ export const easyflashTag = `https://github.com/steamicc/DapLink-EasyFlash/relea
 
 Ce chemin reste valable pour une autre pile, pour un FUS 0.5, 1.0 ou 1.1, pour les cas où le bouton renvoie vers DapLink-EasyFlash, et pour une carte qui n'est pas branchée à un ordinateur avec Chrome ou Edge. Il ne l'est pas pour un FUS que la v1.4.1 refuse (voir [Limites](./bouton-du-wiki.md#limites) et [Ce que fait l’outil](#ce-que-fait-loutil)). La pile s'installe avec [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash), sous Linux ou Windows. Il suffit du câble USB : l'outil passe par le DAPLink de la carte, sans sonde externe.
 
-1. Télécharger l'archive `xpack` de l'outil pour son système depuis les [releases](https://github.com/steamicc/DapLink-EasyFlash/releases). Prendre la dernière version, <a href={easyflashTag}>{easyflash.release}</a> : c'est la version recommandée. Les versions antérieures à la v1.3 n'installent pas de pile radio. L'archive contient OpenOCD. La v1.4.2 est la première dont l'archive Linux utilise son propre OpenOCD ([DapLink-EasyFlash#71](https://github.com/steamicc/DapLink-EasyFlash/pull/71)).
+1. Télécharger l'archive `xpack` de l'outil pour son système depuis les [releases](https://github.com/steamicc/DapLink-EasyFlash/releases). Prendre la dernière version, <a href={easyflashTag}>{easyflash.release}</a> : c'est la version recommandée. L'archive contient OpenOCD.
 
    Cette section décrit la v1.4.1 : les étapes, le journal et les durées ont été relevés avec elle.
 
 2. Brancher la carte, puis lancer l'outil et ouvrir l'onglet **Wireless Stack**.
 3. Choisir le port série de la carte : `/dev/ttyACM0` sous Linux, `COM…` sous Windows. Le bouton **Refresh** met la liste à jour.
-4. Dans la liste **Wireless Stack**, vérifier que **BLE HCI Layer** est choisie. Les versions v1.4.0 et suivantes la présélectionnent. La v1.3 présélectionne la version extended : choisir alors **BLE HCI Layer**, juste en dessous.
-
-   ![Onglet Wireless Stack de DapLink-EasyFlash v1.3, liste des piles ouverte : BLE HCI Layer extended est affichée par défaut, et la ligne BLE HCI Layer, juste en dessous, est surlignée](/img/software/pile-radio-01-choix-pile.webp)
+4. Dans la liste **Wireless Stack**, vérifier que **BLE HCI Layer** est choisie, et non **BLE HCI Layer extended**, plus grosse.
 
    Avant de lancer l'installation, l'onglet doit afficher **BLE HCI Layer** et le port série de la carte :
 
@@ -38,11 +36,9 @@ Ce chemin reste valable pour une autre pile, pour un FUS 0.5, 1.0 ou 1.1, pour l
 
 D'après le code de la v1.4.1, la relecture par `VERSION` dure au plus une minute. Si le FUS indique alors la nouvelle pile installée mais pas démarrée, l'outil envoie de lui-même la commande `START` (ligne `the FUS reports the new stack but has not started it: sending START.`) et relit la version 30 s de plus. Sinon, le journal se termine par un message d'erreur qui indique que faire, en général recommencer l'installation.
 
-Avec la v1.4.0 et les versions antérieures, la dernière ligne, `Wireless stack is now flashed !` (sans numéro de version), s'affiche dès que le FUS a accepté la commande d'installation, avant la fin de l'installation. Attendre alors encore une minute avant de débrancher la carte ou de lui envoyer un nouveau programme.
-
 L'outil installe d'abord son programme d'installation sur le premier cœur. Il met à jour vers la version 1.2.0 un FUS 0.5, 1.0 ou 1.1, puis efface l'ancienne pile et installe la nouvelle. Une mise à jour du FUS ne peut pas être annulée. Un FUS 2.x est refusé : d'après le code de l'outil, la v1.4.1 s'arrête alors avant d'effacer la pile radio (le programme du premier cœur a déjà été remplacé par celui de l'outil), indique que la pile de la carte n'a pas été touchée et renvoie vers STM32CubeProgrammer par USB. Un FUS 1.2 passe directement à la pile. Tout autre FUS (0.0.0, autre 0.x, 1.3 et plus, 3.x et au-delà) est refusé aussi, avec le message `Unknown FUS version v… (0x…). Abort.` (voir [Mise à jour du FUS](/docs/manufacturing/preparation/fus#déroulement)).
 
-La procédure a été vérifiée sur une V1c avec DapLink-EasyFlash v1.3 : pile BLE HCI Layer v1.20.0, FUS 1.2.0. Ensuite, `BLE.begin()` renvoie `1`, et un scan Bluetooth en MicroPython voit les appareils voisins. Avec la v1.4.1, sur trois installations, le Bluetooth a marché juste après `Wireless stack v1.20.0 is now flashed !`, sans autre action, en MicroPython comme en Arduino, et encore après un reset.
+La procédure a été vérifiée sur une V1c, avec la pile BLE HCI Layer v1.20.0 et le FUS 1.2.0. Sur trois installations avec la v1.4.1, le Bluetooth a marché juste après `Wireless stack v1.20.0 is now flashed !`, sans autre action, en MicroPython comme en Arduino, et encore après un reset.
 
 ## Voir aussi
 

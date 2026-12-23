@@ -62,6 +62,6 @@ Les deux premières méthodes choisissent la bonne pile toutes seules, avec Chro
 
 Installer la pile **BLE HCI Layer**. C'est celle que demande la bibliothèque [STM32duinoBLE](https://github.com/stm32duino/STM32duinoBLE), et elle fonctionne aussi avec le Bluetooth de MicroPython.
 
-DapLink-EasyFlash v1.3 propose par défaut **BLE HCI Layer extended** : ne pas la choisir. Elle n'a pas été essayée sur la STeaMi. Les versions v1.4.0 et suivantes présélectionnent **BLE HCI Layer**.
+Dans DapLink-EasyFlash, bien choisir **BLE HCI Layer**. **BLE HCI Layer extended** marche aussi, mais elle est plus grosse.
 
 L'outil WebUSB [webusb-wireless-stack](https://github.com/steamicc/steami-tools/tree/main/webusb-wireless-stack) du dépôt steami-tools installe aussi le FUS et une pile radio depuis Chrome ou Edge. Il propose d'autres piles (BLE Stack full ou light, Thread, Zigbee, piles combinées), qui n'ont pas été essayées avec les bibliothèques Arduino et MicroPython de la STeaMi : pour le Bluetooth, préférer BLE HCI Layer, avec le bouton du wiki ou avec DapLink-EasyFlash.
