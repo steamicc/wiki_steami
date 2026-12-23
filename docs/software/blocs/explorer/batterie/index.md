@@ -24,6 +24,13 @@ image: '/img/software/carte-v1c-dessus.webp',
 alt: 'La carte STeaMi V1c vue de dessus',
 lien: '/docs/software/blocs/explorer/batterie/alarme',
 },
+{
+titre: 'Enregistrer la batterie',
+texte: 'Une ligne par minute, pour tracer la durée d’une charge.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/batterie/journal',
+},
 ];
 
 # Batterie

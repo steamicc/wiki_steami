@@ -1,7 +1,7 @@
 ---
 title: Objets et animations
 sidebar_position: 4
-description: 'Sept objets en blocs pour la carte STeaMi : une alarme, une bougie à souffler, une serrure, un tour de magie, un minuteur et d’autres.'
+description: 'Dix objets en blocs pour la carte STeaMi : une alarme, une bougie à souffler, un badge, un tour de magie, un animal virtuel et d’autres.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -58,11 +58,32 @@ image: '/img/software/blocs/ecrans/serrure.webp',
 alt: 'Écran rond de la carte : Serrure, puis 4 sur 5',
 lien: '/docs/software/blocs/projets/objets/combination-lock',
 },
+{
+titre: 'Un badge animé',
+texte: 'Son nom, entouré de points qui tournent.',
+image: '/img/software/blocs/ecrans/badge.webp',
+alt: 'Écran rond de la carte : Camille en jaune, entouré de douze points dont trois allumés',
+lien: '/docs/software/blocs/projets/objets/badge',
+},
+{
+titre: 'Une tortue qui dessine',
+texte: 'Avancer, tourner, recommencer : des figures en quelques blocs.',
+image: '/img/software/blocs/ecrans/tortue.webp',
+alt: 'Écran rond de la carte : une rosace de carrés rouges',
+lien: '/docs/software/blocs/projets/objets/tortue',
+},
+{
+titre: 'Un animal virtuel',
+texte: 'Répondre à ses besoins avant la fin du temps.',
+image: '/img/software/blocs/ecrans/animal.webp',
+alt: "Écran rond de la carte : Je m'ennuie, un visage triste et le menu manger, jouer",
+lien: '/docs/software/blocs/projets/objets/tamagotchi',
+},
 ];
 
 # Objets et animations
 
-La carte devient une alarme, une bougie à souffler, une serrure ou un tour de magie. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+La carte devient une alarme, un badge, un animal virtuel ou un tour de magie. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
 
 <AccueilCartes cartes={cartes} />
 

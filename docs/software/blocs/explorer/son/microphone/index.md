@@ -40,6 +40,20 @@ image: '/img/software/micropython/activites/clap-led-v1c.webp',
 alt: "L'écran rond d'un projet qui compte les claquements",
 lien: '/docs/software/blocs/explorer/son/microphone/claquements',
 },
+{
+titre: 'Enregistrer le niveau sonore',
+texte: 'Le niveau moyen et le plus fort, toutes les dix secondes.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/son/microphone/journal',
+},
+{
+titre: 'Détecter une voix',
+texte: 'La LED verte s’allume quand quelqu’un parle.',
+image: '/img/software/blocs/ecrans/voix.webp',
+alt: 'La carte STeaMi dans le simulateur, sa LED allumée en vert',
+lien: '/docs/software/blocs/explorer/son/microphone/voix',
+},
 ];
 
 # Microphone

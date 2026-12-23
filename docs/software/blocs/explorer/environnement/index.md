@@ -32,6 +32,13 @@ image: '/img/software/carte-v1c-dessus.webp',
 alt: 'La carte STeaMi V1c vue de dessus',
 lien: '/docs/software/blocs/explorer/environnement/alarme',
 },
+{
+titre: "Enregistrer l'humidité et la température",
+texte: 'Une ligne toutes les cinq secondes, à ouvrir dans un tableur.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/environnement/journal',
+},
 ];
 
 # Température, humidité, pression
