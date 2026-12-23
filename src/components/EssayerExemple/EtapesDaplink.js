@@ -21,7 +21,7 @@ const DERNIERE_ETAPE =
   "Cliquer de nouveau sur « Essayer sur la carte », puis choisir la carte si la fenêtre de connexion s'ouvre.";
 
 const DEPANNAGE =
-  '/docs/software/arduino/outils/codespace#le-bouton-redémarrer-la-carte-ne-fonctionne-pas';
+  '/docs/software/arduino/outils/codespace/depannage#le-bouton-redémarrer-la-carte-ne-fonctionne-pas';
 
 // Les morceaux d'un texte du paquet (etapes-daplink), avec les liens du wiki.
 function Morceaux({ morceaux, href }) {

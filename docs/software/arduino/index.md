@@ -132,7 +132,7 @@ La carte STeaMi se programme en C++ avec l'Arduino IDE. Elle fait partie des car
 
 ## Les outils et la référence
 
-- [Éditeurs et outils](./outils/index.md) : l'Arduino IDE, PlatformIO ou un [Codespace](./outils/codespace.md), sans rien installer.
+- [Éditeurs et outils](./outils/index.md) : l'Arduino IDE, PlatformIO ou un [Codespace](./outils/codespace/index.md), sans rien installer.
 - [Référence](./reference/index.md) : classes, pilotes, conventions et exemples de la bibliothèque.
 - [Reconnaître la carte](./explorer/avance/carte/index.md) : écrire un seul programme pour les V1a, V1b et V1c.
 

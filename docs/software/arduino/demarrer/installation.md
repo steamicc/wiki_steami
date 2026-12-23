@@ -13,7 +13,7 @@ Pour envoyer d'abord un programme du wiki sans rien installer, commencer par le 
 ## Prérequis
 
 - une carte STeaMi et un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
-- un ordinateur où l'installation de logiciels est permise. Sinon, le [Codespace](../outils/codespace.md) marche dans un navigateur, sans rien installer.
+- un ordinateur où l'installation de logiciels est permise. Sinon, le [Codespace](../outils/codespace/index.md) marche dans un navigateur, sans rien installer.
 
 ## 1. Installer l'Arduino IDE et la carte STeaMi
 

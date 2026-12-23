@@ -30,7 +30,7 @@ Sur cette page :
 | « La carte est déjà utilisée par un autre onglet »                       | Une seule page à la fois peut se connecter à la carte                            | Cliquer sur **Déconnecter** dans l'autre onglet, ou le fermer                                                    |
 | La carte ne répond pas, ou est signalée occupée                          | Thonny ou `mpremote` utilise la carte, ou le programme ignore Ctrl-C             | [La carte ne répond pas](../micropython/outils/essayer-sur-la-carte.md#la-carte-ne-répond-pas)                   |
 | L'envoi d'un croquis Arduino s'arrête en cours de route                  | Interface USB bloquée                                                            | [L'envoi s'arrête en cours de route](../arduino/outils/essayer-sur-la-carte.md#lenvoi-sarrête-en-cours-de-route) |
-| La page **Téléverser** reste blanche, ou affiche « WebUSB indisponible » | Navigateur sans WebUSB                                                           | [Dépannage du Codespace](../arduino/outils/codespace.md#dépannage)                                               |
+| La page **Téléverser** reste blanche, ou affiche « WebUSB indisponible » | Navigateur sans WebUSB                                                           | [Dépannage du Codespace](../arduino/outils/codespace/depannage.md)                                               |
 | `Error: unable to find CMSIS-DAP device` (PlatformIO, Linux)             | Règle udev absente                                                               | [Linux : accès à la carte](./linux-udev.md)                                                                      |
 
 ## Mettre à jour l'interface USB

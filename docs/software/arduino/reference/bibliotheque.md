@@ -45,7 +45,7 @@ Les types définis dans une classe suivent son nom (`ISM330DL::Vector3` devient 
 
 Les programmes de la V1c qui utilisaient les bibliothèques **Adafruit BME280 Library** ou **GFX Library for Arduino** fonctionnent toujours. Les pilotes de la bibliothèque STeaMi sont plus simples : rien à installer en plus, et `SteamiGC9A01` laisse libre la broche P10, sur laquelle l'ancien programme de l'écran déplaçait le MISO du SPI (voir [Écran](../explorer/ecran/pilotes/index.md)).
 
-Les dépôts d'élèves créés dans un [Codespace](../outils/codespace.md) gardent la version des pilotes de leur création : les plus anciens utilisent encore les anciens noms.
+Les dépôts d'élèves créés dans un [Codespace](../outils/codespace/index.md) gardent la version des pilotes de leur création : les plus anciens utilisent encore les anciens noms.
 
 ## Voir aussi
 

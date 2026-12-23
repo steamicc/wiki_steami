@@ -61,7 +61,7 @@ L'écran de la carte ne change pas : ce croquis ne s'en sert pas, et il garde l'
 
 Les autres exemples de la page s'envoient de la même façon, avec leur bouton **Essayer sur la carte**. Le nouveau programme remplace le précédent.
 
-Le bouton **Déconnecter** libère la carte, pour que l'[Arduino IDE](../outils/arduino-ide.md) ou un [Codespace](../outils/codespace.md) puisse s'en servir.
+Le bouton **Déconnecter** libère la carte, pour que l'[Arduino IDE](../outils/arduino-ide.md) ou un [Codespace](../outils/codespace/index.md) puisse s'en servir.
 
 ## La suite
 
