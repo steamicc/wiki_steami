@@ -1,0 +1,30 @@
+---
+title: Vrai ou faux
+sidebar_position: 2
+description: 'Retenir un état allumé ou éteint.'
+---
+
+<!-- cspell:ignore allumee -->
+
+# Vrai ou faux
+
+Une variable peut ne garder qu'un oui ou un non : **vrai** ou **faux**. Ici, `allumee` retient l'état de la LED, et chaque appui sur A l'inverse.
+
+![La LED de la carte allumée en vert, entre la croix et les boutons A, B et MENU](/img/software/micropython/bases/booleens.webp)
+
+<Blocs sample="bases/booleens" alt="Programme en blocs : au démarrage, affecter à allumee la valeur faux ; répéter indéfiniment : si le bouton A a été appuyé, affecter à allumee la valeur non allumee et l'écrire dans la console ; si allumee alors allumer la LED verte, sinon l'éteindre ; attendre 50 millisecondes" />
+
+**non allumee** donne le contraire de `allumee`. Le même bouton sert donc à allumer et à éteindre, comme un interrupteur.
+
+Le bloc **si** accepte directement `allumee` : la variable est déjà une réponse par vrai ou faux.
+
+**Défi** : ajouter le bouton B, qui éteint toujours la LED.
+
+<details>
+<summary>Une solution</summary>
+
+Avant le second **si**, ajouter un bloc **si le bouton B a été appuyé**, qui contient **affecter à allumee la valeur faux**.
+
+</details>
+
+**La suite** : [Le hasard](/docs/software/blocs/apprendre/bases/hasard)

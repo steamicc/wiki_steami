@@ -17,6 +17,13 @@ alt: 'La carte STeaMi V1c avec sa LED RGB allumée en jaune',
 lien: '/docs/software/blocs/apprendre/premiers-programmes',
 },
 {
+titre: 'Bases de la programmation',
+texte: 'Variables, conditions, boucles, listes et fonctions : une notion par programme, avec un défi.',
+image: '/img/software/micropython/bases/variables.webp',
+alt: 'Écran rond de la carte : le titre Compteur et le nombre 2 en grand',
+lien: '/docs/software/blocs/apprendre/bases',
+},
+{
 titre: 'Mesurer avec les capteurs',
 texte: "Un thermomètre, un détecteur d'inclinaison et un relevé à ouvrir dans un tableur.",
 image: '/img/software/fiches/i15-mesure.webp',
@@ -44,8 +51,6 @@ lien: '/docs/software/blocs/apprendre/des-blocs-au-code',
 Des programmes courts, une notion à la fois, à suivre dans l'ordre. Aucun prérequis : la carte et son câble suffisent, sauf pour les montages.
 
 <AccueilCartes cartes={cartes} />
-
-Les variables, les conditions, les boucles et les fonctions sont expliquées une par une [en MicroPython](../../micropython/apprendre/bases/index.md) seulement.
 
 Plusieurs de ces pages sont adaptées des fiches I-novmicro du Wiki@LAB, qui proposent aussi un déroulé pour la classe : voir [Pour la classe](../../pour-la-classe/index.md).
 
