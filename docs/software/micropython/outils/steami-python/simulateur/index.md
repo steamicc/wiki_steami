@@ -114,9 +114,9 @@ Pour un programme tout prêt, ouvrir un [exemple](../exemples.md) : son aperçu 
 
 Sous la carte dessinée, les réglages se rangent en onglets, qui n'apparaissent que s'ils servent :
 
-- **Capteurs** : les curseurs et les gestes, les [broches et les modules Jacdac](./connecteur-modules.md) ;
+- **Capteurs** : les curseurs et les gestes, les [broches](./connecteur-modules/connecteur.md) et les [modules Jacdac](./connecteur-modules/modules-jacdac.md) ;
 - **Voisins** : les [appareils avec qui parle la radio](./radio-bluetooth/index.md) ;
-- **Stockage** : le [fichier du disque USB et la zone de configuration](./connecteur-modules.md#garder-des-mesures-dans-un-fichier).
+- **Stockage** : le [fichier du disque USB et la zone de configuration](./connecteur-modules/fichiers.md).
 
 Avec les capteurs seuls, comme sur l'image, il n'y a pas d'onglets.
 

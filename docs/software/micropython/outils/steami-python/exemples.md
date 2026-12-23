@@ -49,7 +49,7 @@ Le simulateur ne connaît pas encore tous les composants : quand un exemple util
 
 Les exemples de radio s'essaient avec une carte radio virtuelle, ou avec un deuxième onglet qui sert de deuxième carte (voir [Faire communiquer deux cartes](./simulateur/radio-bluetooth/deux-cartes.md)). Ceux qui écoutent un thermomètre Xiaomi s'essaient avec un [thermomètre virtuel](./simulateur/radio-bluetooth/thermometre.md), et ceux qui attendent un téléphone, avec un [téléphone virtuel](./simulateur/radio-bluetooth/telephone.md).
 
-Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur/connecteur-modules.md#brancher-des-modules-jacdac)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
+Les exemples Jacdac tournent aussi dans le simulateur, qui branche leurs modules (voir [Brancher des modules Jacdac](./simulateur/connecteur-modules/modules-jacdac.md)). Sur la carte, l'éditeur [installe d'abord la bibliothèque](./carte.md#bibliotheques).
 
 ## Depuis une page du wiki
 
