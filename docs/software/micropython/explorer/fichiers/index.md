@@ -28,7 +28,7 @@ Les programmes des pages de ce dossier qui écrivent dans une mémoire flash ont
 
 :::
 
-Les trois releases (V1a, V1b, V1c) ont le même STM32WB55, la même flash W25Q64 et le même STM32F103 : les exemples de ces pages tournent sans changement sur chacune, sauf deux. Le programme qui écrit le code de révision ([Modifier la configuration](./configuration.md#modifier-la-configuration)) a une version par release, et les [calibrations de la température](./calibrations.md#calibrer-la-température) changent de capteur d'une release à l'autre.
+Les trois releases (V1a, V1b, V1c) ont le même STM32WB55, la même flash W25Q64 et le même STM32F103 : les exemples de ces pages tournent sans changement sur chacune, sauf deux. Le programme qui écrit le code de révision ([Modifier la configuration](./configuration.md#modifier-la-configuration)) a une version par release, et les [calibrations de la température](../../reference/exemples/steami-config/calibrations.md#calibrate_temperature) changent de capteur d'une release à l'autre.
 
 ## Les fichiers de la carte (/flash)
 
@@ -44,7 +44,7 @@ La zone de configuration garde le code de révision et le nom de la carte, avec 
 
 ## Les calibrations des capteurs
 
-Les calibrations enregistrées dans la zone de configuration sont appliquées d'elles-mêmes par les classes de `steami`. La page [Calibrations des capteurs](./calibrations.md) décrit les outils qui les mesurent, leurs précautions et l'effacement de la zone.
+Les calibrations enregistrées dans la zone de configuration sont appliquées d'elles-mêmes par les classes de `steami`. La page [Calibrations des capteurs](./calibrations.md) explique ce que la carte enregistre, et mène aux outils qui mesurent ces calibrations.
 
 ## Ce qui survit à une mise à jour
 

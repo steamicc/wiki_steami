@@ -90,7 +90,7 @@ Un code de révision d'indice 0 ajoute `, prototype` : `(read from the board con
 
 ## Calibrations
 
-La zone de configuration du DAPLink peut contenir une calibration de la température pour chaque capteur (clé `tc`), une de l'accéléromètre (`ca`), une du magnétomètre (`cm`) et une du microphone (`mi`). Ce sont les mêmes clés que celles de la bibliothèque Arduino : une calibration faite avec l'une sert à l'autre. Le tableau des clés, les outils qui mesurent et enregistrent ces calibrations et leurs précautions sont dans [Calibrations des capteurs](/docs/software/micropython/explorer/fichiers/calibrations).
+La zone de configuration du DAPLink peut contenir une calibration de la température pour chaque capteur (clé `tc`), une de l'accéléromètre (`ca`), une du magnétomètre (`cm`) et une du microphone (`mi`). Ce sont les mêmes clés que celles de la bibliothèque Arduino : une calibration faite avec l'une sert à l'autre. Le tableau des clés et les liens vers les outils qui les enregistrent sont dans [Calibrations des capteurs](/docs/software/micropython/explorer/fichiers/calibrations).
 
 Les classes par fonction appliquent ces calibrations automatiquement, une fois par composant, à leur démarrage (`begin()` ou première mesure), même quand la release est forcée : le programme n'a rien à faire. `Steami.print_info()` ajoute alors `, calibrated` à la ligne du composant, par exemple `BME280 0x76 OK, calibrated`. Sans zone de configuration, ou sans calibration pour ce composant, les mesures ne changent pas. Le programme de [Capteurs : Calibration](/docs/software/micropython/reference/capteurs#calibration) indique quelles calibrations la carte a reçues.
 

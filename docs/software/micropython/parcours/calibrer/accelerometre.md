@@ -44,4 +44,4 @@ Retourner la carte, écran vers le bas, et appuyer sur **B**, puis la poser dans
 
 ## Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : l'outil [`calibrate_accelerometer.py`](/docs/software/micropython/reference/exemples/steami-config/calibrations#calibrate_accelerometer) fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `Accelerometer` les applique ensuite d'elle-même. Ses précautions sont décrites dans [Calibrer l'accéléromètre](/docs/software/micropython/explorer/fichiers/calibrations#calibrer-laccéléromètre).
+Pour l'enseignant : l'outil [`calibrate_accelerometer.py`](/docs/software/micropython/reference/exemples/steami-config/calibrations#calibrate_accelerometer) fait la même mesure, carte à plat écran vers le haut, et enregistre les décalages des trois axes sur la carte (clé `ca`). La classe `Accelerometer` les applique ensuite d'elle-même.
