@@ -41,6 +41,8 @@ Lancer un autre programme de la page arrête celui qui tourne. Le bouton **Déco
 
 Une fois le programme terminé ou arrêté, la ligne `>>>` sous la console envoie des commandes à la carte, qui répond aussitôt. C'est le **REPL**, la console interactive de MicroPython.
 
+![Encadré d'un programme terminé : le code, la console avec sa sortie et, dessous, la ligne >>> « Taper une commande, par exemple 20 + 22, puis Entrée »](/img/software/micropython/essayer-micropython-09-commande.webp)
+
 ```text
 >>> 20 + 22
 42
