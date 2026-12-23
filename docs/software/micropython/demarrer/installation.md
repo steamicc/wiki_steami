@@ -83,6 +83,6 @@ Un seul outil peut parler à la carte à la fois. Avant d'en changer, cliquer su
 - La même page [en Arduino](../../arduino/demarrer/installation.md) et [en blocs](../../blocs/demarrer/installation.md).
 - [Premier essai pas à pas](./premier-essai.md) : lancer un premier programme du wiki sur la carte.
 - [STeaMi Python](../outils/steami-python/index.md) : l'éditeur en ligne, avec son simulateur.
-- [Préparer une série de cartes](../../preparer/preparer-cartes.md) : installer MicroPython sur les cartes d'une classe, l'une après l'autre.
+- [Préparer une série de cartes](../../preparer/preparer-cartes/index.md) : installer MicroPython sur les cartes d'une classe, l'une après l'autre.
 - [Mettre à jour l'interface USB (DAPLink)](../../preparer/mettre-a-jour-daplink.md) : mise à jour du firmware de l'interface USB
 - [Dépannage](../../preparer/depannage.md) : les problèmes courants de branchement, de connexion et de mise à jour, classés par symptôme

@@ -80,7 +80,7 @@ Quand MicroPython est présent mais ancien, la fenêtre offre deux autres choix 
 - **Télécharger les fichiers de la carte d'abord**, pour en garder une copie ;
 - **Continuer sans mettre à jour**, pour lancer le programme sans rien effacer. Certains modules peuvent alors manquer.
 
-Le bouton indique la version installée, celle que suit l'éditeur. Une ligne sous le code signale aussi une interface USB (DAPLink) à mettre à jour ou une pile radio à installer, avec le lien **Préparer la carte** : voir [Préparer une série de cartes](../../../preparer/preparer-cartes.md).
+Le bouton indique la version installée, celle que suit l'éditeur. Une ligne sous le code signale aussi une interface USB (DAPLink) à mettre à jour ou une pile radio à installer, avec le lien **Préparer la carte** : voir [Préparer une série de cartes](../../../preparer/preparer-cartes/index.md).
 
 ## Les fichiers de la carte
 

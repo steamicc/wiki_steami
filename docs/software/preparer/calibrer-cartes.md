@@ -25,7 +25,7 @@ Ne calibrer que ce qui sert à l'activité prévue :
 
 ## Avant de commencer
 
-1. [Préparer les cartes](./preparer-cartes.md) : l'interface USB doit être à jour, car les calibrations sont enregistrées dans sa zone de configuration. Préparer les cartes ensuite n'efface pas les calibrations.
+1. [Préparer les cartes](./preparer-cartes/index.md) : l'interface USB doit être à jour, car les calibrations sont enregistrées dans sa zone de configuration. Préparer les cartes ensuite n'efface pas les calibrations.
 2. Coller un numéro sur chaque carte et préparer un tableau de suivi :
 
    | Carte | Accéléromètre | Boussole | Température | Microphone | Vérifiée |

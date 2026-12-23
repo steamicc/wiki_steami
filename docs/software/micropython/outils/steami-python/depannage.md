@@ -84,5 +84,5 @@ Il est déjà ouvert dans un autre onglet ou une autre fenêtre. Le fermer là-b
 ## Voir aussi
 
 - [Dépannage](../../../preparer/depannage.md) : les problèmes de la carte, quel que soit l'outil
-- [Préparer une série de cartes](../../../preparer/preparer-cartes.md) : mettre à jour l'interface USB, la pile radio et MicroPython
+- [Préparer une série de cartes](../../../preparer/preparer-cartes/index.md) : mettre à jour l'interface USB, la pile radio et MicroPython
 - [Mémoire](../../explorer/avance/memoire.md) : quand la mémoire de la carte est pleine
