@@ -43,7 +43,7 @@ La console et les courbes montrent la sortie du choix en cours. Celles du simula
 
 L'[analyseur logique](../analyseur.md) suit lui aussi ce choix : le simulateur et la carte ont chacun leurs réglages et leur capture.
 
-**Envoyer**, la ligne de commande `>>>` et les fichiers de la carte concernent toujours la vraie carte.
+La ligne de commande `>>>` suit aussi ce choix (voir [Taper une commande](../console.md#taper-une-commande)). **Envoyer** et les fichiers de la carte concernent toujours la vraie carte.
 
 En [mode Présentation](../presentation.md#montrer-la-carte-sur-lécran), le simulateur suit aussi la carte : le programme lancé sur la carte tourne en même temps dans le simulateur, pour que la classe le voie à l'écran.
 
@@ -55,6 +55,7 @@ En [mode Présentation](../presentation.md#montrer-la-carte-sur-lécran), le sim
 | Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                                                                   |
 | Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                                                               |
 | UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                                                                        |
+| `input()` et `sys.stdin`                                                          | pas encore simulés                                                                                                                       |
 | Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                                                              |
 | `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                                                              |
 | Code `native` ou `viper`                                                          | tourne en Python ordinaire ; la console le signale                                                                                       |

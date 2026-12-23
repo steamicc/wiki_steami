@@ -20,7 +20,7 @@ Seules les 2 000 dernières lignes restent : un programme qui affiche sans pause
 
 ## Taper une commande
 
-Quand aucun programme ne tourne, la ligne `>>>` sous la console envoie une commande à la carte, qui répond aussitôt. Elle ne marche pas avec le [simulateur](./simulateur/index.md) : elle affiche alors « Seulement sur la carte ». C'est le **REPL**, la console interactive de MicroPython.
+Quand aucun programme ne tourne, la ligne `>>>` sous la console envoie une commande à la carte, qui répond aussitôt. C'est le **REPL**, la console interactive de MicroPython. Avec le [simulateur](./simulateur/index.md), c'est la carte simulée qui répond : `Led().on(Led.RED)` allume sa LED.
 
 ![La console : la commande print('Bonjour') a affiché Bonjour, 20 + 22 a donné 42 ; dans la ligne de commande, une boucle for de deux lignes est prête à partir](/img/software/steami-python/console.webp)
 
@@ -35,6 +35,12 @@ Quand aucun programme ne tourne, la ligne `>>>` sous la console envoie une comma
 Les boutons **Ctrl-C** et **Ctrl-D** font la même chose à la souris.
 
 Après un essai, les variables du programme sont encore en mémoire : une fois le programme arrêté, taper leur nom donne leur dernière valeur.
+
+Le simulateur a trois différences :
+
+- Ctrl+D relance le dernier programme essayé, sur une carte simulée neuve ;
+- un programme qui calcule sans pause, comme `while True: pass`, est coupé de force par **Arrêter** : ses variables sont perdues ;
+- entre deux commandes, les minuteries (`Timer`) et la radio du programme ne tournent pas.
 
 ## Repérer une erreur avant de lancer
 
