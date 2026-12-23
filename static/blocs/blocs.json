@@ -743,6 +743,12 @@
     "empreinte": "183905ba558fc90a85580869508b0b7b36910e041acc4c1e06a257d2dfb94374",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
+  "projets/alarme-porte": {
+    "page": "software/blocs/projets/plusieurs/alarme-porte.md",
+    "source": "main-vittascience.py",
+    "empreinte": "f126655a8eae813ed2f1b68bece1187d99ed48dd026bae6cc567ff77f667da8b",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
   "projets/badge": {
     "page": "software/blocs/projets/objets/badge.md",
     "source": "main-vittascience.py",
@@ -765,6 +771,12 @@
     "page": "software/blocs/projets/jeux/de.md",
     "source": "main-vittascience.py",
     "empreinte": "ccf477469fd70118bce64c3a8c55412d19e9868d14aa7eac37f0a7eff5470249",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/epidemie": {
+    "page": "software/blocs/projets/plusieurs/epidemie.md",
+    "source": "main-vittascience.py",
+    "empreinte": "c3ca489b0766be8af0b8646255ea92ea1f103938b25fe16df878e0c223b55889",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/etages": {
@@ -791,6 +803,12 @@
     "empreinte": "f1e5b6023488a1610102e687e6c3a879ebb6aaef1aae03dd89081e9f807c3e0f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
+  "projets/lucioles": {
+    "page": "software/blocs/projets/plusieurs/lucioles.md",
+    "source": "main-vittascience.py",
+    "empreinte": "55af3a215a9c4d790ea7a8c9c673a121539c0fdaddc2020b045d8280032af6d8",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
   "projets/metronome": {
     "page": "software/blocs/projets/musique/metronome.md",
     "source": "main-vittascience.py",
@@ -807,6 +825,12 @@
     "page": "software/blocs/projets/jeux/oeuf-cuillere.md",
     "source": "main-vittascience.py",
     "empreinte": "f46fd3c147007d4301a52dd157a5fa99e325404b56c21698d90ac23aaf12ddbf",
+    "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
+  },
+  "projets/patate-chaude": {
+    "page": "software/blocs/projets/plusieurs/patate-chaude.md",
+    "source": "main-vittascience.py",
+    "empreinte": "842b26278d64b0048d443be6a921c7568c2b581ba3ae4aebb23ffc4a1b1ae302",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/pi-au-hasard": {

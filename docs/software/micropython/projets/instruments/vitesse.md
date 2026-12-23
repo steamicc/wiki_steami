@@ -8,7 +8,7 @@ description: 'Deux distances et une durée donnent une vitesse.'
 
 # Mesurer une vitesse sans contact
 
-Poser la carte écran vers le haut et approcher la main. La carte chronomètre son passage entre deux lignes invisibles, à 60 cm puis à 20 cm. Reculer au-delà de 60 cm avant de recommencer.
+Poser la carte écran vers le haut et approcher la main. La carte chronomètre son passage entre deux lignes invisibles, à 60 cm puis à 20 cm. Si l'écran affiche « Reculer », un objet est déjà devant le capteur : dégager la voie.
 
 ![Écran rond de la carte : Vitesse, une valeur en m/s et le record](/img/software/micropython/projets/vitesse.webp)
 
@@ -16,7 +16,7 @@ Poser la carte écran vers le haut et approcher la main. La carte chronomètre s
 
 ```
 
-La vitesse est la distance divisée par le temps : 0,4 m parcouru en 0,5 s donne 0,8 m/s. Le capteur ne fait qu'un nombre limité de mesures par seconde : plus le passage est rapide, moins le résultat est précis.
+La vitesse est la distance divisée par le temps : 0,4 m parcouru en 0,5 s donne 0,8 m/s. Le capteur ne fait que cinq mesures par seconde : la valeur est approchée, surtout au-delà de 0,5 m/s, et un passage en moins de 0,35 seconde est refusé, avec le message « Trop vite ».
 
 **Défi** : afficher la vitesse en km/h.
 
