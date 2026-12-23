@@ -99,9 +99,9 @@ while True:
 4. Dans la première fenêtre, onglet **Voisins**, faire glisser **Distance de STeaMi-…** : plus la carte est loin, plus la force du signal, en dBm, diminue. La distance est la même dans les deux fenêtres.
 5. Arrêter le programme de la deuxième fenêtre : au bout de quelques secondes, la première affiche de nouveau « Personne ».
 
-![Les simulateurs de deux onglets côte à côte, à 0,5 m l'un de l'autre : l'écran de gauche affiche 28 C, la température réglée à droite, et celui de droite 22 C, celle de gauche. Sous la carte de gauche, l'onglet Voisins et le curseur de distance ; sous celle de droite, l'onglet Capteurs et le curseur Température à 28 °C. Chacun affiche le nom de l'autre carte et −63 dBm](/img/software/steami-python/simulateur-voisines.webp)
+![Les simulateurs de deux onglets côte à côte, à 0,5 m l'un de l'autre : l'écran de gauche affiche 28 C, la température réglée à droite, et celui de droite 22 C, celle de gauche. Sous la carte de gauche, l'onglet Voisins et le curseur de distance ; sous celle de droite, l'onglet Capteurs et le curseur Température à 28 °C. Chacun affiche le nom de l'autre carte et −55 dBm](/img/software/steami-python/simulateur-voisines.webp)
 
-La distance se règle de 0,1 à 10 m ; elle est de 1 m au départ. La force du signal est une estimation : environ −75 dBm à 1 m, sans obstacle ni message perdu. Sur de vraies cartes, elle varie sans cesse, et un seuil réglé dans le simulateur est à ajuster.
+La distance se règle de 0,1 à 10 m ; elle est de 1 m au départ. La force du signal suit une mesure faite entre deux cartes V1c dans une pièce : environ −64 dBm à 1 m, sans obstacle ni message perdu. Sur de vraies cartes, elle varie sans cesse et change d'un lieu à l'autre : un seuil réglé dans le simulateur est à ajuster.
 
 Pour essayer deux programmes différents, un émetteur et un récepteur par exemple, ouvrir un projet dans chaque fenêtre. Les programmes de la page [Annonces et proximité](../../../../explorer/radio/annonces-radio.md) s'essaient de la même façon.
 
