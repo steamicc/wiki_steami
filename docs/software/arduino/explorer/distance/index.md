@@ -25,7 +25,7 @@ ancres: ['mesurer-la-proximité'],
 },
 {
 titre: 'Une alarme de proximité',
-texte: 'Le buzzer sonne quand un objet est à 3 cm ou moins.',
+texte: 'Le buzzer sonne à moins de 20 cm, de plus en plus aigu quand l’objet s’approche.',
 image: '/img/software/blocs/distance-mesure-v1c.webp',
 alt: "L'écran rond affiche une distance en millimètres",
 lien: '/docs/software/arduino/explorer/distance/alarme',
