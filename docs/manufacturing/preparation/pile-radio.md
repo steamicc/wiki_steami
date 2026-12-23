@@ -13,7 +13,7 @@ La pile radio est le firmware Bluetooth du second cœur du STM32WB55. La STeaMi 
 
 ## Avec DapLink-EasyFlash
 
-La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), dans sa dernière version, <a href={easyflashTag}>{easyflash.release}</a> (version recommandée), en suivant [Installer la pile](/docs/software/preparer/pile-radio#installer-la-pile). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
+La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash/releases), dans sa dernière version, <a href={easyflashTag}>{easyflash.release}</a> (version recommandée), en suivant [Installer la pile](/docs/software/preparer/pile-radio/easyflash). Seul le câble USB est nécessaire : l'outil passe par le DAPLink installé aux étapes 1 et 2.
 
 - **Wireless Stack** : **BLE HCI Layer**. Les v1.4.0 et suivantes la présélectionnent ; la v1.3 présélectionne la version _extended_, qui n'a pas été essayée sur la STeaMi.
 - **Serial port** : le port série de la carte (`/dev/ttyACM0` sous Linux, `COM…` sous Windows). Ce choix ne détermine que le port des commandes de l'opérateur, pas la carte que l'outil programme : une seule carte branchée.
@@ -30,7 +30,7 @@ Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même
 
 [fu]: https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/fus_upgrade.rs
 
-Avec la v1.4.1, `Wireless stack v1.20.0 is now flashed !` marque la fin de l'installation : l'outil ne l'affiche qu'une fois la pile 1.20.0 relue en marche. Sur une V1c, `VERSION` a été envoyée de 5,19 à 5,25 s après `UPGRADE`, et il s'est écoulé de 36 à 43 s entre le clic sur **Start** et cette ligne (trois installations) : l'[étape 5](./micropython.md) peut suivre aussitôt. Si la pile ne tourne pas à la fin de la relecture alors que le FUS l'indique installée, l'outil envoie de lui-même `START` ; aucune commande n'est à envoyer à la main (voir [Installer la pile](/docs/software/preparer/pile-radio#installer-la-pile)).
+Avec la v1.4.1, `Wireless stack v1.20.0 is now flashed !` marque la fin de l'installation : l'outil ne l'affiche qu'une fois la pile 1.20.0 relue en marche. Sur une V1c, `VERSION` a été envoyée de 5,19 à 5,25 s après `UPGRADE`, et il s'est écoulé de 36 à 43 s entre le clic sur **Start** et cette ligne (trois installations) : l'[étape 5](./micropython.md) peut suivre aussitôt. Si la pile ne tourne pas à la fin de la relecture alors que le FUS l'indique installée, l'outil envoie de lui-même `START` ; aucune commande n'est à envoyer à la main (voir [Installer la pile](/docs/software/preparer/pile-radio/easyflash)).
 
 Un ou deux avertissements (`Delete attempt #1 failed. … Operation timed out`, parfois suivi du même avec `#2`) sont apparus sous `Delete current wireless stack` à chaque installation (deux sur deux installations, un seul sur la troisième) : ils n'ont pas empêché l'installation.
 
@@ -40,7 +40,7 @@ L'outil laisse l'opérateur sur le premier cœur : l'[étape 5](./micropython.md
 
 ## Pourquoi pas le bouton du wiki
 
-Le bouton **Vérifier la pile radio** installe la même pile depuis Chrome ou Edge, mais il ne met jamais le FUS à jour et n'installe la pile qu'avec un FUS 1.2 ou un 1.x plus récent (voir [Limites](/docs/software/preparer/pile-radio#limites)). Sur une carte neuve, dont le FUS n'est pas connu, DapLink-EasyFlash fait les deux étapes d'un coup, sauf pour un FUS qu'il refuse (voir l'[étape 3](./fus.md)).
+Le bouton **Vérifier la pile radio** installe la même pile depuis Chrome ou Edge, mais il ne met jamais le FUS à jour et n'installe la pile qu'avec un FUS 1.2 ou un 1.x plus récent (voir [Limites](/docs/software/preparer/pile-radio/bouton-du-wiki#limites)). Sur une carte neuve, dont le FUS n'est pas connu, DapLink-EasyFlash fait les deux étapes d'un coup, sauf pour un FUS qu'il refuse (voir l'[étape 3](./fus.md)).
 
 ## Résultat attendu
 

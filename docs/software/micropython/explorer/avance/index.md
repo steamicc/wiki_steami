@@ -56,5 +56,5 @@ Faire tourner plusieurs tâches dans un même programme avec `asyncio`. Voir [as
 - [Conventions de l'API des pilotes](../../reference/conventions.md) : `power_off()`, lectures et réveil des capteurs
 - [Boutons](/docs/hardware/main-components/buttons-audio) et [LEDs](/docs/hardware/main-components/leds) : les broches utilisées par les exemples
 - [STM32WB55](/docs/hardware/main-components/stm32wb55) : le microcontrôleur de la carte
-- [Pile radio Bluetooth](../../../preparer/pile-radio.md) : la pile du cœur radio, qui se sert de SRAM2
+- [Pile radio Bluetooth](../../../preparer/pile-radio/index.md) : la pile du cœur radio, qui se sert de SRAM2
 - [Fork du firmware](https://github.com/steamicc/micropython-steami/tree/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG) : la configuration de la carte `STEAM32_WB55RG`

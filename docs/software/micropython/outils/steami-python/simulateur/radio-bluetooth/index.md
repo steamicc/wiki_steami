@@ -45,7 +45,7 @@ ancres: ["ajouter-lappareil-dun-enseignant"],
 
 # Radio et Bluetooth
 
-Un programme de radio a besoin de quelqu'un à qui parler. Dans le simulateur, l'onglet **Voisins**, sous la carte dessinée, en fournit : une autre carte, un thermomètre, un téléphone, ou l'appareil préparé par un enseignant. Aucune [pile radio](../../../../../preparer/pile-radio.md) n'est à installer.
+Un programme de radio a besoin de quelqu'un à qui parler. Dans le simulateur, l'onglet **Voisins**, sous la carte dessinée, en fournit : une autre carte, un thermomètre, un téléphone, ou l'appareil préparé par un enseignant. Aucune [pile radio](../../../../../preparer/pile-radio/index.md) n'est à installer.
 
 <AccueilCartes cartes={cartes} />
 
