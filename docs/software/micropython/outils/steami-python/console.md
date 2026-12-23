@@ -1,10 +1,10 @@
 ---
 title: Console et erreurs
 sidebar_position: 6
-description: Lire la sortie d'un programme, taper des commandes MicroPython, repérer une erreur pendant la frappe et la comprendre au lancement dans l'éditeur STeaMi Python.
+description: Lire la sortie d'un programme, taper des commandes MicroPython, répondre à un programme, repérer une erreur pendant la frappe et la comprendre au lancement dans l'éditeur STeaMi Python.
 ---
 
-<!-- cspell:ignore pritn -->
+<!-- cspell:ignore pritn randint numpy -->
 
 import TOCInline from '@theme/TOCInline';
 
@@ -41,6 +41,37 @@ Le simulateur a trois différences :
 - Ctrl+D relance le dernier programme essayé, sur une carte simulée neuve ;
 - un programme qui calcule sans pause, comme `while True: pass`, est coupé de force par **Arrêter** : ses variables sont perdues ;
 - entre deux commandes, les minuteries (`Timer`) et la radio du programme ne tournent pas.
+
+## Répondre à un programme
+
+`input()` pose une question et attend la réponse. Ce jeu fait deviner un nombre :
+
+```python norun
+from random import randint
+
+secret = randint(1, 100)
+essai = 0
+
+while essai != secret:
+    essai = int(input("Nombre ? "))
+    if essai < secret:
+        print("Plus grand")
+    elif essai > secret:
+        print("Plus petit")
+
+print("Gagné !")
+```
+
+1. Cliquer sur **Essayer** : « Nombre ? » s'affiche dans la console.
+2. Taper un nombre dans la ligne sous la console, puis Entrée. Le programme répond et repose la question.
+3. Pour abandonner, cliquer sur **Arrêter**.
+
+![Le jeu dans le simulateur : la console affiche Nombre ? 0, Plus grand, Nombre ? 101, Plus petit, puis Nombre ? ; dessous, la ligne propose « Réponse au programme, puis Entrée »](/img/software/steami-python/console-input.webp)
+
+La même ligne répond à un programme lancé sur la vraie carte. Deux différences :
+
+- la carte refuse les accents dans une réponse : écrire « Zoe » plutôt que « Zoé » ;
+- la ligne ne s'ouvre que si un fichier du projet utilise `input()` ou `sys.stdin`.
 
 ## Repérer une erreur avant de lancer
 
