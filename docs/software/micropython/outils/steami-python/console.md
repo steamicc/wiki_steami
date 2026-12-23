@@ -4,7 +4,7 @@ sidebar_position: 6
 description: Lire la sortie d'un programme, taper des commandes MicroPython, répondre à un programme, repérer une erreur pendant la frappe et la comprendre au lancement dans l'éditeur STeaMi Python.
 ---
 
-<!-- cspell:ignore pritn randint numpy -->
+<!-- cspell:ignore pritn randint numpy hypot isqrt randrange pgcd -->
 
 import TOCInline from '@theme/TOCInline';
 
@@ -98,7 +98,46 @@ Pour lire le message, placer le curseur sur la ligne, passer la souris dessus, o
 
 La marque apparaît environ une demi-seconde après la frappe, un peu plus tard si la ligne est encore en cours d'écriture. Une seule erreur est signalée à la fois, les rouges d'abord : la corriger fait apparaître la suivante. **Essayer** et **Envoyer** restent possibles.
 
-L'éditeur ne voit pas tout. Un nom faux après un point, comme `led.onn()`, n'est pas signalé, ni les noms d'un fichier qui contient `import *`. L'erreur apparaît alors dans la console, au lancement.
+L'éditeur ne voit pas tout : dans le doute, il ne dit rien. C'est le cas des noms d'un fichier qui contient `import *`, ou d'un nom écrit après le paramètre d'une fonction. L'erreur apparaît alors dans la console, au lancement.
+
+### Un nom que la carte n'a pas
+
+Un programme écrit pour un ordinateur utilise parfois un nom absent de MicroPython. Celui-ci mesure le temps mis pour appuyer sur un bouton :
+
+![time.monotonic() à la ligne 8, marqué en orange, avec le message « monotonic n'existe pas dans MicroPython. Utiliser time.ticks_ms() à la place : le temps est en millisecondes, pas en secondes. Pour une durée : time.ticks_diff(fin, debut). »](/img/software/steami-python/erreur-nom-absent.webp)
+
+Le même programme, écrit pour la carte :
+
+```python run
+import time
+from steami import Buttons
+
+boutons = Buttons()
+boutons.begin()
+
+print("Appuyer sur un bouton")
+debut = time.ticks_ms()
+boutons.wait_for_press()
+fin = time.ticks_ms()
+print(time.ticks_diff(fin, debut), "ms")
+```
+
+`time.ticks_diff()` remplace la soustraction : le compteur de la carte revient à zéro de temps en temps, et `fin - debut` serait alors faux.
+
+Les noms d'ordinateur les plus courants :
+
+| Sur un ordinateur                         | Sur la carte                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------- |
+| `time.monotonic()`, `time.perf_counter()` | `time.ticks_ms()`, en millisecondes                                 |
+| `math.hypot(x, y)`                        | `math.sqrt(x**2 + y**2)`                                            |
+| `math.isqrt(n)`                           | `int(math.sqrt(n))`, pour un nombre inférieur à 16 millions         |
+| `math.gcd(a, b)`                          | une fonction à écrire, qui calcule le PGCD                          |
+| `random.choices(liste, k=3)`              | `random.choice(liste)`, une fois par tirage                         |
+| `random.shuffle(liste)`                   | tirer les éléments un par un, avec `random.randrange()` et `.pop()` |
+
+Un nom prévu pour une autre carte est signalé aussi : « machine.TouchPad n'existe pas sur cette carte. »
+
+Un programme prévu à la fois pour la carte et pour un ordinateur, par exemple avec `except ImportError`, n'est pas signalé pour ces noms.
 
 ## Comprendre une erreur
 
