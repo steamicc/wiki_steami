@@ -62,9 +62,13 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 - **Avec des cartes en MicroPython** : la plupart des croquis reprennent les boutons, les seuils et les textes du programme [en MicroPython](../../micropython/projets/index.md). Le chronomètre de réaction, le jeu de Simon, le décodeur Morse et le niveau à bulle s'en écartent, et leur page dit en quoi. Les trames Bluetooth, elles, sont les mêmes : une carte Arduino et une carte MicroPython peuvent jouer ensemble un même projet à plusieurs cartes.
 - **Sources** : les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (licence GPL-3.0). Pour les compiler sur l'ordinateur, installer la bibliothèque STeaMi : voir [Bibliothèques STeaMi](../demarrer/installation.md).
 
-:::note Pas encore essayés sur une carte
+:::note Essais incomplets sur une carte
 
-Snake, Dino Steam, Puissance 4, le sonomètre, l'accordeur, l'interrupteur à claquement et les projets à plusieurs cartes n'ont pas encore été essayés sur une carte. Leurs descriptions viennent de la lecture du code des croquis.
+Quelques projets n'ont été essayés qu'en partie. Leurs descriptions viennent aussi de la lecture du code :
+
+- [Sonomètre](./instruments/sound-meter.md), [Accordeur](./musique/tuner.md) et [Interrupteur à claquement](./objets/clap-led.md) : ils démarrent, mais leur réaction à un son n'a pas été vérifiée ;
+- [Chasse au trésor chaud-froid](./plusieurs/ble-hot-cold.md) : seule la recherche démarre, le trésor et les bips n'ont pas été vérifiés ;
+- [Relevé du RSSI dans une salle](./plusieurs/ble-room-mapper.md) et [Positionnement par trilatération](./plusieurs/ble-trilateration.md) : seul le menu a été vérifié.
 
 :::
 
