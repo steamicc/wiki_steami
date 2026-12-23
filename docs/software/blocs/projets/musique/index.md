@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Quatre projets musicaux en blocs pour la carte STeaMi : la mélodie de Tetris, un émetteur Morse, un thérémine et un accordeur.'
+description: 'Huit projets musicaux en blocs pour la carte STeaMi : mélodies, piano, métronome, émetteur Morse, thérémine et accordeur.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -37,11 +37,39 @@ image: '/img/software/micropython/activites/tuner-v1c.webp',
 alt: "L'accordeur sur l'écran rond : la note entendue et son écart en cents",
 lien: '/docs/software/blocs/projets/musique/tuner',
 },
+{
+titre: 'Trois mélodies',
+texte: 'Joyeuse, triste ou épique, au choix des boutons.',
+image: '/img/software/io/buzzer-v1c.svg',
+alt: 'Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond',
+lien: '/docs/software/blocs/projets/musique/melodie',
+},
+{
+titre: 'Un piano à quatre touches',
+texte: 'Une note par flèche, une octave de plus avec A.',
+image: '/img/software/fiches/bouton.webp',
+alt: "La carte STeaMi vue de face, avec l'emplacement de ses boutons",
+lien: '/docs/software/blocs/projets/musique/dpad-piano',
+},
+{
+titre: 'Un métronome',
+texte: 'Battre la mesure, du plus lent au plus rapide.',
+image: '/img/software/blocs/ecrans/metronome.webp',
+alt: 'Écran rond de la carte : En marche, 110 bpm et A : arrêt',
+lien: '/docs/software/blocs/projets/musique/metronome',
+},
+{
+titre: 'Une mélodie qui accélère',
+texte: "« Dans l'antre du roi de la montagne », de plus en plus vite et haut.",
+image: '/img/diagrams/roi-de-la-montagne.svg',
+alt: 'Hauteur des notes au fil du temps, sur 43 secondes : le même dessin revient trois fois, de plus en plus haut et de plus en plus resserré',
+lien: '/docs/software/blocs/projets/musique/roi-de-la-montagne',
+},
 ];
 
 # Musique et sons
 
-Jouer une mélodie, envoyer un message en Morse, faire de la musique sans toucher la carte ou reconnaître une note. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+Jouer une mélodie ou du piano, battre la mesure, envoyer un message en Morse, faire de la musique sans toucher la carte ou reconnaître une note. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
 
 <AccueilCartes cartes={cartes} />
 

@@ -25,6 +25,13 @@ alt: "L'écran rond affiche l'humidité au-dessus d'une barre",
 lien: '/docs/software/blocs/explorer/environnement/point-de-rosee',
 ancres: ['le-point-de-rosée'],
 },
+{
+titre: "Une alarme d'humidité",
+texte: "Deux bips quand l'air devient trop humide.",
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/environnement/alarme',
+},
 ];
 
 # Température, humidité, pression

@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Jeux et défis',
-texte: "Un dé, une boule magique, un quiz, Snake, Dino Steam et Puissance 4.",
+texte: "Un dé, le jeu de Simon, un quiz, un tir à la corde, Snake et d'autres.",
 image: '/img/software/micropython/activites/snake-v1c.webp',
 alt: "Écran d'accueil du jeu Serpent rond",
 lien: '/docs/software/blocs/projets/jeux',
@@ -19,7 +19,7 @@ ancres: ['snake', 'dino-steam', 'tic-tac-toe'],
 },
 {
 titre: 'Instruments de mesure',
-texte: 'Un podomètre et un sonomètre avec sa jauge de couleur.',
+texte: 'Une station météo, un niveau à bulle, un détecteur de métaux, un podomètre et d’autres.',
 image: '/img/software/micropython/activites/sound-meter-v1c.webp',
 alt: "Sonomètre sur l'écran rond : jauge verte du niveau sonore",
 lien: '/docs/software/blocs/projets/instruments',
@@ -27,7 +27,7 @@ ancres: ['sound-meter'],
 },
 {
 titre: 'Musique et sons',
-texte: 'La mélodie de Tetris, un émetteur Morse, un thérémine et un accordeur.',
+texte: 'Des mélodies, un piano, un métronome, un émetteur Morse et un thérémine.',
 image: '/img/software/micropython/activites/tuner-v1c.webp',
 alt: "L'accordeur sur l'écran rond : la note entendue et son écart en cents",
 lien: '/docs/software/blocs/projets/musique',
@@ -35,7 +35,7 @@ ancres: ['tuner'],
 },
 {
 titre: 'Objets et animations',
-texte: "Une alarme, un minuteur et une lampe qui s'allume en tapant dans les mains.",
+texte: "Une bougie à souffler, une serrure, un tour de magie, une alarme et un minuteur.",
 image: '/img/software/micropython/activites/clap-led-v1c.webp',
 alt: "L'écran rond affiche l'état de la lampe et le nombre de claquements",
 lien: '/docs/software/blocs/projets/objets',
@@ -56,7 +56,7 @@ Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque 
 
 <AccueilCartes cartes={cartes} />
 
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : bougie à souffler, métronome, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
+D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : badge animé, animal virtuel, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
 
 ## Voir aussi
 

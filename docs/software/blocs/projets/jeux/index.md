@@ -1,7 +1,7 @@
 ---
 title: Jeux et défis
 sidebar_position: 1
-description: "Sept jeux en blocs pour la carte STeaMi : dé, boule magique, chronomètre à l'aveugle, quiz des tables, Snake, Dino Steam et Puissance 4."
+description: "Onze jeux en blocs pour la carte STeaMi : dé, boule magique, Simon, quiz des tables, tir à la corde, Snake et d'autres, du plus court au plus long."
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -58,11 +58,39 @@ image: '/img/software/micropython/activites/tic-tac-toe-v1c.webp',
 alt: 'Écran rond du jeu Puissance 4',
 lien: '/docs/software/blocs/projets/jeux/tic-tac-toe',
 },
+{
+titre: 'Deviner le mot sur son front',
+texte: 'Tenir la carte contre son front et faire deviner.',
+image: '/img/software/blocs/ecrans/mot.webp',
+alt: 'Écran rond de la carte : Fais deviner, puis Cactus',
+lien: '/docs/software/blocs/projets/jeux/mot-sur-le-front',
+},
+{
+titre: 'Un tir à la corde',
+texte: 'Deux joueurs, deux boutons : le plus rapide gagne.',
+image: '/img/software/blocs/ecrans/corde.webp',
+alt: 'Écran rond de la carte : une corde entre un rond rouge et un rond bleu, le nœud blanc du côté de B',
+lien: '/docs/software/blocs/projets/jeux/tir-a-la-corde',
+},
+{
+titre: 'Le jeu de Simon',
+texte: 'Retenir une suite de directions de plus en plus longue.',
+image: '/img/software/blocs/ecrans/simon.webp',
+alt: 'Écran rond de la carte : Simon, À toi !',
+lien: '/docs/software/blocs/projets/jeux/simon',
+},
+{
+titre: 'Un chronomètre de réaction',
+texte: "Appuyer le plus vite possible quand GO ! s'affiche.",
+image: '/img/software/blocs/ecrans/reaction.webp',
+alt: 'Écran rond de la carte : Temps, puis 205 ms',
+lien: '/docs/software/blocs/projets/jeux/reaction-timer',
+},
 ];
 
 # Jeux et défis
 
-Quatre petits jeux pour commencer, puis trois plus longs, avec les [blocs Écran](/docs/software/blocs/explorer/ecran) et les [blocs Boutons](/docs/software/blocs/explorer/led-boutons/boutons). Ils existent tous [en MicroPython](/docs/software/micropython/projets/jeux), et les trois plus longs [en Arduino](/docs/software/arduino/projets/jeux).
+Huit petits jeux pour commencer, puis trois plus longs, avec les [blocs Écran](/docs/software/blocs/explorer/ecran) et les [blocs Boutons](/docs/software/blocs/explorer/led-boutons/boutons). Ils existent tous [en MicroPython](/docs/software/micropython/projets/jeux), et plusieurs [en Arduino](/docs/software/arduino/projets/jeux).
 
 Snake, Dino Steam et Puissance 4 calculent en unités de l'écran de 128 pixels et les agrandissent sur l'écran de 240 pixels de la V1c : le même jeu tourne sur les trois releases. Les textes à l'écran sont en français (« MENU : jouer », « PERDU ! »…). Un appui compte une seule fois, même si le bouton reste enfoncé.
 

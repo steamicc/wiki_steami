@@ -23,6 +23,27 @@ alt: "L'écran rond compte les appuis sur chaque bouton",
 lien: '/docs/software/blocs/explorer/led-boutons/boutons/compter',
 ancres: ['compter-les-tapes'],
 },
+{
+titre: 'Allumer une LED par bouton',
+texte: 'Chaque appui sur A, B ou Menu allume ou éteint une couleur de la LED.',
+image: '/img/software/io/leds-v1c.webp',
+alt: 'La carte STeaMi V1c avec sa LED allumée',
+lien: '/docs/software/blocs/explorer/led-boutons/boutons/allumer',
+},
+{
+titre: 'Ne perdre aucun appui',
+texte: 'Compter les appuis faits pendant que le programme attend.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/blocs/explorer/led-boutons/boutons/appuis-brefs',
+},
+{
+titre: 'Naviguer dans un menu',
+texte: "Choisir une mesure avec la croix et l'afficher.",
+image: '/img/software/blocs/ecrans/menu.webp',
+alt: 'Écran rond de la carte : MENU, puis Batterie, Pression et Humidité, la ligne Pression en surbrillance',
+lien: '/docs/software/blocs/explorer/led-boutons/boutons/menu',
+},
 ];
 
 La carte a sept boutons : A, B et Menu, et les quatre flèches du D-PAD. Les mêmes blocs les lisent tous.

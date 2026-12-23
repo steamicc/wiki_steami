@@ -1,7 +1,7 @@
 ---
 title: Bases de la programmation
 sidebar_position: 2
-description: 'Apprendre les bases de la programmation en blocs avec neuf programmes courts pour la carte STeaMi : variables, conditions, boucles, listes et fonctions, avec un défi et sa solution pour chacun.'
+description: 'Apprendre les bases de la programmation en blocs avec treize programmes courts pour la carte STeaMi : variables, conditions, boucles, listes et fonctions, avec un défi et sa solution pour chacun.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -62,6 +62,13 @@ image: '/img/software/micropython/bases/boucle-while.webp',
 alt: 'Écran rond de la carte : un visage souriant',
 lien: '/docs/software/blocs/apprendre/bases/boucle-while',
 },
+{
+titre: 'Une boucle dans une boucle',
+texte: 'Dessiner un damier.',
+image: '/img/software/blocs/ecrans/damier.webp',
+alt: 'Écran rond de la carte rempli par un damier jaune et bleu',
+lien: '/docs/software/blocs/apprendre/bases/boucles-imbriquees',
+},
 ];
 
 export const ranger = [
@@ -79,13 +86,44 @@ image: '/img/software/io/leds-v1c.webp',
 alt: 'La carte STeaMi V1c avec sa LED allumée',
 lien: '/docs/software/blocs/apprendre/bases/fonctions',
 },
+{
+titre: 'Calculer avec une liste',
+texte: 'Moyenne, minimum et maximum.',
+image: '/img/software/blocs/outils-console.webp',
+alt: 'La console, sous les blocs, où le programme écrit ses résultats',
+lien: '/docs/software/blocs/apprendre/bases/listes-calculs',
+},
+{
+titre: 'Écrire une valeur dans un texte',
+texte: 'Une phrase avec une mesure dedans.',
+image: '/img/software/blocs/outils-console.webp',
+alt: 'La console, sous les blocs, où le programme écrit ses phrases',
+lien: '/docs/software/blocs/apprendre/bases/texte-formate',
+},
+{
+titre: 'Une fonction qui donne un résultat',
+texte: 'Convertir des degrés.',
+image: '/img/software/blocs/ecrans/fahrenheit.webp',
+alt: 'Écran rond de la carte : Fahrenheit, 68 F en grand et 20 C en bas',
+lien: '/docs/software/blocs/apprendre/bases/fonctions-resultat',
+},
 ];
 
-<!-- cspell:ignore repeter -->
+export const reunir = [
+{
+titre: 'Mini-projet : rouge ou bleu ?',
+texte: 'Un petit jeu de hasard qui réunit les notions principales.',
+image: '/img/software/fiches/led-rouge.webp',
+alt: 'La carte STeaMi V1c vue de face, sa LED allumée en rouge',
+lien: '/docs/software/blocs/apprendre/bases/mini-projet',
+},
+];
+
+<!-- cspell:ignore reunir repeter -->
 
 # Bases de la programmation
 
-Neuf programmes courts, une notion chacun. Ils se servent de l'écran, des boutons, de la LED ou d'un capteur, sans aucun montage. Aucune connaissance n'est nécessaire.
+Treize programmes courts, une notion chacun. Ils se servent de l'écran, des boutons, de la LED ou d'un capteur, sans aucun montage. Aucune connaissance n'est nécessaire.
 
 ## Comment s'en servir
 
@@ -111,9 +149,13 @@ Les pages se suivent, de la plus simple à la plus avancée.
 
 <AccueilCartes cartes={ranger} />
 
+## Tout réunir
+
+<AccueilCartes cartes={reunir} />
+
 **La suite** : [Mesurer avec les capteurs](/docs/software/blocs/apprendre/mesurer), ou un premier [petit jeu](/docs/software/blocs/projets/jeux).
 
 ## Voir aussi
 
-- [Bases de Python](/docs/software/micropython/apprendre/bases) : les mêmes notions en texte, et neuf autres
+- [Bases de Python](/docs/software/micropython/apprendre/bases) : les mêmes notions en texte, et quelques autres
 - [Des blocs au code](../des-blocs-au-code.md) : lire le MicroPython produit par les blocs

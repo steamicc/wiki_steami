@@ -1,6 +1,6 @@
 ---
 title: Les fonctions
-sidebar_position: 9
+sidebar_position: 12
 description: 'Donner un nom à quelques blocs.'
 ---
 
@@ -27,4 +27,4 @@ Cliquer sur le **+** de **définir clignoter** et nommer le paramètre `duree`. 
 
 </details>
 
-**La suite** : [Mesurer avec les capteurs](/docs/software/blocs/apprendre/mesurer)
+**La suite** : [Une fonction qui donne un résultat](/docs/software/blocs/apprendre/bases/fonctions-resultat)
