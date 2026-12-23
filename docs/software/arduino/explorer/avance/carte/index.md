@@ -24,12 +24,26 @@ lien: '/docs/software/arduino/explorer/avance/carte/toutes-les-cartes',
 ancres: ['un-programme-pour-toutes-les-cartes'],
 },
 {
+titre: 'Toutes les classes',
+texte: 'Le composant de chaque classe, et sa valeur quand il manque.',
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/arduino/explorer/avance/carte/classes',
+},
+{
 titre: 'Forcer la release',
 texte: 'Imposer la release quand la détection se trompe.',
 image: '/img/software/carte-v1c-dessus.webp',
 alt: 'La carte STeaMi V1c vue de dessus',
 lien: '/docs/software/arduino/explorer/avance/carte/forcer',
 ancres: ['forcer-la-release'],
+},
+{
+titre: 'Les pilotes partagés',
+texte: "Un réglage que les classes n'offrent pas.",
+image: '/img/software/carte-v1c-dessus.webp',
+alt: 'La carte STeaMi V1c vue de dessus',
+lien: '/docs/software/arduino/explorer/avance/carte/pilotes-partages',
 },
 {
 titre: 'Utiliser ses propres pilotes',
@@ -56,7 +70,7 @@ ancres: ['les-messages'],
 Les releases V1a, V1b et V1c de la STeaMi n'ont pas les mêmes capteurs d'environnement ni le même écran (voir [Révisions de la carte](/docs/hardware/revisions)). La bibliothèque STeaMi fournit l'objet `Steami`, qui :
 
 - reconnaît la release de la carte sur laquelle tourne le programme ;
-- crée une seule fois, à la première demande, le pilote des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les pilotes partagés](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes#aller-plus-loin--les-drivers-partagés)), sur le bus I²C interne, et le partage avec tout le programme ;
+- crée une seule fois, à la première demande, le pilote des capteurs de la carte, de la jauge de batterie et de l'extenseur du D-PAD (voir [les pilotes partagés](/docs/software/arduino/explorer/avance/carte/pilotes-partages)), sur le bus I²C interne, et le partage avec tout le programme ;
 - signale les problèmes par de courts messages codés, comme `E01`.
 
 Des classes par fonction s'appuient sur cet objet : `SteamiTemperature`, par exemple, lit la température avec le capteur de la carte, quelle que soit sa release. Il y en a pour les capteurs, le mouvement, la boussole, la lumière, le microphone, les boutons et l'écran (`SteamiDisplay`, et `SteamiScreen` pour mettre en page titres, valeurs et widgets). Un même programme peut ainsi tourner sur toutes les cartes. Les pages [Explorer la carte](/docs/software/arduino/explorer) et [Écran](/docs/software/arduino/explorer/ecran) donnent le programme de chaque classe ; cette page et ses sous-pages décrivent ce qu'elles ont en commun.

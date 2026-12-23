@@ -18,11 +18,11 @@ Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrag
 
 ## La forme commune
 
-Un bloc de capteur démarre de lui-même sa fonction à sa première lecture. **[Capteur] démarrer …** la démarre à l'avance, et **[Capteur] … : prêt** la démarre aussi, puis renvoie vrai si son composant a répondu, faux sinon : un programme peut ainsi tester une fonction avant de s'en servir. Ces deux blocs correspondent à `begin()` des classes MicroPython (voir [La forme commune en MicroPython](/docs/software/micropython/explorer/avance/carte/toutes-les-cartes#la-forme-commune)).
+Un bloc de capteur démarre de lui-même sa fonction à sa première lecture. **[Capteur] démarrer …** la démarre à l'avance, et **[Capteur] … : prêt** la démarre aussi, puis renvoie vrai si son composant a répondu, faux sinon : un programme peut ainsi tester une fonction avant de s'en servir. Ces deux blocs correspondent à `begin()` des classes MicroPython (voir [La forme commune en MicroPython](/docs/software/micropython/explorer/avance/carte/classes#la-forme-commune)).
 
 ## Quel composant pour quelle fonction
 
-Les blocs des capteurs affichent le nom du composant de la carte pour laquelle l'éditeur est ouvert : **[BME280] humidité** pour une V1c, **[WSEN_HIDS] humidité** pour une V1a ou une V1b. L'éditeur s'ouvre pour une V1c ; pour une V1a ou une V1b, ouvrir [l'éditeur pour une V1a](https://vittascience.steami.cc/steami/?board=v1a) ou [pour une V1b](https://vittascience.steami.cc/steami/?board=v1b). Les blocs du capteur de lumière, de couleur et de gestes (**[APDS9960] …**) n'apparaissent que pour ces deux révisions. Le programme, lui, ne dépend pas de ce choix : le même bloc lit le bon capteur sur les trois révisions. Le tableau des composants utilisés pour chaque fonction et chaque révision est dans [Quel composant pour quelle fonction](/docs/software/micropython/explorer/avance/carte/toutes-les-cartes#quel-composant-pour-quelle-fonction), en MicroPython.
+Les blocs des capteurs affichent le nom du composant de la carte pour laquelle l'éditeur est ouvert : **[BME280] humidité** pour une V1c, **[WSEN_HIDS] humidité** pour une V1a ou une V1b. L'éditeur s'ouvre pour une V1c ; pour une V1a ou une V1b, ouvrir [l'éditeur pour une V1a](https://vittascience.steami.cc/steami/?board=v1a) ou [pour une V1b](https://vittascience.steami.cc/steami/?board=v1b). Les blocs du capteur de lumière, de couleur et de gestes (**[APDS9960] …**) n'apparaissent que pour ces deux révisions. Le programme, lui, ne dépend pas de ce choix : le même bloc lit le bon capteur sur les trois révisions. Le tableau des composants utilisés pour chaque fonction et chaque révision est dans [Quel composant pour quelle fonction](/docs/software/micropython/explorer/avance/carte/classes#quel-composant-pour-quelle-fonction), en MicroPython.
 
 ## Quand une fonction manque
 
@@ -36,4 +36,4 @@ Pour ne pas afficher ce 0 comme une vraie mesure, tester d'abord **[STeaMi] la c
 
 ## Aller plus loin : les drivers partagés
 
-Les blocs couvrent l'usage courant de chaque capteur. Une mesure ou un réglage qu'ils n'offrent pas, comme la plage de mesure du gyroscope, passe par le pilote du composant, en MicroPython : voir [Aller plus loin : les drivers partagés](/docs/software/micropython/explorer/avance/carte/toutes-les-cartes#aller-plus-loin--les-drivers-partagés).
+Les blocs couvrent l'usage courant de chaque capteur. Une mesure ou un réglage qu'ils n'offrent pas, comme la plage de mesure du gyroscope, passe par le pilote du composant, en MicroPython : voir [Aller plus loin : les drivers partagés](/docs/software/micropython/explorer/avance/carte/pilotes-partages).
