@@ -75,7 +75,7 @@ Pour corriger l'écart avec un sonomètre, voir [Calibrer le microphone](/docs/s
 
 ## Les fonctions de lecture
 
-Comme les autres classes (voir [La forme commune](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes#la-forme-commune)), déclarer un objet `SteamiMicrophone` ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone ; il tourne ensuite en continu, jusqu'à `end()`. `chip()` renvoie `"IMP34DT05"`. Tous les objets `SteamiMicrophone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](/docs/software/arduino/explorer/son/microphone/pilote)).
+Comme les autres classes (voir [La forme commune](/docs/software/arduino/explorer/avance/carte/classes#la-forme-commune)), déclarer un objet `SteamiMicrophone` ne touche pas à la carte. `begin()`, ou la première lecture, démarre le microphone ; il tourne ensuite en continu, jusqu'à `end()`. `chip()` renvoie `"IMP34DT05"`. Tous les objets `SteamiMicrophone` d'un programme lisent le même flot, celui du pilote partagé (voir [Avec le pilote IMP34DT05](/docs/software/arduino/explorer/son/microphone/pilote)).
 
 Le <a href={`https://github.com/steamicc/arduino-steami-lib/blob/${exemplesArduino.version}/lib/steami_board/README.md`}>README de la bibliothèque <code>steami_board</code></a> décrit toute l'API de `SteamiMicrophone`, en anglais.
 
