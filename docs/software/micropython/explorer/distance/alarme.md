@@ -26,6 +26,4 @@ Le programme lit avec `read()` de la classe `Distance`, qui ne laisse pas tester
 
 Attention aux distances extrêmes : ST ne garantit ses mesures qu'à partir de 4 cm environ.
 
-**Différence avec Arduino** : le croquis Arduino de la page [Une alarme de proximité](/docs/software/arduino/explorer/distance/alarme) sonne à une seule fréquence, à 30 mm ou moins.
-
-**Voir aussi** : [Mesurer la distance](/docs/software/micropython/explorer/distance/mesurer).
+**Voir aussi** : [Mesurer la distance](/docs/software/micropython/explorer/distance/mesurer) et le même programme [en Arduino](/docs/software/arduino/explorer/distance/alarme).
