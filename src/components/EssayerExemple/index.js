@@ -417,7 +417,7 @@ function Controles({ id, source, href, confirmation, children }) {
 function Secours({ children, ...props }) {
   return (
     <>
-      <div className={styles.controles}>
+      <div className={styles.controles} data-pagefind-ignore>
         <Telechargement {...props} />
       </div>
       <BlocCode>{children}</BlocCode>

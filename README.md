@@ -34,6 +34,8 @@ Le site est accessible sur [localhost:3000](http://localhost:3000). Les modifica
 
 `npm start` lance d'abord le prebuild (exemples, firmwares, rapport de parité). `npx docusaurus start` seul reprend ce qu'un prebuild précédent a écrit : sans `src/data/jumelles.json`, le sélecteur MicroPython | Arduino | Blocs ne s'affiche pas, et le site se lance quand même.
 
+La recherche (`src/components/Recherche`) s'appuie sur un index que Pagefind écrit à la fin du build : pour l'essayer en local, lancer `npm run build` puis `npm run serve`.
+
 ### Build de production
 
 ```bash

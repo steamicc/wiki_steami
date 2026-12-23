@@ -1,0 +1,194 @@
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ifm-navbar-link-color);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  border-color: var(--ifm-link-color);
+  color: var(--ifm-link-color);
+}
+
+/* Barre étroite : la loupe seule, le nom reste lu par aria-label. */
+@media (max-width: 1200px) {
+  .bouton {
+    min-width: 2.5rem;
+    justify-content: center;
+    padding: 0 0.5rem;
+  }
+
+  .libelle {
+    display: none;
+  }
+}
+
+.fenetre {
+  width: min(44rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: 8vh auto 0;
+  padding: 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.fenetre::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.cadre {
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+
+.entete {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1rem 0.5rem;
+}
+
+.champ {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  /* 16 px au moins : en dessous, iOS agrandit la page à la saisie. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+.fermer,
+.suite,
+.choix button {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.fermer {
+  padding: 0 0.75rem;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1rem 0.75rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.choix button {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.choix button[aria-pressed='true'] {
+  border-color: var(--steami-yellow);
+  background: var(--steami-yellow);
+  color: #2d2d2d;
+  font-weight: 600;
+}
+
+.liste {
+  overflow-y: auto;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.liste ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.annonce {
+  margin: 0 0 0.5rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+}
+
+.resultat {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.page,
+.section {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  color: inherit;
+}
+
+.page:hover,
+.page:focus-visible,
+.section:hover,
+.section:focus-visible {
+  background: var(--ifm-color-emphasis-100);
+  color: inherit;
+  text-decoration: none;
+}
+
+.titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.langage {
+  padding: 0 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.fil {
+  display: block;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
+}
+
+.extrait {
+  display: block;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.extrait mark {
+  padding: 0;
+  background: var(--ifm-color-primary-light);
+  color: #2d2d2d;
+}
+
+.section {
+  margin-left: 1rem;
+  padding: 0.2rem 0.5rem;
+  color: var(--ifm-link-color);
+  font-size: 0.9rem;
+}
+
+.suite {
+  padding: 0.4rem 0.9rem;
+}
