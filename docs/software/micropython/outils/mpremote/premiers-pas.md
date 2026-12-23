@@ -2,7 +2,7 @@
 title: Premiers pas avec mpremote
 sidebar_label: Premiers pas
 slug: /software/getting-started
-sidebar_position: 1
+sidebar_position: 3
 jumelle: aucune
 description: En dix minutes avec mpremote, taper une commande dans la console de la carte STeaMi, lancer un premier programme, mesurer la température, puis installer le programme pour qu'il démarre seul.
 ---
@@ -23,7 +23,7 @@ Cette page fait faire, dans l'ordre, ce qui sert tous les jours avec [mpremote](
 
 - Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../demarrer/installation.md).
 - Un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)).
-- mpremote installé, et sous Linux l'accès au port série : voir [Installer mpremote](./index.md#installer-mpremote).
+- mpremote installé, et sous Linux l'accès au port série : voir [Installer mpremote](./installation.md).
 - Un terminal ouvert dans un dossier de travail vide, par exemple `steami`. Les fichiers de cette page y seront créés.
 
 ## 1. Vérifier que la carte répond
@@ -53,7 +53,7 @@ Connected to MicroPython at /dev/ttyACM0
 Use Ctrl-] or Ctrl-x to exit this shell
 ```
 
-Appuyer sur **Entrée** : l'invite `>>>` s'affiche. Le nom du port dépend de l'ordinateur (voir [Connecter la carte](./index.md#connecter-la-carte)).
+Appuyer sur **Entrée** : l'invite `>>>` s'affiche. Le nom du port dépend de l'ordinateur (voir [Connecter la carte](./connecter.md)).
 
 Taper ensuite quelques lignes :
 

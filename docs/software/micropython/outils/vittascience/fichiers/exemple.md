@@ -16,4 +16,4 @@ Il ouvre le programme dans un nouvel onglet, en blocs et en texte. Cliquer sur *
 
 ![L'exemple de la température ouvert dans Vittascience : les blocs à gauche, dont des blocs gris Code non traduit, et le MicroPython à droite](/img/software/vittascience/exemple-ouvert.webp)
 
-Quand l'exemple a des modules d'aide, ils l'accompagnent : le simulateur les connaît, et **Téléverser** les copie sur la carte (voir [Ouvrir dans Vittascience](/docs/software/micropython/outils/vittascience#tester-sur-vittascience)).
+Quand l'exemple a des modules d'aide, ils l'accompagnent : le simulateur les connaît, et **Téléverser** les copie sur la carte (voir [Ouvrir dans Vittascience](../ouvrir-du-wiki.md)).

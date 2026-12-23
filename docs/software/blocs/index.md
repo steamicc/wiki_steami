@@ -139,4 +139,4 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 ## Voir aussi
 
 - La même page [en MicroPython](../micropython/index.md) et [en Arduino](../arduino/index.md).
-- [Ouvrir dans Vittascience](../micropython/outils/vittascience/index.md#tester-sur-vittascience) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.
+- [Ouvrir dans Vittascience](../micropython/outils/vittascience/ouvrir-du-wiki.md) : le bouton des pages MicroPython qui ouvre leur programme sur ce site, traduit en blocs.

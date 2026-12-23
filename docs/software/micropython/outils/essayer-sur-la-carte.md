@@ -63,7 +63,7 @@ La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où 
 
 ## Sans Chrome ni Edge
 
-Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./thonny/index.md) et [mpremote](./mpremote/index.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Ouvrir dans Vittascience** reste disponible, sauf sous les programmes Jacdac (voir [Ouvrir dans Vittascience](./vittascience/index.md#tester-sur-vittascience)).
+Avec un navigateur qui ne sait pas parler à la carte par USB (Firefox, Safari), le bouton **Essayer sur la carte** est remplacé par un renvoi vers [Thonny](./thonny/index.md) et [mpremote](./mpremote/index.md) : copier le programme dans Thonny, ou l'enregistrer dans un fichier et le lancer avec `mpremote run`. Le bouton **Ouvrir dans Vittascience** reste disponible, sauf sous les programmes Jacdac (voir [Ouvrir dans Vittascience](./vittascience/ouvrir-du-wiki.md)).
 
 Le lien **Ouvrir dans STeaMi Python** ouvre le programme dans un nouvel onglet, dans [cet éditeur en ligne](./steami-python/exemples.md), avec ou sans WebUSB.
 
