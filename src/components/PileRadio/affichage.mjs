@@ -128,9 +128,9 @@ export function messageEtape(etat, daplinkReporte = false) {
   return MESSAGES_ETAPES[etat.etape] ?? etat.message ?? null;
 }
 
-// Section de la procédure EasyFlash (docs/software/preparer/pile-radio.md), cible du
+// Section de la procédure EasyFlash (docs/software/preparer/pile-radio/easyflash.md), cible du
 // renvoi des fins sans issue.
-export const CIBLE_RENVOI = '/docs/software/preparer/pile-radio#installer-la-pile';
+export const CIBLE_RENVOI = '/docs/software/preparer/pile-radio/easyflash';
 
 // Découpe un message ou une erreur du parcours en morceaux { texte, lien } :
 // le renvoi vers EasyFlash (LIBELLE_RENVOI) devient un lien vers

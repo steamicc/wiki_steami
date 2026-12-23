@@ -31,7 +31,7 @@ La carte n'est choisie qu'une fois dans la fenêtre du navigateur. Ensuite, mêm
 
 La connexion redémarre la carte : le programme qu'elle exécutait, par exemple son `main.py`, repart de zéro, puis le wiki l'interrompt. Le wiki vérifie ensuite l'interface USB de la carte (le DAPLink), puis sa version de MicroPython.
 
-Le wiki affiche le code d'une version précise de la bibliothèque MicroPython STeaMi, celle du firmware qu'il propose d'installer. Une carte qui a cette version, ou une plus récente, lance le programme tout de suite. Sinon, un encart propose d'installer MicroPython (voir [Installer MicroPython, si la carte le demande](../demarrer/premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Cette installation efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../../preparer/pile-radio.md) reste en place.
+Le wiki affiche le code d'une version précise de la bibliothèque MicroPython STeaMi, celle du firmware qu'il propose d'installer. Une carte qui a cette version, ou une plus récente, lance le programme tout de suite. Sinon, un encart propose d'installer MicroPython (voir [Installer MicroPython, si la carte le demande](../demarrer/premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Cette installation efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../../preparer/pile-radio/index.md) reste en place.
 
 Lancer un autre programme de la page arrête celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.
 

@@ -33,7 +33,7 @@ Sur cette page :
 
 :::caution État de la procédure
 
-Cette procédure est rassemblée à partir des dépôts [DAPLink](https://github.com/steamicc/DAPLink/tree/release_letssteam), [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) et [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et des pages du wiki. Elle n'a pas encore été déroulée en entier sur une V1c de série. Seule l'installation de la pile radio a été vérifiée sur une V1c (voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio#installer-la-pile)). Les points qu'aucune source ne règle encore sont signalés « à définir » dans chaque page.
+Cette procédure est rassemblée à partir des dépôts [DAPLink](https://github.com/steamicc/DAPLink/tree/release_letssteam), [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) et [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib), et des pages du wiki. Elle n'a pas encore été déroulée en entier sur une V1c de série. Seule l'installation de la pile radio a été vérifiée sur une V1c (voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio/easyflash)). Les points qu'aucune source ne règle encore sont signalés « à définir » dans chaque page.
 
 :::
 

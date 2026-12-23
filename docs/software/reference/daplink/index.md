@@ -40,7 +40,7 @@ La mise à jour du DAPLink par le lecteur **MAINTENANCE**, l'installation initia
 
 ## Pile radio Bluetooth
 
-La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les outils qui l'installent passent par le DAPLink, à travers le câble USB, et le bouton **Vérifier la pile radio** du wiki demande le DAPLink proposé par le wiki (voir [Condition : le DAPLink du wiki](../../preparer/pile-radio.md#condition--le-daplink-du-wiki)). Le choix de la pile et son installation sont décrits dans [Pile radio Bluetooth](../../preparer/pile-radio.md).
+La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les outils qui l'installent passent par le DAPLink, à travers le câble USB, et le bouton **Vérifier la pile radio** du wiki demande le DAPLink proposé par le wiki (voir [Condition : le DAPLink du wiki](../../preparer/pile-radio/bouton-du-wiki.md#condition--le-daplink-du-wiki)). Le choix de la pile et son installation sont décrits dans [Pile radio Bluetooth](../../preparer/pile-radio/index.md).
 
 ## Voir aussi
 
@@ -53,7 +53,7 @@ La pile radio tourne sur le second cœur du STM32WB55, pas sur le DAPLink. Les o
 - [Code source DAPLink](https://github.com/steamicc/DAPLink) : firmware (branche `release_letssteam`)
 - [Mettre à jour l'interface USB (DAPLink)](../../preparer/mettre-a-jour-daplink.md) : mise à jour, installation initiale et sauvegarde de la config zone
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) : outil d'installation initiale
-- [Pile radio Bluetooth](../../preparer/pile-radio.md) : choix et installation de la pile radio
+- [Pile radio Bluetooth](../../preparer/pile-radio/index.md) : choix et installation de la pile radio
 - [Code source daplink_bridge](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_bridge) : pont I2C MicroPython
 - [Code source daplink_flash](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/daplink_flash) : driver MicroPython
 - [Code source steami_config](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami_config) : module config

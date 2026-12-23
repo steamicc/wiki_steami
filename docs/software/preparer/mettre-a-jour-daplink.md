@@ -88,5 +88,5 @@ En Arduino, l'exemple **STeaMi → STEAMI_CONFIG → [show_config](../arduino/re
 
 - [Interface USB (DAPLink)](../reference/daplink/index.md) : fonctions, protocole I2C, architecture flash et API MicroPython
 - [Dépannage](./depannage.md) : symptômes courants et leurs solutions
-- [Pile radio Bluetooth](./pile-radio.md) : installer la pile radio, qui passe aussi par le DAPLink
+- [Pile radio Bluetooth](./pile-radio/index.md) : installer la pile radio, qui passe aussi par le DAPLink
 - [DapLink-EasyFlash](https://github.com/steamicc/DapLink-EasyFlash) : outil d'installation initiale

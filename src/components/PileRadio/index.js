@@ -89,7 +89,7 @@ function Encart({ encart, surReponse }) {
 }
 
 // Message ou erreur du parcours : le renvoi vers EasyFlash est un lien vers
-// la section « Installer la pile » de la page « Pile radio Bluetooth ». Les
+// la page « Avec DapLink-EasyFlash ». Les
 // morceaux d'un texte ne changent pas d'ordre : la clé est leur rang.
 function Texte({ texte }) {
   return morceauxTexte(texte).map(({ texte: morceau, lien }, i) =>

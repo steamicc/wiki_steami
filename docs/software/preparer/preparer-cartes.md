@@ -11,7 +11,7 @@ import TOCInline from '@theme/TOCInline';
 L'éditeur en ligne [STeaMi Python](../micropython/outils/steami-python/index.md) a un écran **Préparer les cartes** pour remettre à niveau les cartes d'une classe, l'une après l'autre, avant une séance. Pour chaque carte branchée, il vérifie puis met à jour, dans cet ordre :
 
 1. le **DAPLink**, l'interface USB de la carte (voir [Mettre à jour l'interface USB](./mettre-a-jour-daplink.md)) ;
-2. la **pile radio** Bluetooth du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio.md)) ;
+2. la **pile radio** Bluetooth du STM32WB55 (voir [Pile radio Bluetooth](./pile-radio/index.md)) ;
 3. **MicroPython**, le firmware qui exécute les programmes Python ;
 4. le **code de révision** des cartes V1c, qui permet aux programmes de reconnaître la carte sans interroger ses capteurs (voir [Codes de révision usine](../../hardware/revisions.md#codes-de-révision-usine)) ;
 5. les **pilotes** des capteurs propres aux cartes V1a et V1b, que MicroPython ne contient pas (voir [Pilotes V1a et V1b](#pilotes-v1a-et-v1b)).
@@ -78,7 +78,7 @@ Brancher une autre carte à la place laisse la première « inachevée : DAPLink
 
 ### Pile radio à installer
 
-Quand la pile radio manque, ou n'est pas la pile **BLE HCI Layer** que suit l'éditeur, l'écran l'installe : il écrit sur la carte un programme qui pilote l'installation, efface l'ancienne pile, écrit la nouvelle, puis attend que le FUS, le programme de STMicroelectronics qui installe les piles, ait fini. Sur une V1c, elle a duré un peu moins de deux minutes, dont une minute d'attente du FUS, décomptée à l'écran. Une pile plus récente que celle que suit l'éditeur est aussi remplacée, sans question. MicroPython est ensuite réinstallé, car l'installation de la pile efface le programme de la carte. La page [Pile radio Bluetooth](./pile-radio.md) détaille ce déroulement et ses messages.
+Quand la pile radio manque, ou n'est pas la pile **BLE HCI Layer** que suit l'éditeur, l'écran l'installe : il écrit sur la carte un programme qui pilote l'installation, efface l'ancienne pile, écrit la nouvelle, puis attend que le FUS, le programme de STMicroelectronics qui installe les piles, ait fini. Sur une V1c, elle a duré un peu moins de deux minutes, dont une minute d'attente du FUS, décomptée à l'écran. Une pile plus récente que celle que suit l'éditeur est aussi remplacée, sans question. MicroPython est ensuite réinstallé, car l'installation de la pile efface le programme de la carte. La page [Pile radio Bluetooth](./pile-radio/index.md) détaille ce déroulement et ses messages.
 
 ![Installation de la pile radio sur une V1c : en haut, « Installation de la pile radio… » ; DAPLink à jour, pile radio « installation en cours… (1.20.0) », MicroPython « à jour », révision et pilotes V1a/V1b « à vérifier », bandeau « Installation en cours : ne pas débrancher la carte, ne pas appuyer sur Reset, ne pas fermer la page. Encore 55 s avant la relecture de la pile radio. », récapitulatif avec la carte « en cours »](/img/software/preparer-cartes-07-pile-radio.webp)
 
@@ -86,8 +86,8 @@ Quand la pile radio manque, ou n'est pas la pile **BLE HCI Layer** que suit l'é
 
 L'écran n'installe pas la pile radio quand le FUS de la carte est trop ancien ou d'une version qu'il ne sait pas traiter. La carte est alors marquée « à mettre de côté » dans le récapitulatif, sans que la pile radio ait été effacée :
 
-- FUS trop ancien (0.5, 1.0 ou 1.1) : « à mettre de côté : DapLink-EasyFlash ». Installer la pile avec DapLink-EasyFlash, qui met d'abord le FUS à jour (voir [Pile radio Bluetooth](./pile-radio.md#installer-la-pile)), puis repasser la carte dans l'écran.
-- FUS d'une autre version, ou illisible : « à mettre de côté : FUS … non pris en charge », son traitement reste à définir (voir les [limites de la vérification](./pile-radio.md#limites)).
+- FUS trop ancien (0.5, 1.0 ou 1.1) : « à mettre de côté : DapLink-EasyFlash ». Installer la pile avec DapLink-EasyFlash, qui met d'abord le FUS à jour (voir [Pile radio Bluetooth](./pile-radio/easyflash.md)), puis repasser la carte dans l'écran.
+- FUS d'une autre version, ou illisible : « à mettre de côté : FUS … non pris en charge », son traitement reste à définir (voir les [limites de la vérification](./pile-radio/bouton-du-wiki.md#limites)).
 
 ### Code de révision
 

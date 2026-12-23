@@ -444,10 +444,10 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
 
   it('la section « Limites » de la page dit ce que le bouton dit de chaque FUS refusé', () => {
     const page = readFileSync(
-      new URL('../../../docs/software/preparer/pile-radio.md', import.meta.url),
+      new URL('../../../docs/software/preparer/pile-radio/bouton-du-wiki.md', import.meta.url),
       'utf8',
     );
-    const limites = page.split(/^### Limites$/m)[1].split(/^##/m)[0];
+    const limites = page.split(/^## Limites$/m)[1].split(/^##/m)[0];
     assert.match(limites, /0\.5, 1\.0 ou 1\.1/);
     assert.match(limites, /^\| 2\.x /m);
     assert.match(limites, /met d'abord le FUS à jour vers la version 1\.2\.0/);
@@ -462,16 +462,14 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
     assert.doesNotMatch(page, /tous les cas que le bouton ne traite pas/);
   });
 
-  it('le lien cite le titre exact de la page et vise une section qui existe', () => {
+  it('le lien cite le titre exact de la page et vise une page qui existe', () => {
     const page = readFileSync(
-      new URL('../../../docs/software/preparer/pile-radio.md', import.meta.url),
+      new URL('../../../docs/software/preparer/pile-radio/easyflash.md', import.meta.url),
       'utf8',
     );
     const titre = page.match(/^title: (.+)$/m)[1];
     assert.ok(LIBELLE_RENVOI.includes(`« ${titre} »`), LIBELLE_RENVOI);
-    assert.match(page, /^## Installer la pile$/m);
-    assert.ok(LIBELLE_RENVOI.includes('« Installer la pile »'));
-    assert.equal(CIBLE_RENVOI, '/docs/software/preparer/pile-radio#installer-la-pile');
+    assert.equal(CIBLE_RENVOI, '/docs/software/preparer/pile-radio/easyflash');
   });
 
   it('texte absent : aucun morceau', () => {

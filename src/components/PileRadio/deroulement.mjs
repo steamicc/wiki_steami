@@ -17,8 +17,8 @@
 import { creerParcoursPile, textesPile } from '@steamicc/board-connection/pile-radio';
 
 // Renvoi vers la procédure EasyFlash du wiki. L'interface fait de
-// LIBELLE_RENVOI un lien vers la section (affichage.mjs, morceauxTexte).
-export const LIBELLE_RENVOI = 'la page « Pile radio Bluetooth », section « Installer la pile »';
+// LIBELLE_RENVOI un lien vers la page (affichage.mjs, morceauxTexte).
+export const LIBELLE_RENVOI = 'la page « Avec DapLink-EasyFlash »';
 
 export const LIBELLES_WIKI = Object.freeze({
   action: 'Vérifier la pile radio',

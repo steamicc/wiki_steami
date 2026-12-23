@@ -44,10 +44,10 @@ Sur cette page :
 
 ## Bluetooth et écran
 
-| Symptôme                                                            | Cause probable                                    | Solution                                                                                     |
-| ------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Le Bluetooth ne démarre pas ; en Arduino, `BLE.begin()` renvoie `0` | Aucune pile radio sur le second cœur du STM32WB55 | [Vérifier la pile installée](./pile-radio.md#vérifier-la-pile-installée), puis l'installer   |
-| L'écran reste noir, la console affiche un code comme `E30`          | Release de la carte non reconnue                  | [Si l'écran ne démarre pas](../micropython/explorer/ecran/index.md#si-lécran-ne-démarre-pas) |
+| Symptôme                                                            | Cause probable                                    | Solution                                                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Le Bluetooth ne démarre pas ; en Arduino, `BLE.begin()` renvoie `0` | Aucune pile radio sur le second cœur du STM32WB55 | [Vérifier la pile installée](./pile-radio/index.md#vérifier-la-pile-installée), puis l'installer |
+| L'écran reste noir, la console affiche un code comme `E30`          | Release de la carte non reconnue                  | [Si l'écran ne démarre pas](../micropython/explorer/ecran/index.md#si-lécran-ne-démarre-pas)     |
 
 ## Le programme
 

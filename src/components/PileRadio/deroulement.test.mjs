@@ -16,7 +16,7 @@ const lire = (chemin) => readFileSync(new URL(chemin, import.meta.url), 'utf8');
 // src/components/PileRadio/deroulement.mjs avant la migration) : avec
 // LIBELLES_WIKI, le paquet doit rendre exactement les mêmes octets.
 const TEXTES_AVANT_PAQUET = {
-  LIBELLE_RENVOI: 'la page « Pile radio Bluetooth », section « Installer la pile »',
+  LIBELLE_RENVOI: 'la page « Avec DapLink-EasyFlash »',
   TEXTE_ANNULE:
     "Vérification arrêtée. Le programme de la carte a été remplacé : téléverser l'exemple pour l'essayer.",
   TEXTE_CARTE_PERDUE_PILE:
@@ -28,7 +28,7 @@ const TEXTES_AVANT_PAQUET = {
   TEXTE_ECHEC_OPERATEUR:
     "Le programme de lecture de la pile radio n'a pas pu être écrit sur la carte : cliquer de nouveau sur « Vérifier la pile radio ».",
   TEXTE_EMPREINTE_PILE:
-    "La pile radio téléchargée depuis le wiki n'est pas celle attendue : rien n'a été effacé sur la carte. Recharger la page, puis cliquer de nouveau sur « Vérifier la pile radio », ou : Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "La pile radio téléchargée depuis le wiki n'est pas celle attendue : rien n'a été effacé sur la carte. Recharger la page, puis cliquer de nouveau sur « Vérifier la pile radio », ou : Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   TEXTE_EPINGLAGE_PILE_ILLISIBLE:
     'Impossible de lire la version de la pile radio proposée par le wiki : vérifier la connexion à Internet, puis recharger la page.',
   TEXTE_FUS_OCCUPE:
@@ -42,13 +42,13 @@ const TEXTES_AVANT_PAQUET = {
   TEXTE_OPERATEUR_MUET:
     'Le programme de lecture de la pile radio ne répond pas : débrancher puis rebrancher la carte, puis cliquer de nouveau sur « Vérifier la pile radio ».',
   TEXTE_PILE_ABSENTE_APRES:
-    "Aucune pile radio n'est lue après l'installation. Cliquer de nouveau sur « Vérifier la pile radio » pour la réinstaller, ou : Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "Aucune pile radio n'est lue après l'installation. Cliquer de nouveau sur « Vérifier la pile radio » pour la réinstaller, ou : Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   TEXTE_PILE_ARRETEE:
-    "La pile radio de la carte est arrêtée et ne redémarre pas. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ». Téléverser ensuite l'exemple.",
+    "La pile radio de la carte est arrêtée et ne redémarre pas. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ». Téléverser ensuite l'exemple.",
   TEXTE_PILE_PEUT_ETRE_ARRETEE:
-    "L'installation s'est interrompue après l'effacement de l'ancienne pile : la pile radio est peut-être effacée, ou en place mais arrêtée. Cliquer de nouveau sur « Vérifier la pile radio » pour la relancer ou la réinstaller, ou : Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "L'installation s'est interrompue après l'effacement de l'ancienne pile : la pile radio est peut-être effacée, ou en place mais arrêtée. Cliquer de nouveau sur « Vérifier la pile radio » pour la relancer ou la réinstaller, ou : Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   TEXTE_PILE_PEUT_ETRE_EFFACEE:
-    "L'installation s'est interrompue après l'effacement de l'ancienne pile : la pile radio est peut-être effacée. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "L'installation s'est interrompue après l'effacement de l'ancienne pile : la pile radio est peut-être effacée. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   TEXTE_PLUS_TARD:
     "Installation de la pile radio reportée. Le programme de la carte a été remplacé : téléverser l'exemple pour l'essayer.",
   TEXTE_RELANCE_RATEE:
@@ -60,20 +60,20 @@ const TEXTES_AVANT_PAQUET = {
   texteAJour:
     "La pile radio est à jour (BLE HCI Layer 1.20.0). Téléverser l'exemple pour l'essayer.",
   texteAutrePile:
-    "La carte a la pile radio 1.19.0 après l'installation, et non 1.20.0. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "La carte a la pile radio 1.19.0 après l'installation, et non 1.20.0. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   'texteEchecInstallation(255)':
-    "L'installation de la pile radio a échoué : Erreur inconnue du FUS (code 0xFF). Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "L'installation de la pile radio a échoué : Erreur inconnue du FUS (code 0xFF). Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   'texteEchecInstallation(3)':
-    "L'installation de la pile radio a échoué : Signature non valide : l'image n'est pas reconnue. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "L'installation de la pile radio a échoué : Signature non valide : l'image n'est pas reconnue. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   'texteEchecInstallation(4)':
-    "L'installation de la pile radio a échoué : Pas assez de place pour installer l'image, à cause de l'image déjà installée. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ».",
+    "L'installation de la pile radio a échoué : Pas assez de place pour installer l'image, à cause de l'image déjà installée. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ».",
   texteFini: "Pile radio BLE HCI Layer 1.20.0 installée. Téléverser l'exemple pour l'essayer.",
   'texteFusRefuse(0.0.0, inconnu)':
     "Le FUS de la carte (version 0.0.0) n'est pas reconnu par ce bouton, et DapLink-EasyFlash v1.4.1 le refuse aussi. Rien n'a été installé et la pile radio n'a pas été effacée : mettre la carte de côté, son traitement est à définir. Le programme de la carte a été remplacé : téléverser l'exemple pour l'essayer.",
   'texteFusRefuse(0.5.3, ancien)':
-    "Le FUS de la carte (version 0.5.3) est trop ancien pour ce bouton. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ». DapLink-EasyFlash met d'abord le FUS à jour vers la version 1.2.0. Téléverser ensuite l'exemple.",
+    "Le FUS de la carte (version 0.5.3) est trop ancien pour ce bouton. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ». DapLink-EasyFlash met d'abord le FUS à jour vers la version 1.2.0. Téléverser ensuite l'exemple.",
   'texteFusRefuse(1.1.0, ancien)':
-    "Le FUS de la carte (version 1.1.0) est trop ancien pour ce bouton. Installer la pile radio avec DapLink-EasyFlash : voir la page « Pile radio Bluetooth », section « Installer la pile ». DapLink-EasyFlash met d'abord le FUS à jour vers la version 1.2.0. Téléverser ensuite l'exemple.",
+    "Le FUS de la carte (version 1.1.0) est trop ancien pour ce bouton. Installer la pile radio avec DapLink-EasyFlash : voir la page « Avec DapLink-EasyFlash ». DapLink-EasyFlash met d'abord le FUS à jour vers la version 1.2.0. Téléverser ensuite l'exemple.",
   'texteFusRefuse(2.0.0, recent)':
     "Le FUS de la carte (version 2.0.0) est plus récent que celui que ce bouton sait traiter (1.2). DapLink-EasyFlash v1.4.1 le refuse aussi, et renvoie vers STM32CubeProgrammer par USB, que le wiki ne décrit pas. Rien n'a été installé et la pile radio n'a pas été effacée : mettre la carte de côté, son traitement est à définir. Le programme de la carte a été remplacé : téléverser l'exemple pour l'essayer.",
 };

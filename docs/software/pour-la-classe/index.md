@@ -63,7 +63,7 @@ En MicroPython, les [Bases de Python](/docs/software/micropython/apprendre/bases
 
 ## Faire travailler plusieurs cartes ensemble
 
-Ces activités se font à partir de deux cartes. Chaque carte doit avoir sa [pile radio](../preparer/pile-radio.md).
+Ces activités se font à partir de deux cartes. Chaque carte doit avoir sa [pile radio](../preparer/pile-radio/index.md).
 
 - [À plusieurs cartes](/docs/software/micropython/projets/plusieurs) : patate chaude, lucioles, épidémie, chasse au trésor. Les plus nombreux sont en MicroPython ; d'autres existent [en Arduino](/docs/software/arduino/projets/plusieurs) et [en blocs](/docs/software/blocs/projets/plusieurs).
 - [Réseaux de cartes](/docs/software/micropython/parcours/scenarios) : un capteur, des relais et un actionneur, un rôle par élève ou par groupe.
