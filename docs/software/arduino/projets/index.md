@@ -66,7 +66,7 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 
 Quelques projets n'ont été essayés qu'en partie. Leurs descriptions viennent aussi de la lecture du code :
 
-- [Sonomètre](./instruments/sound-meter.md), [Accordeur](./musique/tuner.md) et [Interrupteur à claquement](./objets/clap-led.md) : ils démarrent, mais leur réaction à un son n'a pas été vérifiée ;
+- [Interrupteur à claquement](./objets/clap-led.md) : il réagit à un bip bref et fort, mais n'a pas été essayé avec de vrais claquements de mains ;
 - [Chasse au trésor chaud-froid](./plusieurs/ble-hot-cold.md) : la recherche démarre, mais le trésor et les bips n'ont pas été vérifiés ;
 - [Relevé du RSSI dans une salle](./plusieurs/ble-room-mapper.md) et [Positionnement par trilatération](./plusieurs/ble-trilateration.md) : seul le menu a été vérifié.
 
