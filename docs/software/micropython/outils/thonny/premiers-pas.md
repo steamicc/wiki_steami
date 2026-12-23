@@ -1,7 +1,7 @@
 ---
 title: Premiers pas avec Thonny
 sidebar_label: Premiers pas
-sidebar_position: 1
+sidebar_position: 4
 description: Un premier programme MicroPython sur la carte STeaMi avec Thonny, pas à pas, de la console à un programme qui démarre seul, en passant par une mesure des capteurs et une courbe.
 ---
 
@@ -19,8 +19,8 @@ Ce parcours prend un quart d'heure. Il fait faire, dans l'ordre, ce qui sert tou
 
 - Une carte STeaMi sous **MicroPython**. Une carte neuve l'est déjà ; sinon, voir [Installer MicroPython](../../demarrer/installation.md).
 - Un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)).
-- Thonny installé, et sous Linux l'accès au port série : voir [Installer Thonny](./index.md#installer-thonny).
-- Thonny réglé sur la carte (voir [Connecter la carte](./index.md#connecter-la-carte)) : la barre d'état, en bas à droite, affiche **MicroPython (générique)** et la console se termine par `>>>`.
+- Thonny installé, et sous Linux l'accès au port série : voir [Installer Thonny](./installation.md).
+- Thonny réglé sur la carte (voir [Connecter la carte](./connecter.md)) : la barre d'état, en bas à droite, affiche **MicroPython (générique)** et la console se termine par `>>>`.
 
 ## 1. Parler à la carte dans sa console
 

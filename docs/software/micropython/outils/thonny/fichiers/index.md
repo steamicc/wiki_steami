@@ -1,7 +1,7 @@
 ---
 title: Fichiers et bibliothèques avec Thonny
 sidebar_label: Fichiers et bibliothèques
-sidebar_position: 2
+sidebar_position: 5
 description: Gérer les fichiers de la carte STeaMi avec Thonny, copier entre l'ordinateur et la carte, organiser un projet en plusieurs fichiers, installer la bibliothèque Jacdac et les pilotes des V1a et V1b, essayer un pilote modifié.
 ---
 

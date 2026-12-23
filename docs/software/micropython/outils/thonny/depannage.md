@@ -1,7 +1,7 @@
 ---
 title: Dépannage de Thonny
 sidebar_label: Dépannage
-sidebar_position: 3
+sidebar_position: 6
 description: Résoudre les problèmes de Thonny avec la carte STeaMi en MicroPython. Carte introuvable ou occupée, droits sous Linux, carte qui ne répond pas, module introuvable, mémoire pleine.
 ---
 
@@ -47,7 +47,7 @@ Check the connection (making sure the device is not in bootloader mode) or choos
 to select specific port or another interpreter.
 ```
 
-Le port est réglé sur **< Essayer de détecter le port automatiquement >**, et Thonny n'a trouvé aucun port, ou en a trouvé plusieurs (il les nomme alors sous `Likely candidates are`). Choisir le port de la carte dans la liste (voir [Connecter la carte](./index.md#connecter-la-carte)).
+Le port est réglé sur **< Essayer de détecter le port automatiquement >**, et Thonny n'a trouvé aucun port, ou en a trouvé plusieurs (il les nomme alors sous `Likely candidates are`). Choisir le port de la carte dans la liste (voir [Connecter la carte](./connecter.md)).
 
 ## Permission denied
 
@@ -126,7 +126,7 @@ while True:
 ModuleNotFoundError: No module named 'steami'
 ```
 
-Le message commence par `ModuleNotFoundError` : le programme a été lancé par le **Python de l'ordinateur**, pas par la carte. La barre d'état, en bas à droite, ne dit pas **MicroPython (générique)**. Cliquer dessus et choisir la carte (voir [Connecter la carte](./index.md#connecter-la-carte)).
+Le message commence par `ModuleNotFoundError` : le programme a été lancé par le **Python de l'ordinateur**, pas par la carte. La barre d'état, en bas à droite, ne dit pas **MicroPython (générique)**. Cliquer dessus et choisir la carte (voir [Connecter la carte](./connecter.md)).
 
 ## ImportError: no module named …
 

@@ -1,7 +1,7 @@
 ---
 title: Fichiers et bibliothèques avec mpremote
 sidebar_label: Fichiers et bibliothèques
-sidebar_position: 3
+sidebar_position: 5
 description: Avec mpremote, installer un programme qui démarre seul sur la carte STeaMi, mettre au point un projet en plusieurs fichiers sans rien copier, installer une bibliothèque, essayer une version modifiée d'un pilote, sauvegarder les fichiers de la carte.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Dépannage de Vittascience
 sidebar_label: Dépannage
-sidebar_position: 3
+sidebar_position: 5
 description: Résoudre les problèmes de Vittascience avec la carte STeaMi en MicroPython. Carte introuvable ou occupée, programme disparu, module introuvable, graphique vide, erreur du simulateur.
 ---
 

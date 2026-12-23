@@ -1,7 +1,7 @@
 ---
 title: Les commandes de mpremote
 sidebar_label: Les commandes
-sidebar_position: 2
+sidebar_position: 4
 description: Les commandes de mpremote pour la carte STeaMi, avec ce qu'elles affichent et ce qu'elles laissent sur la carte - console, lancer un programme, fichiers de la carte, commandes enchaînées.
 ---
 
@@ -114,7 +114,7 @@ Pour arrêter le programme de la carte, lancer n'importe quelle autre commande m
 mpremote exec "pass"
 ```
 
-Avant sa première commande, mpremote interrompt le programme en cours (voir [Ce que mpremote fait au programme de la carte](./index.md#ce-que-mpremote-fait-au-programme-de-la-carte)).
+Avant sa première commande, mpremote interrompt le programme en cours (voir [Ce que mpremote fait au programme de la carte](./fonctionnement.md#ce-que-mpremote-fait-au-programme-de-la-carte)).
 
 ### Un programme sans fin avec mount
 
@@ -285,7 +285,7 @@ Ni l'un ni l'autre n'efface les fichiers de la carte. La commande `mpremote boot
 
 ## Choisir la carte
 
-Les commandes de cette page s'adressent à la première carte trouvée. Pour en viser une autre, placer `connect` en tête (voir [Plusieurs cartes branchées](./index.md#plusieurs-cartes-branchées)) :
+Les commandes de cette page s'adressent à la première carte trouvée. Pour en viser une autre, placer `connect` en tête (voir [Plusieurs cartes branchées](./connecter.md#plusieurs-cartes-branchées)) :
 
 ```bash
 mpremote connect list

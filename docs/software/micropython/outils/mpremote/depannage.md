@@ -1,7 +1,7 @@
 ---
 title: Dépannage de mpremote
 sidebar_label: Dépannage
-sidebar_position: 4
+sidebar_position: 7
 description: Les messages d'erreur de mpremote avec la carte STeaMi, leur cause et la solution - carte introuvable ou occupée, raw REPL, module introuvable, fichier absent, mémoire.
 ---
 
@@ -31,7 +31,7 @@ mpremote n'a trouvé **aucun port série USB qu'il puisse ouvrir**. Vérifier, d
 2. **Le port est-il occupé ?** Sans `connect`, mpremote passe sous silence les ports qu'il ne peut pas ouvrir. Une carte tenue par un autre programme donne donc ce message, et non `failed to access`. Voir [la section suivante](#mpremote-failed-to-access--it-may-be-in-use-by-another-program).
 3. **Sous Linux, les droits.** Sans accès au port série, mpremote le passe aussi sous silence. Ajouter l'utilisateur au groupe `dialout` (ou `uucp` sous Arch Linux), puis rouvrir la session (voir [Linux : accès à la carte](../../../preparer/linux-udev.md#le-port-série)).
 
-`mpremote connect list` montre si le port existe : une ligne `0d28:0204 Arm STeaMi CMSIS-DAP` est une carte STeaMi (voir [Connecter la carte](./index.md#connecter-la-carte)).
+`mpremote connect list` montre si le port existe : une ligne `0d28:0204 Arm STeaMi CMSIS-DAP` est une carte STeaMi (voir [Connecter la carte](./connecter.md)).
 
 ## `mpremote: failed to access … (it may be in use by another program)`
 
@@ -54,7 +54,7 @@ Sous Windows, vérifier aussi le numéro du port dans le Gestionnaire de périph
 
 ## mpremote parle à une autre carte
 
-Avec plusieurs cartes branchées, `mpremote` sans `connect` prend le premier port qu'il peut ouvrir. Si la carte voulue est occupée, il passe à la suivante **sans prévenir** : les fichiers listés ou copiés ne sont pas ceux attendus. Avec plusieurs cartes, toujours nommer la carte, par son port ou son numéro de série (voir [Plusieurs cartes branchées](./index.md#plusieurs-cartes-branchées)) :
+Avec plusieurs cartes branchées, `mpremote` sans `connect` prend le premier port qu'il peut ouvrir. Si la carte voulue est occupée, il passe à la suivante **sans prévenir** : les fichiers listés ou copiés ne sont pas ceux attendus. Avec plusieurs cartes, toujours nommer la carte, par son port ou son numéro de série (voir [Plusieurs cartes branchées](./connecter.md#plusieurs-cartes-branchées)) :
 
 ```bash
 mpremote connect list

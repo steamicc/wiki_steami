@@ -19,7 +19,7 @@ Ce parcours prend un quart d'heure. Il fait faire, dans l'ordre, ce qui sert tou
 
 - Un ordinateur avec **Chrome** ou **Edge**, connecté à internet. Avec un autre navigateur, les étapes 1, 3 et 4 se font dans le simulateur.
 - Une carte STeaMi et un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)). La carte ne sert qu'à partir de l'étape 2.
-- Sous Linux, l'accès à la carte : voir [Ouvrir Vittascience](./index.md#ouvrir-vittascience).
+- Sous Linux, l'accès à la carte : voir [Linux : accès à la carte](../../../preparer/linux-udev.md).
 
 ## 1. Lancer un premier programme
 
