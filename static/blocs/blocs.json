@@ -788,7 +788,7 @@
   "projets/jeu-de-la-vie": {
     "page": "software/blocs/projets/modeles/jeu-de-la-vie.md",
     "source": "main-vittascience.py",
-    "empreinte": "14ebc6e7fb91c44cb839311015fe87fb4b72064ddaa0062f4aaabdb1e1d112c6",
+    "empreinte": "f1e5b6023488a1610102e687e6c3a879ebb6aaef1aae03dd89081e9f807c3e0f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/metronome": {
@@ -872,7 +872,7 @@
   "projets/vitesse": {
     "page": "software/blocs/projets/instruments/vitesse.md",
     "source": "main-vittascience.py",
-    "empreinte": "96d119271ff3be8b0bb293cd77d2af9ce909f8088e3064cac1879beec595bc42",
+    "empreinte": "5822793d189d1c63822f9cd8bb0f8dc74efb124b31a47fe1833f4dc0780de6aa",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "steami-board/weather-station": {

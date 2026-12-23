@@ -29,7 +29,7 @@ def generation():
             steami_screen.rect(steami_screen.u(4 + 10 * (case % 12)), steami_screen.u(4 + 10 * math.floor(case / 12)), steami_screen.u(9), steami_screen.u(9), color=(119, 255, 119), fill=True)
         else:
             suivantes.append(0)
-    steami_screen.subtitle(*str(numero).split('\n'))
+    steami_screen.subtitle(*str('Tour ' + str(numero)).split('\n'))
     steami_screen.show()
     vivantes = suivantes
 
