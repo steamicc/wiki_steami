@@ -1,6 +1,6 @@
 ---
 title: Essayer et envoyer sur la carte
-sidebar_position: 4
+sidebar_position: 5
 description: Connecter la carte STeaMi à l'éditeur STeaMi Python, essayer un programme, l'enregistrer sur la carte, installer MicroPython ou une bibliothèque et gérer les fichiers de la carte.
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Les exemples
-sidebar_position: 5
+sidebar_position: 2
 description: Chercher un exemple MicroPython dans l'éditeur STeaMi Python, l'essayer dans le simulateur ou sur la carte et en faire un projet.
 ---
 

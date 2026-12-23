@@ -19,7 +19,7 @@ Ce parcours prend un quart d'heure. Il fait faire, dans l'ordre, ce qui sert tou
 
 - Un ordinateur avec **Chrome** ou **Edge**, connecté à internet. Avec un autre navigateur, l'étape 1 et les étapes 4 et 5 se font dans le simulateur.
 - Une carte STeaMi et un câble USB qui transporte les données : micro-USB pour une V1a ou une V1b, USB-C pour une V1c (voir [Révisions](../../../../hardware/revisions.md#identifier-sa-version)). La carte ne sert qu'à partir de l'étape 2.
-- Sous Linux, l'accès à la carte : voir [Ouvrir STeaMi Python](./index.md#ouvrir-steami-python).
+- Sous Linux, l'accès à la carte : voir [Linux : accès à la carte](../../../preparer/linux-udev.md).
 
 ## 1. Lancer un premier programme
 

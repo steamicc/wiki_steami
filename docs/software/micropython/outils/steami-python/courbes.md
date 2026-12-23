@@ -1,6 +1,6 @@
 ---
 title: Les courbes
-sidebar_position: 8
+sidebar_position: 7
 description: Tracer en direct les nombres qu'affiche un programme MicroPython dans l'éditeur STeaMi Python, et les exporter en CSV.
 ---
 

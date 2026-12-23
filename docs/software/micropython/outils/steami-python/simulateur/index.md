@@ -1,6 +1,6 @@
 ---
 title: Le simulateur
-sidebar_position: 3
+sidebar_position: 4
 description: "Essayer un programme MicroPython sans carte dans l'éditeur STeaMi Python : lancer un premier programme, se repérer sur la carte dessinée, puis aller plus loin avec les capteurs, le connecteur, la radio et le Bluetooth."
 ---
 
