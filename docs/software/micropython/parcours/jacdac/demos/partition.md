@@ -18,6 +18,8 @@ Composer une mélodie de 8 notes avec deux curseurs : l'un choisit la note, de d
 
 Au démarrage, l'écran demande de bouger le curseur des notes, puis celui des durées : le programme sait ainsi lequel est lequel.
 
+<video src="/img/software/jacdac/partition.webm" poster="/img/software/jacdac/partition.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux curseurs choisissent des notes, chacune allume une LED, puis la partition est jouée"></video>
+
 ## Matériel
 
 - deux [curseurs](../curseur.md) (Slider) : le kit A n'en contient qu'un ;

@@ -16,6 +16,8 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 Le coffre a un code secret de trois chiffres, tiré au hasard. Le bouton rotatif sert de molette : tourner fait défiler les chiffres de 0 à 9 sur l'écran, et le buzzer fait un petit clic quand la molette passe sur le bon chiffre. Un appui sur la molette valide le chiffre ; une erreur remet tout le code à zéro. Une fois les trois chiffres trouvés, approcher l'aimant, qui sert de clé, du capteur d'aimant : le coffre s'ouvre, avec une animation verte et une mélodie. Un appui sur la molette relance une partie.
 
+<video src="/img/software/jacdac/coffre-fort.webm" poster="/img/software/jacdac/coffre-fort.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : la molette fait défiler les chiffres, une erreur allume l'anneau en rouge, puis les trois chiffres sont trouvés et l'aimant ouvre le coffre"></video>
+
 ## Matériel
 
 - [bouton rotatif](../boutons.md) (Rotary Button) ;

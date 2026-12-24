@@ -16,6 +16,8 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 Un vote à main levée, avec des boutons. Chaque personne vote une fois : bouton carré pour oui, appui sur le bouton rotatif pour non. L'écran trace les deux colonnes et les nombres de voix ; l'anneau de LED se partage en vert pour le oui et en rouge pour le non, selon les proportions. Approcher l'aimant du capteur d'aimant remet le vote à zéro.
 
+<video src="/img/software/jacdac/vote.webm" poster="/img/software/jacdac/vote.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : chaque appui fait monter la colonne des oui ou des non, l'anneau se partage en vert et rouge, puis l'aimant remet tout à zéro"></video>
+
 ## Matériel
 
 - [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
@@ -35,7 +37,7 @@ Les câbles permettent de poser les deux boutons loin de la carte, sur une table
 ## Comment ça marche
 
 - `get_presses()` rend le nombre d'appuis depuis la dernière lecture : deux votes rapprochés comptent tous les deux.
-- La plus haute colonne occupe la moitié de la hauteur de l'écran ; l'autre est à l'échelle.
+- La plus haute colonne occupe les deux cinquièmes de la hauteur de l'écran ; l'autre est à l'échelle.
 - `round(oui * 8 / total)` donne le nombre de LED vertes ; les autres sont rouges. Avant le premier vote, l'anneau est gris pâle.
 - L'aimant sert de clé : seul celui qui l'a peut remettre le vote à zéro.
 
