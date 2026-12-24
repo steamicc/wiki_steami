@@ -1,6 +1,6 @@
 ---
 title: Télécran
-sidebar_position: 11
+sidebar_position: 14
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : dessiner sur l'écran rond avec deux curseurs identiques, un pour chaque direction."
 ---
 
@@ -14,7 +14,9 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 :::
 
-Le jouet à dessin, avec deux curseurs : l'un déplace le crayon de gauche à droite, l'autre de haut en bas, et le trait reste sur l'écran. Le bouton carré efface le dessin.
+Le jouet à dessin, avec deux curseurs : l'un déplace le crayon de gauche à droite, l'autre de haut en bas, et le trait reste sur l'écran. La feuille est tout l'écran rond : au bord, le crayon suit le cercle. Le bouton carré efface le dessin.
+
+![Écran rond : une fleur à trois pétales dessinée d'un trait jaune](/img/software/micropython/jacdac/telecran.webp)
 
 Les deux curseurs sont identiques. Au démarrage, l'écran demande de bouger le curseur horizontal, puis le vertical : le programme sait ainsi lequel est lequel, quel que soit leur ordre sur le câble.
 
@@ -34,8 +36,8 @@ Les deux curseurs sont identiques. Au démarrage, l'écran demande de bouger le 
 ## Comment ça marche
 
 - `Slider.choose(texte)` attend qu'un curseur bouge et rend l'objet attaché à ce curseur-là. Le second appel ne peut plus choisir le premier curseur (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
-- Les deux positions, de 0 à 100 %, donnent le point du crayon dans la feuille carrée qui tient dans l'écran rond.
-- Le programme trace une ligne entre le point précédent et le nouveau avec `line()`, et ne l'efface jamais : chaque `show()` envoie le dessin complet, trait compris.
+- Les deux positions, de 0 à 100 %, donnent le point du crayon. Le théorème de Pythagore donne la hauteur du disque à cet endroit, que le crayon ne dépasse pas.
+- Le programme trace une ligne entre le point précédent et le nouveau avec `line()`, et ne l'efface jamais. `show_rows(y, h)` n'envoie que les lignes de ce trait : une image complète prend 74 ms environ, et le crayon serait en retard sur la main.
 - Rien n'est envoyé à l'écran tant que le crayon ne bouge pas.
 
 :::tip[Sans Jacdac, il faudrait…]
