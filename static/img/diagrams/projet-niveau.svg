@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 276" width="800" height="276"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La bulle va vers le côté le plus haut</title>
+  <desc id="desc">Carte à plat, la bulle est au centre de l'écran. Carte penchée, son côté droit plus haut, la bulle va vers la droite.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="275" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La bulle va vers le côté le plus haut</text>
+  <line x1="400.0" y1="60.0" x2="400.0" y2="250.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <g transform="rotate(0 200 104)">
+  <rect class="carte" x="125" y="96" width="150" height="16" rx="5"/>
+  <rect x="158" y="89" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  <circle cx="200.0" cy="184.0" r="44" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="187" y="171" width="26" height="26" rx="0" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="200.0" cy="184.0" r="9" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="200" y="254" text-anchor="middle">Carte à plat : bulle au centre</text>
+  <g transform="rotate(-14 600 104)">
+  <rect class="carte" x="525" y="96" width="150" height="16" rx="5"/>
+  <rect x="558" y="89" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  <circle cx="600.0" cy="184.0" r="44" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="587" y="171" width="26" height="26" rx="0" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="626.0" cy="184.0" r="9" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="600" y="254" text-anchor="middle">Carte penchée : bulle vers le haut de la pente</text>
+  <text class="detail" x="690" y="76" text-anchor="start">côté haut</text>
+  <text class="detail" x="504" y="140" text-anchor="middle">côté bas</text>
+</svg>

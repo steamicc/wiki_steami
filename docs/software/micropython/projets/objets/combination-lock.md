@@ -8,17 +8,36 @@ description: 'Un code secret à saisir au D-PAD.'
 
 # La serrure à combinaison
 
-Retrouver le code secret, une suite de cinq directions à saisir au D-PAD. La console écrit `OUVERT` quand la suite est juste, `FAUX` dès la première erreur. Pour choisir son propre code, changer la liste `SECRET`.
+Fabriquer une serrure qui s'ouvre avec un code secret : cinq directions à faire dans le bon ordre.
 
-**Ce qu'on observe** : la console écrit `Serrure à combinaison` et `Saisir la séquence secrète du D-PAD.` Chaque appui écrit la suite saisie jusque-là, au relâchement du bouton, par exemple `Saisie : UP-UP-DOWN`. Dès qu'un bouton ne correspond pas au code, la console écrit `FAUX` et la saisie repart de zéro. La suite complète, haut, haut, bas, gauche, droite, fait écrire `OUVERT`, et la saisie repart aussi de zéro. La serrure n'ouvre rien : elle écrit seulement le résultat. Boucle sans fin. Si le D-PAD ne répond pas, la console écrit `D-PAD absent :` suivi de la raison, et le programme s'arrête.
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Le code est haut, haut, bas, gauche, droite. Cinq appuis justes ouvrent la serrure. À la première erreur, il faut tout recommencer](/img/diagrams/projet-serrure.svg)](pathname:///img/diagrams/projet-serrure.svg)
+
+1. Faire le code avec la croix : **haut, haut, bas, gauche, droite**.
+2. Lire la console : `OUVERT` si tout est juste.
+3. Recommencer en se trompant : `FAUX` s'écrit dès la première erreur, et il faut tout reprendre au début.
+4. Changer le code dans `SECRET`, puis le faire deviner à quelqu'un.
+
+## Dans la console
+
+Après chaque appui, la suite déjà faite, par exemple `Saisie : UP-UP-DOWN` pour haut, haut, bas. Puis `OUVERT` ou `FAUX`.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/mcp23009e/combination-lock/main.py
 
 ```
 
-**Dossier** : <LienSample id="mcp23009e/combination-lock" />.
+## Comprendre le programme
 
-**Comment ça marche** : le code secret est la liste `SECRET`, écrite en clair dans le programme. `boutons.begin()` vérifie que l'expandeur répond, puis `boutons.is_pressed(nom)` dit si une flèche est enfoncée. La fonction `attendre_bouton()` attend d'abord que les quatre flèches soient relâchées (`attendre_relachement()`), puis lit les flèches toutes les 20 ms, dans l'ordre haut, bas, gauche, droite, jusqu'à en trouver une enfoncée, attend qu'elle soit relâchée, et seulement alors renvoie son nom. Un bouton compte ainsi une fois par appui, même gardé enfoncé ; si deux boutons sont enfoncés ensemble, le premier de cet ordre l'emporte. La liste `saisie` reçoit chaque nom renvoyé. Après chaque appui, le programme compare `saisie` avec le début de `SECRET` de même longueur : une différence vide `saisie`, et une égalité sur toute la longueur du code déverrouille. Le bouton faux ne compte pas comme premier bouton de la saisie suivante : après `UP-UP-UP`, il faut reprendre au premier haut.
+- **Comment le programme vérifie-t-il le code ?** La liste `saisie` retient les appuis. Après chacun, il la compare au début de `SECRET`. À la première différence, il la vide.
+- **La touche fausse compte-t-elle comme début du code suivant ?** Non. Après haut, haut, haut, il faut reprendre au premier haut.
+- **Est-ce une vraie serrure ?** Non : le code est écrit en clair dans le programme. Qui peut le lire peut ouvrir.
+
+**Dossier** : <LienSample id="mcp23009e/combination-lock" />.
 
 **En Arduino** : [La serrure à combinaison](/docs/software/arduino/projets/objets/combination-lock), avec le même code secret.
 

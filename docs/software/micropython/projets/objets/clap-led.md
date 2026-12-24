@@ -10,13 +10,19 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Interrupteur à claquement
 
-Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure le son sur des fenêtres courtes de 10 ms : un claquement, son fort de quelques millisecondes, ressort du bruit de fond. Une fenêtre plus forte que 80 dB SPL (`CLAP_DB`, testé avec `is_loud()`) compte comme un claquement. Ensuite, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`), pour que l'écho du même claquement ne compte pas deux fois.
+Allumer et éteindre une lumière en tapant dans ses mains.
 
-**Matériel** : une carte, V1a, V1b ou V1c.
+**Matériel** : la carte seule.
 
-**Ce qu'on observe** : un claquement de mains près de la carte allume la LED bleue, le suivant l'éteint. L'écran montre ON ou OFF et le nombre de claquements. Dans une pièce bruyante, monter `CLAP_DB` ; pour un claquement lointain, le baisser.
+## Essayer
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+[![Un claquement dépasse 80 dB : la LED s'allume. Pendant 0,3 seconde, le bruit est ignoré : l'écho ne compte pas. Le claquement suivant éteint la LED](/img/diagrams/projet-claquement.svg)](pathname:///img/diagrams/projet-claquement.svg)
+
+1. Taper une fois dans ses mains, près de la carte : la LED bleue s'allume.
+2. Taper encore : elle s'éteint.
+3. S'éloigner peu à peu. Jusqu'à quelle distance la carte entend-elle ?
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -31,9 +37,19 @@ Chaque claquement de mains allume ou éteint la LED bleue. Le microphone mesure 
 </Release>
 </ReleaseTabs>
 
+ON ou OFF, selon l'état de la LED, et le nombre de claquements entendus.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/clap-led/main.py
 
 ```
+
+## Comprendre le programme
+
+- **Comment la carte reconnaît-elle un claquement ?** Elle mesure le bruit par tranches très courtes, de 10 millisecondes. Une tranche de plus de 80 dB (`CLAP_DB`) compte comme un claquement.
+- **Pourquoi ignorer le bruit ensuite ?** L'écho d'un claquement peut dépasser 80 dB lui aussi. Pendant 0,3 seconde (`HOLD_OFF_MS`), le bruit est ignoré : un claquement ne compte qu'une fois.
+- **La LED change toute seule ?** La pièce est bruyante : augmenter `CLAP_DB`. **Elle ne réagit pas ?** Se rapprocher, ou diminuer `CLAP_DB`.
 
 **Dossier** : <LienSample id="activites/clap-led" />.
 

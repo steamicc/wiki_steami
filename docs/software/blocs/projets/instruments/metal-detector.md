@@ -8,17 +8,36 @@ description: 'Le métal change le champ magnétique mesuré par la carte.'
 
 # Un détecteur de métaux
 
-Garder la carte loin de tout métal pendant les deux premières secondes, puis approcher une clé, des ciseaux ou un aimant. Plus le champ change, plus la jauge monte et plus le bip est aigu.
+Chercher des objets en fer cachés. Plus la carte s'en approche, plus le bip est aigu.
+
+**Matériel** : la carte et un objet en fer ou en acier (ciseaux, tournevis, clé de serrage) ou un aimant.
+
+## Essayer
+
+[![Sans objet, le champ magnétique garde sa valeur de repos. Près d'un objet en fer, il s'en écarte. La carte bipe quand l'écart dépasse 8 microteslas](/img/diagrams/projet-metaux.svg)](pathname:///img/diagrams/projet-metaux.svg)
+
+1. Poser la carte loin de tout métal, puis démarrer le programme. Ne pas la bouger pendant 2 secondes : elle mesure le champ normal.
+2. Approcher l'objet tout près de la carte, à quelques centimètres : elle bipe.
+3. Essayer d'autres objets. Lesquels sont détectés ?
+
+Garder la carte dans le même sens : la pencher peut suffire à la faire biper.
+
+## À l'écran
 
 ![Écran rond de la carte : une jauge au tiers et 20.2 uT au centre](/img/software/blocs/ecrans/metaux.webp)
 
+Une jauge et l'écart avec le champ normal, en microteslas (µT), l'unité du champ magnétique.
+
+## Le programme
+
 <Blocs sample="lis2mdl/metal-detector" alt="Programme en blocs : au démarrage, écrire Garder la carte loin de tout métal, faire la moyenne de 20 mesures de la force totale du magnétomètre dans repos et l'écrire dans la console ; répéter indéfiniment : affecter à ecart la valeur absolue de la force totale moins repos, afficher la jauge et la valeur en uT ; si ecart > 8, jouer 800 + 35 × ecart Hz pendant 60 ms ; attendre 150 millisecondes" />
 
-La Terre a son propre champ magnétique. Le programme le mesure d'abord, `repos`, puis ne regarde que l'**écart**.
+## Comprendre le programme
 
-Le **minimum de la liste** formée de `ecart` et de 60 limite la valeur à 60 : la jauge ne déborde pas, et le son ne devient pas trop aigu.
-
-Ce sont surtout le fer et l'acier qui changent le champ : une feuille d'aluminium ne se voit pas.
+- **La carte sent-elle le métal ?** Non, elle mesure le **champ magnétique**. La Terre en crée un partout. Un aimant ajoute le sien, et un objet en fer déforme celui de la Terre autour de lui.
+- **Pourquoi l'aluminium et le cuivre ne sont-ils pas détectés ?** Ils ne changent presque pas le champ magnétique. C'est aussi le cas de l'inox de certains couverts.
+- **À quoi sert `repos` ?** C'est le champ normal, mesuré au début. Le programme ne regarde que l'**écart** avec cette valeur.
+- **Pourquoi prendre le minimum entre `ecart` et 60 ?** Pour ne jamais dépasser 60 : la jauge ne déborde pas, et le bip ne devient pas trop aigu.
 
 **Défi** : allumer la LED rouge pendant l'alerte.
 

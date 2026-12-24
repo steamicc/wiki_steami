@@ -6,15 +6,33 @@ description: 'Un code secret à composer avec la croix.'
 
 # Une serrure à combinaison
 
-Haut, haut, bas, gauche, droite : le bon code allume la LED en vert et ouvre la serrure. Une erreur, et tout est à refaire.
+Fabriquer une serrure qui s'ouvre avec un code secret : cinq directions à faire dans le bon ordre.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Le code est haut, haut, bas, gauche, droite. Cinq appuis justes ouvrent la serrure. À la première erreur, il faut tout recommencer](/img/diagrams/projet-serrure.svg)](pathname:///img/diagrams/projet-serrure.svg)
+
+1. Faire le code avec la croix : **haut, haut, bas, gauche, droite**.
+2. La LED s'allume en vert : la serrure est ouverte.
+3. Recommencer en se trompant : dès la première erreur, il faut tout reprendre au début.
+
+## À l'écran
 
 ![Écran rond de la carte : Serrure, puis 4 sur 5](/img/software/blocs/ecrans/serrure.webp)
 
+Le nombre de directions justes, par exemple « 4 sur 5 ».
+
+## Le programme
+
 <Blocs sample="mcp23009e/combination-lock" alt="Programme en blocs : au démarrage, affecter à secret la liste UP, UP, DOWN, LEFT, RIGHT et à rang la valeur 0, afficher Serrure et Fermée ; définir afficher avec titre et texte ; répéter indéfiniment : affecter à bouton l'appui attendu et à attendu l'élément de rang rang dans secret ; s'ils sont égaux, ajouter 1 à rang, jouer une note et afficher l'avancée, sinon remettre rang à 0, jouer un son grave et afficher FAUX ; si rang = longueur de secret, écrire OUVERT, allumer la LED verte, attendre 2 secondes, l'éteindre et refermer" />
 
-`rang` dit combien de touches justes ont été appuyées. C'est aussi le rang de la touche suivante dans la liste, puisque les listes commencent à 0.
+## Comprendre le programme
 
-Le programme compare `rang` à la **longueur de la liste**, pas à 5 : un code plus long marche sans rien changer d'autre.
+- **À quoi sert `rang` ?** Il compte les directions justes. C'est aussi la place de la prochaine direction dans la liste, puisque les listes commencent à 0.
+- **Comment sait-il que le code est complet ?** Il compare `rang` à la **longueur de la liste**, et non à 5 : un code plus long marche sans rien changer d'autre.
+- **Est-ce une vraie serrure ?** Non : le code est écrit en clair dans le programme. Qui peut le lire peut ouvrir.
 
 **Défi** : choisir son propre code, avec six touches.
 

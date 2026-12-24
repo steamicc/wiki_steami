@@ -8,25 +8,38 @@ description: 'Le magnétomètre repère un aimant ou un objet en fer.'
 
 # Le détecteur de métaux
 
-Approcher la carte d'un aimant ou d'un objet en fer : la barre de la console se remplit et le buzzer bipe, d'autant plus aigu que l'objet est proche. Au démarrage, garder la carte immobile, loin de tout métal, pendant la mesure de référence.
+Chercher des objets en fer cachés. Plus la carte s'en approche, plus le bip est aigu.
 
-**Ce qu'on observe** : la console écrit `Exemple de détecteur de métaux LIS2MDL` et `Garder la carte loin de tout métal pendant la mesure de référence.` ; pendant un peu plus de trois secondes, la carte doit rester immobile, loin de tout objet métallique. Elle écrit ensuite le champ de référence, `Intensité de référence : … uT`, puis `Approcher un objet métallique du capteur.` et `Ctrl-C pour arrêter.`. Ensuite, environ cinq fois par seconde, elle écrit une ligne `CALME` avec l'intensité du champ (`|B|=`), l'écart à la référence (`ecart=`), en µT, et une barre de 20 caractères, par exemple `[--------------------]`, qui se remplit de `#` en proportion de l'écart, un `#` par 3 µT, et qui est pleine à 60 µT. Quand on approche un aimant ou un objet en fer ou en acier (ciseaux, tournevis) tout près de la carte, l'écart grandit ; à partir de 8 µT, les lignes commencent par `ALERTE` et le buzzer bipe, d'autant plus aigu et plus long que l'écart est grand.
+**Matériel** : la carte et un objet en fer ou en acier (ciseaux, tournevis, clé de serrage) ou un aimant.
 
-**Matériel** : un aimant, ou un objet en fer ou en acier (ciseaux, tournevis).
+## Essayer
+
+[![Sans objet, le champ magnétique garde sa valeur de repos. Près d'un objet en fer, il s'en écarte. La carte bipe quand l'écart dépasse 8 microteslas](/img/diagrams/projet-metaux.svg)](pathname:///img/diagrams/projet-metaux.svg)
+
+1. Poser la carte loin de tout métal, puis démarrer le programme. Ne pas la bouger pendant 3 secondes : elle mesure le champ normal.
+2. Approcher l'objet tout près de la carte, à quelques centimètres : elle bipe.
+3. Essayer d'autres objets. Lesquels sont détectés ?
+
+Garder la carte dans le même sens : la pencher peut suffire à la faire biper.
+
+## Dans la console
+
+`CALME` ou `ALERTE`, puis l'intensité du champ, l'écart avec le champ normal et une barre qui se remplit : `[######--------------]`. Tout est en microteslas (µT), l'unité du champ magnétique.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/lis2mdl/metal-detector/main.py
 
 ```
 
+## Comprendre le programme
+
+- **La carte sent-elle le métal ?** Non, elle mesure le **champ magnétique**. La Terre en crée un partout. Un aimant ajoute le sien, et un objet en fer déforme celui de la Terre autour de lui.
+- **Pourquoi l'aluminium et le cuivre ne sont-ils pas détectés ?** Ils ne changent presque pas le champ magnétique. C'est aussi le cas de l'inox de certains couverts.
+- **Quand la carte bipe-t-elle ?** Quand le champ s'écarte de sa valeur normale d'au moins 8 microteslas. Plus l'écart est grand, plus le bip est aigu.
+- **Pourquoi ne pas pencher la carte ?** L'électronique de la carte a son propre petit champ. En la penchant, il s'ajoute autrement à celui de la Terre, et le total change sans aucun objet.
+
 **Dossier** : <LienSample id="lis2mdl/metal-detector" />.
-
-**Comment ça marche** : ce détecteur ne cherche pas le métal lui-même : il guette une **variation de l'intensité du champ magnétique**. Un aimant ajoute son propre champ ; un objet en fer ou en acier concentre et dévie le champ terrestre autour de lui. L'aluminium, le cuivre, l'or ou l'acier inoxydable de certains couverts ne modifient pratiquement pas un champ qui ne varie pas : ce détecteur ne les voit pas.
-
-Au démarrage, le programme fait la moyenne de 30 intensités lues avec `magnitude_ut()`, une toutes les 100 ms : c'est la référence, le champ sans objet. Dans la boucle, il calcule l'écart entre chaque intensité et cette référence, en valeur absolue. `faire_barre()` remplit la barre en proportion de cet écart, jusqu'à 60 µT (`ECART_ALERTE_MAX_UT`), où elle est pleine. Le seuil d'alerte est fixe : 8 µT (`ECART_ALERTE_MIN_UT`).
-
-À partir du seuil, `bip_alerte()` joue un bip avec `tone()` de la couche `steami` (voir [Buzzer](/docs/software/micropython/explorer/son/buzzer)). Sa fréquence monte d'environ 1090 Hz au seuil de 8 µT jusqu'à 3000 Hz pour un écart de 60 µT ou plus, et sa durée d'environ 50 ms à 120 ms : la formule part de 800 Hz et 40 ms pour un écart nul, qui ne déclenche pas de bip. `tone()` arrête le bip tout seul, sans bloquer le programme : `bip_alerte()` attend quand même la fin du bip, puis la boucle attend encore 100 ms. Chaque bip est ainsi suivi d'un silence, et les bips ne se fondent jamais en un son continu. Sans alerte, la boucle attend 200 ms avant la mesure suivante.
-
-Le champ n'est pas calibré : la référence contient le champ propre de la carte. Comme dans [`basic_read.py`](/docs/software/micropython/reference/exemples/lis2mdl#basicreader), l'intensité mesurée change avec l'orientation de la carte, puisque ce champ propre n'est pas retiré. Pencher ou retourner la carte, surtout, fait bouger par rapport à elle la forte composante verticale du champ terrestre, et peut suffire à déclencher l'alerte sans aucun objet. Pour que la détection ait un sens, garder la carte dans l'orientation qu'elle avait pendant la mesure de la référence et approcher l'objet d'elle. L'effet d'un objet en fer diminue très vite avec la distance : l'approcher tout près de la carte, en cherchant l'endroit où la réaction est la plus forte.
 
 **En Arduino** : [Le détecteur de métaux](/docs/software/arduino/projets/instruments/metal-detector).
 

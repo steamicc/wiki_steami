@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 278" width="800" height="278"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Quatre pages qui tournent en boucle</title>
+  <desc id="desc">Page 0 : température. Page 1 : humidité. Page 2 : pression. Page 3 : boussole. Le bouton A passe à la suivante, le bouton B à la précédente ; après la page 3 vient la page 0.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="277" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Quatre pages qui tournent en boucle</text>
+  <rect class="carte" x="50" y="104" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="110.0" cy="154.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="110.0" y="163" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">0</text>
+  <text class="nom" x="110" y="226" text-anchor="middle">Température</text>
+  <path class="fleche" d="M176 154 H237" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect class="carte" x="243" y="104" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="303.0" cy="154.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="303.0" y="163" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="303" y="226" text-anchor="middle">Humidité</text>
+  <path class="fleche" d="M369 154 H430" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect class="carte" x="436" y="104" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="496.0" cy="154.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="496.0" y="163" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="496" y="226" text-anchor="middle">Pression</text>
+  <path class="fleche" d="M562 154 H623" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect class="carte" x="629" y="104" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="689.0" cy="154.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="689.0" y="163" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="689" y="226" text-anchor="middle">Boussole</text>
+  <path class="fleche" d="M689 98 C689 60 110 60 110 98" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="400" y="62" text-anchor="middle">bouton A : page suivante</text>
+  <text class="nom" x="400" y="256" text-anchor="middle">bouton B : page précédente</text>
+</svg>

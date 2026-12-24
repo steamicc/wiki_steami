@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux besoins, deux réponses</title>
+  <desc id="desc">À « J'ai faim », répondre manger ; à « Je m'ennuie », répondre jouer. Une bonne réponse rend content. Il y a 5 secondes pour choisir et valider.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Deux besoins, deux réponses</text>
+  <circle cx="90.0" cy="108.0" r="36" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="77.4" cy="100.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="102.6" cy="100.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="90.0" cy="120.6" r="7.2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="144" y="113" text-anchor="start">« J'ai faim »</text>
+  <path class="fleche" d="M270 108 H400" marker-end="url(#fl)"/>
+  <text class="detail" x="335" y="98" text-anchor="middle">répondre</text>
+  <rect class="carte" x="412" y="84" width="130" height="48" rx="10"/>
+  <text class="nom" x="477" y="114" text-anchor="middle">manger</text>
+  <path class="fleche" d="M554 108 H640" marker-end="url(#fl)"/>
+  <circle cx="690.0" cy="108.0" r="36" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="677.4" cy="100.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="702.6" cy="100.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M679.2 115.2 Q690 131.4 700.8 115.2" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="90.0" cy="218.0" r="36" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="77.4" cy="210.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="102.6" cy="210.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M79.2 230.6 Q90 219.8 100.8 230.6" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="144" y="223" text-anchor="start">« Je m'ennuie »</text>
+  <path class="fleche" d="M270 218 H400" marker-end="url(#fl)"/>
+  <text class="detail" x="335" y="208" text-anchor="middle">répondre</text>
+  <rect class="carte" x="412" y="194" width="130" height="48" rx="10"/>
+  <text class="nom" x="477" y="224" text-anchor="middle">jouer</text>
+  <path class="fleche" d="M554 218 H640" marker-end="url(#fl)"/>
+  <circle cx="690.0" cy="218.0" r="36" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="677.4" cy="210.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="702.6" cy="210.8" r="3.6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M679.2 225.2 Q690 241.4 700.8 225.2" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="400" y="290" text-anchor="middle">5 secondes pour choisir et valider.</text>
+</svg>

@@ -11,27 +11,29 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Le tour de la carte en un programme
 
-Une démo à menus qui fait le tour de la carte. Le menu principal propose `LED`, `BOUTONS`, `BUZZER`, `CAPTEURS`, `GESTES`, `ÉCRAN` et `BLE` :
+Découvrir tout ce que la carte sait faire avec un seul programme et ses menus.
 
-- **LED** : allumer ou éteindre la LED rouge, bleue ou verte ;
-- **BOUTONS** : afficher le bouton appuyé ;
-- **BUZZER** : jouer une mélodie, avec un anneau de progression autour de l'écran ;
-- **CAPTEURS** : température, humidité, distance et lumière, mises à jour en continu ;
-- **GESTES** : le geste de la main vu par le capteur APDS-9960 ;
-- **ÉCRAN** : quatre démos graphiques, TEXTE (les caractères ASCII en couleurs), GRIS (bandes de gris), ANIM (un cube 3D qui tourne) et STEAMI (deux yeux dont la pupille se décale chaque seconde) ;
-- **BLE** : RECEVOIR cherche les appareils Bluetooth proches pendant 1 s et les montre un par un ; ÉMETTRE lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](/docs/software/arduino/projets/plusieurs/ble-steami-adv).
+**Matériel** : la carte seule. Le menu BLE demande la [pile radio](/docs/software/preparer/pile-radio), et ÉMETTRE une seconde carte.
 
-Le croquis compte plusieurs fichiers : `demo.ino`, ci-dessous, et un fichier `.cpp` par module du programme MicroPython (`led.cpp`, `buzzer.cpp`, `screen.cpp`, `ble.cpp`…), à lire dans le [dossier du croquis](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/demo).
+## Essayer
 
-**Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : CAPTEURS y affiche « Lum: 0 » et GESTES « Pas de capteur ». BLE demande la pile radio (voir [Programmes Bluetooth](/docs/software/arduino/explorer/radio/programmes)) ; ÉMETTRE demande une autre carte STeaMi qui fait tourner cette démo, en Arduino ou en MicroPython, ou l'activité [Réseau de cartes qui partagent leur distance](/docs/software/arduino/projets/plusieurs/ble-steami-adv).
+1. Parcourir le menu avec le **bouton A** et le **bouton B**.
+2. Appuyer sur le **bouton MENU** pour entrer dans une rubrique.
+3. À l'intérieur, choisir de la même façon. **QUITTER** ramène au menu principal ; dans une démonstration, c'est le **bouton MENU**.
 
-**Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu ; dans un sous-menu, MENU choisit l'élément et QUITTER revient au menu ; dans une démo, MENU revient au menu. Les textes à l'écran et les messages du moniteur série sont en français.
+| Rubrique | Ce qu'elle montre                                                                                         |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| LED      | allumer ou éteindre la LED rouge, bleue ou verte                                                          |
+| BOUTONS  | le nom du bouton appuyé                                                                                   |
+| BUZZER   | une mélodie, avec un anneau qui avance autour de l'écran                                                  |
+| CAPTEURS | température, humidité, distance et lumière                                                                |
+| GESTES   | le mouvement de la main devant le capteur                                                                 |
+| ÉCRAN    | quatre dessins : du texte, des gris, un cube qui tourne et deux yeux                                      |
+| BLE      | RECEVOIR liste les appareils Bluetooth proches ; ÉMETTRE partage la distance mesurée avec une autre carte |
 
-Toutes les notes d'une mélodie sont jouées ; une recherche BLE qui ne trouve rien affiche « Aucun résultat » ; « MENU » reste affiché une demi-seconde dans BOUTONS ; une démo ne se quitte que sur un nouvel appui de MENU. La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
+La V1c n'a pas de capteur de lumière ni de gestes : CAPTEURS affiche « Lum: 0 » et GESTES « Pas de capteur ».
 
-**En MicroPython** : [Le tour de la carte en un programme](/docs/software/micropython/projets/objets/demo).
-
-**À l'écran**, quelques secondes après le lancement, carte seule :
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -41,8 +43,19 @@ Toutes les notes d'une mélodie sont jouées ; une recherche BLE qui ne trouve r
 </Release>
 </ReleaseTabs>
 
+Le menu principal. Une barre et une flèche montrent la rubrique choisie.
+
+## Le croquis
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/demo/demo.ino
 
 ```
 
 <EssayerExemple id="activites/demo" source="sample" />
+
+## Comprendre le croquis
+
+- **Pourquoi plusieurs fichiers ?** Le croquis est long : chaque rubrique a le sien, `led.cpp`, `buzzer.cpp`, `screen.cpp`, `ble.cpp`… Le fichier ci-dessus, `demo.ino`, affiche le menu et les appelle. Tous se lisent dans le [dossier du croquis](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/demo).
+- **À quoi correspond ÉMETTRE ?** Au projet [Réseau de cartes qui partagent leur distance](/docs/software/arduino/projets/plusieurs/ble-steami-adv), où chaque carte annonce ce qu'elle mesure. L'autre carte peut exécuter cette démo ou ce projet, en Arduino ou en MicroPython.
+
+**En MicroPython** : [Le tour de la carte en un programme](/docs/software/micropython/projets/objets/demo).

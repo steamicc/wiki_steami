@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 288" width="800" height="288"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un claquement allume, le suivant éteint</title>
+  <desc id="desc">Le bruit au fil du temps. Le premier claquement dépasse 80 dB : la LED s'allume. Pendant 0,3 seconde, le bruit est ignoré, écho compris. Le second claquement éteint la LED.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="287" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un claquement allume, le suivant éteint</text>
+  <rect x="171" y="76" width="92" height="124" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="491" y="76" width="92" height="124" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="217" y="92" text-anchor="middle">ignoré</text>
+  <text class="detail" x="537" y="92" text-anchor="middle">ignoré</text>
+  <polyline points="60.0,196.0 100.0,192.0 140.0,196.0 160.0,194.0 166.0,84.0 174.0,150.0 184.0,170.0 196.0,150.0 208.0,184.0 230.0,190.0 270.0,195.0 330.0,192.0 400.0,196.0 470.0,193.0 480.0,195.0 486.0,80.0 494.0,148.0 504.0,172.0 516.0,152.0 528.0,186.0 560.0,192.0 640.0,195.0 740.0,193.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="50.0" y1="120.0" x2="750.0" y2="120.0" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="detail" x="54" y="112" text-anchor="start" style="fill:#cf222e">80 dB</text>
+  <line x1="50.0" y1="200.0" x2="750.0" y2="200.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="270" y="146" text-anchor="start">écho</text>
+  <path class="fleche" d="M264 142 H204" marker-end="url(#fl)"/>
+  <text class="nom" x="24" y="236" text-anchor="start">LED</text>
+  <rect x="60" y="222" width="106" height="20" rx="0" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="166" y="222" width="320" height="20" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="486" y="222" width="264" height="20" rx="0" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="113" y="237" text-anchor="middle">éteinte</text>
+  <text class="nom" x="326" y="237" text-anchor="middle" style="fill:#ffffff">allumée</text>
+  <text class="detail" x="618" y="237" text-anchor="middle">éteinte</text>
+  <text class="detail" x="217" y="268" text-anchor="middle">0,3 seconde</text>
+  <text class="detail" x="537" y="268" text-anchor="middle">0,3 seconde</text>
+</svg>
