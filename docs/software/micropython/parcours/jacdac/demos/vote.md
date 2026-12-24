@@ -1,6 +1,6 @@
 ---
 title: Vote de la classe
-sidebar_position: 15
+sidebar_position: 18
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : un vote oui ou non avec deux boutons, l'histogramme sur l'écran et les proportions sur l'anneau de LED."
 ---
 

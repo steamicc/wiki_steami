@@ -1,6 +1,6 @@
 ---
 title: Partition à deux mains
-sidebar_position: 13
+sidebar_position: 16
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : composer une mélodie de huit notes avec deux curseurs, l'un pour la note, l'autre pour la durée, et la rejouer."
 ---
 

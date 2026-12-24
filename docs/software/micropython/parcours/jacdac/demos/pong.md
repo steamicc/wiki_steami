@@ -14,7 +14,9 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 :::
 
-Un Pong à un joueur sur l'écran de la carte, avec le curseur comme manette : il déplace la raquette en bas du terrain. La balle rebondit sur les trois autres bords ; chaque renvoi rapporte un point et accélère la balle. Une balle manquée coûte une vie : les vies restantes sont les LED rouges de l'anneau. Après la troisième, un appui sur le bouton carré relance une partie.
+Un Pong à un joueur sur l'écran de la carte, avec le curseur comme manette : il déplace la raquette en bas du terrain. La balle rebondit sur le bord rond ; chaque renvoi rapporte un point et accélère la balle. Au milieu de la raquette, elle repart droit ; près d'un bout, elle part de côté. Une balle manquée coûte une vie : les vies restantes sont les LED rouges de l'anneau. Après la troisième, un appui sur le bouton carré relance une partie.
+
+<video src="/img/software/micropython/jacdac/pong.webm" poster="/img/software/micropython/jacdac/pong.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : la raquette jaune, en bas, renvoie la balle blanche ; le score monte, puis une balle manquée sort de l'écran"></video>
 
 ## Matériel
 
@@ -32,10 +34,10 @@ Un Pong à un joueur sur l'écran de la carte, avec le curseur comme manette : i
 
 ## Comment ça marche
 
-- Le terrain est le carré qui tient dans l'écran rond : son côté vaut 7/10 de la largeur de l'écran.
-- La position du curseur, de 0 à 100 %, place la raquette entre les bords gauche et droit du terrain.
-- La balle avance de `(vx, vy)` à chaque image. Un rebond change le signe d'une des deux vitesses ; un renvoi par la raquette les multiplie aussi par 1,08.
-- Chaque image est redessinée entière puis envoyée par `show()`, en 74 ms environ : le jeu tourne à une dizaine d'images par seconde.
+- Le terrain est tout le disque de l'écran. La position du curseur, de 0 à 100 %, place la raquette entre les deux bords, à sa hauteur.
+- Sur le bord rond, la vitesse se retourne le long du rayon qui passe par la balle. Sur la raquette, la distance au milieu donne l'angle du départ, et la vitesse est multipliée par 1,08.
+- La balle avance de sa vitesse multipliée par le temps écoulé : elle va aussi vite quand le dessin prend plus de temps.
+- Le programme efface et redessine seulement ce qui bouge, puis `show_rows(y, h)` n'envoie que ces lignes : une image complète prend 74 ms environ, dix lignes en prennent 4.
 
 :::tip[Sans Jacdac, il faudrait…]
 
@@ -46,4 +48,4 @@ Câbler un potentiomètre sur une entrée analogique et un ruban de LED pour les
 ## Pour aller plus loin
 
 - Rétrécir la raquette à chaque dizaine de points.
-- Jouer à deux, avec un second curseur et une raquette en haut du terrain (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
+- Jouer à deux : [Pong à deux](./pong-duel.md), [Pong, chacun sa moitié](./pong-moities.md) ou [Pong circulaire](./pong-rond.md).

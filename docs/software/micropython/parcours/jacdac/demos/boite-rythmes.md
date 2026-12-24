@@ -1,6 +1,6 @@
 ---
 title: Boîte à rythmes
-sidebar_position: 12
+sidebar_position: 15
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : composer un rythme de huit pas sur l'anneau de LED, avec le bouton rotatif, le bouton carré et le curseur pour le tempo."
 ---
 

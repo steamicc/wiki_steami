@@ -2,7 +2,7 @@
 title: 'Démos Jacdac'
 sidebar_label: Démos
 sidebar_position: 7
-description: "Quinze démos Jacdac sur la carte STeaMi en MicroPython : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
+description: "Dix-huit démos Jacdac sur la carte STeaMi en MicroPython : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
 ---
 
 import DocCardList from '@theme/DocCardList';
@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Démos Jacdac
 
-Ces quinze programmes sont des jeux, des instruments et des lampes. Chacun combine plusieurs modules Jacdac, souvent avec l'écran et le buzzer de la carte. Ils montrent ce que Jacdac rend simple : brancher plusieurs capteurs sur un seul câble, sans broche à choisir ; brancher un module pendant que le programme tourne ; poser un capteur loin de la carte ; distinguer deux modules identiques.
+Ces dix-huit programmes sont des jeux, des instruments et des lampes. Chacun combine plusieurs modules Jacdac, souvent avec l'écran et le buzzer de la carte. Ils montrent ce que Jacdac rend simple : brancher plusieurs capteurs sur un seul câble, sans broche à choisir ; brancher un module pendant que le programme tourne ; poser un capteur loin de la carte ; distinguer deux modules identiques.
 
 <TOCInline toc={toc} />
 
@@ -39,13 +39,16 @@ Chaque démo suppose :
 | [1, 2, 3, soleil](./un-deux-trois-soleil.md) | bouton rotatif, anneau                              | avancer au vert, ne plus bouger au rouge           |
 | [Chasse au trésor](./chasse-tresor.md)       | aimant, anneau, bouton carré                        | trouver un aimant caché avec une sonde             |
 | [Pong](./pong.md)                            | curseur, anneau, bouton carré                       | renvoyer la balle sur l'écran rond                 |
+| [Pong à deux](./pong-duel.md)                | deux curseurs                                       | un joueur en haut, un en bas                       |
+| [Pong, chacun sa moitié](./pong-moities.md)  | deux curseurs                                       | défendre une moitié du bord rond                   |
+| [Pong circulaire](./pong-rond.md)            | deux boutons rotatifs                               | des raquettes qui tournent autour de l'écran       |
 | [Télécran](./telecran.md)                    | deux curseurs, bouton carré                         | dessiner avec deux curseurs                        |
 | [Boîte à rythmes](./boite-rythmes.md)        | anneau, bouton rotatif, bouton carré, curseur       | composer un rythme de huit pas                     |
 | [Partition à deux mains](./partition.md)     | deux curseurs, bouton carré, bouton rotatif, anneau | écrire et rejouer une mélodie de huit notes        |
 | [Mélangeur de couleurs](./melangeur.md)      | deux curseurs, bouton rotatif, anneau               | doser le rouge, le vert et le bleu                 |
 | [Vote de la classe](./vote.md)               | bouton carré, bouton rotatif, aimant, anneau        | compter les oui et les non                         |
 
-Le kit A ne contient qu'un curseur : le Télécran, la Partition à deux mains et le Mélangeur de couleurs demandent un second module Slider. Le programme demande alors de bouger chaque curseur au démarrage, pour savoir lequel est lequel (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
+Le kit A ne contient qu'un exemplaire de chaque module : le Télécran, la Partition à deux mains, le Mélangeur de couleurs et le Pong, chacun sa moitié, demandent un second module Slider. Le Pong à deux et le Pong circulaire se jouent aussi avec un curseur et un bouton rotatif. Quand deux modules sont identiques, le programme demande de bouger chacun d'eux au démarrage, pour savoir lequel est lequel (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
 
 ## Les pages
 

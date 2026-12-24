@@ -1,6 +1,6 @@
 ---
 title: Mélangeur de couleurs
-sidebar_position: 14
+sidebar_position: 17
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : doser le rouge, le vert et le bleu avec deux curseurs et le bouton rotatif, et voir le mélange sur l'anneau de LED."
 ---
 
