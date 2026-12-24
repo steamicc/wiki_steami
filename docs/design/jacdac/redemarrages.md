@@ -57,13 +57,24 @@ Aucun des autres modules (curseurs, bouton rotatif, aimants, capteur de lumière
 
 ### Un seul module
 
-Branché seul sur la carte, `5bed` redémarre encore : 10 fois en 90 s, et 3 fois en 48 s quand la carte n'envoie aucune trame. Dans les mêmes conditions, `2b0e` ne redémarre pas.
+Branché seul sur la carte, `5bed` redémarre encore : 10 fois en 90 s, et 3 fois en 48 s quand la carte n'envoie aucune trame. Dans les mêmes conditions, `2b0e` n'a pas redémarré.
+
+Cette mesure de 90 s était trop courte. Des essais plus longs montrent que `2b0e`, seul sur la carte et lu 20 fois par seconde, redémarre environ 2 fois par minute :
+
+| Bibliothèque                     | Son (`tone()`) | Durée  | Redémarrages | Par minute |
+| -------------------------------- | -------------- | ------ | ------------ | ---------- |
+| MicroPython                      | non            | 16 min | 32           | 2,0        |
+| Arduino                          | non            | 16 min | 27           | 1,7        |
+| Arduino                          | oui            | 15 min | 33           | 2,2        |
+| Arduino, trames envoyées par DMA | oui            | 15 min | 33           | 2,2        |
+
+Les écarts sont trop faibles pour mettre en cause une bibliothèque ou le son. Avec 100 lectures par seconde, les deux versions Arduino donnent 39 et 34 redémarrages en 15 min : lire plus souvent ne change pas nettement le rythme.
 
 ### Ce qu'on peut en dire
 
 - **La surcharge du rail 5 V n'explique pas ces redémarrages.** Un bouton seul suffit à les voir, et ajouter du courant ne les réduit pas.
 - **Le 5 V de la carte les provoque ou les aggrave.** Le retirer les a fait baisser à chaque essai, sauf pour `910e`. Son défaut n'est pas connu : une ondulation est **supposée**, pas mesurée.
-- **Les Keycap Button sont inégaux.** `910e` redémarre quelle que soit l'alimentation, `5bed` seulement avec celle de la carte, `2b0e` presque jamais.
+- **Les Keycap Button sont inégaux.** `910e` redémarre quelle que soit l'alimentation, `5bed` seulement avec celle de la carte. `2b0e` semble se comporter comme `5bed`, en plus calme : aucun redémarrage en trois essais de 90 s sur le module Power, alors que son rythme sur la carte en laissait attendre environ huit.
 
 Sur l'adaptateur Jacdac d'un micro:bit, huit modules, dont `a687` et `5bed`, n'ont pas redémarré en 180 s. L'adaptateur de référence de Jacdac fournit 4,1 V au lieu de 5 V ; la tension de celui du kit n'a pas été mesurée. Le rôle de cette différence reste à vérifier.
 
@@ -85,25 +96,27 @@ Le suivi est dans [micropython-steami-lib#784](https://github.com/steamicc/micro
 
 Les essais de décembre 2026, dans l'ordre. Chacun compte les redémarrages d'après les annonces des modules.
 
-| Question                                    | Essai                                                        | Résultat                                                                 | Conclusion                                                          |
-| ------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Le langage ou la version de la carte ?      | Même boucle de lecture, 45 s                                 | V1c en MicroPython : 33 ; V1c en Arduino : 27 ; V1b en Arduino : 27      | Ni l'un ni l'autre                                                  |
-| Le trafic ?                                 | Mêmes modules lus par un micro:bit, 60 s                     | 0                                                                        | Quelque chose est propre à la STeaMi                                |
-| La forme des trames ?                       | Trames captées, puis envoyées avec les durées d'un module    | 12 et 14, puis 6 et 7 en 45 s                                            | Une cause, pas la seule                                             |
-| Moins de trames, avec l'envoi automatique ? | 3 × 45 s d'écoute, de lectures, d'envoi automatique          | 6, 56 et 57                                                              | Aucun gain sur cette ligne                                          |
-| La carte ou le module ?                     | Un Rotary Button passe d'une V1c à une V1b                   | Les redémarrages le suivent ; un second exemplaire en a dix fois moins   | Exemplaires inégaux ; module jugé en panne, trop vite               |
-| Que fait le micro:bit de plus ?             | Voyants comparés, puis annonce de client ajoutée             | De 21 en 130 s à 1 en 174 s                                              | Deuxième cause                                                      |
-| Que font ses trames de différent ?          | Trames du micro:bit captées par une STeaMi                   | 10 µs de vide avant la fin, contre 63 µs                                 | Troisième cause                                                     |
-| Est-ce fini ?                               | 3 × 3 × 45 s avec six modules, puis sept et huit             | Avec sept et huit modules, des redémarrages reviennent                   | Il reste une cause liée à la ligne ou à l'alimentation              |
-| La forme de l'annonce ?                     | Aucune annonce, puis quatre variantes, 20 s chacune          | Un Keycap Button redémarre même sans aucune trame                        | Pour ce module, les trames ne sont pas en cause                     |
-| L'alimentation ?                            | Mêmes modules, alimentés par le micro:bit puis par la STeaMi | 0, puis 60 en 180 s                                                      | L'alimentation joue un rôle                                         |
-| Un manque de courant ?                      | Module Power ajouté, puis seul ; un bouton seul sur la carte | Aucun gain avec la carte, forte baisse sans elle ; `5bed` redémarre seul | Pas une surcharge : [5 V de la carte et exemplaires](#alimentation) |
+| Question                                    | Essai                                                                | Résultat                                                                 | Conclusion                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Le langage ou la version de la carte ?      | Même boucle de lecture, 45 s                                         | V1c en MicroPython : 33 ; V1c en Arduino : 27 ; V1b en Arduino : 27      | Ni l'un ni l'autre                                                  |
+| Le trafic ?                                 | Mêmes modules lus par un micro:bit, 60 s                             | 0                                                                        | Quelque chose est propre à la STeaMi                                |
+| La forme des trames ?                       | Trames captées, puis envoyées avec les durées d'un module            | 12 et 14, puis 6 et 7 en 45 s                                            | Une cause, pas la seule                                             |
+| Moins de trames, avec l'envoi automatique ? | 3 × 45 s d'écoute, de lectures, d'envoi automatique                  | 6, 56 et 57                                                              | Aucun gain sur cette ligne                                          |
+| La carte ou le module ?                     | Un Rotary Button passe d'une V1c à une V1b                           | Les redémarrages le suivent ; un second exemplaire en a dix fois moins   | Exemplaires inégaux ; module jugé en panne, trop vite               |
+| Que fait le micro:bit de plus ?             | Voyants comparés, puis annonce de client ajoutée                     | De 21 en 130 s à 1 en 174 s                                              | Deuxième cause                                                      |
+| Que font ses trames de différent ?          | Trames du micro:bit captées par une STeaMi                           | 10 µs de vide avant la fin, contre 63 µs                                 | Troisième cause                                                     |
+| Est-ce fini ?                               | 3 × 3 × 45 s avec six modules, puis sept et huit                     | Avec sept et huit modules, des redémarrages reviennent                   | Il reste une cause liée à la ligne ou à l'alimentation              |
+| La forme de l'annonce ?                     | Aucune annonce, puis quatre variantes, 20 s chacune                  | Un Keycap Button redémarre même sans aucune trame                        | Pour ce module, les trames ne sont pas en cause                     |
+| L'alimentation ?                            | Mêmes modules, alimentés par le micro:bit puis par la STeaMi         | 0, puis 60 en 180 s                                                      | L'alimentation joue un rôle                                         |
+| Un manque de courant ?                      | Module Power ajouté, puis seul ; un bouton seul sur la carte         | Aucun gain avec la carte, forte baisse sans elle ; `5bed` redémarre seul | Pas une surcharge : [5 V de la carte et exemplaires](#alimentation) |
+| Un Keycap Button est-il épargné ?           | `2b0e` seul sur la carte, 16 min en MicroPython et 16 min en Arduino | 32 et 27                                                                 | Non : 90 s ne suffisaient pas à le voir                             |
 
 ### Les conclusions corrigées en route
 
 - **« L'annonce de client ne change rien. »** C'était le résultat du premier essai : 25 redémarrages avec, 20 sans. La forme des trames en provoquait alors tant que l'effet de l'annonce ne se voyait pas. Quand plusieurs causes se superposent, une correction sans effet visible peut être utile : la réessayer après chaque autre correction.
 - **« Ces modules sont en panne. »** Quatre modules ont été mis de côté. Deux Keycap Button se sont révélés sains avec une autre alimentation. Un troisième, `910e`, redémarre aussi sur le module Power. Le Rotary Button n'a pas encore été réessayé.
 - **« La carte manque de courant. »** Le calcul du [courant disponible](./alimentation.md#courant) rendait cette explication plausible. Deux essais simples l'ont écartée : brancher un seul bouton, et ajouter une alimentation.
+- **« Ce bouton est sain. »** `2b0e` n'avait pas redémarré en 90 s, seul sur la carte. À 2 redémarrages par minute, un essai aussi court peut n'en montrer aucun.
 - **« Le problème est réglé. »** Six modules sans redémarrage ne garantissaient rien pour huit. Essayer la ligne la plus longue qu'on compte utiliser.
 
 Deux observations ont fait avancer l'enquête sans aucun appareil : la durée des éclats des voyants, plus longue sur la STeaMi que sur le micro:bit, et l'absence de décrochage des mêmes Keycap Button sur le micro:bit.
@@ -112,16 +125,19 @@ Deux observations ont fait avancer l'enquête sans aucun appareil : la durée de
 
 1. Observer le 5 V à l'oscilloscope sur D25, sans module, puis avec un Keycap Button. Les points de mesure sont sur la [photo de la carte](./alimentation.md#mesurer-le-rail).
 2. Brancher `5bed`, puis `910e`, seuls sur l'adaptateur du micro:bit et sur le module Power.
-3. Comparer les circuits d'un Keycap Button qui redémarre et d'un autre qui ne redémarre pas.
-4. Réessayer le Rotary Button mis de côté.
+3. Laisser `2b0e` seul sur le module Power pendant 15 min.
+4. Comparer les circuits d'un Keycap Button qui redémarre souvent et d'un autre qui redémarre peu.
+5. Réessayer le Rotary Button mis de côté.
 
 ## Trier les Keycap Button {#trier}
 
-Avant un atelier, brancher chaque Keycap Button **seul** sur la carte, avec le câble qui servira, puis lancer le programme ci-dessous. Un bouton qui redémarre dans la minute donnera des appuis perdus ou comptés deux fois : ne pas l'utiliser sur cette carte.
+Avant un atelier, brancher chaque Keycap Button **seul** sur la carte, avec le câble qui servira, puis lancer le programme ci-dessous. Il compte pendant 5 minutes : en une seule, un bouton comme `2b0e` peut passer pour bon.
+
+Chaque redémarrage peut faire perdre un appui ou le compter deux fois. Les quatre exemplaires essayés redémarrent tous sur la carte, de 2 à 30 fois par minute environ : garder ceux qui redémarrent le moins et écarter les autres.
 
 ## Compter les redémarrages
 
-Regarder les voyants ne suffit pas, car un redémarrage dure moins d'une seconde. Ce programme MicroPython écoute la ligne pendant une minute et compte. Il lit des attributs internes de la bibliothèque, qui peuvent changer :
+Regarder les voyants ne suffit pas, car un redémarrage dure moins d'une seconde. Ce programme MicroPython écoute la ligne pendant 5 minutes et compte. Il lit des attributs internes de la bibliothèque, qui peuvent changer :
 
 ```python norun
 import jacdac
@@ -131,8 +147,10 @@ bus = jacdac.get_bus()
 dernier = {}  # identifiant -> dernier compteur d'annonces
 total = {}
 
+DUREE_MS = 5 * 60_000
+
 debut = ticks_ms()
-while ticks_diff(ticks_ms(), debut) < 60_000:
+while ticks_diff(ticks_ms(), debut) < DUREE_MS:
     for module in bus.devices():
         nom = module.id.hex()[:4]
         if module.restarts < dernier.get(nom, 0):
