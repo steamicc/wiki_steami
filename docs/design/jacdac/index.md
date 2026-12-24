@@ -41,7 +41,7 @@ Les mesures portent sur quelques exemplaires d'un seul kit (KittenBot, kit A). E
 4. [Émettre et recevoir avec la STeaMi](./steami.md) : câblage, réglages du STM32WB55 et pièges.
 5. [De la norme au code](./implementation.md) : où chaque notion se trouve dans les bibliothèques, et comment ajouter un module.
 6. [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
-7. [Modules qui redémarrent](./redemarrages.md) : causes, mesures et méthode de recherche.
+7. [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
 
 ## Sources de la norme
 

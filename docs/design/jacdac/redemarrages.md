@@ -67,6 +67,40 @@ Des différences entre exemplaires, la place sur la ligne ou la résistance des 
 
 **Un module qui redémarre sur une carte n'est pas forcément en panne** : l'essayer avec une autre alimentation avant de l'écarter.
 
+## Le déroulé de l'enquête {#enquete}
+
+Les essais de décembre 2026, dans l'ordre. Chacun compte les redémarrages d'après les annonces des modules.
+
+| Question                                    | Essai                                                        | Résultat                                                               | Conclusion                                             |
+| ------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------ |
+| Le langage ou la version de la carte ?      | Même boucle de lecture, 45 s                                 | V1c en MicroPython : 33 ; V1c en Arduino : 27 ; V1b en Arduino : 27    | Ni l'un ni l'autre                                     |
+| Le trafic ?                                 | Mêmes modules lus par un micro:bit, 60 s                     | 0                                                                      | Quelque chose est propre à la STeaMi                   |
+| La forme des trames ?                       | Trames captées, puis envoyées avec les durées d'un module    | 12 et 14, puis 6 et 7 en 45 s                                          | Une cause, pas la seule                                |
+| Moins de trames, avec l'envoi automatique ? | 3 × 45 s d'écoute, de lectures, d'envoi automatique          | 6, 56 et 57                                                            | Aucun gain sur cette ligne                             |
+| La carte ou le module ?                     | Un Rotary Button passe d'une V1c à une V1b                   | Les redémarrages le suivent ; un second exemplaire en a dix fois moins | Exemplaires inégaux ; module jugé en panne, trop vite  |
+| Que fait le micro:bit de plus ?             | Voyants comparés, puis annonce de client ajoutée             | De 21 en 130 s à 1 en 174 s                                            | Deuxième cause                                         |
+| Que font ses trames de différent ?          | Trames du micro:bit captées par une STeaMi                   | 10 µs de vide avant la fin, contre 63 µs                               | Troisième cause                                        |
+| Est-ce fini ?                               | 3 × 3 × 45 s avec six modules, puis sept et huit             | Avec sept et huit modules, des redémarrages reviennent                 | Il reste une cause liée à la ligne ou à l'alimentation |
+| La forme de l'annonce ?                     | Aucune annonce, puis quatre variantes, 20 s chacune          | Un Keycap Button redémarre même sans aucune trame                      | Pour ce module, les trames ne sont pas en cause        |
+| L'alimentation ?                            | Mêmes modules, alimentés par le micro:bit puis par la STeaMi | 0, puis 60 en 180 s                                                    | Piste la plus solide, [à démontrer](#alimentation)     |
+
+### Les conclusions corrigées en route
+
+- **« L'annonce de client ne change rien. »** C'était le résultat du premier essai : 25 redémarrages avec, 20 sans. La forme des trames en provoquait alors tant que l'effet de l'annonce ne se voyait pas. Quand plusieurs causes se superposent, une correction sans effet visible peut être utile : la réessayer après chaque autre correction.
+- **« Ces modules sont en panne. »** Quatre modules ont été mis de côté. Deux Keycap Button se sont révélés sains avec une autre alimentation. Un Rotary Button et un troisième Keycap Button n'ont pas encore été réessayés ainsi.
+- **« Le problème est réglé. »** Six modules sans redémarrage ne garantissaient rien pour huit. Essayer la ligne la plus longue qu'on compte utiliser.
+
+Deux observations ont fait avancer l'enquête sans aucun appareil : la durée des éclats des voyants, plus longue sur la STeaMi que sur le micro:bit, et l'absence de décrochage des mêmes Keycap Button sur le micro:bit.
+
+### Les essais qui restent
+
+1. Mesurer la tension du rail 5 V avec un module, puis huit.
+2. Brancher seul un Keycap Button qui redémarre souvent. S'il redémarre encore, le manque de courant n'est pas la bonne explication.
+3. Ajouter à la ligne de huit modules une alimentation Jacdac, comme le module Power du kit B, et comparer 180 s sans, avec, puis sans elle.
+4. Échanger de place le Keycap Button qui redémarre et celui qui ne redémarre jamais.
+5. Réessayer sur l'adaptateur du micro:bit les deux modules encore mis de côté.
+6. Lire le marquage de U22 sur une carte, pour savoir lequel des [deux modèles](./alimentation.md#courant) est monté.
+
 ## Compter les redémarrages
 
 Regarder les voyants ne suffit pas, car un redémarrage dure moins d'une seconde. Ce programme MicroPython écoute la ligne pendant une minute et compte. Il lit des attributs internes de la bibliothèque, qui peuvent changer :
