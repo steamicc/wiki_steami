@@ -1,0 +1,49 @@
+---
+title: Vote de la classe
+sidebar_position: 18
+description: "Démo Jacdac sur la carte STeaMi en Arduino : un vote oui ou non avec deux boutons, l'histogramme sur l'écran et les proportions sur l'anneau de LED."
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac Keycap lrintf -->
+
+# Vote de la classe
+
+Un vote à main levée, avec des boutons. Chaque personne vote une fois : bouton carré pour oui, appui sur le bouton rotatif pour non. L'écran trace les deux colonnes et les nombres de voix ; l'anneau de LED se partage en vert pour le oui et en rouge pour le non, selon les proportions. Approcher l'aimant du capteur d'aimant remet le vote à zéro.
+
+<video src="/img/software/jacdac/vote.webm" poster="/img/software/jacdac/vote.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : chaque appui fait monter la colonne des oui ou des non, l'anneau se partage en vert et rouge, puis l'aimant remet tout à zéro"></video>
+
+## Matériel
+
+- [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
+- [capteur d'aimant](../aimant.md) (Magnet Sensor) et un aimant ;
+- [anneau de LED](../anneau.md) (RGB Ring).
+
+Les câbles permettent de poser les deux boutons loin de la carte, sur une table où passent les votants.
+
+## Le croquis
+
+```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-vote/jacdac-vote.ino
+
+```
+
+<EssayerExemple id="communication/jacdac-vote" source="sample" />
+
+## Comment ça marche
+
+- `getPresses()` rend le nombre d'appuis depuis la dernière lecture : deux votes rapprochés comptent tous les deux.
+- La plus haute colonne occupe les deux cinquièmes de la hauteur de l'écran ; l'autre est à l'échelle.
+- `lrintf((float)voixOui * NB_LED / total)`, un arrondi au plus proche, donne le nombre de LED vertes ; les autres sont rouges. Avant le premier vote, l'anneau est gris pâle.
+- L'aimant sert de clé : seul celui qui l'a peut remettre le vote à zéro.
+
+:::tip[Sans Jacdac, il faudrait…]
+
+Tirer deux longs fils jusqu'aux boutons, compter leurs appuis sans en perdre, et câbler un capteur à effet Hall et un ruban de LED. Chaque bouton Jacdac compte ses appuis lui-même, au bout de son câble.
+
+:::
+
+## Pour aller plus loin
+
+- Ajouter un troisième choix, « ne sait pas », avec un second bouton carré attaché par `choose()`.
+- Afficher les pourcentages au lieu des nombres de voix.

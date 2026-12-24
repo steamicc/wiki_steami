@@ -52,6 +52,13 @@ image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/arduino/parcours/jacdac/plusieurs-modules',
 },
+{
+titre: 'Démos',
+texte: "Dix-huit jeux, instruments et lampes qui combinent plusieurs modules, l'anneau et l'écran.",
+image: '/img/software/jacdac/plug-and-play.webp',
+alt: "L'écran liste les modules branchés en vert, à côté de l'anneau de LED allumé",
+lien: '/docs/software/arduino/parcours/jacdac/demos',
+},
 ];
 
 <!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac -->
