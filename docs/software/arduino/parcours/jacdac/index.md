@@ -52,6 +52,13 @@ image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/arduino/parcours/jacdac/plusieurs-modules',
 },
+{
+titre: 'Démos',
+texte: "Quatre Pong sur l'écran rond : seul ou à deux, avec des curseurs ou des boutons rotatifs.",
+image: '/img/software/micropython/jacdac/pong-rond.webp',
+alt: "L'écran rond pendant un Pong circulaire : un arc vert et un arc jaune au bord, une balle au centre",
+lien: '/docs/software/arduino/parcours/jacdac/demos',
+},
 ];
 
 <!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac -->
