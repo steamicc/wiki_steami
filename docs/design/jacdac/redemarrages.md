@@ -142,7 +142,7 @@ Ne changer qu'une chose à la fois, et noter la durée de chaque essai.
 
 ### Deux cartes sur une même ligne
 
-Pour comparer deux émetteurs ou capter les trames d'un autre, relier les deux lignes par un câble Jacdac **sans son conducteur 5 V** : deux alimentations ne doivent pas se retrouver l'une contre l'autre. Données et masse suffisent. La seconde carte peut alors mesurer les durées sur PB7.
+Pour comparer deux émetteurs ou capter les trames d'un autre, relier les deux lignes par un câble Jacdac **sans son conducteur 5 V** : deux alimentations ne doivent pas se retrouver l'une contre l'autre. Données et masse suffisent. La seconde carte peut alors mesurer les durées sur PB7 : l'[émulateur de modules](./emulateur.md) sait le faire.
 
 ## Voir aussi
 
