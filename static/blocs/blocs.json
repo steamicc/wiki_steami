@@ -542,7 +542,7 @@
   "io/appuis-boucle-lente": {
     "page": "software/blocs/explorer/led-boutons/boutons/appuis-brefs.md",
     "source": "main-vittascience.py",
-    "empreinte": "07c4d5044b3fbfac6d0c6e04d310ee808b89627d2a15016a2b04799f69dc6efa",
+    "empreinte": "c79a314141c2fd7350241affaaaf1d58723b389a468366c1edba43d42dcf908f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "io/attendre-un-appui": {
