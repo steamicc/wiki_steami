@@ -14,11 +14,13 @@ La STeaMi en a un aussi. Il reste à rendre la mesure facile à lire : une jauge
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 20 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le thermomètre sur une carte affichée dans la page. Un curseur y règle la température.
+
 ## Le programme
 
 Deux fois par seconde environ, la carte mesure la température. Elle dessine une jauge de 0 à 50 °C, écrit la valeur au centre et un message de confort en bas.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i11-thermometre/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i11-thermometre/main.py simuler consigne="Faire glisser Température : la jauge et le message changent."
 
 ```
 
@@ -26,7 +28,7 @@ Deux fois par seconde environ, la carte mesure la température. Elle dessine une
 
 <video src="/img/software/fiches/i11-thermometre.webm" autoPlay loop muted playsInline style={{maxWidth: '280px', width: '100%'}} aria-label="Écran de la STeaMi V1c : la jauge et la température passent de 14 à 28 degrés, et le message de Trop froid à Un peu chaud"></video>
 
-Pour voir la valeur monter, souffler doucement sur la carte ou poser un doigt sur le capteur.
+Pour voir la valeur monter sur une vraie carte, souffler doucement dessus ou poser un doigt sur le capteur. Dans le simulateur, faire glisser le curseur **Température**.
 
 ## Comment ça marche
 
@@ -39,7 +41,7 @@ Pour voir la valeur monter, souffler doucement sur la carte ou poser un doigt su
 
 ### Pourquoi la valeur est trop haute
 
-Le capteur est soudé sur la carte, et l'électronique chauffe en fonctionnant. Il mesure donc la température **de la carte**, plus chaude que l'air. Sur la V1c, l'écart est d'environ 4,7 °C. Il change un peu d'une carte à l'autre.
+Le capteur est soudé sur la carte, et l'électronique chauffe en fonctionnant. Il mesure donc la température **de la carte**, plus chaude que l'air. Sur la V1c, l'écart est d'environ 4,7 °C. Il change un peu d'une carte à l'autre. La carte simulée ne chauffe pas : elle affiche la température du curseur.
 
 ## À essayer
 
