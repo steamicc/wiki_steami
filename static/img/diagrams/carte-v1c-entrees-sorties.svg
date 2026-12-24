@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1060" width="1000" height="1060" aria-labelledby="titre desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<svg id="cadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1060" width="1000" height="1060" aria-labelledby="titre desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
 <title id="titre">Carte STeaMi V1c : boutons, LED, buzzer, pastilles crocodile et connecteur de bord</title>
 <desc id="desc">Face avant : pastilles crocodile, LED RGB, boutons A, B, MENU, pavé directionnel et connecteur de bord micro:bit. Face arrière, en petit : buzzer.</desc>
 <style>
+/* Dans un cadre (adresse en #cadre), le schéma prend la taille du cadre. Ouvert seul, il garde la sienne. */
+:root:target { max-width: 100%; height: auto; }
 .fond{fill:#2b313a;stroke:#444c56}
 .titre{font-size:22px;font-weight:700;fill:#f0f6fc}
 .leg{font-size:14px;fill:#c9d1d9}

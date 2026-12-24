@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" aria-labelledby="titre desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<svg id="cadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" aria-labelledby="titre desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
 <title id="titre">STeaMi V1c : face avant</title>
 <desc id="desc">Face avant : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs d'environnement BME280, de distance VL53L1X et micro IMP34DT05, LED RGB, boutons A, B et MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit.</desc>
 <style>
+/* Dans un cadre (adresse en #cadre), le schéma prend la taille du cadre. Ouvert seul, il garde la sienne. */
+:root:target { max-width: 100%; height: auto; }
 .fond{fill:#2b313a;stroke:#444c56}
 .titre{font-size:22px;font-weight:700;fill:#f0f6fc}
 .leg{font-size:14px;fill:#c9d1d9}
