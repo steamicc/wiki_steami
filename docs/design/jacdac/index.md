@@ -42,6 +42,7 @@ Les mesures portent sur quelques exemplaires d'un seul kit (KittenBot, kit A). E
 5. [De la norme au code](./implementation.md) : où chaque notion se trouve dans les bibliothèques, et comment ajouter un module.
 6. [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
 7. [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
+8. [Émulateur de modules](./emulateur.md) : une seconde STeaMi joue le rôle des modules, pilotée depuis un ordinateur.
 
 ## Sources de la norme
 

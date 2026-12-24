@@ -152,7 +152,7 @@ Les tests fonctionnent sur un ordinateur, sans carte ni module, et montrent chaq
 - MicroPython : [trames](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_frames_mock.py), [bus](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_bus_mock.py), [Slider](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_slider_mock.py)
 - Arduino : [trames](https://github.com/steamicc/arduino-steami-lib/blob/main/tests/native/test_jacdac_frames/test_main.cpp), [bus](https://github.com/steamicc/arduino-steami-lib/blob/main/tests/native/test_jacdac_bus/test_main.cpp), [Slider](https://github.com/steamicc/arduino-steami-lib/blob/main/tests/native/test_jacdac_slider/test_main.cpp)
 
-Une seconde STeaMi peut aussi jouer le rôle des modules : l'[émulateur](https://github.com/steamicc/arduino-steami-lib/tree/main/tests/jacdac_emulator) répond comme le kit A et contrôle les durées des trames reçues.
+Une seconde STeaMi peut aussi jouer le rôle des modules : l'[émulateur](./emulateur.md) répond comme le kit A et contrôle les durées des trames reçues.
 
 ## Voir aussi
 
