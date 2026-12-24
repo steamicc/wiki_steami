@@ -8,15 +8,33 @@ description: 'Arrêter le chronomètre à sept secondes, sans le voir.'
 
 # Sept secondes, pile
 
-Appuyer sur A, compter sept secondes dans sa tête, puis appuyer de nouveau. L'écran montre le temps réel.
+Compter sept secondes dans sa tête, sans montre. La carte mesure le temps réel et donne l'écart.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Le premier appui sur le bouton A démarre la mesure, le second l'arrête : ici, 6,3 secondes. La cible est à 7 secondes, l'écart est donc de 0,7 seconde](/img/diagrams/projet-sept-secondes.svg)](pathname:///img/diagrams/projet-sept-secondes.svg)
+
+1. Appuyer sur le **bouton A** : le temps démarre.
+2. Compter sept secondes dans sa tête, sans regarder l'heure.
+3. Appuyer de nouveau sur le **bouton A**, puis lire le temps réel.
+
+## À l'écran
 
 ![Écran rond de la carte : Trop court, puis 6.95 s au centre et A : rejouer](/img/software/blocs/projets/sept-secondes.webp)
 
+Le temps réel, en secondes, et un commentaire : « Trop court », « Trop long » ou, très rarement, « Pile ! ». L'écart avec sept secondes est écrit dans la console.
+
+## Le programme
+
 <Blocs sample="projets/sept-secondes" alt="Programme en blocs : au démarrage, afficher 7 secondes et A : partir ; répéter indéfiniment : si le bouton A a été appuyé, affecter à debut remettre le chronomètre à 0, afficher Compte... et A : stop, répéter jusqu'à ce que le bouton A ait été appuyé attendre 5 millisecondes, affecter à duree les millisecondes entre debut et maintenant divisées par 1000, affecter à ecart la valeur absolue de duree moins 7, les écrire dans la console, afficher Trop court si duree < 7, sinon Trop long, puis la durée arrondie avec 2 décimales et A : rejouer ; attendre 20 millisecondes" />
 
-Le programme note l'instant du départ dans `debut`. **millisecondes entre le début et la fin** donne la durée, divisée par 1000 pour l'avoir en secondes. **répéter jusqu'à** attend le second appui.
+## Comprendre le programme
 
-**valeur absolue** retire le signe : une seconde trop tôt ou trop tard, l'écart écrit dans la console est le même.
+- **Comment mesurer une durée ?** Le programme note l'instant du premier appui dans `debut`. Au second, **millisecondes entre le début et la fin** donne la durée. La diviser par 1000 la convertit en secondes.
+- **Comment attend-il le second appui ?** Avec **répéter jusqu'à** : la boucle tourne tant que le bouton n'est pas appuyé.
+- **À quoi sert la valeur absolue ?** À retirer le signe. Une seconde trop tôt donne −1, une seconde trop tard donne +1 : dans les deux cas, l'écart est de 1 seconde.
 
 **Défi** : afficher « Bravo ! » quand l'écart est de moins de 0,3 seconde.
 

@@ -10,9 +10,27 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un tour de magie
 
-Un camarade passe la main au-dessus du chapeau : rien. Le magicien passe la sienne, un petit aimant caché entre les doigts : un visage sort du chapeau. Garder l'aimant loin des cartes bancaires.
+Faire sortir un visage d'un chapeau d'un simple geste de la main. Le secret : un petit aimant caché entre les doigts.
+
+**Matériel** : la carte et un petit aimant. Garder l'aimant loin des cartes bancaires.
+
+## Essayer
+
+[![Une main vide au-dessus de la carte ne change pas le champ magnétique : rien ne se passe. Une main qui cache un aimant le change de plus de 40 microteslas : le visage sort du chapeau](/img/diagrams/projet-tour-de-magie.svg)](pathname:///img/diagrams/projet-tour-de-magie.svg)
+
+1. Laisser l'aimant loin de la carte, puis démarrer le croquis. Attendre que le chapeau s'affiche.
+2. Cacher l'aimant entre ses doigts, sans le montrer.
+3. Demander à un camarade de passer la main au-dessus de la carte : rien ne se passe.
+4. Passer sa propre main, avec l'aimant : le visage sort du chapeau.
+5. Éloigner la main : le visage se cache.
+
+## À l'écran
 
 ![Écran rond de la carte : un visage jaune souriant sort d'un chapeau gris au ruban rouge](/img/software/micropython/projets/tour-de-magie.webp)
+
+Un chapeau, puis le visage qui en sort quand l'aimant approche.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/tour-de-magie/tour-de-magie.ino
 
@@ -20,7 +38,12 @@ Un camarade passe la main au-dessus du chapeau : rien. Le magicien passe la sien
 
 <EssayerExemple id="projets/tour-de-magie" source="sample" />
 
-La Terre a son propre champ magnétique, et un meuble en fer le change. Le croquis mesure donc le champ **sans** aimant au démarrage, `repos`, puis surveille l'écart. Démarrer la carte avant de sortir l'aimant.
+## Comprendre le croquis
+
+- **Que sent la carte ?** Son magnétomètre mesure le champ magnétique, celui qui oriente aussi les boussoles. Une main ne le change pas ; un aimant, oui.
+- **Pourquoi démarrer sans l'aimant ?** Même sans lui, le champ n'est pas nul : la Terre en crée un, et un meuble en fer le modifie. Le croquis mesure donc d'abord cette valeur normale, `repos`.
+- **Quand le visage sort-il ?** Quand le champ s'écarte de `repos` de plus de 40 microteslas (`SEUIL_UT`).
+- **Le tour ne marche pas ?** Approcher davantage l'aimant, ou redémarrer la carte en l'éloignant bien.
 
 **Défi** : inverser le tour : le visage est là au départ, et l'aimant le fait disparaître.
 

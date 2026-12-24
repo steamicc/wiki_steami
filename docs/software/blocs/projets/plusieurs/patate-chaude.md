@@ -8,17 +8,39 @@ description: 'La passer avant la fin du temps, par radio.'
 
 # La patate chaude
 
-Un jeu à partir de deux cartes. A lance la partie. La carte qui a la patate bipe de plus en plus vite : appuyer sur A pour la passer à une autre, prise au hasard. Celle qui la tient quand le temps est écoulé a perdu.
+Se passer une patate brûlante de carte en carte, et ne surtout pas la garder quand le temps est écoulé.
 
-**Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune. Sans carte, l'ouvrir dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte). Les deux cartes simulées portent le même nom : remplacer, au démarrage, **nom par défaut de la carte** par `STeaMi-AAAA` dans un éditeur et par `STeaMi-BBBB` dans l'autre.
+**Matériel** : deux cartes ou plus, une par joueur, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
+
+Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+
+Dans cette page, les deux cartes simulées portent le même nom : remplacer, au démarrage, **nom par défaut de la carte** par `STeaMi-AAAA` dans un éditeur et par `STeaMi-BBBB` dans l'autre.
+
+## Jouer
+
+[![La patate est chez la carte BC46, avec 12 secondes restantes. Un appui sur le bouton A la passe à une autre carte, prise au hasard. Celle qui l'a quand il reste 0 seconde a perdu](/img/diagrams/projet-patate-chaude.svg)](pathname:///img/diagrams/projet-patate-chaude.svg)
+
+1. Appuyer sur le **bouton A** d'une carte : la patate part chez un joueur pris au hasard.
+2. La carte qui l'a affiche un grand disque jaune et bipe de plus en plus vite.
+3. Appuyer vite sur son **bouton A** : la patate passe à une autre carte. La passer coûte une seconde.
+4. La partie dure de 15 à 30 secondes, tirées au hasard. La carte qui a la patate à la fin a perdu. À la dernière seconde, il est trop tard pour la passer.
+5. N'importe quelle carte peut relancer une partie avec son **bouton A**.
+
+## À l'écran
 
 ![Écran rond de la carte : BC46, un grand disque jaune, la patate, et A : passer !](/img/software/blocs/ecrans/patate.webp)
 
+En haut, le nom de sa carte : quatre lettres ou chiffres. Un disque jaune : la patate est ici ! « Ouf... » : elle est chez un autre joueur, dont le nom est écrit en bas.
+
+## Le programme
+
 <Blocs sample="projets/patate-chaude" alt="Programme en blocs : au démarrage, affecter à moi les 4 derniers caractères du nom de la carte, à passe et reste la valeur 0, démarrer l'écoute et annoncer ; répéter indéfiniment : écouter ; si A est appuyé, donner la patate avec 15 à 30 secondes si la partie n'est pas en cours, ou avec le temps qui reste si je la tiens ; si je la tiens, biper, retirer 1 à reste chaque seconde et annoncer la perte à 0 ; afficher ; définir annoncer, donner avec secondes, ecouter et afficher" />
 
-Chaque carte annonce sans arrêt ce qu'elle sait, par exemple `7:BC46:12` : la septième passe, la patate chez BC46, encore 12 secondes.
+## Comprendre le programme
 
-Une carte qui entend un numéro de passe plus grand que le sien prend cette nouvelle, et la répète. Une annonce perdue n'arrête donc pas le jeu : la suivante dit la même chose.
+- **Que disent les cartes par radio ?** Un court message, par exemple `7:BC46:12` : c'est la septième passe, la patate est chez BC46, il reste 12 secondes.
+- **À quoi sert le numéro de passe ?** À reconnaître la nouvelle la plus récente. Une carte qui entend un numéro plus grand que le sien retient ce message et le répète ; les autres messages sont trop vieux.
+- **Et si un message se perd ?** Ce n'est pas grave : chaque carte répète le sien sans arrêt, le suivant dira la même chose.
 
 **Défi** : faire des parties plus courtes.
 

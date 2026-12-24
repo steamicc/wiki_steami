@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" width="800" height="262"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux appuis, une durée</title>
+  <desc id="desc">Le premier appui sur le bouton A démarre la mesure, le second l'arrête : ici 6,3 secondes. La cible est à 7 secondes : l'écart est de 0,7 seconde.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="261" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Deux appuis sur le bouton A, une durée</text>
+  <path class="fleche" d="M60 150 H760" marker-end="url(#fl)"/>
+  <text class="detail" x="760" y="174" text-anchor="end">temps</text>
+  <line x1="130.0" y1="150.0" x2="130.0" y2="96.0" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <text class="nom" x="130" y="84" text-anchor="middle" style="fill:#1a7f37">premier appui : départ</text>
+  <line x1="550.0" y1="150.0" x2="550.0" y2="96.0" stroke="#bc4c00" stroke-width="4" stroke-linecap="round"/>
+  <text class="nom" x="550" y="84" text-anchor="middle" style="fill:#bc4c00">second appui : arrêt</text>
+  <line x1="620.0" y1="156.0" x2="620.0" y2="216.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <text class="detail" x="628" y="214" text-anchor="start">7 s, la cible</text>
+  <path class="fleche" d="M132 192 H548" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="340" y="184" text-anchor="middle">6,3 s mesurées</text>
+  <path class="fleche" d="M552 192 H618" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="585" y="240" text-anchor="middle" style="fill:#cf222e">écart : 0,7 s</text>
+</svg>

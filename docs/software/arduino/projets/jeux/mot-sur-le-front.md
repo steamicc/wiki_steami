@@ -10,9 +10,28 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Deviner le mot sur son front
 
-Tenir la carte contre son front, écran vers les autres, qui décrivent le mot sans le dire. Trouvé : baisser la tête, écran vers le sol. Trop dur : lever la tête, écran vers le plafond. Se redresser entre deux mots. La partie dure une minute.
+Faire deviner un mot à la personne qui porte la carte sur le front. Elle ne voit pas l'écran ; les autres décrivent le mot, sans le dire.
+
+**Matériel** : la carte, alimentée par sa batterie, et au moins deux joueurs.
+
+## Essayer
+
+[![La carte est posée contre le front, l'écran vers les autres. Tête droite, les autres décrivent le mot. Tête baissée, écran vers le sol : mot trouvé, un point. Tête levée, écran vers le plafond : mot passé. Se redresser entre deux mots](/img/diagrams/projet-mot-sur-le-front.svg)](pathname:///img/diagrams/projet-mot-sur-le-front.svg)
+
+1. Appuyer sur le **bouton A**, puis tenir la carte contre son front, l'écran vers les autres joueurs.
+2. Écouter les descriptions et proposer des mots.
+3. Mot trouvé : **baisser la tête**, l'écran vers le sol. Un son aigu confirme le point.
+4. Mot trop difficile : **lever la tête**, l'écran vers le plafond. Un son grave l'annonce, sans point.
+5. Redresser la tête : le mot suivant s'affiche.
+6. La partie dure une minute. Appuyer sur le **bouton A** pour rejouer.
+
+## À l'écran
 
 ![Écran rond de la carte : un mot à deviner en grand, dans un arc jaune qui montre le temps restant](/img/software/micropython/projets/mot-sur-le-front.webp)
+
+Le mot à faire deviner, entouré d'un arc qui montre le temps restant. Entre deux mots, « Redresse-toi ». À la fin, le nombre de mots trouvés.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/mot-sur-le-front/mot-sur-le-front.ino
 
@@ -20,7 +39,11 @@ Tenir la carte contre son front, écran vers les autres, qui décrivent le mot s
 
 <EssayerExemple id="projets/mot-sur-le-front" source="sample" />
 
-`MOTS` se remplace par des animaux, des métiers ou les notions d'un cours. `melanger()` met le paquet dans le désordre, et `tirerMot()` en prend un à la fois : aucun ne revient avant que tous soient passés.
+## Comprendre le croquis
+
+- **Pourquoi faut-il se redresser ?** Sans cette étape, une tête restée baissée compterait des mots trouvés sans arrêt.
+- **Pourquoi un mot ne revient-il pas ?** `melanger()` met les mots dans le désordre, puis `tirerMot()` en prend un à la fois, comme les cartes d'un paquet. Un mot ne revient qu'une fois tous les autres passés.
+- **Changer les mots** : remplacer ceux de `MOTS` par des animaux, des métiers ou les notions d'un cours.
 
 **Défi** : afficher dans le moniteur série, à la fin, la liste des mots passés.
 

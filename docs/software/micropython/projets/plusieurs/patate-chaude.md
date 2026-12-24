@@ -8,17 +8,40 @@ description: 'La passer avant la fin du temps, par radio.'
 
 # La patate chaude
 
-Un jeu à partir de deux cartes. A lance la partie. La carte qui a la patate bipe de plus en plus vite : appuyer sur A pour la passer à une autre, prise au hasard. La passer coûte une seconde, et à la dernière il est trop tard. Celle qui la tient quand le temps est écoulé a perdu, et relance la partie avec A.
+Se passer une patate brûlante de carte en carte, et ne surtout pas la garder quand le temps est écoulé.
 
-**Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune. Sans carte, l'ouvrir dans deux onglets de STeaMi Python (voir [À plusieurs cartes](/docs/software/micropython/projets/plusieurs)).
+**Matériel** : deux cartes ou plus, une par joueur, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
+
+Sans carte, ouvrir le programme dans deux onglets de STeaMi Python (voir [À plusieurs cartes](/docs/software/micropython/projets/plusieurs)).
+
+## Jouer
+
+[![La patate est chez la carte BC46, avec 12 secondes restantes. Un appui sur le bouton A la passe à une autre carte, prise au hasard. Celle qui l'a quand il reste 0 seconde a perdu](/img/diagrams/projet-patate-chaude.svg)](pathname:///img/diagrams/projet-patate-chaude.svg)
+
+1. Appuyer sur le **bouton A** d'une carte : la patate part chez un joueur pris au hasard.
+2. La carte qui l'a affiche un grand disque jaune et bipe de plus en plus vite.
+3. Appuyer vite sur son **bouton A** : la patate passe à une autre carte. La passer coûte une seconde.
+4. La partie dure de 15 à 30 secondes, tirées au hasard. La carte qui a la patate à la fin a perdu. À la dernière seconde, il est trop tard pour la passer.
+5. La carte perdante relance une partie avec son **bouton A**.
+
+## À l'écran
 
 ![Écran rond de la carte : un grand disque jaune, la patate, et A : passer !](/img/software/micropython/projets/patate-chaude.webp)
+
+En haut, le nom de sa carte : quatre lettres ou chiffres. Un disque jaune : la patate est ici ! « Ouf... » : elle est chez un autre joueur, dont le nom est écrit en bas.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/patate-chaude/main.py
 
 ```
 
-Chaque annonce ressemble à `7:BC46:12` : la septième passe, la patate chez BC46, encore 12 secondes. Une carte qui entend un numéro plus grand que le sien prend cette nouvelle et la répète. Si la carte qui a la patate s'éteint ou s'éloigne, toutes peuvent relancer.
+## Comprendre le programme
+
+- **Que disent les cartes par radio ?** Un court message, par exemple `7:BC46:12` : c'est la septième passe, la patate est chez BC46, il reste 12 secondes.
+- **À quoi sert le numéro de passe ?** À reconnaître la nouvelle la plus récente. Une carte qui entend un numéro plus grand que le sien retient ce message et le répète ; les autres messages sont trop vieux.
+- **Et si un message se perd ?** Ce n'est pas grave : chaque carte répète le sien sans arrêt, le suivant dira la même chose.
+- **Et si la carte qui a la patate s'éteint ou s'éloigne ?** Les autres ne l'entendent plus : toutes peuvent alors relancer une partie.
 
 **Défi** : à trois cartes ou plus, interdire de rendre la patate à celle qui vient de la donner.
 

@@ -8,15 +8,37 @@ description: "Avancer sans faire tomber l'œuf, la carte tenue à plat."
 
 # La course à l'œuf
 
-Tenir la carte à plat comme une cuillère, et marcher sans faire tomber l'œuf. Il roule du côté où la carte penche. A lance une partie.
+Marcher avec un œuf dans une cuillère, sans le faire tomber. La cuillère, c'est la carte ; l'œuf roule du côté où elle penche.
+
+**Matériel** : la carte, alimentée par sa batterie.
+
+## Essayer
+
+[![Pencher la carte à droite change la vitesse de l'œuf : il accélère vers la droite. Sa vitesse change sa position : il avance vers la droite. Le programme refait ces trois étapes à chaque image](/img/diagrams/projet-oeuf.svg)](pathname:///img/diagrams/projet-oeuf.svg)
+
+1. Tenir la carte à plat, écran vers le haut.
+2. Appuyer sur le **bouton A** : l'œuf part du centre.
+3. Marcher en gardant l'œuf dans le cercle. S'il roule à droite, pencher un peu la carte à gauche.
+4. Si l'œuf sort du cercle, c'est perdu : « Splash ! ».
+5. Appuyer de nouveau sur le **bouton A** et essayer de battre son record.
+
+## À l'écran
 
 ![Écran rond de la carte : un œuf blanc au jaune visible, dans un grand cercle](/img/software/micropython/projets/oeuf-cuillere.webp)
+
+L'œuf dans son cercle et, en bas, le temps tenu en secondes. Avant une partie, l'écran rappelle le record.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/oeuf-cuillere/main.py
 
 ```
 
-À chaque image, l'inclinaison change la **vitesse**, et la vitesse change la **position**. L'œuf continue donc de rouler un peu quand la carte redevient plate. `FREIN` lui retire 3 % de sa vitesse à chaque fois.
+## Comprendre le programme
+
+- **Pourquoi l'œuf ne s'arrête-t-il pas tout de suite ?** Pencher la carte ne change pas directement sa place, mais sa **vitesse**. Quand la carte redevient plate, l'œuf garde son élan.
+- **À quoi sert `FREIN` ?** À imiter le frottement : à chaque image, l'œuf perd 3 % de sa vitesse. Sans frein, il ne ralentirait jamais.
+- **Trop difficile ?** Diminuer `ELAN` : l'œuf réagit moins vite.
 
 **Défi** : rendre l'œuf de plus en plus vif pendant la partie.
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" width="800" height="292"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">À chaque éclat, un peu plus proches</title>
+  <desc id="desc">Les éclats de deux cartes au fil du temps. Au départ, ils sont loin l'un de l'autre. À chaque éclat, l'écart diminue, jusqu'à ce que les cartes brillent presque ensemble.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="291" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">À chaque éclat, un peu plus proches</text>
+  <text class="nom" x="24" y="105" text-anchor="start">Carte 1</text>
+  <text class="nom" x="24" y="185" text-anchor="start">Carte 2</text>
+  <line x1="100.0" y1="100.0" x2="760.0" y2="100.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="100.0" y1="180.0" x2="760.0" y2="180.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="122.0" y1="112.0" x2="122.0" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <line x1="218.0" y1="192.0" x2="218.0" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="122.0" cy="100.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="218.0" cy="180.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="122.0" y="222" width="96" height="8" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <line x1="275.0" y1="112.0" x2="275.0" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <line x1="329.0" y1="192.0" x2="329.0" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="275.0" cy="100.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="329.0" cy="180.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="275.0" y="222" width="54" height="8" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <line x1="419.0" y1="112.0" x2="419.0" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <line x1="449.0" y1="192.0" x2="449.0" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="419.0" cy="100.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="449.0" cy="180.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="419.0" y="222" width="30" height="8" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <line x1="557.5" y1="112.0" x2="557.5" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <line x1="574.5" y1="192.0" x2="574.5" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="557.5" cy="100.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="574.5" cy="180.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="557.5" y="222" width="17" height="8" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <line x1="693.5" y1="112.0" x2="693.5" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <line x1="702.5" y1="192.0" x2="702.5" y2="218.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="693.5" cy="100.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="702.5" cy="180.0" r="11" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="693.5" y="222" width="9" height="8" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="170" y="254" text-anchor="middle" style="fill:#bc4c00">grand écart</text>
+  <text class="nom" x="698" y="254" text-anchor="middle" style="fill:#bc4c00">presque ensemble</text>
+  <path class="fleche" d="M300 250 H580" marker-end="url(#fl)"/>
+  <text class="detail" x="440" y="272" text-anchor="middle">temps</text>
+</svg>

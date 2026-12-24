@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 298" width="800" height="298"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">De la main à l'œuf</title>
+  <desc id="desc">Pencher la carte à droite change la vitesse de l'œuf, qui accélère vers la droite. La vitesse change sa position. Le programme refait ces étapes à chaque image.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="297" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">De la main à l'œuf</text>
+  <rect class="gris" x="24" y="178" width="210" height="66" rx="10"/>
+  <text class="nom" x="129" y="206" text-anchor="middle">1. L'inclinaison</text>
+  <text class="detail" x="129" y="228" text-anchor="middle">la carte penche à droite</text>
+  <rect class="gris" x="295" y="178" width="210" height="66" rx="10"/>
+  <text class="nom" x="400" y="206" text-anchor="middle">2. change la vitesse</text>
+  <text class="detail" x="400" y="228" text-anchor="middle">l'œuf accélère vers la droite</text>
+  <rect class="gris" x="566" y="178" width="210" height="66" rx="10"/>
+  <text class="nom" x="671" y="206" text-anchor="middle">3. qui change la position</text>
+  <text class="detail" x="671" y="228" text-anchor="middle">l'œuf avance vers la droite</text>
+  <path class="fleche" d="M238 211 H290" marker-end="url(#fl)"/>
+  <path class="fleche" d="M509 211 H561" marker-end="url(#fl)"/>
+  <g transform="rotate(14 129 116)">
+  <rect class="carte" x="64" y="108" width="130" height="16" rx="5"/>
+  <rect x="92" y="101" width="74" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  <circle cx="385.0" cy="112.0" r="15" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="385.0" cy="112.0" r="7" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M406 112 H466" marker-end="url(#fl)"/>
+  <circle cx="671.0" cy="112.0" r="46" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="655.0" cy="112.0" r="11" fill="#ffffff" stroke="#afb8c1" stroke-width="1.5"/>
+  <circle cx="692.0" cy="112.0" r="11" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="692.0" cy="112.0" r="5" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="276" text-anchor="middle">Le programme refait ces trois étapes à chaque image.</text>
+</svg>

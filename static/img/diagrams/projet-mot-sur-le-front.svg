@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 348" width="800" height="348"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Bouger la tête pour répondre</title>
+  <desc id="desc">La carte est posée contre le front, l'écran vers les autres. Tête droite : ils décrivent le mot. Baisser la tête, écran vers le sol : mot trouvé, un point. Lever la tête, écran vers le plafond : mot passé. Se redresser entre deux mots.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="347" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Bouger la tête pour répondre</text>
+  <g transform="rotate(0 135 168)">
+  <path d="M121 204 v26 M149 204 v26" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="135.0" cy="168.0" r="42" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M176 170 l12 12 l-13 4" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="155.0" cy="166.0" r="3.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M155 192 q8 4 14 -2" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="rotate(-28 169 138)">
+  <rect class="carte" x="167" y="104" width="13" height="58" rx="3"/>
+  <rect x="180" y="114" width="6" height="38" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  </g>
+  <text class="nom" x="135" y="268" text-anchor="middle" style="fill:#1f2328">Tête droite</text>
+  <text class="detail" x="135" y="290" text-anchor="middle">les autres décrivent le mot</text>
+  <g transform="rotate(62 397 168)">
+  <path d="M383 204 v26 M411 204 v26" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="397.0" cy="168.0" r="42" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M438 170 l12 12 l-13 4" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="417.0" cy="166.0" r="3.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M417 192 q8 4 14 -2" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="rotate(-28 431 138)">
+  <rect class="carte" x="429" y="104" width="13" height="58" rx="3"/>
+  <rect x="442" y="114" width="6" height="38" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  </g>
+  <text class="nom" x="397" y="268" text-anchor="middle" style="fill:#1a7f37">Baisser la tête</text>
+  <text class="detail" x="397" y="290" text-anchor="middle">mot trouvé : un point</text>
+  <g transform="rotate(-52 659 168)">
+  <path d="M645 204 v26 M673 204 v26" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="659.0" cy="168.0" r="42" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M700 170 l12 12 l-13 4" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="679.0" cy="166.0" r="3.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M679 192 q8 4 14 -2" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="rotate(-28 693 138)">
+  <rect class="carte" x="691" y="104" width="13" height="58" rx="3"/>
+  <rect x="704" y="114" width="6" height="38" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  </g>
+  <text class="nom" x="659" y="268" text-anchor="middle" style="fill:#cf222e">Lever la tête</text>
+  <text class="detail" x="659" y="290" text-anchor="middle">mot passé : pas de point</text>
+  <text class="nom" x="400" y="326" text-anchor="middle">Entre deux mots, redresser la tête.</text>
+</svg>

@@ -8,15 +8,35 @@ description: 'Arrêter le chronomètre à sept secondes, sans le voir.'
 
 # Sept secondes, pile
 
-Appuyer sur A, compter sept secondes dans sa tête, appuyer de nouveau. L'écran montre le temps réel et garde le meilleur écart.
+Compter sept secondes dans sa tête, sans montre. La carte mesure le temps réel et donne l'écart.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Le premier appui sur le bouton A démarre la mesure, le second l'arrête : ici, 6,3 secondes. La cible est à 7 secondes, l'écart est donc de 0,7 seconde](/img/diagrams/projet-sept-secondes.svg)](pathname:///img/diagrams/projet-sept-secondes.svg)
+
+1. Appuyer sur le **bouton A** : le temps démarre.
+2. Compter sept secondes dans sa tête, sans regarder l'heure.
+3. Appuyer de nouveau sur le **bouton A**.
+4. Lire le temps réel, puis recommencer pour améliorer son record.
+
+## À l'écran
 
 ![Écran rond de la carte : Trop court, 6.93 s en vert et le record](/img/software/micropython/projets/sept-secondes.webp)
+
+Pendant le jeu, « Compte... ». Ensuite, le temps réel et un commentaire : « Trop court », « Trop long » ou, très rarement, « Pile ! ». Le temps s'écrit en vert si l'écart est de moins de 0,3 seconde. En bas, le record : le plus petit écart obtenu.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/sept-secondes/main.py
 
 ```
 
-`ticks_ms()` compte les millisecondes. Une seule lecture ne dit rien, mais la différence entre deux donne une durée : `ticks_diff(ticks_ms(), debut)`. `abs()` retire le signe : une seconde trop tôt ou trop tard, l'écart est le même.
+## Comprendre le programme
+
+- **Comment mesurer une durée ?** `ticks_ms()` donne l'heure d'un compteur, en millisecondes. Le programme la note au premier appui, dans `debut`, puis au second. La différence, `ticks_diff(ticks_ms(), debut)`, est la durée.
+- **À quoi sert `abs()` ?** À retirer le signe. Une seconde trop tôt donne −1, une seconde trop tard donne +1 : dans les deux cas, l'écart est de 1 seconde.
 
 **Défi** : afficher aussi l'écart moyen de tous les essais. Diminue-t-il avec l'entraînement ?
 

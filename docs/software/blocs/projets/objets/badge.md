@@ -6,15 +6,34 @@ description: 'Son nom, entouré de points qui tournent.'
 
 # Un badge animé
 
-Écrire son nom à la place de « Camille », huit lettres au plus. A change la couleur, B ajoute un visage. Posée écran vers le bas, la carte efface son dessin.
+Porter son nom sur soi, avec des points de couleur qui tournent autour.
+
+**Matériel** : la carte, alimentée par sa batterie.
+
+## Essayer
+
+[![Douze points forment un cercle, numérotés de 0 à 11. À chaque image, trois sont allumés : 0, 4 et 8, puis 1, 5 et 9, puis 2, 6 et 10. Les points semblent tourner](/img/diagrams/projet-badge.svg)](pathname:///img/diagrams/projet-badge.svg)
+
+1. Dans le programme, remplacer « Camille » par son prénom, huit lettres au plus.
+2. Téléverser le programme : le nom s'affiche.
+3. Appuyer sur le **bouton A** pour changer de couleur, et sur le **bouton B** pour ajouter ou retirer un visage.
+4. Poser la carte écran vers le bas : le dessin s'efface. Il revient quand on la retourne.
+
+## À l'écran
 
 ![Écran rond de la carte : Camille en jaune, entouré de douze points dont trois allumés](/img/software/blocs/ecrans/badge.webp)
 
+Le nom au centre et douze points tout autour, dont trois en couleur.
+
+## Le programme
+
 <Blocs sample="projets/badge" alt="Programme en blocs : au démarrage, affecter à nom Camille et à couleurs une liste de quatre couleurs, calculer avec cosinus et sinus la place de douze points ; répéter indéfiniment : A passe à la couleur suivante, B change visage en son contraire ; si l'écran est vers le bas, effacer l'écran, sinon dessiner et ajouter 1 à image ; attendre 120 millisecondes ; définir dessiner avec couleur, visage et image : le nom, seul ou avec un visage, puis les douze points, dont un sur quatre en couleur" />
 
-Trois points sur douze sont allumés : ceux dont **i − image** est divisible par 4. `image` augmente à chaque tour de boucle : les points semblent tourner.
+## Comprendre le programme
 
-Leurs places sont calculées une seule fois, au démarrage, dans les listes `places_x` et `places_y`.
+- **Les points tournent-ils vraiment ?** Non, aucun ne bouge. Le programme en allume trois, puis leurs trois voisins : l'œil croit voir un mouvement, comme avec une guirlande.
+- **Comment choisir les trois points ?** Chacun a un numéro `i`, de 0 à 11. Il est allumé si **i − image** est divisible par 4. `image` augmente de 1 à chaque dessin : le motif avance d'un cran.
+- **Pourquoi calculer les places une seule fois ?** Elles ne changent pas. Le programme les calcule au démarrage et les garde dans les listes `places_x` et `places_y`.
 
 **Défi** : ajouter sa classe ou son métier sous le nom.
 

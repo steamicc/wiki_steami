@@ -10,11 +10,38 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Une alarme de porte
 
-Deux cartes surveillent une porte. Fixer la première sur le cadre d'une porte, avec un aimant sur la porte juste en face. Y appuyer sur A, puis suivre l'écran : ouvrir la porte et appuyer sur A, la fermer et appuyer sur A. La carte ne doit plus bouger ensuite. Garder la seconde avec soi et y appuyer sur B. Quand la porte s'ouvre, l'aimant s'éloigne et la carte gardée sonne. A arrête la sonnerie.
+Être prévenu quand quelqu'un ouvre une porte. Une carte surveille la porte, l'autre reste avec soi et sonne.
 
-**Matériel** : un aimant et deux cartes, avec ce même croquis et la [pile radio](/docs/software/preparer/pile-radio) sur chacune. Une carte peut aussi exécuter le [programme en MicroPython](/docs/software/micropython/projets/plusieurs/alarme-porte) : les messages sont les mêmes.
+**Matériel** : un aimant et deux cartes, avec ce même croquis et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
+
+Une carte peut aussi exécuter le [programme en MicroPython](/docs/software/micropython/projets/plusieurs/alarme-porte) : les messages sont les mêmes.
+
+## Installer et essayer
+
+[![La carte de la porte est fixée sur le cadre, l'aimant sur la porte, juste en face. Porte fermée, l'aimant est tout près et la carte annonce 0. Porte ouverte, l'aimant s'éloigne et la carte annonce 1 par radio : la carte gardée avec soi sonne](/img/diagrams/projet-alarme-porte.svg)](pathname:///img/diagrams/projet-alarme-porte.svg)
+
+### Sur la porte
+
+1. Fixer une carte sur le cadre, et l'aimant sur la porte, juste en face.
+2. Appuyer sur le **bouton A** de cette carte : elle devient le capteur.
+3. L'écran demande « Ouvrir » : ouvrir la porte, puis appuyer sur le **bouton A**.
+4. L'écran demande « Fermer » : fermer la porte, puis appuyer sur le **bouton A**.
+5. Si l'écran demande de rapprocher l'aimant, le faire, puis recommencer à l'étape 3.
+
+La carte ne doit plus bouger ensuite.
+
+### Avec soi
+
+1. Appuyer sur le **bouton B** de l'autre carte : elle devient l'alarme.
+2. Ouvrir la porte : l'alarme sonne. Son **bouton A** la fait taire.
+
+## À l'écran
 
 ![Écran rond de la carte : Alarme, Ouverte en rouge et A : silence](/img/software/micropython/projets/alarme-porte.webp)
+
+Les deux cartes affichent « Fermée » en vert ou « Ouverte » en rouge. L'alarme peut aussi afficher « Muet » : elle ne reçoit plus rien du capteur, trop loin ou éteint.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/alarme-porte/alarme-porte.ino
 
@@ -22,11 +49,13 @@ Deux cartes surveillent une porte. Fixer la première sur le cadre d'une porte, 
 
 <EssayerExemple id="projets/alarme-porte" source="sample" />
 
-La première carte retient le champ magnétique porte **ouverte**, sur les trois axes. Ensuite, la porte est fermée quand ce champ a beaucoup changé, quel que soit le sens de l'aimant, et ouverte quand il est presque revenu. Il y a donc **deux limites**, 700 et 350 microteslas : entre les deux, l'état ne change pas, et l'alarme n'hésite pas.
+## Comprendre le croquis
 
-La force seule ne suffirait pas : selon sa place, un aimant l'augmente ou la diminue.
-
-Elle annonce `1` (ouverte) ou `0` (fermée), sans arrêt. La seconde distingue donc trois cas : ouverte, fermée, ou **plus rien**. Une alarme en panne ne doit pas passer pour une porte fermée. Si d'autres groupes font le même projet à côté, changer `NOM` sur ses deux cartes.
+- **Comment la carte sait-elle que la porte est ouverte ?** Elle mesure le champ magnétique. Porte fermée, l'aimant est tout près et le change beaucoup ; porte ouverte, son effet disparaît.
+- **Pourquoi deux limites ?** La porte est jugée fermée au-dessus de 700 microteslas de changement, et ouverte en dessous de 350. Entre les deux, l'état ne change pas. Avec une seule limite, l'alarme hésiterait quand la mesure tremble autour.
+- **Pourquoi mesurer sur trois axes ?** Selon sa place, un aimant peut augmenter ou diminuer la force totale du champ. Comparer chaque direction montre le changement dans tous les cas.
+- **Pourquoi l'état « Muet » ?** Le capteur répète sans arrêt `1` (ouverte) ou `0` (fermée). S'il se tait, l'alarme le dit : une panne ne doit pas passer pour une porte fermée.
+- **Un autre groupe fait le même projet à côté ?** Changer `NOM` sur ses deux cartes, avec le même nouveau nom.
 
 **Défi** : compter les ouvertures sur la carte que l'on garde.
 

@@ -8,15 +8,36 @@ description: 'Son nom, entouré de points qui tournent.'
 
 # Un badge animé
 
-Écrire son nom à la place de `'Camille'`, huit lettres au plus. A change la couleur, B ajoute un visage. Posée écran vers le bas, la carte efface son dessin.
+Porter son nom sur soi, avec des points de couleur qui tournent autour.
+
+**Matériel** : la carte, alimentée par sa batterie.
+
+## Essayer
+
+[![Douze points forment un cercle, numérotés de 0 à 11. À chaque image, trois sont allumés : 0, 4 et 8, puis 1, 5 et 9, puis 2, 6 et 10. Les points semblent tourner](/img/diagrams/projet-badge.svg)](pathname:///img/diagrams/projet-badge.svg)
+
+1. Dans le programme, remplacer `'Camille'` par son prénom, huit lettres au plus, en gardant les guillemets.
+2. Lancer le programme : le nom s'affiche.
+3. Appuyer sur le **bouton A** pour changer de couleur, et sur le **bouton B** pour ajouter ou retirer un visage.
+4. Poser la carte écran vers le bas : le dessin s'efface. Il revient quand on la retourne.
+
+## À l'écran
 
 ![Écran rond de la carte : Camille en jaune, entouré de douze points dont trois allumés](/img/software/micropython/projets/badge.webp)
+
+Le nom au centre et douze points tout autour, dont trois en couleur.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/badge/main.py
 
 ```
 
-Trois points sur douze sont allumés, ceux dont le numéro donne 0 dans `(i - image) % 4`. `image` augmente à chaque tour de boucle : les points semblent tourner. Leurs places sont calculées une seule fois, au début, car cosinus et sinus prennent du temps.
+## Comprendre le programme
+
+- **Les points tournent-ils vraiment ?** Non, aucun ne bouge. Le programme en allume trois, puis leurs trois voisins : l'œil croit voir un mouvement, comme avec une guirlande.
+- **Comment choisir les trois points ?** Chacun a un numéro `i`, de 0 à 11. Il est allumé si `(i - image) % 4` vaut 0, c'est-à-dire si la division par 4 tombe juste. `image` augmente de 1 à chaque dessin : le motif avance d'un cran.
+- **Pourquoi calculer les places une seule fois ?** Placer des points sur un cercle demande des cosinus et des sinus, longs à calculer. Les places ne changent pas : elles sont calculées au début, puis gardées.
 
 **Défi** : ajouter sa classe ou son métier sous le nom.
 

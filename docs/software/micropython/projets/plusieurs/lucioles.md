@@ -8,17 +8,39 @@ description: 'Chaque carte se règle sur ses voisines, sans chef.'
 
 # Des lucioles qui s'accordent
 
-Chaque carte brille toutes les trois secondes, en partant d'un moment différent. Peu à peu, les cartes voisines s'accordent, comme certaines lucioles, sans chef et sans horloge commune.
+Voir des cartes se mettre à briller ensemble, sans chef. Certaines lucioles font de même, la nuit, dans la nature.
 
-**Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune. Sans carte, l'ouvrir dans deux onglets de STeaMi Python (voir [À plusieurs cartes](/docs/software/micropython/projets/plusieurs)).
+**Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
+
+Sans carte, ouvrir le programme dans deux onglets de STeaMi Python (voir [À plusieurs cartes](/docs/software/micropython/projets/plusieurs)).
+
+## Essayer
+
+[![Deux cartes brillent toutes les trois secondes, mais pas en même temps. À chaque éclat de sa voisine, chacune rapproche le sien de 30 % de l'écart. Au bout de quelques éclats, elles brillent presque ensemble](/img/diagrams/projet-lucioles.svg)](pathname:///img/diagrams/projet-lucioles.svg)
+
+1. Démarrer les cartes l'une après l'autre et les poser côte à côte. Chacune brille toutes les trois secondes, à son propre rythme.
+2. Regarder sans rien toucher : après quelques éclats, elles se rapprochent.
+3. Attendre qu'elles brillent presque en même temps.
+4. Redémarrer une carte : elle repart décalée, puis s'accorde de nouveau.
+
+## À l'écran
 
 ![Écran rond de la carte : une luciole au ventre jaune allumé et Voisines : 1](/img/software/micropython/projets/lucioles.webp)
+
+Une luciole, dont le corps devient jaune quand elle brille ; la LED verte s'allume en même temps. En bas, « Voisines » donne le nombre de cartes entendues.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/lucioles/main.py
 
 ```
 
-Quand une voisine brille, la carte avance ou recule un peu son propre éclat, de 30 % de l'écart. `RETARD_MS` tient compte du temps que met l'annonce à arriver. L'accord n'est pas parfait : dans le simulateur, il reste souvent deux à trois dixièmes de seconde d'écart.
+## Comprendre le programme
+
+- **Comment une carte sait-elle que sa voisine brille ?** Chacune annonce par radio le nombre de fois où elle a brillé. Quand ce nombre change, la voisine vient de briller.
+- **Comment se rapprochent-elles ?** À chaque éclat d'une voisine, la carte avance ou recule un peu le sien, de 30 % de l'écart (`ELAN`). Comme l'autre fait pareil, l'écart fond vite.
+- **Pourquoi pas 100 % d'un coup ?** Avec plusieurs voisines, la carte sauterait de l'une à l'autre à chaque éclat. De petites corrections tiennent compte de toutes.
+- **Pourquoi l'accord n'est-il pas parfait ?** Une annonce met un court instant à arriver. `RETARD_MS` en tient compte, mais ce temps varie un peu.
 
 **Défi** : faire briller la LED en bleu tant que la carte n'a entendu aucune voisine.
 
