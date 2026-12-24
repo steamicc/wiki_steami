@@ -1,0 +1,49 @@
+---
+title: Partition à deux mains
+sidebar_position: 16
+description: "Démo Jacdac sur la carte STeaMi en Arduino : composer une mélodie de huit notes avec deux curseurs, l'un pour la note, l'autre pour la durée, et la rejouer."
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac Keycap -->
+
+# Partition à deux mains
+
+Composer une mélodie de 8 notes avec deux curseurs : l'un choisit la note, de do à do aigu, l'autre sa durée, croche, noire ou blanche, et l'écran les affiche. Le bouton carré ajoute la note à la partition et la fait entendre ; chaque note enregistrée allume une LED de l'anneau, à la couleur de sa hauteur. Un appui sur le bouton rotatif joue toute la partition, LED après LED. Une neuvième note commence une nouvelle partition.
+
+Au démarrage, l'écran demande de bouger le curseur des notes, puis celui des durées : le croquis sait ainsi lequel est lequel.
+
+<video src="/img/software/jacdac/partition.webm" poster="/img/software/jacdac/partition.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux curseurs choisissent des notes, chacune allume une LED, puis la partition est jouée"></video>
+
+## Matériel
+
+- deux [curseurs](../curseur.md) (Slider) : le kit A n'en contient qu'un ;
+- [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
+- [anneau de LED](../anneau.md) (RGB Ring).
+
+## Le croquis
+
+```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-partition/jacdac-partition.ino
+
+```
+
+<EssayerExemple id="communication/jacdac-partition" source="sample" />
+
+## Comment ça marche
+
+- `choose()` attache chaque objet au curseur que l'on bouge (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
+- La partition est un tableau de 8 `Note`, une par LED de l'anneau : une `struct` qui range ensemble la hauteur et la durée. `nombre` dit combien sont enregistrées.
+- Les durées valent 150, 300 et 600 ms. À la lecture, chaque note sonne 90 % de sa durée : le court silence qui reste sépare deux notes identiques.
+- Les huit couleurs vont du rouge pour le do grave au violet pour le do aigu : la partition se lit aussi sur l'anneau.
+
+:::tip[Sans Jacdac, il faudrait…]
+
+Câbler deux potentiomètres, un bouton, un codeur rotatif et un ruban de LED, et retenir quel potentiomètre règle quoi. Les cinq modules partagent un même câble, et les deux curseurs identiques se distinguent en les bougeant au démarrage.
+
+:::
+
+## Pour aller plus loin
+
+- Ajouter des silences : une position du curseur des notes qui n'en joue aucune.
+- Rejouer la partition en boucle tant que le bouton rotatif est appuyé.

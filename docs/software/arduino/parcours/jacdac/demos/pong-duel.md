@@ -1,6 +1,6 @@
 ---
 title: Pong à deux
-sidebar_position: 2
+sidebar_position: 11
 description: "Démo Jacdac sur la carte STeaMi en Arduino : un Pong à deux joueurs sur l'écran rond, une raquette en haut, une en bas, et un curseur chacun."
 ---
 

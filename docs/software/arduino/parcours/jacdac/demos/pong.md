@@ -1,6 +1,6 @@
 ---
 title: Pong
-sidebar_position: 1
+sidebar_position: 10
 description: "Démo Jacdac sur la carte STeaMi en Arduino : un Pong à un joueur sur l'écran rond, avec le curseur comme manette et les vies sur l'anneau de LED."
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Pong, chacun sa moitié
-sidebar_position: 3
+sidebar_position: 12
 description: "Démo Jacdac sur la carte STeaMi en Arduino : un Pong à deux joueurs où chacun défend, avec un curseur, la moitié du bord de l'écran rond."
 ---
 

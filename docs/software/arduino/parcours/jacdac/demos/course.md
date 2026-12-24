@@ -1,0 +1,50 @@
+---
+title: Course à deux joueurs
+sidebar_label: Course
+sidebar_position: 5
+description: "Démo Jacdac sur la carte STeaMi en Arduino : deux joueurs, deux boutons, une course d'appuis sur l'anneau de LED et l'écran."
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac Keycap -->
+
+# Course à deux joueurs
+
+Deux joueurs, deux boutons : le joueur rouge tape sur le bouton carré, le joueur bleu appuie sur le bouton rotatif. Après le compte à rebours, chaque appui fait avancer la lumière du joueur sur l'anneau de LED et sa barre sur l'écran. Le premier à 30 appuis gagne. Un appui de l'un ou l'autre relance une course.
+
+<video src="/img/software/jacdac/course.webm" poster="/img/software/jacdac/course.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux barres et les deux lumières avancent à chaque appui, puis le rouge gagne"></video>
+
+## Matériel
+
+- [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
+- [anneau de LED](../anneau.md) (RGB Ring).
+
+Les câbles Jacdac permettent d'écarter les joueurs, chacun son bouton.
+
+## Le croquis
+
+```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-course/jacdac-course.ino
+
+```
+
+<EssayerExemple id="communication/jacdac-course" source="sample" />
+
+## Comment ça marche
+
+- `getPresses()` rend le nombre d'appuis depuis la dernière lecture : aucun appui n'est perdu, même quand le joueur tape plus vite que la boucle ne tourne.
+- La lumière de chaque joueur est à la position `appuis % NB_LED` sur l'anneau. Quand les deux joueurs sont sur la même LED, le rouge et le bleu se mélangent en violet.
+- Les barres de l'écran se remplissent proportionnellement : `largeur * appuis / ARRIVEE`.
+- Les appels à `getPresses()` juste avant le départ remettent les compteurs à zéro : un appui pendant le compte à rebours ne compte pas.
+- `setup()` appelle `isConnected()` sur chaque module : la première recherche sur le bus prend plus d'une demi-seconde, et les premiers appuis de la course seraient perdus.
+
+:::tip[Sans Jacdac, il faudrait…]
+
+Tirer deux fils assez longs pour écarter les joueurs, et compter les appuis de chaque bouton sans en perdre, par une interruption par bouton. Chaque module Jacdac compte ses appuis, et le croquis les relève quand il veut.
+
+:::
+
+## Pour aller plus loin
+
+- Changer la longueur de la course dans `ARRIVEE`.
+- Ajouter un faux départ : un appui pendant le compte à rebours donne la victoire à l'autre joueur.

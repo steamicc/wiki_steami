@@ -1,6 +1,6 @@
 ---
 title: Pong circulaire
-sidebar_position: 4
+sidebar_position: 13
 description: "Démo Jacdac sur la carte STeaMi en Arduino : un Pong à deux joueurs dont les raquettes sont des arcs qui tournent au bord de l'écran rond."
 ---
 
