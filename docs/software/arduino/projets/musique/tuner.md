@@ -11,17 +11,21 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Accordeur
 
-Siffler, chanter ou jouer une note près de la carte : l'écran donne son nom et dit de combien elle est fausse.
+Trouver le nom d'une note sifflée, chantée ou jouée, et savoir si elle est juste.
 
-`frequency()` enregistre 512 échantillons (32 ms) et trouve leur fréquence la plus forte avec une FFT. Le croquis la convertit en la note la plus proche de la gamme tempérée (la 4 = A4 = 440 Hz) et en écart en cents (100 cents font un demi-ton).
+**Matériel** : la carte et une source de son : la voix, un sifflement ou un instrument.
 
-**Matériel** : une carte, V1a, V1b ou V1c, et une source de son : la voix, un sifflement ou un instrument.
+## Essayer
 
-**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents ; la note passe au vert quand l'écart est de 5 cents au plus. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : l'écran montre « -- ». Le croquis ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard.
+[![La carte cherche la note la plus proche. Un son de 446 hertz est entre le la, 440 hertz, et le la dièse, 466 hertz. Il est plus près du la : la carte affiche A4, 23 cents trop haut](/img/diagrams/projet-accordeur.svg)](pathname:///img/diagrams/projet-accordeur.svg)
 
-**En MicroPython** : [Accordeur](/docs/software/micropython/projets/musique/tuner).
+1. Siffler une note près de la carte et la tenir : son nom s'affiche.
+2. Monter ou descendre un peu : l'écart change.
+3. Chercher la note juste : le nom passe du jaune au vert.
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+La carte affiche « -- » quand le son est trop faible, trop grave ou trop bref.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -31,10 +35,29 @@ Siffler, chanter ou jouer une note près de la carte : l'écran donne son nom et
 </Release>
 </ReleaseTabs>
 
+Le nom de la note, sa fréquence en hertz et son écart. Les noms sont en notation anglaise :
+
+| C   | D   | E   | F   | G   | A   | B   |
+| --- | --- | --- | --- | --- | --- | --- |
+| do  | ré  | mi  | fa  | sol | la  | si  |
+
+Le signe `#` veut dire dièse, et le nombre est celui de l'octave : `A4` est le la à 440 Hz.
+
+## Le croquis
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/tuner/tuner.ino
 
 ```
 
 <EssayerExemple id="activites/tuner" source="sample" />
+
+## Comprendre le croquis
+
+- **Comment la carte trouve-t-elle la note ?** Elle enregistre un très court morceau de son, 32 millisecondes, et y cherche la fréquence la plus forte. Puis elle prend la note la plus proche.
+- **Qu'est-ce qu'un cent ?** Un centième de l'écart entre deux notes voisines. À +50 cents, le son est à mi-chemin de la note suivante. Le nom est vert à 5 cents ou moins.
+- **Pourquoi certaines notes graves manquent-elles ?** Sous 100 Hz, la mesure n'est plus assez précise. Le mi grave d'une guitare, par exemple, ne s'affiche pas.
+- **Pourquoi faut-il tenir la note ?** La carte attend deux mesures identiques de suite, pour ne pas afficher n'importe quel bruit.
+
+**En MicroPython** : [Accordeur](/docs/software/micropython/projets/musique/tuner).
 
 **Pour comprendre** : [La fréquence dominante](/docs/software/arduino/explorer/son/microphone/frequence).

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 188" width="800" height="188"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Court ou long</title>
+  <desc id="desc">Un appui court donne un point, un appui long un trait. Point trait : A. Trois points : S. Trois traits : O.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="187" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Court ou long</text>
+  <text class="nom" x="40" y="96" text-anchor="start">appui court</text>
+  <rect x="150" y="80" width="26" height="22" rx="4" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M280 91 H330" marker-end="url(#fl)"/>
+  <circle cx="352.0" cy="91.0" r="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="96" text-anchor="start">point</text>
+  <text class="nom" x="40" y="152" text-anchor="start">appui long</text>
+  <rect x="150" y="136" width="110" height="22" rx="4" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M280 147 H330" marker-end="url(#fl)"/>
+  <rect x="344" y="141" width="40" height="12" rx="4" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="152" text-anchor="start">trait</text>
+  <line x1="480.0" y1="64.0" x2="480.0" y2="166.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="517.0" cy="84.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="532" y="79" width="34" height="10" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M656 84 H700" marker-end="url(#fl)"/>
+  <text class="titre" x="722" y="91" text-anchor="start">A</text>
+  <circle cx="517.0" cy="118.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="539.0" cy="118.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="561.0" cy="118.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M656 118 H700" marker-end="url(#fl)"/>
+  <text class="titre" x="722" y="125" text-anchor="start">S</text>
+  <rect x="510" y="147" width="34" height="10" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="554" y="147" width="34" height="10" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="598" y="147" width="34" height="10" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M656 152 H700" marker-end="url(#fl)"/>
+  <text class="titre" x="722" y="159" text-anchor="start">O</text>
+</svg>

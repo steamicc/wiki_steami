@@ -6,15 +6,37 @@ description: 'Un seul bouton pour les points et les traits.'
 
 # Écrire en Morse
 
-Appuyer à droite brièvement pour un point, longtemps pour un trait. Gauche valide la lettre, haut ajoute une espace, bas efface le signe en cours. Le texte s'écrit en bas de l'écran.
+Écrire en **code Morse** avec les boutons. Chaque lettre est une suite de points, des appuis courts, et de traits, des appuis longs. La carte traduit.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Un appui court donne un point, un appui long un trait. Un point puis un trait donnent la lettre A](/img/diagrams/projet-morse.svg)](pathname:///img/diagrams/projet-morse.svg)
+
+1. Appuyer brièvement sur la **droite** de la croix : un point. Appuyer plus longtemps : un trait.
+2. Appuyer sur la **gauche** pour terminer la lettre : la carte l'écrit.
+3. Écrire S, trois appuis courts, puis O, trois appuis longs, puis S. C'est SOS, l'appel au secours.
+
+Le **haut** ajoute une espace entre deux mots, le **bas** efface les points et les traits de la lettre en cours. Seules les lettres de A à Z sont connues.
+
+## À l'écran
 
 ![Écran rond de la carte : Morse, un point et un trait au centre](/img/software/blocs/ecrans/morse.webp)
 
+Les points et les traits de la lettre en cours au centre, le texte déjà écrit en bas.
+
+## Le programme
+
 <Blocs sample="mcp23009e/morse-code" alt="Programme en blocs : au démarrage, affecter à lettres les 26 lettres et à codes leurs 26 codes ; répéter indéfiniment : tant que droite est appuyé, jouer un son ; ajouter un point à signe si l'appui a duré moins de 400 millisecondes, sinon un trait ; gauche ajoute à texte la lettre décodée et vide signe ; haut ajoute une espace ; bas vide signe ; définir afficher ; définir decoder avec signe : chercher le code dans la liste et renvoyer la lettre du même rang, ou un point d'interrogation" />
 
-Les listes `lettres` et `codes` sont dans le même ordre. **decoder** cherche le signe dans `codes`, puis renvoie la lettre de même rang. Un signe inconnu donne « ? ».
+## Comprendre le programme
 
-La durée de l'appui se mesure avec deux lectures du temps, avant et après.
+- **Comment la carte distingue-t-elle un point d'un trait ?** Elle lit l'heure au début et à la fin de l'appui. Moins de 0,4 seconde, c'est un point ; sinon, un trait. Un son dure tant que le bouton est appuyé.
+- **Comment trouve-t-elle la lettre ?** Les listes `lettres` et `codes` sont dans le même ordre. La fonction **decoder** cherche le code saisi, puis prend la lettre de même rang.
+- **Pourquoi un bouton pour terminer la lettre ?** Un point seul est un E, mais aussi le début d'un A ou d'un S. La carte ne peut pas deviner si la lettre est finie.
+
+**Dans l'autre sens** : [Envoyer du Morse](/docs/software/blocs/projets/musique/envoyer-du-morse) joue les points et les traits, un bouton pour chacun.
 
 **Défi** : ajouter le chiffre 5, qui s'écrit avec cinq points.
 

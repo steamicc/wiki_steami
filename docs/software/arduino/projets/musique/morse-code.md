@@ -10,24 +10,40 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le décodeur Morse
 
-Écrire des lettres en **code Morse**, où chaque lettre est une suite de points (signaux brefs) et de traits (signaux longs). Un appui bref sur le bouton haut donne un point, un appui long un trait, et le bouton bas termine la lettre : la console l'écrit en clair.
+Écrire en **code Morse** avec les boutons. Chaque lettre est une suite de points, des appuis courts, et de traits, des appuis longs. La carte traduit.
 
-**Ce qu'on observe** : la console écrit d'abord `Décodeur Morse` et le mode d'emploi : `HAUT appui court : point`, `HAUT appui long : trait`, `BAS : décoder le code saisi`. Un appui bref sur le bouton haut, moins de 0,3 s, ajoute un point ; un appui plus long ajoute un trait. Après chaque relâchement, la console écrit `Point` ou `Trait`, puis le code en cours, par exemple `Code actuel : ...`. Un appui sur le bouton bas termine la lettre : la console écrit `Décodé : S`, ou `Code inconnu :` suivi du code s'il ne correspond à aucune lettre, et le code repart de zéro. Un appui sur bas sans code en cours écrit `Aucun code Morse à décoder.` Seules les 26 lettres A à Z sont connues, pas les chiffres. Par exemple, trois appuis brefs puis bas donnent S, trois appuis longs puis bas donnent O.
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Un appui court donne un point, un appui long un trait. Un point puis un trait donnent la lettre A](/img/diagrams/projet-morse.svg)](pathname:///img/diagrams/projet-morse.svg)
+
+1. Appuyer brièvement sur le **haut** de la croix : un point. Appuyer plus longtemps : un trait.
+2. Appuyer sur le **bas** pour terminer la lettre : la carte l'écrit.
+3. Écrire S, trois appuis courts, puis O, trois appuis longs, puis S. C'est SOS, l'appel au secours.
+
+Seules les lettres de A à Z sont connues.
+
+## Dans la console
+
+Après chaque appui, le code de la lettre en cours, par exemple `Code actuel : ...`. Puis la lettre trouvée, `Décodé : S`, ou `Code inconnu`.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/mcp23009e/morse-code/morse-code.ino
 
 ```
 
-**Comment ça marche** : le programme ne réagit pas à l'état du bouton, mais à ses changements. La variable `upWasPressed` retient l'état précédent du bouton haut. Au passage de relâché à enfoncé, `millis()` note l'heure de l'appui ; au passage d'enfoncé à relâché, le programme calcule la durée de l'appui et la compare au seuil `kDotThresholdMs` (300 ms). La durée n'est connue qu'au relâchement : rien ne signale, pendant l'appui, que le seuil est dépassé.
+<EssayerExemple id="mcp23009e/morse-code" source="sample" />
 
-Le code en cours est une chaîne de caractères, `code`, à laquelle chaque appui ajoute `.` ou `-`. Le bouton bas la cherche dans la table `kMorseTable`, qui associe chaque code à sa lettre, puis la vide. Le programme attend ensuite que le bouton bas soit relâché : un appui long ne décode qu'une fois.
+## Comprendre le croquis
 
-Contre les rebonds, le programme attend 50 ms (`kDebounceDelayMs`) après chaque relâchement. Il ne fait pas de pause à l'appui : un rebond à ce moment serait vu comme un appui très bref, donc comme un point en trop.
+- **Comment la carte distingue-t-elle un point d'un trait ?** Elle note l'heure au début et à la fin de l'appui. Moins de 0,3 seconde, c'est un point ; sinon, un trait.
+- **Comment trouve-t-elle la lettre ?** La table `kMorseTable` range les 26 lettres avec leur code. Le croquis cherche le code saisi et lit la lettre en face.
+- **Pourquoi attendre 50 millisecondes après un appui ?** Un bouton rebondit : son contact s'ouvre et se ferme très vite plusieurs fois. Sans cette pause, un appui pourrait compter double.
 
 **Dans l'autre sens** : [Envoyer du Morse](/docs/software/arduino/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun.
 
 **En MicroPython** : [Le décodeur Morse](/docs/software/micropython/projets/musique/morse-code) se sert des boutons droite et gauche, avec un seuil de 0,4 s, et assemble les lettres en un texte.
-
-<EssayerExemple id="mcp23009e/morse-code" source="sample" />
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

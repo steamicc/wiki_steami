@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 354" width="800" height="354"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus près, plus chaud</title>
+  <desc id="desc">Quatre zones autour du trésor. De la plus proche à la plus lointaine : BRÛLANT, trois bips presque sans arrêt ; CHAUD, deux bips toutes les 0,5 seconde ; TIÈDE, un bip toutes les 1,2 seconde ; FROID, un bip toutes les 3 secondes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="353" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus près, plus chaud</text>
+  <circle cx="210.0" cy="186.0" r="128" fill="#ddf4ff" stroke="#57606a" stroke-width="1"/>
+  <circle cx="210.0" cy="186.0" r="96" fill="#fff8c5" stroke="#57606a" stroke-width="1"/>
+  <circle cx="210.0" cy="186.0" r="64" fill="#ffd8b5" stroke="#57606a" stroke-width="1"/>
+  <circle cx="210.0" cy="186.0" r="32" fill="#ffb3ad" stroke="#57606a" stroke-width="1"/>
+  <circle cx="210.0" cy="186.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="400" y="77" width="24" height="24" rx="4" fill="#ffb3ad" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="438" y="95" text-anchor="start">BRÛLANT</text>
+  <text class="detail" x="530" y="95" text-anchor="start">trois bips, presque sans arrêt</text>
+  <rect x="400" y="135" width="24" height="24" rx="4" fill="#ffd8b5" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="438" y="153" text-anchor="start">CHAUD</text>
+  <text class="detail" x="530" y="153" text-anchor="start">deux bips toutes les 0,5 seconde</text>
+  <rect x="400" y="193" width="24" height="24" rx="4" fill="#fff8c5" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="438" y="211" text-anchor="start">TIÈDE</text>
+  <text class="detail" x="530" y="211" text-anchor="start">un bip toutes les 1,2 seconde</text>
+  <rect x="400" y="251" width="24" height="24" rx="4" fill="#ddf4ff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="438" y="269" text-anchor="start">FROID</text>
+  <text class="detail" x="530" y="269" text-anchor="start">un bip toutes les 3 secondes</text>
+  <text class="detail" x="210" y="336" text-anchor="middle">le trésor est au centre</text>
+</svg>
