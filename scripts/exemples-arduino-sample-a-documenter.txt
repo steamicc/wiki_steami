@@ -34,3 +34,17 @@ communication/jacdac-pong
 communication/jacdac-pong-duel
 communication/jacdac-pong-moities
 communication/jacdac-pong-rond
+communication/jacdac-boite-rythmes
+communication/jacdac-chasse-tresor
+communication/jacdac-coffre-fort
+communication/jacdac-course
+communication/jacdac-lampe-animee
+communication/jacdac-melangeur
+communication/jacdac-partition
+communication/jacdac-plug-and-play
+communication/jacdac-roue-chance
+communication/jacdac-simon
+communication/jacdac-telecran
+communication/jacdac-theremine
+communication/jacdac-un-deux-trois-soleil
+communication/jacdac-vote
