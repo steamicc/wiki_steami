@@ -14,7 +14,7 @@ Un Pong où les buts sont le bord de l'écran rond : le joueur vert défend la m
 
 Si la balle sort de l'écran, celui dont c'est la moitié l'a manquée et l'autre marque un point. Le premier à 5 gagne, et le bouton A de la carte relance une partie.
 
-<video src="/img/software/micropython/jacdac/pong-moities.webm" poster="/img/software/micropython/jacdac/pong-moities.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : un arc vert à gauche et un arc jaune à droite se renvoient la balle blanche ; à chaque balle qui sort, un score augmente"></video>
+<video src="/img/software/arduino/jacdac/pong-moities.webm" poster="/img/software/arduino/jacdac/pong-moities.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : un arc vert à gauche et un arc jaune à droite se renvoient la balle blanche ; à chaque balle qui sort, un score augmente"></video>
 
 ## Matériel
 

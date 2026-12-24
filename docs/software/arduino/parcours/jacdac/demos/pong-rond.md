@@ -14,7 +14,7 @@ Un Pong pour deux où les raquettes, un arc vert et un arc jaune, tournent tout 
 
 Les deux arcs arrêtent la balle. Celui qui vient de jouer a donc intérêt à s'écarter : s'il la renvoie encore, elle garde sa couleur et sauve son adversaire mal placé. Un appui sur un bouton rotatif relance une partie.
 
-<video src="/img/software/micropython/jacdac/pong-rond.webm" poster="/img/software/micropython/jacdac/pong-rond.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : un arc vert et un arc jaune tournent autour de l'écran et se renvoient la balle, qui prend la couleur de celui qui doit la renvoyer"></video>
+<video src="/img/software/arduino/jacdac/pong-rond.webm" poster="/img/software/arduino/jacdac/pong-rond.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : un arc vert et un arc jaune tournent autour de l'écran et se renvoient la balle, qui prend la couleur de celui qui doit la renvoyer"></video>
 
 ## Matériel
 

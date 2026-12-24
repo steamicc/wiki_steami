@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Un Pong pour deux : la raquette verte est en haut, la jaune en bas, et chaque joueur a son curseur. La balle rebondit sur le bord rond et accélère à chaque renvoi. Au milieu de la raquette, elle repart droit ; près d'un bout, elle part de côté. Une balle manquée donne un point à l'autre joueur, et le premier à 5 gagne. Le bouton A de la carte relance une partie.
 
-<video src="/img/software/micropython/jacdac/pong-duel.webm" poster="/img/software/micropython/jacdac/pong-duel.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : la raquette verte, en haut, et la jaune, en bas, se renvoient la balle blanche ; à chaque balle manquée, un score augmente"></video>
+<video src="/img/software/arduino/jacdac/pong-duel.webm" poster="/img/software/arduino/jacdac/pong-duel.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : la raquette verte, en haut, et la jaune, en bas, se renvoient la balle blanche ; à chaque balle manquée, un score augmente"></video>
 
 ## Matériel
 
