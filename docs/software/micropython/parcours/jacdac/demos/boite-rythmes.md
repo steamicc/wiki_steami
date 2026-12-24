@@ -38,7 +38,7 @@ Sans curseur, le tempo reste à 120 battements par minute.
 
 - `pas` est une liste de 8 booléens : `True` pour un pas qui frappe. Le bouton carré inverse le pas choisi.
 - Deux pas font un battement : à 120 battements par minute, un pas dure `60000 // 120 // 2` = 250 ms.
-- `ticks_add()` et `ticks_diff()` déclenchent le pas suivant à l'heure prévue, pendant que la boucle continue de lire les modules toutes les 5 ms.
+- `ticks_add()` et `ticks_diff()` déclenchent le pas suivant à l'heure prévue, pendant que la boucle continue de lire les modules toutes les 5 ms. L'heure d'un pas se calcule à partir de l'heure prévue du précédent : un petit retard ne ralentit pas le rythme.
 - Le premier pas de chaque groupe de quatre frappe grave (150 Hz), les autres plus aigu (400 Hz) : le rythme a des temps forts.
 
 :::tip[Sans Jacdac, il faudrait…]

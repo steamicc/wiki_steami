@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Un Pong à un joueur sur l'écran de la carte, avec le curseur comme manette : il déplace la raquette en bas du terrain. La balle rebondit sur le bord rond ; chaque renvoi rapporte un point et accélère la balle. Au milieu de la raquette, elle repart droit ; près d'un bout, elle part de côté. Une balle manquée coûte une vie : les vies restantes sont les LED rouges de l'anneau. Après la troisième, un appui sur le bouton carré relance une partie.
 
-<video src="/img/software/arduino/jacdac/pong.webm" poster="/img/software/arduino/jacdac/pong.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : la raquette jaune, en bas, renvoie la balle blanche ; le score monte, puis une balle manquée sort de l'écran"></video>
+<video src="/img/software/micropython/jacdac/pong.webm" poster="/img/software/micropython/jacdac/pong.webp" autoPlay loop muted playsInline width="360" style={{borderRadius: '50%'}} aria-label="Vidéo de l'écran rond : la raquette jaune, en bas, renvoie la balle blanche ; le score monte, puis une balle manquée sort de l'écran"></video>
 
 ## Matériel
 

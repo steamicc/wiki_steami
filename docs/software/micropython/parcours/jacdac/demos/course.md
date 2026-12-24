@@ -40,6 +40,7 @@ Les câbles Jacdac permettent d'écarter les joueurs, chacun son bouton.
 - La lumière de chaque joueur est à la position `appuis % 8` sur l'anneau. Quand les deux joueurs sont sur la même LED, le rouge et le bleu se mélangent en violet.
 - Les barres de l'écran se remplissent proportionnellement : `largeur * appuis // 30`.
 - Les appels à `get_presses()` juste avant le départ remettent les compteurs à zéro : un appui pendant le compte à rebours ne compte pas.
+- `is_connected()`, appelé sur chaque module avant la première course, les fait chercher sur le bus : cela prend plus d'une demi-seconde, et les premiers appuis seraient perdus.
 
 :::tip[Sans Jacdac, il faudrait…]
 

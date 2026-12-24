@@ -31,6 +31,7 @@ Le coffre a un code secret de trois chiffres, tiré au hasard. Le bouton rotatif
 ## Comment ça marche
 
 - `position()` du bouton rotatif compte les crans depuis le démarrage, 20 par tour. Deux crans font un chiffre : `reste(crans, 20) / 2` reste entre 0 et 9 quel que soit le nombre de tours. En C++, le reste d'un nombre négatif est négatif : la fonction `reste()` le ramène au-dessus de 0, pour une molette tournée à l'envers.
+- Le code est tiré au premier geste du joueur, avec l'heure de ce geste comme graine (`randomSeed(micros())`). Au démarrage de la carte, `micros()` varie peu, et le code serait souvent le même.
 - Le clic du bon chiffre est un son très court et aigu, `tone(SPEAKER, 3000, 10)` : il faut l'écouter, comme sur un vrai coffre.
 - `wasPressed()` du bouton rotatif valide le chiffre. L'appel avant la partie oublie un appui plus ancien.
 - `wasDetected()` du capteur d'aimant dit si l'aimant est passé depuis la dernière lecture : il suffit de l'approcher un instant.
