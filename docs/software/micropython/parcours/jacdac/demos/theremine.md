@@ -5,7 +5,7 @@ sidebar_position: 6
 description: 'Démo Jacdac sur la carte STeaMi en MicroPython : un instrument de musique, le curseur choisit la note et la main au-dessus du capteur de lumière la fait trembler.'
 ---
 
-<!-- cspell:ignore Jacdac jacdac Keycap thérémine divmod frequence -->
+<!-- cspell:ignore Jacdac jacdac Keycap thérémine divmod frequence theremine -->
 
 # Thérémine avec des modules Jacdac
 
@@ -16,6 +16,8 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 :::
 
 Un instrument de musique sans clavier. Le curseur choisit la note, sur la gamme de do majeur et deux octaves : le buzzer de la carte la joue en continu, l'anneau de LED prend sa couleur et l'écran affiche son nom. Approcher la main du capteur de lumière, sans le toucher, fait trembler la note (vibrato) : plus la main cache le capteur, plus la note tremble. Le bouton carré coupe et remet le son.
+
+<video src="/img/software/jacdac/theremine.webm" poster="/img/software/jacdac/theremine.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : le curseur change la note, l'écran affiche son nom et l'anneau prend sa couleur"></video>
 
 ## Matériel
 

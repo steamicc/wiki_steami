@@ -5,7 +5,7 @@ sidebar_position: 9
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : trouver un aimant caché sous des gobelets avec le capteur d'aimant comme sonde, guidé par l'anneau de LED et le buzzer."
 ---
 
-<!-- cspell:ignore Jacdac jacdac Keycap -->
+<!-- cspell:ignore Jacdac jacdac Keycap tresor -->
 
 # Chasse au trésor avec des modules Jacdac
 
@@ -15,7 +15,9 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 :::
 
-Un joueur cache un aimant sous l'un de plusieurs gobelets retournés, pendant que l'autre ne regarde pas. Le chercheur promène le capteur d'aimant au-dessus des gobelets, au bout de son câble, comme une sonde : plus l'aimant est proche, plus l'anneau de LED se remplit, du vert au rouge, plus la jauge de l'écran monte et plus les bips du buzzer se rapprochent. Au-dessus de 80 %, le trésor est trouvé. Un appui sur le bouton carré relance une chasse.
+Un joueur cache un aimant sous l'un de plusieurs gobelets retournés, pendant que l'autre ne regarde pas. Le chercheur promène le capteur d'aimant au-dessus des gobelets, au bout de son câble, comme une sonde : plus l'aimant est proche, plus l'anneau de LED se remplit, du vert au rouge, plus la jauge de l'écran monte et plus les bips du buzzer se rapprochent. À partir de 80 %, le trésor est trouvé. Éloigner alors la sonde de l'aimant : un appui sur le bouton carré relance une chasse.
+
+<video src="/img/software/jacdac/chasse-tresor.webm" poster="/img/software/jacdac/chasse-tresor.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : plus l'aimant approche, plus la jauge monte et plus l'anneau se remplit, jusqu'au trésor trouvé"></video>
 
 ## Matériel
 

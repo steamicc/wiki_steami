@@ -4,7 +4,7 @@ sidebar_position: 14
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : dessiner sur l'écran rond avec deux curseurs identiques, un pour chaque direction."
 ---
 
-<!-- cspell:ignore Jacdac jacdac Keycap télécran Télécran -->
+<!-- cspell:ignore Jacdac jacdac Keycap télécran Télécran telecran -->
 
 # Télécran
 
@@ -16,7 +16,7 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 Le jouet à dessin, avec deux curseurs : l'un déplace le crayon de gauche à droite, l'autre de haut en bas, et le trait reste sur l'écran. La feuille est tout l'écran rond : au bord, le crayon suit le cercle. Le bouton carré efface le dessin.
 
-![Écran rond : une fleur à trois pétales dessinée d'un trait jaune](/img/software/micropython/jacdac/telecran.webp)
+<video src="/img/software/jacdac/telecran.webm" poster="/img/software/jacdac/telecran.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux curseurs dessinent une fleur, le bouton carré l'efface, puis un cercle commence"></video>
 
 Les deux curseurs sont identiques. Au démarrage, l'écran demande de bouger le curseur horizontal, puis le vertical : le programme sait ainsi lequel est lequel, quel que soit leur ordre sur le câble.
 

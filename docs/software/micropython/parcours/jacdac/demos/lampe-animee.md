@@ -4,7 +4,7 @@ sidebar_position: 1
 description: "Démo Jacdac sur la carte STeaMi en MicroPython : cinq animations sur l'anneau de LED, réglées avec un bouton, un curseur et la main au-dessus du capteur de lumière."
 ---
 
-<!-- cspell:ignore Jacdac jacdac Keycap -->
+<!-- cspell:ignore Jacdac jacdac Keycap animee -->
 
 # Lampe animée
 
@@ -15,6 +15,8 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 :::
 
 Une lampe qui se règle à la main. L'anneau de LED joue cinq animations : arc-en-ciel qui tourne, comète, respiration, feu de camp et gyrophare. Le bouton carré passe à l'animation suivante, le curseur règle la vitesse, et la main au-dessus du capteur de lumière baisse la luminosité. L'écran affiche le nom de l'animation et la vitesse.
+
+<video src="/img/software/jacdac/lampe-animee.webm" poster="/img/software/jacdac/lampe-animee.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : l'anneau joue l'arc-en-ciel, la comète, la respiration, le feu de camp puis le gyrophare ; le curseur change la vitesse et le bouton carré l'animation"></video>
 
 ## Matériel
 

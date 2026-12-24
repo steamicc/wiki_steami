@@ -24,6 +24,8 @@ Le programme tourne, et les modules se branchent au fur et à mesure. L'écran l
 
 Pour la démonstration, lancer le programme avec l'anneau seul, puis brancher les modules un par un. Au démarrage, chaque module absent écrit une ligne `J01` dans la console : c'est attendu.
 
+<video src="/img/software/jacdac/plug-and-play.webm" poster="/img/software/jacdac/plug-and-play.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les modules branchés passent en vert à l'écran l'un après l'autre, et chacun change l'anneau de LED"></video>
+
 ## Matériel
 
 Les six modules du kit A : [anneau de LED](../anneau.md), [curseur](../curseur.md), [bouton rotatif et bouton carré](../boutons.md), [capteur de lumière](../lumiere.md) et [capteur d'aimant](../aimant.md), plus un aimant.
@@ -39,7 +41,7 @@ Les six modules du kit A : [anneau de LED](../anneau.md), [curseur](../curseur.m
 ## Comment ça marche
 
 - Les six objets sont créés au démarrage, même pour les modules absents : créer un objet ne bloque pas le programme.
-- `is_connected()` dit si chaque module répond. Le programme compare la liste des modules présents à celle du tour précédent et ne redessine l'écran que si elle a changé.
+- `get_bus().devices()` donne les modules présents sur le bus, et `services` ce que chacun sait faire : c'est ainsi que `compter()` les reconnaît. Le programme compare leurs nombres à ceux du tour précédent et ne redessine l'écran que s'ils ont changé.
 - Un module absent renvoie `nan`, et `nan` n'est égal à rien, pas même à lui-même : le test `position == position` est faux sans curseur, et l'effet du curseur ne s'applique pas.
 - Le flash blanc dure quatre tours de boucle de 50 ms : le compteur `flash` décompte les tours.
 
