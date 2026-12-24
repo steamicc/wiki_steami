@@ -24,10 +24,10 @@ Exemples de questions à poser :
 
 ## Accéder à Copilot
 
-**Copilot Free** suffit pour commencer, avec un nombre de requêtes limité par mois. Avec le [Student Developer Pack](./classe.md) validé, l'élève peut en général obtenir **Copilot Pro** gratuitement, mais l'avantage **ne s'active pas tout seul** :
+**Copilot Free** suffit pour commencer, avec un nombre de requêtes limité par mois. Avec le [Student Developer Pack](./classe.md) validé, l'élève a droit à **Copilot Student**, gratuit lui aussi, mais l'avantage **ne s'active pas tout seul** :
 
-1. Attendre l'e-mail de GitHub Education, qui peut arriver quelques jours après la validation du Pack.
-2. Réclamer l'avantage Copilot depuis la page des avantages GitHub Education du compte.
+1. Attendre que l'avantage soit appliqué au compte : cela peut prendre plusieurs jours après la validation du Pack.
+2. Ouvrir la [page des avantages GitHub Education](https://github.com/settings/education/benefits) du compte, cliquer sur **Learn more** sous « Free GitHub developer resources for students and teachers », puis suivre les indications pour activer Copilot Student.
 3. Vérifier dans **Settings → Copilot** que l'offre affichée n'est plus « Free ».
 
-Si l'offre reste « Free » après environ 72 heures, se déconnecter puis se reconnecter à GitHub. Si cela ne change rien, [contacter le support GitHub Education](https://support.github.com/contact/education). Ces étapes changent parfois : en cas de doute, suivre les indications affichées par GitHub.
+Si l'offre reste « Free » après quelques jours, réessayer depuis la [page Copilot du compte](https://github.com/settings/copilot). Ne rien acheter si seules des offres payantes sont proposées. Si cela ne change rien, [contacter le support GitHub Education](https://support.github.com/contact/education). Ces étapes changent parfois : en cas de doute, suivre les indications affichées par GitHub.
