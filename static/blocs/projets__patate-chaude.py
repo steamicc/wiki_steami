@@ -57,7 +57,7 @@ def afficher():
 nom = steami_radio.name()
 moi = nom[-4:]
 passe = 0
-porteur = ''
+porteur = '-'
 reste = 0
 steami_radio.listen()
 annoncer()
@@ -68,8 +68,8 @@ while True:
     if steami_buttons.was_pressed('A'):
         if passe == 0 or reste == 0:
             donner(random.randint(15, 30))
-        elif porteur == moi:
-            donner(reste)
+        elif porteur == moi and reste > 1:
+            donner(reste - 1)
     if porteur == moi and reste > 0:
         tone(int(660), int(40))
         if utime.ticks_diff(utime.ticks_ms(), seconde) >= 1000:

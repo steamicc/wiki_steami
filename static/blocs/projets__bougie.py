@@ -1,13 +1,13 @@
 from steami import Screen
+from steami import Buttons
 from steami import Microphone
 import random
-from steami import Buttons
 import utime
 
 steami_screen = Screen()
 steami_screen.begin()
-steami_microphone = Microphone()
 steami_buttons = Buttons()
+steami_microphone = Microphone()
 
 def dessiner(allumee, pointe):
     steami_screen.clear()
@@ -24,6 +24,7 @@ souffle = 0
 print('Souffler pour éteindre')
 
 while True:
+    appui = steami_buttons.was_pressed('A')
     if allumee:
         if steami_microphone.is_loud(75):
             souffle = souffle + 1
@@ -35,7 +36,7 @@ while True:
             allumee = False
             print('Éteinte')
             dessiner(allumee, 0)
-    elif steami_buttons.was_pressed('A'):
+    elif appui:
         allumee = True
         souffle = 0
         print('Allumée')
