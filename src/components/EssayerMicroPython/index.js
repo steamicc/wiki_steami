@@ -6,7 +6,8 @@
 // Inséré par le plugin remark des blocs exécutables (enregistré dans
 // src/theme/MDXComponents.js, sans import dans les pages) :
 // <EssayerMicroPython id="…" code="…" fichiers='[{"nom":"pins.py","contenu":"…"}]'
-//   confirmation="…" exemple="<page>/<exemple>" dependances='["jacdac"]' />
+//   confirmation="…" exemple="<page>/<exemple>" dependances='["jacdac"]'
+//   simulation='{"consigne":"…","lecture":{…}}' />
 import React, { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import Link from '@docusaurus/Link';
@@ -60,6 +61,7 @@ import {
 } from '@steamicc/board-connection/deroulement';
 import { commander, etatSaisie } from './commande.mjs';
 import Saisie from './Saisie';
+import useSimuler, { fermerSimulation } from '../Simuler';
 import communs from '../EssayerExemple/styles.module.css';
 import styles from './styles.module.css';
 
@@ -218,6 +220,7 @@ function Controles({
   vittascience,
   exemple,
   projet,
+  simulation,
   children,
 }) {
   const etatCarte = useSyncExternalStore(
@@ -279,6 +282,8 @@ function Controles({
   }, [installation]);
 
   function lancer() {
+    // Un seul programme à la fois : la carte simulée laisse la place à la vraie.
+    fermerSimulation();
     focaliserApres();
     void essayer(
       { id, code, fichiers, confirmation, dependances },
@@ -315,6 +320,17 @@ function Controles({
   // traduireMessageCarte).
   const erreurCarte = erreurCarteAffichee(etatCarte, etat, id);
   const encart = etat.encart?.donnees.id === id ? etat.encart : null;
+  // Le simulateur recharge la page, ce qui couperait la carte.
+  const simuler = useSimuler({
+    ...{ id, code, fichiers, simulation, occupee },
+    connectee: etatCarte.connectee,
+    blocage() {
+      if (estOccupee(session.etat) || controlesOccupes(carte.etat, relaisPile.etat)) {
+        return 'occupee';
+      }
+      return carte.etat.connectee ? 'carte' : null;
+    },
+  });
   const etapesDaplink = actif && etat.daplink;
 
   useLayoutEffect(() => {
@@ -340,8 +356,9 @@ function Controles({
 
   return (
     <>
-      <div className={communs.barreCommandes}>
+      <div className={`${communs.barreCommandes} ${simuler.ouverte ? styles.barreLibre : ''}`}>
         <div className={communs.boutons}>
+          {simuler.bouton}
           <button
             ref={essayerRef}
             type="button"
@@ -421,6 +438,7 @@ function Controles({
           )}
         </div>
       </div>
+      {simuler.panneau}
       <BlocCode>{children}</BlocCode>
       {montrerConsole && (
         <Console
@@ -450,16 +468,23 @@ function Controles({
   );
 }
 
-function Secours({ code, fichiers, vittascience, exemple, projet, children }) {
+// simulation : seulement une fois la page prête. Le rendu serveur (repli de BrowserOnly) n'a pas de
+// bouton « Simuler », qui n'y ferait rien.
+function Secours({ id, code, fichiers, vittascience, exemple, projet, simulation, children }) {
+  const simuler = useSimuler({ id, code, fichiers, simulation });
   return (
     <>
       <div className={communs.controles} data-pagefind-ignore>
-        <OuvrirEditeur exemple={exemple} projet={projet} />
-        {vittascience && (
-          <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
-        )}
+        <div className={simuler.bouton ? communs.boutons : styles.lignes}>
+          {simuler.bouton}
+          <OuvrirEditeur exemple={exemple} projet={projet} />
+          {vittascience && (
+            <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+          )}
+        </div>
         <SansWebUSB />
       </div>
+      {simuler.panneau}
       <BlocCode>{children}</BlocCode>
     </>
   );
@@ -469,11 +494,13 @@ function ControlesOuRenvoi(props) {
   if (etatWebUSB(navigator, window.top === window.self) !== 'ok') {
     return (
       <Secours
+        id={props.id}
         code={props.code}
         fichiers={props.fichiers}
         vittascience={props.vittascience}
         exemple={props.exemple}
         projet={props.projet}
+        simulation={props.simulation}
       >
         {props.children}
       </Secours>
@@ -493,6 +520,8 @@ function ControlesOuRenvoi(props) {
 // dependances : JSON des noms des bibliothèques à installer sur la carte avant le
 // programme (facultatif, voir plugins/bibliotheques.js) ; l'interface de
 // Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;
+// simulation : JSON { consigne, lecture } d'un bloc marqué `simuler`, pour le bouton « Simuler »
+// (facultatif, voir ../Simuler) ;
 // children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
   id,
@@ -503,6 +532,7 @@ export default function EssayerMicroPython({
   vittascience: lienVoulu = true,
   exemple,
   projet,
+  simulation,
   children,
 }) {
   const urls = {
@@ -532,10 +562,14 @@ export default function EssayerMicroPython({
   const bibliotheques = dependancesPour(noms, index, baseBibliotheques);
   const vittascience = noms.length === 0 && lienVoulu;
   return (
-    <div className={children ? communs.exempleAvecCode : communs.essayer}>
+    <div
+      className={children ? communs.exempleAvecCode : communs.essayer}
+      data-simuler={simulation ? id : undefined}
+    >
       <BrowserOnly
         fallback={
           <Secours
+            id={id}
             code={code}
             fichiers={liste}
             vittascience={vittascience}
@@ -556,6 +590,7 @@ export default function EssayerMicroPython({
             vittascience={vittascience}
             exemple={exemple || undefined}
             projet={projet}
+            simulation={simulation}
             urls={urls}
           >
             {children}

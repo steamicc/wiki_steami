@@ -28,6 +28,7 @@ function entete(fichier) {
   const lire = (cle) =>
     tete.match(new RegExp(`^${cle}:\\s*(.*)$`, 'm'))?.[1].replace(/^(['"])(.*)\1$/, '$2');
   return {
+    cachee: lire('unlisted') === 'true',
     nom: lire('sidebar_label') || lire('title'),
     position: Number(lire('sidebar_position')),
   };
@@ -42,6 +43,7 @@ function menu(dossier) {
       const fichier = path.join(dossier, e.name, e.isDirectory() ? 'index.md' : '');
       return { cle: e.name.replace(/\.md$/, ''), ...entete(fichier.replace(/\/$/, '')) };
     })
+    .filter((e) => !e.cachee)
     .sort((a, b) => a.position - b.position);
 }
 

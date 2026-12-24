@@ -36,6 +36,13 @@
  *   ```python run files=.external/a.py,.external/b/c.py
  *                                               → fichiers déposés avant le lancement
  *
+ *   ```python file=… simuler consigne="Tenir A."  → bouton « Simuler » : le programme dans la carte
+ *                                               simulée, avec cette consigne (src/components/Simuler).
+ *                                               Attribut simulation= : la consigne, et ce dont le
+ *                                               programme se sert, lu par l'outil de l'archive
+ *                                               épinglée dans demo.json (scripts/fetch-demo.sh).
+ *                                               Demande un scénario dans e2e/scenarios.mjs
+ *
  * id du composant : `<chemin de la page sous docs/>#<rang du bloc de code dans
  * la page, à partir de 1>`.
  *
@@ -43,6 +50,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file');
 const { encoderProjet } = require('./projet-editeur');
 const { BIBLIOTHEQUES, dependancesDeclarees, PILOTES_V1AB } = require('./bibliotheques');
@@ -58,6 +66,8 @@ const EXEMPLE_LIB = /^\.external\/micropython-steami-lib\/lib\/[^/]+\/examples\/
  */
 const SEUIL_RAM_OCTETS = 24576;
 const BLOC_RAM = 512;
+
+const OUTIL_LECTURE = '.external/steami-demo/outils/lecture.mjs';
 
 // Identifiant d'un exemple du sample (`<page>/<exemple>`), tel que l'éditeur en
 // ligne le connaît : minuscules, chiffres et tirets.
@@ -81,13 +91,23 @@ const JETON = /([A-Za-z_][\w-]*)=(?:"([^"]*)"|'([^']*)'|(\S+))|\S+/g;
 
 /** Lit les marques du plugin dans le meta d'un bloc ; `reste` : les autres jetons. */
 function lireMeta(meta) {
-  const resultat = { run: false, norun: false, confirm: undefined, files: undefined, reste: [] };
+  const resultat = {
+    run: false,
+    norun: false,
+    simuler: false,
+    confirm: undefined,
+    consigne: undefined,
+    files: undefined,
+    reste: [],
+  };
   for (const m of (meta || '').matchAll(JETON)) {
     const [jeton, cle] = m;
     const valeur = m[2] ?? m[3] ?? m[4];
     if (jeton === 'run') resultat.run = true;
     else if (jeton === 'norun') resultat.norun = true;
+    else if (jeton === 'simuler') resultat.simuler = true;
     else if (cle === 'confirm') resultat.confirm = valeur;
+    else if (cle === 'consigne') resultat.consigne = valeur.trim();
     else if (cle === 'files') resultat.files = valeur.split(',').filter(Boolean);
     else resultat.reste.push(jeton);
   }
@@ -295,6 +315,23 @@ function texteTitre(noeud) {
     .trim();
 }
 
+const pourSimuler = (meta) => meta.simuler || meta.consigne !== undefined;
+
+/** Un bloc du sous-arbre porte `simuler` ou sa consigne. */
+function aSimuler(noeud) {
+  if (noeud.type === 'code') return noeud.lang === 'python' && pourSimuler(lireMeta(noeud.meta));
+  return (noeud.children ?? []).some(aSimuler);
+}
+
+/** Outil qui lit un programme, dans l'archive de la carte simulée : lireProgramme(fichiers). */
+async function chargerLecture(racine) {
+  const outil = path.join(racine, OUTIL_LECTURE);
+  if (!fs.existsSync(outil)) {
+    throw new Error(`[${NOM}] ${OUTIL_LECTURE} introuvable. Lancer "npm run prebuild".`);
+  }
+  return (await import(pathToFileURL(outil).href)).lireProgramme;
+}
+
 function attribut(name, value) {
   return { type: 'mdxJsxAttribute', name, value };
 }
@@ -306,6 +343,7 @@ function remarkMicropythonRun() {
     let rang = 0;
     let nonGeles;
     let section = '';
+    let lireProgramme;
 
     const traiter = (noeud) => {
       rang += 1;
@@ -322,6 +360,15 @@ function remarkMicropythonRun() {
           `[${NOM}] files= est interdit sur un programme du sample (${source}) : ` +
             'les autres .py de son dossier sont joints automatiquement.',
         );
+      }
+      const refuser = (raison) => {
+        throw new Error(`[${NOM}] ${page}, bloc de code ${rang} : ${raison}`);
+      };
+      if (meta.simuler && !meta.consigne) refuser('`simuler` demande une consigne="…"');
+      if (meta.consigne !== undefined && !meta.simuler) refuser('consigne= va avec `simuler`');
+      if (meta.simuler && meta.norun) refuser('`simuler` et `norun` se contredisent');
+      if (meta.simuler && !meta.run && !programmeSample) {
+        refuser('`simuler` demande aussi `run` sur un bloc qui ne vient pas du sample');
       }
       if (meta.norun) return null;
       if (!meta.run && !programmeSample) {
@@ -360,6 +407,12 @@ function remarkMicropythonRun() {
         attributs.push(attribut('dependances', JSON.stringify(dependances)));
       }
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
+      if (meta.simuler) {
+        const lecture = lireProgramme([{ nom: 'main.py', contenu: noeud.value }, ...fichiers]);
+        attributs.push(
+          attribut('simulation', JSON.stringify({ consigne: meta.consigne, lecture })),
+        );
+      }
       return {
         type: 'mdxJsxFlowElement',
         name: 'EssayerMicroPython',
@@ -384,7 +437,11 @@ function remarkMicropythonRun() {
         }
       }
     };
-    parcourir(tree);
+    if (!aSimuler(tree)) return parcourir(tree);
+    return chargerLecture(racine).then((outil) => {
+      lireProgramme = outil;
+      parcourir(tree);
+    });
   };
 }
 

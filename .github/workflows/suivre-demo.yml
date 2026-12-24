@@ -1,0 +1,399 @@
+# =====================================================================
+# suivre-demo.yml : suit la carte simulée du bouton « Simuler », une page
+# construite par l'éditeur en ligne (steamicc/micropython-steami-editor) et
+# livrée dans l'archive steami-demo-<version>.zip de ses releases
+# editor-v<version>. Elle est épinglée dans demo.json (version + sha256), que
+# lit scripts/fetch-demo.sh au prebuild.
+#
+# Une fois par jour et à la demande, le workflow lit la liste des releases :
+# pas /releases/latest, car le dépôt publie aussi board-connection-v*, et une
+# release de l'éditeur peut sortir sans l'archive. Il prend la plus récente
+# qui la porte. Si elle est plus récente que la version épinglée et si son
+# SHA256SUMS (dans l'archive, sans version ni date) diffère de celui de la
+# version épinglée, il met à jour demo.json et ouvre la PR
+# `chore/demo-<version>` (points remplacés par des tirets). La plupart des
+# releases de l'éditeur ne changent pas la carte simulée : pas de PR.
+#
+# Le check `build` essaie chaque démo du wiki dans un navigateur (e2e/) : il
+# garde la fusion automatique.
+#
+# Le run échoue, pour qu'on le voie, si l'éditeur publie depuis plus de trois
+# jours sans archive : le wiki resterait sur une ancienne version. La PR
+# éventuelle est traitée d'abord.
+#
+# La PR d'un passage précédent pour la même version est réutilisée. Si elle
+# est en conflit avec main et que sa branche ne porte que des commits du
+# robot, la branche est refaite depuis main, poussée avec un bail sur
+# l'ancienne tête, et un commentaire le signale sur la PR ; avec un commit
+# ajouté à la main, un avertissement demande de résoudre le conflit à la
+# main. Les PR `chore/demo-*` plus anciennes encore ouvertes, ouvertes par
+# l'App dans ce dépôt, sont fermées avec le commentaire « Superseded by #n. ».
+# Leur branche est supprimée, sauf si elle porte un commit ajouté à la main.
+# Rien d'autre n'est fermé.
+#
+# Fusion automatique (squash) : par la garde commune
+# .github/scripts/garde-fusion-auto.sh, comme les autres robots suivre-*
+# (voir suivre-easyflash.yml : contrôles, rebase et permission Workflows).
+#
+# Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET ; App installée sur
+# steamicc/wiki_steami (Contents, Pull requests, Actions et Workflows en
+# écriture) ; « Allow auto-merge » coché ; ruleset sur main exigeant le check
+# « build ».
+#
+# Pour retirer le simulateur, supprimer ce workflow : README, « Retirer
+# l'isolation ». Neutralisé dans les forks.
+# =====================================================================
+name: suivre-demo
+
+on:
+  schedule:
+    - cron: '53 6 * * *'
+  workflow_dispatch:
+
+# GITHUB_TOKEN ne sert pas : tout passe par le jeton de la GitHub App.
+permissions:
+  contents: read
+
+# Une seule exécution à la fois : deux lancements simultanés créeraient la même branche.
+concurrency:
+  group: suivre-demo
+  cancel-in-progress: false
+
+jobs:
+  suivre:
+    name: nouvelle carte simulée ?
+    # Ne pas tourner dans les forks.
+    if: github.repository == 'steamicc/wiki_steami'
+    runs-on: ubuntu-latest
+    steps:
+      # Pas de repli sur GITHUB_TOKEN : ses PR attendent une approbation du CI.
+      - name: Vérifie les secrets de la GitHub App
+        env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_SECRET: ${{ secrets.RELEASE_APP_SECRET }}
+        run: |
+          set -euo pipefail
+          manquants=()
+          [ -n "$APP_ID" ] || manquants+=(RELEASE_APP_ID)
+          [ -n "$APP_SECRET" ] || manquants+=(RELEASE_APP_SECRET)
+          if [ "${#manquants[@]}" -gt 0 ]; then
+            echo "::error::Secret(s) manquant(s) : ${manquants[*]}. Ajouter dans ce dépôt (Settings > Secrets and variables > Actions) les secrets RELEASE_APP_ID et RELEASE_APP_SECRET de la GitHub App de l'organisation (ceux de steamicc/arduino-steami-lib), et installer l'App sur steamicc/wiki_steami."
+            exit 1
+          fi
+
+      - name: Crée le jeton de la GitHub App
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          # Jeton limité à ce dépôt.
+          owner: ${{ github.repository_owner }}
+          repositories: wiki_steami
+          permission-contents: write
+          permission-pull-requests: write
+          # Workflows : la garde rebase une PR en retard sur main dont un check
+          # exigé est rouge (gh pr update-branch --rebase) ; si main a reçu des
+          # changements de .github/workflows/, GitHub refuse ce push sans cette
+          # permission.
+          permission-workflows: write
+          # La garde de fusion automatique relance une fois un check exigé rouge.
+          permission-actions: write
+
+      - name: Explique l'échec du jeton
+        if: failure() && steps.app.outcome == 'failure'
+        run: |
+          echo "::error::Impossible de créer le jeton de la GitHub App : vérifier que l'App est installée sur steamicc/wiki_steami avec les droits Contents, Pull requests et Actions en écriture, et que RELEASE_APP_ID et RELEASE_APP_SECRET sont ceux de cette App."
+          exit 1
+
+      # Le jeton de l'App reste dans .git/config : git ls-remote et git push s'en servent.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+      - name: Compare la dernière archive à la version épinglée
+        id: comparaison
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          actuel=$(jq -r .version demo.json)
+          if ! [[ "$actuel" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::demo.json : version « $actuel » invalide, le format attendu est X.Y.Z"
+            exit 1
+          fi
+          # Releases de l'éditeur, publiées, de la plus récente à la plus ancienne
+          # (ordre numérique : 0.100.0 après 0.99.0), avec leur archive ou null.
+          editeur=$(gh api --paginate "repos/steamicc/micropython-steami-editor/releases?per_page=100" \
+            | jq -s 'add
+              | map(select((.draft or .prerelease | not)
+                  and (.tag_name | test("^editor-v[0-9]+\\.[0-9]+\\.[0-9]+$")))
+                  | (.tag_name | ltrimstr("editor-v")) as $v
+                  | {version: $v, cle: ($v | split(".") | map(tonumber)), date: .published_at,
+                     archive: (first(.assets[] | select(.name == "steami-demo-\($v).zip")) // null)})
+              | sort_by(.cle) | reverse')
+          # Première release sortie sans archive depuis la dernière qui en a une.
+          sans=$(jq -c '(map(.archive != null) | index(true)) as $i
+            | (if $i == null then . else .[:$i] end) | last // empty' <<<"$editeur")
+          if [ -n "$sans" ] && jq -e '(now - (.date | fromdateiso8601)) > 3 * 86400' <<<"$sans" >/dev/null; then
+            echo "sans_archive=$(jq -r .version <<<"$sans")" >> "$GITHUB_OUTPUT"
+          fi
+          derniere=$(jq -r 'first(.[] | select(.archive != null)) | .version' <<<"$editeur")
+          if [ -z "$derniere" ]; then
+            echo "::notice::Aucune release de l'éditeur ne porte l'archive de la carte simulée."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Version épinglée : $actuel ; dernière archive : $derniere"
+          if ! jq -en --arg a "$actuel" --arg d "$derniere" \
+            '[$a, $d] | map(split(".") | map(tonumber)) | .[1] > .[0]' >/dev/null; then
+            echo "La version épinglée est à jour."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          telecharger() { # <version>
+            curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$RUNNER_TEMP/demo-$1.zip" \
+              "https://github.com/steamicc/micropython-steami-editor/releases/download/editor-v$1/steami-demo-$1.zip"
+          }
+          telecharger "$derniere"
+          sha=$(sha256sum "$RUNNER_TEMP/demo-$derniere.zip" | cut -d' ' -f1)
+          # Si GitHub publie une empreinte pour l'archive, elle doit correspondre au fichier reçu.
+          empreinte=$(jq -r --arg v "$derniere" \
+            'first(.[] | select(.version == $v)) | .archive.digest // ""' <<<"$editeur")
+          if [ -n "$empreinte" ] && [ "$empreinte" != "sha256:$sha" ]; then
+            echo "::error::sha256 différent de l'empreinte publiée par GitHub ($empreinte)"
+            exit 1
+          fi
+          # Contenu comparé par SHA256SUMS : le sha256 d'un zip peut changer sans lui.
+          # Une version épinglée sans archive en ligne (0.0.0, provisoire) est à remplacer.
+          if jq -e --arg v "$actuel" 'any(.[]; .version == $v and .archive != null)' <<<"$editeur" >/dev/null; then
+            telecharger "$actuel"
+            contenu=$(unzip -p "$RUNNER_TEMP/demo-$derniere.zip" SHA256SUMS)
+            epingle=$(unzip -p "$RUNNER_TEMP/demo-$actuel.zip" SHA256SUMS)
+            if [ "$contenu" = "$epingle" ]; then
+              echo "La carte simulée de $derniere est la même que celle de $actuel : rien à faire."
+              echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          # Points remplacés par des tirets : .validate-branch-namerc.js refuse les points
+          # après chore/, et le hook pre-commit bloquerait les commits faits sur la branche.
+          branche="chore/demo-${derniere//./-}"
+          # --head filtre sur le seul nom de branche : il trouve aussi les PR venues
+          # d'un fork avec une branche du même nom. On ne garde que les PR dont la
+          # branche est dans ce dépôt (isCrossRepository faux).
+          prs=$(gh pr list --state all --head "$branche" --limit 100 \
+            --json number,state,isCrossRepository,author \
+            --jq '[.[] | select(.isCrossRepository | not)]')
+          # PR déjà ouverte pour cette release : on la réutilise, seulement si c'est
+          # le robot qui l'a ouverte (gh écrit app/<slug>).
+          ouverte=$(jq -c 'first(.[] | select(.state == "OPEN")) // empty' <<<"$prs")
+          if [ -n "$ouverte" ]; then
+            pr=$(jq -r .number <<<"$ouverte")
+            auteur=$(jq -r .author.login <<<"$ouverte")
+            if [ "$auteur" != "app/$APP_SLUG" ] && [ "$auteur" != "${APP_SLUG}[bot]" ]; then
+              echo "::warning::La PR #$pr ($branche) a été ouverte par $auteur, pas par le robot : rien à faire."
+              echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "La PR #$pr est déjà ouverte pour $branche."
+            # PR en conflit avec main (un autre épinglage y a été fusionné
+            # entre-temps) : elle ne fusionnerait jamais. GitHub calcule
+            # « mergeable » en différé (UNKNOWN juste après un changement de
+            # main) : quelques relectures.
+            for _ in 1 2 3 4 5 6; do
+              vue=$(gh pr view "$pr" --json mergeable,headRefOid)
+              mergeable=$(jq -r .mergeable <<<"$vue")
+              if [ "$mergeable" != "UNKNOWN" ]; then
+                break
+              fi
+              sleep 5
+            done
+            reconstruire=false
+            if [ "$mergeable" = "CONFLICTING" ]; then
+              # Seule une branche faite des seuls commits du robot est refaite :
+              # un commit ajouté à la main serait perdu.
+              etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr/commits" --paginate \
+                | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+              if [ -n "$etrangers" ]; then
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main et porte des commits qui ne sont pas du robot : résoudre le conflit à la main."
+              else
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main : sa branche est reconstruite depuis main."
+                reconstruire=true
+              fi
+            fi
+            if [ "$reconstruire" = "true" ]; then
+              tete=$(jq -r .headRefOid <<<"$vue")
+              {
+                echo "nouvelle=true"
+                echo "pousser=true"
+                echo "ouvrir=false"
+                echo "reconstruire=true"
+                echo "tete=$tete"
+                echo "pr=$pr"
+                echo "actuel=$actuel"
+                echo "derniere=$derniere"
+                echo "sha=$sha"
+                echo "branche=$branche"
+              } >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Vérification de sa fusion automatique."
+            {
+              echo "nouvelle=true"
+              echo "pousser=false"
+              echo "ouvrir=false"
+              echo "pr=$pr"
+              echo "branche=$branche"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # PR fermée ou fusionnée : on ne recommence pas.
+          if [ "$(jq length <<<"$prs")" -gt 0 ]; then
+            echo "Une PR fermée ou fusionnée existe déjà pour $branche : rien à faire."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Branche sans PR : une exécution précédente a poussé la branche, puis
+          # l'ouverture de la PR a échoué. On garde la branche et on ouvre la PR.
+          pousser=true
+          if git ls-remote --exit-code --heads origin "$branche" >/dev/null 2>&1; then
+            echo "::warning::La branche $branche existe sans PR : ouverture de la PR sur cette branche."
+            pousser=false
+          fi
+          {
+            echo "nouvelle=true"
+            echo "pousser=$pousser"
+            echo "ouvrir=true"
+            echo "actuel=$actuel"
+            echo "derniere=$derniere"
+            echo "sha=$sha"
+            echo "branche=$branche"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Crée la branche et épingle la nouvelle archive
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          SHA: ${{ steps.comparaison.outputs.sha }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # PR en conflit : branche refaite depuis main, poussée avec un bail sur TETE.
+          RECONSTRUIRE: ${{ steps.comparaison.outputs.reconstruire }}
+          TETE: ${{ steps.comparaison.outputs.tete }}
+        run: |
+          set -euo pipefail
+          # Même forme que le fichier actuel (indentation 2, saut de ligne final) : Prettier l'accepte.
+          jq -n --arg v "$DERNIERE" --arg s "$SHA" '{version: $v, sha256: $s}' > demo.json
+          # Commit au nom du compte robot de l'App (<slug>[bot]).
+          bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add demo.json
+          git commit -m "chore(configs): carte simulée de l'éditeur $DERNIERE"
+          if [ "$RECONSTRUIRE" = "true" ]; then
+            # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
+            git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"
+          else
+            git push origin "$BRANCHE"
+          fi
+
+      - name: Ouvre la PR
+        id: ouverture
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.ouvrir == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          ACTUEL: ${{ steps.comparaison.outputs.actuel }}
+          DERNIERE: ${{ steps.comparaison.outputs.derniere }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          corps="$RUNNER_TEMP/corps.md"
+          cat > "$corps" <<EOT
+          La carte simulée du bouton « Simuler » a changé dans l'éditeur en ligne : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
+          https://github.com/steamicc/micropython-steami-editor/releases/tag/editor-v$DERNIERE
+
+          Cette PR change seulement \`demo.json\` : la version et le sha256 de l'archive \`steami-demo-$DERNIERE.zip\`, calculé sur le fichier de la release.
+
+          Le check \`build\` télécharge l'archive, puis essaie chaque démo du wiki dans Chromium (\`e2e/\`). S'il échoue sur une démo, voir « Simuler un programme » dans \`CONTRIBUTING.md\`.
+
+          La fusion automatique (squash) est activée : la PR est fusionnée dès que le check \`build\` est vert. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant.
+          EOT
+          url=$(gh pr create --base main --head "$BRANCHE" \
+            --title "chore(configs): carte simulée de l'éditeur $DERNIERE" \
+            --body-file "$corps")
+          echo "PR ouverte : $url"
+          echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      # PR en conflit reconstruite depuis main : un commentaire le dit sur la PR.
+      - name: Signale la reconstruction de la branche
+        if: steps.comparaison.outputs.reconstruire == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.comparaison.outputs.pr }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR" --body "Branche reconstruite depuis main par le robot : la PR était en conflit avec main (un autre épinglage y a été fusionné entre-temps)."
+
+      # Une PR d'une release plus ancienne épinglerait une version dépassée et
+      # entrerait en conflit avec celle-ci. Seules les PR de l'App, dans ce dépôt,
+      # et dont la branche est chore/demo-*, sont fermées.
+      - name: Ferme les PR des releases dépassées
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$PR" =~ ^[0-9]+$ ]]; then
+            echo "::error::Numéro de PR introuvable (« $PR »)"
+            exit 1
+          fi
+          # Pas de --author (index de recherche en retard) : filtre sur l'auteur en jq.
+          anciennes=$(gh pr list --state open --limit 200 \
+            --json number,headRefName,isCrossRepository,author \
+            | jq -r --arg branche "$BRANCHE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
+              '.[] | select((.isCrossRepository | not)
+                and (.headRefName | startswith("chore/demo-"))
+                and .headRefName != $branche
+                and (.author.login == $a1 or .author.login == $a2)) | .number')
+          for n in $anciennes; do
+            etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --paginate \
+              | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+            if [ -z "$etrangers" ]; then
+              echo "Fermeture de la PR #$n (release dépassée)."
+              gh pr close "$n" --delete-branch --comment "Superseded by #$PR."
+            else
+              echo "::warning::Fermeture de la PR #$n (release dépassée) : sa branche porte des commits ajoutés à la main, elle est gardée."
+              gh pr close "$n" --comment "Superseded by #$PR. The branch is kept: it has commits not made by the robot."
+            fi
+          done
+
+      # Garde commune .github/scripts/garde-fusion-auto.sh (copiée à l'identique
+      # dans chaque dépôt steamicc qui a un robot) : PR ouverte par le robot dans
+      # ce dépôt, check « build » exigé sur sa branche par défaut sans contournement
+      # possible, ni brouillon ni étiquette « garder-ouverte », puis fusion
+      # automatique (squash). Si elle est déjà activée et qu'un check exigé est
+      # rouge, la garde rebase la branche si elle est en retard sur main, sinon
+      # elle relance le check une fois, puis fait échouer le run du robot.
+      - name: Active la fusion automatique
+        if: steps.comparaison.outputs.nouvelle == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+        run: bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build
+
+      # À la fin : une PR à ouvrir l'est quand même.
+      - name: Signale des releases sans archive
+        if: ${{ !cancelled() && steps.comparaison.outputs.sans_archive != '' }}
+        env:
+          SANS_ARCHIVE: ${{ steps.comparaison.outputs.sans_archive }}
+        run: |
+          echo "::error::Depuis editor-v$SANS_ARCHIVE, sortie il y a plus de trois jours, les releases de l'éditeur ne portent plus steami-demo-<version>.zip : voir la tâche « demo » de release.yml dans steamicc/micropython-steami-editor."
+          exit 1

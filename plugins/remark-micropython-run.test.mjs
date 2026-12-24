@@ -510,3 +510,79 @@ test('placeSurRam : blocs de 512 octets par fichier, taille en UTF-8', () => {
   assert.equal(placeSurRam('é'.repeat(257), []), 1024);
   assert.equal(SEUIL_RAM_OCTETS, 24576);
 });
+
+// Bouton « Simuler » : l'outil de lecture de l'archive de la carte simulée, remplacé ici par un
+// module qui rend les noms des fichiers reçus.
+const OUTIL = '.external/steami-demo/outils/lecture.mjs';
+function racineSimuler({ outil = true } = {}) {
+  const racine = racineBus({
+    'main.py': '"""Docstring."""\n\nimport aide\n',
+    'aide.py': 'X = 1\n',
+    'main-vittascience.py': 'print(2)\n',
+  });
+  if (outil) {
+    fs.mkdirSync(path.join(racine, path.dirname(OUTIL)), { recursive: true });
+    fs.writeFileSync(
+      path.join(racine, OUTIL),
+      'export const lireProgramme = (f) => ({ capteurs: f.map((x) => `${x.nom}:${x.contenu}`) });\n',
+    );
+  }
+  return racine;
+}
+async function transformerSimuler(racine, meta, bloc) {
+  const { tree, file } = bloc
+    ? page(racine, { lang: 'python', meta, value: bloc })
+    : pageSample(racine, 'activites/bus', meta);
+  remarkCodeFile()(tree, file);
+  await remarkMicropythonRun()(tree, file);
+  return tree.children;
+}
+
+test('simuler : la consigne et ce dont le programme se sert, sans la variante Vittascience', async () => {
+  const enfants = await transformerSimuler(
+    racineSimuler(),
+    'simuler consigne="Tenir A, puis relâcher. Perdu ? MENU."',
+  );
+  assert.equal(enfants[0].meta, undefined);
+  assert.deepEqual(JSON.parse(attributs(enfants[1]).simulation), {
+    consigne: 'Tenir A, puis relâcher. Perdu ? MENU.',
+    lecture: { capteurs: ['main.py:import aide', 'aide.py:X = 1\n'] },
+  });
+});
+
+test('simuler : aussi sur un bloc écrit dans la page, et dans une citation', async () => {
+  const racine = racineSimuler();
+  const [, composant] = await transformerSimuler(
+    racine,
+    'run simuler consigne="Voir."',
+    'print(1)',
+  );
+  assert.deepEqual(JSON.parse(attributs(composant).simulation).lecture, {
+    capteurs: ['main.py:print(1)'],
+  });
+  const { tree, file } = page(racine, { lang: 'python', meta: 'run simuler consigne="Voir."' });
+  const citation = { type: 'blockquote', children: [{ ...tree.children[0], value: 'print(1)' }] };
+  await remarkMicropythonRun()({ type: 'root', children: [citation] }, file);
+  assert.ok('simulation' in attributs(citation.children[1]));
+});
+
+test('sans simuler : pas d’attribut, et l’outil de lecture n’est pas demandé', async () => {
+  const enfants = await transformerSimuler(racineSimuler({ outil: false }), '');
+  assert.equal('simulation' in attributs(enfants[1]), false);
+});
+
+test('simuler : refusé sans consigne, sans bouton, ou sans l’archive', async () => {
+  const racine = racineSimuler();
+  const refuse = (meta, motif, bloc) =>
+    assert.rejects(async () => transformerSimuler(racine, meta, bloc), motif);
+  await refuse('simuler', /software\/essai\.md.*consigne/s);
+  await refuse('simuler consigne=" "', /consigne/);
+  await refuse('consigne="Voir."', /simuler/);
+  await refuse('norun simuler consigne="Voir."', /norun/);
+  await refuse('simuler consigne="Voir."', /`run`/, 'print(1)');
+  await assert.rejects(
+    async () =>
+      transformerSimuler(racineSimuler({ outil: false }), 'simuler consigne="Voir."', undefined),
+    /npm run prebuild/,
+  );
+});

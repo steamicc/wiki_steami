@@ -30,6 +30,7 @@ Les hooks Git (husky) sont installés automatiquement via `npm ci`.
 | `npm run lint:md:fix`     | Corriger automatiquement le Markdown sous `docs/`                        |
 | `npm run lint:js`         | Vérifier le JavaScript (ESLint)                                          |
 | `npm run lint:js:fix`     | Corriger automatiquement le JavaScript                                   |
+| `npm run test:simuler`    | Essayer les programmes à simuler, après un build                         |
 | `npm run lint:links`      | Vérifier les liens externes (Docker requis)                              |
 | `npm run lint:file-sizes` | Vérifier la taille des fichiers ajoutés ou modifiés depuis `origin/main` |
 | `npm run optimize:image`  | Réduire le poids d'une image, format et nom conservés                    |
@@ -170,6 +171,30 @@ Ce bloc :
 - est refusé au-delà de 24 ko sur `/ram` (programme et annexes, en blocs de 512 octets), sauf avec `norun` : la démo à menus (`activites/demo`) porte `norun`, et la page explique qu'il faut copier ses fichiers sur la carte avec `mpremote`.
 
 La balise `LienSample`, avec l'attribut `id` de la forme `<page>/<exemple>`, disponible dans toutes les pages sans import, fait un lien vers le dossier du programme, à la version du dépôt suivie par le wiki, pour montrer les fichiers annexes. Son texte par défaut est le chemin `examples/<page>/<exemple>` ; un texte entre les deux balises le remplace. `confirm="…"` s'ajoute aux marques du bloc quand le programme modifie la carte de façon durable, comme pour les exemples de la bibliothèque.
+
+## Simuler un programme
+
+Le mot `simuler` et une consigne, sur un bloc qui a déjà le bouton **Essayer sur la carte**, ajoutent le bouton **Simuler** : le programme tourne dans une carte simulée, au-dessus du code.
+
+````markdown
+```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py simuler consigne="Garder le doigt sur A (LED rouge) ou sur B (LED bleue), puis relâcher."
+
+```
+````
+
+- La **consigne** dit quoi faire et ce qu'on doit voir, en une ou deux phrases, avec les mots de la carte (A, B, MENU, Température). Elle est obligatoire.
+- Un programme écrit dans la page porte aussi `run`. `norun` et `simuler` ne vont pas ensemble.
+- Chaque bloc a un **scénario** dans `e2e/scenarios.mjs` : l'action du lecteur et l'effet attendu. Sans scénario, le contrôle échoue.
+
+Essayer avant de proposer la modification, dans la page et avec le contrôle de la CI (au premier usage : `npx playwright install chromium`) :
+
+```bash
+npm run build
+npm run test:simuler   # NAVIGATEUR=firefox ou webkit pour les autres
+npm run serve
+```
+
+**Si une démo bloque une PR**, par exemple celle d'un robot qui met à jour les programmes ou le simulateur : le journal nomme la page et le programme. Retirer le mot `simuler` et la consigne du bloc débloque la PR ; le programme et ses autres boutons restent. Remettre le mot une fois la démo réparée. Un scénario devenu inutile n'est qu'un avertissement.
 
 ## Taille des fichiers
 

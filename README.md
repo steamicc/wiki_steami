@@ -67,6 +67,21 @@ Les fichiers statiques sont générés dans `build/`.
 
 Le site est déployé automatiquement sur **GitHub Pages** à chaque push sur `main` via le workflow [deploy.yml](.github/workflows/deploy.yml).
 
+## Simulateur
+
+Le bouton **Simuler** de certains programmes MicroPython les lance dans une carte simulée, sans quitter la page. Cette carte est une page construite par l'[éditeur en ligne](https://github.com/steamicc/micropython-steami-editor), livrée dans l'archive `steami-demo-<version>.zip` de ses releases.
+
+- `demo.json` épingle la version et le sha256 de l'archive ; le robot `suivre-demo.yml` les met à jour.
+- `scripts/fetch-demo.sh` (prebuild) installe la page dans `static/demo/<version>/`, et l'outil qui lit un programme dans `.external/steami-demo/`.
+- `src/components/Simuler` affiche le bouton et le cadre. Marquer un programme : « Simuler un programme » dans [CONTRIBUTING.md](CONTRIBUTING.md).
+- `e2e/` essaie chaque démo dans un navigateur : `npm run build`, puis `npm run test:simuler`. La CI le fait aussi, avant chaque fusion et avant chaque mise en ligne.
+
+Pour essayer en local une version de l'éditeur qui n'est pas publiée, construire l'archive dans son dépôt (`npm run archive:demo -w apps/editor`), puis donner son chemin à chaque commande du wiki qui lance le prebuild. La CI refuse cette variable.
+
+```bash
+DEMO_ARCHIVE=/chemin/vers/steami-demo.zip npm run build
+```
+
 ## Isolation des pages
 
 Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pages ne peut pas envoyer. Un service worker, `static/isolation.js`, les ajoute aux pages, aux cadres et aux workers du wiki. Il ne garde rien en cache. Le premier clic sur **Simuler** l'enregistre (`src/components/Simuler/isolation.mjs`) puis recharge la page une fois. Il reste ensuite dans le navigateur, y compris pour `localhost`, et toutes les pages du wiki sont isolées. Une page isolée n'affiche ni `<object>`, ni contenu d'un autre site (`scripts/contenu-isolable.test.mjs`).
@@ -80,7 +95,7 @@ Le retrait se fait en deux temps. En un seul, les cadres, schémas cliquables co
 1. Dans une même PR :
    - copier `src/components/Simuler/isolation-retrait-1.js` à la place de `static/isolation.js` : les pages ne sont plus isolées, et les cadres passent encore ;
    - retirer le bouton **Simuler** et les mots `simuler` des blocs de code : un clic rechargerait la page sans effet ;
-   - arrêter le robot qui met à jour le simulateur, s'il existe ;
+   - supprimer le robot `.github/workflows/suivre-demo.yml` ;
    - dans `src/components/Simuler/service-worker.test.mjs`, retirer les essais de `isolation.js`.
 2. Quelques semaines plus tard, dans une autre PR, copier `src/components/Simuler/isolation-retrait-2.js` à la place de `static/isolation.js` : il se désinstalle des navigateurs. Laisser ce fichier en ligne pour toujours, car un navigateur peut revenir des mois après.
 
