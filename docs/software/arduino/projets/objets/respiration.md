@@ -28,7 +28,7 @@ Le rythme ne convient pas ? Reprendre sa respiration normale, sans forcer.
 
 ## À l'écran
 
-![Écran rond de la carte : Inspire, écrit dans un disque bleu](/img/software/micropython/projets/respiration.webp)
+<video src="/img/software/micropython/projets/respiration-video.webm" poster="/img/software/micropython/projets/respiration-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le cercle grandit avec le mot Inspire et rapetisse avec le mot Souffle ; le bouton A met en pause"></video>
 
 Un cercle bleu et, au centre, ce qu'il faut faire : « Inspire », « Bloque » ou « Souffle ».
 

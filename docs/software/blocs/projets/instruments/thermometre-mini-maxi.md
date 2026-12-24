@@ -24,7 +24,7 @@ Savoir jusqu'où la température est descendue et montée, même sans avoir rega
 
 ## À l'écran
 
-![Écran rond de la carte : Mini-maxi, 22 C au centre et 15 / 28 en bas](/img/software/blocs/ecrans/mini-maxi.webp)
+<video src="/img/software/blocs/projets/thermometre-mini-maxi-video.webm" poster="/img/software/blocs/projets/thermometre-mini-maxi-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la température descend à 6 °C puis monte à 33 °C ; les deux nombres du bas gardent le minimum et le maximum, puis le bouton A les remet à la température du moment"></video>
 
 Au centre, la température en ce moment. En bas, le minimum et le maximum : `15 / 28` se lit « 15 °C au plus bas, 28 °C au plus haut ».
 

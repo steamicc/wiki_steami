@@ -22,6 +22,8 @@ Vérifier si une table ou une étagère est bien horizontale, comme avec un nive
 
 ## À l'écran
 
+<video src="/img/software/micropython/projets/spirit-level-video.webm" poster="/img/software/micropython/projets/spirit-level-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte s'incline et la bulle part du côté le plus haut ; à plat, elle revient au centre et le fond s'éclaircit"></video>
+
 Une croix, un carré au centre et la bulle. Quand la carte est à plat, le fond passe du noir au gris foncé.
 
 ## Le programme

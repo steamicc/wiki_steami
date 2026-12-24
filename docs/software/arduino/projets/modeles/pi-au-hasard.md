@@ -25,7 +25,7 @@ Trouver la valeur de pi en lançant des points au hasard. Cette idée étonnante
 
 ## À l'écran
 
-![Écran rond de la carte : un carré rempli de points, jaunes dans le disque et bleus dans les coins, et une valeur de pi proche de 3,14](/img/software/micropython/projets/pi-au-hasard.webp)
+<video src="/img/software/micropython/projets/pi-au-hasard-video.webm" poster="/img/software/micropython/projets/pi-au-hasard-video.webp" autoPlay loop muted playsInline width="360" style={{maxWidth: '100%', borderRadius: '50%'}} aria-label="Vidéo de la carte : les points jaunes et bleus remplissent le carré, et la valeur de pi s'approche de 3,14"></video>
 
 Les points **jaunes** sont tombés dans le disque, les **bleus** dans les coins du carré. En haut, la valeur de pi trouvée ; en bas, le nombre de points lancés.
 

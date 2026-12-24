@@ -24,7 +24,7 @@ Garder la carte dans le même sens : la pencher peut suffire à la faire biper.
 
 ## À l'écran
 
-![Écran rond de la carte : une jauge au tiers et 20.2 uT au centre](/img/software/blocs/ecrans/metaux.webp)
+<video src="/img/software/blocs/projets/metal-detector-video.webm" poster="/img/software/blocs/projets/metal-detector-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : un objet en fer s'approche ; la jauge se remplit et la carte sonne, puis tout redescend quand il s'éloigne"></video>
 
 Une jauge et l'écart avec le champ normal, en microteslas (µT), l'unité du champ magnétique.
 

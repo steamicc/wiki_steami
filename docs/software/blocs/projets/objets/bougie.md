@@ -21,7 +21,7 @@ description: 'Le microphone entend le souffle.'
 
 ## À l'écran
 
-![Écran rond de la carte : une bougie grise et sa flamme rouge et jaune](/img/software/blocs/ecrans/bougie.webp)
+<video src="/img/software/blocs/projets/bougie-video.webm" poster="/img/software/blocs/projets/bougie-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la flamme danse, un souffle l'éteint, puis le bouton A la rallume"></video>
 
 La bougie et sa flamme. Une fois éteinte, « A : rallumer ».
 

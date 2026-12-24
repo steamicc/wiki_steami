@@ -21,7 +21,7 @@ Donner le rythme à un musicien, avec un son bien régulier. Le premier temps de
 
 ## À l'écran
 
-![Écran rond de la carte : En marche, 110 bpm et A : arrêt](/img/software/blocs/ecrans/metronome.webp)
+<video src="/img/software/blocs/projets/metronome-video.webm" poster="/img/software/blocs/projets/metronome-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A lance le métronome, la croix change le tempo, puis le bouton A l'arrête"></video>
 
 Le grand nombre est le **tempo**, en battements par minute (bpm).
 

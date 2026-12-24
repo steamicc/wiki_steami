@@ -22,7 +22,7 @@ Dans le simulateur, déplacer les curseurs de température et d'humidité pour v
 
 ## À l'écran
 
-![Écran rond de la carte : CLIMAT, 22 C au centre d'une jauge verte, 50 % 1013 hPa et IDEAL](/img/software/blocs/ecrans/climat.webp)
+<video src="/img/software/blocs/projets/station-env-video.webm" poster="/img/software/blocs/projets/station-env-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la température monte et la jauge passe du vert au rouge avec CHAUD, puis elle descend et l'écran affiche FROID"></video>
 
 Au centre, la température ; en dessous, l'humidité, la pression et l'avis : IDEAL, CHAUD, FROID ou OK. La jauge prend la couleur de l'avis.
 

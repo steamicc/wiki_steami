@@ -28,7 +28,7 @@ Une carte peut aussi exécuter le [programme en MicroPython](/docs/software/micr
 
 ## À l'écran
 
-![Écran rond de la carte : un grand disque jaune, la patate, et A : passer !](/img/software/micropython/projets/patate-chaude.webp)
+<video src="/img/software/micropython/projets/patate-chaude-video.webm" poster="/img/software/micropython/projets/patate-chaude-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : trois cartes côte à côte ; le disque jaune passe de l'une à l'autre avec le bouton A, puis le temps s'arrête et l'écran donne le nom de la carte qui a perdu"></video>
 
 En haut, le nom de sa carte : quatre lettres ou chiffres. Un disque jaune : la patate est ici ! « Ouf... » : elle est chez un autre joueur, dont le nom est écrit en bas.
 

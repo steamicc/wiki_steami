@@ -28,7 +28,7 @@ Deux messages peuvent apparaître :
 
 ## À l'écran
 
-![Écran rond de la carte : Vitesse, 0.08 m/s](/img/software/blocs/ecrans/vitesse.webp)
+<video src="/img/software/blocs/projets/vitesse-video.webm" poster="/img/software/blocs/projets/vitesse-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : une main s'approche trois fois, de plus en plus vite ; la vitesse s'affiche, et la dernière fois l'écran répond Trop vite"></video>
 
 Au centre, la dernière vitesse, en mètres par seconde (m/s). Avant la mesure, le message « Approcher » dit que la carte est prête.
 

@@ -12,6 +12,8 @@ La carte affiche la température, l'humidité, la pression et le cap de la bouss
 
 ## Ce qu'on observe
 
+<video src="/img/software/micropython/projets/weather-station-video.webm" poster="/img/software/micropython/projets/weather-station-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A passe de la température à l'humidité, puis à la courbe de la pression et à la boussole qui tourne"></video>
+
 Quatre pages, en commençant par la première :
 
 - **Température** : `Température` en haut, la température au centre, par exemple `27.0`, et `C` en dessous ;

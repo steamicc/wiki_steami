@@ -25,7 +25,7 @@ Compter ses pas en marchant. La carte sent la petite secousse que donne chaque p
 
 ## À l'écran
 
-![Écran rond de la carte : 3 pas et le début d'un arc jaune](/img/software/micropython/projets/podometre.webp)
+<video src="/img/software/micropython/projets/podometre-video.webm" poster="/img/software/micropython/projets/podometre-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le nombre de pas augmente à chaque secousse, un visage souriant s'affiche à 100 pas, puis le bouton MENU remet le compteur à zéro"></video>
 
 Le grand nombre est celui des pas. L'arc autour de l'écran montre le chemin parcouru vers l'objectif de 100 pas.
 

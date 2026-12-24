@@ -26,7 +26,7 @@ Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/
 
 ## À l'écran
 
-![Écran rond de la carte : un grand disque rouge, Malade, et Malades : 1 sur 1](/img/software/blocs/ecrans/epidemie.webp)
+<video src="/img/software/blocs/projets/epidemie-video.webm" poster="/img/software/blocs/projets/epidemie-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : trois cartes côte à côte ; la première devient rouge, elle rend les deux autres malades, puis toutes guérissent et passent au bleu"></video>
 
 Un grand disque de la couleur de son état : vert, rouge ou bleu. En bas, « Malades : 1 sur 3 » se lit « une carte malade parmi les trois entendues ».
 

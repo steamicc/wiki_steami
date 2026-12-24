@@ -24,7 +24,7 @@ Faire sortir un visage d'un chapeau d'un simple geste de la main. Le secret : un
 
 ## À l'écran
 
-![Écran rond de la carte : un visage jaune souriant sort d'un chapeau gris au ruban rouge](/img/software/micropython/projets/tour-de-magie.webp)
+<video src="/img/software/micropython/projets/tour-de-magie-video.webm" poster="/img/software/micropython/projets/tour-de-magie-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : un aimant s'approche, et un visage jaune sort du chapeau ; l'aimant s'éloigne, et il y rentre"></video>
 
 Un chapeau, puis le visage qui en sort quand l'aimant approche.
 

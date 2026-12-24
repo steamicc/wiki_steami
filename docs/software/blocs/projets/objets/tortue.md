@@ -20,7 +20,7 @@ Dessiner en donnant des ordres très simples, « avance » et « tourne », à u
 
 ## À l'écran
 
-![Écran rond de la carte : une rosace de carrés rouges](/img/software/blocs/ecrans/tortue.webp)
+<video src="/img/software/blocs/projets/tortue-video.webm" poster="/img/software/blocs/projets/tortue-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : un carré, une spirale puis une rosace se dessinent trait après trait ; le bouton A passe au dessin suivant"></video>
 
 Le dessin, tracé trait après trait. La tortue elle-même ne se voit pas.
 

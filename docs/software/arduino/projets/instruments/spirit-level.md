@@ -26,6 +26,8 @@ Le niveau n'est pas à zéro sur une table bien horizontale ? Appuyer sur le **b
 
 ## À l'écran
 
+<video src="/img/software/arduino/projets/spirit-level-video.webm" poster="/img/software/arduino/projets/spirit-level-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte s'incline, la bulle part du côté le plus haut et l'angle s'affiche ; à plat, elle revient au centre et devient verte"></video>
+
 Un anneau, une croix et la bulle. En dessous, l'angle en degrés, ou « A PLAT » en vert quand il est de moins de 1 degré.
 
 ## Le croquis

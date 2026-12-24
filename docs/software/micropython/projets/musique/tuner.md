@@ -34,7 +34,7 @@ La carte affiche « -- » quand le son est trop faible, trop grave ou trop bref.
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : ACCORDEUR en haut, la note C7 en vert au centre, puis 2093.1 Hz et +0 cents en gris](/img/software/micropython/activites/tuner-v1c.webp)
+<video src="/img/software/micropython/projets/tuner-video.webm" poster="/img/software/micropython/projets/tuner-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre notes ; le nom s'affiche avec la fréquence et l'écart, et l'écran affiche deux tirets pendant les silences"></video>
 
 </Release>
 </ReleaseTabs>

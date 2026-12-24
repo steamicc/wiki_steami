@@ -28,7 +28,7 @@ Appuyer sur **A** efface les barres et recommence avec une nouvelle référence.
 
 ## Lire le résultat
 
-![Écran rond de la carte : le niveau de référence et trois barres, dont la plus haute est verte](/img/software/micropython/projets/isolant-phonique.webp)
+<video src="/img/software/micropython/projets/isolant-phonique-video.webm" poster="/img/software/micropython/projets/isolant-phonique-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A mesure le bruit sans rien, puis le bouton B mesure trois isolants, et une barre s'ajoute à chaque fois"></video>
 
 Une barre montre combien de décibels (dB) le matériau a retirés. **Plus la barre est haute, plus le matériau isole.** La plus haute est verte, les autres sont jaunes.
 

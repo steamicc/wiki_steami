@@ -20,7 +20,7 @@ Vérifier si une table ou une étagère est bien horizontale, comme avec un nive
 
 ## À l'écran
 
-![Écran rond de la carte : un carré au centre et une bulle blanche en dessous](/img/software/blocs/ecrans/niveau.webp)
+<video src="/img/software/blocs/projets/spirit-level-video.webm" poster="/img/software/blocs/projets/spirit-level-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte s'incline et la bulle part du côté le plus haut ; à plat, elle revient dans le carré et la LED verte s'allume"></video>
 
 Un carré au centre et la bulle.
 

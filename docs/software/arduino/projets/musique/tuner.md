@@ -30,7 +30,7 @@ La carte affiche « -- » quand le son est trop faible, trop grave ou trop bref.
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : ACCORDEUR en haut, -- au centre et Jouer une note en bas](/img/software/arduino/activites/tuner-v1c.webp)
+<video src="/img/software/arduino/projets/tuner-video.webm" poster="/img/software/arduino/projets/tuner-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre notes ; le nom s'affiche avec la fréquence et l'écart, et l'écran affiche deux tirets pendant les silences"></video>
 
 </Release>
 </ReleaseTabs>

@@ -24,6 +24,8 @@ S'il fait chaud dans la pièce, la matière peut être déjà liquide au départ
 
 ## À l'écran
 
+<video src="/img/software/blocs/projets/etats-matiere-video.webm" poster="/img/software/blocs/projets/etats-matiere-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la température monte de 19 à 34 °C ; les particules bleues tremblent sur place, puis deviennent blanches et se déplacent au fond, puis rouges et filent dans toute la place"></video>
+
 ![Trois écrans ronds côte à côte : particules bleues bien rangées pour Solide, blanches au fond du récipient pour Liquide, rouges et dispersées pour Gaz](/img/software/blocs/ecrans/matiere.webp)
 
 - **Solide**, en bleu : chaque particule tremble autour de sa place, sans la quitter.

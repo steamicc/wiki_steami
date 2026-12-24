@@ -24,7 +24,7 @@ Compter les étages montés à pied, sans rien toucher : la carte les devine gr�
 
 ## À l'écran
 
-![Écran rond de la carte : le nombre d'étages montés](/img/software/micropython/projets/etages.webp)
+<video src="/img/software/micropython/projets/etages-video.webm" poster="/img/software/micropython/projets/etages-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte monte de 12 mètres, le compteur passe de 0 à 4 étages, puis le bouton MENU le remet à zéro"></video>
 
 Le grand nombre est celui des étages montés. L'arc autour de l'écran avance vers un objectif de 10 étages. En bas, la hauteur gagnée depuis le dernier étage compté, en mètres.
 

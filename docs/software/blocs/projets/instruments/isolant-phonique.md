@@ -26,7 +26,7 @@ Appuyer sur **A** efface les barres et recommence avec une nouvelle référence.
 
 ## Lire le résultat
 
-![Écran rond de la carte : Réf. 80 dB, trois barres vertes de hauteurs différentes et No 3 : -22 dB](/img/software/blocs/ecrans/isolant.webp)
+<video src="/img/software/blocs/projets/isolant-phonique-video.webm" poster="/img/software/blocs/projets/isolant-phonique-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A mesure le bruit sans rien, puis le bouton B mesure trois isolants, et une barre s'ajoute à chaque fois"></video>
 
 Une barre montre combien de décibels (dB) le matériau a retirés. **Plus la barre est haute, plus le matériau isole.** Toutes les barres sont vertes, et la dernière à droite est celle du dernier matériau essayé.
 

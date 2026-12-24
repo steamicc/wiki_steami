@@ -27,7 +27,7 @@ Chaque case a huit voisines, diagonales comprises. À chaque étape, appelée **
 
 ## À l'écran
 
-![Écran rond de la carte : des groupes de cellules vertes sur une grille noire](/img/software/micropython/projets/jeu-de-la-vie.webp)
+<video src="/img/software/micropython/projets/jeu-de-la-vie-video.webm" poster="/img/software/micropython/projets/jeu-de-la-vie-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : des cellules vertes naissent et disparaissent d'une génération à l'autre ; le bouton A tire une nouvelle grille"></video>
 
 Chaque carré vert est une case vivante. Le nombre en bas est celui des générations calculées.
 
