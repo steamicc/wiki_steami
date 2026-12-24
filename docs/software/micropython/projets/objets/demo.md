@@ -10,23 +10,29 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Le tour de la carte en un programme
 
-Une démo à menus, écrite avec `asyncio`, qui fait le tour de la carte. Le menu principal propose `LED`, `BOUTONS`, `BUZZER`, `CAPTEURS`, `GESTES`, `ÉCRAN` et `BLE` :
+Découvrir tout ce que la carte sait faire avec un seul programme et ses menus.
 
-- **LED** : allumer ou éteindre la LED rouge, bleue ou verte ;
-- **BOUTONS** : afficher le bouton appuyé ;
-- **BUZZER** : jouer une mélodie, avec un anneau de progression autour de l'écran ;
-- **CAPTEURS** : température, humidité, distance et lumière, mises à jour en continu ;
-- **GESTES** : le geste de la main vu par le capteur APDS-9960 ;
-- **ÉCRAN** : quatre démos graphiques, TEXTE, GRIS, ANIM (un cube 3D qui tourne) et STEAMI (deux yeux dont la pupille se décale chaque seconde) ;
-- **BLE** : RECEVOIR cherche les appareils Bluetooth proches et les montre un par un ; ÉMETTRE lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](/docs/software/micropython/projets/plusieurs/ble-steami-adv).
+**Matériel** : la carte seule. Le menu BLE demande la [pile radio](/docs/software/preparer/pile-radio), et ÉMETTRE une seconde carte.
 
-Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py`, `button.py`, `buzzer.py`, `sensors.py`, `gesture.py`, `screen.py`, `ble.py`), `pins.py`, qui crée l'écran et les capteurs, et `advertizing.py`, l'échange de distance que lance ÉMETTRE. Les dix fichiers vont tous sur la carte. Le programme est trop gros pour le bouton **Essayer sur la carte** (disque en RAM trop petit pour tous ses fichiers) : le copier sur la carte avec `mpremote cp *.py :` depuis le dossier de l'exemple, ou le lancer sans rien copier avec `mpremote mount . repl` puis `import main` (voir [Lancer un programme depuis l'ordinateur](/docs/software/micropython/projets#lancer-un-programme)).
+## Essayer
 
-**Matériel** : une carte, V1a, V1b ou V1c. La V1c n'a pas de capteur de lumière et de gestes : CAPTEURS y affiche « Lum: 0 » et GESTES « Pas de capteur ». BLE demande la pile radio (voir [Programmes Bluetooth](/docs/software/micropython/explorer/radio/programmes)) ; ÉMETTRE demande une autre carte STeaMi qui fait tourner cette démo, en MicroPython ou en Arduino, ou l'activité [Réseau de cartes qui partagent leur distance](/docs/software/micropython/projets/plusieurs/ble-steami-adv).
+1. Parcourir le menu avec le **bouton A** et le **bouton B**.
+2. Appuyer sur le **bouton MENU** pour entrer dans une rubrique.
+3. À l'intérieur, choisir de la même façon. **QUITTER** ramène au menu principal ; dans une démonstration, c'est le **bouton MENU**.
 
-**Ce qu'on observe** : A et B parcourent le menu, MENU entre dans un sous-menu. Dans LED, BUZZER, ÉCRAN et BLE, MENU valide l'élément choisi, et QUITTER ramène au menu principal ; dans BOUTONS, CAPTEURS et GESTES, MENU suffit pour en sortir. Les textes à l'écran et les messages de la console sont en français, sauf le nom des gestes (`LEFT`, `RIGHT`, `UP`, `DOWN`, `NEAR`, `FAR`) et les messages d'erreur de la bibliothèque, en anglais. Toutes les notes d'une mélodie sont jouées. Une recherche BLE qui ne trouve rien affiche « Aucun résultat ». La recherche BLE est active : elle lit aussi les noms envoyés en réponse de scan.
+| Rubrique | Ce qu'elle montre                                                                                         |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| LED      | allumer ou éteindre la LED rouge, bleue ou verte                                                          |
+| BOUTONS  | le nom du bouton appuyé                                                                                   |
+| BUZZER   | une mélodie, avec un anneau qui avance autour de l'écran                                                  |
+| CAPTEURS | température, humidité, distance et lumière                                                                |
+| GESTES   | le mouvement de la main devant le capteur                                                                 |
+| ÉCRAN    | quatre dessins : du texte, des gris, un cube qui tourne et deux yeux                                      |
+| BLE      | RECEVOIR liste les appareils Bluetooth proches ; ÉMETTRE partage la distance mesurée avec une autre carte |
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+La V1c n'a pas de capteur de lumière ni de gestes : CAPTEURS affiche « Lum: 0 » et GESTES « Pas de capteur ».
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -41,9 +47,19 @@ Le programme compte dix fichiers Python : `main.py`, un module par menu (`led.py
 </Release>
 </ReleaseTabs>
 
+Le menu principal. Une barre et une flèche montrent la rubrique choisie.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/demo/main.py norun
 
 ```
+
+## Comprendre le programme
+
+- **Pourquoi plusieurs fichiers ?** Le programme est long : chaque rubrique a le sien, `led.py`, `button.py`, `buzzer.py`, `sensors.py`… Le fichier ci-dessus, `main.py`, affiche le menu et les appelle.
+- **Comment le lancer ?** Les dix fichiers sont trop gros pour le bouton **Essayer sur la carte**. Depuis le dossier de l'exemple, lancer `mpremote mount . repl`, puis `import main` (voir [Lancer un programme depuis l'ordinateur](/docs/software/micropython/projets#lancer-un-programme)). Pour les garder sur la carte : `mpremote cp *.py :`.
+- **À quoi correspond ÉMETTRE ?** Au projet [Réseau de cartes qui partagent leur distance](/docs/software/micropython/projets/plusieurs/ble-steami-adv), où chaque carte annonce ce qu'elle mesure. L'autre carte peut exécuter cette démo ou ce projet, en MicroPython ou en Arduino.
 
 **Dossier** : <LienSample id="activites/demo" />.
 

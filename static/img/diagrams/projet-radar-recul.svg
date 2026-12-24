@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 336" width="800" height="336"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus près, plus vite</title>
+  <desc id="desc">La carte est posée écran vers le haut et la main descend. Au-delà de 20 cm, silence. À 15 cm, des bips espacés. À 5 cm, des bips très rapprochés.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="335" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus près, plus vite</text>
+  <path d="M190 56 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="80" y="206" width="150" height="16" rx="5"/>
+  <rect x="113" y="199" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M155 196 V110" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="155" y="250" text-anchor="middle">Plus de 20 cm</text>
+  <line x1="75.0" y1="284.0" x2="235.0" y2="284.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <text class="detail" x="155" y="316" text-anchor="middle">silence</text>
+  <path d="M435 96 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="325" y="206" width="150" height="16" rx="5"/>
+  <rect x="358" y="199" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M400 196 V150" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="400" y="250" text-anchor="middle">15 cm</text>
+  <line x1="320.0" y1="284.0" x2="480.0" y2="284.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <rect x="323.0" y="274" width="5" height="20" rx="2" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <rect x="373.6666666666667" y="274" width="5" height="20" rx="2" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <rect x="424.3333333333333" y="274" width="5" height="20" rx="2" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <rect x="475.0" y="274" width="5" height="20" rx="2" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="316" text-anchor="middle">bips espacés</text>
+  <path d="M680 136 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="570" y="206" width="150" height="16" rx="5"/>
+  <rect x="603" y="199" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="645" y="250" text-anchor="middle">5 cm</text>
+  <line x1="565.0" y1="284.0" x2="725.0" y2="284.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <rect x="568.0" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="583.2" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="598.4" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="613.6" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="628.8" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="644.0" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="659.2" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="674.4" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="689.6" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="704.8" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="720.0" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="645" y="316" text-anchor="middle">bips très rapprochés</text>
+</svg>

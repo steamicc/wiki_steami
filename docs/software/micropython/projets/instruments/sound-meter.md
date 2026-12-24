@@ -10,13 +10,20 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Sonomètre
 
-Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À chaque fenêtre, l'écran montre le niveau sur une jauge de 30 à 100 dB SPL, verte, jaune à partir de 60 dB puis rouge à partir de 80 dB, avec le niveau le plus fort depuis le départ. La mesure est une estimation en dB SPL, d'environ 30 (une pièce calme, le bruit du microphone) à 100 (la saturation numérique) au volume par défaut. Elle n'est pas pondérée A : un grondement grave paraît plus fort que sur un sonomètre en dB(A).
+Mesurer le bruit autour de soi : dans la classe, dans la cour, pendant une récréation.
 
-**Matériel** : une carte, V1a, V1b ou V1c. Sur une V1a ou une V1b, les trois couleurs de la jauge deviennent des niveaux de gris.
+**Matériel** : la carte seule.
 
-**Ce qu'on observe** : la jauge suit le bruit ambiant et change de couleur avec lui ; le niveau maximal reste affiché. La console donne les deux valeurs à chaque fenêtre.
+## Essayer
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+[![La jauge va de 30 à 100 dB. Elle est verte jusqu'à 60 dB, jaune de 60 à 80 dB et rouge au-delà](/img/diagrams/projet-sonometre.svg)](pathname:///img/diagrams/projet-sonometre.svg)
+
+1. Faire silence et lire le niveau de la pièce.
+2. Parler normalement, puis plus fort : la jauge monte et change de couleur.
+3. Taper dans ses mains, puis lire le maximum en bas de l'écran.
+4. Comparer plusieurs endroits. Redémarrer le programme pour remettre le maximum à zéro.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -31,9 +38,19 @@ Le microphone mesure le son sur des fenêtres de 200 ms (`set_window(200)`). À 
 </Release>
 </ReleaseTabs>
 
+Au centre, le niveau du bruit en décibels (dB). Tout autour, une jauge verte, jaune ou rouge. En bas, le niveau le plus fort depuis le départ. Sur une V1a ou une V1b, les couleurs sont des gris.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/sound-meter/main.py
 
 ```
+
+## Comprendre le programme
+
+- **Que mesure la carte ?** Le microphone écoute pendant 0,2 seconde, puis donne le niveau moyen du bruit. La carte recommence aussitôt : cinq mesures par seconde.
+- **Le nombre est-il exact ?** Non, c'est une estimation, faite sans étalonnage. Elle convient pour comparer deux endroits, pas pour vérifier un règlement.
+- **Quelles sont ses limites ?** Autour de 30 dB, le microphone n'entend plus que son propre bruit. Au-delà de 100 dB, il est dépassé et la jauge reste pleine.
 
 **Dossier** : <LienSample id="activites/sound-meter" />.
 

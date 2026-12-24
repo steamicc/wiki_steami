@@ -6,15 +6,33 @@ description: "Une bulle qui suit l'inclinaison de la carte."
 
 # Un niveau à bulle
 
-Poser la carte à plat : la bulle est au centre du carré et la LED s'allume en vert. Pencher la carte : la bulle s'en va, comme dans un niveau de maçon.
+Vérifier si une table ou une étagère est bien horizontale, comme avec un niveau de maçon.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Carte à plat, la bulle est au centre. Carte penchée, la bulle va vers le côté le plus haut](/img/diagrams/projet-niveau.svg)](pathname:///img/diagrams/projet-niveau.svg)
+
+1. Poser la carte à plat, écran vers le haut : la bulle est dans le carré et la LED s'allume en vert.
+2. Pencher la carte : la bulle s'éloigne du centre.
+3. La poser sur le meuble à vérifier. Si la LED est verte, il est horizontal.
+
+## À l'écran
 
 ![Écran rond de la carte : un carré au centre et une bulle blanche en dessous](/img/software/blocs/ecrans/niveau.webp)
 
+Un carré au centre et la bulle.
+
+## Le programme
+
 <Blocs sample="ism330dl/spirit-level" alt="Programme en blocs : répéter indéfiniment : affecter à ax l'accélération X et à ay l'accélération Y ; si les valeurs absolues de ax et de ay sont inférieures à 0.05, allumer la LED verte, sinon l'éteindre ; effacer l'écran, dessiner un carré vide au centre et un cercle plein à la position 64 - 50 × ay, 64 + 50 × ax ; actualiser l'écran, attendre 20 millisecondes" />
 
-À plat, la pesanteur n'agit que vers le bas : les accélérations X et Y valent 0. Dès que la carte penche, une partie de la pesanteur apparaît sur ces axes.
+## Comprendre le programme
 
-Le centre de l'écran est à 64. La bulle s'en écarte de 50 fois l'inclinaison. **valeur absolue** retire le signe : pencher à gauche ou à droite compte pareil.
+- **Comment la carte sent-elle la pente ?** L'accéléromètre mesure la pesanteur, qui tire toujours vers le bas. À plat, les accélérations X et Y valent 0. Dès que la carte penche, une partie de la pesanteur apparaît sur ces axes.
+- **Comment placer la bulle ?** Le centre de l'écran est à 64. La bulle s'en écarte de 50 fois l'accélération mesurée.
+- **À quoi sert la valeur absolue ?** Elle retire le signe : pencher à gauche ou à droite compte pareil.
 
 **Défi** : faire un bip court quand la carte est à plat.
 

@@ -6,15 +6,34 @@ description: 'Quatre pages : température, humidité, pression et boussole.'
 
 # Une station météo
 
-La carte montre une mesure par page. A ou la flèche droite passe à la suivante, B ou la flèche gauche à la précédente.
+Consulter plusieurs mesures sur le même écran, une page à la fois, comme sur une montre.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Quatre pages en boucle : température, humidité, pression, boussole. Le bouton A passe à la suivante, le bouton B revient à la précédente](/img/diagrams/projet-pages-meteo.svg)](pathname:///img/diagrams/projet-pages-meteo.svg)
+
+1. Démarrer le programme : la température s'affiche.
+2. Appuyer sur le **bouton A**, ou sur la **droite** de la croix, pour la page suivante.
+3. Appuyer sur le **bouton B**, ou sur la **gauche** de la croix, pour revenir en arrière.
+4. Après la dernière page, la première revient.
+
+## À l'écran
 
 ![Écran rond de la carte : la courbe de la pression entre 950 et 1050 hPa](/img/software/blocs/ecrans/meteo.webp)
 
+Selon la page : la température, une jauge pour l'humidité, une courbe pour la pression ou une boussole.
+
+## Le programme
+
 <Blocs sample="steami-board/weather-station" alt="Programme en blocs : au démarrage, affecter à page la valeur 0 et à pressions une liste vide ; définir dessiner avec page et courbe : afficher la température, la jauge de l'humidité, le graphique des pressions entre 950 et 1050 ou la boussole selon la page ; répéter indéfiniment : A ou Droite avance la page, B ou Gauche la recule, avec le reste de la division par 4 ; ajouter la pression à la liste, supprimer le premier élément si elle en a plus de 40, dessiner, attendre 200 millisecondes" />
 
-La variable `page` va de 0 à 3, et la fonction `dessiner` choisit quoi montrer.
+## Comprendre le programme
 
-La liste `pressions` garde les 40 dernières mesures. Quand elle en a une de trop, la plus ancienne, au début, est supprimée : la courbe se décale vers la gauche.
+- **Comment la carte sait-elle quelle page montrer ?** La variable `page` va de 0 à 3, et la fonction `dessiner` choisit quoi afficher.
+- **Comment revenir de la page 3 à la page 0 ?** Avec le **reste de la division par 4** : 3 + 1 = 4, et le reste de 4 ÷ 4 est 0.
+- **Comment la courbe avance-t-elle ?** La liste `pressions` garde les 40 dernières mesures. À chaque nouvelle mesure en trop, la plus ancienne est supprimée : la courbe glisse vers la gauche.
 
 **Défi** : ajouter une cinquième page, avec la charge de la batterie.
 

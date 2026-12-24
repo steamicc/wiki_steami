@@ -8,27 +8,35 @@ description: 'Une bulle qui se centre quand la carte est à plat.'
 
 # Le niveau à bulle
 
-Poser la carte sur un meuble pour savoir s'il est horizontal : la bulle se place au centre de l'écran quand la carte est à plat. Au démarrage, laisser la carte immobile une seconde sur une surface horizontale, qui sert de référence.
+Vérifier si une table ou une étagère est bien horizontale, comme avec un niveau de maçon.
 
-**Ce qu'on observe** : la console écrit un titre, `Niveau à bulle`, puis `Calibration... garder la carte à plat et immobile.` : pendant une seconde, la carte doit rester posée à plat, immobile. La console écrit ensuite le décalage mesuré, sous la forme `Décalage : ax=-0.031 g, ay=-0.012 g`, puis les deux lignes `Incliner la carte pour déplacer la bulle.` et `Ctrl-C pour arrêter.` L'écran montre une croix au centre, un carré autour du centre et une bulle ronde. Pencher la carte déplace la bulle ; d'après le commentaire de l'exemple, elle va vers le côté le plus haut, comme la bulle d'air d'un niveau. Quand la carte revient à plat, la bulle se place dans le carré et le fond passe du noir au gris foncé.
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Carte à plat, la bulle est au centre. Carte penchée, la bulle va vers le côté le plus haut](/img/diagrams/projet-niveau.svg)](pathname:///img/diagrams/projet-niveau.svg)
+
+1. Poser la carte sur une surface bien horizontale, écran vers le haut, puis démarrer le programme. Ne pas la bouger pendant une seconde : cette position devient le zéro.
+2. Pencher la carte : la bulle part vers le côté le plus haut.
+3. La poser sur le meuble à vérifier. Si la bulle est dans le carré, il est horizontal.
+
+## À l'écran
+
+Une croix, un carré au centre et la bulle. Quand la carte est à plat, le fond passe du noir au gris foncé.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/ism330dl/spirit-level/main.py
 
 ```
 
+## Comprendre le programme
+
+- **Comment la carte sent-elle la pente ?** L'accéléromètre mesure la pesanteur, qui tire toujours vers le bas. À plat, elle n'agit que dans un sens, à travers l'écran. Dès que la carte penche, une partie apparaît sur les côtés.
+- **Que fait la carte pendant la première seconde ?** Elle fait la moyenne de 20 mesures : c'est son zéro, qu'elle retire des mesures suivantes. Démarrée sur une table penchée, elle croit donc que cette pente est horizontale.
+- **Quelle précision ?** La carte est jugée à plat quand elle penche de moins de 3 degrés environ (0,05 g).
+
 **Dossier** : <LienSample id="ism330dl/spirit-level" />.
-
-**Comment ça marche** : au démarrage, le programme fait la moyenne de 20 lectures de l'accélération, à 50 ms d'intervalle, sur les axes x et y. Cette moyenne est le décalage de la carte au repos ; chaque lecture suivante le retranche. Le « à plat » du niveau est donc la position de la carte au démarrage : sur une table penchée, la bulle se centre sur la pente de la table. C'est une calibration propre au programme, oubliée à son arrêt ; elle n'a rien à voir avec celle de la zone de configuration.
-
-<!-- cspell:disable-next-line -->
-
-La carte est jugée à plat quand x et y restent tous deux à moins de 0,05 g, soit une pente de 3° environ. La bulle s'écarte du centre en proportion de l'accélération, limitée à ±1 g : 1 g la porte à 50 pixels du centre sur l'écran de 128 pixels. Le programme échange les axes x et y et change le signe de y pour que la bulle suive l'orientation de l'écran. Toutes les distances sont écrites pour un écran de 128 pixels et mises à l'échelle par `ecran.u()` : sur l'écran de 240 pixels de la V1c, la bulle mesure 15 pixels de rayon et s'écarte de 93 pixels au plus, et `ecran.k` double l'épaisseur des traits. Le gris du fond est `(68, 68, 68)`, le niveau 4 sur 15 de l'écran SSD1327 des V1a et V1b.
-
-<!-- cspell:disable-next-line -->
-
-L'écran est redessiné en entier toutes les 20 ms environ, plus le temps du dessin : effacé, puis la croix, le carré et la bulle. `ecran.begin()`, appelé tout au début, réserve la mémoire de l'image avant que le reste du programme n'en occupe.
-
-À l'arrêt, par **Arrêter** ou par Ctrl-C, le programme écrit `Niveau à bulle arrêté.` ; son bloc `finally` efface l'écran et met l'ISM330DL en veille avec `power_off()`.
 
 **En Arduino** : [Le niveau à bulle](/docs/software/arduino/projets/instruments/spirit-level) attend un appui sur A pour se mettre à zéro, et affiche l'angle.
 

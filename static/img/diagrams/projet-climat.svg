@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" width="800" height="322"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Quatre avis, dans l'ordre</title>
+  <desc id="desc">Plus de 30 degrés ou plus de 75 % d'humidité : CHAUD. Sinon, moins de 15 degrés ou moins de 25 % : FROID. Sinon, de 18 à 26 degrés et de 40 à 60 % : IDEAL. Sinon : OK.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="321" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Quatre avis, dans l'ordre</text>
+  <rect class="gris" x="90" y="62" width="340" height="40" rx="8"/>
+  <text class="nom" x="260" y="87" text-anchor="middle">Plus de 30 °C, ou plus de 75 % ?</text>
+  <path class="fleche" d="M434 82 H556" marker-end="url(#fl)"/>
+  <text class="detail" x="494" y="74" text-anchor="middle">oui</text>
+  <rect x="562" y="62" width="110" height="40" rx="8" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="617" y="87" text-anchor="middle" style="fill:#ffffff">CHAUD</text>
+  <path class="fleche" d="M260 104 V126" marker-end="url(#fl)"/>
+  <text class="detail" x="272" y="119" text-anchor="start">non</text>
+  <rect class="gris" x="90" y="128" width="340" height="40" rx="8"/>
+  <text class="nom" x="260" y="153" text-anchor="middle">Moins de 15 °C, ou moins de 25 % ?</text>
+  <path class="fleche" d="M434 148 H556" marker-end="url(#fl)"/>
+  <text class="detail" x="494" y="140" text-anchor="middle">oui</text>
+  <rect x="562" y="128" width="110" height="40" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="617" y="153" text-anchor="middle" style="fill:#ffffff">FROID</text>
+  <path class="fleche" d="M260 170 V192" marker-end="url(#fl)"/>
+  <text class="detail" x="272" y="185" text-anchor="start">non</text>
+  <rect class="gris" x="90" y="194" width="340" height="40" rx="8"/>
+  <text class="nom" x="260" y="219" text-anchor="middle">De 18 à 26 °C, et de 40 à 60 % ?</text>
+  <path class="fleche" d="M434 214 H556" marker-end="url(#fl)"/>
+  <text class="detail" x="494" y="206" text-anchor="middle">oui</text>
+  <rect x="562" y="194" width="110" height="40" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="617" y="219" text-anchor="middle" style="fill:#ffffff">IDEAL</text>
+  <path class="fleche" d="M260 236 V258" marker-end="url(#fl)"/>
+  <text class="detail" x="272" y="251" text-anchor="start">non</text>
+  <rect x="205" y="262" width="110" height="40" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="260" y="287" text-anchor="middle">OK</text>
+  <text class="nom" x="562" y="282" text-anchor="start">La carte s'arrête</text>
+  <text class="nom" x="562" y="302" text-anchor="start">au premier « oui ».</text>
+</svg>

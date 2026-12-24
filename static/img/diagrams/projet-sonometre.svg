@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 202" width="800" height="202"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois couleurs pour le bruit</title>
+  <desc id="desc">La jauge va de 30 à 100 dB : verte jusqu'à 60, jaune de 60 à 80, rouge de 80 à 100. En dessous de 30 et au-dessus de 100, le microphone ne mesure plus.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="201" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois couleurs pour le bruit</text>
+  <rect x="70.0" y="84" width="282.85714285714283" height="44" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="211.42857142857142" y="112" text-anchor="middle" style="fill:#ffffff">calme</text>
+  <rect x="352.85714285714283" y="84" width="188.5714285714286" height="44" rx="0" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="447.1428571428571" y="112" text-anchor="middle" style="fill:#1f2328">animé</text>
+  <rect x="541.4285714285714" y="84" width="188.57142857142856" height="44" rx="0" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="635.7142857142858" y="112" text-anchor="middle" style="fill:#ffffff">très bruyant</text>
+  <line x1="70.0" y1="128.0" x2="70.0" y2="138.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="70.0" y="156" text-anchor="middle">30 dB</text>
+  <line x1="352.9" y1="128.0" x2="352.9" y2="138.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="352.85714285714283" y="156" text-anchor="middle">60 dB</text>
+  <line x1="541.4" y1="128.0" x2="541.4" y2="138.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="541.4285714285714" y="156" text-anchor="middle">80 dB</text>
+  <line x1="730.0" y1="128.0" x2="730.0" y2="138.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="730.0" y="156" text-anchor="middle">100 dB</text>
+  <text class="detail" x="70.0" y="180" text-anchor="start">la limite du microphone</text>
+  <text class="detail" x="730.0" y="180" text-anchor="end">le microphone est dépassé</text>
+</svg>

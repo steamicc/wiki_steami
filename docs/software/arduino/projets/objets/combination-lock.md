@@ -10,20 +10,38 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # La serrure à combinaison
 
-Retrouver le code secret, une suite de cinq directions à saisir au D-PAD. La console écrit `OUVERT` quand la suite est juste, `FAUX` dès la première erreur. Pour choisir son propre code, changer le tableau `kSecret`.
+Fabriquer une serrure qui s'ouvre avec un code secret : cinq directions à faire dans le bon ordre.
 
-**Ce qu'on observe** : la console écrit `Serrure à combinaison`, entre deux lignes de `=`, puis `Saisir la séquence secrète du D-PAD.` Chaque appui, compté au relâchement du bouton, écrit la suite entrée jusque-là, par exemple `Saisie : HAUT-HAUT-BAS`. Dès qu'un bouton ne correspond pas au code, la console écrit `FAUX` et la saisie repart de zéro. La suite complète, `HAUT`, `HAUT`, `BAS`, `GAUCHE`, `DROITE`, fait écrire `OUVERT`, et la saisie repart aussi de zéro. Une ligne vide suit `FAUX` et `OUVERT`. La serrure n'ouvre rien : elle écrit seulement le résultat.
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Le code est haut, haut, bas, gauche, droite. Cinq appuis justes ouvrent la serrure. À la première erreur, il faut tout recommencer](/img/diagrams/projet-serrure.svg)](pathname:///img/diagrams/projet-serrure.svg)
+
+1. Faire le code avec la croix : **haut, haut, bas, gauche, droite**.
+2. Lire la console : `OUVERT` si tout est juste.
+3. Recommencer en se trompant : `FAUX` s'écrit dès la première erreur, et il faut tout reprendre au début.
+4. Changer le code dans `kSecret`, puis le faire deviner à quelqu'un.
+
+## Dans la console
+
+Après chaque appui, la suite déjà faite, par exemple `Saisie : HAUT-HAUT-BAS`. Puis `OUVERT` ou `FAUX`.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/mcp23009e/combination-lock/combination-lock.ino
 
 ```
 
-**Comment ça marche** : le code secret est le tableau `kSecret`, écrit en clair dans le programme. Les boutons se lisent avec `wait_for_button()` (voir [BinaryCounter](/docs/software/arduino/reference/exemples/mcp23009e#binarycounter)). Le tableau `entered` reçoit chaque bouton, et `enteredCount` compte les boutons entrés. Après chaque appui, le programme ne compare que le dernier bouton avec celui du code au même rang : les précédents ont déjà été vérifiés. Une différence remet `enteredCount` à 0 ; un compte égal à la longueur du code déverrouille, et le remet aussi à 0. La saisie ne dépasse donc jamais la longueur du code, qui est la taille de `entered`. Le bouton faux ne compte pas comme premier bouton de la saisie suivante : après `HAUT-HAUT-HAUT`, il faut reprendre au premier haut.
+<EssayerExemple id="mcp23009e/combination-lock" source="sample" />
 
-Les noms se comparent avec `strcmp()`, qui compare les textes. `==` comparerait les adresses des deux chaînes : le `"HAUT"` de `kButtons` et celui de `kSecret` sont écrits à deux endroits du programme, et rien ne garantit qu'ils soient rangés à la même adresse.
+## Comprendre le croquis
+
+- **Comment le croquis vérifie-t-il le code ?** Il compare chaque appui à la direction attendue à cette place. Les appuis précédents étaient justes, sinon tout aurait déjà recommencé.
+- **La touche fausse compte-t-elle comme début du code suivant ?** Non. Après haut, haut, haut, il faut reprendre au premier haut.
+- **Pourquoi `strcmp()` ?** En C++, `==` comparerait l'endroit où deux textes sont rangés, pas leurs lettres. `strcmp()` compare les lettres.
+- **Est-ce une vraie serrure ?** Non : le code est écrit en clair dans le croquis. Qui peut le lire peut ouvrir.
 
 **En MicroPython** : [La serrure à combinaison](/docs/software/micropython/projets/objets/combination-lock), avec le même code secret ; les noms des boutons y sont en anglais (`UP-UP-DOWN`).
-
-<EssayerExemple id="mcp23009e/combination-lock" source="sample" />
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 232" width="800" height="232"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le bon ordre, sans une erreur</title>
+  <desc id="desc">Haut, haut, bas, gauche, droite : la serrure s'ouvre. Haut, haut, haut : le troisième appui est faux, il fallait bas, tout est à recommencer.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="231" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le bon ordre, sans une erreur</text>
+  <rect x="60" y="70" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(85 95) rotate(0)"/>
+  <rect x="136" y="70" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(161 95) rotate(0)"/>
+  <rect x="212" y="70" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(237 95) rotate(180)"/>
+  <rect x="288" y="70" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(313 95) rotate(270)"/>
+  <rect x="364" y="70" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(389 95) rotate(90)"/>
+  <path class="fleche" d="M446 95 H520" marker-end="url(#fl)"/>
+  <text class="titre" x="536" y="101" text-anchor="start" style="fill:#1a7f37">OUVERT</text>
+  <rect x="60" y="156" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(85 181) rotate(0)"/>
+  <rect x="136" y="156" width="50" height="50" rx="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(161 181) rotate(0)"/>
+  <rect x="212" y="156" width="50" height="50" rx="8" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(237 181) rotate(0)"/>
+  <path class="fleche" d="M294 181 H368" marker-end="url(#fl)"/>
+  <text class="titre" x="384" y="187" text-anchor="start" style="fill:#cf222e">FAUX</text>
+  <text class="detail" x="456" y="187" text-anchor="start">il fallait « bas » : tout recommencer</text>
+</svg>
