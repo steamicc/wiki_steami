@@ -39,8 +39,9 @@ Les mesures portent sur quelques exemplaires d'un seul kit (KittenBot, kit A). E
 2. [Trames, services et événements](./trames.md) : le contenu des messages, décodé octet par octet.
 3. [Alimentation](./alimentation.md) : ce que demande la norme et ce que fournit le rail 5 V de la carte.
 4. [Émettre et recevoir avec la STeaMi](./steami.md) : câblage, réglages du STM32WB55 et pièges.
-5. [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
-6. [Modules qui redémarrent](./redemarrages.md) : causes, mesures et méthode de recherche.
+5. [De la norme au code](./implementation.md) : où chaque notion se trouve dans les bibliothèques, et comment ajouter un module.
+6. [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
+7. [Modules qui redémarrent](./redemarrages.md) : causes, mesures et méthode de recherche.
 
 ## Sources de la norme
 

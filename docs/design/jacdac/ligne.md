@@ -82,4 +82,5 @@ La réponse, 20 octets, prend environ 290 µs. Une lecture complète occupe donc
 
 - [Trames, services et événements](./trames.md) : ce que contiennent les octets.
 - [Émettre et recevoir avec la STeaMi](./steami.md) : les mêmes durées, mesurées sur la carte.
+- [De la norme au code](./implementation.md#la-ligne) : les fonctions qui font chaque étape.
 - [Ligne série à un fil](https://jacdac.github.io/jacdac-docs/reference/single-wire-serial/) : le texte de la norme.

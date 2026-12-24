@@ -122,4 +122,5 @@ Deux précautions pour un pilote :
 
 - [La ligne de données](./ligne.md) : comment ces octets passent sur le fil.
 - [Les modules du kit A](./kit-a.md) : les services et registres relevés.
+- [De la norme au code](./implementation.md#les-messages) : les fonctions qui fabriquent et lisent ces trames.
 - [Protocole Jacdac](https://jacdac.github.io/jacdac-docs/reference/protocol/) et [catalogue des services](https://jacdac.github.io/jacdac-docs/services/).

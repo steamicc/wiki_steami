@@ -110,8 +110,7 @@ Le micro:bit envoie en plus, à chaque annonce, une diffusion `reset_in` de 2 s 
 
 ## Dans le code
 
-- MicroPython : [`jacdac.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac.py) (bus et trames) et [`jacdac_native.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac_native.py) (contrôle, pauses, envoi)
-- Arduino : [`JacdacUartPort.cpp`](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacUartPort.cpp) (ligne) et [`JacdacBus.cpp`](https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacBus.cpp) (bus)
+La page [De la norme au code](./implementation.md) donne la fonction qui réalise chaque étape, en MicroPython et en Arduino.
 
 Sous Arduino, la bibliothèque définit `DMA1_Channel2_IRQHandler()` et `HAL_SYSTICK_Callback()`. Un croquis qui en a besoin peut les reprendre avec `STEAMI_JACDAC_NO_DMA_IRQ_HANDLER` et `STEAMI_JACDAC_NO_SYSTICK_CALLBACK`.
 
