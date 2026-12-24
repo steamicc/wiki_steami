@@ -23,7 +23,7 @@ Dans le simulateur de Vittascience, le curseur **Accéléromètre · Z** retourn
 
 ## À l'écran
 
-![Écran rond de la carte : La boule dit, puis une réponse au centre](/img/software/blocs/projets/boule-magique.webp)
+<video src="/img/software/blocs/projets/boule-magique-video.webm" poster="/img/software/blocs/projets/boule-magique-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte est retournée écran vers le bas, puis redressée, et une réponse s'écrit au centre, trois fois de suite"></video>
 
 Au démarrage, « Retourne-moi ». Ensuite, la réponse tirée au hasard, au centre.
 

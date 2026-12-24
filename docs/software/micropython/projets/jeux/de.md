@@ -23,7 +23,7 @@ Remplacer un dé, ou deux, par la carte : une secousse les lance. La carte compt
 
 ## À l'écran
 
-![Écran rond de la carte : deux dés blancs et leur total](/img/software/micropython/projets/de.webp)
+<video src="/img/software/micropython/projets/de-video.webm" poster="/img/software/micropython/projets/de-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte est secouée et le dé roule ; le bouton B montre les bâtons ; le bouton A passe à deux dés, dont le total s'écrit en bas"></video>
 
 Un ou deux dés et, avec deux dés, leur total. Après un appui sur le **bouton B**, un bâton par total : plus il est haut, plus ce total est sorti.
 

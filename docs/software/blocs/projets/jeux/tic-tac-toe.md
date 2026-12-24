@@ -26,6 +26,8 @@ Si la colonne est pleine, rien ne se passe : choisir une autre colonne.
 
 ## À l'écran
 
+<video src="/img/software/blocs/projets/tic-tac-toe-video.webm" poster="/img/software/blocs/projets/tic-tac-toe-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le menu, les croix et les ronds lâchés tour à tour dans les colonnes, quatre croix alignées, puis l'écran Croix gagne !"></video>
+
 Le plateau de 7 colonnes et 6 lignes, avec un curseur sur la colonne choisie. À la fin, « Croix gagne ! », « Rond gagne ! » ou « Égalité ! » si le plateau est plein.
 
 ## Le programme

@@ -23,7 +23,7 @@ Appuyer avant « GO ! » fait perdre la manche : « Trop tôt ! ».
 
 ## À l'écran
 
-![Écran rond de la carte : Temps, puis 205 ms](/img/software/blocs/ecrans/reaction.webp)
+<video src="/img/software/blocs/projets/reaction-timer-video.webm" poster="/img/software/blocs/projets/reaction-timer-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : cinq manches : Attendre, GO !, un appui sur le bouton A, puis le temps ; la troisième est perdue car l'appui vient trop tôt ; à la fin, le meilleur temps"></video>
 
 « Attendre... », puis « GO ! », puis le temps de la manche. À la fin, le meilleur temps.
 

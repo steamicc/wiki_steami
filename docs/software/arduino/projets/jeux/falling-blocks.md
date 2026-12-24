@@ -26,6 +26,8 @@ Ranger des pièces qui tombent pour remplir des lignes entières. Une ligne plei
 
 ## À l'écran
 
+<video src="/img/software/micropython/projets/falling-blocks-video.webm" poster="/img/software/micropython/projets/falling-blocks-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : l'écran d'accueil, des pièces rangées en inclinant la carte et en les tournant avec le bouton B, deux lignes remplies, puis la pile monte jusqu'en haut et l'écran FIN DE PARTIE s'affiche"></video>
+
 La grille compte 10 colonnes et 20 lignes. Une silhouette grise montre où la pièce va se poser. À droite :
 
 - `PTS` : les points ;

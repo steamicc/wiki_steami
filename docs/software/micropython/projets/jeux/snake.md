@@ -34,7 +34,7 @@ Guider un serpent pour qu'il mange le plus de pommes possible. Il grandit à cha
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SERPENT ROND au centre, puis MENU : jouer et A/B : tourner en gris](/img/software/micropython/activites/snake-v1c.webp)
+<video src="/img/software/micropython/projets/snake-video.webm" poster="/img/software/micropython/projets/snake-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le menu, le serpent qui mange des pommes et grandit, puis il touche le bord et l'écran PERDU !, Score : 6 s'affiche"></video>
 
 </Release>
 </ReleaseTabs>

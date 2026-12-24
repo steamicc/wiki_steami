@@ -21,7 +21,7 @@ Ranger des pièces qui tombent pour remplir des lignes entières. Une ligne plei
 
 ## À l'écran
 
-![Écran rond de la carte : une grille haute, quelques pièces posées au fond et le score à droite](/img/software/blocs/ecrans/blocs-tombants.webp)
+<video src="/img/software/blocs/projets/falling-blocks-video.webm" poster="/img/software/blocs/projets/falling-blocks-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la grille, des pièces rangées en inclinant la carte et en les tournant avec le bouton B, deux lignes remplies, puis la pile monte jusqu'en haut et l'écran Perdu s'affiche"></video>
 
 La grille, de 10 colonnes et 20 lignes, et le score à droite. Chaque ligne remplie vaut un point.
 

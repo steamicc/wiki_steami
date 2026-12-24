@@ -25,7 +25,7 @@ Compter sept secondes dans sa tête, sans montre. La carte mesure le temps réel
 
 ## À l'écran
 
-![Écran rond de la carte : Trop court, 6.93 s en vert et le record](/img/software/micropython/projets/sept-secondes.webp)
+<video src="/img/software/micropython/projets/sept-secondes-video.webm" poster="/img/software/micropython/projets/sept-secondes-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : un premier essai de 6,12 secondes, trop court, puis un second de 7,13 secondes, en vert, trop long de peu"></video>
 
 Pendant le jeu, « Compte... ». Ensuite, le temps réel et un commentaire : « Trop court », « Trop long » ou, très rarement, « Pile ! ». Le temps s'écrit en vert si l'écart est de moins de 0,3 seconde. En bas, le record : le plus petit écart obtenu.
 

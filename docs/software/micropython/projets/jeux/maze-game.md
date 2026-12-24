@@ -23,6 +23,8 @@ Traverser un labyrinthe en penchant la carte. Il change à chaque partie.
 
 ## À l'écran
 
+<video src="/img/software/micropython/projets/maze-game-video.webm" poster="/img/software/micropython/projets/maze-game-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : l'écran d'accueil, le joueur qui suit les couloirs quand la carte s'incline, puis l'écran GAGNE ! et le score"></video>
+
 Les murs en gris clair, le joueur en blanc, l'arrivée en gris. En haut, `P:` donne le nombre de pas joués et `M:` le plus petit nombre possible. À la fin, le score en points.
 
 ## Le programme

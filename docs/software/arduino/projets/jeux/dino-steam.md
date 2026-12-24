@@ -29,7 +29,7 @@ Faire sauter le personnage STeaMi par-dessus les cactus, qui arrivent de plus en
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Dino Steam au centre, puis MENU : jouer et A/B : sauter](/img/software/arduino/activites/dino-steam-v1c.webp)
+<video src="/img/software/micropython/projets/dino-steam-video.webm" poster="/img/software/micropython/projets/dino-steam-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le menu, deux cactus évités, l'un par un petit saut, l'autre par un grand, puis un cactus touché et l'écran PERDU !, Score : 2"></video>
 
 </Release>
 </ReleaseTabs>

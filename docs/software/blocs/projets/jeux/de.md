@@ -20,7 +20,7 @@ Dans le simulateur de Vittascience, monter le curseur **Accéléromètre · X** 
 
 ## À l'écran
 
-![Écran rond de la carte : le titre Dé et les six points d'un dé](/img/software/blocs/projets/de.webp)
+<video src="/img/software/blocs/projets/de-video.webm" poster="/img/software/blocs/projets/de-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte est secouée, les faces du dé défilent, puis la dernière reste"></video>
 
 La face du dé, avec ses points. Le nombre est aussi écrit dans la console.
 

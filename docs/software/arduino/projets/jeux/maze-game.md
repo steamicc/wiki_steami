@@ -25,6 +25,8 @@ Faire rouler une bille jusqu'à la sortie d'un labyrinthe, en penchant la carte.
 
 ## À l'écran
 
+<video src="/img/software/arduino/projets/maze-game-video.webm" poster="/img/software/arduino/projets/maze-game-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : l'écran d'accueil, la bille blanche qui roule entre des murs bleus quand la carte s'incline, puis l'écran GAGNE ! et le score"></video>
+
 Les murs en bleu, la bille en blanc, l'arrivée en vert. À la fin, le score en points, le nombre de pas et le plus petit nombre de pas possible (« Meilleur »). Sur une V1a ou une V1b, les couleurs sont des gris.
 
 ## Le croquis
