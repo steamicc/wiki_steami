@@ -14,6 +14,8 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu sur une carte affichée dans la page.
+
 **Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après la partie perdue. A fait un petit saut, B un grand saut. « Pause » s'affiche dès l'appui sur MENU. Le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
@@ -31,7 +33,7 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 </Release>
 </ReleaseTabs>
 
-```python file=.external/micropython-steami-sample/examples/activites/dino-steam/main.py
+```python file=.external/micropython-steami-sample/examples/activites/dino-steam/main.py simuler consigne="MENU pour jouer, puis A (petit saut) ou B (grand saut) avant chaque cactus. Perdu ? MENU pour rejouer."
 
 ```
 

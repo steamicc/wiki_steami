@@ -14,13 +14,15 @@ La STeaMi porte trois de ces boutons sur sa face avant : **A**, **B** et **MENU*
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 25 minutes, à deux joueurs et un arbitre.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le duel sur une carte affichée dans la page.
+
 ![La carte STeaMi vue de face : le bouton multidirectionnel à gauche, les trois boutons-poussoirs sous l'écran](/img/software/fiches/bouton.webp)
 
 ## Le duel de réflexes
 
 L'arbitre dit « Top ! ». Le premier qui appuie allume sa LED : rouge pour le bouton A, bleue pour le bouton B. L'autre bouton est alors sans effet. Quand les deux boutons sont relâchés, la LED s'éteint et un nouveau tour commence.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py simuler consigne="Garder le doigt sur A (LED rouge) ou sur B (LED bleue), puis relâcher."
 
 ```
 
