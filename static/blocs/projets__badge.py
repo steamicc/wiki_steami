@@ -1,5 +1,5 @@
-import math
 from steami import Screen
+import math
 from steami import Buttons
 from steami import Accelerometer
 import utime
@@ -14,6 +14,8 @@ def dessiner(couleur, visage, image):
     if visage:
         steami_screen.title(str(nom), color=couleur)
         steami_screen.face('happy', compact=True, color=couleur)
+    elif petit:
+        steami_screen.text(str(nom), at='CENTER', color=couleur)
     else:
         steami_screen.value(nom, unit='', color=couleur)
     for i in range(0, 12, 1):
@@ -24,6 +26,7 @@ def dessiner(couleur, visage, image):
     steami_screen.show()
 
 nom = 'Camille'
+petit = steami_screen.width == 128 and len(nom) > 6
 couleurs = [(255, 255, 85), (119, 255, 119), (255, 85, 85), (255, 255, 255)]
 places_x = []
 places_y = []

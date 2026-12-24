@@ -728,7 +728,7 @@
   "microphone/niveau": {
     "page": "software/blocs/explorer/son/microphone/niveau.md",
     "source": "main.py",
-    "empreinte": "3b59112f7fa39aae6e5ac8cfe634dca12edf1773b8cc955dddf3ad6e7ce8dd24",
+    "empreinte": "69ff8225a6572a4671f0443d9e14392877eb40dccfedcd9d884b4fa13dda0871",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "mouvement/chute": {
@@ -746,19 +746,19 @@
   "projets/alarme-porte": {
     "page": "software/blocs/projets/plusieurs/alarme-porte.md",
     "source": "main-vittascience.py",
-    "empreinte": "f126655a8eae813ed2f1b68bece1187d99ed48dd026bae6cc567ff77f667da8b",
+    "empreinte": "40f5e4c752d75d41976da27165958ded363cd95145a5ccc3938acdcb7a92445e",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/badge": {
     "page": "software/blocs/projets/objets/badge.md",
     "source": "main-vittascience.py",
-    "empreinte": "0b56818c18233132e59d97d7a602b07380e22b253b6e7a0ba855cb98f8284109",
+    "empreinte": "0bc1526967aed3ada126d4ebfac213fedac9de6122a1b21d15303f492616782a",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/bougie": {
     "page": "software/blocs/projets/objets/bougie.md",
     "source": "main-vittascience.py",
-    "empreinte": "221f5695825d30df43727a011daf9b7e0e69ca13321a897e54e294b105c86c9d",
+    "empreinte": "e531b355d2f2f9103aa74278f3f670b2989b0c92665e770730b4dbab6157d311",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/boule-magique": {
@@ -782,25 +782,25 @@
   "projets/etages": {
     "page": "software/blocs/projets/instruments/etages.md",
     "source": "main-vittascience.py",
-    "empreinte": "6ec69be2c73f6797aa3880422e74c2426b3cfa9999e22150647b9ca0805168b3",
+    "empreinte": "8eb8f7f443a4af617226f996c424b081025c5ef97585b765939cf5d3483a8dc7",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/etats-matiere": {
     "page": "software/blocs/projets/modeles/etats-matiere.md",
     "source": "main-vittascience.py",
-    "empreinte": "a8900435283cc77e0436995651b27b4cd2ad187da14901d5d299c75f2b37a877",
+    "empreinte": "aba069372a6574a1c40991d500e522219e28b201e1830739c1c91f83bd822f8c",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/isolant-phonique": {
     "page": "software/blocs/projets/instruments/isolant-phonique.md",
     "source": "main-vittascience.py",
-    "empreinte": "969857ce3311fe785ae38f78d4a1e2ec262149b621d5e9ccfe3593c55da48283",
+    "empreinte": "aa4608edc90b02e65dede1449c6336e815d476e1e15908d1aad56e50009853cd",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/jeu-de-la-vie": {
     "page": "software/blocs/projets/modeles/jeu-de-la-vie.md",
     "source": "main-vittascience.py",
-    "empreinte": "f1e5b6023488a1610102e687e6c3a879ebb6aaef1aae03dd89081e9f807c3e0f",
+    "empreinte": "c094fc88db6e592e0a1e2020b12eeb60cef5e90b4616566a04f1dcdf333627c5",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/lucioles": {
@@ -818,19 +818,19 @@
   "projets/mot-sur-le-front": {
     "page": "software/blocs/projets/jeux/mot-sur-le-front.md",
     "source": "main-vittascience.py",
-    "empreinte": "606e47cdbb64285652e4094b81f3392aa9b7049826a4965ee45700eae96a62b2",
+    "empreinte": "4ddcac011a4812140c2551f2a132770431000a3dfc4653478d5e7c2c1171276f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/oeuf-cuillere": {
     "page": "software/blocs/projets/jeux/oeuf-cuillere.md",
     "source": "main-vittascience.py",
-    "empreinte": "f46fd3c147007d4301a52dd157a5fa99e325404b56c21698d90ac23aaf12ddbf",
+    "empreinte": "2fb9376583ce108154a9e314934f15c7dee641ccd492d5dadc954d52236310af",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/patate-chaude": {
     "page": "software/blocs/projets/plusieurs/patate-chaude.md",
     "source": "main-vittascience.py",
-    "empreinte": "842b26278d64b0048d443be6a921c7568c2b581ba3ae4aebb23ffc4a1b1ae302",
+    "empreinte": "fa7285f2050491b08d67bf9621e8dc841ff9f552ae2672c9ae327ded71fcad4f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/pi-au-hasard": {
@@ -866,13 +866,13 @@
   "projets/sept-secondes": {
     "page": "software/blocs/projets/jeux/sept-secondes.md",
     "source": "main-vittascience.py",
-    "empreinte": "cbbf10b028b702d8e158ceb9e14d815951edd247d6451bbd6c45427b8911da40",
+    "empreinte": "b2d9d5502405ab87d5a0d788361ddddd5b36f35ef2891680d898bd177ee682f1",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/thermometre-mini-maxi": {
     "page": "software/blocs/projets/instruments/thermometre-mini-maxi.md",
     "source": "main-vittascience.py",
-    "empreinte": "e670674b47f8e929f906e82ce94558db3f55a755bd4155a79f9428586ba6a9b9",
+    "empreinte": "2907d4a45ea2d15f39fef9dd45736cd32d93d21bf15ce14e2812d1f06169536a",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/tir-a-la-corde": {
@@ -890,7 +890,7 @@
   "projets/tour-de-magie": {
     "page": "software/blocs/projets/objets/tour-de-magie.md",
     "source": "main-vittascience.py",
-    "empreinte": "7aa31354187eb035b267283f3bf057fb7e0d48e2653d880b0111ee6b8233144b",
+    "empreinte": "b9092088e8b30a473333ade7cf20cdcd8a8f71decf76b185034198e7fa2e1f9a",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/vitesse": {

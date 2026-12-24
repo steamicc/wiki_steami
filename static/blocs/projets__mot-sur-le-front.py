@@ -20,8 +20,8 @@ mots = ['Volcan', 'Girafe', 'Robot', 'Pizza', 'Fusée', 'Piano', 'Hibou', 'Vélo
 
 while True:
     afficher('Sur le front', 'A : jouer')
-    while not steami_buttons.was_pressed('A'):
-        utime.sleep_ms(50)
+    while steami_buttons.wait_for_press() != 'A':
+        pass
     trouves = 0
     debut = utime.ticks_ms()
     while utime.ticks_diff(utime.ticks_ms(), debut) < 60000:
