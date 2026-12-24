@@ -3,7 +3,9 @@
 // Le classement vient de classement.json, à la racine de l'archive de
 // micropython-steami-sample : entrées, rubriques, programmes. Les dossiers du wiki
 // portent les mêmes clés : la rubrique « distance » d'« explorer » est la page
-// explorer/distance, ou les pages du dossier explorer/distance/.
+// explorer/distance, ou les pages du dossier explorer/distance/. L'entrée « classe »
+// sort des langages : ses rubriques sont dans pour-la-classe/ (pour-la-classe/exao), dont
+// les pages comptent pour MicroPython et pour Arduino sous la clé pour-la-classe/<page>.
 //
 // Un programme montré dans une autre rubrique est une erreur, sauf s'il figure, avec sa
 // raison, dans scripts/classement-en-attente.txt. Un programme montré nulle part, ou une
@@ -22,7 +24,10 @@ const DOSSIERS = {
   explorer: 'explorer',
   projet: 'projets',
   parcours: 'parcours',
+  classe: 'pour-la-classe',
 };
+// Dossier de docs/software hors des langages, dont les pages comptent pour ceux-ci.
+const HORS_LANGAGE = 'pour-la-classe';
 // Rubriques dont la page ne porte pas la clé.
 const PLACES = { premiers: 'apprendre/premiers-programmes' };
 // Rubriques dont les programmes sont sur le Wiki@LAB : le wiki y renvoie seulement.
@@ -126,15 +131,22 @@ export function lireAttente(texte) {
 }
 
 function lirePages(site, langage) {
-  const racine = path.join(site, 'docs', 'software', langage);
   const pages = {};
+  lireDossier(site, langage, '', pages);
+  // Les pages de la classe valent pour MicroPython et Arduino, pas pour les blocs.
+  if (langage !== 'blocs') lireDossier(site, HORS_LANGAGE, `${HORS_LANGAGE}/`, pages);
+  return pages;
+}
+
+function lireDossier(site, dossier, prefixe, pages) {
+  const racine = path.join(site, 'docs', 'software', dossier);
+  if (!fs.existsSync(racine)) return;
   for (const e of fs.readdirSync(racine, { recursive: true, withFileTypes: true })) {
     if (!e.isFile() || !e.name.endsWith('.md')) continue;
     const fichier = path.join(e.parentPath, e.name);
     const page = path.relative(racine, fichier).split(path.sep).join('/').replace(/\.md$/, '');
-    pages[page] = fs.readFileSync(fichier, 'utf-8');
+    pages[prefixe + page] = fs.readFileSync(fichier, 'utf-8');
   }
-  return pages;
 }
 
 function exemples(dossier, fichierDe) {

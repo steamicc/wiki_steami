@@ -10,6 +10,7 @@ const classement = {
     },
     { cle: 'projet', rubriques: [{ cle: 'jeux', programmes: ['activites/snake'] }] },
     { cle: 'apprendre', rubriques: [{ cle: 'premiers', programmes: ['io/led'] }] },
+    { cle: 'classe', rubriques: [{ cle: 'exao', programmes: ['exao/pendule'] }] },
   ],
   variantes: { 'activites/snake-radio': 'activites/snake' },
   arduino: { 'distance/driver': 'distance' },
@@ -25,6 +26,17 @@ test('la place vient des clés du classement', () => {
   assert.equal(places.get('activites/snake-radio'), 'projets/jeux');
   assert.equal(places.get('distance/driver'), 'explorer/distance');
   assert.equal(places.get('io/led'), 'apprendre/premiers-programmes');
+  assert.equal(places.get('exao/pendule'), 'pour-la-classe/exao');
+});
+
+test('un programme de la classe se montre dans pour-la-classe', () => {
+  const r = controle({ micropython: { 'pour-la-classe/exao/pendule': montre('exao/pendule') } });
+  assert.deepEqual(r.manquants, []);
+});
+
+test('un programme de la classe montré dans explorer est signalé', () => {
+  const r = controle({ micropython: { 'explorer/mouvement': montre('exao/pendule') } });
+  assert.equal(r.manquants[0].montre, true);
 });
 
 test('un lien vers un programme ne le montre pas', () => {
