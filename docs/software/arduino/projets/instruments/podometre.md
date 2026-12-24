@@ -10,9 +10,26 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un podomètre
 
-Marcher avec la carte à la main ou dans une poche. L'arc avance vers l'objectif, et un visage content le fête. MENU remet à zéro.
+Compter ses pas en marchant. La carte sent la petite secousse que donne chaque pas.
+
+**Matériel** : la carte, alimentée par sa batterie.
+
+## Essayer
+
+[![La force mesurée monte puis redescend à chaque pas. Un pas compte quand elle dépasse 1,25 g, et le suivant n'est possible qu'après un retour sous 1,1 g. Une force qui tremble autour de 1,25 g ne compte donc qu'une fois](/img/diagrams/projet-podometre.svg)](pathname:///img/diagrams/projet-podometre.svg)
+
+1. Tenir la carte à la main, ou la mettre dans une poche.
+2. Marcher : le nombre augmente à chaque pas.
+3. Aller jusqu'à 100 pas : un visage content s'affiche.
+4. Appuyer sur le **bouton MENU** pour remettre le compteur à zéro.
+
+## À l'écran
 
 ![Écran rond de la carte : 3 pas et le début d'un arc jaune](/img/software/micropython/projets/podometre.webp)
+
+Le grand nombre est celui des pas. L'arc autour de l'écran montre le chemin parcouru vers l'objectif de 100 pas.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/podometre/podometre.ino
 
@@ -20,7 +37,12 @@ Marcher avec la carte à la main ou dans une poche. L'arc avance vers l'objectif
 
 <EssayerExemple id="projets/podometre" source="sample" />
 
-À chaque pas, la force mesurée monte puis redescend. Le croquis utilise **deux** seuils : un pas compte au-dessus de 1,25 g, et le suivant n'est possible qu'après un retour sous 1,1 g. Avec un seul seuil, une force qui tremble autour de lui compterait plusieurs pas.
+## Comprendre le croquis
+
+- **Que mesure la carte ?** L'accéléromètre mesure une force. Carte immobile, elle vaut 1 g : c'est la pesanteur. À chaque pas, elle monte, puis redescend.
+- **Quand un pas compte-t-il ?** Quand la force dépasse 1,25 g : c'est le premier seuil.
+- **À quoi sert le second seuil ?** Une force ne monte pas en ligne droite, elle tremble. Avec un seul seuil, elle pourrait le franchir trois fois pendant le même pas. Le pas suivant n'est donc possible qu'après un retour sous 1,1 g.
+- **Le compte est faux ?** Tout le monde ne marche pas pareil. Compter 50 pas dans sa tête, comparer avec la carte, puis changer un peu les deux seuils.
 
 **Défi** : afficher aussi la distance parcourue, avec des pas de 65 cm.
 

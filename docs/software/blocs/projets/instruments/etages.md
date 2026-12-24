@@ -6,15 +6,35 @@ description: "La pression de l'air baisse quand on monte."
 
 # Compter les étages
 
-Monter un escalier avec la carte : elle affiche la hauteur gagnée et l'étage. La pression de l'air baisse d'environ 1 hPa quand on monte de 8,3 m, et le capteur sent un écart bien plus petit. A fixe le point de départ.
+Mesurer de combien on est monté, sans rien toucher : la carte le devine grâce à la pression de l'air, qui baisse un peu quand on monte.
+
+**Matériel** : la carte, alimentée par sa batterie, et un escalier.
+
+## Essayer
+
+[![Au départ, la carte mesure 1013,0 hPa. Un étage plus haut, 1012,7 hPa. Deux étages plus haut, 1012,3 hPa : un étage, environ 3 mètres, fait baisser la pression de 0,3 hPa](/img/diagrams/projet-etages.svg)](pathname:///img/diagrams/projet-etages.svg)
+
+1. Se placer en bas de l'escalier et appuyer sur le **bouton A** : c'est le point de départ, à 0 mètre.
+2. Monter à pied, la carte à la main.
+3. Lire la hauteur gagnée et le numéro de l'étage.
+4. Redescendre : la hauteur diminue.
+
+## À l'écran
 
 ![Écran rond de la carte : Étage 12, puis 35.3 m et A : départ ici](/img/software/blocs/ecrans/etages.webp)
 
+En haut, le numéro de l'étage. Au centre, la hauteur au-dessus du point de départ, en mètres.
+
+## Le programme
+
 <Blocs sample="projets/etages" alt="Programme en blocs : au démarrage, affecter à depart le résultat de mesurer ; définir mesurer : faire la moyenne de 10 pressions prises toutes les 50 millisecondes ; répéter indéfiniment : si le bouton A a été appuyé, affecter de nouveau depart ; affecter à hauteur (depart - mesurer) × 8.3, arrondi avec 1 décimale ; l'écrire dans la console, afficher le titre Étage avec hauteur ÷ 3 arrondi, la hauteur en m et le sous-titre A : départ ici" />
 
-La fonction `mesurer` fait la moyenne de dix pressions : une seule mesure tremble trop pour distinguer deux étages.
+## Comprendre le programme
 
-Le programme compte 3 m par étage. La météo change aussi la pression, mais lentement ; une porte qui claque peut tromper la carte un instant.
+- **Pourquoi la pression baisse-t-elle ?** L'air a un poids. Plus on monte, moins il reste d'air au-dessus de soi pour appuyer. En montant de 8,3 mètres, la pression baisse d'environ 1 hPa : le programme multiplie donc l'écart de pression par 8,3 pour trouver la hauteur.
+- **Comment trouve-t-il l'étage ?** Il compte 3 mètres par étage : il divise la hauteur par 3 et arrondit.
+- **Pourquoi mesurer dix fois ?** Une seule mesure tremble trop pour distinguer deux étages. La fonction **mesurer** fait la moyenne de dix pressions.
+- **Qu'est-ce qui peut tromper la carte ?** Une porte qui claque change la pression d'un coup. La météo la change aussi, mais lentement : appuyer de nouveau sur le **bouton A** avant chaque montée.
 
 **Défi** : adapter le calcul à un bâtiment dont les étages font 2,5 m.
 

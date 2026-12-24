@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 282" width="800" height="282"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une mesure à quatre temps</title>
+  <desc id="desc">Les battements sont séparés de 600 millisecondes : 60 000 millisecondes dans une minute, divisées par 100 battements. Le premier de chaque mesure de quatre temps est plus aigu.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="281" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une mesure à quatre temps, à 100 battements par minute</text>
+  <path class="fleche" d="M40 200 H770" marker-end="url(#fl)"/>
+  <text class="detail" x="770" y="224" text-anchor="end">temps</text>
+  <line x1="70.0" y1="200.0" x2="70.0" y2="110.0" stroke="#cf222e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="70.0" cy="110.0" r="9" fill="#cf222e" stroke="#cf222e" stroke-width="2.5"/>
+  <text class="nom" x="70" y="222" text-anchor="middle">1</text>
+  <text class="nom" x="70" y="88" text-anchor="middle" style="fill:#cf222e">aigu</text>
+  <line x1="190.0" y1="200.0" x2="190.0" y2="145.0" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="190.0" cy="145.0" r="9" fill="#ffffff" stroke="#57606a" stroke-width="2.5"/>
+  <text class="nom" x="190" y="222" text-anchor="middle">2</text>
+  <line x1="310.0" y1="200.0" x2="310.0" y2="145.0" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="310.0" cy="145.0" r="9" fill="#ffffff" stroke="#57606a" stroke-width="2.5"/>
+  <text class="nom" x="310" y="222" text-anchor="middle">3</text>
+  <line x1="430.0" y1="200.0" x2="430.0" y2="145.0" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="430.0" cy="145.0" r="9" fill="#ffffff" stroke="#57606a" stroke-width="2.5"/>
+  <text class="nom" x="430" y="222" text-anchor="middle">4</text>
+  <line x1="550.0" y1="200.0" x2="550.0" y2="110.0" stroke="#cf222e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="550.0" cy="110.0" r="9" fill="#cf222e" stroke="#cf222e" stroke-width="2.5"/>
+  <text class="nom" x="550" y="222" text-anchor="middle">1</text>
+  <text class="nom" x="550" y="88" text-anchor="middle" style="fill:#cf222e">aigu</text>
+  <line x1="670.0" y1="200.0" x2="670.0" y2="145.0" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="670.0" cy="145.0" r="9" fill="#ffffff" stroke="#57606a" stroke-width="2.5"/>
+  <text class="nom" x="670" y="222" text-anchor="middle">2</text>
+  <text class="detail" x="130" y="190" text-anchor="middle">600 ms</text>
+  <text class="detail" x="250" y="190" text-anchor="middle">600 ms</text>
+  <text class="detail" x="370" y="190" text-anchor="middle">600 ms</text>
+  <text class="detail" x="490" y="190" text-anchor="middle">600 ms</text>
+  <text class="detail" x="610" y="190" text-anchor="middle">600 ms</text>
+  <text class="nom" x="400" y="258" text-anchor="middle">60 000 ms dans une minute ÷ 100 battements = 600 ms entre deux battements</text>
+</svg>

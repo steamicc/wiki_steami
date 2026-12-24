@@ -10,9 +10,33 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un thermomètre mini-maxi
 
-Comme les thermomètres de jardin, la carte garde la température la plus basse (aiguille bleue) et la plus haute (aiguille rouge). L'aiguille blanche suit la mesure. A recommence.
+Savoir jusqu'où la température est descendue et montée, même sans avoir regardé. La carte retient la valeur la plus basse et la plus haute, comme un thermomètre de jardin.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![La température monte et descend. Le maximum ne la suit que lorsqu'elle monte plus haut que lui ; le minimum, que lorsqu'elle descend plus bas](/img/diagrams/projet-mini-maxi.svg)](pathname:///img/diagrams/projet-mini-maxi.svg)
+
+1. Démarrer le croquis : le minimum et le maximum valent la première mesure.
+2. Réchauffer le capteur en soufflant doucement sur la carte : le maximum monte.
+3. Attendre que la carte refroidisse : la température redescend, mais le maximum reste à sa place.
+4. Laisser la carte près d'une fenêtre pendant quelques heures, puis lire les deux valeurs.
+5. Appuyer sur le **bouton A** pour tout recommencer à partir de la température du moment.
+
+## À l'écran
 
 ![Écran rond de la carte : un cadran gradué de -10 à 50, une aiguille blanche, une bleue et une rouge](/img/software/micropython/projets/thermometre-mini-maxi.webp)
+
+Le cadran va de -10 à 50 °C et porte trois aiguilles :
+
+- **blanche** : la température en ce moment ;
+- **bleue** : la plus basse ;
+- **rouge** : la plus haute.
+
+En bas, la température, puis le minimum et le maximum.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/thermometre-mini-maxi/thermometre-mini-maxi.ino
 
@@ -20,7 +44,11 @@ Comme les thermomètres de jardin, la carte garde la température la plus basse 
 
 <EssayerExemple id="projets/thermometre-mini-maxi" source="sample" />
 
-`min(mini, temperature)` donne le plus petit des deux nombres : le minimum ne change que si la nouvelle mesure est plus basse. Le moniteur série écrit un nom devant chaque nombre : le traceur série de l'IDE Arduino peut donc les tracer.
+## Comprendre le croquis
+
+- **Comment garder le minimum ?** `min(mini, temperature)` donne le plus petit des deux nombres. Le minimum ne change donc que si la nouvelle mesure est plus basse que lui. `max()` fait l'inverse pour le maximum.
+- **Pourquoi partir de la première mesure ?** En partant de 0, le minimum resterait bloqué à 0 dans une pièce chauffée : aucune mesure ne descendrait plus bas.
+- **Tracer une courbe** : le moniteur série écrit un nom devant chaque nombre. Le traceur série de l'IDE Arduino peut donc les tracer.
 
 **Défi** : faire biper la carte quand la température dépasse 30 °C.
 

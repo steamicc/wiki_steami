@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Les règles du jeu de la vie</title>
+  <desc id="desc">Une case vivante survit avec 2 ou 3 voisines vivantes. Une case vide donne naissance à une cellule avec exactement 3 voisines. Une case vivante meurt avec 0 ou 1 voisine, et avec 4 voisines ou plus.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="329" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Ce que devient la case du centre</text>
+  <rect x="24" y="62" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="62" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="80" y="62" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="24" y="90" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="90" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="80" y="90" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="24" y="118" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="118" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="80" y="118" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="90" width="28" height="28" rx="0" fill="none" stroke="#1f2328" stroke-width="3"/>
+  <path class="fleche" d="M120 104 H158" marker-end="url(#fl)"/>
+  <rect x="170" y="90" width="28" height="28" rx="0" fill="#2da44e" stroke="#1f2328" stroke-width="3"/>
+  <text class="detail" x="214" y="86" text-anchor="start">case vivante</text>
+  <text class="nom" x="214" y="108" text-anchor="start">2 ou 3 voisines</text>
+  <text class="nom" x="214" y="130" text-anchor="start" style="fill:#1a7f37">elle survit</text>
+  <rect x="414" y="62" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="62" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="470" y="62" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="414" y="90" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="90" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="470" y="90" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="414" y="118" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="118" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="470" y="118" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="90" width="28" height="28" rx="0" fill="none" stroke="#1f2328" stroke-width="3"/>
+  <path class="fleche" d="M510 104 H548" marker-end="url(#fl)"/>
+  <rect x="560" y="90" width="28" height="28" rx="0" fill="#2da44e" stroke="#1f2328" stroke-width="3"/>
+  <text class="detail" x="604" y="86" text-anchor="start">case vide</text>
+  <text class="nom" x="604" y="108" text-anchor="start">3 voisines exactement</text>
+  <text class="nom" x="604" y="130" text-anchor="start" style="fill:#1a7f37">elle naît</text>
+  <rect x="24" y="212" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="212" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="80" y="212" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="24" y="240" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="240" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="80" y="240" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="24" y="268" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="268" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="80" y="268" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="52" y="240" width="28" height="28" rx="0" fill="none" stroke="#1f2328" stroke-width="3"/>
+  <path class="fleche" d="M120 254 H158" marker-end="url(#fl)"/>
+  <rect x="170" y="240" width="28" height="28" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text class="detail" x="214" y="236" text-anchor="start">case vivante</text>
+  <text class="nom" x="214" y="258" text-anchor="start">0 ou 1 voisine</text>
+  <text class="nom" x="214" y="280" text-anchor="start" style="fill:#cf222e">elle meurt</text>
+  <rect x="414" y="212" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="212" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="470" y="212" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="414" y="240" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="240" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="470" y="240" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="414" y="268" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="268" width="28" height="28" rx="0" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="470" y="268" width="28" height="28" rx="0" fill="#2da44e" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="442" y="240" width="28" height="28" rx="0" fill="none" stroke="#1f2328" stroke-width="3"/>
+  <path class="fleche" d="M510 254 H548" marker-end="url(#fl)"/>
+  <rect x="560" y="240" width="28" height="28" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text class="detail" x="604" y="236" text-anchor="start">case vivante</text>
+  <text class="nom" x="604" y="258" text-anchor="start">4 voisines ou plus</text>
+  <text class="nom" x="604" y="280" text-anchor="start" style="fill:#cf222e">elle meurt</text>
+</svg>

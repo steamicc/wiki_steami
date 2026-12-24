@@ -8,17 +8,40 @@ description: 'Deux distances et une durée donnent une vitesse.'
 
 # Mesurer une vitesse sans contact
 
-Poser la carte écran vers le haut et approcher la main. La carte chronomètre son passage entre deux lignes invisibles, à 60 cm puis à 20 cm. Si l'écran affiche « Reculer », un objet est déjà devant le capteur : dégager la voie.
+Mesurer la vitesse d'une main qui s'approche, sans la toucher. La carte fait comme un radar de bord de route très simple : elle chronomètre un passage entre deux lignes invisibles.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![La carte est posée écran vers le haut et la main descend vers elle. Le chronomètre démarre quand la main passe à 60 cm et s'arrête quand elle passe à 20 cm. Elle a parcouru 40 cm : 0,4 m en 0,5 s donnent 0,8 m/s](/img/diagrams/projet-vitesse.svg)](pathname:///img/diagrams/projet-vitesse.svg)
+
+1. Poser la carte sur une table, écran vers le haut.
+2. Placer la main au-dessus, à plus de 60 cm.
+3. Descendre la main vers la carte, à vitesse régulière, jusqu'à moins de 20 cm.
+4. Lire la vitesse, puis relever la main avant de recommencer.
+
+Deux messages peuvent apparaître :
+
+- **Reculer** : quelque chose est déjà à moins de 60 cm. Dégager la place au-dessus de la carte.
+- **Trop vite** : la main est passée en moins de 0,35 seconde, trop peu pour une mesure sérieuse. Recommencer plus lentement.
+
+## À l'écran
 
 ![Écran rond de la carte : Vitesse, 0.08 m/s](/img/software/blocs/ecrans/vitesse.webp)
 
+Au centre, la dernière vitesse, en mètres par seconde (m/s). Avant la mesure, le message « Approcher » dit que la carte est prête.
+
+## Le programme
+
 <Blocs sample="projets/vitesse" alt="Programme en blocs : répéter indéfiniment : attendre_libre, dire Approcher, attendre 600, noter l'heure dans debut, attendre 200, affecter à duree les millisecondes écoulées ; si duree < 350, dire Trop vite, sinon affecter à vitesse 400 ÷ duree arrondi avec 2 décimales, l'écrire dans la console et l'afficher en m/s ; attendre 3 secondes ; définir dire avec texte ; définir attendre avec ligne : mesurer la distance, et recommencer tant que distance < 0 ou distance > ligne ; définir attendre_libre : dire Reculer si un objet est à moins de 600, et attendre qu'il parte" />
 
-La vitesse est la distance divisée par la durée. Entre les deux lignes, la main parcourt 400 mm. Des millimètres divisés par des millisecondes donnent directement des mètres par seconde.
+## Comprendre le programme
 
-Le capteur ne fait que cinq mesures par seconde : la valeur est approchée, surtout au-delà de 0,5 m/s, et un passage en moins de 0,35 seconde est refusé, avec le message « Trop vite ».
-
-La fonction `attendre` sert deux fois, avec deux lignes différentes. Avant chaque mesure, `attendre_libre` attend que plus rien ne soit devant le capteur : sans elle, un objet déjà proche donnerait une vitesse absurde.
+- **D'où vient la vitesse ?** Entre les deux lignes, la main parcourt 40 cm, soit 400 mm. Le programme divise 400 par la durée en millisecondes : des millimètres divisés par des millisecondes donnent directement des mètres par seconde.
+- **Pourquoi la valeur est-elle approchée ?** Le capteur de distance ne fait que cinq mesures par seconde. La main franchit donc souvent une ligne entre deux mesures, et l'erreur grandit avec la vitesse, surtout au-delà de 0,5 m/s.
+- **Une fonction, deux usages** : **attendre** guette le passage d'une ligne. Elle sert deux fois, avec 600 puis avec 200.
+- **Pourquoi attendre que la place soit libre ?** Sans **attendre_libre**, un objet déjà posé près de la carte donnerait une vitesse absurde.
 
 **Défi** : afficher la vitesse en km/h.
 
