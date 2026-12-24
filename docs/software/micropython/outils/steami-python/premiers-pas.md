@@ -77,7 +77,7 @@ True
 22.85
 ```
 
-La température lue dépend de la pièce et de la carte. Les flèches haut et bas rappellent les lignes déjà tapées. Cette ligne ne marche qu'avec la carte, pas avec le simulateur.
+La température lue dépend de la pièce et de la carte. Les flèches haut et bas rappellent les lignes déjà tapées. Avec le choix **Simulateur**, la même ligne parle à la carte simulée (voir [Taper une commande](./console.md#taper-une-commande)).
 
 La console convient pour essayer une instruction. Pour plusieurs lignes, écrire un programme.
 

@@ -5,7 +5,7 @@ sidebar_position: 4
 description: Un premier programme MicroPython sur la carte STeaMi avec Thonny, pas à pas, de la console à un programme qui démarre seul, en passant par une mesure des capteurs et une courbe.
 ---
 
-<!-- cspell:ignore Grapheur enregister prin -->
+<!-- cspell:ignore Grapheur enregister prin pyboard -->
 
 import TOCInline from '@theme/TOCInline';
 
@@ -63,27 +63,24 @@ La console convient pour essayer une instruction. Pour plusieurs lignes, écrire
 Dans l'éditeur, en haut, écrire :
 
 ```python title="bonjour.py"
-from time import sleep
-
-for i in range(5):
-    print("Bonjour", i)
-    sleep(0.5)
-
-print("Fini")
+import sys
+print("Bonjour depuis", sys.platform)
+print("2 + 3 =", 2 + 3)
 ```
 
-Appuyer sur **F5**, ou cliquer sur le bouton vert **Exécuter le script courant**. La console affiche les lignes une à une :
+Appuyer sur **F5**, ou cliquer sur le bouton vert **Exécuter le script courant**. La console affiche le résultat :
 
 ```text
 >>> %Run -c $EDITOR_CONTENT
-Bonjour 0
-Bonjour 1
-Bonjour 2
-Bonjour 3
-Bonjour 4
-Fini
+
+MPY: sync filesystems
+MPY: soft reboot
+Bonjour depuis pyboard
+2 + 3 = 5
 >>>
 ```
+
+`sys.platform` vaut `pyboard` sur toutes les cartes du portage STM32 de MicroPython, dont la STeaMi.
 
 ![bonjour.py dans l'éditeur de Thonny ; la console montre %Run -c $EDITOR_CONTENT, le redémarrage de MicroPython, puis Bonjour depuis pyboard et 2 + 3 = 5](/img/software/thonny/premier-programme.webp)
 
@@ -91,15 +88,15 @@ Fini
 
 Le programme n'a pas besoin d'être enregistré pour être lancé. Pour le garder, **Ctrl+S** demande où l'enregistrer (voir l'[étape 6](#6-installer-le-programme-pour-quil-démarre-seul)).
 
-Une erreur s'affiche dans la console, avec le numéro de la ligne fautive. Remplacer `print` par `prin` et relancer :
+Une erreur s'affiche dans la console, avec le numéro de la ligne fautive. Remplacer `print` par `prin` à la ligne 3 et relancer :
 
 ```text
 Traceback (most recent call last):
-  File "<stdin>", line 4, in <module>
+  File "<stdin>", line 3, in <module>
 NameError: name 'prin' isn't defined
 ```
 
-`line 4` est la ligne fautive dans l'éditeur.
+`line 3` est la ligne fautive dans l'éditeur.
 
 ## 3. Mesurer la température, l'humidité et la pression
 

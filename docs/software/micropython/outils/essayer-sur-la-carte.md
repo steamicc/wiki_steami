@@ -20,7 +20,7 @@ Sur cette page :
 
 Le bouton apparaît au-dessus des programmes MicroPython complets, qui peuvent tourner seuls :
 
-- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple ceux des pages [Exemples à essayer](../reference/exemples/index.md). Ils reçoivent le bouton automatiquement, sauf ceux qui auraient besoin d'un driver absent du firmware MicroPython : ils ne pourraient pas tourner tels quels ;
+- les exemples de la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) repris dans le wiki, par exemple ceux des pages [Exemples à essayer](../reference/exemples/index.md) ;
 - les programmes de [Réaliser un projet](../projets/index.md), qui viennent du dépôt [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample), avec leurs modules d'aide, sauf la démo à menus, trop grosse ;
 - les programmes des modules [Jacdac](../parcours/jacdac/index.md), du même dépôt, avec la bibliothèque `jacdac` que le bouton installe ;
 - les programmes écrits directement dans une page et marqués comme exécutables par ses auteurs.
@@ -35,7 +35,7 @@ La connexion redémarre la carte : le programme qu'elle exécutait, par exemple 
 
 Le wiki affiche le code d'une version précise de la bibliothèque MicroPython STeaMi, celle du firmware qu'il propose d'installer. Une carte qui a cette version, ou une plus récente, lance le programme tout de suite. Sinon, un encart propose d'installer MicroPython (voir [Installer MicroPython, si la carte le demande](../demarrer/premier-essai.md#3-installer-micropython-si-la-carte-le-demande)). Cette installation efface toute la mémoire flash de la carte. Seule la [pile radio Bluetooth](../../preparer/pile-radio/index.md) reste en place.
 
-Lancer un autre programme de la page arrête celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que Thonny, `mpremote` ou un Codespace puisse s'en servir.
+Lancer un autre programme de la page arrête celui qui tourne. Le bouton **Déconnecter** libère la carte, pour que STeaMi Python, Thonny ou `mpremote` puisse s'en servir.
 
 ## Taper une commande
 
@@ -63,11 +63,14 @@ Le programme tourne dans la mémoire vive (RAM) de la carte, sans être enregist
 
 Certains programmes ont besoin de fichiers annexes, par exemple un module d'aide (`servo.py`, `show_lines.py`…) placé à côté de leur `main.py`. Ces fichiers sont écrits dans un disque en RAM (`/ram`), jamais dans la mémoire flash de la carte : ils disparaissent avec le programme.
 
-Les programmes Jacdac font exception : ils ont besoin de la bibliothèque `jacdac`, absente du firmware. Le bouton l'installe la première fois dans le dossier `/flash/lib` de la carte, où elle reste pour les essais suivants (voir [Installer la bibliothèque](../parcours/jacdac/index.md#installer)).
+Les bibliothèques absentes du firmware font exception. Le bouton les installe la première fois dans le dossier `/flash/lib` de la carte, où elles restent pour les essais suivants :
+
+- **`jacdac`**, pour les programmes Jacdac (voir [Installer la bibliothèque](../parcours/jacdac/index.md#installer)) ;
+- **les pilotes des V1a et V1b** (`apds9960`, `wsen_hids`, `wsen_pads`), sur ces cartes seulement.
 
 **Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.
 
-Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./thonny/index.md) ou [mpremote](./mpremote/commandes.md#copier).
+Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous tension, l'ouvrir dans STeaMi Python et cliquer sur [Envoyer](./steami-python/carte.md#envoyer-sur-la-carte), ou l'enregistrer sur la carte sous le nom `main.py`, avec [Thonny](./thonny/premiers-pas.md#6-installer-le-programme-pour-quil-démarre-seul) ou [mpremote](./mpremote/commandes.md#copier).
 
 ## Programmes qui modifient la carte
 
