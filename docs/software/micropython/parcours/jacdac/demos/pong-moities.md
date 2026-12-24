@@ -35,7 +35,7 @@ Si la balle sort de l'écran, celui dont c'est la moitié l'a manquée et l'autr
 ## Comment ça marche
 
 - Le tour de l'écran est coupé en 120 cases de 3 degrés. Une raquette est une suite de 17 cases, chacune un petit carré.
-- La place de chaque case est calculée une seule fois, au démarrage. Pour déplacer une raquette, le programme n'efface que les cases quittées : tracer un arc avec `arc()` prend 90 ms, trop pour un jeu.
+- La place de chaque case est calculée une seule fois, au démarrage. Pour déplacer une raquette, le programme n'efface que les cases quittées : c'est plus court que de tracer tout l'arc à chaque image.
 - `atan2()` donne l'angle de la balle quand elle arrive au bord : il dit dans quelle moitié elle est, et si la raquette est devant.
 - L'écart entre la balle et le milieu de la raquette choisit la direction du renvoi. D'un bout de la raquette, la balle peut revenir dans la même moitié.
 - Le programme efface et redessine seulement ce qui bouge, puis `show_rows(y, h)` n'envoie que ces lignes : une image complète prend 74 ms environ, dix lignes en prennent 4.

@@ -38,7 +38,7 @@ Les deux arcs arrêtent la balle. Celui qui vient de jouer a donc intérêt à s
 - Au démarrage, l'écran demande à chaque joueur de tourner son bouton : `RotaryButton.choose(texte)` rend l'objet attaché à ce bouton-là (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
 - Le tour de l'écran est coupé en 120 cases de 3 degrés, et un cran du bouton fait avancer l'arc de 4 cases. Le reste de la division par 120 (`% CASES`) ramène la case 120 à la case 0 : l'arc tourne sans fin.
 - Les deux arcs sont sur deux anneaux voisins, le vert dehors : ils se croisent sans se cacher.
-- La place de chaque case est calculée une seule fois, au démarrage. Pour tourner, le programme n'efface que les cases quittées : tracer un arc avec `arc()` prend 90 ms, trop pour un jeu.
+- La place de chaque case est calculée une seule fois, au démarrage. Pour tourner, le programme n'efface que les cases quittées : c'est plus court que de tracer tout l'arc à chaque image.
 - Le programme efface et redessine seulement ce qui bouge, puis `show_rows(y, h)` n'envoie que ces lignes : une image complète prend 74 ms environ, dix lignes en prennent 4.
 
 :::tip[Sans Jacdac, il faudrait…]
