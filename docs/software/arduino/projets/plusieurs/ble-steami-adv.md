@@ -31,7 +31,7 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 </Release>
 </ReleaseTabs>
 
-**Version simplifiée**, avec `SteamiRadio` : même trame, donc les cartes des deux versions se voient. La radio alterne d'elle-même annonce et écoute, environ 0,6 s par cycle, et le moniteur série n'écrit plus les phases. L'écran a la même forme que sur la photo ; il montre les 4 cartes au signal le plus fort, et le nom `STeaMi-XXXX` vient de l'identifiant de la puce, qui ne change pas d'un démarrage à l'autre.
+**Version simplifiée**, avec `SteamiRadio` : même trame, donc les cartes des deux versions se voient. La radio alterne d'elle-même annonce et écoute, de 0,2 à 0,7 s par cycle, et le moniteur série n'écrit plus les phases. L'écran a la même forme que sur la photo ; il montre les 4 cartes au signal le plus fort, et le nom `STeaMi-XXXX` vient de l'identifiant de la puce, qui ne change pas d'un démarrage à l'autre.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv-radio/ble-steami-adv-radio.ino
 

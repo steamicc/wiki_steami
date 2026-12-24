@@ -108,7 +108,7 @@ Une valeur trop grande, un texte trop long ou un intervalle trop court lèvent `
 
 ## Limites {#limites-bluetooth}
 
-- **Annoncer et écouter à la fois** : la radio ne sait pas faire les deux en même temps. `steami.Radio` alterne en fond : elle annonce environ 0,3 s, puis écoute environ 0,3 s, soit à peu près 0,6 s par cycle. Une nouvelle valeur met jusqu'à un cycle pour arriver.
+- **Annoncer et écouter à la fois** : la radio ne sait pas faire les deux en même temps. `steami.Radio` alterne en fond : elle annonce de 0,1 à 0,35 s, puis écoute de 0,1 à 0,35 s, des durées tirées au hasard pour que deux cartes ne restent pas longtemps sans s'entendre. Une nouvelle valeur met quelques cycles au plus pour arriver.
 - **16 appareils au plus** : la carte retient 16 appareils. Dans une salle pleine d'appareils Bluetooth, les appareils sans nom sortent les premiers, puis les plus anciens.
 - **3 secondes de silence** : un appareil muet depuis 3 s est oublié. `value()` et `rssi()` renvoient alors `None`, et il sort de `devices()`.
 - **Pas de connexion** : une annonce n'a pas d'accusé de réception. Une annonce perdue est remplacée par la suivante.

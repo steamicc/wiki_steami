@@ -81,7 +81,7 @@ Les cartes simulées n'ont pas de distance entre elles : la force du signal y va
 
 ## Limites {#limites-bluetooth}
 
-- **Annoncer et écouter à la fois** : la radio ne sait pas faire les deux en même temps. Quand le programme annonce et écoute, elle alterne d'elle-même, environ 0,6 s par cycle : une nouvelle valeur met jusqu'à un cycle pour arriver.
+- **Annoncer et écouter à la fois** : la radio ne sait pas faire les deux en même temps. Quand le programme annonce et écoute, elle alterne d'elle-même, de 0,2 à 0,7 s par cycle : une nouvelle valeur met quelques cycles au plus pour arriver.
 - **16 appareils au plus** : la carte retient 16 appareils. Dans une salle pleine d'appareils Bluetooth, les appareils sans nom sortent les premiers.
 - **3 secondes de silence** : un appareil muet depuis 3 s est oublié. Sa valeur et la force de son signal valent alors `None`, et il sort de la liste des appareils entendus.
 - **Pas de connexion** : ces blocs n'ouvrent pas de connexion GATT, et une annonce n'a pas d'accusé de réception. Une annonce perdue est remplacée par la suivante.

@@ -52,7 +52,7 @@ void loop() {
 
 ### Appeler `update()` dans `loop()` {#appeler-update-dans-loop}
 
-La radio de la carte ne sait pas annoncer et écouter en même temps. Quand le croquis fait les deux, `SteamiRadio` alterne : elle annonce environ 0,3 s, puis écoute environ 0,3 s, soit à peu près 0,6 s par cycle. Ces changements et la réception des annonces se font dans `update()`. Appeler `radio.update()` à chaque tour de `loop()`, et attendre avec `millis()` plutôt qu'avec un long `delay()` : pendant un `delay(1000)`, la radio ne change pas de phase et n'entend rien.
+La radio de la carte ne sait pas annoncer et écouter en même temps. Quand le croquis fait les deux, `SteamiRadio` alterne : elle annonce de 0,1 à 0,35 s, puis écoute de 0,1 à 0,35 s, des durées tirées au hasard pour que deux cartes ne restent pas longtemps sans s'entendre. Ces changements et la réception des annonces se font dans `update()`. Appeler `radio.update()` à chaque tour de `loop()`, et attendre avec `millis()` plutôt qu'avec un long `delay()` : pendant un `delay(1000)`, la radio ne change pas de phase et n'entend rien.
 
 ## 1. Diffuser une mesure en continu (balise)
 
@@ -139,7 +139,7 @@ En C++, une méthode ne peut pas renvoyer « rien » comme le `None` de MicroPyt
 
 ## Limites {#limites-bluetooth}
 
-- **Annoncer et écouter à la fois** : la radio alterne, environ 0,6 s par cycle. Une nouvelle valeur met jusqu'à un cycle pour arriver.
+- **Annoncer et écouter à la fois** : la radio alterne, de 0,2 à 0,7 s par cycle. Une nouvelle valeur met quelques cycles au plus pour arriver.
 - **16 appareils au plus** : la carte retient 16 appareils. Dans une salle pleine d'appareils Bluetooth, les appareils sans nom sortent les premiers, puis les plus anciens.
 - **3 secondes de silence** : un appareil muet depuis 3 s est oublié. `heard()` et `hasValue()` renvoient alors `false`, et il sort de `devices()`.
 - **Pas de connexion** : une annonce n'a pas d'accusé de réception. Une annonce perdue est remplacée par la suivante.
