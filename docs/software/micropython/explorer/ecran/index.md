@@ -70,7 +70,7 @@ print("Écran :", screen.chip())  # GC9A01 sur une V1c, SSD1327 sur une V1a ou u
 
 ## Rafraîchir l'écran
 
-`show()` envoie toute l'image à l'écran, même si un seul pixel a changé. Dans une boucle, le plus simple est de refaire toute l'image à chaque tour, comme les programmes de cette catégorie : `clear()`, les dessins, puis `show()`. Pour ne changer qu'une zone, l'effacer d'abord avec un rectangle plein de la couleur du fond, `rect(x, y, w, h, BLACK, fill=True)`, puis la redessiner : `show()` envoie quand même toute l'image. Pour une animation qui ne touche qu'une bande de l'écran, deux solutions sont plus rapides : `scroll()` pour un [texte défilant](./widgets/texte-defilant.md), ou `show_rows()` avec [le pilote de l'écran](./pilotes/index.md).
+`show()` envoie toute l'image à l'écran, même si un seul pixel a changé. Dans une boucle, le plus simple est de refaire toute l'image à chaque tour, comme les programmes de cette catégorie : `clear()`, les dessins, puis `show()`. Pour ne changer qu'une zone, l'effacer d'abord avec un rectangle plein de la couleur du fond, `rect(x, y, w, h, BLACK, fill=True)`, puis la redessiner : `show()` envoie quand même toute l'image. Pour une animation qui ne touche qu'une bande de l'écran, deux solutions sont plus rapides : `scroll()` pour un [texte défilant](./widgets/texte-defilant.md), ou `show_rows(y, h)`, qui n'envoie que les `h` lignes à partir de la ligne `y`.
 
 La durée de `show()` limite la vitesse d'une animation :
 

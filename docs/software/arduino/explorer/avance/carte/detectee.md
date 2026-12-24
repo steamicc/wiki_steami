@@ -39,7 +39,7 @@ La première ligne donne la release et la façon dont elle a été trouvée (voi
 | `not responding` | le composant ne répond pas : absent, mal soudé ou non alimenté                                                                                                                                                                                                   |
 | `not tried`      | aucune classe par fonction, ni `Steami.claim()`, ni l'accesseur de ce composant ne l'a encore demandé (voir [Un programme pour toutes les cartes](/docs/software/arduino/explorer/avance/carte/toutes-les-cartes)) ; la reconnaissance de la carte ne compte pas |
 
-La dernière ligne donne l'écran de la release, `GC9A01` sur une V1c, `SSD1327` sur une V1a ou une V1b, suivi de son état : `OK`, `not started` tant que le programme n'a pas démarré l'écran, `unknown board` si la release est inconnue, `no memory` si la mémoire manque pour l'image de l'écran couleur, sinon `not available`.
+La dernière ligne donne l'écran de la release, `GC9A01` sur une V1c, `SSD1327` sur une V1a ou une V1b, suivi de son état : `OK`, `not started` tant que le programme n'a pas démarré l'écran, ou `no memory` si la mémoire manque pour l'image de l'écran couleur. Si la release est inconnue, cette ligne n'apparaît pas.
 
 Un composant dont la calibration a été appliquée affiche en plus `, calibrated` (voir [Calibrations](/docs/software/arduino/explorer/avance/carte#calibrations)).
 

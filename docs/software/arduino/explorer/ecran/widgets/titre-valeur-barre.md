@@ -9,7 +9,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Titre, valeur et barre
 
-Ce croquis affiche la distance mesurée : le titre « Distance » en haut, la valeur en millimètres au centre et une barre pleine à 500 mm. `SteamiScreen` est déclarée avant `SteamiDistance`, car son image prend beaucoup de mémoire.
+Ce croquis affiche la distance mesurée : le titre « Distance » en haut, la valeur en millimètres au centre et une barre pleine à 500 mm. Dans `setup()`, `ecran.begin()` vient avant `distance.begin()` : c'est lui qui réserve l'image de l'écran, qui prend beaucoup de mémoire.
 
 ```cpp file=.external/arduino-steami-sample/examples/ecran/titre-valeur-barre/titre-valeur-barre.ino
 

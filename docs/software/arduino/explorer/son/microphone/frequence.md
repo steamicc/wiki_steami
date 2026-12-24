@@ -11,7 +11,7 @@ import exemplesArduino from '@site/exemples-arduino.json';
 
 # La fréquence dominante
 
-Ce croquis écrit dans le moniteur série, cinq fois par seconde, la fréquence du son le plus fort, par exemple `440 Hz`, ou `son trop faible`. Siffler ou jouer une note près de la carte pour voir la valeur changer.
+Ce croquis écrit dans le moniteur série, environ quatre fois par seconde, la fréquence du son le plus fort, par exemple `440 Hz`, ou `son trop faible`. Siffler ou jouer une note près de la carte pour voir la valeur changer.
 
 ```cpp file=.external/arduino-steami-sample/examples/microphone/frequence/frequence.ino
 

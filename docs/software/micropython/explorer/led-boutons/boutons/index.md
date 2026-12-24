@@ -79,7 +79,7 @@ Ce programme de la bibliothèque affiche chaque appui et chaque relâchement :
 
 ```
 
-Au lancement, il affiche `Buttons ready.`, puis une ligne par appui et par relâchement. Un appui bref sur A, puis deux appuis sur UP, donnent :
+Au lancement, après la ligne de la bibliothèque qui donne la release de la carte (`[STeaMi] Board …`), il affiche `Buttons ready.`, puis une ligne par appui et par relâchement. Un appui bref sur A, puis deux appuis sur UP, donnent :
 
 ```text
 Buttons ready.

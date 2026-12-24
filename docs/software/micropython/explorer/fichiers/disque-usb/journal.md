@@ -30,7 +30,7 @@ puis plus rien pendant de longues secondes : le programme efface le fichier, pui
 ```text
 === Statistiques (200 lignes) ===
                Min      Moy      Max
-Temp (°C) :    20.0     25.0     29.9
+Temp (°C) :    20.0     25.0     30.0
 Hum (%) :      30.0     49.0     70.0
 Pres (hPa) :  990.0   1014.3   1039.7
 ```

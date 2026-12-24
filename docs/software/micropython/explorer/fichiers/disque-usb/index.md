@@ -30,7 +30,7 @@ Cet exemple de la bibliothèque nomme le fichier `TEMP.CSV` et y ajoute une mesu
 
 ```
 
-`UsbFile` fonctionne sur les trois releases, et ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage.
+`UsbFile` fonctionne sur les trois releases. Sa méthode `is_empty()` renvoie `True` si le fichier est vide, sans rien modifier. Les trois méthodes suivantes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage.
 
 - `set_name(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut.
 - `write_line(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet.
@@ -40,7 +40,7 @@ Chacune renvoie `True` une fois faite, `False` si le pont du DAPLink ne répond 
 
 ## Lire le fichier
 
-Cet exemple de la bibliothèque ([`read_file.py`](/docs/software/micropython/reference/exemples/daplink-flash#read_file)) affiche le nom et le contenu du fichier, sans le modifier :
+Cet exemple de la bibliothèque ([`read_file.py`](/docs/software/micropython/reference/exemples/daplink-flash#read_file)) affiche le nom du fichier et ses 1024 premiers octets au plus, sans le modifier :
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/read_file.py
 

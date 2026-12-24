@@ -46,7 +46,7 @@ Le pilote de l'écran de chaque release offre ce que `steami.Screen` n'a pas, co
 
 Le programme crée l'écran, remplit 16 bandes de 8 pixels de haut, une par niveau de gris, de `0` (noir) en haut à `15` (blanc) en bas, avec `display.framebuf.fill_rect()`, puis appelle `show()`. Le dessin se fait en mémoire (`fill`, `pixel`, `line`, `fill_rect`, `text`, `scroll`, et toutes les méthodes de `display.framebuf`, comme `ellipse`) ; rien n'apparaît avant l'appel à `show()`. Quand seule une bande horizontale a changé, `show_rows(y, h)` n'envoie que les `h` lignes à partir de la ligne `y` : l'affichage est plus rapide. Les couleurs sont les niveaux de gris, de `0` (noir) à `15` (blanc). `contrast(0…255)`, `invert(True)` et `rotate(True)` règlent l'affichage, `power_off()` et `power_on()` éteignent et rallument l'écran.
 
-Les [16 exemples du pilote](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327/examples) (texte, formes, défilement, image, cube en 3D…) ne tournent que sur une V1a ou une V1b.
+Les [14 exemples du pilote](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ssd1327/examples) (texte, formes, défilement, image, illusion d'optique…) ne tournent que sur une V1a ou une V1b.
 
 Exemples à essayer sur la carte : [Exemples SSD1327](/docs/software/micropython/reference/exemples/ssd1327).
 

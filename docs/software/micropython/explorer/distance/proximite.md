@@ -16,7 +16,7 @@ Ce programme dessine dans la console une jauge qui se remplit quand un objet s'a
 
 `Proximity` lit le capteur VL53L1X, comme `Distance` (voir [Mesurer la distance](/docs/software/micropython/explorer/distance/mesurer)), avec le même pilote partagé, sur les trois releases. `read()` donne un nombre de 0 à 255 qui augmente quand un objet s'approche : 255 moins la distance en millimètres, et 0 à 255 mm et au-delà. Une distance de 0 mm comptant comme une absence de mesure, la plus grande valeur lue est 254, à 1 mm. `read()` renvoie aussi 0 quand le capteur ne voit pas de cible ou ne répond pas.
 
-L'exemple affiche, deux fois par seconde, une jauge de 20 caractères suivie de la valeur, par exemple `[#####...............]  64 near` : chaque `#` représente un vingtième de 255, et le mot `near` apparaît quand une cible est à moins de 100 mm. Au démarrage, il écrit `Proximity sensor:` suivi du nom de la puce, ou `No proximity sensor:` suivi de la cause. Pour l'essayer, approcher une main de l'avant de la carte.
+L'exemple affiche, deux fois par seconde, une jauge de 20 caractères suivie de la valeur, par exemple `[###############.....] 200 near` : chaque `#` représente un vingtième de 255, et le mot `near` apparaît quand une cible est à moins de 100 mm. Au démarrage, il écrit `Proximity sensor:` suivi du nom de la puce, ou `No proximity sensor:` suivi de la cause. Pour l'essayer, approcher une main de l'avant de la carte.
 
 `is_near()` vaut `True` quand une cible est à moins de 100 mm ; `is_near(50)` change ce seuil, en millimètres. Il vaut `False` quand le capteur ne voit pas de cible ou ne répond pas. Comme pour `Distance`, chaque appel fait sa propre mesure : la valeur affichée et le mot `near` viennent de deux mesures.
 

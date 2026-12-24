@@ -8,7 +8,7 @@ description: 'Un cube en fil de fer, en trois couleurs sur une V1c, en blanc sur
 
 # Un cube 3D qui tourne
 
-**Ce qu'on observe** : un cube en fil de fer tourne sur lui-même au centre de l'écran, autour de deux axes à la fois. Sur la V1c, deux faces opposées sont tracées en rouge et en cyan, et les quatre arêtes qui les relient en jaune. Toutes les arêtes restent visibles, même celles de l'arrière. Sur une V1a ou une V1b, le même programme détecte l'écran de 128 pixels en niveaux de gris : le cube y tourne sur ses trois axes, en arêtes blanches, d'un degré par image. La console n'écrit rien.
+**Ce qu'on observe** : un cube en fil de fer tourne sur lui-même au centre de l'écran, autour de deux axes à la fois. Sur la V1c, deux faces opposées sont tracées en rouge et en cyan, et les quatre arêtes qui les relient en jaune. Toutes les arêtes restent visibles, même celles de l'arrière. Sur une V1a ou une V1b, le même programme détecte l'écran de 128 pixels en niveaux de gris : le cube y tourne sur ses trois axes, en arêtes blanches, d'un degré par image. La console n'écrit que la ligne de la bibliothèque qui donne la release de la carte, `[STeaMi] Board …`.
 
 ```python file=.external/micropython-steami-sample/examples/gc9a01/cube-3d/main.py
 

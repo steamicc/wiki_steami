@@ -51,7 +51,7 @@ Une balise mesure régulièrement sa température et la diffuse en continu dans 
 
 ## 2. Écouter une balise et mesurer la proximité
 
-Une deuxième carte écoute la balise précédente (`radio.listen()`), lit sa valeur et utilise `radio.rssi(nom)` pour estimer la proximité : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle.
+Deux cartes exécutent ce même programme. Sur l'une, tenir le bouton UP du D-PAD pendant le compte à rebours de 10 s du démarrage : elle devient la balise `Beacon_M1`, qui annonce son nom seul. L'autre écoute cette balise (`radio.listen()`) et utilise `radio.rssi(nom)` pour estimer la proximité : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle. Ce programme ne reconnaît pas la balise de la section précédente, qui annonce un autre nom.
 
 ```python file=.external/micropython-steami-sample/examples/activites/ble-rssi-proximity/main-vittascience.py
 
@@ -81,7 +81,7 @@ Pour un exemple console encore plus court, voir aussi <a href={`https://github.c
 
 **Dossier** : <LienSample id="communication/ble-voisins" />.
 
-Un appareil qui n'annonce pas de nom apparaît par son adresse Bluetooth. Pour une version de bas niveau avec `aioble` (jusqu'à 32 appareils et recherche active), voir [Bluetooth LE avancé](./ble-avance.md#chercher-les-appareils-voisins-avec-aioble).
+Un appareil qui n'annonce pas de nom apparaît par son adresse Bluetooth. Pour une version de bas niveau avec `aioble` (sans la limite de 16 appareils, et avec l'adresse de chacun), voir [Bluetooth LE avancé](./ble-avance.md#chercher-les-appareils-voisins-avec-aioble).
 
 ## Récapitulatif des méthodes
 
@@ -93,7 +93,7 @@ Un appareil qui n'annonce pas de nom apparaît par son adresse Bluetooth. Pour u
 | `advertise(nom, v)`, `advertise(nom, v, size=1)`   | La même chose sous un autre nom.                                                                                                                                                                           |
 | `advertise(nom, texte)`                            | Un nom et un texte UTF-8, accents compris : 26 octets moins la longueur du nom (soit 15 octets avec `name()`). Pour le nom de la carte : `advertise(value='été')`.                                         |
 | `advertise()`, `advertise(nom)`                    | Le nom seul, sans valeur.                                                                                                                                                                                  |
-| `set_interval(ms)`                                 | Temps entre deux annonces, 20 ms au moins (100 ms au départ).                                                                                                                                              |
+| `set_interval(ms)`                                 | Temps entre deux annonces, 20 ms au moins (30 ms au départ).                                                                                                                                               |
 | `stop_advertising()`                               | Arrête l'annonce ; l'écoute continue.                                                                                                                                                                      |
 | `listen()`, `listen(False)`                        | Écoute en fond les annonces des autres appareils, ou arrête l'écoute.                                                                                                                                      |
 | `received(nom)`                                    | `True` si une annonce de cet appareil est arrivée depuis l'appel précédent, comme `was_pressed()` pour un bouton.                                                                                          |
