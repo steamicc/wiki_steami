@@ -43,7 +43,7 @@ Les câbles permettent de poser les deux boutons loin de la carte, sur une table
 
 :::tip[Sans Jacdac, il faudrait…]
 
-Tirer deux longs fils jusqu'aux boutons, compter leurs appuis sans en perdre, et câbler un capteur à effet Hall et un ruban de LED. Chaque bouton Jacdac compte ses appuis lui-même, au bout de son câble.
+Tirer deux longs fils jusqu'aux boutons, compter leurs appuis sans en perdre, et câbler un capteur à effet Hall et un ruban de LED. Chaque bouton Jacdac envoie ses appuis par son câble, et la bibliothèque les compte en arrière-plan.
 
 :::
 

@@ -16,7 +16,7 @@ Siffler, chanter ou jouer une note près de la carte : l'écran donne son nom et
 
 **Matériel** : une carte, V1a, V1b ou V1c, et une source de son : la voix, un sifflement ou un instrument.
 
-**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents. La note est verte à moins de 5 cents de la hauteur exacte, jaune sinon. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : `frequency()` renvoie `nan` et l'écran montre « -- ». Le programme ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard (32 ms).
+**Ce qu'on observe** : l'écran montre la note (`A4`, `C#5`…), la fréquence et l'écart en cents. La note est verte à moins de 5 cents de la hauteur exacte, jaune sinon. Sous 60 dB SPL (`MIN_DB`), la fréquence la plus forte d'un son faible n'est que du bruit : `frequency()` renvoie `nan` et l'écran montre « -- ». Le programme ignore aussi les fréquences sous 100 Hz (`MIN_HZ`, cases de 31 Hz trop larges pour lire juste une note plus grave : le mi grave de la guitare n'est pas affiché) et n'affiche une note que si deux mesures consécutives donnent la même : l'affichage a une mesure de retard (un peu plus de 130 ms : 32 ms d'enregistrement, 100 ms de pause et le temps du dessin).
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 

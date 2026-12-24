@@ -51,5 +51,5 @@ Câbler un potentiomètre sur une entrée analogique, une photorésistance avec 
 
 ## Pour aller plus loin
 
-- Changer de gamme dans `DEMI_TONS` et `NOMS` : la gamme pentatonique, cinq notes (`0, 2, 4, 7, 9`), sonne juste quelles que soient les notes enchaînées.
+- Changer de gamme dans `DEMI_TONS` et `NOMS` : la gamme pentatonique, cinq notes (`0, 2, 4, 7, 9`), sonne juste quelles que soient les notes enchaînées. Avec cinq notes par octave, remplacer aussi `divmod(rang, 7)` par `divmod(rang, 5)` ; le curseur parcourt alors trois octaves.
 - Remplacer le vibrato par un changement d'octave quand la main cache le capteur.

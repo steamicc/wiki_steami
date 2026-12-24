@@ -39,7 +39,7 @@ Le capteur ignore les champs faibles : sa force vaut 0 en dessous d'environ 12 %
 
 - `strength()` donne la force du champ magnétique, en pourcentage. `round(force * 8 / 100)` donne le nombre de LED à allumer.
 - La couleur de chaque LED glisse du vert au rouge avec son numéro : les dernières LED, rouges, ne s'allument que tout près de l'aimant.
-- Le délai entre deux bips vaut `1000 - force * 9` ms : un bip par seconde à peine détecté, presque continu tout près. La note monte aussi avec la force.
+- Le délai entre deux bips vaut `1000 - force * 9` ms : environ un bip par seconde quand l'aimant est à peine détecté, environ trois par seconde juste avant de le trouver. La note monte aussi avec la force.
 - `ticks_add()` et `ticks_diff()` programment le bip suivant sans arrêter la boucle : l'anneau suit la sonde entre deux bips.
 
 :::tip[Sans Jacdac, il faudrait…]

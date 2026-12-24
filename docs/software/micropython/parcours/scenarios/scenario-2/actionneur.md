@@ -15,7 +15,7 @@ L'actionneur `STeaMi-A` écoute 500 ms le code d'un octet de `STeaMi-R2` et fait
 
 **Matériel** : une carte V1c, V1b ou V1a pour ce rôle, avec sa [pile radio](/docs/software/preparer/pile-radio). La chaîne complète demande quatre cartes : voir [Scénario 2 : deux relais](/docs/software/micropython/parcours/scenarios/scenario-2).
 
-**Ce qu'on observe** : la couleur de la LED suit la distance mesurée par le capteur, avec le retard des deux relais. L'écran montre les quatre dernières cartes entendues et le courant de la batterie.
+**Ce qu'on observe** : la couleur de la LED suit la distance mesurée par le capteur, avec le retard des deux relais. L'écran montre le courant de la batterie et jusqu'à quatre cartes, les dernières entendues : `STeaMi-R2` avec son code, et celles qui annoncent une distance, comme le capteur s'il est à portée. `STeaMi-R1` n'y apparaît pas.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 

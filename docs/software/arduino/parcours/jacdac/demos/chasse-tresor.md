@@ -35,7 +35,7 @@ Le capteur ignore les champs faibles : sa force vaut 0 en dessous d'environ 12 %
 
 - `strength()` donne la force du champ magnétique, en pourcentage. `lrintf(force * NB_LED / 100)`, un arrondi au plus proche, donne le nombre de LED à allumer.
 - La couleur de chaque LED glisse du vert au rouge avec son numéro : les dernières LED, rouges, ne s'allument que tout près de l'aimant.
-- Le délai entre deux bips vaut `1000 - force * 9` ms : un bip par seconde à peine détecté, presque continu tout près. La note monte aussi avec la force.
+- Le délai entre deux bips vaut `1000 - force * 9` ms : environ un bip par seconde à peine détecté, et environ trois par seconde juste avant de trouver le trésor. La note monte aussi avec la force.
 - `millis() - dernierBip >= attente` déclenche le bip suivant sans arrêter la boucle : l'anneau suit la sonde entre deux bips.
 
 :::tip[Sans Jacdac, il faudrait…]

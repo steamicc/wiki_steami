@@ -25,7 +25,7 @@ Le verdict et la couleur de la jauge suivent ces règles, dans cet ordre :
 | `P HAUTE` | gris clair          | sinon, pression au-dessus de 1025 hPa                                           |
 | `OK`      | blanc               | dans les autres cas                                                             |
 
-La pression lue est celle du lieu, et non celle ramenée au niveau de la mer : près du niveau de la mer, elle baisse d'environ 1 hPa tous les 8 m. Dès quelques dizaines de mètres d'altitude, elle peut donc rester sous 1000 hPa même par beau temps, et le verdict ne jamais valoir `IDEAL`.
+La pression lue est celle du lieu, et non celle ramenée au niveau de la mer : près du niveau de la mer, elle baisse d'environ 1 hPa tous les 8 m. Au-delà d'une centaine de mètres d'altitude, elle peut donc passer sous 1000 hPa même par beau temps ; à quelques centaines de mètres, elle y reste presque toujours, et le verdict ne vaut presque jamais `IDEAL`.
 
 Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé ; l'écran affiche alors `CLIMAT`, `--` au-dessus de `C` et `pas de mesure` en bas, sans jauge, et la console n'écrit plus de mesures. Au clic sur **Arrêter**, le programme écrit `Station climat arrêtée.` et efface l'écran.
 

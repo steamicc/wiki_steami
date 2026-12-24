@@ -21,7 +21,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis évite de 
 
 **Matériel** : deux cartes, V1a, V1b ou V1c, ou une carte et la balise `Beacon_M1` d'une autre activité. Chaque carte demande la [pile radio](/docs/software/preparer/pile-radio).
 
-**Ce qu'on observe** : le trésor affiche « TRÉSOR » et « À trouver ! ». Le chercheur affiche « CHERCHEUR », une jauge et un visage, et bipe ; tant qu'il n'entend pas le trésor, il affiche « RECHERCHE... » avec un visage surpris et bipe brièvement chaque seconde.
+**Ce qu'on observe** : le trésor affiche « TRÉSOR » et « À trouver ! ». Le chercheur affiche « CHERCHEUR » au démarrage, puis le nom de la zone, une jauge, un visage, le RSSI en dBm et la proximité en %, et bipe ; tant qu'il n'entend pas le trésor, il affiche « RECHERCHE... » avec un visage surpris et bipe brièvement chaque seconde.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 

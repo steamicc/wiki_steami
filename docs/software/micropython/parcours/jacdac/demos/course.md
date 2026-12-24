@@ -44,7 +44,7 @@ Les câbles Jacdac permettent d'écarter les joueurs, chacun son bouton.
 
 :::tip[Sans Jacdac, il faudrait…]
 
-Tirer deux fils assez longs pour écarter les joueurs, et compter les appuis de chaque bouton sans en perdre, par une interruption par bouton. Chaque module Jacdac compte ses appuis, et le programme les relève quand il veut.
+Tirer deux fils assez longs pour écarter les joueurs, et compter les appuis de chaque bouton sans en perdre, par une interruption par bouton. Chaque module Jacdac signale ses appuis, la bibliothèque les compte en arrière-plan, et le programme les relève quand il veut.
 
 :::
 

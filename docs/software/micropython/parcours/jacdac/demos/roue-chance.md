@@ -34,7 +34,7 @@ Une lumière blanche tourne sur l'anneau de LED, et une LED verte marque la cibl
 ## Comment ça marche
 
 - La lumière avance d'une LED par tour de boucle. Le délai entre deux LED commence à 250 ms et perd 15 % à chaque point, sans descendre sous 50 ms.
-- `was_pressed()` dit si le bouton a été appuyé pendant que la lumière était sur la LED courante : le module garde l'appui en mémoire, même s'il a lieu pendant la pause.
+- `was_pressed()` dit si le bouton a été appuyé pendant que la lumière était sur la LED courante : la bibliothèque garde l'appui en mémoire, même s'il a lieu pendant la pause.
 - `random.randrange(8)` tire la nouvelle cible parmi les 8 LED.
 - L'écran n'est redessiné qu'après un appui : il ne ralentit pas la roue.
 

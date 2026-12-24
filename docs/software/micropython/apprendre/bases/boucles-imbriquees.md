@@ -8,7 +8,7 @@ description: 'Dessiner un damier.'
 
 # Une boucle dans une boucle
 
-Un damier a des lignes et des colonnes. La première boucle choisit la ligne ; pour chaque ligne, la seconde parcourt toutes les colonnes. Avec 8 lignes et 8 colonnes, la case du milieu est dessinée 64 fois.
+Un damier a des lignes et des colonnes. La première boucle choisit la ligne ; pour chaque ligne, la seconde parcourt toutes les colonnes. Avec 8 lignes et 8 colonnes, le dessin se fait 64 fois : une fois par case.
 
 ![Écran rond de la carte rempli par un damier jaune et bleu de huit cases de côté](/img/software/micropython/bases/boucles-imbriquees.webp)
 
