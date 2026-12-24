@@ -25,7 +25,7 @@ Porter son nom sur soi, avec des points de couleur qui tournent autour.
 
 ## À l'écran
 
-![Écran rond de la carte : Camille en jaune, entouré de douze points dont trois allumés](/img/software/micropython/projets/badge.webp)
+<video src="/img/software/micropython/projets/badge-video.webm" poster="/img/software/micropython/projets/badge-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : des points tournent autour du nom ; le bouton A change la couleur, le bouton B montre un visage, et l'écran s'éteint quand la carte est retournée"></video>
 
 Le nom au centre et douze points tout autour, dont trois en couleur.
 

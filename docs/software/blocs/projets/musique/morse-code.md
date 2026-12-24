@@ -22,7 +22,7 @@ Le **haut** ajoute une espace entre deux mots, le **bas** efface les points et l
 
 ## À l'écran
 
-![Écran rond de la carte : Morse, un point et un trait au centre](/img/software/blocs/ecrans/morse.webp)
+<video src="/img/software/blocs/projets/morse-code-video.webm" poster="/img/software/blocs/projets/morse-code-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la flèche de droite compose des points et des traits, celle de gauche termine la lettre, et SOS s'écrit en bas"></video>
 
 Les points et les traits de la lettre en cours au centre, le texte déjà écrit en bas.
 

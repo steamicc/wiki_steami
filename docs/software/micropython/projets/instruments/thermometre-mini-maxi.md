@@ -24,7 +24,7 @@ Savoir jusqu'où la température est descendue et montée, même sans avoir rega
 
 ## À l'écran
 
-![Écran rond de la carte : un cadran gradué de -10 à 50, une aiguille blanche, une bleue et une rouge](/img/software/micropython/projets/thermometre-mini-maxi.webp)
+<video src="/img/software/micropython/projets/thermometre-mini-maxi-video.webm" poster="/img/software/micropython/projets/thermometre-mini-maxi-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la température descend à 6 °C puis monte à 33 °C ; l'aiguille bleue reste au plus bas, la rouge au plus haut, puis le bouton A les remet sur la température du moment"></video>
 
 Le cadran va de -10 à 50 °C et porte trois aiguilles :
 

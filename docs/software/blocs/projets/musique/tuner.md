@@ -24,6 +24,8 @@ La carte affiche « -- » quand le son est trop faible, trop grave ou trop bref.
 
 ## À l'écran
 
+<video src="/img/software/blocs/projets/tuner-video.webm" poster="/img/software/blocs/projets/tuner-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre notes ; le nom s'affiche avec la fréquence et l'écart, et l'écran affiche deux tirets pendant les silences"></video>
+
 Le nom de la note, sa fréquence en hertz et son écart. Les noms sont en notation anglaise :
 
 | C   | D   | E   | F   | G   | A   | B   |

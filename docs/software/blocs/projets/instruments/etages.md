@@ -21,7 +21,7 @@ Mesurer de combien on est monté, sans rien toucher : la carte le devine grâce 
 
 ## À l'écran
 
-![Écran rond de la carte : Étage 12, puis 35.3 m et A : départ ici](/img/software/blocs/ecrans/etages.webp)
+<video src="/img/software/blocs/projets/etages-video.webm" poster="/img/software/blocs/projets/etages-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte monte de 12 mètres, le numéro passe de 0 à 4, puis le bouton A fixe un nouveau départ"></video>
 
 En haut, le numéro de l'étage. Au centre, la hauteur au-dessus du point de départ, en mètres.
 

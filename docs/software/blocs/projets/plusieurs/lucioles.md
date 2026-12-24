@@ -25,7 +25,7 @@ Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/
 
 ## À l'écran
 
-![Écran rond de la carte : une luciole au ventre jaune allumé et Voisines : 1](/img/software/blocs/ecrans/luciole.webp)
+<video src="/img/software/blocs/projets/lucioles-video.webm" poster="/img/software/blocs/projets/lucioles-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : trois lucioles côte à côte brillent d'abord chacune à son rythme, puis de plus en plus ensemble"></video>
 
 Une luciole, dont le corps devient jaune quand elle brille ; la LED verte s'allume en même temps. En bas, « Voisines » donne le nombre de cartes entendues.
 

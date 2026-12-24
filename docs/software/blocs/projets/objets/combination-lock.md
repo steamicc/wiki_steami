@@ -20,7 +20,7 @@ Fabriquer une serrure qui s'ouvre avec un code secret : cinq directions à faire
 
 ## À l'écran
 
-![Écran rond de la carte : Serrure, puis 4 sur 5](/img/software/blocs/ecrans/serrure.webp)
+<video src="/img/software/blocs/projets/combination-lock-video.webm" poster="/img/software/blocs/projets/combination-lock-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : une direction fausse remet le code au début ; les cinq bonnes directions affichent OUVERT, et la LED verte s'allume"></video>
 
 Le nombre de directions justes, par exemple « 4 sur 5 ».
 

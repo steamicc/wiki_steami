@@ -23,6 +23,8 @@ Mesurer le bruit autour de soi : dans la classe, dans la cour, pendant une récr
 
 ## À l'écran
 
+<video src="/img/software/micropython/projets/sound-meter-video.webm" poster="/img/software/micropython/projets/sound-meter-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bruit augmente et la jauge passe du vert au jaune, puis au rouge ; quand il baisse, le maximum reste écrit en bas"></video>
+
 Au centre, le niveau du bruit en décibels (dB). Tout autour, une jauge verte, jaune ou rouge. En bas, le niveau le plus fort depuis le départ. Sur une V1a ou une V1b, les couleurs sont des gris.
 
 ## Le programme

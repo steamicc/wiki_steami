@@ -28,6 +28,8 @@ Pour la voir grandir, débrancher le câble USB : la batterie se vide alors peu 
 
 ## À l'écran
 
+<video src="/img/software/micropython/projets/tamagotchi-video.webm" poster="/img/software/micropython/projets/tamagotchi-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la créature a faim ou s'ennuie ; la croix choisit manger ou jouer, une bonne réponse la rend contente, une mauvaise la fâche"></video>
+
 De haut en bas : la charge de la batterie, le besoin, la créature et le menu. Le signe `>` montre la réponse choisie. Quand la batterie passe sous 10 %, « Fin de partie ».
 
 ## Le croquis

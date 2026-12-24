@@ -23,7 +23,7 @@ Quand la batterie passe sous 10 %, l'animal s'endort.
 
 ## À l'écran
 
-![Écran rond de la carte : Je m'ennuie, un visage triste et le menu manger, jouer](/img/software/blocs/ecrans/animal.webp)
+<video src="/img/software/blocs/projets/tamagotchi-video.webm" poster="/img/software/blocs/projets/tamagotchi-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : l'animal a faim ou s'ennuie ; la croix choisit manger ou jouer, une bonne réponse le fait sourire, une mauvaise le fâche"></video>
 
 Le besoin en haut, le visage de l'animal, puis le menu avec les deux réponses.
 

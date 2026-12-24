@@ -28,7 +28,7 @@ Une carte peut aussi exécuter le [programme en MicroPython](/docs/software/micr
 
 ## À l'écran
 
-![Écran rond de la carte : un grand disque rouge, Malade, et le temps restant ; un petit point au-dessus pour la carte voisine](/img/software/micropython/projets/epidemie.webp)
+<video src="/img/software/micropython/projets/epidemie-video.webm" poster="/img/software/micropython/projets/epidemie-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : trois cartes côte à côte ; la première devient rouge, elle rend les deux autres malades, puis toutes guérissent et passent au bleu"></video>
 
 Un grand disque de la couleur de son état : vert, rouge ou bleu. Les petits points du haut sont les autres cartes entendues, chacune de sa couleur.
 

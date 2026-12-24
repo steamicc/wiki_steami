@@ -32,7 +32,7 @@ Allumer et éteindre une lumière en tapant dans ses mains.
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : CLAQUEMENTS en haut, OFF en grands caractères gris, puis Nombre : 0 et Taper des mains en gris](/img/software/micropython/activites/clap-led-v1c.webp)
+<video src="/img/software/micropython/projets/clap-led-video.webm" poster="/img/software/micropython/projets/clap-led-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre claquements de mains ; à chacun, la LED bleue change d'état, ON ou OFF s'affiche et le nombre augmente"></video>
 
 </Release>
 </ReleaseTabs>

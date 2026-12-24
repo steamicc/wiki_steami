@@ -29,7 +29,7 @@ Choisir un air connu avec la croix et l'écouter sur le buzzer.
 
 ## À l'écran
 
-![Écran rond de la carte : Musique, Choisir, avec la croix](/img/software/blocs/ecrans/musique.webp)
+<video src="/img/software/blocs/projets/music-player-video.webm" poster="/img/software/blocs/projets/music-player-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : une flèche de la croix lance Frère Jacques, une autre Clair de lune, puis l'écran invite à choisir de nouveau"></video>
 
 L'invitation à choisir, puis le titre de l'air pendant qu'il joue.
 

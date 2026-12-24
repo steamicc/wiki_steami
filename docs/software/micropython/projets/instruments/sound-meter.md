@@ -33,7 +33,7 @@ Mesurer le bruit autour de soi : dans la classe, dans la cour, pendant une récr
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : SON en haut d'une jauge en arc graduée de 30 à 100, remplie en vert sur un peu moins de la moitié, le niveau 59 en grands chiffres, dB SPL en dessous et max 59 en bas](/img/software/micropython/activites/sound-meter-v1c.webp)
+<video src="/img/software/micropython/projets/sound-meter-video.webm" poster="/img/software/micropython/projets/sound-meter-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bruit augmente et la jauge passe du vert au jaune, puis au rouge ; quand il baisse, le maximum reste écrit en bas"></video>
 
 </Release>
 </ReleaseTabs>

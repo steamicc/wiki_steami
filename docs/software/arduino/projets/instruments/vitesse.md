@@ -30,7 +30,7 @@ Deux messages peuvent apparaître :
 
 ## À l'écran
 
-![Écran rond de la carte : Vitesse, une valeur en m/s et le record](/img/software/micropython/projets/vitesse.webp)
+<video src="/img/software/micropython/projets/vitesse-video.webm" poster="/img/software/micropython/projets/vitesse-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : une main s'approche trois fois, de plus en plus vite ; la vitesse s'affiche, le record change, et la dernière fois l'écran répond Trop vite"></video>
 
 Au centre, la dernière vitesse, en mètres par seconde (m/s). En bas, en vert, le record.
 

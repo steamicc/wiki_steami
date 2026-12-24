@@ -22,20 +22,7 @@ A lance 3 minutes, B 6 minutes et MENU 9 minutes. L'écran montre le temps resta
 
 **Dossier** : <LienSample id="inovmicro/i14-minuteur" />.
 
-<div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0 1.25rem' }}>
-  <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src={'/img/software/fiches/i14-menu.webp'} alt="Écran rond de la STeaMi V1c : le titre Minuteur, l'invitation Choisir au centre, puis A : 3 min, B : 6 min et MENU : 9 min" loading="lazy" style={{ width: '220px', height: 'auto' }} />
-    <figcaption style={{ fontSize: '0.85rem' }}>Le menu, au démarrage</figcaption>
-  </figure>
-  <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src={'/img/software/fiches/i14-decompte.webp'} alt="Écran rond de la STeaMi V1c : le titre Minuteur, Temps restant 02:59 au centre et une barre presque pleine en dessous" loading="lazy" style={{ width: '220px', height: 'auto' }} />
-    <figcaption style={{ fontSize: '0.85rem' }}>Une seconde après l'appui sur A</figcaption>
-  </figure>
-  <figure style={{ textAlign: 'center', margin: 0 }}>
-    <img src={'/img/software/fiches/i14-temps-ecoule.webp'} alt="Écran rond de la STeaMi V1c : le titre Minuteur, 00:00 au centre et Temps écoulé ! en bas" loading="lazy" style={{ width: '220px', height: 'auto' }} />
-    <figcaption style={{ fontSize: '0.85rem' }}>La fin, pendant l'alarme</figcaption>
-  </figure>
-</div>
+<video src="/img/software/micropython/projets/minuteur-video.webm" poster="/img/software/micropython/projets/minuteur-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A lance 3 minutes ; la barre se vide, la vidéo saute aux dernières secondes, puis Temps écoulé ! s'affiche et le menu revient"></video>
 
 ## Comment ça marche
 

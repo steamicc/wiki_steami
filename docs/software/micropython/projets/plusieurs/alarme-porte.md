@@ -35,7 +35,7 @@ La carte ne doit plus bouger ensuite.
 
 ## À l'écran
 
-![Écran rond de la carte : Alarme, Ouverte en rouge et A : silence](/img/software/micropython/projets/alarme-porte.webp)
+<video src="/img/software/micropython/projets/alarme-porte-video.webm" poster="/img/software/micropython/projets/alarme-porte-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : deux cartes côte à côte ; la porte s'ouvre, les deux écrans passent de Fermée en vert à Ouverte en rouge et l'alarme sonne, puis la porte se referme"></video>
 
 Les deux cartes affichent « Fermée » en vert ou « Ouverte » en rouge. L'alarme peut aussi afficher « Muet » : elle ne reçoit plus rien du capteur, trop loin ou éteint.
 

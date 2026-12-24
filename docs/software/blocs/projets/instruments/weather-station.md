@@ -21,7 +21,7 @@ Consulter plusieurs mesures sur le même écran, une page à la fois, comme sur 
 
 ## À l'écran
 
-![Écran rond de la carte : la courbe de la pression entre 950 et 1050 hPa](/img/software/blocs/ecrans/meteo.webp)
+<video src="/img/software/blocs/projets/weather-station-video.webm" poster="/img/software/blocs/projets/weather-station-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A passe de la température à l'humidité, puis à la courbe de la pression et à la boussole qui tourne"></video>
 
 Selon la page : la température, une jauge pour l'humidité, une courbe pour la pression ou une boussole.
 
