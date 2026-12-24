@@ -52,6 +52,7 @@ La V1c est la carte diffusée aujourd'hui. Elle a les composants communs aux tro
 | [MCP23009E](./mcp23009e.md)               | D-PAD (boutons directionnels)                                                     | V1a, V1b, V1c                                         |
 | [IMP34DT05](./imp34dt05.md)               | microphone : niveau sonore et fréquence                                           | V1a, V1b, V1c                                         |
 | [BLE](./ble.md)                           | Bluetooth Low Energy                                                              | V1a, V1b, V1c                                         |
+| [JACDAC](../../parcours/jacdac/index.md)  | modules du kit Jacdac A de KittenBot, à brancher sur la carte                     | V1c ; V1b à confirmer                                 |
 | [DAPLINK_BRIDGE](./daplink-bridge.md)     | pont I²C du DAPLink : identifiant, zone de configuration, release du firmware     | V1c ; V1b non vérifiée ; V1a à confirmer              |
 | [DAPLINK_FLASH](./daplink-flash.md)       | fichier gardé par le DAPLink dans sa mémoire flash, visible sur le lecteur STEAMI | V1c ; V1b non vérifiée ; V1a à confirmer              |
 | [STEAMI_CONFIG](./steami-config/index.md) | zone de configuration du DAPLink (révision, calibrations)                         | V1b, V1c ; V1a à confirmer                            |

@@ -1,0 +1,63 @@
+---
+title: "L'anneau de LED Jacdac"
+sidebar_label: 'Anneau de LED'
+sidebar_position: 2
+description: 'Le module Jacdac RGB Ring sur la carte STeaMi en Arduino : couleurs, pixels, luminosité.'
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac -->
+
+# L'anneau de LED Jacdac
+
+Le module RGB Ring du kit Jacdac A de KittenBot est un anneau de LED de couleur. Chaque LED (un pixel) prend une couleur donnée par ses trois composantes rouge, verte et bleue, de 0 à 255.
+
+## Le programme
+
+Ce croquis allume l'anneau en rouge, en vert puis en bleu, une seconde chacun, puis en jaune pixel par pixel, et l'éteint :
+
+```cpp file=.external/arduino-steami/examples/JACDAC/RgbRing/RgbRing.ino
+
+```
+
+<EssayerExemple id="JACDAC/RgbRing" />
+
+## Comment ça marche
+
+Une couleur se donne par trois nombres : `255, 0, 0` est le rouge, `255, 255, 0` le jaune. Une valeur hors de 0 à 255 est ramenée dans cet intervalle.
+
+- `fill(r, g, b)` allume tout l'anneau d'un coup ; `clear()` l'éteint.
+- `setPixel(i, r, g, b)` change un seul pixel, numéroté de 0 à `numPixels() - 1`, dans une mémoire de l'objet : rien ne change sur l'anneau avant `show()`, qui envoie tous les pixels d'un coup. Préparer plusieurs pixels puis appeler `show()` une fois évite que l'anneau se dessine en plusieurs étapes.
+
+Tout est dans `setup()` : l'animation se joue une fois. Appuyer sur le bouton Reset de la carte la relance.
+
+## Avec le capteur de lumière
+
+Ce croquis rend l'anneau d'autant plus bleu que le [capteur de lumière](./lumiere.md) reçoit de lumière. `lightLevel()` donne un pourcentage, que `* 255 / 100` convertit en composante bleue :
+
+```cpp file=.external/arduino-steami/examples/JACDAC/LightToRing/LightToRing.ino
+
+```
+
+<EssayerExemple id="JACDAC/LightToRing" />
+
+Sans le capteur, `lightLevel()` vaut `NAN`, et `fill()` ignore un appel qui contient `NAN` : l'anneau garde sa couleur, et le croquis continue.
+
+## Luminosité et alimentation
+
+L'anneau démarre vers 10 % de luminosité. `setBrightness(pourcentage)` la change, de 0 à 100. La bibliothèque plafonne le courant des LED, car le connecteur Jacdac alimente tous les modules (voir [Alimentation](./index.md#alimentation)).
+
+## Méthodes
+
+| Méthode                      | Rôle                                                   |
+| ---------------------------- | ------------------------------------------------------ |
+| `JacdacRgbRing ring(number)` | l'objet de l'anneau                                    |
+| `fill(r, g, b)`              | tout l'anneau d'une couleur, tout de suite             |
+| `clear()`                    | éteint l'anneau, tout de suite                         |
+| `setPixel(i, r, g, b)`       | la couleur du pixel `i`, affichée au prochain `show()` |
+| `show()`                     | envoie les pixels à l'anneau                           |
+| `setBrightness(pourcentage)` | la luminosité, de 0 à 100                              |
+| `numPixels()`                | le nombre de pixels de l'anneau                        |
+
+Comme tous les objets de module, il a aussi `isConnected()`, `identify()` et `deviceId()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les lectures valent `NAN` et le croquis continue (voir [Module absent](./index.md#module-absent)).

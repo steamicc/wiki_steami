@@ -15,7 +15,7 @@ Les croquis sont complets, avec l'installation de la bibliothèque STeaMi : voir
 
 ## Connecteur Jacdac (USART1)
 
-Le connecteur Jacdac est relié à l'USART1 du STM32WB55. Le cœur STM32 ne crée pas d'objet pour lui : le croquis le déclare avec la classe `Uart`, sur les broches `JACDAC_DATA_RX` et `JACDAC_DATA_TX`. Le connecteur n'a qu'une ligne de données : d'après le schéma, TX (PB6) et RX (PB7) y sont reliés tous les deux, par des résistances de faible valeur (brochage sur la page [Connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac)). La carte reçoit donc tout ce qu'elle envoie, et l'émission d'un module ne doit pas se superposer à la sienne : c'est une liaison à l'alternat (half-duplex), comme le prévoit Jacdac. Le cœur STM32 n'a pas de pilote pour le protocole Jacdac lui-même.
+Le connecteur Jacdac est relié à l'USART1 du STM32WB55. Le cœur STM32 ne crée pas d'objet pour lui : le croquis le déclare avec la classe `Uart`, sur les broches `JACDAC_DATA_RX` et `JACDAC_DATA_TX`. Le connecteur n'a qu'une ligne de données : d'après le schéma, TX (PB6) et RX (PB7) y sont reliés tous les deux, par des résistances de faible valeur (brochage sur la page [Connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac)). La carte reçoit donc tout ce qu'elle envoie, et l'émission d'un module ne doit pas se superposer à la sienne : c'est une liaison à l'alternat (half-duplex), comme le prévoit Jacdac. Le cœur STM32 n'a pas de pilote pour le protocole Jacdac lui-même : pour programmer des modules, voir [Modules Jacdac](../../parcours/jacdac/index.md), avec la bibliothèque STeaMi.
 
 Ce croquis envoie un texte sur la ligne et le relit, sans rien brancher :
 
