@@ -82,8 +82,6 @@ Pour essayer en local une version de l'éditeur qui n'est pas publiée, construi
 DEMO_ARCHIVE=/chemin/vers/steami-demo.zip npm run build
 ```
 
-Une version `0.0.0` dans `demo.json` est provisoire : aucune archive n'est encore publiée, et le build échoue sans `DEMO_ARCHIVE`.
-
 ## Isolation des pages
 
 Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pages ne peut pas envoyer. Un service worker, `static/isolation.js`, les ajoute aux pages, aux cadres et aux workers du wiki. Il ne garde rien en cache. Le premier clic sur **Simuler** l'enregistre (`src/components/Simuler/isolation.mjs`) puis recharge la page une fois. Il reste ensuite dans le navigateur, y compris pour `localhost`, et toutes les pages du wiki sont isolées. Une page isolée n'affiche ni `<object>`, ni contenu d'un autre site (`scripts/contenu-isolable.test.mjs`).
