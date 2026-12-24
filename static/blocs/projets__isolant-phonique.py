@@ -20,7 +20,13 @@ def mesurer(titre):
         utime.sleep_ms(50)
     return somme / 60
 
-def afficher(reference, ecarts):
+def signaler_panne():
+    print('Le microphone ne répond pas')
+    steami_screen.clear()
+    steami_screen.text('Pas de mesure', at='CENTER')
+    steami_screen.show()
+
+def afficher(reference, ecarts, numero):
     steami_screen.clear()
     steami_screen.title('Réf. ' + str(round(reference)) + ' dB')
     steami_screen.line(steami_screen.u(28), steami_screen.u(88), steami_screen.u(100), steami_screen.u(88), color=(153, 153, 153))
@@ -32,11 +38,12 @@ def afficher(reference, ecarts):
     if len(ecarts) == 0:
         steami_screen.subtitle('B : avec isolant')
     else:
-        steami_screen.subtitle(*str('No ' + str(len(ecarts)) + ' : -' + str(round(ecarts[-1])) + ' dB').split('\n'))
+        steami_screen.subtitle(*str('No ' + str(numero) + ' : ' + str(0 - round(ecarts[-1])) + ' dB').split('\n'))
     steami_screen.show()
 
 reference = 0
 ecarts = []
+numero = 0
 steami_screen.clear()
 steami_screen.title('Isolant')
 steami_screen.text('A : sans rien', at='CENTER')
@@ -44,14 +51,24 @@ steami_screen.show()
 
 while True:
     if steami_buttons.was_pressed('A'):
-        reference = mesurer('Sans rien')
-        ecarts = []
-        print('Référence : ' + str(round(reference, 1)) + ' dB')
-        afficher(reference, ecarts)
+        niveau = mesurer('Sans rien')
+        if niveau > 0:
+            reference = niveau
+            ecarts = []
+            numero = 0
+            print('Référence : ' + str(round(reference, 1)) + ' dB')
+            afficher(reference, ecarts, numero)
+        else:
+            signaler_panne()
     if steami_buttons.was_pressed('B') and reference > 0:
-        ecarts.append(reference - mesurer('Avec isolant'))
-        if len(ecarts) > 6:
-            ecarts.pop(0)
-        print('Écart : ' + str(round(ecarts[-1], 1)) + ' dB')
-        afficher(reference, ecarts)
+        niveau = mesurer('Avec isolant')
+        if niveau > 0:
+            ecarts.append(reference - niveau)
+            if len(ecarts) > 6:
+                ecarts.pop(0)
+            numero = numero + 1
+            print('Écart : ' + str(round(ecarts[-1], 1)) + ' dB')
+            afficher(reference, ecarts, numero)
+        else:
+            signaler_panne()
     utime.sleep_ms(50)

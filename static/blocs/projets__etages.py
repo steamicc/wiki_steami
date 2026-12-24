@@ -10,8 +10,12 @@ steami_buttons = Buttons()
 
 def mesurer():
     somme = 0
-    for count in range(10):
-        somme = somme + steami_pressure.read()
+    nombre = 0
+    while nombre < 10:
+        pression = steami_pressure.read()
+        if pression > 0:
+            somme = somme + pression
+            nombre = nombre + 1
         utime.sleep_ms(50)
     return somme / 10
 
