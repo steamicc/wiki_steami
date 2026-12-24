@@ -8,15 +8,37 @@ description: "Donner la mesure, au son et à l'écran."
 
 # Un métronome
 
-A lance et arrête le battement. Haut et bas changent le tempo de 1, droite et gauche de 10. B choisit 2, 3 ou 4 temps. Le premier temps est plus aigu.
+Donner le rythme à un musicien, avec un son bien régulier. Le premier temps de chaque mesure est plus aigu, pour ne pas se perdre.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![À 100 battements par minute, 600 millisecondes séparent deux battements : 60 000 millisecondes dans une minute, divisées par 100. Le premier battement de chaque mesure de quatre temps est plus aigu](/img/diagrams/projet-metronome.svg)](pathname:///img/diagrams/projet-metronome.svg)
+
+| Bouton                               | Ce qu'il fait                               |
+| ------------------------------------ | ------------------------------------------- |
+| **A**                                | lance ou arrête le métronome                |
+| **Haut** et **bas** de la croix      | un battement par minute de plus ou de moins |
+| **Droite** et **gauche** de la croix | dix de plus ou de moins                     |
+| **B**                                | choisit une mesure à 2, 3 ou 4 temps        |
+
+## À l'écran
 
 ![Écran rond de la carte : En marche, 120 bpm et quatre ronds, un par temps](/img/software/micropython/projets/metronome.webp)
+
+Le grand nombre est le **tempo**, en battements par minute (bpm). En dessous, un rond par temps : celui du temps en cours est plein, et le premier est rouge.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/metronome/main.py
 
 ```
 
-Le prochain battement se calcule à partir du **précédent** : `prochain + 60000 // tempo`. Compter depuis l'instant présent ajouterait à chaque fois le temps passé à dessiner, et le métronome ralentirait.
+## Comprendre le programme
+
+- **Combien de temps entre deux battements ?** Une minute compte 60 000 millisecondes. À 100 battements par minute, il faut attendre 60 000 ÷ 100 = 600 ms.
+- **Pourquoi partir du battement précédent ?** Le programme calcule l'heure du prochain battement en ajoutant 600 ms à l'heure **prévue** du précédent (`prochain + 60000 // tempo`). S'il partait de l'instant présent, le temps passé à dessiner l'écran s'ajouterait à chaque battement, et le métronome ralentirait.
 
 **Défi** : afficher le nom italien du tempo : Lento sous 60, Andante sous 108, Allegro sous 168, Presto au-delà.
 

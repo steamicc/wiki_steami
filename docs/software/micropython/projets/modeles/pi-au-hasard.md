@@ -8,15 +8,37 @@ description: 'Lancer des points et compter ceux du disque.'
 
 # Trouver pi au hasard
 
-La carte lance des points au hasard dans un carré. Certains tombent dans le disque, en jaune, les autres dans les coins, en bleu. Leur proportion donne une valeur de pi.
+Trouver la valeur de pi en lançant des points au hasard. Cette idée étonnante s'appelle la méthode de Monte-Carlo.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Cent points tombent au hasard dans un carré qui contient un disque : 77 dans le disque, 23 dans les coins. Quatre fois 77 divisé par 100 donne 3,08, une valeur proche de pi](/img/diagrams/projet-pi.svg)](pathname:///img/diagrams/projet-pi.svg)
+
+1. Démarrer le programme : les points tombent un peu partout dans le carré.
+2. Suivre la valeur de pi en haut de l'écran. Au début, elle change beaucoup.
+3. Attendre les 20 000 points : la valeur se stabilise près de 3,14.
+4. Redémarrer la carte et comparer : le résultat n'est jamais tout à fait le même.
+
+## À l'écran
 
 ![Écran rond de la carte : un carré rempli de points, jaunes dans le disque et bleus dans les coins, et une valeur de pi proche de 3,14](/img/software/micropython/projets/pi-au-hasard.webp)
+
+Les points **jaunes** sont tombés dans le disque, les **bleus** dans les coins du carré. En haut, la valeur de pi trouvée ; en bas, le nombre de points lancés.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/pi-au-hasard/main.py
 
 ```
 
-Pour un carré de côté 2, la surface vaut 4 et celle du disque vaut pi. La part de points dans le disque est donc proche de pi / 4. Le résultat s'améliore lentement : pour une décimale de plus, il faut environ cent fois plus de points.
+## Comprendre le programme
+
+- **D'où vient pi ?** Prendre un carré de côté 2 et le disque qui le remplit, de rayon 1. La surface du carré vaut 2 × 2 = 4. Celle du disque vaut pi × 1 × 1 = pi. Le disque occupe donc pi ÷ 4 du carré.
+- **Pourquoi compter des points ?** Des points lancés au hasard se répartissent partout de la même façon. La part tombée dans le disque est donc proche de pi ÷ 4 : la multiplier par 4 donne pi.
+- **Comment savoir si un point est dans le disque ?** Il y est quand `x × x + y × y` ne dépasse pas 1 : c'est le théorème de Pythagore.
+- **Pourquoi est-ce si lent ?** Pour une décimale juste de plus, il faut environ cent fois plus de points.
 
 **Défi** : arrêter le programme dès que pi arrondi vaut 3,14, et afficher le nombre de points. Est-ce une bonne façon de savoir si le calcul est précis ?
 

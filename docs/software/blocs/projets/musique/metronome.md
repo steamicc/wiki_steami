@@ -6,15 +6,33 @@ description: 'Battre la mesure, du plus lent au plus rapide.'
 
 # Un métronome
 
-A lance et arrête le métronome. Haut et bas changent le tempo de 5 battements par minute. Le premier temps de chaque mesure est plus aigu.
+Donner le rythme à un musicien, avec un son bien régulier. Le premier temps de chaque mesure est plus aigu, pour ne pas se perdre.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![À 100 battements par minute, 600 millisecondes séparent deux battements : 60 000 millisecondes dans une minute, divisées par 100. Le premier battement de chaque mesure de quatre temps est plus aigu](/img/diagrams/projet-metronome.svg)](pathname:///img/diagrams/projet-metronome.svg)
+
+| Bouton                          | Ce qu'il fait                                  |
+| ------------------------------- | ---------------------------------------------- |
+| **A**                           | lance ou arrête le métronome                   |
+| **Haut** et **bas** de la croix | cinq battements par minute de plus ou de moins |
+
+## À l'écran
 
 ![Écran rond de la carte : En marche, 110 bpm et A : arrêt](/img/software/blocs/ecrans/metronome.webp)
 
+Le grand nombre est le **tempo**, en battements par minute (bpm).
+
+## Le programme
+
 <Blocs sample="projets/metronome" alt="Programme en blocs : au démarrage, affecter à tempo 100, à actif faux, à temps 0, noter l'heure dans dernier et afficher ; définir afficher avec tempo et actif ; répéter indéfiniment : A inverse actif, Haut ajoute 5 au tempo jusqu'à 200, Bas retire 5 jusqu'à 40 ; si actif et si les millisecondes écoulées depuis dernier atteignent 60000 ÷ tempo, noter l'heure, jouer 1760 Hz si temps = 0 sinon 880 Hz, puis avancer temps avec le reste de la division par 4 ; attendre 5 millisecondes" />
 
-Une minute compte 60 000 millisecondes. À 100 battements par minute, il faut donc attendre 60 000 ÷ 100, soit 600 ms, entre deux battements.
+## Comprendre le programme
 
-Le programme ne s'arrête pas pour attendre : il regarde l'heure à chaque tour. Les boutons répondent donc même pendant que le métronome bat.
+- **Combien de temps entre deux battements ?** Une minute compte 60 000 millisecondes. À 100 battements par minute, il faut attendre 60 000 ÷ 100 = 600 ms.
+- **Pourquoi ne pas utiliser « attendre 600 ms » ?** Le programme regarde plutôt l'heure à chaque tour de boucle, et joue un son quand le moment est venu. Les boutons répondent donc même pendant que le métronome bat.
 
 **Défi** : battre une valse, à trois temps.
 

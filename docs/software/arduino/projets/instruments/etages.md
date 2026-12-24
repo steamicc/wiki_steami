@@ -10,9 +10,27 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Compter les étages montés
 
-Monter un escalier avec la carte : elle compte les étages. La pression de l'air baisse d'environ 1 hPa quand on monte de 8 mètres, et le capteur sent un écart bien plus petit. MENU remet à zéro.
+Compter les étages montés à pied, sans rien toucher : la carte les devine grâce à la pression de l'air, qui baisse un peu quand on monte.
+
+**Matériel** : la carte, alimentée par sa batterie, et un escalier.
+
+## Essayer
+
+[![Au départ, la carte mesure 1013,0 hPa. Un étage plus haut, 1012,7 hPa. Deux étages plus haut, 1012,3 hPa : un étage, environ 3 mètres, fait baisser la pression de 0,3 hPa](/img/diagrams/projet-etages.svg)](pathname:///img/diagrams/projet-etages.svg)
+
+1. Allumer la carte en bas de l'escalier. Le compteur est à 0.
+2. Monter à pied, la carte à la main.
+3. À chaque étage monté, le nombre augmente de 1. Attendre une seconde ou deux en arrivant : la mesure met un peu de temps à se stabiliser.
+4. Redescendre : le nombre ne baisse pas. La carte compte seulement les étages **montés**.
+5. Appuyer sur le **bouton MENU** pour remettre le compteur à zéro.
+
+## À l'écran
 
 ![Écran rond de la carte : le nombre d'étages montés](/img/software/micropython/projets/etages.webp)
+
+Le grand nombre est celui des étages montés. L'arc autour de l'écran avance vers un objectif de 10 étages. En bas, la hauteur gagnée depuis le dernier étage compté, en mètres.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/etages/etages.ino
 
@@ -20,7 +38,11 @@ Monter un escalier avec la carte : elle compte les étages. La pression de l'air
 
 <EssayerExemple id="projets/etages" source="sample" />
 
-Le croquis retient la pression du point le plus bas, `pointBas`, et mesure l'écart. Après chaque étage compté, ce point remonte d'un étage : redescendre ne retire rien. La météo change aussi la pression, mais lentement. Une porte qui claque ou un courant d'air peuvent tromper la carte.
+## Comprendre le croquis
+
+- **Pourquoi la pression baisse-t-elle ?** L'air a un poids. Plus on monte, moins il reste d'air au-dessus de soi pour appuyer. En montant de 8 mètres, la pression baisse d'environ 1 hPa.
+- **Comment un étage est-il compté ?** Le croquis retient la pression du point le plus bas, `pointBas`. Quand la carte se trouve 2,8 mètres plus haut (`ETAGE_M`), il ajoute un étage, puis remonte ce point d'autant : l'étage suivant se compte à partir d'ici.
+- **Qu'est-ce qui peut tromper la carte ?** Une porte qui claque ou un courant d'air changent la pression d'un coup. La météo la change aussi, mais lentement.
 
 **Défi** : afficher dans le moniteur série la hauteur totale montée, en mètres.
 

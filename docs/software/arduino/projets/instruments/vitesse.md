@@ -10,9 +10,31 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Mesurer une vitesse sans contact
 
-Poser la carte écran vers le haut et approcher la main. La carte chronomètre son passage entre deux lignes invisibles, à 60 cm puis à 20 cm. Si l'écran affiche « Reculer », un objet est déjà devant le capteur : dégager la voie.
+Mesurer la vitesse d'une main qui s'approche, sans la toucher. La carte fait comme un radar de bord de route très simple : elle chronomètre un passage entre deux lignes invisibles.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![La carte est posée écran vers le haut et la main descend vers elle. Le chronomètre démarre quand la main passe à 60 cm et s'arrête quand elle passe à 20 cm. Elle a parcouru 40 cm : 0,4 m en 0,5 s donnent 0,8 m/s](/img/diagrams/projet-vitesse.svg)](pathname:///img/diagrams/projet-vitesse.svg)
+
+1. Poser la carte sur une table, écran vers le haut.
+2. Placer la main au-dessus, à plus de 60 cm.
+3. Descendre la main vers la carte, à vitesse régulière, jusqu'à moins de 20 cm.
+4. Lire la vitesse, puis relever la main avant de recommencer.
+
+Deux messages peuvent apparaître :
+
+- **Reculer** : quelque chose est déjà à moins de 60 cm. Dégager la place au-dessus de la carte.
+- **Trop vite** : la main est passée en moins de 0,35 seconde, trop peu pour une mesure sérieuse. Recommencer plus lentement.
+
+## À l'écran
 
 ![Écran rond de la carte : Vitesse, une valeur en m/s et le record](/img/software/micropython/projets/vitesse.webp)
+
+Au centre, la dernière vitesse, en mètres par seconde (m/s). En bas, en vert, le record.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/vitesse/vitesse.ino
 
@@ -20,7 +42,10 @@ Poser la carte écran vers le haut et approcher la main. La carte chronomètre s
 
 <EssayerExemple id="projets/vitesse" source="sample" />
 
-La vitesse est la distance divisée par le temps : 0,4 m parcouru en 0,5 s donne 0,8 m/s. Le capteur ne fait que cinq mesures par seconde : la valeur est approchée, surtout au-delà de 0,5 m/s, et un passage en moins de 0,35 seconde est refusé, avec le message « Trop vite ».
+## Comprendre le croquis
+
+- **D'où vient la vitesse ?** Entre les deux lignes, la main parcourt 40 cm, soit 0,4 m. La carte divise cette distance par le temps du passage.
+- **Pourquoi la valeur est-elle approchée ?** Le capteur de distance ne fait que cinq mesures par seconde. La main franchit donc souvent une ligne entre deux mesures, et l'erreur grandit avec la vitesse, surtout au-delà de 0,5 m/s.
 
 **Défi** : afficher la vitesse en km/h.
 
