@@ -62,7 +62,7 @@ Deux points comptent pour comprendre les exemples :
 
 **Comment ça marche** : c'est le pendant du croquis Arduino [BasicReader](../../../arduino/reference/exemples/wsen-hids.md#basicreader), limité à dix lectures. `set_continuous(WSEN_HIDS.ODR_1_HZ)` fait mesurer le capteur tout seul, une fois par seconde ; chaque `read()` lit alors sa dernière mesure, sans attendre, puis `sleep(1)` attend une seconde.
 
-Contrairement à BasicReader, le programme ne demande pas si une nouvelle mesure est prête (`data_ready()`) : il lit au rythme de sa propre pause, qui n'est pas calée sur celui du capteur. La première lecture a lieu juste après `set_continuous()`, avant la première mesure : elle peut donc donner une mesure faite avant le lancement, ou des valeurs sans rapport avec l'air de la pièce. [`humidity_alert.py`](/docs/software/micropython/explorer/environnement/alarme) montre la lecture calée sur `data_ready()`.
+Contrairement à BasicReader, le programme ne demande pas si une nouvelle mesure est prête (`data_ready()`) : il lit au rythme de sa propre pause, qui n'est pas calée sur celui du capteur. La première lecture a lieu juste après `set_continuous()`, avant la première mesure : elle peut donc donner une mesure faite avant le lancement, ou des valeurs sans rapport avec l'air de la pièce. [Une alarme d'humidité](/docs/software/micropython/explorer/environnement/alarme) montre la lecture calée sur `data_ready()`.
 
 Le programme ne remet pas le capteur en veille : il continue à mesurer une fois par seconde après la fin, jusqu'à la prochaine création du driver.
 
