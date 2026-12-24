@@ -199,7 +199,9 @@ export default function useSimuler({
     ...{ id, blocage },
     haut: () => blocDe(boutonRef.current).getBoundingClientRect().top,
   };
-  const surClic = () => {
+  const surClic = (evenement) => {
+    // Le second clic d'un double-clic tomberait sur « Fermer ».
+    if (evenement.detail > 1) return;
     if (!ouverte) {
       void simulations.demander(demande);
       return;

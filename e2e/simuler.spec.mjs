@@ -101,9 +101,9 @@ for (const { page: source, id, exemple, adresse } of blocs) {
     await expect(bloc.locator('iframe')).toHaveCount(0);
     await expect(simuler).toBeFocused();
 
-    // La page est isolée : elle ne se recharge plus.
+    // La page est isolée : elle ne se recharge plus. Un double-clic ouvre la démo, sans la refermer.
     const second = Date.now();
-    await simuler.click();
+    await simuler.dblclick();
     await expect(carte.etat('marche')).toBeVisible({ timeout: 20_000 });
     console.log(`${titre} : en marche ${Date.now() - second} ms après le second clic`);
     expect(chargements).toBe(2);

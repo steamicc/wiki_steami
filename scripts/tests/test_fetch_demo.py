@@ -1,11 +1,14 @@
 """Tests de fetch-demo.sh sans réseau : un faux curl copie une archive de test."""
 
+import io
 import json
 import os
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
+import zipfile
 from pathlib import Path
 
 from test_fetch_micropython_sample import FAUX_CURL, archive_de_test, lien_symbolique, sha
@@ -87,6 +90,21 @@ class TestFetchDemo(unittest.TestCase):
         ])
         self.assertEqual(self.fichiers(OUTILS), [".sha256", "SHA256SUMS", "outils/lecture.mjs"])
         self.assertEqual([n for n in os.listdir(self.work / ".external") if n.startswith(".fetch-")], [])
+
+    def test_date_de_l_installation(self):
+        # L'archive date tout de 1980 : Docusaurus, qui compare dates et tailles, garderait dans build/
+        # la page d'une archive locale précédente, sous la même version.
+        datee = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(archive_de_test(CONTENU))) as source, zipfile.ZipFile(datee, "w") as z:
+            for nom in source.namelist():
+                z.writestr(zipfile.ZipInfo(nom, (1980, 1, 1, 0, 0, 0)), source.read(nom))
+        self.deposer(datee.getvalue())
+        debut = time.time() - 5
+        code, _, err = self.executer()
+        self.assertEqual(code, 0, err)
+        for fichier in (self.work / SERVIS).rglob("*"):
+            if fichier.is_file():
+                self.assertGreater(fichier.stat().st_mtime, debut, fichier)
 
     def test_deja_present(self):
         self.assertEqual(self.executer()[0], 0)

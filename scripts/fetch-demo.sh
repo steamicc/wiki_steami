@@ -120,6 +120,8 @@ fi
 mv "$TMP/out/LICENSE" "$TMP/out/licences" "$TMP/out/demo/"
 mv "$TMP/out/demo" "$TMP/servis/$(basename "$DOSSIER")"
 mv "$TMP/out/outils" "$TMP/out/SHA256SUMS" "$TMP/outils/"
+# L'archive date tout de 1980 : à taille égale, Docusaurus garderait la page de la précédente.
+find "$TMP/servis" -type f -exec touch {} +
 printf '%s\n' "$SHA256" > "$TMP/outils/.sha256"
 
 if [ -e "$OUTILS" ]; then mv "$OUTILS" "$TMP/anciens-outils"; fi
