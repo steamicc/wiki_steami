@@ -10,17 +10,17 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Quel matériau arrête le mieux le bruit ?
 
-Mousse, carton, tissu : quel matériau choisir pour ne plus entendre un bruit ? Le microphone de la carte mesure le bruit d'une radio, d'abord seule, puis enveloppée dans un matériau. La différence entre les deux mesures dit combien de bruit ce matériau a arrêté.
+Mousse, carton, tissu : quel matériau choisir pour ne plus entendre un bruit ? Le microphone de la carte mesure le bruit d'une enceinte, d'abord seule, puis enveloppée dans un matériau. La différence entre les deux mesures dit combien de bruit ce matériau a arrêté.
 
-**Matériel** : la carte, une source de bruit régulier (une radio, un téléphone qui joue un bruit continu) et des matériaux à comparer.
+**Matériel** : la carte, une source de bruit régulier (une petite enceinte ou un téléphone qui joue un bruit continu) et des matériaux à comparer.
 
 ## Faire l'expérience
 
-[![Étape 1, bouton A : la radio est seule et la carte mesure 80 dB, la référence. Étape 2, bouton B : la radio est enveloppée dans un matériau, à la même distance, et la carte ne mesure plus que 74 dB. Le matériau a retiré 80 − 74 = 6 dB : c'est la hauteur de la barre](/img/diagrams/isolant-phonique.svg)](pathname:///img/diagrams/isolant-phonique.svg)
+[![Étape 1, bouton A : l'enceinte est seule et la carte mesure 80 dB, la référence. Étape 2, bouton B : l'enceinte est enveloppée dans un matériau, à la même distance, et la carte ne mesure plus que 74 dB. Le matériau a retiré 80 − 74 = 6 dB : c'est la hauteur de la barre](/img/diagrams/isolant-phonique.svg)](pathname:///img/diagrams/isolant-phonique.svg)
 
-1. Poser la carte et la source de bruit sur une table, à 30 cm l'une de l'autre par exemple. Elles ne doivent plus bouger, et le volume ne doit plus changer.
+1. Poser la carte et l'enceinte sur une table, à 30 cm l'une de l'autre par exemple. Elles ne doivent plus bouger, et le volume ne doit plus changer.
 2. Appuyer sur le **bouton A** et rester silencieux trois secondes. La carte mesure le bruit **sans isolant** : c'est la **référence**, écrite en haut de l'écran.
-3. Envelopper la source de bruit dans un premier matériau.
+3. Envelopper l'enceinte dans un premier matériau.
 4. Appuyer sur le **bouton B** et rester silencieux trois secondes. La carte mesure le bruit **avec l'isolant**, et une barre apparaît.
 5. Changer de matériau et appuyer de nouveau sur **B**. Chaque matériau ajoute une barre ; l'écran garde les six dernières.
 
