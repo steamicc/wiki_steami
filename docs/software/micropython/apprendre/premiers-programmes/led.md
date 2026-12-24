@@ -24,7 +24,7 @@ La LED bleue s'allume une demi-seconde, s'éteint une demi-seconde, et ainsi de 
 
 **Dossier** : <LienSample id="inovmicro/i01-led" />.
 
-![La carte STeaMi V1c vue de face, sa LED allumée en bleu](/img/software/fiches/led-bleue.webp)
+![Le bas de la carte simulée, sa LED allumée en bleu](/img/software/fiches/led-bleue.webp)
 
 ## Comment ça marche
 

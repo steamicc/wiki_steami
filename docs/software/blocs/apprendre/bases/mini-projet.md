@@ -12,7 +12,7 @@ Les pages précédentes montrent une notion à la fois. Celui-ci en mélange plu
 
 A parie sur le rouge, B sur le bleu. La LED montre ce choix, puis la couleur tirée au sort. La console écrit « Gagné ! » si les deux couleurs sont les mêmes.
 
-![La carte STeaMi V1c vue de face, sa LED allumée en rouge](/img/software/fiches/led-rouge.webp)
+![Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue](/img/software/fiches/duel-rouge-bleu.webp)
 
 <Blocs sample="inovmicro/t06-bases-micropython" alt="Programme en blocs : au démarrage, essayer de répéter tant que vrai : écrire Rouge (A) ou bleu (B) ? dans la console, attendre un appui jusqu'à ce que ce soit A ou B, affecter à choix rouge ou bleu, montrer ce choix 500 millisecondes, attendre, tirer au sort tirage entre rouge et bleu, montrer ce tirage 1000 millisecondes, écrire Gagné ! si choix = tirage, sinon Perdu ! ; dans tous les cas, éteindre toutes les LED ; définir montrer avec couleur et duree_ms : allumer la LED rouge ou bleue, attendre, éteindre" />
 

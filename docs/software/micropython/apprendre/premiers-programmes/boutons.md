@@ -28,7 +28,7 @@ L'arbitre dit « Top ! ». Le premier qui appuie allume sa LED : rouge pour le b
 
 **Dossier** : <LienSample id="inovmicro/i03-boutons" />.
 
-![La carte STeaMi V1c vue de face, sa LED allumée en rouge](/img/software/fiches/led-rouge.webp)
+![Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue](/img/software/fiches/duel-rouge-bleu.webp)
 
 ## Comment ça marche
 

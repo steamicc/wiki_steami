@@ -20,7 +20,7 @@ La LED s'allume en rouge, puis en vert, puis en bleu, une demi-seconde chaque fo
 
 <Blocs sample="io/clignoter-led" alt="Programme en blocs : répéter indéfiniment allumer la LED rouge, écrire Rouge dans la console, attendre 500 millisecondes, éteindre la LED rouge, puis la même chose en vert avec Vert, puis en bleu avec Bleu" />
 
-![La carte STeaMi V1c vue de face, sa LED allumée en bleu](/img/software/fiches/led-bleue.webp)
+![Le bas de la carte simulée, sa LED allumée en bleu](/img/software/fiches/led-bleue.webp)
 
 ## Comment ça marche
 

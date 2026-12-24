@@ -22,7 +22,7 @@ L'arbitre dit « Top ! ». Le premier qui appuie allume sa LED : rouge pour le b
 
 <Blocs sample="inovmicro/i03-boutons" alt="Une boucle « répéter indéfiniment » range l'état des boutons A et B dans deux variables, puis un bloc « si / sinon si » éteint les LED quand les deux boutons sont relâchés, ou allume la LED rouge ou bleue du premier bouton appuyé si le tour est libre. Une pause de 20 millisecondes termine chaque tour de boucle." />
 
-![La carte STeaMi V1c vue de face, sa LED allumée en rouge](/img/software/fiches/led-rouge.webp)
+![Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue](/img/software/fiches/duel-rouge-bleu.webp)
 
 ## Comment ça marche
 
