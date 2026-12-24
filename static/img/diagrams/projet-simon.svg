@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" width="800" height="318"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une direction de plus à chaque manche</title>
+  <desc id="desc">Manche 1 : haut. Manche 2 : haut, droite. Manche 3 : haut, droite, bas. Manche 4 : haut, droite, bas, bas. La nouvelle direction est tirée au hasard.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="317" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une direction de plus à chaque manche</text>
+  <text class="nom" x="60" y="95" text-anchor="start">Manche 1</text>
+  <rect x="170" y="64" width="50" height="50" rx="8" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(195 89) rotate(0)"/>
+  <text class="detail" x="195" y="62" text-anchor="start"></text>
+  <text class="detail" x="252" y="95" text-anchor="start">à refaire</text>
+  <text class="nom" x="60" y="157" text-anchor="start">Manche 2</text>
+  <rect x="170" y="126" width="50" height="50" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(195 151) rotate(0)"/>
+  <text class="detail" x="195" y="124" text-anchor="start"></text>
+  <rect x="248" y="126" width="50" height="50" rx="8" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(273 151) rotate(90)"/>
+  <text class="detail" x="273" y="124" text-anchor="start"></text>
+  <text class="detail" x="330" y="157" text-anchor="start">à refaire dans l'ordre</text>
+  <text class="nom" x="60" y="219" text-anchor="start">Manche 3</text>
+  <rect x="170" y="188" width="50" height="50" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(195 213) rotate(0)"/>
+  <text class="detail" x="195" y="186" text-anchor="start"></text>
+  <rect x="248" y="188" width="50" height="50" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(273 213) rotate(90)"/>
+  <text class="detail" x="273" y="186" text-anchor="start"></text>
+  <rect x="326" y="188" width="50" height="50" rx="8" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(351 213) rotate(180)"/>
+  <text class="detail" x="351" y="186" text-anchor="start"></text>
+  <text class="detail" x="408" y="219" text-anchor="start">à refaire dans l'ordre</text>
+  <text class="nom" x="60" y="281" text-anchor="start">Manche 4</text>
+  <rect x="170" y="250" width="50" height="50" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(195 275) rotate(0)"/>
+  <text class="detail" x="195" y="248" text-anchor="start"></text>
+  <rect x="248" y="250" width="50" height="50" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(273 275) rotate(90)"/>
+  <text class="detail" x="273" y="248" text-anchor="start"></text>
+  <rect x="326" y="250" width="50" height="50" rx="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(351 275) rotate(180)"/>
+  <text class="detail" x="351" y="248" text-anchor="start"></text>
+  <rect x="404" y="250" width="50" height="50" rx="8" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M0 -15 L13 1 H5 V15 H-5 V1 H-13 Z" fill="#ffffff" transform="translate(429 275) rotate(180)"/>
+  <text class="detail" x="429" y="248" text-anchor="start"></text>
+  <text class="detail" x="486" y="281" text-anchor="start">à refaire dans l'ordre</text>
+  <rect x="610" y="120" width="18" height="18" rx="4" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="638" y="134" text-anchor="start">déjà connue</text>
+  <rect x="610" y="152" width="18" height="18" rx="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="638" y="166" text-anchor="start">nouvelle, au hasard</text>
+</svg>

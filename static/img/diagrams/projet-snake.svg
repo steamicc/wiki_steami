@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 276" width="800" height="276"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Tourner et grandir</title>
+  <desc id="desc">À gauche : le serpent va vers la droite de l'écran. Le bouton A le tourne à sa droite, vers le bas ; le bouton B à sa gauche, vers le haut. À droite : le serpent de trois cases mange une pomme ; sa tête avance, sa queue reste, il a quatre cases.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="275" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Tourner et grandir</text>
+  <line x1="400.0" y1="60.0" x2="400.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="90" y="146" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="118" y="146" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="146" y="146" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="174" y="146" width="26" height="26" rx="3" fill="#1f2328" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M206 159 H236" marker-end="url(#fl)"/>
+  <path class="fleche" d="M187 140 V104" marker-end="url(#fl)"/>
+  <path class="fleche" d="M187 178 V214" marker-end="url(#fl)"/>
+  <text class="nom" x="200" y="112" text-anchor="start">bouton B</text>
+  <text class="detail" x="200" y="130" text-anchor="start">à sa gauche</text>
+  <text class="nom" x="200" y="200" text-anchor="start">bouton A</text>
+  <text class="detail" x="200" y="218" text-anchor="start">à sa droite</text>
+  <text class="detail" x="110" y="136" text-anchor="middle">queue</text>
+  <text class="detail" x="244" y="164" text-anchor="start">tête vers la droite</text>
+  <text class="nom" x="205" y="254" text-anchor="middle">Le serpent tourne par rapport à sa tête.</text>
+  <rect x="480" y="86" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="508" y="86" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="536" y="86" width="26" height="26" rx="3" fill="#1f2328" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="480" y="152" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="508" y="152" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="536" y="152" width="26" height="26" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="564" y="152" width="26" height="26" rx="3" fill="#1f2328" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="577.0" cy="99.0" r="11" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="610" y="104" text-anchor="start">une pomme devant</text>
+  <text class="detail" x="610" y="170" text-anchor="start">la tête avance, la queue reste</text>
+  <path class="fleche" d="M518 118 V146" marker-end="url(#fl)"/>
+  <text class="nom" x="590" y="254" text-anchor="middle">Une pomme : une case de plus.</text>
+</svg>

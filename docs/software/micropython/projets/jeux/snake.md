@@ -10,13 +10,21 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Snake
 
-Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écran rond. Il mange les pommes rouges et grandit ; il perd s'il touche son corps ou le bord du cercle.
+Guider un serpent pour qu'il mange le plus de pommes possible. Il grandit à chaque pomme, et il devient de plus en plus difficile de ne pas se mordre.
 
-**Matériel** : une carte, V1a, V1b ou V1c. Une case fait 4 pixels sur l'écran de 128 pixels et 7 sur celui de 240 pixels.
+**Matériel** : la carte seule.
 
-**Ce qu'on observe** : MENU démarre la partie et la relance après la partie perdue. A fait tourner le serpent à droite, B à gauche. Le score s'affiche en bas. La première pomme n'apparaît jamais sous la tête, le serpent peut entrer dans la case que sa queue quitte au même moment, et la partie s'arrête s'il remplit tout le cercle. Il n'y a pas de pause.
+## Jouer
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+[![Le serpent avance vers la droite. Le bouton A le fait tourner à sa droite, donc vers le bas ; le bouton B, à sa gauche, donc vers le haut. Quand il mange une pomme, sa tête avance et sa queue reste : il a une case de plus](/img/diagrams/projet-snake.svg)](pathname:///img/diagrams/projet-snake.svg)
+
+1. Appuyer sur le **bouton MENU** pour commencer. Le serpent avance tout seul.
+2. Le faire tourner : à droite avec le **bouton A**, à gauche avec le **bouton B**. C'est la droite et la gauche **du serpent**, pas celles de l'écran.
+3. Manger les pommes rouges : chacune donne un point et une case de plus.
+4. Éviter le bord du cercle et le corps du serpent : les toucher fait perdre.
+5. Appuyer sur le **bouton MENU** pour rejouer. Il n'y a pas de pause.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -31,9 +39,19 @@ Le serpent avance sur une grille de 32 × 32 cases, limitée au disque de l'écr
 </Release>
 </ReleaseTabs>
 
+Au démarrage, le titre et les commandes. Pendant la partie, le serpent en blanc, la pomme en rouge et, en bas, le score.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/snake/main.py
 
 ```
+
+## Comprendre le programme
+
+- **Comment le serpent avance-t-il ?** Il est fait de cases. À chaque image, le programme ajoute une case devant la tête et retire la dernière de la queue. Tout le corps semble avancer.
+- **Comment grandit-il ?** Quand il mange une pomme, sa queue n'est pas retirée : il a une case de plus.
+- **Pourquoi certaines cases sont-elles interdites ?** La grille a 32 cases de côté, mais l'écran est rond : les coins ne se voient pas. Le jeu n'utilise que les cases du cercle.
 
 **Dossier** : <LienSample id="activites/snake" />.
 

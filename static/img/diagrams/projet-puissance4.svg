@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 274" width="800" height="274"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Quatre jetons alignés</title>
+  <desc id="desc">Trois façons de gagner avec quatre jetons rouges : en ligne, en colonne ou en diagonale.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="273" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Quatre jetons alignés</text>
+  <rect x="60" y="66" width="196" height="160" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="82.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="120.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="158.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="196.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="234.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="82.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="120.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="158.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="196.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="234.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="82.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="120.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="158.0" cy="165.0" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="196.0" cy="165.0" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="234.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="82.0" cy="203.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="120.0" cy="203.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="158.0" cy="203.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="196.0" cy="203.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="234.0" cy="203.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <line x1="120.0" y1="203.5" x2="234.0" y2="203.5" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="158" y="252" text-anchor="middle">en ligne</text>
+  <rect x="305" y="66" width="196" height="160" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="327.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="365.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="403.0" cy="88.0" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="441.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="479.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="327.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="365.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="403.0" cy="126.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="441.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="479.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="327.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="365.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="403.0" cy="165.0" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="441.0" cy="165.0" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="479.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="327.0" cy="203.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="365.0" cy="203.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="403.0" cy="203.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="441.0" cy="203.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="479.0" cy="203.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <line x1="403.0" y1="88.0" x2="403.0" y2="203.5" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="403" y="252" text-anchor="middle">en colonne</text>
+  <rect x="550" y="66" width="196" height="160" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="572.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="610.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="686.0" cy="88.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="724.0" cy="88.0" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="572.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="610.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648.0" cy="126.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="686.0" cy="126.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="724.0" cy="126.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="572.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="610.0" cy="165.0" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648.0" cy="165.0" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="686.0" cy="165.0" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="724.0" cy="165.0" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="572.0" cy="203.5" r="14" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="610.0" cy="203.5" r="14" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648.0" cy="203.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="686.0" cy="203.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="724.0" cy="203.5" r="14" fill="#f2cc60" stroke="#8c959f" stroke-width="1"/>
+  <line x1="610.0" y1="203.5" x2="724.0" y2="88.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="648" y="252" text-anchor="middle">en diagonale</text>
+</svg>

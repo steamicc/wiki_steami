@@ -6,17 +6,37 @@ description: "Appuyer le plus vite possible quand GO ! s'affiche."
 
 # Un chronomètre de réaction
 
-Attendre « GO ! », puis appuyer sur A le plus vite possible. Le délai change à chaque manche : impossible de deviner. Appuyer trop tôt fait perdre la manche. Après cinq manches, l'écran donne le meilleur temps.
+Mesurer ses réflexes : appuyer le plus vite possible quand le signal apparaît. La carte donne le temps de réaction, en millisecondes. 1000 millisecondes font une seconde.
+
+**Matériel** : la carte seule.
+
+## Jouer
+
+[![D'abord une attente dont la durée change à chaque fois, puis le signal, puis l'appui. Le temps de réaction va du signal à l'appui](/img/diagrams/projet-reaction.svg)](pathname:///img/diagrams/projet-reaction.svg)
+
+1. Attendre, le pouce près du **bouton A**, sans appuyer.
+2. Quand « GO ! » s'affiche, appuyer le plus vite possible.
+3. Lire son temps, puis attendre la manche suivante.
+4. Après cinq manches, lire son meilleur temps.
+
+Appuyer avant « GO ! » fait perdre la manche : « Trop tôt ! ».
+
+## À l'écran
 
 ![Écran rond de la carte : Temps, puis 205 ms](/img/software/blocs/ecrans/reaction.webp)
 
+« Attendre... », puis « GO ! », puis le temps de la manche. À la fin, le meilleur temps.
+
+## Le programme
+
 <Blocs sample="mcp23009e/reaction-timer" alt="Programme en blocs : au démarrage, affecter à temps une liste vide ; compter avec manche de 1 à 6 par pas de 1 : afficher Manche et Attendre..., attendre un nombre aléatoire de millisecondes entre 1000 et 5000 ; si le bouton A a été appuyé, afficher Trop tôt !, sinon afficher GO !, noter l'heure, répéter jusqu'à ce que A soit appuyé, affecter à reaction les millisecondes écoulées, l'ajouter à temps, l'écrire et l'afficher ; attendre 1500 millisecondes ; à la fin, afficher le minimum de la liste, ou Aucun temps si elle est vide ; définir afficher avec titre et texte" />
 
-Pendant l'attente, le programme ne regarde pas le bouton. **a été appuyé** retrouve quand même un appui fait trop tôt.
+## Comprendre le programme
 
-La variable `oublier` ne sert pas à la suite : lire le bouton à la fin d'une manche efface un appui en trop, qui compterait pour la suivante.
-
-**compter avec manche de 1 à 6** s'arrête avant 6 : il y a bien cinq manches.
+- **Pourquoi l'attente change-t-elle à chaque fois ?** Pour empêcher de deviner. Elle est tirée au hasard, entre une et cinq secondes.
+- **Comment repérer un appui trop tôt ?** Pendant l'attente, le programme ne regarde pas le bouton, mais la carte retient l'appui. **a été appuyé** le retrouve ensuite.
+- **À quoi sert la variable `oublier` ?** Lire le bouton à la fin d'une manche efface un appui en trop, qui compterait pour la suivante.
+- **Pourquoi compter de 1 à 6 pour cinq manches ?** **compter avec manche de 1 à 6** s'arrête juste avant 6.
 
 **Défi** : afficher aussi la moyenne des temps, dans la console.
 
@@ -27,6 +47,6 @@ La variable `oublier` ne sert pas à la suite : lire le bouton à la fin d'une m
 
 </details>
 
-**Différence avec MicroPython** : le programme en texte lit la croix par interruption et écrit dans la console. Voir la page [en MicroPython](/docs/software/micropython/projets/jeux/reaction-timer).
+**Différence avec MicroPython** : le programme en texte se joue avec la croix et écrit dans la console. Voir la page [en MicroPython](/docs/software/micropython/projets/jeux/reaction-timer).
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/blocs/explorer/led-boutons/boutons).
