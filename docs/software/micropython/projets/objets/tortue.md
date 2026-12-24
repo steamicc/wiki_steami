@@ -43,4 +43,6 @@ Ajouter enfin `('Maison', maison)` au début de la liste `DESSINS`.
 
 **Dossier** : <LienSample id="projets/tortue" />.
 
+**En Arduino** : [Une tortue qui dessine](/docs/software/arduino/projets/objets/tortue).
+
 **Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

@@ -40,4 +40,6 @@ dessiner('Bravo', 1)
 
 **Dossier** : <LienSample id="projets/respiration" />.
 
+**En Arduino** : [Une respiration guidée](/docs/software/arduino/projets/objets/respiration).
+
 **Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

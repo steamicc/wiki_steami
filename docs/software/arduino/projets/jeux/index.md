@@ -1,7 +1,7 @@
 ---
 title: Jeux et défis
 sidebar_position: 1
-description: 'Sept jeux en Arduino pour la carte STeaMi : réflexes, Simon, Snake, Dino Steam, Puissance 4, blocs qui tombent et labyrinthe à incliner.'
+description: 'Quinze jeux en Arduino pour la carte STeaMi : dé, quiz, tir à la corde, réflexes, Simon, Snake, Dino Steam, Puissance 4, blocs qui tombent et labyrinthe à incliner.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -9,6 +9,62 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 <!-- cspell:ignore activites projets Tetris -->
 
 export const cartes = [
+{
+titre: 'Un dé à secouer',
+texte: "Secouer la carte lance un ou deux dés, et l'écran compte les totaux.",
+image: '/img/software/micropython/projets/de.webp',
+alt: 'Écran rond : deux dés blancs et leur total',
+lien: '/docs/software/arduino/projets/jeux/de',
+},
+{
+titre: 'Pierre, feuille, ciseaux',
+texte: 'Jouer contre la carte, ou à deux cartes par radio.',
+image: '/img/software/micropython/projets/pierre-feuille-ciseaux.webp',
+alt: 'Écran rond pendant une manche de pierre, feuille, ciseaux',
+lien: '/docs/software/arduino/projets/jeux/pierre-feuille-ciseaux',
+},
+{
+titre: 'Une boule magique',
+texte: 'Poser une question, retourner la carte, lire la réponse.',
+image: '/img/software/micropython/projets/boule-magique.webp',
+alt: 'Écran rond : la réponse de la boule magique',
+lien: '/docs/software/arduino/projets/jeux/boule-magique',
+},
+{
+titre: 'Un quiz des tables de multiplication',
+texte: 'Deux réponses, A ou B, contre la montre.',
+image: '/img/software/micropython/projets/quiz-tables.webp',
+alt: 'Écran rond : une multiplication et deux réponses, A et B',
+lien: '/docs/software/arduino/projets/jeux/quiz-tables',
+},
+{
+titre: 'Sept secondes, pile',
+texte: 'Arrêter le chronomètre à sept secondes, sans le voir.',
+image: '/img/software/micropython/projets/sept-secondes.webp',
+alt: 'Écran rond du jeu des sept secondes',
+lien: '/docs/software/arduino/projets/jeux/sept-secondes',
+},
+{
+titre: 'Un tir à la corde à deux',
+texte: 'Deux joueurs, deux boutons : le plus rapide tire la corde.',
+image: '/img/software/micropython/projets/tir-a-la-corde.webp',
+alt: 'Écran rond : la corde et son repère entre les deux joueurs',
+lien: '/docs/software/arduino/projets/jeux/tir-a-la-corde',
+},
+{
+titre: "La course à l'œuf",
+texte: "Avancer sans faire tomber l'œuf, la carte tenue à plat.",
+image: '/img/software/micropython/projets/oeuf-cuillere.webp',
+alt: "Écran rond : l'œuf dans sa cuillère",
+lien: '/docs/software/arduino/projets/jeux/oeuf-cuillere',
+},
+{
+titre: 'Deviner le mot sur son front',
+texte: 'La carte sur le front, les autres font deviner le mot.',
+image: '/img/software/micropython/projets/mot-sur-le-front.webp',
+alt: 'Écran rond : le mot à faire deviner',
+lien: '/docs/software/arduino/projets/jeux/mot-sur-le-front',
+},
 {
 titre: 'Le chronomètre de réaction',
 texte: "Appuyer dès que la LED s'allume : combien de millisecondes ?",
@@ -62,7 +118,7 @@ lien: '/docs/software/arduino/projets/jeux/maze-game',
 
 # Jeux et défis
 
-Des jeux de réflexes, de mémoire et d'adresse, avec l'écran, les boutons et l'accéléromètre de la carte. Les textes à l'écran sont en français, et le même jeu tourne sur les trois releases.
+Des jeux de réflexes, de mémoire et d'adresse, avec l'écran, les boutons et l'accéléromètre de la carte. Certains se jouent à deux avec une seule carte. Les textes à l'écran sont en français, et le même jeu tourne sur les trois releases.
 
 <AccueilCartes cartes={cartes} />
 

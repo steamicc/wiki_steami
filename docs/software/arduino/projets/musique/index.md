@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Neuf projets musicaux en Arduino pour la carte STeaMi : mélodies, thérémine, accordeur, piano, lecteur de musique et code Morse.'
+description: 'Dix projets musicaux en Arduino pour la carte STeaMi : mélodies, thérémine, accordeur, piano, métronome, lecteur de musique et code Morse.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -43,6 +43,13 @@ texte: "« Dans l'antre du roi de la montagne », de plus en plus vite et haut."
 image: '/img/diagrams/roi-de-la-montagne.svg',
 alt: 'Hauteur des notes au fil du temps : le même dessin revient trois fois, plus haut et plus serré',
 lien: '/docs/software/arduino/projets/musique/roi-de-la-montagne',
+},
+{
+titre: 'Un métronome',
+texte: "Donner la mesure, au son et à l'écran.",
+image: '/img/software/micropython/projets/metronome.webp',
+alt: 'Écran rond du métronome',
+lien: '/docs/software/arduino/projets/musique/metronome',
 },
 {
 titre: 'Accordeur',

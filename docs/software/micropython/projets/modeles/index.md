@@ -37,3 +37,7 @@ lien: '/docs/software/micropython/projets/modeles/jeu-de-la-vie',
 Un modèle remplace une situation réelle par des règles simples. Il aide à la comprendre, à condition de savoir ce qu'il laisse de côté.
 
 <AccueilCartes cartes={cartes} />
+
+## Voir aussi
+
+- La même page [en Arduino](/docs/software/arduino/projets/modeles) et [en blocs](/docs/software/blocs/projets/modeles).

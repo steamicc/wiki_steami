@@ -26,12 +26,14 @@ Trois points sur douze sont allumés, ceux dont le numéro donne 0 dans `(i - im
 Une ligne suffit, à côté de celle qui écrit le nom :
 
 ```python norun
-            ecran.text(NOM, color=couleur, scale=2)
+            ecran.text(NOM, color=couleur, scale=echelle)
             ecran.subtitle('4e B')
 ```
 
 </details>
 
 **Dossier** : <LienSample id="projets/badge" />.
+
+**En Arduino** : [Un badge animé](/docs/software/arduino/projets/objets/badge).
 
 **Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

@@ -47,4 +47,6 @@ L'afficher quand le temps est écoulé, avant `return` :
 
 **Dossier** : <LienSample id="projets/mot-sur-le-front" />.
 
+**En Arduino** : [Deviner le mot sur son front](/docs/software/arduino/projets/jeux/mot-sur-le-front).
+
 **Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

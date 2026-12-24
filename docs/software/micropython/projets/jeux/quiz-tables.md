@@ -38,4 +38,6 @@ TABLE = 7
 
 **Dossier** : <LienSample id="projets/quiz-tables" />.
 
+**En Arduino** : [Un quiz des tables de multiplication](/docs/software/arduino/projets/jeux/quiz-tables).
+
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

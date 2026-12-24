@@ -43,7 +43,7 @@ L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : r
 
 `save()` efface toute la zone de configuration, puis y écrit la copie que le programme a en mémoire : révision, nom, calibrations et compteur de démarrages. Avant un `save()` :
 
-- lancer d'abord le programme de [lecture](#lire-la-configuration), ou **show_config**, et noter ce qu'il affiche. Avec `Steami.config()`, une lecture ratée renvoie `nullptr` et les programmes de cette page s'arrêtent avant `save()`. Avec un `SteamiConfig` créé à la main, comme dans **show_config**, une lecture ratée ressemble à une zone vide : `save()` effacerait alors les calibrations ;
+- lancer d'abord le programme de [lecture](#lire-la-configuration), ou **show_config**, et noter ce qu'il affiche. `Steami.config()` renvoie `nullptr` quand le texte lu est coupé ou illisible, et les programmes de cette page s'arrêtent alors avant `save()`. Mais une lecture qui échoue dès le début ressemble à une zone vide, et `save()` effacerait les calibrations : ces programmes relisent donc la zone jusqu'à trois fois quand elle paraît vide. Si le programme de lecture n'affiche ni nom ni code de révision sur une carte qui en a, appuyer sur **Reset** et relire avant d'écrire ;
 - ne pas interrompre le programme (bouton **Reset**, câble USB, téléversement) pendant `save()` : entre l'effacement et l'écriture, la zone est vide.
 
 :::

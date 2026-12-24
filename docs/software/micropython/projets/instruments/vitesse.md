@@ -34,4 +34,6 @@ Une heure compte 3 600 secondes et un kilomètre 1 000 mètres : il faut multipl
 
 **Dossier** : <LienSample id="projets/vitesse" />.
 
+**En Arduino** : [Mesurer une vitesse sans contact](/docs/software/arduino/projets/instruments/vitesse).
+
 **Pour comprendre** : [Mesurer la distance](/docs/software/micropython/explorer/distance/mesurer).

@@ -39,4 +39,6 @@ from steami import Buttons, Screen, Temperature, tone
 
 **Dossier** : <LienSample id="projets/thermometre-mini-maxi" />.
 
+**En Arduino** : [Un thermomètre mini-maxi](/docs/software/arduino/projets/instruments/thermometre-mini-maxi).
+
 **Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

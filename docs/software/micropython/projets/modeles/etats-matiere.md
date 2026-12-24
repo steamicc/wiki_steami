@@ -33,4 +33,6 @@ Solide : chaque particule tremble autour de sa place. Liquide : elles se déplac
 
 **Dossier** : <LienSample id="projets/etats-matiere" />.
 
+**En Arduino** : [Solide, liquide, gaz](/docs/software/arduino/projets/modeles/etats-matiere).
+
 **Pour comprendre** : [Mesurer la température, l'humidité et la pression](/docs/software/micropython/explorer/environnement/mesurer).

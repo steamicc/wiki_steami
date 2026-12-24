@@ -31,10 +31,25 @@ Le firmware utilise le chien de garde indépendant (IWDG) du microcontrôleur ([
 
 ## Voir le chien de garde agir
 
-Tant que tout va bien, la boucle de ce programme nourrit le chien de garde. Un appui sur A imite un blocage : cinq secondes plus tard, la carte redémarre. Relancer le programme : il annonce que le dernier démarrage vient du chien de garde.
+Tant que tout va bien, la boucle de ce programme nourrit le chien de garde. Un appui sur A imite un blocage : cinq secondes plus tard, la carte redémarre.
 
 ```python file=.external/micropython-steami-sample/examples/avance/chien-de-garde/main.py confirm="La carte redémarre 5 secondes après l'arrêt du programme"
 
 ```
 
 **Arrêter** ne suffit pas à éteindre le chien de garde : la carte redémarre aussi après l'arrêt du programme. C'est normal.
+
+### Lire la cause du redémarrage
+
+Au lancement suivant, le programme peut annoncer « Redémarrage par le chien de garde ». Mais **Essayer sur la carte** et `mpremote mount` commencent par un redémarrage logiciel, et la carte oublie alors la cause précédente : le programme écrit « Démarrage ».
+
+Pour voir le message, lancer le programme avec [mpremote](../../outils/mpremote/index.md), depuis son dossier. Après le redémarrage de la carte, quitter avec Ctrl-], puis ajouter `resume`, qui évite le redémarrage logiciel :
+
+```bash
+mpremote resume mount . repl
+```
+
+```text
+>>> import main
+Redémarrage par le chien de garde
+```

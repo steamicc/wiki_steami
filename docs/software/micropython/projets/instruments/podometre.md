@@ -40,4 +40,6 @@ Puis une ligne dans `afficher()` :
 
 **Dossier** : <LienSample id="projets/podometre" />.
 
+**En Arduino** : [Un podomètre](/docs/software/arduino/projets/instruments/podometre).
+
 **Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

@@ -35,4 +35,6 @@ Quand une voisine brille, la carte avance ou recule un peu son propre éclat, de
 
 **Dossier** : <LienSample id="projets/lucioles" />.
 
+**En Arduino** : [Des lucioles qui s'accordent](/docs/software/arduino/projets/plusieurs/lucioles).
+
 **Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

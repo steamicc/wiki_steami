@@ -35,4 +35,6 @@ Créer `reponse = None` avant la boucle principale, puis tirer de nouveau tant q
 
 **Dossier** : <LienSample id="projets/boule-magique" />.
 
+**En Arduino** : [Une boule magique](/docs/software/arduino/projets/jeux/boule-magique).
+
 **Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).
