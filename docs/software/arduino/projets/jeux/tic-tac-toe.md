@@ -11,17 +11,23 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Puissance 4
 
-Malgré son nom, `tic-tac-toe` est un Puissance 4 pour deux joueurs : Croix (rouge) contre Rond (jaune), sur un plateau de 7 colonnes et 6 lignes. Le premier qui aligne 4 jetons, en ligne, en colonne ou en diagonale, gagne. Le croquis garde le nom du programme MicroPython.
+Jouer à Puissance 4 à deux, sur la même carte. Le premier qui aligne quatre jetons gagne. Le dossier du programme s'appelle `tic-tac-toe`, mais c'est bien un Puissance 4.
 
-**Matériel** : une carte, V1a, V1b ou V1c, et deux joueurs. Sur une V1a ou une V1b, le rouge et le jaune deviennent deux niveaux de gris.
+**Matériel** : une carte pour deux joueurs. Sur une V1a ou une V1b, le rouge et le jaune sont deux gris différents.
 
-**Ce qu'on observe** : MENU démarre la partie. A déplace le curseur de colonne vers la droite, B vers la gauche, MENU lâche le jeton. L'écran annonce le vainqueur (« Croix gagne ! » ou « Rond gagne ! »), ou « Égalité ! » quand le plateau est plein ; MENU relance une partie.
+## Jouer
 
-Comme dans le programme MicroPython : MENU sur une colonne pleine ne pose rien et laisse la main au même joueur ; un plateau plein sans vainqueur finit la partie ; l'appui qui démarre la partie ne lâche pas de jeton.
+[![Trois façons de gagner avec quatre jetons : alignés en ligne, en colonne ou en diagonale](/img/diagrams/projet-puissance4.svg)](pathname:///img/diagrams/projet-puissance4.svg)
 
-**En MicroPython** : [Puissance 4](/docs/software/micropython/projets/jeux/tic-tac-toe).
+1. Appuyer sur le **bouton MENU** pour commencer. Le joueur Croix, en rouge, joue le premier.
+2. Choisir une colonne : **bouton A** vers la droite, **bouton B** vers la gauche.
+3. Appuyer sur le **bouton MENU** pour lâcher le jeton : il tombe au plus bas de la colonne.
+4. Passer la carte au joueur Rond, en jaune. Continuer chacun son tour.
+5. À la fin, appuyer sur le **bouton MENU** pour rejouer.
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+Si la colonne est pleine, rien ne se passe : choisir une autre colonne.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -31,10 +37,22 @@ Comme dans le programme MicroPython : MENU sur une colonne pleine ne pose rien e
 </Release>
 </ReleaseTabs>
 
+Le plateau de 7 colonnes et 6 lignes, avec un curseur sur la colonne choisie. À la fin, « Croix gagne ! », « Rond gagne ! » ou « Égalité ! » si le plateau est plein.
+
+## Le croquis
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/tic-tac-toe/tic-tac-toe.ino
 
 ```
 
 <EssayerExemple id="activites/tic-tac-toe" source="sample" />
+
+## Comprendre le croquis
+
+- **Comment le jeton trouve-t-il sa place ?** Le croquis regarde la colonne en partant du bas et s'arrête à la première case vide.
+- **Comment trouver le gagnant ?** Il part de chaque jeton et regarde les trois suivants dans quatre directions : en ligne, en colonne et le long des deux diagonales. Quatre jetons pareils, et la partie est gagnée.
+- **Et si personne ne gagne ?** Quand le plateau est plein, la partie est finie : égalité.
+
+**En MicroPython** : [Puissance 4](/docs/software/micropython/projets/jeux/tic-tac-toe).
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

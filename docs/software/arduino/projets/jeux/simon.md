@@ -10,29 +10,47 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le jeu de Simon
 
-Un jeu de mémoire : la LED montre une suite de couleurs, à refaire avec le D-PAD. La suite s'allonge à chaque manche réussie, et une erreur fait repartir de zéro.
+Retenir une suite de couleurs de plus en plus longue, puis la refaire avec la croix.
 
-**Ce qu'on observe** : la console écrit `Simon : regarder la suite de LED, puis la répéter sur le D-PAD.` La LED RGB montre une suite de couleurs, chacune pendant une demi-seconde : chaque couleur correspond à une direction du D-PAD.
+**Matériel** : la carte seule.
 
-| Couleur de la LED | Bouton du D-PAD |
-| ----------------- | --------------- |
-| rouge             | haut            |
-| vert              | bas             |
-| bleu              | droite          |
-| blanc             | gauche          |
+## Jouer
 
-Il faut ensuite refaire la suite avec le D-PAD, un bouton à la fois. Chaque bouton relâché allume sa couleur une demi-seconde. Si toute la suite est juste, la console écrit `Bravo ! Score actuel :` puis le score, sur la ligne suivante, et la manche suivante montre la même suite, plus une direction tirée au hasard. Au premier bouton faux, la console écrit `Perdu ! Score final :` puis le score, et une nouvelle partie commence avec une suite d'une seule couleur. Le jeu ne limite pas le temps de réponse : il attend le bouton suivant aussi longtemps qu'il le faut. Le buzzer n'est pas utilisé.
+[![Manche 1 : une direction, haut. Manche 2 : haut, puis droite. Manche 3 : haut, droite, bas. À chaque manche réussie, la même suite recommence avec une direction de plus](/img/diagrams/projet-simon.svg)](pathname:///img/diagrams/projet-simon.svg)
+
+1. Regarder la LED : elle montre une première couleur.
+2. Appuyer sur la direction de la croix qui correspond :
+
+   | Couleur de la LED | Direction de la croix |
+   | ----------------- | --------------------- |
+   | rouge             | haut                  |
+   | vert              | bas                   |
+   | bleu              | droite                |
+   | blanc             | gauche                |
+
+3. La LED montre la même suite, avec une couleur de plus. La refaire en entier, dans l'ordre.
+4. Continuer jusqu'à la première erreur : une nouvelle partie commence alors.
+
+Il n'y a pas de limite de temps pour répondre.
+
+## Dans la console
+
+Après chaque suite réussie, la console écrit « Bravo ! » et le score. Après une erreur, elle écrit « Perdu ! » et le score final. Le score est le nombre de suites réussies.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/mcp23009e/simon/simon.ino
 
 ```
 
-**Comment ça marche** : la suite est un tableau de noms de directions, `sequence`, qui grandit d'une direction à chaque manche réussie ; le score compte les manches réussies depuis le début de la partie. `showDirection()` allume la couleur d'une direction pendant 500 ms ; le blanc s'obtient en allumant ensemble les trois canaux rouge, vert et bleu de la LED. Entre deux couleurs de la suite, la LED reste éteinte 200 ms : deux fois la même direction donne deux éclairs bien séparés.
+<EssayerExemple id="mcp23009e/simon" source="sample" />
 
-`wait_for_button()` est le cœur du jeu. Elle attend d'abord que tous les boutons soient relâchés, puis lit les quatre boutons toutes les 20 ms jusqu'à en trouver un enfoncé, attend qu'il soit relâché, et seulement alors renvoie sa direction. Un bouton compte ainsi une fois par appui, même gardé enfoncé, et les rebonds du relâchement passent pendant les 500 ms où sa couleur reste allumée. Le programme parcourt les boutons dans l'ordre des broches : si deux boutons sont enfoncés ensemble, droite l'emporte.
+## Comprendre le croquis
+
+- **Comment le croquis retient-il la suite ?** Dans un tableau, `sequence`. Chaque manche réussie y ajoute une direction, tirée au hasard.
+- **Pourquoi la LED s'éteint-elle entre deux couleurs ?** Sans cette pause de 0,2 seconde, deux fois la même couleur ressembleraient à une seule, plus longue.
+- **Et si le bouton reste enfoncé ?** Il compte une seule fois. `wait_for_button()` attend qu'il soit relâché avant de rendre sa direction.
 
 **En MicroPython** : [Le jeu de Simon](/docs/software/micropython/projets/jeux/simon) écrit la suite dans la console, sans la LED, et s'arrête à la première erreur.
-
-<EssayerExemple id="mcp23009e/simon" source="sample" />
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

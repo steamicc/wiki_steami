@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 282" width="800" height="282"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Du signal à l'appui</title>
+  <desc id="desc">D'abord une attente dont la durée change à chaque fois, puis le signal, puis l'appui. Le temps de réaction va du signal à l'appui.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="281" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Du signal à l'appui</text>
+  <rect x="60" y="110" width="330" height="44" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="390" y="110" width="170" height="44" rx="0" fill="#ffd8b5" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="225" y="137" text-anchor="middle">attendre, sans appuyer</text>
+  <text class="nom" x="475" y="137" text-anchor="middle">réagir</text>
+  <line x1="390.0" y1="96.0" x2="390.0" y2="168.0" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <text class="nom" x="390" y="84" text-anchor="middle" style="fill:#1a7f37">signal</text>
+  <line x1="560.0" y1="96.0" x2="560.0" y2="168.0" stroke="#bc4c00" stroke-width="4" stroke-linecap="round"/>
+  <text class="nom" x="560" y="84" text-anchor="middle" style="fill:#bc4c00">appui</text>
+  <path class="fleche" d="M60 190 H760" marker-end="url(#fl)"/>
+  <text class="detail" x="760" y="212" text-anchor="end">temps</text>
+  <text class="detail" x="225" y="212" text-anchor="middle">durée différente à chaque fois</text>
+  <path class="fleche" d="M394 236 H556" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="475" y="260" text-anchor="middle">temps de réaction</text>
+</svg>

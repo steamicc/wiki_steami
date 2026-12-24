@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 254" width="800" height="254"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux boutons, deux sauts</title>
+  <desc id="desc">Le personnage saute au-dessus du cactus. Le bouton A donne un petit saut, le bouton B un saut plus haut et plus long. Les cactus avancent vers le personnage.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="253" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Deux boutons, deux sauts</text>
+  <line x1="40.0" y1="230.0" x2="760.0" y2="230.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M110 200 Q250 84 390 200" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M110 200 Q290 -10 470 200" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="97" y="200" width="26" height="30" rx="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="115.0" cy="210.0" r="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="300" y="190" width="12" height="40" rx="5" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="289" y="200" width="8" height="16" rx="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="294" y="210" width="10" height="6" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="315" y="196" width="8" height="16" rx="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="309" y="206" width="10" height="6" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="640" y="190" width="12" height="40" rx="5" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="629" y="200" width="8" height="16" rx="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="634" y="210" width="10" height="6" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="655" y="196" width="8" height="16" rx="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect x="649" y="206" width="10" height="6" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M620 170 H520" marker-end="url(#fl)"/>
+  <text class="nom" x="570" y="160" text-anchor="middle">les cactus avancent</text>
+  <text class="nom" x="240" y="166" text-anchor="middle" style="fill:#0969da">bouton A</text>
+  <text class="detail" x="240" y="183" text-anchor="middle">petit saut</text>
+  <text class="nom" x="412" y="110" text-anchor="start" style="fill:#bc4c00">bouton B</text>
+  <text class="detail" x="412" y="128" text-anchor="start">grand saut</text>
+</svg>

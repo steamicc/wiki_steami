@@ -10,15 +10,20 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Dino Steam
 
-Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arrivent de plus en plus vite. Chaque cactus passé donne un point.
+Faire sauter le personnage STeaMi par-dessus les cactus, qui arrivent de plus en plus vite. Chaque cactus passé donne un point.
 
-**Matériel** : une carte, V1a, V1b ou V1c.
+**Matériel** : la carte seule. Sans carte, le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
 
-**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu sur une carte affichée dans la page.
+## Jouer
 
-**Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après la partie perdue. A fait un petit saut, B un grand saut. « Pause » s'affiche dès l'appui sur MENU. Le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
+[![Le bouton A fait un petit saut et le bouton B un grand saut. Pendant ce temps, le cactus avance vers le personnage](/img/diagrams/projet-dino.svg)](pathname:///img/diagrams/projet-dino.svg)
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+1. Appuyer sur le **bouton MENU** pour commencer.
+2. Quand un cactus approche, sauter : petit saut avec le **bouton A**, grand saut avec le **bouton B**.
+3. Continuer le plus longtemps possible : la course accélère.
+4. Appuyer sur le **bouton MENU** pour faire une pause, ou pour rejouer après avoir perdu.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -33,9 +38,19 @@ Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arriv
 </Release>
 </ReleaseTabs>
 
+Au démarrage, le titre et les commandes. Pendant la partie, le personnage, le cactus et le score.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/dino-steam/main.py simuler consigne="MENU pour jouer, puis A (petit saut) ou B (grand saut) avant chaque cactus. Perdu ? MENU pour rejouer."
 
 ```
+
+## Comprendre le programme
+
+- **Comment le personnage saute-t-il ?** Le bouton lui donne une vitesse vers le haut. À chaque image, la **gravité** diminue un peu cette vitesse : il ralentit, s'arrête en l'air, puis retombe.
+- **Quelle différence entre les deux sauts ?** La vitesse de départ. Le grand saut va plus haut, mais dure plus longtemps : le personnage risque de retomber trop tard pour le cactus suivant.
+- **Quand la partie est-elle perdue ?** Quand le personnage et le cactus se touchent. Le programme est un peu sévère : frôler le haut du cactus suffit.
 
 **Dossier** : <LienSample id="activites/dino-steam" />.
 

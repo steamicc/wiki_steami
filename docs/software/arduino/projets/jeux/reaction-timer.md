@@ -10,20 +10,39 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le chronomètre de réaction
 
-Un jeu de réflexes : attendre que la LED s'allume en rouge, puis appuyer le plus vite possible sur le bouton haut du D-PAD. Le programme donne le temps de réaction, en millisecondes.
+Mesurer ses réflexes : appuyer le plus vite possible quand le signal apparaît. La carte donne le temps de réaction, en millisecondes. 1000 millisecondes font une seconde.
 
-**Ce qu'on observe** : la LED RGB s'allume après une attente au hasard, entre 0,3 et 1,5 s. À l'appui sur le bouton haut, la LED s'éteint et la console écrit le temps de réaction, par exemple `Temps de réaction : 254 ms`. Deux secondes plus tard, une fois le bouton relâché, une nouvelle attente commence et la LED se rallume. Le programme n'écrit aucun message au démarrage : la console reste vide jusqu'au premier appui. La LED reste allumée tant que le bouton n'est pas enfoncé.
+**Matériel** : la carte seule.
+
+## Jouer
+
+[![D'abord une attente dont la durée change à chaque fois, puis le signal, puis l'appui. Le temps de réaction va du signal à l'appui](/img/diagrams/projet-reaction.svg)](pathname:///img/diagrams/projet-reaction.svg)
+
+1. Attendre, le pouce près du **haut de la croix**, sans appuyer.
+2. Quand la LED rouge s'allume, appuyer le plus vite possible.
+3. Lire son temps dans la console.
+4. Relâcher : deux secondes plus tard, une nouvelle manche commence.
+
+Le jeu continue sans fin. Ne pas tricher : garder le bouton enfoncé donne un temps proche de 0, qui ne veut rien dire.
+
+## Dans la console
+
+Une ligne par manche, par exemple `Temps de réaction : 254 ms`. La console reste vide jusqu'au premier appui.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/mcp23009e/reaction-timer/reaction-timer.ino
 
 ```
 
-**Comment ça marche** : `setup()` ne règle que le bouton haut. Chaque tour de `loop()` est une manche. Le programme attend d'abord que le bouton soit relâché, puis tire l'attente avec `random(300, 1500)` (de 300 à 1 499 ms). Il allume la LED, note l'heure avec `millis()`, et lit le bouton en boucle, sans aucune pause, jusqu'à le trouver enfoncé : le temps de réaction est la différence entre les deux heures, en millisecondes. `randomSeed(analogRead(0))` initialise le tirage au hasard avec une mesure analogique, pour que les attentes ne se répètent pas à chaque démarrage.
+<EssayerExemple id="mcp23009e/reaction-timer" source="sample" />
 
-Le programme ne vérifie pas que le joueur attend la LED : un appui pendant l'attente est ignoré, et un bouton gardé enfoncé au moment où la LED s'allume donne un temps proche de 0 ms.
+## Comprendre le croquis
+
+- **Pourquoi l'attente change-t-elle à chaque fois ?** Pour empêcher de deviner. Elle est tirée au hasard entre 0,3 et 1,5 seconde.
+- **Comment mesurer le temps de réaction ?** Le croquis note l'heure quand la LED s'allume, puis quand le bouton est appuyé, avec `millis()`. La différence est le temps de réaction.
+- **Pourquoi n'y a-t-il aucune pause pendant la mesure ?** Le croquis regarde le bouton sans arrêt : une pause ajouterait du retard au résultat.
 
 **En MicroPython** : [Le chronomètre de réaction](/docs/software/micropython/projets/jeux/reaction-timer) donne le départ dans la console, compte les faux départs et s'arrête après cinq manches.
-
-<EssayerExemple id="mcp23009e/reaction-timer" source="sample" />
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).

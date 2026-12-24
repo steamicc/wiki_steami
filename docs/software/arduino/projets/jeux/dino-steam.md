@@ -11,17 +11,20 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Dino Steam
 
-Une course sans fin : le personnage STeaMi saute par-dessus des cactus qui arrivent de plus en plus vite. Chaque cactus passé donne un point.
+Faire sauter le personnage STeaMi par-dessus les cactus, qui arrivent de plus en plus vite. Chaque cactus passé donne un point.
 
-**Matériel** : une carte, V1a, V1b ou V1c. Un pixel du personnage fait 1 pixel sur l'écran de 128 pixels et 2 sur celui de 240 pixels.
+**Matériel** : la carte seule.
 
-**Ce qu'on observe** : MENU démarre la partie, la met en pause et la relance après la partie perdue. A fait un petit saut, B un grand saut ; un bouton tenu enchaîne les sauts. La collision reste celle du programme MicroPython : le personnage perd déjà quand son pied passe jusqu'à 3 unités au-dessus du cactus.
+## Jouer
 
-Comme dans le programme MicroPython : « Pause » s'affiche dès l'appui sur MENU et la partie reprend à l'appui suivant ; l'appui qui démarre la partie ne la met pas aussitôt en pause ; un appui bref sur A ou B entre deux images n'est pas perdu.
+[![Le bouton A fait un petit saut et le bouton B un grand saut. Pendant ce temps, le cactus avance vers le personnage](/img/diagrams/projet-dino.svg)](pathname:///img/diagrams/projet-dino.svg)
 
-**En MicroPython** : [Dino Steam](/docs/software/micropython/projets/jeux/dino-steam).
+1. Appuyer sur le **bouton MENU** pour commencer.
+2. Quand un cactus approche, sauter : petit saut avec le **bouton A**, grand saut avec le **bouton B**.
+3. Continuer le plus longtemps possible : la course accélère.
+4. Appuyer sur le **bouton MENU** pour faire une pause, ou pour rejouer après avoir perdu.
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -31,10 +34,22 @@ Comme dans le programme MicroPython : « Pause » s'affiche dès l'appui sur MEN
 </Release>
 </ReleaseTabs>
 
+Au démarrage, le titre et les commandes. Pendant la partie, le personnage, le cactus et le score.
+
+## Le croquis
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/dino-steam/dino-steam.ino
 
 ```
 
 <EssayerExemple id="activites/dino-steam" source="sample" />
+
+## Comprendre le croquis
+
+- **Comment le personnage saute-t-il ?** Le bouton lui donne une vitesse vers le haut. À chaque image, la **gravité** diminue un peu cette vitesse : il ralentit, s'arrête en l'air, puis retombe.
+- **Quelle différence entre les deux sauts ?** La vitesse de départ. Le grand saut va plus haut, mais dure plus longtemps : le personnage risque de retomber trop tard pour le cactus suivant.
+- **Quand la partie est-elle perdue ?** Quand le personnage et le cactus se touchent. Le croquis est un peu sévère : frôler le haut du cactus suffit.
+
+**En MicroPython** : [Dino Steam](/docs/software/micropython/projets/jeux/dino-steam).
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/arduino/explorer/led-boutons/boutons).
