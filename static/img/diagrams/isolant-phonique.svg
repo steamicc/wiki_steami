@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Mesurer le bruit sans isolant, puis avec</title>
+  <desc id="desc">Étape 1, bouton A : la radio est seule, la carte mesure 80 dB, c'est la référence. Étape 2, bouton B : la radio est enveloppée dans un matériau, à la même distance ; la carte ne mesure plus que 74 dB. Résultat : 80 moins 74 égale 6 dB retirés par le matériau, c'est la hauteur de la barre.</desc>
+  <defs>
+    <style>
+      .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc   { stroke-width: 1.5; }
+      .sch-radio  { fill: #f6f8fa; stroke: #57606a; }
+      .sch-carte  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-isolant { fill: #fff8c5; stroke: #9a6700; stroke-width: 2; stroke-dasharray: 7 4; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .sch-detail { font-size: 13px; fill: #57606a; }
+      .sch-cote   { fill: none; stroke: #1f2328; stroke-width: 1.5; }
+      .sch-sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="519" rx="12"/>
+
+  <!-- 1. sans isolant -->
+  <text class="sch-titre" x="24" y="38">1. Sans isolant : bouton A</text>
+  <line x1="156" y1="92" x2="172" y2="68" stroke="#57606a" stroke-width="2.5" stroke-linecap="round"/>
+  <rect class="sch-bloc sch-radio" x="84" y="92" width="96" height="60" rx="8"/>
+  <circle cx="115" cy="122" r="19" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="115" cy="122" r="7" fill="#57606a"/>
+  <line x1="146" y1="112" x2="170" y2="112" stroke="#57606a" stroke-width="2.5"/>
+  <circle cx="158" cy="132" r="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M222 102 Q233 122 222 142" fill="none" stroke="#bc4c00" stroke-width="4.5" stroke-linecap="round" opacity="1"/>
+  <path d="M262 95 Q277 122 262 149" fill="none" stroke="#bc4c00" stroke-width="4.5" stroke-linecap="round" opacity="1"/>
+  <path d="M302 88 Q321 122 302 156" fill="none" stroke="#bc4c00" stroke-width="4.5" stroke-linecap="round" opacity="1"/>
+  <path d="M342 81 Q365 122 342 163" fill="none" stroke="#bc4c00" stroke-width="4.5" stroke-linecap="round" opacity="1"/>
+  <path d="M382 74 Q408 122 382 170" fill="none" stroke="#bc4c00" stroke-width="4.5" stroke-linecap="round" opacity="1"/>
+  <rect class="sch-bloc sch-carte" x="440" y="72" width="120" height="100" rx="12"/>
+  <circle cx="500" cy="122" r="41" fill="#1f2328"/>
+  <text x="500" y="129" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">80 dB</text>
+  <path class="sch-cote" d="M180 196 H430" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="sch-detail" x="305" y="213" text-anchor="middle">toujours la même distance</text>
+  <text class="sch-nom" x="590" y="116">La référence</text>
+  <text class="sch-detail" x="590" y="138">Le bruit arrive en entier.</text>
+
+  <line class="sch-sep" x1="24" y1="230" x2="776" y2="230"/>
+
+  <!-- 2. avec isolant -->
+  <text class="sch-titre" x="24" y="264">2. Avec isolant : bouton B</text>
+  <rect class="sch-isolant" x="60" y="284" width="144" height="116" rx="14"/>
+  <line x1="156" y1="324" x2="172" y2="300" stroke="#57606a" stroke-width="2.5" stroke-linecap="round"/>
+  <rect class="sch-bloc sch-radio" x="84" y="324" width="96" height="60" rx="8"/>
+  <circle cx="115" cy="354" r="19" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="115" cy="354" r="7" fill="#57606a"/>
+  <line x1="146" y1="344" x2="170" y2="344" stroke="#57606a" stroke-width="2.5"/>
+  <circle cx="158" cy="364" r="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M222 334 Q233 354 222 374" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <path d="M262 327 Q277 354 262 381" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <path d="M302 320 Q321 354 302 388" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <path d="M342 313 Q365 354 342 395" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <path d="M382 306 Q408 354 382 402" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <rect class="sch-bloc sch-carte" x="440" y="304" width="120" height="100" rx="12"/>
+  <circle cx="500" cy="354" r="41" fill="#1f2328"/>
+  <text x="500" y="361" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">74 dB</text>
+  <text class="sch-detail" x="112" y="309" text-anchor="middle">matériau</text>
+  <path class="sch-cote" d="M180 422 H430" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="sch-detail" x="305" y="439" text-anchor="middle">toujours la même distance</text>
+  <text class="sch-nom" x="590" y="348">Moins de bruit</text>
+  <text class="sch-detail" x="590" y="370">Le matériau en a retiré.</text>
+
+  <line class="sch-sep" x1="24" y1="462" x2="776" y2="462"/>
+
+  <text class="sch-titre" x="400" y="497" text-anchor="middle">80 − 74 = 6 dB retirés : c'est la hauteur de la barre</text>
+</svg>
