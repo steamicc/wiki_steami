@@ -2,6 +2,7 @@
 // action et son effet (scenarios.mjs), l'arrêt. Les blocs sont trouvés dans les pages (blocs.mjs).
 import { expect, test } from '@playwright/test';
 import { blocsSimuler } from './blocs.mjs';
+import { ouvrirRelais } from './relais.mjs';
 import { SCENARIOS } from './scenarios.mjs';
 
 const DEBLOQUER =
@@ -109,6 +110,27 @@ for (const { page: source, id, exemple, adresse } of blocs) {
     expect(chargements).toBe(2);
   });
 }
+
+// GitHub Pages met parfois plusieurs secondes à répondre, et un réseau d'école aussi.
+test('réseau coupé, puis lent : Réessayer suffit, sans accuser le navigateur', async ({
+  page,
+  baseURL,
+}) => {
+  const [{ id, adresse }] = blocs;
+  const bloc = page.locator(`[data-simuler="${id}"]`);
+  const relais = await ouvrirRelais(baseURL);
+  try {
+    relais.regle = 'coupe';
+    await page.goto(new URL(adresse, relais.url).href);
+    await bloc.getByRole('button', { name: 'Simuler', exact: true }).click();
+    await expect(bloc).toContainText("Le simulateur ne s'est pas chargé.");
+    relais.regle = 5000;
+    await bloc.getByRole('button', { name: 'Réessayer' }).click();
+    await expect(creerCarte(bloc).etat('marche')).toBeVisible({ timeout: 25_000 });
+  } finally {
+    await relais.fermer();
+  }
+});
 
 test('les scénarios servent tous', () => {
   const utiles = new Set(blocs.flatMap(({ id, exemple }) => [id, exemple]));

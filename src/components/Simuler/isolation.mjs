@@ -7,15 +7,21 @@
 // n'est retenu d'une visite à l'autre : Safari oublie le service worker après une semaine sans
 // visite, et un nouveau clic recharge alors de nouveau.
 //
-// Sans React. Rien ici ne lève d'erreur : un refus du navigateur donne false ou null.
+// Sans React. Rien ici ne lève d'erreur : un échec est rendu, comme false, null ou un mot.
 
 const ADRESSE = '/isolation.js';
 const CLE = 'steami-simuler';
 
-// Attente du service worker, puis du rechargement. Un rechargement peut être lent (réseau chargé),
-// ou ne pas avoir lieu (touche Échap, demande de confirmation refusée).
-const ATTENTE_SERVICE_WORKER_MS = 4000;
+// Attente du service worker, puis du rechargement. Les deux passent par le réseau, parfois très
+// lent (classe entière, GitHub Pages juste après une mise en ligne). Un rechargement peut aussi ne
+// pas avoir lieu (touche Échap, demande de confirmation refusée).
+const ATTENTE_SERVICE_WORKER_MS = 20000;
+// Attente d'une nouvelle version du service worker, quand le navigateur en a déjà une qui marche.
+const ATTENTE_VERSION_MS = 3000;
 const ATTENTE_RECHARGEMENT_MS = 20000;
+
+// Les erreurs d'un navigateur qui interdit les service workers (réglages, navigation privée).
+const REFUS = ['SecurityError', 'NotSupportedError'];
 
 const delai = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const pageDe = ({ location }) => location.pathname.replace(/\/$/, '');
@@ -53,11 +59,14 @@ function effacer(fenetre) {
   }
 }
 
-async function activer({ serviceWorker }, adresse) {
+async function activer({ serviceWorker }, adresse, attenteVersion) {
   const registration = await serviceWorker.register(adresse);
   // Le navigateur peut avoir gardé une version de retrait, qui n'isole pas les pages : demander
   // celle qui est en ligne. Sans réponse, celle qu'il a fera l'affaire.
-  if (registration.active) await registration.update?.().catch(() => {});
+  if (registration.active) {
+    const enLigne = registration.update?.().catch(() => {});
+    await Promise.race([enLigne, delai(attenteVersion)]);
+  }
   const suivi = registration.installing ?? registration.waiting ?? registration.active;
   // « activating » suffit : la page rechargée attend la fin, et WebKit la retarde parfois jusque-là.
   const pret = () => ['activating', 'activated'].includes(suivi.state);
@@ -66,29 +75,32 @@ async function activer({ serviceWorker }, adresse) {
     suivi.addEventListener?.('statechange', voir);
     voir();
   });
-  return pret();
+  return pret() ? 'prete' : 'chargement';
 }
 
-// Enregistre le service worker et attend qu'il soit actif. Rend false s'il est absent, refusé ou
-// muet. Ne recharge pas : l'appelant vérifie d'abord qu'aucune carte n'est connectée.
+// Enregistre le service worker et attend qu'il soit actif. Rend 'prete', 'refusee' (le navigateur
+// ne veut pas) ou 'chargement' (réseau lent ou coupé : un autre essai peut réussir).
+// Ne recharge pas : l'appelant vérifie d'abord qu'aucune carte n'est connectée.
 export async function preparer({
   fenetre = globalThis,
   adresse = ADRESSE,
   attente = ATTENTE_SERVICE_WORKER_MS,
+  attenteVersion = ATTENTE_VERSION_MS,
 } = {}) {
   const etat = etatIsolation(fenetre);
-  if (etat !== 'a-preparer') return etat === 'isolee';
+  if (etat !== 'a-preparer') return etat === 'isolee' ? 'prete' : 'refusee';
   // Sans marque possible, le rechargement serait perdu : ne rien installer pour rien.
   const marquable = marquer(fenetre, {});
   effacer(fenetre);
-  if (!marquable) return false;
+  if (!marquable) return 'refusee';
   try {
     return await Promise.race([
-      activer(fenetre.navigator, adresse),
-      delai(attente).then(() => false),
+      activer(fenetre.navigator, adresse, attenteVersion),
+      delai(attente).then(() => 'chargement'),
     ]);
-  } catch {
-    return false;
+  } catch (erreur) {
+    // Un réseau coupé donne une TypeError.
+    return REFUS.includes(erreur?.name) ? 'refusee' : 'chargement';
   }
 }
 

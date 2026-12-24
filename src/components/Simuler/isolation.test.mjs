@@ -104,14 +104,14 @@ describe('preparer', () => {
   it('enregistre le service worker et attend qu’il soit actif, sans recharger', async () => {
     const registration = installe();
     const fenetre = creerFenetre({ register: async () => registration });
-    assert.equal(await preparer({ fenetre }), true);
+    assert.equal(await preparer({ fenetre }), 'prete');
     assert.ok(['activating', 'activated'].includes(registration.installing.state));
     assert.deepEqual(fenetre.appels, [`register ${ADRESSE}`]);
   });
 
   it('accepte un service worker déjà actif', async () => {
     const register = async () => ({ active: { state: 'activated' } });
-    assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), true);
+    assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), 'prete');
   });
 
   it('va chercher la version en ligne, sans s’arrêter à celle que le navigateur a gardée', async () => {
@@ -120,7 +120,7 @@ describe('preparer', () => {
       update: async () => Object.assign(registration, installe()),
     };
     const fenetre = creerFenetre({ register: async () => registration });
-    assert.equal(await preparer({ fenetre }), true);
+    assert.equal(await preparer({ fenetre }), 'prete');
     assert.ok(['activating', 'activated'].includes(registration.installing?.state));
   });
 
@@ -129,42 +129,43 @@ describe('preparer', () => {
       throw new TypeError('réseau');
     };
     const register = async () => ({ active: { state: 'activated' }, update });
-    assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), true);
+    assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), 'prete');
   });
 
   it('n’attend pas la fin de l’activation, que WebKit retarde jusqu’au rechargement', async () => {
     const register = async () => ({ active: creerServiceWorker('activating') });
-    assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), true);
+    assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), 'prete');
   });
 
-  it('échoue quand le service worker est refusé, absent ou ne s’installe pas', async () => {
-    const cas = {
-      refusé: async () => {
-        throw new DOMException('refusé', 'SecurityError');
-      },
-      'refusé tout de suite': () => {
-        throw new TypeError('refusé');
-      },
-      'sans enregistrement': async () => undefined,
-      'abandonné par le navigateur': async () => ({ installing: creerServiceWorker('redundant') }),
-    };
-    for (const [nom, register] of Object.entries(cas)) {
-      assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), false, nom);
+  it('dit un refus du navigateur', async () => {
+    for (const nom of ['SecurityError', 'NotSupportedError']) {
+      const register = async () => {
+        throw new DOMException('refusé', nom);
+      };
+      assert.equal(await preparer({ fenetre: creerFenetre({ register }) }), 'refusee', nom);
     }
   });
 
-  it('n’attend pas sans fin un service worker muet', async () => {
+  it('ne prend pas un réseau lent ou coupé pour un refus', async () => {
     const cas = {
+      'réseau coupé': async () => {
+        throw new TypeError('Failed to register');
+      },
       'enregistrement sans réponse': () => new Promise(() => {}),
       'installation sans fin': async () => ({ installing: creerServiceWorker('installed') }),
+      'installation manquée': async () => ({ installing: creerServiceWorker('redundant') }),
     };
     for (const [nom, register] of Object.entries(cas)) {
-      assert.equal(
-        await preparer({ fenetre: creerFenetre({ register }), attente: 20 }),
-        false,
-        nom,
-      );
+      const fenetre = creerFenetre({ register });
+      assert.equal(await preparer({ fenetre, attente: 20 }), 'chargement', nom);
     }
+  });
+
+  it('n’attend pas longtemps la version en ligne quand le navigateur en a déjà une', async () => {
+    const update = () => new Promise(() => {});
+    const register = async () => ({ active: { state: 'activated' }, update });
+    const fenetre = creerFenetre({ register });
+    assert.equal(await preparer({ fenetre, attenteVersion: 20 }), 'prete');
   });
 
   it('n’enregistre rien quand cela ne servirait pas', async () => {
@@ -174,14 +175,14 @@ describe('preparer', () => {
       'stockage refusé': sansStockage(creerFenetre()),
     };
     for (const [nom, fenetre] of Object.entries(cas)) {
-      assert.equal(await preparer({ fenetre }), false, nom);
+      assert.equal(await preparer({ fenetre }), 'refusee', nom);
       assert.deepEqual(fenetre.appels, [], nom);
     }
   });
 
   it('ne fait rien sur une page déjà isolée', async () => {
     const fenetre = creerFenetre({ isolee: true });
-    assert.equal(await preparer({ fenetre }), true);
+    assert.equal(await preparer({ fenetre }), 'prete');
     assert.deepEqual(fenetre.appels, []);
   });
 });

@@ -19,7 +19,7 @@ const simulations = creerSimulations();
 export const fermerSimulation = () => simulations.fermer();
 
 // Sans réponse de la page de démo : elle n'est plus en ligne, ou le réseau est coupé.
-const ATTENTE_CADRE_MS = 10000;
+const ATTENTE_CADRE_MS = 20000;
 
 const sansBlocage = () => null;
 const blocDe = (element) => element.closest('[data-simuler]');

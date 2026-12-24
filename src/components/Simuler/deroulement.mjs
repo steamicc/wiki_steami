@@ -4,7 +4,8 @@
 //   'preparation' : le service worker s'installe, puis la page se recharge ;
 //   'ouverte'     : le cadre est là ; `haut`, au retour d'un rechargement, est la place du bloc ;
 //   'probleme'    : `probleme` vaut 'carte' (une carte est connectée), 'cadre' (wiki affiché dans
-//                   un autre site), 'refusee' (par le navigateur) ou 'chargement'.
+//                   un autre site), 'refusee' (par le navigateur) ou 'chargement' (rien n'est
+//                   arrivé, ou pas à temps).
 // Recharger la page couperait la carte : `blocage()`, donné par le bloc, rend 'carte' quand une
 // carte est connectée, 'occupee' pendant une installation, null sinon. Il est relu juste avant.
 import * as isolationDeLaPage from './isolation.mjs';
@@ -35,7 +36,7 @@ export function creerSimulations({
     const retenu = blocage();
     if (retenu === 'occupee') changer(FERMEE);
     else if (retenu) signaler(id, retenu);
-    else if (!pret) signaler(id, 'refusee');
+    else if (pret !== 'prete') signaler(id, pret);
     if (etat !== essai) return;
     const debut = maintenant();
     await isolation.recharger({ demo: id, haut: haut() });
