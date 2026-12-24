@@ -5,7 +5,7 @@ import { FERMEE, creerSimulations } from './deroulement.mjs';
 
 // La page, avec un isolation.mjs factice : `isolement` est ce que rend etatIsolation(), `pret` ce
 // que rend preparer(), `attente` la durée de recharger(), qui ne rend la main que s'il a échoué.
-function creer({ isolement = 'a-preparer', pret = true, attente = 0, marque = null } = {}) {
+function creer({ isolement = 'a-preparer', pret = 'prete', attente = 0, marque = null } = {}) {
   const appels = [];
   const libres = [];
   let heure = 0;
@@ -70,12 +70,20 @@ test('refus du navigateur : dit, sans recharger', async () => {
   assert.deepEqual(resume(cadre.simulations.etat), ['a', 'probleme', 'cadre']);
   assert.deepEqual(cadre.appels, []);
 
-  const muet = creer({ pret: false });
+  const muet = creer({ pret: 'refusee' });
   const fin = muet.simulations.demander(demande());
   muet.liberer();
   await fin;
   assert.deepEqual(muet.appels, ['preparer']);
   assert.deepEqual(resume(muet.simulations.etat), ['a', 'probleme', 'refusee']);
+
+  // Seulement lent : Réessayer, au lieu d'accuser le navigateur.
+  const lent = creer({ pret: 'chargement' });
+  const finLent = lent.simulations.demander(demande());
+  lent.liberer();
+  await finLent;
+  assert.deepEqual(lent.appels, ['preparer']);
+  assert.deepEqual(resume(lent.simulations.etat), ['a', 'probleme', 'chargement']);
 
   // recharger() rend la main aussitôt : la place dans la page ne se garde pas.
   const oublieux = creer({ attente: 0 });
