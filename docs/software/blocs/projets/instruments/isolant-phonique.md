@@ -32,6 +32,28 @@ Une barre montre combien de décibels (dB) le matériau a retirés. **Plus la ba
 
 Sur le schéma, le bruit passe de 80 dB à 74 dB : le matériau a retiré 6 dB, et le bas de l'écran affiche `-6 dB` après le numéro du matériau. À l'oreille, 10 dB de moins donnent un son à peu près deux fois moins fort.
 
+## L'effet de l'épaisseur
+
+Une deuxième couche du même matériau arrête-t-elle encore plus de bruit ? Pour le savoir, garder le même matériau et ne changer que le nombre de couches.
+
+1. Laisser l'enceinte seule et appuyer sur **A** pour mesurer la référence.
+2. Envelopper l'enceinte dans **une couche** du matériau.
+3. Appuyer trois fois sur **B**, en attendant la fin de chaque mesure. Noter aussitôt dans le tableau, sans le signe moins, la valeur écrite en bas de l'écran : il y aura neuf essais en tout, et l'écran ne garde que six barres.
+4. Ajouter une **deuxième couche** du même matériau autour de l'enceinte, sans la déplacer, et refaire trois essais. Recommencer avec une **troisième couche**.
+5. Calculer la moyenne des trois essais de chaque ligne.
+
+Ne pas appuyer de nouveau sur **A** pendant la série : tous les essais doivent être comparés à la même référence.
+
+| Nombre de couches | Essai 1 (dB) | Essai 2 (dB) | Essai 3 (dB) | Moyenne (dB) |
+| :---------------: | :----------: | :----------: | :----------: | :----------: |
+|         1         |              |              |              |              |
+|         2         |              |              |              |              |
+|         3         |              |              |              |              |
+
+Tracer ensuite le graphique : le nombre de couches sur l'axe horizontal, l'atténuation moyenne en décibels, c'est-à-dire le bruit retiré, sur l'axe vertical.
+
+**Question** : deux couches arrêtent-elles deux fois plus de bruit qu'une seule ? Et trois couches, trois fois plus ?
+
 ## Le programme
 
 <Blocs sample="projets/isolant-phonique" alt="Programme en blocs : au démarrage, affecter à reference la valeur 0 et à ecarts une liste vide, écrire Isolant et A : sans rien ; répéter indéfiniment : si A est appuyé, affecter à reference la mesure Sans rien, vider ecarts et afficher ; si B est appuyé et si reference est positive, ajouter à ecarts la référence moins la mesure Avec isolant, retirer la première valeur s'il y en a plus de 6, et afficher ; définir mesurer avec titre : faire la moyenne de 60 niveaux sonores ; définir afficher avec reference et ecarts : dessiner une barre par écart" />
@@ -52,3 +74,5 @@ Dans la boucle de **afficher**, ajouter un **si … sinon** : si **ecart = maxim
 </details>
 
 **Pour comprendre** : [Le niveau sonore](/docs/software/blocs/explorer/son/microphone/niveau).
+
+_L'étude de l'épaisseur est adaptée des fiches [Tester des matériaux isolants acoustiques](https://wiki.labaixbidouille.com/ressources/steamcity/whisper-walls) (projet SteamCity) et [Mesurer l'atténuation du son selon les matériaux](https://wiki.labaixbidouille.com/ressources/thedexterlab/attenuation-son-materiau) (The Dexter Lab) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Ces fiches placent autrement le matériau : la première le met entre la source et le microphone, la seconde enferme le microphone dans une boîte. Ici, il enveloppe l'enceinte._
