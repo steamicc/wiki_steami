@@ -21,14 +21,14 @@ Le STM32WB55RG a 256 Ko de SRAM, en trois blocs : SRAM1 (192 Ko), SRAM2a et SRAM
 
 | Zone de SRAM1                                    | Taille         |
 | ------------------------------------------------ | -------------- |
-| Données du firmware (code C), au début de la RAM | 17 104 octets  |
-| Tas de MicroPython                               | 159 016 octets |
+| Données du firmware (code C), au début de la RAM | 19 212 octets  |
+| Tas de MicroPython                               | 156 908 octets |
 | Pile                                             | 16 384 octets  |
 | Cache du système de fichiers, à la fin de la RAM | 4 096 octets   |
 | Réserve au-dessus de la pile                     | 8 octets       |
 | **Total**                                        | 196 608 octets |
 
-Le tas reçoit tous les objets Python : variables, listes, chaînes, modules importés, tampons de l'écran. Le ramasse-miettes y garde ses propres tables : il reste **155 328 octets** pour les objets. Ce chiffre est la somme `gc.mem_free() + gc.mem_alloc()` : il est calculé à partir du firmware (adresses de fin des variables et de la pile lues dans le binaire, puis découpage du tas fait par `gc_init()`). Le même calcul donne la même valeur pour le firmware plus ancien des mesures ci-dessous.
+Le tas reçoit tous les objets Python : variables, listes, chaînes, modules importés, tampons de l'écran. Le ramasse-miettes y garde ses propres tables : il reste **153 280 octets** pour les objets. Ce chiffre est la somme `gc.mem_free() + gc.mem_alloc()` : il est calculé à partir du firmware (adresses de fin des variables et de la pile lues dans le binaire, puis découpage du tas fait par `gc_init()`). Le même calcul donne 155 328 octets pour le firmware plus ancien des mesures ci-dessous.
 
 Une partie du tas est déjà prise au démarrage, puis chaque import et chaque objet en prend un peu plus. Sur une V1c, la [PR #447](https://github.com/steamicc/micropython-steami-lib/pull/447) de micropython-steami-lib a mesuré ces valeurs de `gc.mem_free()`, après `gc.collect()`. Le firmware de ces mesures, plus ancien, ne contenait pas encore le paquet `steami` : `steami` et `daplink_bridge` étaient **copiés sur la carte** en fichiers `.py`, donc non gelés.
 
@@ -39,7 +39,7 @@ Une partie du tas est déjà prise au démarrage, puis chaque import et chaque o
 | Les 13 classes de `steami` importées                           | 121 984         |
 | Exemple Bluetooth `ble/beacon` en marche, lisant `Temperature` | environ 102 750 |
 
-Seule la première ligne vaut telle quelle pour le firmware actuel. Les trois autres comptent la compilation de `steami` dans la RAM (voir [Le code gelé dans le firmware](#le-code-gelé-dans-le-firmware)) : maintenant que `steami` est gelé, un import coûte moins que ce que montre ce tableau. Le programme de [Mesurer la mémoire libre](#mesurer-la-mémoire-libre) donne la valeur sur la carte.
+Aucune de ces lignes ne vaut telle quelle pour le firmware actuel. La première vient d'un tas un peu plus grand que celui d'aujourd'hui. Les trois autres comptent en plus la compilation de `steami` dans la RAM (voir [Le code gelé dans le firmware](#le-code-gelé-dans-le-firmware)) : maintenant que `steami` est gelé, un import coûte moins que ce que montre ce tableau. Le programme de [Mesurer la mémoire libre](#mesurer-la-mémoire-libre) donne la valeur sur la carte.
 
 La [PR #454](https://github.com/steamicc/micropython-steami-lib/pull/454) a mesuré 91 808 octets libres avec l'exemple `ble/beacon` en marche et l'écran de la V1c démarré par `Screen().begin()`, sur un firmware construit pour l'essai où `gc9a01`, `steami` et `steami_screen` étaient gelés : l'écran et le Bluetooth tiennent ensemble.
 
@@ -57,7 +57,7 @@ Le module `gc` donne l'état du tas :
 
 **Dossier** : <LienSample id="avance/memoire-libre" />.
 
-La première ligne affiche 155 328 octets. Le programme démarre l'écran juste après la première mesure, comme le conseille [Économiser la mémoire](#économiser-la-mémoire) : son image est le plus gros objet du programme. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
+La première ligne affiche 153 280 octets. Le programme démarre l'écran juste après la première mesure, comme le conseille [Économiser la mémoire](#économiser-la-mémoire) : son image est le plus gros objet du programme. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
 
 Un tas plein donne l'erreur `MemoryError: memory allocation failed, allocating N bytes`. Elle peut arriver alors que `gc.mem_free()` annonce plus que `N` octets libres : un objet a besoin d'un bloc d'un seul tenant, et un tas morcelé par beaucoup de petits objets n'en a plus d'assez grand. `micropython.mem_info()` donne la taille du plus grand bloc libre (`max free sz`, comptée en blocs de 16 octets).
 
@@ -70,7 +70,7 @@ Les pilotes de la carte et le paquet `steami` sont **gelés** dans le firmware :
 
 Importer un module gelé ne coûte que les objets qu'il crée (fonctions, classes, constantes) : son bytecode reste dans la flash. Un fichier `.py` copié sur la carte, au contraire, est compilé dans la RAM à chaque import, et le compilateur a lui-même besoin de mémoire pendant ce temps. C'est ce qui arrivait dans le problème [#175](https://github.com/steamicc/micropython-steami-lib/issues/175) de micropython-steami-lib : les pilotes étaient alors lus depuis l'ordinateur (`mpremote mount`) et compilés dans la RAM de la carte, et l'import de `lis2mdl`, après cinq autres pilotes, échouait avec une `MemoryError`. Gelés, ils ne passent plus par cette compilation.
 
-Les modules gelés sont compilés avec l'option `-O3` de `mpy-cross` ([mpconfigboard.mk](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/mpconfigboard.mk)) : leurs `assert` sont retirés. La zone de la flash réservée au firmware fait 544 Ko ; le système de fichiers de la carte (`/flash`) a 240 Ko.
+Les modules gelés sont compilés avec l'option `-O3` de `mpy-cross` ([mpconfigboard.mk](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/mpconfigboard.mk)) : leurs `assert` sont retirés. La zone de la flash réservée au firmware fait 560 Ko ; le système de fichiers de la carte (`/flash`) a 240 Ko.
 
 L'ordre de recherche des modules est `sys.path` : `['', '.frozen', '/flash', '/flash/lib']`, où `''` désigne le dossier courant, `/flash` au démarrage. Un module posé à la racine de `/flash` passe donc **avant** la version gelée, ce qui permet d'essayer une version modifiée d'un pilote ; dans `/flash/lib`, il serait ignoré, car la version gelée est trouvée d'abord.
 

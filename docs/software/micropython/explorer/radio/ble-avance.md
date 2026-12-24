@@ -37,7 +37,7 @@ Le programme de sonde complet est dans <LienSample id="kit-cyber/ecouteur" /> :
 
 ## Chercher les appareils voisins avec `aioble` {#chercher-les-appareils-voisins-avec-aioble}
 
-Contrairement à `radio.scan()` (qui garde 16 appareils), `aioble.scan()` permet une recherche active sur tous les appareils voisins en récupérant à la fois leur adresse, leur nom et leur RSSI :
+`radio.scan()` fait aussi une recherche active, mais garde 16 appareils au plus et ne donne l'adresse que des appareils sans nom. Avec `aioble.scan()`, ce programme garde tous les appareils entendus, avec à la fois leur adresse, leur nom et leur RSSI :
 
 ```python file=.external/micropython-steami-sample/examples/communication/ble-voisins/main.py
 
@@ -53,11 +53,11 @@ Les exemples Bluetooth, dont <a href={`https://github.com/steamicc/micropython-s
 
 - [`beacon.py`](/docs/software/micropython/reference/exemples/ble#blebeacon) : balise qui annonce son nom, `STeaMi-Beacon` par défaut, et la température de la carte, lue par `steami.Temperature` ([BleBeacon](/docs/software/arduino/reference/exemples/ble#blebeacon) en Arduino) ;
 - [`rssi_proximity.py`](/docs/software/micropython/reference/exemples/ble#blerssiproximity) : cherche `STeaMi-Beacon` et affiche dans la console une jauge de proximité, de 0 % à −90 dBm à 100 % à −30 dBm ([BleRssiProximity](/docs/software/arduino/reference/exemples/ble#blerssiproximity)) ;
-- [`hot_cold.py`](/docs/software/micropython/reference/exemples/ble#blehotcold) : chasse au trésor entre deux cartes, avec buzzer qui bipe plus vite et plus aigu à l'approche du trésor ([BleHotCold](/docs/software/arduino/reference/exemples/ble#blehotcold)) ;
-- [`rssi_mapper.py`](/docs/software/micropython/reference/exemples/ble#blerssimapper) : relève le RSSI des balises `Beacon_M1` à `Beacon_M3` dans un fichier CSV du disque USB ([BleRssiMapper](/docs/software/arduino/reference/exemples/ble#blerssimapper)) ;
-- [`trilateration.py`](/docs/software/micropython/reference/exemples/ble#bletrilateration) et [`indoor_map.py`](/docs/software/micropython/reference/exemples/ble#bleindoormap) : estime la position de la carte dans une pièce et la dessine sur l'écran ([BleTrilateration](/docs/software/arduino/reference/exemples/ble#bletrilateration)).
+- [`ble-hot-cold`](/docs/software/micropython/projets/plusieurs/ble-hot-cold) : chasse au trésor entre deux cartes, avec buzzer qui bipe plus vite et plus aigu à l'approche du trésor ([BleHotCold](/docs/software/arduino/reference/exemples/ble#blehotcold)) ;
+- [`ble-room-mapper`](/docs/software/micropython/projets/plusieurs/ble-room-mapper) : relève le RSSI des balises `Beacon_M1` à `Beacon_M3` dans un fichier CSV du disque USB ([BleRssiMapper](/docs/software/arduino/reference/exemples/ble#blerssimapper)) ;
+- [`ble-trilateration`](/docs/software/micropython/projets/plusieurs/ble-trilateration) : estime la position de la carte dans une pièce et la dessine sur l'écran ([BleTrilateration](/docs/software/arduino/reference/exemples/ble#bletrilateration)).
 
-Les quatre derniers sont des projets [À plusieurs cartes](/docs/software/micropython/projets/plusieurs), qui se pilotent au D-PAD. Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/README.md`}>README du dossier</a> détaille `beacon.py` et `rssi_proximity.py`, en anglais.
+Les trois derniers sont des projets [À plusieurs cartes](/docs/software/micropython/projets/plusieurs), qui se pilotent au D-PAD. Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/ble/README.md`}>README du dossier</a> détaille `beacon.py` et `rssi_proximity.py`, en anglais.
 
 Exemples à essayer sur la carte : [Exemples BLE](/docs/software/micropython/reference/exemples/ble).
 

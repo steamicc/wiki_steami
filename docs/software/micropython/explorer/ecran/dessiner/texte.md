@@ -32,7 +32,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 `text(texte, at, color, scale)` écrit un texte, blanc à l'échelle 1 par défaut. `at` prend deux formes :
 
 - un couple `(x, y)`, en pixels réels : le coin en haut à gauche du premier caractère ;
-- une position cardinale de l'écran rond : `"CENTER"` (par défaut) ou `"N"`, `"NE"`, `"E"`, `"SE"`, `"S"`, `"SW"`, `"W"`, `"NW"`, le nord en haut. Le texte y est agrandi par `screen.k` et centré ; sur une V1c, un texte trop long pour le cercle est coupé.
+- une position cardinale de l'écran rond : `"CENTER"` (par défaut) ou `"N"`, `"NE"`, `"E"`, `"SE"`, `"S"`, `"SW"`, `"W"`, `"NW"`, le nord en haut. Le texte y a la même taille qu'avec un couple `(x, y)`. Il est centré dans la largeur pour `"CENTER"`, `"N"` et `"S"`, et placé vers le bord gauche ou droit pour les autres positions ; sur une V1c, un texte trop long pour le cercle est coupé.
 
 La police dépend de l'écran : des caractères de 8 × 8 pixels sur une V1a ou une V1b, la police Spleen de 8 × 16 pixels sur une V1c, chacun multiplié par `scale`. Un caractère garde donc 8 pixels de large sur les deux écrans, mais pas la même hauteur :
 

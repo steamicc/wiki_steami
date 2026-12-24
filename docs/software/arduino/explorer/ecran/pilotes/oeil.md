@@ -12,7 +12,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis demande une V1a ou une V1b : il utilise le pilote de leur écran SSD1327.
 
-**Ce qu'on observe** : un œil stylisé, dessiné en gros carrés blancs, au-dessus et un peu à gauche du centre de l'écran : un contour arrondi, un peu irrégulier sur la droite, avec des motifs à l'intérieur. Il reste ouvert un peu plus d'une seconde et demie (1,2 seconde au tout premier tour), puis cligne en un tiers de seconde environ : il se plisse, se ferme, et il n'en reste qu'un trait horizontal dans le contour, puis se rouvre. Il recommence ensuite sans fin, environ toutes les deux secondes. La console n'écrit rien, sauf `SSD1327 absent` quand l'écran ne répond pas : le croquis s'arrête alors.
+**Ce qu'on observe** : un œil stylisé, dessiné en gros carrés blancs, au-dessus et un peu à gauche du centre de l'écran : un contour arrondi, un peu irrégulier sur la droite, avec des motifs à l'intérieur. Il reste ouvert un peu plus d'une seconde et demie (1,2 seconde au tout premier tour), puis cligne en un tiers de seconde environ : il se plisse, se ferme, et il n'en reste qu'un trait horizontal dans le contour, puis se rouvre. Il recommence ensuite sans fin, environ toutes les deux secondes. La console n'écrit rien. Le message `SSD1327 absent`, prévu dans le croquis, ne s'affiche jamais : `begin()` envoie ses commandes à l'écran sans rien lire en retour et renvoie toujours `true`, même sur une carte qui n'a pas cet écran.
 
 ```cpp file=.external/arduino-steami-sample/examples/ssd1327/blink-animation/blink-animation.ino
 

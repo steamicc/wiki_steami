@@ -33,7 +33,7 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board/carte/fichier-usb), qui le présente en détail.
 
-`SteamiUsbFile` fonctionne sur les trois releases, par le pont du DAPLink que partage la carte (`Steami.daplinkBridge()`). Ses trois méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage et un nouveau téléversement.
+`SteamiUsbFile` fonctionne sur les trois releases, par le pont du DAPLink que partage la carte (`Steami.daplinkBridge()`). Trois de ses méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage et un nouveau téléversement.
 
 - `setName(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut. Elle renvoie `false` pour un nom que le disque refuse (un espace en tête, ou l'un des caractères `"*+,./:;<=>?[\]|`).
 - `writeLine(texte)` ajoute le texte et un retour à la ligne à la fin du fichier. L'écriture prend environ 6 ms par octet. Elle renvoie `false` quand le texte n'a pas été écrit en entier : fichier plein, par exemple.
@@ -65,7 +65,7 @@ La température écrite dans le fichier et dans le moniteur est la même valeur,
 
 ## Écrire avec le pilote {#écrire-avec-le-driver}
 
-Ce croquis fait de même avec le pilote `SteamiDaplinkFlash`, sans effacer le fichier. Pilote : bibliothèque STeaMi.
+Ce croquis écrit dans le même fichier avec le pilote `SteamiDaplinkFlash`, sans l'effacer : un en-tête `secondes` à chaque démarrage, puis, toutes les 10 secondes, le nombre de secondes écoulées depuis le démarrage. Il ne lit aucun capteur. Pilote : bibliothèque STeaMi.
 
 ```cpp file=.external/arduino-steami-sample/examples/stockage/fichier-disque-usb/fichier-disque-usb.ino
 

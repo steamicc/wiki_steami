@@ -18,7 +18,7 @@ Le microphone transforme le son en une suite de nombres, les échantillons, qui 
 
 **Dossier** : <LienSample id="microphone/echantillons" />.
 
-`array("h", bytes(2 * n))` crée un tableau de `n` échantillons à zéro, chacun sur deux octets : cette écriture est propre à MicroPython. Une seconde de son prend 32 000 octets.
+`array("h", bytes(2 * n))` crée un tableau de `n` échantillons à zéro, chacun sur deux octets. Une seconde de son prend 32 000 octets.
 
 **Enregistrer en mémoire, puis écrire le fichier.** Les échantillons attendent leur lecture dans un anneau de 1024 échantillons, soit 64 ms. Pendant l'écriture d'un fichier, l'effacement d'une page de la flash peut retenir le programme Python plus longtemps : l'anneau déborde et des échantillons se perdent. Enregistrer d'abord le son dans la mémoire vive avec `readinto()`, puis écrire le fichier :
 

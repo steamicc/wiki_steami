@@ -6,7 +6,7 @@ description: 'Une mesure par seconde, pendant une minute, dans le fichier du dis
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore activites projets -->
+<!-- cspell:ignore activites projets sqrtf -->
 
 # Enregistrer le champ magnétique
 
@@ -24,7 +24,7 @@ Ce croquis mesure le champ magnétique chaque seconde pendant une minute et note
 
 Dans `setup()`, `setFilename("LIS2MDL", "CSV")` nomme le fichier **LIS2MDL.CSV**, à chaque démarrage. Le disque USB n'a qu'un fichier : contrairement à [data_logger](/docs/software/arduino/reference/exemples/daplink-flash#data_logger), qui garde un nom déjà donné, cet exemple renomme le fichier, sans effacer les lignes qu'il contient. Si le nommage échoue, le programme écrit `Nommage du fichier impossible.` et s'arrête. Il ajoute ensuite la ligne de titres au fichier, elle aussi à chaque démarrage : dans le fichier, chaque série commence par elle.
 
-Dans `loop()`, le programme lit le champ, l'intensité (par une seconde lecture, avec `magnitudeUt()`) et la température, les écrit avec `dtostrf()` (voir [FieldMap](/docs/software/arduino/reference/exemples/lis2mdl#fieldmap)), puis assemble la ligne avec `snprintf()`. `logLine()` l'écrit sur la console et l'ajoute à la fin du fichier avec `writeLine()`. Si le nombre d'octets écrits ne vaut pas la longueur de la ligne plus un (le retour à la ligne), il écrit `Écriture impossible (flash pleine ?).`. Le programme attend ensuite une seconde. Comme chaque écriture attend que le DAPLink ait fini, l'intervalle entre deux lignes est un peu plus long qu'une seconde, et la première colonne, le nombre entier de secondes écoulées, peut sauter une valeur de temps en temps. Quand ce nombre atteint 60, le programme arrête l'enregistrement : `loop()` ne fait plus rien jusqu'au prochain démarrage.
+Dans `loop()`, le programme lit le champ, calcule son intensité à partir de cette même mesure (la racine carrée de la somme des carrés de x, y et z, avec `sqrtf()`), lit la température, écrit ces nombres avec `dtostrf()` (voir [FieldMap](/docs/software/arduino/reference/exemples/lis2mdl#fieldmap)), puis assemble la ligne avec `snprintf()`. `logLine()` l'écrit sur la console et l'ajoute à la fin du fichier avec `writeLine()`. Si le nombre d'octets écrits ne vaut pas la longueur de la ligne plus un (le retour à la ligne), il écrit `Écriture impossible (flash pleine ?).`. Le programme attend ensuite une seconde. Comme chaque écriture attend que le DAPLink ait fini, l'intervalle entre deux lignes est un peu plus long qu'une seconde, et la première colonne, le nombre entier de secondes écoulées, peut sauter une valeur de temps en temps. Quand ce nombre atteint 60, le programme arrête l'enregistrement : `loop()` ne fait plus rien jusqu'au prochain démarrage.
 
 Les valeurs ne sont pas calibrées, comme dans [BasicReader](/docs/software/arduino/reference/exemples/lis2mdl#basicreader).
 

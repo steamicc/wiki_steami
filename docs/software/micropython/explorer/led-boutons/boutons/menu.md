@@ -8,7 +8,7 @@ description: 'Choisir une ligne au D-PAD et la valider.'
 
 # Naviguer dans un menu
 
-**Ce qu'on observe** : un menu à l'écran, commandé par le D-PAD. L'écran affiche le titre `MENU`, une liste de trois entrées, `Batterie`, `Pression` et `Humidité`, et en bas `D:OK` et `G:Retour`. L'entrée choisie est précédée de `>` sur une bande sombre. Haut et bas déplacent le choix, en boucle d'une extrémité à l'autre ; droite ouvre l'entrée : son nom en titre, une valeur en grand avec son unité, et `G:Retour` en bas. Gauche revient au menu. Les valeurs, 4.01 V, 1013 hPa et 48.6 %, sont **écrites dans le programme** : ce ne sont pas des mesures. La console n'écrit rien, sauf si le D-PAD ne répond pas : elle écrit alors `D-PAD absent :` suivi de la raison, et le programme s'arrête. À l'arrêt, l'écran garde la dernière image.
+**Ce qu'on observe** : un menu à l'écran, commandé par le D-PAD. L'écran affiche le titre `MENU`, une liste de trois entrées, `Batterie`, `Pression` et `Humidité`, et en bas `D:OK` et `G:Retour`. L'entrée choisie est précédée de `>` sur une bande sombre. Haut et bas déplacent le choix, en boucle d'une extrémité à l'autre ; droite ouvre l'entrée : son nom en titre, une valeur en grand avec son unité, et `G:Retour` en bas. Gauche revient au menu. Les valeurs, 4.01 V, 1013 hPa et 48.6 %, sont **écrites dans le programme** : ce ne sont pas des mesures. La console n'écrit que la ligne de la bibliothèque qui donne la release de la carte, `[STeaMi] Board …`, sauf si le D-PAD ne répond pas : elle écrit alors `D-PAD absent :` suivi de la raison, et le programme s'arrête. À l'arrêt, l'écran garde la dernière image.
 
 ```python file=.external/micropython-steami-sample/examples/mcp23009e/menu-navigation/main.py
 

@@ -66,7 +66,7 @@ Une balise mesure régulièrement sa température et la diffuse en continu dans 
 
 ## 2. Écouter une balise et mesurer la proximité
 
-Une deuxième carte écoute la balise précédente (`radio.listen()`), lit sa valeur et utilise `radio.rssi(nom)` pour estimer la proximité : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle.
+Ce croquis se téléverse sur deux cartes. Sur la première, tenir le bouton UP pendant le compte à rebours du démarrage : elle devient la balise `Beacon_M1`, qui annonce son nom seul, sans valeur. L'autre écoute (`radio.listen()`) et utilise `radio.rssi(nom)` pour estimer la proximité. Elle ne cherche que ce nom : la balise de température précédente n'est pas prise en compte. Repères : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-rssi-proximity-radio/ble-rssi-proximity-radio.ino
 
@@ -108,7 +108,7 @@ Un appareil qui n'annonce pas de nom s'affiche par son adresse Bluetooth, et la 
 | `advertise(nom, valeur)`, `advertise(nom, valeur, 1)` | La même chose sous un autre nom (25 octets au plus).                                                                                                                                                                                          |
 | `advertise(nom, texte)`                               | Un nom et un texte UTF-8 : 26 octets moins la longueur du nom (soit 15 octets avec `name()`). Pour le nom de la carte : `advertise(radio.name(), "été")`.                                                                                     |
 | `advertise()`, `advertise(nom)`                       | Le nom seul, sans valeur.                                                                                                                                                                                                                     |
-| `setInterval(ms)`                                     | Temps entre deux annonces, de 20 à 10240 ms (100 ms au départ).                                                                                                                                                                               |
+| `setInterval(ms)`                                     | Temps entre deux annonces, de 20 à 10240 ms (30 ms au départ).                                                                                                                                                                                |
 | `stopAdvertising()`                                   | Arrête l'annonce ; l'écoute continue.                                                                                                                                                                                                         |
 | `listen()`, `listen(false)`                           | Écoute en fond les annonces des autres appareils, ou arrête l'écoute.                                                                                                                                                                         |
 | `received(nom)`                                       | `true` si une annonce de cet appareil est arrivée depuis l'appel précédent, comme `wasPressed()` pour un bouton.                                                                                                                              |

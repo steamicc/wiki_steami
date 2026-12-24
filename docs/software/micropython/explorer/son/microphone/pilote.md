@@ -34,9 +34,8 @@ if pilote is not None:
 
 ## Autres exemples du pilote
 
-Trois autres exemples du pilote sont les portages de croquis Arduino de même nom. Comme `sound_level.py`, ils créent leur propre pilote, sans la calibration `mi`, et écrivent leurs messages en anglais :
+Deux autres exemples du pilote sont les portages de croquis Arduino de même nom. Comme `sound_level.py`, ils créent leur propre pilote, sans la calibration `mi`, et écrivent leurs messages en anglais :
 
-- [`buzzer_selftest.py`](/docs/software/micropython/reference/exemples/imp34dt05#buzzerselftest) joue trois notes, 2000, 3000 et 4000 Hz, au buzzer et mesure la fréquence que le microphone entend : la console donne `PASS` ou `FAIL` pour chaque note (`FAIL (harmonic xN)` quand il entend une harmonique de la note), puis le bilan `SELF-TEST PASSED` ou `SELF-TEST FAILED` ([BuzzerSelfTest](/docs/software/arduino/reference/exemples/imp34dt05#buzzerselftest) en Arduino) ;
 - [`clap_detector.py`](/docs/software/micropython/reference/exemples/imp34dt05#clapdetector) allume ou éteint la LED bleue à chaque claquement de mains, et le compte dans la console : `Clap #1`, `Clap #2`… ([ClapDetector](/docs/software/arduino/reference/exemples/imp34dt05#clapdetector)) ;
 - [`frequency_meter.py`](/docs/software/micropython/reference/exemples/imp34dt05#frequencymeter) sert d'accordeur : environ quatre fois par seconde, la console donne la fréquence dominante, la note la plus proche et l'écart en cents, par exemple `A4 +0 cents`, ou `(too quiet)` quand le son reste sous −50 dBFS ([FrequencyMeter](/docs/software/arduino/reference/exemples/imp34dt05#frequencymeter)).
 

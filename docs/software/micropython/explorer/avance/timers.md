@@ -48,7 +48,7 @@ Les timers matériels du microcontrôleur servent à d'autres usages : le buzzer
 
 Un appui peut compter plusieurs fois : le contact du bouton rebondit pendant quelques millisecondes et chaque rebond est un front. Pour compter les appuis, ignorer les fronts qui suivent le précédent de moins de 20 ms environ (`time.ticks_ms()` et `time.ticks_diff()`).
 
-Les interruptions de broche passent par les lignes EXTI du microcontrôleur : une ligne par **numéro** de broche, partagée entre les ports. Deux broches de même numéro ne peuvent pas avoir chacune une interruption : la seconde lève `OSError` (`IRQ resource already taken by Pin(...)`). Sur la carte, cela concerne :
+Les interruptions de broche passent par les lignes EXTI du microcontrôleur : une ligne par **numéro** de broche, partagée entre les ports. Deux broches de même numéro ne peuvent pas avoir chacune une interruption : la seconde lève `OSError` (`IRQ resource already taken by Pin(...)`). Sur le connecteur, plusieurs broches partagent une ligne : P3 et P9 la ligne 2, P0, P4 et P16 la ligne 4, P1 et P2 la ligne 5, P10 et P12 la ligne 6, P8 et P15 la ligne 15. Les boutons de la carte occupent aussi des lignes :
 
 | Ligne | Broches                                                               |
 | ----- | --------------------------------------------------------------------- |
