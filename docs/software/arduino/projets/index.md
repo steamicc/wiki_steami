@@ -83,7 +83,11 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 
 Quelques projets n'ont été essayés qu'en partie. Leurs descriptions viennent aussi de la lecture du code :
 
-- les vingt-six petits projets repris de MicroPython, du [dé à secouer](./jeux/de.md) à la [patate chaude](./plusieurs/patate-chaude.md) : comparés au programme MicroPython sur ordinateur, pas encore essayés sur une carte ;
+- [Une bougie à souffler](./objets/bougie.md) : la flamme s'affiche, mais n'a pas été soufflée ;
+- [Mesurer une vitesse sans contact](./instruments/vitesse.md) : le passage d'un objet n'a pas été mesuré ;
+- [Une alarme de porte](./plusieurs/alarme-porte.md) et [Un tour de magie](./objets/tour-de-magie.md) : pas encore essayés avec un aimant ;
+- [Un dé à secouer](./jeux/de.md), [Une boule magique](./jeux/boule-magique.md), [Deviner le mot sur son front](./jeux/mot-sur-le-front.md), [Un badge animé](./objets/badge.md), [Un podomètre](./instruments/podometre.md) et [Compter les étages montés](./instruments/etages.md) : la carte n'a pas été secouée, retournée ni portée ;
+- [Un métronome](./musique/metronome.md) et [Pierre, feuille, ciseaux](./jeux/pierre-feuille-ciseaux.md) : la croix n'a pas été essayée ;
 - [Interrupteur à claquement](./objets/clap-led.md) : il réagit à un bip bref et fort, mais n'a pas été essayé avec de vrais claquements de mains ;
 - [Chasse au trésor chaud-froid](./plusieurs/ble-hot-cold.md) : la recherche démarre, mais le trésor et les bips n'ont pas été vérifiés ;
 - [Relevé du RSSI dans une salle](./plusieurs/ble-room-mapper.md) et [Positionnement par trilatération](./plusieurs/ble-trilateration.md) : seul le menu a été vérifié.
