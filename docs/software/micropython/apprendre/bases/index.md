@@ -168,7 +168,7 @@ Dix-huit programmes courts, une notion chacun. Ils se lisent en une minute et se
 
 ## Comment s'en servir
 
-1. **Lancer** le programme, avec le bouton **Ouvrir dans STeaMi Python** au-dessus du code. Sans carte, le bouton **Essayer** de l'éditeur, avec **Simulateur** choisi, le lance sur la carte dessinée (voir [Le simulateur](/docs/software/micropython/outils/steami-python/simulateur)). Avec une carte branchée, **Essayer sur la carte** suffit.
+1. **Lancer** le programme, avec le lien **Ouvrir dans STeaMi Python** au-dessus du code. Sans carte, le bouton **Essayer** de l'éditeur, avec **Simulateur** choisi, le lance sur la carte dessinée (voir [Le simulateur](/docs/software/micropython/outils/steami-python/simulateur)). Avec une carte branchée, **Essayer sur la carte** suffit.
 2. **Changer** une valeur dans le code (un nombre, une couleur, un texte) et relancer, pour voir ce qu'elle fait.
 3. **Relever le défi**. Une solution est repliée juste en dessous : l'ouvrir seulement après avoir cherché.
 

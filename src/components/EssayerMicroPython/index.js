@@ -100,41 +100,43 @@ function SansWebUSB() {
   );
 }
 
-// Ouvre le programme dans l'éditeur de Vittascience (nouvel onglet), avec son
-// simulateur : utilisable sans carte et sans WebUSB. Les fichiers annexes
-// l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton. En mode
-// blocs (<Blocs>), le lien ouvre l'éditeur de blocs.
-function OuvrirVittascience({ code, fichiers, vittascience }) {
-  if (!annexesPourVittascience(fichiers)) return null;
-  const { mode, libelle } = modeVittascience(vittascience);
+// « Ouvrir dans STeaMi Python · Vittascience » : deux liens discrets, à côté des boutons qui
+// lancent le programme ici. Présents sans WebUSB et au rendu serveur aussi. Rien si le programme ne
+// s'ouvre dans aucun des deux.
+// - STeaMi Python : l'aperçu de l'exemple pour un programme du sample, un nouveau projet pour les
+//   autres ;
+// - Vittascience : avec son simulateur, utilisable sans carte. Les fichiers annexes accompagnent le
+//   programme s'ils sont des modules Python ; sinon, pas de lien. En mode blocs (<Blocs>), le lien
+//   ouvre l'éditeur de blocs.
+function OuvrirDans({ code, fichiers, vittascience, exemple, projet }) {
+  const editeurs = [];
+  if (exemple || projet) {
+    editeurs.push(['STeaMi Python', exemple ? lienEditeur(exemple) : lienProjet(projet)]);
+  }
+  if (vittascience && annexesPourVittascience(fichiers)) {
+    editeurs.push([
+      'Vittascience',
+      lienVittascience(code, fichiers, modeVittascience(vittascience)),
+    ]);
+  }
+  if (editeurs.length === 0) return null;
   return (
-    <a
-      className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={lienVittascience(code, fichiers, mode)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${libelle} (nouvel onglet)`}
-    >
-      {libelle}
-    </a>
-  );
-}
-
-// Ouvre le programme dans l'éditeur en ligne (nouvel onglet), à côté des autres boutons :
-// l'aperçu de l'exemple pour un programme du sample, un nouveau projet pour les autres.
-// Présent sans WebUSB et au rendu serveur aussi.
-function OuvrirEditeur({ exemple, projet }) {
-  if (!exemple && !projet) return null;
-  return (
-    <a
-      className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={exemple ? lienEditeur(exemple) : lienProjet(projet)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Ouvrir dans STeaMi Python (nouvel onglet)"
-    >
-      Ouvrir dans STeaMi Python
-    </a>
+    <p className={styles.ouvrirDans}>
+      Ouvrir dans{' '}
+      {editeurs.map(([nom, href], i) => (
+        <React.Fragment key={nom}>
+          {i > 0 && ' · '}
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ouvrir dans ${nom} (nouvel onglet)`}
+          >
+            {nom}
+          </a>
+        </React.Fragment>
+      ))}
+    </p>
   );
 }
 
@@ -362,16 +364,13 @@ function Controles({
           <button
             ref={essayerRef}
             type="button"
-            className={communs.bouton}
+            // Un seul bouton plein par bloc : « Simuler », quand il est là.
+            className={simuler.bouton ? communs.boutonSecondaire : communs.bouton}
             disabled={occupee}
             onClick={lancer}
           >
             Essayer sur la carte
           </button>
-          <OuvrirEditeur exemple={exemple} projet={projet} />
-          {vittascience && (
-            <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
-          )}
           {actif && peutArreter(etat) && !enCommande && (
             <button
               type="button"
@@ -400,12 +399,15 @@ function Controles({
           )}
           {children && montrerConsole && <AccesConsole consoleRef={consoleRef} />}
         </div>
-        <div className={communs.indicateurs}>
-          <EtatCarte
-            statut={statut}
-            libelle={statut === 'televersement' ? 'installation' : undefined}
-          />
-        </div>
+        {statut !== 'deconnectee' && (
+          <div className={communs.indicateurs}>
+            <EtatCarte
+              statut={statut}
+              libelle={statut === 'televersement' ? 'installation' : undefined}
+            />
+          </div>
+        )}
+        <OuvrirDans {...{ code, fichiers, vittascience, exemple, projet }} />
       </div>
       <div className={aDesDetails ? communs.details : communs.detailsVide}>
         {encart && (
@@ -475,13 +477,8 @@ function Secours({ id, code, fichiers, vittascience, exemple, projet, simulation
   return (
     <>
       <div className={communs.controles} data-pagefind-ignore>
-        <div className={simuler.bouton ? communs.boutons : styles.lignes}>
-          {simuler.bouton}
-          <OuvrirEditeur exemple={exemple} projet={projet} />
-          {vittascience && (
-            <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
-          )}
-        </div>
+        {simuler.bouton && <div className={communs.boutons}>{simuler.bouton}</div>}
+        <OuvrirDans {...{ code, fichiers, vittascience, exemple, projet }} />
         <SansWebUSB />
       </div>
       {simuler.panneau}

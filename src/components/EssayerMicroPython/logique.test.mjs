@@ -92,11 +92,8 @@ test('annexesPourVittascience : modules Python à plat seulement', () => {
 });
 
 test('modeVittascience : éditeur de code par défaut, éditeur de blocs avec « blocs »', () => {
-  assert.deepEqual(modeVittascience(true), { mode: 'code', libelle: 'Ouvrir dans Vittascience' });
-  assert.deepEqual(modeVittascience('blocs'), {
-    mode: 'blocks',
-    libelle: 'Ouvrir dans Vittascience',
-  });
+  assert.equal(modeVittascience(true), 'code');
+  assert.equal(modeVittascience('blocs'), 'blocks');
 });
 
 // --- Éditeur en ligne --------------------------------------------------------

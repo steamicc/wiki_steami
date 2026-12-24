@@ -44,12 +44,9 @@ export function lienVittascience(code, fichiers = [], mode = 'code') {
 }
 
 // Lien Vittascience de la barre de commandes : par défaut l'éditeur de code, avec
-// 'blocs' l'éditeur de blocs. Même verbe que « Ouvrir dans STeaMi Python ».
+// 'blocs' l'éditeur de blocs.
 export function modeVittascience(vittascience) {
-  return {
-    mode: vittascience === 'blocs' ? 'blocks' : 'code',
-    libelle: 'Ouvrir dans Vittascience',
-  };
+  return vittascience === 'blocs' ? 'blocks' : 'code';
 }
 
 // --- Éditeur en ligne --------------------------------------------------------

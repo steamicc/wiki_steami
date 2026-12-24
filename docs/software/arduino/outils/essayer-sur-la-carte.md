@@ -34,11 +34,10 @@ Une fois la carte connectée, un bouton **Déconnecter** apparaît. Il libère l
 
 ## Ce que disent les voyants
 
-Une pastille de couleur et son texte indiquent l'état de la carte :
+Dès le premier clic sur **Essayer sur la carte**, une pastille de couleur et son texte indiquent l'état de la carte. Tant que la page ne parle pas à la carte, rien n'est affiché.
 
 | État affiché                   | Ce qui se passe                                         |
 | ------------------------------ | ------------------------------------------------------- |
-| « Carte : déconnectée »        | la page ne parle pas à la carte                         |
 | « Carte : connexion… »         | la fenêtre de choix est ouverte, ou la page se connecte |
 | « Carte : connectée »          | la carte est prête à recevoir un exemple                |
 | « Carte : téléversement »      | l'exemple est envoyé sur la carte                       |
