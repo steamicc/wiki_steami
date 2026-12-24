@@ -145,7 +145,9 @@ Le **voyant du module** aide à trouver la cause. Pendant un programme Jacdac, u
 
 ## Alimentation
 
-Le connecteur fournit le 5 V aux modules, mais peu de courant, à partager entre tous ceux qui sont branchés. **Brancher peu de modules à la fois** : lors des essais, une chaîne de huit modules a provoqué des redémarrages répétés. Un module qui redémarre sans raison apparente peut manquer de courant : en débrancher quelques-uns, puis recommencer. Les chiffres et les mesures sont dans [Alimentation des modules Jacdac](../../../../design/jacdac/alimentation.md).
+Le connecteur fournit le 5 V aux modules, mais peu de courant, à partager entre tous ceux qui sont branchés. **Brancher peu de modules à la fois.** Les chiffres sont dans [Alimentation des modules Jacdac](../../../../design/jacdac/alimentation.md).
+
+Certains boutons carrés (Keycap Button) redémarrent d'eux-mêmes, et des appuis sont alors perdus ou comptés deux fois. Cela dépend de l'exemplaire : essayer un autre bouton, ou [trier les boutons](../../../../design/jacdac/redemarrages.md#trier) avant un atelier.
 
 La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le module Power du kit Jacdac B.
 

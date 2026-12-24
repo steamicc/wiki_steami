@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 Le câble Jacdac transporte aussi l'énergie. Cette page rappelle ce que demande la norme, puis la compare au rail 5 V de la carte.
 
 :::warning Valeurs calculées
-Le courant disponible sur la STeaMi est ici **calculé** d'après les schémas et la documentation des composants. Ni la tension ni le courant du rail n'ont été mesurés avec des modules branchés.
+Le courant disponible sur la STeaMi est ici **calculé** d'après les schémas et la documentation des composants. Ni la tension ni le courant du rail n'ont encore été mesurés.
 :::
 
 <TOCInline toc={toc} />
@@ -84,7 +84,7 @@ courant de sortie     : 57 × 3,3 ÷ (5,03 + 0,4)               ≈ 35 mA
 
 Les 0,4 V sont la chute de tension dans la diode D25. Les autres pertes sont négligées. Avec la tolérance du composant, le calcul donne de **20 à 50 mA**, loin des 100 mA du nom du réseau.
 
-La même famille contient l'AP3015, sans « A », dont la limite est de 350 mA. Le même calcul lui donne environ 190 mA. Le marquage du boîtier les distingue : `G6F` pour l'AP3015A, `G6E` pour l'AP3015.
+La même famille contient l'AP3015, sans « A », dont la limite est de 350 mA. Le même calcul lui donne environ 190 mA. Le marquage du boîtier les distingue : `G6F` pour l'AP3015A, `G6E` pour l'AP3015. Le marquage lu sur une carte est `G6F`.
 
 ### Pas de limiteur de courant
 
@@ -100,7 +100,7 @@ C87 est un condensateur de tension nominale 4 V sur un rail d'environ 5 V. Il tr
 
 Ces trois points sont suivis dans [steami-reference-design#31](https://github.com/steamicc/steami-reference-design/issues/31).
 
-## Un essai qui va dans ce sens
+## Ce que montrent les essais
 
 Huit modules du kit A, la même carte V1c, le même programme. Seul change l'appareil qui alimente la ligne :
 
@@ -109,13 +109,14 @@ Huit modules du kit A, la même carte V1c, le même programme. Seul change l'app
 | Adaptateur Jacdac d'un micro:bit | 0                     |
 | STeaMi V1c                       | 60                    |
 
-Une surcharge de U22 expliquerait ce résultat, sans être démontrée : passer d'une alimentation à l'autre change aussi le câblage. Le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation).
+Une surcharge de U22 semblait l'expliquer. D'autres essais l'écartent : un Keycap Button redémarre même seul sur la carte, et ajouter un module Power ne change rien tant que le 5 V de la carte reste relié. Le courant calculé plus haut est une limite de conception, pas la cause de ces redémarrages. Le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation).
 
 ## En pratique
 
-- Brancher peu de modules à la fois sur la carte. Avec six modules, un seul redémarrait lors des essais ; avec huit, trois.
+- Brancher peu de modules à la fois sur la carte, pour rester dans le courant calculé.
+- [Trier les Keycap Button](./redemarrages.md#trier) avant un atelier : certains exemplaires redémarrent, même branchés seuls.
 - Garder les LED à faible luminosité : une LED allumée consomme bien plus qu'un bouton.
-- Prévoir une alimentation à part pour les servomoteurs, les relais et les rubans de LED. Le module Power du kit B de KittenBot est fait pour cela ; il n'a pas encore été essayé avec la STeaMi.
+- Prévoir une alimentation à part pour les servomoteurs, les relais et les rubans de LED. Le module Power du kit B de KittenBot est fait pour cela. Il a alimenté seul une chaîne de neuf modules pendant 90 s sans redémarrage, une fois deux Keycap Button fragiles retirés, avec un câble sans conducteur 5 V vers la carte.
 
 ### Mesurer le rail
 
