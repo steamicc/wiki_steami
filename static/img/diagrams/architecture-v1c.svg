@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1232" width="800" height="1232"
+<svg id="cadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1232" width="800" height="1232"
      aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">Schéma bloc de la STeaMi V1c</title>
   <desc id="desc">Le STM32WB55RG pilote l'écran GC9A01 en SPI1, les LED, les boutons, le buzzer et le micro PDM. Il lit les capteurs, la jauge BQ27441 et l'expandeur MCP23009 sur le bus I2C1. Le STM32F103 (DAPLink) gère l'USB-C, la flash W25Q64 en SPI1 et le port SWD J8 ; il est relié au STM32WB55 par l'UART, le SWD et l'I2C1. L'alimentation part de la batterie et de l'USB-C (BQ24075, DIO7003, TPS63000, LD3985, AP3015). Chaque bloc est un lien vers sa page du wiki.</desc>
   <defs>
     <style>
+      /* Dans un cadre (adresse en #cadre), le schéma prend la taille du cadre. Ouvert seul, il garde la sienne. */
+      :root:target { max-width: 100%; height: auto; }
       /* Classes préfixées sch- ; palette du guide de style des schémas, section 3. */
       .sch-fond { fill: #ffffff; stroke: #d0d7de; }
       .sch-bloc { stroke-width: 1.5; }
