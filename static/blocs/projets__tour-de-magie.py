@@ -24,7 +24,10 @@ for count in range(20):
 repos = somme / 20
 sorti = False
 dessiner(-9)
-print('Prêt')
+if repos > 0:
+    print('Prêt')
+else:
+    print('Le magnétomètre ne répond pas')
 
 while True:
     aimant = math.fabs(steami_magnetometer.strength() - repos) > 40
