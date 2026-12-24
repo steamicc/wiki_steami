@@ -118,11 +118,13 @@ Un croquis ne s'arrête jamais parce qu'un module manque ou a été débranché 
 
 Ces lignes ne s'affichent qu'après `Serial.begin(115200)`. Un objet retrouve son module dès qu'il est rebranché.
 
-Le **voyant du module** aide à trouver la cause. Pendant un croquis Jacdac, un éclat bref deux fois par seconde dit que le module entend la carte. Un clignotement lent dit qu'il ne l'entend pas : vérifier le câble, et que le croquis tourne. Quand un module redémarre de temps en temps, les causes connues et la façon de compter les redémarrages sont dans [Modules Jacdac qui redémarrent](../../../../design/jacdac/redemarrages.md).
+Le **voyant du module** aide à trouver la cause. Pendant un croquis Jacdac, un éclat bref deux fois par seconde dit que le module entend la carte. Un clignotement lent dit qu'il ne l'entend pas : vérifier le câble, et que le croquis tourne. Quand un module redémarre de temps en temps, les causes connues sont dans [Modules Jacdac qui redémarrent](../../../../design/jacdac/redemarrages.md), avec un programme MicroPython qui compte les redémarrages.
 
 ## Alimentation
 
-Le connecteur fournit le 5 V aux modules. **Brancher peu de modules à la fois** : lors des essais, une chaîne de huit modules a provoqué des redémarrages répétés. Si un module redémarre sans raison apparente, en débrancher quelques-uns, puis recommencer. Les détails sont dans [Alimentation des modules Jacdac](../../../../design/jacdac/alimentation.md).
+Le connecteur fournit le 5 V aux modules, mais peu de courant, à partager entre tous ceux qui sont branchés. **Brancher peu de modules à la fois.** Les chiffres sont dans [Alimentation des modules Jacdac](../../../../design/jacdac/alimentation.md).
+
+Certains boutons carrés (Keycap Button) redémarrent d'eux-mêmes, et des appuis sont alors perdus ou comptés deux fois. Cela dépend de l'exemplaire : essayer un autre bouton, ou [trier les boutons](../../../../design/jacdac/redemarrages.md#trier) avant un atelier.
 
 La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le module Power du kit Jacdac B.
 
