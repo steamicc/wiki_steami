@@ -48,7 +48,7 @@ La tension baisse. Sous sa tension minimale, un microcontrôleur se remet à zé
 
 ## Ce que fournit la carte
 
-Les éléments ci-dessous sont lus sur le schéma (feuille FP4) et la nomenclature de la V1c. La V1b a le même montage.
+Les éléments ci-dessous sont lus sur le schéma (feuille FP4) et la nomenclature de la V1c. La V1b a le même montage. Les V1a de série (indice A1) ont aussi un élévateur, avec quelques composants différents.
 
 ```text
 +3V3 ──► U22 (élévateur, avec L5 et D25) ──► 5V_JD_PWR ──► J5 et J6
@@ -64,6 +64,10 @@ Les éléments ci-dessous sont lus sur le schéma (feuille FP4) et la nomenclatu
 | C87      | 47 µF, tension nominale de 4 V | Lisse la tension de sortie                             |
 
 Le schéma nomme ce réseau `5V_JD_PWR@100mA`. Trois points s'écartent de la norme ou de ce nom.
+
+:::note Prototypes V1a à l'indice A
+Les cinq prototypes à l'indice A n'ont pas U22 : J5 et J6 y reçoivent directement le 3,3 V. Cette tension est inférieure aux 3,5 V à partir desquels la norme garantit le fonctionnement d'un module. Un module peut marcher sur ces cartes, sans garantie. L'indice de chaque carte est expliqué dans [Révisions](../../hardware/revisions.md).
+:::
 
 ### Le courant réellement disponible {#courant}
 
@@ -115,7 +119,19 @@ Une surcharge de U22 expliquerait ce résultat, sans être démontrée : passer 
 
 ### Mesurer le rail
 
-Sur la face avant de la V1c, U22 est au bord gauche, juste sous le connecteur J5. La diode D25 est au-dessous. Le 5 V se mesure sur la borne de D25 côté bague (cathode), la masse sur la pastille GND du bord gauche. Comparer la tension avec un module, puis avec tous : sous 3,5 V, les modules ne sont plus tenus de fonctionner.
+Sur la face avant de la V1c, U22 est au bord gauche, juste sous le connecteur J5.
+
+<figure style={{margin: '0 0 1rem'}}>
+<img src="/img/hardware/jacdac/rail-5v-v1c.webp" alt="Gros plan du bord gauche de la face avant de la STeaMi V1c. De haut en bas, quatre repères : l'élévateur U22, la borne droite de la diode D25, le condensateur C87 et la pastille dorée GND." loading="lazy" width="1133" height="1114" style={{width: '100%', maxWidth: '600px', height: 'auto'}} />
+<figcaption>Face avant de la V1c, sous le connecteur J5 : les points de mesure du 5 V et de la masse.</figcaption>
+</figure>
+
+1. Régler un multimètre en tension continue.
+2. Poser la pointe noire sur la pastille `GND`.
+3. Poser la pointe rouge sur la borne droite de D25, côté bague (cathode). Les bornes sont proches : ne pas toucher deux composants à la fois avec la pointe.
+4. Lire la tension avec un seul module branché, puis avec tous.
+
+Sous 3,5 V, les modules ne sont plus tenus de fonctionner.
 
 ## Voir aussi
 

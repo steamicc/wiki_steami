@@ -181,7 +181,7 @@ L'indice A1 (02/02/2022, « Update Power JACDAC ») ajoute sur la feuille FP4 l'
 | Fabricant       | Diodes Incorporated                                             |
 | Type            | Élévateur (boost) à découpage                                   |
 | Entrée          | +3V3@1200mA                                                     |
-| Sortie          | 5V_JD_PWR, 100 mA                                               |
+| Sortie          | 5V_JD_PWR, 100 mA d'après le schéma                             |
 | Inductance      | L5, 10 µH (TDK VLS3012CX-100M-1 dans les nomenclatures B1 et C) |
 | Diode           | D25, Schottky SS14HE                                            |
 | Contre-réaction | R56 1M et R59 324K, C85 10 pF 10V                               |
@@ -210,14 +210,14 @@ Les 100 mA sont la valeur inscrite sur le schéma. Un calcul d'après la documen
 
 ## Sorties disponibles
 
-| Tension | Courant max | Utilisation                                              |
-| ------- | ----------- | -------------------------------------------------------- |
-| 3.3V    | 1200 mA     | MCU, capteurs, affichage                                 |
-| 3.3V    | 150 mA      | Rail `+3V3_STLINK` : STM32F103 (DAPLink) et flash W25Q64 |
-| 14.5V   | 100 mA      | Écran OLED (V1a, V1b)                                    |
-| 5V      | 100 mA      | Jacdac (rail 5V_JD_PWR, V1b, V1c)                        |
+| Tension | Courant max               | Utilisation                                              |
+| ------- | ------------------------- | -------------------------------------------------------- |
+| 3.3V    | 1200 mA                   | MCU, capteurs, affichage                                 |
+| 3.3V    | 150 mA                    | Rail `+3V3_STLINK` : STM32F103 (DAPLink) et flash W25Q64 |
+| 14.5V   | 100 mA                    | Écran OLED (V1a, V1b)                                    |
+| 5V      | 100 mA (valeur du schéma) | Jacdac (rail 5V_JD_PWR : V1a indice A1, V1b, V1c)        |
 
-À l'indice A de la V1a, celui de la nomenclature VerA, il n'y a pas de rail 5V : Jacdac y est alimenté par le 3.3V @ 1200 mA. L'indice A1 de la V1a a déjà le rail 5V_JD_PWR@100mA.
+À l'indice A de la V1a, celui des cinq prototypes et de la nomenclature VerA, il n'y a pas de rail 5V : Jacdac y est alimenté par le 3.3V @ 1200 mA, sous les 3,5 V que [la norme garantit aux modules](../../../design/jacdac/alimentation.md). L'indice A1, celui des V1a de série, a déjà le rail 5V_JD_PWR@100mA.
 
 ## Broches d'alimentation
 
