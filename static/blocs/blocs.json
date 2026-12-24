@@ -758,7 +758,7 @@
   "projets/bougie": {
     "page": "software/blocs/projets/objets/bougie.md",
     "source": "main-vittascience.py",
-    "empreinte": "221f5695825d30df43727a011daf9b7e0e69ca13321a897e54e294b105c86c9d",
+    "empreinte": "e531b355d2f2f9103aa74278f3f670b2989b0c92665e770730b4dbab6157d311",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/boule-magique": {
@@ -794,7 +794,7 @@
   "projets/isolant-phonique": {
     "page": "software/blocs/projets/instruments/isolant-phonique.md",
     "source": "main-vittascience.py",
-    "empreinte": "969857ce3311fe785ae38f78d4a1e2ec262149b621d5e9ccfe3593c55da48283",
+    "empreinte": "0d1806306dd6ab79c13356f066e5f06b4ff46a45aa391f1f220fa90af8910278",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "projets/jeu-de-la-vie": {
