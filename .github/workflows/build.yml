@@ -110,6 +110,15 @@ jobs:
           EXIGER_BUILD: '1'
         run: node --test scripts/liens-relatifs-build.test.mjs
 
+      # /isolation.js, le service worker du simulateur : sans lui, les navigateurs
+      # qui l'ont déjà reçu garderaient l'isolation. Voir « Retirer l'isolation »
+      # dans le README.
+      - name: Test de l'isolation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          EXIGER_BUILD: '1'
+        run: node --test scripts/isolation-build.test.mjs
+
       # Données du sélecteur MicroPython | Arduino | Blocs (src/data/jumelles.json, écrit
       # par le prebuild) : chaque jumelle et chaque ancre existent dans build/.
       # Le test est sauté dans test:js (build/ et jumelles.json absents à ce
