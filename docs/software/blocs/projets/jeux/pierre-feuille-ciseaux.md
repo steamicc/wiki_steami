@@ -20,7 +20,7 @@ Jouer à pierre-feuille-ciseaux contre la carte.
 
 ## À l'écran
 
-![Écran rond de la carte : Pierre à gauche, Feuille au centre, Ciseaux à droite et le score 0 - 0](/img/software/blocs/ecrans/ciseaux.webp)
+<video src="/img/software/blocs/projets/pierre-feuille-ciseaux-video.webm" poster="/img/software/blocs/projets/pierre-feuille-ciseaux-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre manches contre la carte, avec le choix de la carte, le résultat et le score"></video>
 
 D'abord les trois choix, placés comme les directions de la croix. Ensuite, le choix de la carte en haut et le résultat au centre. En bas, le score : les points du joueur, puis ceux de la carte.
 

@@ -36,7 +36,7 @@ Si la colonne est pleine, rien ne se passe : choisir une autre colonne.
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : Puissance 4 au centre et MENU : jouer en bas](/img/software/micropython/activites/tic-tac-toe-v1c.webp)
+<video src="/img/software/micropython/projets/tic-tac-toe-video.webm" poster="/img/software/micropython/projets/tic-tac-toe-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le menu, les croix et les ronds lâchés tour à tour dans les colonnes, quatre croix alignées, puis l'écran Croix gagne !"></video>
 
 </Release>
 </ReleaseTabs>

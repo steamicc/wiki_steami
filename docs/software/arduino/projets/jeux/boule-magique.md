@@ -25,7 +25,7 @@ Poser une question à la carte et recevoir une réponse au hasard, comme avec un
 
 ## À l'écran
 
-![Écran rond de la carte : une réponse en blanc dans un triangle bleu](/img/software/micropython/projets/boule-magique.webp)
+<video src="/img/software/micropython/projets/boule-magique-video.webm" poster="/img/software/micropython/projets/boule-magique-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte est retournée écran vers le bas, puis redressée, et une réponse apparaît dans un triangle bleu, trois fois de suite"></video>
 
 Au démarrage, « Retourne-moi ». Ensuite, un triangle bleu et la réponse, qui s'éclaircit peu à peu comme si elle remontait à la surface.
 

@@ -23,6 +23,8 @@ Faire sauter le personnage STeaMi par-dessus les cactus, qui arrivent de plus en
 
 ## À l'écran
 
+<video src="/img/software/blocs/projets/dino-steam-video.webm" poster="/img/software/blocs/projets/dino-steam-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le menu, deux cactus évités, l'un par un petit saut, l'autre par un grand, puis un cactus touché et l'écran PERDU !, Score : 2"></video>
+
 Au démarrage, le titre et les commandes. Pendant la partie, le personnage, le cactus et le score.
 
 ## Le programme

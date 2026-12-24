@@ -22,7 +22,7 @@ Compter sept secondes dans sa tête, sans montre. La carte mesure le temps réel
 
 ## À l'écran
 
-![Écran rond de la carte : Trop court, puis 6.95 s au centre et A : rejouer](/img/software/blocs/projets/sept-secondes.webp)
+<video src="/img/software/blocs/projets/sept-secondes-video.webm" poster="/img/software/blocs/projets/sept-secondes-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : un premier essai de 6,12 secondes, trop court, puis un second de 7,13 secondes, trop long de peu"></video>
 
 Le temps réel, en secondes, et un commentaire : « Trop court », « Trop long » ou, très rarement, « Pile ! ». L'écart avec sept secondes est écrit dans la console.
 

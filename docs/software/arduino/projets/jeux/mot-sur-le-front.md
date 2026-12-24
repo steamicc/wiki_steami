@@ -27,7 +27,7 @@ Faire deviner un mot à la personne qui porte la carte sur le front. Elle ne voi
 
 ## À l'écran
 
-![Écran rond de la carte : un mot à deviner en grand, dans un arc jaune qui montre le temps restant](/img/software/micropython/projets/mot-sur-le-front.webp)
+<video src="/img/software/micropython/projets/mot-sur-le-front-video.webm" poster="/img/software/micropython/projets/mot-sur-le-front-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : les mots se suivent pendant que l'arc du temps se vide ; la carte bascule écran vers le bas pour un mot trouvé, écran vers le haut pour un mot passé ; à la fin, 13 mots"></video>
 
 Le mot à faire deviner, entouré d'un arc qui montre le temps restant. Entre deux mots, « Redresse-toi ». À la fin, le nombre de mots trouvés.
 

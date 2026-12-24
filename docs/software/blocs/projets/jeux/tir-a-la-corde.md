@@ -22,7 +22,7 @@ S'affronter à deux sur la même carte : chacun appuie sur son bouton le plus vi
 
 ## À l'écran
 
-![Écran rond de la carte : une corde entre un rond rouge et un rond bleu, le nœud blanc du côté de B](/img/software/blocs/ecrans/corde.webp)
+<video src="/img/software/blocs/projets/tir-a-la-corde-video.webm" poster="/img/software/blocs/projets/tir-a-la-corde-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le nœud tiré d'un côté puis de l'autre par les appuis sur A et sur B, puis l'écran B gagne !"></video>
 
 La corde et son nœud, qui se rapproche du joueur en tête. À la fin, le nom du gagnant : « A gagne ! » ou « B gagne ! ».
 

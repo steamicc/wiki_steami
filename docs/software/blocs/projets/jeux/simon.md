@@ -23,7 +23,7 @@ Retenir une suite de directions de plus en plus longue, puis la refaire avec la 
 
 ## À l'écran
 
-![Écran rond de la carte : Simon, À toi !](/img/software/blocs/ecrans/simon.webp)
+<video src="/img/software/blocs/projets/simon-video.webm" poster="/img/software/blocs/projets/simon-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : une suite de directions à refaire avec la croix, plus longue à chaque manche, jusqu'à une erreur : Perdu, Score : 4"></video>
 
 La direction s'écrit du côté où elle se trouve : « Haut » en haut, « Gauche » à gauche. À la fin, « Perdu » et le score.
 

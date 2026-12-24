@@ -24,7 +24,7 @@ Pour jouer à deux, appuyer sur le **bouton MENU** de chaque carte. Les choix s'
 
 ## À l'écran
 
-![Écran rond de la carte : Pierre à gauche, Feuille en haut, Ciseaux à droite et le score 0 - 0](/img/software/micropython/projets/pierre-feuille-ciseaux.webp)
+<video src="/img/software/micropython/projets/pierre-feuille-ciseaux-video.webm" poster="/img/software/micropython/projets/pierre-feuille-ciseaux-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre manches contre la carte, puis le bouton MENU et deux manches contre une autre carte, avec le choix, le résultat et le score"></video>
 
 D'abord les trois choix, placés comme les directions de la croix. Ensuite, le choix de l'adversaire en haut et le résultat au centre. En bas, le score : les points du joueur, puis ceux de l'adversaire.
 

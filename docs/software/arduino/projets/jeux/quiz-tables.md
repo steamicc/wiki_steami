@@ -25,7 +25,7 @@ Réviser les tables de multiplication en dix questions. Pour chacune, l'écran p
 
 ## À l'écran
 
-![Écran rond de la carte : une multiplication, deux réponses notées A et B, et un arc jaune pour le temps](/img/software/micropython/projets/quiz-tables.webp)
+<video src="/img/software/micropython/projets/quiz-tables-video.webm" poster="/img/software/micropython/projets/quiz-tables-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : des multiplications, une réponse choisie avec le bouton A ou le bouton B, la LED verte si elle est juste, rouge sinon, puis 9 sur 10 et un visage content"></video>
 
 La multiplication, les deux réponses et, tout autour, un arc qui se vide : c'est le temps restant. À la fin, le score sur 10.
 

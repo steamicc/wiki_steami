@@ -21,7 +21,7 @@ Traverser un labyrinthe en penchant la carte. Il change à chaque partie.
 
 ## À l'écran
 
-![Écran rond de la carte : un labyrinthe gris, un carré jaune en haut à gauche et un carré vert en bas à droite](/img/software/blocs/ecrans/labyrinthe.webp)
+<video src="/img/software/blocs/projets/maze-game-video.webm" poster="/img/software/blocs/projets/maze-game-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le labyrinthe se creuse, le carré jaune suit les couloirs quand la carte s'incline, puis l'écran Sorti ! donne le nombre de pas"></video>
 
 Les murs en gris, le joueur en jaune, la sortie en vert. À la fin, « Sorti ! », le nombre de pas et le minimum possible.
 

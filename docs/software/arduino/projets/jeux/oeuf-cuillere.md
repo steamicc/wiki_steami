@@ -26,7 +26,7 @@ Marcher avec un œuf dans une cuillère, sans le faire tomber. La cuillère, c'e
 
 ## À l'écran
 
-![Écran rond de la carte : un œuf blanc au jaune visible, dans un grand cercle](/img/software/micropython/projets/oeuf-cuillere.webp)
+<video src="/img/software/micropython/projets/oeuf-cuillere-video.webm" poster="/img/software/micropython/projets/oeuf-cuillere-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : l'œuf glisse dans son cercle selon l'inclinaison de la carte, le temps passe, puis l'œuf sort du cercle et l'écran Splash ! donne 12 secondes"></video>
 
 L'œuf dans son cercle et, en bas, le temps tenu en secondes. Avant une partie, l'écran rappelle le record.
 

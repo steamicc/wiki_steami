@@ -21,7 +21,7 @@ Réviser les tables de multiplication en dix questions. Pour chacune, l'écran p
 
 ## À l'écran
 
-![Écran rond de la carte : 9 x 4, puis A : 36 à gauche et B : 27 à droite](/img/software/blocs/projets/quiz-tables.webp)
+<video src="/img/software/blocs/projets/quiz-tables-video.webm" poster="/img/software/blocs/projets/quiz-tables-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : des multiplications, une réponse choisie avec le bouton A ou le bouton B, la bonne réponse, puis le score sur 10"></video>
 
 La multiplication et les deux réponses. À la fin, le score sur 10.
 

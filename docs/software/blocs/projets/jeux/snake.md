@@ -24,6 +24,8 @@ Guider un serpent pour qu'il mange le plus de pommes possible. Il grandit à cha
 
 ## À l'écran
 
+<video src="/img/software/blocs/projets/snake-video.webm" poster="/img/software/blocs/projets/snake-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le menu, le serpent qui mange des pommes et grandit, puis il touche le bord et l'écran PERDU !, Score : 6 s'affiche"></video>
+
 Au démarrage, le titre et les commandes. Pendant la partie, le serpent en blanc, la pomme en rouge et, en bas, le score.
 
 ## Le programme
