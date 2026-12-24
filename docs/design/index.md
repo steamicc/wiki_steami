@@ -90,3 +90,4 @@ Les exigences sont regroupées par domaine fonctionnel. Chaque domaine présente
 
 - [Matériel](../hardware/index.md) : description du matériel
 - [Schémas](../hardware/schematic.md) : fichiers Altium et PDF
+- [Jacdac en détail](./jacdac/index.md) : la norme, la ligne, l'alimentation et les mesures, pour développer un pilote ou chercher une panne

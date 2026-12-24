@@ -52,4 +52,5 @@ Interface série pour la connexion de modules Jacdac.
 ## Voir aussi
 
 - [Tous les connecteurs](./index.md)
+- [Jacdac en détail](../../../design/jacdac/index.md) : fonctionnement de la ligne, alimentation des modules et mesures (page technique)
 - [Jacdac en MicroPython](/docs/software/micropython/parcours/jacdac) : la bibliothèque `jacdac` et les modules du kit KittenBot
