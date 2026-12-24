@@ -43,4 +43,6 @@ Relancer plusieurs fois : le nombre change beaucoup. Le programme peut tomber su
 
 **Dossier** : <LienSample id="projets/pi-au-hasard" />.
 
+**En Arduino** : [Trouver pi au hasard](/docs/software/arduino/projets/modeles/pi-au-hasard).
+
 **Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

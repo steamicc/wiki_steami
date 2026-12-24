@@ -37,4 +37,6 @@ Partir d'une grille vide, puis y poser les cinq cellules. Ajouter 6 les éloigne
 
 **Dossier** : <LienSample id="projets/jeu-de-la-vie" />.
 
+**En Arduino** : [Le jeu de la vie](/docs/software/arduino/projets/modeles/jeu-de-la-vie).
+
 **Pour comprendre** : [Les formes](/docs/software/micropython/explorer/ecran/dessiner/formes).

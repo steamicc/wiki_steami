@@ -48,4 +48,6 @@ Puis afficher la moyenne à la place de « A : rejouer » :
 
 **Dossier** : <LienSample id="projets/sept-secondes" />.
 
+**En Arduino** : [Sept secondes, pile](/docs/software/arduino/projets/jeux/sept-secondes).
+
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/micropython/explorer/led-boutons/boutons).

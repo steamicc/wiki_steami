@@ -1,7 +1,7 @@
 ---
 title: Réaliser un projet
 sidebar_position: 4
-description: 'Jeux, instruments de mesure, musique, animations et projets à plusieurs cartes en Arduino pour la carte STeaMi.'
+description: 'Jeux, instruments de mesure, musique, animations, simulations et projets à plusieurs cartes en Arduino pour la carte STeaMi.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Jeux et défis',
-texte: "Snake, Dino Steam, Puissance 4, labyrinthe à incliner, Simon et réflexes.",
+texte: "Dé, quiz, tir à la corde, Snake, Puissance 4, labyrinthe à incliner : quinze jeux.",
 image: '/img/software/arduino/activites/dino-steam-partie-v1c.webp',
 alt: 'Une partie de Dino Steam : le personnage saute, un cactus arrive par la droite',
 lien: '/docs/software/arduino/projets/jeux',
@@ -19,7 +19,7 @@ ancres: ['snake', 'dino-steam', 'tic-tac-toe'],
 },
 {
 titre: 'Instruments de mesure',
-texte: 'Station météo, sonomètre, niveau à bulle, détecteur de métaux et radar de recul.',
+texte: 'Podomètre, vitesse, station météo, sonomètre, niveau à bulle, détecteur de métaux.',
 image: '/img/software/arduino/activites/sound-meter-v1c.webp',
 alt: "Sonomètre sur l'écran rond : jauge verte du niveau sonore",
 lien: '/docs/software/arduino/projets/instruments',
@@ -27,7 +27,7 @@ ancres: ['sound-meter'],
 },
 {
 titre: 'Musique et sons',
-texte: 'Mélodies, thérémine, piano, lecteur de musique, accordeur et code Morse.',
+texte: 'Mélodies, thérémine, piano, métronome, accordeur et code Morse.',
 image: '/img/software/arduino/activites/tuner-v1c.webp',
 alt: "L'accordeur sur l'écran rond : la note entendue et son écart en cents",
 lien: '/docs/software/arduino/projets/musique',
@@ -35,15 +35,22 @@ ancres: ['tuner'],
 },
 {
 titre: 'Objets et animations',
-texte: "Une alarme, une lampe à claquements, un minuteur, une serrure à code et un Tamagotchi.",
+texte: "Badge, bougie à souffler, tortue qui dessine, alarme, minuteur, serrure à code, Tamagotchi.",
 image: '/img/software/arduino/activites/clap-led-v1c.webp',
 alt: "L'écran rond affiche l'état de la lampe et le nombre de claquements",
 lien: '/docs/software/arduino/projets/objets',
 ancres: ['clap-led'],
 },
 {
+titre: 'Simuler et modéliser',
+texte: 'Les états de la matière, le nombre pi au hasard et le jeu de la vie.',
+image: '/img/software/micropython/projets/pi-au-hasard.webp',
+alt: 'Écran rond de la carte : des points jaunes dans un disque et bleus autour',
+lien: '/docs/software/arduino/projets/modeles',
+},
+{
 titre: 'À plusieurs cartes',
-texte: "Chasse au trésor, réseau de cartes, relevé d'une salle et position par Bluetooth.",
+texte: "Patate chaude, lucioles, alarme de porte, épidémie, chasse au trésor et position par radio.",
 image: '/img/software/arduino/activites/ble-hot-cold-v1c.webp',
 alt: "L'écran rond indique si le trésor est loin ou proche",
 lien: '/docs/software/arduino/projets/plusieurs',
@@ -56,6 +63,16 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 
 <AccueilCartes cartes={cartes} />
 
+## Choisir un projet
+
+| Envie                             | Projets                                                                                                                                                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Commencer par un programme court  | [sept secondes](/docs/software/arduino/projets/jeux/sept-secondes), [la boule magique](/docs/software/arduino/projets/jeux/boule-magique), [la respiration](/docs/software/arduino/projets/objets/respiration)                                         |
+| Jouer à deux avec une seule carte | [le tir à la corde](/docs/software/arduino/projets/jeux/tir-a-la-corde), [le mot sur le front](/docs/software/arduino/projets/jeux/mot-sur-le-front)                                                                                                   |
+| Faire une expérience de sciences  | [les isolants phoniques](/docs/software/arduino/projets/instruments/isolant-phonique), [la vitesse](/docs/software/arduino/projets/instruments/vitesse), [les états de la matière](/docs/software/arduino/projets/modeles/etats-matiere)               |
+| Réviser les maths                 | [le quiz des tables](/docs/software/arduino/projets/jeux/quiz-tables), [le dé](/docs/software/arduino/projets/jeux/de), [pi au hasard](/docs/software/arduino/projets/modeles/pi-au-hasard), [la tortue](/docs/software/arduino/projets/objets/tortue) |
+| Faire participer toute la classe  | [l'épidémie](/docs/software/arduino/projets/plusieurs/epidemie), [les lucioles](/docs/software/arduino/projets/plusieurs/lucioles), [la patate chaude](/docs/software/arduino/projets/plusieurs/patate-chaude)                                         |
+
 ## Bon à savoir avant de commencer
 
 - **Écran** : ces projets tournent sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../explorer/ecran/index.md)). Sauf mention contraire, le moniteur série est à 115200 bauds.
@@ -66,13 +83,12 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 
 Quelques projets n'ont été essayés qu'en partie. Leurs descriptions viennent aussi de la lecture du code :
 
+- les vingt-six petits projets repris de MicroPython, du [dé à secouer](./jeux/de.md) à la [patate chaude](./plusieurs/patate-chaude.md) : comparés au programme MicroPython sur ordinateur, pas encore essayés sur une carte ;
 - [Interrupteur à claquement](./objets/clap-led.md) : il réagit à un bip bref et fort, mais n'a pas été essayé avec de vrais claquements de mains ;
 - [Chasse au trésor chaud-froid](./plusieurs/ble-hot-cold.md) : la recherche démarre, mais le trésor et les bips n'ont pas été vérifiés ;
 - [Relevé du RSSI dans une salle](./plusieurs/ble-room-mapper.md) et [Positionnement par trilatération](./plusieurs/ble-trilateration.md) : seul le menu a été vérifié.
 
 :::
-
-D'autres projets existent [en MicroPython](../../micropython/projets/index.md) : quiz, podomètre, bougie à souffler, [simulations](../../micropython/projets/modeles/index.md) et jeux de radio.
 
 ## Voir aussi
 

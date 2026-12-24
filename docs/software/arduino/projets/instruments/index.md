@@ -1,7 +1,7 @@
 ---
 title: Instruments de mesure
 sidebar_position: 2
-description: 'Six instruments de mesure en Arduino pour la carte STeaMi : stations météo et climat, sonomètre, niveau à bulle, détecteur de métaux et radar de recul.'
+description: 'Onze instruments de mesure en Arduino pour la carte STeaMi : podomètre, étages, vitesse, isolants phoniques, thermomètre, stations météo et climat, sonomètre, niveau à bulle, détecteur de métaux et radar de recul.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -9,6 +9,41 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 <!-- cspell:ignore activites projets -->
 
 export const cartes = [
+{
+titre: 'Un podomètre',
+texte: "Compter ses pas avec l'accéléromètre.",
+image: '/img/software/micropython/projets/podometre.webp',
+alt: 'Écran rond : le nombre de pas',
+lien: '/docs/software/arduino/projets/instruments/podometre',
+},
+{
+titre: 'Compter les étages montés',
+texte: "La pression de l'air baisse quand on monte.",
+image: '/img/software/micropython/projets/etages.webp',
+alt: "Écran rond : le nombre d'étages",
+lien: '/docs/software/arduino/projets/instruments/etages',
+},
+{
+titre: 'Un thermomètre mini-maxi',
+texte: 'La température, et ses extrêmes depuis le départ.',
+image: '/img/software/micropython/projets/thermometre-mini-maxi.webp',
+alt: 'Écran rond : un cadran gradué et trois aiguilles, bleue, blanche et rouge',
+lien: '/docs/software/arduino/projets/instruments/thermometre-mini-maxi',
+},
+{
+titre: 'Quel matériau arrête le mieux le bruit ?',
+texte: 'Comparer des isolants avec le microphone.',
+image: '/img/software/micropython/projets/isolant-phonique.webp',
+alt: "Écran rond de la mesure d'isolation",
+lien: '/docs/software/arduino/projets/instruments/isolant-phonique',
+},
+{
+titre: 'Mesurer une vitesse sans contact',
+texte: 'Deux distances et une durée donnent une vitesse.',
+image: '/img/software/micropython/projets/vitesse.webp',
+alt: 'Écran rond : la vitesse mesurée',
+lien: '/docs/software/arduino/projets/instruments/vitesse',
+},
 {
 titre: 'Une station météo',
 texte: 'Température, humidité, pression et boussole sur quatre pages.',

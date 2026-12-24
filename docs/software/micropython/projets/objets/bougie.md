@@ -36,4 +36,6 @@ Le microphone entend le souffle comme un bruit fort. Un claquement de mains est 
 
 **Dossier** : <LienSample id="projets/bougie" />.
 
+**En Arduino** : [Une bougie à souffler](/docs/software/arduino/projets/objets/bougie).
+
 **Pour comprendre** : [Le niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau).

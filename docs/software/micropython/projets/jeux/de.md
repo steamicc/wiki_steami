@@ -37,4 +37,6 @@ from random import choice
 
 **Dossier** : <LienSample id="projets/de" />.
 
+**En Arduino** : [Un dé à secouer](/docs/software/arduino/projets/jeux/de).
+
 **Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

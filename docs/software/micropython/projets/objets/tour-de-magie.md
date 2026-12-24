@@ -36,4 +36,6 @@ et, plus bas, `elif sorti and aimant:`.
 
 **Dossier** : <LienSample id="projets/tour-de-magie" />.
 
+**En Arduino** : [Un tour de magie](/docs/software/arduino/projets/objets/tour-de-magie).
+
 **Pour comprendre** : [Le champ magnétique](/docs/software/micropython/explorer/mouvement/boussole/champ-magnetique).

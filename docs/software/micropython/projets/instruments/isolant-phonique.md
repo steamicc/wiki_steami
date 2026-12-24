@@ -23,14 +23,17 @@ Chaque mesure est une moyenne sur trois secondes, car le niveau varie sans cesse
 <details>
 <summary>Une solution</summary>
 
-`max()` donne le plus grand écart et `index()` son rang dans la liste, qui commence à 0 :
+`max()` donne le plus grand écart et `index()` son rang dans la liste, qui commence à 0. La liste ne garde que les six derniers matériaux : le calcul en tient compte.
 
 ```python norun
-        print('Le meilleur : numéro', ecarts.index(max(ecarts)) + 1)
+        meilleur = numero - len(ecarts) + ecarts.index(max(ecarts)) + 1
+        print('Le meilleur : numéro', meilleur)
 ```
 
 </details>
 
 **Dossier** : <LienSample id="projets/isolant-phonique" />.
+
+**En Arduino** : [Quel matériau arrête le mieux le bruit ?](/docs/software/arduino/projets/instruments/isolant-phonique).
 
 **Pour comprendre** : [Le niveau sonore](/docs/software/micropython/explorer/son/microphone/niveau).

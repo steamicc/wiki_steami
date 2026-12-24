@@ -48,4 +48,6 @@ Ces limites varient d'un métronome à l'autre.
 
 **Dossier** : <LienSample id="projets/metronome" />.
 
+**En Arduino** : [Un métronome](/docs/software/arduino/projets/musique/metronome).
+
 **Pour comprendre** : [Buzzer](/docs/software/micropython/explorer/son/buzzer).

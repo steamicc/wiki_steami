@@ -47,4 +47,6 @@ Puis l'augmenter quand la porte s'ouvre :
 
 **Dossier** : <LienSample id="projets/alarme-porte" />.
 
+**En Arduino** : [Une alarme de porte](/docs/software/arduino/projets/plusieurs/alarme-porte).
+
 **Pour comprendre** : [Le champ magnétique](/docs/software/micropython/explorer/mouvement/boussole/champ-magnetique) et [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

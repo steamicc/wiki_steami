@@ -51,4 +51,6 @@ Enfin, remplacer `random() < RISQUE` par `random() < risque`.
 
 **Dossier** : <LienSample id="projets/epidemie" />.
 
+**En Arduino** : [Simuler une épidémie par radio](/docs/software/arduino/projets/plusieurs/epidemie).
+
 **Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).

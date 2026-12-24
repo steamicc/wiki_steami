@@ -35,4 +35,6 @@ Calculer l'élan à chaque image. Il double en dix secondes et triple en vingt :
 
 **Dossier** : <LienSample id="projets/oeuf-cuillere" />.
 
+**En Arduino** : [La course à l'œuf](/docs/software/arduino/projets/jeux/oeuf-cuillere).
+
 **Pour comprendre** : [Accélération et vitesse de rotation](/docs/software/micropython/explorer/mouvement/acceleration).

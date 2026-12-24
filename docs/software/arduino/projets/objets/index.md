@@ -1,7 +1,7 @@
 ---
 title: Objets et animations
 sidebar_position: 4
-description: 'Six programmes en Arduino pour la carte STeaMi : une alarme, une lampe à claquements, un minuteur, une serrure à code, un Tamagotchi et une démo à menus.'
+description: 'Onze programmes en Arduino pour la carte STeaMi : un badge, une bougie à souffler, une respiration guidée, une tortue qui dessine, un tour de magie, une alarme, une lampe à claquements, un minuteur, une serrure à code, un Tamagotchi et une démo à menus.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -9,6 +9,41 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 <!-- cspell:ignore activites projets Tamagotchi -->
 
 export const cartes = [
+{
+titre: 'Un badge animé',
+texte: 'Son nom, entouré de points qui tournent.',
+image: '/img/software/micropython/projets/badge.webp',
+alt: 'Écran rond : le badge animé',
+lien: '/docs/software/arduino/projets/objets/badge',
+},
+{
+titre: 'Une bougie à souffler',
+texte: 'Souffler sur la carte éteint la flamme.',
+image: '/img/software/micropython/projets/bougie.webp',
+alt: 'Écran rond : une bougie allumée',
+lien: '/docs/software/arduino/projets/objets/bougie',
+},
+{
+titre: 'Une respiration guidée',
+texte: 'Un cercle qui grandit et rétrécit, à suivre pour se calmer.',
+image: '/img/software/micropython/projets/respiration.webp',
+alt: 'Écran rond : le cercle de la respiration',
+lien: '/docs/software/arduino/projets/objets/respiration',
+},
+{
+titre: 'Une tortue qui dessine',
+texte: 'Avancer, tourner, recommencer : des figures en quelques lignes.',
+image: '/img/software/micropython/projets/tortue.webp',
+alt: 'Écran rond : une figure tracée par la tortue',
+lien: '/docs/software/arduino/projets/objets/tortue',
+},
+{
+titre: 'Un tour de magie',
+texte: 'Un aimant caché commande la carte.',
+image: '/img/software/micropython/projets/tour-de-magie.webp',
+alt: 'Écran rond du tour de magie',
+lien: '/docs/software/arduino/projets/objets/tour-de-magie',
+},
 {
 titre: 'Une alarme de mouvement',
 texte: "La carte sonne si quelqu'un la bouge ou s'en approche.",
@@ -55,7 +90,7 @@ lien: '/docs/software/arduino/projets/objets/demo',
 
 # Objets et animations
 
-La carte devient un objet qui réagit : à un mouvement, à un claquement de mains, au temps qui passe, à un code secret, à l'état de sa batterie.
+La carte devient un objet qui réagit : à un mouvement, à un claquement de mains, à un souffle, au temps qui passe, à un code secret, à l'état de sa batterie.
 
 <AccueilCartes cartes={cartes} />
 

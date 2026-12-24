@@ -36,4 +36,6 @@ Après chaque manche, regarder le plus grand des deux scores :
 
 **Dossier** : <LienSample id="projets/pierre-feuille-ciseaux" />.
 
+**En Arduino** : [Pierre, feuille, ciseaux](/docs/software/arduino/projets/jeux/pierre-feuille-ciseaux).
+
 **Pour comprendre** : [Messages radio](/docs/software/micropython/explorer/radio/messages-radio).
