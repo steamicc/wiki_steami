@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { controler, lireAttente, programmesDe, rubriques } from './classement.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { controler, lirePages, lireAttente, programmesDe, rubriques } from './classement.mjs';
 
 const classement = {
   entrees: [
@@ -92,4 +95,32 @@ test("la liste d'attente excuse un écart, et signale ses lignes périmées", ()
   const r = controle(pages, 'arduino distance/driver # raison\nblocs io/led\n');
   assert.deepEqual(r.manquants, []);
   assert.deepEqual(r.perimes, ['blocs io/led']);
+});
+
+function siteTemporaire(dossiers) {
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'classement-'));
+  for (const d of dossiers)
+    fs.mkdirSync(path.join(site, 'docs', 'software', d), { recursive: true });
+  return site;
+}
+
+test('les pages de pour-la-classe comptent pour chaque langage', () => {
+  const site = siteTemporaire(['micropython', 'arduino', 'blocs', 'pour-la-classe/exao']);
+  try {
+    fs.writeFileSync(path.join(site, 'docs/software/pour-la-classe/exao/pendule.md'), 'texte');
+    for (const langage of ['micropython', 'arduino', 'blocs']) {
+      assert.deepEqual(lirePages(site, langage), { 'pour-la-classe/exao/pendule': 'texte' });
+    }
+  } finally {
+    fs.rmSync(site, { recursive: true, force: true });
+  }
+});
+
+test('un dossier de langage absent fait échouer la lecture', () => {
+  const site = siteTemporaire(['micropython', 'pour-la-classe']);
+  try {
+    assert.throws(() => lirePages(site, 'arduino'), { code: 'ENOENT' });
+  } finally {
+    fs.rmSync(site, { recursive: true, force: true });
+  }
 });
