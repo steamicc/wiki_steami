@@ -22,7 +22,7 @@ Le bouton A parie sur le rouge, le bouton B sur le bleu. La LED montre ce choix,
 
 **Dossier** : <LienSample id="inovmicro/t06-bases-micropython" />.
 
-![La carte STeaMi V1c vue de face, sa LED allumée en rouge](/img/software/fiches/led-rouge.webp)
+![Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue](/img/software/fiches/duel-rouge-bleu.webp)
 
 ## Comment ça marche
 

@@ -113,8 +113,8 @@ export const reunir = [
 {
 titre: 'Mini-projet : rouge ou bleu ?',
 texte: 'Un petit jeu de hasard qui réunit les notions principales.',
-image: '/img/software/fiches/led-rouge.webp',
-alt: 'La carte STeaMi V1c vue de face, sa LED allumée en rouge',
+image: '/img/software/fiches/duel-rouge-bleu.webp',
+alt: 'Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue',
 lien: '/docs/software/blocs/apprendre/bases/mini-projet',
 },
 ];
