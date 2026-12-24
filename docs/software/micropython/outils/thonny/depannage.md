@@ -24,7 +24,7 @@ Quand la carte ne répond pas, suivre d'abord ce schéma ; les sections suivante
 La liste **Port** de **Outils › Options › Interpréteur** ne montre que les ports série présents. Si la carte n'y est pas :
 
 - le câble ne transporte peut-être que le courant : en essayer un autre, qui transporte les données ;
-- la carte est peut-être en mode de mise à jour de son interface (volume **MAINTENANCE** au lieu de **STeaMi**) : ce mode n'a pas de port série (voir [Mettre à jour DAPLink](../../../preparer/mettre-a-jour-daplink.md)) ;
+- la carte est peut-être en mode de mise à jour de son interface (lecteur **MAINTENANCE** au lieu de **STEAMI**) : ce mode n'a pas de port série (voir [Mettre à jour DAPLink](../../../preparer/mettre-a-jour-daplink.md)) ;
 - un autre outil a peut-être planté en gardant le port : débrancher et rebrancher la carte.
 
 Fermer puis rouvrir la fenêtre des options rafraîchit la liste.

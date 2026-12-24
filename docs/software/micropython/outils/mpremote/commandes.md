@@ -272,7 +272,7 @@ mpremote exec "x = 21" eval "x * 2"
 42
 ```
 
-`resume` reprend la session sans redémarrage à chaud : `mpremote resume eval "x"` relit une variable laissée par une commande précédente, tant que la carte n'a pas redémarré.
+`resume` reprend la session sans redémarrage à chaud : `mpremote resume eval "x"` relit une variable laissée par une commande précédente, tant que la carte n'a pas redémarré. Elle garde aussi la cause du dernier redémarrage, que le redémarrage à chaud efface (voir [Chien de garde](../../explorer/avance/watchdog.md)).
 
 ## Redémarrer
 

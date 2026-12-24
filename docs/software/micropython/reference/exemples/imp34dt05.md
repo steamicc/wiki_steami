@@ -108,7 +108,7 @@ Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) 
 
 `note_text()` convertit la fréquence en note de la gamme tempérée : le numéro MIDI `69 + 12 × log2(f / 440)` compte les demi-tons depuis le la à 440 Hz (numéro 69) ; le programme calcule le logarithme de base 2 en divisant `math.log()` par `math.log(2)`. Le numéro entier le plus proche donne le nom de la note et son octave (`A4` pour le la du diapason, `C4` pour le do du milieu du piano) ; l'écart restant, multiplié par 100, donne l'écart en **cents**, le centième de demi-ton. Un écart de quelques cents ne s'entend presque pas. `round_half_away()` arrondit comme le croquis Arduino : `round()` de Python arrondit les demis au nombre pair le plus proche, ce qui changerait parfois la note ou les cents affichés.
 
-Pour essayer avec le buzzer de la carte, ajouter `from steami import tone` en tête du programme et `tone(3000)` avant la boucle (voir [Buzzer](../../explorer/son/buzzer.md)), en restant entre 2000 et 4000 Hz : en dessous, le programme affiche une harmonique du son plutôt que le son lui-même (voir [`buzzer_selftest.py`](#buzzerselftest)). Un instrument, une voix ou une application de téléphone n'ont pas ce défaut.
+Pour essayer avec le buzzer de la carte, ajouter `from steami import tone` en tête du programme et `tone(3000)` avant la boucle (voir [Buzzer](../../explorer/son/buzzer.md)), en restant entre 2000 et 4000 Hz : en dessous, le programme affiche une harmonique du son plutôt que le son lui-même (voir [l'auto-test du buzzer](#buzzerselftest)). Un instrument, une voix ou une application de téléphone n'ont pas ce défaut.
 
 ## Pour aller plus loin
 

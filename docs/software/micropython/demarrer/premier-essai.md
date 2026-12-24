@@ -55,7 +55,7 @@ MicroPython est le programme qui permet à la carte de lire du Python. Une carte
 
 :::warning
 
-L'installation efface les fichiers enregistrés sur la carte, `main.py` compris. Si la carte contient des programmes à garder, les copier d'abord sur l'ordinateur, avec [Thonny](../outils/thonny/fichiers/index.md#copier-entre-lordinateur-et-la-carte) ou [mpremote](../outils/mpremote/commandes.md#copier).
+L'installation efface les fichiers enregistrés sur la carte, `main.py` compris. Si la carte contient des programmes à garder, les copier d'abord sur l'ordinateur, avec [STeaMi Python](../outils/steami-python/carte.md#les-fichiers-de-la-carte), [Thonny](../outils/thonny/fichiers/index.md#copier-entre-lordinateur-et-la-carte) ou [mpremote](../outils/mpremote/commandes.md#copier).
 
 :::
 
