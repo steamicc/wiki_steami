@@ -4,7 +4,7 @@ sidebar_position: 2
 description: "Corriger l'échauffement de la carte avec un thermomètre."
 ---
 
-<!-- cspell:ignore activites projets Decalage -->
+<!-- cspell:ignore activites projets -->
 
 # Calibrer la température
 
@@ -59,4 +59,4 @@ Pour l'enseignant, deux opérations distinctes :
 
 **Dossier** : <LienSample id="activites/calibration-temperature-reference" />.
 
-Le programme ne laisse rien écrit quand la release n'est pas reconnue, quand le capteur ne répond pas, ou quand la zone de configuration est absente ou illisible : il en donne la raison dans la console, avec les messages de `calibrate_temperature.py`. Il refuse aussi un décalage de plus de 15 °C, plus sûrement une erreur de saisie ou de thermomètre qu'un défaut du capteur : l'écran affiche « Decalage trop grand », rien n'est écrit, et il faut le relancer après avoir vérifié le thermomètre.
+Le programme ne laisse rien écrit quand la release n'est pas reconnue, quand le capteur ne répond pas, ou quand la zone de configuration est absente ou illisible : il en donne la raison dans la console, avec les messages de `calibrate_temperature.py`. Il refuse aussi un décalage de plus de 15 °C, plus sûrement une erreur de saisie ou de thermomètre qu'un défaut du capteur : l'écran affiche « Décalage trop grand », rien n'est écrit, et il faut le relancer après avoir vérifié le thermomètre.

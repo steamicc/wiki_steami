@@ -49,5 +49,5 @@ Décider avant de lancer le croquis quels composants sont câblés. Un fil débr
 
 ## Pour aller plus loin
 
-- Débrancher un module pendant que le croquis tourne : son nom repasse en gris et son effet disparaît.
+- Débrancher un module pendant que le croquis tourne : son nom repasse en gris et son effet disparaît, sauf celui du capteur de lumière : l'anneau garde la dernière luminosité réglée.
 - Changer l'effet d'un module, par exemple faire tourner les LED avec le bouton rotatif au lieu de changer la couleur.

@@ -8,7 +8,7 @@ description: 'Mesurer la distance, reculer et tourner avant de toucher.'
 
 # Éviter les obstacles
 
-Le robot avance à 35 % ; sous 20 cm d'un obstacle, il allume ses LED, s'arrête, recule 0,5 s puis tourne à droite 0,7 s. Une distance de 0 (pas d'écho) compte comme une voie libre.
+Le robot avance à 35 % ; sous 20 cm d'un obstacle, il allume ses LED, s'arrête, recule 0,5 s puis tourne à droite 0,7 s. Sans écho, le capteur redonne sa dernière mesure valide. Il donne 0 si aucune mesure n'a encore réussi, et le programme compte alors la voie comme libre.
 
 Le robot part dès le lancement du programme : poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de le lancer. Le branchement et le pilote sont décrits dans [Robot KS4034F](/docs/software/micropython/parcours/robot).
 

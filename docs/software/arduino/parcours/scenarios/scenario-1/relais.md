@@ -12,7 +12,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Scénario 1 : relais
 
-Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent une distance et retient la dernière reçue d'un `STeaMi-S`. Il en tire une commande d'un octet, 0 au-delà de 300 mm, 1 sinon, qu'il annonce 500 ms sous son nom. Comme le programme MicroPython, il attend encore 550 ms après la fin de l'écoute avant d'annoncer.
+Le relais `STeaMi-R` écoute 500 ms les annonces des cartes `STeaMi` qui portent une distance et retient la dernière reçue d'un `STeaMi-S`. Il en tire une commande d'un octet, 0 au-delà de 300 mm ou quand le capteur ne voit rien (distance de −1), 1 sinon, qu'il annonce 500 ms sous son nom. Comme le programme MicroPython, il attend encore 550 ms après la fin de l'écoute avant d'annoncer.
 
 **Matériel** : une carte V1c, V1b ou V1a pour ce rôle, avec sa [pile radio](/docs/software/preparer/pile-radio). La chaîne complète demande trois cartes : voir [Scénario 1 : trois cartes](/docs/software/arduino/parcours/scenarios/scenario-1).
 

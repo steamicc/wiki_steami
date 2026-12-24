@@ -20,7 +20,7 @@ Pencher la carte pour mener le joueur, un cercle blanc, jusqu'à l'arrivée, un 
 
 **Comment ça marche** : le labyrinthe est tiré au hasard à chaque partie par un **parcours en profondeur** (_recursive backtracker_) : partant d'une case, le programme creuse un passage vers une case voisine pas encore visitée, choisie au hasard, et revient en arrière quand il n'y en a plus. Le labyrinthe obtenu est parfait : entre deux cases, il existe un seul chemin sans détour. L'algorithme de **Dijkstra** en calcule ensuite la longueur, du départ à l'arrivée : c'est le nombre affiché après `M:`.
 
-Toutes les 200 ms, `read_direction()` lit l'accélération et retient l'axe le plus penché, x ou y, s'il dépasse 0,3 g, soit une pente de 17° environ ; en dessous, le joueur ne bouge pas. Le signe de x est inversé, pour que pencher la carte vers le bord que le pilote appelle haut (`TOP_EDGE_DOWN`) fasse monter le joueur. Chaque pas réussi compte, retours en arrière compris. Le score vaut 1000 points si le joueur n'a pas fait plus de pas que le plus court chemin, sinon 1000 × (plus court chemin / pas joués) : deux fois plus de pas que nécessaire donnent 500 points.
+Toutes les 200 ms, `lire_direction()` lit l'accélération et retient l'axe le plus penché, x ou y, s'il dépasse 0,3 g, soit une pente de 17° environ ; en dessous, le joueur ne bouge pas. Le signe de x est inversé, pour que pencher la carte vers le bord que le pilote appelle haut (`TOP_EDGE_DOWN`) fasse monter le joueur. Chaque pas réussi compte, retours en arrière compris. Le score vaut 1000 points si le joueur n'a pas fait plus de pas que le plus court chemin, sinon 1000 × (plus court chemin / pas joués) : deux fois plus de pas que nécessaire donnent 500 points.
 
 <!-- cspell:disable-next-line -->
 

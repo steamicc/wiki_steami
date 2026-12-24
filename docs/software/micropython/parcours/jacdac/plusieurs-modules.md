@@ -32,7 +32,7 @@ Un objet garde son module tant que celui-ci répond.
 
 **Dossier** : <LienSample id="communication/jacdac-deux-boutons" />.
 
-`KeycapButton.choose(texte)` affiche le texte dans la console, puis attend un appui sur un bouton carré qu'aucun autre objet ne tient. Le second `choose()` ignore donc le bouton déjà choisi. `choose()` existe pour les boutons (un appui, ou un tour pour le bouton rotatif) et pour le curseur (un mouvement).
+`KeycapButton.choose(texte)` affiche le texte dans la console, puis attend un appui sur un bouton carré qu'aucun autre objet ne tient. Le second `choose()` ignore donc le bouton déjà choisi. `choose()` existe pour les boutons (un appui, ou un cran tourné pour le bouton rotatif) et pour le curseur (un mouvement).
 
 `choose()` attend aussi longtemps qu'il faut. Tant qu'aucun module libre de son type n'est branché, il le rappelle toutes les 5 secondes avec le message `J04`. Avec `choose(texte, timeout_ms=10000)`, il abandonne après 10 secondes, et l'objet se comporte alors comme un [module absent](./index.md#module-absent).
 

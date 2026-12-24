@@ -15,7 +15,7 @@ L'actionneur `STeaMi-A` écoute 500 ms. Quand un `STeaMi-R` annonce une commande
 
 **Matériel** : une carte V1c, V1b ou V1a pour ce rôle, avec sa [pile radio](/docs/software/preparer/pile-radio). La chaîne complète demande trois cartes : voir [Scénario 1 : trois cartes](/docs/software/micropython/parcours/scenarios/scenario-1).
 
-**Ce qu'on observe** : la LED clignote en vert quand un objet est à moins de 300 mm du capteur, en rouge sinon. L'écran montre les trois dernières cartes entendues et le courant de la batterie.
+**Ce qu'on observe** : la LED clignote en vert quand un objet est à moins de 300 mm du capteur, en rouge sinon. L'écran montre le courant de la batterie et les trois dernières cartes entendues qui annoncent une distance, comme le capteur s'il est à portée. Le relais, qui annonce une commande, n'y apparaît pas.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 

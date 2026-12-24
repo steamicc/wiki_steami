@@ -53,5 +53,5 @@ Décider avant de lancer le programme quels composants sont câblés. Un fil dé
 
 ## Pour aller plus loin
 
-- Débrancher un module pendant que le programme tourne : son nom repasse en gris et son effet disparaît.
+- Débrancher un module pendant que le programme tourne : son nom repasse en gris et son effet disparaît. Seule exception, le capteur de lumière : l'anneau garde la dernière luminosité réglée.
 - Changer l'effet d'un module, par exemple faire tourner les LED avec le bouton rotatif au lieu de changer la couleur.

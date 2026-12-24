@@ -30,7 +30,7 @@ Les roues tournent dès le lancement du programme : poser le robot sur une cale,
 
 **Matériel** : une carte (V1a, V1b ou V1c) et le robot KS4034F avec ses piles, branché à l'ordinateur par le câble USB.
 
-**Ce qu'on observe** : au lancement, la console affiche le mode d'emploi, puis les six tests : chaque roue tourne dans un sens puis dans l'autre, le robot enchaîne avance, recul et virages, les LED clignotent, la tourelle balaie, puis la console donne les capteurs de ligne et la distance. Laisser de la place autour du robot : il roule pendant le test des mouvements. Ctrl+C interrompt un test ou une démonstration (`Interruption par l'utilisateur`).
+**Ce qu'on observe** : au lancement, la console affiche le mode d'emploi, puis les six tests : chaque roue tourne dans un sens puis dans l'autre, le robot enchaîne avance, recul et virages, les LED clignotent, la tourelle balaie, puis la console donne les capteurs de ligne et la distance. Laisser de la place autour du robot : il roule pendant le test des mouvements. Ctrl+C interrompt un test ou une démonstration et arrête les moteurs. Pendant l'enchaînement automatique, la console affiche alors `Interruption par l'utilisateur`.
 
 ```python file=.external/micropython-steami-sample/examples/activites/robot-ks4034f-complete/main.py
 

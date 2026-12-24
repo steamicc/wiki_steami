@@ -18,7 +18,7 @@ Une variable garde une valeur sous un nom. `compte = 0` la crée, `compte += 1` 
 
 ```
 
-`compte = 0` est écrit **avant** `while True:`. Placée dans la boucle, cette ligne remettrait le compteur à zéro à chaque tour, vingt fois par seconde.
+`compte = 0` est écrit **avant** `while True:`. Placée dans la boucle, cette ligne remettrait le compteur à zéro à chaque tour, plusieurs fois par seconde.
 
 **Défi** : empêcher le compteur de passer sous zéro.
 

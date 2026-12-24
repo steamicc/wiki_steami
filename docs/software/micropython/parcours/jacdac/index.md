@@ -46,7 +46,7 @@ lien: '/docs/software/micropython/parcours/jacdac/aimant',
 },
 {
 titre: 'Plusieurs modules du même type',
-texte: "Deux boutons ou deux anneaux : attacher chaque objet au bon module avec choose().",
+texte: "Deux boutons ou deux anneaux : attacher chaque objet au bon module, par un numéro ou, pour les boutons et les curseurs, avec choose().",
 image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/micropython/parcours/jacdac/plusieurs-modules',

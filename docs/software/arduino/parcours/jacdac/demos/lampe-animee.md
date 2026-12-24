@@ -36,7 +36,7 @@ Sans curseur, la vitesse reste moyenne ; sans capteur de lumière, la luminosit�
 - La fonction `couleurLed(i)` calcule la couleur de la LED `i` pour l'étape en cours. `animer()` les prépare toutes avec `setPixel()`, puis envoie l'anneau d'un coup avec `show()`. Chaque tour de boucle avance d'une étape.
 - `wasPressed()` dit si le bouton a été appuyé depuis la dernière lecture : un appui n'est jamais perdu, même pendant une animation.
 - La position du curseur, de 0 à 100 %, donne la pause entre deux étapes : 200 ms en bas, 10 ms en haut.
-- Le niveau de lumière règle `setBrightness()` entre 3 et 33 % : l'anneau n'est jamais à pleine puissance. La luminosité n'est envoyée que si la lumière a changé d'au moins 5 %.
+- Le niveau de lumière règle `setBrightness()` entre 3 et 33 % : l'anneau n'est jamais à pleine puissance. La luminosité n'est envoyée que si la lumière passe dans une autre tranche de 5 % (de 14 à 15 %, par exemple).
 - L'écran n'est redessiné que si l'animation ou la vitesse change : l'envoyer à chaque étape ralentirait l'animation.
 
 :::tip[Sans Jacdac, il faudrait…]

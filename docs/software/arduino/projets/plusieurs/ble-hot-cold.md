@@ -22,7 +22,7 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 
 **Matériel** : deux cartes, V1a, V1b ou V1c, ou une carte et la balise `Beacon_M1` d'une autre activité. Chaque carte demande la [pile radio](/docs/software/preparer/pile-radio).
 
-**Ce qu'on observe** : le trésor affiche « TRÉSOR » et « À trouver ! ». Le chercheur affiche « CHERCHEUR », une jauge et un visage, et bipe ; il affiche « RECHERCHE... » tant qu'il n'entend pas le trésor, et le moniteur série écrit `Signal perdu` après 3 s sans annonce.
+**Ce qu'on observe** : le trésor affiche « TRÉSOR » et « À trouver ! ». Le chercheur affiche « CHERCHEUR » au démarrage, puis le nom de la zone, une jauge et un visage, et bipe ; il affiche « RECHERCHE... » tant qu'il n'entend pas le trésor, et le moniteur série écrit `Signal perdu` après 3 s sans annonce.
 
 **En MicroPython** : [Chasse au trésor chaud-froid](/docs/software/micropython/projets/plusieurs/ble-hot-cold).
 

@@ -40,7 +40,7 @@ Sans curseur, la vitesse reste moyenne ; sans capteur de lumière, la luminosit�
 - La fonction `image(animation, t)` calcule la couleur de chacune des 8 LED pour l'étape `t`, avec `set_pixel()`, puis envoie tout l'anneau d'un coup avec `show()`. Chaque tour de boucle avance d'une étape.
 - `was_pressed()` dit si le bouton a été appuyé depuis la dernière lecture : un appui n'est jamais perdu, même pendant une animation.
 - La position du curseur, de 0 à 100 %, donne la pause entre deux étapes : 200 ms en bas, 10 ms en haut.
-- Le niveau de lumière règle `set_brightness()` entre 3 et 33 % : l'anneau n'est jamais à pleine puissance. La luminosité n'est envoyée que si la lumière a changé d'au moins 5 %.
+- Le niveau de lumière règle `set_brightness()` entre 3 et 33 % : l'anneau n'est jamais à pleine puissance. La luminosité n'est envoyée que si la lumière change de tranche de 5 % (de 0 à 4 %, de 5 à 9 %…).
 - L'écran n'est redessiné que si l'animation ou la vitesse change : un envoi d'image prend environ 74 ms, ce qui ralentirait l'animation.
 
 :::tip[Sans Jacdac, il faudrait…]

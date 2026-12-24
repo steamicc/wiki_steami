@@ -18,7 +18,7 @@ Une démo à menus qui fait le tour de la carte. Le menu principal propose `LED`
 - **BUZZER** : jouer une mélodie, avec un anneau de progression autour de l'écran ;
 - **CAPTEURS** : température, humidité, distance et lumière, mises à jour en continu ;
 - **GESTES** : le geste de la main vu par le capteur APDS-9960 ;
-- **ÉCRAN** : quatre démos graphiques, TEXTE (les caractères ASCII en couleurs), GRIS (bandes de gris), ANIM (un cube 3D qui tourne) et STEAMI (un visage qui cligne de l'œil) ;
+- **ÉCRAN** : quatre démos graphiques, TEXTE (les caractères ASCII en couleurs), GRIS (bandes de gris), ANIM (un cube 3D qui tourne) et STEAMI (deux yeux dont la pupille se décale chaque seconde) ;
 - **BLE** : RECEVOIR cherche les appareils Bluetooth proches pendant 1 s et les montre un par un ; ÉMETTRE lance l'échange de distance entre cartes STeaMi décrit dans [Réseau de cartes qui partagent leur distance](/docs/software/arduino/projets/plusieurs/ble-steami-adv).
 
 Le croquis compte plusieurs fichiers : `demo.ino`, ci-dessous, et un fichier `.cpp` par module du programme MicroPython (`led.cpp`, `buzzer.cpp`, `screen.cpp`, `ble.cpp`…), à lire dans le [dossier du croquis](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/demo).
