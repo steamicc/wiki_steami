@@ -71,6 +71,11 @@ ROBOTS = {
         "steps.comparaison.outputs.nouvelle == 'true'",
         "wiki_steami",
     ),
+    "suivre-demo.yml": (
+        "suivre", "steamicc/wiki_steami",
+        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
+        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
+    ),
     # Ce robot ouvre sa PR dans le dépôt sample : la garde lit les règles de ce dépôt.
     "croquis-vers-sample.yml": (
         "croquis", "steamicc/arduino-steami-sample",

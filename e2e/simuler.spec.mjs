@@ -1,0 +1,118 @@
+// Chaque programme à simuler du wiki, comme un lecteur l'essaie : un clic, un rechargement, une
+// action et son effet (scenarios.mjs), l'arrêt. Les blocs sont trouvés dans les pages (blocs.mjs).
+import { expect, test } from '@playwright/test';
+import { blocsSimuler } from './blocs.mjs';
+import { SCENARIOS } from './scenarios.mjs';
+
+const DEBLOQUER =
+  'Pour débloquer une PR, retirer le mot « simuler » et la consigne du bloc de cette page ' +
+  '(CONTRIBUTING.md, « Simuler un programme »).';
+
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** La carte simulée d'un bloc, dans son cadre. */
+function creerCarte(bloc) {
+  const cadre = bloc.frameLocator('iframe');
+  const image = () => cadre.locator('.simu-ecran').evaluate((toile) => toile.toDataURL());
+  return {
+    ...{ cadre, image, led: cadre.locator('.simu-led') },
+    bouton: (name) => cadre.getByRole('button', { name, exact: true }),
+    etat: (etat) => cadre.locator(`.demo[data-etat="${etat}"]`),
+    // Le programme a dessiné : une image vide est unie.
+    dessine: () =>
+      expect
+        .poll(() =>
+          cadre.locator('.simu-ecran').evaluate((toile) => {
+            const { data } = toile.getContext('2d').getImageData(0, 0, toile.width, toile.height);
+            return data.some((v, i) => i % 4 < 3 && v > 60);
+          }),
+        )
+        .toBe(true),
+    // L'écran change sans cesse : la partie est en cours.
+    bouge: () =>
+      expect
+        .poll(
+          async () => {
+            const vues = new Set();
+            for (let i = 0; i < 5; i += 1) {
+              vues.add(await image());
+              await pause(60);
+            }
+            return vues.size;
+          },
+          { timeout: 15_000 },
+        )
+        .toBeGreaterThan(3),
+    // L'écran ne change plus : la partie est perdue.
+    async fige() {
+      let avant = null;
+      await expect
+        .poll(
+          async () => {
+            const vue = await image();
+            const fixe = vue === avant;
+            avant = vue;
+            return fixe;
+          },
+          { timeout: 25_000, intervals: [700] },
+        )
+        .toBe(true);
+    },
+  };
+}
+
+const blocs = await blocsSimuler();
+
+for (const { page: source, id, exemple, adresse } of blocs) {
+  const titre = `${source} : ${exemple ?? id}`;
+  // eslint-disable-next-line no-empty-pattern
+  test.afterEach(({}, info) => {
+    if (info.title !== titre || info.status === info.expectedStatus) return;
+    console.log(
+      `${process.env.CI ? '::error::' : ''}${titre} : la démo ne marche pas. ${DEBLOQUER}`,
+    );
+  });
+
+  test(titre, async ({ page }) => {
+    const scenario = SCENARIOS[exemple] ?? SCENARIOS[id];
+    expect(scenario, `Pas de scénario pour ${exemple ?? id} dans e2e/scenarios.mjs`).toBeDefined();
+
+    let chargements = 0;
+    page.on('request', (demande) => {
+      if (demande.isNavigationRequest() && demande.frame() === page.mainFrame()) chargements += 1;
+    });
+    await page.goto(adresse);
+    const bloc = page.locator(`[data-simuler="${id}"]`);
+    const carte = creerCarte(bloc);
+    const simuler = bloc.getByRole('button', { name: 'Simuler', exact: true });
+    const fermer = bloc.getByRole('button', { name: 'Fermer le simulateur' });
+
+    const debut = Date.now();
+    await simuler.click();
+    await expect(carte.cadre.locator('.simu-carte')).toBeFocused({ timeout: 20_000 });
+    await scenario.avant?.({ page, carte });
+    await expect(carte.etat('marche')).toBeVisible({ timeout: 20_000 });
+    console.log(`${titre} : en marche ${Date.now() - debut} ms après le premier clic`);
+    await scenario.jouer({ page, carte });
+
+    await carte.bouton('Arrêter').click();
+    await expect(carte.etat('arret')).toBeVisible();
+    await fermer.click();
+    await expect(bloc.locator('iframe')).toHaveCount(0);
+    await expect(simuler).toBeFocused();
+
+    // La page est isolée : elle ne se recharge plus.
+    const second = Date.now();
+    await simuler.click();
+    await expect(carte.etat('marche')).toBeVisible({ timeout: 20_000 });
+    console.log(`${titre} : en marche ${Date.now() - second} ms après le second clic`);
+    expect(chargements).toBe(2);
+  });
+}
+
+test('les scénarios servent tous', () => {
+  const utiles = new Set(blocs.flatMap(({ id, exemple }) => [id, exemple]));
+  const seuls = Object.keys(SCENARIOS).filter((cle) => !utiles.has(cle));
+  // Un simple avertissement : retirer le mot « simuler » d'un bloc doit suffire à débloquer.
+  if (seuls.length) console.log(`Scénario(s) sans bloc « simuler » : ${seuls.join(', ')}`);
+});

@@ -25,6 +25,18 @@
   text-decoration: none;
 }
 
+/* Liens l'un sous l'autre, comme la phrase qui les suit. */
+.lignes {
+  display: contents;
+}
+
+/* Simulateur ouvert : la barre défile avec la page. Collée en haut, elle cacherait une partie de la
+   carte simulée sur un téléphone ou un petit écran. Classe triplée : elle passe devant celles
+   d'EssayerExemple. */
+.barreLibre.barreLibre.barreLibre {
+  position: static;
+}
+
 /* Ligne « >>> » sous la console. Le bouton Interrompre n'apparaît que si la
    commande dure : une commande rapide ne le ferait que clignoter. */
 .saisie {

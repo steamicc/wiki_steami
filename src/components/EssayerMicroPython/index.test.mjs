@@ -25,3 +25,17 @@ test('EssayerMicroPython/index.js : lien « Ouvrir dans STeaMi Python » dans le
     assert.match(source, new RegExp(`\\b${nom}=\\{props\\.${nom}\\}`), nom);
   }
 });
+
+test('EssayerMicroPython/index.js : « Simuler » dans les deux affichages, pas au rendu serveur', () => {
+  const source = readFileSync(new URL('./index.js', import.meta.url), 'utf8');
+  assert.equal((source.match(/\{simuler\.bouton\}/g) || []).length, 2);
+  // Le panneau est entre la barre et le programme.
+  assert.equal((source.match(/\{simuler\.panneau\}\s*<BlocCode>/g) || []).length, 2);
+  for (const affichage of ['Controles', 'Secours']) {
+    assert.match(source, new RegExp(`function ${affichage}\\(\\{[^}]*\\bsimulation,`));
+  }
+  const [repli] = source.match(/fallback=\{[\s\S]*?<\/Secours>/);
+  assert.doesNotMatch(repli, /simulation/);
+  // Un seul programme à la fois.
+  assert.match(source, /function lancer\(\) \{[^}]*fermerSimulation\(\);/);
+});

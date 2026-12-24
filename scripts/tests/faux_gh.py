@@ -9,6 +9,7 @@ Lit l'état simulé dans le fichier JSON $FAUX_GH :
    pour la garde commune .github/scripts/garde-fusion-auto.sh :
    "depot" (repos/<r>), "regles" (rules/branches/<b>), "rulesets" ({id: ...}),
    "check_runs" (commits/<sha>/check-runs), "jobs" ({id: ...}),
+   "releases" (liste des releases d'un dépôt),
    "comparaison" (compare/<base>...<tête>, {"behind_by": 0} par défaut),
    "rebase_refuse" (vrai : "pr update-branch" échoue, comme sur un conflit),
    pour les fichiers lus dans d'autres dépôts (repos/<r>/contents/<f>?ref=<t>) :
@@ -100,6 +101,8 @@ def main():
             return sortir(etat.get("jobs", {})[morceaux[-1]], jq)
         if chemin.endswith("/releases/latest"):
             return sortir(etat["release"], jq)
+        if chemin.endswith("/releases"):
+            return sortir(etat["releases"], jq)
         if chemin.startswith("users/"):
             return sortir({"id": 1}, jq)
         if "/pulls/" in chemin and chemin.endswith("/commits"):

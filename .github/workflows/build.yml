@@ -119,6 +119,38 @@ jobs:
           EXIGER_BUILD: '1'
         run: node --test scripts/isolation-build.test.mjs
 
+      # Une page absente des menus (unlisted) ne doit pas sortir dans la recherche.
+      - name: Test de la recherche
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          EXIGER_BUILD: '1'
+        run: node --test scripts/recherche-build.test.mjs
+
+      # Bouton « Simuler » : chaque démo du wiki est lancée dans Chromium, sur le
+      # site construit (e2e/), avec le programme, la bibliothèque et la carte simulée
+      # épinglés. Une démo en échec est nommée dans le journal ; retirer le mot
+      # `simuler` de son bloc débloque la PR (CONTRIBUTING.md).
+      - name: Version de Playwright
+        id: playwright
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Installe Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Test des démos à simuler
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 3
+        run: npm run test:simuler
+
       # Données du sélecteur MicroPython | Arduino | Blocs (src/data/jumelles.json, écrit
       # par le prebuild) : chaque jumelle et chaque ancre existent dans build/.
       # Le test est sauté dans test:js (build/ et jumelles.json absents à ce

@@ -34,6 +34,14 @@ module.exports = [
     },
   },
   {
-    ignores: ['static/vendor/**', '.external/**', 'build/**', '.docusaurus/**', 'node_modules/**'],
+    ignores: [
+      'static/vendor/**',
+      'static/demo/**',
+      '.external/**',
+      'build/**',
+      '.docusaurus/**',
+      'node_modules/**',
+      'test-results/**',
+    ],
   },
 ];

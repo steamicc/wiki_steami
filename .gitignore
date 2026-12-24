@@ -9,6 +9,7 @@ static/exemples-arduino-sample/
 static/micropython/
 static/daplink/
 static/pile-radio/
+static/demo/
 # Générés par scripts/parite.mjs (prebuild) : jamais édités à la main.
 docs/software/parite.md
 src/data/jumelles.json
@@ -16,3 +17,5 @@ src/data/jumelles.json
 src/data/croquis-ble.json
 # Liste des échecs écrite par scripts/blocs/generer.sh (corps de la PR de blocs.yml).
 blocs-echecs.md
+# Essais du bouton « Simuler » (e2e/).
+test-results/
