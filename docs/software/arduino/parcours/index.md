@@ -10,6 +10,13 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 
 export const cartes = [
 {
+titre: 'Modules Jacdac',
+texte: "Capteurs, boutons et anneau de LED du kit Jacdac A, branchés sur un seul câble.",
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte, à côté de l'écran",
+lien: '/docs/software/arduino/parcours/jacdac',
+},
+{
 titre: 'Réseaux de cartes',
 texte: 'Trois scénarios Bluetooth où capteurs, relais et actionneurs échangent des mesures.',
 image: '/img/software/arduino/activites/scenario-3-relay-1-v1c.webp',
@@ -44,8 +51,6 @@ lien: '/docs/software/arduino/parcours/calibrer',
 Des séries d'activités sur un même thème, à suivre sur plusieurs séances. Elles supposent des [bases de programmation](../apprendre/index.md) et, pour certaines, du matériel ou plusieurs cartes.
 
 <AccueilCartes cartes={cartes} />
-
-Les [modules Jacdac](../../micropython/parcours/jacdac/index.md) se programment en MicroPython seulement.
 
 Pour choisir une activité selon sa durée et son matériel, voir [Pour la classe](../../pour-la-classe/index.md).
 

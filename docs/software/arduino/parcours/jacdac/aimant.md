@@ -1,0 +1,45 @@
+---
+title: "Le capteur d'aimant Jacdac"
+sidebar_label: "Capteur d'aimant"
+sidebar_position: 5
+description: "Le module Jacdac Magnet Sensor sur la carte STeaMi en Arduino : force du champ et arrivée d'un aimant."
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac -->
+
+# Le capteur d'aimant Jacdac
+
+Le module Magnet Sensor du kit Jacdac A de KittenBot mesure le champ magnétique d'un aimant proche. La bibliothèque donne sa force en pourcentage, et dit quand un aimant arrive.
+
+## Le programme
+
+Ce croquis affiche la force du champ deux fois par seconde, et `Magnet!` chaque fois qu'un aimant s'approche :
+
+```cpp file=.external/arduino-steami/examples/JACDAC/MagnetSensor/MagnetSensor.ino
+
+```
+
+<EssayerExemple id="JACDAC/MagnetSensor" />
+
+## Comment ça marche
+
+- `strength()` renvoie la force en pourcentage, de 0 à 100. En dessous d'environ 12 %, elle vaut 0.
+- `isDetected()` dit si un aimant est là maintenant.
+- `wasDetected()` est vrai une seule fois par arrivée d'un aimant depuis le dernier appel, même si l'aimant est venu et reparti pendant `delay(500)` : la bibliothèque surveille le capteur en arrière-plan.
+
+## Méthodes
+
+| Méthode                             | Rôle                                                            |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `JacdacMagnetSensor sensor(number)` | l'objet du capteur                                              |
+| `strength()`                        | la force du champ, en pourcentage (0 en dessous d'environ 12 %) |
+| `isDetected()`                      | `true` si un aimant est détecté maintenant                      |
+| `wasDetected()`                     | `true` une fois par arrivée d'un aimant depuis le dernier appel |
+
+Comme tous les objets de module, il a aussi `isConnected()`, `identify()` et `deviceId()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les lectures valent `NAN` et le croquis continue (voir [Module absent](./index.md#module-absent)).
+
+## Voir aussi
+
+- [Boussole](../../explorer/mouvement/boussole/index.md) : le magnétomètre de la carte elle-même, qui mesure le champ terrestre.
