@@ -35,6 +35,7 @@ Exceptions :
 | `SteamiBQ27441`   | `SteamiBQ27441 batterie(Steami.wire());` accepte en plus la capacité de la batterie en mAh                                                                                                |
 | `SteamiSSD1327`   | `SteamiSSD1327 oled;` : écran SPI des V1a et V1b, aucun paramètre                                                                                                                         |
 | `SteamiGC9A01`    | `SteamiGC9A01 affichage;` : écran SPI de la V1c, aucun paramètre                                                                                                                          |
+| `SteamiIMP34DT05` | `SteamiIMP34DT05 micro;` : microphone, aucun paramètre ; `begin()` accepte la fréquence d'échantillonnage                                                                                 |
 
 `begin()` initialise le composant et renvoie `false` s'il ne répond pas (pour l'écran de la V1c, si la mémoire manque pour l'image). `Steami.wire()` démarre le bus à son premier appel : `setup()` n'appelle que le `begin()` du pilote.
 
@@ -58,11 +59,11 @@ Serial.print("Identifiant : 0x");
 Serial.println(id, HEX);
 ```
 
-`SteamiMCP23009E` et les écrans (`SteamiSSD1327`, `SteamiGC9A01`) n'ont pas de `deviceId()`.
+`SteamiMCP23009E`, `SteamiIMP34DT05` et les écrans (`SteamiSSD1327`, `SteamiGC9A01`) n'ont pas de `deviceId()`.
 
 ## Alimentation
 
-`powerOn()` et `powerOff()` réveillent ou mettent en veille le composant, pour réduire la consommation. Tous les pilotes les fournissent.
+`powerOn()` et `powerOff()` réveillent ou mettent en veille le composant, pour réduire la consommation. Tous les pilotes du [récapitulatif](#récapitulatif) les fournissent.
 
 ## Lecture des mesures
 
@@ -99,7 +100,7 @@ Serial.println(data.temperature);
 Serial.println(data.humidity);
 ```
 
-Disponible sur `SteamiWsenHids` (`temperature`, `humidity`), `SteamiWsenPads` (`pressure`, `temperature`) et `SteamiBME280` (`temperature`, `humidity`, `pressure`). Sur `SteamiVL53L1X`, `read()` renvoie simplement la distance en millimètres.
+Disponible sur `SteamiWsenHids` (`temperature`, `humidity`), `SteamiWsenPads` (`pressure`, `temperature`) et `SteamiBME280` (`temperature`, `humidity`, `pressure`). Sur `SteamiVL53L1X`, `read()` renvoie simplement la distance en millimètres. Sur `SteamiIMP34DT05`, `read(samples, count)` remplit un tableau d'échantillons sonores.
 
 ## Disponibilité des données
 
@@ -137,20 +138,20 @@ sensor.calibrateTemperature(20.0f, 20.8f,        // référence, mesure (point b
                             40.0f, 41.3f);       // référence, mesure (point haut)
 ```
 
-Pilotes concernés : `SteamiWsenHids`, `SteamiWsenPads`, `SteamiBME280`, `SteamiISM330DL` et `SteamiLIS2MDL` (où le décalage s'appelle `setTempOffset()`). La correction s'applique après la calibration d'usine.
+Pilotes concernés : `SteamiWsenHids`, `SteamiWsenPads`, `SteamiBME280`, `SteamiISM330DL` et `SteamiLIS2MDL`. La correction s'applique après la calibration d'usine.
 
 ## Récapitulatif
 
 Les noms de colonnes omettent le préfixe `Steami`.
 
-| Méthode                      | APDS9960 | BME280 | BQ27441 | GC9A01 | ISM330DL | LIS2MDL | MCP23009E | SSD1327 | VL53L1X | WsenHids | WsenPads |
-| ---------------------------- | :------: | :----: | :-----: | :----: | :------: | :-----: | :-------: | :-----: | :-----: | :------: | :------: |
-| `begin()`                    |    ✅    |   ✅   |   ✅    |   ✅   |    ✅    |   ✅    |    ✅     |   ✅    |   ✅    |    ✅    |    ✅    |
-| `deviceId()`                 |    ✅    |   ✅   |   ✅    |        |    ✅    |   ✅    |           |         |   ✅    |    ✅    |    ✅    |
-| `powerOn()` / `powerOff()`   |    ✅    |   ✅   |   ✅    |   ✅   |    ✅    |   ✅    |    ✅     |   ✅    |   ✅    |    ✅    |    ✅    |
-| `dataReady()`                |    ✅    |   ✅   |   ✅    |        |    ✅    |   ✅    |           |         |   ✅    |    ✅    |    ✅    |
-| `read()`                     |          |   ✅   |         |        |          |         |           |         |   ✅    |    ✅    |    ✅    |
-| `setContinuous()` / one-shot |          |   ✅   |         |        |          |   ✅    |           |         |         |    ✅    |    ✅    |
-| calibration de température   |          |   ✅   |         |        |    ✅    |   ✅    |           |         |         |    ✅    |    ✅    |
+| Méthode                      | APDS9960 | BME280 | BQ27441 | GC9A01 | IMP34DT05 | ISM330DL | LIS2MDL | MCP23009E | SSD1327 | VL53L1X | WsenHids | WsenPads |
+| ---------------------------- | :------: | :----: | :-----: | :----: | :-------: | :------: | :-----: | :-------: | :-----: | :-----: | :------: | :------: |
+| `begin()`                    |    ✅    |   ✅   |   ✅    |   ✅   |    ✅     |    ✅    |   ✅    |    ✅     |   ✅    |   ✅    |    ✅    |    ✅    |
+| `deviceId()`                 |    ✅    |   ✅   |   ✅    |        |           |    ✅    |   ✅    |           |         |   ✅    |    ✅    |    ✅    |
+| `powerOn()` / `powerOff()`   |    ✅    |   ✅   |   ✅    |   ✅   |    ✅     |    ✅    |   ✅    |    ✅     |   ✅    |   ✅    |    ✅    |    ✅    |
+| `dataReady()`                |    ✅    |   ✅   |   ✅    |        |    ✅     |    ✅    |   ✅    |           |         |   ✅    |    ✅    |    ✅    |
+| `read()`                     |          |   ✅   |         |        |    ✅     |          |         |           |         |   ✅    |    ✅    |    ✅    |
+| `setContinuous()` / one-shot |          |   ✅   |         |        |           |          |   ✅    |           |         |         |    ✅    |    ✅    |
+| calibration de température   |          |   ✅   |         |        |           |    ✅    |   ✅    |           |         |         |    ✅    |    ✅    |
 
 La documentation complète de chaque pilote se trouve dans son README, dans le dossier `lib/<driver>/` du [dépôt](https://github.com/steamicc/arduino-steami-lib).
