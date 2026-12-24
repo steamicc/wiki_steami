@@ -40,7 +40,7 @@ Une deuxième couche du même matériau arrête-t-elle encore plus de bruit ? Po
 
 1. Laisser l'enceinte seule et appuyer sur **A** pour mesurer la référence.
 2. Envelopper l'enceinte dans **une couche** du matériau.
-3. Appuyer trois fois sur **B**, en attendant la fin de chaque mesure. Noter aussitôt dans le tableau, sans le signe moins, la valeur écrite en bas de l'écran : il y aura neuf essais en tout, et l'écran ne garde que six barres.
+3. Appuyer trois fois sur **B**, en attendant la fin de chaque mesure. Noter aussitôt dans le tableau, sans le signe moins, la valeur écrite en bas de l'écran : il y aura neuf essais en tout, et l'écran ne garde que six barres. Si la valeur affichée n'a pas de signe moins et n'est pas 0, la carte a mesuré plus de bruit qu'avec l'enceinte seule : la noter alors avec un signe moins.
 4. Ajouter une **deuxième couche** du même matériau autour de l'enceinte, sans la déplacer, et refaire trois essais. Recommencer avec une **troisième couche**.
 5. Calculer la moyenne des trois essais de chaque ligne.
 
@@ -54,7 +54,7 @@ Ne pas appuyer de nouveau sur **A** pendant la série : tous les essais doivent 
 
 Tracer ensuite le graphique : le nombre de couches sur l'axe horizontal, l'atténuation moyenne en décibels, c'est-à-dire le bruit retiré, sur l'axe vertical.
 
-**Question** : deux couches arrêtent-elles deux fois plus de bruit qu'une seule ? Et trois couches, trois fois plus ?
+**Question** : deux couches retirent-elles deux fois plus de décibels qu'une seule ? Et trois couches, trois fois plus ?
 
 ## Le croquis
 
