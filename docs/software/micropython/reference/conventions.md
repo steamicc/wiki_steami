@@ -6,206 +6,153 @@ description: 'Retrouver les règles de nommage communes à tous les pilotes.'
 
 # Conventions de l'API des pilotes MicroPython
 
-Tous les pilotes de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) suivent des conventions standardisées, issues d'un refactoring majeur (issues [#56 à #82](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring)).
+Les pilotes de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) partagent les mêmes noms : une fois un pilote connu, les autres se devinent. Cette page donne ces noms, et le [récapitulatif](#récapitulatif) dit quels pilotes ont chaque méthode.
 
-## Structure d'un pilote {#structure-dun-driver}
+Pour lire simplement un capteur, les classes par fonction, comme `Temperature`, choisissent le composant à la place du programme : voir [Les capteurs](./capteurs.md).
 
-```text
-lib/<driver_name>/
-├── README.md
-├── manifest.py
-├── <module_name>/
-│   ├── __init__.py     # Exports publics
-│   ├── const.py        # Constantes (registres, masques, ODR)
-│   ├── device.py       # Classe principale du driver
-│   └── exceptions.py   # Exceptions spécifiques
-└── examples/
-    └── *.py            # Exemples d'utilisation
-```
+## Construction {#initialisation}
 
-Les exemples de cette page utilisent surtout le WSEN-PADS et l'ISM330DL. Le WSEN-PADS n'est pas monté sur la V1c, qui a un BME280 à la place : sur cette release, le même code s'écrit avec `BME280` (`from bme280 import BME280`), dont les conventions sont les mêmes, à l'ordre de `read()` près.
-
-## Initialisation
-
-Le constructeur prend toujours `i2c` comme premier paramètre et `address` comme paramètre optionnel :
+Un pilote de capteur reçoit le bus I²C interne, puis l'adresse, qui est optionnelle :
 
 ```python
 from machine import I2C
 from ism330dl import ISM330DL
 
-i2c = I2C("I2CINT")
-imu = ISM330DL(i2c)                    # adresse par défaut
-imu = ISM330DL(i2c, address=0x6A)      # adresse alternative
+imu = ISM330DL(I2C("I2CINT"))
 ```
 
-Le constructeur vérifie automatiquement la présence du composant via `device_id()`.
+Le composant est prêt dès cette ligne : il n'y a pas de `begin()`, contrairement à Arduino. S'il ne répond pas, le constructeur lève une `OSError` (voir [Les erreurs](#exceptions)).
 
-## Constantes (`const.py`)
+Exceptions :
 
-Toutes les constantes utilisent `micropython.const()` pour l'optimisation mémoire :
-
-```python
-from micropython import const
-
-ISM330DL_I2C_DEFAULT_ADDR = const(0x6B)
-ISM330DL_WHO_AM_I_VALUE = const(0x6A)
-
-REG_WHO_AM_I = const(0x0F)
-REG_CTRL1_XL = const(0x10)
-
-ACCEL_ODR_POWER_DOWN = const(0x00)
-ACCEL_ODR_12_5HZ = const(0x01)
-```
+| Pilote              | Construction                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `mcp23009e`         | le bus, l'adresse et la broche de reset ; la broche d'interruption en plus si besoin |
+| `gc9a01`, `ssd1327` | écrans de la carte : le bus SPI et les broches de commande                           |
+| `im34dt05`          | microphone : aucun paramètre                                                         |
 
 ## Identification
 
-Chaque pilote expose une méthode `device_id()` :
+`device_id()` lit l'identifiant matériel du composant, utile pour le diagnostic :
 
 ```python
-imu = ISM330DL(i2c)
-print(f"Device ID: 0x{imu.device_id():02X}")  # 0x6A
+print("Identifiant : 0x{:02X}".format(imu.device_id()))  # 0x6A
 ```
 
-L'appel est fait automatiquement dans le constructeur. Une `OSError` (ou une sous-classe propre au pilote) est levée si le composant n'est pas détecté.
+## Alimentation
 
-## Gestion de l'alimentation
-
-Tous les pilotes implémentent `power_on()` et `power_off()` :
-
-```python
-from wsen_pads import WSEN_PADS
-
-sensor = WSEN_PADS(i2c)
-sensor.power_off()     # mode basse consommation
-sensor.power_on()      # reprise des mesures
-```
+`power_off()` met le composant en veille, pour réduire la consommation, et `power_on()` le réveille. Tous les pilotes du récapitulatif les fournissent.
 
 ## Lecture des mesures
 
-### Nommage des méthodes
+### Nom et unité
 
-| Méthode              | Retour                      | Exemple                     |
-| -------------------- | --------------------------- | --------------------------- |
-| `<mesure>_raw()`     | Valeur brute du registre    | `pressure_raw()` → int      |
-| `<mesure>_<unité>()` | Valeur convertie avec unité | `pressure_hpa()` → float    |
-| `temperature()`      | Température en °C           | Unité SI → pas de suffixe   |
-| `humidity()`         | Humidité relative en %      | Unité SI → pas de suffixe   |
-| `read()`             | Tuple de toutes les mesures | `read()` → (pression, temp) |
+Le nom de la méthode est celui de la grandeur. Quand l'unité n'est pas l'unité usuelle, elle est ajoutée en suffixe :
 
-L'ordre des valeurs de `read()` dépend du pilote : `(pression, température)` pour le WSEN-PADS, mais `(température, pression, humidité)` pour le BME280.
+| Méthode                       | Unité                     |
+| ----------------------------- | ------------------------- |
+| `temperature()`, `humidity()` | °C, % d'humidité relative |
+| `pressure_hpa()`              | hectopascal               |
+| `distance_mm()`               | millimètre                |
+| `voltage_mv()`                | millivolt                 |
+| `acceleration_g()`            | g                         |
+| `gyroscope_dps()`             | degré/s                   |
+| `magnetic_field_ut()`         | microtesla                |
 
-**Règle** : pas de suffixe d'unité quand c'est l'unité SI (°C, %). Suffixe obligatoire pour les unités non-SI (`_hpa`, `_g`, `_dps`, `_ut`).
-
-### Exemples concrets
+Une grandeur à trois axes est renvoyée en une fois :
 
 ```python
-# Accéléromètre
-ax, ay, az = imu.acceleration_g()       # en g
-gx, gy, gz = imu.gyroscope_dps()        # en degrés/s
-temp = imu.temperature()                # en °C
-
-# Pression
-pressure = sensor.pressure_hpa()         # en hPa
-temp = sensor.temperature()              # en °C
-pressure, temp = sensor.read()           # tuple (WSEN-PADS)
-
-# Magnétomètre
-x, y, z = mag.magnetic_field_ut()        # en µT
+ax, ay, az = imu.acceleration_g()
 ```
 
-## État et disponibilité des données
+Une méthode en `_raw`, comme `pressure_raw()`, donne le nombre lu dans le composant, sans conversion.
 
-| Méthode               | Description                              |
-| --------------------- | ---------------------------------------- |
-| `_status()`           | Registre STATUS brut (privé)             |
-| `data_ready()`        | `True` si toutes les données sont prêtes |
-| `temperature_ready()` | `True` si la température est prête       |
-| `pressure_ready()`    | `True` si la pression est prête          |
+### Lecture complète
 
-## Réveil automatique en mode power-down
+`read()` renvoie toutes les mesures du capteur en une fois. L'ordre dépend du pilote :
 
-Si le capteur est en mode power-down, le pilote déclenche automatiquement une mesure one-shot quand on appelle une méthode de lecture. Le mécanisme interne :
-
-1. `_is_power_down()` vérifie si l'ODR est à 0
-2. `_ensure_data()` déclenche un one-shot et attend les données
-3. Timeout avec polling (50 itérations × 10 ms max)
-
-Ce comportement est transparent pour l'utilisateur :
+| Pilote      | `read()` renvoie                |
+| ----------- | ------------------------------- |
+| `bme280`    | température, pression, humidité |
+| `wsen_pads` | pression, température           |
+| `wsen_hids` | humidité, température           |
+| `vl53l1x`   | la distance, en millimètres     |
 
 ```python
-sensor.power_off()              # mode basse consommation
-temp = sensor.temperature()     # déclenche automatiquement une mesure
+from bme280 import BME280
+from machine import I2C
+
+capteur = BME280(I2C("I2CINT"))
+temperature, pression, humidite = capteur.read()
 ```
 
-## Modes de mesure
+### Capteur en veille
 
-| Méthode               | Description                               |
-| --------------------- | ----------------------------------------- |
-| `set_continuous(odr)` | Mesures continues à la fréquence ODR      |
-| `trigger_one_shot()`  | Déclenche une mesure unique               |
-| `read_one_shot()`     | Déclenche + attend + retourne les données |
-
-## Calibration température
-
-Tous les capteurs de température supportent la calibration :
+Une lecture réveille le capteur s'il est en veille : elle lance une mesure et en attend le résultat. Appeler `power_on()` avant n'est donc pas nécessaire.
 
 ```python
-# Offset simple
-sensor.set_temp_offset(-0.5)
+capteur.power_off()
+print(capteur.temperature())  # lance une mesure, puis la renvoie
+```
 
-# Calibration deux points
-sensor.calibrate_temperature(
+## Disponibilité des données
+
+`data_ready()` renvoie `True` quand une nouvelle mesure est prête. Le BME280 ne signale pas les nouvelles mesures : pour lui, `True` veut seulement dire qu'aucune mesure n'est en cours.
+
+## Mesure continue ou ponctuelle
+
+Les capteurs d'environnement et le magnétomètre ont deux modes :
+
+| Méthode              | Rôle                                                   |
+| -------------------- | ------------------------------------------------------ |
+| `set_continuous(…)`  | mesures répétées, au rythme indiqué                    |
+| `trigger_one_shot()` | lance une mesure unique sans attendre le résultat      |
+| `read_one_shot()`    | lance une mesure unique, attend et renvoie le résultat |
+
+Le paramètre de `set_continuous()` est une constante du pilote, sauf pour `lis2mdl`, qui attend 10, 20, 50 ou 100 hertz.
+
+Le capteur de distance a ses propres méthodes : `start_ranging()` et `stop_ranging()`.
+
+## Calibration de la température
+
+```python
+capteur.set_temp_offset(-0.5)  # décalage simple, en °C
+
+capteur.calibrate_temperature(  # deux points
     ref_low=20.0, measured_low=20.8,
-    ref_high=40.0, measured_high=41.2
+    ref_high=40.0, measured_high=41.3,
 )
 ```
 
-La calibration peut être persistée via [steami_config](../../reference/daplink/api-micropython.md#steamiconfig).
+Chaque appel remplace la correction précédente. Elle est perdue au redémarrage du programme : pour la garder sur la carte, voir [Zone de configuration](../../reference/daplink/api-micropython.md#steamiconfig).
 
-## Helpers I2C (privés)
+## Les erreurs {#exceptions}
 
-Les méthodes internes de communication I2C sont standardisées :
-
-| Méthode                         | Description       |
-| ------------------------------- | ----------------- |
-| `_read_reg(reg)`                | Lire un octet     |
-| `_write_reg(reg, value)`        | Écrire un octet   |
-| `_read_block(reg, n)`           | Lire n octets     |
-| `_update_reg(reg, mask, value)` | Modifier des bits |
-
-## Exceptions
-
-Un composant qui ne répond pas, qui renvoie un mauvais identifiant ou qui ne termine pas une conversion à temps lève une `OSError`. Un pilote qui définit ses propres classes les place dans `exceptions.py`, sous une classe de base au nom du pilote qui dérive de `OSError` :
+Un composant absent, ou une mesure qui n'arrive pas à temps, lève une `OSError`. Un réglage invalide, comme une fréquence qui n'existe pas, lève le plus souvent une `ValueError`.
 
 ```python
-class ISM330DLError(OSError): pass              # base, dérive de OSError
-class ISM330DLNotFound(ISM330DLError): pass     # composant non détecté
-class ISM330DLConfigError(ISM330DLError): pass  # configuration invalide
-class ISM330DLIOError(ISM330DLError): pass      # erreur I2C
+try:
+    capteur = BME280(I2C("I2CINT"))
+except OSError:
+    print("Le BME280 ne répond pas : cette carte est peut-être une V1a ou une V1b.")
 ```
 
-Utilisation :
+Certains pilotes ont des erreurs plus précises, comme `ISM330DLNotFound`. Elles dérivent d'`OSError` : `except OSError` les attrape aussi.
 
-- `except OSError` attrape toute erreur matérielle d'un pilote ; un code plus précis attrape la classe du pilote (`except ISM330DLNotFound`) ;
-- un dépassement de délai suit la même règle : `OSError` ou une sous-classe de la base du pilote, jamais une classe à part hors de `OSError` ;
-- un argument invalide lève une `ValueError` (`ISM330DLConfigError` reste sous `ISM330DLError` pour la compatibilité) ;
-- un `__init__` personnalisé appelle `super().__init__(message)` : MicroPython n'a pas d'attribut `Exception.__init__` ni `OSError.__init__` ;
-- jamais de `except` nu, et chaînage avec `from exc`.
+## Récapitulatif
 
-La règle complète figure dans le [CONTRIBUTING.md de micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/blob/main/CONTRIBUTING.md#driver-api-conventions).
+| Méthode                       | apds9960 | bme280 | bq27441 | gc9a01 | im34dt05 | ism330dl | lis2mdl | mcp23009e | ssd1327 | vl53l1x | wsen_hids | wsen_pads |
+| ----------------------------- | :------: | :----: | :-----: | :----: | :------: | :------: | :-----: | :-------: | :-----: | :-----: | :-------: | :-------: |
+| `device_id()`                 |    ✅    |   ✅   |   ✅    |        |          |    ✅    |   ✅    |           |         |   ✅    |    ✅     |    ✅     |
+| `power_on()` / `power_off()`  |    ✅    |   ✅   |   ✅    |   ✅   |    ✅    |    ✅    |   ✅    |    ✅     |   ✅    |   ✅    |    ✅     |    ✅     |
+| `data_ready()`                |    ✅    |   ✅   |         |        |    ✅    |    ✅    |   ✅    |           |         |   ✅    |    ✅     |    ✅     |
+| `read()`                      |          |   ✅   |         |        |          |          |         |           |         |   ✅    |    ✅     |    ✅     |
+| `set_continuous()` / one-shot |          |   ✅   |         |        |          |          |   ✅    |           |         |         |    ✅     |    ✅     |
+| calibration de température    |          |   ✅   |         |        |          |    ✅    |   ✅    |           |         |         |    ✅     |    ✅     |
 
-## Conventions générales
-
-| Convention    | Détail                                                   |
-| ------------- | -------------------------------------------------------- |
-| Paramètre I2C | Toujours nommé `i2c` (pas `bus`)                         |
-| Nommage       | snake_case partout                                       |
-| Timing        | `from time import sleep_ms` (pas `utime`)                |
-| Exceptions    | `except OSError` pour le matériel (pas de bare `except`) |
-| Linting       | Enforced par [ruff](https://github.com/astral-sh/ruff)   |
+La documentation complète de chaque pilote se trouve dans son README, dans le dossier `lib/<pilote>/` du [dépôt](https://github.com/steamicc/micropython-steami-lib/tree/main/lib). Les règles pour écrire un nouveau pilote sont dans son [CONTRIBUTING.md](https://github.com/steamicc/micropython-steami-lib/blob/main/CONTRIBUTING.md#driver-api-conventions).
 
 ## Voir aussi
 
-- [Table des pilotes](../index.md) : liste complète des 18 pilotes
-- [Code source](https://github.com/steamicc/micropython-steami-lib) : tous les pilotes
-- [Issues de refactoring](https://github.com/steamicc/micropython-steami-lib/issues?q=is%3Aissue+is%3Aclosed+label%3Arefactoring) : historique des conventions
+- La même page [en Arduino](../../arduino/reference/conventions.md).
+- [Pilotes bas niveau](./pilotes.md) : la liste des pilotes et leurs exemples.
