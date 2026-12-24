@@ -51,7 +51,7 @@ L'état passe à « Carte : connexion… », puis à « Carte : connectée ». L
 
 MicroPython est le programme qui permet à la carte de lire du Python. Une carte déjà à jour passe directement à l'étape 4. Sinon (carte neuve, programme Arduino, version plus ancienne), un encart propose d'installer MicroPython. Le numéro de version affiché peut être plus récent que celui de l'image.
 
-![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.81.0 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.81.0 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.webp)
+![Encadré d'installation au-dessus du code : « Cette carte ne semble pas avoir MicroPython. Installer MicroPython v0.82.4 pour essayer cet exemple. », la durée, l'avertissement sur l'effacement des fichiers de la carte, puis les boutons « Installer MicroPython v0.82.4 » et « Annuler »](/img/software/micropython/essayer-micropython-03-installer.webp)
 
 :::warning
 
@@ -73,7 +73,7 @@ Quand le programme tourne, l'écran de la carte montre « Bonjour » et la temp�
 
 Sur la page, l'état devient « Carte : programme en cours » et la **console** s'ouvre sous le code. Elle affiche ce que le programme écrit avec `print()` : la carte reconnue, puis la même température, chaque seconde.
 
-![Encadré pendant l'exécution : état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec des lignes « 26.4 °C » ; dessous, la ligne >>> « Possible une fois le programme arrêté »](/img/software/micropython/essayer-micropython-05-console.webp)
+![Encadré pendant l'exécution : état « Carte : programme en cours », message « Programme en cours. », le code, puis la console avec des lignes « 23.4 °C » ; dessous, la ligne >>> « Possible une fois le programme arrêté »](/img/software/micropython/essayer-micropython-05-console.webp)
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
