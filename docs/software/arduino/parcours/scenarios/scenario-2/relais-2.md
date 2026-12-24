@@ -30,7 +30,7 @@ Le second relais `STeaMi-R2` écoute 500 ms le code d'un octet d'un `STeaMi-R` (
 </Release>
 </ReleaseTabs>
 
-**Version simplifiée**, avec `SteamiRadio` : mêmes trames. La radio alterne d'elle-même écoute et annonce, environ 0,6 s par cycle, et le relais ne suit que `STeaMi-R1`, reconnu à son nom exact ; l'annonce s'arrête quand `STeaMi-R1` se tait depuis 3 s. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `E:0 mA` au lieu de `E:0.00 mA`.
+**Version simplifiée**, avec `SteamiRadio` : mêmes trames. La radio alterne d'elle-même écoute et annonce, de 0,2 à 0,7 s par cycle, et le relais ne suit que `STeaMi-R1`, reconnu à son nom exact ; l'annonce s'arrête quand `STeaMi-R1` se tait depuis 3 s. L'écran est celui de la photo ; le courant s'écrit en mA entiers, par exemple `E:0 mA` au lieu de `E:0.00 mA`.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/scenario-2-relay-2-radio/scenario-2-relay-2-radio.ino
 

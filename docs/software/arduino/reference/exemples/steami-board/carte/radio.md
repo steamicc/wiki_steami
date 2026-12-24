@@ -38,7 +38,7 @@ L'exemple demande la [pile radio Bluetooth](../../../../../preparer/pile-radio/i
 - `radio.devices(boards, SteamiRadio::MAX_DEVICES, "STeaMi")` range dans `boards` les noms qui commencent par `STeaMi`, entendus depuis 3 s.
 - `hasValue()` et `value()` lisent le compteur de chaque carte, `hasText()` et `text()` un texte ; `None` s'affiche quand l'annonce ne porte ni l'un ni l'autre. `heard()` et `rssi()` donnent la force du signal.
 
-La radio ne sait pas annoncer et écouter à la fois : elle alterne, environ 0,6 s par cycle, et un compteur peut arriver avec une seconde de retard. Ce changement se fait dans `radio.update()` : `loop()` l'appelle à chaque tour et attend avec `millis()`, pas avec `delay()`. Voir [Annonces et proximité](../../../../explorer/radio/annonces-radio.md#bluetooth-entre-cartes) pour toutes les méthodes et les limites.
+La radio ne sait pas annoncer et écouter à la fois : elle alterne, de 0,2 à 0,7 s par cycle, et un compteur peut arriver avec une seconde de retard. Ce changement se fait dans `radio.update()` : `loop()` l'appelle à chaque tour et attend avec `millis()`, pas avec `delay()`. Voir [Annonces et proximité](../../../../explorer/radio/annonces-radio.md#bluetooth-entre-cartes) pour toutes les méthodes et les limites.
 
 ## En MicroPython
 
