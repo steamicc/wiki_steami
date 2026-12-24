@@ -33,7 +33,6 @@ Un Pong à un joueur sur l'écran de la carte, avec le curseur comme manette : i
 - Le terrain est tout le disque de l'écran. La position du curseur, de 0 à 100 %, place la raquette entre les deux bords, à sa hauteur.
 - Sur le bord rond, la vitesse se retourne le long du rayon qui passe par la balle. Sur la raquette, la distance au milieu donne l'angle du départ, et la vitesse est multipliée par 1,08.
 - La balle avance de sa vitesse multipliée par le temps écoulé : elle va aussi vite quand le dessin prend plus de temps.
-- `tone(SPEAKER, 880, 30)` lance le son et rend la main : la balle ne s'arrête pas pendant la note.
 - Le croquis efface et redessine seulement ce qui bouge, puis `showRows(y, h)` n'envoie que ces lignes : c'est bien plus court qu'une image complète.
 
 :::tip[Sans Jacdac, il faudrait…]
