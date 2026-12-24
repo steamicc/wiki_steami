@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" width="800" height="376"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une carte sur la porte, une autre avec soi</title>
+  <desc id="desc">Vue de dessus. Porte fermée, l'aimant fixé à la porte est tout près de la carte du cadre, qui annonce 0 : la carte gardée avec soi affiche Fermée. Porte ouverte, l'aimant s'éloigne et la carte annonce 1 : la carte gardée affiche Ouverte et sonne.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="375" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une carte sur la porte, une autre avec soi</text>
+  <line x1="24.0" y1="186.0" x2="776.0" y2="186.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="98" text-anchor="start">Porte fermée</text>
+  <text class="detail" x="24" y="118" text-anchor="start">vue de dessus</text>
+  <rect x="150" y="114" width="40" height="18" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="330" y="114" width="60" height="18" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="322" y="86" width="46" height="20" rx="4"/>
+  <rect x="330" y="80" width="30" height="6" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="190" y="118" width="138" height="10" rx="0" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="306" y="105" width="12" height="12" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="24" y="236" text-anchor="start">Porte ouverte</text>
+  <text class="detail" x="24" y="256" text-anchor="start">vue de dessus</text>
+  <rect x="150" y="252" width="40" height="18" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="330" y="252" width="60" height="18" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="322" y="224" width="46" height="20" rx="4"/>
+  <rect x="330" y="218" width="30" height="6" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="rotate(36 190 261)">
+  <rect x="190" y="256" width="138" height="10" rx="0" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="310" y="243" width="12" height="12" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  </g>
+  <text class="detail" x="345" y="70" text-anchor="middle">carte</text>
+  <text class="detail" x="300" y="98" text-anchor="end">aimant</text>
+  <text class="detail" x="312" y="322" text-anchor="start">aimant éloigné</text>
+  <path class="fleche" d="M410 114 H580" marker-end="url(#fl)"/>
+  <text class="nom" x="495" y="104" text-anchor="middle">annonce 0</text>
+  <path class="fleche" d="M410 252 H580" marker-end="url(#fl)"/>
+  <text class="nom" x="495" y="242" text-anchor="middle">annonce 1</text>
+  <rect class="carte" x="610" y="64" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="670.0" cy="114.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="670.0" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#7ee787">Fermée</text>
+  <rect class="carte" x="610" y="204" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="670.0" cy="254.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="670.0" y="260" text-anchor="middle" font-size="16" font-weight="700" fill="#ff7b72">Ouverte</text>
+  <text class="titre" x="740" y="250" text-anchor="start" style="fill:#bc4c00">))</text>
+  <text class="nom" x="670" y="326" text-anchor="middle">La carte gardée avec soi sonne.</text>
+</svg>

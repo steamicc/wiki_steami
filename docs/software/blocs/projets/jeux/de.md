@@ -6,17 +6,32 @@ description: 'Secouer la carte lance le dé.'
 
 # Un dé à secouer
 
-Secouer la carte lance le dé : des faces défilent, de plus en plus lentement, puis la dernière reste.
+Remplacer un dé par la carte : une secousse le lance.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+1. Secouer la carte : des faces défilent, de plus en plus lentement.
+2. Attendre la dernière : c'est le résultat.
+3. Secouer de nouveau pour relancer.
 
 Dans le simulateur de Vittascience, monter le curseur **Accéléromètre · X** au maximum, puis le ramener à 0 : c'est une secousse.
 
+## À l'écran
+
 ![Écran rond de la carte : le titre Dé et les six points d'un dé](/img/software/blocs/projets/de.webp)
+
+La face du dé, avec ses points. Le nombre est aussi écrit dans la console.
+
+## Le programme
 
 <Blocs sample="projets/de" alt="Programme en blocs : au démarrage, dessiner la face 1 et écrire Secouer la carte ; définir dessiner avec face : effacer l'écran, afficher le titre Dé, si face est impair dessiner un cercle plein au centre, si face > 1 deux cercles dans deux coins opposés, si face > 3 deux cercles dans les deux autres coins, si face = 6 deux cercles sur les côtés, actualiser l'écran ; répéter indéfiniment : si la carte est secouée, compter avec i de 0 à 8, affecter à face un entier aléatoire entre 1 et 6, dessiner la face, attendre 30 fois i millisecondes, puis écrire la face dans la console ; attendre 20 millisecondes" />
 
-Quatre conditions suffisent pour dessiner les six faces. Le point du centre n'apparaît que pour un nombre **impair**. Deux coins s'ajoutent à partir de 2, les deux autres à partir de 4, et les deux côtés seulement pour 6.
+## Comprendre le programme
 
-L'attente vaut 30 × i millisecondes : elle grandit à chaque tour, et le dé semble ralentir.
+- **Comment dessiner six faces avec quatre conditions ?** Le point du centre apparaît si le nombre est **impair**. Deux coins s'ajoutent à partir de 2, les deux autres à partir de 4, et les deux côtés seulement pour 6.
+- **Pourquoi le dé ralentit-il ?** Entre deux faces, le programme attend 30 × `i` millisecondes. `i` augmente à chaque tour, donc l'attente aussi.
 
 **Défi** : truquer le dé pour que le 6 sorte plus souvent que les autres.
 

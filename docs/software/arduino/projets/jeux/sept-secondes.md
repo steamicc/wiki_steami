@@ -10,9 +10,26 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Sept secondes, pile
 
-Appuyer sur A, compter sept secondes dans sa tête, appuyer de nouveau. L'écran montre le temps réel et garde le meilleur écart.
+Compter sept secondes dans sa tête, sans montre. La carte mesure le temps réel et donne l'écart.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Le premier appui sur le bouton A démarre la mesure, le second l'arrête : ici, 6,3 secondes. La cible est à 7 secondes, l'écart est donc de 0,7 seconde](/img/diagrams/projet-sept-secondes.svg)](pathname:///img/diagrams/projet-sept-secondes.svg)
+
+1. Appuyer sur le **bouton A** : le temps démarre.
+2. Compter sept secondes dans sa tête, sans regarder l'heure.
+3. Appuyer de nouveau sur le **bouton A**.
+4. Lire le temps réel, puis recommencer pour améliorer son record.
+
+## À l'écran
 
 ![Écran rond de la carte : Trop court, 6.93 s en vert et le record](/img/software/micropython/projets/sept-secondes.webp)
+
+Pendant le jeu, « Compte... ». Ensuite, le temps réel et un commentaire : « Trop court », « Trop long » ou, très rarement, « Pile ! ». Le temps s'écrit en vert si l'écart est de moins de 0,3 seconde. En bas, le record : le plus petit écart obtenu.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/sept-secondes/sept-secondes.ino
 
@@ -20,7 +37,10 @@ Appuyer sur A, compter sept secondes dans sa tête, appuyer de nouveau. L'écran
 
 <EssayerExemple id="projets/sept-secondes" source="sample" />
 
-`millis()` compte les millisecondes depuis le démarrage. Une seule lecture ne dit rien, mais la différence entre deux donne une durée : `millis() - debut`. `abs()` retire le signe : une seconde trop tôt ou trop tard, l'écart est le même.
+## Comprendre le croquis
+
+- **Comment mesurer une durée ?** `millis()` donne le nombre de millisecondes écoulées depuis le démarrage. Le croquis la note au premier appui, dans `debut`, puis au second. La différence, `millis() - debut`, est la durée.
+- **À quoi sert `abs()` ?** À retirer le signe. Une seconde trop tôt donne −1, une seconde trop tard donne +1 : dans les deux cas, l'écart est de 1 seconde.
 
 **Défi** : afficher aussi l'écart moyen de tous les essais. Diminue-t-il avec l'entraînement ?
 

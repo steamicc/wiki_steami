@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Fabriquer une mauvaise réponse crédible</title>
+  <desc id="desc">Pour 6 fois 8, la bonne réponse est 48. La mauvaise est 48 plus ou moins 6, ou 48 plus ou moins 8 : 42, 54, 40 ou 56. Ce sont des résultats voisins dans les tables.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Fabriquer une mauvaise réponse crédible</text>
+  <rect class="carte" x="300" y="64" width="200" height="56" rx="12"/>
+  <text class="titre" x="400" y="99" text-anchor="middle">6 × 8 = 48</text>
+  <path class="fleche" d="M337 124 L112 168" marker-end="url(#fl)"/>
+  <rect class="gris" x="40" y="174" width="144" height="84" rx="10"/>
+  <text class="detail" x="112" y="196" text-anchor="middle">48 − 6</text>
+  <text class="titre" x="112" y="222" text-anchor="middle" style="fill:#cf222e">42</text>
+  <text class="detail" x="112" y="246" text-anchor="middle">c'est 6 × 7</text>
+  <path class="fleche" d="M379 124 L304 168" marker-end="url(#fl)"/>
+  <rect class="gris" x="232" y="174" width="144" height="84" rx="10"/>
+  <text class="detail" x="304" y="196" text-anchor="middle">48 + 6</text>
+  <text class="titre" x="304" y="222" text-anchor="middle" style="fill:#cf222e">54</text>
+  <text class="detail" x="304" y="246" text-anchor="middle">c'est 6 × 9</text>
+  <path class="fleche" d="M421 124 L496 168" marker-end="url(#fl)"/>
+  <rect class="gris" x="424" y="174" width="144" height="84" rx="10"/>
+  <text class="detail" x="496" y="196" text-anchor="middle">48 − 8</text>
+  <text class="titre" x="496" y="222" text-anchor="middle" style="fill:#cf222e">40</text>
+  <text class="detail" x="496" y="246" text-anchor="middle">c'est 5 × 8</text>
+  <path class="fleche" d="M463 124 L688 168" marker-end="url(#fl)"/>
+  <rect class="gris" x="616" y="174" width="144" height="84" rx="10"/>
+  <text class="detail" x="688" y="196" text-anchor="middle">48 + 8</text>
+  <text class="titre" x="688" y="222" text-anchor="middle" style="fill:#cf222e">56</text>
+  <text class="detail" x="688" y="246" text-anchor="middle">c'est 7 × 8</text>
+  <text class="nom" x="400" y="290" text-anchor="middle">Le programme choisit au hasard l'une de ces quatre erreurs.</text>
+</svg>

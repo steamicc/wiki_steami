@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 252" width="800" height="252"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Poser une question à la boule</title>
+  <desc id="desc">Un : poser la carte écran vers le bas et penser à sa question. Deux : retourner la carte, écran vers le haut. Trois : lire la réponse qui apparaît.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="251" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Poser une question à la boule</text>
+  <text class="nom" x="140" y="78" text-anchor="middle">1. Écran vers le bas</text>
+  <text class="detail" x="140" y="100" text-anchor="middle">penser à sa question</text>
+  <rect class="carte" x="80" y="160" width="120" height="16" rx="5"/>
+  <rect x="105" y="176" width="70" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="395" y="78" text-anchor="middle">2. Retourner la carte</text>
+  <text class="detail" x="395" y="100" text-anchor="middle">écran vers le haut</text>
+  <rect class="carte" x="335" y="160" width="120" height="16" rx="5"/>
+  <rect x="360" y="153" width="70" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M317 172 A80 56 0 0 1 473 172" marker-end="url(#fl)"/>
+  <text class="nom" x="650" y="78" text-anchor="middle">3. Lire la réponse</text>
+  <text class="detail" x="650" y="100" text-anchor="middle">elle apparaît sur l'écran</text>
+  <rect class="carte" x="584" y="122" width="132.0" height="110.00000000000001" rx="13.200000000000001"/>
+  <circle cx="650.0" cy="177.0" r="45.1" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="650.0" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Oui</text>
+  <line x1="275.0" y1="64.0" x2="275.0" y2="230.0" stroke="#d0d7de" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="530.0" y1="64.0" x2="530.0" y2="230.0" stroke="#d0d7de" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

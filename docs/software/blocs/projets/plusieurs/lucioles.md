@@ -8,17 +8,37 @@ description: 'Chaque carte se règle sur ses voisines, sans chef.'
 
 # Des lucioles qui s'accordent
 
-Chaque carte brille toutes les trois secondes, en partant d'un moment différent. Peu à peu, les cartes voisines s'accordent, comme certaines lucioles, sans chef et sans horloge commune.
+Voir des cartes se mettre à briller ensemble, sans chef. Certaines lucioles font de même, la nuit, dans la nature.
 
-**Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune. Sans carte, l'ouvrir dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+**Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
+
+Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+
+## Essayer
+
+[![Deux cartes brillent toutes les trois secondes, mais pas en même temps. À chaque éclat de sa voisine, chacune rapproche le sien de 30 % de l'écart. Au bout de quelques éclats, elles brillent presque ensemble](/img/diagrams/projet-lucioles.svg)](pathname:///img/diagrams/projet-lucioles.svg)
+
+1. Démarrer les cartes l'une après l'autre et les poser côte à côte. Chacune brille toutes les trois secondes, à son propre rythme.
+2. Regarder sans rien toucher : après quelques éclats, elles se rapprochent.
+3. Attendre qu'elles brillent presque en même temps.
+4. Redémarrer une carte : elle repart décalée, puis s'accorde de nouveau.
+
+## À l'écran
 
 ![Écran rond de la carte : une luciole au ventre jaune allumé et Voisines : 1](/img/software/blocs/ecrans/luciole.webp)
 
+Une luciole, dont le corps devient jaune quand elle brille ; la LED verte s'allume en même temps. En bas, « Voisines » donne le nombre de cartes entendues.
+
+## Le programme
+
 <Blocs sample="projets/lucioles" alt="Programme en blocs : au démarrage, démarrer l'écoute, mettre eclats et avant à 0 et avance au hasard entre 0 et 3000 ; répéter indéfiniment : faire la somme des valeurs annoncées par les voisines ; affecter à passe le temps écoulé plus avance ; si la somme a changé, ajouter à avance 0,3 fois l'écart avec la voisine ; si passe atteint 3000, ajouter 1 à eclats, l'annoncer et allumer la LED verte ; éteindre au bout de 400 millisecondes ; définir dessiner avec allumee et voisines" />
 
-Chaque carte annonce le nombre de fois où elle a brillé. Quand la **somme** de ces nombres change, une voisine vient de briller.
+## Comprendre le programme
 
-La carte avance ou recule alors un peu son propre éclat, de 30 % de l'écart, par le plus court chemin. L'accord n'est pas parfait, car une annonce met un court instant à arriver : dans le simulateur, il reste environ deux dixièmes de seconde.
+- **Comment une carte sait-elle que sa voisine brille ?** Chacune annonce par radio le nombre de fois où elle a brillé. Quand la **somme** de ces nombres change, une voisine vient de briller.
+- **Comment se rapprochent-elles ?** À chaque éclat d'une voisine, la carte avance ou recule un peu le sien, de 30 % de l'écart. Comme l'autre fait pareil, l'écart fond vite.
+- **Pourquoi pas 100 % d'un coup ?** Avec plusieurs voisines, la carte sauterait de l'une à l'autre à chaque éclat. De petites corrections tiennent compte de toutes.
+- **Pourquoi l'accord n'est-il pas parfait ?** Une annonce met un court instant à arriver. Dans le simulateur, il reste environ deux dixièmes de seconde d'écart.
 
 **Défi** : faire briller la LED en bleu tant que la carte n'entend aucune voisine.
 

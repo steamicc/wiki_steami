@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Qui bat qui ?</title>
+  <desc id="desc">La feuille, numéro 1, bat la pierre, numéro 0. Les ciseaux, numéro 2, battent la feuille. La pierre bat les ciseaux. Le reste de la division par 3 de mon choix moins celui de l'autre donne 0 pour une égalité, 1 si je gagne, 2 si je perds.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="299" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Qui bat qui ?</text>
+  <rect class="gris" x="108" y="82" width="124" height="56" rx="12"/>
+  <text class="nom" x="170" y="107" text-anchor="middle">Pierre</text>
+  <text class="detail" x="170" y="127" text-anchor="middle">numéro 0</text>
+  <rect class="gris" x="348" y="82" width="124" height="56" rx="12"/>
+  <text class="nom" x="410" y="107" text-anchor="middle">Feuille</text>
+  <text class="detail" x="410" y="127" text-anchor="middle">numéro 1</text>
+  <rect class="gris" x="228" y="222" width="124" height="56" rx="12"/>
+  <text class="nom" x="290" y="247" text-anchor="middle">Ciseaux</text>
+  <text class="detail" x="290" y="267" text-anchor="middle">numéro 2</text>
+  <path class="fleche" d="M344 110 H236" marker-end="url(#fl)"/>
+  <text class="detail" x="290" y="100" text-anchor="middle">bat</text>
+  <path class="fleche" d="M320 218 L388 142" marker-end="url(#fl)"/>
+  <text class="detail" x="368" y="192" text-anchor="start">bat</text>
+  <path class="fleche" d="M192 142 L260 218" marker-end="url(#fl)"/>
+  <text class="detail" x="212" y="192" text-anchor="end">bat</text>
+  <text class="nom" x="510" y="96" text-anchor="start">mon choix − choix de l'autre</text>
+  <text class="nom" x="530" y="164" text-anchor="start" style="fill:#9a6700">0</text>
+  <text class="nom" x="556" y="164" text-anchor="start" style="fill:#9a6700">égalité</text>
+  <text class="nom" x="530" y="192" text-anchor="start" style="fill:#1a7f37">1</text>
+  <text class="nom" x="556" y="192" text-anchor="start" style="fill:#1a7f37">gagné</text>
+  <text class="nom" x="530" y="220" text-anchor="start" style="fill:#cf222e">2</text>
+  <text class="nom" x="556" y="220" text-anchor="start" style="fill:#cf222e">perdu</text>
+  <text class="detail" x="510" y="118" text-anchor="start">puis le reste de la division par 3 :</text>
+  <text class="detail" x="510" y="264" text-anchor="start">Feuille contre pierre : 1 − 0 = 1, gagné.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 302" width="800" height="302"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le cercle montre quand respirer</title>
+  <desc id="desc">Le cercle grandit pendant qu'on inspire, garde sa taille pendant qu'on bloque sa respiration, puis rétrécit plus lentement pendant qu'on souffle.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="301" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le cercle montre quand respirer</text>
+  <rect x="60" y="70" width="220" height="170" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="280" y="70" width="120" height="170" rx="0" fill="#f6f8fa" stroke="none" stroke-width="1.5"/>
+  <rect x="400" y="70" width="340" height="170" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <circle cx="84.0" cy="150.0" r="12" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="131.0" cy="150.0" r="21" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="202.0" cy="150.0" r="34" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="340.0" cy="150.0" r="42" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="456.0" cy="150.0" r="40" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="540.0" cy="150.0" r="29" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="618.0" cy="150.0" r="20" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="694.0" cy="150.0" r="12" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="170.0" y="92" text-anchor="middle">Inspire</text>
+  <text class="detail" x="170.0" y="228" text-anchor="middle">le cercle grandit</text>
+  <text class="nom" x="340.0" y="92" text-anchor="middle">Bloque</text>
+  <text class="detail" x="340.0" y="228" text-anchor="middle">il attend</text>
+  <text class="nom" x="570.0" y="92" text-anchor="middle">Souffle</text>
+  <text class="detail" x="570.0" y="228" text-anchor="middle">le cercle rétrécit, plus lentement</text>
+  <path class="fleche" d="M60 262 H740" marker-end="url(#fl)"/>
+  <text class="detail" x="740" y="284" text-anchor="end">temps</text>
+</svg>

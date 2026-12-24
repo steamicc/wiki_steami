@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La patate passe d'une carte à l'autre</title>
+  <desc id="desc">La carte BC46 a la patate avec 12 secondes restantes. Le bouton A la passe à la carte 3F0A, avec 11 secondes, puis à la carte 91D7. Celle-ci l'a encore quand il reste 0 seconde : elle a perdu. Le message radio 7:BC46:12 dit : septième passe, patate chez BC46, encore 12 secondes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="305" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La patate passe d'une carte à l'autre</text>
+  <text class="nom" x="120" y="80" text-anchor="middle">BC46</text>
+  <rect class="carte" x="60" y="92" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="120.0" cy="142.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="120.0" cy="142.0" r="20" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="120" y="216" text-anchor="middle">a la patate, 12 s</text>
+  <text class="nom" x="400" y="80" text-anchor="middle">3F0A</text>
+  <rect class="carte" x="340" y="92" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="400.0" cy="142.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="400.0" cy="142.0" r="20" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="216" text-anchor="middle">la reçoit, 11 s</text>
+  <text class="nom" x="680" y="80" text-anchor="middle">91D7</text>
+  <rect class="carte" x="620" y="92" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="680.0" cy="142.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="680.0" cy="142.0" r="20" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="680" y="216" text-anchor="middle" style="fill:#cf222e">la garde : 0 s</text>
+  <path class="fleche" d="M188 142 H332" marker-end="url(#fl)"/>
+  <text class="nom" x="260" y="130" text-anchor="middle">bouton A</text>
+  <path class="fleche" d="M468 142 H612" marker-end="url(#fl)"/>
+  <text class="nom" x="540" y="130" text-anchor="middle">bouton A</text>
+  <text class="detail" x="540" y="164" text-anchor="middle">puis le temps passe</text>
+  <text class="titre" x="680" y="238" text-anchor="middle" style="fill:#cf222e">perdu !</text>
+  <text class="nom" x="24" y="262" text-anchor="start">Le message envoyé par radio : 7:BC46:12</text>
+  <text class="detail" x="24" y="284" text-anchor="start">7e passe, la patate chez BC46, encore 12 secondes</text>
+</svg>

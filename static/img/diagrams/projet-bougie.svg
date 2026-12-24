@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" width="800" height="322"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un claquement est bref, un souffle dure</title>
+  <desc id="desc">Le bruit mesuré à chaque image. Un claquement dépasse 75 dB pendant une image : la flamme reste allumée. Un souffle dépasse 75 dB pendant quatre images de suite : la flamme s'éteint.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="321" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un claquement est bref, un souffle dure</text>
+  <line x1="50.0" y1="220.0" x2="370.0" y2="220.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="64" y="198" width="27" height="22" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="101" y="190" width="27" height="30" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="138" y="94" width="27" height="126" rx="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="175" y="186" width="27" height="34" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="212" y="200" width="27" height="20" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="249" y="192" width="27" height="28" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="286" y="198" width="27" height="22" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="323" y="194" width="27" height="26" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="210" y="248" text-anchor="middle">Claquement : 1 image au-dessus</text>
+  <text class="nom" x="210" y="270" text-anchor="middle" style="fill:#57606a">la flamme reste allumée</text>
+  <line x1="430.0" y1="220.0" x2="750.0" y2="220.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="444" y="196" width="27" height="24" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="481" y="200" width="27" height="20" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="518" y="108" width="27" height="112" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="555" y="96" width="27" height="124" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="592" y="102" width="27" height="118" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="629" y="93" width="27" height="127" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="666" y="190" width="27" height="30" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <rect x="703" y="198" width="27" height="22" rx="3" fill="#d0d7de" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="590" y="248" text-anchor="middle">Souffle : 4 images de suite au-dessus</text>
+  <text class="nom" x="590" y="270" text-anchor="middle" style="fill:#bc4c00">la flamme s'éteint</text>
+  <line x1="40.0" y1="130.0" x2="370.0" y2="130.0" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="420.0" y1="130.0" x2="750.0" y2="130.0" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="detail" x="44" y="122" text-anchor="start" style="fill:#cf222e">75 dB</text>
+  <text class="detail" x="424" y="122" text-anchor="start" style="fill:#cf222e">75 dB</text>
+  <text class="detail" x="400" y="302" text-anchor="middle">Une barre : le bruit mesuré pendant une image.</text>
+</svg>

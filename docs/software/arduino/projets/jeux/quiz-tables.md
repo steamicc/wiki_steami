@@ -10,9 +10,26 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un quiz des tables de multiplication
 
-Dix multiplications, deux réponses : A choisit celle de gauche, B celle de droite. L'arc autour de l'écran montre le temps qui reste.
+Réviser les tables de multiplication en dix questions. Pour chacune, l'écran propose deux réponses.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![Pour 6 fois 8, la bonne réponse est 48. La mauvaise réponse est choisie au hasard parmi 48 − 6 = 42, 48 + 6 = 54, 48 − 8 = 40 et 48 + 8 = 56, qui sont tous des résultats voisins dans les tables](/img/diagrams/projet-quiz-tables.svg)](pathname:///img/diagrams/projet-quiz-tables.svg)
+
+1. Lire la multiplication en haut de l'écran.
+2. Choisir la réponse : **bouton A** pour celle de gauche, **bouton B** pour celle de droite. Il y a 8 secondes par question ; sans réponse, elle est perdue.
+3. L'écran dit si la réponse est juste, puis passe à la question suivante.
+4. Après dix questions, lire son score. Appuyer sur le **bouton A** pour rejouer.
+
+## À l'écran
 
 ![Écran rond de la carte : une multiplication, deux réponses notées A et B, et un arc jaune pour le temps](/img/software/micropython/projets/quiz-tables.webp)
+
+La multiplication, les deux réponses et, tout autour, un arc qui se vide : c'est le temps restant. À la fin, le score sur 10.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/projets/quiz-tables/quiz-tables.ino
 
@@ -20,7 +37,11 @@ Dix multiplications, deux réponses : A choisit celle de gauche, B celle de droi
 
 <EssayerExemple id="projets/quiz-tables" source="sample" />
 
-La mauvaise réponse n'est pas prise au hasard : c'est la bonne, plus ou moins l'un des deux nombres. Pour 6 × 8, elle peut valoir 42, le résultat de 6 × 7. Elle ressemble donc à une vraie erreur.
+## Comprendre le croquis
+
+- **Comment la mauvaise réponse est-elle choisie ?** C'est la bonne, plus ou moins l'un des deux nombres. Pour 6 × 8, elle peut valoir 42, c'est-à-dire 6 × 7.
+- **Pourquoi ne pas prendre un nombre au hasard ?** Avec 48 et 13, la réponse se devinerait sans calculer. Avec 48 et 42, il faut connaître la table.
+- **De quel côté est la bonne réponse ?** Le côté est tiré au sort à chaque question.
 
 **Défi** : ne réviser qu'une seule table, celle de 7 par exemple.
 

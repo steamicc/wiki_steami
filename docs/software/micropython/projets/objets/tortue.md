@@ -8,15 +8,35 @@ description: 'Avancer, tourner, recommencer : des figures en quelques lignes.'
 
 # Une tortue qui dessine
 
-Une tortue avance et tourne en laissant un trait, comme dans le langage Logo ou le module `turtle` de Python. A passe au dessin suivant : un carré, une étoile, une spirale, une rosace.
+Dessiner en donnant des ordres très simples, « avance » et « tourne », à une tortue qui laisse un trait derrière elle. C'est l'idée du langage Logo et du module `turtle` de Python.
+
+**Matériel** : la carte seule.
+
+## Essayer
+
+[![La tortue avance et trace un premier côté, tourne de 90 degrés sur place, puis avance encore. En répétant quatre fois avancer puis tourner, elle dessine un carré et revient à son point de départ](/img/diagrams/projet-tortue.svg)](pathname:///img/diagrams/projet-tortue.svg)
+
+1. Démarrer le programme et suivre le trait : la tortue dessine un carré.
+2. Appuyer sur le **bouton A** pour le dessin suivant : une étoile, une spirale, puis une rosace.
+3. Trouver le carré dans le programme et changer son angle de 90 en 80. Que devient le dessin ?
+
+## À l'écran
 
 ![Écran rond de la carte : une rosace de carrés rouges et bleus](/img/software/micropython/projets/tortue.webp)
+
+Le dessin, tracé trait après trait, et son nom en bas. La tortue elle-même ne se voit pas.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/projets/tortue/main.py
 
 ```
 
-La classe `Tortue` range ensemble une position, une direction et les ordres qui les changent. Chaque ordre part de là où le précédent s'est arrêté. Pour l'étoile, la tortue tourne de 144 degrés, cinq fois : 720 degrés, soit deux tours complets.
+## Comprendre le programme
+
+- **Que retient la tortue ?** Sa position et sa direction, rangées ensemble dans la classe `Tortue`. Chaque ordre part de là où le précédent s'est arrêté.
+- **Pourquoi 90 degrés pour un carré ?** Pour revenir dans sa direction de départ, la tortue doit faire un tour complet, 360 degrés. Avec quatre coins, cela fait 360 ÷ 4 = 90 degrés par coin.
+- **Et 144 degrés pour l'étoile ?** Une étoile à cinq branches demande **deux** tours complets : 720 ÷ 5 = 144 degrés.
 
 **Défi** : dessiner une maison, un carré surmonté d'un triangle.
 

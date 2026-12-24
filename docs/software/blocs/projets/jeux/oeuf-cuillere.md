@@ -6,15 +6,34 @@ description: "Avancer sans faire tomber l'œuf, la carte tenue à plat."
 
 # La course à l'œuf
 
-Tenir la carte à plat comme une cuillère, et marcher sans faire tomber l'œuf. Il roule du côté où la carte penche. A lance une partie.
+Marcher avec un œuf dans une cuillère, sans le faire tomber. La cuillère, c'est la carte ; l'œuf roule du côté où elle penche.
+
+**Matériel** : la carte, alimentée par sa batterie.
+
+## Essayer
+
+[![Pencher la carte à droite change la vitesse de l'œuf : il accélère vers la droite. Sa vitesse change sa position : il avance vers la droite. Le programme refait ces trois étapes à chaque image](/img/diagrams/projet-oeuf.svg)](pathname:///img/diagrams/projet-oeuf.svg)
+
+1. Tenir la carte à plat, écran vers le haut.
+2. Appuyer sur le **bouton A** : l'œuf part du centre.
+3. Marcher en gardant l'œuf dans le cercle. S'il roule à droite, pencher un peu la carte à gauche.
+4. Si l'œuf sort du cercle, c'est perdu : « Splash ! ».
+5. Appuyer de nouveau sur le **bouton A** et essayer de battre son record.
+
+## À l'écran
 
 ![Écran rond de la carte : un œuf blanc au jaune visible, dans un grand cercle](/img/software/blocs/ecrans/oeuf.webp)
 
+L'œuf dans son cercle et, en bas, le temps tenu en secondes. Avant une partie, l'écran rappelle le record.
+
+## Le programme
+
 <Blocs sample="projets/oeuf-cuillere" alt="Programme en blocs : au démarrage, affecter à record la valeur 0 ; répéter indéfiniment : afficher l'accueil, attendre un appui sur A, mettre x, y, vx et vy à 0 ; tant que l'œuf est dans le cercle, ajouter à vx et vy l'inclinaison multipliée par 2, les multiplier par 0,97, ajouter vx à x et vy à y, dessiner ; ensuite garder le meilleur temps, jouer un son grave et afficher Splash ! avec le temps ; définir dessiner avec x, y et temps ; définir accueil avec record" />
 
-À chaque image, l'inclinaison change la **vitesse** (`vx`, `vy`), et la vitesse change la **position** (`x`, `y`). L'œuf continue donc de rouler un peu quand la carte redevient plate.
+## Comprendre le programme
 
-Multiplier la vitesse par 0,97 joue le rôle du frottement : l'œuf perd 3 % de sa vitesse à chaque image.
+- **Pourquoi l'œuf ne s'arrête-t-il pas tout de suite ?** Pencher la carte ne change pas directement sa place (`x`, `y`), mais sa **vitesse** (`vx`, `vy`). Quand la carte redevient plate, l'œuf garde son élan.
+- **Pourquoi multiplier la vitesse par 0,97 ?** Pour imiter le frottement : à chaque image, l'œuf perd 3 % de sa vitesse. Sans cela, il ne ralentirait jamais.
 
 **Défi** : rendre l'œuf de plus en plus vif pendant la partie.
 
