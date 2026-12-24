@@ -20,6 +20,8 @@ L'option **GPG verification** de GitHub Codespaces est activée sur le compte. S
 
 Le Codespace est probablement ouvert sur le modèle `steamicc/arduino-steami-starter` au lieu de **son propre** dépôt. Créer son dépôt avec **Use this template → Create a new repository** (voir [l'étape 1](./creer.md#créer-son-dépôt)), puis ouvrir un Codespace sur ce dépôt.
 
+Si `git` écrit « rejected » ou « fetch first », le dépôt sur GitHub contient des changements que le Codespace n'a pas : lancer `git pull`, puis relancer `steami-sauver`. Dans tous les cas, le travail reste enregistré dans le Codespace.
+
 ## La carte n'est pas proposée dans la fenêtre de Chrome
 
 Vérifier le câble (beaucoup de câbles ne transportent que la charge) et que la carte est bien branchée. Si le problème persiste, utiliser la méthode du lecteur.

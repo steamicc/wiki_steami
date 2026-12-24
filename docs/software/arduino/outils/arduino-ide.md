@@ -97,7 +97,7 @@ Le port série passe par le microcontrôleur d'interface (DAPLink), qui le relie
 
 - Vérifier que le disque **STEAMI** apparaît dans l'explorateur de fichiers. S'il n'apparaît pas, changer de câble : beaucoup de câbles ne transportent que la charge.
 - Sous Linux, le disque doit être monté (l'ouvrir une fois dans le gestionnaire de fichiers suffit en général).
-- En dernier recours, passer par un glisser-déposer manuel : **Croquis → Exporter les binaires compilés**, puis copier le fichier `.bin` produit dans le dossier du croquis sur le disque **STEAMI**.
+- En dernier recours, passer par un glisser-déposer manuel : **Croquis → Exporter les binaires compilés**, puis copier sur le disque **STEAMI** le fichier `.bin` produit dans le sous-dossier `build` du croquis.
 
 ### Le moniteur série n'affiche rien
 
