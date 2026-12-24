@@ -76,13 +76,13 @@ Pour qu'un programme reste sur la carte et démarre seul à chaque mise sous ten
 
 Quelques exemples modifient la carte de façon durable, par exemple en écrivant dans sa zone de configuration (voir [Exemples qui modifient la carte](../reference/exemples/index.md#exemples-qui-modifient-la-carte)). Pour eux, le clic ouvre d'abord un encart qui dit ce qui sera modifié. Le programme n'est lancé qu'après **Lancer quand même**. **Annuler** l'abandonne sans rien envoyer à la carte.
 
-![Encadré avec encart de confirmation au-dessus du code (ici sur un programme d'essai) : « Ce programme modifie la carte de façon durable. », ce qui sera modifié, puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.webp)
+![Encadré avec encart de confirmation au-dessus du code : « Ce programme modifie la carte de façon durable. », « Ajoute dix lignes au fichier /flash/mesures.csv », puis les boutons « Lancer quand même » et « Annuler »](/img/software/micropython/essayer-micropython-07-confirmation.webp)
 
 ## Quand le programme s'arrête sur une erreur
 
 Une erreur Python arrête le programme. Le message « Le programme s'est arrêté sur une erreur : lire le message dans la console. » s'affiche, et la console montre le message d'erreur (_traceback_) en rouge, sous les lignes écrites par le programme avant l'erreur.
 
-![Encadré d'un programme d'essai qui lit valeurs[10] dans une liste de trois éléments : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge de « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range »](/img/software/micropython/essayer-micropython-08-erreur.webp)
+![Encadré d'un programme d'essai qui lit valeurs[10] dans une liste de trois éléments : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge de « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range » ; dessous, la ligne >>>](/img/software/micropython/essayer-micropython-08-erreur.webp)
 
 La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où l'erreur s'est produite.
 

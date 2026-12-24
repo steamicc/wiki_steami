@@ -61,7 +61,7 @@ Quand « Programme téléversé. » apparaît, l'écran de la carte montre « Bo
 
 Sur la page, l'état devient « Carte : programme en cours » et la **console** s'ouvre sous le code. Elle affiche ce que le programme écrit : la même température, chaque seconde.
 
-![Encadré du croquis après le téléversement : état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », le code, puis la console avec une température par ligne, 26.31, 26.38, 26.40 et 26.42](/img/software/arduino/essayer-exemple-04-console.webp)
+![Encadré du croquis après le téléversement : état « Carte : programme en cours », voyant « Réception série : données reçues », message « Programme téléversé. », le code, puis la console : une ligne qui nomme la carte V1c, et une température par ligne, 23.40, 23.39, 23.40 et 23.40](/img/software/arduino/essayer-exemple-04-console.webp)
 
 La console défile toute seule pour montrer les dernières lignes. Pour relire les précédentes, il suffit de la faire remonter : elle reste alors en place, et reprend le défilement une fois redescendue tout en bas.
 
