@@ -11,12 +11,13 @@ test('EssayerMicroPython/index.js utilise la session du module', () => {
   assert.doesNotMatch(source, /creerSession\(/);
 });
 
-test('EssayerMicroPython/index.js : lien « Ouvrir dans STeaMi Python » dans les deux rendus', () => {
+test('EssayerMicroPython/index.js : liens « Ouvrir dans … » dans les deux rendus', () => {
   const source = readFileSync(new URL('./index.js', import.meta.url), 'utf8');
-  assert.match(source, /Ouvrir dans STeaMi Python/);
+  // Le nom lu par un lecteur d'écran est complet, hors de la phrase.
+  assert.match(source, /aria-label=\{`Ouvrir dans \$\{nom\} \(nouvel onglet\)`\}/);
   assert.match(source, /lienEditeur\(/);
   // Barre de commandes (WebUSB) et rendu de secours (sans WebUSB, rendu serveur).
-  assert.equal((source.match(/<OuvrirEditeur /g) || []).length, 2);
+  assert.equal((source.match(/<OuvrirDans /g) || []).length, 2);
   // L'exemple et le projet traversent tous les étages : un oubli ne se voit que dans Chrome.
   for (const nom of ['exemple', 'projet']) {
     assert.match(source, new RegExp(`function Controles\\(\\{[^}]*\\b${nom},`), nom);

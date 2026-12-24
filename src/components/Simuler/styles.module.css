@@ -46,3 +46,9 @@
     height: calc(570px + max(0px, var(--capteurs) * 60px - 5px));
   }
 }
+
+.lecture {
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+}

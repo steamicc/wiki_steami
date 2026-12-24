@@ -85,7 +85,8 @@ function Telechargement({ id, source, href, confirmation }) {
   );
 }
 
-// État de la carte : pastille de couleur et libellé, jamais la couleur seule.
+// État de la carte : pastille de couleur et libellé, jamais la couleur seule. Les blocs de
+// programme ne le montrent pas quand la carte est déconnectée : c'est le cas ordinaire.
 // Pas de région aria-live : chaque exemple de la page l'affiche, une
 // annonce serait répétée autant de fois. Les annonces passent par les
 // messages de l'exemple cliqué. libelle : remplace celui du statut (le
@@ -348,7 +349,7 @@ function Controles({ id, source, href, confirmation, children }) {
           {children && montrerConsole && <AccesConsole consoleRef={consoleRef} />}
         </div>
         <div className={styles.indicateurs}>
-          <EtatCarte statut={statutEtat} />
+          {statutEtat !== 'deconnectee' && <EtatCarte statut={statutEtat} />}
           {voyantVisible(etat, id) && <VoyantSerie activite={etat.activite} />}
         </div>
       </div>

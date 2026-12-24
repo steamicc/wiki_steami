@@ -127,7 +127,7 @@ Treize programmes courts, une notion chacun. Ils se servent de l'écran, des bou
 
 ## Comment s'en servir
 
-1. **Ouvrir** le programme avec le bouton **Ouvrir dans Vittascience**, au-dessus du dessin des blocs. Le [simulateur](../../outils/simulateur.md) le lance sans carte ; avec une carte, cliquer sur **Téléverser**.
+1. **Ouvrir** le programme avec le lien **Ouvrir dans Vittascience**, au-dessus du dessin des blocs. Le [simulateur](../../outils/simulateur.md) le lance sans carte ; avec une carte, cliquer sur **Téléverser**.
 2. **Changer** une valeur (un nombre, une couleur, un texte) et relancer, pour voir ce qu'elle fait.
 3. **Relever le défi**. Une solution est repliée juste en dessous : l'ouvrir seulement après avoir cherché.
 

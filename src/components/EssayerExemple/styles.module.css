@@ -67,6 +67,23 @@
   gap: 0.5rem;
 }
 
+/* Au-dessus d'un programme (barre, pile radio, questions) : des boutons bas, la barre reste
+   collée en haut de la page. */
+.barreCommandes :is(.bouton, .boutonSecondaire, .accesConsole),
+:is(.controles, .boutons, .encart) :is(.bouton, .boutonSecondaire) {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Assez hauts pour le doigt. */
+@media (pointer: coarse) {
+  .barreCommandes :is(.bouton, .boutonSecondaire, .accesConsole),
+  :is(.controles, .boutons, .encart) :is(.bouton, .boutonSecondaire) {
+    padding: 0.45rem 0.85rem;
+  }
+}
+
 /* Même forme que .bouton, sans fond : action secondaire. Texte à la couleur
    du thème, lisible en clair comme en sombre. */
 .boutonSecondaire {

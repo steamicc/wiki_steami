@@ -93,7 +93,7 @@ lien: '/docs/software/blocs/outils/fonctionnement',
 
 1. Ouvrir [vittascience.steami.cc](https://vittascience.steami.cc/steami/) avec **Chrome** ou **Edge** sur un ordinateur ([avec un autre navigateur](../demarrer/premier-essai.md#sans-chrome-ni-edge), le simulateur marche, mais la page ne parle pas à la carte).
 2. Suivre le [Premier essai pas à pas](../demarrer/premier-essai.md).
-3. Ouvrir un programme du wiki avec son bouton **Ouvrir dans Vittascience**, et le modifier.
+3. Ouvrir un programme du wiki avec son lien **Ouvrir dans Vittascience**, et le modifier.
 
 ## Écrire le programme
 

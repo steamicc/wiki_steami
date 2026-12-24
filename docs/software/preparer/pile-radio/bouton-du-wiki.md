@@ -8,7 +8,7 @@ description: Vérifier la pile radio Bluetooth de la carte STeaMi et l'installer
 
 Au-dessus du code de chaque [exemple BLE Arduino](/docs/software/arduino/reference/exemples/ble), le bouton **Vérifier la pile radio** lit la pile installée sur la carte et, si besoin, installe la pile BLE HCI Layer 1.20.0, sans autre outil que le navigateur. Il apparaît sous la barre de commandes du bouton **Essayer sur la carte** (complété par **Déconnecter** une fois la carte connectée), dans un navigateur compatible WebUSB (Chrome ou Edge). Si la carte n'est pas encore connectée, le bouton la connecte à la volée après la première confirmation.
 
-![Encadré d'un exemple BLE, carte déconnectée : bouton orange « Essayer sur la carte », état « Carte : déconnectée » et bouton « Vérifier la pile radio » au-dessus du code](/img/software/pile-radio-wiki-01-bouton.webp)
+![Encadré d'un exemple BLE, carte déconnectée : bouton jaune « Essayer sur la carte » et bouton « Vérifier la pile radio » au-dessus du code](/img/software/pile-radio-wiki-01-bouton.webp)
 
 1. Cliquer sur **Vérifier la pile radio**. Une première question prévient que la vérification remplace le programme de la carte par un programme de lecture, et qu'elle efface toute la mémoire du programme : MicroPython et ses fichiers compris. La pile radio, elle, n'est pas touchée. Cliquer sur **Continuer**, ou sur **Annuler** pour ne rien changer.
 

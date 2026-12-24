@@ -8,9 +8,9 @@ description: "Un exemple et ses modules d'aide, sans rien oublier."
 
 # Lancer un exemple du wiki
 
-Le bouton **Ouvrir dans Vittascience** est au-dessus des programmes du wiki :
+Au-dessus des programmes du wiki, après « Ouvrir dans », se trouve le lien **Vittascience** :
 
-![Au-dessus d'un programme du wiki, les boutons Essayer sur la carte, Ouvrir dans STeaMi Python et Ouvrir dans Vittascience, puis l'état de la carte](/img/software/vittascience/bouton-wiki.webp)
+![Au-dessus d'un programme du wiki, le bouton Essayer sur la carte et, à droite, les liens Ouvrir dans STeaMi Python et Vittascience](/img/software/vittascience/bouton-wiki.webp)
 
 Il ouvre le programme dans un nouvel onglet, en blocs et en texte. Cliquer sur **Mode code** pour ne garder que le texte :
 

@@ -122,6 +122,13 @@ function Cadre({ id, code, fichiers, simulation, haut }) {
   );
 }
 
+// Un dessin, pas le caractère ▶ : les téléphones en font un emoji.
+const Lecture = () => (
+  <svg className={styles.lecture} viewBox="0 0 10 10" aria-hidden="true">
+    <path d="M1 0.5 9.5 5 1 9.5z" fill="currentColor" />
+  </svg>
+);
+
 function Message({ etat, reessayer }) {
   if (etat.phase === 'preparation') return <p>Préparation du simulateur…</p>;
   switch (etat.probleme) {
@@ -225,7 +232,14 @@ export default function useSimuler({
         disabled={occupee && !ouverte}
         onClick={surClic}
       >
-        {ouverte ? 'Fermer' : 'Simuler'}
+        {ouverte ? (
+          'Fermer'
+        ) : (
+          <>
+            <Lecture />
+            Simuler
+          </>
+        )}
       </button>
     ),
     panneau: (

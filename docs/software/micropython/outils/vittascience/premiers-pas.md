@@ -35,7 +35,7 @@ for i in range(5):
 print("Fini")
 ```
 
-1. Cliquer sur **Ouvrir dans Vittascience**, au-dessus du programme. Le site montre les blocs et le texte côte à côte.
+1. Au-dessus du programme, après « Ouvrir dans », cliquer sur **Vittascience**. Le site montre les blocs et le texte côte à côte.
 2. Cliquer sur **Mode code**, `</>` en haut à droite, pour garder le texte seul.
 3. Cliquer sur **Démarrer le simulateur**, le triangle en haut à droite. Les lignes s'affichent une à une dans la console, sous le programme :
 
