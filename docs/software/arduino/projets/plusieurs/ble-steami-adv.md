@@ -11,17 +11,19 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Réseau de cartes qui partagent leur distance
 
-Ce projet existe en deux versions, à lire dans cet ordre. La **version simplifiée** utilise la classe `SteamiRadio`, qui écrit les trames elle-même (voir [Annonces et proximité](/docs/software/arduino/explorer/radio/annonces-radio)). La **version complète** écrit tout avec STM32duinoBLE.
+Lire sur une carte la distance mesurée par les autres, sans aucun fil.
 
-Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des 4 cartes entendues le plus récemment. Elle alterne une écoute de 200 à 711 ms, 250 ms de pause, 200 ms d'annonce non connectable et 200 ms de pause. La durée de chaque écoute est tirée au hasard : sans cela, deux cartes démarrées ensemble annonceraient en même temps et pourraient ne jamais s'entendre. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste), et vaut −1 quand le capteur ne voit rien.
+**Matériel** : au moins deux cartes, avec la [pile radio](/docs/software/preparer/pile-radio) et le même programme sur chacune.
 
-**Matériel** : deux cartes ou plus, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio). Le mode ÉMETTRE de la démo à menus, [Le tour de la carte en un programme](/docs/software/arduino/projets/objets/demo), parle le même format.
+## Essayer
 
-**Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. Le moniteur série suit les phases (`Tâche BLE : scan en cours...`, `Tâche BLE : annonce en cours...`) et les distances reçues (`Reçu de STeaMi-… : … mm`).
+[![Trois cartes. Chacune mesure sa propre distance, l'annonce par radio, et affiche aussi celles des deux autres](/img/diagrams/projet-reseau-distances.svg)](pathname:///img/diagrams/projet-reseau-distances.svg)
 
-**En MicroPython** : [Réseau de cartes qui partagent leur distance](/docs/software/micropython/projets/plusieurs/ble-steami-adv).
+1. Démarrer les cartes à quelques mètres les unes des autres.
+2. Passer la main au-dessus d'une carte : sa distance change sur son écran.
+3. Regarder l'écran des autres : la même distance arrive peu après.
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -31,7 +33,13 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 </Release>
 </ReleaseTabs>
 
-**Version simplifiée**, avec `SteamiRadio` : même trame, donc les cartes des deux versions se voient. La radio alterne d'elle-même annonce et écoute, de 0,2 à 0,7 s par cycle, et le moniteur série n'écrit plus les phases. L'écran a la même forme que sur la photo ; il montre les 4 cartes au signal le plus fort, et le nom `STeaMi-XXXX` vient de l'identifiant de la puce, qui ne change pas d'un démarrage à l'autre.
+Le nom de la carte en haut, `STeaMi-` et quatre caractères. En dessous, `Moi :` suivi de sa distance en millimètres, puis celles des autres cartes, quatre au plus.
+
+## Le croquis
+
+Le même projet existe en deux croquis. Leurs cartes se comprennent entre elles.
+
+**Version simplifiée**, à lire en premier. La classe `SteamiRadio` s'occupe de la radio.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv-radio/ble-steami-adv-radio.ino
 
@@ -39,12 +47,22 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 
 <EssayerExemple id="activites/ble-steami-adv-radio" source="sample" />
 
-**Version complète**, avec STM32duinoBLE :
+**Version complète**, écrite avec la bibliothèque STM32duinoBLE. Elle montre comment l'annonce est fabriquée.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-steami-adv/ble-steami-adv.ino
 
 ```
 
 <EssayerExemple id="activites/ble-steami-adv" source="sample" />
+
+## Comprendre le croquis
+
+- **Les cartes se connectent-elles entre elles ?** Non. Chacune envoie de petites **annonces** Bluetooth que toutes les autres peuvent entendre, comme une personne qui parle à voix haute dans une pièce.
+- **Que contient une annonce ?** Le nom de la carte et sa distance en millimètres, sur 2 octets. La valeur −1 veut dire que le capteur ne voit rien.
+- **Pourquoi un peu de retard ?** La radio ne peut pas parler et écouter en même temps : elle alterne.
+- **Pourquoi une durée d'écoute tirée au hasard ?** Deux cartes démarrées ensemble parleraient et écouteraient toujours au même moment, et ne s'entendraient jamais.
+- **Et avec d'autres programmes ?** Le mode ÉMETTRE du projet [Le tour de la carte en un programme](/docs/software/arduino/projets/objets/demo) envoie les mêmes annonces.
+
+**En MicroPython** : [Réseau de cartes qui partagent leur distance](/docs/software/micropython/projets/plusieurs/ble-steami-adv).
 
 **Pour comprendre** : [Mesurer la distance](/docs/software/arduino/explorer/distance/mesurer) et [Annonces et proximité](/docs/software/arduino/explorer/radio/annonces-radio).

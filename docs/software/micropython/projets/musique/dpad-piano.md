@@ -8,17 +8,36 @@ description: "Une note par direction, jouée tant qu'elle est tenue."
 
 # Le piano au D-PAD
 
-Un petit piano de quatre notes : haut joue do, droite ré, bas mi et gauche fa, tant que le bouton est tenu. Un deuxième bouton enfoncé en même temps monte d'une octave. MENU arrête le programme.
+Jouer du piano sur la croix, avec quatre notes et deux octaves.
 
-**Ce qu'on observe** : la console écrit `Piano du D-PAD`, puis la note de chaque bouton et le mode d'emploi. Tant qu'un bouton reste enfoncé, le buzzer joue sa note sans s'arrêter : do (C4, 262 Hz), ré (D4, 294 Hz), mi (E4, 330 Hz) ou fa (F4, 349 Hz). La console écrit chaque nouvelle note, par exemple `Note : UP - 262 Hz (octave basse)`. Le son s'arrête au relâchement. Avec deux boutons ou plus enfoncés ensemble, le buzzer joue la note d'un seul d'entre eux, une octave plus haut (fréquence doublée, à 1 Hz près) : celle de haut si haut est enfoncé, sinon de droite, puis de bas et de gauche. Par exemple, haut et gauche ensemble donnent `Note : UP - 523 Hz (octave haute)`, et droite et bas `Note : RIGHT - 587 Hz (octave haute)`. Un appui sur MENU fait écrire `Bouton MENU appuyé, arrêt du piano.` et arrête le programme. **Arrêter** fait écrire `Piano arrêté.` Dans les deux cas, le buzzer se tait. Si le D-PAD ne répond pas, la console écrit `D-PAD absent :` suivi de la raison, et le programme s'arrête.
+**Matériel** : la carte seule.
+
+## Jouer
+
+[![Les quatre notes de la croix : haut do, droite ré, bas mi, gauche fa](/img/diagrams/projet-piano.svg)](pathname:///img/diagrams/projet-piano.svg)
+
+1. Garder une direction de la croix appuyée : la note dure tant que le bouton est tenu.
+2. Appuyer sur une deuxième direction en même temps : la note monte d'une octave.
+3. Jouer do, ré, mi, fa, puis fa, mi, ré, do.
+4. Appuyer sur le **bouton MENU** pour arrêter.
+
+## Dans la console
+
+La note en cours, par exemple `Note : UP - 262 Hz (octave basse)`.
+
+## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/mcp23009e/dpad-piano/main.py
 
 ```
 
-**Dossier** : <LienSample id="mcp23009e/dpad-piano" />.
+## Comprendre le programme
 
-**Comment ça marche** : `Buttons` lit à la fois le D-PAD et le bouton MENU : `boutons.is_pressed("MENU")` dit si MENU est appuyé. Toutes les 20 ms, le programme lit d'abord MENU, puis la liste des flèches enfoncées, `boutons_appuyes()`, dans l'ordre du tuple `NOMS` : haut, droite, bas, gauche. `choisir_frequence()` prend le premier bouton de la liste, dans `NOTES_GRAVES` s'il est seul, dans `NOTES_AIGUES` sinon. `tone(fréquence)` sans durée lance un son qui dure jusqu'à `no_tone()`. Le programme ne relance le son et n'écrit une ligne que quand la note ou l'octave change, et appelle `no_tone()` quand plus aucun bouton n'est enfoncé. Après un appui sur MENU, il attend le relâchement du bouton (`attendre_relachement_menu()`) avant de sortir. Le bloc `finally` coupe le buzzer à la sortie, quelle qu'en soit la raison.
+- **Pourquoi une seule note à la fois ?** Le buzzer ne peut jouer qu'une fréquence. Avec deux directions tenues, le programme garde la première dans l'ordre haut, droite, bas, gauche.
+- **Comment monter d'une octave ?** En doublant la fréquence : le do passe de 262 à 523 hertz.
+- **Comment la note dure-t-elle aussi longtemps que l'appui ?** `tone()` sans durée lance un son qui ne s'arrête pas tout seul. Le programme le coupe quand le bouton est relâché.
+
+**Dossier** : <LienSample id="mcp23009e/dpad-piano" />.
 
 **En Arduino** : [Le piano au D-PAD](/docs/software/arduino/projets/musique/dpad-piano).
 

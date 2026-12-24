@@ -8,15 +8,39 @@ description: 'Quatre airs, un par flèche.'
 
 # Un lecteur de musique
 
-Chaque flèche de la croix joue un air : Au clair de la lune en haut, Frère Jacques à droite, l'Ode à la joie en bas, Korobeïniki à gauche.
+Choisir un air connu avec la croix et l'écouter sur le buzzer.
+
+**Matériel** : la carte seule.
+
+## Écouter
+
+[![Une mélodie est une suite de notes. Chaque note a une fréquence, qui fait sa hauteur, et une durée. Un court silence sépare les notes](/img/diagrams/projet-notes.svg)](pathname:///img/diagrams/projet-notes.svg)
+
+1. Appuyer sur une direction de la croix :
+
+   | Direction | Air                 |
+   | --------- | ------------------- |
+   | haut      | Au clair de la lune |
+   | droite    | Frère Jacques       |
+   | bas       | L'Ode à la joie     |
+   | gauche    | Korobeïniki         |
+
+2. Écouter jusqu'au bout, puis choisir le suivant.
+
+## À l'écran
 
 ![Écran rond de la carte : Musique, Choisir, avec la croix](/img/software/blocs/ecrans/musique.webp)
 
+L'invitation à choisir, puis le titre de l'air pendant qu'il joue.
+
+## Le programme
+
 <Blocs sample="mcp23009e/music-player" alt="Programme en blocs : répéter indéfiniment : afficher l'accueil, attendre un appui, puis selon la flèche appeler jouer avec un titre, une liste de notes et une liste de durées ; définir jouer avec titre, notes et durees : écrire le titre, puis pour chaque rang jouer la note pendant sa durée et attendre 1,3 fois cette durée ; définir accueil" />
 
-Un air est fait de deux listes de même longueur : les **notes**, en hertz, et leurs **durées**, en millisecondes. La boucle compte les rangs et lit les deux listes au même rang.
+## Comprendre le programme
 
-La pause dure 1,3 fois la note : un court silence sépare ainsi deux notes identiques.
+- **Comment un air est-il écrit ?** Avec deux listes de même longueur : les **notes**, en hertz, et leurs **durées**, en millisecondes. La première note va avec la première durée, et ainsi de suite.
+- **Pourquoi attendre plus longtemps que la note ?** Le programme attend 1,3 fois sa durée. Ce petit silence sépare deux notes identiques, qui sinon n'en feraient qu'une.
 
 **Défi** : jouer les airs une octave plus haut.
 

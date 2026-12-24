@@ -7,26 +7,27 @@ description: 'Trouver sa position à partir de trois balises.'
 import EssayerExemple from '@site/src/components/EssayerExemple';
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
-<!-- cspell:ignore activites projets -->
+<!-- cspell:ignore activite activites projets -->
 
 # Positionnement par trilatération
 
-Une carte trouve sa position dans la salle, d'après la force du signal de trois balises. Il faut trois cartes balises fixes et une carte mobile, toutes avec le même croquis. UP et DOWN parcourent le menu, RIGHT valide :
+Faire trouver à une carte sa position dans une salle, un peu comme un GPS, avec trois cartes à la place des satellites.
 
-- BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ; LEFT revient au menu ;
-- MOBILE : la carte écoute les trois balises, moyenne leur RSSI (8 mesures), le convertit en distance, calcule sa position et la dessine sur un plan ; LEFT revient au menu.
+**Matériel** : quatre cartes, avec la [pile radio](/docs/software/preparer/pile-radio) et le même programme sur chacune, et un mètre ruban. Trois cartes restent fixes, les **balises** ; la quatrième est **mobile**.
 
-La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (10 × n)), où RSSI_ref est le RSSI mesuré à 1 m et n un exposant tiré des RSSI à 1 m et à 2 m. Les valeurs de l'en-tête du croquis, et les positions des balises (M1 en (0, 0), M2 en (420, 0) et M3 en (330, 278), en cm), viennent de la salle où l'exemple a été écrit : les mesurer de nouveau avec la carte mobile elle-même, qui écrit chaque seconde le RSSI moyen de chaque balise sur le moniteur série. Un autre récepteur, comme un téléphone, ne donne pas le même RSSI.
+## Essayer
 
-**Matériel** : quatre cartes, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio), et un mètre pour placer les balises. Les balises peuvent aussi venir d'autres activités ou de cartes en MicroPython.
+[![Chaque distance à une balise dessine un cercle. La carte est là où les trois cercles se croisent](/img/diagrams/projet-trilateration.svg)](pathname:///img/diagrams/projet-trilateration.svg)
 
-**Ce qu'on observe** : la carte mobile affiche les balises en carrés, sa position en point et les distances en bas de l'écran.
+1. Sur trois cartes, choisir **BALISE** avec le **haut** ou le **bas** de la croix, valider avec la **droite**, puis choisir un nom différent : `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`.
+2. Poser les balises en triangle dans la salle et mesurer leurs positions en centimètres.
+3. Écrire ces positions en haut du croquis, à la place de celles de l'exemple.
+4. Sur la carte mobile, choisir **MOBILE**. L'étalonner : la placer à 1 mètre, puis à 2 mètres de chaque balise, et lire la force du signal dans la console. La fiche d'activité explique comment en tirer les deux nombres à écrire dans le croquis pour chaque balise.
+5. Relancer la carte mobile avec ces nombres : sa position s'affiche. Se déplacer lentement.
 
-**Fiche d'activité** : la fiche pour la classe (objectifs, mise en place de la salle, étalonnage, déroulé de 2 h, notions mathématiques) est le fichier `fiche-activite.md` du [dossier du croquis](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-trilateration).
+Les nombres fournis viennent d'une autre salle : sans les étapes 3 et 4, la position est fausse. La fiche d'activité, en bas de la page, détaille ces deux étapes.
 
-**En MicroPython** : [Positionnement par trilatération](/docs/software/micropython/projets/plusieurs/ble-trilateration).
-
-**À l'écran**, quelques secondes après le lancement, carte seule :
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -36,10 +37,27 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 </Release>
 </ReleaseTabs>
 
+Au départ, le choix du rôle. Ensuite, un plan de la salle : les balises sont des carrés, la carte mobile un point. Les trois distances sont en bas.
+
+## Le croquis
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-trilateration/ble-trilateration.ino
 
 ```
 
 <EssayerExemple id="activites/ble-trilateration" source="sample" />
+
+## Comprendre le croquis
+
+- **Comment la carte connaît-elle une distance ?** Le signal d'une balise faiblit quand on s'en éloigne. Connaissant sa force à 1 mètre et à 2 mètres, la carte en déduit la distance.
+- **Pourquoi trois balises ?** Avec une seule, la carte peut être n'importe où sur un cercle. Avec deux, il reste deux endroits possibles. La troisième balise départage.
+- **Quelle précision attendre ?** La position saute et se trompe facilement : les murs, les meubles et les personnes changent la force du signal. Le croquis fait une moyenne des mesures pour limiter ces sauts.
+- **Peut-on étalonner avec un téléphone ?** Non : chaque récepteur mesure à sa façon. Il faut le faire avec la carte mobile elle-même.
+
+La formule utilisée est d = 10 ^ ((RSSI à 1 m − RSSI) / (10 × n)), où d est la distance en mètres et n un nombre qui dépend de la salle.
+
+**Fiche d'activité** : la fiche pour la classe (objectifs, mise en place de la salle, étalonnage, déroulé de 2 h, notions mathématiques) est le fichier `fiche-activite.md` du [dossier du croquis](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-trilateration).
+
+**En MicroPython** : [Positionnement par trilatération](/docs/software/micropython/projets/plusieurs/ble-trilateration).
 
 **Pour comprendre** : [Détecteur de proximité](/docs/software/arduino/explorer/radio/programmes/proximite).

@@ -6,15 +6,27 @@ description: 'Une note par flèche, une octave de plus avec A.'
 
 # Un piano à quatre touches
 
-Chaque flèche joue une note tant qu'elle est tenue : do en haut, ré à droite, mi en bas, fa à gauche. Avec A tenu en même temps, la note monte d'une octave.
+Jouer du piano sur la croix, avec quatre notes et deux octaves.
 
-![La carte STeaMi vue de face, avec l'emplacement de ses boutons](/img/software/fiches/bouton.webp)
+**Matériel** : la carte seule.
+
+## Jouer
+
+[![Les quatre notes de la croix : haut do, droite ré, bas mi, gauche fa](/img/diagrams/projet-piano.svg)](pathname:///img/diagrams/projet-piano.svg)
+
+1. Garder une direction de la croix appuyée : la note dure tant que le bouton est tenu.
+2. Tenir aussi le **bouton A** : la note monte d'une octave.
+3. Jouer do, ré, mi, fa, puis fa, mi, ré, do.
+
+## Le programme
 
 <Blocs sample="mcp23009e/dpad-piano" alt="Programme en blocs : définir note avec frequence : si le bouton A est appuyé, jouer 2 × frequence Hz pendant 60 ms, sinon jouer frequence ; répéter indéfiniment : si Haut est appuyé note 262, sinon si Droite note 294, sinon si Bas note 330, sinon si Gauche note 349 ; attendre 50 millisecondes" />
 
-Chaque tour relance une note de 60 ms, toutes les 50 ms : le son paraît continu, et il s'arrête dès que la flèche est relâchée.
+## Comprendre le programme
 
-Multiplier une fréquence par 2 fait monter d'une octave.
+- **Comment monter d'une octave ?** En multipliant la fréquence par 2 : le do passe de 262 à 524 hertz.
+- **Comment la note dure-t-elle aussi longtemps que l'appui ?** Le programme relance une note de 60 millisecondes toutes les 50 millisecondes. L'oreille entend un son continu, et il s'arrête dès que la direction est relâchée.
+- **Pourquoi une seule note à la fois ?** Le buzzer ne peut jouer qu'une fréquence : le programme s'arrête à la première direction appuyée.
 
 **Défi** : ajouter le sol, 392 Hz, sur le bouton B.
 
@@ -25,6 +37,6 @@ Cliquer sur le **+** du bloc **si** pour ajouter une branche, avec la condition 
 
 </details>
 
-**Différence avec MicroPython** : le programme en texte monte d'une octave quand deux flèches sont tenues ensemble. Voir la page [en MicroPython](/docs/software/micropython/projets/musique/dpad-piano).
+**Différence avec MicroPython** : le programme en texte monte d'une octave quand deux directions sont tenues ensemble. Voir la page [en MicroPython](/docs/software/micropython/projets/musique/dpad-piano).
 
 **Pour comprendre** : [Buzzer](/docs/software/blocs/explorer/son/buzzer).

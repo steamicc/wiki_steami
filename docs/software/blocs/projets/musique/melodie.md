@@ -6,12 +6,27 @@ description: 'Joyeuse, triste ou épique, au choix des boutons.'
 
 # Trois mélodies
 
-A joue une mélodie joyeuse, B une mélodie triste et Menu une mélodie épique.
+Jouer trois mélodies avec trois boutons, puis composer la sienne.
 
-![Dessin du dos de la carte STeaMi V1c, centré sur le buzzer rond](/img/software/io/buzzer-v1c.svg)
+**Matériel** : la carte seule.
+
+## Écouter
+
+[![Une mélodie est une suite de notes. Chaque note a une fréquence, qui fait sa hauteur, et une durée. Un court silence sépare les notes](/img/diagrams/projet-notes.svg)](pathname:///img/diagrams/projet-notes.svg)
+
+1. Appuyer sur le **bouton A** : une mélodie joyeuse.
+2. Appuyer sur le **bouton B** : une mélodie triste.
+3. Appuyer sur le **bouton MENU** : une mélodie épique.
+4. Changer des nombres dans une des trois listes, puis relancer pour entendre le résultat.
+
+## Le programme
 
 <Blocs sample="io/melodie" alt="Programme en blocs : trois mélodies, une par bouton A, B et Menu, jouées note par note sur le buzzer" />
 
-Chaque mélodie est une liste de notes. Une note a deux nombres : sa fréquence en hertz et sa durée en millisecondes ; la fréquence 0 est un silence. Pour composer la sienne, changer ces nombres, puis relancer. Une fréquence deux fois plus grande donne la même note, une octave plus haut.
+## Comprendre le programme
+
+- **Comment une mélodie est-elle écrite ?** C'est une liste de notes. Chaque note a deux nombres : sa **fréquence** en hertz, puis sa **durée** en millisecondes. Une fréquence de 0 est un silence : en glisser un court entre deux notes identiques, pour les entendre séparées.
+- **Comment choisir une fréquence ?** Plus elle est grande, plus le son est aigu. Le la du milieu vaut 440 ; deux fois plus, 880, donne encore un la, une octave plus haut.
+- **Pourquoi l'une paraît-elle triste et l'autre joyeuse ?** Comparer les durées : les notes de la mélodie triste sont longues, celles de la joyeuse courtes et plus aiguës.
 
 **Pour comprendre** : [Buzzer](/docs/software/blocs/explorer/son/buzzer).

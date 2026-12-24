@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" width="800" height="318"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Chacune annonce, toutes écoutent</title>
+  <desc id="desc">Trois cartes mesurent la distance d'une main : 106, 240 et 58 millimètres. Chacune affiche sa distance et celles des deux autres, reçues par radio.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="317" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Chacune annonce, toutes écoutent</text>
+  <rect class="carte" x="60" y="116" width="170" height="130" rx="14"/>
+  <circle cx="145.0" cy="181.0" r="57" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="145" y="162" text-anchor="middle" style="fill:#ffffff">Moi : 106</text>
+  <text class="detail" x="145" y="186" text-anchor="middle" style="fill:#f2cc60">B : 240</text>
+  <text class="detail" x="145" y="206" text-anchor="middle" style="fill:#f2cc60">C : 58</text>
+  <text class="nom" x="145" y="270" text-anchor="middle">carte A</text>
+  <path d="M180 58 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M236 181 H309" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect class="carte" x="315" y="116" width="170" height="130" rx="14"/>
+  <circle cx="400.0" cy="181.0" r="57" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="162" text-anchor="middle" style="fill:#ffffff">Moi : 240</text>
+  <text class="detail" x="400" y="186" text-anchor="middle" style="fill:#f2cc60">A : 106</text>
+  <text class="detail" x="400" y="206" text-anchor="middle" style="fill:#f2cc60">C : 58</text>
+  <text class="nom" x="400" y="270" text-anchor="middle">carte B</text>
+  <path d="M435 58 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M491 181 H564" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect class="carte" x="570" y="116" width="170" height="130" rx="14"/>
+  <circle cx="655.0" cy="181.0" r="57" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="655" y="162" text-anchor="middle" style="fill:#ffffff">Moi : 58</text>
+  <text class="detail" x="655" y="186" text-anchor="middle" style="fill:#f2cc60">A : 106</text>
+  <text class="detail" x="655" y="206" text-anchor="middle" style="fill:#f2cc60">B : 240</text>
+  <text class="nom" x="655" y="270" text-anchor="middle">carte C</text>
+  <path d="M690 58 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="400" y="298" text-anchor="middle">Les distances sont en millimètres.</text>
+</svg>

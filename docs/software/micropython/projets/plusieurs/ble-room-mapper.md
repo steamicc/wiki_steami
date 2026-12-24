@@ -10,18 +10,25 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Relevé du RSSI dans une salle
 
-Mesurer la force du signal radio (RSSI) en plusieurs points d'une salle, pour en dresser la carte. Il faut une carte scanner et deux ou trois cartes balises, toutes avec le même programme. UP et DOWN parcourent le menu, RIGHT valide :
+Dresser la carte du signal radio d'une salle : où passe-t-il bien, où passe-t-il mal ?
 
-- BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
-- SCANNER : la carte affiche le RSSI de chaque balise. En se déplaçant dans la salle, RIGHT enregistre un point, LEFT arrête.
+**Matériel** : trois ou quatre cartes, avec la [pile radio](/docs/software/preparer/pile-radio) et le même programme sur chacune. Une carte mesure, le **scanner** ; les autres émettent, les **balises**.
 
-Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la carte, au format `point_id,beacon_name,rssi`, une ligne par balise entendue (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)). Une balise muette depuis 3 s s'affiche « --- » et n'est pas enregistrée. Chaque entrée dans le mode SCANNER renomme le fichier, efface son contenu et écrit la ligne d'en-tête : le relevé précédent est perdu. Quand la flash contient déjà un fichier, le programme demande d'abord de le garder (CONSERVER, retour au menu) ou de l'effacer (EFFACER) : copier `RSSI_MAP.CSV` sur l'ordinateur avant de commencer un nouveau relevé.
+## Mesurer
 
-**Matériel** : trois ou quatre cartes, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio). Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
+[![Trois balises dans une salle. Le scanner se déplace et enregistre un point à chaque endroit. Chaque point donne une ligne par balise dans un fichier](/img/diagrams/projet-releve-signal.svg)](pathname:///img/diagrams/projet-releve-signal.svg)
 
-**Ce qu'on observe** : le scanner affiche une ligne par balise et le numéro du point ; chaque appui sur RIGHT confirme le point (« Point N OK »). Après LEFT, l'écran affiche « ENREGISTRÉ ! » et le nombre de points. Pour voir le fichier à jour sur l'ordinateur, débrancher puis rebrancher la carte.
+1. Sur chaque carte balise, choisir **BALISE** avec le **haut** ou le **bas** de la croix, valider avec la **droite**, puis choisir un nom différent : `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`. Poser les balises dans la salle.
+2. Sur la dernière carte, choisir **SCANNER**. Si elle propose d'effacer un ancien relevé, **CONSERVER** permet de revenir au menu pour le copier d'abord.
+3. Se placer quelque part, attendre que les valeurs se calment, puis appuyer sur la **droite** : le point est enregistré. Noter l'endroit et le numéro du point sur un plan de la salle.
+4. Changer de place et recommencer.
+5. Appuyer sur la **gauche** pour finir. Débrancher la carte, la rebrancher, puis ouvrir `RSSI_MAP.CSV` sur le disque **STeaMi**.
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+:::caution[Un nouveau relevé efface l'ancien]
+Copier `RSSI_MAP.CSV` sur l'ordinateur avant de recommencer.
+:::
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -36,9 +43,19 @@ Les mesures vont dans le fichier `RSSI_MAP.CSV` du disque USB **STeaMi** de la c
 </Release>
 </ReleaseTabs>
 
+Au départ, le choix du rôle. Ensuite, le scanner affiche une ligne par balise, par exemple `M1: -67 dBm`, et le numéro du point. `---` veut dire que la balise n'est plus entendue depuis 3 secondes.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-room-mapper/main.py confirm="Efface le fichier du disque USB STeaMi (flash externe du DAPLink) et y écrit le relevé RSSI_MAP.CSV."
 
 ```
+
+## Comprendre le programme
+
+- **Que veut dire −67 dBm ?** C'est la force du signal reçu, appelée **RSSI**. Elle est négative : plus elle est proche de 0, plus le signal est fort. −50 est donc plus fort que −80.
+- **Que contient le fichier ?** Une ligne par balise et par point : le numéro du point, le nom de la balise, la force du signal. Un tableur l'ouvre directement. Une balise qui n'est pas entendue n'a pas de ligne.
+- **Pourquoi débrancher la carte ?** L'ordinateur garde en mémoire l'ancien contenu du disque. Il ne le relit qu'au branchement. Voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb).
 
 **Dossier** : <LienSample id="activites/ble-room-mapper" />.
 

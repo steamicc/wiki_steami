@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" width="800" height="262"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une note : une hauteur et une durée</title>
+  <desc id="desc">Le début d'Au clair de la lune : do, do, do, ré, mi, ré. Chaque barre est une note. Sa hauteur est la fréquence, sa longueur la durée. Un court silence sépare les notes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="261" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une note : une hauteur et une durée</text>
+  <rect x="70" y="186.0" width="66" height="28" rx="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="103.0" y="205.0" text-anchor="middle" style="fill:#ffffff">do</text>
+  <rect x="152" y="186.0" width="66" height="28" rx="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="185.0" y="205.0" text-anchor="middle" style="fill:#ffffff">do</text>
+  <rect x="234" y="186.0" width="66" height="28" rx="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="267.0" y="205.0" text-anchor="middle" style="fill:#ffffff">do</text>
+  <rect x="316" y="142.8" width="66" height="28" rx="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="349.0" y="161.8" text-anchor="middle" style="fill:#ffffff">ré</text>
+  <rect x="398" y="94.19999999999999" width="132" height="28" rx="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="464.0" y="113.19999999999999" text-anchor="middle" style="fill:#ffffff">mi</text>
+  <path class="fleche" d="M400 80.19999999999999 H528" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="464.0" y="70.19999999999999" text-anchor="middle">la durée</text>
+  <rect x="546" y="142.8" width="132" height="28" rx="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="612.0" y="161.8" text-anchor="middle" style="fill:#ffffff">ré</text>
+  <path class="fleche" d="M44 226 V74" marker-end="url(#fl)"/>
+  <text class="detail" x="56" y="82" text-anchor="start">plus aigu</text>
+  <path class="fleche" d="M44 226 H760" marker-end="url(#fl)"/>
+  <text class="detail" x="760" y="246" text-anchor="end">le temps</text>
+  <path class="fleche" d="M144 150 V184" marker-end="url(#fl)"/>
+  <text class="detail" x="144" y="142" text-anchor="middle">un court silence</text>
+</svg>

@@ -10,13 +10,19 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Réseau de cartes qui partagent leur distance
 
-Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom `STeaMi-` suivi des deux derniers octets de son adresse, écoute les autres cartes STeaMi et affiche sa distance et celles des cartes entendues. Elle alterne écoute et annonce non connectable. La distance part en mm, dans des données fabricant de 2 octets (entier signé de 16 bits, petit-boutiste).
+Lire sur une carte la distance mesurée par les autres, sans aucun fil.
 
-**Matériel** : deux cartes ou plus, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio). Le mode ÉMETTRE de la démo à menus, [Le tour de la carte en un programme](/docs/software/micropython/projets/objets/demo), parle le même format.
+**Matériel** : au moins deux cartes, avec la [pile radio](/docs/software/preparer/pile-radio) et le même programme sur chacune.
 
-**Ce qu'on observe** : chaque carte affiche sa distance et celles des autres. La console suit les distances reçues, en mm. L'écran montre les quatre cartes entendues le plus récemment.
+## Essayer
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+[![Trois cartes. Chacune mesure sa propre distance, l'annonce par radio, et affiche aussi celles des deux autres](/img/diagrams/projet-reseau-distances.svg)](pathname:///img/diagrams/projet-reseau-distances.svg)
+
+1. Démarrer les cartes à quelques mètres les unes des autres.
+2. Passer la main au-dessus d'une carte : sa distance change sur son écran.
+3. Regarder l'écran des autres : la même distance arrive peu après.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -31,9 +37,20 @@ Chaque carte mesure une distance avec son capteur VL53L1X, l'annonce sous le nom
 </Release>
 </ReleaseTabs>
 
+Le nom de la carte en haut, `STeaMi-` et quatre caractères. En dessous, `Moi :` suivi de sa distance en millimètres, puis celles des autres cartes, quatre au plus.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-steami-adv/main.py
 
 ```
+
+## Comprendre le programme
+
+- **Les cartes se connectent-elles entre elles ?** Non. Chacune envoie de petites **annonces** Bluetooth que toutes les autres peuvent entendre, comme une personne qui parle à voix haute dans une pièce.
+- **Que contient une annonce ?** Le nom de la carte et sa distance en millimètres, sur 2 octets.
+- **Pourquoi un peu de retard ?** La radio ne peut pas parler et écouter en même temps : elle alterne.
+- **Et avec d'autres programmes ?** Le mode ÉMETTRE du projet [Le tour de la carte en un programme](/docs/software/micropython/projets/objets/demo) envoie les mêmes annonces.
 
 **Dossier** : <LienSample id="activites/ble-steami-adv" />.
 

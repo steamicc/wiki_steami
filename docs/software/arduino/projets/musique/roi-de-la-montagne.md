@@ -10,12 +10,19 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Une mélodie qui accélère
 
-« Dans l'antre du roi de la montagne », d'Edvard Grieg (1875), répète le même air, de plus en plus vite et de plus en plus haut. Le programme ne l'écrit qu'une fois, puis le joue trois fois en changeant deux nombres :
+Écouter la carte jouer « Dans l'antre du roi de la montagne », d'Edvard Grieg (1875) : le même air revient trois fois, de plus en plus vite et de plus en plus haut.
 
-- **la hauteur** : multiplier une fréquence par 2 fait monter d'une octave ;
-- **la vitesse** : après chaque phrase, la durée d'une croche est multipliée par 0,87.
+**Matériel** : la carte seule.
 
-![Hauteur des notes au fil du temps, sur 43 secondes : le même dessin revient trois fois, d'abord étalé sur 19 secondes et grave, puis plus haut et plus court, enfin très haut et resserré sur 8 secondes, avant les accords de la fin](/img/diagrams/roi-de-la-montagne.svg)
+## Écouter
+
+[![Hauteur des notes au fil du temps, sur 43 secondes : le même dessin revient trois fois, de plus en plus haut et de plus en plus resserré](/img/diagrams/roi-de-la-montagne.svg)](pathname:///img/diagrams/roi-de-la-montagne.svg)
+
+1. Démarrer le croquis et écouter. Le morceau dure 43 secondes, puis le croquis s'arrête.
+2. Suivre les trois tours sur le schéma.
+3. Changer `CROCHE_DEBUT` ou `ACCELERATION`, en haut du croquis, et recommencer.
+
+## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/io/roi-de-la-montagne/roi-de-la-montagne.ino
 
@@ -23,7 +30,11 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <EssayerExemple id="io/roi-de-la-montagne" source="sample" />
 
-Le programme s'arrête tout seul au bout de 43 secondes. Pour l'arranger à sa façon, changer `CROCHE_DEBUT` ou `ACCELERATION`, en haut du croquis.
+## Comprendre le croquis
+
+- **L'air est-il écrit trois fois ?** Non, une seule. Le croquis le joue trois fois en changeant deux nombres.
+- **Comment le rendre plus haut ?** En multipliant toutes les fréquences par 2 : l'air monte d'une **octave**. On reconnaît les mêmes notes, en plus aigu.
+- **Comment le rendre plus rapide ?** Après chaque phrase, la durée d'une croche est multipliée par 0,87 : elle raccourcit un peu à chaque fois.
 
 **En MicroPython** : [Une mélodie qui accélère](/docs/software/micropython/projets/musique/roi-de-la-montagne).
 

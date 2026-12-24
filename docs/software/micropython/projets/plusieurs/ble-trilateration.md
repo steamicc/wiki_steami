@@ -10,18 +10,23 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Positionnement par trilatération
 
-Une carte trouve sa position dans la salle, d'après la force du signal de trois balises. Il faut trois cartes balises fixes et une carte mobile, toutes avec le même programme. UP et DOWN parcourent le menu, RIGHT valide :
+Faire trouver à une carte sa position dans une salle, un peu comme un GPS, avec trois cartes à la place des satellites.
 
-- BALISE : choisir `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`, puis la carte s'annonce sous ce nom ;
-- MOBILE : la carte écoute les trois balises, moyenne leur RSSI, le convertit en distance, calcule sa position et la dessine sur un plan.
+**Matériel** : quatre cartes, avec la [pile radio](/docs/software/preparer/pile-radio) et le même programme sur chacune, et un mètre ruban. Trois cartes restent fixes, les **balises** ; la quatrième est **mobile**.
 
-La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (10 × n)), où RSSI_ref est le RSSI mesuré à 1 m et n un exposant de propagation. Les valeurs du programme et les positions des balises viennent de la salle où l'exemple a été écrit : les mesurer de nouveau avec la carte mobile elle-même. Un autre récepteur, comme un téléphone, ne donne pas le même RSSI.
+## Essayer
 
-**Matériel** : quatre cartes, V1a, V1b ou V1c, chacune avec la [pile radio](/docs/software/preparer/pile-radio), et un mètre pour placer les balises. Les balises peuvent aussi venir d'autres activités ou de cartes en Arduino.
+[![Chaque distance à une balise dessine un cercle. La carte est là où les trois cercles se croisent](/img/diagrams/projet-trilateration.svg)](pathname:///img/diagrams/projet-trilateration.svg)
 
-**Ce qu'on observe** : la carte mobile affiche les balises, sa position et les distances.
+1. Sur trois cartes, choisir **BALISE** avec le **haut** ou le **bas** de la croix, valider avec la **droite**, puis choisir un nom différent : `Beacon_M1`, `Beacon_M2` ou `Beacon_M3`.
+2. Poser les balises en triangle dans la salle et mesurer leurs positions en centimètres.
+3. Écrire ces positions en haut du programme, à la place de celles de l'exemple.
+4. Sur la carte mobile, choisir **MOBILE**. L'étalonner : la placer à 1 mètre, puis à 2 mètres de chaque balise, et lire la force du signal dans la console. La fiche d'activité explique comment en tirer les deux nombres à écrire dans le programme pour chaque balise.
+5. Relancer la carte mobile avec ces nombres : sa position s'affiche. Se déplacer lentement.
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+Les nombres fournis viennent d'une autre salle : sans les étapes 3 et 4, la position est fausse. La fiche d'activité, en bas de la page, détaille ces deux étapes.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -36,9 +41,22 @@ La distance vient d'un modèle de propagation, d = 10 ^ ((RSSI_ref − RSSI) / (
 </Release>
 </ReleaseTabs>
 
+Au départ, le choix du rôle. Ensuite, un plan de la salle : les balises sont des carrés, la carte mobile un point. Les trois distances sont en bas.
+
+## Le programme
+
 ```python file=.external/micropython-steami-sample/examples/activites/ble-trilateration/main.py
 
 ```
+
+## Comprendre le programme
+
+- **Comment la carte connaît-elle une distance ?** Le signal d'une balise faiblit quand on s'en éloigne. Connaissant sa force à 1 mètre et à 2 mètres, la carte en déduit la distance.
+- **Pourquoi trois balises ?** Avec une seule, la carte peut être n'importe où sur un cercle. Avec deux, il reste deux endroits possibles. La troisième balise départage.
+- **Quelle précision attendre ?** La position saute et se trompe facilement : les murs, les meubles et les personnes changent la force du signal. Le programme fait une moyenne des mesures pour limiter ces sauts.
+- **Peut-on étalonner avec un téléphone ?** Non : chaque récepteur mesure à sa façon. Il faut le faire avec la carte mobile elle-même.
+
+La formule utilisée est d = 10 ^ ((RSSI à 1 m − RSSI) / (10 × n)), où d est la distance en mètres et n un nombre qui dépend de la salle.
 
 **Dossier** : <LienSample id="activites/ble-trilateration" />.
 

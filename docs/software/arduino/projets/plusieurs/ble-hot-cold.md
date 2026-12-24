@@ -11,22 +11,28 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Chasse au trésor chaud-froid
 
-Une carte cachée est le trésor, l'autre aide à la trouver : elle bipe de plus en plus vite quand on s'en approche. Les deux ont le même croquis. UP et DOWN choisissent TRÉSOR ou CHERCHEUR, RIGHT valide ; sans appui sur RIGHT, le choix affiché est validé au bout de 10 s (CHERCHEUR par défaut). LEFT revient au choix à tout moment. Le trésor s'annonce comme la balise `Beacon_M1`. Le chercheur traduit son RSSI en zone de proximité, l'affiche et bipe de plus en plus vite :
+Chercher une carte cachée, comme au jeu du « chaud ou froid ». La carte qui cherche bipe de plus en plus vite quand elle s'approche du trésor.
 
-- FROID (0 à 25) : visage triste, un bip lent toutes les 3 s (440 Hz) ;
-- TIÈDE (25 à 50) : visage endormi, un bip toutes les 1,2 s (660 Hz) ;
-- CHAUD (50 à 75) : visage content, deux bips toutes les 500 ms (880 Hz) ;
-- BRÛLANT (75 à 100) : visage amoureux, trois bips rapides toutes les 150 ms (1200 Hz).
+**Matériel** : deux cartes, avec la [pile radio](/docs/software/preparer/pile-radio) et le même programme sur chacune.
 
-Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % évite de changer de zone sans cesse près d'un seuil.
+## Jouer
 
-**Matériel** : deux cartes, V1a, V1b ou V1c, ou une carte et la balise `Beacon_M1` d'une autre activité. Chaque carte demande la [pile radio](/docs/software/preparer/pile-radio).
+[![Le trésor est au centre. Plus on s'en approche, plus la zone est chaude : FROID, TIÈDE, CHAUD, BRÛLANT, et plus les bips sont rapides](/img/diagrams/projet-chaud-froid.svg)](pathname:///img/diagrams/projet-chaud-froid.svg)
 
-**Ce qu'on observe** : le trésor affiche « TRÉSOR » et « À trouver ! ». Le chercheur affiche « CHERCHEUR » au démarrage, puis le nom de la zone, une jauge et un visage, et bipe ; il affiche « RECHERCHE... » tant qu'il n'entend pas le trésor, et le moniteur série écrit `Signal perdu` après 3 s sans annonce.
+1. Sur la première carte, choisir **TRÉSOR** avec le **haut** ou le **bas** de la croix, puis valider avec la **droite**. La cacher.
+2. Sur la seconde, choisir **CHERCHEUR** et valider de la même façon. Sans validation, le choix affiché est retenu au bout de 10 secondes.
+3. Se déplacer lentement et suivre les bips :
 
-**En MicroPython** : [Chasse au trésor chaud-froid](/docs/software/micropython/projets/plusieurs/ble-hot-cold).
+   | Zone    | Bips                        |
+   | ------- | --------------------------- |
+   | FROID   | un toutes les 3 secondes    |
+   | TIÈDE   | un toutes les 1,2 seconde   |
+   | CHAUD   | deux toutes les 0,5 seconde |
+   | BRÛLANT | trois, presque sans arrêt   |
 
-**À l'écran**, quelques secondes après le lancement, carte seule :
+4. Échanger les rôles : la **gauche** de la croix ramène au choix.
+
+## À l'écran
 
 <ReleaseTabs>
 <Release releases="v1c">
@@ -36,10 +42,23 @@ Le RSSI est lissé par une moyenne exponentielle, et une hystérésis de 8 % év
 </Release>
 </ReleaseTabs>
 
+Au départ, le choix du rôle et le temps qui reste. Ensuite, le trésor affiche « À trouver ! », et le chercheur le nom de la zone, une jauge et un visage. « RECHERCHE... » veut dire que le trésor n'est pas entendu.
+
+## Le croquis
+
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-hot-cold/ble-hot-cold.ino
 
 ```
 
 <EssayerExemple id="activites/ble-hot-cold" source="sample" />
+
+## Comprendre le croquis
+
+- **Comment la carte sait-elle qu'elle s'approche ?** Le trésor envoie des annonces Bluetooth. Plus elles arrivent fort, plus il est proche.
+- **Est-ce toujours vrai ?** Non. Un mur, un meuble ou une main autour de la carte affaiblissent le signal : elle paraît plus loin qu'elle n'est.
+- **Pourquoi avancer lentement ?** Le signal varie sans arrêt, même sans bouger. Le croquis fait une moyenne pour le calmer, et réagit donc avec un peu de retard.
+- **Pourquoi la zone ne change-t-elle pas sans cesse à la limite ?** Il faut dépasser nettement la limite pour changer de zone.
+
+**En MicroPython** : [Chasse au trésor chaud-froid](/docs/software/micropython/projets/plusieurs/ble-hot-cold).
 
 **Pour comprendre** : [Détecteur de proximité](/docs/software/arduino/explorer/radio/programmes/proximite).
