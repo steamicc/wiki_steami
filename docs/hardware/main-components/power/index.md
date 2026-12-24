@@ -197,6 +197,8 @@ Le montage autour de U22 change entre l'indice A1 et l'indice B1. Seul le schém
 
 La capacité de C87 ne change pas entre A1 et B1 : seule sa tension nominale passe de 6,3V à 4V.
 
+Les 100 mA sont la valeur inscrite sur le schéma. Un calcul d'après la documentation de l'AP3015A donne moins : voir [Alimentation des modules Jacdac](../../../design/jacdac/alimentation.md#courant).
+
 ## Switch d'alimentation : DIO7003
 
 | Caractéristique | Détail                                     |

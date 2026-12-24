@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Contenu d'une trame Jacdac : lire la position d'un Slider</title>
+  <desc id="desc">Seize octets. En-tête de trame, douze octets : contrôle 65 11, taille 04, drapeaux 01, identifiant C0 A4 DA CD E5 0F 23 92. Un paquet, quatre octets : taille des données 00, numéro de service 01, commande 01 11, soit 0x1101, lire le registre 0x101.</desc>
+  <defs>
+    <style>
+      .sch-fond { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc { stroke-width: 1.5; }
+      .sch-mcu  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mem  { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-ext  { fill: #f6f8fa; stroke: #57606a; }
+      .sch-titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 12px; fill: #57606a; }
+      .sch-octet  { font-size: 12px; font-weight: 600; fill: #1f2328; text-anchor: middle; }
+      .sch-milieu { text-anchor: middle; }
+      .sch-ligne { fill: none; stroke: #00796b; stroke-width: 2.5; stroke-linejoin: round; }
+      .sch-cote { stroke: #57606a; stroke-width: 1; stroke-dasharray: 2 4; }
+    </style>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="799" height="329" rx="12"/>
+  <text class="sch-titre" x="24" y="40">Contenu d'une trame : lire la position d'un Slider</text>
+  <rect class="sch-bloc sch-ext" x="32" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="55" y="122">65</text>
+  <text class="sch-detail sch-milieu" x="55" y="92">0</text>
+  <rect class="sch-bloc sch-ext" x="78" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="101" y="122">11</text>
+  <text class="sch-detail sch-milieu" x="101" y="92">1</text>
+  <rect class="sch-bloc sch-ext" x="124" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="147" y="122">04</text>
+  <text class="sch-detail sch-milieu" x="147" y="92">2</text>
+  <rect class="sch-bloc sch-ext" x="170" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="193" y="122">01</text>
+  <text class="sch-detail sch-milieu" x="193" y="92">3</text>
+  <rect class="sch-bloc sch-mcu" x="216" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="239" y="122">C0</text>
+  <text class="sch-detail sch-milieu" x="239" y="92">4</text>
+  <rect class="sch-bloc sch-mcu" x="262" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="285" y="122">A4</text>
+  <text class="sch-detail sch-milieu" x="285" y="92">5</text>
+  <rect class="sch-bloc sch-mcu" x="308" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="331" y="122">DA</text>
+  <text class="sch-detail sch-milieu" x="331" y="92">6</text>
+  <rect class="sch-bloc sch-mcu" x="354" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="377" y="122">CD</text>
+  <text class="sch-detail sch-milieu" x="377" y="92">7</text>
+  <rect class="sch-bloc sch-mcu" x="400" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="423" y="122">E5</text>
+  <text class="sch-detail sch-milieu" x="423" y="92">8</text>
+  <rect class="sch-bloc sch-mcu" x="446" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="469" y="122">0F</text>
+  <text class="sch-detail sch-milieu" x="469" y="92">9</text>
+  <rect class="sch-bloc sch-mcu" x="492" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="515" y="122">23</text>
+  <text class="sch-detail sch-milieu" x="515" y="92">10</text>
+  <rect class="sch-bloc sch-mcu" x="538" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="561" y="122">92</text>
+  <text class="sch-detail sch-milieu" x="561" y="92">11</text>
+  <rect class="sch-bloc sch-mem" x="584" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="607" y="122">00</text>
+  <text class="sch-detail sch-milieu" x="607" y="92">12</text>
+  <rect class="sch-bloc sch-mem" x="630" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="653" y="122">01</text>
+  <text class="sch-detail sch-milieu" x="653" y="92">13</text>
+  <rect class="sch-bloc sch-mem" x="676" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="699" y="122">01</text>
+  <text class="sch-detail sch-milieu" x="699" y="92">14</text>
+  <rect class="sch-bloc sch-mem" x="722" y="100" width="46" height="36"/>
+  <text class="sch-octet" x="745" y="122">11</text>
+  <text class="sch-detail sch-milieu" x="745" y="92">15</text>
+  <text class="sch-nom" x="32" y="74">En-tête de la trame</text>
+  <text class="sch-nom" x="584" y="74">Paquet</text>
+  <path d="M36 142 V150 H120 V142" fill="none" stroke="#57606a"/>
+  <path d="M78 150 V160" stroke="#57606a"/>
+  <path d="M128 142 V150 H166 V142" fill="none" stroke="#57606a"/>
+  <path d="M147 150 V160" stroke="#57606a"/>
+  <path d="M174 142 V150 H212 V142" fill="none" stroke="#57606a"/>
+  <path d="M193 150 V160" stroke="#57606a"/>
+  <path d="M220 142 V150 H580 V142" fill="none" stroke="#57606a"/>
+  <path d="M400 150 V160" stroke="#57606a"/>
+  <path d="M588 142 V150 H626 V142" fill="none" stroke="#57606a"/>
+  <path d="M607 150 V160" stroke="#57606a"/>
+  <path d="M634 142 V150 H672 V142" fill="none" stroke="#57606a"/>
+  <path d="M653 150 V160" stroke="#57606a"/>
+  <path d="M680 142 V150 H764 V142" fill="none" stroke="#57606a"/>
+  <path d="M722 150 V160" stroke="#57606a"/>
+  <text class="sch-octet" x="78" y="174">1</text>
+  <text class="sch-octet" x="147" y="174">2</text>
+  <text class="sch-octet" x="193" y="174">3</text>
+  <text class="sch-octet" x="400" y="174">4</text>
+  <text class="sch-octet" x="607" y="174">5</text>
+  <text class="sch-octet" x="653" y="174">6</text>
+  <text class="sch-octet" x="722" y="174">7</text>
+  <text class="sch-detail" x="32" y="212"><tspan class="sch-nom">1</tspan> : contrôle (CRC) de tout ce qui suit : 0x1165</text>
+  <text class="sch-detail" x="32" y="236"><tspan class="sch-nom">2</tspan> : taille du reste de la trame après l'en-tête : 4 octets</text>
+  <text class="sch-detail" x="32" y="260"><tspan class="sch-nom">3</tspan> : drapeaux : 0x01, c'est une commande</text>
+  <text class="sch-detail" x="32" y="284"><tspan class="sch-nom">4</tspan> : identifiant du destinataire, 8 octets</text>
+  <text class="sch-detail" x="430" y="212"><tspan class="sch-nom">5</tspan> : taille des données du paquet : 0</text>
+  <text class="sch-detail" x="430" y="236"><tspan class="sch-nom">6</tspan> : service n° 1 du module</text>
+  <text class="sch-detail" x="430" y="260"><tspan class="sch-nom">7</tspan> : commande 0x1101 : lire (0x1000) le registre 0x101</text>
+  <text class="sch-detail" x="32" y="312">Les nombres de plusieurs octets sont envoyés octet de poids faible en premier : 65 11 se lit 0x1165.</text>
+</svg>
