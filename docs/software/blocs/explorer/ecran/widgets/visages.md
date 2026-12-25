@@ -15,12 +15,12 @@ Le bloc **[Écran] afficher le visage …** a sept choix : content, triste, surp
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant en gros pixels presque blancs](/img/software/blocs/ecran-visage-v1b.webp)
+![Écran rond de 128 pixels d'une V1a ou V1b : un visage souriant presque blanc](/img/software/blocs/ecran-visage-v1b.webp)
 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : un visage souriant en gros pixels jaunes](/img/software/blocs/ecran-visage-v1c.webp)
+![Écran rond de 240 pixels d'une V1c : un visage souriant jaune](/img/software/blocs/ecran-visage-v1c.webp)
 
 </Release>
 </ReleaseTabs>
