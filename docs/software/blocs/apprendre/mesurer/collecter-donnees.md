@@ -46,7 +46,12 @@ La carte n'a qu'un seul fichier de mesures. Le programme le nomme `MESURES.CSV` 
 3. Rebrancher la carte et ouvrir le lecteur **STEAMI**.
 4. Copier `MESURES.CSV` sur l'ordinateur, puis ouvrir la copie dans un tableur.
 
-À l'ouverture, choisir le **point-virgule** comme séparateur de colonnes et le **point** comme séparateur décimal. Le tableau a quatre colonnes :
+Les colonnes sont séparées par des **points-virgules**, et les nombres à virgule sont écrits avec un **point**. Un tableur réglé en français attend une virgule, et peut prendre `23.4` pour du texte. Deux solutions :
+
+- **avec LibreOffice Calc** : dans la fenêtre qui s'ouvre avec le fichier, choisir la langue **Anglais (USA)** et cocher le séparateur **Point-virgule** ;
+- **avec un autre tableur** : ouvrir d'abord la copie dans un éditeur de texte (Bloc-notes, par exemple), remplacer tous les points par des virgules, enregistrer, puis l'ouvrir dans le tableur.
+
+Le tableau a quatre colonnes :
 
 ```text
 temps_s;temperature_C;pression_hPa;humidite_pct
