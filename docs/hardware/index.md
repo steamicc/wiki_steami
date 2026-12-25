@@ -349,12 +349,16 @@ L'expandeur GPIO MCP23009 fournit 8 GPIO supplémentaires sur le bus I2C1. Il es
 
 ## Mécanique
 
-| Caractéristique  | Détail        |
-| ---------------- | ------------- |
-| Dimensions       | < 100 x 60 mm |
-| Poids            | ≤ 100 g       |
-| Batterie         | Face arrière  |
-| Écran et boutons | Face avant    |
+<img src="/img/diagrams/dimensions-carte.svg" alt="Circuit imprimé vu de face, cotes en millimètres : 61,3 de large aux languettes Jacdac, 91,9 de long, 51,8 au bord du connecteur. Languettes Jacdac de 6,7. Cinq trous de 4 mm à 7 du bord, espacés de 10,2, 11,4, 11,4 et 10,2. Quatre trous de 3 mm : deux espacés de 28, deux espacés de 17,4 à 37,9 du bord, 32,75 entre les deux paires. Huit trous de 1,5 mm à 28 du centre. Vue de côté de la V1c : circuit de 1,6, pavé directionnel de 5 devant, prise batterie de 3,7 derrière." loading="lazy" width="600" height="1023" style={{width: '100%', maxWidth: '600px', height: 'auto'}} />
+
+Les cotes du circuit viennent du [plan d'assemblage de la V1c](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/Assembly/STE01-CarteEducation-Assemblage-VerC.PDF) (pages 9 et 14) et de son [modèle 3D](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/STEP/STE01-Carte_Education-VerC.step). Le plan de la V1b donne les mêmes. Celui de la V1a (indice A) n'est pas coté, mais montre le même contour.
+
+| Caractéristique  | Détail                                           |
+| ---------------- | ------------------------------------------------ |
+| Dimensions       | 61,3 x 91,9 mm (exigence : moins de 60 x 100 mm) |
+| Poids            | ≤ 100 g                                          |
+| Batterie         | Face arrière                                     |
+| Écran et boutons | Face avant                                       |
 
 ## Informations complémentaires
 
