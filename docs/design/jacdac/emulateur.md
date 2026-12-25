@@ -140,7 +140,7 @@ make test-jacdac-emulated PORT=<carte à tester> EMULATOR_PORT=<carte émulateur
 
 La commande change le programme de la carte à tester avec la bibliothèque Arduino. Sous Linux, les noms de `/dev/serial/by-id/` contiennent le numéro de série de la carte et ne dépendent pas de l'ordre de branchement.
 
-L'émulateur existe aussi [en MicroPython](https://github.com/steamicc/micropython-steami-lib/tree/main/tests/jacdac_emulator). Il comprend les mêmes commandes, sauf `physical`. La suite de la bibliothèque MicroPython l'envoie elle-même sur la carte émulateur si celle-ci ne contient pas déjà la version Arduino.
+L'émulateur existe aussi [en MicroPython](https://github.com/steamicc/micropython-steami-lib/tree/main/tests/jacdac_emulator). Il comprend les mêmes commandes pour le kit A, sauf `physical`. La suite de la bibliothèque MicroPython l'envoie elle-même sur la carte émulateur si celle-ci ne contient pas déjà la version Arduino.
 
 ## Limites
 
@@ -148,7 +148,7 @@ L'émulateur existe aussi [en MicroPython](https://github.com/steamicc/micropyth
 - Il ne reproduit pas les redémarrages spontanés étudiés dans [Modules qui redémarrent](./redemarrages.md), ni les problèmes d'alimentation, puisque le 5 V n'est pas relié.
 - La limitation de courant du RGB Ring n'est pas reproduite.
 - La répétition des événements a été relevée sur le Rotary Button, puis appliquée à tous les modules.
-- Les modules du kit B (servomoteur, relais, ruban de LED, alimentation) n'existent pas dans l'émulateur.
+- Les modules du kit B n'existent que dans l'émulateur MicroPython, et sans le capteur à ultrasons. L'émulateur Arduino ne les simule pas. Voir [Les modules du kit B](./kit-b.md).
 
 Un essai avec de vrais modules reste nécessaire avant de conclure qu'un pilote fonctionne.
 

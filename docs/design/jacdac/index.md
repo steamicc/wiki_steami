@@ -31,7 +31,7 @@ Les pages distinguent quatre sortes d'affirmations :
 - **Mesuré** : relevé sur des cartes et des modules réels, avec les conditions de l'essai.
 - **Calculé** ou **supposé** : déduit, mais pas vérifié sur la carte.
 
-Les mesures portent sur quelques exemplaires d'un seul kit (KittenBot, kit A). Elles ne disent rien des modules d'autres fabricants.
+Les mesures portent sur quelques exemplaires des deux kits de KittenBot (A et B). Elles ne disent rien des modules d'autres fabricants.
 
 ## Les pages
 
@@ -41,8 +41,9 @@ Les mesures portent sur quelques exemplaires d'un seul kit (KittenBot, kit A). E
 4. [Émettre et recevoir avec la STeaMi](./steami.md) : câblage, réglages du STM32WB55 et pièges.
 5. [De la norme au code](./implementation.md) : où chaque notion se trouve dans les bibliothèques, et comment ajouter un module.
 6. [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
-7. [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
-8. [Émulateur de modules](./emulateur.md) : une seconde STeaMi joue le rôle des modules, pilotée depuis un ordinateur.
+7. [Les modules du kit B](./kit-b.md) : capteurs, actionneurs et alimentation, ce qui est relevé et ce qui reste à confirmer.
+8. [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
+9. [Émulateur de modules](./emulateur.md) : une seconde STeaMi joue le rôle des modules, pilotée depuis un ordinateur.
 
 ## Sources de la norme
 
