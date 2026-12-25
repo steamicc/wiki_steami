@@ -95,11 +95,9 @@ Pourquoi tant de soin ? Pour comparer les deux modes, notre « Soleil », dépla
 4. Déplacer lentement la lampe entre les repères 1 et 7. Le panneau la suit, à 5° par seconde au plus.
 5. Appuyer sur **A** pour arrêter.
 
-<!-- markdownlint-disable MD037 -->
-
-{/* EN ATTENTE : vidéo, d'après conception-exao/illustrations/sortie/panneau-oriente-scene.md : <video src="/img/software/exao/panneau-oriente-video.webm" poster="/img/software/exao/panneau-oriente-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : la lampe se déplace de gauche à droite autour du panneau. En mode suit, le panneau se tourne vers elle à chaque étape et l'écran revient près de 60 % ; en mode fixe, il reste immobile et l'écran descend jusqu'à 32 % environ quand la lampe est de côté"></video> Légende : Le vrai programme, avec une lampe et un servo simulés. */}
-
-<!-- markdownlint-enable MD037 -->
+{/*
+EN ATTENTE : vidéo panneau-oriente-video.webm (balise et légende dans conception-exao/illustrations/sortie/panneau-oriente-scene.md)
+*/}
 
 **Ce qu'on doit voir** : sous le pourcentage, une ligne comme « 67° G60 D61 ». C'est l'angle du bras, puis la lumière à gauche (G) et à droite (D). Une fois le bras arrêté, G et D sont presque égaux.
 
