@@ -1,7 +1,7 @@
 ---
 title: "De quoi dépend la période d'un pendule ?"
 sidebar_label: Période d'un pendule
-sidebar_position: 3
+sidebar_position: 5
 description: 'Fil plus long, masse plus lourde : chercher ce qui ralentit un pendule, avec un aimant et la carte STeaMi comme chronomètre.'
 ---
 

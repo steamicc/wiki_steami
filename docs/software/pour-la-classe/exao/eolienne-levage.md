@@ -1,7 +1,7 @@
 ---
 title: 'Quelle puissance une éolienne fournit-elle pour soulever 50 g ?'
 sidebar_label: Puissance d'une éolienne
-sidebar_position: 5
+sidebar_position: 7
 description: "Faire soulever une masse par le vent, suivre sa montée avec la carte STeaMi et calculer la puissance d'une petite éolienne."
 ---
 

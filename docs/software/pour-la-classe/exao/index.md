@@ -2,13 +2,13 @@
 title: Expérimenter avec la carte (ExAO)
 sidebar_label: ExAO
 sidebar_position: 2
-description: 'Huit expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
+description: 'Onze expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
 ---
 
 import TOCInline from '@theme/TOCInline';
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot exao fich periode -->
+<!-- cspell:ignore Jacdac jacdac KittenBot SteamCity exao fich meteo periode -->
 
 export const cartes = [
 {
@@ -67,6 +67,30 @@ image: '/img/software/exao/ensoleillement-video.webp',
 alt: "Le ciel, le soleil et un nuage ; dessous, la courbe de la lumière reçue ; l'écran affiche un pourcentage",
 lien: '/docs/software/pour-la-classe/exao/ensoleillement',
 },
+{
+titre: "Isolation d'une maison",
+texte: 'Une boîte à chaussures, une bouteille d’eau tiède : quel isolant garde le mieux la chaleur ?',
+// EN ATTENTE : remplacer par /img/software/exao/isolation-maquette-video.webp, et adapter alt
+image: '/img/diagrams/exao-isolation-maquette-idee.svg',
+alt: "Deux boîtes identiques avec une bouteille d'eau tiède : sans isolant, l'air est à 26,9 °C ; avec 2 cm d'isolant, il est à 31,0 °C",
+lien: '/docs/software/pour-la-classe/exao/isolation-maquette',
+},
+{
+titre: 'Station météo',
+texte: 'Laisser la carte à la fenêtre plusieurs jours, et chercher si la pression annonçait la pluie.',
+// EN ATTENTE : remplacer par /img/software/exao/station-meteo-video.webp, et adapter alt
+image: '/img/diagrams/exao-station-meteo-idee.svg',
+alt: "Deux maisons sous une colonne d'air : beaucoup d'air et du soleil en haute pression, moins d'air et de la pluie en basse pression",
+lien: '/docs/software/pour-la-classe/exao/station-meteo',
+},
+{
+titre: 'Panneau orienté',
+texte: 'Un panneau en carton se tourne vers la lampe. Reçoit-il beaucoup plus de lumière qu’un panneau immobile ?',
+// EN ATTENTE : remplacer par /img/software/exao/panneau-oriente-video.webp, et adapter alt
+image: '/img/diagrams/exao-panneau-oriente-idee.svg',
+alt: 'Un panneau vu de dessus : il se tourne vers la lampe et reçoit 60,5 % de lumière ; immobile, il en reçoit 50 %',
+lien: '/docs/software/pour-la-classe/exao/panneau-oriente',
+},
 ];
 
 # Expérimenter avec la carte (ExAO)
@@ -83,7 +107,7 @@ La mesure ne reste pas sur l'écran. La carte la range dans un fichier, qui s'ou
 
 [![Cinq étapes : une masse se balance ; la carte affiche 1.421 seconde ; le fichier PENDULE.CSV garde une ligne par essai ; le tableur ouvre ce fichier ; la courbe montre la période selon la longueur du fil](/img/diagrams/exao-accueil-chaine.svg)](pathname:///img/diagrams/exao-accueil-chaine.svg)
 
-Pas besoin de savoir programmer : les huit programmes sont déjà écrits, et un bouton, sur la page de chaque activité, les envoie à la carte.
+Pas besoin de savoir programmer : les onze programmes sont déjà écrits, et un bouton, sur la page de l'activité, les envoie à la carte. Seule la station météo passe par un éditeur en ligne ; sa page montre comment faire.
 
 Sur cette page :
 
@@ -119,9 +143,9 @@ Pour la deuxième séance, [Position et temps](./position-temps.md) se fait auss
 | [Position et temps](./position-temps.md)         | collège, lycée                       | 1 h    | une petite voiture ou un chariot, un carton clair, un mètre ruban       |
 | [Oscillations d'un ressort](./ressort.md)        | lycée ; au collège, sans les calculs | 1 h 30 | un ressort souple, des masses à crochet, un support, un carton clair    |
 
-### Avec un module Jacdac
+### Avec un module du kit Jacdac A
 
-Un **module Jacdac** est un petit capteur qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent du kit Jacdac A de KittenBot.
+Un **module Jacdac** est un petit appareil, le plus souvent un capteur, qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent de deux kits de KittenBot. Le **kit A** contient les modules des quatre activités suivantes.
 
 | Activité                                         | Niveau                | Durée                                   | Module                            | À prévoir                                                             |
 | ------------------------------------------------ | --------------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------------- |
@@ -129,6 +153,18 @@ Un **module Jacdac** est un petit capteur qui se branche à la carte par un câb
 | [Vitesse d'une éolienne](./eolienne-tours.md)    | collège, lycée        | 1 h                                     | Magnet Sensor                     | un aimant, une petite éolienne déjà construite, un ventilateur        |
 | [Puissance d'une éolienne](./eolienne-levage.md) | fin de collège, lycée | 1 h 30                                  | Magnet Sensor                     | un aimant, une éolienne qui enroule un fil, une masse, un ventilateur |
 | [Ensoleillement](./ensoleillement.md)            | collège, lycée        | 30 min, une journée de relevé, puis 1 h | Light Sensor (capteur de lumière) | une fenêtre, un chargeur USB, de l'adhésif                            |
+
+### Avec des modules du kit Jacdac B
+
+Le **kit B** contient d'autres modules. Trois servent ici : **Env Sensor** mesure la température et l'humidité de l'air, **Servo** commande un petit moteur, et **Power**, avec son chargeur, lui donne assez de courant. Pour l'isolation et la station météo, un seul Env Sensor suffit.
+
+| Activité                                          | Niveau         | Durée                                           | Modules                                                        | À prévoir                                                                                      |
+| ------------------------------------------------- | -------------- | ----------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Isolation d'une maison](./isolation-maquette.md) | collège, lycée | 2 h, puis 1 h                                   | Env Sensor ; un second est pratique                            | une boîte à chaussures, une bouteille d'un litre, de l'eau tiède, un thermomètre, des isolants |
+| [Station météo](./station-meteo.md)               | collège, lycée | 1 h 30, au moins deux jours de relevé, puis 1 h | Env Sensor ; en option, Magnet Sensor et Light Sensor du kit A | une fenêtre à l'ombre, un chargeur USB, un gobelet blanc, de la ficelle, de la mousse          |
+| [Panneau orienté](./panneau-oriente.md)           | collège, lycée | 2 h                                             | Servo et Power, plus deux Light Sensor, donc **deux kits A**   | un petit servomoteur, du carton, une lampe de bureau à LED facile à déplacer                   |
+
+Le panneau orienté demande beaucoup de modules : un seul montage suffit pour toute la classe.
 
 Les durées et les niveaux sont indicatifs. La page de chaque activité donne la liste complète du matériel.
 
@@ -138,12 +174,14 @@ Chaque groupe a besoin d'une carte STeaMi, d'un câble USB et d'un ordinateur av
 
 La veille, passer **chaque carte** par cet essai, avec une connexion à Internet :
 
-1. **Brancher la carte** à l'ordinateur, avec son module Jacdac s'il y en a un.
+1. **Brancher la carte** à l'ordinateur, avec ses modules Jacdac s'il y en a.
 2. **Ouvrir la page de l'activité** et cliquer sur **Essayer sur la carte**.
 3. **Cliquer sur Lancer quand même.** La page demande cet accord parce que le programme va écrire dans le fichier de mesures de la carte.
 4. **Choisir la carte** dans la fenêtre du navigateur, la première fois. Le [premier essai pas à pas](../../micropython/demarrer/premier-essai.md) montre chaque écran.
 5. **Accepter la mise à jour** si la page propose d'installer MicroPython, le logiciel qui permet à la carte de lire les programmes. Elle est importante : avec une version trop ancienne, effacer les mesures peut empêcher les capteurs de répondre. Elle efface aussi les programmes enregistrés sur la carte : copier d'abord ceux à garder.
 6. **Faire une mesure**, juste pour voir. Elle reste dans le fichier : l'[effacer](#les-gestes-communs) avant la séance.
+
+Pour la station météo, les étapes 2 à 5 changent : suivre [Envoyer le programme](./station-meteo.md#envoyer-le-programme), sur sa page.
 
 Pour une activité avec un module Jacdac, ce premier lancement installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler aux modules. Elle reste ensuite sur la carte.
 
@@ -160,6 +198,8 @@ Tous les programmes se commandent de la même façon : **A** pour démarrer, **B
 **Le bouton A démarre la mesure.** Un deuxième appui l'arrête, la met en pause ou ne fait rien, selon l'activité. L'écran rappelle le plus souvent ce que fait le bouton, par exemple « A : arrêter ».
 
 **Le bouton B, tenu pendant que le programme démarre, efface le fichier de mesures.** C'est le geste à faire quand un nouveau groupe prend la carte, une fois les anciennes mesures copiées. Le lâcher seulement quand l'écran affiche « Effacement ».
+
+Pendant l'expérience, B n'efface rien. Dans « Isolation d'une maison » et « Panneau orienté », il échange deux capteurs, quand aucune série n'est en cours.
 
 :::tip La toute première fois, ne pas tenir B
 
@@ -178,12 +218,14 @@ Pendant l'expérience, la carte écrit dans son fichier, mais l'ordinateur ne vo
 
 [![Quatre étapes : débrancher le câble USB et la batterie, dont la prise est au dos ; rebrancher le câble USB, le lecteur STEAMI apparaît ; copier PENDULE.CSV et lui donner le nom du groupe ; ouvrir la copie dans le tableur](/img/diagrams/exao-accueil-recuperer.svg)](pathname:///img/diagrams/exao-accueil-recuperer.svg)
 
-1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est.
+1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est. Si la carte note des mesures en continu, comme pour l'isolation, la météo ou l'ensoleillement, appuyer d'abord sur **A** pour l'arrêter.
 2. **Débrancher le câble USB, et la batterie** s'il y en a une. Tant que la batterie est branchée, la carte reste allumée. Le bouton Reset ne suffit pas non plus.
 3. **Rebrancher le câble USB** et ouvrir le lecteur **STEAMI**, qui apparaît comme une clé USB.
-4. **Copier le fichier `.CSV`** sur l'ordinateur. Son nom rappelle l'activité : `REACTION.CSV`, `PENDULE.CSV`, `SOLEIL.CSV`… Donner à la copie le nom du groupe, sinon tous les fichiers de la classe se ressemblent.
+4. **Copier le fichier `.CSV`** sur l'ordinateur. Son nom rappelle l'activité : `PENDULE.CSV`, `ISOLE.CSV`, `METEO.CSV`… Donner à la copie le nom du groupe, sinon tous les fichiers de la classe se ressemblent.
 
 Pour reprendre les mesures, cliquer de nouveau sur **Essayer sur la carte** : lancé de cette façon, le programme disparaît quand la carte s'éteint. Pour qu'il démarre seul à chaque branchement, l'enregistrer avec le bouton [Envoyer de STeaMi Python](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte).
+
+Un programme enregistré, comme celui de la station météo, redémarre dès que la carte est rebranchée. La station attend 30 secondes avant de reprendre son relevé : appuyer sur **A** pendant ce temps l'en empêche.
 
 :::warning Un seul fichier sur la carte
 
@@ -191,7 +233,7 @@ La carte ne garde qu'un fichier de mesures à la fois, commun à toutes les acti
 
 :::
 
-Sans effacement, les nouvelles mesures s'ajoutent à la suite des anciennes, après une ligne vide. Un fichier peut donc contenir plusieurs séries : cinq ou six pour un saut ou un ressort, des centaines d'essais pour le temps de réaction ou le pendule. L'effacer dès que ses mesures sont copiées évite de mélanger deux groupes.
+Sans effacement, les nouvelles mesures s'ajoutent à la suite des anciennes, après une ligne vide. Un fichier peut donc contenir plusieurs séries : cinq à sept pour un saut, un ressort ou l'isolation, des centaines d'essais pour le temps de réaction ou le pendule. L'effacer dès que ses mesures sont copiées évite de mélanger deux groupes.
 
 ## Ouvrir le fichier dans un tableur
 
@@ -256,4 +298,4 @@ Chaque page d'activité explique ses propres messages. Ceux-ci, qui concernent l
 - [Modules Jacdac](../../micropython/parcours/jacdac/index.md) : brancher les modules et découvrir les autres.
 - [Pour la classe](../index.md) : les autres activités, et la préparation d'une série de cartes.
 
-_Sauf « Position et temps » et « Oscillations d'un ressort », ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Chaque page adaptée renvoie à sa fiche d'origine._
+_Sauf « Position et temps » et « Oscillations d'un ressort », ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). « Isolation d'une maison » et « Station météo » reprennent aussi des fiches du projet SteamCity (Erasmus+), sous la même licence. Chaque page adaptée renvoie à ses fiches d'origine._

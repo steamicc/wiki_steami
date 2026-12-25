@@ -1,7 +1,7 @@
 ---
 title: 'À quelle vitesse tourne une éolienne selon le vent ?'
 sidebar_label: Vitesse d'une éolienne
-sidebar_position: 4
+sidebar_position: 6
 description: "Éloigner un ventilateur d'une petite éolienne et mesurer, en tours par minute, comment elle ralentit, jusqu'au moment où elle s'arrête."
 ---
 

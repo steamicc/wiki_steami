@@ -1,7 +1,7 @@
 ---
 title: 'Comment lire une vitesse sur un graphique ?'
 sidebar_label: Position et temps
-sidebar_position: 7
+sidebar_position: 3
 description: "Un chariot avance, s'arrête, repart : la carte STeaMi relève sa position, et la courbe raconte son trajet. Montage, exemple de calcul et plan incliné."
 ---
 

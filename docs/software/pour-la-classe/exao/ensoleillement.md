@@ -1,7 +1,7 @@
 ---
 title: 'À quel moment de la journée reçoit-on le plus de lumière ?'
 sidebar_label: Ensoleillement
-sidebar_position: 6
+sidebar_position: 8
 description: 'Poser un capteur de lumière près d’une fenêtre, le laisser travailler du matin au soir, puis lire la journée sur une courbe : lever, nuages, maximum, coucher.'
 ---
 
@@ -160,7 +160,7 @@ Ouvrir le fichier dans un tableur (voir [Ouvrir le fichier](./index.md#ouvrir-le
 
 1. En `E1`, écrire l'heure de l'appui sur **A**, par exemple `08:00`.
 2. En `C2`, calculer l'heure de la mesure : `=$E$1+A2/86400`. Recopier vers le bas et choisir le format heure. Le tableur compte le temps en jours, et un jour dure 86 400 secondes.
-3. Tracer la colonne B en fonction de la colonne C, avec un graphique en nuage de points.
+3. Tracer la lumière (colonne B) en fonction de l'heure (colonne C), avec un graphique en nuage de points. Attention : le tableur prend souvent la première colonne pour l'axe horizontal. Si l'heure se retrouve à la verticale, échanger les deux plages dans les séries de données, ou recopier d'abord les heures à gauche de la lumière.
 4. Écrire sur la courbe les observations du ciel, comme des légendes.
 
 ### Reconnaître les formes

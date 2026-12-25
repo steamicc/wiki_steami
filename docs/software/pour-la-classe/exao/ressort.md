@@ -1,7 +1,7 @@
 ---
 title: "Comment trouver la raideur d'un ressort en le laissant osciller ?"
 sidebar_label: Oscillations d'un ressort
-sidebar_position: 8
+sidebar_position: 4
 description: 'Accrocher une masse à un ressort, la lâcher, et retrouver la raideur du ressort grâce au rythme des oscillations, suivi sans contact par la carte STeaMi.'
 ---
 
