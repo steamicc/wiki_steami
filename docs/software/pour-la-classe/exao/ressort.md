@@ -98,7 +98,7 @@ Une masse encore en mouvement à l'appui sur A, ou rattrapée puis relâchée pe
 2. Recommencer avec au moins deux autres masses, en pesant chaque fois tout ce qui est accroché.
 3. À chaque changement, vérifier les crochets, le fil de sécurité et la distance à la carte : une masse plus lourde descend plus bas.
 
-Le fichier contient environ 3 séries complètes. Ensuite, l'écran affiche « fichier plein », mais donne toujours la période : l'étude peut continuer en la notant à la main. Pour garder d'autres courbes, copier le fichier, puis l'effacer avec **B** au démarrage.
+Le fichier contient environ 6 séries complètes. Ensuite, l'écran affiche « fichier plein », mais donne toujours la période : l'étude peut continuer en la notant à la main. Pour garder d'autres courbes, copier le fichier, puis l'effacer avec **B** au démarrage.
 
 ### Effet de l'amplitude
 

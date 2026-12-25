@@ -80,13 +80,13 @@ Pour obtenir plus de vents différents, garder une vitesse du ventilateur et cha
 
 ### Ce que dit l'écran
 
-| Message        | Signification                                                                                       |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| `0.0`          | aucun passage en 5 secondes : l'éolienne est arrêtée, ou l'aimant passe trop loin                   |
-| Trop lent      | un seul passage, pas assez pour calculer une vitesse ; rien n'est écrit                             |
-| Capteur absent | le module est débranché ; la mesure reprend seule au rebranchement                                  |
-| sans fichier   | la vitesse s'affiche, mais n'est pas enregistrée                                                    |
-| fichier plein  | après un peu plus d'une heure de mesure ; copier le fichier, puis l'effacer avec **B** au démarrage |
+| Message        | Signification                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| `0.0`          | aucun passage en 5 secondes : l'éolienne est arrêtée, ou l'aimant passe trop loin                      |
+| Trop lent      | un seul passage, pas assez pour calculer une vitesse ; rien n'est écrit                                |
+| Capteur absent | le module est débranché ; la mesure reprend seule au rebranchement                                     |
+| sans fichier   | la vitesse s'affiche, mais n'est pas enregistrée                                                       |
+| fichier plein  | après un peu plus de deux heures de mesure ; copier le fichier, puis l'effacer avec **B** au démarrage |
 
 En dessous de 12 tours par minute, l'aimant peut ne pas passer pendant un relevé : augmenter `FENETRE_S` (voir [Le programme](#le-programme)).
 

@@ -69,7 +69,7 @@ Les mesures vont dans `POSITION.CSV`. Si l'écran affiche « Autre fichier », l
 7. Refaire une série plus lente, une plus rapide, puis une où le mobile vient **vers** la carte. Pour celle-ci, partir à moins de 1,3 m, pousser le mobile par l'arrière, du côté opposé à la carte, et placer un arrêt bas à une dizaine de centimètres devant elle, sous la zone vue par le capteur.
 8. Copier le fichier (voir [Récupérer les mesures](./index.md#recuperer-les-mesures)).
 
-Le fichier contient environ 6 séries complètes. Ensuite, l'écran affiche « fichier plein ».
+Le fichier contient environ 13 séries complètes. Ensuite, l'écran affiche « fichier plein ».
 
 ### Ce que dit l'écran
 

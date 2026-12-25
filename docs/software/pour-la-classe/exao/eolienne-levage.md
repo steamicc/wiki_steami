@@ -95,16 +95,16 @@ Les mesures vont dans `LEVAGE.CSV`. Si l'écran affiche « Autre fichier », la 
 
 ### Ce que dit l'écran
 
-| Message                   | Signification                                                                                                                                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Magnet Sensor non branché | l'essai ne démarre pas : brancher le module, puis appuyer sur **A**                                                                                                                                             |
-| Pas de cible              | le capteur ne voit pas le carton : le placer bien au-dessus de lui                                                                                                                                              |
-| Pas de montée             | la masse n'a pas monté de 3 cm en 60 secondes ; rien n'est écrit                                                                                                                                                |
-| À recommencer             | la masse est redescendue avant de s'arrêter, ou le départ n'a pas été vu                                                                                                                                        |
-| Durée max.                | l'essai n'était pas fini 60 secondes après « Lancer le vent » : allumer le ventilateur plus tôt, réduire la hauteur ou augmenter le vent ; si la masse était arrêtée, mieux fixer le carton, qui se balance     |
-| tours : --                | le module a été débranché pendant l'essai ; les mesures faites sans lui ne sont pas dans le fichier                                                                                                             |
-| sans fichier              | la puissance s'affiche, mais l'essai n'est pas enregistré, ou pas en entier                                                                                                                                     |
-| fichier plein             | après une dizaine d'essais d'une douzaine de secondes ; la fin du dernier essai manque dans le fichier et les suivants s'affichent sans être écrits : copier le fichier, puis l'effacer avec **B** au démarrage |
+| Message                   | Signification                                                                                                                                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Magnet Sensor non branché | l'essai ne démarre pas : brancher le module, puis appuyer sur **A**                                                                                                                                               |
+| Pas de cible              | le capteur ne voit pas le carton : le placer bien au-dessus de lui                                                                                                                                                |
+| Pas de montée             | la masse n'a pas monté de 3 cm en 60 secondes ; rien n'est écrit                                                                                                                                                  |
+| À recommencer             | la masse est redescendue avant de s'arrêter, ou le départ n'a pas été vu                                                                                                                                          |
+| Durée max.                | l'essai n'était pas fini 60 secondes après « Lancer le vent » : allumer le ventilateur plus tôt, réduire la hauteur ou augmenter le vent ; si la masse était arrêtée, mieux fixer le carton, qui se balance       |
+| tours : --                | le module a été débranché pendant l'essai ; les mesures faites sans lui ne sont pas dans le fichier                                                                                                               |
+| sans fichier              | la puissance s'affiche, mais l'essai n'est pas enregistré, ou pas en entier                                                                                                                                       |
+| fichier plein             | après une vingtaine d'essais d'une douzaine de secondes ; la fin du dernier essai manque dans le fichier et les suivants s'affichent sans être écrits : copier le fichier, puis l'effacer avec **B** au démarrage |
 
 ## Les résultats
 

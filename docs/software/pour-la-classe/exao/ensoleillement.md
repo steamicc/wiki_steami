@@ -84,7 +84,7 @@ Les mesures vont dans `SOLEIL.CSV`. Si l'écran affiche « Autre fichier », la 
 3. Laisser la carte jusqu'au soir sans rien déplacer. Noter de temps en temps l'heure et le ciel : dégagé, voilé, couvert.
 4. Le soir, appuyer sur **A** pour mettre en pause avant de débrancher.
 
-Le fichier contient au moins 22 heures de mesures. Ensuite, plus rien n'est enregistré.
+Le fichier contient au moins 40 heures de mesures. Ensuite, plus rien n'est enregistré.
 
 Si le courant est coupé, le programme enregistré sur la carte redémarre avec elle, mais il attend un nouvel appui sur **A**, et le temps repart de 0. Une ligne vide sépare alors les deux relevés dans le fichier : noter aussi la nouvelle heure de départ.
 

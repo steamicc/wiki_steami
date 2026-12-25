@@ -148,9 +148,9 @@ La carte ne garde qu'un fichier de mesures à la fois, commun à tous les progra
 
 :::
 
-### Un fichier de 8 000 octets au plus
+### Plusieurs séries dans un fichier
 
-Un octet correspond à peu près à un caractère : 8 000 octets font quelques centaines de lignes. Plus le fichier grossit, plus la carte met de temps à y écrire. Les programmes de ces activités s'arrêtent donc d'écrire à cette taille. Chaque page indique ce que le fichier peut contenir.
+Un fichier garde plusieurs séries de mesures ; chaque page indique combien. Plus il se remplit, plus l'enregistrement est long : l'effacer dès que ses mesures sont copiées.
 
 Les mesures s'ajoutent à la suite, même après un redémarrage : une ligne vide sépare alors les anciennes des nouvelles.
 

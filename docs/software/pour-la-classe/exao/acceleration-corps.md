@@ -80,7 +80,7 @@ Les mesures vont dans `ACCEL.CSV`. Si l'écran affiche « Autre fichier », la c
 5. Lire le maximum à l'écran et le noter avec le mouvement et la place de la carte.
 6. Copier le fichier (voir [Récupérer les mesures](./index.md#recuperer-les-mesures)), puis l'effacer avant de changer de mouvement.
 
-Le fichier contient deux séries dans tous les cas, trois le plus souvent. Ensuite, l'écran affiche « fichier plein ».
+Le fichier contient cinq séries dans tous les cas, six le plus souvent. Ensuite, l'écran affiche « fichier plein ».
 
 ### Ce que dit l'écran
 
