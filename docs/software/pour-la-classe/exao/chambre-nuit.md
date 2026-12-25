@@ -57,7 +57,7 @@ Une chambre est un lieu privé. Avant de parler de capteurs, expliquer ce qui se
 >
 > J'autorise / je n'autorise pas le relevé dans la chambre de mon enfant.
 >
-> Facultatif. Une seconde carte, posée au pied du lit, comptera les secousses du matelas : oui / non.
+> Facultatif. Une seconde carte, dans un boîtier fermé avec sa batterie, sera portée au poignet et comptera les mouvements du bras : oui / non.
 >
 > Date et signature :
 
@@ -167,7 +167,7 @@ L'humidité est recalculée avec ce réglage : elle en profite aussi.
 
 :::danger Rien d'électrique dans le lit
 
-La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison.
+La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison. Seule exception, facultative : le [bracelet fermé](#agitation), sans aucun câble.
 
 :::
 
@@ -340,25 +340,39 @@ La lumière y est en lux. Le Light Sensor, lui, donne un pourcentage : les deux 
 
 </details>
 
-## Prolongement : et le lit, bouge-t-il ? {#agitation}
+## Prolongement : et le dormeur, bouge-t-il ? {#agitation}
 
-Cette partie est **facultative** et demande une **seconde carte**, sans module. Posée au pied du lit, elle compte les secousses du matelas, minute par minute. Elle touche de plus près à l'intimité : refaire le point sur [les règles du début](#avant-tout), et obtenir une autorisation qui parle aussi de cette carte. Pour découvrir l'idée sans dormir, un coussin épais ou un tapis de gymnastique suffit.
+On se retourne plusieurs fois par nuit, le plus souvent sans s'en souvenir. Les montres qui « mesurent le sommeil » partent de là : elles comptent les mouvements du poignet. Cette partie fait la même chose, à découvert : on voit ce qui est compté, et ce qui ne l'est pas.
 
-[![Un lit vu de côté. La seconde carte est à plat au bord du matelas, du côté des pieds, jamais couverte. Un carton debout cache la lueur de l'écran. Le câble est long, sans tension, loin de la tête. Le chargeur est hors du lit, et il n'y a aucune batterie dans le lit](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
+Elle est **facultative** et demande une **seconde carte**, sans module, portée au poignet dans un boîtier fermé. Elle touche de plus près à l'intimité que la première : refaire le point sur [les règles du début](#avant-tout), et obtenir une autorisation qui parle aussi de ce bracelet.
+
+[![Un avant-bras posé sur le drap. La carte et sa batterie sont dans un boîtier rigide et fermé, tenu au poignet par un bracelet qui s'ouvre si l'on tire dessus. L'écran et la LED sont cachés sous le couvercle ou une manche fine. Aucun câble la nuit : la batterie est chargée le jour, bracelet retiré](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
 
 {/*
-À COMPLÉTER : photo de la carte au bord d'un matelas, sans personne
+À COMPLÉTER : modèle 3D du boîtier-bracelet, photo du bracelet porté, autonomie mesurée sur batterie
 */}
 
-:::danger Aucune batterie dans le lit
+:::danger Une batterie au poignet
 
-**Débrancher la batterie de cette carte** et l'alimenter par un câble USB long, relié à un chargeur posé hors du lit. Faire arriver le câble du côté des pieds, jamais près de la tête. Poser la carte là où personne ne peut se coucher dessus, et ne la couvrir ni d'un oreiller ni d'une couette.
+- **Boîtier rigide et fermé obligatoire** : jamais de carte nue ni de batterie qui dépasse. Écarter une batterie gonflée, abîmée ou chaude.
+- **Aucun câble la nuit.** Charger la batterie dans la journée, bracelet retiré, puis débrancher.
+- Le bracelet doit **s'ouvrir si l'on tire dessus**, et ne pas serrer.
+- Le porter d'abord une heure ou deux, éveillé. Le retirer s'il chauffe, s'il gêne ou s'il marque la peau.
 
 :::
 
+### D'abord en classe, éveillé
+
+Dix minutes suffisent pour comprendre, sans dormir et sans rien demander à la maison.
+
+1. Un élève met le bracelet et pose le bras sur la table. Un autre lit l'écran.
+2. **Prévoir** : quels gestes la carte verra-t-elle ? Lever le bras, tourner lentement le poignet, taper du pied, éternuer ?
+3. Les essayer un par un, et noter le plus grand écart affiché.
+4. Comparer aux prévisions. Tourner lentement le poignet se voit mal, et le pied ne compte pas : la carte ne connaît que ce bras.
+
 ### Compter un mouvement
 
-Immobile, la carte mesure environ 1 g : c'est l'effet de la pesanteur. Quand le matelas bouge, la valeur s'écarte de ce repos. Au-delà d'un **seuil**, le programme compte un mouvement.
+Immobile, la carte mesure environ 1 g : c'est l'effet de la pesanteur. Quand le bras bouge, la valeur s'écarte de ce repos. Au-delà d'un **seuil**, le programme compte un mouvement.
 
 [![Dessin de l'écart au repos pendant 60 secondes, avec un seuil de 0,05 g. Deux secousses rapprochées comptent pour un mouvement, une troisième, plus tard, pour un deuxième. Une secousse plus petite que le seuil n'est pas comptée](/img/diagrams/exao-chambre-nuit-agitation-seuil.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-seuil.svg)
 
@@ -374,21 +388,24 @@ L'envoyer comme le premier, depuis [STeaMi Python](https://python.steami.cc/?exe
 
 ### Trouver le bon seuil
 
-Le seuil de départ, `SEUIL_G = 0.05`, est provisoire : il dépend du matelas et de la place de la carte. Avant l'appui sur **A**, l'écran montre en direct le plus grand écart de la dernière seconde. Lire ces écarts ne demande pas d'ordinateur ; changer le seuil, si : prévoir un ordinateur portable, ou noter les écarts un jour et corriger le programme en classe le lendemain.
+Le seuil de départ, `SEUIL_G = 0.05`, est provisoire : il dépend du bracelet et de la façon de le serrer. Avant l'appui sur **A**, l'écran montre en direct le plus grand écart de la dernière seconde. Lire ces écarts ne demande pas d'ordinateur ; changer le seuil, si.
 
-1. Poser la carte à sa place et attendre une minute.
-2. Sans que personne bouge, noter le plus grand écart affiché.
-3. Se retourner plusieurs fois, pendant qu'une autre personne lit l'écran et note les écarts.
-4. Choisir un seuil entre les deux, au moins deux fois plus grand que l'écart au repos.
-5. L'écrire en haut du programme, l'envoyer de nouveau, et **le garder** pour toutes les nuits à comparer.
+1. Mettre le bracelet, poser le bras et attendre une minute.
+2. Sans bouger, faire noter le plus grand écart affiché par une autre personne.
+3. Tourner le poignet, attendre 30 secondes sans bouger, et noter encore. Essayer trois ou quatre positions.
+4. S'allonger sur un tapis, se retourner plusieurs fois, et noter les écarts.
+5. Choisir un seuil entre les deux, au moins deux fois plus grand que l'écart au repos.
+6. L'écrire en haut du programme, l'envoyer de nouveau, et **le garder** pour toutes les nuits à comparer.
+
+Pourquoi attendre 30 secondes ? Selon sa position, une carte immobile ne mesure pas exactement 1 g. Le programme recalcule sans cesse sa valeur au repos, et il lui faut ce temps pour s'habituer à une nouvelle position.
 
 {/*
-À COMPLÉTER : écarts relevés au repos et en se retournant, sur un vrai matelas, et seuil retenu
+À COMPLÉTER : écarts relevés au poignet, au repos et en se retournant, et seuil retenu
 */}
 
 ### Rapprocher les deux relevés
 
-Appuyer sur **A** sur les deux cartes au même moment : leurs `temps_s` se correspondent alors. Au matin, un appui sur **B** rallume l'écran de cette carte, puis **A** la met en pause.
+Appuyer sur **A** sur les deux cartes au même moment : leurs `temps_s` se correspondent alors. Au matin, un appui sur **B** rallume l'écran de cette carte : il donne le total des mouvements et la durée. **A** la met ensuite en pause. Retirer alors le bracelet, et seulement après brancher la carte à l'ordinateur.
 
 Le fichier `AGITE.CSV` compte une ligne par minute : `temps_s;reprise;mouvements;max_g`. Des centaines de points, presque tous à 0, 1 ou 2, se lisent mal. Un total par **quart d'heure** donne une courbe plus claire.
 
@@ -400,13 +417,15 @@ Le fichier `AGITE.CSV` compte une ligne par minute : `temps_s;reprise;mouvements
 4. Calculer l'heure en colonne H, [comme pour la chambre](#heures), puis tracer F en fonction de H. L'heure d'un total est celle de la fin du quart d'heure.
 5. Placer cette courbe sous celles de la chambre. Écarter le premier total : ces minutes sont celles du coucher.
 
-Le lit bouge-t-il parfois juste après un bruit ? Et souvent sans aucun bruit ? Compter les deux cas avant de conclure. Une coïncidence attire l'œil bien plus que dix pics sans suite.
+Le bras bouge-t-il parfois juste après un bruit ? Et souvent sans aucun bruit ? Compter les deux cas avant de conclure. Une coïncidence attire l'œil bien plus que dix pics sans suite.
 
 Trois précautions :
 
-- Un matelas immobile **ne prouve pas** que l'on dort, ni que l'on dort bien.
-- À deux dans le lit, la carte ne sait pas qui bouge.
-- Un geste lent ou une secousse de côté se voient mal, et rien n'est mesuré pendant l'écriture d'une ligne, jusqu'à 1 seconde par minute.
+- Un poignet immobile **ne prouve pas** que l'on dort, ni que l'on dort bien. On peut rester éveillé sans bouger.
+- Seul ce bras est suivi : les jambes et l'autre bras peuvent bouger sans être comptés.
+- Un geste lent se voit mal, et rien n'est mesuré pendant l'écriture d'une ligne, jusqu'à 1 seconde par minute.
+
+Une montre connectée a les mêmes limites. Quand elle affiche « sommeil profond », que mesure-t-elle vraiment, et que devine-t-elle ?
 
 ## Si ça ne marche pas
 
