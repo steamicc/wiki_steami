@@ -7,7 +7,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Accéléromètre / Gyroscope ISM330DLC
 
-IMU 6 axes mesurant accélération, rotation et température. L'orientation de l'IMU doit être alignée avec le magnétomètre LIS2MDL pour la fusion de données.
+IMU 6 axes mesurant accélération, rotation et température. Ses axes X et Y ne sont pas ceux du magnétomètre LIS2MDL : en tenir compte pour combiner les deux capteurs (voir [Orientation des axes](#orientation-des-axes)).
 
 ## Sur la carte
 
@@ -43,6 +43,18 @@ IMU 6 axes mesurant accélération, rotation et température. L'orientation de l
 | Boîtier         | LGA-14 (2.5x3)                                                       |
 | Datasheet       | [PDF](https://www.st.com/resource/en/datasheet/ism330dlc.pdf)        |
 
+## Orientation des axes
+
+<img src="/img/diagrams/axes-imu-magnetometre.svg" alt="Trois schémas. Face arrière, prise USB en haut : à gauche le LIS2MDL (U9), X vers la gauche, Y vers le haut ; à droite l'ISM330DLC (U10), X vers le bas, Y vers la droite ; Z sort des deux puces vers soi. Vue de face, écran vers soi : LIS2MDL, X à droite et Y en haut ; ISM330DLC, X en bas et Y à gauche ; Z s'éloigne vers l'arrière. Champ magnétique dans les axes de l'ISM330DLC : X = −Y du LIS2MDL, Y = −X du LIS2MDL, Z = Z du LIS2MDL." loading="lazy" width="600" height="900" style={{width: '100%', maxWidth: '600px', height: 'auto'}} />
+
+Les axes viennent des fiches techniques ([ISM330DLC](https://www.st.com/resource/en/datasheet/ism330dlc.pdf), figure 1 ; [LIS2MDL](https://www.st.com/resource/en/datasheet/lis2mdl.pdf), figure 2) et de la position de la broche 1 sur les plans. Ils sont les mêmes sur la V1a, la V1b et la V1c. Les bibliothèques donnent les valeurs dans les axes de la puce, sans les changer : à plat, écran vers le haut, Z pointe vers le bas et l'accélération lue sur Z vaut environ −1 g.
+
+:::note Repère imprimé près de U10
+Le repère X, Y, Z imprimé sur la face arrière à côté de U10 (X vers la gauche, Y vers le bas) ne correspond pas aux axes de l'ISM330DLC. Se fier au schéma ci-dessus.
+:::
+
+Les valeurs lues dans chaque position de la carte sont illustrées dans [Mouvement](/docs/software/micropython/explorer/mouvement/).
+
 ## Schémas
 
 <a href="/img/schematics/composants/ism330dlc-v1c.webp" target="_blank"><img src="/img/schematics/composants/ism330dlc-v1c.webp" alt="Bloc « Capteur Gyroscopique & d'accélération » de la feuille FP12 de la V1c : l'ISM330DLC (U10), relié au bus I2C et à la ligne INT_ACC, adresses 0xD6 et 0xD7." loading="lazy" width="1162" height="879" style={{width: '100%', maxWidth: '872px', height: 'auto'}} /></a>
@@ -52,5 +64,5 @@ IMU 6 axes mesurant accélération, rotation et température. L'orientation de l
 ## Voir aussi
 
 - [Driver MicroPython : ism330dl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/ism330dl)
-- [Magnétomètre LIS2MDL](./lis2mdl.md) : alignement IMU requis
+- [Magnétomètre LIS2MDL](./lis2mdl.md) : combiner les deux capteurs
 - [Tous les capteurs](./index.md)

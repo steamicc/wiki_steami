@@ -239,7 +239,7 @@ Le [dossier de conception](../design/index.md) liste les exigences de la carte. 
 | FCT-52         | V1a, V1b                 | Les connecteurs J3 et J4 sont des JST PH au pas de 2 mm, incompatibles avec les câbles Qwiic/STEMMA QT.                                                                    |
 | FCT-57         | V1a (indice A)           | Le dessin d'assemblage de l'indice A donne à J8 une empreinte de 2 × 5 pastilles au pas de 1,27 mm, et non un connecteur d'une rangée.                                     |
 | FCT-58         | V1a, V1b, V1c            | Le brochage de J8 suit l'ordre GND, VREF, SWDIO, NRST, SWCLK (broches 1, 3, 5, 7 et 9), et non l'ordre recommandé GND, SWCLK, 3V, SWDIO.                                   |
-| PHY-01         | V1a (indice A), V1b, V1c | Le circuit imprimé mesure environ 61,1 × 91,7 mm : sa largeur, prise aux languettes Jacdac, dépasse les 60 mm exigés. Aucun dessin d'assemblage n'existe pour l'indice A1. |
+| PHY-01         | V1a (indice A), V1b, V1c | Le circuit imprimé mesure environ 61,3 × 91,9 mm : sa largeur, prise aux languettes Jacdac, dépasse les 60 mm exigés. Aucun dessin d'assemblage n'existe pour l'indice A1. |
 
 :::caution À confirmer
 

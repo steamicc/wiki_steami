@@ -13,6 +13,12 @@ import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
 
 La carte dispose de plusieurs LEDs pour le retour visuel : une LED RGB programmable par l'utilisateur, une LED Bluetooth, et des LEDs de status gérées par le processeur d'interface.
 
+## Position et états
+
+<img src="/img/diagrams/leds-carte.svg" alt="Face avant de la V1c et ses six LED. Au-dessus de l'écran, de gauche à droite : 1, LED_CHG, rouge, allumée pendant la charge ; 2, LED_STATUS, rouge au repos, éclairs verts pendant l'activité USB ; 3, LED_BLE, bleue, commandée par le programme (PH3). Sous l'écran, au centre : 4, LED_RBG, commandée par le programme (PC12 rouge, PC11 verte, PC10 bleue). À droite, au-dessus du bouton A : 5, LED_DAP, bleue, allumée pendant qu'un programme écrit ou efface le fichier du disque USB ; 6, LED_COM, verte, que le firmware DAPLink n'allume pas." loading="lazy" width="600" height="1002" style={{width: '100%', maxWidth: '600px', height: 'auto'}} />
+
+Sur la V1a et la V1b, les LED sont à la même place, à environ 1 mm près pour les trois du haut.
+
 ## LED RGB utilisateur
 
 LED programmable par l'utilisateur pour afficher des informations visuelles.
@@ -43,23 +49,26 @@ Comportement demandé par les exigences de l'[interface utilisateur](../../desig
 
 LEDs gérées par le processeur d'interface pour indiquer l'état du système.
 
-| LED         | Signal            | Pin STM32F103 | Repère V1a, V1b | Repère V1c | Fonction                    | Description                   |
-| ----------- | ----------------- | ------------- | --------------- | ---------- | --------------------------- | ----------------------------- |
-| LED_CHG     | LED_CHG_RED       | (aucune)      | LED2            | LED_CHG    | Charge de la batterie       | Indicateur de charge batterie |
-| LED_STATUS  | LED_STLINK_STATUS | PA9           | LED5            | LED_STATUS | Status système (verte)      | Statut général STLink         |
-| LED_FLASH   | LED_COM_GRN       | PB1           | LED4            | LED_COM    | Communication flash (verte) | Activité communication/flash  |
-| LED_DAPLINK | LED_DAP_BLUE      | PA6           | LED3            | LED_DAP    | Activité DAPLink (bleue)    | Indicateur DAPLink actif      |
+| LED         | Signal            | Pin STM32F103 | Repère V1a, V1b | Repère V1c | Fonction                               | Description                                                              |
+| ----------- | ----------------- | ------------- | --------------- | ---------- | -------------------------------------- | ------------------------------------------------------------------------ |
+| LED_CHG     | LED_CHG_RED       | (aucune)      | LED2            | LED_CHG    | Charge de la batterie (rouge)          | Allumée pendant la charge                                                |
+| LED_STATUS  | LED_STLINK_STATUS | PA9           | LED5            | LED_STATUS | Activité USB (rouge, verte)            | Rouge au repos, éclairs verts pendant l'activité USB                     |
+| LED_FLASH   | LED_COM_GRN       | PB1           | LED4            | LED_COM    | Réservée (verte)                       | Le firmware DAPLink ne l'allume pas                                      |
+| LED_DAPLINK | LED_DAP_BLUE      | PA6           | LED3            | LED_DAP    | Écriture dans la mémoire flash (bleue) | Allumée pendant qu'un programme écrit ou efface le fichier du disque USB |
 
 Les repères sérigraphiés changent avec la release, mais le câblage est identique (voir [Révisions](../revisions.md#leds)).
 
-## Comportement des LEDs système
+`LED_STATUS` réunit une LED rouge et une LED verte sur une seule broche : la rouge s'allume quand PA9 est à l'état haut, la verte quand elle est à l'état bas.
+
+## Comportement demandé par les exigences
+
+Ce tableau reprend les exigences FCT-12 et FCT-14 de l'[interface utilisateur](../../design/user-interface.md), et non le comportement actuel des LED, décrit dans [Position et états](#position-et-états).
 
 | LED              | État                    | Signification          |
 | ---------------- | ----------------------- | ---------------------- |
 | LED alimentation | Verte fixe              | Alimentation connectée |
 | LED alimentation | Verte clignotante (50%) | Batterie faible        |
 | LED BLE          | Bleue clignotante (50%) | Appairage en cours     |
-| LED charge       | Rouge                   | Batterie en charge     |
 
 ## Composants LED
 
