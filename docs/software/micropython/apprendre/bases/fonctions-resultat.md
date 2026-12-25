@@ -12,7 +12,7 @@ Une [fonction](/docs/software/micropython/apprendre/bases/fonctions) peut rendre
 
 ![Écran rond de la carte : Fahrenheit, 70.7 F en grand et 21.5 C en bas](/img/software/micropython/bases/fonctions-resultat.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/fonctions-resultat/main.py
+```python file=.external/micropython-steami-sample/examples/bases/fonctions-resultat/main.py simuler consigne="Faire glisser Température : l'écran donne la valeur en degrés Fahrenheit."
 
 ```
 

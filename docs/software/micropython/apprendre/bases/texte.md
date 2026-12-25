@@ -12,7 +12,7 @@ Un texte se lit lettre par lettre, comme une [liste](/docs/software/micropython/
 
 ![Écran rond de la carte : Camille en haut, un grand C au centre et ellimaC en bas](/img/software/micropython/bases/texte.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/texte/main.py
+```python file=.external/micropython-steami-sample/examples/bases/texte/main.py simuler consigne="Regarder l'écran, puis lire le texte affiché par le programme."
 
 ```
 

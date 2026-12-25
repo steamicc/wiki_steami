@@ -10,7 +10,7 @@ description: "Une mesure sur l'écran rond."
 
 Chaque seconde, ce programme efface l'écran, dessine le titre « Bonjour » et la température au centre, puis l'écrit dans la console. Poser un doigt sur le capteur : la valeur monte.
 
-```python file=.external/micropython-steami-sample/examples/carte/premier-programme/main.py
+```python file=.external/micropython-steami-sample/examples/carte/premier-programme/main.py simuler consigne="Faire glisser Température : l'écran suit, une fois par seconde."
 
 ```
 

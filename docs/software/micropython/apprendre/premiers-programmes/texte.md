@@ -14,11 +14,13 @@ La STeaMi a le sien : sur la V1c, un écran **rond**, en couleur, large de 240 p
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 30 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, montre le résultat sur une carte affichée dans la page.
+
 ## Le programme
 
 Un titre en haut, un cœur `<3` au centre et une ligne de tirets en bas.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i10-texte-ecran/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i10-texte-ecran/main.py simuler consigne="Regarder l'écran : un titre, un cœur et une ligne de tirets."
 
 ```
 

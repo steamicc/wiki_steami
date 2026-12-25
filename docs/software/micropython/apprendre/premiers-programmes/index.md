@@ -51,7 +51,7 @@ lien: '/docs/software/micropython/apprendre/premiers-programmes/ecran',
 
 Cinq programmes, à suivre dans l'ordre. Le premier fait clignoter une LED, le dernier affiche une mesure à l'écran. Les outils dont ils ont besoin sont déjà sur la carte, avec MicroPython.
 
-Ces programmes fonctionnent de la même façon sur les V1a, V1b et V1c. Le bouton **Essayer sur la carte** les lance depuis le navigateur (voir [Premier essai pas à pas](/docs/software/micropython/demarrer/premier-essai)). Pour les lancer depuis l'ordinateur, voir [mpremote](/docs/software/micropython/outils/mpremote) ou [Thonny](/docs/software/micropython/outils/thonny).
+Ces programmes fonctionnent de la même façon sur les V1a, V1b et V1c. Sans carte, le bouton **Simuler** les montre sur une carte affichée dans la page. Avec une carte, le bouton **Essayer sur la carte** les lance depuis le navigateur (voir [Premier essai pas à pas](/docs/software/micropython/demarrer/premier-essai)). Pour les lancer depuis l'ordinateur, voir [mpremote](/docs/software/micropython/outils/mpremote) ou [Thonny](/docs/software/micropython/outils/thonny).
 
 <AccueilCartes cartes={cartes} />
 

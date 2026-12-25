@@ -12,7 +12,7 @@ Le module `random` tire au sort. `choice(liste)` prend un élément de la liste,
 
 ![Écran rond de la carte : Que faire ?, l'activité tirée au sort et Bouton A](/img/software/micropython/bases/hasard.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/hasard/main.py
+```python file=.external/micropython-steami-sample/examples/bases/hasard/main.py simuler consigne="Appuyer sur A plusieurs fois : chaque appui tire une activité au sort."
 
 ```
 

@@ -14,7 +14,7 @@ Une boucle répète des lignes sans les recopier. `for` convient quand le nombre
 
 ![Écran rond de la carte : Départ dans, puis le nombre 3 en grand](/img/software/micropython/bases/boucle-for.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/boucle-for/main.py
+```python file=.external/micropython-steami-sample/examples/bases/boucle-for/main.py simuler consigne="Regarder le compte à rebours. Activer le son pour entendre le bip de la fin."
 
 ```
 

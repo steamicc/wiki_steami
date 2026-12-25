@@ -86,6 +86,11 @@ module.exports = [
   { from: '/docs/software/daplink', to: '/docs/software/reference/daplink' },
   { from: '/docs/software/compatibility', to: '/docs/software/reference/compatibility' },
   { from: '/docs/software/codal', to: '/docs/software/reference/codal' },
+  // Page de travail du bouton « Simuler », retirée une fois le bouton dans les vraies pages.
+  {
+    from: '/docs/software/micropython/essai-simulateur',
+    to: '/docs/software/micropython/apprendre/premiers-programmes/boutons',
+  },
   // Bluetooth Low Energy renommé et découpé en sous-pages Radio et Bluetooth.
   {
     from: '/docs/software/micropython/communication/bluetooth',

@@ -17,8 +17,10 @@ function creerCarte(bloc) {
   const image = () => cadre.locator('.simu-ecran').evaluate((toile) => toile.toDataURL());
   return {
     ...{ cadre, image, led: cadre.locator('.simu-led') },
+    texte: cadre.locator('.demo-texte pre'),
     bouton: (name) => cadre.getByRole('button', { name, exact: true }),
     etat: (etat) => cadre.locator(`.demo[data-etat="${etat}"]`),
+    lance: cadre.locator('.demo:is([data-etat="marche"], [data-etat="fin"])'),
     // Le programme a dessiné : une image vide est unie.
     dessine: () =>
       expect
@@ -86,18 +88,24 @@ for (const { page: source, id, exemple, adresse } of blocs) {
     const bloc = page.locator(`[data-simuler="${id}"]`);
     const carte = creerCarte(bloc);
     const simuler = bloc.getByRole('button', { name: 'Simuler', exact: true });
+    // Un programme court peut être terminé avant qu'on l'ait vu en marche.
+    const lance = scenario.finit ? carte.lance : carte.etat('marche');
     const fermer = bloc.getByRole('button', { name: 'Fermer le simulateur' });
 
     const debut = Date.now();
     await simuler.click();
     await expect(carte.cadre.locator('.simu-carte')).toBeFocused({ timeout: 20_000 });
     await scenario.avant?.({ page, carte });
-    await expect(carte.etat('marche')).toBeVisible({ timeout: 20_000 });
+    await expect(lance).toBeVisible({ timeout: 20_000 });
     console.log(`${titre} : en marche ${Date.now() - debut} ms après le premier clic`);
     await scenario.jouer({ page, carte });
 
-    await carte.bouton('Arrêter').click();
-    await expect(carte.etat('arret')).toBeVisible();
+    if (scenario.finit) {
+      await expect(carte.etat('fin')).toBeVisible();
+    } else {
+      await carte.bouton('Arrêter').click();
+      await expect(carte.etat('arret')).toBeVisible();
+    }
     await fermer.click();
     await expect(bloc.locator('iframe')).toHaveCount(0);
     await expect(simuler).toBeFocused();
@@ -105,7 +113,7 @@ for (const { page: source, id, exemple, adresse } of blocs) {
     // La page est isolée : elle ne se recharge plus. Un double-clic ouvre la démo, sans la refermer.
     const second = Date.now();
     await simuler.dblclick();
-    await expect(carte.etat('marche')).toBeVisible({ timeout: 20_000 });
+    await expect(lance).toBeVisible({ timeout: 20_000 });
     console.log(`${titre} : en marche ${Date.now() - second} ms après le second clic`);
     expect(chargements).toBe(2);
   });

@@ -184,7 +184,7 @@ Le mot `simuler` et une consigne, sur un bloc qui a déjà le bouton **Essayer s
 
 - La **consigne** dit quoi faire et ce qu'on doit voir, en une ou deux phrases, avec les mots de la carte (A, B, MENU, Température). Elle est obligatoire.
 - Un programme écrit dans la page porte aussi `run`. `norun` et `simuler` ne vont pas ensemble.
-- Chaque bloc a un **scénario** dans `e2e/scenarios.mjs` : l'action du lecteur et l'effet attendu. Sans scénario, le contrôle échoue.
+- Chaque bloc a un **scénario** dans `e2e/scenarios.mjs` : l'action du lecteur et l'effet attendu. Sans scénario, le contrôle échoue. `finit: true` pour un programme qui se termine seul.
 
 Essayer avant de proposer la modification, dans la page et avec le contrôle de la CI (au premier usage : `npx playwright install chromium`) :
 

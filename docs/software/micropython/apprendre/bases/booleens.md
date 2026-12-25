@@ -12,7 +12,7 @@ Une variable peut ne garder qu'un oui ou un non : `True` (vrai) ou `False` (faux
 
 ![La LED de la carte allumée en vert, entre la croix et les boutons A, B et MENU](/img/software/micropython/bases/booleens.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/booleens/main.py
+```python file=.external/micropython-steami-sample/examples/bases/booleens/main.py simuler consigne="Appuyer sur A : la LED s'allume en vert. Un second appui l'éteint."
 
 ```
 

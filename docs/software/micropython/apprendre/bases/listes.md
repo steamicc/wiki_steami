@@ -14,7 +14,7 @@ La liste `planetes` contient huit noms. Chacun a un numéro, son **rang**, qui c
 
 ![Écran rond de la carte : Planètes, puis Terre au centre et 3 sur 8 en bas](/img/software/micropython/bases/listes.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/listes/main.py
+```python file=.external/micropython-steami-sample/examples/bases/listes/main.py simuler consigne="Appuyer à droite ou à gauche sur la croix pour changer de planète."
 
 ```
 

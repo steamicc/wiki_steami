@@ -10,7 +10,7 @@ description: 'Une phrase avec une mesure dedans.'
 
 Un texte précédé de `f` peut contenir des valeurs entre accolades. Python remplace chaque accolade par sa valeur.
 
-```python file=.external/micropython-steami-sample/examples/bases/texte-formate/main.py
+```python file=.external/micropython-steami-sample/examples/bases/texte-formate/main.py simuler consigne="Faire glisser Température ou Humidité : la phrase suivante change."
 
 ```
 
