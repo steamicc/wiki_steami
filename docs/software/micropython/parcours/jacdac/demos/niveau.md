@@ -17,6 +17,8 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 L'écran devient un niveau de maçon. Une bulle va vers le côté le plus haut du module, et devient verte quand la surface est horizontale, à 2 degrés près. L'écran affiche aussi l'inclinaison. Le module se pose sur une table, un livre ou un cadre, au bout de son câble.
 
+<video src="/img/software/jacdac/niveau.webm" poster="/img/software/jacdac/niveau.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la bulle suit l'inclinaison du module, puis devient verte quand il est horizontal"></video>
+
 ## Matériel
 
 - [accéléromètre](../accelerometre.md) (Accelerometer).
