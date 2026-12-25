@@ -12,7 +12,7 @@ Le buzzer joue un la, 440 Hz, tant que le bouton A est appuyé.
 
 `tone(fréquence)` de la couche `steami` produit un signal carré à la fréquence demandée, en hertz, jusqu'au prochain `tone()` ou `no_tone()`. `tone(fréquence, durée)` s'arrête seul après la durée indiquée en millisecondes, sans bloquer le programme.
 
-```python run
+```python run simuler consigne="Activer le son, puis garder le doigt sur A : la note dure autant que l'appui."
 # Joue une note tant que le bouton A est appuyé.
 from machine import Pin
 from steami import tone, no_tone

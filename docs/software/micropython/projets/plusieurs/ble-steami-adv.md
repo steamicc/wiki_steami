@@ -32,7 +32,7 @@ Lire sur une carte la distance mesurée par les autres, sans aucun fil.
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : STeaMi-37DE en haut et, en dessous, Moi : 114](/img/software/micropython/activites/ble-steami-adv-v1c.webp)
+<video src="/img/software/micropython/projets/ble-steami-adv-video.webm" poster="/img/software/micropython/projets/ble-steami-adv-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : trois cartes affichent leur distance et celles des deux autres ; une main approche d'une carte et sa nouvelle distance arrive peu après sur les autres"></video>
 
 </Release>
 </ReleaseTabs>

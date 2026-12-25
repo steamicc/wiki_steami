@@ -14,7 +14,7 @@ Une condition pose une question dont la réponse est vrai ou faux : la températ
 
 ![La LED de la carte trois fois : bleue quand il fait froid, verte entre les deux, rouge quand il fait chaud](/img/software/micropython/bases/conditions.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/conditions/main.py
+```python file=.external/micropython-steami-sample/examples/bases/conditions/main.py simuler consigne="Faire glisser Température sous 19 °C, puis au-dessus de 25 °C : la LED change de couleur."
 
 ```
 

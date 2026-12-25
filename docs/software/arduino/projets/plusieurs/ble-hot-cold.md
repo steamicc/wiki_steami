@@ -37,7 +37,7 @@ Chercher une carte cachée, comme au jeu du « chaud ou froid ». La carte qui c
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, TRÉSOR et CHERCHEUR, sélectionné avec une flèche sur une barre claire, puis H/B:choix, D:OK et le compte à rebours 6s](/img/software/arduino/activites/ble-hot-cold-v1c.webp)
+<video src="/img/software/micropython/projets/ble-hot-cold-video.webm" poster="/img/software/micropython/projets/ble-hot-cold-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : une carte devient le trésor, l'autre s'en approche ; la jauge monte de FROID à TIÈDE, CHAUD puis BRÛLANT, et redescend quand elle s'éloigne"></video>
 
 </Release>
 </ReleaseTabs>

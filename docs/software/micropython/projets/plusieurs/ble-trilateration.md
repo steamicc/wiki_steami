@@ -36,7 +36,7 @@ Les nombres fournis viennent d'une autre salle : sans les étapes 3 et 4, la pos
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, MOBILE sélectionné avec une flèche sur une barre grise et BALISE, puis HAUT/BAS : choix et DROITE : OK en gris](/img/software/micropython/activites/ble-trilateration-v1c.webp)
+<video src="/img/software/micropython/projets/ble-trilateration-video.webm" poster="/img/software/micropython/projets/ble-trilateration-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte mobile se déplace dans la salle et le point blanc suit le même chemin sur le plan affiché, entre les trois balises"></video>
 
 </Release>
 </ReleaseTabs>

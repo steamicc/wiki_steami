@@ -14,11 +14,13 @@ Faire clignoter une LED est souvent le premier programme écrit sur une carte. I
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 15 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, fait clignoter la LED d'une carte affichée dans la page.
+
 ## Le programme
 
 La LED bleue s'allume une demi-seconde, s'éteint une demi-seconde, et ainsi de suite.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i01-led/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i01-led/main.py simuler consigne="Regarder la LED : elle s'allume en bleu, puis s'éteint, une demi-seconde à chaque fois."
 
 ```
 

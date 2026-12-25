@@ -10,7 +10,7 @@ description: 'Moyenne, minimum et maximum.'
 
 Le programme prend dix mesures de température et les range dans une liste, puis en tire la plus petite, la plus grande et la moyenne. Souffler sur la carte pendant les deux premières secondes fait varier les mesures.
 
-```python file=.external/micropython-steami-sample/examples/bases/listes-calculs/main.py
+```python file=.external/micropython-steami-sample/examples/bases/listes-calculs/main.py simuler consigne="Faire glisser Température pendant les deux premières secondes : les mesures changent."
 
 ```
 

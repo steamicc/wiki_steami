@@ -12,7 +12,7 @@ Un damier a des lignes et des colonnes. La première boucle choisit la ligne ; p
 
 ![Écran rond de la carte rempli par un damier jaune et bleu de huit cases de côté](/img/software/micropython/bases/boucles-imbriquees.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/boucles-imbriquees/main.py
+```python file=.external/micropython-steami-sample/examples/bases/boucles-imbriquees/main.py simuler consigne="Regarder le damier se dessiner."
 
 ```
 

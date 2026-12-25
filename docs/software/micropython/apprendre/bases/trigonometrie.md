@@ -12,7 +12,7 @@ Pour placer un point sur un cercle, le cosinus de l'angle donne la position hori
 
 ![Écran rond de la carte : douze points gris en cercle et une aiguille jaune](/img/software/micropython/bases/trigonometrie.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/trigonometrie/main.py
+```python file=.external/micropython-steami-sample/examples/bases/trigonometrie/main.py simuler consigne="Regarder l'aiguille : elle avance d'un cran par seconde."
 
 ```
 

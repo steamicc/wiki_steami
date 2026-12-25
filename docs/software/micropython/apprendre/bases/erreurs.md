@@ -10,7 +10,7 @@ description: "Continuer quand un texte n'est pas un nombre."
 
 `int('douze')` n'a pas de réponse : Python lève une erreur `ValueError`, qui arrête le programme. `try` essaie une ligne, `except` dit quoi faire si l'erreur arrive, et la boucle continue avec le texte suivant.
 
-```python file=.external/micropython-steami-sample/examples/bases/erreurs/main.py
+```python file=.external/micropython-steami-sample/examples/bases/erreurs/main.py simuler consigne="Lire le texte affiché par le programme : deux textes sont ignorés, trois nombres sont ajoutés."
 
 ```
 

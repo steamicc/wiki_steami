@@ -14,11 +14,13 @@ Celui de la STeaMi mesure les secousses, mais aussi la **pesanteur**, qui attire
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 30 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le programme sur une carte affichée dans la page.
+
 ## Le programme
 
 L'écran montre l'orientation de la carte et trois mesures. Un bip retentit quand la carte est secouée.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i09-inclinaison/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i09-inclinaison/main.py simuler consigne="Faire glisser les deux inclinaisons, puis essayer Retourner et Secouer : l'orientation et les mesures changent."
 
 ```
 

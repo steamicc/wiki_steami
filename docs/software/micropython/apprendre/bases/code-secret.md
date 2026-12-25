@@ -10,7 +10,7 @@ description: 'Chiffrer un message.'
 
 Pour la carte, chaque lettre est un nombre : 65 pour A, 66 pour B. `ord()` donne le nombre d'une lettre, `chr()` la lettre d'un nombre. Le programme décale chaque lettre de trois rangs, comme le faisait Jules César, puis fait le décalage inverse pour retrouver le message.
 
-```python file=.external/micropython-steami-sample/examples/bases/code-secret/main.py
+```python file=.external/micropython-steami-sample/examples/bases/code-secret/main.py simuler consigne="Lire le texte affiché par le programme : le message, puis chiffré, puis déchiffré."
 
 ```
 

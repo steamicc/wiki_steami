@@ -12,7 +12,7 @@ Une boucle répète des lignes sans les recopier. `while` recommence **tant que*
 
 ![Écran rond de la carte : un visage souriant](/img/software/micropython/bases/boucle-while.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/boucle-while/main.py
+```python file=.external/micropython-steami-sample/examples/bases/boucle-while/main.py simuler consigne="Faire glisser Distance sous 200 mm : la carte sourit."
 
 ```
 

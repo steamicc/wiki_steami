@@ -43,9 +43,18 @@ Magnétomètre 3 axes magnétorésistif pour la mesure du champ magnétique et l
 | Boîtier         | 12-LGA (2x2)                                                     |
 | Datasheet       | [PDF](https://www.st.com/resource/en/datasheet/lis2mdl.pdf)      |
 
-:::info
-L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être alignée pour permettre la fusion de données et le calcul de cap.
-:::
+## Orientation des axes
+
+Les axes X et Y du LIS2MDL ne sont pas ceux de l'accéléromètre ISM330DLC. Avant de combiner les deux capteurs, exprimer leurs mesures dans les mêmes axes.
+
+<img src="/img/diagrams/axes-imu-magnetometre.svg" alt="Trois schémas. Face arrière, prise USB en haut : à gauche le LIS2MDL (U9), X vers la gauche, Y vers le haut ; à droite l'ISM330DLC (U10), X vers le bas, Y vers la droite ; Z sort des deux puces vers soi. Vue de face, écran vers soi : LIS2MDL, X à droite et Y en haut ; ISM330DLC, X en bas et Y à gauche ; Z s'éloigne vers l'arrière. Champ magnétique dans les axes de l'ISM330DLC : X = −Y du LIS2MDL, Y = −X du LIS2MDL, Z = Z du LIS2MDL." loading="lazy" width="600" height="900" style={{width: '100%', maxWidth: '600px', height: 'auto'}} />
+
+Les axes viennent des fiches techniques ([ISM330DLC](https://www.st.com/resource/en/datasheet/ism330dlc.pdf), figure 1 ; [LIS2MDL](https://www.st.com/resource/en/datasheet/lis2mdl.pdf), figure 2) et de la position de la broche 1 sur les plans. Ils sont les mêmes sur la V1a, la V1b et la V1c. Le repère X, Y, Z imprimé à gauche de U9 montre les mêmes axes.
+
+Dans les bibliothèques :
+
+- Carte à plat, écran vers le haut, le cap est l'angle `atan2(−x, y)` : 0° quand le haut de l'écran (côté USB) pointe vers le nord, 90° vers l'est.
+- `heading_with_tilt_compensation()` (MicroPython) et `headingWithTiltCompensation()` (Arduino) reçoivent l'accélération dans les axes de l'ISM330DLC et font elles-mêmes la correspondance. Ne pas échanger les axes avant l'appel.
 
 ## Schémas
 
@@ -56,5 +65,5 @@ L'orientation des deux capteurs de l'IMU (ISM330DLC et LIS2MDL) doit être align
 ## Voir aussi
 
 - [Driver MicroPython : lis2mdl](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/lis2mdl)
-- [Accéléromètre ISM330DLC](./ism330dlc.md) : alignement IMU requis
+- [Accéléromètre ISM330DLC](./ism330dlc.md) : combiner les deux capteurs
 - [Tous les capteurs](./index.md)

@@ -12,7 +12,7 @@ La carte ne connaît que des 0 et des 1, les bits. Huit bits suffisent pour écr
 
 ![Écran rond de la carte : huit ronds alignés, dont trois jaunes, qui écrivent le nombre 21 en binaire](/img/software/micropython/bases/binaire.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/binaire/main.py
+```python file=.external/micropython-steami-sample/examples/bases/binaire/main.py simuler consigne="Sur la croix, haut et bas changent le nombre de 1, droite et gauche de 16."
 
 ```
 

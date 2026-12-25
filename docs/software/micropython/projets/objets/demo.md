@@ -42,12 +42,12 @@ La V1c n'a pas de capteur de lumière ni de gestes : CAPTEURS affiche « Lum: 0 
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : MENU en haut, puis LED, sélectionné avec une flèche sur une barre grise, BOUTONS, BUZZER, CAPTEURS et GESTES](/img/software/micropython/activites/demo-v1c.webp)
+<video src="/img/software/micropython/projets/demo-video.webm" poster="/img/software/micropython/projets/demo-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : les boutons parcourent le menu, allument la LED, jouent une mélodie, affichent les capteurs, puis un cube qui tourne et un regard qui bouge"></video>
 
 </Release>
 </ReleaseTabs>
 
-Le menu principal. Une barre et une flèche montrent la rubrique choisie.
+Le menu principal d'abord : une barre et une flèche montrent la rubrique choisie. La vidéo ouvre ensuite LED, BUZZER, CAPTEURS et ÉCRAN.
 
 ## Le programme
 
