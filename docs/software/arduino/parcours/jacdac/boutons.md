@@ -7,11 +7,13 @@ description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STe
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac keycap -->
 
 # Les boutons Jacdac
 
 Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), qu'on enfonce, et le bouton rotatif (Rotary Button), qu'on tourne et qu'on peut aussi enfoncer.
+
+<PhotosJacdac modules={['keycap-button', 'rotary-button']} />
 
 ## Compter les appuis
 

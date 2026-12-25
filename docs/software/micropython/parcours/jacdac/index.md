@@ -12,36 +12,36 @@ export const cartes = [
 {
 titre: 'Capteur de lumière',
 texte: 'Lire la lumière reçue par le module Light Sensor, en pourcentage.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/light-sensor.webp',
+alt: 'Le module Jacdac Light Sensor',
 lien: '/docs/software/micropython/parcours/jacdac/lumiere',
 },
 {
 titre: 'Anneau de LED',
 texte: "Allumer l'anneau RGB Ring d'une couleur, pixel par pixel, et régler sa luminosité.",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/rgb-ring.webp',
+alt: 'Le module Jacdac RGB Ring',
 lien: '/docs/software/micropython/parcours/jacdac/anneau',
 },
 {
 titre: 'Boutons',
 texte: 'Compter les appuis sur le bouton carré (Keycap Button) et lire la position du bouton rotatif.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/keycap-button.webp',
+alt: 'Le module Jacdac Keycap Button',
 lien: '/docs/software/micropython/parcours/jacdac/boutons',
 },
 {
 titre: 'Curseur',
 texte: "Lire la position du curseur (Slider) et s'en servir pour régler l'anneau.",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/slider.webp',
+alt: 'Le module Jacdac Slider',
 lien: '/docs/software/micropython/parcours/jacdac/curseur',
 },
 {
 titre: "Capteur d'aimant",
 texte: "Mesurer la force d'un aimant et savoir quand il s'approche (Magnet Sensor).",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/magnet-sensor.webp',
+alt: 'Le module Jacdac Magnet Sensor',
 lien: '/docs/software/micropython/parcours/jacdac/aimant',
 },
 {
@@ -154,6 +154,8 @@ La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne s
 ## Les pages
 
 <AccueilCartes cartes={cartes} />
+
+_Photos des modules : [catalogue Jacdac](https://github.com/microsoft/jacdac/tree/main/devices/kittenbot) (Microsoft et contributeurs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), redimensionnées._
 
 ## Voir aussi
 
