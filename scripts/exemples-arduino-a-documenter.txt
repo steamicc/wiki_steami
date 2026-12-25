@@ -1,1 +1,2 @@
 JACDAC/UltrasonicSensor
+JACDAC/LineSensor
