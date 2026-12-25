@@ -902,7 +902,7 @@
   "steami-board/weather-station": {
     "page": "software/blocs/projets/instruments/weather-station.md",
     "source": "main-vittascience.py",
-    "empreinte": "5bd7cb38b0a07dd9622d79bcb6e104d906b6cf99c0b7a670fff7bb4ea7c4b98d",
+    "empreinte": "8afbe64658e081eb94d388b00b47aeffb838303158a90c00be60944b6664685f",
     "interfaces": "d59bf92887bd6c948d5038aefde8b0170575bc2d"
   },
   "steami-screen/station-env": {
