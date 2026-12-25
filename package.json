@@ -42,7 +42,7 @@
     "@docusaurus/plugin-client-redirects": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.0.0",
-    "@steamicc/board-connection": "0.12.0",
+    "@steamicc/board-connection": "0.12.1",
     "clsx": "^2.0.0",
     "js-yaml": "4.3.2",
     "pagefind": "1.6.0",
