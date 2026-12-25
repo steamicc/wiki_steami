@@ -2,142 +2,227 @@
 title: Réagit-on plus vite à un son ou à une lumière ?
 sidebar_label: Temps de réaction
 sidebar_position: 1
-description: "Mesurer le temps de réaction à un son ou à une lumière avec la carte STeaMi seule, puis l'effet d'une distraction : protocole, exploitation au tableur et limites."
+description: 'Un bip ou une lumière, un doigt sur le bouton : mesurer son temps de réaction avec la carte STeaMi seule, puis voir ce que change une distraction.'
 ---
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore lumiere ECARTYPE -->
+<!-- cspell:ignore lumiere ECARTYPE MEDIANE RACINE fich Dexter -->
 
 # Réagit-on plus vite à un son ou à une lumière ?
 
-Un enfant surgit devant un vélo. Entre le moment où le cycliste le voit et celui où il freine, le vélo continue d'avancer. Combien de temps dure cette réaction, et que devient-elle quand un téléphone sonne ?
+Un vélo descend une rue. Un ballon surgit entre deux voitures, un enfant juste derrière. Le cycliste freine « tout de suite »… mais pas tout à fait. Entre le moment où il voit le ballon et celui où ses doigts serrent les freins, le vélo continue d'avancer.
+
+Combien de temps dure ce petit retard ? Est-il plus court quand on entend le danger que quand on le voit ? Et si un téléphone sonne au même moment ? Avant de mesurer, faire voter la classe : **le son ou la lumière** ? Chacun garde son pari par écrit.
 
 :::info En bref
 
-- **Disciplines** : SVT (système nerveux), physique-chimie (vitesse et distance), mathématiques (moyenne et dispersion).
-- **Niveau indicatif** : collège et lycée.
-- **Durée** : une séance d'une heure. Une série de cinq essais dure une trentaine de secondes, un peu plus si des essais sont à refaire.
-- **Matériel** : une carte STeaMi par groupe, sans rien d'autre ; de quoi distraire (téléphone, conversation) ; un tableur.
+- **Pour qui** : au collège, comparer des moyennes et des graphiques ; au lycée, discuter la dispersion et l'incertitude.
+- **Disciplines** : SVT (système nerveux), physique-chimie (vitesse et distance), mathématiques (statistiques).
+- **Durée** : une séance d'une heure. Quatre séries prennent environ trois minutes par élève.
+- **Matériel, par groupe** : une carte STeaMi, rien à brancher dessus à part son câble USB ; de quoi distraire, comme un téléphone ; un tableur.
 
 :::
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
+## L'idée : chronométrer entre le signal et l'appui
+
+La carte donne un signal, l'élève appuie sur un bouton, et la carte affiche le temps qui a passé entre les deux. C'est le **temps de réaction**.
+
+[![La carte attend 2 à 5 secondes, tirées au hasard, puis donne le signal. Le temps de réaction va du signal à l'appui sur A, environ un quart de seconde : l'œil ou l'oreille capte le signal, le cerveau le reconnaît et décide, un nerf commande un muscle, et le doigt appuie](/img/diagrams/exao-temps-reaction-principe.svg)](pathname:///img/diagrams/exao-temps-reaction-principe.svg)
+
+Tout se joue en un quart de seconde environ. La carte compte donc en **millisecondes** (ms) : il y en a 1 000 dans une seconde, et 250 dans un quart de seconde.
+
+L'attente avant le signal change à chaque essai. Impossible de deviner le bon moment : il faut vraiment attendre le signal.
+
 ## Le montage
 
-La carte suffit : elle donne le signal et mesure le temps. Le son vient de son buzzer, un petit haut-parleur qui fait des bips. La lumière vient de sa LED, qui s'allume en vert.
+Rien à construire : la carte donne le signal et chronomètre. Seule la position de la main demande un peu de soin.
 
-![La carte STeaMi vue de face : la croix directionnelle est en bas à gauche, la LED RGB en bas au milieu, et les boutons A et B en bas à droite](/img/software/fiches/bouton.webp)
-
-Poser la carte sur la table, le doigt déjà sur le **bouton A**. Garder la même position pour tous les essais.
+[![La carte posée à plat sur une table, vue de dessus. Un doigt est posé sur le bouton A, en bas à droite. La LED, en bas au milieu, est allumée en vert. La croix directionnelle est en bas à gauche, et un téléphone sert de distraction](/img/diagrams/exao-temps-reaction-montage.svg)](pathname:///img/diagrams/exao-temps-reaction-montage.svg)
 
 <!-- EN ATTENTE : photo du montage -->
 
-## Le programme
+1. **Poser la carte à plat**, l'écran vers le haut. Si elle bouge pendant l'appui, la tenir de l'autre main.
+2. **Poser le doigt sur le bouton A**, sans appuyer. Un doigt qui part de loin perd du temps en route, et ce trajet s'ajouterait à la mesure.
+3. **Regarder la LED**, la petite lampe sous l'écran. Pour l'expérience de la lumière, c'est elle qui s'allume en vert.
+4. **Garder la même main, le même doigt et la même position** pour tous les essais. Sinon, impossible de savoir ce qui a changé le résultat.
 
-La carte attend un moment tiré au hasard, entre 2 et 5 secondes, puis donne le signal. Elle mesure le temps qui passe jusqu'à l'appui sur A. Elle recommence cinq fois et affiche la moyenne.
+Pour l'expérience du son, le bip vient du **buzzer**, un minuscule haut-parleur au dos de la carte. Éloigner les groupes les uns des autres : le bip du voisin ferait appuyer trop tôt.
 
-```python file=.external/micropython-steami-sample/examples/exao/temps-reaction/main.py confirm="Nomme le fichier du disque USB REACTION.CSV et y ajoute une ligne par essai ; avec le bouton B tenu au démarrage, efface d'abord son contenu"
+## Premier essai
+
+Commencer par une série pour rien, juste pour prendre le geste. On s'améliore souvent pendant les premiers essais, et ce progrès fausserait la comparaison.
+
+```python file=.external/micropython-steami-sample/examples/exao/temps-reaction/main.py replie confirm="Nomme le fichier du disque USB REACTION.CSV et y ajoute une ligne par essai ; avec le bouton B tenu au démarrage, efface d'abord son contenu"
 
 ```
 
-**Dossier** : <LienSample id="exao/temps-reaction" />.
+1. Brancher la carte à l'ordinateur et cliquer sur **Essayer sur la carte**, puis sur **Lancer quand même** : la page prévient que le programme va écrire dans le fichier de mesures.
+2. L'écran affiche « Son ». Appuyer à droite sur la **croix directionnelle** : il affiche « Lumière ».
+3. Appuyer sur le **bouton A**, puis le relâcher en gardant le doigt dessus. L'écran affiche « Attendre... ».
+4. Dès que la LED s'allume, appuyer sur **A** le plus vite possible.
+5. Lire le temps, et se préparer : l'essai suivant commence tout seul. Il y en a cinq.
 
-:::warning Un seul fichier de mesures sur la carte
+<video src="/img/software/exao/temps-reaction-video.webm" poster="/img/software/exao/temps-reaction-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : la croix choisit la lumière, un doigt lance la série avec le bouton A. La LED s'allume en vert, le doigt appuie, et l'écran affiche 263 millisecondes. Quatre autres essais suivent, entre 233 et 307 millisecondes, puis la moyenne : 265 millisecondes"></video>
 
-Les mesures vont dans `REACTION.CSV`. Si l'écran affiche « Autre fichier », la carte contient encore les mesures d'une autre activité : **B** les efface pour de bon, **A** continue sans rien enregistrer. Les [récupérer](./index.md#recuperer-les-mesures) avant de les effacer.
+_Le vrai programme, avec des temps de réaction simulés. Le premier essai est ralenti cinq fois, les attentes sont accélérées._
 
-:::
+Le temps en millisecondes doit s'afficher après chaque appui, avec le numéro de l'essai : `1/5`, `2/5`… Après le cinquième, la moyenne reste quatre secondes à l'écran. Si un autre message apparaît, voir [Si ça ne marche pas](#si-ça-ne-marche-pas).
 
-## Le protocole
+## L'expérience
 
-1. Démarrer le programme en tenant **B** jusqu'au message « Effacement » (voir [Les gestes communs](./index.md#les-gestes-communs)), pour partir d'un fichier vide.
-2. Choisir l'expérience avec la **croix directionnelle**. Droite ou gauche change le signal : l'écran affiche « Son » ou « Lumière » en titre. Haut ou bas indique s'il y a une distraction : « distrait : oui » ou « distrait : non ».
-3. Appuyer sur **A** pour lancer la série. L'écran affiche « Attendre... ».
-4. Au signal, appuyer sur **A** le plus vite possible. L'écran donne le temps en millisecondes (ms), puis l'essai suivant commence seul. Une seconde fait 1 000 ms.
-5. Après cinq essais, noter aussitôt la moyenne de la série : elle ne reste que 4 secondes à l'écran et n'est pas dans le fichier. Le tableur permet de la recalculer.
-6. Refaire une série pour chaque cas à comparer, avec la même personne : son et lumière sans distraction, puis son et lumière avec distraction.
+Chaque élève passe quatre séries de cinq essais. Pour partir d'un fichier vide, tenir le **bouton B** pendant le démarrage du programme, jusqu'au message « Effacement » (voir [Les gestes communs](./index.md#les-gestes-communs)).
 
-Pendant une série, ne pas toucher la croix : la mesure en cours serait allongée.
+### Le son contre la lumière
 
-**Pour comparer honnêtement** :
+1. Avec la croix, choisir « Son ». Vérifier que l'écran indique « distrait : non ».
+2. Appuyer sur **A** et faire les cinq essais, dans le calme.
+3. Noter la moyenne avant qu'elle disparaisse.
+4. Recommencer avec « Lumière ».
 
-- choisir une seule distraction, la même pour tous, et la faire durer toute la série ;
-- ne pas commencer tous par le même cas : avec l'entraînement, puis la fatigue, l'ordre des séries joue aussi ;
-- éloigner les groupes qui travaillent avec le son, ou les faire passer à tour de rôle, car le bip d'une carte voisine peut tromper.
+### Avec une distraction
 
-### Ce que dit l'écran
+1. Se mettre d'accord sur **une seule distraction**, la même pour tous. Par exemple : un camarade fait réciter la table de 7 pendant toute la série, ou un téléphone sonne sans arrêt, assez doucement pour laisser entendre le bip.
+2. Appuyer en haut ou en bas sur la croix : l'écran indique « distrait : oui ». La carte note ce choix dans le fichier, elle ne distrait personne elle-même.
+3. Refaire une série au son et une série à la lumière.
 
-| Message            | Signification                                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| « Attendre... »    | le signal va venir ; ne pas appuyer avant lui                                                                                              |
-| `3/5`              | le troisième essai sur cinq est valable ; son temps est affiché au-dessus                                                                  |
-| « Trop tôt »       | l'appui est venu avant le signal, ou moins de 100 ms après : c'est une anticipation, pas une réaction. L'essai ne compte pas et recommence |
-| « Pas de réponse » | aucun appui dans les 3 secondes. L'essai ne compte pas et recommence                                                                       |
-| « sans fich. »     | l'essai compte dans la moyenne, mais n'est pas enregistré, par exemple parce que le fichier est plein : noter le temps à la main           |
-| « moyenne »        | la moyenne des cinq essais, affichée 4 secondes                                                                                            |
+La carte ne connaît pas le nom des élèves. Tenir une feuille de passage, avec un numéro ou un surnom. Y noter toutes les séries, même celles d'entraînement : le fichier les garde aussi.
 
-## Les résultats
+| Passage | Élève | Signal  | Distraction | Moyenne (ms) |
+| :-----: | :---: | :-----: | :---------: | :----------: |
+|    1    |       |   son   |     non     |              |
+|    2    |       | lumière |     non     |              |
+|    3    |       | lumière |     oui     |              |
+|    4    |       |   son   |     oui     |              |
 
-Les essais sont dans le fichier `REACTION.CSV` (voir [Récupérer les mesures](./index.md#recuperer-les-mesures)). Chaque ligne est un essai valable, avec quatre colonnes :
+**Changer l'ordre d'un élève à l'autre.** On progresse avec l'entraînement, puis on se fatigue. Si toute la classe commence par le son, la comparaison est faussée d'avance.
 
-| Colonne       | Contenu                                   |
-| ------------- | ----------------------------------------- |
-| `essai`       | numéro de l'essai dans sa série, de 1 à 5 |
-| `signal`      | `son` ou `lumiere`                        |
-| `distraction` | `oui` ou `non`                            |
-| `temps_ms`    | temps de réaction, en millisecondes       |
+## Un exemple, du début à la fin
 
-Le fichier ne contient pas le nom de la personne : noter sur papier l'ordre de passage, avec un numéro ou un surnom plutôt qu'un nom. Il peut contenir environ 400 essais, soit 80 séries.
+Les nombres de cette partie sont **simulés** : ils ont été tirés au hasard autour de valeurs plausibles. Le tirage a été choisi parce qu'il contient un piège fréquent. Il montre comment lire des mesures ; il ne dit pas qui, du son ou de la lumière, gagne dans la réalité.
 
-<!-- EN ATTENTE : courbe et CSV relevés -->
+<!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
+
+Une élève a passé ses quatre séries. Son groupe a [récupéré le fichier](./index.md#recuperer-les-mesures) `REACTION.CSV`, avec une ligne par essai. En voici le début, au son puis à la lumière :
+
+```text
+essai;signal;distraction;temps_ms
+1;son;non;240
+2;son;non;249
+3;son;non;240
+4;son;non;236
+5;son;non;190
+1;lumiere;non;236
+2;lumiere;non;245
+3;lumiere;non;333
+4;lumiere;non;221
+5;lumiere;non;212
+```
+
+Les dix lignes suivantes contiennent les essais avec distraction. Le groupe calcule la moyenne de chaque série :
+
+| Signal  | Distraction | Les cinq temps (ms)     | Moyenne (ms) |
+| ------- | :---------: | ----------------------- | :----------: |
+| son     |     non     | 240, 249, 240, 236, 190 |     231      |
+| lumière |     non     | 236, 245, 333, 221, 212 |     249      |
+| son     |     oui     | 285, 266, 226, 351, 229 |     271      |
+| lumière |     oui     | 266, 551, 255, 261, 227 |     312      |
+
+**La conclusion trop rapide** : « Le son gagne de 18 ms, et la distraction fait perdre 63 ms à la lumière. » Les barres de gauche semblent le dire. Les points de droite racontent autre chose :
+
+[![Mesures simulées. À gauche, les moyennes : son 231 ms, lumière 249 ms, son avec distraction 271 ms, lumière avec distraction 312 ms. À droite, les cinq essais de chaque série : les points se mélangent d'une série à l'autre, et un seul essai, à 551 ms, tire la dernière moyenne vers le haut](/img/diagrams/exao-temps-reaction-moyennes.svg)](pathname:///img/diagrams/exao-temps-reaction-moyennes.svg)
+
+**Son ou lumière ?** Les temps de la première série vont de 190 à 249 ms, ceux de la deuxième de 212 à 333 ms : ils se mélangent. Il y a mieux. Ranger les cinq temps du plus petit au plus grand et prendre celui du milieu, la **médiane** : 240 ms pour le son, 236 ms pour la lumière. Le vainqueur change selon le calcul ! Cette élève ne peut pas trancher avec cinq essais.
+
+**L'effet de la distraction ?** Dans la dernière série, quatre temps sur cinq tiennent entre 227 et 266 ms, comme sans distraction. Un seul essai, à 551 ms, fait presque tout l'écart. Sans lui, la moyenne tomberait de 312 à 252 ms.
+
+Faut-il effacer cet essai gênant ? Non. L'élève a peut-être vraiment décroché une fois, et c'est justement ce qu'on cherche. Mais une fois sur cinq, est-ce un hasard ou une habitude ? Pour le savoir, il faut plus d'essais.
+
+**Le résultat du groupe** tient en une phrase honnête : « Nos temps sont proches de 250 ms, et nos cinq essais ne suffisent pas à départager les situations. » C'est une vraie conclusion. Elle donne une bonne raison de réunir les mesures de toute la classe.
 
 ## Exploiter les mesures
 
-Dans le tableur, `temps_ms` est la colonne D. Ces formules donnent la moyenne des essais au son sans distraction, puis l'écart-type d'une série placée dans les lignes 2 à 6 :
+### Au collège
 
-```text
-=MOYENNE.SI.ENS(D:D;B:B;"son";C:C;"non")
-=ECARTYPE(D2:D6)
-```
+Placer chaque essai sur un axe gradué, un point par essai, une ligne par situation. Marquer ensuite la moyenne d'un trait. Les points des deux lignes sont-ils séparés ou mélangés ? Cette question vaut mieux qu'une simple comparaison des moyennes.
 
-L'**écart-type** dit de combien les essais s'écartent, en général, de leur moyenne. Un diagramme en barres, avec une barre par cas, montre les quatre moyennes. Mettre ensuite les résultats de la classe en commun : cinq essais d'une seule personne ne suffisent pas pour conclure.
+Réunir ensuite la classe : chaque élève calcule l'écart entre **sa** moyenne à la lumière et **sa** moyenne au son. Compter combien d'élèves sont plus rapides au son, puis regarder si l'écart va presque toujours dans le même sens.
+
+### Au lycée
+
+Dans le tableur, les temps sont en colonne D. Avec le fichier de l'exemple, la série au son sans distraction occupe les lignes 2 à 6 :
+
+| Ce qu'on cherche                                    | Formule                                    | Résultat |
+| --------------------------------------------------- | ------------------------------------------ | :------: |
+| Moyenne d'une série                                 | `=MOYENNE(D2:D6)`                          |  231 ms  |
+| Médiane                                             | `=MEDIANE(D2:D6)`                          |  240 ms  |
+| Écart-type                                          | `=ECARTYPE(D2:D6)`                         |  23 ms   |
+| Incertitude-type de la moyenne                      | `=ECARTYPE(D2:D6)/RACINE(5)`               |  10 ms   |
+| Moyenne de tous les essais au son, sans distraction | `=MOYENNE.SI.ENS(D:D;B:B;"son";C:C;"non")` |  231 ms  |
+
+L'**écart-type** dit de combien les essais s'éloignent, en général, de leur moyenne. L'**incertitude-type** dit à quel point la moyenne elle-même est fiable : elle diminue quand le nombre d'essais augmente.
+
+Pour la lumière sans distraction, l'incertitude-type vaut 22 ms. Les 18 ms d'écart entre le son et la lumière sont donc plus petits que l'incertitude : rien ne permet de conclure. Pour diviser l'incertitude par deux, il faut quatre fois plus d'essais.
+
+### Et sur un vélo ?
+
+Un temps de réaction devient plus parlant quand on le traduit en mètres. La distance parcourue est la vitesse multipliée par le temps : _d_ = _v_ × _t_. À 20 km/h, un vélo avance de 5,6 m par seconde.
+
+[![À 20 km/h, le vélo avance de 1,1 mètre pendant une réaction de 0,2 seconde, de 1,7 mètre pendant 0,3 seconde et de 2,8 mètres pendant 0,5 seconde, avant même de commencer à freiner](/img/diagrams/exao-temps-reaction-velo.svg)](pathname:///img/diagrams/exao-temps-reaction-velo.svg)
+
+Faire tracer ces distances à la craie dans la cour : chacun mesure celle qui correspond à sa propre moyenne. Le freinage, lui, ne commence qu'au bout du trait.
 
 ### Questions pour la classe
 
-1. Quel est l'ordre de grandeur du temps de réaction ?
-2. Réagit-on plus vite au son ou à la lumière ?
+1. Que se passe-t-il dans le corps pendant ce quart de seconde ?
+2. Qui a gagné le pari, le son ou la lumière ?
 3. La distraction change-t-elle le résultat ?
-4. Quelle distance un vélo parcourt-il pendant la réaction ?
+4. Quelle distance parcourt une voiture à 50 km/h pendant 0,25 s ? Est-ce la réaction d'un vrai conducteur ?
 5. Pourquoi l'attente avant le signal change-t-elle à chaque essai ?
 
 <details>
 <summary>Réponses attendues</summary>
 
-1. La fiche d'origine donne 200 à 250 ms en moyenne, soit environ un quart de seconde. Pendant ce temps, l'œil ou l'oreille capte le signal, un message nerveux va jusqu'au cerveau, puis un autre part vers les muscles du doigt.
-2. En général, un peu plus vite au son, de quelques dizaines de millisecondes : l'œil met plus de temps que l'oreille à transformer le signal en message nerveux. L'écart est petit. Il peut disparaître dans la dispersion d'une seule série, d'où l'intérêt de réunir les mesures de la classe.
-3. On s'attend à une moyenne plus grande, et souvent à des essais plus dispersés : l'attention est partagée. Pour conclure, comparer l'écart entre les deux moyennes à la dispersion des essais. Si l'écart est plus petit, les mesures ne permettent pas de trancher.
-4. La distance est la vitesse multipliée par le temps : _d_ = _v_ × _t_. À 20 km/h, soit 5,6 m/s, un temps de 0,25 s donne 5,6 × 0,25 = 1,4 m. À 50 km/h, soit 13,9 m/s, une voiture parcourt 3,5 m.
-
-   Sur la route, la réaction est plus longue : il faut reconnaître le danger, décider, puis déplacer la main ou le pied. La distance parcourue augmente d'autant.
-
-5. Pour empêcher de deviner. Avec une attente fixe, on finirait par appuyer en rythme, et la mesure ne serait plus celle d'une réaction.
+1. L'œil ou l'oreille capte le signal et le transforme en message nerveux. Ce message va jusqu'au cerveau, qui le reconnaît et décide. Un autre message part alors vers les muscles du doigt. Chaque étape prend un peu de temps.
+2. En général, le son, de quelques dizaines de millisecondes : l'œil met plus de temps que l'oreille à transformer le signal en message nerveux. L'écart est petit et peut disparaître dans les mesures d'une seule personne. Avec les mesures de toute la classe, on a une chance de le voir.
+3. On s'attend à des temps plus longs et plus dispersés, car l'attention est partagée. Regarder les points avant de conclure : tous les essais sont-ils plus lents, ou seulement un ou deux ? Si les nuages se mélangent, la réponse honnête est « on ne peut pas trancher ».
+4. 50 km/h font 13,9 m/s : 13,9 × 0,25 = 3,5 m. Sur la route, la réaction est plus longue. Le conducteur n'attend pas le danger : il doit le reconnaître, choisir quoi faire, puis déplacer le pied. On compte souvent 1 s, soit 14 m.
+5. Pour empêcher de deviner. Avec une attente toujours égale, on finirait par appuyer en rythme, comme on frappe dans ses mains. La carte ne mesurerait plus une réaction.
 
 </details>
 
-## Limites et incertitudes
+## Si ça ne marche pas
 
-- **L'exactitude du chronométrage n'a pas été mesurée.** Le temps affiché comprend aussi le court délai du signal et de la lecture du bouton. Ce délai peut être différent pour le son et pour la lumière : ne pas interpréter un écart de quelques millisecondes.
-- **Le temps varie d'un essai à l'autre**, même chez une personne attentive. Se fier à une moyenne, jamais à un essai seul.
-- **Les réponses trop lentes manquent dans la moyenne.** Un « Pas de réponse » n'est pas enregistré. S'il arrive surtout avec la distraction, la moyenne sous-estime son effet : noter combien de fois il apparaît.
-- **Appuyer sur un bouton attendu n'est pas freiner.** L'expérience mesure une réaction simple, dans de bonnes conditions.
+| Ce que montre l'écran         | Ce qui se passe                                            | Que faire                                                                                                                    |
+| ----------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| « Trop tôt »                  | L'appui est venu avant le signal, ou moins de 100 ms après | Attendre vraiment le signal ; l'essai recommence tout seul                                                                   |
+| « Pas de réponse »            | Aucun appui dans les 3 secondes                            | Vérifier le signal choisi, son ou lumière ; l'essai recommence tout seul                                                     |
+| « Attendre... » reste affiché | La carte attend 2 à 5 secondes avant le signal             | Patienter, le doigt posé sur **A**                                                                                           |
+| « sans fich. »                | Le temps est bon, mais n'est pas enregistré                | Noter les temps à la main, ou relancer le programme                                                                          |
+| « Autre fichier »             | La carte garde les mesures d'une autre activité            | Si elles servent encore, les [copier](./index.md#recuperer-les-mesures) et relancer. Puis appuyer sur **B** pour les effacer |
+
+Un « Trop tôt » n'est pas une panne. En moins de 100 ms, on n'a pas le temps de percevoir le signal puis d'appuyer : le doigt était déjà parti. Aux championnats d'athlétisme, un sprinteur qui réagit en moins de 100 ms fait d'ailleurs un faux départ.
+
+Les essais refusés ne sont ni enregistrés ni comptés dans la moyenne. Le fichier peut garder près de 1 000 essais, soit les quatre séries de plus de 40 élèves.
+
+## Jusqu'où croire la mesure
+
+- **Cinq essais, c'est peu.** Un seul essai lent peut déplacer la moyenne de 60 ms, comme dans l'exemple. Regarder tous les points, et réunir les mesures de la classe.
+- **Quelques millisecondes d'écart ne veulent rien dire.** Le temps affiché contient aussi le petit délai de la carte pour donner le signal et lire le bouton. Ce délai n'a pas été mesuré, et il peut différer entre le son et la lumière.
+- **Les réponses trop lentes disparaissent.** Au-delà de 3 secondes, l'essai n'est pas compté. Si « Pas de réponse » apparaît surtout avec la distraction, la moyenne cache une partie de son effet : noter combien de fois il s'affiche.
+- **Ne pas toucher la croix pendant une série.** La carte lirait le bouton **A** avec du retard, et le temps serait allongé de quelques dizaines de millisecondes.
+- **Appuyer sur un bouton n'est pas freiner.** Ici, on attend le signal, le doigt déjà en place. Dans la rue, personne ne prévient.
 
 ## Pour aller plus loin
 
-- Comparer plusieurs moments de la journée, ou la main droite et la main gauche.
-- Comparer plusieurs distractions. Le fichier ne note que `oui` ou `non` : le copier et l'effacer entre deux distractions.
-- Passer à dix essais par série : cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du code, puis, dans cet [éditeur en ligne](../../micropython/outils/steami-python/index.md), sur **Ouvrir dans un nouveau projet**. Donner à `ESSAIS_PAR_SERIE` la valeur 10 et [essayer sur la carte](../../micropython/outils/steami-python/carte.md#essayer). La moyenne devient-elle plus stable ?
-- Lire un programme plus court sur la même idée : [Le chronomètre de réaction](../../micropython/projets/jeux/reaction-timer.md).
+- **Attraper une règle au vol.** Un camarade tient une règle de 30 cm par le haut, le zéro entre les doigts ouverts de l'élève, puis la lâche sans prévenir. Attrapée à 20 cm, elle est tombée pendant 0,20 s environ. Pour une chute de _d_ mètres, _t_ = √(2 × _d_ / 9,81). La règle et la carte sont-elles d'accord ?
+- **Chercher la pire distraction.** Musique, conversation, calcul mental : laquelle ralentit le plus ? Le fichier ne note que `oui` ou `non` : le copier et l'effacer avant de changer de distraction.
+- **Comparer le matin et la fin de journée**, ou la main droite et la main gauche.
+- **Passer à dix essais par série.** Au-dessus du code, cliquer sur **Ouvrir dans STeaMi Python**, puis, dans cet [éditeur en ligne](../../micropython/outils/steami-python/index.md), sur **Ouvrir dans un nouveau projet**. Donner à `ESSAIS_PAR_SERIE` la valeur 10 et [essayer sur la carte](../../micropython/outils/steami-python/carte.md#essayer). La moyenne devient-elle plus stable ?
+- **Lire un programme plus court** sur la même idée : [Le chronomètre de réaction](../../micropython/projets/jeux/reaction-timer.md).
+
+**Dossier du programme** : <LienSample id="exao/temps-reaction" />.
 
 _Adapté des fiches [Mesurer le temps de réaction](https://wiki.labaixbidouille.com/ressources/thedexterlab/temps-reaction-demi-seconde) et [Mesurer l'effet des distractions sur le temps de réaction](https://wiki.labaixbidouille.com/ressources/thedexterlab/distraction-temps-reaction) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

@@ -2,152 +2,233 @@
 title: 'À quelle vitesse tourne une éolienne selon le vent ?'
 sidebar_label: Vitesse d'une éolienne
 sidebar_position: 4
-description: "Mesurer la vitesse de rotation d'une éolienne ou d'un anémomètre, en tours par minute, avec un aimant et un capteur."
+description: "Éloigner un ventilateur d'une petite éolienne et mesurer, en tours par minute, comment elle ralentit, jusqu'au moment où elle s'arrête."
 ---
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter néodyme anémomètre MOYENNE -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter néodyme anémomètre MOYENNE eolienne -->
 
 # À quelle vitesse tourne une éolienne selon le vent ?
 
-Un vent plus fort fait tourner une éolienne plus vite, mais de combien ? Un aimant collé sur la partie qui tourne passe devant un capteur à chaque tour, et la carte donne la vitesse de rotation.
+Au bord de la route, une rangée d'éoliennes. Certains jours, elles tournent toutes ; d'autres jours, aucune ne bouge, alors qu'on sent de l'air sur le visage. C'est qu'une éolienne a besoin d'un vent minimal pour démarrer : de l'ordre de 10 à 15 km/h pour les grandes. À l'inverse, vers 90 km/h, on les arrête pour les protéger.
+
+Une petite éolienne de classe se comporte-t-elle ainsi ? Avant d'allumer le ventilateur, faire parier les élèves : si on le place **deux fois plus loin**, l'éolienne tournera-t-elle deux fois moins vite ? Et finira-t-elle par s'arrêter ?
 
 :::info En bref
 
+- **Pour qui** : au collège, comparer des vents et tracer un graphique ; au lycée, passer des tours par minute à la vitesse d'une pale.
 - **Disciplines** : physique-chimie, technologie.
-- **Niveau indicatif** : collège et lycée.
-- **Durée** : environ 1 h, avec une éolienne ou un anémomètre déjà construit.
-- **Matériel** : une carte STeaMi, le module Magnet Sensor (capteur d'aimant) du kit Jacdac A de KittenBot et son câble, un petit aimant, une petite éolienne ou un anémomètre, un ventilateur à plusieurs vitesses, un mètre ruban, un tableur.
+- **Durée** : environ 1 h, avec une éolienne déjà construite.
+- **Matériel, par groupe** : une carte STeaMi, le module Magnet Sensor (capteur d'aimant) du kit Jacdac A de KittenBot et son câble, un petit aimant, une petite éolienne sur un support lourd, un ventilateur avec sa grille, un mètre ruban, de la colle, de l'adhésif, un peu de pâte à modeler, une gommette.
 
 :::
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-Un **anémomètre** est un appareil qui sert à mesurer la vitesse du vent. Le modèle à coupelles, facile à construire avec des gobelets et des pailles, est décrit dans la fiche [Construire une machine éolienne à 50 g](https://wiki.labaixbidouille.com/ressources/thedexterlab/machine-vent-poids) du Wiki@LAB.
+## L'idée : un aimant qui signale chaque tour
+
+Compter les tours à l'œil devient vite impossible : à 90 tours par minute, un tour dure moins d'une seconde. Un aimant s'en charge. Collé sur une pale, il passe devant un capteur **une fois par tour**, et la carte note l'instant de chaque passage.
+
+[![En haut, une hélice vue de face : l'aimant collé sur une pale passe devant le capteur une fois par tour. En bas, un relevé de 5 secondes : 8 tours en 5,33 secondes, soit 90 tours par minute](/img/diagrams/exao-eolienne-tours-principe.svg)](pathname:///img/diagrams/exao-eolienne-tours-principe.svg)
+
+La carte fait un **relevé** toutes les 5 secondes : elle mesure la durée des tours, puis calcule combien il y en aurait en une minute. C'est la **vitesse de rotation**, en tours par minute.
 
 ## Le montage
 
-:::danger Pales et ventilateur en mouvement
+:::danger Des pales en mouvement
 
 - Utiliser un ventilateur muni de sa grille.
 - Garder les doigts loin des pales. Attacher les cheveux longs, retirer écharpes et cordons.
-- Se tenir sur le côté, jamais dans le plan où tournent les pales : une pièce mal fixée peut être projetée.
-- Couper le ventilateur et attendre l'arrêt complet avant de toucher au montage.
+- Ne jamais se tenir sur le côté de l'hélice, dans l'alignement des pales : une pièce qui se détache part dans cette direction. Rester plutôt derrière l'éolienne, un peu à l'écart.
+- Éteindre le ventilateur et attendre l'arrêt complet avant de toucher au montage.
 
 :::
+
+[![Le montage vu de côté : un ventilateur avec sa grille souffle vers une éolienne. L'aimant est collé à l'arrière d'une pale, près du centre. Le Magnet Sensor est fixé au support, juste derrière, et relié à la carte](/img/diagrams/exao-eolienne-tours-montage.svg)](pathname:///img/diagrams/exao-eolienne-tours-montage.svg)
 
 <!-- EN ATTENTE : photo du montage -->
 
-1. Fixer solidement l'aimant sur l'axe ou près du centre, avec de la colle. Il ne doit pas pouvoir se détacher. S'il déséquilibre la rotation, ajouter un contrepoids non aimanté du côté opposé.
-2. Brancher le Magnet Sensor sur le connecteur Jacdac de la carte. [Jacdac](../../micropython/parcours/jacdac/index.md#brancher) est un système de modules qui se branchent par un simple câble, sans plaque d'essai.
-3. Fixer le module à un support immobile, là où l'aimant passe une fois par tour, tout près et sans toucher.
-4. Faire tourner l'axe à la main, ventilateur éteint, pour vérifier que rien ne frotte.
-5. Placer le ventilateur en face de l'éolienne et mesurer la distance qui les sépare.
+1. **Coller l'aimant**, la veille si possible, à l'arrière d'une pale, près du centre. Plus il est loin de l'axe, plus il risque de se détacher en tournant : préférer la colle à l'adhésif, et la laisser sécher. Poser une gommette à l'avant de cette pale, pour la suivre des yeux.
+2. **Rééquilibrer l'hélice.** Si la pale de l'aimant retombe toujours en bas, coller un petit poids non magnétique, comme de la pâte à modeler, à l'opposé de l'aimant.
+3. **Brancher le Magnet Sensor** sur le connecteur Jacdac de la carte, avec son câble.
+4. **Fixer le module au support** avec de l'adhésif, juste derrière le passage de l'aimant. Tout près, mais sans toucher.
+5. **Faire un tour à la main**, ventilateur éteint. Rien ne doit frotter, et le câble doit rester loin des pales.
+6. **Placer le ventilateur** à 1 m, bien en face. Mesurer toujours la distance de la grille aux pales.
 
-Un petit aimant puissant (néodyme) est dangereux s'il est avalé, et ne doit pas s'approcher d'un appareil médical implanté.
+:::warning Un petit aimant puissant n'est pas un jouet
 
-## Le programme
-
-La carte note l'instant de chaque passage de l'aimant. Toutes les 5 secondes, elle en déduit la vitesse de rotation, l'affiche et l'enregistre.
-
-```python file=.external/micropython-steami-sample/examples/exao/eolienne-tours/main.py confirm="Nomme le fichier du disque USB EOLIENNE.CSV et y ajoute une ligne toutes les 5 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"
-
-```
-
-**Dossier** : <LienSample id="exao/eolienne-tours" />.
-
-Le bouton **Essayer sur la carte** installe aussi la bibliothèque `jacdac`, qui fait dialoguer la carte et le module. Avec un autre outil, l'[installer](../../micropython/parcours/jacdac/index.md#installer) d'abord.
-
-Deux réglages sont en tête du programme : `FENETRE_S`, la durée d'un relevé (5 secondes), et `AIMANTS_PAR_TOUR`, à changer si plusieurs aimants sont répartis régulièrement autour de l'axe. Pour les changer, cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du code : cet [éditeur en ligne](../../micropython/outils/steami-python/index.md) montre un aperçu du programme. Cliquer ensuite sur **Ouvrir dans un nouveau projet** : le programme devient modifiable. Il se lance alors depuis l'éditeur (voir [Essayer ou envoyer](../../micropython/outils/steami-python/carte.md#essayer-ou-envoyer)).
-
-:::warning Un seul fichier de mesures sur la carte
-
-Les mesures vont dans `EOLIENNE.CSV`. Si l'écran affiche « Autre fichier », la carte contient encore les mesures d'une autre activité : **B** les efface pour de bon, **A** continue sans rien enregistrer. Les [récupérer](./index.md#recuperer-les-mesures) avant de les effacer.
+Avaler des aimants au néodyme est dangereux, surtout s'il y en a plusieurs : ils s'attirent à travers l'intestin. Ne pas non plus en approcher d'un appareil médical implanté, comme un stimulateur cardiaque. Compter les aimants à la fin de la séance.
 
 :::
 
-## Le protocole
+### Pas d'éolienne ? Un anémomètre convient aussi
 
-1. Lancer le programme en tenant **B** jusqu'au message « Effacement » (voir [Les gestes communs](./index.md#les-gestes-communs)), pour partir d'un fichier vide.
-2. Mettre le ventilateur sur sa vitesse la plus faible et attendre que la rotation soit régulière.
-3. Appuyer sur **A**. Toutes les 5 secondes, l'écran donne la vitesse en tours par minute, puis le temps écoulé.
-4. Laisser tourner une minute, soit une douzaine de relevés. Noter le réglage du ventilateur, le temps du premier relevé et celui du dernier : le programme ne connaît pas le vent.
-5. Appuyer sur **A** pour mettre en pause. Changer la vitesse du ventilateur, attendre que la rotation soit régulière, puis reprendre avec **A**. Le temps continue de compter pendant la pause.
-6. Recommencer pour chaque vitesse du ventilateur, sans changer la distance.
+Un **anémomètre** mesure la vitesse du vent. Le modèle à coupelles se fabrique avec quatre gobelets, deux pailles et un crayon : la fiche [Construire une machine éolienne à 50 g](https://wiki.labaixbidouille.com/ressources/thedexterlab/machine-vent-poids) du Wiki@LAB montre comment. L'aimant se colle alors sous un bras.
 
-Pour obtenir plus de vents différents, garder une vitesse du ventilateur et changer la distance.
+[![Un anémomètre vu de côté : les gobelets sont couchés au bout des bras. L'aimant est collé sous un bras, près de l'axe, et le Magnet Sensor est fixé au pied, juste sous son passage](/img/diagrams/exao-eolienne-tours-anemometre.svg)](pathname:///img/diagrams/exao-eolienne-tours-anemometre.svg)
 
-### Ce que dit l'écran
+## Premier essai
 
-| Message        | Signification                                                                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| `0.0`          | aucun passage en 5 secondes : l'éolienne est arrêtée, ou l'aimant passe trop loin                      |
-| Trop lent      | un seul passage, pas assez pour calculer une vitesse ; rien n'est écrit                                |
-| Capteur absent | le module est débranché ; la mesure reprend seule au rebranchement                                     |
-| sans fichier   | la vitesse s'affiche, mais n'est pas enregistrée                                                       |
-| fichier plein  | après un peu plus de deux heures de mesure ; copier le fichier, puis l'effacer avec **B** au démarrage |
+```python file=.external/micropython-steami-sample/examples/exao/eolienne-tours/main.py replie confirm="Nomme le fichier du disque USB EOLIENNE.CSV et y ajoute une ligne toutes les 5 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"
 
-En dessous de 12 tours par minute, l'aimant peut ne pas passer pendant un relevé : augmenter `FENETRE_S` (voir [Le programme](#le-programme)).
+```
 
-## Les résultats
+1. Brancher la carte à l'ordinateur et cliquer sur **Essayer sur la carte**, puis sur **Lancer quand même**. La première fois, ce bouton installe aussi la bibliothèque `jacdac`, qui permet à la carte de parler au module.
+2. Allumer le ventilateur et attendre que l'éolienne tourne régulièrement.
+3. Appuyer sur le **bouton A** de la carte. L'écran affiche « mesure... ».
+4. Patienter 5 secondes : la première vitesse s'affiche, puis change toutes les 5 secondes.
+5. Appuyer de nouveau sur **A** pour mettre en pause.
 
-<!-- EN ATTENTE : courbe et CSV relevés -->
+<video src="/img/software/exao/eolienne-tours-video.webm" poster="/img/software/exao/eolienne-tours-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : ventilateur à 1,50 m, l'éolienne tourne lentement et l'écran affiche 27,4 tours par minute. Après une pause, le ventilateur est rapproché à 1 m : l'éolienne accélère et l'écran affiche 91,7 tours par minute"></video>
 
-Le fichier `EOLIENNE.CSV` a deux colonnes :
+_Le vrai programme, avec une éolienne simulée. Le déplacement du ventilateur est accéléré deux fois._
 
-| Colonne     | Contenu                                                       |
-| ----------- | ------------------------------------------------------------- |
-| `temps_s`   | le temps depuis le premier appui sur **A**, pauses comprises  |
-| `tours_min` | la vitesse de rotation pendant le relevé, en tours par minute |
+Pour s'assurer que la carte compte juste, choisir un vent faible et compter les passages de la gommette pendant 30 secondes. Multiplier par 2 : le résultat doit être proche de l'écran. S'il est très différent, voir [Si ça ne marche pas](#si-ça-ne-marche-pas).
 
-Pour ouvrir ce fichier sur l'ordinateur, voir [Récupérer les mesures](./index.md#recuperer-les-mesures).
+## L'expérience
+
+Le réglage du ventilateur ne change pas : seule la **distance** varie. Tenir le **bouton B** pendant le démarrage du programme, jusqu'au message « Effacement », pour partir d'un fichier vide (voir [Les gestes communs](./index.md#les-gestes-communs)).
+
+1. Placer le ventilateur à 50 cm et l'allumer. Attendre une vingtaine de secondes : l'éolienne met du temps à atteindre sa vitesse.
+2. Appuyer sur **A** et laisser tourner **une minute**, soit une douzaine de relevés.
+3. Noter le temps affiché au premier et au dernier relevé, avant la pause qui l'efface de l'écran. La carte ne connaît pas la distance : sans ces notes, impossible de savoir à quoi correspondent les nombres du fichier.
+4. Appuyer sur **A** pour mettre en pause, puis éteindre le ventilateur. Le temps continue de défiler pendant la pause : c'est normal.
+5. Reculer le ventilateur à 1 m, le rallumer sur la même vitesse et attendre que la rotation soit régulière. Reprendre avec **A**.
+6. Recommencer à 1,50 m, puis à 2 m. Si l'éolienne ne démarre pas, faire quand même la minute de mesure : l'écran affiche `0.0`, et c'est l'un des résultats les plus intéressants.
+
+| Distance (m) | Du relevé (s) | Au relevé (s) | Vitesse moyenne (tours/min) |
+| :----------: | :-----------: | :-----------: | :-------------------------: |
+|     0,50     |               |               |                             |
+|     1,00     |               |               |                             |
+|     1,50     |               |               |                             |
+|     2,00     |               |               |                             |
+
+La dernière colonne se remplit plus tard, avec le tableur. S'il reste du temps, revenir à 1 m et comparer les vitesses 1, 2 et 3 du ventilateur.
+
+## Un exemple, du début à la fin
+
+Les nombres de cette partie sont **simulés** : une éolienne calculée a remplacé la vraie. Ils montrent la démarche ; ceux de la classe seront différents, et sans doute moins réguliers.
+
+<!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
+
+Imaginons un groupe qui a mesuré une minute à chaque distance. Il a [récupéré le fichier](./index.md#recuperer-les-mesures) `EOLIENNE.CSV`. En voici quelques lignes :
+
+```text
+temps_s;tours_min
+5;192.5
+10;189.7
+15;191.3
+…
+60;186.7
+103;91.6
+108;90.6
+…
+```
+
+La première colonne est le temps depuis le premier appui sur **A**, la seconde la vitesse de rotation. Entre 60 et 103 secondes, rien : le groupe était en pause pour déplacer le ventilateur. Grâce à sa feuille, il sait que les lignes jusqu'à 60 s correspondent à 50 cm, et les suivantes à 1 m.
+
+Il calcule ensuite la moyenne de chaque série :
+
+| Distance (m) | Du relevé (s) | Au relevé (s) | Plus petite | Plus grande | Moyenne (tours/min) |
+| :----------: | :-----------: | :-----------: | :---------: | :---------: | :-----------------: |
+|     0,50     |       5       |      60       |    186,7    |    202,9    |         195         |
+|     1,00     |      103      |      158      |    88,1     |    96,2     |         92          |
+|     1,50     |      202      |      257      |    21,7     |    31,6     |         28          |
+|     2,00     |      300      |      355      |     0,0     |     0,0     |          0          |
+
+[![Mesures simulées. À gauche, la vitesse au cours du temps : quatre paliers de plus en plus bas. À droite, la moyenne selon la distance : 195, 92, 28, puis 0 tour par minute](/img/diagrams/exao-eolienne-tours-courbes.svg)](pathname:///img/diagrams/exao-eolienne-tours-courbes.svg)
+
+**Première observation** : à gauche, chaque distance dessine un **palier**, une suite de points presque à la même hauteur. Les petites vagues viennent du vent, qui n'est jamais parfaitement régulier.
+
+**Deuxième observation** : de 50 cm à 1 m, la distance double et la vitesse passe de 195 à 92 tours par minute. Elle est divisée par 2,1. Le pari « deux fois moins vite » semble presque gagné !
+
+**Troisième observation** : la suite le contredit. De 1 m à 1,50 m, la vitesse est divisée par plus de 3. À 2 m, l'éolienne ne tourne plus du tout, alors que le ventilateur souffle encore.
+
+**La conclusion du groupe** : l'éolienne ralentit quand le vent faiblit, mais pas en proportion de la distance. Sous un certain vent, les frottements l'emportent et elle reste immobile, comme les grandes éoliennes des jours calmes.
 
 ## Exploiter les mesures
 
-Dans le tableur, tracer `tours_min` en fonction de `temps_s` : chaque vent doit former un palier. Calculer la moyenne de chaque palier avec `=MOYENNE(…)`, sans les relevés où la vitesse change encore, puis tracer un graphique en barres : une barre par réglage du ventilateur.
+### Au collège
 
-**De la rotation à la vitesse d'un point.** Un point situé à la distance R de l'axe parcourt un cercle de longueur 2πR à chaque tour. Pour N tours par minute, sa vitesse est :
+[Ouvrir le fichier dans un tableur](./index.md#ouvrir-le-fichier-dans-un-tableur) en suivant bien les réglages indiqués : sinon, `192.5` est pris pour du texte et aucun calcul ne marche. Le temps est alors en colonne A et la vitesse en colonne B.
+
+1. Tracer B en fonction de A, avec un graphique en nuage de points, pour voir les paliers.
+2. Calculer la moyenne du premier palier : `=MOYENNE(B2:B13)` pour les lignes 2 à 13. Faire de même pour les autres.
+3. Calculer l'écart entre le plus grand et le plus petit relevé : `=MAX(B2:B13)-MIN(B2:B13)`.
+4. Tracer la moyenne en fonction de la distance. Pour comparer les vitesses 1, 2 et 3 du ventilateur, préférer un graphique en barres.
+
+Deux distances donnent-elles vraiment deux vitesses différentes ? Oui, si leurs paliers ne se chevauchent pas. Dans l'exemple, le plus petit relevé à 50 cm (186,7) reste loin au-dessus du plus grand à 1 m (96,2).
+
+### Au lycée
+
+Toute la pale fait le même nombre de tours par minute. Pourtant, son extrémité va plus vite que son milieu, car elle parcourt un cercle plus grand dans le même temps.
+
+[![Une pale et deux cercles. À 5 cm de l'axe, un tour fait 31 cm : 0,47 mètre par seconde à 90 tours par minute. À 10 cm, un tour fait 63 cm : 0,94 mètre par seconde](/img/diagrams/exao-eolienne-tours-rayon.svg)](pathname:///img/diagrams/exao-eolienne-tours-rayon.svg)
+
+Un point à la distance R de l'axe parcourt 2πR à chaque tour. Avec N tours par minute, sa vitesse est :
 
 ```text
 v = 2π × R × N / 60
 ```
 
-R est en mètres et v en mètres par seconde. Exemple de calcul : une coupelle à 10 cm de l'axe, à 120 tours par minute, avance à 2π × 0,10 × 120 / 60 ≈ 1,3 m/s.
+R est en mètres et v en mètres par seconde. Avec des pales de 10 cm, les 195 tours par minute de l'exemple donnent 2π × 0,10 × 195 / 60 ≈ 2,0 m/s au bout de la pale, soit environ 7 km/h. Dans le tableur : `=2*PI()*0,10*B2/60`.
 
 ### Questions pour la classe
 
-1. À 120 tours par minute, combien de tours l'éolienne fait-elle en une seconde ? Combien dure un tour ?
-2. Pourquoi ne pas simplement compter les tours pendant 5 secondes ?
-3. La vitesse des coupelles d'un anémomètre est-elle celle du vent ?
-4. Pourquoi attendre avant de mesurer, après un changement de vent ?
+1. À 120 tours par minute, combien de temps dure un tour ?
+2. La carte pourrait compter les passages pendant 5 secondes et multiplier par 12. Pourquoi mesure-t-elle plutôt des durées ?
+3. Pourquoi attendre avant de mesurer, après avoir déplacé le ventilateur ?
+4. Les gobelets d'un anémomètre vont-ils aussi vite que le vent ?
 5. Une éolienne qui tourne plus vite qu'une autre est-elle forcément plus puissante ?
 
 <details>
 <summary>Réponses attendues</summary>
 
-1. 120 / 60 = 2 tours par seconde. Un tour dure donc 0,5 s.
-2. Un tour de plus ou de moins en 5 secondes change le résultat de 12 tours par minute. Le programme mesure plutôt la durée entre deux passages éloignés et la divise par le nombre de tours : le résultat est plus fin.
-3. Non. Les coupelles vont moins vite que le vent, à cause des frottements et de l'air qui freine celles qui reviennent face au vent. Il faut étalonner l'anémomètre : comparer sa vitesse à celle d'un appareil de référence, pour plusieurs vents.
-4. L'éolienne a une inertie : elle met un certain temps à atteindre sa nouvelle vitesse.
-5. Non. La puissance dépend aussi de la force que l'axe peut exercer en tournant, le **couple**. Une éolienne à vide peut tourner vite et s'arrêter à la moindre charge. L'activité [Puissance d'une éolienne](./eolienne-levage.md) mesure cette puissance.
+1. 120 tours en 60 secondes font 2 tours par seconde : un tour dure 0,5 s.
+2. On ne compte que des tours entiers. Pour une éolienne à 90 tours par minute, on compterait tantôt 7 passages, tantôt 8, soit 84 ou 96 tours par minute. En mesurant la durée exacte de ces tours, la carte trouve 90.
+3. L'éolienne a de l'**inertie** : comme un vélo, elle met du temps à prendre de la vitesse et à la perdre. Mesurer trop tôt donne une valeur entre l'ancienne vitesse et la nouvelle.
+4. Non, ils vont moins vite. L'air pousse aussi contre les gobelets qui reviennent face au vent, et les frottements freinent l'ensemble. Pour connaître le vent, il faut **étalonner** l'anémomètre, c'est-à-dire le comparer à un appareil de référence.
+5. Non. La puissance dépend aussi de la force avec laquelle l'axe tourne, que les physiciens appellent le **couple**. Une éolienne peut tourner vite à vide et s'arrêter dès qu'on lui demande un effort. L'activité [Puissance d'une éolienne](./eolienne-levage.md) mesure cette puissance, en lui faisant soulever une masse.
 
 </details>
 
-## Limites et incertitudes
+## Si ça ne marche pas
 
-- **Des passages manqués** donnent une vitesse trop basse, sans aucun message. Une vitesse qui baisse d'un coup quand le vent augmente vient sans doute de là : rapprocher le module de l'aimant.
-- **Vérifier à vitesse lente** : compter les tours à l'œil pendant 30 secondes, multiplier par 2 et comparer à l'écran.
-- **Le vent d'un ventilateur** est irrégulier et change avec la distance et la position. Ne rien déplacer entre deux mesures à comparer.
-- **La décimale affichée** ne dit pas l'exactitude. L'écart entre les relevés d'un même palier donne une meilleure idée de l'incertitude.
-- **Un débranchement bref** du module, de moins de 2 secondes environ, n'est pas vu et peut donner un relevé trop bas : refaire la série.
+| Ce que montre l'écran                   | Ce qui se passe                                             | Que faire                                                                                              |
+| --------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `0.0` alors que l'éolienne tourne       | L'aimant passe trop loin du capteur                         | Éteindre le ventilateur, rapprocher le module                                                          |
+| La vitesse chute quand le vent augmente | Le capteur manque sans doute des passages                   | Rapprocher le module, ou choisir un vent plus faible                                                   |
+| « Trop lent »                           | Trop peu de passages en 5 secondes pour calculer            | Attendre le relevé suivant, car celui-ci n'est pas enregistré ; si le message revient, voir ci-dessous |
+| « Capteur absent »                      | Le module est débranché                                     | Le rebrancher : la mesure reprend seule                                                                |
+| « Autre fichier »                       | La carte garde les mesures d'une autre activité             | Les [copier](./index.md#recuperer-les-mesures), relancer, puis appuyer sur **B** pour les effacer      |
+| « sans fichier »                        | La vitesse est bonne, mais n'est pas enregistrée            | La noter à la main                                                                                     |
+| « fichier plein »                       | Le fichier contient déjà un peu plus de 2 heures de relevés | Le copier, puis relancer le programme en tenant **B** pour l'effacer                                   |
+
+**Pour une éolienne très lente**, sous 12 tours par minute, l'aimant peut ne pas passer du tout pendant un relevé : l'écran affiche alors `0.0` à tort. Des relevés de 15 secondes permettent de descendre jusqu'à 4 tours par minute :
+
+1. Cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du code, puis sur **Ouvrir dans un nouveau projet**.
+2. En tête du programme, remplacer `FENETRE_S = 5` par `FENETRE_S = 15`.
+3. Lancer le programme **depuis cet éditeur** (voir [Essayer ou envoyer](../../micropython/outils/steami-python/carte.md#essayer-ou-envoyer)). Le bouton de cette page relancerait la version d'origine.
+
+La ligne `AIMANTS_PAR_TOUR` se change de la même façon, si plusieurs aimants sont répartis régulièrement autour de l'axe.
+
+## Jusqu'où croire la mesure
+
+- **Un passage manqué ne se voit pas.** La carte affiche alors une vitesse trop basse, sans message. Le comptage à l'œil du premier essai le vérifie pour un vent faible, pas pour un vent fort. Une vitesse qui baisse quand on rapproche le ventilateur doit alerter.
+- **La distance n'est pas la vitesse du vent.** À 1 m, deux ventilateurs différents ne soufflent pas pareil. Pour comparer deux groupes, utiliser le même ventilateur, à la même place.
+- **La décimale est trompeuse.** L'écran peut afficher 91,6, mais les relevés de l'exemple à 1 m vont de 88 à 96. Écrire « environ 92 tours par minute » est plus honnête.
+- **Un câble débranché moins de 2 secondes** peut passer inaperçu et donner un relevé trop bas. Dans le doute, refaire la minute de mesure.
 
 <!-- EN ATTENTE : vitesse de rotation la plus grande que le Magnet Sensor suit, à mesurer -->
 
 ## Pour aller plus loin
 
-- **La forme des pales** : garder le même vent et changer le nombre de pales, leur largeur ou leur inclinaison. Ne changer qu'une chose à la fois.
-- **Étalonner un anémomètre** : placer à côté un anémomètre du commerce et tracer la vitesse du vent en fonction des tours par minute. Si les points s'alignent, la droite de tendance convertit les tours en vitesse du vent, dans l'intervalle mesuré.
-- **Dehors** : relever le vent pendant une récréation, dans un endroit dégagé.
+- **Le concours de pales.** Même ventilateur, même distance : qui dessine l'hélice la plus rapide ? Changer une seule chose à la fois, le nombre de pales, leur largeur ou leur inclinaison.
+- **Trouver le vent de démarrage.** Reculer le ventilateur de 10 cm en 10 cm jusqu'à l'arrêt, puis le rapprocher jusqu'au redémarrage. Est-ce la même distance ?
+- **Fabriquer un vrai anémomètre.** Placer à côté un anémomètre du commerce et noter les deux valeurs pour plusieurs vents. Si les points s'alignent, la droite de tendance convertit les tours par minute en vitesse du vent, entre le plus faible et le plus fort des vents essayés.
+- **Sortir dans la cour.** Avec un anémomètre, suivre le vent pendant une récréation, loin des murs et des arbres. À quoi ressemble la courbe d'une rafale ?
+
+**Dossier du programme** : <LienSample id="exao/eolienne-tours" />.
 
 _Adapté des fiches [Construire une station météo complète](https://wiki.labaixbidouille.com/ressources/thedexterlab/solution-meteo) et [Construire une machine éolienne à 50 g](https://wiki.labaixbidouille.com/ressources/thedexterlab/machine-vent-poids) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

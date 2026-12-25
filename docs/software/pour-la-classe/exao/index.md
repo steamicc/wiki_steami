@@ -2,173 +2,258 @@
 title: Expérimenter avec la carte (ExAO)
 sidebar_label: ExAO
 sidebar_position: 2
-description: 'Des expériences de sciences où la carte STeaMi fait les mesures : temps de réaction, accélération, pendule, éolienne, ensoleillement, position et vitesse, ressort. Matériel, gestes communs et récupération des mesures dans un tableur.'
+description: 'Huit expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
 ---
 
 import TOCInline from '@theme/TOCInline';
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot exao fich -->
+<!-- cspell:ignore Jacdac jacdac KittenBot exao fich periode -->
 
 export const cartes = [
 {
 titre: 'Temps de réaction',
-texte: "Comparer un son et une lumière, puis mesurer l'effet d'une distraction.",
-image: '/img/software/fiches/bouton.webp',
-alt: 'La carte STeaMi vue de face : la croix directionnelle à gauche, les boutons A et B à droite',
+texte: 'Réagit-on plus vite à un son ou à une lumière ? Et quand un téléphone sonne ?',
+image: '/img/software/exao/temps-reaction-video.webp',
+alt: "L'écran de la carte affiche un temps de réaction en millisecondes ; à côté, un doigt appuie sur le bouton A",
 lien: '/docs/software/pour-la-classe/exao/temps-reaction',
 },
 {
 titre: 'Accélération du corps',
-texte: 'Suivre un saut, de la poussée à la réception, avec la carte tenue contre soi.',
-image: '/img/software/fiches/accelerometre.webp',
-alt: "La face arrière de la carte STeaMi, avec l'emplacement de l'accéléromètre",
+texte: 'Sauter avec la carte contre soi, puis retrouver la poussée, le vol et la réception sur la courbe.',
+image: '/img/software/exao/acceleration-corps-video.webp',
+alt: "Une silhouette en plein saut, la carte tenue contre elle ; dessous, la courbe de l'accélération",
 lien: '/docs/software/pour-la-classe/exao/acceleration-corps',
 },
 {
-titre: "Période d'un pendule",
-texte: 'Changer la longueur du fil, puis la masse, et chercher ce qui compte.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: 'Le connecteur Jacdac de la carte STeaMi V1c',
-lien: '/docs/software/pour-la-classe/exao/pendule',
-},
-{
-titre: "Vitesse d'une éolienne",
-texte: "Compter les tours par minute d'une éolienne ou d'un anémomètre selon le vent.",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: 'Le connecteur Jacdac de la carte STeaMi V1c',
-lien: '/docs/software/pour-la-classe/exao/eolienne-tours',
-},
-{
-titre: "Puissance d'une éolienne",
-texte: 'Faire soulever une masse par le vent et calculer la puissance utile.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: 'Le connecteur Jacdac de la carte STeaMi V1c',
-lien: '/docs/software/pour-la-classe/exao/eolienne-levage',
-},
-{
-titre: 'Ensoleillement',
-texte: 'Enregistrer la lumière reçue près d’une fenêtre, du matin au soir.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: 'Le connecteur Jacdac de la carte STeaMi V1c',
-lien: '/docs/software/pour-la-classe/exao/ensoleillement',
-},
-{
 titre: 'Position et temps',
-texte: "Suivre un chariot ou une balle, et lire sa vitesse sur un graphique.",
-image: '/img/software/blocs/distance-mesure-v1c.webp',
-alt: "L'écran rond affiche une distance en millimètres",
+texte: 'Faire rouler une petite voiture devant la carte, et lire sa vitesse sur un graphique.',
+image: '/img/software/exao/position-temps-video.webp',
+alt: "Un chariot s'éloigne de la carte ; dessous, la distance augmente en ligne droite selon le temps",
 lien: '/docs/software/pour-la-classe/exao/position-temps',
 },
 {
 titre: "Oscillations d'un ressort",
-texte: "Mesurer la période d'une masse suspendue et en déduire la raideur du ressort.",
-image: '/img/hardware/sur-la-carte/vl53l1x-v1c.webp',
-alt: 'Le capteur de distance, entouré sur la face avant de la carte STeaMi V1c',
+texte: 'Laisser une masse rebondir au bout d’un ressort, et découvrir la raideur de ce ressort.',
+image: '/img/software/exao/ressort-video.webp',
+alt: "Une masse suspendue à un ressort oscille au-dessus de la carte ; l'écran affiche la période",
 lien: '/docs/software/pour-la-classe/exao/ressort',
+},
+{
+titre: "Période d'un pendule",
+texte: 'Fil plus long ou masse plus lourde : chercher ce qui ralentit le balancement.',
+image: '/img/software/exao/pendule-video.webp',
+alt: "Une masse se balance au bout d'un fil, au-dessus d'un capteur ; l'écran affiche une période de 1,421 seconde",
+lien: '/docs/software/pour-la-classe/exao/pendule',
+},
+{
+titre: "Vitesse d'une éolienne",
+texte: 'Compter les tours par minute, puis rapprocher ou éloigner le ventilateur.',
+image: '/img/software/exao/eolienne-tours-video.webp',
+alt: "Une éolienne tourne devant un ventilateur ; l'écran affiche sa vitesse en tours par minute",
+lien: '/docs/software/pour-la-classe/exao/eolienne-tours',
+},
+{
+titre: "Puissance d'une éolienne",
+texte: 'Faire soulever une masse par le vent, et calculer la puissance obtenue.',
+image: '/img/software/exao/eolienne-levage-video.webp',
+alt: "Une éolienne enroule un fil et soulève une masse ; l'écran affiche la hauteur en millimètres",
+lien: '/docs/software/pour-la-classe/exao/eolienne-levage',
+},
+{
+titre: 'Ensoleillement',
+texte: 'Laisser la carte près d’une fenêtre du matin au soir, et repérer les nuages sur la courbe.',
+image: '/img/software/exao/ensoleillement-video.webp',
+alt: "Le ciel, le soleil et un nuage ; dessous, la courbe de la lumière reçue ; l'écran affiche un pourcentage",
+lien: '/docs/software/pour-la-classe/exao/ensoleillement',
 },
 ];
 
 # Expérimenter avec la carte (ExAO)
 
-L'**ExAO**, ou expérimentation assistée par ordinateur, confie la mesure à un capteur relié à un petit ordinateur : les élèves ont plus de temps pour régler l'expérience et discuter les résultats. Ici, la carte STeaMi mesure, affiche la valeur et la range dans un fichier, qui s'ouvre ensuite dans un tableur.
+Une masse se balance au bout d'un fil. À chaque passage, le nombre affiché par la carte augmente de un. Au bout de vingt et un passages, la réponse tombe : un aller-retour dure 1,421 seconde. Personne n'a touché à un chronomètre.
 
-Chaque page prépare une séance : le montage, le programme, le protocole, puis l'exploitation des mesures.
+<video src="/img/software/exao/pendule-video.webm" poster="/img/software/exao/pendule-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : à droite, une masse se balance au-dessus d'un capteur ; à gauche, l'écran de la carte compte ses passages de 1 à 21, puis affiche une période de 1,421 seconde"></video>
 
-<!-- EN ATTENTE : remplacer les images des cartes par les photos des montages. -->
+_Le vrai programme de la carte, avec un pendule simulé. Le milieu est accéléré trois fois._
 
-<AccueilCartes cartes={cartes} />
+C'est cela, l'**ExAO**, ou expérimentation assistée par ordinateur : un capteur fait la mesure, et la classe garde son temps pour le reste. Parier sur le résultat, soigner le montage, recommencer, comparer, discuter.
+
+La mesure ne reste pas sur l'écran. La carte la range dans un fichier, qui s'ouvre ensuite dans un tableur. En fin de séance, chaque groupe peut tracer sa propre courbe :
+
+[![Cinq étapes : une masse se balance ; la carte affiche 1.421 seconde ; le fichier PENDULE.CSV garde une ligne par essai ; le tableur ouvre ce fichier ; la courbe montre la période selon la longueur du fil](/img/diagrams/exao-accueil-chaine.svg)](pathname:///img/diagrams/exao-accueil-chaine.svg)
+
+Pas besoin de savoir programmer : les huit programmes sont déjà écrits, et un bouton, sur la page de chaque activité, les envoie à la carte.
 
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-## Ce qu'il faut
+## Par où commencer
 
-Pour toutes les activités :
+Pour une première séance, choisir **[Temps de réaction](./temps-reaction.md)**. La carte donne un signal, l'élève appuie le plus vite possible, et son temps s'affiche.
 
-- une carte STeaMi par groupe et un câble USB qui transporte les données ;
-- un ordinateur avec Chrome ou Edge, et un tableur.
+<video src="/img/software/exao/temps-reaction-video.webm" poster="/img/software/exao/temps-reaction-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : la LED de la carte s'allume, un doigt appuie sur le bouton A, et l'écran affiche le temps de réaction en millisecondes ; après cinq essais, il affiche la moyenne"></video>
 
-Certaines activités se font avec la carte seule. Les autres ajoutent un **module Jacdac** : un petit capteur qui se branche par un câble, sans soudure ni plaque d'essai. Ceux de ces pages viennent du kit Jacdac A de KittenBot.
+_Le vrai programme, avec des temps de réaction simulés._
 
-| Activité                                         | Module Jacdac | Fichier de mesures |
-| ------------------------------------------------ | ------------- | ------------------ |
-| [Temps de réaction](./temps-reaction.md)         | aucun         | `REACTION.CSV`     |
-| [Accélération du corps](./acceleration-corps.md) | aucun         | `ACCEL.CSV`        |
-| [Période d'un pendule](./pendule.md)             | Magnet Sensor | `PENDULE.CSV`      |
-| [Vitesse d'une éolienne](./eolienne-tours.md)    | Magnet Sensor | `EOLIENNE.CSV`     |
-| [Puissance d'une éolienne](./eolienne-levage.md) | Magnet Sensor | `LEVAGE.CSV`       |
-| [Ensoleillement](./ensoleillement.md)            | Light Sensor  | `SOLEIL.CSV`       |
-| [Position et temps](./position-temps.md)         | aucun         | `POSITION.CSV`     |
-| [Oscillations d'un ressort](./ressort.md)        | aucun         | `RESSORT.CSV`      |
+Quatre raisons de commencer par là :
 
-Le reste du matériel (fil, masse, aimant, ventilateur) est indiqué sur chaque page.
+- **Rien à construire.** La carte suffit : elle donne le signal et mesure le temps.
+- **Un résultat tout de suite.** Une série de cinq essais dure une trentaine de secondes. En cas d'erreur, il suffit de recommencer.
+- **Des nombres à soi.** Chaque élève mesure son propre temps. Il retrouve rarement deux fois la même valeur, et la question « pourquoi faire une moyenne ? » vient d'elle-même.
+- **Une bonne répétition.** Démarrer, enregistrer, récupérer le fichier, l'ouvrir dans le tableur : les mêmes gestes servent ensuite dans toutes les autres activités.
 
-**Le firmware MicroPython de la carte** doit être à jour : avec une version trop ancienne, effacer les mesures peut empêcher les capteurs de répondre. Avant la séance, lancer une fois un programme avec **Essayer sur la carte**, depuis ce wiki, sur chaque carte : si la mise à jour est nécessaire, un encart propose de l'installer. Elle efface les programmes enregistrés sur la carte. Sans ce bouton, suivre [Installation du firmware MicroPython](../../micropython/demarrer/installation.md#méthode-2--glisser-déposer).
+Pour la deuxième séance, [Position et temps](./position-temps.md) se fait aussi avec la carte seule, plus une petite voiture. Avec un petit capteur d'aimant à brancher, [Période d'un pendule](./pendule.md) demande peu de matériel et donne une belle courbe.
 
-**Le programme** est déjà écrit, en MicroPython, une version du langage Python pour les petites cartes. Le bouton **Essayer sur la carte**, au-dessus du code, l'envoie à la carte depuis le navigateur ; le [premier essai pas à pas](../../micropython/demarrer/premier-essai.md) montre comment s'en servir. Il prévient que le programme écrit sur la carte : cliquer sur **Lancer quand même**.
+## Choisir une activité
 
-**La bibliothèque `jacdac`**, dont les modules ont besoin, est installée par ce même bouton la première fois, avec une connexion à Internet. Les autres façons de l'installer sont dans [Installer la bibliothèque](../../micropython/parcours/jacdac/index.md#installer).
+<AccueilCartes cartes={cartes} />
+
+### Avec la carte seule
+
+| Activité                                         | Niveau                               | Durée  | À prévoir                                                               |
+| ------------------------------------------------ | ------------------------------------ | ------ | ----------------------------------------------------------------------- |
+| [Temps de réaction](./temps-reaction.md)         | collège, lycée                       | 1 h    | de quoi distraire : téléphone, conversation                             |
+| [Accélération du corps](./acceleration-corps.md) | fin de collège, lycée                | 1 h    | une batterie, pour sauter sans câble ; une ceinture élastique est utile |
+| [Position et temps](./position-temps.md)         | collège, lycée                       | 1 h    | une petite voiture ou un chariot, un carton clair, un mètre ruban       |
+| [Oscillations d'un ressort](./ressort.md)        | lycée ; au collège, sans les calculs | 1 h 30 | un ressort souple, des masses à crochet, un support, un carton clair    |
+
+### Avec un module Jacdac
+
+Un **module Jacdac** est un petit capteur qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent du kit Jacdac A de KittenBot.
+
+| Activité                                         | Niveau                | Durée                                   | Module                            | À prévoir                                                             |
+| ------------------------------------------------ | --------------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------------- |
+| [Période d'un pendule](./pendule.md)             | collège, lycée        | 1 h 30                                  | Magnet Sensor (capteur d'aimant)  | un aimant, du fil, des masses, un support                             |
+| [Vitesse d'une éolienne](./eolienne-tours.md)    | collège, lycée        | 1 h                                     | Magnet Sensor                     | un aimant, une petite éolienne déjà construite, un ventilateur        |
+| [Puissance d'une éolienne](./eolienne-levage.md) | fin de collège, lycée | 1 h 30                                  | Magnet Sensor                     | un aimant, une éolienne qui enroule un fil, une masse, un ventilateur |
+| [Ensoleillement](./ensoleillement.md)            | collège, lycée        | 30 min, une journée de relevé, puis 1 h | Light Sensor (capteur de lumière) | une fenêtre, un chargeur USB, de l'adhésif                            |
+
+Les durées et les niveaux sont indicatifs. La page de chaque activité donne la liste complète du matériel.
+
+## Avant la séance
+
+Chaque groupe a besoin d'une carte STeaMi, d'un câble USB et d'un ordinateur avec Chrome ou Edge et un tableur. Attention au câble : certains ne servent qu'à charger et ne transportent pas les données.
+
+La veille, passer **chaque carte** par cet essai, avec une connexion à Internet :
+
+1. **Brancher la carte** à l'ordinateur, avec son module Jacdac s'il y en a un.
+2. **Ouvrir la page de l'activité** et cliquer sur **Essayer sur la carte**.
+3. **Cliquer sur Lancer quand même.** La page demande cet accord parce que le programme va écrire dans le fichier de mesures de la carte.
+4. **Choisir la carte** dans la fenêtre du navigateur, la première fois. Le [premier essai pas à pas](../../micropython/demarrer/premier-essai.md) montre chaque écran.
+5. **Accepter la mise à jour** si la page propose d'installer MicroPython, le logiciel qui permet à la carte de lire les programmes. Elle est importante : avec une version trop ancienne, effacer les mesures peut empêcher les capteurs de répondre. Elle efface aussi les programmes enregistrés sur la carte : copier d'abord ceux à garder.
+6. **Faire une mesure**, juste pour voir. Elle reste dans le fichier : l'[effacer](#les-gestes-communs) avant la séance.
+
+Pour une activité avec un module Jacdac, ce premier lancement installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler aux modules. Elle reste ensuite sur la carte.
+
+Sans Chrome ni Edge, d'autres chemins existent : [installer MicroPython à la main](../../micropython/demarrer/installation.md#méthode-2--glisser-déposer), [installer la bibliothèque `jacdac`](../../micropython/parcours/jacdac/index.md#installer), puis [lancer le programme avec un autre outil](../../micropython/outils/steami-python/sans-chrome.md).
 
 <!-- EN ATTENTE : vérifier que les programmes ExAO tournent dans le simulateur de STeaMi Python avant d'annoncer qu'on peut y préparer la séance. -->
 
 ## Les gestes communs
 
-- **Bouton A** : démarrer. Selon l'activité, un autre appui met la mesure en pause, arrête la série ou ne fait rien ; la page de l'activité le précise.
-- **Bouton B, tenu pendant le démarrage** : effacer le fichier de mesures. Tenir B, démarrer le programme, et ne lâcher qu'au message « Effacement ».
+Tous les programmes se commandent de la même façon : **A** pour démarrer, **B** pour effacer.
 
-Pour démarrer le programme en tenant B :
+[![À gauche, la carte vue de face : le bouton A démarre, le bouton B juste en dessous efface s'il est tenu au démarrage. À droite, quatre gestes : cliquer sur Essayer sur la carte, tenir B, cliquer sur Lancer quand même, lâcher B au message Effacement](/img/diagrams/exao-accueil-gestes.svg)](pathname:///img/diagrams/exao-accueil-gestes.svg)
 
-- **depuis la page du wiki** : cliquer sur **Essayer sur la carte**, tenir **B**, puis cliquer sur **Lancer quand même**. La première fois, lancer d'abord le programme sans tenir B : le navigateur peut demander de choisir la carte ou d'installer MicroPython ;
-- **depuis l'éditeur STeaMi Python**, si un réglage du programme a été changé : tenir **B**, puis cliquer sur **Essayer**, avec **Carte** choisi à côté. Le bouton de la page du wiki relancerait le programme d'origine, sans le changement ;
-- **si le programme est enregistré sur la carte** : tenir **B** et appuyer brièvement sur le bouton **Reset**, au dos de la carte. Un tel programme démarre aussi tout seul dès que la carte est alimentée.
+**Le bouton A démarre la mesure.** Un deuxième appui l'arrête, la met en pause ou ne fait rien, selon l'activité. L'écran rappelle le plus souvent ce que fait le bouton, par exemple « A : arrêter ».
 
-L'écran affiche la dernière valeur avec son unité. Il signale aussi les problèmes de fichier :
+**Le bouton B, tenu pendant que le programme démarre, efface le fichier de mesures.** C'est le geste à faire quand un nouveau groupe prend la carte, une fois les anciennes mesures copiées. Le lâcher seulement quand l'écran affiche « Effacement ».
 
-| À l'écran                        | Ce que cela veut dire                                  | Que faire                                                  |
-| -------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------- |
-| « Autre fichier »                | La carte contient les mesures d'une autre activité     | **B** les efface ; **A** continue sans rien enregistrer    |
-| « Fichier plein »                | Il ne reste plus de place pour de nouvelles mesures    | Copier le fichier, puis l'effacer avec **B** au démarrage  |
-| « Pas de disque »                | La carte n'arrive pas à écrire dans le fichier         | Débrancher la carte (et sa batterie), rebrancher, relancer |
-| « sans fichier », « sans fich. » | Les mesures s'affichent, mais ne sont pas enregistrées | Noter les valeurs à la main, ou relancer le programme      |
+:::tip La toute première fois, ne pas tenir B
 
-## Récupérer les mesures {#recuperer-les-mesures}
-
-1. Attendre la fin de la mesure et de l'enregistrement.
-2. Débrancher le câble USB, **et la batterie** si la carte en a une. Le bouton Reset ne suffit pas.
-3. Rebrancher la carte et ouvrir le lecteur **STEAMI**.
-4. Copier le fichier `.CSV` sur l'ordinateur et lui donner un nom clair, par exemple celui du groupe.
-5. Pour continuer, relancer le programme. Lancé avec **Essayer sur la carte**, il n'est pas enregistré et disparaît au débranchement. Un programme enregistré avec **Envoyer**, dans l'éditeur en ligne [STeaMi Python](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte), redémarre seul.
-6. Si les mesures copiées ne servent plus sur la carte, les effacer en tenant **B** à ce démarrage (voir [Les gestes communs](#les-gestes-communs)).
-
-:::warning Un seul fichier sur la carte
-
-La carte ne garde qu'un fichier de mesures à la fois, commun à tous les programmes. Copier les mesures à conserver **avant** de changer d'activité ou de prêter la carte à un autre groupe. Supprimer le fichier sur le lecteur **STEAMI** l'efface aussi de la carte.
+Le navigateur peut demander de choisir la carte, ou proposer d'installer MicroPython. Laisser passer ces fenêtres, puis relancer le programme en tenant B.
 
 :::
 
-### Plusieurs séries dans un fichier
+Deux autres façons de démarrer demandent le même geste :
 
-Un fichier garde plusieurs séries de mesures ; chaque page indique combien. Plus il se remplit, plus l'enregistrement est long : l'effacer dès que ses mesures sont copiées.
+- **Depuis l'éditeur en ligne STeaMi Python**, utile pour changer un réglage du programme : choisir **Carte** à côté du bouton, tenir **B**, puis cliquer sur **Essayer**. Le bouton de la page du wiki, lui, relance toujours le programme d'origine.
+- **Avec un programme enregistré sur la carte** : tenir **B** et appuyer brièvement sur **Reset**, le petit bouton au dos de la carte.
 
-Les mesures s'ajoutent à la suite, même après un redémarrage : une ligne vide sépare alors les anciennes des nouvelles.
+## Récupérer les mesures {#recuperer-les-mesures}
 
-### Ouvrir le fichier dans un tableur
+Pendant l'expérience, la carte écrit dans son fichier, mais l'ordinateur ne voit pas les nouvelles lignes. Pour qu'il relise le fichier, il faut éteindre complètement la carte, puis la rebrancher.
 
-Le fichier est un simple texte, au format **CSV**. La première ligne donne le nom et l'unité de chaque colonne. Les colonnes sont séparées par des **points-virgules**, et les nombres à virgule sont écrits avec un **point** : `23.4` pour 23,4.
+[![Quatre étapes : débrancher le câble USB et la batterie, dont la prise est au dos ; rebrancher le câble USB, le lecteur STEAMI apparaît ; copier PENDULE.CSV et lui donner le nom du groupe ; ouvrir la copie dans le tableur](/img/diagrams/exao-accueil-recuperer.svg)](pathname:///img/diagrams/exao-accueil-recuperer.svg)
 
-Un tableur réglé en français attend une virgule, et peut prendre `23.4` pour du texte. Deux solutions :
+1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est.
+2. **Débrancher le câble USB, et la batterie** s'il y en a une. Tant que la batterie est branchée, la carte reste allumée. Le bouton Reset ne suffit pas non plus.
+3. **Rebrancher le câble USB** et ouvrir le lecteur **STEAMI**, qui apparaît comme une clé USB.
+4. **Copier le fichier `.CSV`** sur l'ordinateur. Son nom rappelle l'activité : `REACTION.CSV`, `PENDULE.CSV`, `SOLEIL.CSV`… Donner à la copie le nom du groupe, sinon tous les fichiers de la classe se ressemblent.
 
-- **avec LibreOffice Calc** : dans la fenêtre qui s'ouvre avec le fichier, choisir la langue **Anglais (USA)** et cocher le séparateur **Point-virgule** ;
-- **avec un autre tableur** : ouvrir d'abord la copie dans un éditeur de texte (Bloc-notes, par exemple), remplacer tous les points par des virgules, enregistrer, puis l'ouvrir dans le tableur.
+Pour reprendre les mesures, cliquer de nouveau sur **Essayer sur la carte** : lancé de cette façon, le programme disparaît quand la carte s'éteint. Pour qu'il démarre seul à chaque branchement, l'enregistrer avec le bouton [Envoyer de STeaMi Python](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte).
 
-Pour tracer une grandeur en fonction du temps, choisir un graphique en **nuage de points** : il respecte l'écart réel entre les mesures.
+:::warning Un seul fichier sur la carte
+
+La carte ne garde qu'un fichier de mesures à la fois, commun à toutes les activités. Copier les mesures **avant** de changer d'activité ou de prêter la carte. Supprimer le fichier dans le lecteur **STEAMI** l'efface aussi de la carte.
+
+:::
+
+Sans effacement, les nouvelles mesures s'ajoutent à la suite des anciennes, après une ligne vide. Un fichier peut donc contenir plusieurs séries : cinq ou six pour un saut ou un ressort, des centaines d'essais pour le temps de réaction ou le pendule. L'effacer dès que ses mesures sont copiées évite de mélanger deux groupes.
+
+## Ouvrir le fichier dans un tableur
+
+Le fichier est un simple texte, au format **CSV**. Voici, avec des mesures simulées, le début de celui d'un groupe qui étudie le pendule :
+
+```text
+essai;passages;periode_s
+1;21;2.009
+2;21;2.010
+3;21;1.741
+```
+
+La première ligne donne le nom des colonnes, avec l'unité à la fin : `periode_s` est une période en secondes. Ensuite, chaque ligne est un essai. Au premier, la carte a compté 21 passages et trouvé 2,009 s.
+
+Un détail piège beaucoup de classes : la carte écrit les nombres avec un **point**, `2.009`. Un tableur réglé en français attend une virgule. Il prend alors `2.009` pour un mot : impossible de le tracer ou d'en faire la moyenne. La solution se trouve dans la fenêtre d'import.
+
+### Avec LibreOffice Calc
+
+Ouvrir la copie du fichier avec Calc. Cette fenêtre s'affiche :
+
+[![Schéma de la fenêtre Import de texte. Un : Locale, Anglais (États-Unis d'Amérique). Deux : séparateur Point-virgule. Trois : l'aperçu montre trois colonnes, essai, passages et periode_s. Quatre : OK](/img/diagrams/exao-accueil-import.svg)](pathname:///img/diagrams/exao-accueil-import.svg)
+
+_Un schéma, et non une capture : la disposition change un peu d'une version à l'autre. La ligne « Locale » s'appelle parfois « Langue »._
+
+Une fois le fichier ouvert, les nombres s'affichent avec une virgule, à droite de leur case. S'ils sont collés à gauche avec un point, ce sont encore des mots : fermer le fichier et refaire l'import.
+
+### Avec un autre tableur
+
+1. Ouvrir la copie dans un éditeur de texte, comme le Bloc-notes.
+2. Remplacer tous les points par des virgules, avec la commande **Remplacer**.
+3. Enregistrer, puis ouvrir le fichier dans le tableur.
+
+### Tracer la courbe
+
+Reprenons le pendule. Le groupe a changé la longueur du fil tous les deux essais. La carte ne la connaît pas : il la tape en colonne D. Puis il calcule en colonne E le carré de la période : `=C2*C2` en E2, à recopier vers le bas. Ce carré se révèle proportionnel à la longueur, car les points s'alignent avec le zéro.
+
+[![Schéma. À gauche, la feuille de calcul : essai, passages et période viennent de la carte ; la longueur est tapée en colonne D ; la période au carré est calculée en colonne E. À droite, les points de E selon D s'alignent. Mesures simulées](/img/diagrams/exao-accueil-nuage.svg)](pathname:///img/diagrams/exao-accueil-nuage.svg)
+
+_Un schéma, et non une capture, avec les mêmes mesures simulées. Dans Calc, le graphique se pose sur la feuille._
+
+1. Sélectionner les deux colonnes à tracer, ici D et E. Celle de gauche donne l'axe horizontal.
+2. Insérer un diagramme : **Insertion**, puis **Diagramme**.
+3. Choisir le type **XY (dispersion)**. C'est le nom du **nuage de points** dans Calc.
+
+Pourquoi pas une « courbe » ou une « ligne » ? Ces types de graphiques placent les mesures à intervalles égaux, comme des noms sur une liste. Le nuage de points place chacune à sa vraie valeur : 0,25 m est deux fois plus près de zéro que 0,50 m.
+
+## Si l'écran affiche un message
+
+Chaque page d'activité explique ses propres messages. Ceux-ci, qui concernent le fichier, sont les mêmes partout :
+
+| Ce que montre l'écran                         | Ce qui se passe                                                   | Que faire                                                                                                                                 |
+| --------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| « Autre fichier »                             | La carte garde les mesures d'une autre activité                   | Les [copier](#recuperer-les-mesures) si elles servent, et relancer. Puis **B** pour les effacer, ou **A** pour continuer sans enregistrer |
+| « Fichier plein »                             | Il n'y a plus de place pour de nouvelles mesures                  | [Copier](#recuperer-les-mesures) le fichier, puis relancer en tenant **B**                                                                |
+| « Pas de disque »                             | La carte n'arrive pas à utiliser son fichier                      | Débrancher l'USB et la batterie, rebrancher, relancer                                                                                     |
+| « sans fichier », « sans fich. »              | La mesure est bonne et s'affiche, mais elle n'est pas enregistrée | La noter à la main, ou relancer le programme                                                                                              |
+| L'enregistrement est plus long à chaque série | Le logiciel de la prise USB de la carte, DAPLink, est ancien      | [Mettre à jour DAPLink](../../preparer/mettre-a-jour-daplink.md) avant la prochaine séance, ou effacer le fichier plus souvent            |
 
 ## Voir aussi
 
-- [Collecter des données](../../micropython/apprendre/mesurer/collecter-donnees.md) : un premier relevé de température, avec l'explication du programme.
-- [Modules Jacdac](../../micropython/parcours/jacdac/index.md) : brancher les modules et comprendre leurs messages.
-- [Pour la classe](../index.md) : les autres activités, et la préparation des cartes avant la séance.
+- [Collecter des données](../../micropython/apprendre/mesurer/collecter-donnees.md) : un premier relevé de température, pour comprendre comment un programme enregistre ses mesures.
+- [Modules Jacdac](../../micropython/parcours/jacdac/index.md) : brancher les modules et découvrir les autres.
+- [Pour la classe](../index.md) : les autres activités, et la préparation d'une série de cartes.
 
 _Sauf « Position et temps » et « Oscillations d'un ressort », ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Chaque page adaptée renvoie à sa fiche d'origine._

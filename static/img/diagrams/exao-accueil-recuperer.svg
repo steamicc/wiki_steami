@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 418" width="840" height="418"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Du fichier de la carte à l'ordinateur</title>
+  <desc id="desc">Quatre étapes. Un : débrancher le câble USB et la batterie, dont la prise est au dos de la carte ; le bouton Reset ne suffit pas. Deux : rebrancher le câble USB, le lecteur STEAMI apparaît sur l'ordinateur. Trois : copier PENDULE.CSV dans un dossier de la classe et lui donner le nom du groupe. Quatre : ouvrir la copie dans le tableur.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="839" height="417" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Du fichier de la carte à l'ordinateur</text>
+  <path d="M39.3 212.2 A60.9 60.9 0 1 1 136.7 212.2 C131.5 231.1 133.8 245.6 139.6 277.5 L139.6 297.8 L36.4 297.8 L36.4 277.5 C42.2 245.6 44.5 231.1 39.3 212.2 Z" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="36.38" y="278.95" width="103.24" height="18.849999999999998" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <circle cx="45.4" cy="284.8" r="3.4799999999999995" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="66.7" cy="284.8" r="3.4799999999999995" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="88.0" cy="284.8" r="3.4799999999999995" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="109.3" cy="284.8" r="3.4799999999999995" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="130.6" cy="284.8" r="3.4799999999999995" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="93.8" y="108.72" width="22.04" height="17.4" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="108.88" y="170.2" width="21.459999999999997" height="11.02" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="104.82" y="202.1" width="9.86" height="16.82" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="109.8" cy="210.5" r="3.19" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="95.82" y="72" width="18" height="16" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M104.8 72 C104.8 56 124.8 60 152.8 60" fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M126.8 104 V78" marker-end="url(#fl)"/>
+  <text class="nom" x="158.82" y="65" text-anchor="start">USB</text>
+  <rect x="166.34" y="167" width="12" height="16" rx="2" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M178.3 172 h8 M178.3 178 h8" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="186.34" y="158" width="24" height="36" rx="4" fill="#eaeef2" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M134.3 175 h28" marker-end="url(#fl)"/>
+  <text class="nom" x="216.34" y="216" text-anchor="end">batterie</text>
+  <rect x="260.02" y="139.38" width="15.959999999999999" height="4.2" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path d="M232.7 212.2 A44.1 44.1 0 1 1 303.3 212.2 C299.5 225.9 301.2 236.4 305.4 259.5 L305.4 274.2 L230.6 274.2 L230.6 259.5 C234.8 236.4 236.5 225.9 232.7 212.2 Z" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="230.62" y="260.55" width="74.75999999999999" height="13.65" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <circle cx="237.1" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="252.6" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="268.0" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="283.4" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="298.9" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="268.0" cy="186.0" r="31.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect class="gris" x="243.43" y="239.55" width="10.5" height="10.5" rx="4"/>
+  <circle cx="248.7" cy="244.8" r="1.89" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="289.4" cy="236.4" r="5.04" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="289.4" y="238.7" text-anchor="middle" font-size="6.3" font-weight="700" fill="#1f2328">A</text>
+  <circle cx="281.0" cy="246.9" r="5.04" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="281.0" y="249.2" text-anchor="middle" font-size="6.3" font-weight="700" fill="#1f2328">B</text>
+  <path d="M268 134 C268 80 342 80 352 172" fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="261" y="130" width="14" height="12" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="324" y="170" width="86" height="62" rx="5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="330" y="176" width="74" height="50" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <path d="M314 242 h106 l-6 -10 h-94 z" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="367.0" y="197.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">STEAMI</text>
+  <rect x="349" y="204" width="36" height="14" rx="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="378.0" cy="211.0" r="2.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <rect x="436" y="92" width="176" height="74" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="436" y="92" width="176" height="22" rx="6" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="446.0" y="108.0" text-anchor="start" font-size="13" font-weight="700" fill="#1f2328">Lecteur STEAMI</text>
+  <rect x="448" y="126" width="20" height="26" rx="2" fill="#dafbe1" stroke="#57606a" stroke-width="1.5"/>
+  <text x="476.0" y="144.0" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">PENDULE.CSV</text>
+  <path class="fleche" d="M524 174 V206" marker-end="url(#fl)"/>
+  <text class="nom" x="536" y="195" text-anchor="start">copier</text>
+  <rect x="436" y="214" width="176" height="74" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="436" y="214" width="176" height="22" rx="6" fill="#fff8c5" stroke="#57606a" stroke-width="1.5"/>
+  <text x="446.0" y="230.0" text-anchor="start" font-size="13" font-weight="700" fill="#1f2328">Dossier de la classe</text>
+  <rect x="448" y="248" width="20" height="26" rx="2" fill="#dafbe1" stroke="#57606a" stroke-width="1.5"/>
+  <text x="476.0" y="266.0" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2328">pendule-groupe3.csv</text>
+  <rect x="666" y="112" width="124" height="140" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="666" y="112" width="124" height="22" rx="4" fill="#dafbe1" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="666.0" y1="154.0" x2="790.0" y2="154.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="666.0" y1="174.0" x2="790.0" y2="174.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="666.0" y1="194.0" x2="790.0" y2="194.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="666.0" y1="214.0" x2="790.0" y2="214.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="666.0" y1="234.0" x2="790.0" y2="234.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="718.0" y1="112.0" x2="718.0" y2="252.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text x="692.0" y="128.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">essai</text>
+  <text x="754.0" y="128.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">periode_s</text>
+  <text x="692.0" y="149.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">1</text>
+  <text x="754.0" y="149.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">2,009</text>
+  <text x="692.0" y="169.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">2</text>
+  <text x="754.0" y="169.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">2,01</text>
+  <text x="692.0" y="189.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">3</text>
+  <text x="754.0" y="189.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">1,741</text>
+  <text x="692.0" y="209.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">4</text>
+  <text x="754.0" y="209.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">1,74</text>
+  <text x="692.0" y="229.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">5</text>
+  <text x="754.0" y="229.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1f2328">1,421</text>
+  <line x1="218.0" y1="64.0" x2="218.0" y2="400.0" stroke="#d0d7de" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="424.0" y1="64.0" x2="424.0" y2="400.0" stroke="#d0d7de" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="630.0" y1="64.0" x2="630.0" y2="400.0" stroke="#d0d7de" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="118.0" cy="328.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="118" y="333" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="118" y="362" text-anchor="middle">Débrancher tout</text>
+  <text class="detail" x="118" y="381" text-anchor="middle">l'USB et la batterie :</text>
+  <text class="detail" x="118" y="398" text-anchor="middle">Reset ne suffit pas</text>
+  <circle cx="322.0" cy="328.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="322" y="333" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="322" y="362" text-anchor="middle">Rebrancher l'USB</text>
+  <text class="detail" x="322" y="381" text-anchor="middle">le lecteur STEAMI</text>
+  <text class="detail" x="322" y="398" text-anchor="middle">apparaît</text>
+  <circle cx="524.0" cy="328.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="524" y="333" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="524" y="362" text-anchor="middle">Copier le fichier</text>
+  <text class="detail" x="524" y="381" text-anchor="middle">et lui donner</text>
+  <text class="detail" x="524" y="398" text-anchor="middle">le nom du groupe</text>
+  <circle cx="728.0" cy="328.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="728" y="333" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="728" y="362" text-anchor="middle">Ouvrir la copie</text>
+  <text class="detail" x="728" y="381" text-anchor="middle">dans le tableur, avec les</text>
+  <text class="detail" x="728" y="398" text-anchor="middle">bons réglages d'import</text>
+</svg>
