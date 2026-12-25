@@ -38,7 +38,7 @@ Copier `RSSI_MAP.CSV` sur l'ordinateur avant de recommencer.
 </Release>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, SCANNER sélectionné avec une flèche sur une barre grise et BALISE, puis HAUT/BAS : choix et DROITE : OK en gris](/img/software/micropython/activites/ble-room-mapper-v1c.webp)
+<video src="/img/software/micropython/projets/ble-room-mapper-video.webm" poster="/img/software/micropython/projets/ble-room-mapper-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte se déplace dans la salle et note quatre points avec la droite de la croix ; à la fin, l'écran affiche ENREGISTRÉ et 4 points"></video>
 
 </Release>
 </ReleaseTabs>

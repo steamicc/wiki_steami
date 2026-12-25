@@ -22,6 +22,8 @@ Lire sur une carte la distance mesurée par les autres, sans aucun fil.
 
 ## À l'écran
 
+<video src="/img/software/blocs/projets/ble-steami-adv-video.webm" poster="/img/software/blocs/projets/ble-steami-adv-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : trois cartes affichent leur distance et celles des deux autres ; une main approche d'une carte et sa nouvelle distance arrive aussitôt sur les autres"></video>
+
 Le nom de la carte en haut, `STeaMi-` et quatre caractères. En dessous, `Moi :` suivi de sa distance en millimètres, puis celles des quatre cartes au signal le plus fort.
 
 ## Le programme
