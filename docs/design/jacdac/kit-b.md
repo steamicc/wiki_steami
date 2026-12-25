@@ -34,7 +34,7 @@ Les services et les numéros de produit sont relevés, sauf le numéro de produi
 | RGB Strip         | ruban de LED `0x126F00E0`                               | 1033734884        |
 | Power             | alimentation `0x1FA4C95A`, sur deux appareils à la fois | 1015787249        |
 
-Le numéro de produit du capteur à ultrasons vient de la [trace publique jointe à microsoft/jacdac#1353](https://github.com/microsoft/jacdac/issues/1353), enregistrée avec une autre carte. Il n'a pas été lu sur la STeaMi.
+Le numéro de produit du capteur à ultrasons vient du [catalogue des modules Jacdac](https://github.com/microsoft/jacdac/blob/main/devices/kittenbot/ultrasonicsensorv10.json), et une [trace publique](https://github.com/microsoft/jacdac/issues/1353) enregistrée avec une autre carte donne le même. Il n'a pas été lu sur la STeaMi.
 
 La bibliothèque reconnaît un module à ses services. Le capteur à ultrasons a le même que le Sonar Sensor du Climate Action Kit de Forward Education : avec les deux sur le bus, vérifier l'identifiant du module retenu.
 
