@@ -130,7 +130,7 @@ lien: '/docs/software/micropython/parcours/jacdac/plusieurs-modules',
 },
 {
 titre: 'Démos',
-texte: 'Trente-quatre jeux, instruments et lampes avec les modules et l\'écran.',
+texte: 'Trente-huit jeux, instruments et lampes avec les modules et l\'écran.',
 image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/micropython/parcours/jacdac/demos',
