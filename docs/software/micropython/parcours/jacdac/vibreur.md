@@ -1,0 +1,48 @@
+---
+title: 'Le vibreur Jacdac'
+sidebar_label: 'Vibreur'
+sidebar_position: 9
+description: "Le module Jacdac Haptic Output sur la carte STeaMi en MicroPython : faire vibrer le module, d'une durée et d'une force choisies."
+---
+
+<!-- cspell:ignore Jacdac jacdac KittenBot SteamiJacdac Haptic freefall -->
+
+# Le vibreur Jacdac
+
+:::info Bibliothèque installée par le bouton
+
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.
+
+:::
+
+Le module Haptic Output du kit Jacdac B de KittenBot porte un petit moteur vibrant, comme un téléphone. Il donne une information par le toucher, sans regarder l'écran ni faire de bruit.
+
+<PhotosJacdac modules={['haptic-output']} />
+
+## Le programme
+
+Ce programme fait vibrer le module quatre fois, de plus en plus fort.
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-vibreur/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-vibreur" />.
+
+## Comment ça marche
+
+`vibrate(400, force)` demande une vibration de 400 ms et rend la main tout de suite : le programme continue pendant que le module vibre. La pause d'une seconde laisse donc un silence entre deux vibrations. `vibrate(0)` arrête une vibration en cours.
+
+## Méthodes
+
+| Méthode                    | Rôle                                                                                                                                      |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `Haptic(number=0)`         | l'objet du vibreur ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
+| `vibrate(ms, percent=100)` | vibre pendant `ms` millisecondes, 10 secondes au plus, à la force `percent`, en pourcentage (100 si elle est omise)                       |
+| `vibrate(0)`               | arrête la vibration                                                                                                                       |
+
+Comme tous les objets de module, il a aussi `is_connected()`, `identify()` et `device_id()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les actions ne font rien et le programme continue (voir [Module absent](./index.md#module-absent)).
+
+## Voir aussi
+
+- [Dé à secouer](./demos/de.md) : le module vibre autant de fois que le dé a de points.
