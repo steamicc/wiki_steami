@@ -81,6 +81,7 @@ Regarder le voyant suffit donc pour un premier diagnostic, sans programme ni app
 
 ## Voir aussi
 
+- [Les modules du kit B](./kit-b.md) : capteurs, actionneurs et module d'alimentation.
 - [Trames, services et événements](./trames.md) : le rôle des classes, registres et événements.
 - [Jacdac en MicroPython](/docs/software/micropython/parcours/jacdac) : ces modules dans un programme.
 - [Catalogue des services Jacdac](https://jacdac.github.io/jacdac-docs/services/).
