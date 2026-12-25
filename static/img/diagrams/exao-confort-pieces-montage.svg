@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 382" width="880" height="382"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Où poser la carte</title>
+  <desc id="desc">Une salle vue de côté. La carte est posée sur une étagère à 1,5 mètre du sol, à 1 mètre au moins de la fenêtre et du radiateur, et branchée à une prise. Elle est à l'ombre, avec de l'air libre autour, et placée de la même façon dans les deux salles.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="381" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Où poser la carte</text>
+  <rect x="24" y="62" width="500" height="300" rx="2" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="24" y="350" width="500" height="12" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="96" width="12" height="130" rx="0" fill="#cfe8ff" stroke="#0969da" stroke-width="1.5"/>
+  <text class="detail" x="46" y="92" text-anchor="start">fenêtre</text>
+  <rect x="48" y="274" width="10" height="66" rx="3" fill="#d8dee4" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="62" y="274" width="10" height="66" rx="3" fill="#d8dee4" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="76" y="274" width="10" height="66" rx="3" fill="#d8dee4" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="90" y="274" width="10" height="66" rx="3" fill="#d8dee4" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="104" y="274" width="10" height="66" rx="3" fill="#d8dee4" stroke="#57606a" stroke-width="1.5"/>
+  <text class="detail" x="46" y="262" text-anchor="start">radiateur</text>
+  <rect x="268" y="232" width="134" height="8" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <path d="M284 240 v18 M386 240 v18" fill="none" stroke="#d4a72c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="304" y="182" width="60.0" height="50.0" rx="6.0"/>
+  <circle cx="334.0" cy="207.0" r="20.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M364 208 q30 0 36 40 q4 40 32 46" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="432" y="278" width="26" height="34" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="441.0" cy="293.0" r="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="449.0" cy="293.0" r="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M38 170 L300 170" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="169.0" y="162.0" text-anchor="middle">1 m au moins</text>
+  <path class="fleche" d="M122 316 L262 316" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="192.0" y="308.0" text-anchor="middle">1 m au moins</text>
+  <line x1="262.0" y1="300.0" x2="262.0" y2="332.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <path class="fleche" d="M334 246 V348" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="344" y="308" text-anchor="start">1,5 m</text>
+  <circle cx="556.0" cy="84.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="556" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="576" y="89" text-anchor="start">À hauteur des élèves</text>
+  <text class="detail" x="576" y="108" text-anchor="start">environ 1,5 m du sol</text>
+  <circle cx="556.0" cy="146.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="556" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="576" y="151" text-anchor="start">Loin de ce qui chauffe ou refroidit</text>
+  <text class="detail" x="576" y="170" text-anchor="start">radiateur, fenêtre, ordinateur</text>
+  <circle cx="556.0" cy="208.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="556" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="576" y="213" text-anchor="start">À l'ombre, l'air libre autour</text>
+  <text class="detail" x="576" y="232" text-anchor="start">ni soleil, ni placard, ni recoin</text>
+  <circle cx="556.0" cy="270.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="556" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="576" y="275" text-anchor="start">Sur son chargeur USB</text>
+  <text class="detail" x="576" y="294" text-anchor="start">le même du début à la fin</text>
+  <circle cx="556.0" cy="332.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="556" y="337" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="576" y="337" text-anchor="start">Pareil dans les deux salles</text>
+  <text class="detail" x="576" y="356" text-anchor="start">même hauteur, même genre d'endroit</text>
+</svg>

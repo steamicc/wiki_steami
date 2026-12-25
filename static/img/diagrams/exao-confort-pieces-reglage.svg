@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Régler une carte avec un thermomètre</title>
+  <desc id="desc">Une carte et un thermomètre posés côte à côte, sans contact. La carte affiche 20,5 degrés, le thermomètre 20,0. Un : attendre que la température ne change plus. Deux : la carte affiche 0,5 degré de trop. Trois : 4,7 plus 0,5 font 5,2. Quatre : écrire ECART_C = 5.2 dans le programme de cette carte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="363" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Régler une carte avec un thermomètre</text>
+  <rect x="24" y="276" width="330" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="48" y="176" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="108.0" cy="226.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="108.0" y="234" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">20.5</text>
+  <text class="detail" x="108" y="304" text-anchor="middle">la carte affiche</text>
+  <text class="nom" x="108" y="324" text-anchor="middle">20,5 °C</text>
+  <rect x="293" y="112" width="14" height="136" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="297" y="173.2" width="6" height="82.80000000000001" rx="0" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="300.0" cy="256.0" r="13" fill="#cf222e" stroke="#57606a" stroke-width="1.5"/>
+  <text class="detail" x="286" y="304" text-anchor="middle">le thermomètre indique</text>
+  <text class="nom" x="286" y="324" text-anchor="middle">20,0 °C</text>
+  <path class="fleche" d="M174 250 L282 250" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="228.0" y="238.0" text-anchor="middle">sans contact</text>
+  <circle cx="412.0" cy="104.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="412" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="434" y="109" text-anchor="start">Attendre</text>
+  <text class="detail" x="434" y="129" text-anchor="start">la température affichée ne change plus</text>
+  <circle cx="412.0" cy="170.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="412" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="434" y="175" text-anchor="start">Comparer</text>
+  <text class="detail" x="434" y="195" text-anchor="start">20,5 − 20,0 = 0,5 °C de trop</text>
+  <circle cx="412.0" cy="236.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="412" y="241" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="434" y="241" text-anchor="start">Corriger</text>
+  <text class="detail" x="434" y="261" text-anchor="start">4,7 + 0,5 = 5,2 : c'est le nouvel écart</text>
+  <circle cx="412.0" cy="302.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="412" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="434" y="307" text-anchor="start">Écrire dans le programme de cette carte</text>
+  <rect x="434" y="316" width="180" height="26" rx="4" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text x="446.0" y="334.0" text-anchor="start" font-size="14" font-weight="400" fill="#1f2328" font-family="ui-monospace, Consolas, monospace">ECART_C = 5.2</text>
+  <text class="detail" x="626" y="334" text-anchor="start">avec un point</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" width="800" height="376"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La même eau, un air plus chaud : l'humidité relative baisse</title>
+  <desc id="desc">Deux verres qui contiennent la même quantité d'eau, 8,6 grammes. Le premier, l'air de la pièce à 20 degrés, peut en contenir 17 : il est rempli à 50 %. Le second, l'air chauffé à 24,7 degrés par la carte, est plus grand et peut en contenir 23 : il n'est rempli qu'à 38 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="375" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La même eau, un air plus chaud : l'humidité relative baisse</text>
+  <rect x="110" y="217.44" width="112" height="82.56" rx="0" fill="#54aeff" stroke="none" stroke-width="1.5"/>
+  <path d="M110 134.88000000000002 V300 H222 V134.88000000000002" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="102.0" y1="134.9" x2="230.0" y2="134.9" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <text class="nom" x="166" y="66" text-anchor="middle">Dans la pièce : 20 °C</text>
+  <text x="166.0" y="267.7" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">50 %</text>
+  <text class="detail" x="236" y="139.88000000000002" text-anchor="start">plein : 17 g</text>
+  <text class="detail" x="236" y="263.72" text-anchor="start">8,6 g de vapeur</text>
+  <rect x="520" y="217.44" width="112" height="82.56" rx="0" fill="#54aeff" stroke="none" stroke-width="1.5"/>
+  <path d="M520 83.03999999999999 V300 H632 V83.03999999999999" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="512.0" y1="83.0" x2="640.0" y2="83.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <text class="nom" x="576" y="66" text-anchor="middle">Contre la carte : 24,7 °C</text>
+  <text x="576.0" y="267.7" text-anchor="middle" font-size="26" font-weight="700" fill="#1f2328">38 %</text>
+  <text class="detail" x="646" y="88.03999999999999" text-anchor="start">plein : 23 g</text>
+  <text class="detail" x="646" y="263.72" text-anchor="start">8,6 g de vapeur</text>
+  <path class="fleche" d="M330 220 H462" marker-end="url(#fl)"/>
+  <text class="nom" x="396" y="196" text-anchor="middle">la carte chauffe</text>
+  <text class="detail" x="396" y="244" text-anchor="middle">l'air : + 4,7 °C</text>
+  <text class="detail" x="400" y="332" text-anchor="middle">Le verre représente ce que 1 m³ d'air peut contenir de vapeur d'eau. Chauffé, l'air a un verre plus grand.</text>
+  <text class="detail" x="400" y="354" text-anchor="middle">Personne n'a retiré d'eau, mais le verre est moins rempli : 8,6 sur 17 fait 50 %, 8,6 sur 23 fait 38 %.</text>
+</svg>
