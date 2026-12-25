@@ -131,7 +131,7 @@ lien: '/docs/software/arduino/parcours/jacdac/plusieurs-modules',
 },
 {
 titre: 'Démos',
-texte: "Vingt-cinq jeux, instruments et lampes avec les modules et l'écran.",
+texte: "Trente-quatre jeux, instruments et lampes avec les modules et l'écran.",
 image: '/img/software/jacdac/plug-and-play.webp',
 alt: "L'écran liste les modules branchés en vert, à côté de l'anneau de LED allumé",
 lien: '/docs/software/arduino/parcours/jacdac/demos',

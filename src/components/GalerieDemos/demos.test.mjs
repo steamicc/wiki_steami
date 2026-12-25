@@ -35,6 +35,9 @@ test('le filtre par kit', () => {
     demosPour('curseur2').length,
     demosPour('a').length + DEMOS.filter((d) => d.kit === 'curseur2').length,
   );
+  // Avec les deux kits, celles de chacun et celles qui les combinent, sans second curseur.
+  assert.deepEqual([...new Set(demosPour('ab').map((d) => d.kit))].sort(), ['a', 'ab', 'b']);
+  assert.ok(demosPour('b').every((d) => d.kit === 'b'));
   assert.deepEqual(
     demosPour('climat', 'mesurer').map((d) => d.id),
     ['plante', 'radar', 'chasse-soleil'],
