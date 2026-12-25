@@ -46,6 +46,12 @@ Ce croquis rend l'anneau d'autant plus bleu que le [capteur de lumière](./lumie
 
 Sans le capteur, `lightLevel()` vaut `NAN`, et `fill()` ignore un appel qui contient `NAN` : l'anneau garde sa couleur, et le croquis continue.
 
+## L'anneau du Climate Action Kit {#climate-action-kit}
+
+Le module LED Lights du Climate Action Kit de Forward Education porte aussi huit LED en cercle. Il se commande avec la même classe `JacdacRgbRing`, sans rien changer aux croquis.
+
+<PhotosJacdac modules={['led-lights']} />
+
 ## Luminosité et alimentation
 
 L'anneau démarre vers 10 % de luminosité. `setBrightness(pourcentage)` la change, de 0 à 100. La bibliothèque plafonne le courant des LED, car le connecteur Jacdac alimente tous les modules (voir [Alimentation](./index.md#alimentation)).

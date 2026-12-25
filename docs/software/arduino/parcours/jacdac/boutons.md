@@ -39,6 +39,17 @@ Ce croquis affiche la position du bouton rotatif et ses appuis, deux fois par se
 
 `position()` compte les crans : 20 par tour, en augmentant dans le sens des aiguilles d'une montre et en diminuant dans l'autre sens. Le bouton rotatif a aussi toutes les méthodes du bouton carré pour son appui.
 
+## Les boutons du Climate Action Kit {#climate-action-kit}
+
+Les mêmes croquis lisent deux modules du Climate Action Kit de Forward Education, sans rien y changer :
+
+- le bouton rotatif (Dial Button) avec `JacdacRotaryButton` ;
+- la touche tactile (Touch Sensor) avec `JacdacKeycapButton` : poser le doigt sur les cercles compte comme un appui.
+
+<PhotosJacdac modules={['dial-button', 'touch-sensor']} />
+
+Le sens de rotation du Dial Button n'a pas encore été vérifié sur un vrai module : si `position()` diminue dans le sens des aiguilles d'une montre, prendre la valeur opposée.
+
 ## Appuyé, appui, relâchement
 
 Trois questions différentes, selon ce que fait le croquis :

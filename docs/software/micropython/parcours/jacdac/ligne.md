@@ -1,0 +1,49 @@
+---
+title: 'Le capteur de ligne Jacdac'
+sidebar_label: 'Capteur de ligne'
+sidebar_position: 16
+description: 'Le module Jacdac Line Sensor sur la carte STeaMi en MicroPython : repérer une ligne noire sur un fond clair.'
+---
+
+<!-- cspell:ignore Jacdac jacdac KittenBot SteamiJacdac -->
+
+# Le capteur de ligne Jacdac
+
+:::info Bibliothèque installée par le bouton
+
+Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.
+
+:::
+
+Le module Line Sensor du Climate Action Kit de Forward Education distingue une surface claire d'une surface sombre, en trois points alignés sur un bord. À chaque point, il éclaire la surface et mesure la lumière qui revient : une feuille blanche en renvoie beaucoup, un trait noir très peu. Un petit robot suit ainsi une ligne tracée au sol. La face qui porte la bille et les trois capteurs se tourne vers la surface.
+
+<PhotosJacdac modules={['line-sensor']} />
+
+## Le programme
+
+Ce programme affiche cinq fois par seconde un `#` pour chaque point clair et un `.` pour chaque point sombre, puis les trois mesures. Tracer une ligne noire épaisse sur une feuille blanche et faire rouler la bille du module dessus : le `.` se déplace avec la ligne.
+
+```python file=.external/micropython-steami-sample/examples/communication/jacdac-ligne/main.py
+
+```
+
+**Dossier** : <LienSample id="communication/jacdac-ligne" />.
+
+## Comment ça marche
+
+- `read()` donne la lumière revenue à chacun des trois points, en pourcentage, dans un tuple : `(90, 5, 88)` quand la ligne noire passe sous le deuxième.
+- `is_bright(point)` dit si la surface sous ce point (1, 2 ou 3) est claire : elle renvoie au moins la moitié de la lumière.
+
+La première lecture dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
+
+Les mesures changent avec la hauteur du module et avec le papier. Si un trait noir est vu comme clair, ou l'inverse, comparer les valeurs de `read()` avec un seuil choisi après quelques mesures.
+
+## Méthodes
+
+| Méthode                | Rôle                                                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `LineSensor(number=0)` | l'objet du capteur ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
+| `read()`               | les trois mesures, en pourcentage, de sombre (0) à clair (100)                                                                            |
+| `is_bright(point)`     | `True` si le point 1, 2 ou 3 renvoie 50 % de la lumière ou plus ; un autre numéro arrête le programme avec `ValueError`                   |
+
+Comme tous les objets de module, il a aussi `is_connected()`, `identify()` et `device_id()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les lectures valent `nan`, `is_bright()` vaut `False` et le programme continue (voir [Module absent](./index.md#module-absent)).

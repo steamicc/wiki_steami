@@ -15,6 +15,10 @@ export const KITS = {
 // Qui a un second curseur joue aussi les démos du kit A seul.
 const COMPRIS = { curseur2: ['a', 'curseur2'] };
 
+// Démos du kit A que les modules du Climate Action Kit jouent aussi : Dial Button pour le bouton
+// rotatif, Touch Sensor pour le bouton carré, LED Lights pour l'anneau.
+const AUSSI = { climat: ['simon', 'un-deux-trois-soleil', 'course', 'roue-chance'] };
+
 const demo = (id, titre, texte, theme, kit, modules, media) => ({
   id,
   titre,
@@ -193,5 +197,8 @@ export const DEMOS = [
 /** Les démos jouables avec un kit (tout, sans kit), limitées à un thème s'il est donné. */
 export function demosPour(kit, theme) {
   const kits = COMPRIS[kit] || [kit];
-  return DEMOS.filter((d) => (!kit || kits.includes(d.kit)) && (!theme || d.theme === theme));
+  const aussi = AUSSI[kit] || [];
+  return DEMOS.filter(
+    (d) => (!kit || kits.includes(d.kit) || aussi.includes(d.id)) && (!theme || d.theme === theme),
+  );
 }

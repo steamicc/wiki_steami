@@ -40,4 +40,12 @@ test('le filtre par kit', () => {
     ['plante', 'radar', 'chasse-soleil'],
   );
   assert.deepEqual(demosPour('climat', 'musique'), []);
+  // Ses modules remplacent ceux du kit A : bouton rotatif, bouton carré, anneau, et rien d'autre.
+  const jouer = demosPour('climat', 'jouer');
+  assert.deepEqual(
+    jouer.map((d) => d.id),
+    ['simon', 'un-deux-trois-soleil', 'course', 'roue-chance'],
+  );
+  const remplaces = ['bouton rotatif', 'bouton carré', 'anneau'];
+  assert.ok(jouer.every((d) => d.modules.every((m) => remplaces.includes(m))));
 });
