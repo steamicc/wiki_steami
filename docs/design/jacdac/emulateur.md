@@ -148,7 +148,7 @@ L'émulateur existe aussi [en MicroPython](https://github.com/steamicc/micropyth
 - Il ne reproduit pas les redémarrages spontanés étudiés dans [Modules qui redémarrent](./redemarrages.md), ni les problèmes d'alimentation, puisque le 5 V n'est pas relié.
 - La limitation de courant du RGB Ring n'est pas reproduite.
 - La répétition des événements a été relevée sur le Rotary Button, puis appliquée à tous les modules.
-- Les modules du kit B n'existent que dans l'émulateur MicroPython, et sans le capteur à ultrasons. L'émulateur Arduino ne les simule pas. Voir [Les modules du kit B](./kit-b.md).
+- Les modules du kit B n'existent que dans l'émulateur MicroPython, pas dans l'émulateur Arduino. Le capteur à ultrasons y répond toujours, alors que le vrai se tait sur la STeaMi. Voir [Les modules du kit B](./kit-b.md).
 
 Un essai avec de vrais modules reste nécessaire avant de conclure qu'un pilote fonctionne.
 
