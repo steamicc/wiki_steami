@@ -164,7 +164,7 @@ Branché sur un chargeur, avec un câble sans conducteur 5 V vers la carte, il a
 
 ## Capteur à ultrasons {#ultrasons}
 
-Le registre `0x101` donne la distance, en mètres, u16.16 (norme). En MicroPython, la classe est `UltrasonicSensor`. La bibliothèque Arduino n'a pas de classe à ce nom : `JacdacSonarSensor`, prévue pour le même service, accepte ce capteur.
+Le registre `0x101` donne la distance, en mètres, u16.16 (norme). La classe est `UltrasonicSensor` en MicroPython et `JacdacUltrasonicSensor` en Arduino.
 
 :::warning Ne reste pas sur le bus de la STeaMi
 Le capteur apparaît brièvement, puis se tait, voyant éteint. Les autres modules de la chaîne continuent de fonctionner, et la distance lue vaut alors `nan`. Suivi : [micropython-steami-lib#866](https://github.com/steamicc/micropython-steami-lib/issues/866).
