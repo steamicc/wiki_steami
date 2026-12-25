@@ -23,11 +23,11 @@ Consulter plusieurs mesures sur le même écran, une page à la fois, comme sur 
 
 <video src="/img/software/blocs/projets/weather-station-video.webm" poster="/img/software/blocs/projets/weather-station-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A passe de la température à l'humidité, puis à la courbe de la pression et à la boussole qui tourne"></video>
 
-Selon la page : la température, une jauge pour l'humidité, une courbe pour la pression ou une boussole.
+Selon la page : la température, l'humidité avec une jauge, une courbe pour la pression ou une boussole.
 
 ## Le programme
 
-<Blocs sample="steami-board/weather-station" alt="Programme en blocs : au démarrage, affecter à page la valeur 0 et à pressions une liste vide ; définir dessiner avec page et courbe : afficher la température, la jauge de l'humidité, le graphique des pressions entre 950 et 1050 ou la boussole selon la page ; répéter indéfiniment : A ou Droite avance la page, B ou Gauche la recule, avec le reste de la division par 4 ; ajouter la pression à la liste, supprimer le premier élément si elle en a plus de 40, dessiner, attendre 200 millisecondes" />
+<Blocs sample="steami-board/weather-station" alt="Programme en blocs : au démarrage, affecter à page la valeur 0 et à pressions une liste vide ; définir dessiner avec page et courbe : afficher la température, la jauge de l'humidité et sa valeur, le graphique des pressions entre 950 et 1050 ou la boussole selon la page ; répéter indéfiniment : A ou Droite avance la page, B ou Gauche la recule, avec le reste de la division par 4 ; ajouter la pression à la liste, supprimer le premier élément si elle en a plus de 40, dessiner, attendre 200 millisecondes" />
 
 ## Comprendre le programme
 
