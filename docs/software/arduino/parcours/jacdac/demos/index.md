@@ -2,7 +2,7 @@
 title: 'Démos Jacdac'
 sidebar_label: Démos
 sidebar_position: 18
-description: "Trente-quatre démos Jacdac sur la carte STeaMi en Arduino : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
+description: "Trente-huit démos Jacdac sur la carte STeaMi en Arduino : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -13,7 +13,7 @@ import GalerieDemos, { FiltreDemos } from '@site/src/components/GalerieDemos';
 
 # Démos Jacdac
 
-Trente-quatre croquis prêts à essayer : ouvrir un coffre-fort à l'oreille, jouer du thérémine, s'affronter au Pong, lever la barrière d'un parking, donner un visage à une plante. Chaque carte montre l'écran et les modules ; la vidéo démarre au survol. Choisir les modules disponibles pour ne garder que les démos possibles.
+Trente-huit croquis prêts à essayer : ouvrir un coffre-fort à l'oreille, jouer du thérémine, s'affronter au Pong, lever la barrière d'un parking, donner un visage à une plante. Chaque carte montre l'écran et les modules ; la vidéo démarre au survol. Choisir les modules disponibles pour ne garder que les démos possibles.
 
 <FiltreDemos />
 
@@ -47,6 +47,6 @@ Le kit A ne contient qu'un exemplaire de chaque module : le Télécran, la Parti
 
 Avec le Climate Action Kit, quatre démos du kit A se jouent aussi : « Simon », « 1, 2, 3, soleil », « Course » et « Roue de la chance ». Le Dial Button remplace alors le bouton rotatif, le Touch Sensor le bouton carré et le module LED Lights l'anneau.
 
-Avec les kits A et B, neuf démos combinent leurs modules. Un servomoteur, un ruban de LED ou le relais demandent en plus le [module Power](../power.md) et son chargeur.
+Avec les kits A et B, neuf démos combinent leurs modules. Avec le Climate Action Kit et le kit B, l'arrosage automatique et la canne vibrante s'ajoutent. Un servomoteur, un ruban de LED ou le relais demandent en plus le [module Power](../power.md) et son chargeur.
 
 Les démos du kit B et du Climate Action Kit ont été essayées avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer.

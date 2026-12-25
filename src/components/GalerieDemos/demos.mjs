@@ -11,14 +11,20 @@ export const KITS = {
   b: 'Kit B',
   ab: 'Kits A et B',
   climat: 'Climate Action Kit',
+  climatb: 'Climate Action Kit et kit B',
 };
 
 // Qui a un second curseur joue aussi les démos du kit A seul ; qui a deux kits, celles de chacun.
-const COMPRIS = { curseur2: ['a', 'curseur2'], ab: ['a', 'b', 'ab'] };
+const COMPRIS = {
+  curseur2: ['a', 'curseur2'],
+  ab: ['a', 'b', 'ab'],
+  climatb: ['climat', 'b', 'climatb'],
+};
 
 // Démos du kit A que les modules du Climate Action Kit jouent aussi : Dial Button pour le bouton
 // rotatif, Touch Sensor pour le bouton carré, LED Lights pour l'anneau.
-const AUSSI = { climat: ['simon', 'un-deux-trois-soleil', 'course', 'roue-chance'] };
+const AUSSI_CLIMAT = ['simon', 'un-deux-trois-soleil', 'course', 'roue-chance'];
+const AUSSI = { climat: AUSSI_CLIMAT, climatb: AUSSI_CLIMAT };
 
 const demo = (id, titre, texte, theme, kit, modules, media) => ({
   id,
@@ -257,6 +263,38 @@ export const DEMOS = [
     'Power',
     'une lampe à pile',
   ]),
+  demo(
+    'arrosage',
+    'Arrosage automatique',
+    'Une pompe arrose quand la terre sèche.',
+    'mesurer',
+    'climatb',
+    ['humidité du sol', 'bouton rotatif', 'anneau', 'relais', 'Power', 'une petite pompe'],
+  ),
+  demo(
+    'cuve',
+    "Cuve d'eau de pluie",
+    'Un bip prévient quand la réserve est basse.',
+    'mesurer',
+    'climat',
+    ['distance', 'anneau'],
+  ),
+  demo(
+    'code-barres',
+    'Lecteur de code à barres',
+    'Une bille lit un nombre dessiné sur une feuille.',
+    'mesurer',
+    'climat',
+    ['capteur de ligne', 'anneau'],
+  ),
+  demo(
+    'canne',
+    'Canne vibrante',
+    'Avancer les yeux fermés, guidé par des vibrations.',
+    'jouer',
+    'climatb',
+    ['distance', 'vibreur'],
+  ),
 ];
 
 /** Les démos jouables avec un kit (tout, sans kit), limitées à un thème s'il est donné. */
