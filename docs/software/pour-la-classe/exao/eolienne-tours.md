@@ -193,6 +193,47 @@ R est en mètres et v en mètres par seconde. Avec des pales de 10 cm, les 195 t
 
 </details>
 
+### S'entraîner sur un vrai étalonnage {#etalonnage}
+
+Pour convertir la rotation d'un anémomètre en vitesse du vent, il faut l'**étalonner** : le placer dans le même vent qu'un appareil de référence, et noter les deux valeurs. L'équipe du projet The Dexter Lab l'a fait avec un anémomètre à coupelles, devant un ventilateur. Voici ses mesures, en centimètres par seconde (100 cm/s = 1 m/s = 3,6 km/h). Le modèle de l'appareil de référence n'est pas précisé.
+
+La vitesse des coupelles se calcule à partir des tours par minute, avec la formule de la partie [Au lycée](#au-lycée) : R est alors la distance entre l'axe et le centre d'un gobelet.
+
+| Vitesse des coupelles (cm/s) | Vitesse du vent, appareil de référence (cm/s) |
+| :--------------------------: | :-------------------------------------------: |
+|              0               |                       0                       |
+|             106              |                      353                      |
+|             112              |                      383                      |
+|             119              |                      414                      |
+|             126              |                      422                      |
+|             134              |                      467                      |
+|             144              |                      492                      |
+|             155              |                      511                      |
+|             167              |                      561                      |
+|             183              |                      589                      |
+|             201              |                      628                      |
+|             223              |                      717                      |
+|             250              |                      731                      |
+
+_Données : fiche [Construire une station météo complète](https://wiki.labaixbidouille.com/ressources/thedexterlab/solution-meteo), projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Les questions et le graphique des réponses ont été ajoutés ici. Ce n'est pas un relevé de la carte STeaMi._
+
+1. Tracer la vitesse du vent en fonction de celle des coupelles. Les coupelles vont à 150 cm/s : quel est le vent ?
+2. Diviser la vitesse du vent par celle des coupelles, pour 106, 119 et 250 cm/s. La fiche d'origine conseille de « multiplier par 3 » : est-ce une bonne règle ?
+3. Les coupelles vont à 20 cm/s. Peut-on en déduire le vent ?
+
+<details>
+<summary>Réponses attendues</summary>
+
+[![Mesures du projet The Dexter Lab. À gauche, la vitesse du vent selon celle des coupelles : à 150 cm/s, on lit environ 500 cm/s. Il n'y a aucune mesure entre 0 et 106 cm/s. À droite, le rapport entre les deux vitesses : 3,33 à 106 cm/s, 3,48 à 119 cm/s, 2,92 à 250 cm/s](/img/diagrams/exao-eolienne-tours-etalonnage.svg)](pathname:///img/diagrams/exao-eolienne-tours-etalonnage.svg)
+
+1. Environ 500 cm/s, soit 5 m/s ou 18 km/h. Le point cherché tombe entre deux mesures voisines, 492 et 511 : lire entre elles s'appelle **interpoler**.
+2. On trouve 3,33, puis 3,48, puis 2,92 : le rapport n'est pas constant, et il a tendance à baisser quand le vent forcit. Multiplier par 3 donne donc un ordre de grandeur. À 119 cm/s, on obtient 357 au lieu de 414, soit 14 % de moins : c'est à peu près le plus grand écart du tableau. Lire sur le graphique est plus juste.
+3. Non. La valeur 20 tombe bien entre deux lignes du tableau, 0 et 106, mais elles sont trop éloignées pour interpoler. Multiplier par 3 donnerait 60 cm/s ; la droite de tendance du tableur, environ 100 cm/s. Rien ne permet de choisir. La ligne « 0 et 0 » n'aide pas : elle ne dit pas à partir de quel vent les coupelles se mettent à tourner, car les frottements les retiennent par vent très faible. Au-delà de 250 cm/s, il n'y a plus de mesure du tout : prolonger la courbe s'appelle **extrapoler**, et c'est tout aussi risqué.
+
+Ces nombres ne valent que pour cet anémomètre. Celui de la classe aura d'autres gobelets, d'autres bras et d'autres frottements : il lui faut son propre étalonnage.
+
+</details>
+
 ## Si ça ne marche pas
 
 | Ce que montre l'écran                   | Ce qui se passe                                             | Que faire                                                                                              |

@@ -178,6 +178,49 @@ Avec une mesure toutes les 10 minutes, deux mesures prises à trois heures d'int
 
 Pour retrouver le nombre du bulletin, avec une altitude de 120 m : `=E2*(1-120/44330)^-5,255`. Pour 1006,7 hPa, on obtient 1021 hPa.
 
+### S'entraîner sur deux vraies journées {#deux-journees}
+
+En attendant le relevé de la classe, voici de vraies mesures. Elles ne viennent pas d'une carte STeaMi, mais de la station professionnelle d'Uccle, à Bruxelles, tenue par l'Institut royal météorologique de Belgique (IRM). La règle reste celle de l'exemple : **alerte si la pression perd au moins 2 hPa en trois heures**.
+
+Chaque ligne résume l'heure écoulée : « 10 h » donne la pression moyenne et la pluie tombée entre 9 h et 10 h. Comme sur la carte, la pression est celle du lieu, sans correction d'altitude. Pour trouver le changement en trois heures, soustraire à une pression celle qui se trouve trois lignes plus haut.
+
+| Heure | Pression le 21/11/2022 (hPa) | Pluie le 21 (mm) | Pression le 13/11/2022 (hPa) | Pluie le 13 (mm) |
+| ----- | :--------------------------: | :--------------: | :--------------------------: | :--------------: |
+| 5 h   |            994,7             |       0,0        |            1012,3            |       0,0        |
+| 6 h   |            994,5             |       0,0        |            1012,0            |       0,0        |
+| 7 h   |            993,9             |       0,0        |            1011,5            |       0,0        |
+| 8 h   |            993,2             |       0,0        |            1011,1            |       0,0        |
+| 9 h   |            992,7             |       0,0        |            1010,9            |       0,0        |
+| 10 h  |            991,8             |       0,0        |            1010,9            |       0,0        |
+| 11 h  |            991,0             |       0,0        |            1010,6            |       0,0        |
+| 12 h  |            990,1             |       0,0        |            1010,0            |       0,0        |
+| 13 h  |            988,3             |       0,0        |            1009,2            |       0,0        |
+| 14 h  |            987,0             |       0,0        |            1008,4            |       0,0        |
+| 15 h  |            985,5             |       0,0        |            1007,8            |       0,0        |
+| 16 h  |            983,8             |       0,0        |            1007,3            |       0,0        |
+| 17 h  |            982,9             |       0,0        |            1006,9            |       0,0        |
+| 18 h  |            981,8             |       0,7        |            1006,4            |       0,0        |
+| 19 h  |            980,5             |       0,5        |            1006,2            |       0,0        |
+
+1. Le 21 novembre, à quelle heure la règle donne-t-elle l'alerte ? Combien de temps avant la pluie ?
+2. Chercher de même l'alerte du 13 novembre. La règle a-t-elle raison ?
+3. Avec une règle plus sévère, 3 hPa en trois heures, que se passe-t-il ces deux jours-là ? Faut-il l'adopter ?
+
+<details>
+<summary>Réponses attendues, avec les courbes</summary>
+
+[![Relevés réels d'Uccle, sur deux graphiques aux mêmes échelles. Lundi 21 novembre 2022 : la pression passe de 995 à 979 hPa, l'alerte tombe à 10 h et la pluie arrive entre 17 h et 18 h, après quelques gouttes dans la nuit. Dimanche 13 et lundi 14 : la pression passe de 1015 à 996 hPa, plus lentement ; l'alerte tombe le 13 à 14 h et il ne pleut pas](/img/diagrams/exao-station-meteo-uccle.svg)](pathname:///img/diagrams/exao-station-meteo-uccle.svg)
+
+1. À 10 h : 991,8 − 993,9 = −2,1 hPa. À 9 h, la baisse n'était que de 1,8 hPa. La pluie arrive entre 17 h et 18 h, au moins sept heures plus tard. La règle a prévenu à temps. Les petites barres bleues de la nuit sont quelques gouttes tombées avant l'alerte ; celles de 5 h à 6 h, 0,03 mm, sont arrondies à 0,0 dans le tableau.
+2. L'alerte tombe à 14 h : 1008,4 − 1010,6 = −2,2 hPa. Pourtant, la station ne relève aucune pluie ce jour-là, ni le lendemain. La règle s'est trompée. La pression continuait de baisser, mais une baisse ne suffit pas toujours à faire pleuvoir.
+3. Le 21, l'alerte tombe à 13 h : 988,3 − 991,8 = −3,5 hPa. C'est encore au moins quatre heures avant la pluie. Le 13, il n'y en a plus : la plus forte baisse en trois heures est de 2,2 hPa. La règle semble parfaite, mais elle vient d'être choisie **pour** ces deux journées. Il faut l'essayer sur d'autres jours avant d'y croire. Plus sévère, elle prévient aussi plus tard.
+
+L'averse de l'exemple simulé tombait sans alerte ; ici, une alerte reste sans pluie. Une règle de prévision peut se tromper dans les deux sens. Elle reste utile si elle a raison assez souvent, et seul un long relevé permet de compter.
+
+</details>
+
+_Source : [IRM, observations horaires des stations automatiques](https://opendata.meteo.be/geonetwork/srv/api/records/RMI_DATASET_AWS_1HOUR), station 6447 (Uccle), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : valeurs arrondies au dixième, heures passées du temps universel à l'heure d'hiver (une heure de plus), courbes tracées pour cette fiche._
+
 ### Questions pour la classe
 
 1. Qui a gagné le pari du début ?

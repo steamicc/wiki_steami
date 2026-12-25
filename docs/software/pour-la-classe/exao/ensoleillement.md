@@ -7,7 +7,7 @@ description: 'Poser un capteur de lumière près d’une fenêtre, le laisser tr
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter lumiere -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter lumiere Uccle -->
 
 # À quel moment de la journée reçoit-on le plus de lumière ?
 
@@ -197,6 +197,36 @@ E₀ est l'éclairement d'une surface placée bien en face du Soleil. Comparer a
 D'après le sinus seul, la lumière de 10 h devrait valoir 0,231 ÷ 0,425 ≈ 0,54 fois celle de 13 h. Le fichier donne 27,4 ÷ 64,0 ≈ 0,43. La différence vient surtout de l'air : quand le Soleil est bas, ses rayons en traversent une plus grande épaisseur, et E₀ lui-même diminue.
 
 Pour connaître h sans la chercher dans une table, planter un bâton vertical dans la cour et mesurer son ombre : tan(h) = hauteur du bâton ÷ longueur de l'ombre.
+
+### S'entraîner sur une vraie journée {#vraie-journee}
+
+En attendant la courbe de la classe, en voici une vraie. Elle vient d'une station météo de l'Institut royal météorologique de Belgique (IRM), à Uccle, une commune de Bruxelles. Le 12 novembre 2022, la station y a noté du soleil sans interruption de 9 h à 15 h 20. **Ce n'est pas un relevé de la carte STeaMi.**
+
+[![Courbe de l'éclairement solaire à Uccle, de 8 h à 17 h, un point toutes les 10 minutes. Elle quitte zéro vers 8 h 20, monte jusqu'à un sommet presque plat, proche de 340 W/m² entre 12 h et 13 h, redescend doucement, puis chute de 178 à 31 W/m² entre 15 h 10 et 15 h 40. Deux lignes orange repèrent 100 et 200 W/m²](/img/diagrams/exao-ensoleillement-uccle.svg)](pathname:///img/diagrams/exao-ensoleillement-uccle.svg)
+
+[Télécharger la journée d'Uccle (CSV)](/docs/exao/ensoleillement-uccle-2022-11-12.csv) : 55 mesures, avec l'heure (l'heure d'hiver, la même qu'en France) et l'éclairement.
+
+Deux précautions avant de commencer :
+
+- **L'unité n'est pas celle du module.** Ici, l'éclairement n'est ni en pourcentage ni en lux, mais en watts par mètre carré (W/m²) : c'est l'énergie solaire reçue chaque seconde par 1 m² de sol plat, dehors. Le Light Sensor donne un pourcentage. On peut comparer la forme des courbes et les heures, pas les nombres.
+- **L'IRM n'a pas marqué ces valeurs comme validées.** C'est le cas de tous les éclairements de 8 h 10 à 16 h 40, et de la durée de soleil citée plus haut. Ces valeurs conviennent pour s'exercer, pas pour établir un résultat scientifique.
+
+1. Quelle est la plus grande valeur du fichier ? À quelle heure tombe-t-elle ?
+2. Le **midi solaire** est le moment où le Soleil est au plus haut. Le chercher avec la ruse du milieu, entre la première et la dernière valeur au-dessus de 100 W/m², puis au-dessus de 200 W/m². Pourquoi deux réponses ?
+3. Combien de temps s'écoule entre la première et la dernière valeur non nulles ? Ce jour-là, le calcul astronomique donne un lever vers 7 h 53 et un coucher vers 17 h 00. Le capteur voit-il toute la durée du jour ?
+
+<details>
+<summary>Réponses attendues</summary>
+
+1. 340 W/m², mais deux fois : à 12 h 20 et à 12 h 40. Le sommet est si plat que le maximum seul ne donne pas une heure précise.
+2. Au-dessus de 100 W/m², de 9 h 20 à 15 h 20 : le milieu est **12 h 20**. Au-dessus de 200 W/m², de 10 h 20 à 14 h 50 : le milieu est **12 h 35**. Le calcul astronomique donne 12 h 27, entre les deux. La ruse suppose une cloche symétrique, et celle-ci ne l'est pas, pour deux raisons.
+   - Le matin est un peu moins lumineux que l'après-midi : 169 W/m² à 10 h, contre 198 à 15 h, presque aussi loin du midi solaire. Le niveau 200 est donc atteint tard, et le milieu se décale vers l'après-midi.
+   - Après 15 h 10, la lumière tombe de 178 à 31 W/m² en une demi-heure ; le matin, la même montée a pris plus d'une heure. Le niveau 100 est donc perdu tôt, et le milieu se décale vers le matin. Un nuage ou un obstacle a pu cacher le Soleil : les données ne disent pas lequel.
+3. De 8 h 20 à 16 h 40, soit **8 h 20 min**. Du lever au coucher, il y a environ 9 h 07 min : il manque trois quarts d'heure. Tout près de l'horizon, le Soleil éclaire très peu un sol plat, et le moindre obstacle le cache. La durée lue sur une courbe est donc souvent plus courte que la vraie durée du jour.
+
+</details>
+
+_Données : Institut royal météorologique de Belgique, [observations automatiques toutes les 10 minutes](https://opendata.meteo.be/geonetwork/srv/api/records/RMI_DATASET_AWS_10MIN), station d'Uccle (6447), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : extrait de la journée, heures UTC converties en heure d'hiver, valeurs arrondies au W/m². Chaque valeur est la moyenne des 10 minutes précédentes._
 
 ### Questions pour la classe
 
