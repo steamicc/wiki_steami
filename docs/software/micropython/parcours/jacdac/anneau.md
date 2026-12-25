@@ -17,6 +17,8 @@ Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmwa
 
 Le module RGB Ring du kit Jacdac A de KittenBot est un anneau de LED de couleur. Chaque LED (un pixel) prend une couleur donnée par ses trois composantes rouge, verte et bleue, de 0 à 255.
 
+<PhotosJacdac modules={['rgb-ring']} />
+
 ## Le programme
 
 Ce programme allume l'anneau en rouge, en vert puis en bleu, une seconde chacun, puis en jaune pixel par pixel, et l'éteint :

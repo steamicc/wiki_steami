@@ -5,7 +5,7 @@ sidebar_position: 3
 description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STeaMi en MicroPython : appuis, position du bouton rotatif.'
 ---
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Keycap -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap keycap -->
 
 # Les boutons Jacdac
 
@@ -16,6 +16,8 @@ Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmwa
 :::
 
 Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), qu'on enfonce, et le bouton rotatif (Rotary Button), qu'on tourne et qu'on peut aussi enfoncer.
+
+<PhotosJacdac modules={['keycap-button', 'rotary-button']} />
 
 ## Compter les appuis
 

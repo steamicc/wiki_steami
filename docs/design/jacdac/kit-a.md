@@ -5,13 +5,24 @@ sidebar_position: 6
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Keycap -->
+<!-- cspell:ignore Keycap keycap -->
 
 # Les modules du kit A de KittenBot
 
 Ce que répondent les six modules du kit A, relevé sur la ligne avec un à trois exemplaires de chacun. Le catalogue de Jacdac décrit tout ce qu'un service peut proposer ; un module n'en fournit qu'une partie.
 
 <TOCInline toc={toc} />
+
+<PhotosJacdac
+modules={[
+'keycap-button',
+'rotary-button',
+'slider',
+'light-sensor',
+'magnet-sensor',
+'rgb-ring',
+]}
+/>
 
 ## Services
 

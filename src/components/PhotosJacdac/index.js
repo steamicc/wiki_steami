@@ -1,0 +1,64 @@
+// Photos des modules Jacdac de KittenBot, tirées du catalogue Jacdac :
+//   <PhotosJacdac modules={['keycap-button', 'rotary-button']} />
+// La licence des photos (CC BY 4.0) demande le crédit, le lien vers la licence et la
+// mention des modifications : la légende les porte, ne pas l'enlever. Un module inconnu
+// fait échouer le build.
+import React from 'react';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import styles from './styles.module.css';
+
+const MODULES = {
+  'keycap-button': ['Keycap Button', 'une touche de clavier noire et carrée au centre'],
+  'rotary-button': ['Rotary Button', 'un bouton rond noir à tourner, au centre'],
+  slider: ['Slider', 'un curseur noir sur une glissière, repères MIN et MAX aux deux bouts'],
+  'light-sensor': ['Light Sensor', 'un petit capteur clair au centre'],
+  'magnet-sensor': ['Magnet Sensor', 'une petite puce noire au centre'],
+  'rgb-ring': ['RGB Ring', 'huit LED réparties sur un anneau'],
+  accelerometer: ['Accelerometer', 'les axes X, Y et Z dessinés près de la puce'],
+  'env-sensor': ['Env Sensor', 'le capteur isolé par une découpe de la carte'],
+  'haptic-output': ['Haptic Output', 'un moteur vibrant rond et plat au centre'],
+  power: ['Power', 'une prise USB-C, un interrupteur et un connecteur blanc'],
+  relay: ['Relay', 'un relais blanc et un bornier vert à deux vis'],
+  'rgb-strip': ['RGB Strip', 'un bornier vert à trois vis pour le ruban de LED'],
+  servo: ['Servo', 'deux connecteurs à trois broches pour les servomoteurs'],
+  'ultrasonic-sensor': ['Ultrasonic Sensor', 'deux cylindres métalliques côte à côte'],
+};
+
+function Photo({ module }) {
+  if (!MODULES[module]) throw new Error(`PhotosJacdac : module inconnu « ${module} »`);
+  const [nom, detail] = MODULES[module];
+  return (
+    <div className={styles.module}>
+      <img
+        src={useBaseUrl(`/img/software/jacdac/modules/${module}.webp`)}
+        alt={`Module ${nom} : ${detail}`}
+        width={800}
+        height={600}
+        loading="lazy"
+      />
+      <span>{nom}</span>
+    </div>
+  );
+}
+
+export default function PhotosJacdac({ modules }) {
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.photos}>
+        {modules.map((module) => (
+          <Photo key={module} module={module} />
+        ))}
+      </div>
+      <figcaption>
+        {modules.length > 1 ? 'Photos' : 'Photo'} :{' '}
+        <Link to="https://github.com/microsoft/jacdac/tree/main/devices/kittenbot">
+          catalogue Jacdac
+        </Link>{' '}
+        (Microsoft et contributeurs),{' '}
+        <Link to="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</Link>,{' '}
+        {modules.length > 1 ? 'redimensionnées' : 'redimensionnée'}.
+      </figcaption>
+    </figure>
+  );
+}

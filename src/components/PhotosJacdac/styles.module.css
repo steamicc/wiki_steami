@@ -1,0 +1,35 @@
+.figure {
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.module {
+  flex: 0 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Les photos sont sur fond blanc : le cadre arrondi garde l'effet en thème sombre. */
+.module img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.module:only-child {
+  flex-basis: 320px;
+}
+
+.figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}

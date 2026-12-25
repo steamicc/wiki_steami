@@ -19,6 +19,19 @@ Sauf pour le capteur à ultrasons, les relevés ont été faits avec une V1b. Le
 
 <TOCInline toc={toc} />
 
+<PhotosJacdac
+modules={[
+'env-sensor',
+'accelerometer',
+'ultrasonic-sensor',
+'relay',
+'haptic-output',
+'servo',
+'rgb-strip',
+'power',
+]}
+/>
+
 ## Services {#services}
 
 Les services et les numéros de produit sont relevés, sauf le numéro de produit du capteur à ultrasons.
