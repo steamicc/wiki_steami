@@ -17,6 +17,8 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 Où orienter un panneau solaire ? Tourner lentement le module dans toutes les directions : l'écran montre la lumière reçue et garde le record. La jauge est verte tant que la mesure reste à 3 points ou moins du record, et jaune sinon : après un tour complet, elle ne redevient verte que dans la meilleure direction. Le bouton A efface le record, pour recommencer à une autre heure ou dans une autre pièce.
 
+<video src="/img/software/jacdac/chasse-soleil.webm" poster="/img/software/jacdac/chasse-soleil.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : le module fait un tour complet, puis revient vers le soleil et la jauge redevient verte"></video>
+
 ## Matériel
 
 - [capteur solaire](../soleil.md) (Solar Sensor).
