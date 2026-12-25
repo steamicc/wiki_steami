@@ -156,6 +156,8 @@ Un module Power compte pour **deux appareils** sur le bus, un par canal (relevé
 
 Il diffuse aussi à tous les modules d'alimentation une trame de coordination, environ deux fois par seconde (relevé).
 
+Une partie de ces trames arrive avec un CRC faux : le 11ᵉ octet vaut `0xFE` au lieu de `0xAA`, toujours au même endroit (relevé en écoutant la ligne, sur une V1c et une V1b). Ce n'est pas une panne. Dans le [programme de référence de Microsoft](https://github.com/microsoft/jacdac-padauk/blob/main/jd/jdheader.asm), un canal qui reconnaît la trame de l'autre ouvre son interrupteur sur la ligne de données pendant sept bits. La trame devient illisible de l'autre côté, et les deux canaux peuvent alimenter en même temps. Le programme de KittenBot n'est pas public : qu'il reprenne ce mécanisme est une déduction. Les bibliothèques ignorent ces trames, comme toute trame au CRC faux.
+
 Il n'existe pas de méthode pour le couper. Quand il alimente seul la chaîne, lui écrire « non autorisé » le coupe aussi, et il ne revient qu'après avoir débranché puis rebranché son chargeur (relevé).
 
 Branché sur un chargeur, avec un câble sans conducteur 5 V vers la carte, il a alimenté seul une chaîne de neuf modules du kit A pendant 90 s sans redémarrage, une fois retirés deux Keycap Button fragiles. Avec ces deux boutons, les redémarrages continuaient : un module Power ne les supprime donc pas tous. Le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation). Sans module Power, la bibliothèque invite à le brancher (message J05) à la première utilisation d'un relais, d'un servomoteur ou d'un ruban de LED.
