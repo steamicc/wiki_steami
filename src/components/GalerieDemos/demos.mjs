@@ -9,11 +9,12 @@ export const KITS = {
   a: 'Kit A',
   curseur2: 'Kit A et un second curseur',
   b: 'Kit B',
+  ab: 'Kits A et B',
   climat: 'Climate Action Kit',
 };
 
-// Qui a un second curseur joue aussi les démos du kit A seul.
-const COMPRIS = { curseur2: ['a', 'curseur2'] };
+// Qui a un second curseur joue aussi les démos du kit A seul ; qui a deux kits, celles de chacun.
+const COMPRIS = { curseur2: ['a', 'curseur2'], ab: ['a', 'b', 'ab'] };
 
 // Démos du kit A que les modules du Climate Action Kit jouent aussi : Dial Button pour le bouton
 // rotatif, Touch Sensor pour le bouton carré, LED Lights pour l'anneau.
@@ -76,6 +77,25 @@ export const DEMOS = [
     'b',
     ['accéléromètre', 'vibreur'],
   ),
+  demo('oeuf', "L'œuf à porter", "Traverser la pièce sans secouer l'œuf.", 'jouer', 'ab', [
+    'accéléromètre',
+    'vibreur',
+    'anneau',
+  ]),
+  demo(
+    'tresor-aveugle',
+    "Trésor à l'aveugle",
+    'Trouver un aimant les yeux fermés, guidé par les vibrations.',
+    'jouer',
+    'ab',
+    ['aimant', 'vibreur', 'bouton carré'],
+  ),
+  demo('tir-corde', 'Tir à la corde', 'À deux, tirer la lumière de son côté.', 'jouer', 'ab', [
+    'bouton carré',
+    'bouton rotatif',
+    'ruban de LED',
+    'Power',
+  ]),
   pong('pong', 'Pong', "Renvoyer la balle sur l'écran rond.", 'jouer', 'a', [
     'curseur',
     'anneau',
@@ -148,6 +168,11 @@ export const DEMOS = [
     'curseur2',
     ['deux curseurs', 'bouton rotatif', 'anneau'],
   ),
+  demo('baguette', 'Baguette magique', 'Un geste, un effet de lumière.', 'dessiner', 'ab', [
+    'accéléromètre',
+    'ruban de LED',
+    'Power',
+  ]),
   demo('plante', 'Plante qui a soif', 'Un visage dit quand arroser.', 'mesurer', 'climat', [
     'humidité du sol',
   ]),
@@ -191,6 +216,46 @@ export const DEMOS = [
     'bouton rotatif',
     'aimant',
     'anneau',
+  ]),
+  demo(
+    'barriere',
+    'Barrière de parking',
+    'La barrière se lève, laisse passer une voiture et la compte.',
+    'mesurer',
+    'ab',
+    ['bouton carré', 'lumière', 'anneau', 'Servo', 'Power', 'un servomoteur'],
+  ),
+  demo(
+    'serre',
+    'Serre automatique',
+    "La fenêtre s'ouvre quand il fait trop chaud.",
+    'mesurer',
+    'ab',
+    ['température', 'curseur', 'anneau', 'Servo', 'Power', 'un servomoteur'],
+  ),
+  demo('bras', 'Bras robot', 'Enregistrer un geste, puis le rejouer.', 'mesurer', 'ab', [
+    'curseur',
+    'bouton rotatif',
+    'bouton carré',
+    'anneau',
+    'Servo',
+    'Power',
+    'deux servomoteurs',
+  ]),
+  demo('antivol', 'Antivol', 'Une alarme se déclenche si un objet bouge.', 'mesurer', 'ab', [
+    'accéléromètre',
+    'aimant',
+    'vibreur',
+    'anneau',
+  ]),
+  demo('minuterie', "Minuterie d'escalier", "La lumière s'éteint toute seule.", 'mesurer', 'ab', [
+    'bouton carré',
+    'curseur',
+    'lumière',
+    'anneau',
+    'relais',
+    'Power',
+    'une lampe à pile',
   ]),
 ];
 
