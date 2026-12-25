@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 338" width="800" height="338"
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-  <title id="titre">Une minute de matelas : combien de mouvements ?</title>
+  <title id="titre">Une minute au poignet : combien de mouvements ?</title>
   <desc id="desc">Dessin de l'écart au repos pendant 60 secondes, avec un seuil de 0,05 g. Vers 15 secondes, deux secousses séparées de moins de 2 secondes dépassent le seuil : un seul mouvement. Vers 40 secondes, une secousse : un deuxième mouvement. Vers 55 secondes, une secousse reste sous le seuil : elle n'est pas comptée. Le fichier note 2 mouvements.</desc>
   <defs>
     <style>
@@ -22,7 +22,7 @@
   </defs>
 
   <rect class="fond" x="0.5" y="0.5" width="799" height="337" rx="12"/>
-  <text class="titre" x="24" y="38" text-anchor="start">Une minute de matelas : combien de mouvements ?</text>
+  <text class="titre" x="24" y="38" text-anchor="start">Une minute au poignet : combien de mouvements ?</text>
   <rect x="616" y="20" width="160" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
   <text x="696.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">dessin</text>
   <line x1="120.0" y1="80.0" x2="120.0" y2="250.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
@@ -57,7 +57,7 @@
   <text class="detail" x="298.16666666666663" y="107" text-anchor="start">à moins de 2 s, donc un mouvement</text>
   <circle cx="557.3" cy="92.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
   <text x="557.3333333333333" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
-  <text class="nom" x="577.3333333333333" y="97" text-anchor="start">une jambe bouge</text>
+  <text class="nom" x="577.3333333333333" y="97" text-anchor="start">le bras se replie</text>
   <text class="nom" x="770" y="318" text-anchor="end">sous le seuil : pas compté</text>
   <path class="fleche" d="M716 302 V258" marker-end="url(#fl)"/>
   <text class="nom" x="120" y="318" text-anchor="start" style="fill:#0969da">Dans le fichier : mouvements = 2</text>
