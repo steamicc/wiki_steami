@@ -10,6 +10,8 @@
 // carte : creerCarte(), dans simuler.spec.mjs.
 import { expect } from '@playwright/test';
 
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 const led = (carte, couleur) => expect(carte.led).toHaveAttribute('data-couleur', couleur);
 
 /** L'écran change après cette action. */
@@ -220,6 +222,109 @@ export const SCENARIOS = {
       await carte.fige();
       await page.keyboard.press(' ');
       await carte.bouge();
+    },
+  },
+
+  // Retournée, puis de nouveau face à soi.
+  'projets/boule-magique': {
+    async jouer({ carte }) {
+      await carte.dessine();
+      await appuyer(carte, 'Retourner');
+      await pause(500);
+      await appuyer(carte, 'Retourner');
+      await expect(carte.texte).toContainText('Réponse :');
+    },
+  },
+
+  'projets/de': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await appuyer(carte, 'Secouer');
+      await expect(carte.texte).toContainText('Lancer : [');
+    },
+  },
+
+  'projets/mot-sur-le-front': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await change(carte, () => regler(carte, 'Inclinaison avant / arrière', '90'));
+      await pause(500);
+      await appuyer(carte, 'Retourner');
+      await expect(carte.texte).toContainText('Trouvé :');
+    },
+  },
+
+  'projets/oeuf-cuillere': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await regler(carte, 'Inclinaison gauche / droite', '45');
+      await expect(carte.texte).toContainText('Tenu', { timeout: 10_000 });
+    },
+  },
+
+  'projets/pierre-feuille-ciseaux': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Croix : haut'));
+      await expect(carte.texte).toContainText('Feuille contre');
+    },
+  },
+
+  'projets/quiz-tables': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await expect(carte.texte).toContainText(/(Juste|Non) : \d/);
+    },
+  },
+
+  'mcp23009e/reaction-timer': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText(/Manche 1\s+GO !/, { timeout: 15_000 });
+      await appuyer(carte, 'Croix : haut');
+      await expect(carte.texte).toContainText('Temps de réaction :');
+    },
+  },
+
+  'projets/sept-secondes': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await appuyer(carte, 'Bouton A');
+      await expect(carte.texte).toContainText('Temps :');
+    },
+  },
+
+  // Refaire la première suite, d'une seule direction.
+  'mcp23009e/simon': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('À répéter :');
+      const [, nom] = (await carte.texte.textContent()).match(/Séquence :\s+(\w+)/);
+      const sens = { UP: 'haut', DOWN: 'bas', LEFT: 'gauche', RIGHT: 'droite' }[nom];
+      await appuyer(carte, `Croix : ${sens}`);
+      await expect(carte.texte).toContainText('Correct !');
+    },
+  },
+
+  'activites/snake': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton MENU'));
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+    },
+  },
+
+  'activites/tic-tac-toe': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton MENU'));
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await change(carte, () => appuyer(carte, 'Bouton MENU'));
+    },
+  },
+
+  // B tire seul : les appuis faits pendant le compte à rebours ne comptent pas.
+  'projets/tir-a-la-corde': {
+    async jouer({ carte }) {
+      await expect(async () => {
+        for (let i = 0; i < 5; i += 1) await carte.bouton('Bouton B').click({ delay: 40 });
+        await expect(carte.texte).toContainText('Gagné par B', { timeout: 100 });
+      }).toPass({ timeout: 25_000, intervals: [50] });
     },
   },
 };

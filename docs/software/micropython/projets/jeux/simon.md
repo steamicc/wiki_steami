@@ -12,6 +12,8 @@ Retenir une suite de directions de plus en plus longue, puis la refaire avec la 
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Jouer
 
 [![Manche 1 : une direction, haut. Manche 2 : haut, puis droite. Manche 3 : haut, droite, bas. À chaque manche réussie, la même suite recommence avec une direction de plus](/img/diagrams/projet-simon.svg)](pathname:///img/diagrams/projet-simon.svg)
@@ -36,7 +38,7 @@ Après chaque suite réussie, la console écrit « Correct ! » et le score. Apr
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/mcp23009e/simon/main.py
+```python file=.external/micropython-steami-sample/examples/mcp23009e/simon/main.py simuler consigne="Lire la suite de directions, puis la refaire sur la croix. Elle s'allonge à chaque fois."
 
 ```
 

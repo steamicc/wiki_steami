@@ -12,6 +12,8 @@ S'affronter à deux sur la même carte : chacun appuie sur son bouton le plus vi
 
 **Matériel** : une carte pour deux joueurs.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Essayer
 
 [![Le nœud part du milieu, à 0. Un appui sur le bouton A le déplace d'un cran vers la gauche, un appui sur le bouton B d'un cran vers la droite. S'il est négatif, A mène ; s'il est positif, B mène](/img/diagrams/projet-tir-a-la-corde.svg)](pathname:///img/diagrams/projet-tir-a-la-corde.svg)
@@ -29,7 +31,7 @@ La corde et son nœud, qui se rapproche du joueur en tête. À la fin, le nom du
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/tir-a-la-corde/main.py
+```python file=.external/micropython-steami-sample/examples/projets/tir-a-la-corde/main.py simuler consigne="À deux : l'un sur A, l'autre sur B. Appuyer le plus vite possible pour tirer le nœud. MENU pour rejouer."
 
 ```
 

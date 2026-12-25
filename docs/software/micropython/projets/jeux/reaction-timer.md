@@ -12,6 +12,8 @@ Mesurer ses réflexes : appuyer le plus vite possible quand le signal apparaît.
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Jouer
 
 [![D'abord une attente dont la durée change à chaque fois, puis le signal, puis l'appui. Le temps de réaction va du signal à l'appui](/img/diagrams/projet-reaction.svg)](pathname:///img/diagrams/projet-reaction.svg)
@@ -29,7 +31,7 @@ Pour chaque manche, le bouton appuyé et le temps, par exemple `Temps de réacti
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/mcp23009e/reaction-timer/main.py
+```python file=.external/micropython-steami-sample/examples/mcp23009e/reaction-timer/main.py simuler consigne="Attendre que GO ! s'écrive, puis appuyer le plus vite possible sur la croix."
 
 ```
 

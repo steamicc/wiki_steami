@@ -14,6 +14,8 @@ Jouer à Puissance 4 à deux, sur la même carte. Le premier qui aligne quatre j
 
 **Matériel** : une carte pour deux joueurs. Sur une V1a ou une V1b, le rouge et le jaune sont deux gris différents.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Jouer
 
 [![Trois façons de gagner avec quatre jetons : alignés en ligne, en colonne ou en diagonale](/img/diagrams/projet-puissance4.svg)](pathname:///img/diagrams/projet-puissance4.svg)
@@ -45,7 +47,7 @@ Le plateau de 7 colonnes et 6 lignes, avec un curseur sur la colonne choisie. À
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/activites/tic-tac-toe/main.py
+```python file=.external/micropython-steami-sample/examples/activites/tic-tac-toe/main.py simuler consigne="MENU pour commencer. A et B choisissent la colonne, MENU lâche le jeton. Chacun son tour."
 
 ```
 

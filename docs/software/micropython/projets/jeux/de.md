@@ -12,6 +12,8 @@ Remplacer un dé, ou deux, par la carte : une secousse les lance. La carte compt
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le dé dans la page.
+
 ## Essayer
 
 [![Avec deux dés, un seul lancer sur 36 donne un total de 2, mais six donnent 7. Les bâtons montent jusqu'à 7, puis redescendent jusqu'à 12](/img/diagrams/projet-de.svg)](pathname:///img/diagrams/projet-de.svg)
@@ -29,7 +31,7 @@ Un ou deux dés et, avec deux dés, leur total. Après un appui sur le **bouton 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/de/main.py
+```python file=.external/micropython-steami-sample/examples/projets/de/main.py simuler consigne="Secouer lance le dé. A : un dé ou deux. B : combien de fois chaque total est sorti."
 
 ```
 
