@@ -48,7 +48,7 @@ Les autres exemples se servent aussi de ces fonctions :
 
 Deux propriétés de la mémoire expliquent le fonctionnement du fichier :
 
-- Une flash effacée contient des octets `0xFF`, et le fichier s'arrête au premier `0xFF`. C'est ainsi que le DAPLink trouve la fin du fichier : avant chaque ajout, il la cherche en parcourant la mémoire, ce qui prend quelques secondes quand le fichier est presque plein. Pour la même raison, le fichier ne peut pas contenir l'octet `0xFF` ; le texte, lui, n'en contient jamais.
+- Une flash effacée contient des octets `0xFF`, et le fichier s'arrête au premier `0xFF`. C'est ainsi que le DAPLink trouve la fin du fichier : avant chaque ajout, il la cherche en quelques lectures, quelle que soit la taille du fichier. Pour la même raison, le fichier ne peut pas contenir l'octet `0xFF` ; le texte, lui, n'en contient jamais.
 - Une flash ne se réécrit pas comme une mémoire vive : un octet déjà écrit ne peut plus être modifié sans effacer d'abord tout un bloc de la mémoire. Le DAPLink ne permet donc que deux façons de modifier le fichier, et le driver n'en propose pas d'autre : l'ajout à la fin (`write()`, `writeLine()`) et l'effacement complet, `clearFlash()`, que data_logger n'appelle pas. Le fichier peut atteindre 8 384 512 octets : les 8 Mo de la mémoire, moins les 4 derniers Ko, qui gardent le nom.
 
 ## flash_info {#flash_info}
