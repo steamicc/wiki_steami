@@ -5,7 +5,7 @@ sidebar_position: 6.5
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Keycap Haptic Padauk -->
+<!-- cspell:ignore Keycap Haptic -->
 
 # Les modules du kit B de KittenBot
 
@@ -21,7 +21,7 @@ Sauf pour le capteur à ultrasons, les relevés ont été faits avec une V1b. Le
 
 ## Services {#services}
 
-Les services et les numéros de produit sont relevés, sauf ceux du capteur à ultrasons signalés plus bas.
+Les services et les numéros de produit sont relevés, sauf le numéro de produit du capteur à ultrasons.
 
 | Module            | Services                                                | Numéro de produit |
 | ----------------- | ------------------------------------------------------- | ----------------- |
@@ -55,7 +55,7 @@ Temps de réveil relevés :
 | Humidité      | 109 ms |
 | Accéléromètre | 77 ms  |
 
-Les premières forces de l'accéléromètre après le réveil sont trop petites, et l'état « prêt » peut arriver trop tôt. Pour le capteur à ultrasons, ce sommeil n'est pas confirmé ; la bibliothèque le traite comme les deux autres. Elle réveille un capteur à sa première utilisation, attend environ 0,2 s, et recommence si le module redémarre. Un capteur qui n'est toujours pas prêt après 0,5 s donne `nan` et sera réinterrogé à l'appel suivant.
+Les premières forces de l'accéléromètre après le réveil sont trop petites, et l'état « prêt » peut arriver trop tôt. Pour le capteur à ultrasons, ce sommeil n'est pas confirmé ; les bibliothèques le traitent comme les deux autres. Elles réveillent un capteur à sa première utilisation, attendent environ 0,2 s, et recommencent si le module redémarre. Un capteur qui n'est toujours pas prêt après 0,5 s donne `nan` et sera réinterrogé à l'appel suivant.
 
 ## Température et humidité {#env}
 
@@ -68,7 +68,7 @@ Le module répond, avec des valeurs plausibles. **À confirmer** : la justesse f
 
 ## Accéléromètre {#accelerometre}
 
-Le registre `0x101` donne trois entiers signés i12.20, en g (norme). Au repos, à plat, la norme des trois forces vaut environ 1 g (relevé).
+Le registre `0x101` donne trois entiers signés i12.20, en g (norme). Au repos, à plat, la force totale vaut environ 1 g (relevé).
 
 ### Axes et gestes {#axes}
 
@@ -107,7 +107,7 @@ Ce module redémarre de lui-même : une fois en 2 min au repos, 7 fois en 2 min 
 
 ## Servomoteur à deux sorties {#servo}
 
-Le module annonce **deux services servomoteur**, un par sortie (relevé). La bibliothèque propose donc un objet par sortie : `Servo(output=1)` et `Servo(output=2)`.
+Le module annonce **deux services servomoteur**, un par sortie (relevé). Les bibliothèques proposent donc un objet par sortie, choisie à la création : `Servo(output=1)` et `Servo(output=2)` en MicroPython.
 
 | Registre | Contenu                  | Origine |
 | -------- | ------------------------ | ------- |
@@ -128,7 +128,7 @@ Le ruban se commande par de petits programmes lumineux (commande `0x81`), qui re
 | `0x007`  | courant maximal | 200 mA            |
 | `0x081`  | nombre de LED   | 15                |
 
-La bibliothèque limite le courant des LED à 60 mA, partagés avec les anneaux : c'est le budget du connecteur de la carte, voir [Alimentation](./alimentation.md#courant). Elle limite aussi à 75 le nombre de LED, pour qu'une image entière tienne dans une trame, et attend l'accusé de réception de chaque image.
+La bibliothèque limite le courant des LED à 60 mA, partagés avec les anneaux. Ce plafond est un choix de la bibliothèque, pas une garantie : le courant réellement disponible sur le connecteur de la carte est estimé entre 20 et 50 mA, voir [Alimentation](./alimentation.md#courant). Pour un ruban, brancher un module Power. La bibliothèque limite aussi à 75 le nombre de LED, pour qu'une image entière tienne dans une trame, et attend l'accusé de réception de chaque image.
 
 **Aucun ruban n'a encore été vu allumé.** À confirmer : l'accusé de réception du vrai module, l'effet de l'écriture de la longueur (le module redémarre-t-il ?) et la lumière obtenue avec 60 mA.
 
@@ -145,16 +145,16 @@ Il diffuse aussi à tous les modules d'alimentation une trame de coordination, e
 
 Il n'existe pas de méthode pour le couper. Quand il alimente seul la chaîne, lui écrire « non autorisé » le coupe aussi, et il ne revient qu'après avoir débranché puis rebranché son chargeur (relevé).
 
-Branché sur un chargeur, il a alimenté seul une chaîne de neuf modules pendant 90 s sans redémarrage, avec un câble sans conducteur 5 V vers la carte : le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation). Sans module Power, la bibliothèque invite à le brancher (message J05) à la première utilisation d'un relais, d'un servomoteur ou d'un ruban de LED.
+Branché sur un chargeur, avec un câble sans conducteur 5 V vers la carte, il a alimenté seul une chaîne de neuf modules du kit A pendant 90 s sans redémarrage, une fois retirés deux Keycap Button fragiles. Avec ces deux boutons, les redémarrages continuaient : un module Power ne les supprime donc pas tous. Le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation). Sans module Power, la bibliothèque invite à le brancher (message J05) à la première utilisation d'un relais, d'un servomoteur ou d'un ruban de LED.
 
 **À confirmer** : un événement de surcharge, et la tension du rail 5 V quand le module et la carte alimentent ensemble la ligne.
 
 ## Capteur à ultrasons {#ultrasons}
 
-Le registre `0x101` donne la distance, en mètres, u16.16 (norme).
+Le registre `0x101` donne la distance, en mètres, u16.16 (norme). En MicroPython, la classe est `UltrasonicSensor`. La bibliothèque Arduino n'a pas de classe à ce nom : `JacdacSonarSensor`, prévue pour le même service, accepte ce capteur.
 
 :::warning Ne reste pas sur le bus de la STeaMi
-Le capteur apparaît brièvement, puis se tait, voyant éteint. Les autres modules de la chaîne continuent de fonctionner. La bibliothèque rend alors `nan`. Suivi : [micropython-steami-lib#866](https://github.com/steamicc/micropython-steami-lib/issues/866).
+Le capteur apparaît brièvement, puis se tait, voyant éteint. Les autres modules de la chaîne continuent de fonctionner, et la distance lue vaut alors `nan`. Suivi : [micropython-steami-lib#866](https://github.com/steamicc/micropython-steami-lib/issues/866).
 :::
 
 Relevé avec deux exemplaires, sur une V1c et sur une V1b, chaque fois avec un module Power sur la chaîne :
