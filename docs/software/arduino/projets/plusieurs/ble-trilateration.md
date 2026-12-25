@@ -32,7 +32,7 @@ Les nombres fournis viennent d'une autre salle : sans les étapes 3 et 4, la pos
 <ReleaseTabs>
 <Release releases="v1c">
 
-![Écran rond de 240 pixels d'une V1c : CHOIX MODE en haut, MOBILE sélectionné avec une flèche sur une barre claire et BALISE, puis HAUT/BAS : choix et DROITE : OK](/img/software/arduino/activites/ble-trilateration-v1c.webp)
+<video src="/img/software/micropython/projets/ble-trilateration-video.webm" poster="/img/software/micropython/projets/ble-trilateration-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la carte mobile se déplace dans la salle et le point blanc suit le même chemin sur le plan affiché, entre les trois balises"></video>
 
 </Release>
 </ReleaseTabs>
