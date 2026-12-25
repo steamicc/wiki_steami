@@ -14,7 +14,7 @@ Une variable garde une valeur sous un nom. `compte = 0` la crée, `compte += 1` 
 
 ![Écran rond de la carte : le titre Compteur, le nombre 2 en grand, puis A +1 et B -1](/img/software/micropython/bases/variables.webp)
 
-```python file=.external/micropython-steami-sample/examples/bases/variables/main.py
+```python file=.external/micropython-steami-sample/examples/bases/variables/main.py simuler consigne="A ajoute 1, B retire 1, MENU remet à zéro."
 
 ```
 

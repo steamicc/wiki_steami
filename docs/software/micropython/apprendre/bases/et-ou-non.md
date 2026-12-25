@@ -10,7 +10,7 @@ description: 'Combiner deux boutons.'
 
 `and` (et), `or` (ou) et `not` (non) combinent des conditions. La LED est verte quand A et B sont appuyés ensemble, bleue quand un seul l'est.
 
-```python file=.external/micropython-steami-sample/examples/bases/et-ou-non/main.py
+```python file=.external/micropython-steami-sample/examples/bases/et-ou-non/main.py simuler consigne="Tenir A, ou tenir B : LED bleue. Tenir les deux, avec les touches du clavier ou deux doigts : LED verte."
 
 ```
 

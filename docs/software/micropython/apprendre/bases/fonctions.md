@@ -12,7 +12,7 @@ Une fonction range des lignes sous un nom, pour les réutiliser. Le programme pr
 
 `def clignoter(couleur, fois=3):` crée la fonction, sans rien exécuter. `clignoter(Led.RED)` l'appelle. La LED clignote trois fois en rouge, cinq fois en vert, puis une fois en bleu.
 
-```python file=.external/micropython-steami-sample/examples/bases/fonctions/main.py
+```python file=.external/micropython-steami-sample/examples/bases/fonctions/main.py simuler consigne="Compter les clignotements : trois rouges, cinq verts, un bleu."
 
 ```
 

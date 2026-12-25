@@ -12,11 +12,13 @@ Les pages précédentes montrent une notion à la fois. Un vrai programme en mé
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 40 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu sur une carte affichée dans la page.
+
 ## Le programme
 
 Le bouton A parie sur le rouge, le bouton B sur le bleu. La LED montre ce choix, puis la couleur tirée au sort. La console écrit `Gagné !` si les deux couleurs sont les mêmes, `Perdu !` sinon.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/t06-bases-micropython/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/t06-bases-micropython/main.py simuler consigne="Appuyer sur A pour parier sur le rouge, sur B pour parier sur le bleu. Lire ensuite le texte affiché : gagné ou perdu ?"
 
 ```
 
