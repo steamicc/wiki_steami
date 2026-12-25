@@ -20,6 +20,9 @@ async function change(carte, action) {
   await expect.poll(carte.image).not.toBe(avant);
 }
 
+/** Un appui de la durée d'un doigt : le programme ne lit les boutons que de temps en temps. */
+const appuyer = (carte, name) => carte.bouton(name).click({ delay: 100 });
+
 const regler = (carte, name, valeur) =>
   carte.cadre.getByRole('slider', { name, exact: true }).fill(valeur);
 
@@ -60,21 +63,24 @@ export const SCENARIOS = {
   },
 
   'bases/variables': {
-    jouer: ({ carte }) => change(carte, () => carte.bouton('Bouton A').click()),
+    jouer: ({ carte }) => change(carte, () => appuyer(carte, 'Bouton A')),
   },
 
   'bases/booleens': {
     async jouer({ carte }) {
-      await carte.bouton('Bouton A').click();
-      await led(carte, 'verte');
-      await carte.bouton('Bouton A').click();
+      // Rien ne dit que le programme lit déjà les boutons : recommencer jusqu'à ce qu'il réponde.
+      await expect(async () => {
+        await appuyer(carte, 'Bouton A');
+        await expect(carte.led).toHaveAttribute('data-couleur', 'verte', { timeout: 1000 });
+      }).toPass({ timeout: 15_000 });
+      await appuyer(carte, 'Bouton A');
       await led(carte, 'eteinte');
     },
   },
 
   'bases/hasard': {
     async jouer({ carte }) {
-      await change(carte, () => carte.bouton('Bouton A').click());
+      await change(carte, () => appuyer(carte, 'Bouton A'));
       await expect(carte.texte).toContainText(/Dessiner|Lire|Danser|Ranger|Coder|Dormir/);
     },
   },
@@ -124,7 +130,7 @@ export const SCENARIOS = {
   },
 
   'bases/listes': {
-    jouer: ({ carte }) => change(carte, () => carte.bouton('Croix : droite').click()),
+    jouer: ({ carte }) => change(carte, () => appuyer(carte, 'Croix : droite')),
   },
 
   'bases/listes-calculs': {
@@ -167,13 +173,13 @@ export const SCENARIOS = {
   'inovmicro/t06-bases-micropython': {
     async jouer({ carte }) {
       await expect(carte.texte).toContainText('Rouge (A) ou bleu (B) ?');
-      await carte.bouton('Bouton A').click();
+      await appuyer(carte, 'Bouton A');
       await expect(carte.texte).toContainText(/Gagné !|Perdu !/);
     },
   },
 
   'bases/binaire': {
-    jouer: ({ carte }) => change(carte, () => carte.bouton('Croix : haut').click()),
+    jouer: ({ carte }) => change(carte, () => appuyer(carte, 'Croix : haut')),
   },
 
   'bases/code-secret': {
