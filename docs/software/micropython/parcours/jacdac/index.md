@@ -45,6 +45,55 @@ alt: 'Le module Jacdac Magnet Sensor',
 lien: '/docs/software/micropython/parcours/jacdac/aimant',
 },
 {
+titre: "Accéléromètre",
+texte: "Lire les forces sur trois axes et reconnaître une secousse, une inclinaison ou une chute.",
+image: '/img/software/jacdac/modules/accelerometer.webp',
+alt: 'Le module Jacdac Accelerometer',
+lien: '/docs/software/micropython/parcours/jacdac/accelerometre',
+},
+{
+titre: "Température et humidité",
+texte: "Mesurer l'air loin de la carte et de sa chaleur (Env Sensor).",
+image: '/img/software/jacdac/modules/env-sensor.webp',
+alt: 'Le module Jacdac Env Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/environnement',
+},
+{
+titre: "Relais",
+texte: "Ouvrir et fermer un contact pour commander un petit appareil (Relay).",
+image: '/img/software/jacdac/modules/relay.webp',
+alt: 'Le module Jacdac Relay',
+lien: '/docs/software/micropython/parcours/jacdac/relais',
+},
+{
+titre: "Vibreur",
+texte: "Faire vibrer le module, d'une durée et d'une force choisies (Haptic Output).",
+image: '/img/software/jacdac/modules/haptic-output.webp',
+alt: 'Le module Jacdac Haptic Output',
+lien: '/docs/software/micropython/parcours/jacdac/vibreur',
+},
+{
+titre: "Servomoteurs",
+texte: "Placer un ou deux servomoteurs à un angle choisi (Servo).",
+image: '/img/software/jacdac/modules/servo.webp',
+alt: 'Le module Jacdac Servo',
+lien: '/docs/software/micropython/parcours/jacdac/servo',
+},
+{
+titre: "Ruban de LED",
+texte: "Allumer un ruban de LED pixel par pixel (RGB Strip).",
+image: '/img/software/jacdac/modules/rgb-strip.webp',
+alt: 'Le module Jacdac RGB Strip',
+lien: '/docs/software/micropython/parcours/jacdac/bande',
+},
+{
+titre: "Alimentation",
+texte: "Alimenter les modules gourmands et détecter une surcharge (Power).",
+image: '/img/software/jacdac/modules/power.webp',
+alt: 'Le module Jacdac Power',
+lien: '/docs/software/micropython/parcours/jacdac/power',
+},
+{
 titre: 'Plusieurs modules du même type',
 texte: "Deux boutons ou deux anneaux : attacher chaque objet au bon module, par un numéro ou, pour les boutons et les curseurs, avec choose().",
 image: '/img/software/communication/jacdac-v1c.webp',
@@ -53,7 +102,7 @@ lien: '/docs/software/micropython/parcours/jacdac/plusieurs-modules',
 },
 {
 titre: 'Démos',
-texte: 'Dix-huit jeux, instruments et lampes qui combinent plusieurs modules, l\'anneau et l\'écran.',
+texte: 'Vingt-deux jeux, instruments et lampes avec les modules et l\'écran.',
 image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/micropython/parcours/jacdac/demos',
@@ -66,7 +115,12 @@ lien: '/docs/software/micropython/parcours/jacdac/demos',
 
 Jacdac est un système de modules qui partagent un même bus : capteurs, boutons, anneau de LED. Chaque module se présente tout seul sur le bus, et la bibliothèque `jacdac` le trouve sans réglage : pas de broche à choisir, pas de câblage, pas d'adresse. Le programme crée un objet par module et lit ou commande le module par ses méthodes.
 
-Cette section couvre les modules du kit Jacdac A de KittenBot : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant.
+Cette section couvre les modules de deux kits de KittenBot :
+
+- **kit A** : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant ;
+- **kit B** : accéléromètre, capteur de température et d'humidité, relais, vibreur, servomoteurs, ruban de LED et module d'alimentation.
+
+Les programmes du kit B ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules sont en cours : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)).
 
 <TOCInline toc={toc} />
 
@@ -138,6 +192,8 @@ Un programme ne s'arrête jamais parce qu'un module manque ou a été débranch�
 | `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                        |
 | `J03` | Les fichiers `.mpy` ont été compilés pour un autre firmware : la bibliothèque marche, plus lentement. Mettre le firmware à jour.       |
 | `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)). |
+| `J05` | Le module a besoin du [module Power](./power.md), qui n'est pas sur le bus.                                                            |
+| `J06` | Le module Servo n'a pas la sortie demandée : 1 ou 2.                                                                                   |
 
 Un objet retrouve son module dès qu'il est rebranché.
 
@@ -149,7 +205,7 @@ Le connecteur fournit le 5 V aux modules, mais peu de courant, à partager entre
 
 Certains boutons carrés (Keycap Button) redémarrent d'eux-mêmes, et des appuis sont alors perdus ou comptés deux fois. Cela dépend de l'exemplaire : essayer un autre bouton, ou [trier les boutons](../../../../design/jacdac/redemarrages.md#trier) avant un atelier. Un Rotary Button ou un Slider peut aussi redémarrer, plus rarement (voir [les mesures](../../../../design/jacdac/redemarrages.md#muette)).
 
-La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le module Power du kit Jacdac B.
+La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le [module Power](./power.md) du kit B.
 
 ## Les pages
 

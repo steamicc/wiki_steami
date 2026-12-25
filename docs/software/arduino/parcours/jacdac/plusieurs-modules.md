@@ -1,7 +1,7 @@
 ---
 title: 'Plusieurs modules du même type'
 sidebar_label: 'Plusieurs modules du même type'
-sidebar_position: 6
+sidebar_position: 13
 description: 'Deux boutons, deux curseurs ou deux anneaux Jacdac sur la carte STeaMi en Arduino : numéro de module et choose().'
 ---
 

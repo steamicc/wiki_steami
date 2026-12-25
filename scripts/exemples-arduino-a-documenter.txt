@@ -1,10 +1,3 @@
-JACDAC/Accelerometer
-JACDAC/EnvSensor
-JACDAC/Haptic
-JACDAC/PowerModule
-JACDAC/Relay
-JACDAC/RgbStrip
-JACDAC/Servo
 JACDAC/MoistureSensor
 JACDAC/SolarSensor
 JACDAC/SonarSensor
