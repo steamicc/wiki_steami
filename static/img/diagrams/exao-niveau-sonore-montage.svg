@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 412" width="880" height="412"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Où poser la carte dans la classe</title>
+  <desc id="desc">Une salle de classe vue de côté. La carte est posée à plat sur une étagère, écran vers le haut, reliée à un chargeur USB. Elle est loin du vidéoprojecteur, qui souffle, et à distance des élèves. L'écran affiche Lieu 1, 52 décibels, 25 minutes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="411" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Où poser la carte dans la classe</text>
+  <rect x="26" y="62" width="530" height="330" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="26" y="380" width="530" height="12" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <line x1="110.0" y1="62.0" x2="110.0" y2="92.0" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="76" y="92" width="68" height="28" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="134.0" cy="106.0" r="7" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5"/>
+  <path d="M84 126 q6 7 0 14 q-6 7 0 14" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M98 126 q6 7 0 14 q-6 7 0 14" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 126 q6 7 0 14 q-6 7 0 14" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="84.0" cy="270.0" r="15" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M61.5 310.5 q0 -22.5 22.5 -22.5 q22.5 0 22.5 22.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104.9 258.0 A24 24 0 0 1 104.9 282.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="46" y="312" width="90" height="9" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <line x1="54.0" y1="321.0" x2="54.0" y2="380.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="128.0" y1="321.0" x2="128.0" y2="380.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="186.0" cy="270.0" r="15" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M163.5 310.5 q0 -22.5 22.5 -22.5 q22.5 0 22.5 22.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M206.9 258.0 A24 24 0 0 1 206.9 282.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M214.7 253.5 A33 33 0 0 1 214.7 286.5" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="148" y="312" width="90" height="9" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <line x1="156.0" y1="321.0" x2="156.0" y2="380.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="230.0" y1="321.0" x2="230.0" y2="380.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="288.0" cy="270.0" r="15" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M265.5 310.5 q0 -22.5 22.5 -22.5 q22.5 0 22.5 22.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M308.9 258.0 A24 24 0 0 1 308.9 282.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="250" y="312" width="90" height="9" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <line x1="258.0" y1="321.0" x2="258.0" y2="380.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="332.0" y1="321.0" x2="332.0" y2="380.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="376" y="232" width="170" height="10" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <path d="M392 242 v20 M530 242 v20" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="410" y="221" width="74" height="11" rx="3" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <rect x="428" y="216" width="38" height="5" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="508" y="318" width="30" height="38" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="517.0" cy="337.0" r="2.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="529.0" cy="337.0" r="2.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M484 227 C500 227 498 250 504 268 S524 296 523 318" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="446.0" cy="152.0" r="44" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="446.0" y="129.1" text-anchor="middle" font-size="11.88" font-weight="400" fill="#ffffff">Lieu 1</text>
+  <text x="446.0" y="155.5" text-anchor="middle" font-size="22.880000000000003" font-weight="700" fill="#ffffff">52</text>
+  <text x="446.0" y="167.0" text-anchor="middle" font-size="10.120000000000001" font-weight="400" fill="#ffffff">dB</text>
+  <text x="446.0" y="180.2" text-anchor="middle" font-size="10.120000000000001" font-weight="400" fill="#ffffff">25 min</text>
+  <line x1="430.0" y1="193.0" x2="436.0" y2="212.0" stroke="#57606a" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <line x1="464.0" y1="192.0" x2="460.0" y2="212.0" stroke="#57606a" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <circle cx="588.0" cy="100.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="588" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="610" y="100" text-anchor="start">À plat, l'écran vers le haut</text>
+  <text class="detail" x="610" y="119" text-anchor="start">rien posé dessus</text>
+  <circle cx="588.0" cy="164.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="588" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="610" y="164" text-anchor="start">Loin de ce qui souffle</text>
+  <text class="detail" x="610" y="183" text-anchor="start">projecteur, ordinateur, ventilateur</text>
+  <circle cx="588.0" cy="228.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="588" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="610" y="228" text-anchor="start">Ni trop près d'un élève</text>
+  <text class="detail" x="610" y="247" text-anchor="start">sa voix couvrirait les autres</text>
+  <circle cx="588.0" cy="292.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="588" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="610" y="292" text-anchor="start">Un chargeur USB</text>
+  <text class="detail" x="610" y="311" text-anchor="start">le câble hors du passage</text>
+  <circle cx="392.0" cy="212.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="392" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="166.0" cy="106.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="166" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="338.0" cy="262.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="338" y="267" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="490.0" cy="337.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="490" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+</svg>

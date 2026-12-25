@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 374" width="800" height="374"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux salles du même couloir, une carte dans chacune</title>
+  <desc id="desc">Deux salles de classe côte à côte, avec des élèves et une carte sur une étagère, branchée à une prise. Dans la première, la fenêtre s'ouvre plusieurs fois par jour et l'air circule. Dans la seconde, la fenêtre est fermée et s'ouvre moins souvent. Question : dans laquelle la température et l'humidité bougent-elles le moins ?</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="373" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Deux salles du même couloir, une carte dans chacune</text>
+  <rect x="24" y="58" width="352" height="216" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="24" y="264" width="352" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="58" width="352" height="8" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="46" y="96" width="86" height="96" rx="0" fill="#eaf4ff" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M132 96 l34 -14 v124 l-34 -14 z" fill="#cfe8ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M54 126 h72" marker-end="url(#fl)"/>
+  <path class="fleche" d="M124 164 h-72" marker-end="url(#fl)"/>
+  <rect x="260" y="158" width="92" height="8" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="276" y="108" width="60.0" height="50.0" rx="6.0"/>
+  <circle cx="306.0" cy="133.0" r="20.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="306.0" y="138.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">?</text>
+  <rect x="320" y="196" width="26" height="34" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="329.0" cy="211.0" r="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="337.0" cy="211.0" r="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M336 134 q22 0 22 30 q0 20 -14 32" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="152.0" cy="216.0" r="11" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M135 262 v-18 q0 -15 17 -15 q17 0 17 15 v18 z" fill="#d8dee4" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="194.0" cy="216.0" r="11" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M177 262 v-18 q0 -15 17 -15 q17 0 17 15 v18 z" fill="#d8dee4" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="236.0" cy="216.0" r="11" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M219 262 v-18 q0 -15 17 -15 q17 0 17 15 v18 z" fill="#d8dee4" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="200" y="300" text-anchor="middle" style="fill:#0969da">Salle aérée</text>
+  <text class="detail" x="200" y="320" text-anchor="middle">la fenêtre s'ouvre plusieurs fois par jour</text>
+  <rect x="424" y="58" width="352" height="216" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="424" y="264" width="352" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="424" y="58" width="352" height="8" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="446" y="96" width="86" height="96" rx="0" fill="#cfe8ff" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="489.0" y1="96.0" x2="489.0" y2="192.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="496.0" cy="146.0" r="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="660" y="158" width="92" height="8" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="676" y="108" width="60.0" height="50.0" rx="6.0"/>
+  <circle cx="706.0" cy="133.0" r="20.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="706.0" y="138.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">?</text>
+  <rect x="720" y="196" width="26" height="34" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="729.0" cy="211.0" r="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="737.0" cy="211.0" r="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M736 134 q22 0 22 30 q0 20 -14 32" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="552.0" cy="216.0" r="11" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M535 262 v-18 q0 -15 17 -15 q17 0 17 15 v18 z" fill="#d8dee4" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="594.0" cy="216.0" r="11" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M577 262 v-18 q0 -15 17 -15 q17 0 17 15 v18 z" fill="#d8dee4" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="636.0" cy="216.0" r="11" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M619 262 v-18 q0 -15 17 -15 q17 0 17 15 v18 z" fill="#d8dee4" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="600" y="300" text-anchor="middle" style="fill:#bc4c00">Salle peu aérée</text>
+  <text class="detail" x="600" y="320" text-anchor="middle">la fenêtre s'ouvre moins souvent</text>
+  <text class="nom" x="400" y="354" text-anchor="middle">Dans laquelle la température et l'humidité bougent-elles le moins ?</text>
+</svg>

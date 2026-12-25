@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 342" width="800" height="342"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">L'ordinateur reste en classe</title>
+  <desc id="desc">Trois cadres reliés par des flèches. Un, en classe, avec un ordinateur : une ligne toutes les 2 minutes, fichier vidé, température réglée, écran vérifié. Deux, dans la chambre, sans ordinateur : poser, brancher et cacher la carte ; le soir, appuyer sur A ; au matin, sur B puis sur A, et débrancher. Trois, de retour en classe, avec un ordinateur : copier le fichier, l'effacer de la carte, tracer les courbes, les lire avec la fiche des événements partagés.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="341" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">L'ordinateur reste en classe</text>
+  <rect x="24" y="60" width="228" height="262" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="48.0" cy="88.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="70" y="86" text-anchor="start" style="fill:#bc4c00">En classe</text>
+  <text class="detail" x="70" y="104" text-anchor="start">avec un ordinateur</text>
+  <rect x="58" y="122" width="84" height="54" rx="4" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="65" y="128" width="70" height="42" rx="0" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="48" y="176" width="104" height="8" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M152 180 C168 180 162 158 180 158" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="180" y="139" width="44" height="38" rx="6"/>
+  <circle cx="202.0" cy="158.0" r="14" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="71.0" y1="136.0" x2="115.0" y2="136.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="71.0" y1="144.0" x2="101.0" y2="144.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="71.0" y1="152.0" x2="121.0" y2="152.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="71.0" y1="160.0" x2="95.0" y2="160.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="50.0" cy="215.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="220" text-anchor="start" style="fill:#1f2328">une ligne toutes les 2 min</text>
+  <circle cx="50.0" cy="241.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="246" text-anchor="start" style="fill:#1f2328">fichier vidé</text>
+  <circle cx="50.0" cy="267.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="272" text-anchor="start" style="fill:#1f2328">température réglée</text>
+  <circle cx="50.0" cy="293.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="298" text-anchor="start" style="fill:#1f2328">écran vérifié</text>
+  <path class="fleche" d="M256 190 H282" marker-end="url(#fl)"/>
+  <rect x="286" y="60" width="228" height="262" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="310.0" cy="88.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="310" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="332" y="86" text-anchor="start" style="fill:#0969da">Dans la chambre</text>
+  <text class="detail" x="332" y="104" text-anchor="start">sans ordinateur</text>
+  <rect x="306" y="120" width="188" height="70" rx="6" fill="#24304f" stroke="none" stroke-width="1.5"/>
+  <circle cx="466.0" cy="138.0" r="8" fill="#fff3c4" stroke="none" stroke-width="1.5"/>
+  <rect x="344" y="174" width="104" height="6" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="350" y="180" width="6" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="436" y="180" width="6" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="370" y="136" width="44" height="38" rx="6"/>
+  <circle cx="392.0" cy="155.0" r="14" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="312.0" cy="215.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="220" text-anchor="start" style="fill:#1f2328">poser, brancher, cacher</text>
+  <circle cx="312.0" cy="241.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="246" text-anchor="start" style="fill:#1f2328">le soir : A</text>
+  <circle cx="312.0" cy="267.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="272" text-anchor="start" style="fill:#1f2328">au matin : B, puis A</text>
+  <circle cx="312.0" cy="293.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="298" text-anchor="start" style="fill:#1f2328">débrancher</text>
+  <path class="fleche" d="M518 190 H544" marker-end="url(#fl)"/>
+  <rect x="548" y="60" width="228" height="262" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="572.0" cy="88.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="572" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="594" y="86" text-anchor="start" style="fill:#1a7f37">De retour en classe</text>
+  <text class="detail" x="594" y="104" text-anchor="start">avec un ordinateur</text>
+  <rect x="582" y="122" width="84" height="54" rx="4" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="589" y="128" width="70" height="42" rx="0" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="572" y="176" width="104" height="8" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M676 180 C692 180 686 158 704 158" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="704" y="139" width="44" height="38" rx="6"/>
+  <circle cx="726.0" cy="158.0" r="14" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <polyline points="594.0,142.0 600.0,143.0 606.0,160.0 612.0,160.0 618.0,160.0 624.0,146.0 630.0,160.0 636.0,160.0 642.0,159.0 648.0,150.0 654.0,144.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="574.0" cy="215.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="220" text-anchor="start" style="fill:#1f2328">copier le fichier</text>
+  <circle cx="574.0" cy="241.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="246" text-anchor="start" style="fill:#1f2328">l'effacer de la carte</text>
+  <circle cx="574.0" cy="267.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="272" text-anchor="start" style="fill:#1f2328">tracer les courbes</text>
+  <circle cx="574.0" cy="293.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="298" text-anchor="start" style="fill:#1f2328">lire avec la fiche</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le ressenti suit-il la mesure ?</title>
+  <desc id="desc">Dessin, et non une mesure. Un nuage de points montre le ressenti de 1 à 5 selon le niveau moyen. Un point vert marque l'exemple du tableau, le travail de groupe. La plupart des points montent ensemble. Deux points s'écartent : l'un est gênant avec peu de décibels, comme un robinet qui goutte pendant une évaluation ; l'autre est fort mais bien vécu, comme une chorale.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="409" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le ressenti suit-il la mesure ?</text>
+  <rect x="580" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="678.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">allure attendue, dessin</text>
+  <line x1="66.0" y1="325.0" x2="496.0" y2="325.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="329.0" text-anchor="end">1</text>
+  <line x1="66.0" y1="275.0" x2="496.0" y2="275.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="279.0" text-anchor="end">2</text>
+  <line x1="66.0" y1="225.0" x2="496.0" y2="225.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="229.0" text-anchor="end">3</text>
+  <line x1="66.0" y1="175.0" x2="496.0" y2="175.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="179.0" text-anchor="end">4</text>
+  <line x1="66.0" y1="125.0" x2="496.0" y2="125.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="129.0" text-anchor="end">5</text>
+  <line x1="119.8" y1="100.0" x2="119.8" y2="350.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="119.8" y1="350.0" x2="119.8" y2="355.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="119.75" y="370" text-anchor="middle">40</text>
+  <line x1="227.2" y1="100.0" x2="227.2" y2="350.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="227.2" y1="350.0" x2="227.2" y2="355.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="227.25" y="370" text-anchor="middle">50</text>
+  <line x1="334.8" y1="100.0" x2="334.8" y2="350.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="334.8" y1="350.0" x2="334.8" y2="355.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="334.75" y="370" text-anchor="middle">60</text>
+  <line x1="442.2" y1="100.0" x2="442.2" y2="350.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="442.2" y1="350.0" x2="442.2" y2="355.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="442.25" y="370" text-anchor="middle">70</text>
+  <line x1="66.0" y1="100.0" x2="66.0" y2="350.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="66.0" y1="350.0" x2="496.0" y2="350.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="496" y="392" text-anchor="end">niveau moyen (dB estimés)</text>
+  <text class="nom" x="32" y="86" text-anchor="start">ressenti (1 à 5)</text>
+  <polyline points="109.0,332.5 453.0,130.0" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="141.2" cy="315.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="184.2" cy="295.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="238.0" cy="270.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="270.2" cy="240.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="291.8" cy="250.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="345.5" cy="200.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="420.8" cy="145.0" r="6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="388.5" cy="170.0" r="8" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="374.5" y="158.0" text-anchor="end" style="fill:#1a7f37">travail de groupe</text>
+  <circle cx="184.2" cy="145.0" r="7" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="399.2" cy="275.0" r="7" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="162.2" cy="145.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="162.25" y="150.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="421.2" cy="275.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="421.25" y="280.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="514" y="120" text-anchor="start" style="fill:#1a7f37">En vert, l'exemple du tableau</text>
+  <text class="detail" x="514" y="139" text-anchor="start">65,0 dB et 4,1 de ressenti</text>
+  <text class="nom" x="514" y="175" text-anchor="start" style="fill:#0969da">En bleu, l'attendu</text>
+  <text class="detail" x="514" y="194" text-anchor="start">plus fort, donc plus bruyant</text>
+  <circle cx="526.0" cy="232.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="526" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="546" y="232" text-anchor="start">Peu de décibels, mais gênant</text>
+  <text class="detail" x="546" y="251" text-anchor="start">un robinet qui goutte</text>
+  <text class="detail" x="546" y="268" text-anchor="start">pendant une évaluation</text>
+  <circle cx="526.0" cy="308.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="526" y="313" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="546" y="308" text-anchor="start">Fort, mais bien vécu</text>
+  <text class="detail" x="546" y="327" text-anchor="start">une chorale, un jeu</text>
+</svg>

@@ -1,0 +1,450 @@
+---
+title: 'Que se passe-t-il dans une chambre pendant la nuit ?'
+sidebar_label: Chambre la nuit
+sidebar_position: 14
+description: 'Laisser la carte STeaMi veiller une nuit : lumière, niveau sonore, température et humidité, sans enregistrer aucun son, puis raconter la nuit à partir des courbes et d’un journal sur papier.'
+---
+
+import TOCInline from '@theme/TOCInline';
+import micropython from '@site/micropython.json';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot exao releve lumiere humidite agitation -->
+
+# Que se passe-t-il dans une chambre pendant la nuit ?
+
+Lundi, première heure. Les réponses à « bien dormi ? » fusent : « un camion m'a réveillé », « il faisait trop chaud », « moi, rien entendu ». Un camion à quelle heure ? Combien de degrés ? Personne ne sait. C'est normal : dans une chambre, la nuit, il n'y a pas de témoin. La seule personne présente dormait.
+
+[![Une chambre la nuit, avec une personne endormie. Autour d'elle, quatre questions : une lumière dehors, un bruit, l'air plus chaud près du radiateur, une porte qui s'ouvre](/img/diagrams/exao-chambre-nuit-question.svg)](pathname:///img/diagrams/exao-chambre-nuit-question.svg)
+
+La carte peut jouer ce rôle de témoin. Posée sur un meuble, elle suit la lumière, le bruit, la température et l'humidité jusqu'au matin. Reste à faire parler ses courbes, et à découvrir ce qu'elles ne disent pas : la carte observe **la chambre**, pas le sommeil.
+
+:::info En bref
+
+- **Pour qui** : au collège, lire une courbe et la relier à des événements ; au lycée, calculer sur des données réelles et discuter leurs limites.
+- **Disciplines** : SVT, physique-chimie (signaux sonores, température), mathématiques (moyenne, médiane, graphiques).
+- **Durée** : une séance de 1 h pour prévoir et jouer une fausse nuit ; une vraie nuit de relevé ; une séance de 1 h pour l'exploiter.
+- **Matériel** : une carte STeaMi, le module Light Sensor (capteur de lumière) du kit Jacdac A de KittenBot et son câble, un chargeur USB et son câble, un carton rigide, un thermomètre, du papier, une lampe de poche, un tableur. Un seul montage suffit pour la classe.
+
+:::
+
+<video src="/img/software/exao/chambre-nuit-video.webm" poster="/img/software/exao/chambre-nuit-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : une nuit accélérée. Le soir, un appui sur le bouton A démarre le relevé, puis la page devient noire et le relevé continue. La lampe s'éteint, la température baisse. À 3 h, la lumière et le bruit du couloir font une bosse sur les courbes. Le matin, la lumière remonte ; un appui sur le bouton B rallume la page"></video>
+
+_Le vrai programme, avec une nuit simulée et accélérée._
+
+<TOCInline toc={toc} maxHeadingLevel={2} />
+
+## Avant tout : mesurer chez quelqu'un {#avant-tout}
+
+Une chambre est un lieu privé. Avant de parler de capteurs, expliquer ce qui sera gardé, et ce qui ne le sera pas.
+
+[![Trois cadres. La carte entend, puis oublie : elle garde un nombre par seconde et jette le son. Le fichier garde une ligne de nombres toutes les 2 minutes, sans voix, sans image, sans nom et sans heure. Le journal de sommeil est sur papier et reste à la maison](/img/diagrams/exao-chambre-nuit-garde.svg)](pathname:///img/diagrams/exao-chambre-nuit-garde.svg)
+
+- **Aucun son n'est enregistré.** La carte calcule un niveau, puis oublie le son. Le fichier ne permet ni de réécouter une conversation, ni de reconnaître une voix.
+- **Les parents donnent leur autorisation**, par écrit, avant le relevé. Les autres personnes qui dorment dans la chambre sont prévenues et d'accord.
+- **Personne n'est obligé.** Un refus n'a pas à être expliqué, et tout le monde n'a pas une chambre à soi. Le relevé peut se faire chez un adulte volontaire, ou dans la salle de classe vide : la nuit d'un bâtiment réserve aussi des surprises.
+- **Le journal de sommeil est personnel.** Il est sur papier et reste à la maison. Il n'est ni ramassé, ni affiché, ni comparé à celui d'un autre.
+- **La classe travaille avec une fiche à part.** Le volontaire, de préférence un adulte, y recopie les seuls événements qu'il accepte de partager : au minimum l'heure de l'appui sur **A** et celle de la lampe éteinte. Même sans nom, une courbe laisse deviner une heure de coucher. Un élève qui a mesuré sa propre chambre lit donc sa courbe chez lui, avec son journal, et la classe étudie une autre nuit.
+- **Ce n'est pas un examen du sommeil.** Rien, dans ces mesures, ne dit si quelqu'un dort bien ou mal. Si un élève confie une difficulté, l'écouter à part, et l'orienter vers l'infirmerie scolaire ou sa famille.
+
+<details>
+<summary>Un texte d'autorisation à adapter</summary>
+
+> Dans le cadre du cours de …, la classe étudie ce qui se passe dans une pièce pendant la nuit. Une petite carte électronique, posée sur un meuble, relèvera pendant une nuit la lumière, le niveau sonore, la température et l'humidité. **Elle n'enregistre aucun son et ne prend aucune image** : seulement des nombres. L'élève pourra noter sur une feuille ses heures de coucher et de lever ; cette feuille reste à la maison.
+>
+> Le fichier de nombres sera lu par … (l'enseignant, la classe), sans nom, puis effacé le … Il peut laisser deviner une heure de coucher ou de lever. Il peut être retiré à tout moment. Les autres personnes qui dorment dans la chambre sont d'accord.
+>
+> La participation est libre, et un refus n'a aucune conséquence.
+>
+> J'autorise / je n'autorise pas le relevé dans la chambre de mon enfant.
+>
+> Facultatif. Une seconde carte, posée au pied du lit, comptera les secousses du matelas : oui / non.
+>
+> Date et signature :
+
+</details>
+
+## Écouter, puis prévoir
+
+Aucun matériel pour commencer, seulement **une minute les yeux fermés**, en silence. Chaque élève écoute, puis écrit tout ce qu'il a remarqué : la ventilation, un pas dans le couloir, la lumière qui passe à travers les paupières.
+
+Comparer les listes. Elles diffèrent, et pourtant tout le monde était au même endroit. Demander alors : quel bruit a duré ? Lequel n'a duré qu'un instant ? À quel moment exact ? Pour répondre, il faudrait quelqu'un qui note tout le temps, de la même façon.
+
+Chaque élève trace ensuite trois axes vides, de 22 h à 8 h, et dessine **sa prévision** pour une chambre ordinaire : la lumière, le bruit, la température. À quelle heure la chambre est-elle la plus calme ? La plus fraîche ? Garder ces dessins pour la fin.
+
+## L'idée : résumer deux minutes en une ligne {#idee}
+
+La carte mesure sans arrêt, mais elle n'écrit qu'une ligne toutes les 2 minutes. Une nuit de dix heures tient ainsi en 300 lignes environ. Chaque ligne est donc un **résumé**.
+
+La température et l'humidité changent lentement : le fichier garde simplement leur dernière valeur. La lumière est lue toutes les 5 secondes, et le fichier garde la moyenne des lectures. Le bruit est plus délicat : une moyenne seule cacherait beaucoup de choses. Voici deux périodes très différentes.
+
+[![Deux graphiques du niveau sonore sur 2 minutes. À gauche, 119 secondes à 35 dB et une seule à 70 dB. À droite, un bruit régulier de 49 dB. La moyenne vaut 49 dB dans les deux cas, mais le maximum vaut 70 dB à gauche et 49 dB à droite](/img/diagrams/exao-chambre-nuit-moyenne-max.svg)](pathname:///img/diagrams/exao-chambre-nuit-moyenne-max.svg)
+
+_Un exemple calculé, pas un relevé._
+
+Une porte qui claque et un ventilateur donnent la même moyenne ! Le programme écrit donc deux nombres :
+
+- `niveau_db`, le niveau moyen des 2 minutes ;
+- `max_db`, le niveau de la seconde la plus forte.
+
+Très éloignés l'un de l'autre, ils signalent un bruit **bref**. Presque égaux, ils décrivent un bruit **régulier**. Cette seule comparaison permettra de lire une grande partie de la nuit.
+
+Pourquoi 49 dB à gauche, et pas une valeur proche de 35 ? La carte moyenne l'**énergie** du son. Une seconde à 70 dB apporte environ 3 000 fois plus d'énergie qu'une seconde à 35 dB : à elle seule, elle pèse plus que les 119 autres.
+
+## Préparer la carte {#preparer}
+
+Le programme est trop gros pour le bouton **Essayer sur la carte** des autres pages. Il s'enregistre sur la carte, puis démarre seul dès qu'elle est alimentée.
+
+```python file=.external/micropython-steami-sample/examples/exao/chambre-nuit/main.py norun
+
+```
+
+1. Installer le firmware MicroPython {micropython.version} (voir [Installation du firmware MicroPython](../../micropython/demarrer/installation.md)). Avec une version trop ancienne, effacer les mesures peut empêcher les capteurs de répondre.
+2. Brancher le Light Sensor sur le connecteur [Jacdac](../../micropython/parcours/jacdac/index.md#brancher) de la carte, avec son câble.
+3. Ouvrir [le programme dans STeaMi Python](https://python.steami.cc/?exemple=exao/chambre-nuit), puis cliquer sur **Ouvrir dans un nouveau projet**.
+4. Pour la fausse nuit, écrire `PERIODE_S = 10` à la place de `PERIODE_S = 120`, en haut de `main.py`.
+5. Connecter la carte et cliquer sur **Envoyer** (voir [Envoyer sur la carte](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte)). L'éditeur installe en même temps `jacdac`, la bibliothèque qui permet à la carte de parler au module.
+
+Le grand nombre de l'écran est la lumière. Couvrir le module avec la main et **attendre 5 secondes** : il descend. La carte ne lit la lumière que toutes les 5 secondes, un geste rapide peut donc passer inaperçu. Parler ensuite : les dB montent en une seconde environ.
+
+Sous 1 %, la lumière s'affiche avec quatre décimales, par exemple `0.0320`. Elles servent à voir une très faible lumière, qui se lirait sinon `0.0`.
+
+:::warning Un seul fichier de mesures sur la carte
+
+Si l'écran affiche « Autre fichier », la carte contient les mesures d'une autre activité. Les [récupérer](./index.md#recuperer-les-mesures) avant d'appuyer sur **B**, qui les efface pour de bon.
+
+:::
+
+## Premier essai : une nuit de 6 minutes {#fausse-nuit}
+
+Avant de confier une vraie nuit à la carte, en jouer une fausse. Un petit groupe la prépare en secret et la joue à l'écart, avec un adulte. Le reste de la classe devra la raconter d'après la courbe.
+
+[![Six cases d'une minute. Le coucher : lampe allumée, voix basses. Silence, lampe éteinte. Un choc : un livre tombe deux fois. Des pas, sans parler. Une lampe de poche allumée 10 secondes. Le lever : lampe allumée, bruit de chaises. Un élève note le moment de chaque événement](/img/diagrams/exao-chambre-nuit-essai.svg)](pathname:///img/diagrams/exao-chambre-nuit-essai.svg)
+
+1. Fermer les volets, et poser la carte et le module au milieu de la scène.
+2. Partir d'un fichier vide : tenir **B**, appuyer brièvement sur **Reset**, au dos de la carte, et ne lâcher **B** qu'au message « Effacement ».
+3. Appuyer sur **A** et déclencher un chronomètre au même instant.
+4. Jouer les six scènes, dans l'ordre choisi par le groupe. Laisser tomber le livre **deux fois**, à quelques secondes d'intervalle : un bruit très bref peut échapper à la carte pendant qu'elle écrit une ligne. Un élève note le moment de chaque événement : c'est **le journal**.
+5. Au bout de 30 secondes, l'écran devient noir. Ce n'est pas une panne : la carte évite d'éclairer la chambre. Un appui sur **B** rallume l'écran 30 secondes.
+6. À la fin, rallumer l'écran avec **B**, puis appuyer sur **A** pour mettre en pause. [Récupérer le fichier](./index.md#recuperer-les-mesures), sans oublier d'appuyer sur **A** quand la carte rebranchée annonce « Reprise » : sinon, le relevé repart. Puis [ouvrir la copie dans le tableur](./index.md#ouvrir-le-fichier-dans-un-tableur).
+
+Tracer `lumiere_pct`, puis `max_db`, en fonction de `temps_s`, et laisser la classe enquêter. Quand la lampe s'est-elle éteinte ? Où est le livre ? Puis seulement ouvrir le journal.
+
+En général, tout ne se devine pas. Un choc se voit, mais livre ou porte ? La courbe dit **quand** et **combien**, le journal dit **quoi**. Voilà pourquoi la vraie nuit aura, elle aussi, son journal.
+
+{/*
+À COMPLÉTER : courbe d'une vraie fausse nuit de 6 minutes jouée en classe, avec le journal en regard ; vérifier que les pas et la lampe de poche se voient
+*/}
+
+## Avant que la carte quitte la classe {#avant-le-depart}
+
+Il n'y aura pas d'ordinateur dans la chambre. Tout ce qui touche au programme se règle donc maintenant.
+
+[![Trois cadres. En classe, avec un ordinateur : une ligne toutes les 2 minutes, fichier vidé, température réglée, écran vérifié. Dans la chambre, sans ordinateur : poser, brancher, cacher ; A le soir ; B, puis A au matin ; débrancher. De retour en classe : copier le fichier, l'effacer, tracer les courbes, les lire avec la fiche](/img/diagrams/exao-chambre-nuit-lieux.svg)](pathname:///img/diagrams/exao-chambre-nuit-lieux.svg)
+
+1. **Remettre `PERIODE_S = 120`** en haut du programme, et cliquer sur **Envoyer**. Avec une ligne toutes les 10 secondes, le fichier serait plein en un peu plus d'une heure.
+2. **Vider le fichier** de la fausse nuit, une fois copié, avec **B** et **Reset** comme à l'essai.
+3. **Régler la température**, comme expliqué juste après.
+4. **Vérifier l'écran.** Il doit afficher « Chambre », une valeur pour chaque mesure et « A : démarrer ». S'il annonce « Reprise » ou compte déjà les minutes, le fichier n'est pas vide : recommencer l'étape 2.
+5. **Débrancher sans appuyer sur A.** Un relevé commencé en classe reprendrait tout seul dans la chambre, dès le branchement.
+
+### Régler la température
+
+La carte chauffe, et son capteur indique plus que l'air. Le programme retire donc un écart, `ECART_C`, de 4,7 °C au départ. La bonne valeur dépend de la carte :
+
+1. Poser le carton debout devant la carte, comme il le sera dans la chambre, et un thermomètre à côté. Attendre une dizaine de minutes, le temps que la carte chauffe.
+2. Calculer : température affichée − température du thermomètre.
+3. Ajouter cette différence à `ECART_C`, en haut du programme, et cliquer de nouveau sur **Envoyer**. Si la carte affiche 0,5 °C de trop, `4.7` devient `5.2`. Si elle affiche 0,5 °C de moins, `4.7` devient `4.2`.
+
+L'humidité est recalculée avec ce réglage : elle en profite aussi.
+
+## Installer la carte dans la chambre {#installer}
+
+[![Une chambre vue de côté. Le lit est laissé libre. La carte est sur un meuble, sans rien dessus. Un carton debout sépare son écran du lit. Le Light Sensor est posé loin de l'écran, face à la pièce. Le chargeur USB est dans une prise loin du lit](/img/diagrams/exao-chambre-nuit-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-montage.svg)
+
+{/*
+À COMPLÉTER : photo du montage dans une vraie chambre, sans personne et sans objet personnel visible
+*/}
+
+:::danger Rien d'électrique dans le lit
+
+La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison.
+
+:::
+
+Quatre gestes, sans ordinateur :
+
+1. **Poser la carte sur un meuble**, et la brancher à son chargeur. Le programme démarre seul.
+2. **Brancher le Light Sensor**, s'il a été retiré pour le transport.
+3. **Placer un carton debout** entre la carte et le lit, sans enfermer la carte. Même quand la page est noire, l'écran garde une lueur, et une LED bleue s'allume à chaque écriture.
+4. **Éloigner le Light Sensor** de l'écran et de la LED, autant que le câble le permet, et le tourner vers la pièce. Ne plus y toucher : ses mesures ne se comparent que s'il reste immobile.
+
+{/*
+À VÉRIFIER : le vrai Light Sensor n'a pas encore été essayé en faible lumière. Si la lampe éteinte, la veilleuse ou le début du jour ne se distinguent pas de 0, l'écrire dans « Jusqu'où croire la mesure ». Vérifier aussi que le module n'a pas de LED allumée en permanence, et la longueur du câble.
+*/}
+
+## La nuit du relevé {#releve}
+
+Allumer la carte **une dizaine de minutes avant de se coucher**. Tant qu'elle n'est pas chaude, la température est trop basse et l'humidité trop haute.
+
+[![Cinq écrans. Au coucher : les mesures et le message A : démarrer. Pendant 30 secondes : les mesures et la durée. Toute la nuit : une page noire. Au lever : un appui sur B rallume la page. Pour arrêter : un appui sur A, et l'écran propose A : reprendre](/img/diagrams/exao-chambre-nuit-ecrans.svg)](pathname:///img/diagrams/exao-chambre-nuit-ecrans.svg)
+
+{/*
+À COMPLÉTER : photo de l'écran avant le départ, et de la lueur de la page noire derrière son carton
+*/}
+
+### Le soir
+
+1. Appuyer sur **A** et **noter l'heure** sur le journal. La carte ne la connaît pas : elle compte les secondes depuis cet appui.
+2. Lire l'écran pendant les 30 secondes où il reste allumé. S'il signale un problème, le régler tout de suite : pendant la nuit, une panne ne rallume pas la page.
+3. Éteindre la lampe, noter l'heure, et oublier la carte. Si l'envie de la consulter est trop forte, c'est **B** qui rallume la page, sans rien changer au relevé.
+
+### Au matin, dans la chambre
+
+1. Noter l'heure du lever, puis appuyer sur **B** pour rallumer la page. Lire la durée et les messages éventuels, puis appuyer sur **A** pour mettre en pause : l'écran affiche « A : reprendre ».
+2. Attendre qu'il n'y ait plus de ligne « en attente », puis débrancher le câble, et la batterie s'il y en a une.
+3. Recopier sur la fiche à part les événements que l'on accepte de partager. Le journal, lui, reste à la maison.
+
+### De retour devant l'ordinateur
+
+1. Brancher la carte. Appuyer sur **A** pendant le décompte de 30 secondes, pour que rien ne s'ajoute.
+2. Copier `CHAMBRE.CSV` depuis le lecteur **STEAMI**. Si la nuit est celle d'un élève, c'est lui qui fait la copie et qui l'emporte.
+3. Avant de prêter la carte, **effacer le fichier** avec **B** et **Reset**. La nuit de quelqu'un ne doit pas passer à l'élève suivant.
+
+### Le journal, sur papier
+
+Quelques lignes suffisent. Ne pas regarder l'heure à chaque réveil : « au milieu de la nuit » est une réponse acceptable, et une lampe rallumée pour lire l'heure se verrait sur la courbe.
+
+| Moment                            | Heure | Remarque (facultative)   |
+| --------------------------------- | ----- | ------------------------ |
+| Appui sur **A**                   |       |                          |
+| Coucher, puis lampe éteinte       |       |                          |
+| Réveils dont on se souvient       |       |                          |
+| Bruits ou lumières remarqués      |       |                          |
+| Lever                             |       |                          |
+| Fenêtre, volets, porte, chauffage |       | ouverts, fermés, allumé… |
+
+## Lire la nuit {#lire}
+
+Voici à quoi une nuit peut ressembler. C'est **un dessin de l'allure attendue**, pas un relevé : il sert à s'entraîner, à apprendre où regarder. Pour la vraie nuit, tracer d'abord les courbes avec les heures (voir [Des secondes à l'heure](#heures)), puis refaire cette lecture.
+
+[![Dessin de 22 h à 8 h. Quatre bandes : lumière, son, température, humidité, puis la fiche partagée. Un : la lampe s'éteint, la lumière et le son tombent. Deux : un pic isolé du maximum sonore, rien sur la fiche. Trois : un peu de lumière et de son, la fiche dit levé, verre d'eau. Quatre : le son moyen monte un peu et reste régulier, la température remonte. Cinq : le lever, tout remonte, et l'humidité baisse quand la fenêtre s'ouvre sur l'air froid du matin](/img/diagrams/exao-chambre-nuit-courbe.svg)](pathname:///img/diagrams/exao-chambre-nuit-courbe.svg)
+
+_Allure attendue, dessin._
+
+{/*
+À COMPLÉTER : sous le dessin, la vraie courbe d'une nuit (accord écrit des personnes, ou chambre de l'auteur), en WebP, avec sa durée réelle, la saison, les événements de la fiche partagée, et le lien vers le CSV d'exemple. Adapter ensuite les paragraphes ci-dessous à cette nuit-là.
+*/}
+
+Sous les courbes, la bande jaune est la fiche des événements partagés. Commencer par ce qu'ils expliquent, garder les énigmes pour la fin.
+
+**Ce que les événements partagés expliquent :**
+
+- **Repère 1, la lampe s'éteint.** La lumière et le bruit tombent ensemble. Ce point sert aussi de contrôle : l'heure de la courbe doit être celle de la fiche, à une période près.
+- **Repère 3, un lever.** Un peu de lumière, un peu de bruit, et la fiche donne la raison. Les trois témoins sont d'accord.
+- **Repère 5, le matin.** Le jour était entré avant le lever. L'humidité avait monté lentement pendant la nuit, parce qu'une personne qui respire ajoute de la vapeur d'eau à l'air. Elle baisse souvent quand la fenêtre s'ouvre, surtout en hiver : l'air froid du dehors contient peu de vapeur d'eau. Un matin doux et pluvieux, elle peut au contraire monter.
+
+**Ce qu'ils n'expliquent pas :**
+
+- **Repère 2, un pic isolé.** Le maximum bondit sur un seul point : le bruit était bref. Une moto, une porte, une toux ? Rien ne permet de choisir. La bonne réponse est « un bruit bref, d'origine inconnue ».
+- **Repère 4, un bruit qui dure.** Moyenne et maximum montent peu, mais ensemble. La température remonte au même moment : l'idée du chauffage se défend. Pour la vérifier, chercher la même marche une autre nuit.
+
+Sortir alors les prévisions du début. Quel moment de la nuit la classe imaginait-elle le plus calme ?
+
+## Exploiter les mesures
+
+Dans le fichier, une ligne ressemble à ceci (nombres inventés pour l'explication) :
+
+```text
+temps_s;reprise;lumiere_pct;niveau_db;max_db;temperature_c;humidite_pct
+18960;0;0.0000;33.1;52.4;18.3;55.2
+```
+
+`reprise` vaut 0, puis augmente de 1 après chaque coupure de courant. La première ligne d'un relevé n'a pas de niveau sonore : elle marque seulement le départ. Partout ailleurs, une case vide veut dire « pas de mesure », et non « zéro ».
+
+### Des secondes à l'heure {#heures}
+
+À quelle heure correspond `18960` ? 18 960 ÷ 3 600 ≈ 5,27 h, soit 5 h 16 min après l'appui sur **A**. Pour un départ à 22 h 00, il était 3 h 16.
+
+Le tableur le fait pour toute la colonne :
+
+1. Supprimer les lignes entièrement vides, puis écrire l'heure du départ en `J1`, par exemple `22:00`.
+2. En `H2`, écrire `=$J$1+A2/86400` et recopier vers le bas. Un jour compte 86 400 secondes. Choisir le format heure : après minuit, l'affichage repart de 0 h, mais l'ordre des points reste bon.
+3. Tracer en fonction de la colonne H, avec un graphique en nuage de points : un graphique pour la lumière, un pour `niveau_db` et `max_db`, un pour la température, un pour l'humidité.
+4. Les placer l'un sous l'autre, et y reporter les événements de la fiche partagée. Reprendre alors la lecture en deux temps de [Lire la nuit](#lire).
+
+### Au collège : trouver les bruits brefs
+
+Il faut d'abord savoir ce qu'est le calme **de cette nuit-là**. La **médiane** de la colonne D convient : la moitié des périodes sont plus calmes, l'autre moitié plus bruyantes. Quelques bruits forts ne la déplacent presque pas.
+
+Ne garder que les lignes entre la lampe éteinte et le lever. Compter ensuite les périodes où une seconde a dépassé ce calme de 15 dB :
+
+```text
+=NB.SI(E2:E400;">"&MEDIANE(D2:D400)+15)
+```
+
+Le nombre 15 est un choix. Essayer 10, puis 20 : le compte change, et la discussion commence. À partir de quand un bruit mérite-t-il d'être compté ?
+
+Pour la température, l'**amplitude** suffit : `=MAX(F2:F400)-MIN(F2:F400)`. De combien de degrés la chambre a-t-elle varié ?
+
+### Au lycée : ce que la moyenne efface
+
+Quelqu'un allume une lampe pendant 20 secondes, et le module reçoit alors 3 % de lumière. Que lira-t-on dans le fichier ?
+
+En 2 minutes, la lumière est lue 24 fois. En 20 secondes, 4 lectures voient la lampe : (4 × 3 + 20 × 0) ÷ 24 = **0,5 %**. L'événement est là, mais six fois plus faible. À l'inverse, 0,5 % peut aussi venir d'une veilleuse allumée pendant les 2 minutes entières : la ligne ne permet pas de trancher.
+
+Pour le niveau moyen d'une heure entière, soit 30 lignes, ne pas faire la moyenne des dB : moyenner les énergies, comme l'explique la page [Niveau sonore](./niveau-sonore.md).
+
+### S'entraîner sur trois nuits d'exemple {#trois-nuits}
+
+Une seule nuit ne permet pas de comparer. En attendant d'autres relevés, la fiche SteamCity d'origine donne ce tableau de trois nuits. C'est un **modèle de tableau à remplir**, pas un relevé de la carte STeaMi : ses valeurs servent à s'exercer.
+
+| Nuit       | Bruit (dB) | Lumière (lux) | Température (°C) | Humidité (%) | Écrans (min) | Endormissement (min) | Réveils | Qualité du sommeil (sur 10) |
+| ---------- | ---------- | ------------- | ---------------- | ------------ | ------------ | -------------------- | ------- | --------------------------- |
+| 16/11/2024 | 45         | 10            | 20               | 60           | 120          | 25                   | 2       | 7                           |
+| 17/11/2024 | 50         | 5             | 19               | 65           | 90           | 35                   | 3       | 6                           |
+| 18/11/2024 | 40         | 8             | 21               | 55           | 60           | 20                   | 1       | 8                           |
+
+La lumière y est en lux. Le Light Sensor, lui, donne un pourcentage : les deux ne se comparent pas.
+
+1. Classer les nuits de la plus calme à la plus bruyante, puis de la mieux à la moins bien notée. Que remarque-t-on ?
+2. Refaire le classement avec la température, puis avec l'humidité. Peut-on encore dire que le bruit est **la** cause ?
+3. La nuit la plus lumineuse est-elle la moins bien notée ? Et celle qui suit le plus d'écrans ?
+4. Au lycée : la fiche d'origine trouve 45 dB de moyenne pour les trois nuits. Refaire le calcul avec les énergies.
+
+<details>
+<summary>Réponses attendues</summary>
+
+1. Les deux classements sont les mêmes : 18, 16, puis 17 novembre. Plus la nuit est bruyante, moins elle est bien notée.
+2. Non. La nuit la mieux notée est aussi la plus chaude et la moins humide, et tout varie en même temps. Le tableau ne permet pas de choisir entre ces explications. Avec trois nuits, un classement identique peut aussi venir du hasard.
+3. Non, dans les deux cas : c'est le 17 qui a la moins bonne note, alors que le 16 a le plus de lumière et d'écrans.
+4. Environ 46,7 dB, et non 45 : la nuit la plus bruyante pèse plus que les autres dans la moyenne d'énergie.
+
+</details>
+
+### Questions pour la classe
+
+1. Le journal dit « nuit très calme », la courbe montre huit pics. Qui se trompe ?
+2. La courbe est plate de 1 h à 5 h. Peut-on écrire que la personne dormait ?
+3. `max_db` monte et `niveau_db` bouge à peine. Quel genre de bruit était-ce ?
+4. Un matin difficile suit une nuit bruyante. A-t-on prouvé que le bruit en est la cause ?
+5. Que changerait un relevé toutes les 15 minutes au lieu de 2 ?
+
+<details>
+<summary>Réponses attendues</summary>
+
+1. Personne. La carte mesure les bruits de la chambre ; le journal raconte ce dont on se souvient. On peut ne pas remarquer un bruit, ou l'oublier.
+2. Non. La chambre était calme et sombre, c'est tout. On peut être éveillé sans bouger ni allumer.
+3. Un bruit bref : quelques secondes au plus sur les 2 minutes.
+4. Non. Les deux faits se suivent, mais une seule nuit ne permet pas de les relier. L'heure du coucher, une contrariété ou un rhume peuvent aussi compter. Il faudrait beaucoup de nuits, et des précautions que cette activité ne prend pas.
+5. Le fichier serait plus court, mais chaque ligne résumerait 15 minutes : la lampe de 20 secondes serait divisée par 45 au lieu de 6.
+
+</details>
+
+## Prolongement : et le lit, bouge-t-il ? {#agitation}
+
+Cette partie est **facultative** et demande une **seconde carte**, sans module. Posée au pied du lit, elle compte les secousses du matelas, minute par minute. Elle touche de plus près à l'intimité : refaire le point sur [les règles du début](#avant-tout), et obtenir une autorisation qui parle aussi de cette carte. Pour découvrir l'idée sans dormir, un coussin épais ou un tapis de gymnastique suffit.
+
+[![Un lit vu de côté. La seconde carte est à plat au bord du matelas, du côté des pieds, jamais couverte. Un carton debout cache la lueur de l'écran. Le câble est long, sans tension, loin de la tête. Le chargeur est hors du lit, et il n'y a aucune batterie dans le lit](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
+
+{/*
+À COMPLÉTER : photo de la carte au bord d'un matelas, sans personne
+*/}
+
+:::danger Aucune batterie dans le lit
+
+**Débrancher la batterie de cette carte** et l'alimenter par un câble USB long, relié à un chargeur posé hors du lit. Faire arriver le câble du côté des pieds, jamais près de la tête. Poser la carte là où personne ne peut se coucher dessus, et ne la couvrir ni d'un oreiller ni d'une couette.
+
+:::
+
+### Compter un mouvement
+
+Immobile, la carte mesure environ 1 g : c'est l'effet de la pesanteur. Quand le matelas bouge, la valeur s'écarte de ce repos. Au-delà d'un **seuil**, le programme compte un mouvement.
+
+[![Dessin de l'écart au repos pendant 60 secondes, avec un seuil de 0,05 g. Deux secousses rapprochées comptent pour un mouvement, une troisième, plus tard, pour un deuxième. Une secousse plus petite que le seuil n'est pas comptée](/img/diagrams/exao-chambre-nuit-agitation-seuil.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-seuil.svg)
+
+_Dessin de principe._
+
+Se retourner donne plusieurs secousses de suite. Séparées de moins de 2 secondes, elles ne comptent que pour un seul mouvement. Une agitation sans arrêt donne donc 1 par minute, et non 30 : un petit nombre ne signifie pas toujours une minute calme. L'autre colonne du fichier, `max_g`, le plus grand écart de la minute, aide à faire la différence.
+
+```python file=.external/micropython-steami-sample/examples/exao/agitation-nuit/main.py norun
+
+```
+
+L'envoyer comme le premier, depuis [STeaMi Python](https://python.steami.cc/?exemple=exao/agitation-nuit). La bibliothèque `jacdac` n'est pas utile ici.
+
+### Trouver le bon seuil
+
+Le seuil de départ, `SEUIL_G = 0.05`, est provisoire : il dépend du matelas et de la place de la carte. Avant l'appui sur **A**, l'écran montre en direct le plus grand écart de la dernière seconde. Lire ces écarts ne demande pas d'ordinateur ; changer le seuil, si : prévoir un ordinateur portable, ou noter les écarts un jour et corriger le programme en classe le lendemain.
+
+1. Poser la carte à sa place et attendre une minute.
+2. Sans que personne bouge, noter le plus grand écart affiché.
+3. Se retourner plusieurs fois, pendant qu'une autre personne lit l'écran et note les écarts.
+4. Choisir un seuil entre les deux, au moins deux fois plus grand que l'écart au repos.
+5. L'écrire en haut du programme, l'envoyer de nouveau, et **le garder** pour toutes les nuits à comparer.
+
+{/*
+À COMPLÉTER : écarts relevés au repos et en se retournant, sur un vrai matelas, et seuil retenu
+*/}
+
+### Rapprocher les deux relevés
+
+Appuyer sur **A** sur les deux cartes au même moment : leurs `temps_s` se correspondent alors. Au matin, un appui sur **B** rallume l'écran de cette carte, puis **A** la met en pause.
+
+Le fichier `AGITE.CSV` compte une ligne par minute : `temps_s;reprise;mouvements;max_g`. Des centaines de points, presque tous à 0, 1 ou 2, se lisent mal. Un total par **quart d'heure** donne une courbe plus claire.
+
+[![Tableau. La ligne 2 est le départ, sans mouvement. En F17, la formule =SOMME(C3:C17) donne le total du premier quart d'heure, sous 14 cases vides. Le bloc F3:F17 est recopié dessous : F32 devient =SOMME(C18:C32), le quart d'heure suivant](/img/diagrams/exao-chambre-nuit-agitation-quart.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-quart.svg)
+
+1. **Supprimer les lignes entièrement vides.** La ligne 2 est alors le départ, sans mouvement, et la ligne 3 la première minute.
+2. En `F17`, écrire `=SOMME(C3:C17)` : le total des 15 premières minutes.
+3. Sélectionner **le bloc `F3:F17`**, soit 14 cases vides et la formule, et le recopier vers le bas jusqu'à la fin du relevé. Un total apparaît toutes les 15 lignes : le suivant est en `F32`.
+4. Calculer l'heure en colonne H, [comme pour la chambre](#heures), puis tracer F en fonction de H. L'heure d'un total est celle de la fin du quart d'heure.
+5. Placer cette courbe sous celles de la chambre. Écarter le premier total : ces minutes sont celles du coucher.
+
+Le lit bouge-t-il parfois juste après un bruit ? Et souvent sans aucun bruit ? Compter les deux cas avant de conclure. Une coïncidence attire l'œil bien plus que dix pics sans suite.
+
+Trois précautions :
+
+- Un matelas immobile **ne prouve pas** que l'on dort, ni que l'on dort bien.
+- À deux dans le lit, la carte ne sait pas qui bouge.
+- Un geste lent ou une secousse de côté se voient mal, et rien n'est mesuré pendant l'écriture d'une ligne, jusqu'à 1 seconde par minute.
+
+## Si ça ne marche pas
+
+| Ce que montre l'écran | Ce qui se passe                                                            | Que faire                                                                             |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Une page noire        | C'est normal 30 secondes après le départ ou le dernier appui               | Appuyer sur **B** pour la rallumer                                                    |
+| « pas de module »     | Le Light Sensor est débranché                                              | Le rebrancher : la lumière revient seule, les autres mesures ont continué             |
+| `0` pour la lumière   | Le module répond, mais ne mesure rien : il fait trop sombre pour lui       | L'éclairer 5 secondes pour vérifier qu'il réagit                                      |
+| « Micro muet »        | Le microphone ne répond plus                                               | Attendre : la carte le relance seule. Sinon, la débrancher et la rebrancher           |
+| « Capteur muet »      | La température ou l'humidité manque                                        | Débrancher la carte et la rebrancher                                                  |
+| « Son, T° muets »     | Les deux pannes précédentes à la fois                                      | Débrancher la carte et la rebrancher                                                  |
+| « 2 en attente »      | Deux lignes ne sont pas encore écrites                                     | Attendre : la carte réessaie seule                                                    |
+| « 1 perdue »          | Une ligne ne sera jamais écrite                                            | Continuer : il manque un point                                                        |
+| « Non enregistré »    | Les mesures s'affichent, mais ne vont pas dans le fichier                  | Redémarrer la carte avant de lui confier la nuit                                      |
+| « Reprise : 30 s »    | La carte a redémarré, et reprendra seule                                   | Le soir ou la nuit, laisser faire et noter l'heure. Au matin, **A** arrête la reprise |
+| « Fichier plein »     | Le relevé est fini : le fichier a de la place pour une nuit, pas pour deux | Copier le fichier, puis l'effacer avec **B** au démarrage                             |
+
+**Après une coupure de courant**, le relevé reprend, mais la durée de la coupure n'est pas comptée : les heures calculées sont en retard à partir de là. Écarter aussi les cinq premières lignes de la reprise, le temps que la carte se réchauffe.
+
+Une coupure peut aussi réveiller quelqu'un : quand le courant revient, l'écran s'éclaire une à deux minutes, puis redevient noir. S'il reste allumé, le relevé n'a pas repris. Débrancher alors la carte et se rendormir : les lignes déjà écrites sont gardées.
+
+## Jusqu'où croire la mesure
+
+- **La lumière est une fraction de ce que le module peut mesurer.** Ni des lux, ni une énergie. Elle sert à comparer des moments d'une même nuit, module immobile. Un `0` veut dire « rien de mesuré », pas « noir absolu ».
+- **Les dB sont estimés, sans étalonnage.** Comparer des moments, avec la même carte à la même place. Ne pas les rapprocher d'un seuil réglementaire : cela demande un sonomètre.
+- **Le grand calme échappe au microphone.** En dessous d'environ 30 dB, il mesure surtout son propre bruit : la courbe devient plate, même si la chambre est plus calme encore.
+- **Un bruit très bref peut manquer.** Pendant que la carte écrit une ligne, elle n'entend qu'en partie.
+- **La carte entend depuis sa place.** Un réveil posé à côté d'elle compte plus qu'un camion dans la rue.
+- **La température est corrigée, pas mesurée directement.** Une variation au cours de la nuit est plus sûre que la valeur elle-même.
+- **Une nuit n'est qu'une nuit.** Le vent, la saison, un voisin de passage : rien ne dit que la suivante lui ressemblera.
+- **La place est limitée à une nuit.** D'après la taille d'une ligne, le fichier tient au moins 14 heures. Le copier chaque matin.
+
+## Pour aller plus loin
+
+- **Changer une seule chose.** Deux nuits au même endroit, porte ouverte puis porte fermée. Laquelle des quatre courbes change ?
+- **Écouter la classe la nuit.** Laisser la carte dans la salle vide un soir de semaine, puis un soir de week-end. Quand le chauffage ou la ventilation se mettent-ils en route ?
+- **Étudier le sommeil lui-même.** La [fiche d'origine](https://wiki.labaixbidouille.com/ressources/steamcity/zzz) propose un travail documentaire sur le sommeil et ses rythmes, et une étude sur plusieurs nuits.
+
+**Dossiers des programmes** : <LienSample id="exao/chambre-nuit" /> et <LienSample id="exao/agitation-nuit" />.
+
+_Adapté de la fiche [Étudier la lumière et le sommeil](https://wiki.labaixbidouille.com/ressources/steamcity/zzz) du projet SteamCity (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). La fiche d'origine suit sept nuits avec une mesure toutes les 15 minutes ; le relevé est ici d'une seule nuit, avec une ligne toutes les 2 minutes._

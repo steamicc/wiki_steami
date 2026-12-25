@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 362" width="800" height="362"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un nombre par lieu, puis une barre par lieu</title>
+  <desc id="desc">Dessin d'exemple, aux nombres inventés. À gauche, un petit tableau à taper dans le tableur, colonnes G à J : nom, numéro du lieu, moyenne, maximum. À droite, une barre par lieu, du plus calme au plus bruyant : CDI 47,2 ; classe 57,9 ; couloir 61,6 ; cour 68,8 ; cantine 72,4.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="361" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un nombre par lieu, puis une barre par lieu</text>
+  <rect x="580" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="678.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">exemple, dessin</text>
+  <rect x="24" y="84" width="290" height="175" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="24" y="84" width="290" height="25" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="84" width="30" height="175" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="178" y="109" width="78" height="150" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="256" y="109" width="58" height="150" rx="0" fill="#fff1e5" stroke="none" stroke-width="1.5"/>
+  <line x1="24.0" y1="109.0" x2="314.0" y2="109.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="134.0" x2="314.0" y2="134.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="159.0" x2="314.0" y2="159.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="184.0" x2="314.0" y2="184.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="209.0" x2="314.0" y2="209.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="234.0" x2="314.0" y2="234.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="54.0" y1="84.0" x2="54.0" y2="259.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="128.0" y1="84.0" x2="128.0" y2="259.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="178.0" y1="84.0" x2="178.0" y2="259.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="256.0" y1="84.0" x2="256.0" y2="259.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="24" y="84" width="290" height="175" rx="0" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <text x="91.0" y="101.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">G</text>
+  <text x="153.0" y="101.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">H</text>
+  <text x="217.0" y="101.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">I</text>
+  <text x="285.0" y="101.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">J</text>
+  <text x="39.0" y="126.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">4</text>
+  <text x="91.0" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">nom</text>
+  <text x="153.0" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">lieu</text>
+  <text x="217.0" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">moyenne</text>
+  <text x="285.0" y="126.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">max</text>
+  <text x="39.0" y="151.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">5</text>
+  <text x="91.0" y="151.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">CDI</text>
+  <text x="153.0" y="151.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">5</text>
+  <text x="217.0" y="151.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">47,2</text>
+  <text x="285.0" y="151.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">58,4</text>
+  <text x="39.0" y="176.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">6</text>
+  <text x="91.0" y="176.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">classe</text>
+  <text x="153.0" y="176.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="217.0" y="176.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">57,9</text>
+  <text x="285.0" y="176.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">69,1</text>
+  <text x="39.0" y="201.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">7</text>
+  <text x="91.0" y="201.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">couloir</text>
+  <text x="153.0" y="201.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">2</text>
+  <text x="217.0" y="201.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">61,6</text>
+  <text x="285.0" y="201.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">78,3</text>
+  <text x="39.0" y="226.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">8</text>
+  <text x="91.0" y="226.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">cour</text>
+  <text x="153.0" y="226.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">3</text>
+  <text x="217.0" y="226.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">68,8</text>
+  <text x="285.0" y="226.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">81,0</text>
+  <text x="39.0" y="251.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">9</text>
+  <text x="91.0" y="251.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">cantine</text>
+  <text x="153.0" y="251.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">4</text>
+  <text x="217.0" y="251.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">72,4</text>
+  <text x="285.0" y="251.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">83,5</text>
+  <text class="detail" x="24" y="289" text-anchor="start">Noms et numéros : tapés à la main.</text>
+  <text class="detail" x="24" y="309" text-anchor="start">I et J : les formules de la page,</text>
+  <text class="detail" x="24" y="327" text-anchor="start">recopiées vers le bas.</text>
+  <path class="fleche" d="M328 172 H366" marker-end="url(#fl)"/>
+  <line x1="420.0" y1="320.0" x2="770.0" y2="320.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="324.0" text-anchor="end">30</text>
+  <line x1="420.0" y1="283.3" x2="770.0" y2="283.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="287.3333333333333" text-anchor="end">40</text>
+  <line x1="420.0" y1="246.7" x2="770.0" y2="246.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="250.66666666666669" text-anchor="end">50</text>
+  <line x1="420.0" y1="210.0" x2="770.0" y2="210.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="214.0" text-anchor="end">60</text>
+  <line x1="420.0" y1="173.3" x2="770.0" y2="173.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="177.33333333333334" text-anchor="end">70</text>
+  <line x1="420.0" y1="136.7" x2="770.0" y2="136.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="140.66666666666666" text-anchor="end">80</text>
+  <line x1="420.0" y1="100.0" x2="770.0" y2="100.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="412" y="104.0" text-anchor="end">90</text>
+  <line x1="420.0" y1="100.0" x2="420.0" y2="320.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="420.0" y1="320.0" x2="770.0" y2="320.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="770" y="362" text-anchor="end"></text>
+  <text class="nom" x="386" y="86" text-anchor="start">niveau moyen (dB estimés)</text>
+  <rect x="433.0" y="256.93333333333334" width="44" height="63.06666666666666" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="455.0" y="248.93333333333334" text-anchor="middle">47,2</text>
+  <text class="detail" x="455.0" y="340" text-anchor="middle">CDI</text>
+  <rect x="503.0" y="217.7" width="44" height="102.30000000000001" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="525.0" y="209.7" text-anchor="middle">57,9</text>
+  <text class="detail" x="525.0" y="340" text-anchor="middle">classe</text>
+  <rect x="573.0" y="204.13333333333333" width="44" height="115.86666666666667" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="595.0" y="196.13333333333333" text-anchor="middle">61,6</text>
+  <text class="detail" x="595.0" y="340" text-anchor="middle">couloir</text>
+  <rect x="643.0" y="177.73333333333335" width="44" height="142.26666666666665" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="665.0" y="169.73333333333335" text-anchor="middle">68,8</text>
+  <text class="detail" x="665.0" y="340" text-anchor="middle">cour</text>
+  <rect x="713.0" y="164.5333333333333" width="44" height="155.4666666666667" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="735.0" y="156.5333333333333" text-anchor="middle">72,4</text>
+  <text class="detail" x="735.0" y="340" text-anchor="middle">cantine</text>
+</svg>
