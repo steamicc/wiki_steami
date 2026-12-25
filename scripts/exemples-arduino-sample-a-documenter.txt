@@ -30,6 +30,3 @@ inovmicro/i07-musique-zelda
 inovmicro/i08-theremine
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
-communication/jacdac-chasse-soleil
-communication/jacdac-plante
-communication/jacdac-radar

@@ -1,4 +1,4 @@
-// Photos des modules Jacdac de KittenBot, tirées du catalogue Jacdac :
+// Photos des modules Jacdac, tirées du catalogue Jacdac :
 //   <PhotosJacdac modules={['keycap-button', 'rotary-button']} />
 // La licence des photos (CC BY 4.0) demande le crédit, le lien vers la licence et la
 // mention des modifications : la légende les porte, ne pas l'enlever. Un module inconnu
@@ -23,7 +23,13 @@ const MODULES = {
   'rgb-strip': ['RGB Strip', 'un bornier vert à trois vis pour le ruban de LED'],
   servo: ['Servo', 'deux connecteurs à trois broches pour les servomoteurs'],
   'ultrasonic-sensor': ['Ultrasonic Sensor', 'deux cylindres métalliques côte à côte'],
+  'moisture-sensor': ['Moisture Sensor', 'une longue lame blanche à planter, avec un trait max'],
+  'solar-sensor': ['Solar Sensor', 'une petite cellule ronde sensible à la lumière'],
+  'sonar-sensor': ['Sonar Sensor', 'deux cylindres métalliques marqués TX et RX'],
 };
+// Ces modules sont de Forward Education, les autres de KittenBot.
+const FORWARD = ['moisture-sensor', 'solar-sensor', 'sonar-sensor'];
+const CATALOGUE = 'https://github.com/microsoft/jacdac/tree/main/devices';
 
 function Photo({ module }) {
   if (!MODULES[module]) throw new Error(`PhotosJacdac : module inconnu « ${module} »`);
@@ -52,7 +58,9 @@ export default function PhotosJacdac({ modules }) {
       </div>
       <figcaption>
         {modules.length > 1 ? 'Photos' : 'Photo'} :{' '}
-        <Link to="https://github.com/microsoft/jacdac/tree/main/devices/kittenbot">
+        <Link
+          to={`${CATALOGUE}/${FORWARD.includes(modules[0]) ? 'forward-education' : 'kittenbot'}`}
+        >
           catalogue Jacdac
         </Link>{' '}
         (Microsoft et contributeurs),{' '}

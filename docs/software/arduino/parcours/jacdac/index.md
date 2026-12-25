@@ -1,7 +1,7 @@
 ---
 title: Jacdac
 sidebar_position: 2
-description: 'Les modules Jacdac de KittenBot sur la carte STeaMi en Arduino : brancher, inclure la bibliothèque, lister les modules, module absent et alimentation.'
+description: 'Les modules Jacdac de KittenBot et de Forward Education sur la carte STeaMi en Arduino : brancher, inclure la bibliothèque, lister les modules, module absent et alimentation.'
 sidebar_label: Modules Jacdac
 ---
 
@@ -95,6 +95,27 @@ alt: 'Le module Jacdac Power',
 lien: '/docs/software/arduino/parcours/jacdac/power',
 },
 {
+titre: "Humidité du sol",
+texte: "Mesurer l'humidité de la terre d'un pot (Moisture Sensor).",
+image: '/img/software/jacdac/modules/moisture-sensor.webp',
+alt: 'Le module Jacdac Moisture Sensor',
+lien: '/docs/software/arduino/parcours/jacdac/humidite-sol',
+},
+{
+titre: "Capteur solaire",
+texte: "Lire la lumière reçue et comparer deux directions (Solar Sensor).",
+image: '/img/software/jacdac/modules/solar-sensor.webp',
+alt: 'Le module Jacdac Solar Sensor',
+lien: '/docs/software/arduino/parcours/jacdac/soleil',
+},
+{
+titre: "Capteur de distance",
+texte: "Mesurer la distance d'un objet avec des ultrasons (Sonar Sensor).",
+image: '/img/software/jacdac/modules/sonar-sensor.webp',
+alt: 'Le module Jacdac Sonar Sensor',
+lien: '/docs/software/arduino/parcours/jacdac/sonar',
+},
+{
 titre: 'Plusieurs modules du même type',
 texte: "Deux boutons ou deux anneaux : attacher chaque objet au bon module avec choose().",
 image: '/img/software/communication/jacdac-v1c.webp',
@@ -103,7 +124,7 @@ lien: '/docs/software/arduino/parcours/jacdac/plusieurs-modules',
 },
 {
 titre: 'Démos',
-texte: "Vingt-deux jeux, instruments et lampes avec les modules et l'écran.",
+texte: "Vingt-cinq jeux, instruments et lampes avec les modules et l'écran.",
 image: '/img/software/jacdac/plug-and-play.webp',
 alt: "L'écran liste les modules branchés en vert, à côté de l'anneau de LED allumé",
 lien: '/docs/software/arduino/parcours/jacdac/demos',
@@ -116,12 +137,13 @@ lien: '/docs/software/arduino/parcours/jacdac/demos',
 
 Jacdac est un système de modules qui partagent un même bus : capteurs, boutons, anneau de LED. Chaque module se présente tout seul sur le bus, et la bibliothèque STeaMi le trouve sans réglage : pas de broche à choisir, pas de câblage, pas d'adresse. Le croquis crée un objet par module et lit ou commande le module par ses méthodes.
 
-Cette section couvre les modules de deux kits de KittenBot :
+Cette section couvre les modules de trois kits :
 
-- **kit A** : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant ;
-- **kit B** : accéléromètre, capteur de température et d'humidité, relais, vibreur, servomoteurs, ruban de LED et module d'alimentation.
+- **kit A** de KittenBot : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant ;
+- **kit B** de KittenBot : accéléromètre, capteur de température et d'humidité, relais, vibreur, servomoteurs, ruban de LED et module d'alimentation ;
+- **Climate Action Kit** de Forward Education : capteur d'humidité du sol, capteur solaire et capteur de distance.
 
-Les programmes du kit B ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules sont en cours : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)).
+Les programmes du kit B et du Climate Action Kit ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)). Ne pas brancher sur la carte le Breakout Board du Climate Action Kit : il a sa propre batterie, et la réunion des deux alimentations n'a pas été étudiée.
 
 <TOCInline toc={toc} />
 
@@ -195,7 +217,7 @@ La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne s
 
 <AccueilCartes cartes={cartes} />
 
-_Photos des modules : [catalogue Jacdac](https://github.com/microsoft/jacdac/tree/main/devices/kittenbot) (Microsoft et contributeurs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), redimensionnées._
+_Photos des modules : [catalogue Jacdac](https://github.com/microsoft/jacdac/tree/main/devices) (Microsoft et contributeurs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), redimensionnées._
 
 ## Voir aussi
 

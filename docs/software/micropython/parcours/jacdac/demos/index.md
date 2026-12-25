@@ -1,8 +1,8 @@
 ---
 title: 'Démos Jacdac'
 sidebar_label: Démos
-sidebar_position: 14
-description: "Vingt-deux démos Jacdac sur la carte STeaMi en MicroPython : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
+sidebar_position: 17
+description: "Vingt-cinq démos Jacdac sur la carte STeaMi en MicroPython : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
 ---
 
 import DocCardList from '@theme/DocCardList';
@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 # Démos Jacdac
 
-Ces vingt-deux programmes sont des jeux, des instruments et des lampes. La plupart combinent plusieurs modules Jacdac, souvent avec l'écran et le buzzer de la carte. Ils montrent ce que Jacdac rend simple : brancher plusieurs capteurs sur un seul câble, sans broche à choisir ; brancher un module pendant que le programme tourne ; poser un capteur loin de la carte ; distinguer deux modules identiques.
+Ces vingt-cinq programmes sont des jeux, des instruments et des lampes. La plupart combinent plusieurs modules Jacdac, souvent avec l'écran et le buzzer de la carte. Ils montrent ce que Jacdac rend simple : brancher plusieurs capteurs sur un seul câble, sans broche à choisir ; brancher un module pendant que le programme tourne ; poser un capteur loin de la carte ; distinguer deux modules identiques.
 
 <TOCInline toc={toc} />
 
@@ -51,8 +51,11 @@ Chaque démo suppose :
 | [Dé à secouer](./de.md)                             | accéléromètre, vibreur                              | une secousse lance le dé, les vibrations comptent les points |
 | [Ventilation automatique](./ventilation.md)         | température, relais, Power                          | un ventilateur démarre au-dessus d'une consigne              |
 | [Thermomètre à aiguille](./thermometre-aiguille.md) | température, servomoteur, Power                     | un servomoteur montre la température                         |
+| [Plante qui a soif](./plante.md)                    | humidité du sol                                     | un visage dit quand arroser                                  |
+| [Radar de recul](./radar.md)                        | distance                                            | des bips de plus en plus rapprochés                          |
+| [Chasse au soleil](./chasse-soleil.md)              | capteur solaire                                     | trouver la direction la plus lumineuse                       |
 
-Les quatre dernières démos utilisent les modules du kit B. Les programmes du kit B ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules sont en cours : des réglages peuvent encore changer.
+Les trois dernières démos utilisent les capteurs du Climate Action Kit de Forward Education, les quatre précédentes les modules du kit B. Ces sept programmes ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer.
 
 Le kit A ne contient qu'un exemplaire de chaque module : le Télécran, la Partition à deux mains, le Mélangeur de couleurs et le Pong, chacun sa moitié, demandent un second module Slider. Le Pong à deux et le Pong circulaire se jouent aussi avec un curseur et un bouton rotatif. Quand deux modules sont identiques, le programme demande de bouger chacun d'eux au démarrage, pour savoir lequel est lequel (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
 
