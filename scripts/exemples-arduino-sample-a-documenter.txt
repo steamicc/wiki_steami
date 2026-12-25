@@ -30,12 +30,3 @@ inovmicro/i07-musique-zelda
 inovmicro/i08-theremine
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
-communication/jacdac-antivol
-communication/jacdac-baguette
-communication/jacdac-barriere
-communication/jacdac-bras
-communication/jacdac-minuterie
-communication/jacdac-oeuf
-communication/jacdac-serre
-communication/jacdac-tir-corde
-communication/jacdac-tresor-aveugle
