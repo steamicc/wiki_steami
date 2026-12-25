@@ -26,9 +26,21 @@ const MODULES = {
   'moisture-sensor': ['Moisture Sensor', 'une longue lame blanche à planter, avec un trait max'],
   'solar-sensor': ['Solar Sensor', 'une petite cellule ronde sensible à la lumière'],
   'sonar-sensor': ['Sonar Sensor', 'deux cylindres métalliques marqués TX et RX'],
+  'line-sensor': ['Line Sensor', 'trois petits capteurs alignés sur un bord, une bille au centre'],
+  'dial-button': ['Dial Button', 'un bouton rond argenté à tourner, au centre'],
+  'touch-sensor': ['Touch Sensor', 'trois cercles imprimés là où poser le doigt'],
+  'led-lights': ['LED Lights', 'huit LED réparties en cercle'],
 };
 // Ces modules sont de Forward Education, les autres de KittenBot.
-const FORWARD = ['moisture-sensor', 'solar-sensor', 'sonar-sensor'];
+const FORWARD = [
+  'moisture-sensor',
+  'solar-sensor',
+  'sonar-sensor',
+  'line-sensor',
+  'dial-button',
+  'touch-sensor',
+  'led-lights',
+];
 const CATALOGUE = 'https://github.com/microsoft/jacdac/tree/main/devices';
 
 function Photo({ module }) {

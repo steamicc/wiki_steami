@@ -115,6 +115,13 @@ alt: 'Le module Jacdac Sonar Sensor',
 lien: '/docs/software/micropython/parcours/jacdac/sonar',
 },
 {
+titre: "Capteur de ligne",
+texte: "Repérer une ligne noire sur un fond clair, en trois points (Line Sensor).",
+image: '/img/software/jacdac/modules/line-sensor.webp',
+alt: 'Le module Jacdac Line Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/ligne',
+},
+{
 titre: 'Plusieurs modules du même type',
 texte: "Deux boutons ou deux anneaux : attacher chaque objet au bon module, par un numéro ou, pour les boutons et les curseurs, avec choose().",
 image: '/img/software/communication/jacdac-v1c.webp',
@@ -140,7 +147,7 @@ Cette section couvre les modules de trois kits :
 
 - **kit A** de KittenBot : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant ;
 - **kit B** de KittenBot : accéléromètre, capteur de température et d'humidité, relais, vibreur, servomoteurs, ruban de LED et module d'alimentation ;
-- **Climate Action Kit** de Forward Education : capteur d'humidité du sol, capteur solaire et capteur de distance.
+- **Climate Action Kit** de Forward Education : capteur d'humidité du sol, capteur solaire, capteur de distance, capteur de ligne, bouton rotatif (Dial Button), touche tactile (Touch Sensor) et anneau de LED (LED Lights).
 
 Les programmes du kit B et du Climate Action Kit ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)). Ne pas brancher sur la carte le Breakout Board du Climate Action Kit : il a sa propre batterie, et la réunion des deux alimentations n'a pas été étudiée.
 

@@ -1,7 +1,7 @@
 ---
 title: 'Démos Jacdac'
 sidebar_label: Démos
-sidebar_position: 17
+sidebar_position: 18
 description: "Vingt-cinq démos Jacdac sur la carte STeaMi en Arduino : jeux, instruments et lampes qui combinent plusieurs modules, l'anneau de LED et l'écran."
 ---
 
@@ -44,5 +44,7 @@ Un module débranché n'arrête pas le croquis : son effet disparaît, puis revi
 ## Choisir ses modules {#modules}
 
 Le kit A ne contient qu'un exemplaire de chaque module : le Télécran, la Partition à deux mains, le Mélangeur de couleurs et le Pong, chacun sa moitié, demandent un second module Slider. Le Pong à deux et le Pong circulaire se jouent aussi avec un curseur et un bouton rotatif. Quand deux modules sont identiques, le croquis demande de bouger chacun d'eux au démarrage, pour savoir lequel est lequel (voir [Plusieurs modules du même type](../plusieurs-modules.md)).
+
+Avec le Climate Action Kit, quatre démos du kit A se jouent aussi : « Simon », « 1, 2, 3, soleil », « Course » et « Roue de la chance ». Le Dial Button remplace alors le bouton rotatif, le Touch Sensor le bouton carré et le module LED Lights l'anneau.
 
 Les démos du kit B et du Climate Action Kit ont été essayées avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer.
