@@ -214,7 +214,7 @@ Ouvrir la copie du fichier avec Calc. Cette fenêtre s'affiche :
 
 [![Schéma de la fenêtre Import de texte. Un : Locale, Anglais (États-Unis d'Amérique). Deux : séparateur Point-virgule. Trois : l'aperçu montre trois colonnes, essai, passages et periode_s. Quatre : OK](/img/diagrams/exao-accueil-import.svg)](pathname:///img/diagrams/exao-accueil-import.svg)
 
-_Un schéma, et non une capture : la disposition change un peu d'une version à l'autre. La ligne « Locale » s'appelle parfois « Langue »._
+_Un schéma, et non une capture : la disposition change un peu d'une version à l'autre. La ligne « Locale » s'appelle parfois « Langue », et le choix « Anglais (USA) »._
 
 Une fois le fichier ouvert, les nombres s'affichent avec une virgule, à droite de leur case. S'ils sont collés à gauche avec un point, ce sont encore des mots : fermer le fichier et refaire l'import.
 
