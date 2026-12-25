@@ -30,3 +30,7 @@ inovmicro/i07-musique-zelda
 inovmicro/i08-theremine
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
+communication/jacdac-de
+communication/jacdac-niveau
+communication/jacdac-thermometre-aiguille
+communication/jacdac-ventilation
