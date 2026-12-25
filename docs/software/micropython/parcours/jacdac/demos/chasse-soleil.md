@@ -15,7 +15,7 @@ Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. 
 
 :::
 
-Où orienter un panneau solaire ? Tourner lentement le module dans toutes les directions : l'écran montre la lumière reçue et garde le record. Quand le module repasse par la meilleure direction, la jauge devient verte. Le bouton A efface le record, pour recommencer à une autre heure ou dans une autre pièce.
+Où orienter un panneau solaire ? Tourner lentement le module dans toutes les directions : l'écran montre la lumière reçue et garde le record. La jauge est verte tant que la mesure reste à 3 points ou moins du record, et jaune sinon : après un tour complet, elle ne redevient verte que dans la meilleure direction. Le bouton A efface le record, pour recommencer à une autre heure ou dans une autre pièce.
 
 ## Matériel
 

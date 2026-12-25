@@ -29,7 +29,7 @@ Ce croquis affiche la lumière deux fois par seconde. Tourner le module vers la 
 
 `lightLevel()` renvoie la lumière reçue. Ce pourcentage est l'échelle du capteur : il sert à comparer deux endroits ou deux directions, pas à donner un éclairement en lux.
 
-La première lecture dure environ 0,2 s, le temps de réveiller le capteur.
+La première lecture du programme dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
 ## Méthodes
 

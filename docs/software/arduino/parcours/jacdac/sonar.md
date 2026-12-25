@@ -29,7 +29,7 @@ Ce croquis affiche la distance deux fois par seconde. Viser une surface plane et
 
 `distance()` renvoie la distance en centimètres.
 
-La première lecture dure environ 0,2 s, le temps de réveiller le capteur.
+La première lecture du programme dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
 ## Méthodes
 

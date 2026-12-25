@@ -34,7 +34,7 @@ Viser une surface plane et dure, comme un livre. Sans le module, le radar se tai
 ## Comment ça marche
 
 - `pause()` transforme la distance en temps entre deux bips : 700 ms à 1 m, presque rien à 10 cm. Elle renvoie 0 pour un son continu et `None` pour le silence.
-- La couleur suit la distance : vert, jaune à partir de 50 cm, rouge à partir de 10 cm.
+- La couleur suit la distance : vert au loin, jaune à 50 cm ou moins, rouge à 10 cm ou moins.
 - Le bloc `finally` coupe le son quand le programme s'arrête.
 
 ## Pour aller plus loin

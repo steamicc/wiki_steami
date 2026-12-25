@@ -35,7 +35,7 @@ Ce croquis affiche l'humidité du sol chaque seconde. Tremper la lame dans un ve
 
 `moisture()` renvoie un nombre de 0 (sec) à 100 (mouillé). C'est l'échelle du capteur, pas la quantité d'eau contenue dans la terre : deux terres différentes ne donnent pas la même valeur. Comparer des mesures faites dans le même pot.
 
-La première lecture dure environ 0,2 s, le temps de réveiller le capteur.
+La première lecture du programme dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
 ## Méthodes
 
