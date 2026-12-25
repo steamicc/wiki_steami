@@ -8,3 +8,4 @@ JACDAC/Servo
 JACDAC/MoistureSensor
 JACDAC/SolarSensor
 JACDAC/SonarSensor
+JACDAC/UltrasonicSensor
