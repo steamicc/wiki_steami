@@ -1,0 +1,47 @@
+---
+title: 'Le capteur solaire Jacdac'
+sidebar_label: 'Capteur solaire'
+sidebar_position: 14
+description: 'Le module Jacdac Solar Sensor sur la carte STeaMi en Arduino : lire la lumière reçue, en pourcentage.'
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot SteamiJacdac sonar -->
+
+# Le capteur solaire Jacdac
+
+Le module Solar Sensor du Climate Action Kit de Forward Education mesure la lumière qu'il reçoit. La bibliothèque la donne en pourcentage, de 0 (obscurité) à 100.
+
+<PhotosJacdac modules={['solar-sensor']} />
+
+## Le programme
+
+Ce croquis affiche la lumière deux fois par seconde. Tourner le module vers la fenêtre ou vers une lampe fait monter la valeur.
+
+```cpp file=.external/arduino-steami/examples/JACDAC/SolarSensor/SolarSensor.ino
+
+```
+
+<EssayerExemple id="JACDAC/SolarSensor" />
+
+## Comment ça marche
+
+`lightLevel()` renvoie la lumière reçue. Ce pourcentage est l'échelle du capteur : il sert à comparer deux endroits ou deux directions, pas à donner un éclairement en lux.
+
+La première lecture dure environ 0,2 s, le temps de réveiller le capteur.
+
+## Méthodes
+
+| Méthode                            | Rôle                                                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `JacdacSolarSensor sensor(number)` | l'objet du capteur ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
+| `lightLevel()`                     | la lumière reçue, en pourcentage, de 0 à 100                                                                                              |
+
+Comme tous les objets de module, il a aussi `isConnected()`, `identify()` et `deviceId()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les lectures valent `NAN` et le croquis continue (voir [Module absent](./index.md#module-absent)).
+
+La bibliothèque reconnaît un module par ce qu'il sait faire. `JacdacSolarSensor` accepte donc aussi le [Light Sensor](./lumiere.md) de KittenBot, et `JacdacLightSensor` le Solar Sensor. Quand les deux sont branchés, vérifier lequel est utilisé avec `deviceId()` et `Jacdac.printDevices()`.
+
+## Voir aussi
+
+- [Chasse au soleil](./demos/chasse-soleil.md) : trouver la direction la plus lumineuse.
