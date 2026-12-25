@@ -12,6 +12,8 @@ Compter sept secondes dans sa tête, sans montre. La carte mesure le temps réel
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Essayer
 
 [![Le premier appui sur le bouton A démarre la mesure, le second l'arrête : ici, 6,3 secondes. La cible est à 7 secondes, l'écart est donc de 0,7 seconde](/img/diagrams/projet-sept-secondes.svg)](pathname:///img/diagrams/projet-sept-secondes.svg)
@@ -29,7 +31,7 @@ Pendant le jeu, « Compte... ». Ensuite, le temps réel et un commentaire : « 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/sept-secondes/main.py
+```python file=.external/micropython-steami-sample/examples/projets/sept-secondes/main.py simuler consigne="Appuyer sur A, compter sept secondes dans sa tête, puis appuyer de nouveau sur A."
 
 ```
 

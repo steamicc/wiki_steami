@@ -12,6 +12,8 @@ Poser une question à la carte et recevoir une réponse au hasard, comme avec un
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance la boule magique dans la page.
+
 ## Essayer
 
 [![La carte est d'abord posée écran vers le bas, puis retournée écran vers le haut : la réponse s'affiche. Il faut les deux positions, dans cet ordre](/img/diagrams/projet-boule-magique.svg)](pathname:///img/diagrams/projet-boule-magique.svg)
@@ -29,7 +31,7 @@ Au démarrage, « Retourne-moi ». Ensuite, un triangle bleu et la réponse, qui
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/boule-magique/main.py
+```python file=.external/micropython-steami-sample/examples/projets/boule-magique/main.py simuler consigne="Penser à une question, puis appuyer deux fois sur Retourner : la réponse apparaît."
 
 ```
 
