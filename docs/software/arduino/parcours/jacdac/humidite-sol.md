@@ -31,11 +31,21 @@ Ce croquis affiche l'humidité du sol chaque seconde. Tremper la lame dans un ve
 
 <EssayerExemple id="JACDAC/MoistureSensor" />
 
+## Essayer
+
+[![La carte et le capteur d'humidité du sol sont reliés par un câble. Quatre exemples : 0 % dans l'air, 20 % dans la terre sèche, 60 % dans la terre arrosée, 95 % dans un verre d'eau. La terre et l'eau restent sous le trait « max » de la lame](/img/diagrams/module-humidite-sol.svg)](pathname:///img/diagrams/module-humidite-sol.svg)
+
+1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le croquis. Tenir le capteur en l'air, lame bien sèche : la valeur affichée dans le moniteur série est proche de 0.
+2. Planter la lame dans un pot de terre sèche. La valeur monte un peu. La noter.
+3. Verser un peu d'eau dans la terre, à côté de la lame et sans mouiller le haut du module. La valeur monte quand l'eau arrive à la lame.
+4. Attendre que la valeur ne bouge plus et la noter. Les deux nombres sont les repères de ce pot : terre sèche et terre arrosée.
+5. Retirer le capteur et essuyer la lame. La valeur redescend.
+
 ## Comment ça marche
 
 `moisture()` renvoie un nombre de 0 (sec) à 100 (mouillé). C'est l'échelle du capteur, pas la quantité d'eau contenue dans la terre : deux terres différentes ne donnent pas la même valeur. Comparer des mesures faites dans le même pot.
 
-La première lecture du programme dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
+La première lecture du croquis dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
 ## Méthodes
 

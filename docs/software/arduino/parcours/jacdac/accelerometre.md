@@ -25,6 +25,16 @@ Ce croquis affiche deux fois par seconde les forces sur les trois axes, et le no
 
 <EssayerExemple id="JACDAC/Accelerometer" />
 
+## Essayer
+
+[![La carte et l'accéléromètre sont reliés par un câble. Quatre positions du module immobile : à plat, composants vers le haut, z vaut environ moins 1 ; bord gauche vers le bas, x vaut environ moins 1 ; bord bas vers le bas, y vaut environ 1 ; retourné, z vaut environ 1. Les autres axes sont proches de 0](/img/diagrams/module-accelerometre.svg)](pathname:///img/diagrams/module-accelerometre.svg)
+
+1. Brancher l'accéléromètre sur le connecteur Jacdac de la carte. Le poser à plat, composants vers le haut, puis lancer le croquis : `z` vaut environ -1, `x` et `y` sont proches de 0.
+2. Dresser le module sur son bord gauche. C'est maintenant `x` qui vaut environ -1, et le nom du geste s'affiche une fois.
+3. Le dresser sur son bord bas, texte à l'endroit : `y` vaut environ 1. Puis le retourner, composants vers le bas : `z` vaut environ 1.
+4. Pencher le module à moitié, entre deux positions, et ne plus bouger. La pesanteur se partage entre deux axes : aucun des deux n'atteint 1.
+5. Bien tenir le module et le secouer. Les trois valeurs changent à chaque ligne et la secousse est signalée, même si elle a eu lieu entre deux lignes.
+
 ## Comment ça marche
 
 `read()` renvoie les trois forces ensemble, dans les champs `x`, `y` et `z`. `wasGesture(geste)` dit si le geste a été fait depuis le dernier appel : une secousse faite pendant le `delay()` compte aussi.

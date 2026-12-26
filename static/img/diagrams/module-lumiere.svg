@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 428" width="800" height="428"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus le capteur reçoit de lumière, plus la valeur est grande</title>
+  <desc id="desc">La carte STeaMi et le capteur de lumière sont reliés par un câble. En bas, trois situations, avec des valeurs données en exemple. Une main couvre le capteur : 5 %. Le capteur reçoit la lumière de la pièce : 40 %. Une lampe éclaire le capteur de près : 95 %. Sous chaque situation, une barre se remplit selon la valeur.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="427" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus le capteur reçoit de lumière, plus la valeur est grande</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="462" cy="86" r="8" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/><path d="M474 86 L479 86" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M470.5 94.49 L474 98.02" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 98 L462 103" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M453.5 94.49 L450 98.02" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M450 86 L445 86" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M453.5 77.51 L450 73.98" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M462 74 L462 69" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M470.5 77.51 L474 73.98" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de lumière</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <rect x="108" y="288" width="84" height="22" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M139 288 A11 11 0 0 1 161 288 Z" fill="#1f2328" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M82 244 H184 Q210 244 214 256 Q212 264 194 264 H82 Z" fill="#f2c9a1" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M142 264 Q156 276 174 272 Q178 266 164 264" fill="#f2c9a1" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="detail" x="150" y="334" text-anchor="middle" style="fill:#1f2328">main au-dessus</text>
+  <rect x="75" y="348" width="150" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="75" y="348" width="7.5" height="14" rx="3" fill="#ffbf23" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="150" y="383" text-anchor="middle">5 %</text>
+  <rect x="358" y="288" width="84" height="22" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M389 288 A11 11 0 0 1 411 288 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M348 248 L376.6 267.72" stroke="#ffbf23" stroke-width="4" stroke-linecap="round"/>
+  <path d="M400 232 L400 261" stroke="#ffbf23" stroke-width="4" stroke-linecap="round"/>
+  <path d="M452 248 L423.4 267.72" stroke="#ffbf23" stroke-width="4" stroke-linecap="round"/>
+  <text class="detail" x="400" y="334" text-anchor="middle" style="fill:#1f2328">lumière de la pièce</text>
+  <rect x="325" y="348" width="150" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="325" y="348" width="60" height="14" rx="3" fill="#ffbf23" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="400" y="383" text-anchor="middle">40 %</text>
+  <rect x="608" y="288" width="84" height="22" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M639 288 A11 11 0 0 1 661 288 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M626 236 L610 286 H690 L674 236 Z" fill="#ffbf23" opacity="0.55"/>
+  <path d="M641 208 H659 L676 236 H624 Z" fill="#1f2328"/>
+  <path d="M639 288 A11 11 0 0 1 661 288 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="650" y="334" text-anchor="middle" style="fill:#1f2328">lampe tout près</text>
+  <rect x="575" y="348" width="150" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="575" y="348" width="142.5" height="14" rx="3" fill="#ffbf23" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="650" y="383" text-anchor="middle">95 %</text>
+  <text class="detail" x="400" y="412" text-anchor="middle">valeurs données en exemple</text>
+</svg>

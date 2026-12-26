@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le premier bouton touché devient celui de gauche</title>
+  <desc id="desc">En haut, la carte STeaMi et deux boutons carrés sont reliés par un même câble. En bas, trois étapes. Un : la carte demande le bouton de gauche, un appui sur un des deux boutons lui donne le nom gauche. Deux : la carte demande le bouton de droite, le premier bouton est déjà pris, un appui sur l'autre lui donne le nom droite. Trois : chaque appui affiche le nom du bouton touché.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le premier bouton touché devient celui de gauche</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <rect x="385" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="391" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">carré</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <rect x="509" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="515" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">carré</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <text class="nom" x="144" y="222" text-anchor="middle">1. Quel est le gauche ?</text>
+  <rect x="70" y="302" width="48" height="48" rx="9" fill="#ffffff" stroke="#0969da" stroke-width="3"/>
+  <rect x="80" y="312" width="28" height="28" rx="6" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M94 268 V298" marker-end="url(#fl)"/>
+  <text class="detail" x="94" y="262" text-anchor="middle" style="fill:#1f2328">appui</text>
+  <rect x="170" y="302" width="48" height="48" rx="9" fill="#ffffff" stroke="#8c959f" stroke-width="3"/>
+  <rect x="180" y="312" width="28" height="28" rx="6" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
+  <text class="nom" x="94" y="372" text-anchor="middle" style="fill:#0969da">gauche</text>
+  <text class="detail" x="194" y="372" text-anchor="middle">libre</text>
+  <line class="sep" x1="272" y1="206" x2="272" y2="396"/>
+  <text class="nom" x="400" y="222" text-anchor="middle">2. Quel est le droit ?</text>
+  <rect x="326" y="302" width="48" height="48" rx="9" fill="#ffffff" stroke="#0969da" stroke-width="3"/>
+  <rect x="336" y="312" width="28" height="28" rx="6" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
+  <rect x="426" y="302" width="48" height="48" rx="9" fill="#ffffff" stroke="#bc4c00" stroke-width="3"/>
+  <rect x="436" y="312" width="28" height="28" rx="6" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M450 268 V298" marker-end="url(#fl)"/>
+  <text class="detail" x="450" y="262" text-anchor="middle" style="fill:#1f2328">appui</text>
+  <text class="nom" x="350" y="372" text-anchor="middle" style="fill:#0969da">gauche</text>
+  <text class="nom" x="450" y="372" text-anchor="middle" style="fill:#bc4c00">droite</text>
+  <text class="detail" x="350" y="390" text-anchor="middle">déjà pris</text>
+  <line class="sep" x1="528" y1="206" x2="528" y2="396"/>
+  <text class="nom" x="656" y="222" text-anchor="middle">3. Chacun a son nom</text>
+  <rect x="582" y="302" width="48" height="48" rx="9" fill="#ffffff" stroke="#0969da" stroke-width="3"/>
+  <rect x="592" y="312" width="28" height="28" rx="6" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M606 268 V298" marker-end="url(#fl)"/>
+  <text class="detail" x="606" y="262" text-anchor="middle" style="fill:#1f2328">appui</text>
+  <rect x="682" y="302" width="48" height="48" rx="9" fill="#ffffff" stroke="#bc4c00" stroke-width="3"/>
+  <rect x="692" y="312" width="28" height="28" rx="6" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M706 268 V298" marker-end="url(#fl)"/>
+  <text class="detail" x="706" y="262" text-anchor="middle" style="fill:#1f2328">appui</text>
+  <text class="nom" x="606" y="372" text-anchor="middle" style="fill:#0969da">gauche</text>
+  <text class="nom" x="706" y="372" text-anchor="middle" style="fill:#bc4c00">droite</text>
+</svg>

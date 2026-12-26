@@ -29,6 +29,16 @@ Ce programme règle le bleu de l'[anneau de LED](./anneau.md) avec le curseur : 
 
 **Dossier** : <LienSample id="communication/jacdac-curseur" />.
 
+## Essayer
+
+[![La carte, le curseur et l'anneau de LED sont sur un même câble. Curseur à 0 % : anneau éteint. À 50 % : bleu sombre. À 100 % : bleu vif. Curseur débranché : anneau éteint](/img/diagrams/module-curseur.svg)](pathname:///img/diagrams/module-curseur.svg)
+
+1. Brancher le curseur et l'anneau de LED sur le connecteur Jacdac de la carte, dans n'importe quel ordre, puis lancer le programme.
+2. Pousser le curseur jusqu'au bout où l'anneau s'éteint : la position vaut 0 %.
+3. Glisser lentement vers l'autre bout. Le bleu apparaît, puis devient de plus en plus vif, sur toutes les LED à la fois.
+4. Faire des allers-retours rapides : l'anneau suit le doigt.
+5. Laisser l'anneau allumé et débrancher le curseur seul. L'anneau s'éteint au bout d'environ 2 secondes. Rebrancher le curseur : le bleu revient.
+
 ## Comment ça marche
 
 `position()` renvoie la position en pourcentage, que `* 255 / 100` convertit en composante bleue. Le programme vérifie d'abord `is_connected()` : sans le curseur, il éteint l'anneau au lieu de le laisser sur sa dernière couleur. La boucle tourne toutes les 50 ms, assez vite pour que l'anneau suive le doigt.

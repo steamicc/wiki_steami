@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" width="800" height="424"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus l'objet est loin, plus l'écho tarde</title>
+  <desc id="desc">La carte STeaMi et le capteur de distance sont reliés par un câble. En bas, trois lignes : à gauche le capteur, devant lui un livre de plus en plus loin, à 20, 50 puis 100 centimètres. Une flèche bleue montre le son qui part vers le livre, une flèche orange l'écho qui revient au capteur. À droite, la distance affichée : environ 20, 50 et 100 cm.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="423" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus l'objet est loin, plus l'écho tarde</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="450" cy="86" r="8" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><path d="M463 79.5 q5.33333 6.5 0 13" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M469 76.5 q7.33333 9.5 0 19" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M475 73.5 q9.33333 12.5 0 25" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de distance</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <defs><marker id="fb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0969da"/></marker><marker id="fo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#bc4c00"/></marker></defs>
+  <text class="detail" x="690" y="214" text-anchor="middle">distance affichée</text>
+  <rect x="44" y="228" width="34" height="44" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="78" y="231" width="14" height="16" rx="2" fill="#1f2328"/>
+  <rect x="78" y="253" width="14" height="16" rx="2" fill="#1f2328"/>
+  <path d="M98 239 H170" stroke="#0969da" stroke-width="2.5" marker-end="url(#fb)"/>
+  <path d="M170 261 H98" stroke="#bc4c00" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#fo)"/>
+  <rect x="176" y="227" width="14" height="46" rx="2" fill="#54aeff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="690" y="255" text-anchor="middle">environ 20 cm</text>
+  <rect x="44" y="290" width="34" height="44" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="78" y="293" width="14" height="16" rx="2" fill="#1f2328"/>
+  <rect x="78" y="315" width="14" height="16" rx="2" fill="#1f2328"/>
+  <path d="M98 301 H296" stroke="#0969da" stroke-width="2.5" marker-end="url(#fb)"/>
+  <path d="M296 323 H98" stroke="#bc4c00" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#fo)"/>
+  <rect x="302" y="289" width="14" height="46" rx="2" fill="#54aeff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="690" y="317" text-anchor="middle">environ 50 cm</text>
+  <rect x="44" y="352" width="34" height="44" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="78" y="355" width="14" height="16" rx="2" fill="#1f2328"/>
+  <rect x="78" y="377" width="14" height="16" rx="2" fill="#1f2328"/>
+  <path d="M98 363 H506" stroke="#0969da" stroke-width="2.5" marker-end="url(#fb)"/>
+  <path d="M506 385 H98" stroke="#bc4c00" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#fo)"/>
+  <rect x="512" y="351" width="14" height="46" rx="2" fill="#54aeff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="690" y="379" text-anchor="middle">environ 100 cm</text>
+  <text class="detail" x="302" y="358" text-anchor="middle" style="fill:#0969da">le son part</text>
+  <text class="detail" x="302" y="402" text-anchor="middle" style="fill:#bc4c00">l'écho revient</text>
+</svg>

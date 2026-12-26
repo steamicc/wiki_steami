@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le souffle est humide, la main est chaude</title>
+  <desc id="desc">La carte STeaMi et le capteur de température et d'humidité sont reliés par un câble. En bas, trois situations, avec des valeurs données en exemple. Module posé sur la table : 21 °C et 45 %. Souffle sur le module : 22 °C et 75 %, c'est surtout l'humidité qui monte. Module au creux de la main : 26 °C et 50 %, c'est surtout la température qui monte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le souffle est humide, la main est chaude</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="458" y="69" width="8" height="24" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="462" cy="95" r="7" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/><path d="M462 92 V79" fill="none" stroke="#cf222e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">température</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">et humidité</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <defs><marker id="fb" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="90"><path d="M0 0 L8 4 L0 8 Z" fill="#0969da"/></marker></defs>
+  <path d="M70 278 H230" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="118" y="252" width="64" height="24" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="142" y="244" width="16" height="9" rx="2" fill="#1f2328"/>
+  <text class="detail" x="150" y="312" text-anchor="middle" style="fill:#1f2328">posé sur la table</text>
+  <text class="nom" x="105" y="346" text-anchor="middle" style="fill:#cf222e">21 °C</text>
+  <text class="nom" x="195" y="346" text-anchor="middle" style="fill:#0969da">45 %</text>
+  <text class="detail" x="105" y="366" text-anchor="middle">température</text>
+  <text class="detail" x="195" y="366" text-anchor="middle">humidité</text>
+  <path d="M320 278 H480" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="368" y="252" width="64" height="24" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="392" y="244" width="16" height="9" rx="2" fill="#1f2328"/>
+  <path class="fleche" d="M374 204 q8 7 0 14 q-8 7 0 14" marker-end="url(#fb)" style="stroke:#0969da"/>
+  <path class="fleche" d="M400 204 q8 7 0 14 q-8 7 0 14" marker-end="url(#fb)" style="stroke:#0969da"/>
+  <path class="fleche" d="M426 204 q8 7 0 14 q-8 7 0 14" marker-end="url(#fb)" style="stroke:#0969da"/>
+  <text class="detail" x="400" y="312" text-anchor="middle" style="fill:#1f2328">souffler dessus</text>
+  <text class="nom" x="355" y="346" text-anchor="middle" style="fill:#cf222e">22 °C</text>
+  <text class="nom" x="445" y="346" text-anchor="middle" style="fill:#0969da">75 %</text>
+  <text class="detail" x="355" y="366" text-anchor="middle">température</text>
+  <text class="detail" x="445" y="366" text-anchor="middle" style="fill:#0969da">humidité</text>
+  <text class="detail" x="445" y="384" text-anchor="middle" style="fill:#0969da">monte</text>
+  <rect x="618" y="240" width="64" height="24" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="642" y="232" width="16" height="9" rx="2" fill="#1f2328"/>
+  <path d="M576 240 Q590 238 606 256 Q614 265 630 265 H670 Q688 265 698 246 Q706 232 716 240 Q716 262 694 282 Q686 288 670 288 H626 Q604 288 576 268 Z" fill="#f2c9a1" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="detail" x="650" y="312" text-anchor="middle" style="fill:#1f2328">au creux de la main</text>
+  <text class="nom" x="605" y="346" text-anchor="middle" style="fill:#cf222e">26 °C</text>
+  <text class="nom" x="695" y="346" text-anchor="middle" style="fill:#0969da">50 %</text>
+  <text class="detail" x="605" y="366" text-anchor="middle" style="fill:#cf222e">température</text>
+  <text class="detail" x="695" y="366" text-anchor="middle">humidité</text>
+  <text class="detail" x="605" y="384" text-anchor="middle" style="fill:#cf222e">monte</text>
+  <text class="detail" x="400" y="408" text-anchor="middle">valeurs données en exemple</text>
+</svg>

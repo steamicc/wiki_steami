@@ -41,6 +41,16 @@ Ce programme ferme le contact une seconde sur deux, dix fois. Le relais fait un 
 
 **Dossier** : <LienSample id="communication/jacdac-relais" />.
 
+## Essayer
+
+[![La carte, le relais et le module Power sont sur un même câble. Un fil de la lampe passe par le relais, l'autre va directement à la pile. Contact ouvert : la lampe est éteinte. Contact fermé : la lampe est allumée](/img/diagrams/module-relais.svg)](pathname:///img/diagrams/module-relais.svg)
+
+1. Brancher le relais et le module Power sur le connecteur Jacdac de la carte, et le chargeur sur le module Power. Laisser le bornier vert vide, puis lancer le programme.
+2. Écouter : un clic quand le contact se ferme, un autre une seconde plus tard quand il s'ouvre. À chaque clic, la console affiche l'état du contact. Après dix fermetures, le contact reste ouvert.
+3. Prendre une petite lampe et sa pile, de 5 V et 1 A au plus : par exemple une lampe de 3 V et deux piles de 1,5 V. Sans brancher la pile, relier un fil de la lampe à une vis du bornier vert, et l'autre vis à une borne de la pile. L'autre fil de la lampe va directement à l'autre borne.
+4. Brancher la pile. La lampe reste éteinte : le contact est ouvert.
+5. Relancer le programme. La lampe s'allume une seconde, s'éteint une seconde, dix fois. Le courant de la lampe vient de sa pile, pas de la carte.
+
 ## Comment ça marche
 
 `on()` ferme le contact et `off()` l'ouvre. `is_on()` lit l'état dans le module lui-même. Le bloc `finally` ouvre le contact à la fin, même si le programme est arrêté au milieu.

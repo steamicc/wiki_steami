@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" width="800" height="452"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le chargeur donne le courant aux modules</title>
+  <desc id="desc">La carte STeaMi et le module Power sont reliés par un câble Jacdac. En bas, le trajet du courant : le chargeur est sur une prise, son câble va au port USB-C du module Power, et le module Power alimente la chaîne, par exemple un servomoteur, un relais et un ruban de LED. Dessous, deux états. Module Power branché sur la chaîne : il alimente la chaîne. Câble Jacdac débranché : le module est absent.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="451" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le chargeur donne le courant aux modules</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M466 69 L452 89 H462 L458 103 L472 82 H462 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <rect class="gris" x="60" y="232" width="130" height="60" rx="8"/>
+  <text class="nom" x="125" y="259" text-anchor="middle">chargeur</text>
+  <text class="detail" x="125" y="279" text-anchor="middle">sur une prise</text>
+  <path d="M190 262 H306" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <text class="detail" x="246" y="250" text-anchor="middle">câble USB-C</text>
+  <rect class="gris" x="318" y="224" width="130" height="76" rx="8"/>
+  <rect x="304" y="251" width="24" height="22" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M392 233 L378 253 H388 L384 267 L398 246 H388 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="388" y="288" text-anchor="middle">module Power</text>
+  <path d="M448 262 H532" stroke="#ffbf23" stroke-width="8"/>
+  <path d="M530 251 L548 262 L530 273 Z" fill="#ffbf23"/>
+  <text class="detail" x="498" y="248" text-anchor="middle">courant</text>
+  <rect class="gris" x="556" y="224" width="190" height="76" rx="8"/>
+  <rect x="573" y="247" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><circle cx="583" cy="247" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M583 247 L600 237" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M631 257 H639 L660 243 M663 257 H671" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="639" cy="257" r="2.5" fill="#1f2328"/><circle cx="663" cy="257" r="2.5" fill="#1f2328"/>
+  <rect x="690" y="245" width="44" height="14" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="693" y="248" width="7" height="8" rx="1" fill="#cf222e" stroke="none" stroke-width="1.5"/><rect x="703" y="248" width="7" height="8" rx="1" fill="#ffbf23" stroke="none" stroke-width="1.5"/><rect x="713" y="248" width="7" height="8" rx="1" fill="#1a7f37" stroke="none" stroke-width="1.5"/><rect x="723" y="248" width="7" height="8" rx="1" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="651" y="288" text-anchor="middle">servo, relais, ruban</text>
+  <line class="sep" x1="24" y1="324" x2="776" y2="324"/>
+  <text class="detail" x="215" y="350" text-anchor="middle">module Power branché sur la chaîne</text>
+  <rect x="60" y="364" width="310" height="56" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3"/>
+  <text class="nom" x="215" y="397" text-anchor="middle" style="fill:#1a7f37">Il alimente la chaîne</text>
+  <text class="detail" x="591" y="350" text-anchor="middle">câble Jacdac débranché</text>
+  <rect x="436" y="364" width="310" height="56" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="3"/>
+  <text class="nom" x="591" y="397" text-anchor="middle">Module absent</text>
+</svg>

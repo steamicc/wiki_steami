@@ -25,6 +25,15 @@ Ce croquis fait vibrer le module quatre fois, de plus en plus fort.
 
 <EssayerExemple id="JACDAC/Haptic" />
 
+## Essayer
+
+[![La carte et le vibreur sont reliés par un câble. Une vibration de 0,4 seconde commence chaque seconde, suivie d'un silence. La force passe de 40 % à 60 %, 80 %, puis 100 %](/img/diagrams/module-vibreur.svg)](pathname:///img/diagrams/module-vibreur.svg)
+
+1. Brancher le vibreur sur le connecteur Jacdac de la carte et le tenir entre deux doigts.
+2. Lancer le croquis. Le module vibre quatre fois, une fois par seconde, et chaque vibration est plus forte que la précédente. La force s'affiche dans le moniteur série au même moment : 40, 60, 80, puis 100 %.
+3. Après la quatrième vibration, le module reste immobile : le croquis est fini. Le relancer pour recommencer.
+4. Relancer en fermant les yeux et compter les vibrations. Reconnaître la plus faible et la plus forte, seulement au toucher.
+
 ## Comment ça marche
 
 `vibrate(400, percent)` demande une vibration de 400 ms et rend la main tout de suite : le croquis continue pendant que le module vibre. Le `delay()` d'une seconde laisse donc un silence entre deux vibrations. `vibrate(0)` arrête une vibration en cours.

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" width="800" height="432"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un point bleu court le long du ruban</title>
+  <desc id="desc">La carte STeaMi, le module RGB Strip et le module Power sont sur un même câble. Le ruban de LED est sur le module RGB Strip, le chargeur sur le module Power. En bas, le même ruban de dix LED à quatre moments. Au départ, seule la première LED est bleue. Un pas plus tard, la première est éteinte et la deuxième est bleue. Au bout du ruban, seule la dixième est bleue. À la fin, tout est éteint.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="431" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Un point bleu court le long du ruban</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <rect x="378" y="79" width="44" height="14" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="381" y="82" width="7" height="8" rx="1" fill="#cf222e" stroke="none" stroke-width="1.5"/><rect x="391" y="82" width="7" height="8" rx="1" fill="#ffbf23" stroke="none" stroke-width="1.5"/><rect x="401" y="82" width="7" height="8" rx="1" fill="#1a7f37" stroke="none" stroke-width="1.5"/><rect x="411" y="82" width="7" height="8" rx="1" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">RGB Strip</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">ruban de LED</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <path d="M528 69 L514 89 H524 L520 103 L534 82 H524 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <text class="nom" x="270" y="233" text-anchor="end">Départ</text>
+  <text class="detail" x="270" y="250" text-anchor="end">la première LED</text>
+  <rect x="300" y="221" width="440" height="30" rx="5" fill="#1f2328"/>
+  <circle cx="322" cy="236" r="9" fill="#4c8dff"/>
+  <circle cx="366" cy="236" r="9" fill="#57606a"/>
+  <circle cx="410" cy="236" r="9" fill="#57606a"/>
+  <circle cx="454" cy="236" r="9" fill="#57606a"/>
+  <circle cx="498" cy="236" r="9" fill="#57606a"/>
+  <circle cx="542" cy="236" r="9" fill="#57606a"/>
+  <circle cx="586" cy="236" r="9" fill="#57606a"/>
+  <circle cx="630" cy="236" r="9" fill="#57606a"/>
+  <circle cx="674" cy="236" r="9" fill="#57606a"/>
+  <circle cx="718" cy="236" r="9" fill="#57606a"/>
+  <text class="nom" x="270" y="283" text-anchor="end">Un pas plus tard</text>
+  <text class="detail" x="270" y="300" text-anchor="end">la suivante</text>
+  <rect x="300" y="271" width="440" height="30" rx="5" fill="#1f2328"/>
+  <circle cx="322" cy="286" r="9" fill="#57606a"/>
+  <circle cx="366" cy="286" r="9" fill="#4c8dff"/>
+  <circle cx="410" cy="286" r="9" fill="#57606a"/>
+  <circle cx="454" cy="286" r="9" fill="#57606a"/>
+  <circle cx="498" cy="286" r="9" fill="#57606a"/>
+  <circle cx="542" cy="286" r="9" fill="#57606a"/>
+  <circle cx="586" cy="286" r="9" fill="#57606a"/>
+  <circle cx="630" cy="286" r="9" fill="#57606a"/>
+  <circle cx="674" cy="286" r="9" fill="#57606a"/>
+  <circle cx="718" cy="286" r="9" fill="#57606a"/>
+  <text class="nom" x="270" y="333" text-anchor="end">Au bout</text>
+  <text class="detail" x="270" y="350" text-anchor="end">la dernière LED</text>
+  <rect x="300" y="321" width="440" height="30" rx="5" fill="#1f2328"/>
+  <circle cx="322" cy="336" r="9" fill="#57606a"/>
+  <circle cx="366" cy="336" r="9" fill="#57606a"/>
+  <circle cx="410" cy="336" r="9" fill="#57606a"/>
+  <circle cx="454" cy="336" r="9" fill="#57606a"/>
+  <circle cx="498" cy="336" r="9" fill="#57606a"/>
+  <circle cx="542" cy="336" r="9" fill="#57606a"/>
+  <circle cx="586" cy="336" r="9" fill="#57606a"/>
+  <circle cx="630" cy="336" r="9" fill="#57606a"/>
+  <circle cx="674" cy="336" r="9" fill="#57606a"/>
+  <circle cx="718" cy="336" r="9" fill="#4c8dff"/>
+  <text class="nom" x="270" y="383" text-anchor="end">À la fin</text>
+  <text class="detail" x="270" y="400" text-anchor="end">tout est éteint</text>
+  <rect x="300" y="371" width="440" height="30" rx="5" fill="#1f2328"/>
+  <circle cx="322" cy="386" r="9" fill="#57606a"/>
+  <circle cx="366" cy="386" r="9" fill="#57606a"/>
+  <circle cx="410" cy="386" r="9" fill="#57606a"/>
+  <circle cx="454" cy="386" r="9" fill="#57606a"/>
+  <circle cx="498" cy="386" r="9" fill="#57606a"/>
+  <circle cx="542" cy="386" r="9" fill="#57606a"/>
+  <circle cx="586" cy="386" r="9" fill="#57606a"/>
+  <circle cx="630" cy="386" r="9" fill="#57606a"/>
+  <circle cx="674" cy="386" r="9" fill="#57606a"/>
+  <circle cx="718" cy="386" r="9" fill="#57606a"/>
+</svg>

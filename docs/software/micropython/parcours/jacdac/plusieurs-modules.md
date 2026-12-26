@@ -36,6 +36,16 @@ Un objet garde son module tant que celui-ci répond.
 
 `choose()` attend aussi longtemps qu'il faut. Tant qu'aucun module libre de son type n'est branché, il le rappelle toutes les 5 secondes avec le message `J04`. Avec `choose(texte, timeout_ms=10000)`, il abandonne après 10 secondes, et l'objet se comporte alors comme un [module absent](./index.md#module-absent).
 
+## Essayer
+
+[![La carte et deux boutons carrés sont sur un même câble. Un : la carte demande le bouton de gauche, le bouton touché prend ce nom. Deux : elle demande celui de droite, l'autre bouton prend ce nom. Trois : chaque appui affiche le nom du bouton touché](/img/diagrams/module-plusieurs-modules.svg)](pathname:///img/diagrams/module-plusieurs-modules.svg)
+
+1. Brancher les deux boutons carrés sur le connecteur Jacdac de la carte et les poser côte à côte. Ouvrir la console, puis lancer le programme. Un message demande d'appuyer sur le bouton de gauche.
+2. Appuyer sur le bouton posé à gauche. La carte sait maintenant lequel c'est, et un second message demande le bouton de droite.
+3. Appuyer sur le bouton posé à droite. Les deux boutons ont leur nom.
+4. Appuyer sur l'un, puis sur l'autre, dans l'ordre de son choix : chaque appui affiche le nom du bouton touché.
+5. Relancer le programme et répondre à l'envers : toucher d'abord le bouton posé à droite. Les noms sont échangés, sans changer un seul câble. C'est l'ordre des appuis qui décide.
+
 ## Méthodes
 
 | Méthode                                 | Rôle                                                                |
