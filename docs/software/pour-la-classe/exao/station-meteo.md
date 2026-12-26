@@ -86,9 +86,9 @@ Faire cet essai sur une table, avant l'installation :
 3. Afficher l'humidité et souffler doucement vers l'Env Sensor : le nombre monte, car l'haleine contient beaucoup de vapeur d'eau.
 4. Avec l'anémomètre, afficher le vent et faire tourner les coupelles à la main. La vitesse se met à jour toutes les 10 secondes.
 
-{/*
-EN ATTENTE : vidéo station-meteo-video.webm (balise et légende dans conception-exao/illustrations/sortie/station-meteo-scene.md)
-*/}
+<video src="/img/software/exao/station-meteo-video.webm" poster="/img/software/exao/station-meteo-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : l'écran passe de la température à la pression, puis le bouton A démarre le relevé. En accéléré, la pression baisse de 1006,7 à 987,2 hPa ; il pleut pendant la baisse et l'anémomètre tourne plus vite. Puis la pression remonte, et une averse tombe quand même le mercredi"></video>
+
+_Le vrai programme, avec trois jours de météo simulés. Le relevé est très accéléré._
 
 Ce qu'on doit voir : le titre « Météo », une température proche de celle de la salle, une pression voisine de 1000 hPa en plaine, et `--` pour chaque module absent. Rien ne s'enregistre avant l'appui sur le **bouton A**.
 

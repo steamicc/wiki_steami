@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 458" width="850" height="458"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Moins on attend, moins on sait ce qu'on a versé</title>
+  <desc id="desc">Trois relevés simulés du même pot pendant 75 minutes. Avec 10 minutes d'attente, cinq doses et une humidité finale de 44 %. Avec 3 minutes, six doses et 49 %. Avec 30 secondes, le programme s'arrête après trois doses et demande de vérifier l'eau ; l'humidité monte pourtant ensuite à 31 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="849" height="457" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Moins on attend, moins on sait ce qu'on a versé</text>
+  <rect x="686" y="20" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="761" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <line x1="70.0" y1="400.0" x2="630.0" y2="400.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="404.0" text-anchor="end">0</text>
+  <line x1="70.0" y1="350.0" x2="630.0" y2="350.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="354.0" text-anchor="end">10</text>
+  <line x1="70.0" y1="300.0" x2="630.0" y2="300.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="304.0" text-anchor="end">20</text>
+  <line x1="70.0" y1="250.0" x2="630.0" y2="250.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="254.0" text-anchor="end">30</text>
+  <line x1="70.0" y1="200.0" x2="630.0" y2="200.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="204.0" text-anchor="end">40</text>
+  <line x1="70.0" y1="150.0" x2="630.0" y2="150.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="154.0" text-anchor="end">50</text>
+  <line x1="70.0" y1="100.0" x2="630.0" y2="100.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="104.0" text-anchor="end">60</text>
+  <line x1="70.0" y1="100.0" x2="70.0" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="70.0" y1="400.0" x2="70.0" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="70.0" y="420" text-anchor="middle">0</text>
+  <line x1="144.7" y1="100.0" x2="144.7" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="144.7" y1="400.0" x2="144.7" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="144.66666666666669" y="420" text-anchor="middle">10</text>
+  <line x1="219.3" y1="100.0" x2="219.3" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="219.3" y1="400.0" x2="219.3" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="219.33333333333334" y="420" text-anchor="middle">20</text>
+  <line x1="294.0" y1="100.0" x2="294.0" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="294.0" y1="400.0" x2="294.0" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="294.0" y="420" text-anchor="middle">30</text>
+  <line x1="368.7" y1="100.0" x2="368.7" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="368.7" y1="400.0" x2="368.7" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="368.6666666666667" y="420" text-anchor="middle">40</text>
+  <line x1="443.3" y1="100.0" x2="443.3" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="443.3" y1="400.0" x2="443.3" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="443.3333333333333" y="420" text-anchor="middle">50</text>
+  <line x1="518.0" y1="100.0" x2="518.0" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="518.0" y1="400.0" x2="518.0" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="518.0" y="420" text-anchor="middle">60</text>
+  <line x1="592.7" y1="100.0" x2="592.7" y2="400.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="592.7" y1="400.0" x2="592.7" y2="405.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="592.6666666666666" y="420" text-anchor="middle">70</text>
+  <line x1="70.0" y1="100.0" x2="70.0" y2="400.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70.0" y1="400.0" x2="630.0" y2="400.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="630" y="442" text-anchor="end">temps (min)</text>
+  <text class="nom" x="36" y="86" text-anchor="start">humidité du sol (%)</text>
+  <line x1="70.0" y1="200.0" x2="630.0" y2="200.0" stroke="#0969da" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="nom" x="74" y="192.0" text-anchor="start" style="fill:#0969da">seuil haut</text>
+  <polyline points="70.0,341.0 71.0,337.0 71.4,340.0 77.6,341.5 85.1,335.5 92.6,328.5 94.9,327.5 95.3,325.0 100.0,322.5 107.5,318.0 114.9,308.0 118.8,303.5 119.2,305.5 122.4,301.0 129.9,292.0 137.3,282.0 142.8,274.0 143.2,273.5 144.8,278.5 152.3,268.5 159.7,254.0 166.8,245.0 167.2,247.5 167.2,244.5 174.7,239.5 182.1,231.5 189.6,217.0 190.7,212.5 191.1,215.0 197.1,212.0 204.5,199.0 212.0,191.0 219.5,178.5 226.9,176.5 234.3,166.0 241.7,168.5 249.3,163.0 256.8,157.0 264.3,161.5 271.6,156.5 279.3,153.5 286.8,154.5 294.1,154.5 301.7,156.5 308.9,156.5 316.4,153.5 323.9,153.5 331.3,152.5 338.9,153.5 346.4,150.0 353.9,157.0 361.3,153.0 368.8,157.0 376.3,149.5 383.7,154.0 391.2,152.0 398.5,151.5 406.0,156.5 413.5,155.5 420.9,153.5 428.4,152.5 435.9,152.0 443.3,152.0 450.8,156.5 458.3,157.0 465.9,156.5 473.3,157.5 480.8,153.5 488.3,152.5 495.7,158.0 503.2,156.0 510.7,154.5 518.1,155.5 525.6,155.0 533.1,154.0 540.4,153.5 547.9,159.5 555.3,157.0 562.8,158.0 570.3,152.0 577.7,153.0 585.2,154.0 592.8,157.0 600.3,157.0 607.7,160.0 615.2,156.0 622.7,156.0" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="638" y="144.0" text-anchor="start" style="fill:#cf222e">attente de 3 min</text>
+  <text class="detail" x="638" y="162.0" text-anchor="start">6 doses</text>
+  <polyline points="70.0,341.0 71.0,337.0 71.4,340.0 77.7,341.5 84.9,332.0 92.5,325.5 100.0,324.0 107.3,320.5 114.8,317.5 122.4,316.5 129.9,318.5 137.2,315.5 144.7,316.5 147.2,311.5 147.5,310.5 152.1,308.0 159.7,308.5 167.2,299.0 174.5,292.5 182.0,295.0 189.6,292.0 197.1,284.0 204.4,287.5 211.9,285.0 219.5,286.5 223.4,284.0 223.8,284.5 226.9,281.5 234.3,276.0 241.7,266.5 249.3,264.5 256.8,260.5 264.1,258.0 271.6,252.5 279.2,253.0 286.7,250.5 294.0,247.5 299.7,253.0 300.1,249.0 301.5,244.5 308.9,245.5 316.5,239.0 324.0,233.0 331.3,224.0 338.8,219.0 346.4,220.5 353.9,218.5 361.2,208.5 368.7,209.0 376.0,212.5 376.4,215.0 376.4,211.5 383.7,210.0 391.1,207.0 398.5,202.5 406.1,192.0 413.6,192.5 420.9,191.0 428.4,185.5 436.0,184.5 443.5,185.5 450.8,176.5 458.3,180.5 465.9,183.5 473.3,179.5 480.7,179.0 488.1,177.0 495.7,182.0 503.1,180.0 510.5,178.5 518.1,177.5 525.6,180.5 532.9,179.5 540.4,179.5 548.0,181.0 555.5,176.5 562.8,179.5 570.3,178.0 577.9,180.0 585.3,178.0 592.7,181.0 600.1,179.0 607.7,179.0 615.2,178.0 622.5,180.0" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="638" y="180.9" text-anchor="start" style="fill:#1a7f37">attente de 10 min</text>
+  <text class="detail" x="638" y="198.9" text-anchor="start">5 doses</text>
+  <polyline points="70.0,341.0 71.0,337.0 71.4,340.0 76.3,341.5 76.7,341.0 77.6,341.5 81.7,337.5 82.1,338.5 85.1,332.5 92.5,314.0 100.0,299.0 107.5,285.5 114.9,277.0 122.4,270.5 129.9,263.5 137.3,259.5 144.8,255.0 152.3,255.0 159.7,249.5 167.1,247.0 174.5,248.0 182.0,245.5 189.5,249.0 196.9,243.5 204.4,239.0 211.9,245.0 219.3,246.5 226.8,242.0 234.3,241.0 241.7,240.5 249.2,243.5 256.7,242.5 264.1,240.5 271.6,241.5 279.1,244.5 286.7,239.5 294.1,244.0 301.6,241.5 309.1,242.5 316.5,245.5 324.0,241.0 331.5,244.5 338.9,243.0 346.4,240.0 353.9,245.0 361.2,242.0 368.7,247.5 376.1,247.0 383.6,241.5 391.1,240.5 398.5,244.5 406.0,244.0 413.5,244.5 420.9,243.0 428.4,243.0 435.9,245.5 443.3,244.0 450.8,247.0 458.3,245.0 465.9,240.0 473.3,242.0 480.8,244.0 488.3,242.5 495.7,244.5 503.2,243.0 510.5,241.5 518.0,242.0 525.5,243.5 532.9,242.5 540.4,241.0 547.9,246.5 555.3,245.0 562.8,244.5 570.3,241.5 577.7,242.0 585.3,244.0 592.8,243.5 600.3,243.5 607.7,242.5 615.3,244.5 622.5,243.5" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="638" y="245.4" text-anchor="start" style="fill:#bc4c00">attente de 30 s</text>
+  <text class="detail" x="638" y="263.4" text-anchor="start">3 doses, puis « Vérifier l'eau »</text>
+</svg>

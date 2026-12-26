@@ -72,9 +72,9 @@ Cinq minutes, sans eau, pour voir le module réagir et reconnaître les deux pla
 3. Boîte ouverte, poser les doigts sur le module de dedans : le grand nombre doit monter. Si c'est « Dehors » qui monte, appuyer brièvement sur le **bouton B** pour échanger les deux places. Refaire cette vérification à chaque démarrage de la carte.
 4. Appuyer sur le **bouton A**. Le titre devient « Série 1 » et la durée défile. Avec deux modules, l'écran affiche aussi l'écart. Un nouvel appui sur **A** arrête la série.
 
-{/*
-EN ATTENTE : vidéo isolation-maquette-video.webm (balise et légende dans conception-exao/illustrations/sortie/isolation-maquette-scene.md)
-*/}
+<video src="/img/software/exao/isolation-maquette-video.webm" poster="/img/software/exao/isolation-maquette-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo : une bouteille d'eau tiède est posée dans une boîte entourée d'isolant. Un appui sur A démarre la série 4. L'écran affiche la température de dedans, l'écart avec dehors et la durée. Sous la boîte, la courbe monte de 20 à 31 °C, puis plafonne. À 30 minutes, l'écart est de 10,5 °C"></video>
+
+_Le vrai programme, avec une boîte simulée entourée de 2 cm de polystyrène. Les 30 minutes sont accélérées 160 fois._
 
 ## L'expérience
 
@@ -147,7 +147,7 @@ serie;temps_s;dedans_c;dehors_c
 
 **Lire les courbes.** Les deux montent ensemble, puis se séparent. À 5 minutes, il serait bien trop tôt pour conclure. Ensuite, elles deviennent presque plates : l'air reçoit de l'eau à peu près autant de chaleur qu'il en perd vers la pièce.
 
-**Calculer les écarts** à 30 minutes. Sans isolant : 26,9 − 20,2 = 6,7 °C. Avec 2 cm de polystyrène : 31,0 − 20,4 = 10,6 °C. Même calcul pour les autres séries :
+**Calculer les écarts** à 30 minutes. Sans isolant : 26,9 − 20,2 = 6,7 °C. Avec 2 cm de polystyrène : 31,0 − 20,4 = 10,6 °C. L'écran peut afficher un dixième de moins, 10,5 °C dans cet exemple : il calcule l'écart avant d'arrondir les températures. Même calcul pour les autres séries :
 
 | Série | Isolant           | Dedans (°C) | Dehors (°C) | Écart (°C) |
 | :---: | ----------------- | :---------: | :---------: | :--------: |

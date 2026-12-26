@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">De l'humidité affichée à l'eau restante</title>
+  <desc id="desc">Graphique simulé, avec une réponse supposée de la sonde : l'eau restante, de 0 à 120 grammes, selon l'humidité affichée, de 0 à 100 %. Les pesées des deux essais dessinent la même courbe en S. Quand la terre est mouillée, de 118 à 96 grammes, l'affichage bouge peu, de 81 à 75 %. Entre 77 et 58 grammes, il passe de 62 à 44 %. À 59 grammes, il vaut environ 45 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="439" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">De l'humidité affichée à l'eau restante</text>
+  <rect x="626" y="20" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="701" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <line x1="80.0" y1="376.0" x2="520.0" y2="376.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="380.0" text-anchor="end">0</text>
+  <line x1="80.0" y1="329.3" x2="520.0" y2="329.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="333.3333333333333" text-anchor="end">20</text>
+  <line x1="80.0" y1="282.7" x2="520.0" y2="282.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="286.6666666666667" text-anchor="end">40</text>
+  <line x1="80.0" y1="236.0" x2="520.0" y2="236.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="240.0" text-anchor="end">60</text>
+  <line x1="80.0" y1="189.3" x2="520.0" y2="189.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="193.33333333333334" text-anchor="end">80</text>
+  <line x1="80.0" y1="142.7" x2="520.0" y2="142.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="146.66666666666666" text-anchor="end">100</text>
+  <line x1="80.0" y1="96.0" x2="520.0" y2="96.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="72" y="100.0" text-anchor="end">120</text>
+  <line x1="80.0" y1="96.0" x2="80.0" y2="376.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="80.0" y1="376.0" x2="80.0" y2="381.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="80.0" y="396" text-anchor="middle">0</text>
+  <line x1="168.0" y1="96.0" x2="168.0" y2="376.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="168.0" y1="376.0" x2="168.0" y2="381.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="168.0" y="396" text-anchor="middle">20</text>
+  <line x1="256.0" y1="96.0" x2="256.0" y2="376.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="256.0" y1="376.0" x2="256.0" y2="381.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="256.0" y="396" text-anchor="middle">40</text>
+  <line x1="344.0" y1="96.0" x2="344.0" y2="376.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="344.0" y1="376.0" x2="344.0" y2="381.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="344.0" y="396" text-anchor="middle">60</text>
+  <line x1="432.0" y1="96.0" x2="432.0" y2="376.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="432.0" y1="376.0" x2="432.0" y2="381.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="432.0" y="396" text-anchor="middle">80</text>
+  <line x1="520.0" y1="96.0" x2="520.0" y2="376.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="520.0" y1="376.0" x2="520.0" y2="381.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="520.0" y="396" text-anchor="middle">100</text>
+  <line x1="80.0" y1="96.0" x2="80.0" y2="376.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="80.0" y1="376.0" x2="520.0" y2="376.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="520" y="418" text-anchor="end">humidité affichée (%)</text>
+  <text class="nom" x="46" y="82" text-anchor="start">eau restante (g)</text>
+  <path d="M80.0 238.3 H278.0 V376.0" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="88.8" y="231.33333333333334" text-anchor="start">59 g</text>
+  <text class="nom" x="285.0" y="367.0" text-anchor="start">45 %</text>
+  <circle cx="437.3" cy="100.7" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="425.4" cy="119.3" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="409.6" cy="152.0" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="388.0" cy="170.7" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="351.0" cy="196.3" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="321.6" cy="215.0" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="272.3" cy="240.7" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="238.8" cy="257.0" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="197.9" cy="278.0" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <circle cx="435.5" cy="100.7" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="410.0" cy="145.0" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="381.4" cy="175.3" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="328.6" cy="210.3" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="281.1" cy="236.0" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="228.7" cy="261.7" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="187.8" cy="285.0" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="160.1" cy="306.0" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="138.5" cy="327.0" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="562.0" cy="120.0" r="5.5" fill="#0969da" stroke="#0969da" stroke-width="2.5"/>
+  <text class="nom" x="576" y="125" text-anchor="start">sans ventilateur</text>
+  <circle cx="562.0" cy="148.0" r="5" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <text class="nom" x="576" y="153" text-anchor="start">avec ventilateur</text>
+  <text class="detail" x="554" y="196" text-anchor="start" style="fill:#1f2328">Chaque point est une pesée.</text>
+  <text class="detail" x="554" y="225" text-anchor="start" style="fill:#1f2328">Ici, terre bien mouillée :</text>
+  <text class="detail" x="554" y="246" text-anchor="start" style="fill:#1f2328">le nombre bouge peu.</text>
+  <text class="detail" x="554" y="275" text-anchor="start" style="fill:#1f2328">Terre plus sèche : il</text>
+  <text class="detail" x="554" y="296" text-anchor="start" style="fill:#1f2328">descend beaucoup plus vite.</text>
+  <text class="detail" x="554" y="325" text-anchor="start" style="fill:#1f2328">Réponse supposée : la vraie</text>
+  <text class="detail" x="554" y="346" text-anchor="start" style="fill:#1f2328">sonde peut faire autrement.</text>
+</svg>

@@ -2,13 +2,13 @@
 title: Expérimenter avec la carte (ExAO)
 sidebar_label: ExAO
 sidebar_position: 2
-description: 'Onze expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
+description: 'Quatorze expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
 ---
 
 import TOCInline from '@theme/TOCInline';
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot SteamCity exao fich meteo periode -->
+<!-- cspell:ignore Jacdac jacdac KittenBot SteamCity exao assechement fich meteo periode -->
 
 export const cartes = [
 {
@@ -70,26 +70,44 @@ lien: '/docs/software/pour-la-classe/exao/ensoleillement',
 {
 titre: "Isolation d'une maison",
 texte: 'Une boîte à chaussures, une bouteille d’eau tiède : quel isolant garde le mieux la chaleur ?',
-// EN ATTENTE : remplacer par /img/software/exao/isolation-maquette-video.webp, et adapter alt
-image: '/img/diagrams/exao-isolation-maquette-idee.svg',
-alt: "Deux boîtes identiques avec une bouteille d'eau tiède : sans isolant, l'air est à 26,9 °C ; avec 2 cm d'isolant, il est à 31,0 °C",
+image: '/img/software/exao/isolation-maquette-video.webp',
+alt: "Une boîte entourée d'isolant contient une bouteille d'eau tiède ; l'écran de la carte affiche la température de dedans",
 lien: '/docs/software/pour-la-classe/exao/isolation-maquette',
 },
 {
 titre: 'Station météo',
 texte: 'Laisser la carte à la fenêtre plusieurs jours, et chercher si la pression annonçait la pluie.',
-// EN ATTENTE : remplacer par /img/software/exao/station-meteo-video.webp, et adapter alt
-image: '/img/diagrams/exao-station-meteo-idee.svg',
-alt: "Deux maisons sous une colonne d'air : beaucoup d'air et du soleil en haute pression, moins d'air et de la pluie en basse pression",
+image: '/img/software/exao/station-meteo-video.webp',
+alt: "L'écran affiche 987,2 hPa sous la pluie, pendant que la courbe de pression atteint son point le plus bas",
 lien: '/docs/software/pour-la-classe/exao/station-meteo',
 },
 {
 titre: 'Panneau orienté',
 texte: 'Un panneau en carton se tourne vers la lampe. Reçoit-il beaucoup plus de lumière qu’un panneau immobile ?',
-// EN ATTENTE : remplacer par /img/software/exao/panneau-oriente-video.webp, et adapter alt
-image: '/img/diagrams/exao-panneau-oriente-idee.svg',
-alt: 'Un panneau vu de dessus : il se tourne vers la lampe et reçoit 60,5 % de lumière ; immobile, il en reçoit 50 %',
+image: '/img/software/exao/panneau-oriente-video.webp',
+alt: "Vu de dessus, un panneau en carton porté par un servo se tourne vers la lampe ; l'écran affiche la lumière reçue",
 lien: '/docs/software/pour-la-classe/exao/panneau-oriente',
+},
+{
+titre: "Assèchement d'un sol",
+texte: "Suivre un pot de terre pendant plusieurs jours : un ventilateur le fait-il sécher beaucoup plus vite ?",
+image: '/img/software/exao/assechement-sol-video.webp',
+alt: "Un ventilateur souffle sur un pot de terre ; la courbe d'humidité descend plus vite que celle de l'essai sans ventilateur, en gris",
+lien: '/docs/software/pour-la-classe/exao/assechement-sol',
+},
+{
+titre: 'Arrosage automatique',
+texte: "Une sonde dans la terre, une petite pompe : arroser une plante sans la noyer, et découvrir pourquoi il faut attendre.",
+image: '/img/software/exao/arrosage-video.webp',
+alt: "Une petite pompe arrose une plante en pot ; la courbe d'humidité monte par paliers, une dose à la fois, jusqu'au seuil haut",
+lien: '/docs/software/pour-la-classe/exao/arrosage',
+},
+{
+titre: 'Lumière et distance',
+texte: "S'éloigner d'une lampe et découvrir que, deux fois plus loin, on reçoit quatre fois moins de lumière.",
+image: '/img/software/exao/inverse-carre-video.webp',
+alt: "Une lampe éclaire le capteur reculé à 80 cm ; sur la courbe, la lumière est environ quatre fois plus faible chaque fois que la distance double",
+lien: '/docs/software/pour-la-classe/exao/inverse-carre',
 },
 ];
 
@@ -107,7 +125,7 @@ La mesure ne reste pas sur l'écran. La carte la range dans un fichier, qui s'ou
 
 [![Cinq étapes : une masse se balance ; la carte affiche 1.421 seconde ; le fichier PENDULE.CSV garde une ligne par essai ; le tableur ouvre ce fichier ; la courbe montre la période selon la longueur du fil](/img/diagrams/exao-accueil-chaine.svg)](pathname:///img/diagrams/exao-accueil-chaine.svg)
 
-Pas besoin de savoir programmer : les onze programmes sont déjà écrits, et un bouton, sur la page de l'activité, les envoie à la carte. Seule la station météo passe par un éditeur en ligne ; sa page montre comment faire.
+Pas besoin de savoir programmer : les quatorze programmes sont déjà écrits, et un bouton, sur la page de l'activité, les envoie à la carte. Seuls la station météo et l'assèchement d'un sol passent par un éditeur en ligne ; leurs pages montrent comment faire.
 
 Sur cette page :
 
@@ -145,7 +163,7 @@ Pour la deuxième séance, [Position et temps](./position-temps.md) se fait auss
 
 ### Avec un module du kit Jacdac A
 
-Un **module Jacdac** est un petit appareil, le plus souvent un capteur, qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent de deux kits de KittenBot. Le **kit A** contient les modules des quatre activités suivantes.
+Un **module Jacdac** est un petit appareil, le plus souvent un capteur, qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent de trois kits : les kits A et B de KittenBot, et le Climate Action Kit de Forward Education. Le **kit A** contient les modules des quatre activités suivantes.
 
 | Activité                                         | Niveau                | Durée                                   | Module                            | À prévoir                                                             |
 | ------------------------------------------------ | --------------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------------- |
@@ -166,6 +184,18 @@ Le **kit B** contient d'autres modules. Trois servent ici : **Env Sensor** mesur
 
 Le panneau orienté demande beaucoup de modules : un seul montage suffit pour toute la classe.
 
+### Avec le Climate Action Kit
+
+Deux modules de ce kit servent ici : **Moisture Sensor**, une sonde à planter dans la terre, et **Solar Sensor**, un capteur de lumière. Ils se branchent directement à la carte. Ne pas y brancher le Breakout Board du kit, qui a sa propre batterie.
+
+| Activité                                     | Niveau         | Durée                                                               | Modules                                                                       | À prévoir                                                                                                                                |
+| -------------------------------------------- | -------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [Assèchement d'un sol](./assechement-sol.md) | collège, lycée | 1 h, trois à cinq jours de relevé par essai (deux essais), puis 1 h | Moisture Sensor                                                               | un pot percé et sa soucoupe, de la terre séchée à l'avance, une balance précise à 1 g, un chargeur USB, un petit ventilateur             |
+| [Arrosage automatique](./arrosage.md)        | collège, lycée | 2 h 30                                                              | Moisture Sensor, plus Relay (relais) et Power avec son chargeur, du **kit B** | une petite pompe de 5 V et son tuyau, une diode, un boîtier de trois piles AA à interrupteur, une plante en pot, un bac, un verre gradué |
+| [Lumière et distance](./inverse-carre.md)    | collège, lycée | 1 h 30                                                              | Solar Sensor                                                                  | une petite lampe à LED, un carton clair de 50 cm, une boîte pour surélever la carte, une salle à assombrir                               |
+
+Pour l'arrosage aussi, un seul montage suffit pour toute la classe. Il réunit de l'eau et de l'électricité : lire d'abord les [précautions](./arrosage.md) de sa page.
+
 Les durées et les niveaux sont indicatifs. La page de chaque activité donne la liste complète du matériel.
 
 ## Avant la séance
@@ -179,9 +209,9 @@ La veille, passer **chaque carte** par cet essai, avec une connexion à Internet
 3. **Cliquer sur Lancer quand même.** La page demande cet accord parce que le programme va écrire dans le fichier de mesures de la carte.
 4. **Choisir la carte** dans la fenêtre du navigateur, la première fois. Le [premier essai pas à pas](../../micropython/demarrer/premier-essai.md) montre chaque écran.
 5. **Accepter la mise à jour** si la page propose d'installer MicroPython, le logiciel qui permet à la carte de lire les programmes. Elle est importante : avec une version trop ancienne, effacer les mesures peut empêcher les capteurs de répondre. Elle efface aussi les programmes enregistrés sur la carte : copier d'abord ceux à garder.
-6. **Faire une mesure**, juste pour voir. Elle reste dans le fichier : l'[effacer](#les-gestes-communs) avant la séance.
+6. **Faire une mesure**, juste pour voir. Elle reste dans le fichier : l'[effacer](#les-gestes-communs) avant la séance. Pour l'arrosage, garder la pompe coupée et suivre le [premier essai](./arrosage.md#premier-essai) de sa page.
 
-Pour la station météo, les étapes 2 à 5 changent : suivre [Envoyer le programme](./station-meteo.md#envoyer-le-programme), sur sa page.
+Pour la station météo et l'assèchement d'un sol, les étapes 2 à 5 changent : suivre « Envoyer le programme » sur la page de [la station](./station-meteo.md#envoyer-le-programme) ou de [l'assèchement](./assechement-sol.md#envoyer-le-programme).
 
 Pour une activité avec un module Jacdac, ce premier lancement installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler aux modules. Elle reste ensuite sur la carte.
 
@@ -199,7 +229,7 @@ Tous les programmes se commandent de la même façon : **A** pour démarrer, **B
 
 **Le bouton B, tenu pendant que le programme démarre, efface le fichier de mesures.** C'est le geste à faire quand un nouveau groupe prend la carte, une fois les anciennes mesures copiées. Le lâcher seulement quand l'écran affiche « Effacement ».
 
-Pendant l'expérience, B n'efface rien. Dans « Isolation d'une maison » et « Panneau orienté », il échange deux capteurs, quand aucune série n'est en cours.
+Pendant l'expérience, B n'efface rien. Dans « Isolation d'une maison » et « Panneau orienté », il échange deux capteurs, quand aucune série n'est en cours. Dans « Lumière et distance », il mesure la lumière de la pièce, lampe éteinte.
 
 :::tip La toute première fois, ne pas tenir B
 
@@ -218,14 +248,14 @@ Pendant l'expérience, la carte écrit dans son fichier, mais l'ordinateur ne vo
 
 [![Quatre étapes : débrancher le câble USB et la batterie, dont la prise est au dos ; rebrancher le câble USB, le lecteur STEAMI apparaît ; copier PENDULE.CSV et lui donner le nom du groupe ; ouvrir la copie dans le tableur](/img/diagrams/exao-accueil-recuperer.svg)](pathname:///img/diagrams/exao-accueil-recuperer.svg)
 
-1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est. Si la carte note des mesures en continu, comme pour l'isolation, la météo ou l'ensoleillement, appuyer d'abord sur **A** pour l'arrêter.
+1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est. Si la carte note des mesures en continu, comme pour l'isolation, la météo, l'ensoleillement, l'assèchement ou l'arrosage, appuyer d'abord sur **A** pour l'arrêter. Pour l'arrosage, couper ensuite l'interrupteur de la pompe.
 2. **Débrancher le câble USB, et la batterie** s'il y en a une. Tant que la batterie est branchée, la carte reste allumée. Le bouton Reset ne suffit pas non plus.
 3. **Rebrancher le câble USB** et ouvrir le lecteur **STEAMI**, qui apparaît comme une clé USB.
 4. **Copier le fichier `.CSV`** sur l'ordinateur. Son nom rappelle l'activité : `PENDULE.CSV`, `ISOLE.CSV`, `METEO.CSV`… Donner à la copie le nom du groupe, sinon tous les fichiers de la classe se ressemblent.
 
 Pour reprendre les mesures, cliquer de nouveau sur **Essayer sur la carte** : lancé de cette façon, le programme disparaît quand la carte s'éteint. Pour qu'il démarre seul à chaque branchement, l'enregistrer avec le bouton [Envoyer de STeaMi Python](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte).
 
-Un programme enregistré, comme celui de la station météo, redémarre dès que la carte est rebranchée. La station attend 30 secondes avant de reprendre son relevé : appuyer sur **A** pendant ce temps l'en empêche.
+Un programme enregistré, comme ceux de la station météo et de l'assèchement d'un sol, redémarre dès que la carte est rebranchée. Ces deux-là attendent 30 secondes avant de reprendre leur relevé : appuyer sur **A** pendant ce temps les en empêche.
 
 :::warning Un seul fichier sur la carte
 
@@ -298,4 +328,4 @@ Chaque page d'activité explique ses propres messages. Ceux-ci, qui concernent l
 - [Modules Jacdac](../../micropython/parcours/jacdac/index.md) : brancher les modules et découvrir les autres.
 - [Pour la classe](../index.md) : les autres activités, et la préparation d'une série de cartes.
 
-_Sauf « Position et temps » et « Oscillations d'un ressort », ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). « Isolation d'une maison » et « Station météo » reprennent aussi des fiches du projet SteamCity (Erasmus+), sous la même licence. Chaque page adaptée renvoie à ses fiches d'origine._
+_Sauf « Position et temps », « Oscillations d'un ressort » et « Lumière et distance », ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). « Isolation d'une maison » et « Station météo » reprennent aussi des fiches du projet SteamCity (Erasmus+), sous la même licence. « Lumière et distance » est une activité nouvelle, qui prolonge une fiche de The Dexter Lab. Chaque page concernée renvoie à ses fiches d'origine._

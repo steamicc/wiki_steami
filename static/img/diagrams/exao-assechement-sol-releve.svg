@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux essais, avec et sans ventilateur</title>
+  <desc id="desc">Deux courbes simulées, de lundi 9 h à vendredi 9 h. L'humidité affichée part de 81 % environ dans les deux cas. Sans ventilateur, elle descend jusqu'à 45 % en 69 heures. Avec un ventilateur qui tourne le jour, elle y arrive en 47 heures : la courbe descend vite le jour, puis plus lentement la nuit, quand le ventilateur est arrêté.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="439" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Deux essais, avec et sans ventilateur</text>
+  <rect x="626" y="20" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="701" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <rect x="129.5" y="92" width="109.4" height="280" rx="0" fill="#e4e8ed" stroke="none" stroke-width="1.5"/>
+  <rect x="304.5" y="92" width="109.4" height="280" rx="0" fill="#e4e8ed" stroke="none" stroke-width="1.5"/>
+  <rect x="479.5" y="92" width="109.4" height="280" rx="0" fill="#e4e8ed" stroke="none" stroke-width="1.5"/>
+  <rect x="654.5" y="92" width="109.4" height="280" rx="0" fill="#e4e8ed" stroke="none" stroke-width="1.5"/>
+  <line x1="70.0" y1="372.0" x2="770.0" y2="372.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="376.0" text-anchor="end">0</text>
+  <line x1="70.0" y1="316.0" x2="770.0" y2="316.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="320.0" text-anchor="end">20</text>
+  <line x1="70.0" y1="260.0" x2="770.0" y2="260.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="264.0" text-anchor="end">40</text>
+  <line x1="70.0" y1="204.0" x2="770.0" y2="204.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="208.0" text-anchor="end">60</text>
+  <line x1="70.0" y1="148.0" x2="770.0" y2="148.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="152.0" text-anchor="end">80</text>
+  <line x1="70.0" y1="92.0" x2="770.0" y2="92.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="96.0" text-anchor="end">100</text>
+  <line x1="70.0" y1="92.0" x2="70.0" y2="372.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70.0" y1="372.0" x2="770.0" y2="372.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="36" y="78" text-anchor="start">humidité affichée (%)</text>
+  <line x1="70.0" y1="372.0" x2="70.0" y2="377.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="70.0" y="394" text-anchor="middle">lun. 9 h</text>
+  <line x1="245.0" y1="372.0" x2="245.0" y2="377.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="245.0" y="394" text-anchor="middle">mar. 9 h</text>
+  <line x1="420.0" y1="372.0" x2="420.0" y2="377.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="420.0" y="394" text-anchor="middle">mer. 9 h</text>
+  <line x1="595.0" y1="372.0" x2="595.0" y2="377.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="595.0" y="394" text-anchor="middle">jeu. 9 h</text>
+  <line x1="770.0" y1="372.0" x2="770.0" y2="377.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="766.0" y="394" text-anchor="middle">ven. 9 h</text>
+  <line x1="70.0" y1="246.0" x2="770.0" y2="246.0" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="nom" x="78" y="239.0" text-anchor="start">45 % : la moitié de l'eau est partie</text>
+  <polyline points="70.0,145.5 73.6,145.5 77.3,145.8 80.9,147.2 84.6,146.6 88.2,146.6 91.9,148.0 95.5,147.4 99.2,149.1 102.8,149.7 106.5,150.2 110.1,150.8 113.8,150.8 117.4,149.4 121.0,149.7 124.7,150.5 128.3,150.8 132.0,151.1 135.6,151.1 139.3,153.0 142.9,151.6 146.6,153.3 150.2,152.5 153.9,153.3 157.5,154.2 161.1,155.3 164.8,153.9 168.4,155.3 172.1,156.1 175.7,157.5 179.4,156.7 183.0,156.7 186.7,155.8 190.3,156.4 194.0,158.9 197.6,159.2 201.2,159.2 204.9,158.1 208.5,158.4 212.2,158.6 215.8,159.8 219.5,161.4 223.1,160.6 226.8,163.4 230.4,164.0 234.1,162.6 237.7,163.4 241.4,165.1 245.0,164.5 248.6,165.6 252.3,165.6 255.9,165.9 259.6,166.8 263.2,169.0 266.9,169.3 270.5,169.6 274.2,169.0 277.8,171.8 281.5,170.1 285.1,171.2 288.8,171.8 292.4,175.2 296.0,176.3 299.7,173.8 303.3,175.7 307.0,176.8 310.6,177.1 314.3,178.2 317.9,178.5 321.6,178.2 325.2,181.9 328.9,181.0 332.5,183.3 336.1,183.0 339.8,182.7 343.4,185.0 347.1,185.2 350.7,185.0 354.4,186.9 358.0,186.4 361.7,188.9 365.3,188.3 369.0,188.6 372.6,189.2 376.2,191.4 379.9,192.0 383.5,193.6 387.2,194.5 390.8,195.6 394.5,194.8 398.1,195.3 401.8,196.4 405.4,199.2 409.1,197.8 412.7,198.1 416.4,200.4 420.0,200.4 423.6,202.6 427.3,202.9 430.9,203.4 434.6,203.7 438.2,207.1 441.9,208.2 445.5,208.5 449.2,209.9 452.8,211.8 456.5,212.7 460.1,211.3 463.8,214.1 467.4,214.6 471.0,216.0 474.7,217.7 478.3,218.3 482.0,218.6 485.6,221.4 489.3,223.9 492.9,221.6 496.6,224.2 500.2,226.1 503.9,226.7 507.5,227.5 511.1,228.9 514.8,231.2 518.4,231.7 522.1,232.0 525.7,233.4 529.4,234.8 533.0,235.6 536.7,235.6 540.3,235.6 544.0,239.0 547.6,239.0 551.2,238.4 554.9,240.4 558.5,241.8 562.2,243.2 565.8,244.6 569.5,244.6 573.1,246.6 576.8,248.0 580.4,248.8 584.1,249.4 587.7,249.9 591.4,251.6 595.0,251.3 598.6,253.3 602.3,255.5 605.9,255.8 609.6,256.6 613.2,258.9 616.9,259.4 620.5,259.7 624.2,260.8 627.8,262.2 631.5,263.4 635.1,265.6 638.8,265.6 642.4,266.7 646.0,269.5 649.7,268.7 653.3,270.9 657.0,272.6 660.6,274.3 664.3,273.7 667.9,276.2 671.6,275.7 675.2,276.2 678.9,278.5 682.5,278.2 686.1,278.8 689.8,280.7 693.4,281.3 697.1,280.4 700.7,284.9 704.4,285.5 708.0,286.0 711.7,284.9 715.3,286.6 719.0,287.7 722.6,288.3 726.2,290.8 729.9,290.0 733.5,289.7 737.2,291.1 740.8,291.6 744.5,293.0 748.1,293.6 751.8,295.0 755.4,294.4 759.1,296.1 762.7,296.7 766.4,296.7 770.0,299.5" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="573.1" y1="246.6" x2="573.1" y2="372.0" stroke="#0969da" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="573.1" cy="246.6" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="581.125" y="360" text-anchor="start" style="fill:#0969da">69 h</text>
+  <polyline points="70.0,146.9 73.6,147.2 77.3,148.8 80.9,148.0 84.6,146.3 88.2,149.1 91.9,151.4 95.5,151.4 99.2,151.4 102.8,152.5 106.5,155.0 110.1,154.7 113.8,156.1 117.4,155.8 121.0,157.0 124.7,159.2 128.3,161.2 132.0,161.7 135.6,162.3 139.3,161.4 142.9,162.3 146.6,166.2 150.2,163.1 153.9,164.0 157.5,165.4 161.1,167.0 164.8,166.5 168.4,167.6 172.1,168.2 175.7,168.2 179.4,169.0 183.0,168.7 186.7,171.2 190.3,172.9 194.0,172.6 197.6,171.8 201.2,172.9 204.9,173.2 208.5,176.0 212.2,174.9 215.8,176.0 219.5,175.7 223.1,176.3 226.8,178.2 230.4,179.4 234.1,180.8 237.7,178.8 241.4,180.8 245.0,183.8 248.6,184.1 252.3,185.5 255.9,187.2 259.6,190.6 263.2,192.5 266.9,193.6 270.5,195.0 274.2,197.0 277.8,198.4 281.5,202.3 285.1,203.2 288.8,205.4 292.4,206.8 296.0,209.3 299.7,211.0 303.3,215.8 307.0,214.1 310.6,216.0 314.3,217.4 317.9,219.1 321.6,217.7 325.2,220.5 328.9,221.6 332.5,220.8 336.1,223.3 339.8,225.6 343.4,225.3 347.1,226.4 350.7,227.5 354.4,228.4 358.0,230.0 361.7,231.4 365.3,231.7 369.0,233.4 372.6,233.7 376.2,233.1 379.9,234.8 383.5,234.5 387.2,236.2 390.8,237.0 394.5,238.4 398.1,241.2 401.8,240.4 405.4,243.2 409.1,242.4 412.7,246.0 416.4,245.7 420.0,247.7 423.6,248.2 427.3,250.8 430.9,252.4 434.6,254.4 438.2,257.2 441.9,260.0 445.5,261.1 449.2,262.2 452.8,264.2 456.5,265.6 460.1,268.1 463.8,270.1 467.4,272.9 471.0,274.3 474.7,274.6 478.3,276.5 482.0,277.6 485.6,278.5 489.3,279.6 492.9,282.1 496.6,280.7 500.2,283.5 503.9,284.6 507.5,284.9 511.1,286.0 514.8,288.0 518.4,286.0 522.1,287.7 525.7,289.1 529.4,291.4 533.0,291.4 536.7,292.8 540.3,293.0 544.0,293.3 547.6,294.4 551.2,295.6 554.9,296.4 558.5,296.7 562.2,297.2 565.8,297.5 569.5,298.4 573.1,299.5 576.8,299.2 580.4,301.2 584.1,302.3 587.7,302.8 591.4,301.7 595.0,305.6 598.6,306.8 602.3,306.8 605.9,307.3 609.6,308.4 613.2,311.0 616.9,313.2 620.5,312.9 624.2,313.8 627.8,314.0 631.5,315.2 635.1,316.8 638.8,318.2 642.4,319.1 646.0,319.9 649.7,320.2 653.3,322.2 657.0,324.7 660.6,322.2 664.3,323.6 667.9,324.1 671.6,324.7 675.2,324.7 678.9,327.8 682.5,324.4 686.1,326.6 689.8,327.8 693.4,326.4 697.1,327.8 700.7,327.8 704.4,329.2 708.0,329.4 711.7,330.3 715.3,329.2 719.0,330.0 722.6,330.6 726.2,330.8 729.9,331.4 733.5,331.1 737.2,331.7 740.8,332.5 744.5,332.5 748.1,332.2 751.8,333.4 755.4,333.9 759.1,333.9 762.7,335.0 766.4,335.9 770.0,333.9" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="412.7" y1="246.0" x2="412.7" y2="372.0" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="412.7" cy="246.0" r="5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="404.7083333333333" y="360" text-anchor="end" style="fill:#bc4c00">47 h</text>
+  <text class="nom" x="485.625" y="195.6" text-anchor="start" style="fill:#0969da">sans ventilateur</text>
+  <text class="nom" x="398.125" y="279.6" text-anchor="end" style="fill:#bc4c00">avec ventilateur</text>
+  <rect x="70" y="410" width="22" height="14" rx="0" fill="#e4e8ed" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="100" y="422" text-anchor="start">du soir au matin : ventilateur arrêté</text>
+</svg>
