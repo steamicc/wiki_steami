@@ -341,6 +341,7 @@ export const SCENARIOS = {
 
   'inovmicro/i06-code-morse': {
     async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Émetteur Morse prêt');
       await carte.bouton('Activer le son').click();
       await appuyer(carte, 'Bouton A');
       await appuyer(carte, 'Bouton B');
@@ -350,6 +351,7 @@ export const SCENARIOS = {
 
   'io/melodie': {
     async jouer({ carte }) {
+      await expect(carte.texte).toContainText('A : joyeuse');
       await appuyer(carte, 'Bouton A');
       await expect(carte.texte).toContainText('Mélodie joyeuse');
     },
@@ -415,6 +417,7 @@ export const SCENARIOS = {
   // Objets.
   'inovmicro/i12-alarme-mouvement': {
     async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Alarme prête');
       await regler(carte, 'Distance', '1000');
       await appuyer(carte, 'Bouton MENU');
       await expect(carte.texte).toContainText('Alarme ARMÉE');
