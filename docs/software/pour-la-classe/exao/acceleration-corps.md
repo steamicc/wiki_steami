@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Que ressent le corps pendant un saut ?
 
+![Une même puce dessinée quatre fois pendant un saut : elle plie les jambes, pousse, vole, puis se reçoit](/img/software/exao/acceleration-corps-banniere.webp)
+
 Dans un ascenseur qui démarre vers le haut, on se sent un instant plus lourd. Sur un trampoline, une fois en l'air, c'est l'inverse : on a l'impression de ne plus rien peser. Pourtant, le corps n'a ni gagné ni perdu un gramme.
 
 Alors, que ressent-on vraiment ? Avant de commencer, demander à la classe de parier : à quel moment d'un saut le corps est-il **le plus secoué** ? Quand il s'élance, tout en haut, ou quand il retombe ? Et de combien : deux fois son poids, quatre fois, dix fois ? Une carte tenue contre le ventre va donner la réponse, et même la hauteur du saut.

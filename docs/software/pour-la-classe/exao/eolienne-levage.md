@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Quelle puissance une éolienne fournit-elle pour soulever 50 g ?
 
+![Le vent fait tourner un petit moulin posé au bord d'une table ; son axe enroule un fil et une bille monte](/img/software/exao/eolienne-levage-banniere.webp)
+
 Un moulin tourne dans le vent. À son axe, une corde ; au bout de la corde, un seau d'eau qui monte tout seul. Ici, le moulin tient sur une table, le vent vient d'un ventilateur et le seau est une masse de 50 g.
 
 Avant de mesurer, faire parier la classe : combien en faudrait-il pour égaler la puissance d'une ampoule LED de 5 W, **2, 20 ou 200** ? Noter les votes au tableau. Une réponse se trouve à la fin de [l'exemple](#un-exemple-du-début-à-la-fin).

@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # De quoi dépend la période d'un pendule ?
 
+![Une puce vient de lâcher la bille d'un pendule ; une autre suit des yeux son aller-retour](/img/software/exao/pendule-banniere.webp)
+
 Une balançoire, un lustre, le balancier d'une vieille horloge : tout ce qui pend au bout d'un fil se balance à son propre rythme. Au XVII<sup>e</sup> siècle, Christiaan Huygens s'est servi de cette régularité pour construire les premières horloges précises.
 
 Mais qu'est-ce qui fixe ce rythme ? Avant de commencer, faire voter la classe : pour ralentir le balancement, vaut-il mieux **allonger le fil** ou **alourdir la masse** ? Beaucoup d'élèves parient sur la masse. L'expérience va trancher.

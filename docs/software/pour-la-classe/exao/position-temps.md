@@ -9,6 +9,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Comment lire une vitesse sur un graphique ?
 
+![Une puce regarde un chariot s'éloigner le long d'un mètre ruban ; ses positions passées, en pâle, sont régulièrement espacées](/img/software/exao/position-temps-banniere.webp)
+
 Un bus démarre, roule, s'arrête au feu, repart. Un simple trait sur un graphique suffit à raconter ce trajet, à condition de savoir le lire. Dans cette séance, un chariot remplace le bus, et la carte note sa position plus de vingt fois par seconde.
 
 Avant de commencer, montrer le chariot sur la table, bien à plat. Chaque élève dessine la courbe de sa distance à la carte : il attend, il s'éloigne, il s'arrête. Puis poser la question piège : **si la courbe monte, le chariot grimpe-t-il ?** Garder les dessins, ils serviront à la fin.

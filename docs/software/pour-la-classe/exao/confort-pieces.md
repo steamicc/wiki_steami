@@ -12,6 +12,8 @@ import micropython from '@site/micropython.json';
 
 # La température et l'humidité varient-elles moins dans une pièce aérée ?
 
+![Deux salles de classe : fenêtre ouverte, une puce garde son écharpe ; fenêtre fermée, une autre s'évente dans l'air lourd](/img/software/exao/confort-pieces-banniere.webp)
+
 Quatorze heures, retour en cours. Dans une salle, les fenêtres viennent d'être ouvertes : trois élèves gardent leur manteau. Dans celle d'à côté, restée fermée, l'air semble lourd et quelqu'un demande à ouvrir. Une heure plus tard, plus personne n'y pense. Laquelle des deux salles est restée la plus stable ?
 
 La peau répond mal à cette question. Elle remarque un changement, puis s'y habitue, et deux voisins ne sont pas toujours d'accord. Surtout, personne n'est là pour comparer les deux salles au même instant, ni pour les surveiller la nuit. D'où l'intérêt de mesurer.

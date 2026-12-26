@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Un panneau qui suit la lumière en reçoit-il plus ?
 
+![Une puce tourne un panneau solaire vers une lampe ; plus loin, un panneau identique est resté à plat, hors du faisceau](/img/software/exao/panneau-oriente-banniere.webp)
+
 Un tournesol encore jeune se tourne vers le Soleil au fil de la journée. Les panneaux solaires d'un toit, eux, ne bougent pas : le matin et le soir, la lumière leur arrive de biais. Certaines centrales solaires imitent le tournesol, avec des panneaux montés sur des moteurs.
 
 Le jeu en vaut-il la chandelle ? La classe peut comparer les deux sur une table, avec une lampe à la place du Soleil. Avant de commencer, faire parier chaque groupe : un panneau qui suit la lampe reçoit-il **à peine plus** de lumière, **un quart de plus** ou **deux fois plus** qu'un panneau immobile ?

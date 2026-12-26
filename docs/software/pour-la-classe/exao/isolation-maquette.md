@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Quel isolant garde le mieux la chaleur ?
 
+![Deux maisons en carton dans le froid : la première, nue, laisse partir beaucoup de chaleur ; la seconde, en pull et en bonnet, presque pas](/img/software/exao/isolation-maquette-banniere.webp)
+
 En hiver, on enfile un pull pour avoir chaud. Pourtant, un pull ne chauffe pas : posé sur une chaise, il est à la température de la pièce. Il empêche seulement la chaleur du corps de partir trop vite. Les murs d'une maison bien isolée font la même chose avec la chaleur du radiateur.
 
 Une boîte à chaussures servira de maison, et une bouteille d'eau tiède de radiateur. Avant de commencer, faire parier la classe : si l'isolant est **deux fois plus épais**, la maison gagne-t-elle **deux fois plus** de degrés, par rapport à une maison sans isolant ? Noter les votes au tableau.
