@@ -25,7 +25,28 @@ Deux joueurs tirent sur une corde de lumière. Le joueur rouge tape sur le bouto
 - [module RGB Strip](../bande.md) et une bande de LED ;
 - [module Power](../power.md) avec son chargeur.
 
-Le joueur rouge se place au début de la bande, du côté du module. Régler `LONGUEUR` sur le nombre de LED de la bande, 75 au plus. Après une victoire, un appui sur l'un des deux boutons relance une partie.
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour une bande de LED. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le programme (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans la console.
+
+:::
+
+[![La carte, le bouton carré, le bouton rotatif, le module RGB Strip et le module Power sont sur un même câble. Au départ, la bande est moitié rouge, moitié bleue, avec le nœud blanc au milieu. Cinq appuis de plus pour le rouge poussent le nœud de cinq LED vers le bleu. Quand toute la bande est rouge, le joueur rouge a gagné](/img/diagrams/jacdac-tir-corde.svg)](pathname:///img/diagrams/jacdac-tir-corde.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Brancher la bande de LED sur le module RGB Strip, et le chargeur sur le module Power.
+3. Compter les LED de la bande. S'il n'y en a pas 30, écrire leur nombre dans `LONGUEUR`, au début du programme (75 au plus).
+4. Poser la bande entre les joueurs. Le joueur rouge, avec le bouton carré, se place au début de la bande, du côté du module. Le joueur bleu, avec le bouton rotatif, se place à l'autre bout.
+
+## Jouer
+
+1. Attendre la fin du compte à rebours : 3, 2, 1. Les appuis faits avant le départ ne comptent pas.
+2. Quand l'écran affiche « TIREZ ! », taper le plus vite possible.
+3. Regarder le nœud blanc : il avance vers l'adversaire du joueur le plus rapide.
+4. Quand toute la bande a la même couleur, la partie est finie. L'écran affiche « ROUGE » ou « BLEU », et une mélodie joue.
+5. Appuyer sur l'un des deux boutons pour rejouer.
 
 ## Le programme
 

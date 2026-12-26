@@ -31,11 +31,35 @@ Comme dans une cage d'escalier, la lumière s'éteint toute seule. Un appui sur 
 
 Tourner le capteur de lumière vers la fenêtre.
 
-:::danger Jamais le secteur
+## Montage
 
-Le contact du relais accepte 5 V et 1 A au plus, selon KittenBot. Ne jamais y brancher un appareil relié à une prise électrique.
+:::danger Jamais de lampe du secteur
+
+Le relais accepte 5 V et 1 A au plus. Ne jamais y brancher une lampe du secteur, ni rien qui se branche sur une prise : il y a un risque de mort par électrocution. Utiliser une petite lampe avec sa pile.
 
 :::
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour le relais. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le programme (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans la console.
+
+:::
+
+[![La carte, le bouton carré, le curseur, le capteur de lumière, l'anneau de LED, le relais et le module Power sont sur un même câble. La lampe et sa pile sont branchées sur le relais. Un appui allume la lampe et les 8 LED ; à la moitié du temps, il en reste 4 ; le temps écoulé, tout s'éteint. S'il fait déjà jour, la lampe reste éteinte](/img/diagrams/jacdac-minuterie.svg)](pathname:///img/diagrams/jacdac-minuterie.svg)
+
+1. Brancher les six modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Relier directement une borne de la pile à la lampe.
+3. Faire passer l'autre fil de la lampe par le relais : le relais laisse passer le courant quand il se ferme, et le coupe quand il s'ouvre.
+4. Brancher le chargeur sur le module Power.
+
+## Essayer
+
+1. Régler la durée avec le curseur : l'écran l'affiche, en secondes.
+2. Cacher le capteur de lumière avec la main, pour imiter la nuit, et appuyer sur le bouton carré : la lampe s'allume.
+3. Regarder l'anneau : ses 8 LED s'éteignent une à une. L'écran compte les secondes.
+4. Appuyer de nouveau avant la fin : le temps repart, avec la durée que montre le curseur à ce moment.
+5. Attendre la fin : la lampe et l'anneau s'éteignent.
+6. Laisser le capteur en pleine lumière et appuyer : l'écran affiche « JOUR », la lampe reste éteinte.
 
 ## Le programme
 

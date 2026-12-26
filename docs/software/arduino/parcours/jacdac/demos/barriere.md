@@ -26,6 +26,30 @@ Un appui sur le bouton carré lève la barrière et l'anneau passe du rouge au v
 
 Garder le capteur bien éclairé. Régler les angles `FERMEE` et `OUVERTE` selon le montage.
 
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour un servomoteur. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le croquis (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans le moniteur série.
+
+:::
+
+[![La carte, le bouton carré, le capteur de lumière, l'anneau de LED, le module Servo avec un servomoteur sur la sortie 1 et le module Power sont sur un même câble. La barrière est fermée, le capteur de lumière est au sol. Après un appui, elle monte et la voiture cache la lumière du capteur. La voiture passée, elle descend et le compteur augmente de 1](/img/diagrams/jacdac-barriere.svg)](pathname:///img/diagrams/jacdac-barriere.svg)
+
+1. Brancher les cinq modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Brancher le servomoteur sur la **sortie 1** du module Servo, et le chargeur sur le module Power.
+3. Lancer le croquis **sans rien accrocher** au servomoteur, et garder les doigts loin de lui. Il rejoint l'angle 0 : c'est la barrière fermée.
+4. Fixer alors le bras en carton, à l'horizontale, sans forcer. Vérifier avec un appui qu'il se lève sans rien toucher.
+5. Poser le capteur de lumière au sol, sur le chemin de la voiture, dans un endroit bien éclairé.
+
+## Essayer
+
+1. Placer la voiture devant la barrière, mais pas sur le capteur.
+2. Appuyer sur le bouton carré : la barrière monte, l'anneau devient vert et l'écran affiche « Passez ».
+3. Faire passer la voiture sur le capteur, sans s'arrêter. La barrière redescend une demi-seconde après, et le compteur augmente de 1.
+4. Recommencer en arrêtant la voiture sur le capteur : la barrière attend qu'elle parte.
+5. Passer la main sur le capteur pendant la descente : un son grave se fait entendre et la barrière remonte.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-barriere/jacdac-barriere.ino
