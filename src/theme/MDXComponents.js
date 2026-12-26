@@ -11,7 +11,7 @@ import LienSample from '@site/src/components/LienSample';
 import Blocs from '@steamicc/docusaurus-steami/blocs';
 import Bloc from '@site/src/components/Bloc';
 import PhotosJacdac from '@site/src/components/PhotosJacdac';
-import EcouteurRadio from '@site/src/components/EcouteurRadio';
+import EcouteurRadio from '@steamicc/docusaurus-steami/ecouteur-radio';
 
 export default {
   ...MDXComponents,
