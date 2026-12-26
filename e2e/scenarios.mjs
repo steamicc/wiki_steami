@@ -7,7 +7,7 @@
 //   jouer({ page, carte })   le programme est en marche
 //   finit: true              le programme se termine seul, pendant ou après jouer (facultatif)
 //
-// carte : creerCarte(), dans simuler.spec.mjs.
+// carte : creerCarte(), dans @steamicc/docusaurus-steami (src/essais/index.mjs).
 import { expect } from '@playwright/test';
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

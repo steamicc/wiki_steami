@@ -69,11 +69,13 @@ Le site est déployé automatiquement sur **GitHub Pages** à chaque push sur `m
 
 ## Simulateur
 
+<!-- cspell:ignore recuperer -->
+
 Le bouton **Simuler** de certains programmes MicroPython les lance dans une carte simulée, sans quitter la page. Cette carte est une page construite par l'[éditeur en ligne](https://github.com/steamicc/micropython-steami-editor), livrée dans l'archive `steami-demo-<version>.zip` de ses releases.
 
 - `demo.json` épingle la version et le sha256 de l'archive ; le robot `suivre-demo.yml` les met à jour.
-- `scripts/fetch-demo.sh` (prebuild) installe la page dans `static/demo/<version>/`, et l'outil qui lit un programme dans `.external/steami-demo/`.
-- `src/components/Simuler` affiche le bouton et le cadre. Marquer un programme : « Simuler un programme » dans [CONTRIBUTING.md](CONTRIBUTING.md).
+- `steami-recuperer-demo` (prebuild) installe la page dans `static/demo/<version>/`, et l'outil qui lit un programme dans `.external/steami-demo/`.
+- Le paquet [`@steamicc/docusaurus-steami`](https://github.com/steamicc/micropython-steami-editor/tree/main/packages/docusaurus-steami), partagé avec le wiki du LAB, affiche le bouton et le cadre, et contient cette commande. Marquer un programme : « Simuler un programme » dans [CONTRIBUTING.md](CONTRIBUTING.md).
 - `e2e/` essaie chaque démo dans un navigateur : `npm run build`, puis `npm run test:simuler`. La CI le fait aussi, avant chaque fusion et avant chaque mise en ligne.
 
 Pour essayer en local une version de l'éditeur qui n'est pas publiée, construire l'archive dans son dépôt (`npm run archive:demo -w apps/editor`), puis donner son chemin à chaque commande du wiki qui lance le prebuild. La CI refuse cette variable.
@@ -84,7 +86,7 @@ DEMO_ARCHIVE=/chemin/vers/steami-demo.zip npm run build
 
 ## Isolation des pages
 
-Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pages ne peut pas envoyer. Un service worker, `static/isolation.js`, les ajoute aux pages, aux cadres et aux workers du wiki. Il ne garde rien en cache. Le premier clic sur **Simuler** l'enregistre (`src/components/Simuler/isolation.mjs`) puis recharge la page une fois. Il reste ensuite dans le navigateur, y compris pour `localhost`, et toutes les pages du wiki sont isolées. Une page isolée n'affiche ni `<object>`, ni contenu d'un autre site (`scripts/contenu-isolable.test.mjs`).
+Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pages ne peut pas envoyer. Un service worker, `static/isolation.js`, les ajoute aux pages, aux cadres et aux workers du wiki. Il ne garde rien en cache. Le premier clic sur **Simuler** l'enregistre (`simuler/isolation.mjs` du paquet) puis recharge la page une fois. Il reste ensuite dans le navigateur, y compris pour `localhost`, et toutes les pages du wiki sont isolées. Une page isolée n'affiche ni `<object>`, ni contenu d'un autre site (`scripts/contenu-isolable.test.mjs`).
 
 **Ne jamais supprimer ni déplacer `static/isolation.js`** : les navigateurs qui l'ont reçu le garderaient, et tout le wiki y resterait isolé. Le build échoue s'il manque (`scripts/isolation-build.test.mjs`).
 
@@ -93,11 +95,11 @@ Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pag
 Le retrait se fait en deux temps. En un seul, les cadres, schémas cliquables compris, resteraient vides pendant la première visite d'un lecteur déjà isolé.
 
 1. Dans une même PR :
-   - copier `src/components/Simuler/isolation-retrait-1.js` à la place de `static/isolation.js` : les pages ne sont plus isolées, et les cadres passent encore ;
+   - copier `node_modules/@steamicc/docusaurus-steami/src/service-worker/isolation-retrait-1.js` à la place de `static/isolation.js` : les pages ne sont plus isolées, et les cadres passent encore ;
    - retirer le bouton **Simuler** et les mots `simuler` des blocs de code : un clic rechargerait la page sans effet ;
    - supprimer le robot `.github/workflows/suivre-demo.yml` ;
-   - dans `src/components/Simuler/service-worker.test.mjs`, retirer les essais de `isolation.js`.
-2. Quelques semaines plus tard, dans une autre PR, copier `src/components/Simuler/isolation-retrait-2.js` à la place de `static/isolation.js` : il se désinstalle des navigateurs. Laisser ce fichier en ligne pour toujours, car un navigateur peut revenir des mois après.
+   - dans `scripts/isolation-build.test.mjs`, comparer à cette version.
+2. Quelques semaines plus tard, dans une autre PR, copier `isolation-retrait-2.js`, du même dossier, à la place de `static/isolation.js` : il se désinstalle des navigateurs. Laisser ce fichier en ligne pour toujours, car un navigateur peut revenir des mois après.
 
 Un navigateur reçoit la nouvelle version à sa visite suivante, qui est encore isolée ; celle d'après ne l'est plus. Compter 10 minutes pour les caches de GitHub Pages. Un lecteur qui n'est pas revenu entre les deux temps peut voir des cadres vides pendant une visite ; recharger la page suffit.
 

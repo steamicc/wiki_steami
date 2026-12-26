@@ -594,6 +594,6 @@ test('simuler : refusé sans consigne, sans bouton, ou sans l’archive', async 
   await assert.rejects(
     async () =>
       transformerSimuler(racineSimuler({ outil: false }), 'simuler consigne="Voir."', undefined),
-    /npm run prebuild/,
+    /prebuild/,
   );
 });

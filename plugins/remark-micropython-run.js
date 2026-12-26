@@ -37,10 +37,10 @@
  *                                               → fichiers déposés avant le lancement
  *
  *   ```python file=… simuler consigne="Tenir A."  → bouton « Simuler » : le programme dans la carte
- *                                               simulée, avec cette consigne (src/components/Simuler).
+ *                                               simulée, avec cette consigne (@steamicc/docusaurus-steami).
  *                                               Attribut simulation= : la consigne, et ce dont le
  *                                               programme se sert, lu par l'outil de l'archive
- *                                               épinglée dans demo.json (scripts/fetch-demo.sh).
+ *                                               épinglée dans demo.json (prebuild).
  *                                               Demande un scénario dans e2e/scenarios.mjs
  *
  *   ```python file=… replie                  → le code est replié sous la barre de boutons :
@@ -53,10 +53,15 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file');
 const { encoderProjet } = require('./projet-editeur');
 const { BIBLIOTHEQUES, dependancesDeclarees, PILOTES_V1AB } = require('./bibliotheques');
+const {
+  pourSimuler,
+  refusSimuler,
+  chargerLecture,
+  direSimulation,
+} = require('@steamicc/docusaurus-steami/greffon/simuler');
 
 const NOM = 'remark-micropython-run';
 const DOSSIER_LIB = '.external/micropython-steami-lib/lib';
@@ -69,8 +74,6 @@ const EXEMPLE_LIB = /^\.external\/micropython-steami-lib\/lib\/[^/]+\/examples\/
  */
 const SEUIL_RAM_OCTETS = 24576;
 const BLOC_RAM = 512;
-
-const OUTIL_LECTURE = '.external/steami-demo/outils/lecture.mjs';
 
 // Identifiant d'un exemple du sample (`<page>/<exemple>`), tel que l'éditeur en
 // ligne le connaît : minuscules, chiffres et tirets.
@@ -320,21 +323,10 @@ function texteTitre(noeud) {
     .trim();
 }
 
-const pourSimuler = (meta) => meta.simuler || meta.consigne !== undefined;
-
 /** Un bloc du sous-arbre porte `simuler` ou sa consigne. */
 function aSimuler(noeud) {
   if (noeud.type === 'code') return noeud.lang === 'python' && pourSimuler(lireMeta(noeud.meta));
   return (noeud.children ?? []).some(aSimuler);
-}
-
-/** Outil qui lit un programme, dans l'archive de la carte simulée : lireProgramme(fichiers). */
-async function chargerLecture(racine) {
-  const outil = path.join(racine, OUTIL_LECTURE);
-  if (!fs.existsSync(outil)) {
-    throw new Error(`[${NOM}] ${OUTIL_LECTURE} introuvable. Lancer "npm run prebuild".`);
-  }
-  return (await import(pathToFileURL(outil).href)).lireProgramme;
 }
 
 function attribut(name, value) {
@@ -369,12 +361,8 @@ function remarkMicropythonRun() {
       const refuser = (raison) => {
         throw new Error(`[${NOM}] ${page}, bloc de code ${rang} : ${raison}`);
       };
-      if (meta.simuler && !meta.consigne) refuser('`simuler` demande une consigne="…"');
-      if (meta.consigne !== undefined && !meta.simuler) refuser('consigne= va avec `simuler`');
-      if (meta.simuler && meta.norun) refuser('`simuler` et `norun` se contredisent');
-      if (meta.simuler && !meta.run && !programmeSample) {
-        refuser('`simuler` demande aussi `run` sur un bloc qui ne vient pas du sample');
-      }
+      const refus = refusSimuler(meta, { avecBarre: programmeSample });
+      if (refus) refuser(refus);
       if (meta.replie && meta.norun) refuser('`replie` demande la barre de boutons, pas `norun`');
       if (meta.norun) return null;
       if (!meta.run && !programmeSample) {
@@ -417,10 +405,9 @@ function remarkMicropythonRun() {
       }
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
       if (meta.simuler) {
-        const lecture = lireProgramme([{ nom: 'main.py', contenu: noeud.value }, ...fichiers]);
-        attributs.push(
-          attribut('simulation', JSON.stringify({ consigne: meta.consigne, lecture })),
-        );
+        const { consigne } = meta;
+        const texte = direSimulation({ consigne, code: noeud.value, fichiers, lireProgramme });
+        attributs.push(attribut('simulation', texte));
       }
       return {
         type: 'mdxJsxFlowElement',
