@@ -42,3 +42,5 @@ exao/pendule
 exao/position-temps
 exao/ressort
 exao/temps-reaction
+exao/arrosage
+exao/inverse-carre
