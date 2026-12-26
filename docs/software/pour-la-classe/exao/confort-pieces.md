@@ -25,10 +25,6 @@ La peau répond mal à cette question. Elle remarque un changement, puis s'y hab
 
 :::
 
-{/*
-À COMPLÉTER : ajouter à la ligne « Durée » la durée réelle du relevé montré plus bas
-*/}
-
 :::warning Des cartes réservées jusqu'à la fin
 
 La carte ne garde qu'un seul fichier de mesures, commun à toutes les activités. [Copier celles à garder](./index.md#recuperer-les-mesures) avant de commencer, puis ne prêter les cartes à personne pendant le relevé.
@@ -262,28 +258,18 @@ Le troisième cas demande une condition : l'air de la salle se renouvelle peu, e
 
 ### Comparer les deux salles
 
-[![Dessin de deux graphiques sur 24 heures. Température : dans la salle aérée, trois chutes aux ouvertures de fenêtre, amplitude 3,5 degrés ; dans l'autre, une courbe plus régulière qui baisse la nuit, amplitude 2,7 degrés. Humidité : dans la salle peu aérée, elle monte pendant les cours et redescend le soir ; dans la salle aérée, un pic à chaque ouverture, puis une valeur plus basse, qui remonte lentement la nuit. Amplitudes de 10,9 et 11,1 points](/img/diagrams/exao-confort-pieces-courbe.svg)](pathname:///img/diagrams/exao-confort-pieces-courbe.svg)
+[![Données simulées. Deux graphiques sur 24 heures. Température : dans la salle aérée, trois chutes aux ouvertures de fenêtre, amplitude 3,5 degrés ; dans l'autre, une courbe plus régulière qui baisse la nuit, amplitude 2,7 degrés. Humidité : dans la salle peu aérée, elle monte pendant les cours et redescend le soir ; dans la salle aérée, un pic à chaque ouverture, puis une valeur plus basse, qui remonte lentement la nuit. Amplitudes de 10,9 et 11,1 points](/img/diagrams/exao-confort-pieces-courbe.svg)](pathname:///img/diagrams/exao-confort-pieces-courbe.svg)
 
-_Allure attendue, dessin : ces courbes sont calculées pour montrer la démarche. Ce ne sont pas des mesures, et un vrai relevé peut dire le contraire._
+_Données simulées : ces courbes sont calculées pour montrer la démarche. Ce ne sont pas des mesures, et un vrai relevé peut dire le contraire._
+
+Les deux fichiers sont à télécharger, pour préparer la séance ou s'exercer au tableur : [la salle aérée (CSV)](/docs/exao/confort-pieces-aeree-simulee.csv) et [la salle peu aérée (CSV)](/docs/exao/confort-pieces-peu-aeree-simulee.csv). Ils ont la forme de `CONFORT.CSV`, avec un départ à 8 h 00 et une ligne toutes les 10 minutes pendant 24 heures.
 
 Lire ce dessin de gauche à droite, le journal à la main. À 10 h, 12 h et 16 h, la fenêtre s'ouvre : la température de la salle aérée plonge, puis remonte en une heure environ. Pendant ce temps, l'humidité de l'autre salle grimpe à chaque cours. La nuit, les deux températures descendent ensemble : sans fenêtre à ouvrir, les salles se ressemblent.
 
 L'humidité, elle, prend deux chemins cette nuit-là. Dans la salle aérée, elle remonte un peu : l'air refroidit, le verre rétrécit. Dans l'autre, elle commence par baisser. La vapeur laissée par la classe s'échappe peu à peu, par les fentes des portes et des fenêtres, et cet effet l'emporte sur le refroidissement. Vers 3 h, les deux effets se compensent et la courbe devient plate. À 6 h, le chauffage repart : le verre grandit, et l'humidité baisse dans les deux salles.
 
 {/*
-À COMPLÉTER : courbe relevée dans les deux salles (static/img/exao/confort-pieces/courbe.webp) : température puis humidité, une couleur par salle, l'heure en abscisse, les ouvertures de fenêtres repérées. Texte alternatif avec les faits visibles.
-*/}
-
-{/*
-À COMPLÉTER : sous la courbe, la durée réelle du relevé, les salles, la date, la saison, l'aération pratiquée, l'écart entre les deux cartes côte à côte et les coupures éventuelles
-*/}
-
-{/*
-À COMPLÉTER : liens vers les deux fichiers CSV d'exemple (static/files/exao/)
-*/}
-
-{/*
-À COMPLÉTER : interprétation, seulement d'après ce relevé : quelle salle varie le moins, en température puis en humidité ? L'écart entre les amplitudes dépasse-t-il la variation de l'écart entre les cartes ?
+À COMPLÉTER, quand un relevé aura été fait : la courbe et les deux fichiers CSV, la durée, les salles, la date, l'aération pratiquée, l'écart entre les cartes côte à côte, et une interprétation d'après ce seul relevé
 */}
 
 ## Calculer pour trancher
@@ -298,7 +284,7 @@ Ces formules valent pour la température de la première salle. Son humidité es
 
 ### Un calcul, du début à la fin
 
-Reprendre le dessin précédent, avec ses nombres inventés. Avant le relevé, les deux cartes côte à côte différaient de 0,2, 0,3, puis 0,2 °C, et de 1 à 2 points d'humidité.
+Reprendre les courbes précédentes et [leurs deux fichiers simulés](#comparer-les-deux-salles). Imaginons aussi qu'avant le relevé, les deux cartes côte à côte différaient de 0,2, 0,3, puis 0,2 °C, et de 1 à 2 points d'humidité.
 
 |                              | Salle aérée | Salle peu aérée | Différence |
 | ---------------------------- | :---------: | :-------------: | :--------: |
@@ -376,6 +362,19 @@ Une deuxième coupure demande sa propre origine : recommencer plus bas, avec `F5
 - **Une mesure toutes les 10 minutes laisse des trous.** Une ouverture de 3 minutes peut passer entre deux points, ou n'en toucher qu'un.
 - **L'aération n'est pas seule en cause.** Soleil, étage, chauffage, nombre d'élèves : aucune salle n'est la copie de l'autre. Le meilleur test est de recommencer en **échangeant les rôles** : la salle aérée devient l'autre. Échanger aussi les cartes montre ce qui vient d'elles.
 - **Un jour n'est pas une saison.** La réponse trouvée vaut pour cette météo. La fiche d'origine propose de mesurer deux semaines.
+
+### Un exemple à critiquer : une salle de Toulouse {#toulouse}
+
+La plateforme du projet SteamCity donne deux valeurs pour une même salle de classe de Toulouse : **45 %** d'humidité relative à 8 h, **68 %** à 16 h. Les élèves ont-ils ajouté de l'eau dans l'air ?
+
+_Données d'exemple de la [plateforme SteamCity](https://github.com/steamcity/steamcity_io/tree/main/data), licence MIT. Rien n'y précise comment elles ont été obtenues._
+
+<details>
+<summary>Réponse attendue</summary>
+
+C'est tentant, car chacun respire et transpire toute la journée. Mais il manque la température. Si elle est la même le matin et le soir, il y a bien une fois et demie plus de vapeur. Si la salle est passée d'environ 23 °C à 16 °C, la même eau suffit : c'est le verre qui a rétréci. Pour trancher, il faut relever **les deux** grandeurs ensemble, comme le fait la carte. Et deux instants ne disent rien de ce qui s'est passé entre eux.
+
+</details>
 
 ## Pour aller plus loin
 

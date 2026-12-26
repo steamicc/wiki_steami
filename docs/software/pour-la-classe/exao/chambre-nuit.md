@@ -136,8 +136,30 @@ Tracer `lumiere_pct`, puis `max_db`, en fonction de `temps_s`, et laisser la cla
 
 En général, tout ne se devine pas. Un choc se voit, mais livre ou porte ? La courbe dit **quand** et **combien**, le journal dit **quoi**. Voilà pourquoi la vraie nuit aura, elle aussi, son journal.
 
+### Un exemple à raconter {#exemple-fausse-nuit}
+
+Pour s'exercer avant de jouer la scène, voici ce que la carte pourrait écrire. Les nombres sont **simulés**.
+
+[![Courbes simulées sur 360 secondes. La lumière est à 2,4 % la première et la dernière minute, nulle entre les deux, sauf une petite pointe vers 270 secondes. Le son commence autour de 51 dB, tombe à 34 dB, fait deux pointes au-dessus de 70 dB vers 140 et 160 secondes, un petit plateau à 41 dB entre 180 et 240 secondes, puis remonte à 57 dB à la fin](/img/diagrams/exao-chambre-nuit-6-minutes.svg)](pathname:///img/diagrams/exao-chambre-nuit-6-minutes.svg)
+
+[Télécharger cette fausse nuit (CSV)](/docs/exao/chambre-nuit-6-minutes-simulee.csv) : 37 lignes, une toutes les 10 secondes.
+
+<details>
+<summary>Le journal de cet exemple</summary>
+
+| Temps       | Événement                           | Ce qu'on voit                                                                                          |
+| ----------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| 0 à 60 s    | coucher, lampe allumée, voix basses | lumière à 2,4 %, son autour de 51 dB                                                                   |
+| 60 à 120 s  | silence                             | tout tombe                                                                                             |
+| 120 à 180 s | un livre tombe deux fois            | deux pointes, aux lignes 140 et 160                                                                    |
+| 180 à 240 s | des pas                             | un petit plateau, sans pointe                                                                          |
+| 240 à 300 s | une lampe de poche, 10 secondes     | une seule ligne à 1,1 %, moitié moins que la lampe : elle n'a pas été allumée pendant toute la période |
+| 300 à 360 s | lever, lampe allumée, chaises       | lumière et son remontent ensemble                                                                      |
+
+</details>
+
 {/*
-À COMPLÉTER : courbe d'une vraie fausse nuit de 6 minutes jouée en classe, avec le journal en regard ; vérifier que les pas et la lampe de poche se voient
+À COMPLÉTER, quand une classe l'aura jouée : la vraie courbe, avec son journal ; vérifier que les pas et la lampe de poche se voient
 */}
 
 ## Avant que la carte quitte la classe {#avant-le-depart}
@@ -230,11 +252,11 @@ Quelques lignes suffisent. Ne pas regarder l'heure à chaque réveil : « au mil
 
 ## Lire la nuit {#lire}
 
-Voici à quoi une nuit peut ressembler. C'est **un dessin de l'allure attendue**, pas un relevé : il sert à s'entraîner, à apprendre où regarder. Pour la vraie nuit, tracer d'abord les courbes avec les heures (voir [Des secondes à l'heure](#heures)), puis refaire cette lecture.
+Voici une nuit **simulée** : un programme en a calculé tous les nombres, personne n'a été mesuré. Elle sert à s'entraîner, à apprendre où regarder. Pour la vraie nuit, tracer d'abord les courbes avec les heures (voir [Des secondes à l'heure](#heures)), puis refaire cette lecture.
 
-[![Dessin de 22 h à 8 h. Quatre bandes : lumière, son, température, humidité, puis la fiche partagée. Un : la lampe s'éteint, la lumière et le son tombent. Deux : un pic isolé du maximum sonore, rien sur la fiche. Trois : un peu de lumière et de son, la fiche dit levé, verre d'eau. Quatre : le son moyen monte un peu et reste régulier, la température remonte. Cinq : le lever, tout remonte, et l'humidité baisse quand la fenêtre s'ouvre sur l'air froid du matin](/img/diagrams/exao-chambre-nuit-courbe.svg)](pathname:///img/diagrams/exao-chambre-nuit-courbe.svg)
+[![Nuit simulée, de 22 h à 8 h. Quatre bandes : lumière, son, température, humidité, puis la fiche partagée. Un, vers 22 h 40 : la lampe s'éteint, la lumière tombe à zéro et le son passe de 46 à 33 dB environ. Deux, à 0 h 36 : un pic isolé du maximum sonore à 62 dB, rien sur la fiche. Trois, vers 3 h 15 : un peu de lumière et de son, la fiche dit levé, verre d'eau. Quatre, vers 6 h : le son moyen monte à 38 dB et reste régulier, la température remonte. Cinq, vers 7 h 24 : le lever, le son remonte, et l'humidité baisse quand la fenêtre s'ouvre sur l'air froid du matin](/img/diagrams/exao-chambre-nuit-courbe.svg)](pathname:///img/diagrams/exao-chambre-nuit-courbe.svg)
 
-_Allure attendue, dessin._
+_Données simulées._ [Télécharger cette nuit (CSV)](/docs/exao/chambre-nuit-simulee.csv) : 301 lignes, une toutes les 2 minutes, avec un départ à 22 h 00.
 
 {/*
 À COMPLÉTER : la vraie courbe d'une nuit dans une chambre (accord écrit des personnes, ou chambre de l'auteur ; le relevé du banc est plus bas), en WebP, avec sa durée réelle, la saison, les événements de la fiche partagée, et le lien vers le CSV d'exemple. Adapter ensuite les paragraphes ci-dessous à cette nuit-là.
@@ -276,7 +298,7 @@ Cacher d'abord ce tableau, et chercher sur la courbe les moments remarquables. P
 1. Quels événements du journal se voient sur la courbe ? Lesquels passent inaperçus ?
 2. Que s'est-il passé vers 8 h 45 ? Quelle différence avec les repères 3 et 4 ?
 3. À quelle heure le jour commence-t-il à éclairer le module ?
-4. Dans le dessin précédent, l'humidité montait pendant la nuit. Ici, elle baisse. Proposer une explication, et une façon de la vérifier.
+4. Dans la nuit simulée, l'humidité montait pendant la nuit. Ici, elle baisse. Proposer une explication, et une façon de la vérifier.
 
 <details>
 <summary>Réponses attendues</summary>
@@ -296,18 +318,18 @@ La nuit, dans le noir, la lumière devrait rester plate. Près d'une ligne sur d
 
 ## Exploiter les mesures
 
-Dans le fichier, une ligne ressemble à ceci (nombres inventés pour l'explication) :
+Dans le fichier, une ligne ressemble à ceci. Celle-ci vient de [la nuit simulée](#lire) :
 
 ```text
 temps_s;reprise;lumiere_pct;niveau_db;max_db;temperature_c;humidite_pct
-18960;0;0.0000;33.1;52.4;18.3;55.2
+18960;0;0.5000;40.8;53.9;17.6;59.9
 ```
 
 `reprise` vaut 0, puis augmente de 1 après chaque coupure de courant. La première ligne d'un relevé n'a pas de niveau sonore : elle marque seulement le départ. Partout ailleurs, une case vide veut dire « pas de mesure », et non « zéro ».
 
 ### Des secondes à l'heure {#heures}
 
-À quelle heure correspond `18960` ? 18 960 ÷ 3 600 ≈ 5,27 h, soit 5 h 16 min après l'appui sur **A**. Pour un départ à 22 h 00, il était 3 h 16.
+À quelle heure correspond `18960` ? 18 960 ÷ 3 600 ≈ 5,27 h, soit 5 h 16 min après l'appui sur **A**. Pour un départ à 22 h 00, il était 3 h 16 : c'est le lever du repère 3.
 
 Le tableur le fait pour toute la colonne :
 
@@ -326,7 +348,7 @@ Ne garder que les lignes entre la lampe éteinte et le lever. Compter ensuite le
 =NB.SI(E2:E400;">"&MEDIANE(D2:D400)+15)
 ```
 
-Le nombre 15 est un choix. Essayer 10, puis 20 : le compte change, et la discussion commence. Sur [le relevé du banc](#vrai-releve), pris en entier, on trouve 37 périodes avec 10, 8 avec 15, et 4 avec 20. À partir de quand un bruit mérite-t-il d'être compté ?
+Le nombre 15 est un choix. Essayer 10, puis 20 : le compte change, et la discussion commence. Sur [le vrai relevé](#vrai-releve), pris en entier, on trouve 37 périodes avec 10, 8 avec 15, et 4 avec 20. À partir de quand un bruit mérite-t-il d'être compté ?
 
 Pour la température, l'**amplitude** suffit : `=MAX(F2:F400)-MIN(F2:F400)`. De combien de degrés la chambre a-t-elle varié ?
 
@@ -334,7 +356,7 @@ Pour la température, l'**amplitude** suffit : `=MAX(F2:F400)-MIN(F2:F400)`. De 
 
 Quelqu'un allume une lampe pendant 20 secondes, et le module reçoit alors 3 % de lumière. Que lira-t-on dans le fichier ?
 
-En 2 minutes, la lumière est lue 24 fois. En 20 secondes, 4 lectures voient la lampe : (4 × 3 + 20 × 0) ÷ 24 = **0,5 %**. L'événement est là, mais six fois plus faible. À l'inverse, 0,5 % peut aussi venir d'une veilleuse allumée pendant les 2 minutes entières : la ligne ne permet pas de trancher.
+En 2 minutes, la lumière est lue 24 fois. En 20 secondes, 4 lectures voient la lampe : (4 × 3 + 20 × 0) ÷ 24 = **0,5 %**. C'est la ligne `18960` de la nuit simulée. L'événement est là, mais six fois plus faible. À l'inverse, 0,5 % peut aussi venir d'une veilleuse allumée pendant les 2 minutes entières : la ligne ne permet pas de trancher.
 
 Pour le niveau moyen d'une heure entière, soit 30 lignes, ne pas faire la moyenne des dB : moyenner les énergies, comme l'explique la page [Niveau sonore](./niveau-sonore.md).
 
@@ -487,6 +509,27 @@ Le fichier `AGITE.CSV` compte une ligne par minute : `temps_s;reprise;mouvements
 5. Placer cette courbe sous celles de la chambre. Écarter le premier total : ces minutes sont celles du coucher. Écarter aussi un quart d'heure où des cases `mouvements` sont vides : la somme les compterait comme des zéros.
 
 Le bras bouge-t-il parfois juste après un bruit ? Un quart d'heure est trop long pour le dire : revenir aux lignes d'une minute. Bouge-t-il aussi sans aucun bruit ? Compter les deux cas avant de conclure. Une coïncidence attire l'œil bien plus que dix pics sans suite.
+
+### S'entraîner sans porter la carte {#agitation-simulee}
+
+Pas besoin de bracelet pour faire ce travail. Voici les mouvements **simulés** du dormeur de [la nuit simulée](#lire), carte et poignet lancés ensemble à 22 h 00 :
+
+[![Mouvements simulés, de 22 h à 8 h, par quart d'heure. Dix au coucher, quatre au plus pendant la nuit, sauf dix au lever de 3 h 15, puis de 27 à 51 à partir du lever du matin](/img/diagrams/exao-chambre-nuit-agitation-courbe.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-courbe.svg)
+
+_Données simulées._ [Télécharger les mouvements (CSV)](/docs/exao/chambre-nuit-agitation-simulee.csv) : une ligne par minute.
+
+1. Refaire les totaux par quart d'heure, et retrouver ces barres.
+2. Le bruit de 0 h 36 a-t-il réveillé le dormeur ? Chercher la ligne juste après.
+3. Entre 23 h et 7 h 15, sans compter le lever, combien de fois le bras bouge-t-il ? Combien de fois juste après un changement de bruit ?
+
+<details>
+<summary>Réponses attendues</summary>
+
+1. Dix mouvements au coucher, quatre au plus ensuite, dix de nouveau au lever de 3 h 15, puis beaucoup plus le matin. Un total différent vient presque toujours d'un bloc décalé d'une ligne.
+2. Le bras bouge dans la minute qui suit, à 0 h 37. C'est un indice, pas une preuve : bouger n'est pas se réveiller, et le journal ne dit rien.
+3. Onze fois. Deux seulement suivent un changement de bruit : à 0 h 37, après le bruit bref, et à 5 h 48, quand le bruit régulier commence. Les neuf autres arrivent sans rien. Deux coïncidences sur onze ne suffisent pas pour accuser le bruit.
+
+</details>
 
 Trois précautions :
 

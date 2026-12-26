@@ -2,7 +2,7 @@
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">Un nombre par lieu, puis une barre par lieu</title>
-  <desc id="desc">Dessin d'exemple, aux nombres inventés. À gauche, un petit tableau à taper dans le tableur, colonnes G à J : nom, numéro du lieu, moyenne, maximum. À droite, une barre par lieu, du plus calme au plus bruyant : CDI 47,2 ; classe 57,9 ; couloir 61,6 ; cour 68,8 ; cantine 72,4.</desc>
+  <desc id="desc">Données simulées. À gauche, un petit tableau à taper dans le tableur, colonnes G à J : nom, numéro du lieu, moyenne, maximum. À droite, une barre par lieu, du plus calme au plus bruyant : CDI 47,2 ; classe 57,9 ; couloir 61,6 ; cour 68,8 ; cantine 72,4.</desc>
   <defs>
     <style>
       .fond   { fill: #ffffff; stroke: #d0d7de; }
@@ -24,7 +24,7 @@
   <rect class="fond" x="0.5" y="0.5" width="799" height="361" rx="12"/>
   <text class="titre" x="24" y="38" text-anchor="start">Un nombre par lieu, puis une barre par lieu</text>
   <rect x="580" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
-  <text x="678.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">exemple, dessin</text>
+  <text x="678.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">données simulées</text>
   <rect x="24" y="84" width="290" height="175" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
   <rect x="24" y="84" width="290" height="25" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
   <rect x="24" y="84" width="30" height="175" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>

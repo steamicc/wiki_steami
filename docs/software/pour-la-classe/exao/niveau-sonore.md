@@ -227,9 +227,9 @@ La carte a compté des secondes, mais le journal parle en heures. Il faut donc a
 
 C'est la dernière étape qui fait parler la mesure. Voici à quoi peut ressembler le résultat :
 
-[![Dessin, et non une mesure. Deux courbes de 8 h 15 à 16 h. Le niveau moyen est plus haut pendant les travaux de groupe, repère 1, et bas quand la salle est vide ou pendant l'évaluation, repère 3. Au milieu du repas, repère 2, la courbe de la seconde la plus forte fait une pointe et le niveau moyen monte un peu](/img/diagrams/exao-niveau-sonore-journee.svg)](pathname:///img/diagrams/exao-niveau-sonore-journee.svg)
+[![Données simulées. Deux courbes de 8 h 15 à 16 h. Le niveau moyen est plus haut pendant les travaux de groupe, repère 1, et bas quand la salle est vide ou pendant l'évaluation, repère 3. Au milieu du repas, repère 2, la courbe de la seconde la plus forte fait une pointe et le niveau moyen monte un peu](/img/diagrams/exao-niveau-sonore-journee.svg)](pathname:///img/diagrams/exao-niveau-sonore-journee.svg)
 
-_Allure attendue, dessin. Les nombres sont inventés : seule la forme compte._
+_Données simulées : aucune classe n'a été enregistrée._
 
 - **Repère 1, un plateau.** Les deux courbes montent ensemble et restent hautes : tout le monde parle, longtemps. Ici, un travail de groupe.
 - **Repère 2, une pointe.** Une seule période dépasse, surtout sur la courbe de la seconde la plus forte. C'est un événement bref, comme une porte qui claque dans la salle vide.
@@ -237,8 +237,17 @@ _Allure attendue, dessin. Les nombres sont inventés : seule la forme compte._
 
 Sans le journal, rien ne distinguerait une évaluation d'une salle vide. La carte dit **combien**, le journal dit **pourquoi**.
 
+### S'entraîner sans attendre le relevé {#donnees-simulees}
+
+Deux fichiers permettent de préparer la séance, ou de travailler les calculs avant d'avoir ses propres mesures. Ils ont exactement la forme de `BRUIT.CSV`, mais leurs nombres sont **simulés** par un programme.
+
+- [La journée du dessin (CSV)](/docs/exao/niveau-sonore-journee-simulee.csv) : une ligne toutes les 5 minutes, avec un départ à 8 h 15.
+- [La visite de cinq lieux (CSV)](/docs/exao/niveau-sonore-lieux-simules.csv) : 5 minutes par lieu, une ligne toutes les 10 secondes. Dans l'ordre : 1, la classe ; 2, le couloir ; 3, la cour ; 4, la cantine ; 5, le CDI.
+
+Donner le premier sans le dessin : à quelles heures la classe travaille-t-elle en groupes ? Quand une porte a-t-elle claqué ? Les élèves tracent, proposent, puis comparent avec les repères ci-dessus.
+
 {/*
-À COMPLÉTER : courbe du vrai relevé (niveau_db et max_db selon l'heure, ou selon le lieu), en WebP, avec un texte alternatif, la durée réelle, le lieu et la date ; lien vers son fichier CSV ; deux ou trois phrases d'interprétation d'après le journal.
+À COMPLÉTER, quand un relevé aura été fait : la courbe et le fichier CSV d'une vraie journée, avec la durée, le lieu et la date
 */}
 
 Pour des **lieux**, une courbe n'aide pas : une barre par lieu, du plus calme au plus bruyant, se lit bien mieux. Il faut alors un seul nombre par lieu, donc une moyenne. Pour comparer un cours à un autre, c'est la même chose. Or une moyenne de décibels réserve une surprise.
@@ -276,7 +285,7 @@ Le programme de la carte fait déjà ce partage pour chaque ligne. Pour réunir 
 =MAX(F15:F23)
 ```
 
-Avec les nombres inventés du dessin de la journée, elles donnent 65,0 dB et 78,8 dB. Une ligne sans niveau au milieu ne gêne pas.
+Avec [la journée simulée](#donnees-simulees), elles donnent 65,0 dB et 78,8 dB. Une ligne sans niveau au milieu ne gêne pas.
 
 **Pour des lieux.** Inutile de chercher les lignes : le tableur les choisit d'après le numéro. Taper un petit tableau à droite des mesures, avec le nom des lieux en G et leur numéro en H, à partir de la ligne 5. Écrire ces deux formules en `I5` et en `J5`, puis les recopier vers le bas :
 
@@ -287,7 +296,9 @@ Avec les nombres inventés du dessin de la journée, elles donnent 65,0 dB et 78
 
 Trier les lieux du plus calme au plus bruyant, puis tracer les noms et les moyennes en barres :
 
-[![Dessin d'exemple, aux nombres inventés. À gauche, un petit tableau : nom, numéro du lieu, moyenne et maximum. À droite, une barre par lieu, du plus calme au plus bruyant : CDI 47,2 ; classe 57,9 ; couloir 61,6 ; cour 68,8 ; cantine 72,4](/img/diagrams/exao-niveau-sonore-barres.svg)](pathname:///img/diagrams/exao-niveau-sonore-barres.svg)
+[![Données simulées. À gauche, un petit tableau : nom, numéro du lieu, moyenne et maximum. À droite, une barre par lieu, du plus calme au plus bruyant : CDI 47,2 ; classe 57,9 ; couloir 61,6 ; cour 68,8 ; cantine 72,4](/img/diagrams/exao-niveau-sonore-barres.svg)](pathname:///img/diagrams/exao-niveau-sonore-barres.svg)
+
+_Données simulées. [Le fichier de la visite](#donnees-simulees) redonne ces cinq moyennes et ces cinq maximums : de quoi vérifier ses formules._
 
 ### Au lycée : retrouver la formule {#retrouver-la-formule}
 
@@ -318,6 +329,34 @@ _Allure attendue, dessin._
 Les points les plus intéressants sont ceux qui **s'écartent** des autres. Ni l'élève ni la carte ne se trompent : le niveau sonore n'est qu'une partie de ce qui rend un bruit gênant.
 
 Revenir alors aux trois élèves du début. « C'était pire hier » : la carte peut trancher, à condition d'avoir relevé les deux jours, à la même place et pour la même activité. Elle ne dira pas, en revanche, que le premier a tort de se plaindre, ni que le troisième aurait dû remarquer quelque chose. Mesurer ne met pas fin à la discussion : la classe sait maintenant de quoi elle parle.
+
+### Un exemple à critiquer : La Rochelle {#la-rochelle}
+
+La plateforme du projet SteamCity montre à quoi peut ressembler une telle comparaison dans une ville. Voici quatre lieux de son expérience de La Rochelle, « Whisper walls » :
+
+| Heure  | Lieu                               | Niveau (dB) | Tranquillité (0 à 10) |
+| ------ | ---------------------------------- | :---------: | :-------------------: |
+| 8 h 00 | quartier résidentiel calme         |    42,5     |           –           |
+| 8 h 30 | avenue principale, heure de pointe |    65,8     |           –           |
+| 9 h 00 | parc urbain                        |    38,2     |          8,5          |
+| 9 h 30 | zone commerciale                   |    58,7     |          4,2          |
+
+_Données d'exemple de la [plateforme SteamCity](https://github.com/steamcity/steamcity_io/tree/main/data), licence MIT. Rien n'y précise comment elles ont été obtenues : s'en servir pour raisonner, pas pour décrire la ville._
+
+Attention au sens de la note : ici, 10 veut dire très tranquille. C'est l'inverse de l'échelle de la classe, où 5 veut dire très bruyant.
+
+1. Le parc est noté plus tranquille que la zone commerciale. Les décibels sont-ils d'accord ?
+2. Peut-on dire que l'avenue est **toujours** plus bruyante que le parc ?
+3. Que faudrait-il ajouter à ce tableau pour en être plus sûr ?
+
+<details>
+<summary>Réponses attendues</summary>
+
+1. Oui : 38,2 dB contre 58,7 dB. Mais deux lieux notés ne font pas une tendance.
+2. Non. Chaque lieu n'a qu'une seule valeur, prise à une heure différente. L'avenue est mesurée à l'heure de pointe, le parc une demi-heure plus tard : le lieu et le moment changent ensemble.
+3. Une note pour chaque lieu, plusieurs passages, et des lieux mesurés à la même heure, ou dans un autre ordre le lendemain. La durée de chaque mesure et l'appareil utilisé manquent aussi.
+
+</details>
 
 ### Questions pour la classe
 
