@@ -35,6 +35,16 @@ Le programme de sonde complet est dans <LienSample id="kit-cyber/ecouteur" /> :
 
 ```
 
+### Essayer l'écoute brute
+
+[![La sonde entend une carte du groupe 1 et une carte du groupe 2 : son écran compte 2 messages et la console écrit une ligne F par trame](/img/diagrams/radio-ecoute-brute.svg)](pathname:///img/diagrams/radio-ecoute-brute.svg)
+
+Il faut deux cartes. Avec une seule, le compteur reste à 0 tant que personne n'envoie de message autour.
+
+1. Lancer ce programme sur une carte branchée en USB : l'écran affiche « Écouteur », le nom de la carte et « 0 message ». La console écrit `ECOUTEUR READY` et le même nom.
+2. Lancer sur l'autre carte le premier programme de la page [Messages radio](./messages-radio.md), puis appuyer sur son bouton A : la sonde affiche « 1 message », et la console écrit une ligne par trame, `F`, les octets en hexadécimal, puis la force du signal.
+3. Changer le groupe de cette autre carte, puis relancer son programme et appuyer à nouveau sur A : la sonde l'entend encore.
+
 ## Chercher les appareils voisins avec `aioble` {#chercher-les-appareils-voisins-avec-aioble}
 
 `radio.scan()` fait aussi une recherche active, mais garde 16 appareils au plus et ne donne l'adresse que des appareils sans nom. Avec `aioble.scan()`, ce programme garde tous les appareils entendus, avec à la fois leur adresse, leur nom et leur RSSI :
@@ -45,7 +55,15 @@ Le programme de sonde complet est dans <LienSample id="kit-cyber/ecouteur" /> :
 
 **Dossier** : <LienSample id="communication/ble-voisins" />.
 
-Un RSSI proche de −40 dBm signale un appareil tout près ; vers −90 dBm, il est loin ou derrière un obstacle. Un appareil qui n'annonce pas de nom s'affiche avec « ? ».
+### Essayer la recherche
+
+[![La carte écoute pendant 5 secondes, puis la console liste un téléphone à −40 dBm, une montre à −65 dBm et un casque à −90 dBm, du signal le plus fort au plus faible](/img/diagrams/radio-voisins.svg)](pathname:///img/diagrams/radio-voisins.svg)
+
+Une seule carte suffit.
+
+1. Lancer le programme et attendre 5 secondes : la console écrit une ligne par appareil, avec son adresse, la force du signal et son nom, puis le nombre d'appareils trouvés. Un appareil qui n'annonce pas de nom s'affiche avec « ? ».
+2. Lire la force du signal (RSSI) : proche de −40 dBm, l'appareil est tout près ; vers −90 dBm, il est loin ou derrière un obstacle.
+3. Rapprocher de la carte un des appareils de la liste, puis relancer le programme : il remonte dans la liste.
 
 ## Aller plus loin {#aller-plus-loin}
 

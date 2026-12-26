@@ -18,15 +18,19 @@ Au-delà des échanges entre cartes, les blocs de **Communication › Bluetooth*
 
 <Blocs sample="communication/ble-temperature" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment publier la température du BME280 en °C et attendre 1000 millisecondes" />
 
-La carte s'annonce sous le nom `STeaMi-` suivi de 4 caractères tirés de son adresse, le même que **[Bluetooth] nom par défaut de la carte**. Pour lire la valeur depuis un téléphone :
+La carte s'annonce sous le nom `STeaMi-` suivi de 4 caractères tirés de son adresse, le même que **[Bluetooth] nom par défaut de la carte**.
 
-1. Ouvrir une application de test Bluetooth, par exemple **nRF Connect** ou **LightBlue**.
-2. Chercher les appareils et se connecter à `STeaMi-…`.
-3. Ouvrir le service **Environmental Sensing**, puis lire la caractéristique **Temperature**.
+### Essayer le thermomètre
 
-L'application affiche un entier en centièmes de degré : `2615` vaut 26,15 °C. Certaines applications le convertissent d'elles-mêmes en degrés.
+[![Trois étapes : la carte s'annonce, le téléphone se connecte, puis il lit 2615, soit 26,15 °C](/img/diagrams/radio-telephone.svg)](pathname:///img/diagrams/radio-telephone.svg)
 
-Limites du bloc :
+1. Lancer le programme sur une carte. Rien ne s'écrit dans la console : la valeur se lit sur le téléphone.
+2. Ouvrir une application de test Bluetooth, par exemple **nRF Connect** ou **LightBlue**.
+3. Chercher les appareils et se connecter à `STeaMi-…`.
+4. Ouvrir le service **Environmental Sensing**, puis lire la caractéristique **Temperature** : l'application affiche un entier en centièmes de degré, par exemple `2615` pour 26,15 °C. Certaines applications le convertissent d'elles-mêmes en degrés.
+5. Poser un doigt sur le capteur de température, puis lire à nouveau : la valeur a augmenté.
+
+### Limites du bloc
 
 - **Un appareil à la fois** : un seul téléphone se connecte. L'annonce reprend après sa déconnexion.
 - **Lecture seulement** : le téléphone lit la valeur quand il la demande ; la carte ne la lui envoie pas d'elle-même.
@@ -39,13 +43,16 @@ Limites du bloc :
 
 <Blocs sample="communication/ble-telephone" alt="Programme en blocs : un bloc Au démarrage vide, puis répéter indéfiniment [Bluetooth] envoyer des données avec la température du BME280" />
 
-Au téléversement, le site envoie aussi le module `stm32_ble_uart`, puis redémarre la carte. La console écrit l'adresse de la carte :
+Au téléversement, le site envoie aussi le module `stm32_ble_uart`, puis redémarre la carte. Le bloc d'envoi attend une seconde avant chaque message.
 
-```text
-Adresse MAC : 0203622237de
-```
+### Essayer la liaison
 
-Le bloc d'envoi attend une seconde avant chaque message. Pour lire les messages, une application de terminal Bluetooth qui sait se connecter à un service UART Nordic (par exemple **Serial Bluetooth Terminal** ou **nRF Toolbox**) se connecte à la carte depuis un téléphone. La carte s'annonce sous le nom `WB55-UART`.
+Il faut une carte et un téléphone, avec une application de terminal Bluetooth qui sait se connecter à un service UART Nordic, par exemple **Serial Bluetooth Terminal** ou **nRF Toolbox**.
+
+1. Lancer le programme : la console écrit l'adresse de la carte, par exemple `Adresse MAC : 0203622237de`.
+2. Dans l'application, chercher les appareils et se connecter à `WB55-UART`.
+3. Lire le terminal du téléphone : une température arrive chaque seconde.
+4. Poser un doigt sur le capteur de température : les valeurs suivantes montent.
 
 ## Voir aussi
 

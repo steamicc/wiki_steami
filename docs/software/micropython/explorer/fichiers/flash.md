@@ -27,6 +27,14 @@ print("Taille : {} Ko, libre : {} Ko".format(taille // 1024, libre // 1024))
 
 Le système de fichiers garde pour lui une partie des 240 Ko : la taille affichée est un peu plus petite.
 
+### Essayer la liste
+
+[![Trois mémoires : les fichiers de la carte, visibles avec un outil MicroPython ; le fichier du disque USB, visible sur le lecteur STEAMI ; la zone de configuration, lue par un programme](/img/diagrams/fichiers-flash.svg)](pathname:///img/diagrams/fichiers-flash.svg)
+
+1. Lancer le programme : la console écrit la liste des fichiers, par exemple `Fichiers de /flash : ['boot.py', 'main.py']`, puis la taille et la place libre.
+2. Ouvrir le lecteur **STEAMI** sur l'ordinateur : ces fichiers n'y sont pas. Le lecteur montre une autre mémoire.
+3. Noter la place libre, pour la comparer après avoir écrit un fichier.
+
 ## Écrire un fichier
 
 `open()` écrit un fichier comme sous Python sur un ordinateur. Ce programme ajoute dix mesures de température au fichier `/flash/mesures.csv`, une par seconde, avec la classe `Temperature` de la [couche `steami`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/steami), qui choisit le capteur de la carte (BME280 sur une V1c, WSEN-HIDS sur une V1a ou une V1b) :
@@ -45,6 +53,18 @@ with open("/flash/mesures.csv", "a") as fichier:  # "a" : ajouter à la fin
 
 print("10 mesures ajoutées à /flash/mesures.csv")
 ```
+
+### Essayer l'ajout
+
+[![Au second lancement, le mode a ajoute les nouvelles lignes après les anciennes ; le mode w ne garde que les nouvelles](/img/diagrams/fichiers-flash-modes.svg)](pathname:///img/diagrams/fichiers-flash-modes.svg)
+
+1. Lancer le programme et confirmer. Après une dizaine de secondes, la console écrit `10 mesures ajoutées à /flash/mesures.csv`.
+2. Lancer le programme de [Relire un fichier](#relire-un-fichier) : il affiche dix lignes, par exemple `0;24.31`, le numéro de la mesure puis la température en °C.
+3. Lancer de nouveau le programme qui écrit, puis celui qui relit : le fichier compte vingt lignes, et les numéros repartent de 0 au milieu.
+4. Relancer la [liste des fichiers](#lister-les-fichiers-et-la-place-libre) : `mesures.csv` y figure.
+5. Pour revenir au départ, supprimer ce seul fichier avec `mpremote rm :mesures.csv` ou avec Thonny. Le relevé est alors perdu : le copier d'abord s'il compte.
+
+### Les précautions
 
 Avant de lancer un programme qui écrit dans `/flash` :
 

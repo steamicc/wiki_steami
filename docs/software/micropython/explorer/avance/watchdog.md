@@ -37,7 +37,16 @@ Tant que tout va bien, la boucle de ce programme nourrit le chien de garde. Un a
 
 ```
 
-**Arrêter** ne suffit pas à éteindre le chien de garde : la carte redémarre aussi après l'arrêt du programme. C'est normal.
+### Essayer
+
+[![Tant que le programme recharge le chien de garde, le délai repart à 5 s ; après un appui sur A, il descend jusqu'à 0 et la carte redémarre](/img/diagrams/avance-watchdog.svg)](pathname:///img/diagrams/avance-watchdog.svg)
+
+1. Lancer le programme : la console écrit `Démarrage`, puis `Chien de garde lancé (5 s) : appuyer sur A pour ne plus le nourrir`.
+2. Attendre plus de 5 secondes sans rien toucher : la carte ne redémarre pas, car la boucle appelle `feed()`.
+3. Appuyer sur le bouton A : la console écrit `A : plus de feed(), redémarrage dans 5 s`, puis compte les secondes à partir de 0. Au bout de 5 secondes, la carte redémarre.
+4. Le redémarrage a éteint le chien de garde. Relancer le programme pour recommencer.
+
+**Arrêter** ne suffit pas à éteindre le chien de garde : la carte redémarre aussi, 5 secondes au plus après l'arrêt du programme. C'est normal.
 
 ### Lire la cause du redémarrage
 

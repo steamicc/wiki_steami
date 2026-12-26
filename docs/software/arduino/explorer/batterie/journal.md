@@ -14,9 +14,7 @@ Ce croquis note l'état de la batterie chaque minute dans un fichier du disque U
 
 **Matériel** : la carte et sa batterie.
 
-**Ce qu'on observe** : la console écrit `Journal dans BATTERY.CSV, une ligne par minute.`, puis une ligne `Enregistré : …` tout de suite et une autre toutes les minutes environ. Chaque ligne donne, séparés par des virgules, le nombre de secondes depuis le démarrage du programme, la tension de la batterie (en mV), l'état de charge (en %), le courant moyen (en mA, négatif quand la batterie se décharge) et la capacité restante (en mAh). Chacune de ces lignes est ajoutée au fichier du lecteur **STEAMI**, que l'exemple nomme **BATTERY.CSV**.
-
-Le relevé sert à suivre la décharge de la batterie, pour savoir combien de temps dure une charge : après le téléversement, débrancher le câble USB et laisser la carte tourner sur sa batterie pendant toute la durée de l'essai. La console de cette page s'arrête avec le câble ; le relevé continue dans le fichier. Tant que l'USB est branché, la batterie se recharge et le courant est positif ou nul.
+Il **modifie la carte** : il nomme le fichier du lecteur **STEAMI** **BATTERY.CSV** et y ajoute des lignes. Rien n'est effacé.
 
 Si l'exemple ne peut pas travailler, il écrit un message et s'arrête : `BQ27441 absent : vérifier le câblage.` sans batterie, avant de toucher au fichier ; `Pont DAPLink introuvable.` si le DAPLink ne répond pas sur le bus I²C ; `Nommage du fichier impossible.` si le nommage du fichier échoue. Si l'ajout d'une ligne échoue, la console écrit `Écriture impossible (flash pleine ?).` à la place de `Enregistré : …`, et l'exemple continue.
 
@@ -24,7 +22,24 @@ Si l'exemple ne peut pas travailler, il écrit un message et s'arrête : `BQ2744
 
 ```
 
-**Comment ça marche** : l'exemple utilise deux composants du [bus I²C interne](/docs/software/arduino/explorer/broches/i2c#le-bus-ic-interne) : la jauge, à l'adresse `0x55`, et le DAPLink, à l'adresse `0x3B`, que pilote le pilote `SteamiDaplinkBridge`. Le pilote du fichier, `SteamiDaplinkFlash`, passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash#le-driver-en-bref)). `flash.begin()` vérifie que le DAPLink répond avec son identifiant. `setup()` prépare ensuite le fichier en trois temps :
+<EssayerExemple
+  id="bq27441/battery-logger"
+  source="sample"
+  confirmation="Renomme le fichier du disque USB de la carte en BATTERY.CSV et y ajoute une ligne toutes les minutes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
+/>
+
+## Essayer
+
+[![Câble USB débranché, la carte ajoute chaque minute une ligne au fichier. Débrancher ensuite la batterie, puis brancher l'USB seul : l'ordinateur lit le fichier et trace la charge qui baisse](/img/diagrams/batterie-journal.svg)](pathname:///img/diagrams/batterie-journal.svg)
+
+1. Batterie et câble USB branchés, téléverser le croquis et ouvrir le moniteur série : il écrit `Journal dans BATTERY.CSV, une ligne par minute.`, puis tout de suite une première ligne, par exemple `Enregistré : 0,3987,82,120,512` : les secondes depuis le démarrage, la tension (mV), la charge (%), le courant moyen (mA) et la capacité restante (mAh).
+2. Attendre une minute : une deuxième ligne s'écrit, avec 60 secondes environ. Tant que l'USB est branché, la batterie se recharge et le courant est positif ou nul : cet essai vérifie seulement que le relevé fonctionne.
+3. Pour suivre la décharge, débrancher le câble USB et laisser la carte tourner sur sa batterie, par exemple une heure ou deux. Le moniteur série s'arrête avec le câble ; le relevé continue dans le fichier, avec un courant négatif.
+4. Pour lire le fichier, débrancher la batterie, puis brancher le câble USB seul : le lecteur **STEAMI** montre **BATTERY.CSV** à jour. L'ouvrir avec un tableur et tracer la charge en fonction des secondes (voir l'encadré plus bas). À la fin, téléverser un autre croquis : sinon chaque démarrage avec la batterie ajoute des lignes.
+
+## Comment ça marche
+
+L'exemple utilise deux composants du [bus I²C interne](/docs/software/arduino/explorer/broches/i2c#le-bus-ic-interne) : la jauge, à l'adresse `0x55`, et le DAPLink, à l'adresse `0x3B`, que pilote le pilote `SteamiDaplinkBridge`. Le pilote du fichier, `SteamiDaplinkFlash`, passe par ce pont (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash#le-driver-en-bref)). `flash.begin()` vérifie que le DAPLink répond avec son identifiant. `setup()` prépare ensuite le fichier en trois temps :
 
 1. **L'effacement, s'il est demandé.** Avec `ERASE_ON_START` à `false`, la valeur du code, rien n'est effacé. À `true`, `clearFlash()` vide le fichier à chaque démarrage, en gardant son nom ; d'après le commentaire du code, effacer une mémoire pleine prend une vingtaine de secondes. En cas d'échec, l'exemple écrit `Effacement du fichier impossible.` et s'arrête.
 2. **Le nom.** `setFilename("BATTERY", "CSV")` nomme le fichier **BATTERY.CSV** à chaque démarrage, même s'il avait déjà un autre nom, sans effacer son contenu. Contrairement à [data_logger](/docs/software/arduino/reference/exemples/daplink-flash#data_logger), qui garde un nom existant, l'exemple renomme donc le fichier : si un autre programme y avait déjà écrit, ses lignes restent en tête du fichier, sous le nouveau nom, et les lignes de batterie les suivent directement, sans ligne d'en-tête (voir le point suivant).
@@ -51,11 +66,5 @@ seconds,voltage_mv,charge_percent,current_ma,remaining_mah
 La première ligne est l'en-tête, écrite quand le fichier était vide. Chaque ligne suivante donne le nombre de secondes depuis le démarrage du programme, la tension en millivolts, l'état de charge en %, le courant moyen en milliampères (négatif pendant la décharge) et la capacité restante en mAh. Les valeurs de cet extrait sont celles du commentaire de l'exemple. Dans un tableur, la tension ou l'état de charge tracés en fonction des secondes donnent la courbe de décharge de la batterie.
 
 :::
-
-<EssayerExemple
-  id="bq27441/battery-logger"
-  source="sample"
-  confirmation="Renomme le fichier du disque USB de la carte en BATTERY.CSV et y ajoute une ligne toutes les minutes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
-/>
 
 **Voir aussi** : [Batterie](/docs/software/arduino/explorer/batterie).

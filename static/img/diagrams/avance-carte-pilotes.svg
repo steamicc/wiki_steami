@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Des pilotes à soi, sur le bus de la carte</title>
+  <desc id="desc">Dans le programme, le pilote du fichier demande le nom au pilote du pont. Celui-ci parle au DAPLink, à l'adresse 0x3B, par le bus I²C interne de la carte. Le DAPLink lit le fichier du disque USB. Le nom est lu chaque seconde, rien n'est écrit ni effacé.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="219" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Des pilotes à soi, sur le bus de la carte</text>
+  <text class="nom" x="24" y="70" text-anchor="start">Dans le programme</text>
+  <text class="nom" x="508" y="70" text-anchor="start">Sur la carte</text>
+  <rect class="gris" x="24" y="84" width="150" height="64" rx="8"/>
+  <text class="nom" x="99.0" y="111.0" text-anchor="middle">Pilote du fichier</text>
+  <text class="detail" x="99.0" y="131.0" text-anchor="middle">demande le nom</text>
+  <path class="fleche" d="M178 116 H220" marker-end="url(#fl)"/>
+  <rect class="gris" x="226" y="84" width="150" height="64" rx="8"/>
+  <text class="nom" x="301.0" y="111.0" text-anchor="middle">Pilote du pont</text>
+  <text class="detail" x="301.0" y="131.0" text-anchor="middle">parle au DAPLink</text>
+  <path class="fleche" d="M382 116 H500" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="detail" x="441" y="104" text-anchor="middle" style="fill:#0969da">bus I²C interne</text>
+  <rect class="carte" x="508" y="84" width="118" height="64" rx="8"/>
+  <text class="nom" x="567.0" y="111.0" text-anchor="middle">DAPLink</text>
+  <text class="detail" x="567.0" y="131.0" text-anchor="middle">adresse 0x3B</text>
+  <path class="fleche" d="M630 116 H654" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect class="carte" x="660" y="84" width="116" height="64" rx="8"/>
+  <text class="nom" x="718.0" y="111.0" text-anchor="middle">Fichier</text>
+  <text class="detail" x="718.0" y="131.0" text-anchor="middle">nom et texte</text>
+  <line x1="24.0" y1="172.0" x2="776.0" y2="172.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="24" y="198" text-anchor="start">Le nom est lu chaque seconde. Rien n'est écrit ni effacé.</text>
+</svg>

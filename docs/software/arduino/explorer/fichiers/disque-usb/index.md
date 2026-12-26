@@ -33,6 +33,8 @@ Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BO
 
 Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board/carte/fichier-usb), qui le présente en détail.
 
+[![Écrire une ligne l'ajoute à la fin du fichier ; renommer garde le contenu ; effacer fait perdre tout le contenu et garde le nom. Débrancher puis rebrancher la carte pour voir le changement](/img/diagrams/fichiers-disque-usb.svg)](pathname:///img/diagrams/fichiers-disque-usb.svg)
+
 `SteamiUsbFile` fonctionne sur les trois releases, par le pont du DAPLink que partage la carte (`Steami.daplinkBridge()`). Trois de ses méthodes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage et un nouveau téléversement.
 
 - `setName(nom, ext)` renomme le fichier, sans toucher à son contenu ; l'extension vaut `"CSV"` par défaut. Elle renvoie `false` pour un nom que le disque refuse (un espace en tête, ou l'un des caractères `"*+,./:;<=>?[\]|`).
@@ -52,6 +54,15 @@ Ce croquis nomme le fichier `MESURES.CSV`, efface son contenu, puis y ajoute la 
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en MESURES.CSV, efface son contenu, puis y ajoute la température toutes les 2 secondes dans la mémoire flash externe"
 />
+
+### Essayer le fichier vidé au démarrage
+
+1. Copier d'abord le fichier du lecteur **STEAMI** sur l'ordinateur s'il compte : ce croquis **efface tout son contenu**. Téléverser le croquis : une fois le fichier vidé, le moniteur série écrit une température toutes les 2 secondes, par exemple `25.11`.
+2. Appuyer sur le bouton **Reset** : le croquis efface les lignes déjà écrites et recommence.
+3. Pour garder le relevé, téléverser un croquis qui n'écrit pas dans le fichier, par exemple celui de [Lire la configuration](../configuration.md#lire-la-configuration). Sinon, le rebranchement relance ce croquis, qui efface le relevé.
+4. Débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher : le lecteur montre `MESURES.CSV`. L'ouvrir avec un éditeur de texte ou un tableur.
+
+### Le contenu du fichier
 
 Le fichier contient ensuite une température par ligne, avec deux décimales :
 
@@ -76,6 +87,14 @@ Ce croquis écrit dans le même fichier avec le pilote `SteamiDaplinkFlash`, san
   source="sample"
   confirmation="Renomme le fichier du disque USB de la carte en MESURES.CSV et y ajoute une ligne toutes les 10 secondes dans la mémoire flash externe, à chaque démarrage du programme. Les lignes déjà écrites restent."
 />
+
+### Essayer l'ajout
+
+1. Téléverser le croquis et regarder le moniteur série : il écrit `0`, puis environ `10`, `20`, `30`, une valeur toutes les 10 secondes. Le fichier reçoit les mêmes lignes.
+2. Appuyer sur le bouton **Reset** : le compteur repart de 0. Les anciennes lignes restent dans le fichier, et un nouvel en-tête `secondes` les sépare des suivantes.
+3. Débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher : le lecteur **STEAMI** montre `MESURES.CSV` avec toutes les séries. Le croquis redémarre aussi et commence une nouvelle série.
+
+### Les règles du fichier
 
 Ce qu'il faut savoir sur ce fichier :
 

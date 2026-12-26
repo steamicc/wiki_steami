@@ -18,6 +18,17 @@ Pour savoir combien de temps prend un calcul, lire `micros()` avant et après :
 
 <EssayerExemple id="avance/duree-boucle" source="sample" />
 
-Le croquis affiche la fréquence du processeur (`SystemCoreClock`), puis la somme des entiers de 0 à 9 999, 49 995 000, calculée sur 32 et sur 64 bits, avec la durée de chaque calcul en microsecondes. Les durées dépendent de la fréquence du processeur, leur rapport non : sur une V1c, la boucle sur 64 bits a pris environ un quart de temps de plus que la boucle sur 32 bits. Pour `n = 100000`, la somme, 4 999 950 000, dépasse le plus grand `uint32_t` : `somme32()` renvoie 704 982 704, sans erreur, alors que `somme64()` donne le bon résultat. Le mot-clé `volatile` sur `taille` force le croquis à lire `taille` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
+## Essayer
+
+[![La vraie somme vaut 4 999 950 000 ; sur 32 bits, un tour complet de 4 294 967 296 est perdu et il reste 704 982 704, un résultat faux](/img/diagrams/avance-native-viper.svg)](pathname:///img/diagrams/avance-native-viper.svg)
+
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : il écrit d'abord la fréquence du processeur (`SystemCoreClock`).
+2. Lire les lignes `32 bits` et `64 bits` : la même somme des entiers de 0 à 9 999, `49995000`, avec la durée de chaque calcul en microsecondes. Sur une V1c, la boucle sur 64 bits a pris environ un quart de temps de plus.
+3. Lire les deux dernières lignes, pour `n = 100000` : `somme64()` donne `4999950000`, le bon résultat. `somme32()` donne `704982704`, sans erreur : la somme dépasse le plus grand `uint32_t`.
+4. Remplacer `taille = 10000` par `taille = 20000`, puis téléverser : la somme devient `199990000` et les deux durées doublent environ.
+
+## Comment ça marche
+
+Les durées dépendent de la fréquence du processeur, leur rapport non. Le mot-clé `volatile` sur `taille` force le croquis à lire `taille` au moment du calcul : sans lui, le compilateur, qui connaît la valeur, pourrait faire le calcul pendant la compilation, et la mesure ne vaudrait plus rien.
 
 `micros()` compte les microsecondes depuis le démarrage, sur un `unsigned long` de 32 bits : il repasse à 0 après environ 71 minutes. La différence `micros() - debut` reste juste par-dessus ce passage, tant que la durée mesurée est plus courte.

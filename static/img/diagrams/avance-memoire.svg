@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 328" width="800" height="328"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">L'écran prend le plus gros morceau</title>
+  <desc id="desc">Deux barres représentent le tas d'une STeaMi V1c, 153 280 octets pour les objets du programme. Au départ, presque tout est libre : une petite part est déjà prise. Après le démarrage de l'écran, une part de 28 800 octets pour son image et 7 680 octets pour convertir ses couleurs est occupée ; le reste est libre.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="327" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">L'écran prend le plus gros morceau</text>
+  <text class="detail" x="776" y="38" text-anchor="end">STeaMi V1c</text>
+  <text class="nom" x="24" y="76" text-anchor="start">Au départ</text>
+  <rect x="24" y="88" width="17.171189979123174" height="44" rx="0" fill="#57606a" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="41.17118997912317" y="88" width="734.8288100208769" height="44" rx="0" fill="#dafbe1" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="24" y="88" width="752" height="44" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="400" y="115" text-anchor="middle" style="fill:#1a7f37">libre</text>
+  <text class="nom" x="24" y="170" text-anchor="start">Après l'écran</text>
+  <rect x="24" y="182" width="17.171189979123174" height="44" rx="0" fill="#57606a" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="41.17118997912317" y="182" width="178.97286012526095" height="44" rx="0" fill="#0969da" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="220.14405010438412" y="182" width="555.8559498956158" height="44" rx="0" fill="#dafbe1" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="24" y="182" width="752" height="44" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="130.65762004175366" y="209" text-anchor="middle" style="fill:#ffffff">écran</text>
+  <text class="nom" x="498.07202505219203" y="209" text-anchor="middle" style="fill:#1a7f37">libre</text>
+  <path class="fleche" d="M41 240 H220" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="detail" x="41.17118997912317" y="262" text-anchor="start">28 800 octets pour son image, et 7 680 pour convertir ses couleurs</text>
+  <line x1="24.0" y1="284.0" x2="776.0" y2="284.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="24" y="308" text-anchor="start">Toute la barre : le tas, 153 280 octets pour les objets du programme. En gris, à gauche : ce qui est déjà pris.</text>
+</svg>

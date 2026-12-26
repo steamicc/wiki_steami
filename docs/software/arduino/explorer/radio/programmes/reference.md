@@ -29,13 +29,24 @@ La console écrit d'abord l'en-tête d'un tableau CSV, `t_s;adresse;rssi;format;
 
 **Matériel** : une carte, de n'importe quelle release, et un thermomètre Xiaomi LYWSD03MMC équipé du firmware **pvvx** ([ATC_MiThermometer](https://github.com/pvvx/ATC_MiThermometer)), qui remplace le firmware d'origine. Le croquis lit trois des quatre formats d'annonce de ce firmware : « custom » (celui de pvvx), « atc1441 » et **BTHome v2** non chiffré. Il ne lit pas le quatrième, le format Xiaomi (MiBeacon, UUID `0xFE95`), ni chiffré ni en clair : c'est aussi le format du firmware d'origine de Xiaomi, qui **chiffre** ses mesures. Dans la console, le croquis signale un thermomètre qui diffuse ce format (format `mibeacon`), mais ne l'affiche pas. Le README du projet pvvx explique comment installer son firmware sans ouvrir le thermomètre, depuis un navigateur qui gère le Web Bluetooth, et comment choisir le format des annonces. Le programme est le même sur les trois releases : la température et l'humidité de la carte viennent du capteur WSEN-HIDS sur une V1a ou une V1b, du BME280 sur une V1c (voir [Température, humidité, pression](/docs/software/arduino/explorer/environnement)). Il n'a été essayé que sur une V1c, avec son écran rond GC9A01 ; sur une V1a ou une V1b, il doit afficher les mêmes lignes sur l'écran SSD1327, en niveaux de gris.
 
-Poser la carte et le thermomètre côte à côte et attendre une dizaine de minutes avant de comparer : la carte s'échauffe en fonctionnant, et les deux capteurs ne réagissent pas à la même vitesse.
-
 ```cpp file=.external/arduino-steami-sample/examples/ble/reference-xiaomi/reference-xiaomi.ino
 
 ```
 
-**Comment ça marche** : `setup()` démarre l'écran, les capteurs de la carte (`SteamiTemperature` et `SteamiHumidity`, voir [Reconnaître la carte](/docs/software/arduino/explorer/avance/carte)), puis la radio, et lance l'écoute avec `BLE.scan(true)`, qui rend chaque nouvelle annonce d'un appareil, donc chaque nouvelle mesure. Le croquis ne s'arrête pas si `BLE.begin()` échoue : il écrit `BLE indisponible : vérifier la pile radio de la carte` et continue d'afficher les mesures de la carte, avec `Xiaomi ?` et `recherche...` à la place du thermomètre. Ce message demande de cliquer sur **Vérifier la pile radio**, au-dessus du code.
+<EssayerExemple id="ble/reference-xiaomi" source="sample" />
+
+## Essayer
+
+[![L'air de la pièce, à 21,1 °C et 38,3 %, ramené à 26,1 °C n'a plus que 28,4 % d'humidité ; la carte mesure 25,0 %, soit un écart de −3,4 %](/img/diagrams/radio-reference.svg)](pathname:///img/diagrams/radio-reference.svg)
+
+1. Lancer le croquis avec le thermomètre à côté de la carte. L'écran affiche d'abord « Xiaomi ? » et « recherche... », puis le nom et les mesures du thermomètre. Sans thermomètre, il en reste là.
+2. Laisser les deux appareils côte à côte une dizaine de minutes : la carte chauffe en fonctionnant, et les deux capteurs ne réagissent pas à la même vitesse.
+3. Lire la ligne `Ecart` : d'abord la température, puis l'humidité, comparée à la ligne `HR à Tc`. Prendre l'écran en photo pour garder la mesure.
+4. Éloigner le thermomètre : la force du signal, en bas de l'écran, baisse. S'il n'est plus entendu pendant 60 secondes, « Xiaomi ? » revient.
+
+## Comment ça marche
+
+`setup()` démarre l'écran, les capteurs de la carte (`SteamiTemperature` et `SteamiHumidity`, voir [Reconnaître la carte](/docs/software/arduino/explorer/avance/carte)), puis la radio, et lance l'écoute avec `BLE.scan(true)`, qui rend chaque nouvelle annonce d'un appareil, donc chaque nouvelle mesure. Le croquis ne s'arrête pas si `BLE.begin()` échoue : il écrit `BLE indisponible : vérifier la pile radio de la carte` et continue d'afficher les mesures de la carte, avec `Xiaomi ?` et `recherche...` à la place du thermomètre. Ce message demande de cliquer sur **Vérifier la pile radio**, au-dessus du code.
 
 À chaque tour de `loop()`, `ecouter()` vide la liste des appareils entendus et lit, pour chacun, les octets bruts de son annonce avec `advertisementData()`, 31 octets au plus. Une annonce est une suite de champs : un octet de longueur, un octet de type, puis les données. Le croquis ne garde que les champs de type `0x16`, les **données de service** : un identifiant de service sur deux octets, l'UUID, l'octet de poids faible d'abord, suivi des données du service. L'UUID et la taille des données indiquent le format :
 
@@ -60,5 +71,3 @@ Le croquis garde en mémoire jusqu'à 8 thermomètres ; au-delà, un nouveau rem
 - L'écran n'affiche pas le symbole °, et `Ecart` est écrit sans accent : seules les lignes `Référence BLE` et `HR à Tc` en portent.
 
 **En MicroPython** : [Comparer la carte à un thermomètre Xiaomi](/docs/software/micropython/explorer/radio/programmes/reference).
-
-<EssayerExemple id="ble/reference-xiaomi" source="sample" />

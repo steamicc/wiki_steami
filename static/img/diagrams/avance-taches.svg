@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 314" width="800" height="314"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois tâches, chacune à son rythme</title>
+  <desc id="desc">Une frise de cinq secondes, avec une ligne par tâche. La LED bleue fait un éclat par seconde. L'écran affiche la température toutes les 2 secondes. Le bouton A est compté à chaque appui, 1, 2 puis 3, à n'importe quel moment, sans déranger les deux autres tâches.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="313" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois tâches, chacune à son rythme</text>
+  <line x1="220.0" y1="70.0" x2="220.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="325.0" y1="70.0" x2="325.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="430.0" y1="70.0" x2="430.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="535.0" y1="70.0" x2="535.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="640.0" y1="70.0" x2="640.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="745.0" y1="70.0" x2="745.0" y2="262.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="92" text-anchor="start">LED bleue</text>
+  <text class="detail" x="24" y="110" text-anchor="start">un éclat par seconde</text>
+  <line x1="220.0" y1="112.0" x2="755.0" y2="112.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="24" y="158" text-anchor="start">Écran</text>
+  <text class="detail" x="24" y="176" text-anchor="start">toutes les 2 secondes</text>
+  <line x1="220.0" y1="178.0" x2="755.0" y2="178.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="24" y="224" text-anchor="start">Bouton A</text>
+  <text class="detail" x="24" y="242" text-anchor="start">à chaque appui</text>
+  <line x1="220.0" y1="244.0" x2="755.0" y2="244.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="255" y="82" width="10.5" height="30" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="360" y="82" width="10.5" height="30" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="465" y="82" width="10.5" height="30" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="570" y="82" width="10.5" height="30" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="675" y="82" width="10.5" height="30" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect x="220" y="148" width="12" height="30" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="238" y="167" text-anchor="start" style="fill:#1a7f37">température</text>
+  <rect x="430" y="148" width="12" height="30" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="448" y="167" text-anchor="start" style="fill:#1a7f37">température</text>
+  <rect x="640" y="148" width="12" height="30" rx="0" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="658" y="167" text-anchor="start" style="fill:#1a7f37">température</text>
+  <circle cx="356.5" cy="228.0" r="12" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="356.5" y="233" text-anchor="middle">1</text>
+  <circle cx="398.5" cy="228.0" r="12" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="398.5" y="233" text-anchor="middle">2</text>
+  <circle cx="582.2" cy="228.0" r="12" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="582.25" y="233" text-anchor="middle">3</text>
+  <path class="fleche" d="M220 276 H325" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="272.5" y="296" text-anchor="middle">1 s</text>
+  <path class="fleche" d="M345 276 H765" marker-end="url(#fl)"/>
+  <text class="detail" x="765" y="296" text-anchor="end">le temps</text>
+</svg>

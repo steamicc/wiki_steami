@@ -20,7 +20,16 @@ L'interpréteur exécute le bytecode instruction par instruction. Le firmware de
 
 **Dossier** : <LienSample id="avance/duree-boucle" />.
 
-Les trois fonctions donnent 49 995 000 pour `n = 10000` ; les durées s'affichent sur la console. Pour `n = 100000`, la somme (4 999 950 000) dépasse ce que tient un entier de 32 bits : `somme_viper()` renvoie un résultat faux, alors que `somme()` donne le bon.
+## Essayer
+
+[![La vraie somme vaut 4 999 950 000 ; sur 32 bits, un tour complet de 4 294 967 296 est perdu et il reste 704 982 704, un résultat faux](/img/diagrams/avance-native-viper.svg)](pathname:///img/diagrams/avance-native-viper.svg)
+
+1. Lancer le programme : trois lignes, `bytecode`, `native` et `viper`, donnent la même somme, `49995000`, chacune avec sa durée en microsecondes.
+2. Comparer les trois durées : c'est le gain de `native` et de `viper` sur cette boucle.
+3. Lire les deux dernières lignes, pour `n = 100000` : `somme()` donne `4999950000`, le bon résultat. `somme_viper()` donne `704982704`, sans erreur : la somme dépasse ce que tient un entier de 32 bits.
+4. Dans la boucle `for` du programme, remplacer `10000` par `20000`, puis relancer : la somme devient `199990000` et chaque durée double environ.
+
+## Comment ça marche
 
 Le pilote de l'écran de la V1c utilise `viper` pour convertir son image en couleurs : la fonction `_to_rgb565()` de [gc9a01/device.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/gc9a01/device.py). Mesurée sur une V1c, la conversion d'une bande de 16 lignes prend 3,6 ms en `viper`, contre 7,1 ms avec la méthode `FrameBuffer.blit()` qu'elle a remplacée (voir le [README de gc9a01](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/gc9a01/README.md#memory)).
 

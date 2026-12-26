@@ -16,6 +16,8 @@ Les blocs **[Radio]** sont la façon la plus simple de faire communiquer deux ca
 
 ## Comment ça fonctionne
 
+[![Une carte du groupe 1 envoie « Bonjour ! » avec le bouton A : une autre carte du groupe 1 fait défiler le texte, une carte du groupe 2 n'affiche rien](/img/diagrams/radio-messages.svg)](pathname:///img/diagrams/radio-messages.svg)
+
 - **Groupes de `0` à `255`** : **[Radio] choisir le groupe …** choisit le groupe de la carte (`0` par défaut). Seules les cartes d'un même groupe s'entendent. En classe, attribuer un groupe par équipe évite que les messages ne se mélangent.
 - **Écoute automatique** : pas besoin de bloc pour démarrer l'écoute ; les blocs `[Radio]` écoutent automatiquement en arrière-plan.
 - **Icône d'activité** : **[Radio] afficher l'activité de la radio sur l'écran** affiche une petite icône d'ondes dans une bande en haut de l'écran dès qu'un message part ou arrive.
@@ -28,7 +30,16 @@ Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Dans
 
 <Blocs sample="communication/radio-texte" alt="Programme en blocs : au démarrage, choisir le groupe 1, afficher le titre Radio texte et le nom par défaut de la carte, afficher l'activité de la radio ; dans la boucle, si le bouton A a été appuyé envoyer le texte Bonjour !, si le bouton B a été appuyé envoyer le texte Salut !, et si un texte est reçu l'écrire dans la console et la faire défiler à l'écran" />
 
-Points clés à retenir :
+### Essayer le texte
+
+Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien n'est reçu.
+
+1. Lancer le programme sur les deux cartes : chacune affiche « Radio texte » et son nom.
+2. Appuyer sur le bouton A de la première carte : l'icône d'ondes s'affiche en haut de son écran. « Bonjour ! » défile ensuite sur l'autre carte, et la console de celle-ci écrit le texte.
+3. Appuyer sur le bouton B : c'est « Salut ! » qui arrive.
+4. Dans **[Radio] choisir le groupe 1**, remplacer 1 par 5 sur une seule carte, puis relancer : les cartes ne s'entendent plus. Faire le même changement sur l'autre carte : elles s'entendent à nouveau.
+
+### Points clés à retenir
 
 - L'envoi d'un message bloque la carte pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser le choix **a été appuyé** du bloc **le bouton A …** plutôt que **est appuyé** pour ne manquer aucun appui.
 - Le bloc **[Radio] si un texte est reçu dans …** n'exécute ses blocs que lorsqu'un texte est arrivé, et range le texte dans la variable choisie.
@@ -39,6 +50,14 @@ Dans cet exemple (groupe `2`), un appui sur **A** tire un entier au hasard entre
 
 <Blocs sample="communication/radio-nombre" alt="Programme en blocs de dé radio : au démarrage, groupe 2, titre Dé radio et activité radio ; dans la boucle, si le bouton A a été appuyé tirer un entier aléatoire de 1 à 6 et envoyer ce nombre par radio ; si un nombre est reçu, l'écrire dans la console et l'afficher sur l'écran" />
 
+### Essayer le dé
+
+Il faut deux cartes, avec le même programme.
+
+1. Appuyer sur le bouton A de la première carte : la console de cette carte écrit le nombre tiré, et son écran ne change pas, sauf l'icône d'ondes.
+2. Regarder l'autre carte : le même nombre s'affiche.
+3. Appuyer sur le bouton A de la deuxième carte : cette fois, c'est la première qui affiche le nombre.
+
 ## 3. Envoyer et recevoir des mesures nommées
 
 Pour distinguer plusieurs sortes de données dans un même programme (température, humidité, commande…), **[Radio] envoyer la valeur … = …** associe un **nom** et une **valeur** (nombre ou texte).
@@ -46,6 +65,14 @@ Pour distinguer plusieurs sortes de données dans un même programme (températu
 Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le nom `"temp"` et le bouton **B** envoie l'humidité sous le nom `"hum"`. À la réception, tester la variable `name` permet d'afficher chaque mesure avec son titre et son unité (`°C` ou `%`).
 
 <Blocs sample="communication/radio-mesures" alt="Programme en blocs de mesures radio : au démarrage, groupe 3, titre Mesures radio et activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la valeur temp égale à la température arrondie, si le bouton B a été appuyé envoyer la valeur hum égale à l'humidité arrondie ; si une valeur est reçue, afficher Température ou Humidité sur l'écran selon son nom" />
+
+### Essayer les mesures
+
+Il faut deux cartes, avec le même programme.
+
+1. Appuyer sur le bouton A de la première carte : l'autre affiche « Température » et la valeur en degrés.
+2. Appuyer sur le bouton B : l'autre affiche « Humidité » et la valeur en %.
+3. Poser un doigt sur le capteur de température de la première carte, attendre un peu, puis appuyer sur le bouton A : la valeur reçue a augmenté.
 
 :::note[Le groupe filtre, il ne chiffre pas]
 Un numéro de groupe évite les interférences entre équipes, mais ne protège pas la confidentialité : toute carte sur le même groupe (ou l'[écouteur radio](./ecouteur-radio.md), qui entend tous les groupes) lit les messages en clair.

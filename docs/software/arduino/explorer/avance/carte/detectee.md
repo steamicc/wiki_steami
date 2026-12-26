@@ -18,7 +18,16 @@ Pour savoir quelle carte la bibliothèque a reconnue et quels composants répond
 
 <EssayerExemple id="carte/carte-detectee" source="sample" />
 
-Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : le programme n'écrit qu'une fois, au démarrage, et ses lignes partent avant l'ouverture du moniteur. Sur une V1c, le moniteur affiche :
+## Essayer
+
+[![La release vient du programme s'il l'impose, sinon du code de la zone de configuration, sinon des capteurs qui répondent ; la première ligne le dit entre parenthèses](/img/diagrams/avance-carte-detectee.svg)](pathname:///img/diagrams/avance-carte-detectee.svg)
+
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : le croquis n'écrit qu'une fois, au démarrage, et ses lignes partent avant l'ouverture du moniteur.
+2. Lire la première ligne : elle donne la release. Chercher dans le schéma d'où vient la réponse, d'après le texte entre parenthèses.
+3. Lire les lignes suivantes : chaque composant affiche `not tried`, car ce croquis n'en demande aucun.
+4. Téléverser l'exemple **BoardInfo**, qui les demande tous : ceux qui répondent affichent `OK`. La jauge de batterie, `BQ27441`, ne répond que si une batterie est branchée.
+
+Sur une V1c, le moniteur affiche par exemple :
 
 ```text
 [STeaMi] Board V1c (detected: BME280 at 0x76)
@@ -30,6 +39,8 @@ BQ27441 0x55 not tried
 MCP23009E 0x20 not tried
 GC9A01 screen not started
 ```
+
+## Comment ça marche
 
 La première ligne donne la release et la façon dont elle a été trouvée (voir [Comment la carte est reconnue](/docs/software/arduino/explorer/avance/carte#comment-la-carte-est-reconnue)). Sur une carte dont la zone de configuration du DAPLink contient le code de révision, la parenthèse affiche `(read from the board config, revision 131)`. Si la zone existe sans code de révision, elle affiche `(detected: BME280 at 0x76, no revision in the board config)`, et `(detected: BME280 at 0x76)` seulement quand la bibliothèque n'a lu aucune zone de configuration. Si `Serial.begin()` a été appelé avant `Steami.begin()`, c'est `Steami.begin()` qui l'affiche et `printInfo()` ne la répète pas ; sinon, c'est `printInfo()` qui l'affiche. Les lignes suivantes listent les composants I²C de cette release avec leur adresse et leur état :
 

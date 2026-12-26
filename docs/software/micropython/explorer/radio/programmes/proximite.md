@@ -18,8 +18,6 @@ Deux cartes avec le même programme. Au démarrage, un compte à rebours de 10 s
 
 La balise `Beacon_M1` sert aussi à d'autres programmes : [Chasse au trésor chaud-froid](/docs/software/micropython/projets/plusieurs/ble-hot-cold), par exemple.
 
-**Ce qu'on observe** : l'écran affiche « CHOIX MODE » pendant le compte à rebours. Le programme ne lit le bouton qu'une fois par seconde, à la fin de chaque pas du compte : le tenir au moins une seconde. La balise affiche « BALISE » ; le scanner affiche « PROXIMITÉ » et une jauge qui monte quand les deux cartes se rapprochent.
-
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
 <ReleaseTabs>
@@ -40,5 +38,15 @@ La balise `Beacon_M1` sert aussi à d'autres programmes : [Chasse au trésor cha
 ```
 
 **Dossier** : <LienSample id="activites/ble-rssi-proximity" />.
+
+## Essayer
+
+[![Tout près de la balise, −30 dBm et une jauge rouge à 100 % ; entre les deux, −60 dBm et 50 % ; loin, −90 dBm et une jauge vide](/img/diagrams/radio-proximite.svg)](pathname:///img/diagrams/radio-proximite.svg)
+
+1. Lancer le programme sur la première carte : l'écran affiche « CHOIX MODE » et le compte à rebours. Tenir le bouton UP au moins une seconde, car il n'est lu qu'une fois par seconde : la carte affiche « MODE BALISE », puis « BALISE ».
+2. Lancer le même programme sur la deuxième carte sans toucher aux boutons : après 10 s, elle affiche « MODE SCANNER », puis « PROXIMITÉ » dès qu'elle entend la balise. Sans balise, elle reste sur « MODE SCANNER ».
+3. Rapprocher les deux cartes : la jauge monte, et devient rouge au-dessus de 70 %. La console écrit chaque force de signal et sa moyenne.
+4. Éloigner les cartes : la jauge descend.
+5. Passer une main entre les deux cartes sans les bouger : le signal peut baisser, alors que la distance n'a pas changé.
 
 **En Arduino** : [Détecteur de proximité](/docs/software/arduino/explorer/radio/programmes/proximite).

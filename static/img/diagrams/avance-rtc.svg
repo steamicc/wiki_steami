@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" width="800" height="262"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une fois réglée, l'horloge garde l'heure</title>
+  <desc id="desc">Trois montres. Jamais réglée, l'horloge part du 1er janvier 2015 à 0 h. Réglée le 28 novembre 2026 à 14 h 30, elle montre 14 h 30. Deux minutes plus tard, après un appui sur Reset, elle montre 14 h 32 : elle a continué d'avancer.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="261" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une fois réglée, l'horloge garde l'heure</text>
+  <circle cx="130.0" cy="122.0" r="52" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="130.0" y1="80.0" x2="130.0" y2="75.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="151.0" y1="85.6" x2="153.5" y2="81.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="166.4" y1="101.0" x2="170.7" y2="98.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="172.0" y1="122.0" x2="177.0" y2="122.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="166.4" y1="143.0" x2="170.7" y2="145.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="151.0" y1="158.4" x2="153.5" y2="162.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="130.0" y1="164.0" x2="130.0" y2="169.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="109.0" y1="158.4" x2="106.5" y2="162.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="93.6" y1="143.0" x2="89.3" y2="145.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="88.0" y1="122.0" x2="83.0" y2="122.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="93.6" y1="101.0" x2="89.3" y2="98.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="109.0" y1="85.6" x2="106.5" y2="81.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="130.0" y1="122.0" x2="131.0" y2="98.6" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="130.0" y1="122.0" x2="148.2" y2="90.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="130" y="202" text-anchor="middle">Jamais réglée</text>
+  <text class="detail" x="130" y="222" text-anchor="middle">part du 1er janvier 2015,</text>
+  <text class="detail" x="130" y="240" text-anchor="middle">à 0 h</text>
+  <circle cx="400.0" cy="122.0" r="52" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="400.0" y1="80.0" x2="400.0" y2="75.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="421.0" y1="85.6" x2="423.5" y2="81.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="436.4" y1="101.0" x2="440.7" y2="98.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="442.0" y1="122.0" x2="447.0" y2="122.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="436.4" y1="143.0" x2="440.7" y2="145.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="421.0" y1="158.4" x2="423.5" y2="162.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="400.0" y1="164.0" x2="400.0" y2="169.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="379.0" y1="158.4" x2="376.5" y2="162.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="363.6" y1="143.0" x2="359.3" y2="145.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="358.0" y1="122.0" x2="353.0" y2="122.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="363.6" y1="101.0" x2="359.3" y2="98.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="379.0" y1="85.6" x2="376.5" y2="81.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="400.0" y1="122.0" x2="422.6" y2="115.9" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="400.0" y1="122.0" x2="400.0" y2="158.4" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="400" y="202" text-anchor="middle">Réglée</text>
+  <text class="detail" x="400" y="222" text-anchor="middle">le 28 novembre 2026, à 14 h 30</text>
+  <circle cx="670.0" cy="122.0" r="52" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="670.0" y1="80.0" x2="670.0" y2="75.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="691.0" y1="85.6" x2="693.5" y2="81.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="706.4" y1="101.0" x2="710.7" y2="98.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="712.0" y1="122.0" x2="717.0" y2="122.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="706.4" y1="143.0" x2="710.7" y2="145.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="691.0" y1="158.4" x2="693.5" y2="162.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="670.0" y1="164.0" x2="670.0" y2="169.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="649.0" y1="158.4" x2="646.5" y2="162.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="633.6" y1="143.0" x2="629.3" y2="145.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="628.0" y1="122.0" x2="623.0" y2="122.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+  <line x1="633.6" y1="101.0" x2="629.3" y2="98.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="649.0" y1="85.6" x2="646.5" y2="81.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="670.0" y1="122.0" x2="692.7" y2="116.3" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="670.0" y1="122.0" x2="662.4" y2="157.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="670" y="202" text-anchor="middle">Après un appui sur Reset</text>
+  <text class="detail" x="670" y="222" text-anchor="middle">elle a continué d'avancer</text>
+  <path class="fleche" d="M196 122 H334" marker-end="url(#fl)"/>
+  <text class="detail" x="265" y="110" text-anchor="middle">réglage</text>
+  <path class="fleche" d="M466 122 H604" marker-end="url(#fl)"/>
+  <text class="detail" x="535" y="110" text-anchor="middle">2 min, Reset</text>
+</svg>

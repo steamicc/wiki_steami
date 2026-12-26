@@ -18,6 +18,8 @@ Contrairement aux [messages radio](./messages-radio.md) qui envoient un message 
 
 Il n'y a pas de connexion : une carte qui annonce est entendue par toutes celles qui écoutent autour d'elle. La classe `steami.Radio` s'en charge sur les trois releases, sans `asyncio` (firmware v0.64.0 ou plus récent, avec la [pile radio](./index.md#la-pile-radio)).
 
+[![Une carte balise annonce son nom et la valeur 42 : une carte tout près et une carte plus loin lisent la même valeur, avec un signal d'environ −40 dBm puis −90 dBm](/img/diagrams/radio-annonces.svg)](pathname:///img/diagrams/radio-annonces.svg)
+
 <TOCInline toc={toc} />
 
 ## Premier essai en quelques lignes {#bluetooth-entre-cartes}
@@ -49,15 +51,35 @@ Une balise mesure régulièrement sa température et la diffuse en continu dans 
 
 **Dossier** : <LienSample id="activites/ble-beacon" />.
 
+### Essayer la balise
+
+Une seule carte suffit, avec un téléphone et une application de scan Bluetooth comme nRF Connect.
+
+1. Lancer le programme : l'écran affiche « BALISE BLE », la température et le nom de la carte.
+2. Chercher ce nom dans l'application. Il n'y a pas besoin de se connecter.
+3. Lire les données fabricant : la température × 100, sur deux octets, l'octet de poids faible en premier. Une carte à 21,37 °C donne `0x5908`.
+4. Poser un doigt sur le capteur de température : la valeur affichée et les données fabricant changent.
+
 ## 2. Écouter une balise et mesurer la proximité
 
-Deux cartes exécutent ce même programme. Sur l'une, tenir le bouton UP du D-PAD pendant le compte à rebours de 10 s du démarrage : elle devient la balise `Beacon_M1`, qui annonce son nom seul. L'autre écoute cette balise (`radio.listen()`) et utilise `radio.rssi(nom)` pour estimer la proximité : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle. Ce programme ne reconnaît pas la balise de la section précédente, qui annonce un autre nom.
+Deux cartes exécutent ce même programme. L'une, choisie avec le bouton UP du D-PAD au démarrage, devient la balise `Beacon_M1`, qui annonce son nom seul. L'autre écoute cette balise (`radio.listen()`) et utilise `radio.rssi(nom)` pour estimer la proximité : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle. Ce programme ne reconnaît pas la balise de la section précédente, qui annonce un autre nom.
 
 ```python file=.external/micropython-steami-sample/examples/activites/ble-rssi-proximity/main-vittascience.py
 
 ```
 
 **Dossier** : <LienSample id="activites/ble-rssi-proximity" />.
+
+### Essayer la proximité
+
+[![Tout près de la balise, −30 dBm et une jauge rouge à 100 % ; entre les deux, −60 dBm et 50 % ; loin, −90 dBm et une jauge vide](/img/diagrams/radio-proximite.svg)](pathname:///img/diagrams/radio-proximite.svg)
+
+Il faut deux cartes. Avec une seule, le scanner reste sur « MODE SCANNER ».
+
+1. Lancer le programme sur la première carte et tenir le bouton UP pendant le compte à rebours, au moins une seconde : l'écran affiche « MODE BALISE », puis « BALISE » et `Beacon_M1`.
+2. Lancer le programme sur la deuxième carte sans toucher aux boutons : après 10 s, elle affiche « MODE SCANNER », puis « PROXIMITÉ » dès qu'elle entend la balise.
+3. Rapprocher les deux cartes : la jauge monte, et devient rouge au-dessus de 70 %. Les éloigner : elle descend.
+4. Passer une main entre les deux cartes sans les bouger : le signal peut baisser, alors que la distance n'a pas changé.
 
 ## 3. Annoncer et écouter en même temps
 
@@ -71,6 +93,13 @@ Une carte peut à la fois diffuser sa propre valeur et lire celles des autres ca
 
 Pour un exemple console encore plus court, voir aussi <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/examples/radio.py`}><code>radio.py</code></a> dans la bibliothèque, qui annonce un compteur qui augmente chaque seconde et liste les cartes STeaMi entendues avec leur compteur et leur RSSI.
 
+### Essayer l'échange
+
+1. Lancer le programme sur une première carte : l'écran affiche son nom et « Moi : » suivi de la distance mesurée, en mm. Approcher une main du capteur de distance : le nombre diminue.
+2. Lancer le même programme sur une deuxième carte : chaque écran ajoute une ligne, avec les 4 derniers caractères du nom de l'autre carte et sa distance. La console écrit aussi `Reçu de STeaMi-… : … mm`.
+3. Approcher une main de la première carte : le nombre change aussi sur la deuxième.
+4. Ajouter d'autres cartes : l'écran en montre 4 au plus, celles au signal le plus fort. Une carte éteinte ou hors de portée disparaît au bout de 3 s.
+
 ## 4. Chercher les appareils Bluetooth voisins
 
 `radio.scan(5000)` écoute tous les appareils Bluetooth alentour pendant 5 secondes (cartes STeaMi, mais aussi téléphones, montres, casques), puis `radio.devices('')` renvoie la liste triée du signal le plus fort au plus faible :
@@ -82,6 +111,16 @@ Pour un exemple console encore plus court, voir aussi <a href={`https://github.c
 **Dossier** : <LienSample id="communication/ble-voisins" />.
 
 Un appareil qui n'annonce pas de nom apparaît par son adresse Bluetooth. Pour une version de bas niveau avec `aioble` (sans la limite de 16 appareils, et avec l'adresse de chacun), voir [Bluetooth LE avancé](./ble-avance.md#chercher-les-appareils-voisins-avec-aioble).
+
+### Essayer la recherche
+
+[![La carte écoute pendant 5 secondes, puis la console liste un téléphone à −40 dBm, une montre à −65 dBm et un casque à −90 dBm, du signal le plus fort au plus faible](/img/diagrams/radio-voisins.svg)](pathname:///img/diagrams/radio-voisins.svg)
+
+Une seule carte suffit.
+
+1. Lancer le programme et attendre 5 secondes : la console écrit une ligne par appareil, avec la force du signal et le nom, puis le nombre d'appareils trouvés.
+2. Rapprocher de la carte un des appareils de la liste, par exemple une autre carte en balise, puis relancer le programme : il remonte dans la liste.
+3. L'emporter plus loin et relancer : il redescend, ou disparaît s'il est hors de portée.
 
 ## Récapitulatif des méthodes
 

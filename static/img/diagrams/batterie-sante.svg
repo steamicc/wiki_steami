@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une batterie vieillit : elle se remplit moins</title>
+  <desc id="desc">Trois barres. Une batterie neuve de 650 milliampères-heures. La même, pleine aujourd'hui, n'en contient plus que 624 : sa santé est de 96 %. Il en reste 512 : sa charge est de 82 %. Si la carte consomme 48 milliampères, il reste 10 heures 40 minutes. Les valeurs sont des exemples.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="379" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Une batterie vieillit : elle se remplit moins</text>
+  <text class="nom" x="24" y="84" text-anchor="start">Batterie neuve</text>
+  <text class="detail" x="24" y="102" text-anchor="start">capacité de départ</text>
+  <rect x="200" y="66" width="520.0" height="42" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="460.0" y="93" text-anchor="middle">650 mAh</text>
+  <text class="nom" x="24" y="144" text-anchor="start">Pleine aujourd'hui</text>
+  <text class="detail" x="24" y="162" text-anchor="start">apprise par la jauge</text>
+  <rect x="200" y="126" width="499.20000000000005" height="42" rx="5" fill="#8ccf9c" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="449.6" y="153" text-anchor="middle">624 mAh</text>
+  <text class="nom" x="24" y="204" text-anchor="start">Ce qui reste</text>
+  <text class="detail" x="24" y="222" text-anchor="start">capacité restante</text>
+  <rect x="200" y="186" width="409.6" height="42" rx="5" fill="#f2cc60" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="404.8" y="213" text-anchor="middle">512 mAh</text>
+  <line x1="24.0" y1="250.0" x2="776.0" y2="250.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect class="gris" x="24" y="268" width="240" height="92" rx="8"/>
+  <text class="nom" x="144" y="294" text-anchor="middle">Santé</text>
+  <text class="detail" x="144" y="316" text-anchor="middle">624 ÷ 650</text>
+  <text x="144" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2328">96 %</text>
+  <rect class="gris" x="280" y="268" width="240" height="92" rx="8"/>
+  <text class="nom" x="400" y="294" text-anchor="middle">Charge</text>
+  <text class="detail" x="400" y="316" text-anchor="middle">512 ÷ 624</text>
+  <text x="400" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2328">82 %</text>
+  <rect class="gris" x="536" y="268" width="240" height="92" rx="8"/>
+  <text class="nom" x="656" y="294" text-anchor="middle">Temps restant</text>
+  <text class="detail" x="656" y="316" text-anchor="middle">512 mAh ÷ 48 mA</text>
+  <text x="656" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2328">10 h 40</text>
+</svg>

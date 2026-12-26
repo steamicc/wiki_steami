@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" width="800" height="322"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une ligne par minute</title>
+  <desc id="desc">La carte vit sur sa batterie, câble USB débranché. Chaque minute, elle ajoute une ligne au fichier BATTERY.CSV : les secondes, la tension et la charge, avec d'autres mesures. Pour le lire, débrancher la batterie, puis brancher le câble USB seul : l'ordinateur ouvre le fichier et trace la charge qui baisse. Les valeurs sont des exemples.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="321" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Une ligne par minute</text>
+  <rect class="carte" x="28" y="112" width="124" height="104" rx="12"/>
+  <circle cx="90.0" cy="150.0" r="30" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="61" y="186" width="54" height="22" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="115" y="192.6" width="6" height="8.8" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="65" y="190" width="34.5" height="14" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="90" y="262" text-anchor="middle">La carte vit</text>
+  <text class="nom" x="90" y="281" text-anchor="middle">sur sa batterie</text>
+  <text class="detail" x="90" y="302" text-anchor="middle">câble USB débranché</text>
+  <path class="fleche" d="M162 164 H226" marker-end="url(#fl)"/>
+  <text class="detail" x="194" y="150" text-anchor="middle">1 min</text>
+  <rect x="236" y="72" width="276" height="162" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="detail" x="282" y="97" text-anchor="middle" style="fill:#1f2328">secondes</text>
+  <text class="detail" x="374" y="97" text-anchor="middle" style="fill:#1f2328">tension (mV)</text>
+  <text class="detail" x="466" y="97" text-anchor="middle" style="fill:#1f2328">charge (%)</text>
+  <line x1="236.0" y1="110.0" x2="512.0" y2="110.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="282" y="138" text-anchor="middle" style="fill:#1f2328">0</text>
+  <text class="nom" x="374" y="138" text-anchor="middle" style="fill:#0969da">3987</text>
+  <text class="nom" x="466" y="138" text-anchor="middle" style="fill:#1a7f37">82</text>
+  <text class="nom" x="282" y="165" text-anchor="middle" style="fill:#1f2328">60</text>
+  <text class="nom" x="374" y="165" text-anchor="middle" style="fill:#0969da">3984</text>
+  <text class="nom" x="466" y="165" text-anchor="middle" style="fill:#1a7f37">82</text>
+  <text class="nom" x="282" y="192" text-anchor="middle" style="fill:#1f2328">120</text>
+  <text class="nom" x="374" y="192" text-anchor="middle" style="fill:#0969da">3981</text>
+  <text class="nom" x="466" y="192" text-anchor="middle" style="fill:#1a7f37">81</text>
+  <text class="nom" x="282" y="219" text-anchor="middle" style="fill:#1f2328">180</text>
+  <text class="nom" x="374" y="219" text-anchor="middle" style="fill:#0969da">3979</text>
+  <text class="nom" x="466" y="219" text-anchor="middle" style="fill:#1a7f37">81</text>
+  <text class="nom" x="374.0" y="262" text-anchor="middle">Le fichier garde tout</text>
+  <text class="detail" x="374.0" y="283" text-anchor="middle">BATTERY.CSV</text>
+  <path class="fleche" d="M522 164 H632" marker-end="url(#fl)"/>
+  <text class="detail" x="576" y="104" text-anchor="middle">débrancher</text>
+  <text class="detail" x="576" y="121" text-anchor="middle">la batterie,</text>
+  <text class="detail" x="576" y="138" text-anchor="middle">puis brancher</text>
+  <text class="detail" x="576" y="155" text-anchor="middle">l'USB seul</text>
+  <rect x="652" y="116" width="120" height="84" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <path d="M642 208 H782 L774 218 H650 Z" fill="#d0d7de" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="664.0,134.0 690.0,142.0 714.0,148.0 738.0,158.0 760.0,184.0" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="712" y="262" text-anchor="middle">L'ordinateur le lit</text>
+  <text class="detail" x="712" y="283" text-anchor="middle">la charge baisse</text>
+</svg>

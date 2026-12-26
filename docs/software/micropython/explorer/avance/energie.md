@@ -28,13 +28,19 @@ Seul le microcontrôleur STM32WB55 s'endort : l'écran, les capteurs et le DAPLi
 
 ## `idle` : attendre sans travailler
 
-Ce programme compte deux fois pendant une seconde. La première fois, `idle()` arrête le processeur jusqu'à la prochaine interruption : la boucle ne fait qu'un millier de tours, car le système compte le temps avec une interruption par milliseconde. La seconde fois, le processeur tourne sans arrêt, pour rien.
+Ce programme compte deux fois pendant une seconde. La première fois, `idle()` arrête le processeur jusqu'à la prochaine interruption, au plus tard celle de 1 ms qui compte le temps du système. La seconde fois, le processeur tourne sans arrêt, pour rien. `sleep_ms()` attend comme `idle()` : une boucle qui se termine par un `sleep_ms()` ménage donc déjà la batterie.
 
 ```python file=.external/micropython-steami-sample/examples/avance/attente/main.py
 
 ```
 
-`sleep_ms()` attend de cette façon : une boucle qui se termine par un `sleep_ms()` ménage donc déjà la batterie.
+### Essayer `idle`
+
+[![En dormant, le processeur s'arrête entre deux interruptions de 1 ms, environ 1 000 tours par seconde ; en tournant, il travaille sans arrêt pour la même attente](/img/diagrams/avance-energie.svg)](pathname:///img/diagrams/avance-energie.svg)
+
+1. Lancer le programme : la console écrit `Une seconde avec idle(), puis une seconde sans`.
+2. Attendre deux secondes : la ligne `Réveils avec idle() :` donne un millier de tours environ, un par milliseconde.
+3. Comparer avec la ligne `Tours sans idle() :` : le nombre est beaucoup plus grand, pour la même seconde d'attente. Le programme est alors terminé.
 
 ## `lightsleep` : veille légère
 
@@ -42,7 +48,7 @@ Pendant `lightsleep()`, la RAM est conservée et le programme reprend à la lign
 
 - l'interruption système de 1 ms est coupée : les `machine.Timer` ne se déclenchent pas, et `time.ticks_ms()` n'avance pas pendant la veille. Pour mesurer la durée de la veille, lire l'horloge RTC avant et après ;
 - la liaison série de la console ne réveille pas la carte : un Ctrl-C, ou **Arrêter** sur le wiki, n'agit qu'au réveil. Toujours donner un délai à `lightsleep()` pendant la mise au point ;
-- une interruption de broche réveille la carte : le bouton Menu (PA0, ligne EXTI 0) a été câblé pour cela.
+- une interruption de broche réveille la carte : le bouton Menu (PA0, ligne EXTI 0) a été câblé pour cela. L'exemple [sleep_on_button.py](../../reference/exemples/mcp23009e.md#sleep_on_button) du pilote mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
 
 ```python run
 from machine import RTC, Pin, lightsleep
@@ -72,7 +78,13 @@ print("Réveil par", "le bouton Menu" if reveil[0] else "la fin du délai")
 print("Durée de la veille : {:.1f} s".format(secondes(apres) - secondes(avant)))
 ```
 
-L'exemple [sleep_on_button.py](../../reference/exemples/mcp23009e.md#sleep_on_button) du pilote mcp23009e réveille de même la carte par les flèches, à travers l'interruption de l'expandeur.
+### Essayer la veille légère
+
+[![Sans appui, la carte dort 10 s et se réveille à la fin du délai ; avec un appui sur Menu, elle se réveille tout de suite ; dans les deux cas, le programme continue](/img/diagrams/avance-energie-legere.svg)](pathname:///img/diagrams/avance-energie-legere.svg)
+
+1. Lancer le programme et ne toucher à rien. Au bout de 10 secondes, la console écrit `Réveil par la fin du délai`, puis la durée de la veille, environ 10 s.
+2. Relancer le programme et appuyer sur le bouton Menu avant la fin des 10 secondes : la console écrit aussitôt `Réveil par le bouton Menu`, avec une durée plus courte.
+3. Relancer et cliquer sur **Arrêter** pendant la veille : rien ne se passe tout de suite. La carte n'entend la console qu'à son réveil, au plus tard à la fin des 10 secondes.
 
 ## `deepsleep` : veille profonde
 
@@ -110,6 +122,18 @@ if Pin("B_BUTTON", Pin.IN, Pin.PULL_UP).value() == 0:
 else:
     machine.deepsleep(10_000)
 ```
+
+### Essayer la veille profonde
+
+[![main.py démarre, la LED bleue s'allume 1 s, la carte dort 10 s puis redémarre ; avec B tenu, le programme s'arrête et la console reste disponible](/img/diagrams/avance-energie-profonde.svg)](pathname:///img/diagrams/avance-energie-profonde.svg)
+
+1. Enregistrer le programme sur la carte sous le nom `main.py`, par exemple avec [Thonny](../../outils/thonny/fichiers/sauvegarder.md). Il remplace le `main.py` déjà présent : en garder une copie avant.
+2. Appuyer sur Reset : la console écrit `Réveils : 0`, la LED bleue s'allume une seconde, puis la carte s'endort.
+3. Attendre 10 secondes : la carte redémarre seule et écrit `Réveils : 1`, puis `Réveils : 2` au tour suivant. Un nouvel appui sur Reset remet le compteur à 0.
+4. Pour reprendre la main, tenir le bouton B (et non A) dès que la LED s'allume, jusqu'à la ligne `B appuyé : pas de veille`.
+5. L'essai fini, supprimer `main.py` de la carte, ou remettre l'ancien : sinon, elle se rendort au démarrage suivant.
+
+### Garder une échappatoire
 
 Un `main.py` qui se rendort aussitôt laisse peu de temps pour reprendre la main : garder une échappatoire comme le bouton B ci-dessus. Un `sys.exit()` dans `main.py` ne suffit pas : le firmware le traite comme un redémarrage logiciel, qui relance `main.py`.
 

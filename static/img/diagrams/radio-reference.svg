@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 252" width="800" height="252"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Comparer les humidités à la même température</title>
+  <desc id="desc">Exemple de comparaison. Le thermomètre mesure l'air de la pièce : 21,1 °C et 38,3 %. Le même air, réchauffé à 26,1 °C, la température de la carte, n'aurait plus que 28,4 % d'humidité : c'est la ligne HR à Tc. La carte, un peu plus chaude que la pièce, mesure 26,1 °C et 25,0 %. L'écart d'humidité est donc de -3,4 %, et non la différence avec 38,3 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="251" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Comparer les humidités à la même température</text>
+  <rect x="50" y="80" width="100" height="100" rx="12" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="60" y="92" width="80" height="76" rx="4" fill="#eef1f4" stroke="#8c959f" stroke-width="1.5"/>
+  <text class="nom" x="100" y="126" text-anchor="middle">21,1 °C</text>
+  <text class="nom" x="100" y="152" text-anchor="middle">38,3 %</text>
+  <text class="nom" x="100" y="208" text-anchor="middle">Le thermomètre</text>
+  <text class="detail" x="100" y="228" text-anchor="middle">mesure l'air de la pièce</text>
+  <path class="fleche" d="M166 130 L296 130" marker-end="url(#fl)"/>
+  <text class="detail" x="231" y="104" text-anchor="middle">le même air,</text>
+  <text class="detail" x="231" y="121" text-anchor="middle">réchauffé à 26,1 °C</text>
+  <rect x="306" y="80" width="150" height="100" rx="12" fill="#fff8e1" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="nom" x="381" y="122" text-anchor="middle">HR à Tc</text>
+  <text class="titre" x="381" y="148" text-anchor="middle" style="fill:#9a6700">28,4 %</text>
+  <text class="nom" x="381" y="208" text-anchor="middle">Humidité ramenée</text>
+  <text class="detail" x="381" y="228" text-anchor="middle">à la température de la carte</text>
+  <path class="fleche" d="M466 130 L596 130" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="detail" x="531" y="104" text-anchor="middle">écart</text>
+  <text class="nom" x="531" y="121" text-anchor="middle" style="fill:#cf222e">−3,4 %</text>
+  <rect x="606" y="80" width="140" height="100" rx="12" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="676.0" cy="130.0" r="46" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="676" y="127" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">26,1 °C</text>
+  <text x="676" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">25,0 %</text>
+  <text class="nom" x="676" y="208" text-anchor="middle">La carte</text>
+  <text class="detail" x="676" y="228" text-anchor="middle">un peu plus chaude</text>
+</svg>

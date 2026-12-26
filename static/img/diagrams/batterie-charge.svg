@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 342" width="800" height="342"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le courant entre ou sort</title>
+  <desc id="desc">Trois situations. Câble USB branché, batterie entamée : le courant entre dans la batterie, il est positif, par exemple 120 milliampères, et le programme écrit « en charge ». Câble branché, batterie pleine : le courant est presque nul. Câble débranché : le courant sort de la batterie vers la carte, il est négatif, par exemple moins 48 milliampères, et la charge baisse. Les valeurs sont des exemples.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="341" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le courant entre ou sort</text>
+  <rect class="gris" x="24" y="56" width="240" height="238" rx="8"/>
+  <text class="nom" x="144" y="84" text-anchor="middle">En charge</text>
+  <text class="detail" x="144" y="104" text-anchor="middle">câble USB branché</text>
+  <rect x="44" y="140" width="76" height="42" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="120" y="152.6" width="6" height="16.8" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="48" y="144" width="40.8" height="34" rx="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="188" y="136" width="56" height="50" rx="8"/>
+  <circle cx="216.0" cy="161.0" r="17" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="82" y="204" text-anchor="middle">batterie</text>
+  <text class="detail" x="216" y="204" text-anchor="middle">carte</text>
+  <path class="fleche" d="M182 161 H134" marker-end="url(#fl)"/>
+  <text class="nom" x="144" y="240" text-anchor="middle" style="fill:#1a7f37">+120 mA</text>
+  <text class="detail" x="144" y="264" text-anchor="middle" style="fill:#1f2328">« en charge »</text>
+  <rect class="gris" x="280" y="56" width="240" height="238" rx="8"/>
+  <text class="nom" x="400" y="84" text-anchor="middle">Pleine</text>
+  <text class="detail" x="400" y="104" text-anchor="middle">câble USB branché</text>
+  <rect x="300" y="140" width="76" height="42" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="376" y="152.6" width="6" height="16.8" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="304" y="144" width="68.0" height="34" rx="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="444" y="136" width="56" height="50" rx="8"/>
+  <circle cx="472.0" cy="161.0" r="17" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="338" y="204" text-anchor="middle">batterie</text>
+  <text class="detail" x="472" y="204" text-anchor="middle">carte</text>
+  <line x1="390.0" y1="161.0" x2="436.0" y2="161.0" stroke="#afb8c1" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <text class="nom" x="400" y="240" text-anchor="middle" style="fill:#1f2328">environ 0 mA</text>
+  <text class="detail" x="400" y="264" text-anchor="middle" style="fill:#1f2328">la charge est à 100 %</text>
+  <rect class="gris" x="536" y="56" width="240" height="238" rx="8"/>
+  <text class="nom" x="656" y="84" text-anchor="middle">Sur batterie</text>
+  <text class="detail" x="656" y="104" text-anchor="middle">câble USB débranché</text>
+  <rect x="556" y="140" width="76" height="42" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="632" y="152.6" width="6" height="16.8" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="560" y="144" width="40.8" height="34" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="700" y="136" width="56" height="50" rx="8"/>
+  <circle cx="728.0" cy="161.0" r="17" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="594" y="204" text-anchor="middle">batterie</text>
+  <text class="detail" x="728" y="204" text-anchor="middle">carte</text>
+  <path class="fleche" d="M644 161 H694" marker-end="url(#fl)"/>
+  <text class="nom" x="656" y="240" text-anchor="middle" style="fill:#bc4c00">−48 mA</text>
+  <text class="detail" x="656" y="264" text-anchor="middle" style="fill:#1f2328">la charge baisse</text>
+  <text class="detail" x="400" y="322" text-anchor="middle">Le signe dit le sens : positif, la batterie se remplit ; négatif, elle se vide.</text>
+</svg>

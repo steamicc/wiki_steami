@@ -48,6 +48,17 @@ Ce programme fait une mesure avec trois classes, puis affiche l'état des capteu
 
 **Dossier** : <LienSample id="stockage/calibration-appliquee" />.
 
+### Essayer
+
+[![Un capteur mesure 24,8 °C. Avec une calibration enregistrée de −0,5 °C, le programme reçoit 24,3 °C ; sans calibration, il reçoit 24,8 °C](/img/diagrams/fichiers-calibrations.svg)](pathname:///img/diagrams/fichiers-calibrations.svg)
+
+1. Poser la carte à plat et lancer le programme : la console écrit la température, l'accélération et le champ magnétique, puis une ligne par composant de la carte.
+2. Chercher `, calibrated` à la fin des lignes. La ligne `ISM330DL` concerne l'accélération et la ligne `LIS2MDL` le champ magnétique. Pour la température, c'est `BME280` sur une V1c. Sans ce mot, aucune calibration n'est appliquée à ce capteur, et sa mesure est donnée telle quelle.
+3. Ne pas s'inquiéter des lignes `not tried` : le programme ne s'est pas servi de ces composants.
+4. Lancer ensuite [show_config.py](../../reference/exemples/steami-config/lecture.md#show_config), qui ne modifie rien non plus : il affiche les corrections enregistrées, par exemple `bme280 gain=1.0000 offset=-0.50 C`.
+
+### Comment ça marche
+
 `Steami.print_info()` ajoute `, calibrated` à la ligne d'un capteur corrigé, par exemple `BME280 0x76 OK, calibrated`. Le microphone n'a pas de ligne, car il n'est pas sur le bus I²C : `Steami.calibrated("IMP34DT05")` dit s'il est corrigé.
 
 Chaque classe de `steami` lit la calibration une seule fois, à son démarrage (`begin()` ou première mesure). Sans calibration enregistrée, les mesures ne changent pas.

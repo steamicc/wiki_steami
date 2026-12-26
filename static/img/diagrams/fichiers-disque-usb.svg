@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 362" width="800" height="362"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois gestes sur un seul fichier</title>
+  <desc id="desc">Le disque USB n'a qu'un fichier. Écrire une ligne l'ajoute à la fin : le reste ne change pas. Renommer change seulement le nom : le contenu reste. Effacer fait perdre tout le contenu : le nom reste. Pour voir le changement sur l'ordinateur, débrancher la carte, puis la rebrancher.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="361" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Trois gestes sur un seul fichier</text>
+  <rect class="gris" x="24" y="58" width="240" height="252" rx="8"/>
+  <text class="nom" x="144" y="84" text-anchor="middle">Écrire une ligne</text>
+  <rect x="36" y="102" width="92" height="136" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="82.0" y="124" text-anchor="middle">A.CSV</text>
+  <line x1="36.0" y1="136.0" x2="128.0" y2="136.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="82.0" y="159" text-anchor="middle" style="fill:#1f2328">25.11</text>
+  <text class="detail" x="82.0" y="183" text-anchor="middle" style="fill:#1f2328">25.12</text>
+  <path class="fleche" d="M132 170 H156" marker-end="url(#fl)"/>
+  <rect x="160" y="102" width="92" height="136" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="206.0" y="124" text-anchor="middle">A.CSV</text>
+  <line x1="160.0" y1="136.0" x2="252.0" y2="136.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="206.0" y="159" text-anchor="middle" style="fill:#1f2328">25.11</text>
+  <text class="detail" x="206.0" y="183" text-anchor="middle" style="fill:#1f2328">25.12</text>
+  <text class="detail" x="206.0" y="207" text-anchor="middle" style="fill:#bc4c00">25.13</text>
+  <text class="nom" x="144" y="270" text-anchor="middle" style="fill:#1a7f37">ajoutée à la fin</text>
+  <text class="detail" x="144" y="292" text-anchor="middle">le reste ne change pas</text>
+  <rect class="gris" x="280" y="58" width="240" height="252" rx="8"/>
+  <text class="nom" x="400" y="84" text-anchor="middle">Renommer</text>
+  <rect x="292" y="102" width="92" height="136" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="338.0" y="124" text-anchor="middle">A.CSV</text>
+  <line x1="292.0" y1="136.0" x2="384.0" y2="136.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="338.0" y="159" text-anchor="middle" style="fill:#1f2328">25.11</text>
+  <text class="detail" x="338.0" y="183" text-anchor="middle" style="fill:#1f2328">25.12</text>
+  <path class="fleche" d="M388 170 H412" marker-end="url(#fl)"/>
+  <rect x="416" y="102" width="92" height="136" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="462.0" y="124" text-anchor="middle">B.CSV</text>
+  <line x1="416.0" y1="136.0" x2="508.0" y2="136.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="462.0" y="159" text-anchor="middle" style="fill:#1f2328">25.11</text>
+  <text class="detail" x="462.0" y="183" text-anchor="middle" style="fill:#1f2328">25.12</text>
+  <text class="nom" x="400" y="270" text-anchor="middle" style="fill:#1a7f37">le contenu reste</text>
+  <text class="detail" x="400" y="292" text-anchor="middle">seul le nom change</text>
+  <rect class="gris" x="536" y="58" width="240" height="252" rx="8"/>
+  <text class="nom" x="656" y="84" text-anchor="middle">Effacer</text>
+  <rect x="548" y="102" width="92" height="136" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="594.0" y="124" text-anchor="middle">A.CSV</text>
+  <line x1="548.0" y1="136.0" x2="640.0" y2="136.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="594.0" y="159" text-anchor="middle" style="fill:#1f2328">25.11</text>
+  <text class="detail" x="594.0" y="183" text-anchor="middle" style="fill:#1f2328">25.12</text>
+  <path class="fleche" d="M644 170 H668" marker-end="url(#fl)"/>
+  <rect x="672" y="102" width="92" height="136" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="718.0" y="124" text-anchor="middle">A.CSV</text>
+  <line x1="672.0" y1="136.0" x2="764.0" y2="136.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="718.0" y="192.0" text-anchor="middle" style="fill:#cf222e">vide</text>
+  <text class="nom" x="656" y="270" text-anchor="middle" style="fill:#cf222e">tout le contenu est perdu</text>
+  <text class="detail" x="656" y="292" text-anchor="middle">le nom reste</text>
+  <text class="detail" x="400" y="340" text-anchor="middle">Pour voir le changement sur l'ordinateur : débrancher la carte, puis la rebrancher.</text>
+</svg>

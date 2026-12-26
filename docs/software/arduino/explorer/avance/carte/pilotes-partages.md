@@ -32,7 +32,15 @@ Ce programme fait à la main ce que fait `SteamiTemperature` : il affiche la tem
 
 <EssayerExemple id="carte/drivers-partages" source="sample" />
 
-Si le capteur ne répond pas, ou si une lecture échoue, la ligne affiche `nan` au lieu d'une température : l'exemple BoardInfo indique alors quel composant ne répond pas.
+## Essayer
+
+[![La classe de température et le programme passent par le même pilote partagé, créé une seule fois, pour parler au BME280 de la V1c](/img/diagrams/avance-carte-pilotes-partages.svg)](pathname:///img/diagrams/avance-carte-pilotes-partages.svg)
+
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : sur une V1c, il écrit `Pas de capteur de lumière sur cette carte`, puis une ligne `Température :` par seconde.
+2. Réchauffer la carte en la tenant dans les mains : la température monte peu à peu.
+3. Si la ligne affiche `nan`, le capteur ne répond pas ou une lecture a échoué : l'exemple BoardInfo indique alors quel composant ne répond pas.
+
+## Comment ça marche
 
 `Steami.has()` indique si la carte possède un composant pour une fonction : `TEMPERATURE`, `HUMIDITY`, `PRESSURE`, `DISTANCE`, `ACCELEROMETER`, `GYROSCOPE`, `MAGNETOMETER`, `COMPASS`, `LIGHT`, `COLOR`, `GESTURE`, `BATTERY`, `BUTTONS`, `SCREEN`, `MICROPHONE`, `PROXIMITY`, `PADS` ou `USB_FILE`. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.
 

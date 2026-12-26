@@ -21,7 +21,17 @@ Ce croquis le lance pour 5 secondes et le recharge dans `loop()`. Un appui sur A
 
 <EssayerExemple id="avance/chien-de-garde" source="sample" />
 
-Sans appui, la carte ne redémarre pas : sur une V1c, les `reload()` l'ont gardée en marche 9 secondes, au-delà du délai de 5 s. Après l'appui sur A, le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre : `Redémarrage par le chien de garde` s'affiche, et le croquis recommence (à confirmer sur la carte).
+## Essayer
+
+[![Tant que le programme recharge le chien de garde, le délai repart à 5 s ; après un appui sur A, il descend jusqu'à 0 et la carte redémarre](/img/diagrams/avance-watchdog.svg)](pathname:///img/diagrams/avance-watchdog.svg)
+
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : il écrit `Démarrage`, puis `Chien de garde lancé (5 s) : appuyer sur A pour ne plus le recharger`.
+2. Attendre plus de 5 secondes sans rien toucher : la carte ne redémarre pas, car `loop()` appelle `reload()`. Une V1c est restée en marche 9 secondes ainsi.
+3. Appuyer sur le bouton A : le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre (à confirmer sur la carte).
+4. Lire la ligne suivante : `Redémarrage par le chien de garde`. Le croquis recommence de lui-même.
+5. Appuyer sur Reset : le croquis écrit de nouveau `Démarrage`. Ce redémarrage ne vient pas du chien de garde.
+
+## Comment ça marche
 
 - `IWatchdog.begin(delai)` prend le délai en **microsecondes**, de 125 µs à 32,76 s (la bibliothèque compte l'horloge du chien de garde à 32 kHz). Hors de ces bornes, `begin()` ne fait rien et le chien de garde n'est pas lancé.
 - `IWatchdog.reload()` le recharge pour un nouveau délai.

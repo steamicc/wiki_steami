@@ -17,8 +17,6 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 
 **Matériel** : une carte, V1a, V1b ou V1c, et un téléphone avec une application comme nRF Connect pour lire la trame.
 
-**Ce qu'on observe** : l'écran montre « BALISE BLE », la température et le nom annoncé. Dans l'application, la carte apparaît sous ce nom, avec ses données fabricant.
-
 **En MicroPython** : [Une balise](/docs/software/micropython/explorer/radio/programmes/balise).
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
@@ -46,3 +44,12 @@ La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adress
 ```
 
 <EssayerExemple id="activites/ble-beacon" source="sample" />
+
+## Essayer
+
+[![21,37 °C devient 2137, soit 0x0859, puis les octets 59 et 08 dans l'annonce : le téléphone lit le nom de la carte et 0x5908, sans connexion](/img/diagrams/radio-balise.svg)](pathname:///img/diagrams/radio-balise.svg)
+
+1. Lancer l'un des deux croquis : l'écran affiche « BALISE BLE », la température et le nom de la carte, que le moniteur série écrit aussi.
+2. Ouvrir l'application sur le téléphone et chercher ce nom. Il n'y a pas besoin de se connecter.
+3. Lire les données fabricant : une carte à 21,37 °C donne `0x5908`, la température × 100. Avec la version complète, l'identifiant `0xFFFF` vient avant.
+4. Poser un doigt sur le capteur de température : la valeur à l'écran et les données fabricant changent.

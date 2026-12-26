@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le téléphone se connecte, puis lit la température</title>
+  <desc id="desc">Trois étapes. Un : la carte s'annonce, et son nom, qui commence par STeaMi, apparaît dans l'application du téléphone. Deux : le téléphone se connecte à la carte, un seul appareil à la fois. Trois : il lit la caractéristique 0x2A6E, qui vaut 2615, en centièmes de degré, soit 26,15 °C.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le téléphone se connecte, puis lit la température</text>
+  <rect x="24" y="112" width="72" height="60" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="60.0" cy="142.0" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="270.0" y1="64.0" x2="270.0" y2="300.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="284" y="112" width="72" height="60" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="320.0" cy="142.0" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="530.0" y1="64.0" x2="530.0" y2="300.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="544" y="112" width="72" height="60" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="580.0" cy="142.0" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M107.2 134.3 A12 12 0 0 1 107.2 149.7" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M114.9 127.9 A22 22 0 0 1 114.9 156.1" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M122.5 121.4 A32 32 0 0 1 122.5 162.6" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="140" y="74" width="96" height="150" rx="12" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="146" y="86" width="84" height="122" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="188.0" cy="216.0" r="3" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text x="188.0" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#0969da">STeaMi-…</text>
+  <path class="fleche" d="M362 142 L394 142" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <rect x="400" y="74" width="96" height="150" rx="12" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="406" y="86" width="84" height="122" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="448.0" cy="216.0" r="3" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text x="448.0" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">connecté</text>
+  <path class="fleche" d="M622 142 L654 142" marker-end="url(#fl)"/>
+  <rect x="660" y="74" width="96" height="150" rx="12" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="666" y="86" width="84" height="122" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="708.0" cy="216.0" r="3" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text x="708.0" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2328">2615</text>
+  <text x="708.0" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">0x2A6E</text>
+  <text class="nom" x="24" y="256" text-anchor="start">1. La carte s'annonce</text>
+  <text class="detail" x="24" y="278" text-anchor="start">son nom apparaît dans l'application</text>
+  <text class="nom" x="284" y="256" text-anchor="start">2. Le téléphone se connecte</text>
+  <text class="detail" x="284" y="278" text-anchor="start">un seul appareil à la fois</text>
+  <text class="nom" x="544" y="256" text-anchor="start">3. Il lit la valeur</text>
+  <text class="detail" x="544" y="278" text-anchor="start">2615 centièmes : 26,15 °C</text>
+</svg>

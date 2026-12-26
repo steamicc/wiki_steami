@@ -24,7 +24,7 @@ Les croquis sont complets, avec l'installation de la bibliothèque STeaMi : voir
 
 La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la carte, et le bus externe I2C3, pour les modules branchés sur la carte. Le STM32WB55 en est le maître. Le cœur STM32 pilote ces bus avec les périphériques I2C du STM32WB55, à 100 kHz par défaut. Les adresses sont au format 7 bits, celui de `beginTransmission()` et des constructeurs des drivers.
 
-Pour savoir si un composant répond à une adresse, un croquis lui envoie un message vide : `beginTransmission(adresse)`, puis `endTransmission()`, qui renvoie `0` quand le composant a répondu. Les croquis de recherche de cette page passent ainsi en revue les adresses 1 à 126.
+Pour savoir si un composant répond à une adresse, un croquis lui envoie un message vide : `beginTransmission(adresse)`, puis `endTransmission()`, qui renvoie `0` quand le composant a répondu. Les croquis de recherche de cette page passent ainsi en revue les adresses 0x08 à 0x77.
 
 <AccueilCartes cartes={cartes} />
 
@@ -48,6 +48,8 @@ L'objet `Wire` des exemples Arduino classiques ne voit **pas** les capteurs de l
 ```
 
 <EssayerExemple id="installation/bus-interne" source="sample" />
+
+Si le capteur répond, ce croquis n'écrit rien ; sinon, le moniteur série affiche `ISM330DL non détecté`.
 
 `Steami.wire()` crée et démarre le bus à son premier appel : le pilote peut donc être une variable globale, et `setup()` n'a pas de bus à démarrer. Le même `Steami.wire()` se passe à chaque pilote. Les bibliothèques tierces le reçoivent aussi à la place de `Wire` (`&Steami.wire()` pour celles qui attendent un pointeur).
 
@@ -102,6 +104,12 @@ Sur la V1a, le pont DAPLink (0x3b) peut ne pas répondre : le bus arrive sur d'a
 
 La page [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus#adresses-i2c) détaille ces composants. Ne rien écrire à l'adresse 0x3b sans passer par les drivers `SteamiDaplinkBridge`, `SteamiDaplinkFlash` ou `SteamiConfig` : le pont DAPLink garde la zone de configuration de la carte et le fichier du disque USB **STeaMi**.
 
+### Essayer le bus interne
+
+1. Câble USB et batterie branchés, téléverser le croquis et ouvrir le moniteur série : `Carte : V1c` et la liste des adresses s'écrivent toutes les 5 secondes, dont `0x55`, la jauge de batterie.
+2. Comparer la liste au tableau de la release : chaque adresse est un composant de la carte.
+3. Débrancher le câble, retirer la batterie, puis rebrancher le câble : `0x55` n'est plus dans la liste. La jauge est alimentée par la batterie.
+
 ## Bus externe (I2C3) : STEMMA QT et Qwiic
 
 L'I2C3 sort sur les deux connecteurs STEMMA/Qwiic J3 et J4, câblés en parallèle, et sur les broches P19 (SCL) et P20 (SDA) du connecteur edge. En Arduino, c'est l'objet `Wire`. Le type des connecteurs dépend de la release :
@@ -140,3 +148,15 @@ Les drivers de la bibliothèque prennent le bus en premier paramètre ([conventi
 <EssayerExemple id="communication/bme280-externe" source="sample" />
 
 Contrairement à `Steami.wire()`, `Wire` ne démarre pas tout seul : le croquis appelle `Wire.begin()` avant le `begin()` du driver. Sans module, sur une V1c, le croquis écrit `BME280 externe non détecté à l'adresse 0x77` au démarrage, puis `nan °C  nan hPa  nan %` chaque seconde. Lecture avec un module branché : à confirmer.
+
+### Essayer le bus externe
+
+Matériel : un module BME280 STEMMA QT ou Qwiic, et son câble.
+
+[![Brancher un module BME280 au connecteur J3 avec un câble Qwiic, carte débranchée ; trouver son adresse, 0x77 ; lire la température, la pression et l'humidité chaque seconde](/img/diagrams/i2c-module-externe.svg)](pathname:///img/diagrams/i2c-module-externe.svg)
+
+1. Débrancher la carte (câble USB, et batterie si elle est branchée). Relier le module au connecteur J3 ou J4, au dos de la carte, puis rebrancher.
+2. Téléverser le croquis de recherche et ouvrir le moniteur série : l'adresse du module s'écrit toutes les 2 secondes, par exemple `Modules : 0x77`.
+3. Téléverser le croquis du BME280 : une ligne s'écrit chaque seconde, par exemple `21.4 °C  1013.2 hPa  45 %`. Si la recherche a trouvé `0x76`, remplacer d'abord `0x77` par `0x76` dans une copie du croquis.
+4. Souffler de près sur le module : l'humidité monte. C'est bien lui qui mesure, pas le capteur de la carte.
+5. Débrancher la carte, retirer le module, puis rebrancher : le moniteur série n'affiche plus que `nan` à la place des mesures.

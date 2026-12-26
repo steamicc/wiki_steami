@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">L'écran suit le courant</title>
+  <desc id="desc">Quatre écrans, avec des valeurs d'exemple. Câble USB branché, la batterie se remplit : « En charge », 82 %, barre verte, +120 mA, plein dans 56 minutes. Câble branché, batterie pleine : « Plein », 100 %, barre verte, +0 mA. Câble débranché : « Sur batterie », 82 %, barre jaune, -48 mA, vide dans 10 heures 40. Câble débranché, à 20 % ou moins : la barre devient rouge.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="299" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">L'écran suit le courant</text>
+  <circle cx="106.0" cy="146.0" r="84" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="106" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">En charge</text>
+  <text x="106" y="132" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">82</text>
+  <text x="106" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">%</text>
+  <rect x="50" y="157" width="112" height="11" rx="0" fill="#3d444d" stroke="none" stroke-width="1.5"/>
+  <rect x="50" y="157" width="91.84" height="11" rx="0" fill="#3fb950" stroke="none" stroke-width="1.5"/>
+  <text x="106" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">+120 mA</text>
+  <text x="106" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">plein 56min</text>
+  <text class="nom" x="106" y="256" text-anchor="middle">Câble branché</text>
+  <text class="detail" x="106" y="277" text-anchor="middle">la batterie se remplit</text>
+  <circle cx="302.0" cy="146.0" r="84" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="302" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">Plein</text>
+  <text x="302" y="132" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">100</text>
+  <text x="302" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">%</text>
+  <rect x="246" y="157" width="112" height="11" rx="0" fill="#3d444d" stroke="none" stroke-width="1.5"/>
+  <rect x="246" y="157" width="112.0" height="11" rx="0" fill="#3fb950" stroke="none" stroke-width="1.5"/>
+  <text x="302" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">+0 mA</text>
+  <text class="nom" x="302" y="256" text-anchor="middle">Câble branché</text>
+  <text class="detail" x="302" y="277" text-anchor="middle">la batterie est pleine</text>
+  <circle cx="498.0" cy="146.0" r="84" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="498" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">Sur batterie</text>
+  <text x="498" y="132" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">82</text>
+  <text x="498" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">%</text>
+  <rect x="442" y="157" width="112" height="11" rx="0" fill="#3d444d" stroke="none" stroke-width="1.5"/>
+  <rect x="442" y="157" width="91.84" height="11" rx="0" fill="#ffff55" stroke="none" stroke-width="1.5"/>
+  <text x="498" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">-48 mA</text>
+  <text x="498" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">vide 10h40</text>
+  <text class="nom" x="498" y="256" text-anchor="middle">Câble débranché</text>
+  <text class="detail" x="498" y="277" text-anchor="middle">la batterie se vide</text>
+  <circle cx="694.0" cy="146.0" r="84" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="694" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">Sur batterie</text>
+  <text x="694" y="132" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">18</text>
+  <text x="694" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">%</text>
+  <rect x="638" y="157" width="112" height="11" rx="0" fill="#3d444d" stroke="none" stroke-width="1.5"/>
+  <rect x="638" y="157" width="20.16" height="11" rx="0" fill="#ff4d4d" stroke="none" stroke-width="1.5"/>
+  <text x="694" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">-48 mA</text>
+  <text x="694" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#8b949e">vide 2h20</text>
+  <text class="nom" x="694" y="256" text-anchor="middle">Câble débranché</text>
+  <text class="detail" x="694" y="277" text-anchor="middle">20 % ou moins</text>
+</svg>
