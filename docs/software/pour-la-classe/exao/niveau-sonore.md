@@ -31,6 +31,12 @@ La carte calcule un niveau, puis oublie le son. Son fichier ne contient que des 
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme a été essayé sur une vraie carte, mais l'activité n'a pas encore été menée avec une classe. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## D'abord, écouter

@@ -32,6 +32,12 @@ La carte peut jouer ce rôle de témoin. Posée sur un meuble, elle suit la lumi
 
 _Le vrai programme, avec une nuit simulée et accélérée._
 
+:::note Une fiche à essayer avant la classe
+
+Le programme a fait une nuit entière sur une vraie carte, dans [un bureau vide](#vrai-releve), mais pas encore dans une chambre. La nuit donnée en exemple est simulée. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## Avant tout : mesurer chez quelqu'un {#avant-tout}

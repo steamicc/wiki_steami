@@ -35,6 +35,12 @@ La carte ne garde qu'un seul fichier de mesures, commun à toutes les activités
 
 _Le vrai programme, avec une salle simulée. Près de quatre heures de relevé, très accélérées._
 
+:::note Une fiche à essayer avant la classe
+
+Le programme a été essayé sur une vraie carte, mais pas encore dans deux salles de classe. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : une carte de garde dans chaque salle
@@ -67,7 +73,7 @@ Demander une raison à chaque camp, et noter les votes au tableau.
 
 Avant de confier une nuit entière à la carte, la voir réagir en direct.
 
-### Avant la séance : préparer les cartes
+### Avant la séance : préparer les cartes {#preparer}
 
 Le programme est déjà écrit, mais trop gros pour le bouton **Essayer sur la carte** des autres pages. Il s'enregistre sur la carte, et démarre ensuite tout seul dès qu'elle est alimentée :
 
