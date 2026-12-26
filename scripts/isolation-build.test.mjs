@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const SITE = path.resolve(import.meta.dirname, '..');
 const SOURCE = path.join(SITE, 'static', 'isolation.js');
@@ -28,7 +29,17 @@ function verifier(fichier) {
   assert.match(fs.readFileSync(fichier, 'utf-8'), /skipWaiting\(\)/, MESSAGE);
 }
 
-test('static/isolation.js existe', () => verifier(SOURCE));
+test('static/isolation.js existe, et c’est celui du paquet', () => {
+  verifier(SOURCE);
+  const paquet = fileURLToPath(
+    import.meta.resolve('@steamicc/docusaurus-steami/service-worker/isolation'),
+  );
+  assert.equal(
+    fs.readFileSync(SOURCE, 'utf-8'),
+    fs.readFileSync(paquet, 'utf-8'),
+    'Copier src/service-worker/isolation.js du paquet @steamicc/docusaurus-steami dans static/.',
+  );
+});
 
 test('le site construit contient /isolation.js', { skip: sansBuild }, () => {
   verifier(path.join(BUILD, 'isolation.js'));

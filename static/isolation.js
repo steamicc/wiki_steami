@@ -1,13 +1,13 @@
 // Service worker : ajoute les deux en-têtes qui isolent la page (mémoire partagée, demandée par le
 // simulateur), car GitHub Pages ne peut pas les envoyer. Enregistré par
-// src/components/Simuler/isolation.mjs, pour tout le wiki. Il ne garde rien en cache.
+// simuler/isolation.mjs, pour tout le site. Il ne garde rien en cache.
 //
-// Seuls les pages, les cadres et les workers du wiki passent par lui : les en-têtes ne comptent
+// Seuls les pages, les cadres et les workers du site passent par lui : les en-têtes ne comptent
 // que là. Un cadre sans ces en-têtes resterait vide dans une page isolée. Tout le reste (scripts,
 // images, firmwares, autres sites) va droit au réseau.
 //
 // Ne jamais supprimer ni déplacer ce fichier : les navigateurs qui l'ont le garderaient. Pour le
-// retirer, voir « Retirer l'isolation » dans le README.
+// retirer, voir « Retirer l'isolation » dans le README du paquet.
 const ENTETES = {
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Embedder-Policy': 'require-corp',

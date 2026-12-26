@@ -3,7 +3,7 @@
 # construite par l'éditeur en ligne (steamicc/micropython-steami-editor) et
 # livrée dans l'archive steami-demo-<version>.zip de ses releases
 # editor-v<version>. Elle est épinglée dans demo.json (version + sha256), que
-# lit scripts/fetch-demo.sh au prebuild.
+# lit steami-recuperer-demo au prebuild.
 #
 # Une fois par jour et à la demande, le workflow lit la liste des releases :
 # pas /releases/latest, car le dépôt publie aussi board-connection-v*, et une

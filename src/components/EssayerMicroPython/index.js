@@ -61,7 +61,8 @@ import {
 } from '@steamicc/board-connection/deroulement';
 import { commander, etatSaisie } from './commande.mjs';
 import Saisie from './Saisie';
-import useSimuler, { fermerSimulation } from '../Simuler';
+import useSimuler, { fermerSimulation } from '@steamicc/docusaurus-steami/simuler';
+import demo from '@site/demo.json';
 import communs from '../EssayerExemple/styles.module.css';
 import styles from './styles.module.css';
 
@@ -325,6 +326,7 @@ function Controles({
   // Le simulateur recharge la page, ce qui couperait la carte.
   const simuler = useSimuler({
     ...{ id, code, fichiers, simulation, occupee },
+    ...{ version: demo.version, classes: communs },
     connectee: etatCarte.connectee,
     blocage() {
       if (estOccupee(session.etat) || controlesOccupes(carte.etat, relaisPile.etat)) {
@@ -473,7 +475,10 @@ function Controles({
 // simulation : seulement une fois la page prête. Le rendu serveur (repli de BrowserOnly) n'a pas de
 // bouton « Simuler », qui n'y ferait rien.
 function Secours({ id, code, fichiers, vittascience, exemple, projet, simulation, children }) {
-  const simuler = useSimuler({ id, code, fichiers, simulation });
+  const simuler = useSimuler({
+    ...{ id, code, fichiers, simulation },
+    ...{ version: demo.version, classes: communs },
+  });
   return (
     <>
       <div className={communs.controles} data-pagefind-ignore>
@@ -518,7 +523,7 @@ function ControlesOuRenvoi(props) {
 // programme (facultatif, voir plugins/bibliotheques.js) ; l'interface de
 // Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;
 // simulation : JSON { consigne, lecture } d'un bloc marqué `simuler`, pour le bouton « Simuler »
-// (facultatif, voir ../Simuler) ;
+// (facultatif, voir @steamicc/docusaurus-steami) ;
 // replie : nombre de lignes du programme quand son code est replié (marque `replie` du bloc) ;
 // children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
