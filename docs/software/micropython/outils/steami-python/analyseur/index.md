@@ -90,7 +90,7 @@ Dans le simulateur, il n'y a pas de fil. L'éditeur **dessine** le signal à par
 | **I²C** (cette page)              | les échanges avec les capteurs de la carte              | simulateur, carte                         |
 | [**Série**](./serie.md)           | le texte envoyé à l'ordinateur par `print()`            | simulateur, carte                         |
 | [**Jacdac**](./jacdac.md)         | les questions aux modules Jacdac, et leurs réponses     | simulateur, carte                         |
-| [**SPI**](./spi.md)               | les octets échangés par les broches P13 à P16           | simulateur                                |
+| [**SPI**](./spi.md)               | les octets échangés par les broches P13 à P16           | simulateur, carte                         |
 | [**Réglage libre**](./broches.md) | les niveaux 0 ou 1 de quelques broches, au fil du temps | carte ; boutons A et B dans le simulateur |
 
 Le bouton **Pas à pas**, dans le sous-onglet **I²C**, arrête le programme à chaque ligne : voir [Suivre un programme pas à pas](./pas-a-pas.md).
@@ -107,8 +107,11 @@ Ce qui change :
 
 - la liste ne contient que les échanges mesurés pendant la ligne observée. Au-dessus, l'éditeur écrit « Mesuré sur la carte · pendant la ligne 6, 1er passage », puis le nombre d'échanges ;
 - sous le signal, il donne la durée réelle de l'échange ;
+- l'horloge SCL n'est pas aussi régulière que sur le dessin : c'est le programme de la carte qui la fabrique, coup par coup ;
 - dans une boucle, seuls les deux premiers passages par la ligne sont capturés ;
 - seul le bus interne, celui des capteurs de la carte, est observé. Le connecteur Qwiic ne l'est pas.
+
+[![Le même échange de 8 octets mesuré sur la carte : la valeur v = 24.17, 9 échanges dans la liste, les lignes SCL et SDA avec des créneaux de largeurs inégales, et la durée de l'échange, 644 µs](/img/software/steami-python/analyseur-i2c-carte.webp)](pathname:///img/software/steami-python/analyseur-i2c-carte.webp)
 
 Sur une carte V1a ou V1b, la température vient d'un autre capteur : son nom et son adresse sont différents (voir [Révisions](../../../../../hardware/revisions.md)).
 

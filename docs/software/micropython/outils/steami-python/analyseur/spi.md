@@ -60,7 +60,16 @@ En SPI, chaque octet envoyé en ramène toujours un, même si personne ne répon
 
 ## Sur la carte
 
-Le sous-onglet **SPI** n'apparaît qu'avec **Simulateur**. Le programme, lui, tourne aussi sur la carte : relier P14 à P15 par un fil, choisir **Carte**, cliquer sur **Essayer**, puis lire le texte reçu dans la [console](../console.md). Sur la vraie carte, sans le fil, les octets reçus n'ont pas de sens : ils ne valent pas forcément 0x00.
+Les étapes sont les mêmes, avec **Carte** au lieu de **Simulateur**. Il n'y a pas de fil à cocher : relier P14 à P15 par un vrai fil, ou observer sans fil. Le signal est alors **mesuré**, et l'éditeur donne la durée de l'échange.
+
+[![Le même programme observé sur la carte, sans fil : les octets envoyés écrivent STeaMi, les octets reçus valent tous 0x00 ; sous les cases, les lignes CS, SCK, MOSI et MISO mesurées, et la durée de l'échange, 47,50 µs](/img/software/steami-python/analyseur-spi-carte.webp)](pathname:///img/software/steami-python/analyseur-spi-carte.webp)
+
+Ici, aucun fil n'est posé : MISO reste à 0, et l'éditeur le signale. Sans rien de branché, les octets reçus peuvent aussi valoir 0xFF, ou n'importe quoi.
+
+Deux limites :
+
+- l'éditeur lit les octets jusqu'à 2 MHz. Plus vite, il conseille d'essayer avec `baudrate=1_000_000` ;
+- il observe seulement **SPI(2)**, sur les broches P13 à P16. L'écran a son propre bus, qui n'est pas montré.
 
 ## Voir aussi
 
