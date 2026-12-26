@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 340" width="890" height="340"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 446" width="900" height="446"
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">La seconde carte, au poignet</title>
-  <desc id="desc">Un avant-bras posé sur le drap, vu de côté. Un : la carte et sa batterie sont dans un boîtier rigide et fermé. Deux : un bracelet, qui s'ouvre si l'on tire dessus, tient le boîtier au poignet. Trois : la nuit, l'écran et la LED sont cachés sous un cache ou sous une manche fine. Quatre : aucun câble la nuit, la batterie est chargée le jour, bracelet retiré.</desc>
+  <desc id="desc">Deux vues du bracelet. Vu de dessus, couvercle ôté : un avant-bras et une main ; la carte est couchée dans le sens du bras, dans un boîtier fermé un peu plus grand qu'elle, tenu par deux sangles. Vu en bout : le boîtier est posé sur le bras, avec un cache sur l'écran, la carte, puis la batterie en dessous ; la sangle fait le tour du bras, et son attache est en dessous. Un : un boîtier rigide et fermé, la carte et sa batterie dedans, calées. Deux : un bracelet qui s'ouvre si l'on tire, ajusté sans serrer. Trois : la nuit, un cache sur l'écran et la LED. Aucun câble la nuit : la batterie se charge le jour, bracelet retiré.</desc>
   <defs>
     <style>
       .fond   { fill: #ffffff; stroke: #d0d7de; }
@@ -21,48 +21,76 @@
     </marker>
   </defs>
 
-  <rect class="fond" x="0.5" y="0.5" width="889" height="339" rx="12"/>
+  <rect class="fond" x="0.5" y="0.5" width="899" height="445" rx="12"/>
   <text class="titre" x="24" y="38" text-anchor="start">La seconde carte, au poignet</text>
-  <rect x="24" y="60" width="540" height="250" rx="6" fill="#eef1f7" stroke="none" stroke-width="1.5"/>
-  <rect x="24" y="236" width="540" height="74" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-  <text class="detail" x="40" y="298" text-anchor="start">le drap</text>
-  <path d="M440 172 q34 -12 62 -4 q34 4 36 14 q0 9 -30 8 q30 4 28 14 q-2 9 -32 6 q22 6 18 14 q-6 8 -34 4 q-30 2 -48 -10 z" fill="#ffe3c9" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M452 174 q14 -26 32 -28 q12 2 2 16 l-8 12 z" fill="#ffe3c9" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="200" y="166" width="248" height="60" rx="14" fill="#ffe3c9" stroke="#1f2328" stroke-width="1.5"/>
-  <path d="M24 146 H214 q10 46 0 98 H24 z" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="318" y="162" width="44" height="68" rx="5" fill="#57606a" stroke="#1f2328" stroke-width="1.5"/>
-  <rect x="286" y="122" width="108" height="46" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
-  <line x1="286.0" y1="136.0" x2="394.0" y2="136.0" stroke="#00796b" stroke-width="1.5" stroke-linecap="round"/>
-  <rect x="300" y="142" width="80" height="6" rx="1" fill="#0f7b3f" stroke="none" stroke-width="1.5"/>
-  <rect x="312" y="152" width="56" height="10" rx="2" fill="#d4a72c" stroke="#1f2328" stroke-width="1.5"/>
-  <rect x="308" y="115" width="64" height="8" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <path d="M340 216 v16 M330 222 h20" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M424 92 q28 -20 52 0 t44 -4" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="516" y="80" width="16" height="16" rx="2" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
-  <line x1="448.0" y1="72.0" x2="500.0" y2="112.0" stroke="#cf222e" stroke-width="3.5" stroke-linecap="round"/>
-  <line x1="500.0" y1="72.0" x2="448.0" y2="112.0" stroke="#cf222e" stroke-width="3.5" stroke-linecap="round"/>
-  <circle cx="268.0" cy="140.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="268" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
-  <circle cx="340.0" cy="252.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="340" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
-  <circle cx="340.0" cy="92.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="340" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
-  <circle cx="412.0" cy="92.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="412" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
-  <circle cx="592.0" cy="84.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="592" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
-  <text class="nom" x="614" y="84" text-anchor="start">Un boîtier rigide et fermé</text>
-  <text class="detail" x="614" y="103" text-anchor="start">la carte et sa batterie dedans</text>
-  <circle cx="592.0" cy="144.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="592" y="149" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
-  <text class="nom" x="614" y="144" text-anchor="start">Un bracelet qui s'ouvre</text>
-  <text class="detail" x="614" y="163" text-anchor="start">si l'on tire dessus ; ajusté, sans serrer</text>
-  <circle cx="592.0" cy="204.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="592" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
-  <text class="nom" x="614" y="204" text-anchor="start">La nuit, écran et LED cachés</text>
-  <text class="detail" x="614" y="223" text-anchor="start">sous un cache ou une manche fine</text>
-  <circle cx="592.0" cy="264.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <text x="592" y="269" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
-  <text class="nom" x="614" y="264" text-anchor="start">Aucun câble la nuit</text>
-  <text class="detail" x="614" y="283" text-anchor="start">charger le jour, bracelet retiré</text>
+  <rect x="24" y="60" width="580" height="270" rx="6" fill="#eef1f7" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="40" y="86" text-anchor="start">Vu de dessus</text>
+  <text class="detail" x="146" y="86" text-anchor="start">couvercle ôté</text>
+  <path d="M430 160 C470 154 505 154 538 160" fill="none" stroke="#8a5a3c" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M436 187 C480 185 520 186 562 190" fill="none" stroke="#8a5a3c" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M436 215 C480 215 515 216 552 219" fill="none" stroke="#8a5a3c" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M428 241 C465 243 490 245 516 248" fill="none" stroke="#8a5a3c" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M372 160 C396 126 424 112 456 112" fill="none" stroke="#8a5a3c" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 126 C180 130 250 146 318 152 C350 152 372 142 408 142 C440 144 452 164 452 204 C452 244 440 258 408 258 C372 260 350 256 318 256 C250 262 180 278 60 282 Z" fill="#ffe3c9" stroke="#8a5a3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M430 160 C470 154 505 154 538 160" fill="none" stroke="#ffe3c9" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M436 187 C480 185 520 186 562 190" fill="none" stroke="#ffe3c9" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M436 215 C480 215 515 216 552 219" fill="none" stroke="#ffe3c9" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M428 241 C465 243 490 245 516 248" fill="none" stroke="#ffe3c9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M372 160 C396 126 424 112 456 112" fill="none" stroke="#ffe3c9" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="542" cy="160" rx="6.5" ry="7" fill="#fff4ea" stroke="#8a5a3c" stroke-width="1"/>
+  <ellipse cx="567" cy="190" rx="6.5" ry="7" fill="#fff4ea" stroke="#8a5a3c" stroke-width="1"/>
+  <ellipse cx="556" cy="219" rx="6.5" ry="7" fill="#fff4ea" stroke="#8a5a3c" stroke-width="1"/>
+  <ellipse cx="520" cy="248" rx="6.5" ry="7" fill="#fff4ea" stroke="#8a5a3c" stroke-width="1"/>
+  <path d="M24 112 H86 q12 20 6 46 q8 46 0 92 q6 26 -6 46 H24 Z" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="74.0" y1="116.0" x2="74.0" y2="292.0" stroke="#0969da" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <rect x="134" y="126" width="26" height="156" rx="4" fill="#57606a" stroke="#1f2328" stroke-width="1.2"/>
+  <rect x="262" y="126" width="26" height="156" rx="4" fill="#57606a" stroke="#1f2328" stroke-width="1.2"/>
+  <rect x="108" y="136" width="204" height="136" rx="16" fill="#e0f2f1" stroke="#00796b" stroke-width="2.5"/>
+  <g transform="translate(174 204) rotate(-90) scale(1.9)">
+<path d="M0 -30.73A30.73 30.73 0 0 1 30.1 -6.27A1.1 1.1 0 0 1 29 -5.17L25.7 -5.17A0.9 0.9 0 0 0 25.7 -3.37L29.75 -3.37A0.9 0.9 0 0 1 30.65 -2.47L30.65 2.47A0.9 0.9 0 0 1 29.75 3.37L25.7 3.37A0.9 0.9 0 0 0 25.7 5.17L29 5.17A1.1 1.1 0 0 1 30.1 6.27L29.53 8.49L28.99 10.18L28.35 11.84L27.62 13.46L26.8 15.03L25.89 16.54L24.76 19.77L24.1 21.89L23.66 23.56L23.36 24.98L23.18 26.29L23.08 27.6L23.06 29.07L23.13 30.8L23.33 33.08L23.71 36.26L24.42 41.34L25.9 50.94L25.9 59.2A2 2 0 0 1 23.9 61.19L22.71 61.19L22.53 60.28L20.68 60.28L20.5 61.19L12.54 61.19L12.37 60.28L10.53 60.28L10.35 61.19L1.11 61.19L0.94 60.28L-0.91 60.28L-1.09 61.19L-10.31 61.19L-10.49 60.28L-12.33 60.28L-12.51 61.19L-20.47 61.19L-20.65 60.28L-22.5 60.28L-22.68 61.19L-23.9 61.19A2 2 0 0 1 -25.9 59.2L-25.9 50.94L-24.42 41.34L-23.71 36.26L-23.33 33.08L-23.13 30.8L-23.06 29.07L-23.08 27.6L-23.18 26.29L-23.36 24.98L-23.66 23.56L-24.1 21.89L-24.76 19.77L-25.89 16.54L-26.8 15.03L-27.62 13.46L-28.35 11.84L-28.99 10.18L-29.53 8.49L-30.1 6.27A1.1 1.1 0 0 1 -29 5.17L-25.7 5.17A0.9 0.9 0 0 0 -25.7 3.37L-29.75 3.37A0.9 0.9 0 0 1 -30.65 2.47L-30.65 -2.47A0.9 0.9 0 0 1 -29.75 -3.37L-25.7 -3.37A0.9 0.9 0 0 0 -25.7 -5.17L-29 -5.17A1.1 1.1 0 0 1 -30.1 -6.27A30.73 30.73 0 0 1 0 -30.73Z" fill="#1a1a1a"/><path d="M-24.2 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-21.599999999999998" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-14 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-2.6 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="0.0" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M8.8 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M19 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="21.6" cy="54.2" r="1.7" fill="#e0f2f1"/><circle r="21.3" fill="#bdbdb8"/><rect x="-11.5" y="15" width="23" height="10.5" fill="#bdbdb8"/><circle r="19.5" fill="#000"/><rect x="-2.8" y="28.7" width="5.6" height="5.6" rx=".6" fill="#f6f8fa"/><rect x="-2.6" y="36.6" width="5.2" height="5.2" fill="#8c8c8c"/><circle cy="39.2" r="1.3" fill="#111"/><rect x="-19.3" y="35.3" width="5.8" height="5.8" transform="rotate(45 -16.4 38.2)" fill="#8c8c8c"/><circle cx="-16.4" cy="38.2" r="1.3" fill="#111"/><rect x="14.7" y="32.5" width="5" height="5" transform="rotate(50 17.2 35)" fill="#8c8c8c"/><circle cx="17.2" cy="35" r="1.3" fill="#111"/><rect x="9.5" y="36.5" width="5" height="5" transform="rotate(50 12 39)" fill="#8c8c8c"/><circle cx="12" cy="39" r="1.3" fill="#111"/></g>
+  <rect x="114" y="142" width="192" height="124" rx="12" fill="#ffffff20" stroke="#ffffff90" stroke-width="1"/>
+  <rect x="620" y="60" width="256" height="270" rx="6" fill="#eef1f7" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="636" y="86" text-anchor="start">Vu en bout</text>
+  <path d="M688 172 L673.5 226 A74.5 60.5 0 0 0 822.5 226 L808 172 Z" fill="#eef1f7" stroke="#57606a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="748" cy="230" rx="70" ry="56" fill="#ffe3c9" stroke="#8a5a3c" stroke-width="2.5"/>
+  <text class="detail" x="748" y="236" text-anchor="middle">le bras</text>
+  <rect x="680" y="118" width="136" height="58" rx="10" fill="#e0f2f1" stroke="#00796b" stroke-width="2.5"/>
+  <rect x="692" y="148" width="112" height="18" rx="3" fill="#d4a72c" stroke="#1f2328" stroke-width="1.2"/>
+  <text x="748.0" y="162.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">batterie</text>
+  <rect x="690" y="136" width="116" height="4" rx="0" fill="#1a1a1a" stroke="none" stroke-width="1.5"/>
+  <rect x="708" y="129" width="80" height="7" rx="2" fill="#1a1a1a" stroke="none" stroke-width="1.5"/>
+  <rect x="698" y="108" width="100" height="8" rx="3" fill="#57606a" stroke="#1f2328" stroke-width="1.2"/>
+  <rect x="731" y="288" width="34" height="16" rx="4" fill="#bc4c00" stroke="#1f2328" stroke-width="1.2"/>
+  <circle cx="328.0" cy="122.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="328" y="127" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <line x1="318.0" y1="130.0" x2="308.0" y2="142.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="275.0" cy="300.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="275" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <line x1="275.0" y1="288.0" x2="275.0" y2="280.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="834.0" cy="112.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="834" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <line x1="822.0" y1="112.0" x2="800.0" y2="112.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="812.0" cy="304.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="812" y="309" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <line x1="800.0" y1="301.0" x2="766.0" y2="296.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="652.0" cy="147.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="652" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <line x1="664.0" y1="147.0" x2="678.0" y2="147.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="36.0" cy="362.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="36" y="367" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="58" y="362" text-anchor="start">Un boîtier rigide et fermé</text>
+  <text class="detail" x="58" y="381" text-anchor="start">La carte et sa batterie sont dedans, calées.</text>
+  <circle cx="36.0" cy="410.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="36" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="58" y="410" text-anchor="start">Un bracelet qui s'ouvre si l'on tire</text>
+  <text class="detail" x="58" y="429" text-anchor="start">Assez ajusté pour ne pas glisser, sans serrer.</text>
+  <circle cx="462.0" cy="362.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="462" y="367" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="484" y="362" text-anchor="start">La nuit, un cache sur l'écran et la LED</text>
+  <text class="detail" x="484" y="381" text-anchor="start">Un cache opaque, ou une manche fine.</text>
+  <circle cx="462.0" cy="410.0" r="12" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+  <line x1="457.0" y1="405.0" x2="467.0" y2="415.0" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="467.0" y1="405.0" x2="457.0" y2="415.0" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+  <text class="nom" x="484" y="410" text-anchor="start">Aucun câble la nuit</text>
+  <text class="detail" x="484" y="429" text-anchor="start">La batterie se charge le jour, bracelet retiré.</text>
 </svg>

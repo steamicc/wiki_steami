@@ -355,7 +355,7 @@ Le [boîtier à imprimer](https://github.com/steamicc/steami-3d-prints/issues/7)
 
 :::
 
-[![Un avant-bras posé sur le drap. La carte et sa batterie sont dans un boîtier rigide et fermé, tenu au poignet par un bracelet qui s'ouvre si l'on tire dessus. La nuit, l'écran et la LED sont cachés sous un cache ou une manche fine. Aucun câble la nuit : la batterie est chargée le jour, bracelet retiré](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
+[![Deux vues du bracelet. De dessus : la carte est couchée dans le sens du bras, dans un boîtier fermé, tenu par deux sangles. En bout : un cache sur l'écran, la carte, la batterie en dessous, et la sangle qui fait le tour du bras, avec son attache dessous. Aucun câble la nuit : la batterie se charge le jour, bracelet retiré](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
 
 {/*
 À COMPLÉTER : modèle 3D du boîtier-bracelet, photo du bracelet porté, chaleur du boîtier fermé sous une couverture, autonomie mesurée sur batterie. Retirer ensuite l'encadré « Pas encore essayé au poignet ».
