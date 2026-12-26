@@ -32,7 +32,7 @@ Les trois exemples suivent le même schéma et n'utilisent que quatre fonctions 
 
 Avec chaque distance, le capteur fournit un état de la mesure, qui dit si elle est valable. `distanceMm()` lit cet état avec la distance et renvoie `0` quand la mesure n'est pas valable, par exemple quand rien n'est à portée ou que le signal renvoyé est trop faible. `rangeStatus()` donne l'état de la dernière mesure, numéroté comme dans le driver de STMicroelectronics : `0` pour une mesure valable, `1` quand l'incertitude estimée de la mesure est trop grande, `2` quand le signal renvoyé est trop faible, `7` quand la cible est trop loin pour que la distance soit certaine, `255` avant toute mesure ou quand l'attente expire. Les exemples traitent tout `0` comme une absence de mesure, et `read()` de la classe `SteamiDistance` le renvoie sous la forme `-1`.
 
-Une limite du driver compte aussi pour comprendre les exemples : il ne permet pas de changer le mode de distance, la durée de chaque mesure ni la partie du récepteur utilisée, et garde les réglages de la configuration par défaut.
+Les exemples gardent les réglages de la configuration par défaut. Pour suivre un objet qui bouge, `setFast()`, appelée après `begin()`, fait passer le capteur à environ 26 mesures par seconde, jusqu'à 1,3 m environ. Ce réglage dure jusqu'à `begin()`, `reset()` ou `powerOff()`. Le driver ne permet pas de choisir la partie du récepteur utilisée.
 
 Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption reliée au microcontrôleur (`INT_DIST`, broche PB12). Le driver ne s'en sert pas : `dataReady()` lit l'état de cette ligne dans un registre du capteur, par le bus I²C.
 

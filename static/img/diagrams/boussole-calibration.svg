@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 394" width="800" height="394"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Calibrer : tourner la carte dans tous les sens</title>
+  <desc id="desc">Trois tours lents à faire pendant les 12 secondes de la calibration, loin des aimants et du métal. Un : un tour à plat, comme une aiguille de montre. Deux : un tour tête en bas, le haut de l'écran bascule vers l'avant. Trois : un tour sur le côté, le bord droit passe par-dessous. Si un axe n'a pas assez tourné, recommencer.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="393" rx="12"/>
+  <text class="titre" x="400" y="34" text-anchor="middle">Calibrer : tourner la carte dans tous les sens</text>
+  <text class="detail" x="400" y="56" text-anchor="middle">Pendant 12 secondes, faire lentement ces trois tours, loin des aimants et du métal.</text>
+  <rect class="gris" x="18" y="76" width="244" height="266" rx="8"/>
+  <text class="nom" x="140" y="102" text-anchor="middle">1. Un tour à plat</text>
+  <text class="detail" x="140" y="328" text-anchor="middle">comme une aiguille de montre</text>
+  <rect class="gris" x="278" y="76" width="244" height="266" rx="8"/>
+  <text class="nom" x="400" y="102" text-anchor="middle">2. Un tour tête en bas</text>
+  <text class="detail" x="400" y="328" text-anchor="middle">le haut de l'écran bascule vers l'avant</text>
+  <rect class="gris" x="538" y="76" width="244" height="266" rx="8"/>
+  <text class="nom" x="660" y="102" text-anchor="middle">3. Un tour sur le côté</text>
+  <text class="detail" x="660" y="328" text-anchor="middle">le bord droit passe par-dessous</text>
+  <g transform="translate(140 210) rotate(0) scale(0.8)"><rect x="-10" y="-64" width="20" height="12" rx="3" fill="#ffbf23" stroke="#9a6700" stroke-width="1.5"/></g>
+  <g transform="translate(140 210) rotate(0) scale(0.8)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <path class="fleche" d="M90 145 A82 82 0 1 0 190 145" marker-end="url(#fl)"/>
+  <g transform="translate(400 210) rotate(0) scale(0.9)"><rect x="-10" y="-64" width="20" height="12" rx="3" fill="#ffbf23" stroke="#9a6700" stroke-width="1.5"/></g>
+  <g transform="translate(400 210) rotate(0) scale(0.9)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <line x1="295.0" y1="196.0" x2="364.0" y2="196.0" stroke="#bc4c00" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="436.0" y1="196.0" x2="505.0" y2="196.0" stroke="#bc4c00" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path class="fleche" d="M480 232 A15 38 0 1 0 466 212" marker-end="url(#fl)"/>
+  <g transform="translate(660 208) rotate(0) scale(0.9)"><rect x="-10" y="-64" width="20" height="12" rx="3" fill="#ffbf23" stroke="#9a6700" stroke-width="1.5"/></g>
+  <g transform="translate(660 208) rotate(0) scale(0.9)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <line x1="660.0" y1="120.0" x2="660.0" y2="146.0" stroke="#bc4c00" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="660.0" y1="262.0" x2="660.0" y2="306.0" stroke="#bc4c00" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path class="fleche" d="M682 272 A44 13 0 1 0 698 288" marker-end="url(#fl)"/>
+  <text class="detail" x="400" y="372" text-anchor="middle">Chaque axe du capteur doit voir le champ de la Terre dans les deux sens. Si un axe n'a pas assez tourné, recommencer.</text>
+</svg>

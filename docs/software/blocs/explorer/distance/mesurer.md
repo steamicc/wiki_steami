@@ -8,20 +8,27 @@ description: "La distance de l'objet le plus proche, en millimètres ou en centi
 
 # Mesurer la distance
 
-Ce programme affiche la distance de l'objet le plus proche sur l'écran et l'écrit dans la console, cinq fois par seconde :
+Ce programme affiche la distance de l'objet le plus proche sur l'écran et l'écrit dans la console, plusieurs fois par seconde :
 
 <Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes" />
 
-Avec un objet devant le capteur :
+## Essayer
+
+[![Carte à plat et main au-dessus du capteur : à 25 cm, 250 mm ; à 10 cm, 100 mm ; rien à portée, -1, pas de mesure](/img/diagrams/distance-mesurer.svg)](pathname:///img/diagrams/distance-mesurer.svg)
+
+1. Poser la carte à plat, écran vers le haut. Le capteur est juste à droite de l'écran. Placer une main à environ 25 cm au-dessus : l'écran affiche environ 250 mm.
+2. Descendre la main à environ 10 cm : la valeur baisse, vers 100 mm.
+3. Garder la main immobile et regarder la console : les mesures varient de quelques millimètres d'une ligne à l'autre.
+4. Retirer la main : le capteur mesure alors l'objet suivant, par exemple le plafond. Si rien n'est à portée, la mesure n'est pas valable : le bloc **[VL53L1X] distance** renvoie -1.
+
+Avec un objet à 128 mm du capteur, l'écran affiche :
 
 ![Écran rond de 240 pixels d'une V1c : Distance en titre, 128 mm au centre](/img/software/blocs/distance-mesure-v1c.webp)
 
-La console écrit la même mesure, qui varie de quelques millimètres d'une ligne à l'autre :
+Avec un objet à environ 16 cm, la console écrit par exemple :
 
 ```text
 159
 160
 161
 ```
-
-Quand aucun objet n'est à portée, la mesure n'est pas valable : le bloc **[VL53L1X] distance** renvoie alors -1.

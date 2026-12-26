@@ -10,9 +10,7 @@ description: 'Une mesure par seconde, pendant une minute, dans le fichier du dis
 
 Ce programme mesure le champ magnétique chaque seconde pendant une minute et note les mesures dans un fichier du disque USB, à ouvrir ensuite avec un tableur.
 
-**Matériel** : la carte seule.
-
-**Ce qu'on observe** : sans message de départ, la console écrit la ligne de titres `secondes,x_ut,y_ut,z_ut,norme_ut,temperature_c`, puis une ligne par seconde environ avec six nombres séparés par des virgules : les secondes depuis le début de l'enregistrement, le champ sur x, y et z en µT, son intensité en µT et la température du capteur en °C. Chaque ligne est aussi ajoutée au fichier **LIS2MDL.CSV** du lecteur **STEAMI**. Au bout d'une minute environ, après la première ligne qui compte 60 secondes ou plus, la console écrit `Enregistrement terminé.` et `Le fichier CSV est disponible sur le disque USB du DAPLink.`, et le programme s'arrête.
+**Matériel** : la carte et un aimant.
 
 ```python file=.external/micropython-steami-sample/examples/lis2mdl/field-logger/main.py confirm="Renomme le fichier du disque USB de la carte en LIS2MDL.CSV, puis y ajoute une ligne de titres et une ligne par seconde pendant 60 secondes : les lignes déjà écrites restent"
 
@@ -20,7 +18,18 @@ Ce programme mesure le champ magnétique chaque seconde pendant une minute et no
 
 **Dossier** : <LienSample id="lis2mdl/field-logger" />.
 
-**Comment ça marche** : le programme crée trois objets sur le bus I²C interne, `Steami.i2c()` : le pilote du LIS2MDL, le pont vers le DAPLink, `DaplinkBridge`, et le pilote du fichier, `DaplinkFlash`, qui passe par ce pont (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)).
+## Essayer
+
+[![Approcher un aimant de la carte, puis l'éloigner ; la carte note une ligne chaque seconde ; dans un tableur, la courbe de l'intensité monte pendant que l'aimant est proche](/img/diagrams/boussole-journal.svg)](pathname:///img/diagrams/boussole-journal.svg)
+
+1. Lancer le programme : la console écrit la ligne de titres `secondes,x_ut,y_ut,z_ut,norme_ut,temperature_c`, puis une ligne par seconde environ. Ses six nombres sont les secondes depuis le début de l'enregistrement, le champ sur x, y et z en µT, son intensité en µT et la température du capteur en °C.
+2. Poser la carte et ne plus la bouger. Au bout d'une vingtaine de secondes, en approcher un aimant sans la toucher, puis l'éloigner : l'intensité `norme_ut`, la cinquième valeur de la ligne, change nettement, puis revient à sa valeur de départ.
+3. Attendre la première ligne qui compte 60 secondes ou plus : la console écrit `Enregistrement terminé.` et `Le fichier CSV est disponible sur le disque USB du DAPLink.`, et le programme s'arrête.
+4. Débrancher la carte, la rebrancher, puis ouvrir **LIS2MDL.CSV** sur le lecteur **STEAMI** avec un tableur : il contient les mêmes lignes. Tracer `norme_ut` en fonction de `secondes` pour voir le passage de l'aimant.
+
+## Comment ça marche
+
+Le programme crée trois objets sur le bus I²C interne, `Steami.i2c()` : le pilote du LIS2MDL, le pont vers le DAPLink, `DaplinkBridge`, et le pilote du fichier, `DaplinkFlash`, qui passe par ce pont (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)).
 
 `set_filename("LIS2MDL", "CSV")` nomme le fichier **LIS2MDL.CSV**, à chaque lancement. Le disque USB n'a qu'un fichier : cet exemple le renomme, sans effacer les lignes qu'il contient. Le programme écrit ensuite la ligne de titres sur la console et l'ajoute au fichier, elle aussi à chaque lancement : dans le fichier, chaque série commence par elle.
 

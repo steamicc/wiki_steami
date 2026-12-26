@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" width="800" height="304"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus près, plus plein</title>
+  <desc id="desc">Quatre écrans de la carte. À plus de 1 m, il n'y a pas de jauge et l'écran affiche quatre tirets et Hors de portée. À 80 cm, un court morceau de la jauge est vert. À 45 cm, un peu plus de la moitié de la jauge est remplie, en jaune. À 15 cm, la jauge est presque pleine et rouge. La distance s'écrit au centre, en millimètres.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="303" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus près, plus plein</text>
+  <circle cx="106.0" cy="146.0" r="82" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="106" y="110" text-anchor="middle" style="fill:#999999">RADAR</text>
+  <text x="106" y="154" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">----</text>
+  <text class="detail" x="106" y="173" text-anchor="middle" style="fill:#bbbbbb">mm</text>
+  <text class="detail" x="106" y="198" text-anchor="middle" style="fill:#999999">Hors de portée</text>
+  <text class="nom" x="106" y="258" text-anchor="middle">Plus de 1 m</text>
+  <text class="detail" x="106" y="280" text-anchor="middle">pas de jauge</text>
+  <circle cx="302.0" cy="146.0" r="82" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M249.7 198.3 A74 74 0 1 1 354.3 198.3" fill="none" stroke="#666666" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M249.7 198.3 A74 74 0 0 1 228.9 134.4" fill="none" stroke="#77ff77" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+  <text class="detail" x="302" y="110" text-anchor="middle" style="fill:#999999">RADAR</text>
+  <text x="302" y="154" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">800</text>
+  <text class="detail" x="302" y="173" text-anchor="middle" style="fill:#bbbbbb">mm</text>
+  <text class="nom" x="302" y="258" text-anchor="middle">80 cm</text>
+  <text class="detail" x="302" y="280" text-anchor="middle">vert</text>
+  <circle cx="498.0" cy="146.0" r="82" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M445.7 198.3 A74 74 0 1 1 550.3 198.3" fill="none" stroke="#666666" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M445.7 198.3 A74 74 0 0 1 515.3 74.0" fill="none" stroke="#ffff55" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+  <text class="detail" x="498" y="110" text-anchor="middle" style="fill:#999999">RADAR</text>
+  <text x="498" y="154" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">450</text>
+  <text class="detail" x="498" y="173" text-anchor="middle" style="fill:#bbbbbb">mm</text>
+  <text class="nom" x="498" y="258" text-anchor="middle">45 cm</text>
+  <text class="detail" x="498" y="280" text-anchor="middle">jaune</text>
+  <circle cx="694.0" cy="146.0" r="82" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M641.7 198.3 A74 74 0 1 1 746.3 198.3" fill="none" stroke="#666666" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M641.7 198.3 A74 74 0 1 1 767.8 151.8" fill="none" stroke="#ff5555" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+  <text class="detail" x="694" y="110" text-anchor="middle" style="fill:#999999">RADAR</text>
+  <text x="694" y="154" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">150</text>
+  <text class="detail" x="694" y="173" text-anchor="middle" style="fill:#bbbbbb">mm</text>
+  <text class="nom" x="694" y="258" text-anchor="middle">15 cm</text>
+  <text class="detail" x="694" y="280" text-anchor="middle">rouge</text>
+</svg>

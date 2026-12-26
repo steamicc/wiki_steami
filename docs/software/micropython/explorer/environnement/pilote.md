@@ -54,3 +54,12 @@ Exemples à essayer sur la carte : [Exemples BME280](/docs/software/micropython/
 
 </Release>
 </ReleaseTabs>
+
+## Essayer
+
+[![V1a et V1b : le WSEN-HIDS lit humidité et température, avec un chauffage intégré ; le WSEN-PADS lit pression et température, avec un filtre. V1c : le BME280 lit les trois mesures, avec échantillons et filtre réglables](/img/diagrams/environnement-pilote.svg)](pathname:///img/diagrams/environnement-pilote.svg)
+
+1. Sur une V1c, lancer `basic_reader.py` : après `BME280 found` et `Device ID:`, la console écrit dix lignes, une par seconde, puis le programme s'arrête.
+2. Relancer en gardant la main sur la carte : la température, `T`, monte d'une ligne à l'autre.
+3. Sur une V1a ou une V1b, lancer le premier programme : il écrit une seule fois l'humidité, puis la température. Souffler de près sur la carte et relancer aussitôt : l'humidité est plus haute.
+4. Lancer ensuite le second : dix lignes, une toutes les demi-secondes environ, avec la pression, `P`, et la température, `T`.

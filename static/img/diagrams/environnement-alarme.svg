@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Au-dessus de 70 %, deux bips à chaque mesure</title>
+  <desc id="desc">Courbe de l'humidité au fil du temps, une mesure par point. Avant le souffle, l'humidité est sous le seuil de 70 % et le buzzer se tait. Après le souffle, elle dépasse 70 % : chaque mesure au-dessus du seuil donne deux bips. Quand elle redescend sous 70 %, le buzzer se tait.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="349" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Au-dessus de 70 %, deux bips à chaque mesure</text>
+  <text class="detail" x="100" y="70" text-anchor="middle">humidité</text>
+  <line x1="100.0" y1="80.0" x2="100.0" y2="250.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="100.0" y1="250.0" x2="740.0" y2="250.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="740" y="270" text-anchor="end">temps</text>
+  <line x1="100.0" y1="138.0" x2="740.0" y2="138.0" stroke="#bc4c00" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="nom" x="90" y="143.0" text-anchor="end" style="fill:#bc4c00">70 %</text>
+  <polyline points="130.0,218.0 174.0,218.0 218.0,214.8 262.0,170.0 306.0,122.0 350.0,99.6 394.0,106.0 438.0,118.8 482.0,131.6 526.0,150.8 570.0,170.0 614.0,186.0 658.0,198.8 702.0,208.4" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="130.0" cy="218.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="174.0" cy="218.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="218.0" cy="214.8" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="262.0" cy="170.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="306.0" cy="122.0" r="6" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="350.0" cy="99.6" r="6" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="394.0" cy="106.0" r="6" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="438.0" cy="118.8" r="6" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="482.0" cy="131.6" r="6" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="526.0" cy="150.8" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="570.0" cy="170.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="614.0" cy="186.0" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="658.0" cy="198.8" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="702.0" cy="208.4" r="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M222 136 L222 201" marker-end="url(#fl)"/>
+  <text class="nom" x="222" y="126" text-anchor="middle">souffle</text>
+  <line x1="100.0" y1="300.0" x2="740.0" y2="300.0" stroke="#d0d7de" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="298" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="309" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="342" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="353" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="386" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="397" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="430" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="441" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="485" y="290" width="6" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="90" y="305" text-anchor="end">buzzer</text>
+  <text class="detail" x="130" y="330" text-anchor="start">silence</text>
+  <text class="detail" x="394" y="330" text-anchor="middle" style="fill:#cf222e">deux bips par mesure</text>
+  <text class="detail" x="740" y="330" text-anchor="end">silence</text>
+</svg>

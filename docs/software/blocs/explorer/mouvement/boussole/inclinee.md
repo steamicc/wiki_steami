@@ -18,4 +18,13 @@ Ce programme écrit les deux caps dans la console deux fois par seconde, et lanc
 
 <Blocs sample="boussole/inclinee" alt="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, écrire Boussole prête dans la console ; répéter indéfiniment, si le bouton Menu a été appuyé, calibrer la boussole pendant 12 s et écrire le résultat dans la console, affecter à compense le cap corrigé de l'inclinaison, affecter à a_plat le cap, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" />
 
-En penchant la carte sans la tourner, le cap à plat change alors que le cap compensé reste à peu près le même. Plus de détails, dont ce que coûte la lecture de l'accéléromètre, dans [Le cap, carte inclinée](/docs/software/micropython/explorer/mouvement/boussole/inclinee) en MicroPython.
+## Essayer
+
+[![La carte vue de côté, la prise USB vers l'est : à plat, les deux caps valent 90° ; côté USB levé ou baissé de 20°, le cap à plat passe à environ 120° ou 60°, le cap compensé reste près de 90°](/img/diagrams/boussole-inclinee.svg)](pathname:///img/diagrams/boussole-inclinee.svg)
+
+1. Appuyer sur MENU et tourner lentement la carte dans tous les sens pendant 12 secondes, jusqu'à `Calibration terminée. Pencher la carte sans la tourner.`.
+2. Poser la carte à plat et la tourner pour que le bord qui porte, au dos, le connecteur USB pointe vers l'est : la console affiche environ `à plat : 90 °   compensé : 90 °`.
+3. Lever ce bord d'environ 20°, sans tourner la carte : le cap à plat s'écarte, vers 120 par exemple, alors que le cap compensé reste près de 90.
+4. Baisser ce bord d'environ 20° : le cap à plat s'écarte dans l'autre sens, vers 60 par exemple. Le cap compensé bouge peu.
+
+Plus de détails, dont ce que coûte la lecture de l'accéléromètre, dans [Le cap, carte inclinée](/docs/software/micropython/explorer/mouvement/boussole/inclinee) en MicroPython.

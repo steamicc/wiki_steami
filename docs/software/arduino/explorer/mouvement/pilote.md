@@ -20,7 +20,17 @@ Composant ISM330DL, présent sur toutes les releases. Pilote : bibliothèque STe
 
 <EssayerExemple id="mouvement/driver-ism330dl" source="sample" />
 
-Carte posée à plat, écran vers le haut, l'axe z mesure environ −1 g (la pesanteur) et les axes x et y environ 0 g. `imu.gyroscopeDps(v)` donne de la même façon la vitesse de rotation en degrés par seconde.
+## Essayer
+
+[![Les trois mesures de l'ISM330DL : l'accélération en g, la vitesse de rotation en degrés par seconde et la température de la puce en degrés Celsius](/img/diagrams/mouvement-pilote.svg)](pathname:///img/diagrams/mouvement-pilote.svg)
+
+1. Poser la carte à plat, écran vers le haut : `z` vaut environ −1 g (la pesanteur), `x` et `y` environ 0 g.
+2. Dresser la carte, connecteur en bas : `x` passe à environ −1 g et `z` revient vers 0.
+3. Secouer fort la carte : aucun axe ne dépasse 2 g, la limite réglée par le pilote.
+
+## Comment ça marche
+
+Ce croquis ne lit que l'accélération. `imu.gyroscopeDps(v)` donne de la même façon la vitesse de rotation, en degrés par seconde, et `imu.temperature(t)` la température de la puce, en °C.
 
 Les méthodes de lecture de ce pilote remplissent une variable passée en paramètre et renvoient `true` si la lecture a réussi.
 

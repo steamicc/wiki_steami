@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" width="800" height="304"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Mesurer la pièce d'abord, nommer la couleur ensuite</title>
+  <desc id="desc">Quatre écrans de la carte. Calibration, trois secondes, capteur découvert : « Calibration... » et « Ne pas couvrir » en blanc sur noir. Lumière de la pièce : fond gris clair et texte noir, par exemple « Dominante : MIXTE », R:151, G:149, B:150, C:412. Objet rouge tout près du capteur : le nom devient ROUGE, R est le plus grand des trois canaux colorés, le fond est plus foncé. Capteur couvert : SOMBRE, en blanc sur fond noir, et des nombres proches de 0.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="303" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Mesurer la pièce d'abord, nommer la couleur ensuite</text>
+  <circle cx="100.0" cy="140.0" r="74" fill="#000" stroke="#57606a" stroke-width="1.5"/>
+  <text x="100" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Calibration...</text>
+  <text x="100" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Ne pas couvrir</text>
+  <text class="nom" x="100" y="244" text-anchor="middle">Calibration</text>
+  <text class="detail" x="100" y="266" text-anchor="middle">3 secondes, capteur</text>
+  <text class="detail" x="100" y="284" text-anchor="middle">découvert</text>
+  <line x1="200.0" y1="64.0" x2="200.0" y2="292.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="300.0" cy="140.0" r="74" fill="#ddd" stroke="#57606a" stroke-width="1.5"/>
+  <text x="300" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Dominante :</text>
+  <text x="300" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2328">MIXTE</text>
+  <text x="300" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">R:151 G:149</text>
+  <text x="300" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">B:150 C:412</text>
+  <text class="nom" x="300" y="244" text-anchor="middle">Lumière de la pièce</text>
+  <text class="detail" x="300" y="266" text-anchor="middle">fond gris clair,</text>
+  <text class="detail" x="300" y="284" text-anchor="middle">texte noir</text>
+  <line x1="400.0" y1="64.0" x2="400.0" y2="292.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="500.0" cy="140.0" r="74" fill="#888" stroke="#57606a" stroke-width="1.5"/>
+  <text x="500" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Dominante :</text>
+  <text x="500" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2328">ROUGE</text>
+  <text x="500" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">R:150 G:62</text>
+  <text x="500" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">B:48 C:260</text>
+  <text class="nom" x="500" y="244" text-anchor="middle">Objet rouge tout près</text>
+  <text class="detail" x="500" y="266" text-anchor="middle">le nom change,</text>
+  <text class="detail" x="500" y="284" text-anchor="middle">le fond fonce</text>
+  <line x1="600.0" y1="64.0" x2="600.0" y2="292.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="700.0" cy="140.0" r="74" fill="#000" stroke="#57606a" stroke-width="1.5"/>
+  <text x="700" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Dominante :</text>
+  <text x="700" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">SOMBRE</text>
+  <text x="700" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">R:3 G:2</text>
+  <text x="700" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">B:2 C:6</text>
+  <text class="nom" x="700" y="244" text-anchor="middle">Capteur couvert</text>
+  <text class="detail" x="700" y="266" text-anchor="middle">fond noir,</text>
+  <text class="detail" x="700" y="284" text-anchor="middle">texte blanc</text>
+</svg>

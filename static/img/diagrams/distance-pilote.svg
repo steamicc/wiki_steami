@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" width="800" height="334"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un cône de lumière, pas un point</title>
+  <desc id="desc">Trois cartes posées à plat, écran vers le haut. Le capteur envoie de la lumière dans un cône d'environ 27 degrés. À gauche, la lumière va jusqu'à la main et revient : la durée du trajet donne la distance. Au milieu, une main touche seulement le bord du cône : elle est mesurée. À droite, une main reste à côté du cône : elle n'est pas vue.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="333" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un cône de lumière, pas un point</text>
+  <polyline points="119.2,70.0 160.0,240.0 200.8,70.0" fill="#fff3c4" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="33" y="246" width="150" height="16" rx="5"/>
+  <rect x="66.0" y="239" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="154" y="240" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="120" y="292" text-anchor="middle">La lumière va et revient</text>
+  <text class="detail" x="120" y="314" text-anchor="middle">la durée donne la distance</text>
+  <polyline points="374.2,70.0 415.0,240.0 455.8,70.0" fill="#fff3c4" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="288" y="246" width="150" height="16" rx="5"/>
+  <rect x="321.0" y="239" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="409" y="240" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="375" y="292" text-anchor="middle">Main au bord du cône</text>
+  <text class="detail" x="375" y="314" text-anchor="middle">mesurée</text>
+  <polyline points="609.2,70.0 650.0,240.0 690.8,70.0" fill="#fff3c4" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="523" y="246" width="150" height="16" rx="5"/>
+  <rect x="556.0" y="239" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="644" y="240" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="610" y="292" text-anchor="middle">Main à côté</text>
+  <text class="detail" x="610" y="314" text-anchor="middle">pas vue</text>
+  <path d="M195 101 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M154 234 V154" marker-end="url(#fl)"/>
+  <path class="fleche" d="M166 154 V234" marker-end="url(#fl)"/>
+  <path d="M500 101 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M766 101 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="415" y="82" text-anchor="middle" style="fill:#9a6700">environ 27°</text>
+</svg>

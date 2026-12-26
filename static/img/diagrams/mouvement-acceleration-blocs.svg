@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus la carte se redresse, plus z approche de 0</title>
+  <desc id="desc">Trois positions de la carte vue de côté, et son écran. À plat, écran vers le haut : -0.99 g et SCREEN_UP. Penchée à 45 degrés : -0.71 g et MOVING. Debout, connecteur en bas : 0.01 g et BOTTOM_EDGE_DOWN.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="389" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus la carte se redresse, plus z approche de 0</text>
+<g transform="rotate(0 133 145)">  <rect x="83" y="139" width="100" height="12" rx="2" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="91" y="133" width="52" height="6" rx="0" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="165" y="139" width="18" height="12" rx="0" fill="#d9a441" stroke="none" stroke-width="1.5"/>
+</g>
+  <line x1="53.0" y1="152.0" x2="213.0" y2="152.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="133.0" cy="256.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="133" y="227.3" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Accélération</text>
+  <text x="133" y="254.8" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">-0.99</text>
+  <text x="133" y="276.1" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">g</text>
+  <text x="133" y="292.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">SCREEN_UP</text>
+  <text class="nom" x="133" y="372" text-anchor="middle">À plat, écran vers le haut</text>
+  <line x1="267.0" y1="64.0" x2="267.0" y2="376.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+<g transform="rotate(45 400 112)">  <rect x="350" y="106" width="100" height="12" rx="2" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="358" y="100" width="52" height="6" rx="0" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="432" y="106" width="18" height="12" rx="0" fill="#d9a441" stroke="none" stroke-width="1.5"/>
+</g>
+  <line x1="320.0" y1="152.0" x2="480.0" y2="152.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="400.0" cy="256.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="400" y="227.3" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Accélération</text>
+  <text x="400" y="254.8" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">-0.71</text>
+  <text x="400" y="276.1" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">g</text>
+  <text x="400" y="292.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">MOVING</text>
+  <text class="nom" x="400" y="372" text-anchor="middle">Penchée</text>
+  <line x1="534.0" y1="64.0" x2="534.0" y2="376.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+<g transform="rotate(90 667 102)">  <rect x="617" y="96" width="100" height="12" rx="2" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="625" y="90" width="52" height="6" rx="0" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="699" y="96" width="18" height="12" rx="0" fill="#d9a441" stroke="none" stroke-width="1.5"/>
+</g>
+  <line x1="587.0" y1="152.0" x2="747.0" y2="152.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="667.0" cy="256.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="667" y="227.3" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Accélération</text>
+  <text x="667" y="254.8" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">0.01</text>
+  <text x="667" y="276.1" text-anchor="middle" font-size="14" font-weight="700" fill="#d0d7de">g</text>
+  <text x="667" y="292.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d0d7de">BOTTOM_EDGE_DOWN</text>
+  <text class="nom" x="667" y="372" text-anchor="middle">Debout, connecteur en bas</text>
+</svg>

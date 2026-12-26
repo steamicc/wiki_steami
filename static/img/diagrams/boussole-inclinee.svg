@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Pencher la carte trompe le cap à plat</title>
+  <desc id="desc">La carte vue de côté, la prise USB toujours vers l'est. À plat, le cap à plat et le cap compensé valent tous deux 90 degrés. Côté USB levé de 20 degrés, le cap à plat passe à environ 120 degrés. Côté USB baissé de 20 degrés, il passe à environ 60 degrés. Dans les deux cas, le cap compensé reste près de 90 degrés, car l'accéléromètre mesure l'inclinaison.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="359" rx="12"/>
+  <text class="titre" x="400" y="34" text-anchor="middle">Pencher la carte trompe le cap à plat</text>
+  <text class="detail" x="400" y="56" text-anchor="middle">La carte vue de côté, la prise USB toujours vers l'est. Valeurs approchées, en France.</text>
+  <rect class="gris" x="18" y="76" width="244" height="232" rx="8"/>
+  <text class="nom" x="140" y="102" text-anchor="middle">À plat</text>
+  <line x1="52.0" y1="166.0" x2="228.0" y2="166.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <g transform="translate(140 166) rotate(0)">
+  <rect x="36.0" y="7" width="24" height="10" rx="2" fill="#ffbf23" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="carte" x="-60.0" y="-8" width="120" height="16" rx="5"/>
+  <rect x="-33.6" y="-15" width="67.2" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  <text class="detail" x="252" y="130" text-anchor="end">est</text>
+  <path class="fleche" d="M206 126 L224 126" marker-end="url(#fl)"/>
+  <line x1="36.0" y1="236.0" x2="244.0" y2="236.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="40" y="264" text-anchor="start">cap à plat</text>
+  <text class="nom" x="240" y="264" text-anchor="end" style="fill:#1a7f37">90°</text>
+  <text class="detail" x="40" y="290" text-anchor="start">cap compensé</text>
+  <text class="nom" x="240" y="290" text-anchor="end" style="fill:#1a7f37">90°</text>
+  <rect class="gris" x="278" y="76" width="244" height="232" rx="8"/>
+  <text class="nom" x="400" y="102" text-anchor="middle">Côté USB levé de 20°</text>
+  <line x1="312.0" y1="166.0" x2="488.0" y2="166.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <g transform="translate(400 166) rotate(-20)">
+  <rect x="36.0" y="7" width="24" height="10" rx="2" fill="#ffbf23" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="carte" x="-60.0" y="-8" width="120" height="16" rx="5"/>
+  <rect x="-33.6" y="-15" width="67.2" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  <text class="detail" x="512" y="218" text-anchor="end">est</text>
+  <path class="fleche" d="M466 214 L484 214" marker-end="url(#fl)"/>
+  <line x1="296.0" y1="236.0" x2="504.0" y2="236.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="300" y="264" text-anchor="start">cap à plat</text>
+  <text class="nom" x="500" y="264" text-anchor="end" style="fill:#cf222e">120°</text>
+  <text class="detail" x="300" y="290" text-anchor="start">cap compensé</text>
+  <text class="nom" x="500" y="290" text-anchor="end" style="fill:#1a7f37">90°</text>
+  <rect class="gris" x="538" y="76" width="244" height="232" rx="8"/>
+  <text class="nom" x="660" y="102" text-anchor="middle">Côté USB baissé de 20°</text>
+  <line x1="572.0" y1="166.0" x2="748.0" y2="166.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <g transform="translate(660 166) rotate(20)">
+  <rect x="36.0" y="7" width="24" height="10" rx="2" fill="#ffbf23" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="carte" x="-60.0" y="-8" width="120" height="16" rx="5"/>
+  <rect x="-33.6" y="-15" width="67.2" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  </g>
+  <text class="detail" x="772" y="130" text-anchor="end">est</text>
+  <path class="fleche" d="M726 126 L744 126" marker-end="url(#fl)"/>
+  <line x1="556.0" y1="236.0" x2="764.0" y2="236.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="560" y="264" text-anchor="start">cap à plat</text>
+  <text class="nom" x="760" y="264" text-anchor="end" style="fill:#cf222e">60°</text>
+  <text class="detail" x="560" y="290" text-anchor="start">cap compensé</text>
+  <text class="nom" x="760" y="290" text-anchor="end" style="fill:#1a7f37">90°</text>
+  <text class="detail" x="400" y="338" text-anchor="middle">L'accéléromètre mesure l'inclinaison : le cap compensé s'en sert et reste à peu près stable, jusqu'à 60° environ.</text>
+</svg>

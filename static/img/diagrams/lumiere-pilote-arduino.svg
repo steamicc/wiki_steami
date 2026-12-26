@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 246" width="800" height="246"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une puce, quatre mesures</title>
+  <desc id="desc">Quatre dessins de la puce APDS-9960. Lumière : des flèches descendent vers la puce, c'est le nombre que lit ce croquis. Couleur : trois flèches, une rouge, une verte, une bleue. Proximité : de l'infrarouge monte vers un objet et revient. Gestes : une main passe au-dessus et la puce donne son sens.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="245" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une puce, quatre mesures</text>
+  <rect x="74" y="158" width="52" height="18" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="110.0" cy="167.0" r="5" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M80 82 L80 146" marker-end="url(#fl)"/>
+  <path class="fleche" d="M100 82 L100 146" marker-end="url(#fl)"/>
+  <path class="fleche" d="M120 82 L120 146" marker-end="url(#fl)"/>
+  <text class="nom" x="100" y="204" text-anchor="middle">Lumière</text>
+  <text class="detail" x="100" y="226" text-anchor="middle">le nombre de ce croquis</text>
+  <line x1="200.0" y1="64.0" x2="200.0" y2="232.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="274" y="158" width="52" height="18" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="310.0" cy="167.0" r="5" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <line x1="280.0" y1="82.0" x2="280.0" y2="136.0" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M274 136 L280 147 L286 136 Z" fill="#cf222e" stroke="#cf222e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="300.0" y1="82.0" x2="300.0" y2="136.0" stroke="#1a7f37" stroke-width="3" stroke-linecap="round"/>
+  <path d="M294 136 L300 147 L306 136 Z" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="320.0" y1="82.0" x2="320.0" y2="136.0" stroke="#0969da" stroke-width="3" stroke-linecap="round"/>
+  <path d="M314 136 L320 147 L326 136 Z" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="300" y="204" text-anchor="middle">Couleur</text>
+  <text class="detail" x="300" y="226" text-anchor="middle">rouge, vert, bleu</text>
+  <line x1="400.0" y1="64.0" x2="400.0" y2="232.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="474" y="158" width="52" height="18" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="510.0" cy="167.0" r="5" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <rect x="464" y="80" width="72" height="10" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <line x1="490.0" y1="152.0" x2="490.0" y2="100.0" stroke="#cf222e" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <path d="M486 104 L490 96 L494 104" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="510.0" y1="96.0" x2="510.0" y2="146.0" stroke="#cf222e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M506 142 L510 151 L514 142" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="500" y="204" text-anchor="middle">Proximité</text>
+  <text class="detail" x="500" y="226" text-anchor="middle">écho infrarouge d'un objet</text>
+  <line x1="600.0" y1="64.0" x2="600.0" y2="232.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="674" y="158" width="52" height="18" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="710.0" cy="167.0" r="5" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <path d="M765 82 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M678 107 L622 107" marker-end="url(#fl)"/>
+  <text class="nom" x="700" y="204" text-anchor="middle">Gestes</text>
+  <text class="detail" x="700" y="226" text-anchor="middle">sens de la main</text>
+</svg>

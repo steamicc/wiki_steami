@@ -21,6 +21,16 @@ Ce pilote donne la proximité infrarouge de l'APDS-9960, un nombre brut du capte
 
 ```
 
+## Essayer
+
+[![Le capteur envoie de l'infrarouge : sans main, rien ne revient et le nombre est petit ; main plus proche, le nombre monte, jusqu'à 255](/img/diagrams/lumiere-pilote.svg)](pathname:///img/diagrams/lumiere-pilote.svg)
+
+1. Ne rien laisser au-dessus du capteur (au-dessus de l'écran, à droite) : la console écrit un petit nombre, par exemple `proximity=12`.
+2. Approcher lentement la main du capteur : le nombre monte, jusqu'à 255 au plus.
+3. Garder la main immobile : la console n'écrit plus rien tant que le nombre ne change pas.
+
+## Comment ça marche
+
 `proximity()` donne un nombre brut, de 0 à 255, qui augmente quand un objet s'approche du capteur. Les autres exemples lisent la lumière ([`ambient_light.py`](/docs/software/micropython/reference/exemples/apds9960#ambient_light)) et les gestes ([`gesture.py`](/docs/software/micropython/reference/exemples/apds9960#gesture)).
 
 Exemples à essayer sur la carte : [Exemples APDS9960](/docs/software/micropython/reference/exemples/apds9960).

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une ligne de plus toutes les 5 secondes</title>
+  <desc id="desc">La carte mesure l'air et ajoute une ligne au fichier toutes les 5 secondes : les secondes, l'humidité, la température. Le fichier garde tout : après un nouveau lancement, les lignes s'ajoutent à la suite et les secondes repartent de 0. Débrancher puis rebrancher la carte pour lire le fichier à jour sur l'ordinateur.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="329" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une ligne de plus toutes les 5 secondes</text>
+  <rect class="carte" x="30" y="120" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="90.0" cy="170.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="90.0" y="177" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">45 %</text>
+  <text class="nom" x="90" y="246" text-anchor="middle">La carte mesure</text>
+  <path class="fleche" d="M160 170 H236" marker-end="url(#fl)"/>
+  <text class="detail" x="198" y="158" text-anchor="middle">5 s</text>
+  <rect x="246" y="78" width="270" height="190" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="detail" x="290" y="101" text-anchor="middle" style="fill:#1f2328">secondes</text>
+  <text class="detail" x="376" y="101" text-anchor="middle" style="fill:#1f2328">humidité</text>
+  <text class="detail" x="464" y="101" text-anchor="middle" style="fill:#1f2328">température</text>
+  <line x1="246.0" y1="112.0" x2="516.0" y2="112.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="290" y="136" text-anchor="middle" style="fill:#1f2328">0</text>
+  <text class="nom" x="376" y="136" text-anchor="middle" style="fill:#1f2328">45.1</text>
+  <text class="nom" x="464" y="136" text-anchor="middle" style="fill:#1f2328">23.5</text>
+  <text class="nom" x="290" y="163" text-anchor="middle" style="fill:#1f2328">5</text>
+  <text class="nom" x="376" y="163" text-anchor="middle" style="fill:#1f2328">45.2</text>
+  <text class="nom" x="464" y="163" text-anchor="middle" style="fill:#1f2328">23.5</text>
+  <text class="nom" x="290" y="190" text-anchor="middle" style="fill:#1f2328">10</text>
+  <text class="nom" x="376" y="190" text-anchor="middle" style="fill:#1f2328">45.2</text>
+  <text class="nom" x="464" y="190" text-anchor="middle" style="fill:#1f2328">23.6</text>
+  <text class="nom" x="290" y="227" text-anchor="middle" style="fill:#bc4c00">0</text>
+  <text class="nom" x="376" y="227" text-anchor="middle" style="fill:#bc4c00">46.0</text>
+  <text class="nom" x="464" y="227" text-anchor="middle" style="fill:#bc4c00">23.4</text>
+  <text class="nom" x="290" y="254" text-anchor="middle" style="fill:#bc4c00">5</text>
+  <text class="nom" x="376" y="254" text-anchor="middle" style="fill:#bc4c00">46.1</text>
+  <text class="nom" x="464" y="254" text-anchor="middle" style="fill:#bc4c00">23.4</text>
+  <line x1="256.0" y1="200.0" x2="506.0" y2="200.0" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <text class="nom" x="381" y="292" text-anchor="middle">Le fichier garde tout</text>
+  <text class="detail" x="381" y="312" text-anchor="middle" style="fill:#bc4c00">nouveau lancement : à la suite, depuis 0</text>
+  <path class="fleche" d="M526 170 H604" marker-end="url(#fl)"/>
+  <text class="detail" x="565" y="142" text-anchor="middle">débrancher,</text>
+  <text class="detail" x="565" y="158" text-anchor="middle">rebrancher</text>
+  <rect x="616" y="112" width="156" height="100" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <path d="M600 222 H788 L778 232 H610 Z" fill="#d0d7de" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="655.0" y1="114.0" x2="655.0" y2="210.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="694.0" y1="114.0" x2="694.0" y2="210.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="733.0" y1="114.0" x2="733.0" y2="210.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="618.0" y1="132.0" x2="770.0" y2="132.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="618.0" y1="152.0" x2="770.0" y2="152.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="618.0" y1="172.0" x2="770.0" y2="172.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="618.0" y1="192.0" x2="770.0" y2="192.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <polyline points="622.0,196.0 655.0,186.0 690.0,190.0 725.0,150.0 766.0,138.0" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="694" y="254" text-anchor="middle">L'ordinateur le lit</text>
+</svg>
