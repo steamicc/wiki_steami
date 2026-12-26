@@ -1,4 +1,4 @@
-// Données du composant <Blocs> (src/components/Blocs) : lit le manifeste
+// Données du composant <Blocs> (@steamicc/docusaurus-steami/blocs) : lit le manifeste
 // static/blocs/blocs.json ({ "<page>/<exemple>": { page, source, empreinte,
 // interfaces } }, une entrée par sample de micropython-steami-sample cité par
 // <Blocs sample="…">) et le code MicroPython régénéré de chaque

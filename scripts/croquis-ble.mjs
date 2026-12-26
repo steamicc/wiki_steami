@@ -5,7 +5,7 @@
 // dossiers <exemple>-radio) : le code décide, pas le nom (les croquis sont
 // renommés sans cesse, par page). Écrit src/data/croquis-ble.json, tableau trié des
 // ids « page/exemple », lu par EssayerExemple pour afficher « Vérifier la
-// pile radio » (pileRadioVisible, PileRadio/etat.mjs). Fichier généré, ignoré
+// pile radio » (pileRadioVisible, pile-radio/etat.mjs du paquet). Fichier généré, ignoré
 // par git, comme src/data/jumelles.json.
 //
 // Lancer : node scripts/croquis-ble.mjs

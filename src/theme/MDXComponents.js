@@ -6,9 +6,9 @@
 // <PhotosJacdac modules={['slider']} /> montre des modules Jacdac, avec le crédit.
 // Docusaurus : swizzle par enveloppe (le thème d'origine reste la base).
 import MDXComponents from '@theme-original/MDXComponents';
-import EssayerMicroPython from '@site/src/components/EssayerMicroPython';
+import EssayerMicroPython from '@steamicc/docusaurus-steami/essayer-micropython';
 import LienSample from '@site/src/components/LienSample';
-import Blocs from '@site/src/components/Blocs';
+import Blocs from '@steamicc/docusaurus-steami/blocs';
 import Bloc from '@site/src/components/Bloc';
 import PhotosJacdac from '@site/src/components/PhotosJacdac';
 import EcouteurRadio from '@site/src/components/EcouteurRadio';
