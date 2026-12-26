@@ -29,6 +29,15 @@ Ce programme affiche chaque seconde l'état du module, et prévient quand il a c
 
 **Dossier** : <LienSample id="communication/jacdac-alimentation" />.
 
+## Essayer
+
+[![Le chargeur, sur une prise, est relié au port USB-C du module Power, qui alimente la chaîne Jacdac : servomoteur, relais, ruban de LED. Module branché : il alimente la chaîne. Câble Jacdac débranché : module absent](/img/diagrams/module-power.svg)](pathname:///img/diagrams/module-power.svg)
+
+1. Brancher le module Power sur le connecteur Jacdac de la carte. Brancher le chargeur sur une prise et sur le port USB-C du module Power. La carte garde son propre câble USB. Puis lancer le programme.
+2. Lire la console : une ligne par seconde donne l'état du module. D'habitude, il alimente la chaîne : c'est l'état `POWERING` du tableau plus bas, qui explique aussi les autres.
+3. Débrancher le câble Jacdac du module Power, sans toucher au chargeur. Au bout de deux secondes environ, une ligne `J01` s'affiche, puis l'état est celui d'un module absent.
+4. Rebrancher le câble. Le module est retrouvé et son état revient, sans relancer le programme.
+
 ## Comment ça marche
 
 `status()` renvoie l'état du module sous forme de texte ; le dictionnaire `ETATS` le traduit. `was_overloaded()` dit si une surcharge a eu lieu depuis le dernier appel, même brève.

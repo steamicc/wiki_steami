@@ -29,6 +29,15 @@ Ce programme allume l'anneau en rouge, en vert puis en bleu, une seconde chacun,
 
 **Dossier** : <LienSample id="communication/jacdac-anneau" />.
 
+## Essayer
+
+[![La carte et l'anneau de LED sont reliés par un câble. Tout l'anneau est rouge, puis vert, puis bleu, une seconde chaque fois. Les LED passent ensuite au jaune une par une, puis l'anneau s'éteint](/img/diagrams/module-anneau.svg)](pathname:///img/diagrams/module-anneau.svg)
+
+1. Brancher l'anneau sur le connecteur Jacdac de la carte, puis lancer le programme. Le nombre de LED, 8, s'affiche dans la console.
+2. Regarder les trois premières couleurs. Tout l'anneau devient rouge, puis vert, puis bleu, une seconde chaque fois.
+3. Regarder la suite de près : les LED bleues deviennent jaunes une par une, en moins d'une seconde. Puis tout s'éteint.
+4. Mélanger deux couleurs : dans le programme, remplacer `0, 255, 0` par `255, 0, 255`, puis le relancer. Après le rouge, l'anneau n'est plus vert mais magenta, un mélange de rouge et de bleu.
+
 ## Comment ça marche
 
 Une couleur est un tuple `(r, g, b)` : `(255, 0, 0)` est le rouge, `(255, 255, 0)` le jaune. Une valeur hors de 0 à 255 est ramenée dans cet intervalle.

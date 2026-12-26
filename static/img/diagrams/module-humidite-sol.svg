@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 456" width="800" height="456"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus la terre est humide, plus la valeur est grande</title>
+  <desc id="desc">La carte STeaMi et le capteur d'humidité du sol sont reliés par un câble. En bas, quatre situations, avec des valeurs données en exemple. La lame dans l'air : 0. La lame dans un pot de terre sèche : 20. La lame dans un pot de terre arrosée : 60. La lame dans un verre d'eau : 95. La terre et l'eau s'arrêtent toujours sous le trait « max » de la lame : le haut du module reste au sec.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="455" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus la terre est humide, plus la valeur est grande</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M462 69 C467 77 471 81 471 87 A9 9 0 0 1 453 87 C453 81 457 77 462 69 Z" fill="#54aeff" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M443 102 H481" fill="none" stroke="#7d4e00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">humidité</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">du sol</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <path d="M104 246 H126 V318 L115 330 L104 318 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="91" y="206" width="48" height="42" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M100 262 H130" stroke="#cf222e" stroke-width="3"/>
+  <text class="detail" x="136" y="263" text-anchor="start" style="fill:#cf222e">max</text>
+  <text class="detail" x="115" y="366" text-anchor="middle" style="fill:#1f2328">dans l'air</text>
+  <rect x="55" y="378" width="120" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="115" y="413" text-anchor="middle">0 %</text>
+  <path d="M260 270 H350 L339 342 H271 Z" fill="#c69c6d"/>
+  <path d="M294 246 H316 V318 L305 330 L294 318 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="281" y="206" width="48" height="42" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M290 262 H320" stroke="#cf222e" stroke-width="3"/>
+  <text class="detail" x="326" y="263" text-anchor="start" style="fill:#cf222e">max</text>
+  <path d="M258 268 L270 343 H340 L352 268" fill="none" stroke="#bc4c00" stroke-width="4" stroke-linejoin="round"/>
+  <text class="detail" x="305" y="366" text-anchor="middle" style="fill:#1f2328">terre sèche</text>
+  <rect x="245" y="378" width="120" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="245" y="378" width="24" height="14" rx="3" fill="#54aeff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="305" y="413" text-anchor="middle">20 %</text>
+  <path d="M450 270 H540 L529 342 H461 Z" fill="#6b4423"/>
+  <path d="M484 246 H506 V318 L495 330 L484 318 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="471" y="206" width="48" height="42" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M480 262 H510" stroke="#cf222e" stroke-width="3"/>
+  <text class="detail" x="516" y="263" text-anchor="start" style="fill:#cf222e">max</text>
+  <path d="M448 268 L460 343 H530 L542 268" fill="none" stroke="#bc4c00" stroke-width="4" stroke-linejoin="round"/>
+  <text class="detail" x="495" y="366" text-anchor="middle" style="fill:#1f2328">terre arrosée</text>
+  <rect x="435" y="378" width="120" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="435" y="378" width="72" height="14" rx="3" fill="#54aeff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="495" y="413" text-anchor="middle">60 %</text>
+  <path d="M650 270 H720 L716 342 H654 Z" fill="#54aeff" opacity="0.7"/>
+  <path d="M674 246 H696 V318 L685 330 L674 318 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="661" y="206" width="48" height="42" rx="5" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M670 262 H700" stroke="#cf222e" stroke-width="3"/>
+  <text class="detail" x="706" y="263" text-anchor="start" style="fill:#cf222e">max</text>
+  <path d="M648 268 L653 343 H717 L722 268" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="detail" x="685" y="366" text-anchor="middle" style="fill:#1f2328">verre d'eau</text>
+  <rect x="625" y="378" width="120" height="14" rx="3" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="625" y="378" width="114" height="14" rx="3" fill="#54aeff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="685" y="413" text-anchor="middle">95 %</text>
+  <text class="detail" x="400" y="440" text-anchor="middle">valeurs données en exemple</text>
+</svg>

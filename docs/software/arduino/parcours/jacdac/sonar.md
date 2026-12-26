@@ -25,11 +25,21 @@ Ce croquis affiche la distance deux fois par seconde. Viser une surface plane et
 
 <EssayerExemple id="JACDAC/SonarSensor" />
 
+## Essayer
+
+[![La carte et le capteur de distance sont reliés par un câble. Le son part vers un livre et son écho revient au capteur. Livre à 20, 50 puis 100 cm : la distance affichée est d'environ 20, 50 puis 100 cm](/img/diagrams/module-sonar.svg)](pathname:///img/diagrams/module-sonar.svg)
+
+1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le croquis. Poser le capteur au bord d'une table, tourné vers un espace vide.
+2. Tenir un livre bien en face du capteur, à 20 cm mesurés avec une règle. Dans le moniteur série, la distance est d'environ 20 cm.
+3. Reculer le livre à 50 cm, puis à 1 m. La distance affichée augmente avec lui.
+4. Laisser le livre à 50 cm et l'incliner. Le son repart de côté, et la distance affichée peut devenir fausse ou sauter d'une valeur à l'autre.
+5. Remplacer le livre par un pull, à la même distance, et comparer les valeurs.
+
 ## Comment ça marche
 
 `distance()` renvoie la distance en centimètres.
 
-La première lecture du programme dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
+La première lecture du croquis dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
 ## Méthodes
 

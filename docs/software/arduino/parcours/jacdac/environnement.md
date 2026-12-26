@@ -25,6 +25,16 @@ Ce croquis affiche la température et l'humidité toutes les deux secondes. Souf
 
 <EssayerExemple id="JACDAC/EnvSensor" />
 
+## Essayer
+
+[![La carte et le capteur de température et d'humidité sont reliés par un câble. Trois exemples : 21 °C et 45 % sur la table, 22 °C et 75 % quand on souffle dessus, 26 °C et 50 % au creux de la main](/img/diagrams/module-environnement.svg)](pathname:///img/diagrams/module-environnement.svg)
+
+1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le croquis. Laisser le capteur sur la table et noter les deux valeurs affichées dans le moniteur série : ce sont celles de l'air de la pièce.
+2. Souffler doucement sur le capteur, bouche ouverte, comme pour faire de la buée sur une vitre. À la mesure suivante, l'humidité a nettement monté.
+3. Attendre sans y toucher. L'humidité redescend peu à peu vers sa valeur de départ.
+4. Tenir le capteur au creux de la main pendant une minute. La température monte lentement : le capteur se réchauffe au contact de la peau.
+5. Reposer le capteur sur la table. La température peut mettre quelques minutes à redescendre : avant de noter une mesure, attendre qu'elle ne bouge plus.
+
 ## Comment ça marche
 
 `temperature()` renvoie des degrés Celsius et `humidity()` un pourcentage. Le module dort quand il vient d'être branché : la bibliothèque le réveille à la première lecture, qui dure alors environ 0,2 s.

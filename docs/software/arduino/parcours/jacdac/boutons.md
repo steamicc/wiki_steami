@@ -39,6 +39,16 @@ Ce croquis affiche la position du bouton rotatif et ses appuis, deux fois par se
 
 `position()` compte les crans : 20 par tour, en augmentant dans le sens des aiguilles d'une montre et en diminuant dans l'autre sens. Le bouton rotatif a aussi toutes les méthodes du bouton carré pour son appui.
 
+## Essayer
+
+[![La carte, le bouton carré et le bouton rotatif sont sur un même câble. Bouton carré : deux appuis dans la seconde affichent 2, aucun appui affiche 0, trois appuis affichent 3. Bouton rotatif : la position passe de 0 à 5 après un quart de tour, à 20 au bout du tour, puis revient à 15 après un quart de tour dans l'autre sens](/img/diagrams/module-boutons.svg)](pathname:///img/diagrams/module-boutons.svg)
+
+1. Brancher les deux boutons sur le connecteur Jacdac de la carte, dans n'importe quel ordre, puis lancer le premier croquis. Sans toucher au bouton carré, le nombre affiché chaque seconde reste à 0.
+2. Appuyer plusieurs fois, vite, sur le bouton carré. Le nombre d'appuis arrive à la ligne suivante, puis le compte repart de 0. Si les appuis tombent sur deux secondes, ils se partagent entre deux lignes.
+3. Appuyer et garder le bouton carré enfoncé : un seul appui est compté, même si le doigt reste dessus.
+4. Lancer le second croquis et noter la position affichée. Tourner le bouton rotatif d'un tour complet dans le sens des aiguilles d'une montre : la position augmente de 20. Revenir d'un quart de tour : elle baisse de 5.
+5. Appuyer sur le bouton rotatif sans le tourner : le nombre d'appuis passe à 1 sur une ligne, puis revient à 0. La position ne change pas.
+
 ## Les boutons du Climate Action Kit {#climate-action-kit}
 
 Les mêmes croquis lisent deux modules du Climate Action Kit de Forward Education, sans rien y changer :

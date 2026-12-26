@@ -35,6 +35,16 @@ Ce programme fait courir un point bleu le long du ruban, trois fois, puis l'éte
 
 **Dossier** : <LienSample id="communication/jacdac-bande" />.
 
+## Essayer
+
+[![La carte, le module RGB Strip et le module Power sont sur un même câble. Le ruban est sur le module RGB Strip, le chargeur sur le module Power. Un point bleu part de la première LED, avance d'une LED à chaque pas jusqu'à la dernière, puis tout s'éteint](/img/diagrams/module-bande.svg)](pathname:///img/diagrams/module-bande.svg)
+
+1. Avant de brancher le chargeur et la carte, relier le ruban au bornier du module RGB Strip. Suivre les repères écrits à côté des vis, comme `5V` pour l'alimentation et `DIN` pour les données. Si un repère ne se lit pas, chercher dans la notice du module plutôt que deviner : un fil mal placé peut abîmer le ruban.
+2. Brancher les modules RGB Strip et Power sur le connecteur Jacdac de la carte, et le chargeur sur le module Power. Puis lancer le programme.
+3. Suivre le point bleu. Il part de la première LED, du côté du module, et avance d'une LED à la fois. Il parcourt 10 LED en une seconde environ. À la fin, le ruban s'éteint.
+4. Compter les LED du ruban. S'il y en a plus de 10, le point s'arrête avant le bout. Remplacer 10 par le bon nombre au début du programme, puis le relancer. Le point va jusqu'à la dernière LED.
+5. Changer la couleur : remplacer `0, 0, 255` par `255, 0, 0`, puis relancer. Le point est rouge.
+
 ## Comment ça marche
 
 `RgbStrip(length=LONGUEUR)` donne au module le nombre de LED du ruban. `set_pixel()` prépare une LED sans l'allumer ; `show()` envoie tout le ruban d'un coup. À chaque pas, le programme allume une LED et éteint la précédente.

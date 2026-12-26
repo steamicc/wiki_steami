@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le relais ouvre et ferme le circuit de la lampe</title>
+  <desc id="desc">La carte STeaMi, le relais et le module Power sont sur un même câble. Le chargeur est sur le module Power. En bas, le circuit de la lampe, séparé de la carte : un fil va de la pile au relais, puis du relais à la lampe ; l'autre fil va directement de la lampe à la pile. À gauche, le contact est ouvert : le courant ne passe pas, la lampe est éteinte. À droite, le contact est fermé : le courant passe, la lampe est allumée.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="419" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le relais ouvre et ferme le circuit de la lampe</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <path d="M380 91 H388 L409 77 M412 91 H420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="388" cy="91" r="2.5" fill="#1f2328"/><circle cx="412" cy="91" r="2.5" fill="#1f2328"/>
+  <text class="detail" x="400" y="131" text-anchor="middle">relais</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">petite lampe</text>
+  <text class="detail" x="400" y="197" text-anchor="middle" style="fill:#1f2328">et sa pile</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <path d="M528 69 L514 89 H524 L520 103 L534 82 H524 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <line class="sep" x1="400" y1="226" x2="400" y2="404"/>
+  <text class="nom" x="212" y="242" text-anchor="middle">Contact ouvert</text>
+  <rect class="gris" x="46" y="274" width="72" height="48" rx="6"/>
+  <text class="nom" x="82" y="303" text-anchor="middle">pile</text>
+  <rect class="gris" x="158" y="268" width="108" height="60" rx="6"/>
+  <text class="detail" x="212" y="320" text-anchor="middle">relais</text>
+  <path d="M118 292 H186" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M238 292 H318" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M186 292 L230 276" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="186" cy="292" r="4" fill="#1f2328"/>
+  <circle cx="238" cy="292" r="4" fill="#1f2328"/>
+  <path d="M82 322 V358 H336 V310" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="336" cy="292" r="18" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <path d="M324 280 L348 304 M348 280 L324 304" fill="none" stroke="#8c959f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="212" y="382" text-anchor="middle">le courant ne passe pas : lampe éteinte</text>
+  <text class="nom" x="588" y="242" text-anchor="middle" style="fill:#1a7f37">Contact fermé</text>
+  <rect class="gris" x="422" y="274" width="72" height="48" rx="6"/>
+  <text class="nom" x="458" y="303" text-anchor="middle">pile</text>
+  <rect class="gris" x="534" y="268" width="108" height="60" rx="6"/>
+  <text class="detail" x="588" y="320" text-anchor="middle">relais</text>
+  <path d="M494 292 H562" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M614 292 H694" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M562 292 L614 292" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="562" cy="292" r="4" fill="#1f2328"/>
+  <circle cx="614" cy="292" r="4" fill="#1f2328"/>
+  <path d="M458 322 V358 H712 V310" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="712" cy="292" r="18" fill="#ffd60a" stroke="#1f2328" stroke-width="2"/>
+  <path d="M700 280 L724 304 M724 280 L700 304" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M736.0 292.0 L744.0 292.0" fill="none" stroke="#bf8700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M729.0 309.0 L734.6 314.6" fill="none" stroke="#bf8700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M695.0 309.0 L689.4 314.6" fill="none" stroke="#bf8700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M695.0 275.0 L689.4 269.4" fill="none" stroke="#bf8700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M712.0 268.0 L712.0 260.0" fill="none" stroke="#bf8700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M729.0 275.0 L734.6 269.4" fill="none" stroke="#bf8700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="588" y="382" text-anchor="middle">le courant passe : lampe allumée</text>
+</svg>

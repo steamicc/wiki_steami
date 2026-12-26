@@ -25,6 +25,16 @@ Ce croquis affiche la lumière deux fois par seconde. Approcher la main du capte
 
 <EssayerExemple id="JACDAC/LightSensor" />
 
+## Essayer
+
+[![La carte et le capteur de lumière sont reliés par un câble. Trois exemples : 5 % avec une main au-dessus du capteur, 40 % à la lumière de la pièce, 95 % avec une lampe tout près](/img/diagrams/module-lumiere.svg)](pathname:///img/diagrams/module-lumiere.svg)
+
+1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le croquis. Dans le moniteur série, une nouvelle valeur s'affiche toutes les demi-secondes.
+2. Poser le capteur sur la table et noter la valeur : c'est la lumière de la pièce.
+3. Placer la main juste au-dessus du capteur, sans le toucher. La valeur baisse. Plus la main descend, plus la valeur s'approche de 0.
+4. Éclairer le capteur avec une lampe de poche ou celle d'un téléphone. La valeur monte.
+5. Éloigner lentement la lampe : la valeur redescend peu à peu.
+
 ## Comment ça marche
 
 `JacdacLightSensor sensor;` crée l'objet du capteur : la bibliothèque cherche elle-même le module sur le bus. `lightLevel()` renvoie la mesure en pourcentage. `delay(500)` règle seulement le rythme de l'affichage.

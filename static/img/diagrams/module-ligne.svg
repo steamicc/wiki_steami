@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" width="800" height="424"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le point au-dessus de la ligne devient « . »</title>
+  <desc id="desc">La carte STeaMi et le capteur de ligne sont reliés par un câble. En bas, une feuille blanche avec une ligne noire, vue de dessus. Le capteur glisse sur la feuille et ses trois points sont numérotés. À côté de la ligne, les trois points voient du clair : # # #. Quand la ligne passe sous le point 1, le programme affiche . # # ; sous le point 2, # . # ; sous le point 3, # # . . Sous chaque symbole, un exemple de lumière revenue : environ 90 % pour le clair, 5 % pour le noir.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="423" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le point au-dessus de la ligne devient « . »</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="442" y="72" width="40" height="14" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><circle cx="450" cy="79" r="3" fill="#ffffff" stroke="#1f2328"/><circle cx="462" cy="79" r="3" fill="#ffffff" stroke="#1f2328"/><circle cx="474" cy="79" r="3" fill="#ffffff" stroke="#1f2328"/><rect x="458" y="90" width="8" height="14" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de ligne</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <rect x="33" y="202" width="164" height="112" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="35" y="203" width="17" height="110" fill="#1f2328"/>
+  <rect x="55" y="224" width="120" height="58" rx="7" fill="#8c959f" fill-opacity="0.45" stroke="#1f2328" stroke-width="2"/>
+  <circle cx="75" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="75" y="274" text-anchor="middle" style="fill:#1f2328">1</text>
+  <text x="75" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="75" y="384" text-anchor="middle">90 %</text>
+  <circle cx="115" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="115" y="274" text-anchor="middle" style="fill:#1f2328">2</text>
+  <text x="115" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="115" y="384" text-anchor="middle">90 %</text>
+  <circle cx="155" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="155" y="274" text-anchor="middle" style="fill:#1f2328">3</text>
+  <text x="155" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="155" y="384" text-anchor="middle">90 %</text>
+  <text class="detail" x="115" y="334" text-anchor="middle" style="fill:#1f2328">à côté de la ligne</text>
+  <rect x="223" y="202" width="164" height="112" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="253" y="203" width="24" height="110" fill="#1f2328"/>
+  <rect x="245" y="224" width="120" height="58" rx="7" fill="#8c959f" fill-opacity="0.45" stroke="#1f2328" stroke-width="2"/>
+  <circle cx="265" cy="242" r="10" fill="#1f2328" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="265" y="274" text-anchor="middle" style="fill:#ffffff">1</text>
+  <text x="265" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">.</text>
+  <text class="detail" x="265" y="384" text-anchor="middle">5 %</text>
+  <circle cx="305" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="305" y="274" text-anchor="middle" style="fill:#1f2328">2</text>
+  <text x="305" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="305" y="384" text-anchor="middle">90 %</text>
+  <circle cx="345" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="345" y="274" text-anchor="middle" style="fill:#1f2328">3</text>
+  <text x="345" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="345" y="384" text-anchor="middle">90 %</text>
+  <text class="detail" x="305" y="334" text-anchor="middle" style="fill:#1f2328">ligne sous le point 1</text>
+  <rect x="413" y="202" width="164" height="112" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="483" y="203" width="24" height="110" fill="#1f2328"/>
+  <rect x="435" y="224" width="120" height="58" rx="7" fill="#8c959f" fill-opacity="0.45" stroke="#1f2328" stroke-width="2"/>
+  <circle cx="455" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="455" y="274" text-anchor="middle" style="fill:#1f2328">1</text>
+  <text x="455" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="455" y="384" text-anchor="middle">90 %</text>
+  <circle cx="495" cy="242" r="10" fill="#1f2328" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="495" y="274" text-anchor="middle" style="fill:#ffffff">2</text>
+  <text x="495" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">.</text>
+  <text class="detail" x="495" y="384" text-anchor="middle">5 %</text>
+  <circle cx="535" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="535" y="274" text-anchor="middle" style="fill:#1f2328">3</text>
+  <text x="535" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="535" y="384" text-anchor="middle">90 %</text>
+  <text class="detail" x="495" y="334" text-anchor="middle" style="fill:#1f2328">ligne sous le point 2</text>
+  <rect x="603" y="202" width="164" height="112" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="713" y="203" width="24" height="110" fill="#1f2328"/>
+  <rect x="625" y="224" width="120" height="58" rx="7" fill="#8c959f" fill-opacity="0.45" stroke="#1f2328" stroke-width="2"/>
+  <circle cx="645" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="645" y="274" text-anchor="middle" style="fill:#1f2328">1</text>
+  <text x="645" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="645" y="384" text-anchor="middle">90 %</text>
+  <circle cx="685" cy="242" r="10" fill="#ffffff" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="685" y="274" text-anchor="middle" style="fill:#1f2328">2</text>
+  <text x="685" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">#</text>
+  <text class="detail" x="685" y="384" text-anchor="middle">90 %</text>
+  <circle cx="725" cy="242" r="10" fill="#1f2328" stroke="#ffbf23" stroke-width="3"/>
+  <text class="nom" x="725" y="274" text-anchor="middle" style="fill:#ffffff">3</text>
+  <text x="725" y="362" font-family="monospace" font-size="24" font-weight="700" fill="#1f2328" text-anchor="middle">.</text>
+  <text class="detail" x="725" y="384" text-anchor="middle">5 %</text>
+  <text class="detail" x="685" y="334" text-anchor="middle" style="fill:#1f2328">ligne sous le point 3</text>
+  <text class="detail" x="200" y="411" text-anchor="middle">« # » : clair, 50 % ou plus</text>
+  <text class="detail" x="400" y="411" text-anchor="middle">« . » : sombre</text>
+  <text class="detail" x="610" y="411" text-anchor="middle">pourcentages donnés en exemple</text>
+</svg>

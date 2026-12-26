@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus l'aimant est près, plus la force est grande</title>
+  <desc id="desc">En haut, la carte STeaMi et le capteur d'aimant sont reliés par un câble. En bas, trois lignes : à gauche le capteur, devant lui un aimant de plus en plus proche, à droite une barre qui montre la force. Aimant loin : force 0 %. Aimant plus près : force 15 % par exemple, pas encore d'aimant signalé. Aimant tout près : force 60 % par exemple, l'aimant est signalé. Un repère sur les barres montre le seuil, environ 20 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="403" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus l'aimant est près, plus la force est grande</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M453 72 V88 A9 9 0 0 0 471 88 V72" fill="none" stroke="#1f2328" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M453 73 V88 A9 9 0 0 0 471 88 V73" fill="none" stroke="#cf222e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="449" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="467" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">d'aimant</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <rect x="40" y="228" width="36" height="32" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="axe" d="M80 244 H402" stroke-dasharray="3 5"/>
+  <rect x="406" y="233" width="28" height="22" fill="#cf222e"/><rect x="434" y="233" width="28" height="22" fill="#ffffff"/><rect x="406" y="233" width="56" height="22" rx="2" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="500" y="230" width="200" height="14" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M540 226 V248" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="500" y="263" text-anchor="start" style="fill:#1f2328">force : 0 %</text>
+  <rect x="40" y="284" width="36" height="32" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="axe" d="M80 300 H242" stroke-dasharray="3 5"/>
+  <rect x="246" y="289" width="28" height="22" fill="#cf222e"/><rect x="274" y="289" width="28" height="22" fill="#ffffff"/><rect x="246" y="289" width="56" height="22" rx="2" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="500" y="286" width="30" height="14" fill="#8c959f"/>
+  <rect x="500" y="286" width="200" height="14" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M540 282 V304" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="500" y="319" text-anchor="start" style="fill:#1f2328">force : 15 % par exemple</text>
+  <rect x="40" y="340" width="36" height="32" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="axe" d="M80 356 H112" stroke-dasharray="3 5"/>
+  <rect x="116" y="345" width="28" height="22" fill="#cf222e"/><rect x="144" y="345" width="28" height="22" fill="#ffffff"/><rect x="116" y="345" width="56" height="22" rx="2" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="500" y="342" width="120" height="14" fill="#1a7f37"/>
+  <rect x="500" y="342" width="200" height="14" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M540 338 V360" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="500" y="375" text-anchor="start" style="fill:#1f2328">force : 60 % par exemple, aimant signalé</text>
+  <text class="detail" x="540" y="214" text-anchor="middle">seuil : environ 20 %</text>
+  <text class="detail" x="58" y="388" text-anchor="middle">capteur</text>
+</svg>

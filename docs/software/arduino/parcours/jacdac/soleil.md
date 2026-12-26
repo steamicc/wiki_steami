@@ -25,11 +25,21 @@ Ce croquis affiche la lumière deux fois par seconde. Tourner le module vers la 
 
 <EssayerExemple id="JACDAC/SolarSensor" />
 
+## Essayer
+
+[![La carte et le capteur solaire sont reliés par un câble. Le capteur est à la même distance d'une lampe dans trois directions. Trois exemples : 10 % dos à la lampe, 40 % de profil, 90 % face à la lampe](/img/diagrams/module-soleil.svg)](pathname:///img/diagrams/module-soleil.svg)
+
+1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le croquis. Dans le moniteur série, une nouvelle valeur s'affiche toutes les demi-secondes.
+2. Allumer une lampe de bureau et tenir le capteur devant elle, dos à la lumière. Noter la valeur.
+3. Tourner lentement le capteur vers la lampe, sans changer la distance. La valeur monte et devient la plus grande quand il est bien en face.
+4. Garder le capteur en face et le reculer. La valeur baisse : la distance compte aussi.
+5. Éteindre la lampe et recommencer près d'une fenêtre, pour trouver la direction la plus lumineuse.
+
 ## Comment ça marche
 
 `lightLevel()` renvoie la lumière reçue. Ce pourcentage est l'échelle du capteur : il sert à comparer deux endroits ou deux directions, pas à donner un éclairement en lux.
 
-La première lecture du programme dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
+La première lecture du croquis dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
 ## Méthodes
 
