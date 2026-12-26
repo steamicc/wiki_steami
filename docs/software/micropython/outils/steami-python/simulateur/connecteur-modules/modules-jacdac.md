@@ -46,7 +46,7 @@ La position va de 0 à 100 : multipliée par 1,8, elle donne un angle de 0 à 18
 
 1. Copier ce programme dans STeaMi Python et cliquer sur **Essayer**. Le bloc **Servo** apparaît sous le curseur, avec un cadran pour chacune des deux sorties du module.
 2. Faire glisser **Slider : position** : l'aiguille de **Sortie 1** suit. **Sortie 2** reste **au repos**, car le programme ne la commande pas.
-3. Arrêter le programme, cliquer sur **Débrancher** à droite de **Module Power**, puis relancer. La console écrit `Servo: plug in the Jacdac Power module (J05)`.
+3. Arrêter le programme, cliquer sur **Débrancher** à droite de **Module Power**, puis relancer. La console écrit `Servo: plug in the Jacdac Power module (J05)`. Cliquer ensuite sur **Brancher** pour remettre le module.
 
 ![Le bloc Modules Jacdac pendant l'exemple : Slider à 75 % ; Servo et Module Power, chacun avec son bouton Débrancher ; le cadran de Sortie 1 à 134,3 degrés, celui de Sortie 2 à 0 degré, au repos](/img/software/steami-python/simulateur-servo.webp)
 
@@ -70,6 +70,6 @@ Le simulateur branche les modules que le programme crée : deux d'un même type 
 
 Les autres modules du kit B ne sont pas simulés : le programme tourne, mais ils y sont toujours absents.
 
-Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../../../parcours/jacdac/index.md#module-absent)). Il est rebranché au lancement suivant. `identify()` fait clignoter la ligne du module dans le bloc.
+Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../../../parcours/jacdac/index.md#module-absent)). Au lancement suivant, les modules du kit A sont rebranchés ; **Servo** et **Module Power** restent débranchés jusqu'à un clic sur **Brancher**. Recharger la page rebranche tout. `identify()` fait clignoter la ligne du module dans le bloc.
 
 Pour voir ce que la carte et les modules se disent, ouvrir l'[analyseur logique](../../analyseur/jacdac.md).
