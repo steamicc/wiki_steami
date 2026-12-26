@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 422" width="840" height="422"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Les mêmes mesures, vues de deux façons</title>
+  <desc id="desc">Mesures simulées. À gauche, quatre barres : son 231 ms, lumière 249 ms, son avec distraction 271 ms, lumière avec distraction 312 ms. À droite, les cinq essais de chaque série : les nuages de points se recouvrent, et un seul essai à 551 ms tire vers la droite la moyenne de la dernière série.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="839" height="421" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Les mêmes mesures, vues de deux façons</text>
+  <rect x="666" y="20" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="741" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <text class="nom" x="150" y="76" text-anchor="start">Les moyennes seules</text>
+  <text class="nom" x="490" y="76" text-anchor="start">Tous les essais</text>
+  <line x1="150.0" y1="92.0" x2="150.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="150.0" y="338" text-anchor="middle">0</text>
+  <line x1="200.0" y1="92.0" x2="200.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="200.0" y="338" text-anchor="middle">100</text>
+  <line x1="250.0" y1="92.0" x2="250.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="250.0" y="338" text-anchor="middle">200</text>
+  <line x1="300.0" y1="92.0" x2="300.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="300.0" y="338" text-anchor="middle">300</text>
+  <line x1="350.0" y1="92.0" x2="350.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="350.0" y="338" text-anchor="middle">400</text>
+  <line x1="400.0" y1="92.0" x2="400.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="400.0" y="338" text-anchor="middle">500</text>
+  <line x1="450.0" y1="92.0" x2="450.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="450.0" y="338" text-anchor="middle">600</text>
+  <line x1="150.0" y1="92.0" x2="150.0" y2="318.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="450.0" y="362" text-anchor="end">temps (ms)</text>
+  <line x1="490.0" y1="92.0" x2="490.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="490.0" y="338" text-anchor="middle">0</text>
+  <line x1="540.0" y1="92.0" x2="540.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="540.0" y="338" text-anchor="middle">100</text>
+  <line x1="590.0" y1="92.0" x2="590.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="590.0" y="338" text-anchor="middle">200</text>
+  <line x1="640.0" y1="92.0" x2="640.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="640.0" y="338" text-anchor="middle">300</text>
+  <line x1="690.0" y1="92.0" x2="690.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="690.0" y="338" text-anchor="middle">400</text>
+  <line x1="740.0" y1="92.0" x2="740.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="740.0" y="338" text-anchor="middle">500</text>
+  <line x1="790.0" y1="92.0" x2="790.0" y2="318.0" stroke="#d8dee4" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="790.0" y="338" text-anchor="middle">600</text>
+  <line x1="490.0" y1="92.0" x2="490.0" y2="318.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="790.0" y="362" text-anchor="end">temps (ms)</text>
+  <text class="nom" x="138" y="127" text-anchor="end">Son</text>
+  <rect x="150.0" y="108" width="115.5" height="28" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="273.5" y="127" text-anchor="start">231</text>
+  <line x1="605.5" y1="105.0" x2="605.5" y2="139.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="610.0" cy="122" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="614.5" cy="122" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="610.0" cy="122" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="608.0" cy="122" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="585.0" cy="122" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <text class="nom" x="138" y="182" text-anchor="end">Lumière</text>
+  <rect x="150.0" y="163" width="124.69999999999999" height="28" rx="0" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="282.7" y="182" text-anchor="start">249</text>
+  <line x1="614.7" y1="160.0" x2="614.7" y2="194.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="608.0" cy="177" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="612.5" cy="177" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="656.5" cy="177" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="600.5" cy="177" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="596.0" cy="177" r="6" fill="#0969da" fill-opacity="0.55" stroke="#0969da" stroke-width="1.5"/>
+  <text class="nom" x="138" y="232" text-anchor="end">Son</text>
+  <text class="detail" x="138" y="249" text-anchor="end">distrait</text>
+  <rect x="150.0" y="218" width="135.7" height="28" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="293.7" y="237" text-anchor="start">271</text>
+  <line x1="625.7" y1="215.0" x2="625.7" y2="249.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="632.5" cy="232" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="623.0" cy="232" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="603.0" cy="232" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="665.5" cy="232" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="604.5" cy="232" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="138" y="287" text-anchor="end">Lumière</text>
+  <text class="detail" x="138" y="304" text-anchor="end">distrait</text>
+  <rect x="150.0" y="273" width="156.0" height="28" rx="0" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="314.0" y="292" text-anchor="start">312</text>
+  <line x1="646.0" y1="270.0" x2="646.0" y2="304.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="623.0" cy="287" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="765.5" cy="287" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="617.5" cy="287" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="620.5" cy="287" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="603.5" cy="287" r="6" fill="#bc4c00" fill-opacity="0.55" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="790.0" y="271" text-anchor="end" style="fill:#bc4c00">un seul essai lent</text>
+  <line x1="490.0" y1="384.0" x2="490.0" y2="404.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="502" y="399" text-anchor="start">moyenne de la série</text>
+  <circle cx="666.0" cy="394.0" r="6" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="680" y="399" text-anchor="start">un essai</text>
+</svg>

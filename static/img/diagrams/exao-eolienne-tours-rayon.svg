@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Même rotation, mais pas la même vitesse</title>
+  <desc id="desc">Une pale tourne. Un point à 5 cm de l'axe parcourt 31 cm par tour, soit 0,47 mètre par seconde à 90 tours par minute. Le bout de pale, à 10 cm, parcourt 63 cm par tour, soit 0,94 mètre par seconde.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="759" height="349" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Même rotation, mais pas la même vitesse</text>
+  <circle cx="190.0" cy="196.0" r="65.0" fill="none" stroke="#bc4c00" stroke-width="2"/>
+  <circle cx="190.0" cy="196.0" r="130.0" fill="none" stroke="#0969da" stroke-width="2"/>
+  <line x1="190.0" y1="196.0" x2="296.5" y2="121.4" stroke="#57606a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="190.0" cy="196.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="243.2" cy="158.7" r="8" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="296.5" cy="121.4" r="8" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="372.0" cy="115.0" r="7" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="388" y="120" text-anchor="start" style="fill:#bc4c00">Point à 5 cm de l'axe</text>
+  <line x1="372.0" y1="146.0" x2="535.4" y2="146.0" stroke="#bc4c00" stroke-width="5" stroke-linecap="round"/>
+  <text class="detail" x="372" y="170" text-anchor="start">un tour fait 31 cm ; à 90 tours par minute : 0,47 m/s</text>
+  <circle cx="372.0" cy="217.0" r="7" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="388" y="222" text-anchor="start" style="fill:#0969da">Bout de pale, à 10 cm</text>
+  <line x1="372.0" y1="248.0" x2="698.7" y2="248.0" stroke="#0969da" stroke-width="5" stroke-linecap="round"/>
+  <text class="detail" x="372" y="272" text-anchor="start">un tour fait 63 cm ; à 90 tours par minute : 0,94 m/s</text>
+  <text class="nom" x="372" y="310" text-anchor="start">Deux fois plus loin de l'axe : deux fois plus vite.</text>
+</svg>

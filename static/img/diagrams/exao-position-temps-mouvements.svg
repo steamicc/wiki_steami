@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" width="800" height="452"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois mouvements, trois courbes</title>
+  <desc id="desc">Un chariot devant la carte, et sa distance à la carte en fonction du temps. S'il ne bouge pas, la courbe reste plate. S'il s'éloigne, elle monte. S'il s'approche, elle descend.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="451" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois mouvements, trois courbes</text>
+  <text class="nom" x="142" y="74" text-anchor="middle" style="fill:#57606a">Il ne bouge pas</text>
+  <line x1="30.0" y1="136.0" x2="254.0" y2="136.0" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="38.8" y="115.6" width="9.6" height="20.4" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="48.4" y="91.6" width="3.6" height="44.4" rx="1" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <rect x="52" y="95.2" width="3.0" height="21.6" rx="1" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g opacity="1">
+  <rect x="128.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="135.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="151.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="125" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <path class="fleche" d="M64 340 V190" marker-end="url(#fl)"/>
+  <path class="fleche" d="M64 340 H250" marker-end="url(#fl)"/>
+  <text class="detail" x="72" y="198" text-anchor="start">distance</text>
+  <text class="detail" x="250" y="360" text-anchor="end">temps</text>
+  <polyline points="76.0,276.2 232.0,276.2" fill="none" stroke="#57606a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="142" y="396" text-anchor="middle">la courbe reste plate</text>
+  <line class="sep" x1="274" y1="60" x2="274" y2="400"/>
+  <text class="nom" x="400" y="74" text-anchor="middle" style="fill:#0969da">Il s'éloigne</text>
+  <line x1="288.0" y1="136.0" x2="512.0" y2="136.0" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="296.8" y="115.6" width="9.6" height="20.4" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="306.4" y="91.6" width="3.6" height="44.4" rx="1" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <rect x="310" y="95.2" width="3.0" height="21.6" rx="1" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g opacity="0.28">
+  <rect x="341.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="348.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="364.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="338" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <g opacity="0.28">
+  <rect x="376.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="383.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="399.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="373" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <g opacity="0.28">
+  <rect x="411.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="418.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="434.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="408" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <g opacity="1">
+  <rect x="446.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="453.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="469.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="443" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <path class="fleche" d="M358 152 H468" marker-end="url(#fl)"/>
+  <path class="fleche" d="M322 340 V190" marker-end="url(#fl)"/>
+  <path class="fleche" d="M322 340 H508" marker-end="url(#fl)"/>
+  <text class="detail" x="330" y="198" text-anchor="start">distance</text>
+  <text class="detail" x="508" y="360" text-anchor="end">temps</text>
+  <polyline points="343.0,314.5 385.0,284.8 427.0,255.0 469.0,225.2" fill="none" stroke="#0969da" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="343.0" cy="314.5" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="385.0" cy="284.8" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="427.0" cy="255.0" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="469.0" cy="225.2" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="396" text-anchor="middle">la courbe monte</text>
+  <line class="sep" x1="532" y1="60" x2="532" y2="400"/>
+  <text class="nom" x="658" y="74" text-anchor="middle" style="fill:#bc4c00">Il s'approche</text>
+  <line x1="546.0" y1="136.0" x2="770.0" y2="136.0" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="554.8" y="115.6" width="9.6" height="20.4" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="564.4" y="91.6" width="3.6" height="44.4" rx="1" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <rect x="568" y="95.2" width="3.0" height="21.6" rx="1" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g opacity="0.28">
+  <rect x="704.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="711.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="727.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="701" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <g opacity="0.28">
+  <rect x="669.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="676.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="692.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="666" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <g opacity="0.28">
+  <rect x="634.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="641.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="657.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="631" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <g opacity="1">
+  <rect x="599.1" y="120.5" width="29.8" height="9.9" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <circle cx="606.5" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="622.0" cy="132.3" r="3.7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="596" y="101.3" width="3.1" height="31.0" rx="1" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  </g>
+  <path class="fleche" d="M726 152 H616" marker-end="url(#fl)"/>
+  <path class="fleche" d="M580 340 V190" marker-end="url(#fl)"/>
+  <path class="fleche" d="M580 340 H766" marker-end="url(#fl)"/>
+  <text class="detail" x="588" y="198" text-anchor="start">distance</text>
+  <text class="detail" x="766" y="360" text-anchor="end">temps</text>
+  <polyline points="601.0,225.2 643.0,255.0 685.0,284.8 727.0,314.5" fill="none" stroke="#bc4c00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="601.0" cy="225.2" r="5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="643.0" cy="255.0" r="5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="685.0" cy="284.8" r="5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="727.0" cy="314.5" r="5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="658" y="396" text-anchor="middle">la courbe descend</text>
+  <text class="detail" x="400" y="432" text-anchor="middle">À gauche du chariot, la carte. Les chariots pâles montrent où il était, à intervalles de temps égaux.</text>
+</svg>

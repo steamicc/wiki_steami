@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 412" width="800" height="412"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Même hauteur, presque deux fois moins de temps</title>
+  <desc id="desc">Mesures simulées. À gauche, deux montées jusqu'à la même hauteur : environ 10 secondes par vent fort, 19 secondes par vent moyen. À droite, la puissance moyenne : 23,1 milliwatts par vent fort, 12,4 par vent moyen.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="411" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Même hauteur, presque deux fois moins de temps</text>
+  <rect x="626" y="20" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="701" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <line x1="76.0" y1="346.0" x2="516.0" y2="346.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="68" y="350.0" text-anchor="end">0</text>
+  <line x1="76.0" y1="301.4" x2="516.0" y2="301.4" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="68" y="305.35714285714283" text-anchor="end">100</text>
+  <line x1="76.0" y1="256.7" x2="516.0" y2="256.7" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="68" y="260.7142857142857" text-anchor="end">200</text>
+  <line x1="76.0" y1="212.1" x2="516.0" y2="212.1" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="68" y="216.07142857142858" text-anchor="end">300</text>
+  <line x1="76.0" y1="167.4" x2="516.0" y2="167.4" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="68" y="171.42857142857142" text-anchor="end">400</text>
+  <line x1="76.0" y1="122.8" x2="516.0" y2="122.8" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="68" y="126.78571428571428" text-anchor="end">500</text>
+  <line x1="76.0" y1="96.0" x2="76.0" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="76.0" y1="346.0" x2="76.0" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="76.0" y="366" text-anchor="middle">0</text>
+  <line x1="149.3" y1="96.0" x2="149.3" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="149.3" y1="346.0" x2="149.3" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="149.33333333333331" y="366" text-anchor="middle">4</text>
+  <line x1="222.7" y1="96.0" x2="222.7" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="222.7" y1="346.0" x2="222.7" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="222.66666666666666" y="366" text-anchor="middle">8</text>
+  <line x1="296.0" y1="96.0" x2="296.0" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="296.0" y1="346.0" x2="296.0" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="296.0" y="366" text-anchor="middle">12</text>
+  <line x1="369.3" y1="96.0" x2="369.3" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="369.3" y1="346.0" x2="369.3" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="369.3333333333333" y="366" text-anchor="middle">16</text>
+  <line x1="442.7" y1="96.0" x2="442.7" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="442.7" y1="346.0" x2="442.7" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="442.6666666666667" y="366" text-anchor="middle">20</text>
+  <line x1="516.0" y1="96.0" x2="516.0" y2="346.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="516.0" y1="346.0" x2="516.0" y2="351.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="516.0" y="366" text-anchor="middle">24</text>
+  <line x1="76.0" y1="96.0" x2="76.0" y2="346.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="76.0" y1="346.0" x2="516.0" y2="346.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="516" y="388" text-anchor="end">temps (s)</text>
+  <text class="nom" x="42" y="82" text-anchor="start">hauteur (mm)</text>
+  <polyline points="79.5,346.0 83.2,345.1 87.0,344.7 90.7,345.1 95.8,346.0 99.4,346.0 102.9,345.6 106.7,345.6 110.3,345.1 114.2,343.8 118.0,342.9 121.5,340.2 125.4,335.7 128.9,332.6 132.5,328.6 136.2,325.0 140.0,321.9 143.5,317.9 147.3,313.0 151.0,309.8 155.0,304.9 160.0,298.2 163.5,294.7 167.4,290.2 171.0,286.6 174.8,281.3 178.6,277.2 182.2,273.2 186.0,268.3 189.7,263.4 193.7,261.2 197.4,254.0 200.9,252.2 205.8,245.6 209.8,241.1 213.4,235.7 217.2,231.7 221.0,227.7 224.5,223.7 228.5,217.4 233.3,213.4 236.8,209.8 240.6,204.5 244.4,200.5 248.2,196.0 252.1,191.1 255.9,186.6 260.8,180.8 264.3,176.8 267.9,173.2 271.5,169.7 275.2,163.4 279.1,160.3 282.7,154.9 286.7,150.0 290.2,147.8 293.9,142.9 297.8,137.5 301.8,132.6 306.6,127.7 310.2,123.2 313.7,121.9 317.5,122.8 321.4,122.8 325.0,122.8 328.5,121.9 332.3,121.4 336.0,122.8 339.8,123.2 343.8,123.2 347.3,121.4" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="79.8,345.6 83.3,346.0 87.4,346.0 90.9,346.0 95.8,345.6 99.4,346.0 103.2,346.0 107.1,345.6 110.9,345.6 114.6,346.0 118.1,343.8 121.6,343.3 125.2,343.3 128.9,339.3 132.5,337.5 136.3,336.6 140.1,333.1 143.8,332.2 147.6,329.9 151.2,328.6 154.9,324.1 158.5,323.2 162.4,320.6 165.9,317.4 169.4,315.6 173.3,313.0 178.3,310.3 182.3,307.2 185.9,304.9 189.7,304.5 193.6,301.8 197.2,299.1 200.7,296.0 204.4,293.3 207.9,292.4 211.5,289.3 215.3,287.1 219.0,283.1 222.6,282.6 226.2,280.4 229.9,279.0 233.4,275.9 237.0,273.7 240.6,271.4 244.2,268.8 248.2,266.5 251.7,263.9 255.4,262.1 259.0,260.7 262.6,258.5 266.5,256.3 270.1,254.0 274.1,251.4 279.2,247.3 283.0,245.6 286.5,242.0 290.1,240.2 293.6,239.8 297.6,237.1 301.4,233.5 305.2,230.4 308.8,229.9 312.6,226.8 316.5,224.6 320.4,221.9 325.1,220.1 329.1,217.0 334.2,213.9 337.7,212.5 341.3,210.3 345.0,207.2 348.9,204.0 352.6,202.7 356.4,199.6 360.1,197.8 363.5,195.1 367.5,192.4 371.3,190.6 375.1,188.0 378.6,186.6 382.5,183.1 386.1,181.7 390.0,178.6 393.6,175.5 398.4,173.2 402.2,171.4 406.2,168.8 410.0,166.1 413.9,163.9 417.7,160.7 421.4,159.8 426.0,157.2 429.8,153.6 433.6,150.9 437.4,149.1 441.0,147.3 444.6,146.0 448.5,142.4 452.1,141.5 455.8,137.5 459.8,134.8 463.6,131.3 467.6,129.9 471.9,127.7 475.9,124.6 479.7,123.2 483.3,122.8 487.0,121.4 490.6,123.7 494.1,123.2 497.9,122.8 501.5,123.2 505.5,124.6 509.3,123.2 513.2,123.2" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="193.33333333333331" y="198.67857142857142" text-anchor="end" style="fill:#0969da">vent fort</text>
+  <text class="nom" x="336.3333333333333" y="243.32142857142856" text-anchor="start" style="fill:#bc4c00">vent moyen</text>
+  <text class="nom" x="566" y="82" text-anchor="start">puissance (mW)</text>
+  <rect x="580" y="138.4" width="64" height="207.6" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="612" y="130.4" text-anchor="middle">23,1</text>
+  <text class="detail" x="612" y="366" text-anchor="middle">vent fort</text>
+  <rect x="676" y="234.10000000000002" width="64" height="111.89999999999999" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="708" y="226.10000000000002" text-anchor="middle">12,4</text>
+  <text class="detail" x="708" y="366" text-anchor="middle">vent moyen</text>
+  <line x1="560.0" y1="346.0" x2="756.0" y2="346.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

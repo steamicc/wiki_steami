@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" width="800" height="376"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le même air, deux altitudes, deux nombres</title>
+  <desc id="desc">Une colonne d'air au-dessus de la mer, une autre au-dessus d'une école située 120 mètres plus haut. La seconde est plus courte : la carte de l'école affiche 1006,7 hectopascals quand le bulletin annonce 1021. La pression perd environ 1 hectopascal tous les 8 mètres.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="375" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le même air, deux altitudes, deux nombres</text>
+  <path d="M24 316 H250 C360 316 380 214 480 214 H776 V332 H24 z" fill="#d7ead7" stroke="#8fbf8f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="316" width="176" height="16" rx="0" fill="#9ccaf5" stroke="none" stroke-width="1.5"/>
+  <rect x="124" y="82" width="52" height="234" rx="0" fill="#cfe5ff" stroke="#0969da" stroke-width="1.5"/>
+  <path class="fleche" d="M150 230 V310" marker-end="url(#fl)"/>
+  <rect x="594" y="82" width="52" height="132" rx="0" fill="#cfe5ff" stroke="#0969da" stroke-width="1.5"/>
+  <path class="fleche" d="M620 128 V208" marker-end="url(#fl)"/>
+  <text class="nom" x="196" y="120" text-anchor="start">Au niveau de la mer</text>
+  <text class="detail" x="196" y="140" text-anchor="start">ce que donnent les bulletins</text>
+  <text x="196.0" y="168.0" text-anchor="start" font-size="20" font-weight="700" fill="#0969da">1021 hPa</text>
+  <text class="nom" x="584" y="92" text-anchor="end">À l'école, 120 m plus haut</text>
+  <text class="detail" x="584" y="112" text-anchor="end">ce qu'affiche la carte</text>
+  <text x="584.0" y="140.0" text-anchor="end" font-size="20" font-weight="700" fill="#bc4c00">1006.7 hPa</text>
+  <line x1="200.0" y1="316.0" x2="730.0" y2="316.0" stroke="#57606a" stroke-width="1" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path class="fleche" d="M724 214 L724 316" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="694.0" y="270.0" text-anchor="middle">120 m</text>
+  <text class="nom" x="400" y="356" text-anchor="middle">Moins d'air au-dessus, donc une pression plus basse : environ 1 hPa de moins tous les 8 m.</text>
+</svg>

@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import { EtatCarte, Progression } from '../EssayerExemple';
-import BlocCode, { AccesConsole } from '../EssayerExemple/BlocCode';
+import BlocCode, { AccesConsole, CodeReplie } from '../EssayerExemple/BlocCode';
 import Encart, { confirmation as questionConfirmation } from '../EssayerExemple/Encart';
 import EtapesDaplink from '../EssayerExemple/EtapesDaplink';
 import { etatWebUSB } from '@steamicc/board-connection/carte-logique';
@@ -519,6 +519,7 @@ function ControlesOuRenvoi(props) {
 // Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;
 // simulation : JSON { consigne, lecture } d'un bloc marqué `simuler`, pour le bouton « Simuler »
 // (facultatif, voir ../Simuler) ;
+// replie : nombre de lignes du programme quand son code est replié (marque `replie` du bloc) ;
 // children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
   id,
@@ -530,8 +531,10 @@ export default function EssayerMicroPython({
   exemple,
   projet,
   simulation,
-  children,
+  replie,
+  children: corps,
 }) {
+  const children = corps && replie ? <CodeReplie lignes={replie}>{corps}</CodeReplie> : corps;
   const urls = {
     dapjs: useBaseUrl('/vendor/dapjs-2.3.0/dap.umd.js'),
     firmware: useBaseUrl('/micropython/firmware.bin'),

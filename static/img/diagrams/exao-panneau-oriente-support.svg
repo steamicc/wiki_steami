@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 466" width="816" height="466"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le panneau : un carton plié en toit</title>
+  <desc id="desc">À gauche, vu de dessus : un carton plié en deux pans, chacun penché de 20 degrés vers l'arrière, une cloison de 1 cm sur le pli, et un Light Sensor sur chaque pan, à 3 cm du pli. À droite, vu de face : le carton de 12 cm sur 6 cm tient debout sur l'axe d'un servo fixé à la table.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="815" height="465" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le panneau : un carton plié en toit</text>
+  <text class="nom" x="24" y="72" text-anchor="start">Vu de dessus</text>
+  <text class="nom" x="470" y="72" text-anchor="start">Vu de face, du côté de la lampe</text>
+  <line x1="32.0" y1="210.0" x2="404.0" y2="210.0" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polygon points="218.0,210.0 71.4,263.4 74.5,271.9 218.0,219.9" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="171.6,226.9 117.8,246.5 111.2,228.1 164.9,208.6" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="145.4,215.7 130.7,221.0 128.0,213.7 142.7,208.4" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="218.0,210.0 364.6,263.4 361.5,271.9 218.0,219.9" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="264.4,226.9 318.2,246.5 324.8,228.1 271.1,208.6" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="290.6,215.7 305.3,221.0 308.0,213.7 293.3,208.4" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="214.6,210.0 214.6,184.0 221.4,184.0 221.4,210.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1.5" stroke-linejoin="round"/>
+  <path class="fleche" d="M233.6 167.2 L306.9 193.9" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="280" y="172" text-anchor="middle">3 cm</text>
+  <path class="fleche" d="M204 184 L204 210" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="196.0" y="202.0" text-anchor="end">1 cm</text>
+  <path d="M368 210 A150 150 0 0 1 359.0 261.3" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="378" y="244" text-anchor="start" style="fill:#bc4c00">20°</text>
+  <circle cx="218.0" cy="218.0" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="218" y="268" text-anchor="middle">axe du servo, sous le pli</text>
+  <line x1="218.0" y1="227.0" x2="218.0" y2="252.0" stroke="#57606a" stroke-width="1.2" stroke-linecap="round"/>
+  <path class="fleche" d="M218 158 L218 106" marker-end="url(#fl)"/>
+  <text class="detail" x="228" y="122" text-anchor="start">vers la lampe</text>
+  <rect x="470" y="96" width="312" height="150" rx="4" fill="#f2dfae" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="623" y="96" width="6" height="150" rx="1" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect class="gris" x="521" y="152" width="54" height="36" rx="6"/>
+  <rect x="539.0" y="164.0" width="18" height="12" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect class="gris" x="677" y="152" width="54" height="36" rx="6"/>
+  <rect x="695.0" y="164.0" width="18" height="12" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="600" y="246" width="52" height="10" rx="3" fill="#8c959f" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="619" y="256" width="14" height="14" rx="0" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="586" y="270" width="80" height="56" rx="4" fill="#0969da" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="626" y="303" text-anchor="middle" style="fill:#ffffff">servo</text>
+  <rect x="496" y="326" width="260" height="12" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <circle cx="92.0" cy="214.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="92" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="196.0" cy="164.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="196" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="366.0" cy="214.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="366" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="488.0" cy="116.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="488" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="626.0" cy="116.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="704.0" cy="132.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="704" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="682.0" cy="286.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="682" y="291" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <circle cx="36.0" cy="372.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="36" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="58" y="372" text-anchor="start">Un carton de 12 cm sur 6 cm</text>
+  <text class="detail" x="58" y="391" text-anchor="start">plié au milieu, penché de 20° de chaque côté</text>
+  <circle cx="436.0" cy="372.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="436" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="458" y="372" text-anchor="start">Une petite cloison</text>
+  <text class="detail" x="458" y="391" text-anchor="start">1 cm de haut, pas plus</text>
+  <circle cx="36.0" cy="424.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="36" y="429" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="58" y="424" text-anchor="start">Un Light Sensor de chaque côté</text>
+  <text class="detail" x="58" y="443" text-anchor="start">à la même distance du pli, tourné vers la lampe</text>
+  <circle cx="436.0" cy="424.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="436" y="429" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="458" y="424" text-anchor="start">Le servo, bien fixé sur la table</text>
+  <text class="detail" x="458" y="443" text-anchor="start">son axe est debout, juste sous le pli</text>
+</svg>

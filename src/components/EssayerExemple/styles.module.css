@@ -281,7 +281,13 @@
   border-bottom: 1px solid var(--ifm-color-emphasis-300);
 }
 
-.codeExemple > :global(.theme-code-block) {
+.codeReplie > summary {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+.codeExemple > :global(.theme-code-block),
+.codeReplie > :global(.theme-code-block) {
   margin: 0;
   border-radius: 0;
   box-shadow: none;

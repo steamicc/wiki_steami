@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 472" width="800" height="472"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une vraie journée à Uccle, le 12 novembre 2022</title>
+  <desc id="desc">Courbe de l'éclairement solaire en watts par mètre carré, de 8 h à 17 h, heure d'hiver, un point toutes les 10 minutes. Elle quitte zéro vers 8 h 20, monte jusqu'à un sommet presque plat, proche de 340, entre 12 h et 13 h, redescend doucement, puis chute de 178 à 31 entre 15 h 10 et 15 h 40. Elle revient à zéro vers 16 h 50. Deux lignes orange repèrent 100 et 200 watts par mètre carré.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="471" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une vraie journée à Uccle, le 12 novembre 2022</text>
+  <line x1="70.0" y1="366.0" x2="760.0" y2="366.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="370.0" text-anchor="end">0</text>
+  <line x1="70.0" y1="298.5" x2="760.0" y2="298.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="302.5" text-anchor="end">100</text>
+  <line x1="70.0" y1="231.0" x2="760.0" y2="231.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="235.0" text-anchor="end">200</text>
+  <line x1="70.0" y1="163.5" x2="760.0" y2="163.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="167.5" text-anchor="end">300</text>
+  <line x1="70.0" y1="96.0" x2="760.0" y2="96.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="100.0" text-anchor="end">400</text>
+  <line x1="70.0" y1="96.0" x2="70.0" y2="366.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70.0" y1="366.0" x2="760.0" y2="366.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="760" y="408" text-anchor="end">heure d'hiver</text>
+  <text class="nom" x="36" y="82" text-anchor="start">éclairement (W/m²)</text>
+  <line x1="70.0" y1="96.0" x2="70.0" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="70.0" y1="366.0" x2="70.0" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="70.0" y="386" text-anchor="middle">8 h</text>
+  <line x1="146.7" y1="96.0" x2="146.7" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="146.7" y1="366.0" x2="146.7" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="146.66666666666666" y="386" text-anchor="middle">9 h</text>
+  <line x1="223.3" y1="96.0" x2="223.3" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="223.3" y1="366.0" x2="223.3" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="223.33333333333331" y="386" text-anchor="middle">10 h</text>
+  <line x1="300.0" y1="96.0" x2="300.0" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="300.0" y1="366.0" x2="300.0" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="300.0" y="386" text-anchor="middle">11 h</text>
+  <line x1="376.7" y1="96.0" x2="376.7" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="376.7" y1="366.0" x2="376.7" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="376.66666666666663" y="386" text-anchor="middle">12 h</text>
+  <line x1="453.3" y1="96.0" x2="453.3" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="453.3" y1="366.0" x2="453.3" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="453.33333333333337" y="386" text-anchor="middle">13 h</text>
+  <line x1="530.0" y1="96.0" x2="530.0" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="530.0" y1="366.0" x2="530.0" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="530.0" y="386" text-anchor="middle">14 h</text>
+  <line x1="606.7" y1="96.0" x2="606.7" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="606.7" y1="366.0" x2="606.7" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="606.6666666666666" y="386" text-anchor="middle">15 h</text>
+  <line x1="683.3" y1="96.0" x2="683.3" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="683.3" y1="366.0" x2="683.3" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="683.3333333333333" y="386" text-anchor="middle">16 h</text>
+  <line x1="760.0" y1="96.0" x2="760.0" y2="366.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="760.0" y1="366.0" x2="760.0" y2="371.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="760.0" y="386" text-anchor="middle">17 h</text>
+  <line x1="70.0" y1="298.5" x2="760.0" y2="298.5" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line x1="70.0" y1="231.0" x2="760.0" y2="231.0" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polyline points="70.0,366.0 82.8,366.0 95.6,362.6 108.3,359.2 121.1,355.9 133.9,351.1 146.7,332.2 159.4,321.4 172.2,288.4 185.0,274.9 197.8,263.4 210.6,262.1 223.3,251.9 236.1,237.8 248.9,228.3 261.7,209.4 274.4,193.2 287.2,180.4 300.0,170.9 312.8,162.8 325.6,155.4 338.3,150.7 351.1,146.6 363.9,142.6 376.7,139.2 389.4,137.2 402.2,136.5 415.0,137.8 427.8,136.5 440.6,143.9 453.3,139.9 466.1,144.6 478.9,147.3 491.7,153.4 504.4,158.1 517.2,164.2 530.0,170.9 542.8,179.0 555.6,184.4 568.3,195.2 581.1,208.7 593.9,220.2 606.7,232.3 619.4,245.8 632.2,277.6 645.0,320.8 657.8,345.1 670.6,349.1 683.3,354.5 696.1,356.6 708.9,359.2 721.7,361.9 734.4,364.6 747.2,366.0 760.0,366.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="70.0" cy="366.0" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="82.8" cy="366.0" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="95.6" cy="362.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="108.3" cy="359.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="121.1" cy="355.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="133.9" cy="351.1" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="146.7" cy="332.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="159.4" cy="321.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="172.2" cy="288.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="185.0" cy="274.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="197.8" cy="263.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="210.6" cy="262.1" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="223.3" cy="251.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="236.1" cy="237.8" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="248.9" cy="228.3" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="261.7" cy="209.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="274.4" cy="193.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="287.2" cy="180.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="300.0" cy="170.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="312.8" cy="162.8" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="325.6" cy="155.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="338.3" cy="150.7" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="351.1" cy="146.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="363.9" cy="142.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="376.7" cy="139.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="389.4" cy="137.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="402.2" cy="136.5" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="415.0" cy="137.8" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="427.8" cy="136.5" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="440.6" cy="143.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="453.3" cy="139.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="466.1" cy="144.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="478.9" cy="147.3" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="491.7" cy="153.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="504.4" cy="158.1" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="517.2" cy="164.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="530.0" cy="170.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="542.8" cy="179.0" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="555.6" cy="184.4" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="568.3" cy="195.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="581.1" cy="208.7" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="593.9" cy="220.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="606.7" cy="232.3" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="619.4" cy="245.8" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="632.2" cy="277.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="645.0" cy="320.8" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="657.8" cy="345.1" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="670.6" cy="349.1" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="683.3" cy="354.5" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="696.1" cy="356.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="708.9" cy="359.2" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="721.7" cy="361.9" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="734.4" cy="364.6" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="747.2" cy="366.0" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="760.0" cy="366.0" r="2.6" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="24" y="434" text-anchor="start">Un point toutes les 10 minutes. En orange, les deux niveaux de la question 2.</text>
+  <text class="detail" x="24" y="454" text-anchor="start">Données : Institut royal météorologique de Belgique (IRM), CC BY 4.0, non validées par l'IRM, arrondies.</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 472" width="816" height="472"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Tourner vers le côté le plus éclairé</title>
+  <desc id="desc">Trois dessins vus de dessus, avec la lampe à gauche. Un : le panneau regarde droit devant, le capteur de gauche reçoit 69 %, celui de droite 31 %, donc le bras tourne vers la gauche. Deux : en mode suit, le panneau fait face à la lampe, les deux capteurs reçoivent 60 et 61 %, le bras s'arrête. Trois : en mode fixe, le bras reste au milieu ; la moyenne est de 50 % au lieu de 60,5 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="815" height="471" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Tourner vers le côté le plus éclairé</text>
+  <rect x="24" y="58" width="240" height="372" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="144" y="84" text-anchor="middle">La lampe est à gauche</text>
+  <line x1="80.6" y1="150.6" x2="119.3" y2="196.7" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <line x1="87.5" y1="144.8" x2="126.2" y2="191.0" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <line x1="94.4" y1="139.1" x2="133.1" y2="185.2" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <circle cx="74.0" cy="128.8" r="15" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <polygon points="164.0,236.0 116.1,253.4 117.1,256.2 164.0,239.2" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="148.8,241.5 131.3,247.9 129.1,241.9 146.6,235.5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="140.3,237.9 135.5,239.6 134.6,237.2 139.4,235.5" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="140.8" y="266.6" text-anchor="middle" style="fill:#0969da">G</text>
+  <polygon points="164.0,236.0 211.9,253.4 210.9,256.2 164.0,239.2" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="179.2,241.5 196.7,247.9 198.9,241.9 181.4,235.5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="187.7,237.9 192.5,239.6 193.4,237.2 188.6,235.5" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="187.2" y="266.6" text-anchor="middle" style="fill:#0969da">D</text>
+  <polygon points="162.9,236.0 162.9,227.5 165.1,227.5 165.1,236.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1.5" stroke-linejoin="round"/>
+  <path class="fleche" d="M227.4 217.8 A66 66 0 0 0 204.6 184.0" marker-end="url(#fl)"/>
+  <text class="nom" x="48" y="312" text-anchor="start" style="fill:#0969da">G</text>
+  <rect x="68" y="300" width="150" height="15" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="68" y="300" width="103.5" height="15" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="256" y="312" text-anchor="end">69 %</text>
+  <text class="nom" x="48" y="336" text-anchor="start" style="fill:#0969da">D</text>
+  <rect x="68" y="324" width="150" height="15" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="68" y="324" width="46.5" height="15" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="256" y="336" text-anchor="end">31 %</text>
+  <text class="nom" x="144" y="368" text-anchor="middle" style="fill:#1f2328">moyenne : 50 %</text>
+  <text class="detail" x="144" y="394" text-anchor="middle">G reçoit plus que D :</text>
+  <text class="detail" x="144" y="413" text-anchor="middle">le bras tourne vers la gauche</text>
+  <rect x="280" y="58" width="240" height="372" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="400" y="84" text-anchor="middle">Mode « suit » : face à la lampe</text>
+  <line x1="336.6" y1="150.6" x2="375.3" y2="196.7" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <line x1="343.5" y1="144.8" x2="382.2" y2="191.0" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <line x1="350.4" y1="139.1" x2="389.1" y2="185.2" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <circle cx="330.0" cy="128.8" r="15" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <polygon points="420.0,236.0 394.5,280.2 397.1,281.7 422.1,238.5" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="411.9,250.0 402.6,266.2 397.1,263.0 406.4,246.8" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="403.0,252.7 400.5,257.1 398.2,255.8 400.8,251.4" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="418.7" y="275.6" text-anchor="middle" style="fill:#0969da">G</text>
+  <polygon points="420.0,236.0 467.9,218.6 468.9,221.4 422.1,238.5" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="435.2,230.5 452.7,224.1 450.6,218.1 433.0,224.5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="439.4,222.2 444.2,220.4 443.3,218.0 438.5,219.8" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="454.3" y="245.7" text-anchor="middle" style="fill:#0969da">D</text>
+  <polygon points="419.2,236.7 413.7,230.2 415.4,228.8 420.8,235.3" fill="#bc4c00" stroke="#bc4c00" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="304" y="312" text-anchor="start" style="fill:#0969da">G</text>
+  <rect x="324" y="300" width="150" height="15" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="324" y="300" width="90.0" height="15" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="512" y="312" text-anchor="end">60 %</text>
+  <text class="nom" x="304" y="336" text-anchor="start" style="fill:#0969da">D</text>
+  <rect x="324" y="324" width="150" height="15" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="324" y="324" width="91.5" height="15" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="512" y="336" text-anchor="end">61 %</text>
+  <text class="nom" x="400" y="368" text-anchor="middle" style="fill:#0969da">moyenne : 60,5 %</text>
+  <text class="detail" x="400" y="394" text-anchor="middle">G et D reçoivent presque autant :</text>
+  <text class="detail" x="400" y="413" text-anchor="middle">le bras s'arrête</text>
+  <rect x="536" y="58" width="240" height="372" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="656" y="84" text-anchor="middle">Mode « fixe » : il ne bouge pas</text>
+  <line x1="592.6" y1="150.6" x2="631.3" y2="196.7" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <line x1="599.5" y1="144.8" x2="638.2" y2="191.0" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <line x1="606.4" y1="139.1" x2="645.1" y2="185.2" stroke="#d4a72c" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <circle cx="586.0" cy="128.8" r="15" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <polygon points="676.0,236.0 628.1,253.4 629.1,256.2 676.0,239.2" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="660.8,241.5 643.3,247.9 641.1,241.9 658.6,235.5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="652.3,237.9 647.5,239.6 646.6,237.2 651.4,235.5" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="652.8" y="266.6" text-anchor="middle" style="fill:#0969da">G</text>
+  <polygon points="676.0,236.0 723.9,253.4 722.9,256.2 676.0,239.2" fill="#d4a72c" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="691.2,241.5 708.7,247.9 710.9,241.9 693.4,235.5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="699.7,237.9 704.5,239.6 705.4,237.2 700.6,235.5" fill="#1f2328" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="699.2" y="266.6" text-anchor="middle" style="fill:#0969da">D</text>
+  <polygon points="674.9,236.0 674.9,227.5 677.1,227.5 677.1,236.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1.5" stroke-linejoin="round"/>
+  <text class="nom" x="560" y="312" text-anchor="start" style="fill:#0969da">G</text>
+  <rect x="580" y="300" width="150" height="15" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="580" y="300" width="103.5" height="15" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="768" y="312" text-anchor="end">69 %</text>
+  <text class="nom" x="560" y="336" text-anchor="start" style="fill:#0969da">D</text>
+  <rect x="580" y="324" width="150" height="15" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="580" y="324" width="46.5" height="15" rx="3" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="768" y="336" text-anchor="end">31 %</text>
+  <text class="nom" x="656" y="368" text-anchor="middle" style="fill:#bc4c00">moyenne : 50 %</text>
+  <text class="detail" x="656" y="394" text-anchor="middle">le bras reste au milieu,</text>
+  <text class="detail" x="656" y="413" text-anchor="middle">même si la lampe est de côté</text>
+  <text class="detail" x="24" y="454" text-anchor="start">Vu de dessus, avec la même lampe. Pourcentages arrondis, tirés de l'exemple simulé plus bas.</text>
+</svg>

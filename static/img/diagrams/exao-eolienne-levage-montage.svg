@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 514" width="850" height="514"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le montage de l'éolienne qui soulève une masse</title>
+  <desc id="desc">Vu de côté. À gauche, un ventilateur avec sa grille souffle sur une éolienne. Son axe porte un tambour qui enroule un fil. Au bout du fil, une masse de 50 g et un carton plat. La carte est posée dessous, écran vers le haut, entre deux cales sur lesquelles le carton repose avant la montée. Une butée arrête la masse après 50 cm. Un aimant tourne avec l'axe devant le Magnet Sensor, relié à la carte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="849" height="513" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le montage, vu de côté</text>
+  <path d="M330 456 L315.1 400 H344.9 Z" fill="#ffd8d3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M315.1 400 L266.2 190 M344.9 400 L393.8 190" fill="none" stroke="#e5534b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <rect x="24" y="470" width="530" height="12" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <path d="M506 114 C437.0 114 437.0 464 368 464" fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="216" y="90" width="12" height="380" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="424" y="90" width="12" height="380" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <line x1="170.0" y1="104.0" x2="462.0" y2="104.0" stroke="#57606a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M166 104 L160 42 L170 42 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M166 104 L160 166 L170 166 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="167.0" cy="104.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="306" y="88" width="48" height="32" rx="4" fill="#8d6e63" stroke="none" stroke-width="1.5"/>
+  <line x1="314.0" y1="89.0" x2="314.0" y2="119.0" stroke="#ead7b5" stroke-width="2" stroke-linecap="round"/>
+  <line x1="322.0" y1="89.0" x2="322.0" y2="119.0" stroke="#ead7b5" stroke-width="2" stroke-linecap="round"/>
+  <line x1="330.0" y1="89.0" x2="330.0" y2="119.0" stroke="#ead7b5" stroke-width="2" stroke-linecap="round"/>
+  <line x1="338.0" y1="89.0" x2="338.0" y2="119.0" stroke="#ead7b5" stroke-width="2" stroke-linecap="round"/>
+  <line x1="346.0" y1="89.0" x2="346.0" y2="119.0" stroke="#ead7b5" stroke-width="2" stroke-linecap="round"/>
+  <rect x="222" y="150" width="96" height="9" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="342" y="150" width="94" height="9" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <line x1="330.0" y1="120.0" x2="330.0" y2="360.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <rect x="313" y="360" width="34" height="34" rx="4" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="256" y="394" width="148" height="6" rx="1" fill="#ead7b5" stroke="#8d6e63" stroke-width="1.5"/>
+  <rect x="292" y="458" width="76" height="12" rx="3" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <rect x="324" y="454" width="12" height="4" rx="1" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="258" y="400" width="16" height="70" rx="2" fill="#8d6e63" stroke="none" stroke-width="1.5"/>
+  <rect x="386" y="400" width="16" height="70" rx="2" fill="#8d6e63" stroke="none" stroke-width="1.5"/>
+  <rect x="50" y="52" width="24" height="104" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="52.0" y1="68.0" x2="72.0" y2="68.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="52.0" y1="80.0" x2="72.0" y2="80.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="52.0" y1="92.0" x2="72.0" y2="92.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="52.0" y1="104.0" x2="72.0" y2="104.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="52.0" y1="116.0" x2="72.0" y2="116.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="52.0" y1="128.0" x2="72.0" y2="128.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <line x1="52.0" y1="140.0" x2="72.0" y2="140.0" stroke="#57606a" stroke-width="1" stroke-linecap="round"/>
+  <rect x="59" y="156" width="6" height="314" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="40" y="464" width="44" height="6" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M88 70 H138" marker-end="url(#fl)"/>
+  <path class="fleche" d="M88 104 H138" marker-end="url(#fl)"/>
+  <path class="fleche" d="M88 138 H138" marker-end="url(#fl)"/>
+  <rect x="452" y="90" width="9.0" height="9" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="461.0" y="90" width="9.0" height="9" rx="2" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <rect class="gris" x="478" y="78" width="54" height="36" rx="6"/>
+  <rect x="496.0" y="90.0" width="18" height="12" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M196 397 L196 193" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="188.0" y="335.0" text-anchor="end">50 cm</text>
+  <line x1="196.0" y1="397.0" x2="256.0" y2="397.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <line x1="196.0" y1="193.0" x2="313.0" y2="193.0" stroke="#57606a" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <circle cx="590.0" cy="80.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="612" y="80" text-anchor="start">L'éolienne et son tambour</text>
+  <text class="detail" x="612" y="99" text-anchor="start">un tour enroule un peu de fil</text>
+  <circle cx="590.0" cy="142.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="612" y="142" text-anchor="start">La butée</text>
+  <text class="detail" x="612" y="161" text-anchor="start">elle arrête la masse en haut</text>
+  <circle cx="590.0" cy="204.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="612" y="204" text-anchor="start">La masse et son carton</text>
+  <text class="detail" x="612" y="223" text-anchor="start">pesés ensemble : ici 50 g</text>
+  <circle cx="590.0" cy="266.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="271" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="612" y="266" text-anchor="start">La carte, écran vers le haut</text>
+  <text class="detail" x="612" y="285" text-anchor="start">elle vise le dessous du carton</text>
+  <circle cx="590.0" cy="328.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="333" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="612" y="328" text-anchor="start">Deux cales</text>
+  <text class="detail" x="612" y="347" text-anchor="start">le carton repose dessus en bas</text>
+  <circle cx="590.0" cy="390.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">6</text>
+  <text class="nom" x="612" y="390" text-anchor="start">L'aimant et le Magnet Sensor</text>
+  <text class="detail" x="612" y="409" text-anchor="start">un passage, un tour</text>
+  <circle cx="284.0" cy="84.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="284" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="400.0" cy="134.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="400" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="366.0" cy="374.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="366" y="379" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="330.0" cy="496.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="330" y="501" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <circle cx="266.0" cy="496.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="266" y="501" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <circle cx="505.0" cy="60.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="505" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">6</text>
+  <text class="nom" x="74" y="250" text-anchor="start">ventilateur</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un tour, un passage devant le capteur</title>
+  <desc id="desc">En haut, une hélice à quatre pales vue de face. Un aimant rouge est collé sur une pale, près du centre, et passe devant le capteur une fois par tour. En bas, une frise de 5 secondes : la carte mesure la durée entre le dernier passage du relevé précédent et le dernier passage de celui-ci, soit 8 tours en 5,33 secondes, donc 90 tours par minute.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="479" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un tour, un passage devant le capteur</text>
+  <text class="detail" x="776" y="38" text-anchor="end">l'aimant, derrière la pale, est vu par transparence</text>
+  <rect class="carte" x="93" y="145" width="34" height="28" rx="4"/>
+  <polygon points="112.3,134.0 117.7,188.0 104.6,188.0 107.7,134.0" fill="#cfe5ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110.0" cy="158.0" r="6.5" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <polygon points="104.0,130.3 50.0,135.7 50.0,122.6 104.0,125.7" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="107.7,122.0 102.3,68.0 115.4,68.0 112.3,122.0" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="116.0,125.7 170.0,120.3 170.0,133.4 116.0,130.3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110.0" cy="128.0" r="6" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="110" y="216" text-anchor="middle" style="fill:#1a7f37">Passage</text>
+  <text class="detail" x="110" y="236" text-anchor="middle">la carte note l'instant</text>
+  <rect class="gris" x="286" y="145" width="34" height="28" rx="4"/>
+  <polygon points="297.0,130.3 243.0,135.7 243.0,122.6 297.0,125.7" fill="#cfe5ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="273.0" cy="128.0" r="6.5" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <polygon points="300.7,122.0 295.3,68.0 308.4,68.0 305.3,122.0" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="309.0,125.7 363.0,120.3 363.0,133.4 309.0,130.3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="305.3,134.0 310.7,188.0 297.6,188.0 300.7,134.0" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="303.0" cy="128.0" r="6" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="303" y="216" text-anchor="middle" style="fill:#57606a">Un quart de tour</text>
+  <text class="detail" x="303" y="236" text-anchor="middle">rien à noter</text>
+  <rect class="gris" x="479" y="145" width="34" height="28" rx="4"/>
+  <polygon points="493.7,122.0 488.3,68.0 501.4,68.0 498.3,122.0" fill="#cfe5ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="496.0" cy="98.0" r="6.5" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <polygon points="502.0,125.7 556.0,120.3 556.0,133.4 502.0,130.3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="498.3,134.0 503.7,188.0 490.6,188.0 493.7,134.0" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="490.0,130.3 436.0,135.7 436.0,122.6 490.0,125.7" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="496.0" cy="128.0" r="6" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="496" y="216" text-anchor="middle" style="fill:#57606a">Un demi-tour</text>
+  <text class="detail" x="496" y="236" text-anchor="middle">rien à noter</text>
+  <rect class="carte" x="672" y="145" width="34" height="28" rx="4"/>
+  <polygon points="691.3,134.0 696.7,188.0 683.6,188.0 686.7,134.0" fill="#cfe5ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="689.0" cy="158.0" r="6.5" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <polygon points="683.0,130.3 629.0,135.7 629.0,122.6 683.0,125.7" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="686.7,122.0 681.3,68.0 694.4,68.0 691.3,122.0" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="695.0,125.7 749.0,120.3 749.0,133.4 695.0,130.3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="689.0" cy="128.0" r="6" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="689" y="216" text-anchor="middle" style="fill:#1a7f37">Passage suivant</text>
+  <text class="detail" x="689" y="236" text-anchor="middle">un tour complet</text>
+  <line x1="24.0" y1="258.0" x2="776.0" y2="258.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="286" text-anchor="start">Sur un relevé de 5 secondes</text>
+  <rect x="130" y="318" width="610" height="44" rx="4" fill="#eef6ff" stroke="#0969da" stroke-width="1.5"/>
+  <text class="nom" x="435.0" y="310" text-anchor="middle" style="fill:#0969da">5 s</text>
+  <line x1="60.0" y1="340.0" x2="770.0" y2="340.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="81.2" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="162.5" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="243.9" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="325.2" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="406.5" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="487.9" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="569.2" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="650.5" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <circle cx="731.9" cy="340.0" r="7" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="81.19999999999999" y="376" text-anchor="middle">dernier passage</text>
+  <text class="detail" x="81.19999999999999" y="392" text-anchor="middle">du relevé d'avant</text>
+  <path class="fleche" d="M81.2 412 H731.9" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="406.5333333333333" y="434" text-anchor="middle">8 tours en 5,33 s</text>
+  <text class="detail" x="400" y="460" text-anchor="middle">60 × 8 ÷ 5,33 = 90 tours par minute</text>
+</svg>

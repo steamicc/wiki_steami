@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 386" width="880" height="386"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le montage de la maison miniature</title>
+  <desc id="desc">Une boîte à chaussures vue en coupe, entourée d'isolant. Dedans, une bouteille d'un litre d'eau à 40 degrés est couchée ; un module Env Sensor est fixé en hauteur, dans l'air, sans toucher la bouteille. Son câble sort par une entaille jusqu'à la carte, posée à côté. Un second module, facultatif, mesure la température de la pièce.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="385" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le montage, boîte vue en coupe</text>
+  <rect x="24" y="320" width="560" height="12" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="40" y="110" width="370" height="210" rx="4" fill="#f6d5e5" stroke="#bf3989" stroke-width="1.5"/>
+  <rect x="60" y="130" width="330" height="170" rx="2" fill="#fff8ec" stroke="#8a6236" stroke-width="5"/>
+  <path d="M80 234 q0 -6 8 -6 h174 q14 2 22 20 h14 v27 h-14 q-8 19 -22 20 h-174 q-8 0 -8 -6 z" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5"/>
+  <rect x="298" y="246.36" width="9" height="31.28" rx="2" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="160" y="267" text-anchor="middle" style="fill:#0969da">eau à 40 °C</text>
+  <path d="M366 172 C420.0 172 420.0 250 474 250" fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="gris" x="312" y="154" width="54" height="36" rx="6"/>
+  <rect x="330.0" y="166.0" width="18" height="12" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="474" y="200" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="534.0" cy="250.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="534.0" y="257" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">31.0</text>
+  <rect class="gris" x="486" y="92" width="54" height="36" rx="6"/>
+  <rect x="504.0" y="104.0" width="18" height="12" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M540 110 C574 118 580 178 560 200" fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="626.0" cy="92.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="648" y="92" text-anchor="start">La bouteille</text>
+  <text class="detail" x="648" y="111" text-anchor="start">1 L d'eau tiède, bien fermée</text>
+  <circle cx="626.0" cy="152.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="648" y="152" text-anchor="start">Le module de dedans</text>
+  <text class="detail" x="648" y="171" text-anchor="start">dans l'air, loin de la bouteille</text>
+  <circle cx="626.0" cy="212.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="648" y="212" text-anchor="start">L'isolant</text>
+  <text class="detail" x="648" y="231" text-anchor="start">sur les six faces</text>
+  <circle cx="626.0" cy="272.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="277" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="648" y="272" text-anchor="start">La carte</text>
+  <text class="detail" x="648" y="291" text-anchor="start">dehors, loin de l'eau</text>
+  <circle cx="626.0" cy="332.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="337" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="648" y="332" text-anchor="start">Le module de dehors</text>
+  <text class="detail" x="648" y="351" text-anchor="start">facultatif, à l'ombre</text>
+  <circle cx="104.0" cy="210.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="104" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="292.0" cy="172.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="292" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="190.0" cy="120.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="190" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="462.0" cy="292.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="462" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <circle cx="466.0" cy="110.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="466" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="detail" x="24" y="364" text-anchor="start">Le câble sort par une petite entaille de la paroi, refermée avec de l'adhésif.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" width="800" height="352"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une période, c'est trois passages devant le capteur</title>
+  <desc id="desc">La masse passe devant le capteur, va tout à droite, repasse, va tout à gauche, puis repasse une troisième fois : une période s'est écoulée. Vingt et un passages font donc dix périodes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="351" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une période, c'est trois passages devant le capteur</text>
+  <line x1="64.0" y1="66.0" x2="116.0" y2="66.0" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <line x1="90.0" y1="66.0" x2="90.0" y2="166.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="90.0" cy="166.0" r="12" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="carte" x="74" y="190" width="32" height="12" rx="3"/>
+  <text class="nom" x="90" y="230" text-anchor="middle" style="fill:#1a7f37">Passage 1</text>
+  <text class="detail" x="90" y="250" text-anchor="middle">la carte note l'heure</text>
+  <path d="M82 182 L90 188 L98 182" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="219.0" y1="66.0" x2="271.0" y2="66.0" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <line x1="245.0" y1="66.0" x2="279.2" y2="160.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="279.2" cy="160.0" r="12" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="gris" x="229" y="190" width="32" height="12" rx="3"/>
+  <text class="nom" x="245" y="230" text-anchor="middle" style="fill:#57606a">Tout à droite</text>
+  <text class="detail" x="245" y="250" text-anchor="middle">rien à compter</text>
+  <line x1="374.0" y1="66.0" x2="426.0" y2="66.0" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <line x1="400.0" y1="66.0" x2="400.0" y2="166.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="400.0" cy="166.0" r="12" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="carte" x="384" y="190" width="32" height="12" rx="3"/>
+  <text class="nom" x="400" y="230" text-anchor="middle" style="fill:#1a7f37">Passage 2</text>
+  <text class="detail" x="400" y="250" text-anchor="middle">une demi-période</text>
+  <path d="M392 182 L400 188 L408 182" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="529.0" y1="66.0" x2="581.0" y2="66.0" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <line x1="555.0" y1="66.0" x2="520.8" y2="160.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="520.8" cy="160.0" r="12" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="gris" x="539" y="190" width="32" height="12" rx="3"/>
+  <text class="nom" x="555" y="230" text-anchor="middle" style="fill:#57606a">Tout à gauche</text>
+  <text class="detail" x="555" y="250" text-anchor="middle">rien à compter</text>
+  <line x1="684.0" y1="66.0" x2="736.0" y2="66.0" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <line x1="710.0" y1="66.0" x2="710.0" y2="166.0" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="710.0" cy="166.0" r="12" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect class="carte" x="694" y="190" width="32" height="12" rx="3"/>
+  <text class="nom" x="710" y="230" text-anchor="middle" style="fill:#1a7f37">Passage 3</text>
+  <text class="detail" x="710" y="250" text-anchor="middle">une période entière</text>
+  <path d="M702 182 L710 188 L718 182" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M90 278 H710" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="400" y="300" text-anchor="middle">une période</text>
+  <text class="detail" x="400" y="332" text-anchor="middle">21 passages font 10 périodes : la carte divise la durée totale par 10.</text>
+</svg>

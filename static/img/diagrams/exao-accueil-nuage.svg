@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 416" width="840" height="416"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le même fichier, une fois ouvert et complété</title>
+  <desc id="desc">À gauche, la feuille de calcul. Les colonnes A, B et C viennent de la carte : essai, passages, période. La colonne D contient la longueur du fil, tapée à la main. La colonne E calcule la période au carré. À droite, le nuage de points de E selon D : les points s'alignent. Mesures simulées.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="839" height="415" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le même fichier, une fois ouvert et complété</text>
+  <rect x="666" y="18" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="741" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <rect x="24" y="64" width="376" height="250" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="24" y="64" width="376" height="25" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="64" width="30" height="250" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="248" y="89" width="70" height="225" rx="0" fill="#fff8c5" stroke="none" stroke-width="1.5"/>
+  <rect x="318" y="89" width="82" height="225" rx="0" fill="#dafbe1" stroke="none" stroke-width="1.5"/>
+  <line x1="24.0" y1="89.0" x2="400.0" y2="89.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="114.0" x2="400.0" y2="114.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="139.0" x2="400.0" y2="139.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="164.0" x2="400.0" y2="164.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="189.0" x2="400.0" y2="189.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="214.0" x2="400.0" y2="214.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="239.0" x2="400.0" y2="239.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="264.0" x2="400.0" y2="264.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="289.0" x2="400.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="54.0" y1="64.0" x2="54.0" y2="314.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="102.0" y1="64.0" x2="102.0" y2="314.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="176.0" y1="64.0" x2="176.0" y2="314.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="248.0" y1="64.0" x2="248.0" y2="314.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="318.0" y1="64.0" x2="318.0" y2="314.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="24" y="64" width="376" height="250" rx="0" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <text x="78.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">A</text>
+  <text x="139.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">B</text>
+  <text x="212.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">C</text>
+  <text x="283.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">D</text>
+  <text x="359.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">E</text>
+  <text x="39.0" y="106.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">1</text>
+  <text x="78.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">essai</text>
+  <text x="139.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">passages</text>
+  <text x="212.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">periode_s</text>
+  <text x="283.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">L (m)</text>
+  <text x="359.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">T² (s²)</text>
+  <text x="39.0" y="131.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">2</text>
+  <text x="78.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="139.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">2,009</text>
+  <text x="283.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="359.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">4,036081</text>
+  <text x="39.0" y="156.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">3</text>
+  <text x="78.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">2</text>
+  <text x="139.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">2,01</text>
+  <text x="283.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="359.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">4,0401</text>
+  <text x="39.0" y="181.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">4</text>
+  <text x="78.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">3</text>
+  <text x="139.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,741</text>
+  <text x="283.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0,75</text>
+  <text x="359.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">3,031081</text>
+  <text x="39.0" y="206.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">5</text>
+  <text x="78.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">4</text>
+  <text x="139.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,74</text>
+  <text x="283.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0,75</text>
+  <text x="359.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">3,0276</text>
+  <text x="39.0" y="231.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">6</text>
+  <text x="78.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">5</text>
+  <text x="139.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,421</text>
+  <text x="283.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0,5</text>
+  <text x="359.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">2,019241</text>
+  <text x="39.0" y="256.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">7</text>
+  <text x="78.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">6</text>
+  <text x="139.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,421</text>
+  <text x="283.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0,5</text>
+  <text x="359.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">2,019241</text>
+  <text x="39.0" y="281.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">8</text>
+  <text x="78.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">7</text>
+  <text x="139.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,004</text>
+  <text x="283.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0,25</text>
+  <text x="359.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,008016</text>
+  <text x="39.0" y="306.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">9</text>
+  <text x="78.0" y="306.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">8</text>
+  <text x="139.0" y="306.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">21</text>
+  <text x="212.0" y="306.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,005</text>
+  <text x="283.0" y="306.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0,25</text>
+  <text x="359.0" y="306.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1,010025</text>
+  <text class="nom" x="24" y="344" text-anchor="start">A, B, C : écrits par la carte</text>
+  <rect x="24" y="357" width="16" height="16" rx="0" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="48" y="370" text-anchor="start">D : longueur du fil, tapée par le groupe</text>
+  <rect x="24" y="381" width="16" height="16" rx="0" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="detail" x="48" y="394" text-anchor="start">E : période au carré, calculée avec =C2*C2</text>
+  <line x1="506.0" y1="314.0" x2="800.0" y2="314.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="498" y="318.0" text-anchor="end">0</text>
+  <line x1="506.0" y1="268.6" x2="800.0" y2="268.6" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="498" y="272.5833333333333" text-anchor="end">1</text>
+  <line x1="506.0" y1="223.2" x2="800.0" y2="223.2" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="498" y="227.16666666666666" text-anchor="end">2</text>
+  <line x1="506.0" y1="177.8" x2="800.0" y2="177.8" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="498" y="181.75" text-anchor="end">3</text>
+  <line x1="506.0" y1="132.3" x2="800.0" y2="132.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="498" y="136.33333333333331" text-anchor="end">4</text>
+  <line x1="506.0" y1="96.0" x2="506.0" y2="314.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="506.0" y1="314.0" x2="506.0" y2="319.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="506.0" y="334" text-anchor="middle">0</text>
+  <line x1="572.8" y1="96.0" x2="572.8" y2="314.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="572.8" y1="314.0" x2="572.8" y2="319.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="572.8181818181818" y="334" text-anchor="middle">0,25</text>
+  <line x1="639.6" y1="96.0" x2="639.6" y2="314.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="639.6" y1="314.0" x2="639.6" y2="319.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="639.6363636363636" y="334" text-anchor="middle">0,5</text>
+  <line x1="706.5" y1="96.0" x2="706.5" y2="314.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="706.5" y1="314.0" x2="706.5" y2="319.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="706.4545454545455" y="334" text-anchor="middle">0,75</text>
+  <line x1="773.3" y1="96.0" x2="773.3" y2="314.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="773.3" y1="314.0" x2="773.3" y2="319.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="773.2727272727273" y="334" text-anchor="middle">1</text>
+  <line x1="506.0" y1="96.0" x2="506.0" y2="314.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="506.0" y1="314.0" x2="800.0" y2="314.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="800" y="356" text-anchor="end">longueur L (m)</text>
+  <text class="nom" x="472" y="82" text-anchor="start">T² (s²)</text>
+  <circle cx="773.3" cy="130.7" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="773.3" cy="130.5" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="706.5" cy="176.3" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="706.5" cy="176.5" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="639.6" cy="222.3" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="639.6" cy="222.3" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="572.8" cy="268.2" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="572.8" cy="268.1" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M410 190 H456" marker-end="url(#fl)"/>
+  <text class="nom" x="506" y="384" text-anchor="start">XY (dispersion) : un point par essai</text>
+</svg>

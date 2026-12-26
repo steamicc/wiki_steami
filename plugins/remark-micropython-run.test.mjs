@@ -397,6 +397,17 @@ test('sample : annexes automatiques, .py triés par nom, main.py, main-vittascie
   ]);
 });
 
+test('replie : le nombre de lignes du programme, et la marque retirée', () => {
+  const racine = racineSample();
+  const enfants = transformer(pageSample(racine, 'activites/seul', 'replie'));
+  assert.equal(attributs(enfants[1]).replie, String(enfants[0].value.trimEnd().split('\n').length));
+  assert.equal(enfants[0].meta, undefined);
+  assert.throws(
+    () => transformer(pageSample(racine, 'activites/seul', 'replie norun')),
+    /replie.*norun/,
+  );
+});
+
 test('sample : confirm= garde son fonctionnement', () => {
   const racine = racineSample();
   const enfants = transformer(pageSample(racine, 'activites/seul', 'confirm="Efface tout"'));

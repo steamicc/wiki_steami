@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le montage de la station météo</title>
+  <desc id="desc">Vue de côté d'un mur percé d'une fenêtre. Dehors, sous une avancée du toit, l'Env Sensor est suspendu dans un gobelet blanc retourné et percé de trous. Son câble pend plus bas que la fenêtre, puis remonte et entre par un espace bouché avec de la mousse. Dedans, la carte est posée sur une table et alimentée par un chargeur USB. Dehors aussi, un anémomètre facultatif, avec un Magnet Sensor sous le passage de l'aimant.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="455" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le montage, vu de côté</text>
+  <rect x="24" y="62" width="236" height="376" rx="0" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="280" y="62" width="240" height="376" rx="0" fill="#fffdf5" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="36" y="430" text-anchor="start" style="fill:#57606a">dehors, à l'ombre</text>
+  <text class="detail" x="508" y="84" text-anchor="end" style="fill:#57606a">dans la salle</text>
+  <rect x="260" y="62" width="20" height="100" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="260" y="288" width="20" height="150" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="267" y="162" width="6" height="112" rx="0" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5"/>
+  <rect x="263" y="274" width="14" height="14" rx="0" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="168" y="92" width="92" height="8" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path d="M208 100 V116" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M182 116 H234 L242 192 H174 z" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="188.0" cy="140.0" r="3" fill="#eaf4ff" stroke="#57606a" stroke-width="1.2"/>
+  <circle cx="200.0" cy="132.0" r="3" fill="#eaf4ff" stroke="#57606a" stroke-width="1.2"/>
+  <circle cx="216.0" cy="132.0" r="3" fill="#eaf4ff" stroke="#57606a" stroke-width="1.2"/>
+  <circle cx="228.0" cy="140.0" r="3" fill="#eaf4ff" stroke="#57606a" stroke-width="1.2"/>
+  <rect x="192" y="158" width="32" height="22" rx="4" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <rect x="202" y="164" width="12" height="9" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M208 180 C208 250 210 312 230 312 C250 312 248 281 270 281 C296 281 302 330 336 342" fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="334" y="312" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="394.0" cy="362.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="394.0" y="368" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1006.7</text>
+  <rect x="284" y="412" width="236" height="10" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="478" y="340" width="30" height="42" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="488.0" cy="356.0" r="2.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="498.0" cy="356.0" r="2.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M454 384 C470 404 470 366 480 366" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="80" y="250" width="8" height="150" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="50" y="400" width="68" height="10" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path d="M46 250 H134" fill="none" stroke="#57606a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="46.0" cy="250.0" r="16" fill="#c9d1d9" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="134.0" cy="250.0" r="16" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="134.0" cy="250.0" r="10" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="84.0" cy="250.0" r="6" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="98" y="254" width="11" height="6" rx="1" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="90" y="268" width="30" height="18" rx="4" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <path d="M120 278 C160 290 184 330 220 330 C254 330 250 286 270 286 C292 286 298 352 336 366" fill="none" stroke="#1f2328" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="552.0" cy="86.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="552" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="574" y="86" text-anchor="start">L'Env Sensor, au sec et à l'ombre</text>
+  <text class="detail" x="574" y="105" text-anchor="start">sous un gobelet blanc retourné, percé de trous</text>
+  <circle cx="552.0" cy="152.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="552" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="574" y="152" text-anchor="start">Un espace bouché</text>
+  <text class="detail" x="574" y="171" text-anchor="start">de la mousse ; le câble pend dehors</text>
+  <circle cx="552.0" cy="218.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="552" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="574" y="218" text-anchor="start">La carte, à l'intérieur</text>
+  <text class="detail" x="574" y="237" text-anchor="start">loin de la pluie ; la pression est la même</text>
+  <circle cx="552.0" cy="284.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="552" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="574" y="284" text-anchor="start">Un chargeur USB</text>
+  <text class="detail" x="574" y="303" text-anchor="start">pour tenir plusieurs jours</text>
+  <circle cx="552.0" cy="350.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="552" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="574" y="350" text-anchor="start">Un anémomètre, si l'on veut</text>
+  <text class="detail" x="574" y="369" text-anchor="start">le Magnet Sensor compte ses tours</text>
+  <circle cx="156.0" cy="150.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="156" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="296.0" cy="256.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="296" y="261" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="352.0" cy="300.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="352" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="493.0" cy="324.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="493" y="329" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <circle cx="84.0" cy="222.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="84" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+</svg>
