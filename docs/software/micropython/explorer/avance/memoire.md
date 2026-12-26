@@ -57,7 +57,18 @@ Le module `gc` donne l'état du tas :
 
 **Dossier** : <LienSample id="avance/memoire-libre" />.
 
-La première ligne affiche 153 280 octets. Le programme démarre l'écran juste après la première mesure, comme le conseille [Économiser la mémoire](#économiser-la-mémoire) : son image est le plus gros objet du programme. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
+### Essayer
+
+[![Le tas d'une V1c, 153 280 octets : presque tout est libre au départ ; l'écran en prend 28 800 pour son image et 7 680 pour convertir ses couleurs](/img/diagrams/avance-memoire.svg)](pathname:///img/diagrams/avance-memoire.svg)
+
+1. Lancer le programme : la première ligne écrit `Tas pour les objets : 153280 octets`.
+2. Comparer `Libre au départ` et `Libre après l'écran` : sur une V1c, l'écran a pris au moins 36 480 octets (28 800 + 7 680).
+3. Lire ensuite `Libre après Temperature` : la classe et le pilote du capteur ont pris encore un peu de place.
+4. À la fin, `micropython.mem_info()` écrit son résumé. Chercher `max free sz` et multiplier ce nombre par 16 : c'est la taille du plus grand bloc libre, en octets.
+
+### Comment ça marche
+
+Le programme démarre l'écran juste après la première mesure, comme le conseille [Économiser la mémoire](#économiser-la-mémoire) : son image est le plus gros objet du programme. Les octets libres dépendent de ce que la carte a déjà chargé : mesurer au début du programme, puis après chaque import, pour voir ce que coûte chacun.
 
 Un tas plein donne l'erreur `MemoryError: memory allocation failed, allocating N bytes`. Elle peut arriver alors que `gc.mem_free()` annonce plus que `N` octets libres : un objet a besoin d'un bloc d'un seul tenant, et un tas morcelé par beaucoup de petits objets n'en a plus d'assez grand. `micropython.mem_info()` donne la taille du plus grand bloc libre (`max free sz`, comptée en blocs de 16 octets).
 

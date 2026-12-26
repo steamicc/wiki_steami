@@ -72,6 +72,12 @@ Sur la V1a, le pont DAPLink (0x3b) peut ne pas répondre : le bus arrive sur d'a
 
 La page [Capteurs et bus internes](/docs/hardware/pin-mapping/internal-bus#adresses-i2c) détaille ces composants. Ne rien écrire à l'adresse 0x3b sans passer par les pilotes `daplink_bridge`, `daplink_flash` ou `steami_config` : le pont DAPLink garde la zone de configuration de la carte et les fichiers du lecteur **STEAMI**.
 
+### Essayer le bus interne
+
+1. Câble USB et batterie branchés, lancer le programme : la console écrit `Carte : V1c`, puis les adresses entre crochets, dont `'0x55'`, la jauge de batterie.
+2. Comparer la liste au tableau de la release : chaque adresse est un composant de la carte.
+3. Débrancher le câble, retirer la batterie, rebrancher le câble et relancer : `'0x55'` n'est plus dans la liste. La jauge est alimentée par la batterie.
+
 ## Bus externe (I2C3) : STEMMA QT et Qwiic
 
 L'I2C3 sort sur les deux connecteurs STEMMA/Qwiic J3 et J4, câblés en parallèle, et sur les broches P19 (SCL) et P20 (SDA) du connecteur edge. Le type des connecteurs dépend de la release :
@@ -108,3 +114,15 @@ Les pilotes de la bibliothèque prennent le bus en premier paramètre ([conventi
 ```
 
 **Dossier** : <LienSample id="communication/bme280-externe" />.
+
+### Essayer le bus externe
+
+Matériel : un module BME280 STEMMA QT ou Qwiic, et son câble.
+
+[![Brancher un module BME280 au connecteur J3 avec un câble Qwiic, carte débranchée ; trouver son adresse, 0x77 ; lire la température, la pression et l'humidité chaque seconde](/img/diagrams/i2c-module-externe.svg)](pathname:///img/diagrams/i2c-module-externe.svg)
+
+1. Débrancher la carte (câble USB, et batterie si elle est branchée). Relier le module au connecteur J3 ou J4, au dos de la carte, puis rebrancher.
+2. Lancer le premier programme : la console écrit l'adresse du module, par exemple `Modules : ['0x77']`.
+3. Lancer le second : une ligne s'écrit chaque seconde, par exemple `21.4 °C  1013.2 hPa  45 %`. Si le balayage a trouvé `0x76`, remplacer d'abord `0x77` par `0x76` dans une copie du programme.
+4. Souffler de près sur le module : l'humidité monte. C'est bien lui qui mesure, pas le capteur de la carte.
+5. Arrêter le programme, débrancher la carte, retirer le module, puis relancer le second programme : le pilote ne trouve plus le module, et le programme s'arrête sur une erreur.

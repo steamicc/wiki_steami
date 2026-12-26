@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">D'où vient la réponse</title>
+  <desc id="desc">Trois sources, essayées dans l'ordre. Si le programme impose la release, la première ligne finit par (forced by Steami.begin()). Sinon, si la zone de configuration contient un code de révision, elle finit par (read from the board config, revision 131). Sinon, si un capteur répond, un BME280 par exemple, elle finit par (detected: BME280 at 0x76).</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="319" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">D'où vient la réponse</text>
+  <text class="detail" x="776" y="38" text-anchor="end">exemple : une V1c</text>
+  <rect class="gris" x="24" y="64" width="250" height="60" rx="8"/>
+  <text class="nom" x="149.0" y="89.0" text-anchor="middle" style="fill:#bc4c00">1. Le programme</text>
+  <text class="detail" x="149.0" y="109.0" text-anchor="middle">la release est imposée</text>
+  <path class="fleche" d="M280 94 H338" marker-end="url(#fl)"/>
+  <text class="detail" x="309" y="86" text-anchor="middle">oui</text>
+  <rect x="346" y="70" width="430" height="48" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="362" y="90" text-anchor="start" style="fill:#ffffff">[STeaMi] Board V1c</text>
+  <text class="detail" x="362" y="108" text-anchor="start" style="fill:#ffffff">(forced by Steami.begin())</text>
+  <path class="fleche" d="M149 126 V150" marker-end="url(#fl)"/>
+  <text class="detail" x="161" y="143" text-anchor="start">sinon</text>
+  <rect class="gris" x="24" y="152" width="250" height="60" rx="8"/>
+  <text class="nom" x="149.0" y="177.0" text-anchor="middle" style="fill:#0969da">2. La zone de configuration</text>
+  <text class="detail" x="149.0" y="197.0" text-anchor="middle">un code de révision est lu</text>
+  <path class="fleche" d="M280 182 H338" marker-end="url(#fl)"/>
+  <text class="detail" x="309" y="174" text-anchor="middle">oui</text>
+  <rect x="346" y="158" width="430" height="48" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="362" y="178" text-anchor="start" style="fill:#ffffff">[STeaMi] Board V1c</text>
+  <text class="detail" x="362" y="196" text-anchor="start" style="fill:#ffffff">(read from the board config, revision 131)</text>
+  <path class="fleche" d="M149 214 V238" marker-end="url(#fl)"/>
+  <text class="detail" x="161" y="231" text-anchor="start">sinon</text>
+  <rect class="gris" x="24" y="240" width="250" height="60" rx="8"/>
+  <text class="nom" x="149.0" y="265.0" text-anchor="middle" style="fill:#1a7f37">3. Les capteurs</text>
+  <text class="detail" x="149.0" y="285.0" text-anchor="middle">un BME280 répond</text>
+  <path class="fleche" d="M280 270 H338" marker-end="url(#fl)"/>
+  <text class="detail" x="309" y="262" text-anchor="middle">oui</text>
+  <rect x="346" y="246" width="430" height="48" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="362" y="266" text-anchor="start" style="fill:#ffffff">[STeaMi] Board V1c</text>
+  <text class="detail" x="362" y="284" text-anchor="start" style="fill:#ffffff">(detected: BME280 at 0x76)</text>
+</svg>

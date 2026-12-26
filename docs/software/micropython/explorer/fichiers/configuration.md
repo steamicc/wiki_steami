@@ -32,7 +32,17 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 **Dossier** : <LienSample id="stockage/lire-configuration" />.
 
+### Essayer la lecture
+
+1. Lancer le programme. Après la ligne `[STeaMi] Board …` de `Steami.begin()`, la console écrit trois lignes, par exemple `Nom de la carte : STeaMi-01`, `Code de révision : 131` et `Release : V1c - trouvée par : config`.
+2. Comparer la release affichée avec celle de la carte : voir [Identifier sa version](/docs/hardware/revisions#identifier-sa-version).
+3. Débrancher la carte, la rebrancher, puis relancer le programme : les valeurs sont les mêmes. La zone les garde sans alimentation.
+
+### Ce que disent les valeurs
+
 `board_name` et `board_revision` valent `None` quand la zone ne contient pas ces valeurs. `Steami.origin()` vaut `config` quand la release vient du code de révision, `probe` quand elle a été reconnue à ses capteurs (voir le [README de `steami`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/README.md#release)).
+
+### Afficher toute la zone
 
 L'exemple [`show_config.py`](../../reference/exemples/steami-config/lecture.md#show_config) de `steami_config` affiche toute la zone : révision décodée, nom, calibrations, compteur de démarrages et contenu brut. Il ne modifie rien :
 
@@ -52,6 +62,8 @@ Ce programme crée lui-même le pont et la configuration : `SteamiConfig(Daplink
 - ne pas interrompre le programme (bouton **Reset**, câble USB, **Arrêter**) pendant `save()` : entre l'effacement et l'écriture, la zone est vide.
 
 :::
+
+[![Lire la zone dans la copie du programme ; changer le nom dans la copie seule ; enregistrer : toute la zone est effacée, puis réécrite avec la copie. Ne pas débrancher pendant l'enregistrement](/img/diagrams/fichiers-configuration.svg)](pathname:///img/diagrams/fichiers-configuration.svg)
 
 Les méthodes `set_…` et les affectations comme `config.board_name = "…"` ne changent que la copie en mémoire ; `save()` l'écrit dans la zone. Ce programme corrige le code de révision et le nom de la carte. Le code dépend de la release : reconnaître d'abord la carte avec [Identifier sa version](/docs/hardware/revisions#identifier-sa-version), puis prendre le programme de son onglet. Un code faux fait prendre la carte pour une autre release : sur une V1a ou une V1b enregistrée en `131`, `Temperature()` cherche le BME280 de la V1c et ne mesure plus rien.
 
@@ -91,6 +103,15 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 </Release>
 </ReleaseTabs>
 
+### Essayer l'écriture
+
+1. Lancer `show_config.py` et noter tout ce qu'il affiche, en particulier le nom et le code de révision. Si le code finit par `0`, la carte est un prototype : ne pas lancer le programme tel quel, il changerait ce code.
+2. Choisir l'onglet de la carte, puis lancer le programme. La console écrit `Avant :` suivi du code et du nom actuels, puis `Enregistré`. Ne toucher ni à la carte ni au câble avant ce dernier mot.
+3. Relancer `show_config.py` : le nom est maintenant `STeaMi-07`, et les calibrations sont toujours là.
+4. Remettre l'ancien nom : dans une copie du programme, remplacer `'STeaMi-07'` par le nom noté, puis la lancer. Si la carte n'avait pas de nom, écrire `config.board_name = None`.
+
+### Le code de révision
+
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
 Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../../../reference/daplink/api-micropython.md#steamiconfig) et dans le [README de `steami_config`](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami_config/README.md).
@@ -113,6 +134,8 @@ L'attribut `zone_may_be_empty` vaut `True` pour les deux dernières : le code de
 ```
 
 **Dossier** : <LienSample id="stockage/echec-enregistrement" />.
+
+Sur une carte en état de marche, ce programme écrit `Enregistré` dès le premier essai, et la carte s'appelle `STeaMi-07`. Ne pas chercher à provoquer un échec en débranchant la carte : la zone resterait vide. Pour remettre l'ancien nom, voir [Essayer l'écriture](#essayer-lécriture).
 
 Deux méthodes aident à ne pas écrire par-dessus une zone mal lue :
 

@@ -31,7 +31,16 @@ Ce programme fait à la main l'essentiel de ce que fait `Temperature`, sans cali
 
 **Dossier** : <LienSample id="carte/drivers-partages" />.
 
-Si le capteur ne répond pas, ou si une lecture échoue, la ligne affiche `nan` au lieu d'une température : l'exemple `board_info.py` indique alors quel composant ne répond pas.
+## Essayer
+
+[![La classe Temperature et le programme passent par le même pilote partagé, créé une seule fois, pour parler au BME280 de la V1c](/img/diagrams/avance-carte-pilotes-partages.svg)](pathname:///img/diagrams/avance-carte-pilotes-partages.svg)
+
+1. Lancer le programme : sur une V1c, la console écrit `Pas de capteur de lumière sur cette carte`, puis une ligne `Température :` par seconde.
+2. Réchauffer la carte en la tenant dans les mains : la température monte peu à peu.
+3. Si la ligne affiche `nan`, le capteur ne répond pas ou une lecture a échoué : l'exemple `board_info.py` indique alors quel composant ne répond pas.
+4. Le programme tourne sans fin : l'arrêter avec Ctrl-C, ou **Arrêter** sur le wiki.
+
+## Comment ça marche
 
 `Steami.has()` indique si la carte possède un composant pour une fonction : `Function.TEMPERATURE`, `HUMIDITY`, `PRESSURE`, `DISTANCE`, `ACCELEROMETER`, `GYROSCOPE`, `MAGNETOMETER`, `COMPASS`, `LIGHT`, `COLOR`, `GESTURE`, `BATTERY`, `BUTTONS`, `SCREEN`, `MICROPHONE`, `PROXIMITY`, `PADS` ou `USB_FILE`. Sur une V1c, `Steami.has(Function.LIGHT)` vaut `False` : la carte n'a pas de capteur de lumière, de couleur ni de gestes.
 

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" width="800" height="290"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une carte annonce, toutes les autres écoutent</title>
+  <desc id="desc">Une carte balise annonce son nom et la valeur 42, encore et encore, sans se connecter à personne. Deux cartes l'écoutent et lisent la même valeur, 42. Celle qui est tout près reçoit un signal fort, environ -40 dBm. Celle qui est loin, ou derrière un obstacle, reçoit un signal faible, environ -90 dBm.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="289" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une carte annonce, toutes les autres écoutent</text>
+  <rect class="carte" x="40" y="100" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="100.0" cy="150.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="100.0" y="157" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">42</text>
+  <text class="nom" x="100" y="226" text-anchor="middle">La balise</text>
+  <text class="detail" x="100" y="246" text-anchor="middle">annonce son nom et 42,</text>
+  <text class="detail" x="100" y="264" text-anchor="middle">encore et encore</text>
+  <path d="M185.5 113.7 A150 150 0 0 1 185.5 186.3" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M238.9 100.4 A205 205 0 0 1 238.9 199.6" fill="none" stroke="#3c8be4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M292.3 87.1 A260 260 0 0 1 292.3 212.9" fill="none" stroke="#6fabee" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M467.2 101.3 A430 430 0 0 1 467.2 198.7" fill="none" stroke="#8fbdf2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M518.9 95.4 A482 482 0 0 1 518.9 204.6" fill="none" stroke="#b5d3f7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M570.6 89.5 A534 534 0 0 1 570.6 210.5" fill="none" stroke="#d3e5fb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="318" y="100" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="378.0" cy="150.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="378.0" y="157" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">42</text>
+  <text class="nom" x="378" y="226" text-anchor="middle">Tout près</text>
+  <text class="detail" x="378" y="246" text-anchor="middle" style="fill:#1a7f37">signal fort : −40 dBm</text>
+  <rect class="carte" x="600" y="100" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="660.0" cy="150.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="660.0" y="157" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">42</text>
+  <text class="nom" x="660" y="226" text-anchor="middle">Loin, ou derrière un obstacle</text>
+  <text class="detail" x="660" y="246" text-anchor="middle" style="fill:#cf222e">signal faible : −90 dBm</text>
+</svg>

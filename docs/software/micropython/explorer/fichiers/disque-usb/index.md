@@ -24,11 +24,22 @@ Le DAPLink, le second microcontrôleur de la carte, fait apparaître le lecteur 
 
 ## Écrire avec `UsbFile`
 
-Cet exemple de la bibliothèque nomme le fichier `TEMP.CSV` et y ajoute une mesure de température toutes les 10 secondes, sans fin. Les lignes s'ajoutent à la suite du contenu existant, au format `secondes,température`, séparées par une virgule : par exemple `20,24.31`. Pour effacer le fichier et repartir avec l'en-tête `seconds,temperature_c`, maintenir le bouton A pendant le démarrage du programme : la console affiche alors `Button A held: erasing the file (up to about 20 s).`, puis `Erase failed: the file keeps its content.` si l'effacement échoue. Chaque ligne écrite est aussi affichée dans la console ; `Write failed (flash full?).` signale un échec d'écriture, et `No USB file:` suivi de la cause un pont qui ne répond pas, ce qui arrête le programme. Pour voir `TEMP.CSV` sur le lecteur, débrancher puis rebrancher la carte, puis l'ouvrir dans un tableur.
+Cet exemple de la bibliothèque nomme le fichier `TEMP.CSV` et y ajoute une mesure de température toutes les 10 secondes, sans fin. Les lignes s'ajoutent à la suite du contenu existant, au format `secondes,température`, séparées par une virgule : par exemple `20,24.31`. Chaque ligne écrite est aussi affichée dans la console ; `Write failed (flash full?).` signale un échec d'écriture, et `No USB file:` suivi de la cause un pont qui ne répond pas, ce qui arrête le programme.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/usb_file.py confirm="Renomme le fichier du disque USB en TEMP.CSV et y ajoute une ligne toutes les 10 s sans fin ; avec le bouton A tenu au démarrage, efface d'abord son contenu (jusqu'à 20 s)"
 
 ```
+
+### Essayer `UsbFile`
+
+[![Écrire une ligne l'ajoute à la fin du fichier ; renommer garde le contenu ; effacer fait perdre tout le contenu et garde le nom. Débrancher puis rebrancher la carte pour voir le changement](/img/diagrams/fichiers-disque-usb.svg)](pathname:///img/diagrams/fichiers-disque-usb.svg)
+
+1. Si le fichier du lecteur **STEAMI** compte, le copier d'abord sur l'ordinateur. Lancer le programme sans toucher au bouton A : la console écrit une ligne toutes les 10 secondes, par exemple `0,24.31`, puis `10,24.32`. Le fichier s'appelle maintenant `TEMP.CSV`, et ses anciennes lignes restent.
+2. Cliquer sur **Arrêter**, puis relancer : les secondes repartent de 0. Les nouvelles lignes vont à la suite des anciennes.
+3. Débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher : le lecteur montre `TEMP.CSV` à jour. L'ouvrir dans un tableur.
+4. Pour repartir d'un fichier vide, tenir le bouton A enfoncé pendant le lancement, jusqu'au message `Button A held: erasing the file (up to about 20 s).` **Tout le contenu du fichier est effacé**, puis l'en-tête `seconds,temperature_c` est écrit. Si l'effacement échoue, la console écrit `Erase failed: the file keeps its content.`
+
+### Les méthodes de `UsbFile`
 
 `UsbFile` fonctionne sur les trois releases. Sa méthode `is_empty()` renvoie `True` si le fichier est vide, sans rien modifier. Les trois méthodes suivantes **modifient la carte** : elles écrivent dans la flash externe, qui garde le fichier après un redémarrage.
 
@@ -46,7 +57,15 @@ Cet exemple de la bibliothèque ([`read_file.py`](/docs/software/micropython/ref
 
 ```
 
-La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un firmware plus ancien, le fichier paraît vide au programme. Le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) corrige le problème. `read()` lit le fichier par secteurs de 256 octets, avec une pause de 200 ms par secteur : compter environ une seconde par kilo-octet. `read(1000)` ne lit que les 1000 premiers octets.
+### Essayer la lecture
+
+1. Lancer le programme : la console écrit le nom du fichier, par exemple `Reading file: TEMP.CSV`, puis son contenu. La dernière ligne donne le nombre d'octets lus.
+2. Si la console écrit `(empty)`, le fichier est vide : lancer d'abord un programme qui écrit, puis relire.
+3. Comparer avec le lecteur **STEAMI** : le programme lit le fichier à jour, alors que le lecteur attend un débranchement.
+
+### Ce qu'il faut pour lire
+
+La lecture demande un firmware DAPLink de mars 2026 ou plus récent : avec un firmware plus ancien, le programme s'arrête sur `OSError: DAPLink firmware too old or bridge not answering`. Le [mettre à jour](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) corrige le problème. `read()` lit le fichier par secteurs de 256 octets, avec une pause de 200 ms par secteur : compter environ une seconde par kilo-octet. `read(1000)` ne lit que les 1000 premiers octets.
 
 ## Écrire dans le fichier
 
@@ -57,6 +76,15 @@ Ce programme écrit dans le même fichier que celui de [`UsbFile`](#écrire-avec
 ```
 
 **Dossier** : <LienSample id="stockage/fichier-disque-usb" />.
+
+### Essayer trente mesures
+
+1. Lancer le programme et confirmer. La console reste muette une trentaine de secondes, puis écrit `30 lignes ajoutées à TEMP.CSV`.
+2. Lancer le programme de [lecture](#lire-le-fichier) : il montre les 1024 premiers octets du fichier. Dans un fichier vide au départ, ils commencent par l'en-tête `secondes;temperature`, puis `0;24.31` par exemple.
+3. Relancer le programme : il ajoute de nouveau l'en-tête et trente mesures, sans rien effacer.
+4. Débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher : le lecteur **STEAMI** montre les nouvelles lignes.
+
+### Les règles du fichier
 
 Ce qu'il faut savoir sur ce fichier :
 

@@ -37,7 +37,18 @@ Ce programme affiche chaque seconde la température, la pression, l'altitude et 
 
 **Dossier** : <LienSample id="carte/toutes-les-cartes" />.
 
-Il ne cherche pas à savoir sur quelle carte il tourne : la première classe démarrée la reconnaît.
+## Essayer
+
+[![Le même programme lit la température avec le BME280 sur une V1c, avec le WSEN-HIDS sur une V1a ou une V1b](/img/diagrams/avance-carte-toutes.svg)](pathname:///img/diagrams/avance-carte-toutes.svg)
+
+1. Lancer le programme : la console écrit `Capteur de température : BME280` sur une V1c, `WSEN-HIDS` sur une V1a ou une V1b.
+2. Une ligne s'écrit ensuite chaque seconde, avec les quatre mesures. Poser la carte à plat, écran vers le haut, et approcher une main au-dessus du capteur de distance, juste à droite de l'écran : la distance baisse.
+3. Avec une carte d'une autre version, lancer le même programme sans rien changer : les mêmes lignes s'écrivent, seul le nom du capteur de température change.
+4. Le programme tourne sans fin : l'arrêter avec Ctrl-C, ou **Arrêter** sur le wiki.
+
+## Comment ça marche
+
+Le programme ne cherche pas à savoir sur quelle carte il tourne : la première classe démarrée la reconnaît.
 
 Les autres classes s'utilisent de la même façon. Chaque page d'[Explorer la carte](/docs/software/micropython/explorer) commence par le programme de la sienne.
 
@@ -50,6 +61,11 @@ Ce programme écrit la version de la carte dans la console et sur l'écran, puis
 ```
 
 **Dossier** : <LienSample id="carte/version" />.
+
+### Essayer la version
+
+1. Lancer le programme : la console écrit la version, `V1c` par exemple, et l'écran la montre en titre, avec « distance : oui ».
+2. Remplacer `Function.DISTANCE` par `Function.LIGHT`, et « distance » par « lumière » dans les deux textes, puis relancer. Sur une V1c, l'écran affiche « lumière : non » : elle n'a pas de capteur de lumière.
 
 ![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.webp)
 

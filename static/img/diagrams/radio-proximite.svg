@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 368" width="800" height="368"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus près, plus de signal, plus de jauge</title>
+  <desc id="desc">Deux cartes, une balise et un scanner, à trois distances. Tout près, le scanner affiche -30 dBm : la jauge est pleine, à 100 %, en rouge, sa couleur au-dessus de 70 %. Un peu plus loin, il affiche -60 dBm : la jauge est à moitié, à 50 %, en gris clair, sa couleur au-dessus de 40 %. Loin, il affiche -90 dBm : la jauge est vide, à 0 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="367" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus près, plus de signal, plus de jauge</text>
+  <rect x="89.0" y="76" width="46" height="38" rx="6" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="112.0" cy="95.0" r="15" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <rect x="145.0" y="76" width="46" height="38" rx="6" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="168.0" cy="95.0" r="15" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="140.0" cy="190.0" r="58" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M107.5 222.5 A46 46 0 1 1 172.5 222.5" fill="none" stroke="#3a3f46" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M107.5 222.5 A46 46 0 1 1 172.5 222.5" fill="none" stroke="#e5383b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="140" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">-30</text>
+  <text x="140" y="212" text-anchor="middle" font-size="13" fill="#ffffff">dBm</text>
+  <text class="nom" x="140" y="276" text-anchor="middle">Tout près</text>
+  <text class="detail" x="140" y="297" text-anchor="middle">−30 dBm : 100 %</text>
+  <text class="detail" x="140" y="316" text-anchor="middle">jauge rouge au-dessus de 70 %</text>
+  <rect x="331.0" y="76" width="46" height="38" rx="6" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="354.0" cy="95.0" r="15" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <rect x="423.0" y="76" width="46" height="38" rx="6" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="446.0" cy="95.0" r="15" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M382.0 95 L418.0 95" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <circle cx="400.0" cy="190.0" r="58" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M367.5 222.5 A46 46 0 1 1 432.5 222.5" fill="none" stroke="#3a3f46" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M367.5 222.5 A46 46 0 0 1 400.0 144.0" fill="none" stroke="#d0d7de" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">-60</text>
+  <text x="400" y="212" text-anchor="middle" font-size="13" fill="#ffffff">dBm</text>
+  <text class="nom" x="400" y="276" text-anchor="middle">Entre les deux</text>
+  <text class="detail" x="400" y="297" text-anchor="middle">−60 dBm : 50 %</text>
+  <text class="detail" x="400" y="316" text-anchor="middle">jauge claire au-dessus de 40 %</text>
+  <rect x="569.0" y="76" width="46" height="38" rx="6" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="592.0" cy="95.0" r="15" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <rect x="705.0" y="76" width="46" height="38" rx="6" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="728.0" cy="95.0" r="15" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M620.0 95 L700.0 95" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <circle cx="660.0" cy="190.0" r="58" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M627.5 222.5 A46 46 0 1 1 692.5 222.5" fill="none" stroke="#3a3f46" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="660" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">-90</text>
+  <text x="660" y="212" text-anchor="middle" font-size="13" fill="#ffffff">dBm</text>
+  <text class="nom" x="660" y="276" text-anchor="middle">Loin</text>
+  <text class="detail" x="660" y="297" text-anchor="middle">−90 dBm : 0 %</text>
+  <text class="detail" x="660" y="316" text-anchor="middle">jauge grise, vide</text>
+  <circle cx="32.0" cy="346.0" r="7" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="46" y="351" text-anchor="start">la balise</text>
+  <circle cx="132.0" cy="346.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="146" y="351" text-anchor="start">le scanner, dont l'écran est dessiné en grand</text>
+</svg>

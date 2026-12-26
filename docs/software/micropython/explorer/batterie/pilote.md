@@ -16,6 +16,16 @@ Le programme de cette page vient des exemples de la bibliothèque (voir [Aller p
 
 ```
 
+## Essayer
+
+[![Entre la batterie et la carte, une résistance permet à la jauge BQ27441 de mesurer le courant ; elle mesure aussi la tension, et en déduit la charge. Le pilote sait de plus noter la capacité de la batterie, lire la puissance et régler des seuils](/img/diagrams/batterie-pilote.svg)](pathname:///img/diagrams/batterie-pilote.svg)
+
+1. Batterie et câble USB branchés, lancer le programme : `Fuel Gauge Test` s'écrit, puis cinq lignes toutes les 10 secondes : la charge (`State of Charge:`), la tension (`Battery Voltage:`), le courant moyen (`Average Current:`), la capacité pleine (`Full Capacity:`) et la capacité restante (`Remaining Capacity:`).
+2. Regarder le courant : il est positif pendant la charge, proche de 0 avec une batterie pleine.
+3. Lire la capacité écrite sur la batterie. Si elle n'est pas de 650 mAh, la donner au pilote dans une copie du programme, par exemple `fg = BQ27441(i2c, capacity_mAh=1000)`. Relancer le programme d'origine remet 650 mAh.
+
+## Comment ça marche
+
 Sans batterie, la jauge n'est pas sur le bus I²C : le constructeur lève une erreur `OSError` qui demande de brancher une batterie. Le constructeur indique à la jauge la capacité de la batterie, 650 mAh par défaut ; pour une autre batterie, la passer en paramètre : `BQ27441(i2c, capacity_mAh=1000)`.
 
 D'autres programmes utilisent ce pilote :

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 288" width="800" height="288"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Veille profonde : la carte recommence au début</title>
+  <desc id="desc">Un cycle sans fin. main.py démarre et écrit le nombre de réveils : 0, 1, 2 et ainsi de suite. La LED bleue s'allume une seconde. Si le bouton B est relâché, la carte entre en veille profonde pour 10 secondes et perd ses variables, puis elle redémarre et main.py recommence au début. Si le bouton B est tenu, le programme s'arrête et la console reste disponible.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="287" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Veille profonde : la carte recommence au début</text>
+  <rect class="carte" x="24" y="86" width="150" height="70" rx="8"/>
+  <text class="nom" x="99.0" y="116.0" text-anchor="middle">main.py démarre</text>
+  <text class="detail" x="99.0" y="136.0" text-anchor="middle">réveils : 0, 1, 2…</text>
+  <path class="fleche" d="M178 121 H226" marker-end="url(#fl)"/>
+  <rect class="gris" x="232" y="86" width="150" height="70" rx="8"/>
+  <text class="nom" x="307.0" y="116.0" text-anchor="middle" style="fill:#0969da">LED bleue</text>
+  <text class="detail" x="307.0" y="136.0" text-anchor="middle">allumée 1 s</text>
+  <path class="fleche" d="M386 121 H516" marker-end="url(#fl)"/>
+  <text class="detail" x="451" y="108" text-anchor="middle">B relâché</text>
+  <rect x="522" y="86" width="254" height="70" rx="8" fill="#0b3d66" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="649" y="118" text-anchor="middle" style="fill:#ffffff">veille profonde</text>
+  <text class="detail" x="649" y="138" text-anchor="middle" style="fill:#ffffff">10 s, variables perdues</text>
+  <path class="fleche" d="M649 80 V62 H99 V80" marker-end="url(#fl)"/>
+  <rect x="290" y="52" width="180" height="20" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="380" y="67" text-anchor="middle">la carte redémarre</text>
+  <path class="fleche" d="M307 160 V202" marker-end="url(#fl)"/>
+  <text class="detail" x="319" y="186" text-anchor="start">B tenu</text>
+  <rect class="gris" x="182" y="208" width="250" height="56" rx="8"/>
+  <text class="nom" x="307.0" y="231.0" text-anchor="middle" style="fill:#1a7f37">le programme s'arrête</text>
+  <text class="detail" x="307.0" y="251.0" text-anchor="middle">la console reste disponible</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 286" width="800" height="286"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">De la température aux deux octets de l'annonce</title>
+  <desc id="desc">La carte mesure 21,37 °C. Multipliée par 100, la température devient 2137, soit 0x0859 en hexadécimal. L'annonce la porte sur deux octets, 59 puis 08, l'octet de poids faible en premier. Sans se connecter, l'application du téléphone lit le nom de la carte, par exemple STeaMi-37DE, et la donnée 0x5908.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="285" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">De la température aux deux octets de l'annonce</text>
+  <rect class="carte" x="30" y="100" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="90.0" cy="150.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="90.0" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">21.4C</text>
+  <text class="nom" x="90" y="226" text-anchor="middle">21,37 °C</text>
+  <text class="detail" x="90" y="246" text-anchor="middle">mesurés par la carte</text>
+  <path class="fleche" d="M160 150 L212 150" marker-end="url(#fl)"/>
+  <text class="detail" x="186" y="138" text-anchor="middle">× 100</text>
+  <rect class="gris" x="222" y="120" width="90" height="60" rx="8"/>
+  <text class="titre" x="267" y="156" text-anchor="middle">2137</text>
+  <text class="nom" x="267" y="226" text-anchor="middle">0x0859</text>
+  <text class="detail" x="267" y="246" text-anchor="middle">en hexadécimal</text>
+  <path class="fleche" d="M320 150 L372 150" marker-end="url(#fl)"/>
+  <rect x="382" y="120" width="50" height="60" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+  <text class="titre" x="407" y="156" text-anchor="middle" style="fill:#0969da">59</text>
+  <rect x="436" y="120" width="50" height="60" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="2"/>
+  <text class="titre" x="461" y="156" text-anchor="middle" style="fill:#bc4c00">08</text>
+  <text class="nom" x="434" y="226" text-anchor="middle">dans l'annonce</text>
+  <text class="detail" x="434" y="246" text-anchor="middle">l'octet de poids faible</text>
+  <text class="detail" x="434" y="264" text-anchor="middle">en premier</text>
+  <path d="M512.3 139.7 A16 16 0 0 1 512.3 160.3" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M521.4 132.0 A28 28 0 0 1 521.4 168.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M530.6 124.3 A40 40 0 0 1 530.6 175.7" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="570" y="74" width="110" height="152" rx="12" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="576" y="86" width="98" height="124" rx="3" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="625.0" cy="218.0" r="3" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text x="625.0" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">STeaMi-37DE</text>
+  <text x="625.0" y="163" text-anchor="middle" font-size="17" font-weight="700" fill="#0969da">0x5908</text>
+  <text class="nom" x="692" y="140" text-anchor="start">sans</text>
+  <text class="nom" x="692" y="160" text-anchor="start">connexion</text>
+  <text class="detail" x="625" y="250" text-anchor="middle">l'application lit l'annonce</text>
+</svg>

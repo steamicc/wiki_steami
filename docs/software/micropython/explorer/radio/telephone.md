@@ -26,6 +26,16 @@ La température vient de `steami.Temperature`, qui choisit automatiquement le ca
 
 **Dossier** : <LienSample id="communication/ble-temperature" />.
 
+### Essayer
+
+[![Trois étapes : la carte s'annonce, le téléphone se connecte, puis il lit 2615, soit 26,15 °C](/img/diagrams/radio-telephone.svg)](pathname:///img/diagrams/radio-telephone.svg)
+
+1. Lancer le programme sur une carte : la console écrit `Température : … °C` chaque seconde.
+2. Poser un doigt sur le capteur de température : la valeur monte.
+3. Connecter un téléphone (étapes [plus bas](#lire-la-valeur-depuis-un-téléphone)) : la console écrit `Connexion de` et l'adresse du téléphone.
+4. Comparer les deux valeurs : `2615` sur le téléphone vaut 26,15 °C dans la console. Certaines applications font elles-mêmes la conversion.
+5. Se déconnecter dans l'application : la console écrit `Déconnexion`, et la carte s'annonce à nouveau.
+
 ### Essayer sans téléphone
 
 Le simulateur de STeaMi Python a un téléphone virtuel, qui cherche la carte, s'y connecte et affiche la température. Ni carte, ni pile radio, ni application ne sont nécessaires : voir [Connecter un téléphone](../../outils/steami-python/simulateur/radio-bluetooth/telephone.md).

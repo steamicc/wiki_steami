@@ -51,7 +51,7 @@ Deux propriétés de la mémoire expliquent le fonctionnement du fichier :
 - Une flash effacée contient des octets `0xFF`, et le fichier s'arrête au premier `0xFF`. C'est ainsi que le DAPLink trouve la fin du fichier : avant chaque ajout, il la cherche en quelques lectures, quelle que soit la taille du fichier. Pour la même raison, le fichier ne peut pas contenir l'octet `0xFF` ; le texte, lui, n'en contient jamais.
 - Une flash ne se réécrit pas comme une mémoire vive : un octet déjà écrit ne peut plus être modifié sans effacer d'abord tout un bloc de la mémoire. Le DAPLink ne permet donc que deux façons de modifier le fichier, et le driver n'en propose pas d'autre : l'ajout à la fin (`write()`, `write_line()`) et l'effacement complet, `clear_flash()`. Le fichier peut atteindre 8 384 512 octets : les 8 Mo de la mémoire, moins les 4 derniers Ko, qui gardent le nom.
 
-**Avec un ancien firmware DAPLink** : `read_sector()` envoie le numéro du secteur sur deux octets, que les firmwares antérieurs à mars 2026 refusent. Avec un tel firmware, le fichier paraît vide au programme : `read_file.py` affiche `(empty)`, `write_csv.py` n'affiche rien après `File content:`, et `data_logger.py` réécrit son en-tête à chaque lancement. La page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) indique comment mettre le firmware à jour.
+**Avec un ancien firmware DAPLink** : `read_sector()` envoie le numéro du secteur sur deux octets, que les firmwares antérieurs à mars 2026 refusent. Avec un tel firmware, la relecture arrête le programme sur `OSError: DAPLink firmware too old or bridge not answering` : `read_file.py` n'affiche que le nom du fichier, `write_csv.py` s'arrête après `Data written.`, et `data_logger.py` s'arrête avant d'enregistrer une mesure. La page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) indique comment mettre le firmware à jour.
 
 ## `flash_info.py` {#flash_info}
 
@@ -97,7 +97,7 @@ Logged: 11,520
 
 Le fichier garde son nom : l'exemple ne l'appelle **LOG.CSV** que s'il n'en a pas encore, et dans ce cas la ligne `File: …` n'apparaît pas. La première ligne enregistrée peut valoir 1 seconde plutôt que 0 : la relecture du début du fichier prend près d'une seconde. Les valeurs de cet extrait sont données pour l'exemple. Le programme tourne jusqu'à un clic sur **Arrêter**.
 
-Quand le fichier contient déjà des lignes, la console en recopie le début (1024 octets au plus) : à chaque lancement, on y retrouve le début du relevé, c'est-à-dire l'en-tête et les premières lignes enregistrées. Dès que le fichier dépasse 1024 octets, ce ne sont donc plus les lignes les plus récentes qui s'affichent. `first 0 bytes` signifie que le fichier est vide, ou que le firmware DAPLink est trop ancien pour le relire (voir [Le pilote en bref](#le-driver-en-bref)).
+Quand le fichier contient déjà des lignes, la console en recopie le début (1024 octets au plus) : à chaque lancement, on y retrouve le début du relevé, c'est-à-dire l'en-tête et les premières lignes enregistrées. Dès que le fichier dépasse 1024 octets, ce ne sont donc plus les lignes les plus récentes qui s'affichent. `first 0 bytes` signifie que le fichier est vide. Un firmware DAPLink trop ancien pour relire le fichier arrête le programme sur une `OSError` (voir [Le pilote en bref](#le-driver-en-bref)).
 
 Les autres messages possibles :
 
@@ -157,7 +157,7 @@ hello
 6 bytes
 ```
 
-La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur, et c'est aussi ce qu'affiche un firmware DAPLink trop ancien pour relire le fichier (voir [Le pilote en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde par kilo-octet. Comme pour [`flash_info.py`](#flash_info), un fichier qui n'a jamais reçu de nom arrête le programme sur une `UnicodeError`, et un DAPLink absent sur une `OSError`.
+La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur. Un firmware DAPLink trop ancien pour relire le fichier arrête le programme sur une `OSError` (voir [Le pilote en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde par kilo-octet. Comme pour [`flash_info.py`](#flash_info), un fichier qui n'a jamais reçu de nom arrête le programme sur une `UnicodeError`, et un DAPLink absent sur une `OSError`.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/read_file.py
 

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 328" width="800" height="328"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois mémoires, trois usages</title>
+  <desc id="desc">La carte garde ses données dans trois mémoires séparées. Les fichiers de la carte : le programme main.py et ses fichiers, par exemple mesures.csv, visibles avec un outil MicroPython. Le fichier du disque USB : un seul fichier de mesures, par exemple MESURES.CSV, visible sur le lecteur STEAMI de l'ordinateur. La zone de configuration : le nom, la révision et les calibrations de la carte, à lire avec un programme.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="327" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Trois mémoires, trois usages</text>
+  <rect class="carte" x="24" y="58" width="240" height="250" rx="8"/>
+  <text class="nom" x="144" y="86" text-anchor="middle">Fichiers de la carte</text>
+  <text class="detail" x="144" y="108" text-anchor="middle">le programme</text>
+  <text class="detail" x="144" y="126" text-anchor="middle">et ses fichiers</text>
+  <rect x="54" y="142" width="180" height="84" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="144" y="177.0" text-anchor="middle">main.py</text>
+  <text class="nom" x="144" y="201.0" text-anchor="middle">mesures.csv</text>
+  <text class="detail" x="144" y="256" text-anchor="middle">pour les voir :</text>
+  <text class="detail" x="144" y="276" text-anchor="middle" style="fill:#0969da">un outil MicroPython</text>
+  <rect class="carte" x="280" y="58" width="240" height="250" rx="8"/>
+  <text class="nom" x="400" y="86" text-anchor="middle">Fichier du disque USB</text>
+  <text class="detail" x="400" y="108" text-anchor="middle">un seul fichier</text>
+  <text class="detail" x="400" y="126" text-anchor="middle">de mesures</text>
+  <rect x="310" y="142" width="180" height="84" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="400" y="189.0" text-anchor="middle">MESURES.CSV</text>
+  <text class="detail" x="400" y="256" text-anchor="middle">pour le voir :</text>
+  <text class="detail" x="400" y="276" text-anchor="middle" style="fill:#0969da">le lecteur STEAMI</text>
+  <rect class="carte" x="536" y="58" width="240" height="250" rx="8"/>
+  <text class="nom" x="656" y="86" text-anchor="middle">Zone de configuration</text>
+  <text class="detail" x="656" y="108" text-anchor="middle">les réglages</text>
+  <text class="detail" x="656" y="126" text-anchor="middle">de la carte</text>
+  <rect x="566" y="142" width="180" height="84" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="656" y="177.0" text-anchor="middle">nom, révision</text>
+  <text class="nom" x="656" y="201.0" text-anchor="middle">calibrations</text>
+  <text class="detail" x="656" y="256" text-anchor="middle">pour les voir :</text>
+  <text class="detail" x="656" y="276" text-anchor="middle" style="fill:#0969da">un programme</text>
+</svg>

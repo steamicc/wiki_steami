@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 298" width="800" height="298"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La carte corrige toute seule</title>
+  <desc id="desc">Deux cas, avec un capteur qui mesure 24,8 degrés. Quand une calibration est enregistrée dans la zone de configuration, ici un décalage de moins 0,5 degré, la carte l'ajoute et le programme reçoit 24,3 degrés. Sans calibration enregistrée, la mesure ne change pas : le programme reçoit 24,8 degrés.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="297" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">La carte corrige toute seule</text>
+  <text class="nom" x="24" y="68" text-anchor="start">Calibration enregistrée</text>
+  <rect class="gris" x="24" y="82" width="170" height="70" rx="8"/>
+  <text class="detail" x="109" y="110" text-anchor="middle">Le capteur mesure</text>
+  <text class="nom" x="109" y="134" text-anchor="middle">24.8 °C</text>
+  <path class="fleche" d="M202 117 H266" marker-end="url(#fl)"/>
+  <rect class="carte" x="274" y="82" width="236" height="70" rx="8"/>
+  <text class="nom" x="392" y="110" text-anchor="middle" style="fill:#1a7f37">ajouter −0.5 °C</text>
+  <text class="detail" x="392" y="134" text-anchor="middle">lu dans la zone de configuration</text>
+  <path class="fleche" d="M518 117 H582" marker-end="url(#fl)"/>
+  <rect class="gris" x="590" y="82" width="186" height="70" rx="8"/>
+  <text class="detail" x="683" y="110" text-anchor="middle">Le programme reçoit</text>
+  <text class="nom" x="683" y="134" text-anchor="middle" style="fill:#1a7f37">24.3 °C</text>
+  <text class="nom" x="24" y="190" text-anchor="start">Pas de calibration</text>
+  <rect class="gris" x="24" y="204" width="170" height="70" rx="8"/>
+  <text class="detail" x="109" y="232" text-anchor="middle">Le capteur mesure</text>
+  <text class="nom" x="109" y="256" text-anchor="middle">24.8 °C</text>
+  <path class="fleche" d="M202 239 H266" marker-end="url(#fl)"/>
+  <rect class="carte" x="274" y="204" width="236" height="70" rx="8"/>
+  <text class="nom" x="392" y="232" text-anchor="middle" style="fill:#1f2328">aucune correction</text>
+  <text class="detail" x="392" y="256" text-anchor="middle">la mesure ne change pas</text>
+  <path class="fleche" d="M518 239 H582" marker-end="url(#fl)"/>
+  <rect class="gris" x="590" y="204" width="186" height="70" rx="8"/>
+  <text class="detail" x="683" y="232" text-anchor="middle">Le programme reçoit</text>
+  <text class="nom" x="683" y="256" text-anchor="middle" style="fill:#1f2328">24.8 °C</text>
+</svg>

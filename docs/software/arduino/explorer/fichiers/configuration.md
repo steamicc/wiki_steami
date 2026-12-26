@@ -33,7 +33,17 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 <EssayerExemple id="stockage/lire-configuration" source="sample" />
 
+### Essayer la lecture
+
+1. Téléverser le croquis et regarder le moniteur série : il écrit par exemple `Nom de la carte : STeaMi-01`, `Code de révision : 131` et `Release : V1c - trouvée par : config`. S'il reste vide, appuyer sur le bouton **Reset**.
+2. Comparer la release affichée avec celle de la carte : voir [Identifier sa version](/docs/hardware/revisions#identifier-sa-version).
+3. Débrancher la carte, la rebrancher, puis appuyer sur **Reset** : les valeurs sont les mêmes. La zone les garde sans alimentation, et un téléversement ne l'efface pas.
+
+### Ce que disent les valeurs
+
 `boardName()` et `boardRevision()` renvoient `false` quand la zone ne contient pas cette valeur. `Steami.origin()` vaut `SteamiOrigin::CONFIG` quand la release vient du code de révision, `SteamiOrigin::PROBE` quand elle a été reconnue à ses capteurs, `SteamiOrigin::NONE` quand la release est inconnue, et `SteamiOrigin::FORCED_RUNTIME` ou `SteamiOrigin::FORCED_DEFINE` quand elle a été forcée (voir [Comment la carte est reconnue](../avance/carte/index.md#comment-la-carte-est-reconnue)).
+
+### Afficher toute la zone
 
 L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : révision décodée, nom, calibrations et compteur de démarrages. Il ne modifie rien. Ce programme crée lui-même le pont et la configuration (`SteamiConfig config(bridge)`) ; sans la classe `Steami`, il faut appeler `bridge.hasConfigZone()` avant `load()` sur une carte dont le DAPLink est ancien : sur ces firmwares, les commandes de la zone de configuration bloquent le pont. `Steami.config()` fait ce test.
 
@@ -47,6 +57,8 @@ L'exemple **STeaMi → STEAMI_CONFIG → show_config** affiche toute la zone : r
 - ne pas interrompre le programme (bouton **Reset**, câble USB, téléversement) pendant `save()` : entre l'effacement et l'écriture, la zone est vide.
 
 :::
+
+[![Lire la zone dans la copie du programme ; changer le nom dans la copie seule ; enregistrer : toute la zone est effacée, puis réécrite avec la copie. Ne pas débrancher pendant l'enregistrement](/img/diagrams/fichiers-configuration.svg)](pathname:///img/diagrams/fichiers-configuration.svg)
 
 `setBoardRevision()`, `setBoardName()` et les autres méthodes `set…` ne changent que la copie en mémoire ; `save()` l'écrit dans la zone et renvoie `false` si l'écriture échoue. Ce programme corrige le code de révision et le nom de la carte. Le code dépend de la release : reconnaître d'abord la carte avec [Identifier sa version](/docs/hardware/revisions#identifier-sa-version), puis prendre le programme de son onglet. Un code faux fait prendre la carte pour une autre release : sur une V1a ou une V1b enregistrée en `131`, `SteamiTemperature` cherche le BME280 de la V1c et ne mesure plus rien.
 
@@ -86,6 +98,15 @@ Au démarrage suivant, `Steami.begin()` affiche `[STeaMi] Board V1c (read from t
 </Release>
 </ReleaseTabs>
 
+### Essayer l'écriture
+
+1. Téléverser [show_config](../../reference/exemples/steami-config/lecture.md#show_config) et noter tout ce qu'il affiche, en particulier le nom et le code de révision. Si le code finit par `0`, la carte est un prototype : ne pas téléverser le croquis tel quel, il changerait ce code.
+2. Choisir l'onglet de la carte, puis téléverser le croquis. Le moniteur série écrit `Avant :` suivi du code actuel, si la zone en a un, puis `Enregistré`. Ne toucher ni à la carte ni au câble avant ce dernier mot. Le message `La zone est vide : aucun réglage à garder` n'arrête pas le croquis : il écrit quand même.
+3. Téléverser de nouveau **show_config** : le nom est maintenant `STeaMi-07`, et les calibrations sont toujours là. Ne pas laisser le croquis d'écriture sur la carte : il réécrirait la zone à chaque démarrage.
+4. Remettre l'ancien nom : dans une copie du croquis, remplacer `"STeaMi-07"` par le nom noté, puis la téléverser. Si la carte n'avait pas de nom, écrire `config->clearBoardName();` à la place de cette ligne. Finir par **show_config**.
+
+### Le code de révision
+
 Ces programmes écrivent le code d'une carte de série. Un prototype a son propre code (`110`, `120` ou `130`, dans le même tableau). Le code de révision s'écrit une seule fois, par exemple par l'enseignant.
 
 Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) sont listées dans [DAPLink : SteamiConfig](../../../reference/daplink/api-micropython.md#steamiconfig).
@@ -108,6 +129,8 @@ Les autres méthodes de `SteamiConfig` (calibrations, compteur de démarrages) s
 ```
 
 <EssayerExemple id="stockage/echec-enregistrement" source="sample" confirmation="Réécrit toute la zone de configuration : nom STeaMi-07" />
+
+Sur une carte en état de marche, ce croquis écrit `Enregistré` dès le premier essai, et la carte s'appelle `STeaMi-07`. Ne pas chercher à provoquer un échec en débranchant la carte : la zone resterait vide. Le croquis réécrit la zone à chaque démarrage : en téléverser un autre ensuite. Pour remettre l'ancien nom, voir [Essayer l'écriture](#essayer-lécriture).
 
 Deux précautions évitent d'écrire par-dessus une zone mal lue :
 

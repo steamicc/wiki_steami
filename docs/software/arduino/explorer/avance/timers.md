@@ -33,7 +33,17 @@ Le choix du timer compte : un timer déjà utilisé reçoit de nouveaux réglage
 
 <EssayerExemple id="avance/timer" source="sample" />
 
-Le croquis écrit une ligne à chaque appel, toutes les 250 ms, puis le nombre d'appels. Sur une V1c, il a écrit 11 lignes, de `Tic à 250 ms` à `Tic à 2750 ms`, puis `Appels du callback : 11` : le douzième appel tomberait à 3 000 ms, au moment où le croquis arrête le timer. Le callback ne fait que compter et lever le drapeau `tic` ; `loop()` voit le drapeau et écrit la ligne. Le timer tourne de lui-même, quoi que fasse `loop()`, jusqu'à `pause()`.
+### Essayer le timer
+
+[![Pendant les 3 secondes du programme, le timer appelle la fonction toutes les 250 ms, onze fois ; le douzième appel tombe au moment de l'arrêt](/img/diagrams/avance-timers.svg)](pathname:///img/diagrams/avance-timers.svg)
+
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : une ligne s'écrit toutes les 250 ms, de `Tic à 250 ms` à `Tic à 2750 ms` sur la V1c de l'essai.
+2. Au bout de 3 secondes, le croquis arrête le timer et écrit `Appels du callback : 11`. Le douzième appel tomberait à 3 000 ms, au moment de l'arrêt.
+3. Remplacer `setOverflow(4, HERTZ_FORMAT)` par `setOverflow(10, HERTZ_FORMAT)`, puis téléverser : les lignes s'écrivent toutes les 100 ms, et le nombre d'appels approche de 30.
+
+### Comment ça marche
+
+Le callback ne fait que compter et lever le drapeau `tic` ; `loop()` voit le drapeau et écrit la ligne. Le timer tourne de lui-même, quoi que fasse `loop()`, jusqu'à `pause()`.
 
 `millis()`, `micros()` et `delay()` ne prennent aucun de ces timers : ils comptent avec l'interruption système de 1 ms (SysTick), propre au processeur.
 
@@ -47,9 +57,18 @@ Le croquis écrit une ligne à chaque appel, toutes les 250 ms, puis le nombre d
 
 <EssayerExemple id="avance/interruption" source="sample" />
 
-Sans fil, le croquis écrit au bout de 10 secondes `Fronts descendants : 0` (essai sur une V1c) ; le comptage des contacts avec le fil est à confirmer.
+### Essayer l'interruption
 
-Un seul contact du fil compte souvent plusieurs fois : le contact rebondit pendant quelques millisecondes, et chaque rebond est un front. Pour compter des contacts, ignorer dans le callback les fronts qui suivent le précédent de moins de 20 ms environ (`millis()` se lit dans un callback).
+[![Un seul contact : le niveau rebondit entre 1 et 0 pendant quelques millisecondes, puis reste à 0 ; trois fronts descendants, donc trois appels](/img/diagrams/avance-timers-rebonds.svg)](pathname:///img/diagrams/avance-timers-rebonds.svg)
+
+1. Carte débranchée (câble USB, et batterie si elle est branchée), accrocher un fil à pince crocodile à l'anneau P0. Laisser l'autre bout en l'air, puis brancher la carte.
+2. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : il écrit `Relier P0 à GND, plusieurs fois, pendant 10 secondes`.
+3. Toucher l'anneau GND avec le bout libre du fil, plusieurs fois : une ligne `Fronts :` s'écrit à chaque changement. Un seul contact compte souvent plusieurs fois : il rebondit pendant quelques millisecondes, et chaque rebond est un front (comptage avec le fil à confirmer).
+4. À la fin des 10 secondes, le total s'écrit après `Fronts descendants :`. Sans toucher GND, il vaut 0 (essai sur une V1c). Appuyer sur Reset pour recommencer.
+
+Pour compter des contacts, ignorer dans le callback les fronts qui suivent le précédent de moins de 20 ms environ (`millis()` se lit dans un callback).
+
+### Les lignes d'interruption
 
 Les interruptions de broche passent par les lignes EXTI du microcontrôleur : une ligne par **numéro** de broche, partagée entre les ports. Deux broches de même numéro ne peuvent pas avoir chacune une interruption : avec le cœur STM32duino, le second `attachInterrupt()` remplace le premier, sans message. Sur la carte, cela concerne :
 

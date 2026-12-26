@@ -20,6 +20,17 @@ Les classes de mesure (`SteamiTemperature`, `SteamiAccelerometer`, `SteamiMagnet
 
 <EssayerExemple id="stockage/calibration-appliquee" source="sample" />
 
+### Essayer
+
+[![Un capteur mesure 24,8 °C. Avec une calibration enregistrée de −0,5 °C, le programme reçoit 24,3 °C ; sans calibration, il reçoit 24,8 °C](/img/diagrams/fichiers-calibrations.svg)](pathname:///img/diagrams/fichiers-calibrations.svg)
+
+1. Poser la carte à plat et téléverser le croquis : le moniteur série écrit la température, l'accélération et le champ magnétique, puis une ligne par composant de la carte. S'il reste vide, appuyer sur le bouton **Reset**.
+2. Chercher `, calibrated` à la fin des lignes. La ligne `ISM330DL` concerne l'accélération et la ligne `LIS2MDL` le champ magnétique. Pour la température, c'est `BME280` sur une V1c. Sans ce mot, aucune calibration n'est appliquée à ce capteur, et sa mesure est donnée telle quelle.
+3. Ne pas s'inquiéter des lignes `not tried` : le croquis ne s'est pas servi de ces composants.
+4. Téléverser ensuite [show_config](../../reference/exemples/steami-config/lecture.md#show_config), qui ne modifie rien non plus : il affiche les corrections enregistrées, par exemple `bme280: 1.0000 / -0.5000`, le gain puis le décalage.
+
+### Comment ça marche
+
 Sans zone de configuration, ou sans calibration pour un composant, les mesures ne changent pas. Un pilote créé dans le programme, comme `SteamiBME280 bme(Steami.wire())`, ne reçoit pas la calibration : pour des mesures calibrées, garder les classes de mesure, ou le pilote partagé (`Steami.bme280()`) après `Steami.calibrate(SteamiChip::BME280)`.
 
 Exemples à essayer sur la carte : [Exemples DAPLINK_BRIDGE](../../reference/exemples/daplink-bridge.md), [Exemples DAPLINK_FLASH](../../reference/exemples/daplink-flash.md) et [Exemples STEAMI_CONFIG](../../reference/exemples/steami-config/index.md).

@@ -18,6 +18,17 @@ Le programme suivant fait trois choses en même temps, pendant 30 secondes : il 
 
 **Dossier** : <LienSample id="avance/trois-taches" />.
 
+## Essayer
+
+[![Sur la même frise de cinq secondes, la LED bleue fait un éclat par seconde, l'écran affiche la température toutes les 2 s, le bouton A est compté à chaque appui](/img/diagrams/avance-taches.svg)](pathname:///img/diagrams/avance-taches.svg)
+
+1. Lancer le programme : la LED bleue fait un éclat bref par seconde, et l'écran affiche le titre `asyncio` et la température.
+2. Appuyer plusieurs fois sur le bouton A : la console écrit `Appuis sur A : 1`, puis 2, puis 3, pendant que la LED continue de clignoter. Un appui peut compter deux fois si le contact rebondit.
+3. Réchauffer la carte en la tenant dans les mains : la température change à l'écran, au plus une fois toutes les deux secondes.
+4. Au bout de 30 secondes, le programme se termine et la LED reste éteinte. Le relancer pour recommencer.
+
+## Comment ça marche
+
 Ce qu'il faut savoir :
 
 - les tâches se partagent le temps de façon **coopérative** : une tâche qui ne fait pas d'`await` bloque toutes les autres. Dans une tâche, attendre avec `await asyncio.sleep()` ou `await asyncio.sleep_ms()`, jamais avec `time.sleep()`. Un appel long sans `await`, comme `screen.show()` (environ 74 ms sur la V1c), retarde d'autant les autres tâches ;

@@ -9,7 +9,7 @@ import TOCInline from '@theme/TOCInline';
 import outils from '@site/outils-arduino.json';
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore newlib mallinfo malloc rodata -->
+<!-- cspell:ignore ecran newlib mallinfo malloc rodata -->
 
 # Mémoire
 
@@ -48,9 +48,20 @@ La mémoire libre est la somme des deux. Le croquis la mesure avant et après le
 
 <EssayerExemple id="avance/memoire-libre" source="sample" />
 
-L'écran prend au moins la taille de son image, 115 200 octets sur une V1c et 8 192 sur une V1a ou une V1b (voir [Économiser la mémoire](#économiser-la-mémoire)), plus ce que la bibliothèque réserve en démarrant la carte. Sur une V1c, le croquis a affiché 189 888 octets libres au départ, 74 356 après le `begin()` de l'écran, soit 115 532 octets pris par l'écran : son image et 332 octets de plus. Le tas faisait alors 115 632 octets, dont 115 532 occupés.
+### Essayer
 
-Ce chiffre est un plafond. La pile descend plus bas pendant les appels de fonctions, ce qui réduit d'autant la place du tas. Et un bloc d'un seul tenant ne trouve pas toujours sa place : un tas morcelé par des blocs libérés au milieu peut refuser un gros `malloc()` alors que la mémoire libre annoncée est plus grande. `mallinfo()` ne donne pas la taille du plus grand bloc libre, contrairement à `micropython.mem_info()`. Un `malloc()` qui échoue renvoie `NULL`, sans autre message : le vérifier avant d'utiliser le bloc.
+[![Sur une V1c, 189 888 octets libres au départ ; après ecran.begin(), l'écran en occupe 115 532 et il en reste 74 356](/img/diagrams/avance-memoire-arduino.svg)](pathname:///img/diagrams/avance-memoire-arduino.svg)
+
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : la ligne `Libre au départ` donne la mémoire libre avant l'écran, 189 888 octets sur la V1c de l'essai.
+2. Lire la ligne `Libre après ecran.begin()` : il ne restait plus que 74 356 octets.
+3. Lire la ligne `Pris par l'écran` : 115 532 octets, soit les 115 200 de l'image et 332 de plus, que la bibliothèque réserve en démarrant la carte. Sur une V1a ou une V1b, l'image ne fait que 8 192 octets.
+4. La dernière ligne donne la taille du tas : 115 632 octets, dont 115 532 occupés.
+
+### Comment ça marche
+
+La taille de l'image dépend de la release (voir [Économiser la mémoire](#économiser-la-mémoire)).
+
+La mémoire libre affichée est un plafond. La pile descend plus bas pendant les appels de fonctions, ce qui réduit d'autant la place du tas. Et un bloc d'un seul tenant ne trouve pas toujours sa place : un tas morcelé par des blocs libérés au milieu peut refuser un gros `malloc()` alors que la mémoire libre annoncée est plus grande. `mallinfo()` ne donne pas la taille du plus grand bloc libre, contrairement à `micropython.mem_info()`. Un `malloc()` qui échoue renvoie `NULL`, sans autre message : le vérifier avant d'utiliser le bloc.
 
 ## Le code gelé dans le firmware
 

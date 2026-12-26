@@ -12,7 +12,15 @@ Ce programme écrit la révision dans la console et sur l'écran, puis dit si la
 
 <Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, afficher la version en titre, si la carte a la fonction distance, afficher le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />
 
-Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`, et l'écran montre :
+## Essayer
+
+[![Le même programme lit la température avec le BME280 sur une V1c, avec le WSEN-HIDS sur une V1a ou une V1b](/img/diagrams/avance-carte-toutes.svg)](pathname:///img/diagrams/avance-carte-toutes.svg)
+
+1. Lancer le programme. Sur une V1c, la console écrit la ligne `[STeaMi] Board V1c (…)`, au démarrage de l'écran, puis `V1c`.
+2. Regarder l'écran : la version est en titre, avec « distance : oui » en dessous.
+3. Dans le bloc **[STeaMi] la carte a la fonction …**, choisir **lumière** au lieu de **distance**, et changer de même les deux textes, puis relancer. Sur une V1c, l'écran affiche « non » : elle n'a pas de capteur de lumière.
+
+Au premier lancement, l'écran d'une V1c montre :
 
 ![Écran rond de 240 pixels d'une V1c : V1c en titre, « distance : oui » en bas](/img/software/blocs/carte-version-v1c.webp)
 

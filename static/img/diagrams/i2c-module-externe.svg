@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" width="800" height="290"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Brancher, trouver, lire</title>
+  <desc id="desc">Trois étapes. Brancher : carte débranchée, un câble Qwiic relie le connecteur J3, au dos de la carte, à un module BME280. Trouver : le balayage appelle toutes les adresses et le module répond en 0x77. Lire : le programme écrit chaque seconde la température, la pression et l'humidité, par exemple 21,4 degrés, 1013,2 hectopascals et 45 %.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="289" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Brancher, trouver, lire</text>
+  <text class="detail" x="776" y="36" text-anchor="end">STeaMi V1c</text>
+  <rect class="gris" x="24" y="56" width="240" height="214" rx="8"/>
+  <text class="nom" x="44" y="84" text-anchor="start">1. Brancher</text>
+  <rect class="gris" x="280" y="56" width="240" height="214" rx="8"/>
+  <text class="nom" x="300" y="84" text-anchor="start">2. Trouver</text>
+  <rect class="gris" x="536" y="56" width="240" height="214" rx="8"/>
+  <text class="nom" x="556" y="84" text-anchor="start">3. Lire</text>
+  <rect x="40" y="108" width="74" height="92" rx="10" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <rect x="100" y="132" width="16" height="40" rx="3" fill="#f3ead8" stroke="#57606a" stroke-width="1.5"/>
+  <text x="70" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">J3</text>
+  <line x1="117.0" y1="139.0" x2="184.0" y2="139.0" stroke="#3c4043" stroke-width="3" stroke-linecap="round"/>
+  <line x1="117.0" y1="148.0" x2="184.0" y2="148.0" stroke="#d93025" stroke-width="3" stroke-linecap="round"/>
+  <line x1="117.0" y1="157.0" x2="184.0" y2="157.0" stroke="#0969da" stroke-width="3" stroke-linecap="round"/>
+  <line x1="117.0" y1="166.0" x2="184.0" y2="166.0" stroke="#e3b341" stroke-width="3" stroke-linecap="round"/>
+  <rect x="184" y="132" width="16" height="40" rx="3" fill="#f3ead8" stroke="#57606a" stroke-width="1.5"/>
+  <rect class="carte" x="200" y="120" width="52" height="64" rx="6"/>
+  <rect x="216" y="142" width="20" height="20" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <text class="detail" x="77" y="222" text-anchor="middle">dos de la carte</text>
+  <text class="detail" x="214" y="222" text-anchor="middle">BME280</text>
+  <text class="detail" x="144" y="252" text-anchor="middle">câble Qwiic, carte débranchée</text>
+  <rect x="300" y="112" width="200" height="72" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="400" y="143" text-anchor="middle" font-size="20" font-weight="700" fill="#0969da">0x77</text>
+  <text class="detail" x="400" y="168" text-anchor="middle">l'adresse du module</text>
+  <text class="detail" x="400" y="222" text-anchor="middle">le balayage appelle</text>
+  <text class="detail" x="400" y="240" text-anchor="middle">toutes les adresses</text>
+  <rect x="556" y="102" width="200" height="96" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="656" y="128" text-anchor="middle" style="fill:#bc4c00">21.4 °C</text>
+  <text class="nom" x="656" y="154" text-anchor="middle" style="fill:#0969da">1013.2 hPa</text>
+  <text class="nom" x="656" y="180" text-anchor="middle" style="fill:#1a7f37">45 %</text>
+  <text class="detail" x="656" y="222" text-anchor="middle">température, pression, humidité</text>
+  <text class="detail" x="656" y="240" text-anchor="middle">une ligne par seconde</text>
+</svg>

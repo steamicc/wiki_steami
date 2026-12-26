@@ -18,8 +18,6 @@ La carte, serveur GATT, s'annonce sous le nom `STeaMi-` suivi des deux derniers 
 
 **Matériel** : deux cartes, V1a, V1b ou V1c. L'autre carte fait tourner [Dialogue BLE, côté central](#ble-steami-talk-central), ou le croquis Arduino central.
 
-**Ce qu'on observe** : l'écran montre le nom de la carte, la distance et la liste des clients connectés (« Aucun appareil » sans client) ; A et B parcourent cette liste.
-
 Un seul central se connecte à la fois : la liste des clients compte au plus un nom, et A et B ne font que changer de ligne dans cette liste ; MENU ne fait rien.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
@@ -43,6 +41,12 @@ Un seul central se connecte à la fois : la liste des clients compte au plus un 
 
 **Dossier** : <LienSample id="activites/ble-steami-talk-peripheral" />.
 
+### Essayer le périphérique
+
+1. Lancer le programme sur la première carte : l'écran affiche son nom, « Aucun appareil » et la distance mesurée.
+2. Approcher puis éloigner une main du capteur de distance : le nombre change chaque seconde.
+3. Laisser cette carte allumée et préparer la deuxième avec le programme central, ci-dessous.
+
 **En Arduino** : [Dialogue BLE, côté périphérique](/docs/software/arduino/explorer/radio/programmes/dialogue#ble-steami-talk-peripheral).
 
 ## Dialogue BLE, côté central {#ble-steami-talk-central}
@@ -50,8 +54,6 @@ Un seul central se connecte à la fois : la liste des clients compte au plus un 
 La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` et les liste à l'écran. Connectée, elle écrit son nom `Client-XXXX` chez le périphérique, puis lit chaque seconde la distance qu'il mesure.
 
 **Matériel** : deux cartes, V1a, V1b ou V1c. L'autre carte fait tourner [Dialogue BLE, côté périphérique](#ble-steami-talk-peripheral), ou le croquis Arduino périphérique.
-
-**Ce qu'on observe** : A (vers le bas) et B (vers le haut) choisissent une carte de la liste, MENU s'y connecte ; l'écran affiche alors la distance lue, et MENU se déconnecte et relance la recherche.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
@@ -73,5 +75,16 @@ La carte, client GATT, cherche les cartes dont le nom commence par `STeaMi` et l
 ```
 
 **Dossier** : <LienSample id="activites/ble-steami-talk-central" />.
+
+### Essayer le dialogue
+
+[![Le périphérique mesure 120 mm ; le central s'y connecte avec MENU, envoie son nom, puis lit et affiche la distance chaque seconde](/img/diagrams/radio-dialogue.svg)](pathname:///img/diagrams/radio-dialogue.svg)
+
+Il faut les deux cartes. Sans périphérique à portée, le central affiche « Aucun appareil ».
+
+1. Lancer le programme central sur la deuxième carte : l'écran affiche les 4 derniers caractères du nom de chaque carte trouvée.
+2. Choisir le périphérique avec les boutons A (vers le bas) et B (vers le haut), puis appuyer sur le bouton MENU : le central affiche le nom du périphérique et sa distance. Sur le périphérique, le nom du central remplace « Aucun appareil ».
+3. Approcher une main du capteur de distance du périphérique : le nombre change aussi sur le central, une fois par seconde.
+4. Appuyer à nouveau sur le bouton MENU du central : il se déconnecte et relance la recherche. Le périphérique affiche à nouveau « Aucun appareil ».
 
 **En Arduino** : [Dialogue BLE, côté central](/docs/software/arduino/explorer/radio/programmes/dialogue#ble-steami-talk-central).

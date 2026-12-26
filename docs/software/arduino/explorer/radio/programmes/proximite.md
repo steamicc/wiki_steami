@@ -19,8 +19,6 @@ Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s l
 
 La balise `Beacon_M1` sert aussi à d'autres croquis : [Chasse au trésor chaud-froid](/docs/software/arduino/projets/plusieurs/ble-hot-cold), par exemple.
 
-**Ce qu'on observe** : l'écran affiche « CHOIX MODE » et « HAUT : BALISE » pendant le compte à rebours. La balise affiche « BALISE » ; le scanner affiche « PROXIMITÉ » et une jauge qui monte quand les deux cartes se rapprochent. Le moniteur série du scanner écrit chaque RSSI et sa moyenne.
-
 **En MicroPython** : [Détecteur de proximité](/docs/software/micropython/explorer/radio/programmes/proximite).
 
 **À l'écran**, quelques secondes après le lancement, carte seule :
@@ -48,3 +46,13 @@ La balise `Beacon_M1` sert aussi à d'autres croquis : [Chasse au trésor chaud-
 ```
 
 <EssayerExemple id="activites/ble-rssi-proximity" source="sample" />
+
+## Essayer
+
+[![Tout près de la balise, −30 dBm et une jauge rouge à 100 % ; entre les deux, −60 dBm et 50 % ; loin, −90 dBm et une jauge vide](/img/diagrams/radio-proximite.svg)](pathname:///img/diagrams/radio-proximite.svg)
+
+1. Lancer le croquis sur la première carte : l'écran affiche « CHOIX MODE » et le compte à rebours. Tenir le bouton UP au moins une seconde, car il n'est lu qu'une fois par seconde : la carte affiche « MODE BALISE », puis « BALISE ».
+2. Lancer le même croquis, ou l'autre version, sur la deuxième carte sans toucher aux boutons : après 10 s, elle affiche « MODE SCANNER », puis « PROXIMITÉ » dès qu'elle entend la balise. Sans balise, elle reste sur « MODE SCANNER ».
+3. Rapprocher les deux cartes : la jauge monte, et devient rouge au-dessus de 70 %. Le moniteur série écrit chaque force de signal et sa moyenne.
+4. Éloigner les cartes : la jauge descend.
+5. Passer une main entre les deux cartes sans les bouger : le signal peut baisser, alors que la distance n'a pas changé.

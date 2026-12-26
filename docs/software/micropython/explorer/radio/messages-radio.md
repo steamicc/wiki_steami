@@ -16,6 +16,8 @@ Les **messages radio** sont la façon la plus simple de faire communiquer deux c
 
 ## Comment ça fonctionne
 
+[![Une carte du groupe 1 envoie « Bonjour ! » avec le bouton A : une autre carte du groupe 1 fait défiler le texte, une carte du groupe 2 n'affiche rien](/img/diagrams/radio-messages.svg)](pathname:///img/diagrams/radio-messages.svg)
+
 - **Groupes de `0` à `255`** : `radio.set_group(n)` choisit le groupe de la carte (`0` par défaut). Seules les cartes d'un même groupe reçoivent leurs messages mutuels. En classe, attribuer un numéro de groupe différent à chaque équipe évite que les échanges ne se mélangent.
 - **Écoute automatique** : dès qu'un programme appelle `set_group()`, `send()`, `send_value()` ou `receive()`, la radio démarre l'écoute toute seule (sauf si le programme l'a coupée explicitement avec `listen(False)`).
 - **Icône d'activité** : `radio.show_activity(screen)` réserve une fine bande en haut de l'écran (un dixième de la hauteur) pour afficher une petite icône d'ondes pendant qu'un message part ou arrive.
@@ -33,7 +35,16 @@ Ce premier programme se téléverse à l'identique sur deux cartes ou plus. Dans
 
 **Dossier** : <LienSample id="communication/radio-texte" />.
 
-Points clés à retenir :
+### Essayer le texte
+
+Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien n'est reçu.
+
+1. Lancer le programme sur les deux cartes : chacune affiche « Radio texte » et son nom.
+2. Appuyer sur le bouton A de la première carte : l'icône d'ondes s'affiche en haut de son écran. « Bonjour ! » défile ensuite sur l'autre carte, et la console de celle-ci écrit l'expéditeur et le texte.
+3. Appuyer sur le bouton B : c'est « Salut ! » qui arrive.
+4. Remplacer `GROUPE = 1` par `GROUPE = 5` sur une seule carte, puis relancer : les cartes ne s'entendent plus. Faire le même changement sur l'autre carte : elles s'entendent à nouveau.
+
+### Points clés à retenir
 
 - `radio.send('Bonjour !')` envoie une chaîne de caractères (jusqu'à 128 octets en UTF-8).
 - `radio.receive()` renvoie le plus ancien message reçu sous forme d'un quadruplet `(genre, nom, valeur, expediteur)`, ou `None` si la file est vide. Pour un texte seul, `genre` vaut `0` et `nom` vaut `None`.
@@ -41,7 +52,7 @@ Points clés à retenir :
 
 ## 2. Envoyer et recevoir un nombre (dé radio)
 
-Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radio.send_value('', valeur)` passe un nom vide. Dans cet exemple (groupe `2`), un appui sur **A** tire un nombre au hasard entre 1 et 6 et l'envoie aux autres cartes, qui l'affichent à l'écran avec l'identifiant de l'expéditeur.
+Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radio.send_value('', valeur)` passe un nom vide. Dans cet exemple (groupe `2`), un appui sur **A** tire un nombre au hasard entre 1 et 6 et l'envoie aux autres cartes, qui l'affichent à l'écran avec l'identifiant de l'expéditeur. À la réception, un nombre seul a `genre == 1` (entier) ou `genre == 2` (flottant) et `nom == ''`.
 
 ```python file=.external/micropython-steami-sample/examples/communication/radio-nombre/main.py
 
@@ -49,7 +60,13 @@ Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radi
 
 **Dossier** : <LienSample id="communication/radio-nombre" />.
 
-À la réception, un nombre seul a `genre == 1` (entier) ou `genre == 2` (flottant) et `nom == ''`.
+### Essayer le dé
+
+Il faut deux cartes, avec le même programme.
+
+1. Appuyer sur le bouton A de la première carte : la console de cette carte écrit par exemple `Envoi : 4`, et son écran ne change pas, sauf l'icône d'ondes.
+2. Regarder l'autre carte : le même nombre s'affiche, avec « De » et l'identifiant de l'expéditeur.
+3. Appuyer sur le bouton A de la deuxième carte : cette fois, c'est la première qui affiche le nombre.
 
 ## 3. Envoyer et recevoir des mesures nommées
 
@@ -62,6 +79,14 @@ Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le no
 ```
 
 **Dossier** : <LienSample id="communication/radio-mesures" />.
+
+### Essayer les mesures
+
+Il faut deux cartes, avec le même programme.
+
+1. Appuyer sur le bouton A de la première carte : l'autre affiche « Température » et la valeur en degrés.
+2. Appuyer sur le bouton B : l'autre affiche « Humidité » et la valeur en %.
+3. Poser un doigt sur le capteur de température de la première carte, attendre un peu, puis appuyer sur le bouton A : la valeur reçue a augmenté.
 
 :::note[Le groupe filtre, il ne chiffre pas]
 Un numéro de groupe évite les interférences entre équipes, mais ne protège pas la confidentialité : toute carte sur le même groupe (ou l'[écouteur radio](./ecouteur-radio.md), qui entend tous les groupes) lit les messages en clair.

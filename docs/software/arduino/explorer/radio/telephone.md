@@ -25,9 +25,19 @@ La température vient de `SteamiTemperature`, qui choisit automatiquement le cap
 
 <EssayerExemple id="communication/ble-temperature" source="sample" />
 
-`BLE.poll()` doit être appelé souvent : `loop()` ne contient donc pas de `delay()`, et la mesure part quand une seconde s'est écoulée d'après `millis()`. Le croquis ne gère qu'un appareil connecté à la fois : l'annonce reprend d'elle-même après la déconnexion.
+### Essayer
 
-Sur une V1c, le moniteur affiche d'abord `Annonce de STeaMi-temp`, puis, à la première mesure, la ligne `[STeaMi] Board V1c (…)` de la bibliothèque STeaMi, puis une ligne `Température : … °C` chaque seconde.
+[![Trois étapes : la carte s'annonce, le téléphone se connecte, puis il lit 2615, soit 26,15 °C](/img/diagrams/radio-telephone.svg)](pathname:///img/diagrams/radio-telephone.svg)
+
+1. Lancer le croquis sur une carte et ouvrir le moniteur série : il écrit `Annonce de STeaMi-temp`, puis `Température : … °C` chaque seconde. Sur une V1c, la ligne `[STeaMi] Board V1c (…)` de la bibliothèque STeaMi s'intercale à la première mesure.
+2. Poser un doigt sur le capteur de température : la valeur monte.
+3. Connecter un téléphone (étapes [plus bas](#lire-la-valeur-depuis-un-téléphone)) : le moniteur série écrit `Connexion de` et l'adresse du téléphone.
+4. Comparer les deux valeurs : `2615` sur le téléphone vaut 26,15 °C dans le moniteur série. Certaines applications font elles-mêmes la conversion.
+5. Se déconnecter dans l'application : le moniteur série écrit `Déconnexion`, et la carte s'annonce à nouveau.
+
+### Comment ça marche
+
+`BLE.poll()` doit être appelé souvent : `loop()` ne contient donc pas de `delay()`, et la mesure part quand une seconde s'est écoulée d'après `millis()`. Le croquis ne gère qu'un appareil connecté à la fois : l'annonce reprend d'elle-même après la déconnexion.
 
 ### Lire la valeur depuis un téléphone
 

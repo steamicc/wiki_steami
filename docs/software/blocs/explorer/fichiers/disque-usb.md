@@ -22,9 +22,18 @@ Ce programme vide le fichier, puis y ajoute la température toutes les deux seco
 
 <Blocs sample="stockage/usb" confirmation="Efface puis écrit le fichier du disque USB" alt="Programme en blocs : au démarrage, nommer le fichier MESURES extension CSV, effacer le fichier ; répéter indéfiniment, écrire la ligne température du BME280 dans le fichier, écrire la température dans la console, attendre 2 secondes" />
 
+### Essayer
+
+[![Écrire une ligne l'ajoute à la fin du fichier ; renommer garde le contenu ; effacer fait perdre tout le contenu et garde le nom. Débrancher puis rebrancher la carte pour voir le changement](/img/diagrams/fichiers-disque-usb.svg)](pathname:///img/diagrams/fichiers-disque-usb.svg)
+
+1. Copier d'abord le fichier du lecteur **STEAMI** sur l'ordinateur s'il compte : ce programme **efface tout son contenu**. Lancer le programme et confirmer : la console écrit une température toutes les 2 secondes, par exemple `25.11`.
+2. Arrêter le programme, puis le relancer : le fichier est vidé de nouveau, et les mesures recommencent.
+3. Si le programme a été téléversé dans la carte, en téléverser un autre, qui n'écrit pas dans le fichier. Sinon, le rebranchement relance ce programme, qui efface le relevé.
+4. Débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher : le lecteur montre `MESURES.CSV`. L'ouvrir avec un éditeur de texte ou un tableur.
+
 ## Lire le fichier
 
-Le lecteur STEAMI ne montre le nouveau contenu, et le nom choisi par **[Fichier USB] nommer le fichier …**, qu'après un redémarrage de la carte : débrancher puis rebrancher le câble. Éjecter puis remonter le lecteur ne suffit pas : il garde l'ancien nom et l'ancienne taille, et le fichier lu est coupé.
+Le lecteur STEAMI ne montre le nouveau contenu, et le nom choisi par **[Fichier USB] nommer le fichier …**, qu'après un redémarrage de la carte : débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher. Éjecter puis remonter le lecteur ne suffit pas : il garde l'ancien nom et l'ancienne taille, et le fichier lu est coupé.
 
 Après le redémarrage, le fichier `MESURES.CSV` contient une température par ligne :
 

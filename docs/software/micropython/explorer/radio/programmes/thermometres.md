@@ -16,8 +16,6 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 
 **Matériel** : une carte, V1a, V1b ou V1c, et un ou plusieurs thermomètres Xiaomi LYWSD03MMC avec le micrologiciel [pvvx](https://github.com/pvvx/ATC_MiThermometer), dans l'un de ses formats : « custom » (pvvx), « atc1441 » ou BTHome v2 non chiffré. Le micrologiciel Xiaomi d'origine chiffre ses données : il est ignoré.
 
-**Ce qu'on observe** : « Recherche... » tant qu'aucun thermomètre n'est entendu, puis la courbe. A change de capteur, B change de grandeur : température, humidité, tension de la pile, pile en %. Un appui fait un seul pas, même tenu.
-
 **À l'écran**, quelques secondes après le lancement, carte seule :
 
 <ReleaseTabs>
@@ -38,5 +36,14 @@ La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le c
 ```
 
 **Dossier** : <LienSample id="activites/ble-thermometer-scanner" />.
+
+## Essayer
+
+[![La carte entend deux thermomètres et trace la courbe de l'un d'eux ; A change de thermomètre, B passe de la température à l'humidité, à la tension puis à la charge de la pile](/img/diagrams/radio-thermometres.svg)](pathname:///img/diagrams/radio-thermometres.svg)
+
+1. Lancer le programme près d'un thermomètre : l'écran affiche « Recherche... », puis « 1/1 », le nom du thermomètre et sa température. La console écrit chaque mesure reçue.
+2. Appuyer quatre fois sur le bouton B : la dernière valeur passe de la température (`T`) à l'humidité (`H`), à la tension de la pile (`B`, en V), à sa charge (`B`, en %), puis revient à la température. Tenir le bouton ne fait qu'un seul pas.
+3. Tenir le thermomètre dans la main quelques minutes : la ligne, plate au début, devient une courbe qui monte, et le maximum, à droite du signe `>`, augmente.
+4. Avec un deuxième thermomètre à portée, l'écran affiche « 1/2 » : appuyer sur le bouton A pour voir l'autre.
 
 **En Arduino** : [Relevé de thermomètres Xiaomi](/docs/software/arduino/explorer/radio/programmes/thermometres).

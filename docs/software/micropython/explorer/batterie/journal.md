@@ -12,9 +12,7 @@ Ce programme note l'état de la batterie chaque minute dans un fichier du disque
 
 **Matériel** : la carte et sa batterie.
 
-**Ce qu'on observe** : la console écrit `Journal dans BATTERY.CSV, une ligne par minute.`, puis une ligne `Enregistré : …` tout de suite et une autre toutes les minutes environ. Chaque ligne donne, séparés par des virgules, le nombre de secondes depuis le début du relevé, la tension de la batterie (en mV), l'état de charge (en %), le courant moyen (en mA, négatif quand la batterie se décharge) et la capacité restante (en mAh). Chacune de ces lignes est ajoutée au fichier du lecteur **STEAMI**, que l'exemple nomme **BATTERY.CSV**.
-
-Le relevé sert à suivre la décharge de la batterie, pour savoir combien de temps dure une charge : enregistrer le programme sur la carte en `main.py`, débrancher le câble USB et laisser la carte tourner sur sa batterie pendant toute la durée de l'essai. Lancé par le bouton de cette page, le programme sert à vérifier que le relevé fonctionne : tant que l'USB est branché, la batterie se recharge et le courant est positif ou nul.
+Il **modifie la carte** : il nomme le fichier du lecteur **STEAMI** **BATTERY.CSV** et y ajoute des lignes. Rien n'est effacé.
 
 Si l'exemple ne peut pas travailler, il écrit un message et s'arrête : `BQ27441 absent : vérifier le câblage.` sans batterie, avant de toucher au fichier ; `Pont DAPLink introuvable.` si le DAPLink ne répond pas sur le bus I²C ; `Nommage du fichier impossible.` si le nommage du fichier échoue. Si l'ajout d'une ligne échoue, la console écrit `Écriture impossible (flash pleine ?).` à la place de `Enregistré : …`, et l'exemple continue. Si la jauge ne répond plus en cours de route, il écrit `Lecture du BQ27441 impossible.`, saute cette ligne et réessaie une minute plus tard.
 
@@ -24,7 +22,18 @@ Si l'exemple ne peut pas travailler, il écrit un message et s'arrête : `BQ2744
 
 **Dossier** : <LienSample id="bq27441/battery-logger" />.
 
-**Comment ça marche** : l'exemple utilise deux composants du bus I²C interne, celui de `Steami.i2c()` : la jauge, à l'adresse `0x55`, et le DAPLink, à l'adresse `0x3B`, que pilote le pilote `DaplinkBridge`. Le pilote du fichier, `DaplinkFlash`, passe par ce pont (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)). Le programme vérifie d'abord que le DAPLink répond avec son identifiant, `device_id()` égal à `DAPLINK_BRIDGE_WHO_AM_I_VAL` (`0x4C`). Il prépare ensuite le fichier en trois temps :
+## Essayer
+
+[![Câble USB débranché, la carte ajoute chaque minute une ligne au fichier. Débrancher ensuite la batterie, puis brancher l'USB seul : l'ordinateur lit le fichier et trace la charge qui baisse](/img/diagrams/batterie-journal.svg)](pathname:///img/diagrams/batterie-journal.svg)
+
+1. Batterie et câble USB branchés, lancer le programme : la console écrit `Journal dans BATTERY.CSV, une ligne par minute.`, puis tout de suite une première ligne, par exemple `Enregistré : 0,3987,82,120,512` : les secondes depuis le début du relevé, la tension (mV), la charge (%), le courant moyen (mA) et la capacité restante (mAh).
+2. Attendre une minute : une deuxième ligne s'écrit, avec 60 secondes environ. Tant que l'USB est branché, la batterie se recharge et le courant est positif ou nul : cet essai vérifie seulement que le relevé fonctionne.
+3. Pour suivre la décharge, enregistrer le programme sur la carte en `main.py`, débrancher le câble USB et laisser la carte tourner sur sa batterie, par exemple une heure ou deux : le courant est alors négatif.
+4. Pour lire le fichier, débrancher la batterie, puis brancher le câble USB seul : le lecteur **STEAMI** montre **BATTERY.CSV** à jour. L'ouvrir avec un tableur et tracer la charge en fonction des secondes (voir l'encadré plus bas). À la fin, supprimer `main.py` : sinon chaque démarrage avec la batterie ajoute des lignes.
+
+## Comment ça marche
+
+L'exemple utilise deux composants du bus I²C interne, celui de `Steami.i2c()` : la jauge, à l'adresse `0x55`, et le DAPLink, à l'adresse `0x3B`, que pilote le pilote `DaplinkBridge`. Le pilote du fichier, `DaplinkFlash`, passe par ce pont (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)). Le programme vérifie d'abord que le DAPLink répond avec son identifiant, `device_id()` égal à `DAPLINK_BRIDGE_WHO_AM_I_VAL` (`0x4C`). Il prépare ensuite le fichier en trois temps :
 
 1. **L'effacement, s'il est demandé.** Avec `EFFACER_AU_DEMARRAGE` à `False`, la valeur du code, rien n'est effacé. À `True`, `clear_flash()` vide le fichier à chaque lancement, en gardant son nom ; d'après le commentaire du code, effacer une mémoire pleine prend une vingtaine de secondes. `clear_flash()` n'attend pas la fin de l'effacement : `read_sector(0)` l'attend, et le programme vérifie que le premier octet vaut `0xFF`, celui d'une mémoire effacée. Sinon, il écrit `Effacement du fichier impossible.` et s'arrête.
 2. **Le nom.** `set_filename("BATTERY", "CSV")` nomme le fichier **BATTERY.CSV** à chaque lancement, même s'il avait déjà un autre nom, sans effacer son contenu. Si un autre programme y avait déjà écrit, ses lignes restent en tête du fichier, sous le nouveau nom, et les lignes de batterie les suivent directement, sans ligne d'en-tête (voir le point suivant).

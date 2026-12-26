@@ -22,10 +22,22 @@ Ce programme écrit dans la console le nom de la carte, puis, pour la boussole, 
 
 <Blocs sample="stockage/lire-configuration" alt="Programme en blocs : au démarrage, écrire dans la console Nom : suivi du nom de la carte STeaMi, puis Boussole :, Accéléromètre : et Micro : suivis de calibration enregistrée pour le LIS2MDL, l'ISM330DL et l'IMP34DT05" />
 
+### Essayer la lecture
+
+1. Lancer le programme : la console écrit quatre lignes, par exemple `Nom : STeaMi-01`, `Boussole : True`, `Accéléromètre : False` et `Micro : False`.
+2. Repérer les lignes `False` : la carte ne garde pas d'étalonnage pour ces capteurs.
+3. Débrancher la carte, la rebrancher, puis relancer le programme : les valeurs sont les mêmes. La zone les garde sans alimentation.
+
+### Ce que disent les valeurs
+
 Sur une carte sans nom ni étalonnage, la console affiche un nom vide et `False` trois fois. **calibration enregistrée** dit seulement si la zone garde un étalonnage : les blocs des capteurs l'appliquent d'eux-mêmes (voir [Une calibration appliquée sans rien faire](./calibrations.md#une-calibration-appliquée-sans-rien-faire)).
 
 ## Modifier la configuration
 
+[![Lire la zone dans la copie du programme ; changer le nom dans la copie seule ; enregistrer : toute la zone est effacée, puis réécrite avec la copie. Ne pas débrancher pendant l'enregistrement](/img/diagrams/fichiers-configuration.svg)](pathname:///img/diagrams/fichiers-configuration.svg)
+
 **[STeaMi] enregistrer le nom** écrit dans la zone de la puce DAPLink : le nom reste après un redémarrage, une mise à jour du programme et une réinstallation de MicroPython. L'écriture efface puis réécrit toute la zone et dure environ une seconde : le bloc se place au démarrage, jamais dans une boucle. Sans zone de configuration (ancien firmware DAPLink), le bloc arrête le programme avec une erreur : voir [Interface USB (DAPLink)](../../../reference/daplink/index.md) pour la mise à jour. Dans le simulateur, le bloc n'écrit rien sur une vraie carte.
+
+Avant de changer le nom, lancer le programme de [lecture](#lire-la-configuration) et noter l'ancien : pour le remettre, l'enregistrer de nouveau avec le même bloc. Ne pas débrancher la carte pendant l'écriture : la zone resterait vide.
 
 Les blocs d'étalonnage de la boussole et du magnétomètre écrivent aussi dans la zone, avec le choix **enregistrer dans la carte** (voir [Boussole](/docs/software/blocs/explorer/mouvement/boussole/a-plat#enregistrer-la-calibration)). Les autres réglages, comme le code de révision, se modifient en MicroPython : voir [Modifier la configuration](../../../micropython/explorer/fichiers/configuration.md#modifier-la-configuration).

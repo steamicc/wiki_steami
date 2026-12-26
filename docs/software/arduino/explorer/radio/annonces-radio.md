@@ -19,6 +19,8 @@ Contrairement aux [messages radio](./messages-radio.md) qui envoient un message 
 
 Il n'y a pas de connexion : une carte qui annonce est entendue par toutes celles qui écoutent autour d'elle. La classe `SteamiRadio` s'en charge sur les trois releases (voir les [prérequis](./index.md#prerequis-steamiradio) et la [pile radio](./index.md#la-pile-radio)).
 
+[![Une carte balise annonce son nom et la valeur 42 : une carte tout près et une carte plus loin lisent la même valeur, avec un signal d'environ −40 dBm puis −90 dBm](/img/diagrams/radio-annonces.svg)](pathname:///img/diagrams/radio-annonces.svg)
+
 <TOCInline toc={toc} />
 
 ## Premier essai en quelques lignes {#bluetooth-entre-cartes}
@@ -64,15 +66,35 @@ Une balise mesure régulièrement sa température et la diffuse en continu dans 
 
 <EssayerExemple id="activites/ble-beacon-radio" source="sample" />
 
+### Essayer la balise
+
+Une seule carte suffit, avec un téléphone et une application de scan Bluetooth comme nRF Connect.
+
+1. Lancer le croquis : l'écran affiche « BALISE BLE », la température et le nom de la carte.
+2. Chercher ce nom dans l'application. Il n'y a pas besoin de se connecter.
+3. Lire les données fabricant : la température × 100, sur deux octets, l'octet de poids faible en premier. Une carte à 21,37 °C donne `0x5908`.
+4. Poser un doigt sur le capteur de température : la valeur affichée et les données fabricant changent.
+
 ## 2. Écouter une balise et mesurer la proximité
 
-Ce croquis se téléverse sur deux cartes. Sur la première, tenir le bouton UP pendant le compte à rebours du démarrage : elle devient la balise `Beacon_M1`, qui annonce son nom seul, sans valeur. L'autre écoute (`radio.listen()`) et utilise `radio.rssi(nom)` pour estimer la proximité. Elle ne cherche que ce nom : la balise de température précédente n'est pas prise en compte. Repères : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle.
+Ce croquis se téléverse sur deux cartes. La première, choisie avec le bouton UP au démarrage, devient la balise `Beacon_M1`, qui annonce son nom seul, sans valeur. L'autre écoute (`radio.listen()`) et utilise `radio.rssi(nom)` pour estimer la proximité. Elle ne cherche que ce nom : la balise de température précédente n'est pas prise en compte. Repères : autour de −30 à −40 dBm, la balise est tout près ; vers −90 dBm, elle est loin ou derrière un obstacle.
 
 ```cpp file=.external/arduino-steami-sample/examples/activites/ble-rssi-proximity-radio/ble-rssi-proximity-radio.ino
 
 ```
 
 <EssayerExemple id="activites/ble-rssi-proximity-radio" source="sample" />
+
+### Essayer la proximité
+
+[![Tout près de la balise, −30 dBm et une jauge rouge à 100 % ; entre les deux, −60 dBm et 50 % ; loin, −90 dBm et une jauge vide](/img/diagrams/radio-proximite.svg)](pathname:///img/diagrams/radio-proximite.svg)
+
+Il faut deux cartes. Avec une seule, le scanner reste sur « MODE SCANNER ».
+
+1. Lancer le croquis sur la première carte et tenir le bouton UP pendant le compte à rebours, au moins une seconde : l'écran affiche « MODE BALISE », puis « BALISE » et `Beacon_M1`.
+2. Lancer le croquis sur la deuxième carte sans toucher aux boutons : après 10 s, elle affiche « MODE SCANNER », puis « PROXIMITÉ » dès qu'elle entend la balise.
+3. Rapprocher les deux cartes : la jauge monte, et devient rouge au-dessus de 70 %. Les éloigner : elle descend.
+4. Passer une main entre les deux cartes sans les bouger : le signal peut baisser, alors que la distance n'a pas changé.
 
 ## 3. Annoncer et écouter en même temps
 
@@ -86,6 +108,13 @@ Une carte peut à la fois diffuser sa propre valeur et lire celles des autres ca
 
 Pour un exemple console encore plus court, voir aussi l'exemple [Radio](/docs/software/arduino/reference/exemples/steami-board/carte/radio) de la bibliothèque (`Fichier → Exemples → STeaMi → STEAMI_BOARD → Radio`), qui s'entend directement avec <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/steami/examples/radio.py`}><code>radio.py</code></a> en MicroPython.
 
+### Essayer l'échange
+
+1. Lancer le croquis sur une première carte : l'écran affiche son nom et « Moi : » suivi de la distance mesurée, en mm. Approcher une main du capteur de distance : le nombre diminue.
+2. Lancer le même croquis sur une deuxième carte : chaque écran ajoute une ligne, avec les 4 derniers caractères du nom de l'autre carte et sa distance. Le moniteur série écrit aussi `Reçu de STeaMi-… : … mm`.
+3. Approcher une main de la première carte : le nombre change aussi sur la deuxième.
+4. Ajouter d'autres cartes : l'écran en montre 4 au plus, celles au signal le plus fort. Une carte éteinte ou hors de portée disparaît au bout de 3 s.
+
 ## 4. Chercher les appareils Bluetooth voisins
 
 `radio.scan(5000)` écoute tous les appareils Bluetooth alentour pendant 5 secondes, puis `radio.devices()` range les appareils du signal le plus fort au plus faible :
@@ -97,6 +126,16 @@ Pour un exemple console encore plus court, voir aussi l'exemple [Radio](/docs/so
 <EssayerExemple id="communication/ble-voisins-radio" source="sample" />
 
 Un appareil qui n'annonce pas de nom s'affiche par son adresse Bluetooth, et la radio garde 16 appareils au plus. Pour la version complète avec `STM32duinoBLE` directement (32 appareils et recherche active), voir [Bluetooth LE avancé](./ble-avance.md#chercher-les-appareils-voisins-avec-stm32duinoble).
+
+### Essayer la recherche
+
+[![La carte écoute pendant 5 secondes, puis la console liste un téléphone à −40 dBm, une montre à −65 dBm et un casque à −90 dBm, du signal le plus fort au plus faible](/img/diagrams/radio-voisins.svg)](pathname:///img/diagrams/radio-voisins.svg)
+
+Une seule carte suffit.
+
+1. Lancer le croquis et ouvrir le moniteur série : `Recherche pendant 5 secondes...` s'écrit, puis la liste arrive, une ligne par appareil, avec la force du signal et le nom.
+2. Rapprocher de la carte un des appareils de la liste, par exemple une autre carte en balise, et attendre la recherche suivante, 10 s plus tard : il remonte dans la liste.
+3. L'emporter plus loin : il redescend, ou disparaît s'il est hors de portée.
 
 ## Récapitulatif des méthodes
 

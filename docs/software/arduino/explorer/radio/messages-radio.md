@@ -19,6 +19,8 @@ Les croquis ci-dessous sont complets : voir les [prérequis de `SteamiRadio`](./
 
 ## Comment ça fonctionne
 
+[![Une carte du groupe 1 envoie « Bonjour ! » avec le bouton A : une autre carte du groupe 1 fait défiler le texte, une carte du groupe 2 n'affiche rien](/img/diagrams/radio-messages.svg)](pathname:///img/diagrams/radio-messages.svg)
+
 - **Groupes de `0` à `255`** : `radio.setGroup(n)` choisit le groupe de la carte (`0` par défaut). Seules les cartes d'un même groupe reçoivent leurs messages mutuels. En classe, attribuer un groupe différent à chaque équipe isole les échanges.
 - **Écoute automatique** : dès qu'un croquis appelle `setGroup()`, `send()`, `sendValue()` ou `receive()`, la radio démarre l'écoute toute seule (sauf si le croquis a appelé `listen(false)`).
 - **Appeler `radio.update()` dans `loop()`** : c'est `update()` qui réceptionne les trames et met à jour l'icône d'activité. Éviter les longs `delay()` dans `loop()`.
@@ -36,7 +38,16 @@ Ce premier croquis se téléverse à l'identique sur deux cartes ou plus. Dans l
 
 <EssayerExemple id="communication/radio-texte" source="sample" />
 
-Points clés à retenir :
+### Essayer le texte
+
+Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien n'est reçu.
+
+1. Lancer le croquis sur les deux cartes : chacune affiche « Radio texte » et son nom.
+2. Appuyer sur le bouton A de la première carte : l'icône d'ondes s'affiche en haut de son écran. « Bonjour ! » défile ensuite sur l'autre carte, et le moniteur série de celle-ci écrit l'expéditeur et le texte.
+3. Appuyer sur le bouton B : c'est « Salut ! » qui arrive.
+4. Remplacer `GROUPE = 1` par `GROUPE = 5` sur une seule carte, puis relancer : les cartes ne s'entendent plus. Faire le même changement sur l'autre carte : elles s'entendent à nouveau.
+
+### Points clés à retenir
 
 - `radio.send("Bonjour !")` envoie un texte UTF-8 (jusqu'à 128 octets).
 - `radio.receive(message)` remplit une structure `SteamiRadioMessage` (`kind`, `name`, `value`, `sender`) et renvoie `true` lorsqu'un message était en attente. Pour un texte seul, `kind` vaut `0` et `name` est vide.
@@ -44,7 +55,7 @@ Points clés à retenir :
 
 ## 2. Envoyer et recevoir un nombre (dé radio)
 
-Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radio.sendValue("", valeur)` passe un nom vide. Dans cet exemple (groupe `2`), un appui sur **A** tire un nombre au hasard entre 1 et 6 et l'envoie aux autres cartes, qui l'affichent à l'écran avec l'identifiant de l'expéditeur.
+Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radio.sendValue("", valeur)` passe un nom vide. Dans cet exemple (groupe `2`), un appui sur **A** tire un nombre au hasard entre 1 et 6 et l'envoie aux autres cartes, qui l'affichent à l'écran avec l'identifiant de l'expéditeur. À la réception, un nombre seul a `kind == 1` (entier) ou `kind == 2` (flottant) et `name` vide.
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/radio-nombre/radio-nombre.ino
 
@@ -52,7 +63,13 @@ Pour envoyer un nombre seul (comme le bloc **[Radio] envoyer le nombre**), `radi
 
 <EssayerExemple id="communication/radio-nombre" source="sample" />
 
-À la réception, un nombre seul a `kind == 1` (entier) ou `kind == 2` (flottant) et `name` vide.
+### Essayer le dé
+
+Il faut deux cartes, avec le même croquis.
+
+1. Appuyer sur le bouton A de la première carte : le moniteur série de cette carte écrit par exemple `Envoi : 4`, et son écran ne change pas, sauf l'icône d'ondes.
+2. Regarder l'autre carte : le même nombre s'affiche, avec « De » et l'identifiant de l'expéditeur.
+3. Appuyer sur le bouton A de la deuxième carte : cette fois, c'est la première qui affiche le nombre.
 
 ## 3. Envoyer et recevoir des mesures nommées
 
@@ -65,6 +82,14 @@ Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le no
 ```
 
 <EssayerExemple id="communication/radio-mesures" source="sample" />
+
+### Essayer les mesures
+
+Il faut deux cartes, avec le même croquis.
+
+1. Appuyer sur le bouton A de la première carte : l'autre affiche « Température » et la valeur en degrés.
+2. Appuyer sur le bouton B : l'autre affiche « Humidité » et la valeur en %.
+3. Poser un doigt sur le capteur de température de la première carte, attendre un peu, puis appuyer sur le bouton A : la valeur reçue a augmenté.
 
 :::note[Le groupe filtre, il ne chiffre pas]
 Un numéro de groupe évite les interférences entre équipes, mais ne protège pas la confidentialité : toute carte sur le même groupe (ou l'[écouteur radio](./ecouteur-radio.md), qui entend tous les groupes) lit les messages en clair.
