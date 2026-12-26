@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 362" width="800" height="362"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Chaque choc abîme l'œuf</title>
+  <desc id="desc">En haut, la carte et trois modules sur un même câble Jacdac : accéléromètre, vibreur, anneau de LED. En bas, l'anneau de LED montre la solidité de l'œuf : 8 LED vertes au départ, 7 après un petit choc, 5 après un gros choc. Après une chute, l'œuf est cassé et l'anneau devient rouge.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="361" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Chaque choc abîme l'œuf</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/>
+  <circle cx="214" cy="95" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path class="fleche" d="M334.0 91 H356.0" marker-end="url(#fl)"/>
+  <path class="fleche" d="M334.0 91 V69" marker-end="url(#fl)"/>
+  <path class="fleche" d="M334.0 91 L321.0 102" marker-end="url(#fl)"/>
+  <text class="detail" x="338" y="127" text-anchor="middle">accéléromètre</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="455" y="73" width="14" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M449.0 78.2 Q445.0 86 449.0 93.8" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M475.0 78.2 Q479.0 86 475.0 93.8" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M443.0 74.6 Q439.0 86 443.0 97.4" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M481.0 74.6 Q485.0 86 481.0 97.4" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="462" y="131" text-anchor="middle">vibreur</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <circle cx="586" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="586" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="595.899" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="600" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="595.899" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="586" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="576.101" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="572" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="576.101" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <circle cx="110" cy="256" r="34" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="110" cy="222" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="134.042" cy="231.958" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="144" cy="256" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="134.042" cy="280.042" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="110" cy="290" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="85.9584" cy="280.042" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="76" cy="256" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="85.9584" cy="231.958" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <text class="titre" x="110" y="262" text-anchor="middle">8</text>
+  <text class="nom" x="110" y="322" text-anchor="middle">au départ</text>
+  <text class="detail" x="110" y="342" text-anchor="middle">8 points de solidité</text>
+  <circle cx="303" cy="256" r="34" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="303" cy="222" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="327.042" cy="231.958" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="337" cy="256" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="327.042" cy="280.042" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="303" cy="290" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="278.958" cy="280.042" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="269" cy="256" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="278.958" cy="231.958" r="8" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <text class="titre" x="303" y="262" text-anchor="middle">7</text>
+  <text class="nom" x="303" y="322" text-anchor="middle">un petit choc</text>
+  <text class="detail" x="303" y="342" text-anchor="middle">1 point de moins</text>
+  <circle cx="497" cy="256" r="34" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="497" cy="222" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="521.042" cy="231.958" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="531" cy="256" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="521.042" cy="280.042" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="497" cy="290" r="8" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="472.958" cy="280.042" r="8" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="463" cy="256" r="8" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="472.958" cy="231.958" r="8" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <text class="titre" x="497" y="262" text-anchor="middle">5</text>
+  <text class="nom" x="497" y="322" text-anchor="middle">un gros choc</text>
+  <text class="detail" x="497" y="342" text-anchor="middle">3 points de moins</text>
+  <circle cx="690" cy="256" r="34" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="690" cy="222" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="714.042" cy="231.958" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="724" cy="256" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="714.042" cy="280.042" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="290" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="665.958" cy="280.042" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="656" cy="256" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="665.958" cy="231.958" r="8" fill="#cf222e" stroke="#8c959f" stroke-width="1"/>
+  <text class="titre" x="690" y="262" text-anchor="middle">0</text>
+  <text class="nom" x="690" y="322" text-anchor="middle">une chute</text>
+  <text class="detail" x="690" y="342" text-anchor="middle">l'œuf est cassé</text>
+</svg>

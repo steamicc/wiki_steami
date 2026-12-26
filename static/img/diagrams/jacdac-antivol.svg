@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 406" width="800" height="406"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">L'aimant est la clé</title>
+  <desc id="desc">En haut, la carte et quatre modules sur un même câble Jacdac : capteur d'aimant, accéléromètre, vibreur, anneau de LED. En bas, les quatre états. Arrêté ; l'aimant fait passer à Poser, pendant 3 secondes, puis à En garde ; si l'objet bouge, la sirène sonne. L'aimant ramène à Arrêté, depuis la garde ou la sirène.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="405" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">L'aimant est la clé</text>
+  <path class="cable" d="M152 100 H648"/>
+  <rect class="carte" x="97" y="58" width="110" height="92" rx="12"/>
+  <circle cx="152" cy="95" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="152" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="221" y="58" width="110" height="92" rx="8"/>
+  <path d="M263.0 71 V88 A13 13 0 0 0 289.0 88 V71 H281.0 V88 A5 5 0 0 1 271.0 88 V71 Z" fill="#cf222e" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="263" y="71" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="281" y="71" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="276" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="276" y="139" text-anchor="middle">d'aimant</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <path class="fleche" d="M396.0 91 H418.0" marker-end="url(#fl)"/>
+  <path class="fleche" d="M396.0 91 V69" marker-end="url(#fl)"/>
+  <path class="fleche" d="M396.0 91 L383.0 102" marker-end="url(#fl)"/>
+  <text class="detail" x="400" y="127" text-anchor="middle">accéléromètre</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <rect x="517" y="73" width="14" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M511.0 78.2 Q507.0 86 511.0 93.8" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M537.0 78.2 Q541.0 86 537.0 93.8" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M505.0 74.6 Q501.0 86 505.0 97.4" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M543.0 74.6 Q547.0 86 543.0 97.4" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="524" y="131" text-anchor="middle">vibreur</text>
+  <rect class="gris" x="593" y="58" width="110" height="92" rx="8"/>
+  <circle cx="648" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="648" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="657.899" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="662" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="657.899" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="638.101" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="634" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="638.101" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="648" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="648" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <rect x="42" y="236" width="124" height="60" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3"/>
+  <text class="nom" x="104" y="262" text-anchor="middle" style="fill:#1a7f37">Arrêté</text>
+  <text class="detail" x="104" y="283" text-anchor="middle">anneau vert</text>
+  <rect x="239" y="236" width="124" height="60" rx="10" fill="#ffffff" stroke="#bc4c00" stroke-width="3"/>
+  <text class="nom" x="301" y="262" text-anchor="middle" style="fill:#bc4c00">Poser</text>
+  <text class="detail" x="301" y="283" text-anchor="middle">orange, 3 s</text>
+  <rect x="436" y="236" width="124" height="60" rx="10" fill="#ffffff" stroke="#0969da" stroke-width="3"/>
+  <text class="nom" x="498" y="262" text-anchor="middle" style="fill:#0969da">En garde</text>
+  <text class="detail" x="498" y="283" text-anchor="middle">anneau bleu</text>
+  <rect x="634" y="236" width="124" height="60" rx="10" fill="#ffffff" stroke="#cf222e" stroke-width="3"/>
+  <text class="nom" x="696" y="262" text-anchor="middle" style="fill:#cf222e">Sirène</text>
+  <text class="detail" x="696" y="283" text-anchor="middle">rouge clignotant</text>
+  <path class="fleche" d="M168 266 H237" marker-end="url(#fl)"/>
+  <text class="detail" x="203" y="226" text-anchor="middle">aimant</text>
+  <path class="fleche" d="M365 266 H434" marker-end="url(#fl)"/>
+  <path class="fleche" d="M562 266 H632" marker-end="url(#fl)"/>
+  <text class="detail" x="597" y="226" text-anchor="middle">ça bouge</text>
+  <path class="fleche" d="M498 298 V330 H132 V299" marker-end="url(#fl)"/>
+  <text class="detail" x="315" y="350" text-anchor="middle">aimant : arrêter la garde</text>
+  <path class="fleche" d="M696 298 V370 H76 V299" marker-end="url(#fl)"/>
+  <text class="detail" x="386" y="390" text-anchor="middle">aimant : arrêter la sirène</text>
+</svg>

@@ -40,6 +40,31 @@ Au retour en mode LIBRE, le bras peut bouger d'un coup.
 
 :::
 
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour deux servomoteurs. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le programme (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans la console.
+
+:::
+
+[![La carte, le curseur, le bouton rotatif, le bouton carré, l'anneau de LED, le module Servo avec deux servomoteurs et le module Power sont sur un même câble. Mode LIBRE, en bleu : conduire le bras. Un appui passe en mode APPREND, en rouge : le bras retient le geste. Un appui, ou 10 secondes, passe en mode REJOUE, en vert : il refait le geste tout seul. Un appui ramène au mode LIBRE](/img/diagrams/jacdac-bras.svg)](pathname:///img/diagrams/jacdac-bras.svg)
+
+1. Brancher les six modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Brancher le servomoteur de la base sur la **sortie 1** du module Servo, celui du bout du bras sur la **sortie 2**, et le chargeur sur le module Power.
+3. Mettre le curseur au milieu et lancer le programme **sans rien accrocher** aux servomoteurs. Ils rejoignent 90 degrés, le milieu de leur course.
+4. Fixer alors le bras, droit, sans forcer. Bouger lentement le curseur puis le bouton rotatif, pour vérifier que rien ne bloque.
+
+## Essayer
+
+1. **LIBRE**, anneau bleu : bouger le curseur et tourner le bouton rotatif pour conduire le bras. L'écran affiche les deux angles.
+2. Placer le bras au début du geste, puis appuyer sur le bouton carré.
+3. **APPREND**, anneau rouge : faire le geste. Appuyer sur le bouton carré pour finir ; au bout de 10 secondes, le bras passe tout seul au mode suivant.
+4. **REJOUE**, anneau vert : le bras refait le geste, encore et encore.
+5. Éloigner les doigts, puis appuyer sur le bouton carré : le bras revient en mode LIBRE, et le premier servomoteur rejoint d'un coup la position du curseur.
+
+Finir le geste près de son point de départ : le bras n'aura pas à sauter d'un bout à l'autre quand il recommence.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-bras/main.py

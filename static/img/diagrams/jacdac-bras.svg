@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Conduire, apprendre, rejouer</title>
+  <desc id="desc">En haut, la carte et six modules sur un même câble Jacdac : curseur, bouton rotatif, bouton carré, anneau de LED, module Servo avec deux servomoteurs, module Power avec son chargeur. En bas, les trois modes, que le bouton carré fait suivre. LIBRE, en bleu : conduire le bras. APPREND, en rouge : le bras retient le geste, 10 secondes au plus. REJOUE, en vert : il refait le geste tout seul. Un appui ramène au mode LIBRE.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="401" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Conduire, apprendre, rejouer</text>
+  <path class="cable" d="M77.7143 100 H722.286"/>
+  <rect class="carte" x="31" y="58" width="93.4286" height="92" rx="12"/>
+  <circle cx="77.7143" cy="95" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="77.7143" y="141" text-anchor="middle">STeaMi</text>
+  <rect class="gris" x="138.429" y="58" width="93.4286" height="92" rx="8"/>
+  <line x1="167.143" y1="86" x2="203.143" y2="86" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <rect x="183.143" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="185.143" y="127" text-anchor="middle">curseur</text>
+  <path class="fil" d="M185.143 150 V166"/>
+  <text class="detail" x="185.143" y="181" text-anchor="middle" style="fill:#1f2328">commande le</text>
+  <text class="detail" x="185.143" y="197" text-anchor="middle" style="fill:#1f2328">servomoteur 1</text>
+  <rect class="gris" x="245.857" y="58" width="93.4286" height="92" rx="8"/>
+  <circle cx="292.571" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <line x1="292.571" y1="82" x2="292.571" y2="72" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="292.571" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="292.571" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M292.571 150 V166"/>
+  <text class="detail" x="292.571" y="181" text-anchor="middle" style="fill:#1f2328">commande le</text>
+  <text class="detail" x="292.571" y="197" text-anchor="middle" style="fill:#1f2328">servomoteur 2</text>
+  <rect class="gris" x="353.286" y="58" width="93.4286" height="92" rx="8"/>
+  <rect x="385" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="391" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">carré</text>
+  <rect class="gris" x="460.714" y="58" width="93.4286" height="92" rx="8"/>
+  <circle cx="507.429" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="507.429" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="517.328" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="521.429" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="517.328" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="507.429" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="497.529" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="493.429" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="497.529" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="507.429" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="507.429" y="139" text-anchor="middle">de LED</text>
+  <rect class="gris" x="568.143" y="58" width="93.4286" height="92" rx="8"/>
+  <rect x="597.857" y="81" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="607.857" cy="81" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="607.857" y1="81" x2="624.857" y2="71" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <text class="detail" x="614.857" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="614.857" y="139" text-anchor="middle">Servo</text>
+  <path class="fil" d="M614.857 150 V166"/>
+  <text class="detail" x="614.857" y="181" text-anchor="middle" style="fill:#1f2328">deux</text>
+  <text class="detail" x="614.857" y="197" text-anchor="middle" style="fill:#1f2328">servomoteurs</text>
+  <rect class="gris" x="675.571" y="58" width="93.4286" height="92" rx="8"/>
+  <path d="M726.2857142857142 69 L712.2857142857142 89 H722.2857142857142 L718.2857142857142 103 L732.2857142857142 82 H722.2857142857142 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="722.286" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="722.286" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M722.286 150 V166"/>
+  <text class="detail" x="722.286" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <rect x="50" y="240" width="170" height="96" rx="10" fill="#ffffff" stroke="#0969da" stroke-width="3"/>
+  <text class="nom" x="135" y="264" text-anchor="middle" style="fill:#0969da">LIBRE</text>
+  <text class="detail" x="135" y="326" text-anchor="middle">conduire le bras</text>
+  <rect x="93" y="296" width="24" height="12" rx="2" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="105" y1="296" x2="121" y2="276" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <line x1="121" y1="276" x2="161" y2="288" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="105" cy="296" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="121" cy="276" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="315" y="240" width="170" height="96" rx="10" fill="#ffffff" stroke="#cf222e" stroke-width="3"/>
+  <text class="nom" x="400" y="264" text-anchor="middle" style="fill:#cf222e">APPREND</text>
+  <text class="detail" x="400" y="326" text-anchor="middle">le bras retient le geste</text>
+  <rect x="358" y="296" width="24" height="12" rx="2" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="370" y1="296" x2="386" y2="276" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <line x1="386" y1="276" x2="426" y2="288" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="370" cy="296" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="386" cy="276" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="580" y="240" width="170" height="96" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3"/>
+  <text class="nom" x="665" y="264" text-anchor="middle" style="fill:#1a7f37">REJOUE</text>
+  <text class="detail" x="665" y="326" text-anchor="middle">il refait le geste tout seul</text>
+  <rect x="623" y="296" width="24" height="12" rx="2" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="635" y1="296" x2="651" y2="276" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <line x1="651" y1="276" x2="691" y2="288" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="635" cy="296" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="651" cy="276" r="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <path class="fleche" d="M222 288 H312" marker-end="url(#fl)"/>
+  <path class="fleche" d="M487 288 H577" marker-end="url(#fl)"/>
+  <text class="detail" x="267" y="258" text-anchor="middle">bouton</text>
+  <text class="detail" x="267" y="274" text-anchor="middle">carré</text>
+  <text class="detail" x="532" y="242" text-anchor="middle">bouton</text>
+  <text class="detail" x="532" y="258" text-anchor="middle">carré, ou</text>
+  <text class="detail" x="532" y="274" text-anchor="middle">10 secondes</text>
+  <path class="fleche" d="M665 338 V366 H135 V339" marker-end="url(#fl)"/>
+  <text class="detail" x="400" y="386" text-anchor="middle">bouton carré</text>
+</svg>

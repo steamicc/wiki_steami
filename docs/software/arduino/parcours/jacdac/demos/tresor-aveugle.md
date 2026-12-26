@@ -22,7 +22,21 @@ Un joueur cache un aimant sous l'un de plusieurs gobelets. Le chercheur ferme le
 - [bouton carré](../boutons.md) (Keycap Button) ;
 - un aimant et quelques gobelets opaques.
 
-Quand le trésor est trouvé, éloigner le capteur de l'aimant, puis appuyer sur le bouton carré pour relancer une chasse.
+## Montage
+
+[![La carte, le capteur d'aimant, le vibreur et le bouton carré sont sur un même câble. Capteur loin de l'aimant : vibrations espacées et faibles. Plus près : vibrations rapprochées et fortes. Au-dessus : une longue vibration, le trésor est trouvé](/img/diagrams/jacdac-tresor-aveugle.svg)](pathname:///img/diagrams/jacdac-tresor-aveugle.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Garder assez de câble pour promener le capteur d'aimant au-dessus des gobelets.
+3. Poser les gobelets à l'envers sur une table, espacés d'une main.
+
+## Jouer
+
+1. Le chercheur ferme les yeux et prend le vibreur dans une main, le capteur d'aimant dans l'autre.
+2. L'autre joueur cache l'aimant sous un gobelet.
+3. Passer lentement le capteur au-dessus des gobelets. Aucune vibration : l'aimant est trop loin. Des vibrations plus fortes et plus rapprochées : il est tout près.
+4. À partir de 80 %, une longue vibration de 1,5 seconde annonce le trésor. L'écran affiche « Trouvé ! Appuyer ».
+5. Éloigner le capteur de l'aimant, puis appuyer sur le bouton carré : une nouvelle chasse commence. Si le capteur reste près de l'aimant, le trésor est trouvé tout de suite.
 
 ## Le croquis
 

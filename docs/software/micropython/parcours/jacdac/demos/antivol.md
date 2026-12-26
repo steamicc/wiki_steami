@@ -27,6 +27,22 @@ Une alarme protège un objet précieux : l'accéléromètre, fixé dessus, sent 
 - [vibreur](../vibreur.md) (Haptic Output) ;
 - un objet à protéger.
 
+## Montage
+
+[![La carte, le capteur d'aimant, l'accéléromètre, le vibreur et l'anneau de LED sont sur un même câble. L'alarme est arrêtée ; l'aimant la fait passer à Poser, pendant 3 secondes, puis à En garde. Si l'objet bouge, la sirène sonne. L'aimant ramène à Arrêté, depuis la garde ou la sirène](/img/diagrams/jacdac-antivol.svg)](pathname:///img/diagrams/jacdac-antivol.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Fixer l'accéléromètre sur l'objet, avec du ruban adhésif ou un élastique.
+3. Poser le capteur d'aimant à part : approcher la clé ne doit pas faire bouger l'objet.
+
+## Essayer
+
+1. Au départ, l'anneau est vert et l'écran affiche « Arrêté ».
+2. Approcher l'aimant du capteur, puis l'éloigner. L'anneau devient orange et l'écran compte 3 secondes : reposer l'objet et ne plus y toucher.
+3. L'anneau devient bleu et l'écran affiche « En garde ».
+4. Soulever l'objet : la sirène sonne et l'écran affiche « AU VOLEUR ! ».
+5. Approcher l'aimant : tout s'arrête et l'anneau redevient vert. Approcher l'aimant pendant la garde l'arrête aussi, sans sirène.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-antivol/main.py

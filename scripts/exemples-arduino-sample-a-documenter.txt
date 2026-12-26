@@ -30,3 +30,5 @@ inovmicro/i07-musique-zelda
 inovmicro/i08-theremine
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
+exao/confort-pieces
+exao/niveau-sonore

@@ -30,7 +30,35 @@ L'accéléromètre, au bout d'une baguette, commande une bande de LED. Le tenir 
 - [module Power](../power.md) avec son chargeur ;
 - une baguette.
 
-Régler `LONGUEUR` sur le nombre de LED de la bande, 75 au plus.
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour une bande de LED. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le croquis (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans le moniteur série.
+
+:::
+
+[![La carte, l'accéléromètre, le module RGB Strip et le module Power sont sur un même câble. Pencher à gauche : une comète bleue file vers le début de la bande. Pencher à droite : une comète verte file vers la fin. Baisser le bord du bas : un soleil part du milieu. Secouer : des étincelles. Baisser le bord du haut : tout s'éteint](/img/diagrams/jacdac-baguette.svg)](pathname:///img/diagrams/jacdac-baguette.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Brancher la bande de LED sur le module RGB Strip, et le chargeur sur le module Power.
+3. Fixer l'accéléromètre à plat au bout de la baguette, composants vers le haut. Son texte doit être lisible pour la personne qui tient la baguette.
+4. Compter les LED de la bande. S'il n'y en a pas 30, écrire leur nombre dans `LONGUEUR`, au début du croquis (75 au plus).
+
+## Essayer
+
+1. Tenir la baguette à plat. La bande est éteinte.
+2. Faire un geste du tableau, puis revenir à plat avant le suivant.
+
+| Geste                                 | Effet sur la bande                           |
+| ------------------------------------- | -------------------------------------------- |
+| pencher à gauche                      | une comète bleue file vers le début          |
+| pencher à droite                      | une comète verte file vers la fin            |
+| baisser le bord du bas, côté du corps | un soleil part du milieu et grandit          |
+| secouer                               | des étincelles blanches s'allument au hasard |
+| baisser le bord du haut               | tout s'éteint                                |
+
+À chaque changement, un son court se fait entendre et l'écran affiche le nom de l'effet. Refaire le même geste ne change rien.
 
 ## Le croquis
 

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 414" width="800" height="414"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus l'aimant est proche, plus ça vibre</title>
+  <desc id="desc">En haut, la carte et trois modules sur un même câble Jacdac : capteur d'aimant, vibreur, bouton carré. En bas, l'aimant est caché sous un gobelet. Capteur loin : vibrations espacées et faibles. Plus près : vibrations rapprochées et fortes. Au-dessus : une longue vibration, le trésor est trouvé.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="413" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus l'aimant est proche, plus ça vibre</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/>
+  <circle cx="214" cy="95" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path d="M325.0 71 V88 A13 13 0 0 0 351.0 88 V71 H343.0 V88 A5 5 0 0 1 333.0 88 V71 Z" fill="#cf222e" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="325" y="71" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="343" y="71" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">d'aimant</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="455" y="73" width="14" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M449.0 78.2 Q445.0 86 449.0 93.8" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M475.0 78.2 Q479.0 86 475.0 93.8" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M443.0 74.6 Q439.0 86 443.0 97.4" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M481.0 74.6 Q485.0 86 481.0 97.4" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="462" y="131" text-anchor="middle">vibreur</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <rect x="571" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="577" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">carré</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <path d="M116 316 L124 268 H156 L164 316 Z" fill="#eac54f" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="40" y1="316" x2="240" y2="316" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="132" y="304" width="16" height="10" rx="2" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="36" y="236" width="40" height="16" rx="4" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="56" y="230" text-anchor="middle">capteur</text>
+  <text class="nom" x="140" y="340" text-anchor="middle">loin</text>
+  <rect x="110" y="364" width="8" height="14" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="166" y="364" width="8" height="14" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="140" y="398" text-anchor="middle">vibrations espacées et faibles</text>
+  <path d="M376 316 L384 268 H416 L424 316 Z" fill="#eac54f" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="300" y1="316" x2="500" y2="316" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="392" y="304" width="16" height="10" rx="2" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="336" y="236" width="40" height="16" rx="4" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="356" y="230" text-anchor="middle">capteur</text>
+  <text class="nom" x="400" y="340" text-anchor="middle">plus près</text>
+  <rect x="352" y="354" width="8" height="24" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="374" y="354" width="8" height="24" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="396" y="354" width="8" height="24" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="418" y="354" width="8" height="24" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="440" y="354" width="8" height="24" rx="2" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="398" text-anchor="middle">vibrations rapprochées et fortes</text>
+  <path d="M636 316 L644 268 H676 L684 316 Z" fill="#eac54f" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="560" y1="316" x2="760" y2="316" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="652" y="304" width="16" height="10" rx="2" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="640" y="236" width="40" height="16" rx="4" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="660" y="230" text-anchor="middle">capteur</text>
+  <text class="nom" x="660" y="340" text-anchor="middle">au-dessus : trouvé</text>
+  <rect x="610" y="354" width="100" height="24" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="660" y="398" text-anchor="middle">une longue vibration</text>
+</svg>
