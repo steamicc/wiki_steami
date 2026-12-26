@@ -12,6 +12,8 @@ Faire sortir un visage d'un chapeau d'un simple geste de la main. Le secret : un
 
 **Matériel** : la carte et un petit aimant. Garder l'aimant loin des cartes bancaires.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le tour dans la page.
+
 ## Essayer
 
 [![Une main vide au-dessus de la carte ne change pas le champ magnétique : rien ne se passe. Une main qui cache un aimant le change de plus de 40 microteslas : le visage sort du chapeau](/img/diagrams/projet-tour-de-magie.svg)](pathname:///img/diagrams/projet-tour-de-magie.svg)
@@ -30,7 +32,7 @@ Un chapeau, puis le visage qui en sort quand l'aimant approche.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/tour-de-magie/main.py
+```python file=.external/micropython-steami-sample/examples/projets/tour-de-magie/main.py simuler consigne="Monter Aimant au-dessus de 60 µT : le personnage sort du chapeau. Le redescendre pour recommencer."
 
 ```
 

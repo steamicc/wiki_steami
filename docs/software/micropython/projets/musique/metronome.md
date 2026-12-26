@@ -12,6 +12,8 @@ Donner le rythme à un musicien, avec un son bien régulier. Le premier temps de
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le métronome dans la page.
+
 ## Essayer
 
 [![À 100 battements par minute, 600 millisecondes séparent deux battements : 60 000 millisecondes dans une minute, divisées par 100. Le premier battement de chaque mesure de quatre temps est plus aigu](/img/diagrams/projet-metronome.svg)](pathname:///img/diagrams/projet-metronome.svg)
@@ -31,7 +33,7 @@ Le grand nombre est le **tempo**, en battements par minute (bpm). En dessous, un
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/metronome/main.py
+```python file=.external/micropython-steami-sample/examples/projets/metronome/main.py simuler consigne="Activer le son, puis appuyer sur A pour lancer le métronome. La croix change le tempo, B le nombre de temps."
 
 ```
 

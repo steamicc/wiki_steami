@@ -12,6 +12,8 @@ Dessiner en donnant des ordres très simples, « avance » et « tourne », à u
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, montre les quatre dessins dans la page.
+
 ## Essayer
 
 [![La tortue avance et trace un premier côté, tourne de 90 degrés sur place, puis avance encore. En répétant quatre fois avancer puis tourner, elle dessine un carré et revient à son point de départ](/img/diagrams/projet-tortue.svg)](pathname:///img/diagrams/projet-tortue.svg)
@@ -28,7 +30,7 @@ Le dessin, tracé trait après trait, et son nom en bas. La tortue elle-même ne
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/tortue/main.py
+```python file=.external/micropython-steami-sample/examples/projets/tortue/main.py simuler consigne="Appuyer sur A pour passer au dessin suivant : étoile, spirale, rosace."
 
 ```
 

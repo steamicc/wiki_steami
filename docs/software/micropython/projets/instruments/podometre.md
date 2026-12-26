@@ -12,6 +12,8 @@ Compter ses pas en marchant. La carte sent la petite secousse que donne chaque p
 
 **Matériel** : la carte, alimentée par sa batterie.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le podomètre dans la page.
+
 ## Essayer
 
 [![La force mesurée monte puis redescend à chaque pas. Un pas compte quand elle dépasse 1,25 g, et le suivant n'est possible qu'après un retour sous 1,1 g. Une force qui tremble autour de 1,25 g ne compte donc qu'une fois](/img/diagrams/projet-podometre.svg)](pathname:///img/diagrams/projet-podometre.svg)
@@ -29,7 +31,7 @@ Le grand nombre est celui des pas. L'arc autour de l'écran montre le chemin par
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/podometre/main.py
+```python file=.external/micropython-steami-sample/examples/projets/podometre/main.py simuler consigne="Appuyer plusieurs fois sur Secouer : les pas se comptent. MENU remet à zéro."
 
 ```
 

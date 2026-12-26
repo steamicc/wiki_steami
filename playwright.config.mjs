@@ -13,7 +13,7 @@ export default {
   workers: process.env.CI ? 4 : 2,
   // Ces essais font partie d'un contrôle que toutes les PR attendent.
   timeout: 45_000,
-  globalTimeout: 300_000,
+  globalTimeout: 600_000,
   retries: 1,
   reporter: [['list', { printSteps: false }]],
   forbidOnly: Boolean(process.env.CI),

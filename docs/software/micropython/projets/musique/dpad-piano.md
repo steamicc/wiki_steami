@@ -12,6 +12,8 @@ Jouer du piano sur la croix, avec quatre notes et deux octaves.
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, joue le piano dans la page.
+
 ## Jouer
 
 [![Les quatre notes de la croix : haut do, droite ré, bas mi, gauche fa](/img/diagrams/projet-piano.svg)](pathname:///img/diagrams/projet-piano.svg)
@@ -27,7 +29,7 @@ La note en cours, par exemple `Note : UP - 262 Hz (octave basse)`.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/mcp23009e/dpad-piano/main.py
+```python file=.external/micropython-steami-sample/examples/mcp23009e/dpad-piano/main.py simuler consigne="Activer le son, puis tenir une flèche de la croix : elle joue une note."
 
 ```
 

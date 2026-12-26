@@ -10,6 +10,10 @@ description: 'Température, humidité, pression et boussole sur quatre pages.'
 
 La carte affiche la température, l'humidité, la pression et le cap de la boussole, une page chacun. RIGHT ou A passe à la page suivante, LEFT ou B revient à la précédente.
 
+**Matériel** : la carte seule.
+
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance la station dans la page.
+
 ## Ce qu'on observe
 
 <video src="/img/software/micropython/projets/weather-station-video.webm" poster="/img/software/micropython/projets/weather-station-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : le bouton A passe de la température à l'humidité, puis à la courbe de la pression et à la boussole qui tourne"></video>
@@ -27,7 +31,7 @@ Au démarrage, sur une V1c, la console reçoit `[STeaMi] Gesture: this STeaMi is
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/steami-board/weather-station/main.py
+```python file=.external/micropython-steami-sample/examples/steami-board/weather-station/main.py simuler consigne="Appuyer sur A pour changer de page. Température, Humidité, Pression et Direction changent les mesures."
 
 ```
 
