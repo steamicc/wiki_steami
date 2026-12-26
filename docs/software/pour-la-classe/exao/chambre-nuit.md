@@ -184,7 +184,7 @@ Quatre gestes, sans ordinateur :
 4. **Éloigner le Light Sensor** de l'écran et de la LED, autant que le câble le permet, et le tourner vers la pièce. Ne plus y toucher : ses mesures ne se comparent que s'il reste immobile.
 
 {/*
-À VÉRIFIER : le vrai Light Sensor n'a pas encore été essayé en faible lumière. Si la lampe éteinte, la veilleuse ou le début du jour ne se distinguent pas de 0, l'écrire dans « Jusqu'où croire la mesure ». Vérifier aussi que le module n'a pas de LED allumée en permanence, et la longueur du câble.
+À VÉRIFIER : au banc, le début du jour se voit bien, mais le module envoie des éclairs de cause inconnue. Essayer le module seul, puis une veilleuse. Vérifier aussi que le module n'a pas de LED allumée en permanence, et la longueur du câble.
 */}
 
 ## La nuit du relevé {#releve}
@@ -237,7 +237,7 @@ Voici à quoi une nuit peut ressembler. C'est **un dessin de l'allure attendue**
 _Allure attendue, dessin._
 
 {/*
-À COMPLÉTER : sous le dessin, la vraie courbe d'une nuit (accord écrit des personnes, ou chambre de l'auteur), en WebP, avec sa durée réelle, la saison, les événements de la fiche partagée, et le lien vers le CSV d'exemple. Adapter ensuite les paragraphes ci-dessous à cette nuit-là.
+À COMPLÉTER : la vraie courbe d'une nuit dans une chambre (accord écrit des personnes, ou chambre de l'auteur ; le relevé du banc est plus bas), en WebP, avec sa durée réelle, la saison, les événements de la fiche partagée, et le lien vers le CSV d'exemple. Adapter ensuite les paragraphes ci-dessous à cette nuit-là.
 */}
 
 Sous les courbes, la bande jaune est la fiche des événements partagés. Commencer par ce qu'ils expliquent, garder les énigmes pour la fin.
@@ -254,6 +254,45 @@ Sous les courbes, la bande jaune est la fiche des événements partagés. Commen
 - **Repère 4, un bruit qui dure.** Moyenne et maximum montent peu, mais ensemble. La température remonte au même moment : l'idée du chauffage se défend. Pour la vérifier, chercher la même marche une autre nuit.
 
 Sortir alors les prévisions du début. Quel moment de la nuit la classe imaginait-elle le plus calme ?
+
+### S'entraîner sur un vrai relevé {#vrai-releve}
+
+Voici maintenant de vraies mesures, faites avec ce programme du 25 au 26 décembre 2026, de 18 h 56 à 9 h 18. **Ce n'est pas une chambre** : la carte a passé la nuit dans un bureau vide. D'autres cartes, essayées à distance juste à côté, ont parfois sonné. La courbe se lit pourtant de la même façon, et son journal réserve deux surprises.
+
+[![Vrai relevé de 18 h 56 à 9 h 18, avec cinq repères. Lumière : de petits sauts sous 5 % toute la nuit, puis une montée à partir de 8 h environ, jusqu'à 53 %. Son : une moyenne autour de 52 dB et un maximum autour de 58 dB, deux pics isolés du maximum à 71 dB aux repères 3 et 4, et une bosse plus large au repère 5. Température : entre 19 et 20 °C. Humidité : une baisse lente, de 36 à 32 % environ](/img/diagrams/exao-chambre-nuit-releve.svg)](pathname:///img/diagrams/exao-chambre-nuit-releve.svg)
+
+[Télécharger ce relevé (CSV)](/docs/exao/chambre-nuit-banc-2026-12-25.csv) : 432 lignes, telles que la carte les a écrites. Le départ est à `18:56`.
+
+| Repère | Heure             | Journal                                  |
+| ------ | ----------------- | ---------------------------------------- |
+| 1      | 21 h 35 à 21 h 37 | sons brefs d'une autre carte             |
+| 2      | 22 h 17 à 22 h 18 | un son presque continu d'une autre carte |
+| 3      | 7 h 36 à 7 h 39   | sons d'une autre carte                   |
+| 4      | 8 h 04 à 8 h 08   | sons d'une autre carte                   |
+| 5      | 8 h 40 à 8 h 54   | rien noté                                |
+
+Cacher d'abord ce tableau, et chercher sur la courbe les moments remarquables. Puis comparer :
+
+1. Quels événements du journal se voient sur la courbe ? Lesquels passent inaperçus ?
+2. Que s'est-il passé vers 8 h 45 ? Quelle différence avec les repères 3 et 4 ?
+3. À quelle heure le jour commence-t-il à éclairer le module ?
+4. Dans le dessin précédent, l'humidité montait pendant la nuit. Ici, elle baisse. Proposer une explication, et une façon de la vérifier.
+
+<details>
+<summary>Réponses attendues</summary>
+
+1. Les repères 3 et 4 se voient bien : le maximum bondit à 71 dB sur une seule ligne, alors que la moyenne monte bien moins. Au repère 2, le maximum atteint 63 dB : d'autres lignes de la soirée font autant, et rien ne le distingue. Au repère 1, il ne dépasse pas 60 dB. **Un événement peut donc avoir lieu sans laisser de trace lisible.** Une courbe plate ne prouve pas qu'il ne s'est rien passé.
+2. Un bruit fort et **durable** : quatre lignes de suite, de 8 h 42 à 8 h 48, avec une moyenne de 64 à 70 dB. Aux repères 3 et 4, le bruit était bref. Son origine reste inconnue, et c'est la bonne réponse.
+3. Vers 8 h. La lumière dépasse 5 % à 8 h 04, 10 % à 8 h 10, et atteint 53 % à la fin.
+4. Le bureau était vide : personne n'y ajoutait de vapeur d'eau en respirant : c'est une hypothèse. L'air d'hiver, plus sec, peut aussi entrer peu à peu. Pour trancher, recommencer dans la même pièce, une nuit avec quelqu'un et une nuit sans.
+
+</details>
+
+:::note Un défaut visible sur la courbe
+
+La nuit, dans le noir, la lumière devrait rester plate. Près d'une ligne sur deux dépasse pourtant 0,78 %, et quelques-unes 4 %. Le Light Sensor envoie de temps en temps une valeur bien trop forte, pendant une fraction de seconde, et la moyenne de la période en garde la trace. La cause est encore recherchée. En attendant, ne rien conclure d'une petite valeur isolée, sous 5 %. Une hausse qui dure plusieurs lignes, comme celle du matin, reste sûre.
+
+:::
 
 ## Exploiter les mesures
 
@@ -287,7 +326,7 @@ Ne garder que les lignes entre la lampe éteinte et le lever. Compter ensuite le
 =NB.SI(E2:E400;">"&MEDIANE(D2:D400)+15)
 ```
 
-Le nombre 15 est un choix. Essayer 10, puis 20 : le compte change, et la discussion commence. À partir de quand un bruit mérite-t-il d'être compté ?
+Le nombre 15 est un choix. Essayer 10, puis 20 : le compte change, et la discussion commence. Sur [le relevé du banc](#vrai-releve), pris en entier, on trouve 37 périodes avec 10, 8 avec 15, et 4 avec 20. À partir de quand un bruit mérite-t-il d'être compté ?
 
 Pour la température, l'**amplitude** suffit : `=MAX(F2:F400)-MIN(F2:F400)`. De combien de degrés la chambre a-t-elle varié ?
 
@@ -481,7 +520,7 @@ Une coupure peut aussi réveiller quelqu'un : quand le courant revient, l'écran
 
 ## Jusqu'où croire la mesure
 
-- **La lumière est une fraction de ce que le module peut mesurer.** Ni des lux, ni une énergie. Elle sert à comparer des moments d'une même nuit, module immobile. Un `0` veut dire « rien de mesuré », pas « noir absolu ».
+- **La lumière est une fraction de ce que le module peut mesurer.** Ni des lux, ni une énergie. Elle sert à comparer des moments d'une même nuit, module immobile. Un `0` veut dire « rien de mesuré », pas « noir absolu ». Dans le noir, le module envoie parfois des éclairs qui n'existent pas : une valeur isolée sous 5 % ne prouve rien (voir [le vrai relevé](#vrai-releve)).
 - **Les dB sont estimés, sans étalonnage.** Comparer des moments, avec la même carte à la même place. Ne pas les rapprocher d'un seuil réglementaire : cela demande un sonomètre.
 - **Le grand calme échappe au microphone.** En dessous d'environ 30 dB, il mesure surtout son propre bruit : la courbe devient plate, même si la chambre est plus calme encore.
 - **Un bruit très bref peut manquer.** Pendant que la carte écrit une ligne, elle n'entend qu'en partie.
