@@ -12,11 +12,13 @@ La porte d'un magasin s'ouvre devant un client, une sirène se déclenche la nui
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 10 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance l'alarme dans la page.
+
 ## Le programme
 
 Le bouton MENU arme l'alarme, un second appui la désarme. Une fois armée, elle sonne si un objet passe à moins de 20 cm de l'écran ou si la carte bouge. La console écrit la raison.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i12-alarme-mouvement/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i12-alarme-mouvement/main.py simuler consigne="Appuyer sur MENU pour armer l'alarme, attendre une seconde, puis baisser Distance sous 200 mm."
 
 ```
 

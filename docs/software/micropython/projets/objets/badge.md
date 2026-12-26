@@ -12,6 +12,8 @@ Porter son nom sur soi, avec des points de couleur qui tournent autour.
 
 **Matériel** : la carte, alimentée par sa batterie.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, montre le badge dans la page.
+
 ## Essayer
 
 [![Douze points forment un cercle, numérotés de 0 à 11. À chaque image, trois sont allumés : 0, 4 et 8, puis 1, 5 et 9, puis 2, 6 et 10. Les points semblent tourner](/img/diagrams/projet-badge.svg)](pathname:///img/diagrams/projet-badge.svg)
@@ -29,7 +31,7 @@ Le nom au centre et douze points tout autour, dont trois en couleur.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/badge/main.py
+```python file=.external/micropython-steami-sample/examples/projets/badge/main.py simuler consigne="A change la couleur, B montre le visage. Retourner éteint le dessin, puis le rallume."
 
 ```
 

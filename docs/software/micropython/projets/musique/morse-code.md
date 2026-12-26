@@ -12,6 +12,8 @@ description: 'Un appui court, un appui long : la carte écrit la lettre.'
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le programme dans la page.
+
 ## Essayer
 
 [![Un appui court donne un point, un appui long un trait. Un point puis un trait donnent la lettre A](/img/diagrams/projet-morse.svg)](pathname:///img/diagrams/projet-morse.svg)
@@ -28,7 +30,7 @@ Après chaque appui, le code de la lettre en cours, par exemple `Tiret -> .-`. P
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/mcp23009e/morse-code/main.py
+```python file=.external/micropython-steami-sample/examples/mcp23009e/morse-code/main.py simuler consigne="Un appui court sur la droite de la croix écrit un point, un appui long un tiret. Gauche valide la lettre."
 
 ```
 

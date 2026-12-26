@@ -10,6 +10,10 @@ description: 'Température, humidité et pression, avec un verdict de confort.'
 
 Fait-il bon dans la pièce ? La carte affiche la température, l'humidité et la pression sur un seul écran, avec un verdict de confort et une jauge dont la couleur suit ce verdict. Il n'y a rien à régler : lancer le programme et lire l'écran.
 
+**Matériel** : la carte seule.
+
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance la station dans la page.
+
 ## Ce qu'on observe
 
 <video src="/img/software/micropython/projets/station-env-video.webm" poster="/img/software/micropython/projets/station-env-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : la température monte et la jauge passe du vert au rouge avec CHAUD, puis elle descend et l'écran affiche FROID"></video>
@@ -33,7 +37,7 @@ Si un capteur ne répond pas, la bibliothèque écrit une fois son message codé
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/steami-screen/station-env/main.py
+```python file=.external/micropython-steami-sample/examples/steami-screen/station-env/main.py simuler consigne="Changer la Température, l'Humidité ou la Pression : le verdict change."
 
 ```
 

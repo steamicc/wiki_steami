@@ -12,6 +12,8 @@ Compter les étages montés à pied, sans rien toucher : la carte les devine gr�
 
 **Matériel** : la carte, alimentée par sa batterie, et un escalier.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le compteur dans la page.
+
 ## Essayer
 
 [![Au départ, la carte mesure 1013,0 hPa. Un étage plus haut, 1012,7 hPa. Deux étages plus haut, 1012,3 hPa : un étage, environ 3 mètres, fait baisser la pression de 0,3 hPa](/img/diagrams/projet-etages.svg)](pathname:///img/diagrams/projet-etages.svg)
@@ -30,7 +32,7 @@ Le grand nombre est celui des étages montés. L'arc autour de l'écran avance v
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/etages/main.py
+```python file=.external/micropython-steami-sample/examples/projets/etages/main.py simuler consigne="Baisser un peu la Pression, comme en montant un escalier : les étages se comptent. MENU remet à zéro."
 
 ```
 

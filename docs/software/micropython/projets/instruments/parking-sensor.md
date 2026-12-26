@@ -12,6 +12,8 @@ Entendre un obstacle approcher, comme avec le radar de recul d'une voiture : les
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le radar dans la page.
+
 ## Essayer
 
 [![Au-delà de 20 cm, silence. À 15 cm, des bips espacés. À 5 cm, des bips très rapprochés](/img/diagrams/projet-radar-recul.svg)](pathname:///img/diagrams/projet-radar-recul.svg)
@@ -27,7 +29,7 @@ La distance mesurée, par exemple `Distance : 87 mm`.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/vl53l1x/parking-sensor/main.py
+```python file=.external/micropython-steami-sample/examples/vl53l1x/parking-sensor/main.py simuler consigne="Activer le son, puis baisser Distance sous 200 mm : les bips s'accélèrent."
 
 ```
 

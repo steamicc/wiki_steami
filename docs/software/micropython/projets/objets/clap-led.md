@@ -14,6 +14,8 @@ Allumer et éteindre une lumière en tapant dans ses mains.
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance l'interrupteur dans la page.
+
 ## Essayer
 
 [![Un claquement dépasse 80 dB : la LED s'allume. Pendant 0,3 seconde, le bruit est ignoré : l'écho ne compte pas. Le claquement suivant éteint la LED](/img/diagrams/projet-claquement.svg)](pathname:///img/diagrams/projet-claquement.svg)
@@ -41,7 +43,7 @@ ON ou OFF, selon l'état de la LED, et le nombre de claquements entendus.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/activites/clap-led/main.py
+```python file=.external/micropython-steami-sample/examples/activites/clap-led/main.py simuler consigne="Appuyer sur Taper dans les mains : la LED s'allume. Recommencer pour l'éteindre."
 
 ```
 
