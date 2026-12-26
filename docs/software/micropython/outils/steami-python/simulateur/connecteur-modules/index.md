@@ -19,7 +19,7 @@ ancres: ["brancher-sur-le-connecteur"],
 },
 {
 titre: "Modules Jacdac",
-texte: "Régler, débrancher et rebrancher les modules du kit Jacdac A.",
+texte: "Régler, débrancher et rebrancher des modules, commander un servomoteur.",
 image: '/img/software/steami-python/simulateur-jacdac.webp',
 alt: "Le bloc Modules Jacdac : un curseur à 75 % et un anneau de 8 LED bleues",
 lien: '/docs/software/micropython/outils/steami-python/simulateur/connecteur-modules/modules-jacdac',
