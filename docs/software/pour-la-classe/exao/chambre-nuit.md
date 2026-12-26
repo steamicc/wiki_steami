@@ -162,7 +162,7 @@ L'humidité est recalculée avec ce réglage : elle en profite aussi.
 
 ## Installer la carte dans la chambre {#installer}
 
-[![Une chambre vue de côté. Le lit est laissé libre. La carte est sur un meuble, sans rien dessus. Un carton debout sépare son écran du lit. Le Light Sensor est posé loin de l'écran, face à la pièce. Le chargeur USB est dans une prise loin du lit](/img/diagrams/exao-chambre-nuit-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-montage.svg)
+[![Une chambre la nuit et, en grand, le dessus du meuble. Le lit est laissé libre. La carte est debout sur un meuble, sans rien dessus ni contre elle. Un carton debout arrête la lueur de son écran avant le lit. Le Light Sensor est posé de l'autre côté, loin de l'écran, face à la pièce. Le chargeur USB est dans une prise loin du lit](/img/diagrams/exao-chambre-nuit-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-montage.svg)
 
 {/*
 À COMPLÉTER : photo du montage dans une vraie chambre, sans personne et sans objet personnel visible
