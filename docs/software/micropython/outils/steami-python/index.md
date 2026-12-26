@@ -62,9 +62,9 @@ lien: '/docs/software/micropython/outils/steami-python/courbes',
 },
 {
 titre: "L'analyseur logique",
-texte: "Observer l'état des broches au fil du temps.",
+texte: "Voir ce que la carte et un capteur se disent, jusqu'aux bits.",
 image: '/img/software/steami-python/vignette-analyseur.webp',
-alt: "Les signaux de P1 et de P3 au fil du temps",
+alt: "Un échange I²C : ses octets et les lignes SCL et SDA",
 lien: '/docs/software/micropython/outils/steami-python/analyseur',
 },
 {

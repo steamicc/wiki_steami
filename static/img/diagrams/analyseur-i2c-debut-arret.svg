@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 296" width="440" height="296"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Début, bits et arrêt sur le bus I²C</title>
+  <desc id="desc">Début : SDA descend pendant que SCL est à 1. Un bit 1 puis un bit 0 : SDA ne bouge pas tant que SCL est à 1. Arrêt : SDA remonte pendant que SCL est à 1.</desc>
+  <defs>
+    <style>
+      .sch-fond { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc { stroke-width: 1.5; }
+      .sch-mcu  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mem  { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-tmp  { fill: #fff3cd; stroke: #916700; }
+      .sch-ext  { fill: #f6f8fa; stroke: #57606a; }
+      .sch-titre  { font-size: 17px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 14px; fill: #57606a; }
+      .sch-milieu { text-anchor: middle; }
+      .sch-fil { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .sch-horloge { stroke: #916700; }
+      .sch-donnees { stroke: #00796b; }
+      .sch-retour { stroke: #303f9f; }
+      .sch-trait { fill: none; stroke: #57606a; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="439" height="295" rx="12"/>
+  <text class="sch-titre" x="20" y="32">Quand SDA a-t-elle le droit de bouger ?</text>
+  <rect class="sch-bloc sch-tmp" x="80" y="68" width="40" height="138" rx="0"/>
+  <text class="sch-nom sch-milieu" x="100.0" y="60">D</text>
+  <text class="sch-detail sch-milieu" x="100.0" y="224">début</text>
+  <rect class="sch-bloc sch-mcu" x="166" y="68" width="40" height="138" rx="0"/>
+  <text class="sch-nom sch-milieu" x="186.0" y="60">1</text>
+  <text class="sch-detail sch-milieu" x="186.0" y="224">bit</text>
+  <rect class="sch-bloc sch-mcu" x="246" y="68" width="40" height="138" rx="0"/>
+  <text class="sch-nom sch-milieu" x="266.0" y="60">0</text>
+  <text class="sch-detail sch-milieu" x="266.0" y="224">bit</text>
+  <rect class="sch-bloc sch-tmp" x="352" y="68" width="40" height="138" rx="0"/>
+  <text class="sch-nom sch-milieu" x="372.0" y="60">A</text>
+  <text class="sch-detail sch-milieu" x="372.0" y="224">arrêt</text>
+  <text class="sch-nom" x="12" y="103">SCL</text>
+  <text class="sch-nom" x="12" y="181">SDA</text>
+  <path class="sch-fil sch-horloge" d="M56 78 H126 V118 H166 V78 H206 V118 H246 V78 H286 V118 H326 V78 H424"/>
+  <path class="sch-fil sch-donnees" d="M56 156 H100 V196 H142 V156 H226 V196 H372 V156 H424"/>
+  <text class="sch-detail" x="20" y="256">Bits : SDA ne bouge pas tant que SCL est à 1.</text>
+  <text class="sch-detail" x="20" y="278">D et A : SDA bouge alors que SCL est à 1.</text>
+</svg>

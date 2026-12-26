@@ -41,7 +41,7 @@ Le choix **Simulateur / Carte**, à gauche d'**Essayer**, dit où le programme v
 
 La console et les courbes montrent la sortie du choix en cours. Celles du simulateur et de la carte ne se mélangent pas.
 
-L'[analyseur logique](../analyseur.md) suit lui aussi ce choix : le simulateur et la carte ont chacun leurs réglages et leur capture.
+L'[analyseur logique](../analyseur/index.md) suit lui aussi ce choix : le simulateur et la carte ont chacun leurs réglages et leur capture.
 
 La ligne de commande `>>>` suit aussi ce choix (voir [Taper une commande](../console.md#taper-une-commande)). **Envoyer** et les fichiers de la carte concernent toujours la vraie carte.
 
@@ -52,8 +52,8 @@ En [mode Présentation](../presentation.md#montrer-la-carte-sur-lécran), le sim
 | Fonction                                                                          | Dans le simulateur                                                                                                                       |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Appairage Bluetooth                                                               | pas encore simulé ; les annonces, les connexions, le téléphone et le thermomètre Xiaomi le sont                                          |
-| Analyseur logique                                                                 | boutons A et B seulement, sans rebonds                                                                                                   |
-| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché                                                                               |
+| Analyseur logique                                                                 | échanges I²C, série, Jacdac et SPI dessinés à partir des octets, pas mesurés ; pour les broches, boutons A et B seulement, sans rebonds  |
+| Composants branchés en I2C ou en SPI sur le connecteur                            | aucun ne répond, comme sur une carte où rien n'est branché ; en SPI, un [fil entre P14 et P15](../analyseur/spi.md) peut être posé       |
 | UART du connecteur, hors ligne Jacdac                                             | pas encore simulé                                                                                                                        |
 | Modules `stm`, `dht`, `onewire`                                                   | pas simulés                                                                                                                              |
 | `RTC`, `WDT` et `I2S` de `machine` ; `Switch`, `UART`, `I2C` et `ExtInt` de `pyb` | pas simulés                                                                                                                              |

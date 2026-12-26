@@ -75,7 +75,7 @@ Le programme est juste, mais il lui faut une vraie carte. La brancher, puis cliq
 
 - Dans la console : le programme n'affiche que ce qu'il écrit avec `print()`. Vérifier aussi que le choix **Simulateur / Carte** est le bon : chacun a sa propre sortie.
 - Dans les courbes : les lignes contiennent autre chose que des nombres (voir [Ce que le programme doit afficher](./courbes.md#ce-que-le-programme-doit-afficher)).
-- Dans l'analyseur logique : voir [Quand la capture n'aboutit pas](./analyseur.md#quand-la-capture-naboutit-pas).
+- Dans l'analyseur logique : voir [Quand rien ne s'affiche](./analyseur/index.md#quand-rien-ne-saffiche) pour les échanges, [Quand la capture n'aboutit pas](./analyseur/broches.md#quand-la-capture-naboutit-pas) pour les broches.
 
 ## Le projet est en lecture seule
 

@@ -38,13 +38,13 @@ Passer la souris sur une icône affiche son nom.
 
 ## Au centre : le code et la console
 
-| N°  | Élément                                         | À quoi il sert                                                                                                 |
-| --- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 12  | **Onglets des fichiers**                        | passer d'un fichier du projet à l'autre                                                                        |
-| 13  | **Code**                                        | le fichier ouvert, en couleurs                                                                                 |
-| 14  | **Console**, **Courbes**, **Analyseur logique** | lire la [sortie du programme](./console.md), [la tracer](./courbes.md), [observer les broches](./analyseur.md) |
-| 15  | **Agrandir le panneau du bas**                  | donner toute la place à la console, aux courbes ou à l'analyseur                                               |
-| 16  | **Ligne de commande**                           | taper une [commande Python](./console.md#taper-une-commande) pour la carte                                     |
+| N°  | Élément                                         | À quoi il sert                                                                                                                       |
+| --- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 12  | **Onglets des fichiers**                        | passer d'un fichier du projet à l'autre                                                                                              |
+| 13  | **Code**                                        | le fichier ouvert, en couleurs                                                                                                       |
+| 14  | **Console**, **Courbes**, **Analyseur logique** | lire la [sortie du programme](./console.md), [la tracer](./courbes.md), [observer les échanges et les broches](./analyseur/index.md) |
+| 15  | **Agrandir le panneau du bas**                  | donner toute la place à la console, aux courbes ou à l'analyseur                                                                     |
+| 16  | **Ligne de commande**                           | taper une [commande Python](./console.md#taper-une-commande) pour la carte                                                           |
 
 ## À droite : le simulateur
 

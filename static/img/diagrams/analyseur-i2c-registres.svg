@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 398" width="440" height="398"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Les registres du BME280, des tiroirs numérotés</title>
+  <desc id="desc">Registre 0xD0, l'identité, qui contient 0x60. Registres 0xF7 à 0xF9, la pression ; 0xFA à 0xFC, la température ; 0xFD et 0xFE, l'humidité.</desc>
+  <defs>
+    <style>
+      .sch-fond { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc { stroke-width: 1.5; }
+      .sch-mcu  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mem  { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-tmp  { fill: #fff3cd; stroke: #916700; }
+      .sch-ext  { fill: #f6f8fa; stroke: #57606a; }
+      .sch-titre  { font-size: 17px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 14px; fill: #57606a; }
+      .sch-milieu { text-anchor: middle; }
+      .sch-fil { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .sch-horloge { stroke: #916700; }
+      .sch-donnees { stroke: #00796b; }
+      .sch-retour { stroke: #303f9f; }
+      .sch-trait { fill: none; stroke: #57606a; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="439" height="397" rx="12"/>
+  <text class="sch-titre" x="20" y="32">Dans le BME280, des tiroirs</text>
+  <text class="sch-detail sch-milieu" x="92" y="60">numéro</text>
+  <text class="sch-detail sch-milieu" x="196" y="60">contenu</text>
+  <rect class="sch-bloc sch-ext" x="44" y="70" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="90">0xD0</text>
+  <text class="sch-nom sch-milieu" x="196" y="90">0x60</text>
+  <path class="sch-trait" d="M137 82 V88 H151 V82"/>
+  <text class="sch-nom sch-milieu" x="144" y="118">· · ·</text>
+  <rect class="sch-bloc sch-mem" x="44" y="128" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="148">0xF7</text>
+  <text class="sch-nom sch-milieu" x="196" y="148">0x63</text>
+  <path class="sch-trait" d="M137 140 V146 H151 V140"/>
+  <rect class="sch-bloc sch-mem" x="44" y="160" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="180">0xF8</text>
+  <text class="sch-nom sch-milieu" x="196" y="180">0xA6</text>
+  <path class="sch-trait" d="M137 172 V178 H151 V172"/>
+  <rect class="sch-bloc sch-mem" x="44" y="192" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="212">0xF9</text>
+  <text class="sch-nom sch-milieu" x="196" y="212">0xA0</text>
+  <path class="sch-trait" d="M137 204 V210 H151 V204"/>
+  <rect class="sch-bloc sch-tmp" x="44" y="224" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="244">0xFA</text>
+  <text class="sch-nom sch-milieu" x="196" y="244">0x7C</text>
+  <path class="sch-trait" d="M137 236 V242 H151 V236"/>
+  <rect class="sch-bloc sch-tmp" x="44" y="256" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="276">0xFB</text>
+  <text class="sch-nom sch-milieu" x="196" y="276">0x22</text>
+  <path class="sch-trait" d="M137 268 V274 H151 V268"/>
+  <rect class="sch-bloc sch-tmp" x="44" y="288" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="308">0xFC</text>
+  <text class="sch-nom sch-milieu" x="196" y="308">0xB0</text>
+  <path class="sch-trait" d="M137 300 V306 H151 V300"/>
+  <rect class="sch-bloc sch-mcu" x="44" y="320" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="340">0xFD</text>
+  <text class="sch-nom sch-milieu" x="196" y="340">0x6D</text>
+  <path class="sch-trait" d="M137 332 V338 H151 V332"/>
+  <rect class="sch-bloc sch-mcu" x="44" y="352" width="200" height="29" rx="3"/>
+  <text class="sch-nom sch-milieu" x="92" y="372">0xFE</text>
+  <text class="sch-nom sch-milieu" x="196" y="372">0x87</text>
+  <path class="sch-trait" d="M137 364 V370 H151 V364"/>
+  <text class="sch-detail" x="256" y="90">son identité</text>
+  <path class="sch-trait" d="M252 131 H260 V218 H252"/>
+  <text class="sch-detail" x="270" y="179.5">la pression</text>
+  <path class="sch-trait" d="M252 227 H260 V314 H252"/>
+  <text class="sch-detail" x="270" y="275.5">la température</text>
+  <path class="sch-trait" d="M252 323 H260 V378 H252"/>
+  <text class="sch-detail" x="270" y="355.5">l'humidité</text>
+  <path class="sch-fil sch-donnees" d="M24 142 V370"/>
+  <path transform="translate(24 378)" d="M-6 -9 L0 0 L6 -9 Z" fill="#00796b"/>
+</svg>
