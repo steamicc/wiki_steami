@@ -2,7 +2,7 @@
 title: Expérimenter avec la carte (ExAO)
 sidebar_label: ExAO
 sidebar_position: 2
-description: 'Quatorze expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
+description: 'Dix-sept expériences de sciences où la carte STeaMi fait les mesures : laquelle choisir pour une première séance, comment la préparer, et comment passer de la carte à la courbe.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -109,6 +109,27 @@ image: '/img/software/exao/inverse-carre-video.webp',
 alt: "Une lampe éclaire le capteur reculé à 80 cm ; sur la courbe, la lumière est environ quatre fois plus faible chaque fois que la distance double",
 lien: '/docs/software/pour-la-classe/exao/inverse-carre',
 },
+{
+titre: 'Niveau sonore',
+texte: "Poser la carte dans la classe, à la cantine ou au CDI, et comparer les décibels à ce que chacun a ressenti.",
+image: '/img/software/exao/niveau-sonore-video.webp',
+alt: "La carte posée dans une salle affiche le niveau sonore en décibels et le numéro du lieu",
+lien: '/docs/software/pour-la-classe/exao/niveau-sonore',
+},
+{
+titre: 'Confort des pièces',
+texte: 'Une carte par salle, un jour et une nuit : la température et l’humidité varient-elles moins quand on aère ?',
+image: '/img/software/exao/confort-pieces-video.webp',
+alt: "La carte, posée en hauteur dans une salle de classe, relève la température et l'humidité",
+lien: '/docs/software/pour-la-classe/exao/confort-pieces',
+},
+{
+titre: 'Chambre la nuit',
+texte: 'Bruit, lumière et température : ce qui se passe dans une chambre pendant que tout le monde dort.',
+image: '/img/software/exao/chambre-nuit-video.webp',
+alt: "Une chambre la nuit ; la carte relève le bruit, la lumière et la température, page éteinte",
+lien: '/docs/software/pour-la-classe/exao/chambre-nuit',
+},
 ];
 
 # Expérimenter avec la carte (ExAO)
@@ -125,7 +146,7 @@ La mesure ne reste pas sur l'écran. La carte la range dans un fichier, qui s'ou
 
 [![Cinq étapes : une masse se balance ; la carte affiche 1.421 seconde ; le fichier PENDULE.CSV garde une ligne par essai ; le tableur ouvre ce fichier ; la courbe montre la période selon la longueur du fil](/img/diagrams/exao-accueil-chaine.svg)](pathname:///img/diagrams/exao-accueil-chaine.svg)
 
-Pas besoin de savoir programmer : les quatorze programmes sont déjà écrits, et un bouton, sur la page de l'activité, les envoie à la carte. Seuls la station météo et l'assèchement d'un sol passent par un éditeur en ligne ; leurs pages montrent comment faire.
+Pas besoin de savoir programmer : les dix-sept programmes sont déjà écrits, et un bouton, sur la page de l'activité, les envoie à la carte. Cinq relevés longs passent par un éditeur en ligne : la station météo, l'assèchement d'un sol, le niveau sonore, le confort des pièces et la chambre la nuit. Leurs pages montrent comment faire.
 
 Sur cette page :
 
@@ -135,7 +156,7 @@ Sur cette page :
 
 Les mesures données en exemple dans les fiches sont **simulées** : chaque page le dit, et propose les fichiers à télécharger. Elles servent à préparer la séance ou à s'exercer au tableur, pas à connaître le résultat d'une vraie expérience.
 
-Les programmes des activités avec la carte seule ou le kit A ont démarré sur une vraie carte, mais les expériences n'ont pas encore été faites en entier. Ceux du kit B n'ont tourné qu'avec des modules imités, et ceux du Climate Action Kit seulement en simulation. Le début de chaque fiche le précise.
+Les programmes des activités avec la carte seule ou le kit A ont démarré sur une vraie carte, mais les expériences n'ont pas encore été faites en entier. Ceux du kit B n'ont tourné qu'avec des modules imités, et ceux du Climate Action Kit seulement en simulation. Les trois relevés longs « Niveau sonore », « Confort des pièces » et « Chambre la nuit » ont été essayés sur une vraie carte, mais pas encore avec une classe. Le début de chaque fiche le précise.
 
 :::
 
@@ -162,23 +183,26 @@ Pour la deuxième séance, [Position et temps](./position-temps.md) se fait auss
 
 ### Avec la carte seule
 
-| Activité                                         | Niveau                               | Durée  | À prévoir                                                               |
-| ------------------------------------------------ | ------------------------------------ | ------ | ----------------------------------------------------------------------- |
-| [Temps de réaction](./temps-reaction.md)         | collège, lycée                       | 1 h    | de quoi distraire : téléphone, conversation                             |
-| [Accélération du corps](./acceleration-corps.md) | fin de collège, lycée                | 1 h    | une batterie, pour sauter sans câble ; une ceinture élastique est utile |
-| [Position et temps](./position-temps.md)         | collège, lycée                       | 1 h    | une petite voiture ou un chariot, un carton clair, un mètre ruban       |
-| [Oscillations d'un ressort](./ressort.md)        | lycée ; au collège, sans les calculs | 1 h 30 | un ressort souple, des masses à crochet, un support, un carton clair    |
+| Activité                                         | Niveau                               | Durée                                                                         | À prévoir                                                               |
+| ------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [Temps de réaction](./temps-reaction.md)         | collège, lycée                       | 1 h                                                                           | de quoi distraire : téléphone, conversation                             |
+| [Accélération du corps](./acceleration-corps.md) | fin de collège, lycée                | 1 h                                                                           | une batterie, pour sauter sans câble ; une ceinture élastique est utile |
+| [Position et temps](./position-temps.md)         | collège, lycée                       | 1 h                                                                           | une petite voiture ou un chariot, un carton clair, un mètre ruban       |
+| [Oscillations d'un ressort](./ressort.md)        | lycée ; au collège, sans les calculs | 1 h 30                                                                        | un ressort souple, des masses à crochet, un support, un carton clair    |
+| [Niveau sonore](./niveau-sonore.md)              | collège, lycée                       | 30 min de préparation, 1 h, une journée de relevé ou cinq lieux, puis 1 h     | un chargeur USB ; une batterie pour changer de lieu                     |
+| [Confort des pièces](./confort-pieces.md)        | collège, lycée                       | une séance, 1 h 30 de réglage, un jour et une nuit de relevé, puis une séance | **deux cartes**, deux chargeurs USB, un thermomètre                     |
 
 ### Avec un module du kit Jacdac A
 
-Un **module Jacdac** est un petit appareil, le plus souvent un capteur, qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent de trois kits : les kits A et B de KittenBot, et le Climate Action Kit de Forward Education. Le **kit A** contient les modules des quatre activités suivantes.
+Un **module Jacdac** est un petit appareil, le plus souvent un capteur, qui se branche à la carte par un câble, sans rien souder. Ceux de ces activités viennent de trois kits : les kits A et B de KittenBot, et le Climate Action Kit de Forward Education. Le **kit A** contient les modules des cinq activités suivantes.
 
-| Activité                                         | Niveau                | Durée                                   | Module                            | À prévoir                                                             |
-| ------------------------------------------------ | --------------------- | --------------------------------------- | --------------------------------- | --------------------------------------------------------------------- |
-| [Période d'un pendule](./pendule.md)             | collège, lycée        | 1 h 30                                  | Magnet Sensor (capteur d'aimant)  | un aimant, du fil, des masses, un support                             |
-| [Vitesse d'une éolienne](./eolienne-tours.md)    | collège, lycée        | 1 h                                     | Magnet Sensor                     | un aimant, une petite éolienne déjà construite, un ventilateur        |
-| [Puissance d'une éolienne](./eolienne-levage.md) | fin de collège, lycée | 1 h 30                                  | Magnet Sensor                     | un aimant, une éolienne qui enroule un fil, une masse, un ventilateur |
-| [Ensoleillement](./ensoleillement.md)            | collège, lycée        | 30 min, une journée de relevé, puis 1 h | Light Sensor (capteur de lumière) | une fenêtre, un chargeur USB, de l'adhésif                            |
+| Activité                                         | Niveau                | Durée                                   | Module                            | À prévoir                                                                                            |
+| ------------------------------------------------ | --------------------- | --------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [Période d'un pendule](./pendule.md)             | collège, lycée        | 1 h 30                                  | Magnet Sensor (capteur d'aimant)  | un aimant, du fil, des masses, un support                                                            |
+| [Vitesse d'une éolienne](./eolienne-tours.md)    | collège, lycée        | 1 h                                     | Magnet Sensor                     | un aimant, une petite éolienne déjà construite, un ventilateur                                       |
+| [Puissance d'une éolienne](./eolienne-levage.md) | fin de collège, lycée | 1 h 30                                  | Magnet Sensor                     | un aimant, une éolienne qui enroule un fil, une masse, un ventilateur                                |
+| [Ensoleillement](./ensoleillement.md)            | collège, lycée        | 30 min, une journée de relevé, puis 1 h | Light Sensor (capteur de lumière) | une fenêtre, un chargeur USB, de l'adhésif                                                           |
+| [Chambre la nuit](./chambre-nuit.md)             | collège, lycée        | 1 h, une nuit de relevé, puis 1 h       | Light Sensor                      | un chargeur USB, un carton rigide, un thermomètre, une lampe de poche ; l'accord écrit de la famille |
 
 ### Avec des modules du kit Jacdac B
 
@@ -219,7 +243,7 @@ La veille, passer **chaque carte** par cet essai, avec une connexion à Internet
 5. **Accepter la mise à jour** si la page propose d'installer MicroPython, le logiciel qui permet à la carte de lire les programmes. Elle est importante : avec une version trop ancienne, effacer les mesures peut empêcher les capteurs de répondre. Elle efface aussi les programmes enregistrés sur la carte : copier d'abord ceux à garder.
 6. **Faire une mesure**, juste pour voir. Elle reste dans le fichier : l'[effacer](#les-gestes-communs) avant la séance. Pour l'arrosage, garder la pompe coupée et suivre le [premier essai](./arrosage.md#premier-essai) de sa page.
 
-Pour la station météo et l'assèchement d'un sol, les étapes 2 à 5 changent : suivre « Envoyer le programme » sur la page de [la station](./station-meteo.md#envoyer-le-programme) ou de [l'assèchement](./assechement-sol.md#envoyer-le-programme).
+Pour les cinq relevés longs, les étapes 2 à 5 changent : suivre l'envoi du programme sur la page de [la station météo](./station-meteo.md#envoyer-le-programme), de [l'assèchement](./assechement-sol.md#envoyer-le-programme), du [niveau sonore](./niveau-sonore.md#installer), du [confort des pièces](./confort-pieces.md#preparer) ou de la [chambre](./chambre-nuit.md#preparer).
 
 Pour une activité avec un module Jacdac, ce premier lancement installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler aux modules. Elle reste ensuite sur la carte.
 
@@ -237,7 +261,7 @@ Tous les programmes se commandent de la même façon : **A** pour démarrer, **B
 
 **Le bouton B, tenu pendant que le programme démarre, efface le fichier de mesures.** C'est le geste à faire quand un nouveau groupe prend la carte, une fois les anciennes mesures copiées. Le lâcher seulement quand l'écran affiche « Effacement ».
 
-Pendant l'expérience, B n'efface rien. Dans « Isolation d'une maison » et « Panneau orienté », il échange deux capteurs, quand aucune série n'est en cours. Dans « Lumière et distance », il mesure la lumière de la pièce, lampe éteinte.
+Pendant l'expérience, B n'efface rien. Dans « Isolation d'une maison » et « Panneau orienté », il échange deux capteurs, quand aucune série n'est en cours. Dans « Lumière et distance », il mesure la lumière de la pièce, lampe éteinte. Dans « Niveau sonore », il passe au lieu suivant, et dans « Chambre la nuit », il rallume la page.
 
 :::tip La toute première fois, ne pas tenir B
 
@@ -256,14 +280,14 @@ Pendant l'expérience, la carte écrit dans son fichier, mais l'ordinateur ne vo
 
 [![Quatre étapes : débrancher le câble USB et la batterie, dont la prise est au dos ; rebrancher le câble USB, le lecteur STEAMI apparaît ; copier PENDULE.CSV et lui donner le nom du groupe ; ouvrir la copie dans le tableur](/img/diagrams/exao-accueil-recuperer.svg)](pathname:///img/diagrams/exao-accueil-recuperer.svg)
 
-1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est. Si la carte note des mesures en continu, comme pour l'isolation, la météo, l'ensoleillement, l'assèchement ou l'arrosage, appuyer d'abord sur **A** pour l'arrêter. Pour l'arrosage, couper ensuite l'interrupteur de la pompe.
+1. **Attendre la fin de l'enregistrement.** Pour une longue série, l'écran indique où il en est. Si la carte note des mesures en continu, comme pour l'isolation, la météo, l'ensoleillement, l'assèchement, l'arrosage, le niveau sonore, le confort des pièces ou la chambre, appuyer d'abord sur **A** pour l'arrêter. Pour l'arrosage, couper ensuite l'interrupteur de la pompe.
 2. **Débrancher le câble USB, et la batterie** s'il y en a une. Tant que la batterie est branchée, la carte reste allumée. Le bouton Reset ne suffit pas non plus.
 3. **Rebrancher le câble USB** et ouvrir le lecteur **STEAMI**, qui apparaît comme une clé USB.
 4. **Copier le fichier `.CSV`** sur l'ordinateur. Son nom rappelle l'activité : `PENDULE.CSV`, `ISOLE.CSV`, `METEO.CSV`… Donner à la copie le nom du groupe, sinon tous les fichiers de la classe se ressemblent.
 
 Pour reprendre les mesures, cliquer de nouveau sur **Essayer sur la carte** : lancé de cette façon, le programme disparaît quand la carte s'éteint. Pour qu'il démarre seul à chaque branchement, l'enregistrer avec le bouton [Envoyer de STeaMi Python](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte).
 
-Un programme enregistré, comme ceux de la station météo et de l'assèchement d'un sol, redémarre dès que la carte est rebranchée. Ces deux-là attendent 30 secondes avant de reprendre leur relevé : appuyer sur **A** pendant ce temps les en empêche.
+Un programme enregistré, comme ceux des cinq relevés longs, redémarre dès que la carte est rebranchée. Ces cinq-là attendent 30 secondes avant de reprendre leur relevé : appuyer sur **A** pendant ce temps les en empêche.
 
 :::warning Un seul fichier sur la carte
 
@@ -336,4 +360,4 @@ Chaque page d'activité explique ses propres messages. Ceux-ci, qui concernent l
 - [Modules Jacdac](../../micropython/parcours/jacdac/index.md) : brancher les modules et découvrir les autres.
 - [Pour la classe](../index.md) : les autres activités, et la préparation d'une série de cartes.
 
-_Sauf « Position et temps », « Oscillations d'un ressort » et « Lumière et distance », ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). « Isolation d'une maison » et « Station météo » reprennent aussi des fiches du projet SteamCity (Erasmus+), sous la même licence. « Lumière et distance » est une activité nouvelle, qui prolonge une fiche de The Dexter Lab. Chaque page concernée renvoie à ses fiches d'origine._
+_Sauf « Position et temps », « Oscillations d'un ressort », « Lumière et distance » et les trois activités SteamCity citées plus loin, ces activités sont adaptées des fiches [The Dexter Lab](https://wiki.labaixbidouille.com/ressources/thedexterlab) (Erasmus+) du Wiki@LAB, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). « Niveau sonore », « Confort des pièces » et « Chambre la nuit » viennent des fiches du projet SteamCity (Erasmus+), sous la même licence. « Isolation d'une maison » et « Station météo » reprennent aussi des fiches de SteamCity. « Lumière et distance » est une activité nouvelle, qui prolonge une fiche de The Dexter Lab. Chaque page concernée renvoie à ses fiches d'origine._

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 394" width="800" height="394"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Ce que montre l'écran</title>
+  <desc id="desc">La carte vue de face, deux fois. Avant le relevé, l'écran affiche Confort, 20.5 degrés, Humidité 48 % et A : démarrer ; le bouton A est en vert. Pendant le relevé, la dernière ligne devient la durée écoulée, ici 1 h 20 min.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="393" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Ce que montre l'écran</text>
+  <rect x="153.28" y="64.32" width="33.44" height="8.8" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path d="M96.1 217.0 A92.4 92.4 0 1 1 243.9 217.0 C236.0 245.6 239.5 267.6 248.3 316.0 L248.3 346.8 L91.7 346.8 L91.7 316.0 C100.5 267.6 104.0 245.6 96.1 217.0 Z" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="91.67999999999999" y="318.2" width="156.64000000000001" height="28.6" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <circle cx="105.3" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="137.7" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="170.0" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="202.3" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="234.7" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="170.0" cy="162.0" r="66.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="170.0" y="128.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">Confort</text>
+  <text x="170.0" y="166.0" text-anchor="middle" font-size="23" font-weight="700" fill="#ffffff">20.5 °C</text>
+  <text x="170.0" y="189.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">Humidité 48 %</text>
+  <text x="170.0" y="205.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">A : démarrer</text>
+  <rect class="gris" x="118.52000000000001" y="274.2" width="22.0" height="22.0" rx="4"/>
+  <circle cx="129.5" cy="285.2" r="3.96" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="214.9" cy="267.6" r="10.56" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="214.9" y="272.4" text-anchor="middle" font-size="13.2" font-weight="700" fill="#ffffff">A</text>
+  <circle cx="197.3" cy="289.6" r="10.56" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="197.3" y="294.4" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1f2328">B</text>
+  <text class="nom" x="170" y="372" text-anchor="middle">Avant le relevé</text>
+  <rect x="503.28" y="64.32" width="33.44" height="8.8" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path d="M446.1 217.0 A92.4 92.4 0 1 1 593.9 217.0 C586.0 245.6 589.5 267.6 598.3 316.0 L598.3 346.8 L441.7 346.8 L441.7 316.0 C450.5 267.6 454.0 245.6 446.1 217.0 Z" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="441.68" y="318.2" width="156.64000000000001" height="28.6" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <circle cx="455.3" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="487.7" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="520.0" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="552.3" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="584.7" cy="327.0" r="5.28" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="520.0" cy="162.0" r="66.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="520.0" y="128.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">Confort</text>
+  <text x="520.0" y="166.0" text-anchor="middle" font-size="23" font-weight="700" fill="#ffffff">20.5 °C</text>
+  <text x="520.0" y="189.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">Humidité 48 %</text>
+  <text x="520.0" y="205.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">1 h 20 min</text>
+  <rect class="gris" x="468.52" y="274.2" width="22.0" height="22.0" rx="4"/>
+  <circle cx="479.5" cy="285.2" r="3.96" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="564.9" cy="267.6" r="10.56" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="564.9" y="272.4" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1f2328">A</text>
+  <circle cx="547.3" cy="289.6" r="10.56" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="547.3" y="294.4" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1f2328">B</text>
+  <text class="nom" x="520" y="372" text-anchor="middle">Pendant le relevé</text>
+  <text class="detail" x="345" y="166" text-anchor="middle">température de l'air</text>
+  <text class="detail" x="345" y="189" text-anchor="middle">humidité relative</text>
+  <path class="fleche" d="M274 162 H240" marker-end="url(#fl)"/>
+  <path class="fleche" d="M416 162 H450" marker-end="url(#fl)"/>
+  <path class="fleche" d="M274 185 H238" marker-end="url(#fl)"/>
+  <path class="fleche" d="M416 185 H452" marker-end="url(#fl)"/>
+  <text class="nom" x="252" y="288" text-anchor="start">le bouton A</text>
+  <text class="detail" x="252" y="307" text-anchor="start">démarre le relevé</text>
+  <text class="nom" x="632" y="197" text-anchor="start">durée du relevé</text>
+  <text class="detail" x="632" y="216" text-anchor="start">à noter une fois</text>
+  <text class="detail" x="632" y="234" text-anchor="start">par jour, avec l'heure</text>
+  <path class="fleche" d="M626 200 H578" marker-end="url(#fl)"/>
+</svg>

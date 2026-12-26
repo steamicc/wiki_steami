@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 342" width="800" height="342"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">L'ordinateur reste en classe</title>
+  <desc id="desc">Trois cadres reliés par des flèches. Un, en classe, avec un ordinateur : une ligne toutes les 2 minutes, fichier vidé, température réglée, écran vérifié. Deux, dans la chambre, sans ordinateur : poser, brancher et cacher la carte ; le soir, appuyer sur A ; au matin, sur B puis sur A, et débrancher. Trois, de retour en classe, avec un ordinateur : copier le fichier, l'effacer de la carte, tracer les courbes, les lire avec la fiche des événements partagés.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="341" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">L'ordinateur reste en classe</text>
+  <rect x="24" y="60" width="228" height="262" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="48.0" cy="88.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="70" y="86" text-anchor="start" style="fill:#bc4c00">En classe</text>
+  <text class="detail" x="70" y="104" text-anchor="start">avec un ordinateur</text>
+  <rect x="58" y="122" width="84" height="54" rx="4" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="65" y="128" width="70" height="42" rx="0" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="48" y="176" width="104" height="8" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M152 180 C180 180 162 104 202 122" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(202 142.7) rotate(0) scale(0.675)">
+<path d="M0 -30.73A30.73 30.73 0 0 1 30.1 -6.27A1.1 1.1 0 0 1 29 -5.17L25.7 -5.17A0.9 0.9 0 0 0 25.7 -3.37L29.75 -3.37A0.9 0.9 0 0 1 30.65 -2.47L30.65 2.47A0.9 0.9 0 0 1 29.75 3.37L25.7 3.37A0.9 0.9 0 0 0 25.7 5.17L29 5.17A1.1 1.1 0 0 1 30.1 6.27L29.53 8.49L28.99 10.18L28.35 11.84L27.62 13.46L26.8 15.03L25.89 16.54L24.76 19.77L24.1 21.89L23.66 23.56L23.36 24.98L23.18 26.29L23.08 27.6L23.06 29.07L23.13 30.8L23.33 33.08L23.71 36.26L24.42 41.34L25.9 50.94L25.9 59.2A2 2 0 0 1 23.9 61.19L22.71 61.19L22.53 60.28L20.68 60.28L20.5 61.19L12.54 61.19L12.37 60.28L10.53 60.28L10.35 61.19L1.11 61.19L0.94 60.28L-0.91 60.28L-1.09 61.19L-10.31 61.19L-10.49 60.28L-12.33 60.28L-12.51 61.19L-20.47 61.19L-20.65 60.28L-22.5 60.28L-22.68 61.19L-23.9 61.19A2 2 0 0 1 -25.9 59.2L-25.9 50.94L-24.42 41.34L-23.71 36.26L-23.33 33.08L-23.13 30.8L-23.06 29.07L-23.08 27.6L-23.18 26.29L-23.36 24.98L-23.66 23.56L-24.1 21.89L-24.76 19.77L-25.89 16.54L-26.8 15.03L-27.62 13.46L-28.35 11.84L-28.99 10.18L-29.53 8.49L-30.1 6.27A1.1 1.1 0 0 1 -29 5.17L-25.7 5.17A0.9 0.9 0 0 0 -25.7 3.37L-29.75 3.37A0.9 0.9 0 0 1 -30.65 2.47L-30.65 -2.47A0.9 0.9 0 0 1 -29.75 -3.37L-25.7 -3.37A0.9 0.9 0 0 0 -25.7 -5.17L-29 -5.17A1.1 1.1 0 0 1 -30.1 -6.27A30.73 30.73 0 0 1 0 -30.73Z" fill="#1a1a1a"/><path d="M-24.2 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-21.599999999999998" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-14 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-2.6 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="0.0" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M8.8 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M19 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="21.6" cy="54.2" r="1.7" fill="#e0f2f1"/><circle r="21.3" fill="#bdbdb8"/><rect x="-11.5" y="15" width="23" height="10.5" fill="#bdbdb8"/><circle r="19.5" fill="#000"/><rect x="-2.8" y="28.7" width="5.6" height="5.6" rx=".6" fill="#f6f8fa"/><rect x="-2.6" y="36.6" width="5.2" height="5.2" fill="#8c8c8c"/><circle cy="39.2" r="1.3" fill="#111"/><rect x="-19.3" y="35.3" width="5.8" height="5.8" transform="rotate(45 -16.4 38.2)" fill="#8c8c8c"/><circle cx="-16.4" cy="38.2" r="1.3" fill="#111"/><rect x="14.7" y="32.5" width="5" height="5" transform="rotate(50 17.2 35)" fill="#8c8c8c"/><circle cx="17.2" cy="35" r="1.3" fill="#111"/><rect x="9.5" y="36.5" width="5" height="5" transform="rotate(50 12 39)" fill="#8c8c8c"/><circle cx="12" cy="39" r="1.3" fill="#111"/></g>
+  <line x1="71.0" y1="136.0" x2="115.0" y2="136.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="71.0" y1="144.0" x2="101.0" y2="144.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="71.0" y1="152.0" x2="121.0" y2="152.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="71.0" y1="160.0" x2="95.0" y2="160.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="50.0" cy="215.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="220" text-anchor="start" style="fill:#1f2328">une ligne toutes les 2 min</text>
+  <circle cx="50.0" cy="241.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="246" text-anchor="start" style="fill:#1f2328">fichier vidé</text>
+  <circle cx="50.0" cy="267.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="272" text-anchor="start" style="fill:#1f2328">température réglée</text>
+  <circle cx="50.0" cy="293.0" r="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="62" y="298" text-anchor="start" style="fill:#1f2328">écran vérifié</text>
+  <path class="fleche" d="M256 190 H282" marker-end="url(#fl)"/>
+  <rect x="286" y="60" width="228" height="262" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="310.0" cy="88.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="310" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="332" y="86" text-anchor="start" style="fill:#0969da">Dans la chambre</text>
+  <text class="detail" x="332" y="104" text-anchor="start">sans ordinateur</text>
+  <rect x="306" y="120" width="188" height="70" rx="6" fill="#24304f" stroke="none" stroke-width="1.5"/>
+  <circle cx="466.0" cy="138.0" r="8" fill="#fff3c4" stroke="none" stroke-width="1.5"/>
+  <rect x="344" y="174" width="104" height="6" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="350" y="180" width="6" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="436" y="180" width="6" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(392 140.7) rotate(0) scale(0.544)">
+<path d="M0 -30.73A30.73 30.73 0 0 1 30.1 -6.27A1.1 1.1 0 0 1 29 -5.17L25.7 -5.17A0.9 0.9 0 0 0 25.7 -3.37L29.75 -3.37A0.9 0.9 0 0 1 30.65 -2.47L30.65 2.47A0.9 0.9 0 0 1 29.75 3.37L25.7 3.37A0.9 0.9 0 0 0 25.7 5.17L29 5.17A1.1 1.1 0 0 1 30.1 6.27L29.53 8.49L28.99 10.18L28.35 11.84L27.62 13.46L26.8 15.03L25.89 16.54L24.76 19.77L24.1 21.89L23.66 23.56L23.36 24.98L23.18 26.29L23.08 27.6L23.06 29.07L23.13 30.8L23.33 33.08L23.71 36.26L24.42 41.34L25.9 50.94L25.9 59.2A2 2 0 0 1 23.9 61.19L22.71 61.19L22.53 60.28L20.68 60.28L20.5 61.19L12.54 61.19L12.37 60.28L10.53 60.28L10.35 61.19L1.11 61.19L0.94 60.28L-0.91 60.28L-1.09 61.19L-10.31 61.19L-10.49 60.28L-12.33 60.28L-12.51 61.19L-20.47 61.19L-20.65 60.28L-22.5 60.28L-22.68 61.19L-23.9 61.19A2 2 0 0 1 -25.9 59.2L-25.9 50.94L-24.42 41.34L-23.71 36.26L-23.33 33.08L-23.13 30.8L-23.06 29.07L-23.08 27.6L-23.18 26.29L-23.36 24.98L-23.66 23.56L-24.1 21.89L-24.76 19.77L-25.89 16.54L-26.8 15.03L-27.62 13.46L-28.35 11.84L-28.99 10.18L-29.53 8.49L-30.1 6.27A1.1 1.1 0 0 1 -29 5.17L-25.7 5.17A0.9 0.9 0 0 0 -25.7 3.37L-29.75 3.37A0.9 0.9 0 0 1 -30.65 2.47L-30.65 -2.47A0.9 0.9 0 0 1 -29.75 -3.37L-25.7 -3.37A0.9 0.9 0 0 0 -25.7 -5.17L-29 -5.17A1.1 1.1 0 0 1 -30.1 -6.27A30.73 30.73 0 0 1 0 -30.73Z" fill="#1a1a1a"/><path d="M-24.2 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-21.599999999999998" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-14 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-2.6 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="0.0" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M8.8 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M19 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="21.6" cy="54.2" r="1.7" fill="#e0f2f1"/><circle r="21.3" fill="#bdbdb8"/><rect x="-11.5" y="15" width="23" height="10.5" fill="#bdbdb8"/><circle r="19.5" fill="#000"/><rect x="-2.8" y="28.7" width="5.6" height="5.6" rx=".6" fill="#f6f8fa"/><rect x="-2.6" y="36.6" width="5.2" height="5.2" fill="#8c8c8c"/><circle cy="39.2" r="1.3" fill="#111"/><rect x="-19.3" y="35.3" width="5.8" height="5.8" transform="rotate(45 -16.4 38.2)" fill="#8c8c8c"/><circle cx="-16.4" cy="38.2" r="1.3" fill="#111"/><rect x="14.7" y="32.5" width="5" height="5" transform="rotate(50 17.2 35)" fill="#8c8c8c"/><circle cx="17.2" cy="35" r="1.3" fill="#111"/><rect x="9.5" y="36.5" width="5" height="5" transform="rotate(50 12 39)" fill="#8c8c8c"/><circle cx="12" cy="39" r="1.3" fill="#111"/></g>
+  <circle cx="312.0" cy="215.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="220" text-anchor="start" style="fill:#1f2328">poser, brancher, cacher</text>
+  <circle cx="312.0" cy="241.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="246" text-anchor="start" style="fill:#1f2328">le soir : A</text>
+  <circle cx="312.0" cy="267.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="272" text-anchor="start" style="fill:#1f2328">au matin : B, puis A</text>
+  <circle cx="312.0" cy="293.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="324" y="298" text-anchor="start" style="fill:#1f2328">débrancher</text>
+  <path class="fleche" d="M518 190 H544" marker-end="url(#fl)"/>
+  <rect x="548" y="60" width="228" height="262" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="572.0" cy="88.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="572" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="594" y="86" text-anchor="start" style="fill:#1a7f37">De retour en classe</text>
+  <text class="detail" x="594" y="104" text-anchor="start">avec un ordinateur</text>
+  <rect x="582" y="122" width="84" height="54" rx="4" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="589" y="128" width="70" height="42" rx="0" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect x="572" y="176" width="104" height="8" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M676 180 C704 180 686 104 726 122" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(726 142.7) rotate(0) scale(0.675)">
+<path d="M0 -30.73A30.73 30.73 0 0 1 30.1 -6.27A1.1 1.1 0 0 1 29 -5.17L25.7 -5.17A0.9 0.9 0 0 0 25.7 -3.37L29.75 -3.37A0.9 0.9 0 0 1 30.65 -2.47L30.65 2.47A0.9 0.9 0 0 1 29.75 3.37L25.7 3.37A0.9 0.9 0 0 0 25.7 5.17L29 5.17A1.1 1.1 0 0 1 30.1 6.27L29.53 8.49L28.99 10.18L28.35 11.84L27.62 13.46L26.8 15.03L25.89 16.54L24.76 19.77L24.1 21.89L23.66 23.56L23.36 24.98L23.18 26.29L23.08 27.6L23.06 29.07L23.13 30.8L23.33 33.08L23.71 36.26L24.42 41.34L25.9 50.94L25.9 59.2A2 2 0 0 1 23.9 61.19L22.71 61.19L22.53 60.28L20.68 60.28L20.5 61.19L12.54 61.19L12.37 60.28L10.53 60.28L10.35 61.19L1.11 61.19L0.94 60.28L-0.91 60.28L-1.09 61.19L-10.31 61.19L-10.49 60.28L-12.33 60.28L-12.51 61.19L-20.47 61.19L-20.65 60.28L-22.5 60.28L-22.68 61.19L-23.9 61.19A2 2 0 0 1 -25.9 59.2L-25.9 50.94L-24.42 41.34L-23.71 36.26L-23.33 33.08L-23.13 30.8L-23.06 29.07L-23.08 27.6L-23.18 26.29L-23.36 24.98L-23.66 23.56L-24.1 21.89L-24.76 19.77L-25.89 16.54L-26.8 15.03L-27.62 13.46L-28.35 11.84L-28.99 10.18L-29.53 8.49L-30.1 6.27A1.1 1.1 0 0 1 -29 5.17L-25.7 5.17A0.9 0.9 0 0 0 -25.7 3.37L-29.75 3.37A0.9 0.9 0 0 1 -30.65 2.47L-30.65 -2.47A0.9 0.9 0 0 1 -29.75 -3.37L-25.7 -3.37A0.9 0.9 0 0 0 -25.7 -5.17L-29 -5.17A1.1 1.1 0 0 1 -30.1 -6.27A30.73 30.73 0 0 1 0 -30.73Z" fill="#1a1a1a"/><path d="M-24.2 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-21.599999999999998" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-14 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-2.6 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="0.0" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M8.8 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M19 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="21.6" cy="54.2" r="1.7" fill="#e0f2f1"/><circle r="21.3" fill="#bdbdb8"/><rect x="-11.5" y="15" width="23" height="10.5" fill="#bdbdb8"/><circle r="19.5" fill="#000"/><rect x="-2.8" y="28.7" width="5.6" height="5.6" rx=".6" fill="#f6f8fa"/><rect x="-2.6" y="36.6" width="5.2" height="5.2" fill="#8c8c8c"/><circle cy="39.2" r="1.3" fill="#111"/><rect x="-19.3" y="35.3" width="5.8" height="5.8" transform="rotate(45 -16.4 38.2)" fill="#8c8c8c"/><circle cx="-16.4" cy="38.2" r="1.3" fill="#111"/><rect x="14.7" y="32.5" width="5" height="5" transform="rotate(50 17.2 35)" fill="#8c8c8c"/><circle cx="17.2" cy="35" r="1.3" fill="#111"/><rect x="9.5" y="36.5" width="5" height="5" transform="rotate(50 12 39)" fill="#8c8c8c"/><circle cx="12" cy="39" r="1.3" fill="#111"/></g>
+  <polyline points="594.0,142.0 600.0,143.0 606.0,160.0 612.0,160.0 618.0,160.0 624.0,146.0 630.0,160.0 636.0,160.0 642.0,159.0 648.0,150.0 654.0,144.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="574.0" cy="215.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="220" text-anchor="start" style="fill:#1f2328">copier le fichier</text>
+  <circle cx="574.0" cy="241.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="246" text-anchor="start" style="fill:#1f2328">l'effacer de la carte</text>
+  <circle cx="574.0" cy="267.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="272" text-anchor="start" style="fill:#1f2328">tracer les courbes</text>
+  <circle cx="574.0" cy="293.0" r="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="298" text-anchor="start" style="fill:#1f2328">lire avec la fiche</text>
+</svg>

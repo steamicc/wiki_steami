@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" width="800" height="372"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une coupure de courant : le compteur de la carte s'arrête</title>
+  <desc id="desc">Deux échelles de temps, du lundi 8 h au mardi 8 h. Le courant est coupé de 18 h à 20 h. Avant la coupure, reprise vaut 0 et la carte compte de 0 à 10 h. Après, reprise vaut 1 et elle compte de 10 à 22 h. Mardi à 8 h, elle affiche 22 h : l'origine de la reprise 1 est lundi 10 h.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="371" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une coupure de courant : le compteur de la carte s'arrête</text>
+  <text class="nom" x="24" y="82" text-anchor="start">heure de la montre</text>
+  <line x1="70.0" y1="102.0" x2="70.0" y2="112.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="70.0" y="130" text-anchor="middle" style="fill:#0969da">lundi 8 h</text>
+  <line x1="344.0" y1="102.0" x2="344.0" y2="112.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="344.0" y="130" text-anchor="middle" style="fill:#0969da">18 h</text>
+  <line x1="398.8" y1="102.0" x2="398.8" y2="112.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="398.79999999999995" y="130" text-anchor="middle" style="fill:#0969da">20 h</text>
+  <line x1="727.6" y1="102.0" x2="727.6" y2="112.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="727.5999999999999" y="130" text-anchor="middle" style="fill:#0969da">mardi 8 h</text>
+  <line x1="70.0" y1="107.0" x2="727.6" y2="107.0" stroke="#0969da" stroke-width="2" stroke-linecap="round"/>
+  <rect x="70.0" y="150" width="274.0" height="34" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <rect x="344.0" y="150" width="54.799999999999955" height="34" rx="0" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/>
+  <rect x="398.79999999999995" y="150" width="328.79999999999995" height="34" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="207.0" y="172" text-anchor="middle">reprise = 0</text>
+  <text class="nom" x="563.1999999999999" y="172" text-anchor="middle">reprise = 1</text>
+  <text class="detail" x="371.4" y="206" text-anchor="middle" style="fill:#cf222e">2 h sans courant</text>
+  <text class="nom" x="24" y="240" text-anchor="start">durée affichée par la carte</text>
+  <line x1="70.0" y1="264.0" x2="344.0" y2="264.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+  <line x1="398.8" y1="264.0" x2="727.6" y2="264.0" stroke="#1a7f37" stroke-width="2" stroke-linecap="round"/>
+  <line x1="70.0" y1="259.0" x2="70.0" y2="269.0" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="70.0" y="288" text-anchor="middle" style="fill:#1a7f37">0</text>
+  <line x1="344.0" y1="259.0" x2="344.0" y2="269.0" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="330.0" y="288" text-anchor="middle" style="fill:#1a7f37">10 h</text>
+  <line x1="398.8" y1="259.0" x2="398.8" y2="269.0" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="412.79999999999995" y="288" text-anchor="middle" style="fill:#1a7f37">10 h</text>
+  <line x1="727.6" y1="259.0" x2="727.6" y2="269.0" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="727.5999999999999" y="288" text-anchor="middle" style="fill:#1a7f37">22 h</text>
+  <text class="nom" x="24" y="328" text-anchor="start">Repère noté mardi : à 8 h, la carte affiche 22 h.</text>
+  <text class="detail" x="24" y="350" text-anchor="start">8 h − 22 h : l'origine de la reprise 1 est lundi 10 h, et non 8 h. Tout ce qui suit la coupure est décalé de 2 h.</text>
+</svg>

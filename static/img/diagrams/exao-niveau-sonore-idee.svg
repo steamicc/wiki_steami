@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 412" width="800" height="412"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Dix secondes de classe, deux nombres</title>
+  <desc id="desc">Dessin d'exemple. Dix barres donnent le niveau de dix secondes, autour de 50 décibels, sauf une à 64 décibels, quand une chaise tombe. Deux flèches mènent aux deux nombres que la carte écrit : 64.0, la seconde la plus forte, et 55.2, le niveau moyen. Le son n'est pas gardé.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="411" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Dix secondes de classe, deux nombres</text>
+  <rect x="580" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="678.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">exemple, dessin</text>
+  <line x1="66.0" y1="312.0" x2="496.0" y2="312.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="316.0" text-anchor="end">30</text>
+  <line x1="66.0" y1="268.0" x2="496.0" y2="268.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="272.0" text-anchor="end">40</text>
+  <line x1="66.0" y1="224.0" x2="496.0" y2="224.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="228.0" text-anchor="end">50</text>
+  <line x1="66.0" y1="180.0" x2="496.0" y2="180.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="184.0" text-anchor="end">60</text>
+  <line x1="66.0" y1="136.0" x2="496.0" y2="136.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="140.0" text-anchor="end">70</text>
+  <line x1="66.0" y1="92.0" x2="496.0" y2="92.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="58" y="96.0" text-anchor="end">80</text>
+  <line x1="66.0" y1="92.0" x2="66.0" y2="312.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="66.0" y1="312.0" x2="496.0" y2="312.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="496" y="354" text-anchor="end"></text>
+  <text class="nom" x="32" y="78" text-anchor="start">niveau (dB)</text>
+  <rect x="72.0" y="232.8" width="31" height="79.19999999999999" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="115.0" y="228.4" width="31" height="83.6" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="158.0" y="224.0" width="31" height="88.0" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="201.0" y="228.4" width="31" height="83.6" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="244.0" y="215.2" width="31" height="96.80000000000001" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="287.0" y="162.39999999999998" width="31" height="149.60000000000002" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <rect x="330.0" y="228.4" width="31" height="83.6" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="373.0" y="232.8" width="31" height="79.19999999999999" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="416.0" y="224.0" width="31" height="88.0" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <rect x="459.0" y="228.4" width="31" height="83.6" rx="3" fill="#9ec9f0" stroke="none" stroke-width="1.5"/>
+  <line x1="66.0" y1="201.1" x2="496.0" y2="201.1" stroke="#0969da" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <text class="nom" x="302.5" y="150.39999999999998" text-anchor="middle" style="fill:#bc4c00">une chaise tombe</text>
+  <text class="detail" x="66" y="336.0" text-anchor="start">Une barre : le niveau d'une seconde.</text>
+  <path class="fleche" d="M500 201 C524 201 524 262 548 262" marker-end="url(#fl)"/>
+  <path class="fleche" d="M324 170 C420 166 470 140 548 140" marker-end="url(#fl)"/>
+  <rect x="554" y="100" width="222" height="82" rx="8" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="568" y="128" text-anchor="start">La seconde la plus forte</text>
+  <text x="568.0" y="162.0" text-anchor="start" font-size="22" font-weight="700" fill="#bc4c00">64.0</text>
+  <text class="detail" x="630" y="162" text-anchor="start">dans max_db</text>
+  <rect x="554" y="222" width="222" height="82" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text class="nom" x="568" y="250" text-anchor="start">Le niveau moyen</text>
+  <text x="568.0" y="284.0" text-anchor="start" font-size="22" font-weight="700" fill="#0969da">55.2</text>
+  <text class="detail" x="630" y="284" text-anchor="start">dans niveau_db</text>
+  <text class="nom" x="400" y="392" text-anchor="middle">La carte écrit ces deux nombres, puis oublie le son.</text>
+</svg>

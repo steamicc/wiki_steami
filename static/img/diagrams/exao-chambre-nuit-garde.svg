@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Ce qui est gardé, et où</title>
+  <desc id="desc">Trois cadres. La carte entend, puis oublie : elle garde un seul nombre par seconde, par exemple 44 dB, et jette le son. Le fichier garde une ligne de nombres toutes les 2 minutes : lumière, son moyen et maximum, température, humidité ; ni voix, ni image, ni nom, ni heure. Le journal de sommeil est sur papier, personnel ; il reste à la maison, jamais ramassé ni affiché.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Ce qui est gardé, et où</text>
+  <rect x="24" y="60" width="244" height="232" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="146" y="88" text-anchor="middle" style="fill:#bc4c00">La carte entend, puis oublie</text>
+  <rect x="278" y="60" width="244" height="232" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="400" y="88" text-anchor="middle" style="fill:#0969da">Le fichier garde des nombres</text>
+  <rect x="532" y="60" width="244" height="232" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="654" y="88" text-anchor="middle" style="fill:#1a7f37">Le journal reste à la maison</text>
+  <polyline points="50.0,140.8 52.0,139.2 54.0,142.8 56.0,139.9 58.0,138.8 60.0,142.8 62.0,149.0 64.0,147.6 66.0,147.2 68.0,140.6 70.0,144.4 72.0,141.3 74.0,140.0 76.0,139.1 78.0,140.4 80.0,149.5 82.0,148.3 84.0,148.0 86.0,148.1 88.0,139.8 90.0,141.3 92.0,145.9 94.0,147.6 96.0,149.7 98.0,150.4 100.0,136.7 102.0,146.0 104.0,147.4 106.0,144.1 108.0,136.8 110.0,143.4 112.0,133.6 114.0,155.7 116.0,154.4 118.0,145.4 120.0,137.6 122.0,157.8 124.0,146.6 126.0,158.1 128.0,157.4 130.0,144.3 132.0,140.5 134.0,148.2 136.0,141.0 138.0,129.3 140.0,135.4 142.0,157.8 144.0,124.0 146.0,124.3 148.0,149.4 150.0,134.8 152.0,145.4 154.0,142.9 156.0,138.0 158.0,162.4 160.0,133.2 162.0,141.1 164.0,134.5 166.0,148.0 168.0,137.6 170.0,140.1 172.0,150.2 174.0,139.7 176.0,145.3 178.0,152.5 180.0,136.1 182.0,135.8 184.0,139.2 186.0,148.5 188.0,145.9 190.0,140.0 192.0,141.5 194.0,139.4 196.0,143.4 198.0,137.8 200.0,146.6 202.0,149.1 204.0,149.8 206.0,147.0 208.0,149.7 210.0,138.0 212.0,141.4 214.0,149.7 216.0,147.3 218.0,142.9 220.0,149.4 222.0,145.5 224.0,147.8 226.0,141.5 228.0,140.3 230.0,143.3 232.0,139.6 234.0,142.6 236.0,149.5 238.0,142.0 240.0,138.1 242.0,138.5" fill="none" stroke="#bc4c00" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M146 176 V200" marker-end="url(#fl)"/>
+  <text x="146.0" y="228.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2328">44 dB</text>
+  <text class="detail" x="146" y="256" text-anchor="middle">un seul nombre par seconde,</text>
+  <text class="detail" x="146" y="274" text-anchor="middle">le son lui-même est jeté</text>
+  <rect x="296" y="108" width="208" height="96" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="314.0" cy="128.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="324.0" y="132.0" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">lumière</text>
+  <circle cx="314.0" cy="148.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="324.0" y="152.0" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">son moyen, son maximum</text>
+  <circle cx="314.0" cy="168.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="324.0" y="172.0" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">température</text>
+  <circle cx="314.0" cy="188.0" r="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="324.0" y="192.0" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">humidité</text>
+  <text class="detail" x="400" y="232" text-anchor="middle">une ligne toutes les 2 minutes,</text>
+  <text class="detail" x="400" y="252" text-anchor="middle">ni voix, ni image, ni nom,</text>
+  <text class="detail" x="400" y="272" text-anchor="middle">ni heure : seulement une durée</text>
+  <rect x="592" y="106" width="124" height="112" rx="4" fill="#fff8c5" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="604.0" y1="130.0" x2="704.0" y2="130.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="604.0" y1="150.0" x2="680.0" y2="150.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="604.0" y1="170.0" x2="704.0" y2="170.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="604.0" y1="190.0" x2="680.0" y2="190.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="604.0" y1="210.0" x2="704.0" y2="210.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="616.0" y1="106.0" x2="616.0" y2="218.0" stroke="#cf222e" stroke-width="1" stroke-linecap="round"/>
+  <path d="M694 206 l34 -40 l8 7 l-34 40 l-11 4 z" fill="#d4a72c" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="654" y="246" text-anchor="middle">sur papier, personnel,</text>
+  <text class="detail" x="654" y="266" text-anchor="middle">jamais ramassé ni affiché</text>
+</svg>
