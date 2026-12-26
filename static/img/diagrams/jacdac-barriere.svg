@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" width="800" height="392"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La voiture cache la lumière du capteur</title>
+  <desc id="desc">En haut, la carte et cinq modules sur un même câble Jacdac : bouton carré, capteur de lumière, anneau de LED, module Servo avec un servomoteur sur la sortie 1, module Power avec son chargeur. En bas, trois étapes. La barrière est fermée, le capteur de lumière est au sol. Après un appui, elle monte et la voiture passe sur le capteur, qui reçoit moins de lumière. La voiture passée, la barrière descend et le compteur augmente de 1.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="391" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">La voiture cache la lumière du capteur</text>
+  <path class="cable" d="M90 100 H710"/>
+  <rect class="carte" x="35" y="58" width="110" height="92" rx="12"/>
+  <circle cx="90" cy="95" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="90" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="159" y="58" width="110" height="92" rx="8"/>
+  <rect x="199" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <rect x="205" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="214" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="214" y="139" text-anchor="middle">carré</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <circle cx="338" cy="86" r="8" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="350" y1="86" x2="355" y2="86" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="346.485" y1="94.4853" x2="350.021" y2="98.0208" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="338" y1="98" x2="338" y2="103" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="329.515" y1="94.4853" x2="325.979" y2="98.0208" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="326" y1="86" x2="321" y2="86" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="329.515" y1="77.5147" x2="325.979" y2="73.9792" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="338" y1="74" x2="338" y2="69" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="346.485" y1="77.5147" x2="350.021" y2="73.9792" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">de lumière</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="462" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="462" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.899" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="476" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.899" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="462" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.101" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="448" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.101" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de LED</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <rect x="569" y="81" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="579" cy="81" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="579" y1="81" x2="596" y2="71" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">Servo</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">servomoteur</text>
+  <text class="detail" x="586" y="197" text-anchor="middle" style="fill:#1f2328">sur la sortie 1</text>
+  <rect class="gris" x="655" y="58" width="110" height="92" rx="8"/>
+  <path d="M714.0 69 L700.0 89 H710.0 L706.0 103 L720.0 82 H710.0 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="710" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="710" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M710 150 V166"/>
+  <text class="detail" x="710" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <line x1="30" y1="330" x2="240" y2="330" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="53" y="278" width="14" height="52" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="40" cy="288" r="8" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="60" y1="284" x2="197" y2="284" stroke="#cf222e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="121" y="325" width="28" height="7" rx="2" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="135" y="354" text-anchor="middle">barrière fermée</text>
+  <text class="detail" x="135" y="373" text-anchor="middle">capteur de lumière au sol</text>
+  <line x1="295" y1="330" x2="505" y2="330" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="318" y="278" width="14" height="52" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="305" cy="288" r="8" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="325" y1="284" x2="332" y2="226" stroke="#cf222e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="386" y="325" width="28" height="7" rx="2" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M364 318 V304 H376 L386 290 H412 L422 304 H436 V318 Z" fill="#54aeff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="380" cy="319" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="420" cy="319" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="400" y="354" text-anchor="middle">après un appui, elle monte</text>
+  <text class="detail" x="400" y="373" text-anchor="middle">la voiture cache la lumière</text>
+  <line x1="560" y1="330" x2="770" y2="330" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="583" y="278" width="14" height="52" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="570" cy="288" r="8" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="590" y1="284" x2="727" y2="284" stroke="#cf222e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="651" y="325" width="28" height="7" rx="2" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="665" y="354" text-anchor="middle">la voiture est passée</text>
+  <text class="detail" x="665" y="373" text-anchor="middle">elle descend et compte 1 de plus</text>
+  <path class="fleche" d="M252 306 H284" marker-end="url(#fl)"/>
+  <path class="fleche" d="M516 306 H548" marker-end="url(#fl)"/>
+</svg>

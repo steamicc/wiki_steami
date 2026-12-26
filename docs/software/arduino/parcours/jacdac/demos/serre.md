@@ -24,7 +24,29 @@ La fenêtre de la serre s'ouvre toute seule quand il fait trop chaud. Le curseur
 - [module Power](../power.md) avec son chargeur ;
 - une boîte transparente avec un volet en carton.
 
-Pour essayer, souffler de l'air tiède sur le capteur. Régler `ANGLE_OUVERT` selon le montage.
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour un servomoteur. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le croquis (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans le moniteur série.
+
+:::
+
+[![La carte, le curseur, le capteur de température et d'humidité, l'anneau de LED, le module Servo avec un servomoteur sur la sortie 1 et le module Power sont sur un même câble. À la température voulue, la fenêtre est fermée et l'anneau est bleu. Avec 2,5 °C de trop, elle est à moitié ouverte et l'anneau est vert. Avec 5 °C de trop ou plus, elle est grande ouverte et l'anneau est rouge](/img/diagrams/jacdac-serre.svg)](pathname:///img/diagrams/jacdac-serre.svg)
+
+1. Brancher les cinq modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Brancher le servomoteur sur la **sortie 1** du module Servo, et le chargeur sur le module Power.
+3. Mettre le curseur en haut, à 35 °C, et lancer le croquis **sans rien accrocher** au servomoteur. Il rejoint l'angle 0 : c'est la fenêtre fermée.
+4. Fixer alors le volet en position fermée, sans forcer. S'il s'ouvre trop ou pas assez, changer `ANGLE_OUVERT`.
+5. Placer le capteur de température dans la boîte.
+
+## Essayer
+
+1. Lire la température sur l'écran, puis régler le curseur sur une valeur un peu plus haute : la fenêtre est fermée et l'anneau est bleu.
+2. Baisser le curseur peu à peu : la fenêtre s'ouvre, l'anneau devient vert, puis rouge.
+3. Remettre le curseur juste au-dessus de la température, et souffler de l'air tiède sur le capteur : la fenêtre s'ouvre, puis se referme quand l'air refroidit.
+
+Le souffle est aussi très humide. Si l'humidité atteint 80 %, la fenêtre reste entrouverte, à 30 %, même s'il ne fait pas trop chaud.
 
 ## Le croquis
 

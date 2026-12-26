@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus il fait chaud, plus la fenêtre s'ouvre</title>
+  <desc id="desc">En haut, la carte et cinq modules sur un même câble Jacdac : curseur, capteur de température et d'humidité, anneau de LED, module Servo avec un servomoteur sur la sortie 1, module Power avec son chargeur. En bas, trois boîtes. À la température voulue, la fenêtre est fermée et l'anneau est bleu. Avec 2,5 °C de trop, elle est à moitié ouverte et l'anneau est vert. Avec 5 °C de trop ou plus, elle est grande ouverte et l'anneau est rouge.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="401" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus il fait chaud, plus la fenêtre s'ouvre</text>
+  <path class="cable" d="M90 100 H710"/>
+  <rect class="carte" x="35" y="58" width="110" height="92" rx="12"/>
+  <circle cx="90" cy="95" r="24" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="90" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="159" y="58" width="110" height="92" rx="8"/>
+  <line x1="196" y1="86" x2="232" y2="86" stroke="#8c959f" stroke-width="5" stroke-linecap="round"/>
+  <rect x="212" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="214" y="127" text-anchor="middle">curseur</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path d="M334.0 90 V73 A4 4 0 0 1 342.0 73 V90 A8 8 0 1 1 334.0 90 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="338" cy="96" r="5" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <line x1="338" y1="94" x2="338" y2="80" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">température</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">et humidité</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="462" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="462" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.899" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="476" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.899" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="462" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.101" cy="95.8995" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="448" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.101" cy="76.1005" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de LED</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <rect x="569" y="81" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="579" cy="81" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <line x1="579" y1="81" x2="596" y2="71" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">Servo</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">servomoteur</text>
+  <text class="detail" x="586" y="197" text-anchor="middle" style="fill:#1f2328">sur la sortie 1</text>
+  <rect class="gris" x="655" y="58" width="110" height="92" rx="8"/>
+  <path d="M714.0 69 L700.0 89 H710.0 L706.0 103 L720.0 82 H710.0 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="710" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="710" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M710 150 V166"/>
+  <text class="detail" x="710" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <rect x="75" y="282" width="120" height="56" rx="3" fill="#ddf4ff" stroke="#57606a" stroke-width="2"/>
+  <line x1="135" y1="338" x2="135" y2="318" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="128" cy="316" r="7" fill="#2da44e" stroke="none" stroke-width="1.5"/>
+  <circle cx="142" cy="312" r="8" fill="#2da44e" stroke="none" stroke-width="1.5"/>
+  <line x1="75" y1="282" x2="105" y2="282" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="165" y1="282" x2="195" y2="282" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="106" y="279" width="58" height="6" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <line x1="105" y1="282" x2="165" y2="282" stroke="#bc4c00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="105" cy="282" r="4" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="217" cy="296" r="8" fill="#0969da" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="217" y="322" text-anchor="middle">bleu</text>
+  <text class="nom" x="135" y="364" text-anchor="middle">à la température voulue</text>
+  <text class="detail" x="135" y="384" text-anchor="middle">fenêtre fermée</text>
+  <rect x="340" y="282" width="120" height="56" rx="3" fill="#ddf4ff" stroke="#57606a" stroke-width="2"/>
+  <line x1="400" y1="338" x2="400" y2="318" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="393" cy="316" r="7" fill="#2da44e" stroke="none" stroke-width="1.5"/>
+  <circle cx="407" cy="312" r="8" fill="#2da44e" stroke="none" stroke-width="1.5"/>
+  <line x1="340" y1="282" x2="370" y2="282" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="430" y1="282" x2="460" y2="282" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="371" y="279" width="58" height="6" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <line x1="370" y1="282" x2="412.426" y2="245.23" stroke="#bc4c00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="370" cy="282" r="4" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="482" cy="296" r="8" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="482" y="322" text-anchor="middle">vert</text>
+  <text class="nom" x="400" y="364" text-anchor="middle">2,5 °C de trop</text>
+  <text class="detail" x="400" y="384" text-anchor="middle">fenêtre à moitié ouverte</text>
+  <rect x="605" y="282" width="120" height="56" rx="3" fill="#ddf4ff" stroke="#57606a" stroke-width="2"/>
+  <line x1="665" y1="338" x2="665" y2="318" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="658" cy="316" r="7" fill="#2da44e" stroke="none" stroke-width="1.5"/>
+  <circle cx="672" cy="312" r="8" fill="#2da44e" stroke="none" stroke-width="1.5"/>
+  <line x1="605" y1="282" x2="635" y2="282" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <line x1="695" y1="282" x2="725" y2="282" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="636" y="279" width="58" height="6" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <line x1="635" y1="282" x2="635" y2="230" stroke="#bc4c00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="635" cy="282" r="4" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="747" cy="296" r="8" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="747" y="322" text-anchor="middle">rouge</text>
+  <text class="nom" x="665" y="364" text-anchor="middle">5 °C de trop ou plus</text>
+  <text class="detail" x="665" y="384" text-anchor="middle">fenêtre grande ouverte</text>
+</svg>

@@ -22,13 +22,28 @@ Porter le module accéléromètre comme un œuf dans une cuillère, pendant 30 s
 - [vibreur](../vibreur.md) (Haptic Output) ;
 - une grande cuillère.
 
-Tenir la carte dans l'autre main.
-
 :::warning Rattraper le module
 
 Le jeu se joue avec le module au bout d'une cuillère : le rattraper s'il tombe.
 
 :::
+
+## Montage
+
+[![La carte, l'accéléromètre, le vibreur et l'anneau de LED sont sur un même câble. L'anneau montre la solidité de l'œuf : 8 LED vertes au départ, 7 après un petit choc, 5 après un gros choc. Après une chute, l'œuf est cassé et l'anneau devient rouge](/img/diagrams/jacdac-oeuf.svg)](pathname:///img/diagrams/jacdac-oeuf.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser l'accéléromètre dans la cuillère, sans l'attacher. Laisser assez de câble pour qu'il ne tire pas sur le module.
+3. Choisir un parcours sans obstacle.
+
+## Jouer
+
+1. Tenir la cuillère dans une main et la carte dans l'autre.
+2. Lancer le croquis : le compte à rebours, 3, 2, 1, démarre tout de suite.
+3. Marcher sans secouer la cuillère. L'écran affiche les secondes qui restent.
+4. À chaque choc, des LED s'éteignent, le vibreur vibre et le buzzer sonne. Plus le choc est fort, plus la vibration est longue.
+5. Au bout de 30 secondes, l'écran affiche « SAUVÉ ! ». Si toutes les LED sont éteintes avant, il affiche « CASSÉ » et l'anneau devient rouge.
+6. Secouer l'accéléromètre pour lancer une autre partie.
 
 ## Le croquis
 
