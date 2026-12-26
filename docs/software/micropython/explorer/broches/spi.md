@@ -26,4 +26,6 @@ Ce programme vérifie le bus sans module : relier P14 (MISO) à P15 (MOSI) par u
 
 **Dossier** : <LienSample id="communication/spi2" />.
 
+Dans le simulateur de STeaMi Python, l'analyseur logique montre cet échange [bit par bit](../../outils/steami-python/analyseur/spi.md).
+
 Sans le fil, les octets reçus n'ont pas de sens. Pour un vrai module, régler `baudrate`, `polarity` et `phase` d'après sa fiche technique, et le relier à P13, P14, P15, P16, au 3V3 et à la masse.

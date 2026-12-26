@@ -25,7 +25,7 @@ La carte a deux bus I2C : le bus interne I2C1, qui relie les composants de la ca
 
 ## Bus interne (I2C1)
 
-Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la couche `steami` l'ouvrent elles-mêmes, et `Steami.i2c()` renvoie ce même bus : un programme qui crée aussi un pilote doit lui passer `Steami.i2c()`, plutôt qu'un second `I2C("I2CINT")`.
+Les capteurs, l'expandeur des boutons, la jauge de batterie et le pont du DAPLink partagent l'I2C1. Les classes de la couche `steami` l'ouvrent elles-mêmes, et `Steami.i2c()` renvoie ce même bus : un programme qui crée aussi un pilote doit lui passer `Steami.i2c()`, plutôt qu'un second `I2C("I2CINT")`. Pour voir ce qui passe sur ce bus pendant une ligne du programme, ouvrir l'[analyseur logique](../../../outils/steami-python/analyseur/index.md) de STeaMi Python.
 
 Ce programme affiche la release de la carte, puis les adresses qui répondent sur le bus interne :
 

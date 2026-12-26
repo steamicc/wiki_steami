@@ -1,14 +1,14 @@
 ---
 title: Observer et corriger un programme
 sidebar_position: 2
-description: "Tracer une courbe, voir le signal d'un bouton et trouver une erreur avec les curseurs, dans le simulateur de l'éditeur STeaMi Python."
+description: "Tracer une courbe, voir les échanges avec un capteur et le signal d'un bouton, trouver une erreur avec les curseurs, dans le simulateur de l'éditeur STeaMi Python."
 ---
 
 import TOCInline from '@theme/TOCInline';
 
 # Observer et corriger un programme
 
-Le simulateur aide à comprendre ce que fait un programme : la courbe montre une mesure au fil du temps, l'analyseur logique montre une broche, et les curseurs rejouent chaque cas.
+Le simulateur aide à comprendre ce que fait un programme : la courbe montre une mesure au fil du temps, l'analyseur logique montre un échange avec un capteur ou le signal d'un bouton, et les curseurs rejouent chaque cas.
 
 Sur cette page :
 
@@ -25,16 +25,20 @@ Le [programme de la serre](./index.md#lancer-un-premier-programme) écrit la tem
 
 La courbe montre à quel moment le seuil est franchi. Elle s'enregistre pour un tableur : voir [Les courbes](../courbes.md#lire-et-exporter).
 
+## Voir ce que le programme échange
+
+L'[analyseur logique](../analyseur/index.md) montre aussi ce que la carte échange avec ses capteurs, avec l'ordinateur ou avec des modules Jacdac. Il peut arrêter le programme [à chaque ligne](../analyseur/pas-a-pas.md). Dans le simulateur, le signal est dessiné à partir des octets : ce n'est pas une mesure.
+
 ## Voir le signal d'un bouton
 
-L'[analyseur logique](../analyseur.md) montre si une broche vaut 0 ou 1 au fil du temps. Dans le simulateur, il observe les boutons **A** (broche P5) et **B** (broche P11). Aucun programme n'est nécessaire : s'il y en a un en cours, **Capturer** l'arrête.
+Le sous-onglet **Réglage libre** de l'[analyseur logique](../analyseur/broches.md) montre si une broche vaut 0 ou 1 au fil du temps. Dans le simulateur, il observe les boutons **A** (broche P5) et **B** (broche P11). Aucun programme n'est nécessaire : s'il y en a un en cours, **Capturer** l'arrête.
 
-1. Vérifier que **Simulateur** est choisi, puis ouvrir l'onglet **Analyseur logique**, sous le code. P5 est déjà cochée : cocher aussi **P11**.
+1. Vérifier que **Simulateur** est choisi, puis ouvrir l'onglet **Analyseur logique**, sous le code, et choisir **Réglage libre**. P5 est déjà cochée : cocher aussi **P11**.
 2. Cliquer sur **Capturer**. La capture attend un appui sur A pendant 10 secondes au plus, puis dure 2 secondes.
 3. Sur la carte dessinée, tenir **A** environ une demi-seconde, le relâcher, puis appuyer brièvement sur **B**.
 4. Mesurer l'appui sur A : cliquer sur la ligne de P5 au début de l'appui, puis Maj+clic à la fin. La durée s'affiche en dessous.
 
-![L'onglet Analyseur logique dans le simulateur : la ligne de P5, le bouton A, reste en bas pendant 625 ms entre les repères A et B, puis remonte ; celle de P11, le bouton B, descend un peu plus tard pendant environ 300 ms](/img/software/steami-python/simulateur-analyseur.webp)
+![Le sous-onglet Réglage libre dans le simulateur : la ligne de P5, le bouton A, reste en bas pendant 604 ms entre les repères A et B, puis remonte ; celle de P11, le bouton B, descend un peu plus tard pendant environ 300 ms](/img/software/steami-python/simulateur-analyseur.webp)
 
 La ligne est en bas pendant l'appui : la broche vaut 1 au repos et 0 quand le bouton est appuyé.
 
@@ -43,7 +47,7 @@ Deux mesures à essayer, en gardant les mêmes réglages :
 - la durée de l'appui le plus court possible sur A ;
 - le temps qui sépare le début de deux appuis rapides sur A.
 
-Sur la vraie carte, l'analyseur observe aussi d'autres broches, et la même capture permet de chercher d'éventuels **rebonds** du bouton : voir [Première capture](../analyseur.md#première-capture--le-bouton-a).
+Sur la vraie carte, ce sous-onglet observe aussi d'autres broches, et la même capture permet de chercher d'éventuels **rebonds** du bouton : voir [Première capture](../analyseur/broches.md#première-capture--le-bouton-a).
 
 ## Trouver une erreur avec les curseurs
 

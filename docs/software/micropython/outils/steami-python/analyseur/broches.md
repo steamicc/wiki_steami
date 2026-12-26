@@ -1,18 +1,19 @@
 ---
-title: L'analyseur logique
-sidebar_position: 8
-description: Observer l'état des broches de la carte STeaMi au fil du temps avec l'analyseur logique de l'éditeur STeaMi Python.
+title: Observer les broches
+sidebar_label: Les broches
+sidebar_position: 4
+description: "Observer l'état des broches de la carte STeaMi au fil du temps avec le sous-onglet Réglage libre de l'analyseur logique de STeaMi Python."
 ---
 
 import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore chronogramme chronogrammes -->
 
-# L'analyseur logique
+# Observer les broches
 
-L'onglet **Analyseur logique**, sous le code, montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes.
+Le sous-onglet **Réglage libre** de l'[analyseur logique](./index.md) montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes. Pour les échanges de la carte avec ses capteurs, les autres sous-onglets sont plus simples : ils donnent directement les octets.
 
-Sans carte, il observe les boutons A et B du [simulateur](./simulateur/observer.md#voir-le-signal-dun-bouton) : de quoi apprendre à lire et à mesurer un signal. Les autres broches demandent la vraie carte.
+Sans carte, il observe les boutons A et B du [simulateur](../simulateur/observer.md#voir-le-signal-dun-bouton) : de quoi apprendre à lire et à mesurer un signal. Les autres broches demandent la vraie carte.
 
 Il lit des niveaux logiques, pas des tensions : il dit 0 ou 1, jamais 1,7 V.
 
@@ -31,12 +32,12 @@ Ne relier que des signaux de 0 à 3,3 V, **jamais de 5 V** : une tension trop ha
 Cette capture se fait sur la vraie carte. Aucun montage n'est nécessaire : la broche **P5** est reliée au bouton A de la carte. Elle vaut 1 au repos et 0 pendant l'appui.
 
 1. Connecter la carte, vérifier que **Carte** est choisi et arrêter le programme en cours : pendant une capture, le programme de la carte ne tourne pas.
-2. Ouvrir l'onglet **Analyseur logique**. Cocher **P5** et décocher **P1**.
+2. Ouvrir l'onglet **Analyseur logique**, puis le sous-onglet **Réglage libre**. Cocher **P5** et décocher **P1**.
 3. Choisir la fréquence **10 kHz** et la durée **1 s**.
 4. Dans **Déclenchement**, choisir **P5 passe à 0**.
 5. Cliquer sur **Capturer**, puis appuyer brièvement sur le bouton A dans les 10 secondes.
 
-![L'onglet Analyseur logique avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.webp)
+![Le sous-onglet Réglage libre avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.webp)
 
 Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1, quand les contacts d'un bouton se touchent plusieurs fois avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun.
 
@@ -44,7 +45,7 @@ Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâ
 
 Après une capture, les réglages se replient derrière un bouton qui les résume, à côté de **Capturer** : cliquer dessus pour les changer.
 
-- **Broches à observer** : jusqu'à quatre parmi P1, P3, P4, P5, P7, P8, P10 et P11, sur le [connecteur de la carte](../../../../hardware/main-components/connectors/edge-connector.md). P5 et P11 sont aussi les boutons A et B.
+- **Broches à observer** : jusqu'à quatre parmi P1, P3, P4, P5, P7, P8, P10 et P11, sur le [connecteur de la carte](../../../../../hardware/main-components/connectors/edge-connector.md). P5 et P11 sont aussi les boutons A et B.
 - **Fréquence** : le nombre de lectures par seconde. La prendre au moins dix fois plus grande que celle du signal : 100 kHz pour un signal de 10 kHz au plus.
 - **Durée** : les choix dépendent de la fréquence, car la mémoire de la carte limite le nombre de lectures.
 - **Déclenchement** : **Tout de suite**, ou au moment où une broche observée passe à 0 ou à 1. Dans ce cas, la capture attend au plus 10 secondes, et l'instant 0 du tracé est celui du changement.
@@ -64,7 +65,7 @@ Pendant la capture, les broches cochées servent d'entrées : un signal à obser
 
 Chaque broche a son **chronogramme** : la ligne est en haut quand la broche vaut 1, en bas quand elle vaut 0.
 
-- Les loupes **+** et **−** agrandissent ou réduisent ; **Tout voir**, la double flèche, revient à la capture entière.
+- Les loupes **+** et **−** (**Zoom avant**, **Zoom arrière**) agrandissent ou réduisent ; **Tout voir**, la double flèche, revient à la capture entière.
 - Un clic sur un chronogramme place le repère **A**, Maj+clic le repère **B**.
 - Au clavier, atteindre **A** ou **B** avec Tab. Les flèches déplacent le repère ; Maj+flèche droite ou gauche le pose exactement sur le **front** suivant ou précédent, le moment où une des broches change de niveau.
 - Sous les chronogrammes s'affichent le temps entre A et B, la fréquence si cet intervalle est une période, et la part du temps que chaque broche passe à 1.
@@ -83,5 +84,5 @@ Sur la capture, A et B sont placés sur deux montées successives de P1 : le sig
 
 ## Voir aussi
 
-- [Broches du connecteur Edge](../../explorer/broches/connecteur/index.md) : entrées, sorties et PWM.
-- [Broches et bus](../../explorer/broches/index.md) : I²C, SPI et UART.
+- [Broches du connecteur Edge](../../../explorer/broches/connecteur/index.md) : entrées, sorties et PWM.
+- [Broches et bus](../../../explorer/broches/index.md) : I²C, SPI et UART.
