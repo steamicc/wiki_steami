@@ -5,7 +5,7 @@ sidebar_position: 3
 description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STeaMi en MicroPython : appuis, position du bouton rotatif.'
 ---
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Keycap -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap keycap -->
 
 # Les boutons Jacdac
 
@@ -16,6 +16,8 @@ Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmwa
 :::
 
 Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), qu'on enfonce, et le bouton rotatif (Rotary Button), qu'on tourne et qu'on peut aussi enfoncer.
+
+<PhotosJacdac modules={['keycap-button', 'rotary-button']} />
 
 ## Compter les appuis
 
@@ -40,6 +42,17 @@ Ce programme affiche la position du bouton rotatif et ses appuis, deux fois par 
 **Dossier** : <LienSample id="communication/jacdac-bouton-rotatif" />.
 
 `position()` compte les crans : 20 par tour, en augmentant dans le sens des aiguilles d'une montre et en diminuant dans l'autre sens. Le bouton rotatif a aussi toutes les méthodes du bouton carré pour son appui.
+
+## Les boutons du Climate Action Kit {#climate-action-kit}
+
+Les mêmes programmes lisent deux modules du Climate Action Kit de Forward Education, sans rien y changer :
+
+- le bouton rotatif (Dial Button) avec `RotaryButton` ;
+- la touche tactile (Touch Sensor) avec `KeycapButton` : poser le doigt sur les cercles compte comme un appui.
+
+<PhotosJacdac modules={['dial-button', 'touch-sensor']} />
+
+Le sens de rotation du Dial Button n'a pas encore été vérifié sur un vrai module : si `position()` diminue dans le sens des aiguilles d'une montre, prendre la valeur opposée.
 
 ## Appuyé, appui, relâchement
 

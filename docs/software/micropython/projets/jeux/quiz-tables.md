@@ -12,6 +12,8 @@ Réviser les tables de multiplication en dix questions. Pour chacune, l'écran p
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le quiz dans la page.
+
 ## Essayer
 
 [![Pour 6 fois 8, la bonne réponse est 48. La mauvaise réponse est choisie au hasard parmi 48 − 6 = 42, 48 + 6 = 54, 48 − 8 = 40 et 48 + 8 = 56, qui sont tous des résultats voisins dans les tables](/img/diagrams/projet-quiz-tables.svg)](pathname:///img/diagrams/projet-quiz-tables.svg)
@@ -29,7 +31,7 @@ La multiplication, les deux réponses et, tout autour, un arc qui se vide : c'es
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/quiz-tables/main.py
+```python file=.external/micropython-steami-sample/examples/projets/quiz-tables/main.py simuler consigne="A pour la réponse de gauche, B pour celle de droite. Il y a 8 secondes par question."
 
 ```
 

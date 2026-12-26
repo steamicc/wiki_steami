@@ -1,0 +1,45 @@
+---
+title: 'Antivol'
+sidebar_label: 'Antivol'
+sidebar_position: 29
+description: "Démo Jacdac sur la carte STeaMi en Arduino : une alarme sonne quand l'objet surveillé bouge, et un aimant sert de clé."
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot SteamiJacdac Haptic freefall -->
+
+# Antivol
+
+Une alarme protège un objet précieux : l'accéléromètre, fixé dessus, sent qu'on le déplace. Un aimant sert de clé. L'approcher du capteur d'aimant met l'alarme en marche : reposer alors l'objet et ne plus y toucher pendant 3 secondes. Ensuite, si l'objet bouge ou si l'accéléromètre est débranché, la sirène sonne, l'anneau clignote en rouge et le vibreur vibre. Approcher de nouveau l'aimant arrête tout.
+
+<video src="/img/software/jacdac/antivol.webm" poster="/img/software/jacdac/antivol.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : un aimant met l'alarme en marche, l'objet bouge, la sirène se déclenche avec l'anneau qui clignote en rouge, puis l'aimant l'arrête"></video>
+
+## Matériel
+
+- [capteur d'aimant](../aimant.md) (Magnet Sensor) et un aimant ;
+- [accéléromètre](../accelerometre.md) (Accelerometer) ;
+- [anneau de LED](../anneau.md) (RGB Ring) ;
+- [vibreur](../vibreur.md) (Haptic Output) ;
+- un objet à protéger.
+
+## Le croquis
+
+```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-antivol/jacdac-antivol.ino
+
+```
+
+<EssayerExemple id="communication/jacdac-antivol" source="sample" />
+
+## Comment ça marche
+
+- `attendreCle()` attend que `wasDetected()` signale l'aimant. Pendant les 3 secondes pour reposer l'objet (`POSE_S`), l'anneau est orange.
+- `surveiller()` retient la position de repos, puis la compare à la mesure toutes les 50 ms.
+- `aBouge()` additionne les écarts sur les trois axes. À partir de 0,3 g (`SEUIL`), c'est un vol. Module débranché, la mesure vaut `NAN` et l'alarme sonne aussi.
+- `sonner()` alterne deux notes, à 1200 et 800 Hz, jusqu'au retour de l'aimant.
+- Si l'accéléromètre manque à la mise en marche, l'écran affiche « Pas de module » et l'alarme reste arrêtée.
+
+## Pour aller plus loin
+
+- Mettre `SEUIL` à 0.1 pour une alarme plus sensible.
+- Mettre `POSE_S` à 10 pour avoir le temps de ranger l'objet.

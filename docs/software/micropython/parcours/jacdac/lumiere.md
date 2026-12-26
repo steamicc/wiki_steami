@@ -17,6 +17,8 @@ Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmwa
 
 Le module Light Sensor du kit Jacdac A de KittenBot mesure la lumière qu'il reçoit. La bibliothèque la donne en pourcentage, de 0 (obscurité) à 100.
 
+<PhotosJacdac modules={['light-sensor']} />
+
 ## Le programme
 
 Ce programme affiche la lumière deux fois par seconde. Approcher la main du capteur ou l'éclairer avec une lampe fait varier la valeur.

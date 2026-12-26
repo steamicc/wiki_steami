@@ -74,7 +74,7 @@ lien: '/docs/software/arduino/explorer/ecran/widgets/boussole',
 titre: 'Des visages',
 sousTitre: 'Écran',
 image: '/img/software/arduino/jumelles/ecran-visages-v1c.webp',
-alt: "L'écran rond affiche un visage souriant en gros pixels",
+alt: "L'écran rond affiche un visage souriant jaune",
 lien: '/docs/software/arduino/explorer/ecran/widgets/visages',
 },
 {

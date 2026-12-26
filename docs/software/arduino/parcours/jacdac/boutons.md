@@ -7,11 +7,13 @@ description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STe
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Keycap Keycaps SteamiJacdac keycap -->
 
 # Les boutons Jacdac
 
 Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), qu'on enfonce, et le bouton rotatif (Rotary Button), qu'on tourne et qu'on peut aussi enfoncer.
+
+<PhotosJacdac modules={['keycap-button', 'rotary-button']} />
 
 ## Compter les appuis
 
@@ -36,6 +38,17 @@ Ce croquis affiche la position du bouton rotatif et ses appuis, deux fois par se
 <EssayerExemple id="JACDAC/RotaryButton" />
 
 `position()` compte les crans : 20 par tour, en augmentant dans le sens des aiguilles d'une montre et en diminuant dans l'autre sens. Le bouton rotatif a aussi toutes les méthodes du bouton carré pour son appui.
+
+## Les boutons du Climate Action Kit {#climate-action-kit}
+
+Les mêmes croquis lisent deux modules du Climate Action Kit de Forward Education, sans rien y changer :
+
+- le bouton rotatif (Dial Button) avec `JacdacRotaryButton` ;
+- la touche tactile (Touch Sensor) avec `JacdacKeycapButton` : poser le doigt sur les cercles compte comme un appui.
+
+<PhotosJacdac modules={['dial-button', 'touch-sensor']} />
+
+Le sens de rotation du Dial Button n'a pas encore été vérifié sur un vrai module : si `position()` diminue dans le sens des aiguilles d'une montre, prendre la valeur opposée.
 
 ## Appuyé, appui, relâchement
 

@@ -1,0 +1,66 @@
+---
+title: 'Lecteur de code à barres'
+sidebar_label: 'Code à barres'
+sidebar_position: 37
+description: 'Démo Jacdac sur la carte STeaMi en Arduino : une bille lit un nombre de 0 à 15 dessiné en barres noires sur une feuille.'
+---
+
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore Jacdac jacdac KittenBot Haptic -->
+
+# Lecteur de code à barres
+
+La bille du capteur de ligne roule sur des barres noires et la carte affiche le nombre qu'elles codent, de 0 à 15. L'anneau montre ce nombre en binaire : vert pour 1, bleu pour 0. Si la lecture est mauvaise, l'écran affiche « Relire » et l'anneau devient rouge.
+
+<video src="/img/software/jacdac/code-barres.webm" poster="/img/software/jacdac/code-barres.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la bille traverse sept barres noires, puis l'écran affiche le nombre 5 et l'anneau 0101 en vert et bleu"></video>
+
+:::note Essayé avec des modules simulés
+
+Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer.
+
+:::
+
+## Matériel
+
+- [capteur de ligne](../ligne.md) (Line Sensor) ;
+- [anneau de LED](../anneau.md) (LED Lights) ;
+- une feuille et un feutre noir, ou le modèle à imprimer.
+
+## Dessiner un code {#dessiner}
+
+Un code a sept barres noires, séparées par des blancs de 1 cm. Une barre étroite (1 cm) vaut 0, une barre large (3 cm) vaut 1 :
+
+1. une barre étroite de départ ;
+2. quatre barres pour le nombre en binaire, le bit de poids fort d'abord ;
+3. une barre de parité : large ou étroite, pour que le nombre de barres larges soit pair parmi ces cinq barres ;
+4. une barre large de fin.
+
+Le nombre 5 s'écrit 0101 en binaire. Il a déjà deux barres larges, donc la parité est étroite :
+
+![Code à barres du nombre 5, de gauche à droite : barre étroite de départ, étroite, large, étroite, large, étroite de parité, large de fin](/img/software/jacdac/code-barres-5.svg)
+
+[Ouvrir le modèle](pathname:///img/software/jacdac/code-barres-5.svg) et l'imprimer à 100 %, sur une feuille en largeur. Laisser au moins 2 cm de blanc avant la première barre et après la dernière.
+
+Pour lire, poser la bille sur le blanc du départ et attendre le petit bip. Rouler ensuite lentement, à environ 3 cm par seconde, jusqu'au blanc de l'autre côté.
+
+## Le croquis
+
+```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-code-barres/jacdac-code-barres.ino
+
+```
+
+<EssayerExemple id="communication/jacdac-code-barres" source="sample" />
+
+## Comment ça marche
+
+- `decoder()` compare chaque barre aux blancs voisins : elle est large si elle dure plus de deux fois plus longtemps. La vitesse peut donc changer un peu en route.
+- La parité détecte une barre mal lue : le nombre de barres larges devient impair. Deux erreurs à la fois lui échappent.
+- Le code commence par une barre étroite et finit par une large. Lu à l'envers, il est refusé.
+- Il faut passer sous 40 % de lumière pour entrer dans une barre et au-dessus de 60 % pour en sortir. Un gris au bord d'une barre ne compte pas deux fois.
+- Une lecture est abandonnée si la bille reste plus de 2 secondes sur un blanc.
+
+## Pour aller plus loin
+
+- Dessiner les codes de 9 et de 12, puis vérifier la parité à la main avant de les lire.
+- Associer un objet à chaque nombre et afficher son nom, comme à la caisse d'un magasin.

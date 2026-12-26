@@ -13,6 +13,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Le module Magnet Sensor du kit Jacdac A de KittenBot mesure le champ magnétique d'un aimant proche. La bibliothèque donne sa force en pourcentage, et dit quand un aimant arrive.
 
+<PhotosJacdac modules={['magnet-sensor']} />
+
 ## Le programme
 
 Ce croquis affiche la force du champ deux fois par seconde, et `Magnet!` chaque fois qu'un aimant s'approche :

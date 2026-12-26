@@ -5,13 +5,24 @@ sidebar_position: 6
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Keycap -->
+<!-- cspell:ignore Keycap keycap -->
 
 # Les modules du kit A de KittenBot
 
 Ce que répondent les six modules du kit A, relevé sur la ligne avec un à trois exemplaires de chacun. Le catalogue de Jacdac décrit tout ce qu'un service peut proposer ; un module n'en fournit qu'une partie.
 
 <TOCInline toc={toc} />
+
+<PhotosJacdac
+modules={[
+'keycap-button',
+'rotary-button',
+'slider',
+'light-sensor',
+'magnet-sensor',
+'rgb-ring',
+]}
+/>
 
 ## Services
 
@@ -81,6 +92,7 @@ Regarder le voyant suffit donc pour un premier diagnostic, sans programme ni app
 
 ## Voir aussi
 
+- [Les modules du kit B](./kit-b.md) : capteurs, actionneurs et module d'alimentation.
 - [Trames, services et événements](./trames.md) : le rôle des classes, registres et événements.
 - [Jacdac en MicroPython](/docs/software/micropython/parcours/jacdac) : ces modules dans un programme.
 - [Catalogue des services Jacdac](https://jacdac.github.io/jacdac-docs/services/).

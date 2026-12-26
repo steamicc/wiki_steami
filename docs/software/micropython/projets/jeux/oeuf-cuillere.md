@@ -12,6 +12,8 @@ Marcher avec un œuf dans une cuillère, sans le faire tomber. La cuillère, c'e
 
 **Matériel** : la carte, alimentée par sa batterie.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Essayer
 
 [![Pencher la carte à droite change la vitesse de l'œuf : il accélère vers la droite. Sa vitesse change sa position : il avance vers la droite. Le programme refait ces trois étapes à chaque image](/img/diagrams/projet-oeuf.svg)](pathname:///img/diagrams/projet-oeuf.svg)
@@ -30,7 +32,7 @@ L'œuf dans son cercle et, en bas, le temps tenu en secondes. Avant une partie, 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/oeuf-cuillere/main.py
+```python file=.external/micropython-steami-sample/examples/projets/oeuf-cuillere/main.py simuler consigne="Appuyer sur A, puis pencher un peu la carte avec les deux inclinaisons : l'œuf roule. Le garder dans le cercle."
 
 ```
 

@@ -12,6 +12,8 @@ Faire deviner un mot à la personne qui porte la carte sur le front. Elle ne voi
 
 **Matériel** : la carte, alimentée par sa batterie, et au moins deux joueurs.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, montre le jeu dans la page.
+
 ## Essayer
 
 [![La carte est posée contre le front, l'écran vers les autres. Tête droite, les autres décrivent le mot. Tête baissée, écran vers le sol : mot trouvé, un point. Tête levée, écran vers le plafond : mot passé. Se redresser entre deux mots](/img/diagrams/projet-mot-sur-le-front.svg)](pathname:///img/diagrams/projet-mot-sur-le-front.svg)
@@ -31,7 +33,7 @@ Le mot à faire deviner, entouré d'un arc qui montre le temps restant. Entre de
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/mot-sur-le-front/main.py
+```python file=.external/micropython-steami-sample/examples/projets/mot-sur-le-front/main.py simuler consigne="Appuyer sur A, puis mettre Inclinaison avant / arrière à 90° : le mot s'affiche. Retourner : mot trouvé. À plat : mot passé."
 
 ```
 

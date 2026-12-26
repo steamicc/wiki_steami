@@ -83,7 +83,7 @@ lien: '/docs/software/blocs/explorer/ecran/widgets/graphe',
 titre: 'Des visages',
 sousTitre: 'Écran',
 image: '/img/software/micropython/jumelles/ecran-face-gallery-v1c.webp',
-alt: "L'écran rond affiche un visage souriant en gros pixels",
+alt: "L'écran rond affiche un visage souriant jaune",
 lien: '/docs/software/blocs/explorer/ecran/widgets/visages',
 },
 ];

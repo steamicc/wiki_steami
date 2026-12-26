@@ -10,7 +10,7 @@ const nom = process.env.NAVIGATEUR || 'chromium';
 export default {
   testDir: 'e2e',
   fullyParallel: true,
-  workers: 2,
+  workers: process.env.CI ? 4 : 2,
   // Ces essais font partie d'un contrôle que toutes les PR attendent.
   timeout: 45_000,
   globalTimeout: 300_000,

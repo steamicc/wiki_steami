@@ -13,6 +13,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Le module Slider du kit Jacdac A de KittenBot est un curseur qui glisse d'un bout à l'autre. La bibliothèque donne sa position en pourcentage, de 0 à 100.
 
+<PhotosJacdac modules={['slider']} />
+
 ## Le programme
 
 Ce croquis règle le bleu de l'[anneau de LED](./anneau.md) avec le curseur : à un bout l'anneau est éteint, à l'autre il est bleu vif. Débrancher le curseur éteint l'anneau.

@@ -14,6 +14,8 @@ Guider un serpent pour qu'il mange le plus de pommes possible. Il grandit à cha
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Jouer
 
 [![Le serpent avance vers la droite. Le bouton A le fait tourner à sa droite, donc vers le bas ; le bouton B, à sa gauche, donc vers le haut. Quand il mange une pomme, sa tête avance et sa queue reste : il a une case de plus](/img/diagrams/projet-snake.svg)](pathname:///img/diagrams/projet-snake.svg)
@@ -43,7 +45,7 @@ Au démarrage, le titre et les commandes. Pendant la partie, le serpent en blanc
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/activites/snake/main.py
+```python file=.external/micropython-steami-sample/examples/activites/snake/main.py simuler consigne="MENU pour commencer. A fait tourner le serpent à sa droite, B à sa gauche."
 
 ```
 

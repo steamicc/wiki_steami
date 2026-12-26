@@ -13,6 +13,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Le module RGB Ring du kit Jacdac A de KittenBot est un anneau de LED de couleur. Chaque LED (un pixel) prend une couleur donnée par ses trois composantes rouge, verte et bleue, de 0 à 255.
 
+<PhotosJacdac modules={['rgb-ring']} />
+
 ## Le programme
 
 Ce croquis allume l'anneau en rouge, en vert puis en bleu, une seconde chacun, puis en jaune pixel par pixel, et l'éteint :
@@ -43,6 +45,12 @@ Ce croquis rend l'anneau d'autant plus bleu que le [capteur de lumière](./lumie
 <EssayerExemple id="JACDAC/LightToRing" />
 
 Sans le capteur, `lightLevel()` vaut `NAN`, et `fill()` ignore un appel qui contient `NAN` : l'anneau garde sa couleur, et le croquis continue.
+
+## L'anneau du Climate Action Kit {#climate-action-kit}
+
+Le module LED Lights du Climate Action Kit de Forward Education porte aussi huit LED en cercle. Il se commande avec la même classe `JacdacRgbRing`, sans rien changer aux croquis.
+
+<PhotosJacdac modules={['led-lights']} />
 
 ## Luminosité et alimentation
 

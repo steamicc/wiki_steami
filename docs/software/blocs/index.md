@@ -74,7 +74,7 @@ lien: '/docs/software/blocs/explorer/mouvement/boussole/a-plat',
 titre: 'Des visages',
 sousTitre: 'Écran',
 image: '/img/software/blocs/ecran-visage-v1c.webp',
-alt: "L'écran rond affiche un visage souriant en gros pixels",
+alt: "L'écran rond affiche un visage souriant jaune",
 lien: '/docs/software/blocs/explorer/ecran/widgets/visages',
 },
 {

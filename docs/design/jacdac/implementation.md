@@ -13,14 +13,29 @@ Où retrouver chaque notion de la norme dans les bibliothèques de la carte. Mic
 
 ## Les couches et les fichiers
 
-| Couche de la norme              | MicroPython                                                       | Arduino                                                          |
-| ------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Ligne                           | [`jacdac.py`][py] (`Bus._write`), [`jacdac_native.py`][native]    | [`JacdacUartPort.cpp`][port]                                     |
-| Trames et paquets               | [`jacdac.py`][py], [`jacdac_native.py`][native]                   | [`JacdacFrame.cpp`][frame]                                       |
-| Annonces, registres, événements | [`jacdac.py`][py] (`Bus`)                                         | [`JacdacBus.cpp`][bus]                                           |
-| Services et modules             | un fichier par module, par exemple [`jacdac_slider.py`][pyslider] | un fichier par famille, par exemple [`JacdacSlider.cpp`][slider] |
+| Couche de la norme              | MicroPython                                                            | Arduino                                                          |
+| ------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Ligne                           | [`jacdac_port_stm32wb.py`][pyport], [`jacdac_native.py`][native]       | [`JacdacUartPort.cpp`][port]                                     |
+| Trames et paquets               | [`jacdac_byteport.py`][byteport] (trames), [`jacdac.py`][py] (paquets) | [`JacdacFrame.cpp`][frame]                                       |
+| Annonces, registres, événements | [`jacdac.py`][py] (`Bus`)                                              | [`JacdacBus.cpp`][bus]                                           |
+| Services et modules             | un fichier par module, par exemple [`jacdac_slider.py`][pyslider]      | un fichier par famille, par exemple [`JacdacSlider.cpp`][slider] |
 
-`jacdac_native.py` réunit ce que Python ferait trop lentement : le contrôle, les pauses et l'envoi des octets. Côté Arduino, les valeurs de la norme et les durées sont rassemblées dans [`SteamiJacdac_const.h`][const].
+`jacdac_native.py` réunit ce que Python ferait trop lentement : le contrôle, la recherche de la fin d'une trame, les pauses et l'envoi des octets. Côté Arduino, les valeurs de la norme et les durées sont rassemblées dans [`SteamiJacdac_const.h`][const].
+
+### Le port, seul fichier qui connaît la carte {#port}
+
+Dans les deux bibliothèques, le bus ne touche ni aux broches ni à l'USART. Il passe par un **port** : `Port` en MicroPython, [`JacdacPort`][ardport] en Arduino. En MicroPython, il reçoit et envoie des trames entières :
+
+| Méthode de `Port` | Rôle                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `start()`         | Ouvrir la ligne                                                                     |
+| `send()`          | Envoyer une trame, avec ses impulsions et ses pauses                                |
+| `poll()`          | Donner la prochaine trame reçue dont le contrôle est juste                          |
+| `busy()`          | Dire si des octets viennent d'arriver                                               |
+| `device_id()`     | Donner l'identifiant de la carte sur le bus                                         |
+| `background()`    | Appeler une fonction à intervalle régulier, pour lire la ligne et annoncer la carte |
+
+`jacdac.py` choisit le port au chargement, d'après `sys.platform`. Le seul port écrit à ce jour est celui de la STeaMi. Le [document de conception][contrat] (en anglais) détaille ce que chaque méthode garantit.
 
 ## Notion par notion
 
@@ -28,35 +43,35 @@ Où retrouver chaque notion de la norme dans les bibliothèques de la carte. Mic
 
 Notions expliquées dans [La ligne de données](./ligne.md).
 
-| Notion                               | MicroPython                      | Arduino                                             |
-| ------------------------------------ | -------------------------------- | --------------------------------------------------- |
-| Attendre une ligne libre             | début de `Bus._write()`          | `JacdacBus::transmit()`, `receiving()`              |
-| Impulsion de départ (A)              | `UART.sendbreak()`               | `lowFor(JACDAC_BREAK_US)`                           |
-| Pause (B)                            | `pause(35, 0)`                   | `delayMicroseconds(JACDAC_GAP_US)`                  |
-| Octets et impulsion de fin (C, D, E) | `send_bytes()`                   | `sendBytes()`, puis `lowFor(JACDAC_FINAL_BREAK_US)` |
-| Rendre la ligne                      | `tx.init(Pin.ALT_OPEN_DRAIN, …)` | `GPIOB->OTYPER \|= TX_BIT`                          |
+| Notion                               | MicroPython                            | Arduino                                             |
+| ------------------------------------ | -------------------------------------- | --------------------------------------------------- |
+| Attendre une ligne libre             | début de `Bus._write()`, `Port.busy()` | `JacdacBus::transmit()`, `receiving()`              |
+| Impulsion de départ (A)              | `UART.sendbreak()`, dans `Port.send()` | `lowFor(JACDAC_BREAK_US)`                           |
+| Pause (B)                            | `pause(35, 0)`                         | `delayMicroseconds(JACDAC_GAP_US)`                  |
+| Octets et impulsion de fin (C, D, E) | `send_bytes()`                         | `sendBytes()`, puis `lowFor(JACDAC_FINAL_BREAK_US)` |
+| Rendre la ligne                      | `tx.init(Pin.ALT_OPEN_DRAIN, …)`       | `GPIOB->OTYPER \|= TX_BIT`                          |
 
-La pause vaut 35 dans le code MicroPython et 67 µs sur la ligne : les appels Python qui l'entourent durent le reste. Changer une ligne de `_write()` change donc la forme de la trame, et demande de la mesurer de nouveau.
+La pause vaut 35 dans le code MicroPython et environ 70 µs sur la ligne : les appels Python qui l'entourent durent le reste. Changer une ligne de `Port.send()` change donc la forme de la trame, et demande de la mesurer de nouveau.
 
 ### Les messages
 
 Notions expliquées dans [Trames, services et événements](./trames.md).
 
-| Notion                                  | MicroPython                              | Arduino                                     |
-| --------------------------------------- | ---------------------------------------- | ------------------------------------------- |
-| Contrôle (CRC)                          | `crc16()`                                | `jacdacCrc16()`                             |
-| Fabriquer une trame                     | `pack_frame()`                           | `jacdacPackFrame()`                         |
-| Trouver une trame parmi les octets      | `Bus._scan()`, `frame_end()`             | `JacdacBus::scan()`, `jacdacFrameEnd()`     |
-| Parcourir les paquets d'une trame       | `iter_packets()`                         | `jacdacNextPacket()`                        |
-| Trier les paquets reçus                 | `Bus._packet()`                          | `JacdacBus::packet()`                       |
-| Annonce reçue, compteur de redémarrages | `Bus._announce()`                        | `JacdacBus::announce()`                     |
-| Annonce de la carte                     | `scheduled()` dans `_start_background()` | `packClientAnnounce()`, `announceFromIsr()` |
-| Module disparu                          | `Bus._forget()`                          | `JacdacBus::forget()`                       |
-| Lire un registre                        | `Bus.get()`                              | `JacdacBus::get()`                          |
-| Écrire avec accusé de réception         | `Bus.set()`                              | `JacdacBus::set()`                          |
-| Agir                                    | `Bus.command()`                          | `JacdacBus::command()`                      |
-| Recevoir des événements                 | `Bus.subscribe()`                        | `JacdacBus::subscribe()`                    |
-| Retrouver un service par sa classe      | `Device.index_of()`                      | `JacdacDevice::index()`                     |
+| Notion                                  | MicroPython                                                   | Arduino                                     |
+| --------------------------------------- | ------------------------------------------------------------- | ------------------------------------------- |
+| Contrôle (CRC)                          | `crc16()`                                                     | `jacdacCrc16()`                             |
+| Fabriquer une trame                     | `pack_frame()`                                                | `jacdacPackFrame()`                         |
+| Trouver une trame parmi les octets      | `BytePort.poll()`, `frame_end()`                              | `JacdacBus::scan()`, `jacdacFrameEnd()`     |
+| Parcourir les paquets d'une trame       | `iter_packets()`                                              | `jacdacNextPacket()`                        |
+| Trier les paquets reçus                 | `Bus._packet()`                                               | `JacdacBus::packet()`                       |
+| Annonce reçue, compteur de redémarrages | `Bus._announce()`                                             | `JacdacBus::announce()`                     |
+| Annonce de la carte                     | `scheduled()` dans `_start_background()`, `Port.background()` | `packClientAnnounce()`, `announceFromIsr()` |
+| Module disparu                          | `Bus._forget()`                                               | `JacdacBus::forget()`                       |
+| Lire un registre                        | `Bus.get()`                                                   | `JacdacBus::get()`                          |
+| Écrire avec accusé de réception         | `Bus.set()`                                                   | `JacdacBus::set()`                          |
+| Agir                                    | `Bus.command()`                                               | `JacdacBus::command()`                      |
+| Recevoir des événements                 | `Bus.subscribe()`                                             | `JacdacBus::subscribe()`                    |
+| Retrouver un service par sa classe      | `Device.index_of()`                                           | `JacdacDevice::index()`                     |
 
 ## Le trajet d'une lecture
 
@@ -69,10 +84,12 @@ Slider.position()
   PotentiometerService.position()
     Bus.get(…, 0x101)            30 ms d'attente, 2 nouveaux essais
       pack_frame()               65 11 04 01 C0 A4 … 01 11
-      Bus._write()               impulsions, pauses, octets
+      Bus._write()               attendre une ligne libre
+        Port.send()              impulsions, pauses, octets
 
   Bus.poll()                     pendant l'attente
-    Bus._scan()                  chercher une trame dont le contrôle est juste
+    Port.poll()                  chercher une trame dont le contrôle est juste
+    iter_packets()               parcourir les paquets de cette trame
       Bus._packet()              c'est la réponse attendue : la garder
 
   00 80  →  0x8000  →  50 %      conversion par le service
@@ -149,7 +166,7 @@ Un module qui dépend d'une de ces notions demande donc plus qu'une nouvelle cla
 
 Les tests fonctionnent sur un ordinateur, sans carte ni module, et montrent chaque règle sur un exemple court :
 
-- MicroPython : [trames](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_frames_mock.py), [bus](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_bus_mock.py), [Slider](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_slider_mock.py)
+- MicroPython : [trames](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_frames_mock.py), [port](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_port_contract_mock.py), [bus](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_bus_mock.py), [Slider](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/test_jacdac_slider_mock.py)
 - Arduino : [trames](https://github.com/steamicc/arduino-steami-lib/blob/main/tests/native/test_jacdac_frames/test_main.cpp), [bus](https://github.com/steamicc/arduino-steami-lib/blob/main/tests/native/test_jacdac_bus/test_main.cpp), [Slider](https://github.com/steamicc/arduino-steami-lib/blob/main/tests/native/test_jacdac_slider/test_main.cpp)
 
 Une seconde STeaMi peut aussi jouer le rôle des modules : l'[émulateur](./emulateur.md) répond comme le kit A et contrôle les durées des trames reçues.
@@ -161,8 +178,12 @@ Une seconde STeaMi peut aussi jouer le rôle des modules : l'[émulateur](./emul
 
 [py]: https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac.py
 [native]: https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac_native.py
+[pyport]: https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac_port_stm32wb.py
+[byteport]: https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac_byteport.py
+[contrat]: https://github.com/steamicc/micropython-steami-lib/blob/main/docs/superpowers/specs/2026-12-26-jacdac-port-design.md
 [pyslider]: https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac_slider.py
 [port]: https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacUartPort.cpp
+[ardport]: https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacPort.h
 [frame]: https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacFrame.cpp
 [bus]: https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacBus.cpp
 [slider]: https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacSlider.cpp

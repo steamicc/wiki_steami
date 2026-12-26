@@ -12,6 +12,8 @@ Jouer à pierre-feuille-ciseaux contre la carte, ou à deux avec deux cartes.
 
 **Matériel** : une carte pour jouer seul. Pour jouer à deux, deux cartes avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance la partie contre la carte dans la page.
+
 ## Essayer
 
 [![La feuille, numéro 1, bat la pierre, numéro 0. Les ciseaux, numéro 2, battent la feuille. La pierre bat les ciseaux. Le reste de la division par 3 de mon choix moins celui de l'autre donne 0 pour une égalité, 1 si je gagne, 2 si je perds](/img/diagrams/projet-pierre-feuille-ciseaux.svg)](pathname:///img/diagrams/projet-pierre-feuille-ciseaux.svg)
@@ -30,7 +32,7 @@ D'abord les trois choix, placés comme les directions de la croix. Ensuite, le c
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/pierre-feuille-ciseaux/main.py
+```python file=.external/micropython-steami-sample/examples/projets/pierre-feuille-ciseaux/main.py simuler consigne="Choisir sur la croix : gauche pour pierre, haut pour feuille, droite pour ciseaux."
 
 ```
 

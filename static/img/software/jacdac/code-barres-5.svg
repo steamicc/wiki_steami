@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230mm" height="130mm" viewBox="0 0 230 130">
+  <title>Code à barres du nombre 5</title>
+  <rect width="230" height="130" fill="#fff"/>
+  <rect x="20" y="15" width="10" height="100"/>
+  <rect x="40" y="15" width="10" height="100"/>
+  <rect x="60" y="15" width="30" height="100"/>
+  <rect x="100" y="15" width="10" height="100"/>
+  <rect x="120" y="15" width="30" height="100"/>
+  <rect x="160" y="15" width="10" height="100"/>
+  <rect x="180" y="15" width="30" height="100"/>
+</svg>

@@ -1,7 +1,7 @@
 ---
 title: Jacdac
 sidebar_position: 2
-description: 'Les modules Jacdac de KittenBot sur la carte STeaMi en MicroPython : brancher, installer la bibliothèque jacdac, lister les modules, module absent et alimentation.'
+description: 'Les modules Jacdac de KittenBot et de Forward Education sur la carte STeaMi en MicroPython : brancher, installer la bibliothèque jacdac, lister les modules, module absent et alimentation.'
 sidebar_label: Modules Jacdac
 ---
 
@@ -12,37 +12,114 @@ export const cartes = [
 {
 titre: 'Capteur de lumière',
 texte: 'Lire la lumière reçue par le module Light Sensor, en pourcentage.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/light-sensor.webp',
+alt: 'Le module Jacdac Light Sensor',
 lien: '/docs/software/micropython/parcours/jacdac/lumiere',
 },
 {
 titre: 'Anneau de LED',
 texte: "Allumer l'anneau RGB Ring d'une couleur, pixel par pixel, et régler sa luminosité.",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/rgb-ring.webp',
+alt: 'Le module Jacdac RGB Ring',
 lien: '/docs/software/micropython/parcours/jacdac/anneau',
 },
 {
 titre: 'Boutons',
 texte: 'Compter les appuis sur le bouton carré (Keycap Button) et lire la position du bouton rotatif.',
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/keycap-button.webp',
+alt: 'Le module Jacdac Keycap Button',
 lien: '/docs/software/micropython/parcours/jacdac/boutons',
 },
 {
 titre: 'Curseur',
 texte: "Lire la position du curseur (Slider) et s'en servir pour régler l'anneau.",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/slider.webp',
+alt: 'Le module Jacdac Slider',
 lien: '/docs/software/micropython/parcours/jacdac/curseur',
 },
 {
 titre: "Capteur d'aimant",
 texte: "Mesurer la force d'un aimant et savoir quand il s'approche (Magnet Sensor).",
-image: '/img/software/communication/jacdac-v1c.webp',
-alt: "Le connecteur Jacdac de la carte STeaMi V1c",
+image: '/img/software/jacdac/modules/magnet-sensor.webp',
+alt: 'Le module Jacdac Magnet Sensor',
 lien: '/docs/software/micropython/parcours/jacdac/aimant',
+},
+{
+titre: "Accéléromètre",
+texte: "Lire les forces sur trois axes et reconnaître une secousse, une inclinaison ou une chute.",
+image: '/img/software/jacdac/modules/accelerometer.webp',
+alt: 'Le module Jacdac Accelerometer',
+lien: '/docs/software/micropython/parcours/jacdac/accelerometre',
+},
+{
+titre: "Température et humidité",
+texte: "Mesurer l'air loin de la carte et de sa chaleur (Env Sensor).",
+image: '/img/software/jacdac/modules/env-sensor.webp',
+alt: 'Le module Jacdac Env Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/environnement',
+},
+{
+titre: "Relais",
+texte: "Ouvrir et fermer un contact pour commander un petit appareil (Relay).",
+image: '/img/software/jacdac/modules/relay.webp',
+alt: 'Le module Jacdac Relay',
+lien: '/docs/software/micropython/parcours/jacdac/relais',
+},
+{
+titre: "Vibreur",
+texte: "Faire vibrer le module, d'une durée et d'une force choisies (Haptic Output).",
+image: '/img/software/jacdac/modules/haptic-output.webp',
+alt: 'Le module Jacdac Haptic Output',
+lien: '/docs/software/micropython/parcours/jacdac/vibreur',
+},
+{
+titre: "Servomoteurs",
+texte: "Placer un ou deux servomoteurs à un angle choisi (Servo).",
+image: '/img/software/jacdac/modules/servo.webp',
+alt: 'Le module Jacdac Servo',
+lien: '/docs/software/micropython/parcours/jacdac/servo',
+},
+{
+titre: "Ruban de LED",
+texte: "Allumer un ruban de LED pixel par pixel (RGB Strip).",
+image: '/img/software/jacdac/modules/rgb-strip.webp',
+alt: 'Le module Jacdac RGB Strip',
+lien: '/docs/software/micropython/parcours/jacdac/bande',
+},
+{
+titre: "Alimentation",
+texte: "Alimenter les modules gourmands et détecter une surcharge (Power).",
+image: '/img/software/jacdac/modules/power.webp',
+alt: 'Le module Jacdac Power',
+lien: '/docs/software/micropython/parcours/jacdac/power',
+},
+{
+titre: "Humidité du sol",
+texte: "Mesurer l'humidité de la terre d'un pot (Moisture Sensor).",
+image: '/img/software/jacdac/modules/moisture-sensor.webp',
+alt: 'Le module Jacdac Moisture Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/humidite-sol',
+},
+{
+titre: "Capteur solaire",
+texte: "Lire la lumière reçue et comparer deux directions (Solar Sensor).",
+image: '/img/software/jacdac/modules/solar-sensor.webp',
+alt: 'Le module Jacdac Solar Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/soleil',
+},
+{
+titre: "Capteur de distance",
+texte: "Mesurer la distance d'un objet avec des ultrasons (Sonar Sensor).",
+image: '/img/software/jacdac/modules/sonar-sensor.webp',
+alt: 'Le module Jacdac Sonar Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/sonar',
+},
+{
+titre: "Capteur de ligne",
+texte: "Repérer une ligne noire sur un fond clair, en trois points (Line Sensor).",
+image: '/img/software/jacdac/modules/line-sensor.webp',
+alt: 'Le module Jacdac Line Sensor',
+lien: '/docs/software/micropython/parcours/jacdac/ligne',
 },
 {
 titre: 'Plusieurs modules du même type',
@@ -53,7 +130,7 @@ lien: '/docs/software/micropython/parcours/jacdac/plusieurs-modules',
 },
 {
 titre: 'Démos',
-texte: 'Dix-huit jeux, instruments et lampes qui combinent plusieurs modules, l\'anneau et l\'écran.',
+texte: 'Trente-huit jeux, instruments et lampes avec les modules et l\'écran.',
 image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c",
 lien: '/docs/software/micropython/parcours/jacdac/demos',
@@ -66,7 +143,13 @@ lien: '/docs/software/micropython/parcours/jacdac/demos',
 
 Jacdac est un système de modules qui partagent un même bus : capteurs, boutons, anneau de LED. Chaque module se présente tout seul sur le bus, et la bibliothèque `jacdac` le trouve sans réglage : pas de broche à choisir, pas de câblage, pas d'adresse. Le programme crée un objet par module et lit ou commande le module par ses méthodes.
 
-Cette section couvre les modules du kit Jacdac A de KittenBot : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant.
+Cette section couvre les modules de trois kits :
+
+- **kit A** de KittenBot : capteur de lumière, anneau de LED, bouton carré, bouton rotatif, curseur et capteur d'aimant ;
+- **kit B** de KittenBot : accéléromètre, capteur de température et d'humidité, relais, vibreur, servomoteurs, ruban de LED et module d'alimentation ;
+- **Climate Action Kit** de Forward Education : capteur d'humidité du sol, capteur solaire, capteur de distance, capteur de ligne, bouton rotatif (Dial Button), touche tactile (Touch Sensor) et anneau de LED (LED Lights).
+
+Les programmes du kit B et du Climate Action Kit ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)). Ne pas brancher sur la carte le Breakout Board du Climate Action Kit : il a sa propre batterie, et la réunion des deux alimentations n'a pas été étudiée.
 
 <TOCInline toc={toc} />
 
@@ -138,6 +221,8 @@ Un programme ne s'arrête jamais parce qu'un module manque ou a été débranch�
 | `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                        |
 | `J03` | Les fichiers `.mpy` ont été compilés pour un autre firmware : la bibliothèque marche, plus lentement. Mettre le firmware à jour.       |
 | `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)). |
+| `J05` | Le module a besoin du [module Power](./power.md), qui n'est pas sur le bus.                                                            |
+| `J06` | Le module Servo n'a pas la sortie demandée : 1 ou 2.                                                                                   |
 
 Un objet retrouve son module dès qu'il est rebranché.
 
@@ -149,11 +234,13 @@ Le connecteur fournit le 5 V aux modules, mais peu de courant, à partager entre
 
 Certains boutons carrés (Keycap Button) redémarrent d'eux-mêmes, et des appuis sont alors perdus ou comptés deux fois. Cela dépend de l'exemplaire : essayer un autre bouton, ou [trier les boutons](../../../../design/jacdac/redemarrages.md#trier) avant un atelier. Un Rotary Button ou un Slider peut aussi redémarrer, plus rarement (voir [les mesures](../../../../design/jacdac/redemarrages.md#muette)).
 
-La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le module Power du kit Jacdac B.
+La bibliothèque démarre l'anneau de LED vers 10 % de luminosité et plafonne son courant. Les servomoteurs, relais, rubans de LED ou plusieurs anneaux demandent une alimentation à part, comme le [module Power](./power.md) du kit B.
 
 ## Les pages
 
 <AccueilCartes cartes={cartes} />
+
+_Photos des modules : [catalogue Jacdac](https://github.com/microsoft/jacdac/tree/main/devices) (Microsoft et contributeurs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), redimensionnées._
 
 ## Voir aussi
 
