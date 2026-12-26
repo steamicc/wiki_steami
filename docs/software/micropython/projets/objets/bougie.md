@@ -12,6 +12,8 @@ description: 'Souffler sur la carte éteint la flamme.'
 
 **Matériel** : la carte seule, dans une pièce calme.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, montre la bougie dans la page.
+
 ## Essayer
 
 [![Un claquement de mains dépasse 75 dB pendant une seule image : la flamme reste allumée. Un souffle dépasse 75 dB pendant quatre images de suite : la flamme s'éteint](/img/diagrams/projet-bougie.svg)](pathname:///img/diagrams/projet-bougie.svg)
@@ -29,7 +31,7 @@ La bougie et sa flamme. Une fois éteinte, un filet de fumée, puis « A : rallu
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/bougie/main.py
+```python file=.external/micropython-steami-sample/examples/projets/bougie/main.py simuler consigne="Monter Bruit au-dessus de 75 dB pour souffler la bougie, puis le baisser. A la rallume."
 
 ```
 

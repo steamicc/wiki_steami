@@ -32,3 +32,13 @@ inovmicro/premier-programme
 inovmicro/t06-bases-micropython
 exao/confort-pieces
 exao/niveau-sonore
+exao/acceleration-corps
+exao/ensoleillement
+exao/eolienne-levage
+exao/eolienne-tours
+exao/isolation-maquette
+exao/panneau-oriente
+exao/pendule
+exao/position-temps
+exao/ressort
+exao/temps-reaction

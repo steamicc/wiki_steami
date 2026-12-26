@@ -12,6 +12,8 @@ Trouver la valeur de pi en lançant des points au hasard. Cette idée étonnante
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le calcul dans la page.
+
 ## Essayer
 
 [![Cent points tombent au hasard dans un carré qui contient un disque : 77 dans le disque, 23 dans les coins. Quatre fois 77 divisé par 100 donne 3,08, une valeur proche de pi](/img/diagrams/projet-pi.svg)](pathname:///img/diagrams/projet-pi.svg)
@@ -29,7 +31,7 @@ Les points **jaunes** sont tombés dans le disque, les **bleus** dans les coins 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/pi-au-hasard/main.py
+```python file=.external/micropython-steami-sample/examples/projets/pi-au-hasard/main.py simuler consigne="Regarder les points tomber : la valeur de pi se précise peu à peu."
 
 ```
 

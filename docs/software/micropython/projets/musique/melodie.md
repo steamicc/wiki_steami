@@ -12,6 +12,8 @@ Jouer trois mélodies avec trois boutons, puis composer la sienne.
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, joue les trois mélodies dans la page.
+
 ## Écouter
 
 [![Une mélodie est une suite de notes. Chaque note a une fréquence, qui fait sa hauteur, et une durée. Un court silence sépare les notes](/img/diagrams/projet-notes.svg)](pathname:///img/diagrams/projet-notes.svg)
@@ -23,7 +25,7 @@ Jouer trois mélodies avec trois boutons, puis composer la sienne.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/io/melodie/main.py
+```python file=.external/micropython-steami-sample/examples/io/melodie/main.py simuler consigne="Activer le son, puis choisir la mélodie : A pour joyeuse, B pour triste, MENU pour épique."
 
 ```
 

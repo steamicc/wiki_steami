@@ -12,6 +12,8 @@ Ranger des pièces qui tombent pour remplir des lignes entières. Une ligne plei
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Jouer
 
 [![Pencher la carte déplace la pièce, le bouton B la fait tourner, le bouton A la fait tomber d'un coup. Une ligne pleine disparaît et ce qui est au-dessus descend](/img/diagrams/projet-blocs.svg)](pathname:///img/diagrams/projet-blocs.svg)
@@ -35,7 +37,7 @@ La grille compte 10 colonnes et 20 lignes. Une silhouette grise montre où la pi
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/ism330dl/falling-blocks/main.py
+```python file=.external/micropython-steami-sample/examples/ism330dl/falling-blocks/main.py simuler consigne="Appuyer sur A pour commencer. Inclinaison gauche / droite déplace la pièce, B la tourne, A la lâche d'un coup."
 
 ```
 

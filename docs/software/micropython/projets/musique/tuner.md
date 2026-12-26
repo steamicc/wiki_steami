@@ -14,6 +14,8 @@ Trouver le nom d'une note sifflée, chantée ou jouée, et savoir si elle est ju
 
 **Matériel** : la carte et une source de son : la voix, un sifflement ou un instrument.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance l'accordeur dans la page.
+
 ## Essayer
 
 [![La carte cherche la note la plus proche. Un son de 446 hertz est entre le la, 440 hertz, et le la dièse, 466 hertz. Il est plus près du la : la carte affiche A4, 23 cents trop haut](/img/diagrams/projet-accordeur.svg)](pathname:///img/diagrams/projet-accordeur.svg)
@@ -49,7 +51,7 @@ Le signe `#` veut dire dièse, et le nombre est celui de l'octave : `A4` est le 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/activites/tuner/main.py
+```python file=.external/micropython-steami-sample/examples/activites/tuner/main.py simuler consigne="Monter Bruit au-dessus de 60 dB, puis bouger Fréquence du son : le nom de la note s'affiche."
 
 ```
 

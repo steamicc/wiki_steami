@@ -12,6 +12,8 @@ Savoir jusqu'où la température est descendue et montée, même sans avoir rega
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le thermomètre dans la page.
+
 ## Essayer
 
 [![La température monte et descend. Le maximum ne la suit que lorsqu'elle monte plus haut que lui ; le minimum, que lorsqu'elle descend plus bas](/img/diagrams/projet-mini-maxi.svg)](pathname:///img/diagrams/projet-mini-maxi.svg)
@@ -36,7 +38,7 @@ En bas, la température, puis le minimum et le maximum.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/thermometre-mini-maxi/main.py
+```python file=.external/micropython-steami-sample/examples/projets/thermometre-mini-maxi/main.py simuler consigne="Monter puis baisser la Température : les deux extrêmes restent marqués. A les efface."
 
 ```
 

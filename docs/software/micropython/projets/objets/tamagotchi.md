@@ -12,6 +12,8 @@ S'occuper d'une petite créature qui vit dans la carte : lui donner à manger qu
 
 **Matériel** : une carte avec sa batterie. Sans batterie, le jeu ne peut pas marcher.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu, avec une batterie simulée, dans la page.
+
 ## Jouer
 
 [![Deux besoins, deux réponses : à « J'ai faim », répondre manger ; à « Je m'ennuie », répondre jouer. Il y a 5 secondes pour choisir](/img/diagrams/projet-tamagotchi.svg)](pathname:///img/diagrams/projet-tamagotchi.svg)
@@ -32,7 +34,7 @@ De haut en bas : la charge de la batterie, le besoin, la créature et le menu. L
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/bq27441/tamagotchi/main.py
+```python file=.external/micropython-steami-sample/examples/bq27441/tamagotchi/main.py simuler consigne="Quand la créature réclame, choisir jouer ou manger avec le haut et le bas de la croix, puis valider avec gauche."
 
 ```
 

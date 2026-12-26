@@ -12,11 +12,13 @@ Le **thérémine** se joue sans le toucher : la position des mains dans l'air ch
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 30 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le thérémine dans la page.
+
 ## Le programme
 
 La main devant la carte, entre 5 et 50 cm, fait sonner le buzzer. Plus elle s'éloigne, plus la note est aiguë. L'écran montre la distance.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i08-theremine-ecran/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i08-theremine-ecran/main.py simuler consigne="Activer le son, puis bouger le curseur Distance entre 50 et 500 mm : la note change."
 
 ```
 

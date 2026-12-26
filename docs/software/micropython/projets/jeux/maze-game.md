@@ -12,6 +12,8 @@ Traverser un labyrinthe en penchant la carte. Il change à chaque partie.
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le labyrinthe dans la page.
+
 ## Jouer
 
 [![Pencher la carte à droite fait avancer le joueur d'une case vers la droite, si aucun mur ne bloque. Entre le départ et l'arrivée, il existe un seul chemin sans détour](/img/diagrams/projet-labyrinthe.svg)](pathname:///img/diagrams/projet-labyrinthe.svg)
@@ -29,7 +31,7 @@ Les murs en gris clair, le joueur en blanc, l'arrivée en gris. En haut, `P:` do
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/ism330dl/maze-game/main.py
+```python file=.external/micropython-steami-sample/examples/ism330dl/maze-game/main.py simuler consigne="Amener le disque blanc jusqu'au disque gris avec les deux inclinaisons."
 
 ```
 

@@ -14,6 +14,8 @@ Mesurer le bruit autour de soi : dans la classe, dans la cour, pendant une récr
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le sonomètre dans la page.
+
 ## Essayer
 
 [![La jauge va de 30 à 100 dB. Elle est verte jusqu'à 60 dB, jaune de 60 à 80 dB et rouge au-delà](/img/diagrams/projet-sonometre.svg)](pathname:///img/diagrams/projet-sonometre.svg)
@@ -42,7 +44,7 @@ Au centre, le niveau du bruit en décibels (dB). Tout autour, une jauge verte, j
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/activites/sound-meter/main.py
+```python file=.external/micropython-steami-sample/examples/activites/sound-meter/main.py simuler consigne="Bouger le curseur Bruit : la jauge le suit et change de couleur."
 
 ```
 

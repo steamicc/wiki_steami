@@ -12,6 +12,8 @@ description: "« Dans l'antre du roi de la montagne », de plus en plus vite et 
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, joue le morceau dans la page.
+
 ## Écouter
 
 [![Hauteur des notes au fil du temps, sur 43 secondes : le même dessin revient trois fois, de plus en plus haut et de plus en plus resserré](/img/diagrams/roi-de-la-montagne.svg)](pathname:///img/diagrams/roi-de-la-montagne.svg)
@@ -22,7 +24,7 @@ description: "« Dans l'antre du roi de la montagne », de plus en plus vite et 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/io/roi-de-la-montagne/main.py
+```python file=.external/micropython-steami-sample/examples/io/roi-de-la-montagne/main.py simuler consigne="Activer le son pour entendre le morceau, de plus en plus vite et de plus en plus aigu."
 
 ```
 

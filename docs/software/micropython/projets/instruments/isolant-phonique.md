@@ -12,6 +12,8 @@ Mousse, carton, tissu : quel matériau choisir pour ne plus entendre un bruit ? 
 
 **Matériel** : la carte, une source de bruit régulier (une petite enceinte ou un téléphone qui joue un bruit continu) et des matériaux à comparer.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance l'expérience dans la page.
+
 ## Faire l'expérience
 
 [![Étape 1, bouton A : l'enceinte est seule et la carte mesure 80 dB, la référence. Étape 2, bouton B : l'enceinte est enveloppée dans un matériau, à la même distance, et la carte ne mesure plus que 74 dB. Le matériau a retiré 80 − 74 = 6 dB : c'est la hauteur de la barre](/img/diagrams/isolant-phonique.svg)](pathname:///img/diagrams/isolant-phonique.svg)
@@ -56,7 +58,7 @@ Tracer ensuite le graphique : le nombre de couches sur l'axe horizontal, l'atté
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/isolant-phonique/main.py
+```python file=.external/micropython-steami-sample/examples/projets/isolant-phonique/main.py simuler consigne="Mettre Bruit à 80 dB et appuyer sur A. Trois secondes après, le baisser à 70 dB et appuyer sur B."
 
 ```
 

@@ -12,11 +12,13 @@ Le **code Morse** transmet un message avec deux signaux seulement, un court et u
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 30 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance l'émetteur dans la page.
+
 ## Le programme
 
 Le bouton A joue un point, le bouton B un trait. La console écrit `.` ou `-` à chaque signal.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i06-code-morse/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i06-code-morse/main.py simuler consigne="Activer le son. A joue un point, B un tiret. Pour SOS : trois A, trois B, trois A."
 
 ```
 
