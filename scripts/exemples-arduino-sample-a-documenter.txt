@@ -46,3 +46,5 @@ exao/arrosage
 exao/inverse-carre
 exao/agitation-nuit
 exao/chambre-nuit
+exao/assechement-sol
+exao/station-meteo
