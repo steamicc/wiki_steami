@@ -106,7 +106,7 @@ Chaque fois, parier sur le résultat avant de cliquer.
 <details>
 <summary>Réponse</summary>
 
-Un seul. « Personne ne répond à l'adresse 0x42 » : après **0x42 É** vient ✗, puis l'arrêt. La carte n'envoie même pas le numéro du tiroir. MicroPython signale ce silence par `OSError: [Errno 19] ENODEV`.
+Un seul. « Personne ne répond à l'adresse 0x42 » : après **0x42 É** vient ✗, puis l'arrêt. La carte n'envoie même pas le numéro du tiroir. MicroPython signale ce silence par `OSError: [Errno 19] ENODEV`. Sur une vraie carte, la liste affiche **× 2** : l'appel est tenté une seconde fois, sans plus de succès.
 
 [![L'appel de l'adresse 0x42 : une seule case d'octet, 0x42 É, marquée d'une croix, puis l'arrêt ; sur le schéma, la ligne SDA est à 1 au neuvième coup d'horloge, et l'éditeur écrit « Accusé à 1 : personne n'a confirmé la réception »](/img/software/steami-python/analyseur-i2c-absent.webp)](pathname:///img/software/steami-python/analyseur-i2c-absent.webp)
 
@@ -117,7 +117,9 @@ Un seul. « Personne ne répond à l'adresse 0x42 » : après **0x42 É** vient 
 <details>
 <summary>Réponse</summary>
 
-Sept : 0x1E, 0x20, 0x29, 0x3B, 0x55, 0x6B et 0x76. Le [tableau des adresses](../../../explorer/broches/i2c/index.md#bus-interne-i2c1) dit qui se cache derrière chacune. Sur une vraie carte, 0x55, la jauge, ne répond que si une batterie est branchée.
+Sept : 0x1E, 0x20, 0x29, 0x3B, 0x55, 0x6B et 0x76. Le [tableau des adresses](../../../explorer/broches/i2c/index.md#bus-interne-i2c1) dit qui se cache derrière chacune.
+
+Sur une vraie carte, le compte peut tomber à cinq, et ce n'est pas une panne. 0x55, la jauge, ne répond que si une batterie est branchée. 0x20, la puce qui lit la croix directionnelle, dort au démarrage : une broche la tient à l'arrêt tant que le programme ne l'a pas réveillée.
 
 </details>
 

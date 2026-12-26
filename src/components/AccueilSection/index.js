@@ -1,6 +1,7 @@
 // Composants de l'accueil d'une section du wiki, utilisés par
 // docs/software/blocs/index.md :
 //   <AccueilCartes cartes={[{ titre, texte, image, alt, lien }]} />
+//     (option illustree : images 16:9 qui remplissent tout le cadre)
 //   <AccueilEtapes etapes={[{ titre, texte, lien }]} />
 //   <AccueilGalerie photos={[{ titre, sousTitre, image, alt, lien }]} />
 // Les titres de section restent en Markdown dans la page (sommaire, ancres).
@@ -22,7 +23,7 @@ function Image({ src, alt, className }) {
   return <img src={useBaseUrl(src)} alt={alt} className={className} loading="lazy" />;
 }
 
-export function AccueilCartes({ cartes }) {
+export function AccueilCartes({ cartes, illustree = false }) {
   verifierEntrees('cartes', cartes, CHAMPS_CARTE);
   return (
     <div className={styles.cartes}>
@@ -36,7 +37,7 @@ export function AccueilCartes({ cartes }) {
             <span className={styles.titre}>{carte.titre}</span>
             <span className={styles.texte}>{carte.texte}</span>
           </div>
-          <div className={styles.cadreImage}>
+          <div className={illustree ? styles.cadreIllustre : styles.cadreImage}>
             <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
           </div>
         </Link>

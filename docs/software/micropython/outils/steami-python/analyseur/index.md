@@ -5,14 +5,68 @@ description: "Voir ce que la carte STeaMi et ses capteurs se disent pendant une 
 ---
 
 import TOCInline from '@theme/TOCInline';
+import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore naboutit Qwiic saffiche -->
+export const vues = [
+{
+titre: 'Le bus I²C',
+texte: 'Deux fils pour presque tous les capteurs. La carte appelle : pourquoi un seul répond-il ?',
+image: '/img/software/steami-python/analyseur-vignette-i2c.webp',
+alt: "Quatre puces dessinées, debout sur les deux mêmes fils : l'une répond, les trois autres se taisent",
+lien: '/docs/software/micropython/outils/steami-python/analyseur/i2c',
+},
+{
+titre: 'La voie série',
+texte: "Le texte d'un print() part vers l'ordinateur, lettre par lettre, sans fil d'horloge.",
+image: '/img/software/steami-python/analyseur-vignette-serie.webp',
+alt: 'Une puce envoie à un ordinateur une file de dix petits blocs, sur un seul fil',
+lien: '/docs/software/micropython/outils/steami-python/analyseur/serie',
+},
+{
+titre: 'Le fil Jacdac',
+texte: 'Un seul fil pour tous les modules. Chacun se présente, puis parle à son tour.',
+image: '/img/software/steami-python/analyseur-vignette-jacdac.webp',
+alt: 'Quatre modules différents sur un même fil : un seul parle dans un talkie-walkie, les autres écoutent',
+lien: '/docs/software/micropython/outils/steami-python/analyseur/jacdac',
+},
+{
+titre: 'Le bus SPI',
+texte: "Impossible d'envoyer un octet sans en recevoir un. À voir sur les broches P13 à P16.",
+image: '/img/software/steami-python/analyseur-vignette-spi.webp',
+alt: "Deux puces se font face et font tourner un anneau de perles : ce qui part de l'une arrive chez l'autre, dans les deux sens à la fois",
+lien: '/docs/software/micropython/outils/steami-python/analyseur/spi',
+},
+{
+titre: 'Les broches',
+texte: 'Zéro ou un, au fil du temps : à quoi ressemble un appui sur un bouton ? Sous-onglet Réglage libre.',
+image: '/img/software/steami-python/analyseur-vignette-broches.webp',
+alt: 'Une puce appuie sur un bouton, une autre regarde à la loupe la ligne qui descend',
+lien: '/docs/software/micropython/outils/steami-python/analyseur/broches',
+},
+{
+titre: 'Pas à pas',
+texte: 'Arrêter le programme à chaque ligne et regarder ce qui vient de changer, dans le simulateur.',
+image: '/img/software/steami-python/analyseur-vignette-pas-a-pas.webp',
+alt: "Une puce arrêtée sur une ligne de code, qu'elle regarde à la loupe",
+lien: '/docs/software/micropython/outils/steami-python/analyseur/pas-a-pas',
+},
+];
+
+<!-- cspell:ignore illustree naboutit Qwiic saffiche -->
 
 # L'analyseur logique
 
 Un programme écrit `t.read()`, et 21,5 °C arrive. D'où vient ce nombre ? Pas du microcontrôleur, qui exécute le programme : la température est mesurée par une autre puce, posée ailleurs sur la carte. Le microcontrôleur lui a donc posé une question, et cette puce a répondu.
 
 La réponse passe en moins d'une milliseconde, sur deux pistes de cuivre, et rien ne se voit. L'onglet **Analyseur logique**, sous le code, montre cette conversation : d'abord en français, puis bit par bit. Aucune carte n'est nécessaire pour commencer : le simulateur suffit.
+
+![Deux puces dessinées se parlent par un fil ; une grande loupe posée sur le fil montre huit perles, pleines ou vides, et une troisième puce les regarde avec curiosité](/img/software/steami-python/analyseur-banniere.webp)
+
+## Que veut-on observer ?
+
+Première visite ? Commencer par [lire une température](#première-observation--lire-une-température), puis revenir choisir ici.
+
+<AccueilCartes cartes={vues} illustree />
 
 Sur cette page :
 
@@ -84,13 +138,6 @@ Un **bus** est un ensemble de fils, avec une règle du jeu pour s'en servir. Pou
 Quand plusieurs appareils partagent les mêmes fils, il faut dire à qui l'on parle. L'I²C appelle chaque puce par son **adresse**, Jacdac reconnaît chaque module à son **identifiant**, et le SPI tire un fil de plus vers chaque module. La voie série n'a pas ce souci : il n'y a qu'un appareil en face.
 
 Dernière différence : l'**accusé de réception**, un signe du destinataire qui veut dire « bien reçu ». Sans lui, celui qui parle ne sait pas s'il a été entendu. L'I²C en prévoit un pour chaque octet, Jacdac seulement s'il est demandé. La voie série et le SPI n'en ont pas.
-
-## Quel sous-onglet choisir
-
-Les quatre premiers sous-onglets portent le nom d'un bus. Ils marchent dans le simulateur comme sur la carte. **SPI** montre les broches P13 à P16, pas l'écran.
-
-- [**Réglage libre**](./broches.md) ne cherche pas d'octets : il montre si une broche est à 0 ou à 1, au fil du temps. Dans le simulateur, il observe les boutons A et B ; sur la carte, d'autres broches aussi.
-- [**Pas à pas**](./pas-a-pas.md), un bouton du sous-onglet **I²C**, arrête le programme à chaque ligne, dans le simulateur seulement.
 
 ## Sur la carte
 
