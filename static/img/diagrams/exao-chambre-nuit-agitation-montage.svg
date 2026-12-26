@@ -2,7 +2,7 @@
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">La seconde carte, au poignet</title>
-  <desc id="desc">Un avant-bras posé sur le drap, vu de côté. Un : la carte et sa batterie sont dans un boîtier rigide et fermé. Deux : un bracelet, qui s'ouvre si l'on tire dessus, tient le boîtier au poignet. Trois : l'écran et la LED sont cachés sous le couvercle ou sous une manche fine. Quatre : aucun câble la nuit, la batterie est chargée le jour, bracelet retiré.</desc>
+  <desc id="desc">Un avant-bras posé sur le drap, vu de côté. Un : la carte et sa batterie sont dans un boîtier rigide et fermé. Deux : un bracelet, qui s'ouvre si l'on tire dessus, tient le boîtier au poignet. Trois : la nuit, l'écran et la LED sont cachés sous un cache ou sous une manche fine. Quatre : aucun câble la nuit, la batterie est chargée le jour, bracelet retiré.</desc>
   <defs>
     <style>
       .fond   { fill: #ffffff; stroke: #d0d7de; }
@@ -59,8 +59,8 @@
   <text class="detail" x="614" y="163" text-anchor="start">si l'on tire dessus ; ajusté, sans serrer</text>
   <circle cx="592.0" cy="204.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
   <text x="592" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
-  <text class="nom" x="614" y="204" text-anchor="start">L'écran et la LED cachés</text>
-  <text class="detail" x="614" y="223" text-anchor="start">sous le couvercle ou une manche fine</text>
+  <text class="nom" x="614" y="204" text-anchor="start">La nuit, écran et LED cachés</text>
+  <text class="detail" x="614" y="223" text-anchor="start">sous un cache ou une manche fine</text>
   <circle cx="592.0" cy="264.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
   <text x="592" y="269" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
   <text class="nom" x="614" y="264" text-anchor="start">Aucun câble la nuit</text>

@@ -24,6 +24,7 @@ La carte peut jouer ce rôle de témoin. Posée sur un meuble, elle suit la lumi
 - **Disciplines** : SVT, physique-chimie (signaux sonores, température), mathématiques (moyenne, médiane, graphiques).
 - **Durée** : une séance de 1 h pour prévoir et jouer une fausse nuit ; une vraie nuit de relevé ; une séance de 1 h pour l'exploiter.
 - **Matériel** : une carte STeaMi, le module Light Sensor (capteur de lumière) du kit Jacdac A de KittenBot et son câble, un chargeur USB et son câble, un carton rigide, un thermomètre, du papier, une lampe de poche, un tableur. Un seul montage suffit pour la classe.
+- **En option** : une seconde carte, pour compter [les mouvements du bras](#agitation).
 
 :::
 
@@ -57,7 +58,9 @@ Une chambre est un lieu privé. Avant de parler de capteurs, expliquer ce qui se
 >
 > J'autorise / je n'autorise pas le relevé dans la chambre de mon enfant.
 >
-> Facultatif. Une seconde carte, dans un boîtier fermé avec sa batterie, sera portée au poignet et comptera les mouvements du bras : oui / non.
+> Facultatif, à accepter à part. Une seconde carte sera portée au poignet pendant la nuit, et comptera les mouvements du bras. Elle fonctionne sur une petite batterie, sans câble, dans un boîtier fermé. Son bracelet s'ouvre si l'on tire dessus, et peut être retiré à tout moment. Elle ne mesure ni le sommeil ni la santé. Ses nombres seront lus, puis effacés, comme les autres.
+>
+> J'autorise / je n'autorise pas le port de ce bracelet.
 >
 > Date et signature :
 
@@ -167,7 +170,7 @@ L'humidité est recalculée avec ce réglage : elle en profite aussi.
 
 :::danger Rien d'électrique dans le lit
 
-La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison. Seule exception, facultative : le [bracelet fermé](#agitation), sans aucun câble.
+La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison. Une seule exception, facultative : le [bracelet](#agitation), avec ses propres règles, dans un boîtier fermé et sans aucun câble.
 
 :::
 
@@ -342,70 +345,95 @@ La lumière y est en lux. Le Light Sensor, lui, donne un pourcentage : les deux 
 
 ## Prolongement : et le dormeur, bouge-t-il ? {#agitation}
 
-On se retourne plusieurs fois par nuit, le plus souvent sans s'en souvenir. Les montres qui « mesurent le sommeil » partent de là : elles comptent les mouvements du poignet. Cette partie fait la même chose, à découvert : on voit ce qui est compté, et ce qui ne l'est pas.
+Qui sait, au matin, combien de fois il s'est retourné ? Une carte portée au poignet peut compter les mouvements du bras. Ici, tout se fait à découvert : on voit ce qui est compté, et ce qui ne l'est pas.
 
-Elle est **facultative** et demande une **seconde carte**, sans module, portée au poignet dans un boîtier fermé. Elle touche de plus près à l'intimité que la première : refaire le point sur [les règles du début](#avant-tout), et obtenir une autorisation qui parle aussi de ce bracelet.
+Cette partie est **facultative**. Elle demande une **seconde carte**, sans module, avec une batterie, un boîtier fermé et un bracelet. Elle touche de plus près à l'intimité que la première : refaire le point sur [les règles du début](#avant-tout), et obtenir une autorisation qui parle aussi de ce bracelet. Le programme n'envoie rien par radio : les nombres restent dans la carte jusqu'à ce que quelqu'un copie le fichier.
 
-[![Un avant-bras posé sur le drap. La carte et sa batterie sont dans un boîtier rigide et fermé, tenu au poignet par un bracelet qui s'ouvre si l'on tire dessus. L'écran et la LED sont cachés sous le couvercle ou une manche fine. Aucun câble la nuit : la batterie est chargée le jour, bracelet retiré](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
+:::info Pas encore essayé au poignet
+
+Le [boîtier à imprimer](https://github.com/steamicc/steami-3d-prints/issues/7) est en préparation. La chaleur du boîtier fermé, la durée de la batterie et le bon seuil restent à mesurer. En attendant, s'en tenir à [l'essai en classe](#bracelet-en-classe), carte tenue dans la main.
+
+:::
+
+[![Un avant-bras posé sur le drap. La carte et sa batterie sont dans un boîtier rigide et fermé, tenu au poignet par un bracelet qui s'ouvre si l'on tire dessus. La nuit, l'écran et la LED sont cachés sous un cache ou une manche fine. Aucun câble la nuit : la batterie est chargée le jour, bracelet retiré](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
 
 {/*
-À COMPLÉTER : modèle 3D du boîtier-bracelet, photo du bracelet porté, autonomie mesurée sur batterie
+À COMPLÉTER : modèle 3D du boîtier-bracelet, photo du bracelet porté, chaleur du boîtier fermé sous une couverture, autonomie mesurée sur batterie. Retirer ensuite l'encadré « Pas encore essayé au poignet ».
 */}
 
 :::danger Une batterie au poignet
 
-- **Boîtier rigide et fermé obligatoire** : jamais de carte nue ni de batterie qui dépasse. Écarter une batterie gonflée, abîmée ou chaude.
-- **Aucun câble la nuit.** Charger la batterie dans la journée, bracelet retiré, puis débrancher.
+- **Boîtier rigide et fermé obligatoire** : jamais de carte nue ni de batterie qui dépasse. Les boutons **A** et **B** restent accessibles.
+- **Un adulte vérifie** le boîtier, le bracelet et la batterie avant chaque nuit. Écarter une batterie gonflée, abîmée, mouillée ou chaude.
+- **Aucun câble la nuit.** Charger la batterie dans la journée, bracelet retiré, sous surveillance, puis débrancher.
 - Le bracelet doit **s'ouvrir si l'on tire dessus**, et ne pas serrer.
-- Le porter d'abord une heure ou deux, éveillé. Le retirer s'il chauffe, s'il gêne ou s'il marque la peau.
+- Le porter d'abord une heure ou deux, éveillé, et toucher le boîtier de temps en temps.
+- **Le retirer s'il chauffe, s'il gêne ou s'il marque la peau**, même en pleine nuit. Le poser alors hors du lit, sur un support stable, sans rien dessus.
 
 :::
 
-### D'abord en classe, éveillé
+### D'abord en classe, éveillé {#bracelet-en-classe}
 
-Dix minutes suffisent pour comprendre, sans dormir et sans rien demander à la maison.
+Dix minutes suffisent pour comprendre, sans dormir et sans rien demander à la maison. Sans boîtier, tenir la carte par les bords, sans batterie, reliée à son câble USB, avec assez de mou pour bouger. Envoyer d'abord [le programme](#bracelet-programme). Ne pas appuyer sur **A** : avec un fichier vide, rien ne s'enregistre.
 
-1. Un élève met le bracelet et pose le bras sur la table. Un autre lit l'écran.
+1. Un élève pose le bras sur la table. Un autre lit l'écran : le grand nombre est le plus grand écart de la dernière seconde. Le titre passe de « Repos » à « Mouvement » quand cet écart dépasse le seuil.
 2. **Prévoir** : quels gestes la carte verra-t-elle ? Lever le bras, tourner lentement le poignet, taper du pied, éternuer ?
 3. Les essayer un par un, et noter le plus grand écart affiché.
-4. Comparer aux prévisions. Tourner lentement le poignet se voit mal, et le pied ne compte pas : la carte ne connaît que ce bras.
+4. Comparer aux prévisions. Tourner lentement le poignet se voit mal. Un geste du pied ne compte que s'il secoue aussi ce bras : la carte ne connaît que lui.
 
 ### Compter un mouvement
 
-Immobile, la carte mesure environ 1 g : c'est l'effet de la pesanteur. Quand le bras bouge, la valeur s'écarte de ce repos. Au-delà d'un **seuil**, le programme compte un mouvement.
+Dans la carte, un accéléromètre mesure l'accélération, en **g**. Ce g n'est pas un gramme : c'est l'accélération due à la pesanteur. Immobile, la carte mesure donc environ 1 g. Quand le bras bouge, la valeur s'écarte de ce repos. Au-delà d'un **seuil**, le programme compte un mouvement.
 
 [![Dessin de l'écart au repos pendant 60 secondes, avec un seuil de 0,05 g. Deux secousses rapprochées comptent pour un mouvement, une troisième, plus tard, pour un deuxième. Une secousse plus petite que le seuil n'est pas comptée](/img/diagrams/exao-chambre-nuit-agitation-seuil.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-seuil.svg)
 
 _Dessin de principe._
 
-Se retourner donne plusieurs secousses de suite. Séparées de moins de 2 secondes, elles ne comptent que pour un seul mouvement. Une agitation sans arrêt donne donc 1 par minute, et non 30 : un petit nombre ne signifie pas toujours une minute calme. L'autre colonne du fichier, `max_g`, le plus grand écart de la minute, aide à faire la différence.
+Se retourner peut donner plusieurs secousses de suite. Séparées de moins de 2 secondes, elles ne comptent que pour un seul mouvement. Une agitation sans arrêt donne donc 1 par minute, et non 30 : un petit nombre ne signifie pas toujours une minute calme. L'autre colonne du fichier, `max_g`, le plus grand écart de la minute, aide à faire la différence. À l'inverse, un mouvement à cheval sur deux minutes est compté dans les deux.
+
+### Envoyer le programme {#bracelet-programme}
 
 ```python file=.external/micropython-steami-sample/examples/exao/agitation-nuit/main.py norun
 
 ```
 
-L'envoyer comme le premier, depuis [STeaMi Python](https://python.steami.cc/?exemple=exao/agitation-nuit). La bibliothèque `jacdac` n'est pas utile ici.
+L'envoyer comme le premier, depuis [STeaMi Python](https://python.steami.cc/?exemple=exao/agitation-nuit). La bibliothèque `jacdac` n'est pas utile ici, et `PERIODE_S` reste à 60.
 
 ### Trouver le bon seuil
 
 Le seuil de départ, `SEUIL_G = 0.05`, est provisoire : il dépend du bracelet et de la façon de le serrer. Avant l'appui sur **A**, l'écran montre en direct le plus grand écart de la dernière seconde. Lire ces écarts ne demande pas d'ordinateur ; changer le seuil, si.
 
-1. Mettre le bracelet, poser le bras et attendre une minute.
+1. Mettre le bracelet, poser le bras et attendre deux minutes sans bouger.
 2. Sans bouger, faire noter le plus grand écart affiché par une autre personne.
-3. Tourner le poignet, attendre 30 secondes sans bouger, et noter encore. Essayer trois ou quatre positions.
+3. Tourner le poignet, attendre deux minutes sans bouger, et noter encore. Essayer trois ou quatre positions.
 4. S'allonger sur un tapis, se retourner plusieurs fois, et noter les écarts.
-5. Choisir un seuil entre les deux, au moins deux fois plus grand que l'écart au repos.
+5. Choisir un seuil entre les deux, au moins deux fois plus grand que l'écart au repos. Si les écarts se mélangent, le boîtier ballotte peut-être : ajuster le bracelet, sans serrer, et recommencer.
 6. L'écrire en haut du programme, l'envoyer de nouveau, et **le garder** pour toutes les nuits à comparer.
 
-Pourquoi attendre 30 secondes ? Selon sa position, une carte immobile ne mesure pas exactement 1 g. Le programme recalcule sans cesse sa valeur au repos, et il lui faut ce temps pour s'habituer à une nouvelle position.
+Pourquoi attendre deux minutes ? Selon sa position, une carte immobile ne mesure pas exactement 1 g. Le programme recalcule sans cesse sa valeur au repos, à partir de ses 1 000 dernières lectures environ. D'après le calcul, au bout de 30 secondes, il reste encore un tiers de l'erreur, à peu près ; au bout de deux minutes, presque rien.
+
+Posée sur une table, une carte d'essai a montré un écart de 0,002 à 0,003 g au repos. Au poignet, rien n'est encore mesuré.
 
 {/*
 À COMPLÉTER : écarts relevés au poignet, au repos et en se retournant, et seuil retenu
 */}
 
-### Rapprocher les deux relevés
+### La nuit, avec le bracelet
 
-Appuyer sur **A** sur les deux cartes au même moment : leurs `temps_s` se correspondent alors. Au matin, un appui sur **B** rallume l'écran de cette carte : il donne le total des mouvements et la durée. **A** la met ensuite en pause. Retirer alors le bracelet, et seulement après brancher la carte à l'ordinateur.
+**Dans la journée**, charger la batterie, puis vider le fichier avec **B** et **Reset**, comme pour la première carte. Débrancher le câble, vérifier que l'écran affiche « A : démarrer », puis fermer le boîtier.
+
+Une nuit entière demande une batterie assez grande. Une V1c seule consomme [75 mA environ](https://github.com/steamicc/micropython-steami-editor/pull/387). Dix heures demandent donc au moins 750 mAh, sans compter les pertes. Ce calcul n'a pas encore été vérifié par un essai.
+
+**Le soir**, mettre le bracelet et appuyer sur **A** sur les deux cartes au même moment : leurs `temps_s` se correspondent alors. Au bout de 30 secondes, la page devient noire. Il reste une lueur, et une LED bleue à chaque écriture : les couvrir d'un cache ou d'une manche fine.
+
+**Au matin** :
+
+1. Appuyer sur **B** : l'écran donne le total des mouvements et la durée.
+2. Appuyer sur **A** pour mettre en pause, et attendre qu'il n'y ait plus de ligne « en attente ».
+3. Retirer le bracelet, ouvrir le boîtier et débrancher la batterie. Sans cela, l'ordinateur ne verrait pas les nouvelles lignes.
+4. Brancher le câble USB, puis suivre les mêmes étapes [que pour la chambre](#releve) : **A** pendant le décompte, copier le fichier, puis l'effacer.
+
+### Rapprocher les deux relevés
 
 Le fichier `AGITE.CSV` compte une ligne par minute : `temps_s;reprise;mouvements;max_g`. Des centaines de points, presque tous à 0, 1 ou 2, se lisent mal. Un total par **quart d'heure** donne une courbe plus claire.
 
@@ -415,9 +443,9 @@ Le fichier `AGITE.CSV` compte une ligne par minute : `temps_s;reprise;mouvements
 2. En `F17`, écrire `=SOMME(C3:C17)` : le total des 15 premières minutes.
 3. Sélectionner **le bloc `F3:F17`**, soit 14 cases vides et la formule, et le recopier vers le bas jusqu'à la fin du relevé. Un total apparaît toutes les 15 lignes : le suivant est en `F32`.
 4. Calculer l'heure en colonne H, [comme pour la chambre](#heures), puis tracer F en fonction de H. L'heure d'un total est celle de la fin du quart d'heure.
-5. Placer cette courbe sous celles de la chambre. Écarter le premier total : ces minutes sont celles du coucher.
+5. Placer cette courbe sous celles de la chambre. Écarter le premier total : ces minutes sont celles du coucher. Écarter aussi un quart d'heure où des cases `mouvements` sont vides : la somme les compterait comme des zéros.
 
-Le bras bouge-t-il parfois juste après un bruit ? Et souvent sans aucun bruit ? Compter les deux cas avant de conclure. Une coïncidence attire l'œil bien plus que dix pics sans suite.
+Le bras bouge-t-il parfois juste après un bruit ? Un quart d'heure est trop long pour le dire : revenir aux lignes d'une minute. Bouge-t-il aussi sans aucun bruit ? Compter les deux cas avant de conclure. Une coïncidence attire l'œil bien plus que dix pics sans suite.
 
 Trois précautions :
 
@@ -425,7 +453,7 @@ Trois précautions :
 - Seul ce bras est suivi : les jambes et l'autre bras peuvent bouger sans être comptés.
 - Un geste lent se voit mal, et rien n'est mesuré pendant l'écriture d'une ligne, jusqu'à 1 seconde par minute.
 
-Une montre connectée a les mêmes limites. Quand elle affiche « sommeil profond », que mesure-t-elle vraiment, et que devine-t-elle ?
+Certaines montres affichent « sommeil profond ». Que mesurent-elles vraiment, et que devinent-elles ? Chercher la réponse dans la notice de l'une d'elles, et noter ce qu'elle n'explique pas.
 
 ## Si ça ne marche pas
 
@@ -446,6 +474,8 @@ Une montre connectée a les mêmes limites. Quand elle affiche « sommeil profon
 **Après une coupure de courant**, le relevé reprend, mais la durée de la coupure n'est pas comptée : les heures calculées sont en retard à partir de là. Écarter aussi les cinq premières lignes de la reprise, le temps que la carte se réchauffe.
 
 Une coupure peut aussi réveiller quelqu'un : quand le courant revient, l'écran s'éclaire une à deux minutes, puis redevient noir. S'il reste allumé, le relevé n'a pas repris. Débrancher alors la carte et se rendormir : les lignes déjà écrites sont gardées.
+
+**Sur la carte du bracelet**, « Capteur muet » désigne l'accéléromètre. Retirer le bracelet, puis débrancher la batterie et la rebrancher. Si la carte s'est éteinte dans la nuit, les lignes déjà écrites sont gardées. En la rechargeant, appuyer sur **A** pendant « Reprise » : sinon, le relevé continue sur la table.
 
 ## Jusqu'où croire la mesure
 
