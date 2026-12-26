@@ -11,11 +11,9 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Auto-test du buzzer
 
-La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `tone()` et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 2 % près de celle jouée. Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit transducteur électromagnétique qui résonne vers 3 kHz : pour un son plus grave, une harmonique sort plus fort que le son lui-même (1000 Hz s'entend à 3000 Hz). Quand la fréquence mesurée est un multiple de celle jouée, le croquis dit quelle harmonique il a entendue. Le test tourne une fois ; le bouton RESET le relance.
+La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `tone()` et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 2 % près de celle jouée. Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit transducteur électromagnétique qui résonne vers 3 kHz : pour un son plus grave, une harmonique sort plus fort que le son lui-même (1000 Hz s'entend à 3000 Hz). Quand la fréquence mesurée est un multiple de celle jouée, le croquis dit quelle harmonique il a entendue. Le test tourne une fois.
 
 **Matériel** : une carte, V1a, V1b ou V1c.
-
-**Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. Le moniteur série donne, pour chaque son, la fréquence mesurée, le niveau et le verdict (« ÉCHEC (trop faible) » quand le microphone n'entend rien d'assez fort).
 
 Écart avec le programme MicroPython : la tolérance est de 2 % au lieu de 1 %. Avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne de 16 MHz, précis à environ 1 %, et non du quartz de la carte.
 
@@ -36,3 +34,12 @@ La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `
 ```
 
 <EssayerExemple id="activites/buzzer-self-test" source="sample" />
+
+## Essayer
+
+[![Le buzzer joue 2000 Hz ; le microphone entend 2000 Hz ou presque : OK ; il entend 4000 Hz : ÉCHEC, harmonique x2 ; il entend moins de 50 dB SPL : ÉCHEC, trop faible](/img/diagrams/son-auto-test.svg)](pathname:///img/diagrams/son-auto-test.svg)
+
+1. Faire silence, puis lancer le croquis : le moniteur série écrit le niveau de fond de la pièce, en dB SPL, une estimation sans étalonnage.
+2. Écouter les trois bips, de plus en plus aigus. L'écran montre la fréquence jouée, et le moniteur série écrit une ligne par son : la fréquence entendue, le niveau et le verdict.
+3. Lire le bilan sur l'écran : OK en vert ou ÉCHEC en rouge, avec le nombre de sons reconnus sur 3.
+4. Appuyer sur RESET pour refaire le test, cette fois en faisant du bruit près de la carte : un bruit fort peut fausser une mesure et faire échouer un son.

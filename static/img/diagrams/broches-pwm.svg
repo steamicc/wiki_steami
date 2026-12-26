@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 268" width="800" height="268"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus longtemps à 3,3 V, plus de lumière</title>
+  <desc id="desc">Montage : la broche P10 est reliée à la patte longue d'une LED ; la patte courte est reliée à une résistance de 220 ohms, puis à GND. À droite, le signal carré de P10 : à 3,3 V pendant 25 % du temps, la LED est faible ; pendant 50 % du temps, elle est plus forte ; pendant 75 % du temps, elle est encore plus forte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="267" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus longtemps à 3,3 V, plus de lumière</text>
+  <rect x="24" y="72" width="130" height="170" rx="12" fill="#202124" stroke="none" stroke-width="1.5"/>
+  <text x="76.0" y="147.0" text-anchor="middle" font-size="19" font-weight="700" fill="#ffbf23">STeaMi</text>
+  <text x="76.0" y="167.0" text-anchor="middle" font-size="13" fill="#ffffff">connecteur</text>
+  <text x="76.0" y="183.0" text-anchor="middle" font-size="13" fill="#ffffff">edge</text>
+  <polyline points="176.0,112.0 224.0,112.0" fill="none" stroke="#d93025" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="254.0,112.0 294.0,112.0" fill="none" stroke="#3c4043" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="364.0,112.0 389.0,112.0 389.0,202.0 176.0,202.0" fill="none" stroke="#3c4043" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="239.0" cy="112.0" r="27" fill="#ffe2df" stroke="none" stroke-width="1.5"/>
+  <polygon points="224,96 224,128 254,112" fill="#d93025" stroke="#1b1b1d" stroke-width="2.5"/>
+  <line x1="254.0" y1="96.0" x2="254.0" y2="128.0" stroke="#1b1b1d" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="294" y="101" width="70" height="22" rx="4" fill="#ffffff" stroke="#1b1b1d" stroke-width="2.5"/>
+  <rect x="132" y="99" width="44" height="26" rx="5" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text x="154" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1d">P10</text>
+  <rect x="132" y="189" width="44" height="26" rx="5" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text x="154" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1d">GND</text>
+  <text class="detail" x="329" y="148" text-anchor="middle">220 Ω</text>
+  <text class="detail" x="239" y="156" text-anchor="middle">LED</text>
+  <text class="detail" x="212" y="81" text-anchor="middle">patte longue</text>
+  <text class="detail" x="300" y="81" text-anchor="middle">patte courte</text>
+  <line x1="424.0" y1="62.0" x2="424.0" y2="252.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <polyline points="446.0,104.0 446.0,74.0 453.5,74.0 453.5,104.0 476.0,104.0 476.0,104.0 476.0,74.0 483.5,74.0 483.5,104.0 506.0,104.0 506.0,104.0 506.0,74.0 513.5,74.0 513.5,104.0 536.0,104.0 536.0,104.0 536.0,74.0 543.5,74.0 543.5,104.0 566.0,104.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="598" cy="89" r="18" fill="#d93025" fill-opacity=".3" stroke="#1b1b1d" stroke-width="1.5"/>
+  <text class="detail" x="628" y="94" text-anchor="start">à 3,3 V, 25 % du temps</text>
+  <polyline points="446.0,172.0 446.0,142.0 461.0,142.0 461.0,172.0 476.0,172.0 476.0,172.0 476.0,142.0 491.0,142.0 491.0,172.0 506.0,172.0 506.0,172.0 506.0,142.0 521.0,142.0 521.0,172.0 536.0,172.0 536.0,172.0 536.0,142.0 551.0,142.0 551.0,172.0 566.0,172.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="598" cy="157" r="18" fill="#d93025" fill-opacity=".6" stroke="#1b1b1d" stroke-width="1.5"/>
+  <text class="detail" x="628" y="162" text-anchor="start">à 3,3 V, 50 % du temps</text>
+  <polyline points="446.0,240.0 446.0,210.0 468.5,210.0 468.5,240.0 476.0,240.0 476.0,240.0 476.0,210.0 498.5,210.0 498.5,240.0 506.0,240.0 506.0,240.0 506.0,210.0 528.5,210.0 528.5,240.0 536.0,240.0 536.0,240.0 536.0,210.0 558.5,210.0 558.5,240.0 566.0,240.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="598" cy="225" r="18" fill="#d93025" fill-opacity="1" stroke="#1b1b1d" stroke-width="1.5"/>
+  <text class="detail" x="628" y="230" text-anchor="start">à 3,3 V, 75 % du temps</text>
+</svg>

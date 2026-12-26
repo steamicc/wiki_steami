@@ -10,6 +10,17 @@ description: 'Régler la fenêtre de mesure, le volume et le décalage du microp
 
 Trois réglages changent la mesure du [niveau sonore](/docs/software/arduino/explorer/son/microphone/niveau) : la durée de la fenêtre, le volume et le décalage. Sans réglage, le microphone marche déjà : la fenêtre dure 100 ms et le volume vaut 5.
 
+## Essayer
+
+[![Le même bruit mesuré de deux façons : avec une fenêtre de 20 ms, deux claquements de mains font deux pics ; avec une fenêtre de 800 ms, ils se fondent dans la moyenne](/img/diagrams/son-reglages.svg)](pathname:///img/diagrams/son-reglages.svg)
+
+Partir du croquis de la page [Le niveau sonore](/docs/software/arduino/explorer/son/microphone/niveau), qui écrit le niveau deux fois par seconde. À la fin de `setup()`, ajouter une seule de ces lignes à la fois, puis relancer :
+
+1. `microphone.setWindow(20);`, une fenêtre courte : taper plusieurs fois dans les mains. Le niveau saute d'une ligne à l'autre, et certains claquements manquent : ils tombent entre deux lectures.
+2. `microphone.setWindow(4000);`, une fenêtre longue : le niveau ne change que toutes les 4 secondes. Un claquement le fait monter bien moins haut.
+3. `microphone.setOffset(10);` : tous les niveaux affichés montent de 10 dB, sans que le bruit change.
+4. `microphone.setVolume(0);` : le microphone est muet. L'écran affiche `--` et le moniteur série écrit `nan`.
+
 ## La fenêtre
 
 `setWindow(ms)` règle la durée de la fenêtre, de 1 à 4000 ms : une valeur hors de ces bornes est ramenée à la plus proche. `window()` la renvoie. Une longue fenêtre donne un niveau stable ; une courte fenêtre suit les bruits brefs :

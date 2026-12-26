@@ -33,6 +33,16 @@ while True:
     bleu.value(bouton_menu.value() == 0)
 ```
 
+## Essayer
+
+[![Bouton relâché : la broche, tirée vers 3,3 V, lit 1 et la LED est éteinte. Bouton appuyé : la broche est reliée à la masse, lit 0, et la LED est allumée](/img/diagrams/commandes-pilote.svg)](pathname:///img/diagrams/commandes-pilote.svg)
+
+1. Garder le bouton A enfoncé : la LED s'allume en rouge, et le reste tant que le doigt appuie.
+2. Relâcher le bouton : la LED s'éteint aussitôt.
+3. Garder A et B enfoncés ensemble : le rouge et le vert donnent du jaune. Avec MENU en plus, la LED devient blanche.
+
+## Comment ça marche
+
 `value()` lit le niveau à l'instant de l'appel, sans anti-rebond ni mémoire des appuis brefs. Les interruptions de broche (`Pin.irq()`) et leurs règles sont décrites dans [Timers et interruptions](/docs/software/micropython/explorer/avance/timers). Les flèches du D-PAD, elles, passent par l'expandeur MCP23009E : voir [Réagir au D-PAD avec des fonctions](/docs/software/micropython/explorer/led-boutons/boutons/dpad).
 
 Ne pas mélanger `Buttons` et un `Pin.irq()` sur ces trois boutons : `Buttons` prend déjà leurs lignes d'interruption (EXTI 7, 8 et 0).

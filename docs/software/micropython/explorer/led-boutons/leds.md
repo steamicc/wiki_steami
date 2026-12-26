@@ -17,7 +17,16 @@ La classe `Led` de la couche `steami` pilote la LED RGB, sur les trois releases 
 
 ```
 
-L'exemple allume chaque étape pendant 500 ms et affiche son nom dans la console : `red`, `green`, `blue`, puis les mélanges `yellow` (rouge et vert), `cyan` (vert et bleu), `magenta` (rouge et bleu) et `white` (les trois). Il fait ensuite clignoter la LED bleue trois fois avec `toggle()`, puis recommence sans fin. Ctrl+C l'arrête et éteint la LED.
+## Essayer
+
+[![La LED RGB, sous l'écran, et ses mélanges : rouge et vert donnent du jaune, vert et bleu du cyan, rouge et bleu du magenta, les trois du blanc](/img/diagrams/commandes-leds.svg)](pathname:///img/diagrams/commandes-leds.svg)
+
+1. Lancer le programme. La LED, sous l'écran, s'allume en rouge, en vert puis en bleu, 500 ms chaque fois. La console écrit `red`, `green`, `blue`. La LED est très lumineuse : ne pas la regarder de près.
+2. Suivre les mélanges sur le schéma : `yellow` (rouge et vert), `cyan` (vert et bleu), `magenta` (rouge et bleu), puis `white` (les trois).
+3. Après le blanc, la LED bleue clignote trois fois, avec `toggle()`, puis tout recommence.
+4. Arrêter le programme avec Ctrl+C : la LED s'éteint.
+
+## Comment ça marche
 
 Trois méthodes pilotent les couleurs :
 

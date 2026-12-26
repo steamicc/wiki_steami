@@ -10,6 +10,17 @@ import TOCInline from '@theme/TOCInline';
 
 <Blocs sample="io/led" alt="Programme en blocs : répéter indéfiniment, allumer la LED bleue, attendre 500 millisecondes, éteindre la LED bleue, attendre 500 millisecondes" />
 
+## Essayer
+
+[![La LED RGB, sous l'écran, et ses mélanges : rouge et vert donnent du jaune, vert et bleu du cyan, rouge et bleu du magenta, les trois du blanc](/img/diagrams/commandes-leds.svg)](pathname:///img/diagrams/commandes-leds.svg)
+
+1. Lancer le programme. La LED, sous l'écran, clignote en bleu : 500 ms allumée, 500 ms éteinte. Elle est très lumineuse : ne pas la regarder de près.
+2. Choisir le rouge dans les deux blocs de LED, puis relancer : la LED clignote en rouge.
+3. Ajouter un bloc qui allume la LED verte sous celui qui allume la rouge, et un bloc qui éteint la verte sous celui qui éteint la rouge : la LED clignote en jaune, le mélange du rouge et du vert.
+4. Pour voir les sept couleurs du schéma, lancer le programme de [Faire clignoter les LED](#led-blink) : l'écran écrit la ou les couleurs allumées.
+
+## Comment ça marche
+
 Le bloc **[LED] allumer la LED …** a les choix **allumer**, **éteindre** et **inverser**, et une couleur : rouge, vert ou bleu. **[LED] éteindre toutes les LED** éteint les trois à la fois.
 
 ## Avec les broches

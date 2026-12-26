@@ -22,6 +22,14 @@ Pour les modules Jacdac (capteurs, boutons, anneau de LED), utiliser la biblioth
 
 **Dossier** : <LienSample id="communication/jacdac" />.
 
+### Essayer
+
+[![Sur la carte, la sortie TX (PB6) et l'entrée RX (PB7) sont reliées à la même ligne, celle du connecteur Jacdac : le texte STeaMi envoyé par TX revient par RX](/img/diagrams/broches-jacdac.svg)](pathname:///img/diagrams/broches-jacdac.svg)
+
+1. Débrancher les modules Jacdac. Ne relier aucun fil au connecteur : l'une de ses broches porte du 5 V.
+2. Lancer le programme : la console écrit `Relu : b'STeaMi'`, le texte que la carte vient d'envoyer.
+3. Dans `uart.write(b'STeaMi')`, remplacer `STeaMi` par un autre mot court, sans accent, puis relancer : c'est ce mot qui revient.
+
 ## Console série (LPUART1)
 
 Le LPUART1 relie le STM32WB55 au DAPLink, qui le transmet à l'ordinateur par le port série USB. Il porte le REPL : `print()`, Thonny, `mpremote` et le bouton **Essayer sur la carte** passent par lui. Ne pas le régler avec `UART(2, …)`, `UART("UART1", …)` ou `UART("LP1", …)` : le firmware ne le protège pas, et un autre réglage coupe la liaison avec l'ordinateur jusqu'au redémarrage de la carte. Pour écrire vers l'ordinateur, utiliser `print()`. L'analyseur logique de STeaMi Python montre ce texte [lettre par lettre](../../outils/steami-python/analyseur/serie.md).

@@ -18,6 +18,16 @@ Le programme de cette page vient des exemples de la bibliothèque (voir [Aller p
 
 ```
 
+## Essayer
+
+[![Le pilote garde au plus 1024 échantillons, soit 64 ms. Avec une lecture toutes les 10 ms, aucun n'est perdu ; avec une lecture toutes les 100 ms, environ 576 sont perdus à chaque tour](/img/diagrams/son-pilote.svg)](pathname:///img/diagrams/son-pilote.svg)
+
+1. Lancer le programme : cinq fois par seconde, la console écrit le niveau, par exemple `52.4 dB SPL`. Parler près de la carte : il monte.
+2. Lancer ensuite le programme de la partie [Lire les échantillons soi-même](#lire-les-échantillons-soi-même) : il lit toutes les 10 ms environ. Chaque seconde, la console écrit environ 16 000 échantillons lus, et le nombre des perdus n'augmente pas.
+3. Dans ce programme, remplacer `sleep_ms(10)` par `sleep_ms(100)` et relancer : la mémoire du pilote est pleine avant chaque lecture. Le nombre des échantillons lus baisse, et celui des perdus augmente à chaque ligne.
+
+## Comment ça marche
+
 Le pilote garde ses propres noms : `set_level_window_ms()` pour la fenêtre, `level_db_spl()` pour le niveau en dB SPL, `level()` pour la valeur efficace, le plus fort échantillon, le niveau en dBFS et le niveau en dB SPL d'un coup, `dominant_frequency_hz()` pour la fréquence. Son `readinto(tampon)` ne bloque pas : il copie les échantillons en attente, au plus 1024. `available()` donne le nombre d'échantillons en attente, et `overruns()` celui des échantillons perdus parce que l'anneau était plein. Le <a href={`https://github.com/steamicc/micropython-steami-lib/blob/${micropython.version}/lib/im34dt05/README.md`}>README du pilote</a> décrit toute son API.
 
 La carte n'a qu'un microphone, et le module `_im34dt05` un seul flot : utiliser soit le pilote, soit la classe `Microphone`, pas les deux. Un pilote créé dans le programme, comme dans l'exemple ci-dessus, ne reçoit pas la calibration `mi`. Pour aller plus loin dans un programme qui utilise la classe, prendre plutôt le **pilote partagé** :

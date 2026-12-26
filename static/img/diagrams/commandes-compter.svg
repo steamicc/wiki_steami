@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 342" width="800" height="342"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">20 secondes pour taper le plus possible</title>
+  <desc id="desc">Trois écrans de la carte qui se suivent. Un compte à rebours, 3, 2, 1 : les tapes ne comptent pas. Puis 20 secondes pendant lesquelles chaque tape compte, avec un compte par bouton, par exemple A 5, B 2, MENU 0 et HAUT 3. À la fin, les totaux restent affichés, ici 10 tapes. Un appui sur MENU recommence au compte à rebours.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="341" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">20 secondes pour taper le plus possible</text>
+  <circle cx="130.0" cy="150.0" r="72" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="130" y="163.8" text-anchor="middle" font-size="50" font-weight="700" fill="#ffd43b">3</text>
+  <circle cx="400.0" cy="150.0" r="72" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="400" y="124.4" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">A   5</text>
+  <text x="400" y="144.4" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">B   2</text>
+  <text x="400" y="164.4" text-anchor="middle" font-size="16" font-weight="700" fill="#8c959f">MENU   0</text>
+  <text x="400" y="184.4" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">HAUT   3</text>
+  <circle cx="670.0" cy="150.0" r="72" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="670" y="131.2" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">TOTAL</text>
+  <text x="670" y="171.7" text-anchor="middle" font-size="38" font-weight="700" fill="#2fbf5b">10</text>
+  <path class="fleche" d="M214 150 H314" marker-end="url(#fl)"/>
+  <path class="fleche" d="M484 150 H584" marker-end="url(#fl)"/>
+  <text class="nom" x="130" y="250" text-anchor="middle">3, 2, 1</text>
+  <text class="detail" x="130" y="271" text-anchor="middle">les tapes ne comptent pas</text>
+  <text class="nom" x="400" y="250" text-anchor="middle">20 secondes</text>
+  <text class="detail" x="400" y="271" text-anchor="middle">chaque tape compte,</text>
+  <text class="detail" x="400" y="289" text-anchor="middle">un compte par bouton</text>
+  <text class="nom" x="670" y="250" text-anchor="middle">fin</text>
+  <text class="detail" x="670" y="271" text-anchor="middle">les totaux restent affichés</text>
+  <path class="fleche" d="M670 284 V322 H130 V284" marker-end="url(#fl)"/>
+  <text class="nom" x="400" y="315" text-anchor="middle">MENU : recommencer</text>
+</svg>

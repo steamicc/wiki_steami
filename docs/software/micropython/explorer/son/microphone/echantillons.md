@@ -18,6 +18,17 @@ Le microphone transforme le son en une suite de nombres, les échantillons, qui 
 
 **Dossier** : <LienSample id="microphone/echantillons" />.
 
+## Essayer
+
+[![Une milliseconde de son devient 16 nombres. Dans une pièce calme, ils restent près de zéro, par exemple de -120 à 150 ; avec une voix tout près, ils s'en éloignent, par exemple de -3000 à 3200](/img/diagrams/son-echantillons.svg)](pathname:///img/diagrams/son-echantillons.svg)
+
+1. Lancer le programme sans faire de bruit : la console écrit une seule ligne, par exemple `1600 échantillons, de -120 à 150`, puis le programme se termine.
+2. Dire un long « aaa » près de la carte et relancer le programme pendant ce temps : les deux nombres s'éloignent de zéro. L'un est négatif, l'autre positif.
+3. Recommencer avec un « aaa » plus doux : les deux nombres se rapprochent de zéro.
+4. Remplacer `1600` par `3200` dans la ligne `tampon = …` et relancer : la console compte `3200 échantillons`, soit 200 ms de son.
+
+## Comment ça marche
+
 `array("h", bytes(2 * n))` crée un tableau de `n` échantillons à zéro, chacun sur deux octets. Une seconde de son prend 32 000 octets.
 
 **Enregistrer en mémoire, puis écrire le fichier.** Les échantillons attendent leur lecture dans un anneau de 1024 échantillons, soit 64 ms. Pendant l'écriture d'un fichier, l'effacement d'une page de la flash peut retenir le programme Python plus longtemps : l'anneau déborde et des échantillons se perdent. Enregistrer d'abord le son dans la mémoire vive avec `readinto()`, puis écrire le fichier :

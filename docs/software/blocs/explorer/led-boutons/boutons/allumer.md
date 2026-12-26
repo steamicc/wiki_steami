@@ -12,6 +12,18 @@ Un appui allume une couleur de la LED, le suivant l'éteint : A pour la rouge, B
 
 <Blocs sample="io/leds-boutons" alt="Programme en blocs : au démarrage, essayer de répéter tant que vrai : si le bouton A a été appuyé, écrire A_BUTTON pressed et inverser la LED rouge ; si le bouton B a été appuyé, écrire B_BUTTON pressed et inverser la LED verte ; si le bouton Menu a été appuyé, écrire MENU_BUTTON pressed et inverser la LED bleue ; attendre 10 millisecondes ; dans tous les cas éteindre toutes les LED" />
 
+## Essayer
+
+[![Le bouton A commande la LED rouge, B la verte, MENU la bleue : un appui allume, le suivant éteint. A puis B : du jaune](/img/diagrams/commandes-allumer.svg)](pathname:///img/diagrams/commandes-allumer.svg)
+
+1. Appuyer sur le bouton A : la LED s'allume en rouge, et la console écrit `A_BUTTON pressed`.
+2. Appuyer sur le bouton B : la verte s'ajoute à la rouge, et la LED devient jaune.
+3. Appuyer sur Menu : les trois couleurs ensemble donnent du blanc.
+4. Appuyer sur le bouton A et le garder enfoncé : la rouge s'éteint, une seule fois. Il reste du cyan, le vert et le bleu.
+5. Arrêter le programme : la LED s'éteint.
+
+## Comment ça marche
+
 **[LED] inverser la LED** allume une couleur éteinte et éteint une couleur allumée.
 
 **a été appuyé** ne répond vrai qu'une fois par appui, même si le bouton reste enfoncé. Avec **est appuyé**, la LED changerait à chaque tour de boucle, cent fois par seconde.

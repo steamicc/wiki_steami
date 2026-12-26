@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 232" width="800" height="232"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La carte s'entend parler</title>
+  <desc id="desc">Sur la carte, la sortie TX, PB6, et l'entrée RX, PB7, sont reliées à la même ligne, celle du connecteur Jacdac. Rien n'est branché sur le connecteur. Le texte STeaMi envoyé par TX revient donc par RX, et la carte le relit.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="231" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">La carte s'entend parler</text>
+  <rect class="carte" x="24" y="62" width="752" height="150" rx="14"/>
+  <text class="nom" x="44" y="90" text-anchor="start">Carte STeaMi</text>
+  <rect class="gris" x="60" y="112" width="150" height="34" rx="8"/>
+  <text class="nom" x="135" y="134" text-anchor="middle">TX (PB6)</text>
+  <rect class="gris" x="60" y="164" width="150" height="34" rx="8"/>
+  <text class="nom" x="135" y="186" text-anchor="middle">RX (PB7)</text>
+  <path class="fleche" d="M212 129 H468" marker-end="url(#fl)"/>
+  <path class="fleche" d="M468 181 H214" marker-end="url(#fl)"/>
+  <path d="M470 129 V181" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="326" y="121" text-anchor="middle" style="fill:#0969da">envoyé : STeaMi</text>
+  <text class="detail" x="326" y="173" text-anchor="middle" style="fill:#0969da">relu : STeaMi</text>
+  <line x1="470.0" y1="155.0" x2="580.0" y2="155.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <text class="detail" x="525" y="146" text-anchor="middle">une seule ligne</text>
+  <rect x="580" y="122" width="176" height="66" rx="6" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="668" y="151" text-anchor="middle">Connecteur Jacdac</text>
+  <text class="detail" x="668" y="172" text-anchor="middle" style="fill:#1f2328">rien de branché</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux bus, deux listes</title>
+  <desc id="desc">Sur une V1c, sept composants répondent sur le bus interne : 0x1E magnétomètre, 0x20 D-PAD, 0x29 distance, 0x3B DAPLink, 0x55 jauge de batterie, seulement avec la batterie branchée, 0x6B mouvement et 0x76 BME280. Sur le bus externe, sans rien de branché, le programme écrit « Aucun composant trouvé ». Avec un module, par exemple un BME280 à l'adresse 0x77, il en trouve un.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="363" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Deux bus, deux listes</text>
+  <text class="detail" x="776" y="36" text-anchor="end">STeaMi V1c</text>
+  <text class="nom" x="24" y="72" text-anchor="start">Bus interne : les composants de la carte</text>
+  <line x1="24.0" y1="100.0" x2="776.0" y2="100.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="74.0" y1="100.0" x2="74.0" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="24.0" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="74.5" y="140" text-anchor="middle">0x1E</text>
+  <text class="detail" x="74.5" y="160" text-anchor="middle">magnétomètre</text>
+  <line x1="182.5" y1="100.0" x2="182.5" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="132.5" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="183.0" y="140" text-anchor="middle">0x20</text>
+  <text class="detail" x="183.0" y="160" text-anchor="middle">D-PAD</text>
+  <line x1="291.0" y1="100.0" x2="291.0" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="241.0" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="291.5" y="140" text-anchor="middle">0x29</text>
+  <text class="detail" x="291.5" y="160" text-anchor="middle">distance</text>
+  <line x1="399.5" y1="100.0" x2="399.5" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="349.5" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="400.0" y="140" text-anchor="middle">0x3B</text>
+  <text class="detail" x="400.0" y="160" text-anchor="middle">DAPLink</text>
+  <line x1="508.0" y1="100.0" x2="508.0" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="458.0" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="508.5" y="140" text-anchor="middle">0x55</text>
+  <text class="detail" x="508.5" y="160" text-anchor="middle">batterie</text>
+  <line x1="616.5" y1="100.0" x2="616.5" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="566.5" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="617.0" y="140" text-anchor="middle">0x6B</text>
+  <text class="detail" x="617.0" y="160" text-anchor="middle">mouvement</text>
+  <line x1="725.0" y1="100.0" x2="725.0" y2="116.0" stroke="#00796b" stroke-width="3" stroke-linecap="round"/>
+  <rect class="carte" x="675.0" y="116" width="101" height="56" rx="8"/>
+  <text class="nom" x="725.5" y="140" text-anchor="middle">0x76</text>
+  <text class="detail" x="725.5" y="160" text-anchor="middle">BME280</text>
+  <text class="detail" x="24" y="194" text-anchor="start">0x55 répond seulement avec la batterie branchée.</text>
+  <line x1="24.0" y1="214.0" x2="776.0" y2="214.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="246" text-anchor="start">Bus externe : ce qui est branché sur la carte</text>
+  <line x1="24.0" y1="274.0" x2="340.0" y2="274.0" stroke="#0969da" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="24" y="306" text-anchor="start">Rien de branché</text>
+  <text class="detail" x="24" y="328" text-anchor="start" style="fill:#0969da">« Aucun composant trouvé »</text>
+  <line x1="420.0" y1="274.0" x2="776.0" y2="274.0" stroke="#0969da" stroke-width="3" stroke-linecap="round"/>
+  <line x1="690.0" y1="274.0" x2="690.0" y2="290.0" stroke="#0969da" stroke-width="3" stroke-linecap="round"/>
+  <rect class="gris" x="625" y="290" width="130" height="56" rx="8"/>
+  <text class="nom" x="690" y="314" text-anchor="middle">0x77</text>
+  <text class="detail" x="690" y="334" text-anchor="middle">module BME280</text>
+  <text class="detail" x="420" y="306" text-anchor="start">Un module branché</text>
+  <text class="detail" x="420" y="328" text-anchor="start" style="fill:#0969da">« 1 composant(s) trouvé(s) »</text>
+</svg>

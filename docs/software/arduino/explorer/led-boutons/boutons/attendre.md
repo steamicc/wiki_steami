@@ -18,4 +18,16 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <EssayerExemple id="io/attendre-un-appui" source="sample" />
 
+## Essayer
+
+[![Un appui sur l'un des sept boutons : le programme écrit son nom et attend de nouveau. MENU, ou 10 secondes sans appui : il s'arrête](/img/diagrams/commandes-attendre.svg)](pathname:///img/diagrams/commandes-attendre.svg)
+
+1. Lancer le croquis : le moniteur série écrit `Appuyer sur un bouton (MENU pour finir)`, puis plus rien. Le programme attend.
+2. Appuyer sur le bouton A, puis sur la flèche du haut : `Bouton A` s'écrit, puis `Bouton HAUT`.
+3. Garder un bouton enfoncé : son nom ne s'écrit qu'une fois. Il faut le relâcher pour qu'il compte de nouveau.
+4. Appuyer sur MENU : `Bouton MENU`, puis `MENU : fin`, s'écrivent, et le programme s'arrête.
+5. Relancer le croquis avec le bouton RESET, sans toucher aux boutons : au bout de 10 secondes, `Aucun appui depuis 10 s : fin` s'écrit.
+
+## Comment ça marche
+
 Au bout du délai, `waitForPress(10000)` renvoie `SteamiButton::NONE`.

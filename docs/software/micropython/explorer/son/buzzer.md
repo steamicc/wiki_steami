@@ -20,6 +20,17 @@ Un nouveau `tone()` remplace le son en cours et sa durée. Pour enchaîner des n
 
 **Dossier** : <LienSample id="io/au-clair-de-la-lune" />.
 
+## Essayer
+
+[![Le début d'Au clair de la lune : do, do, do, ré, mi, ré ; la hauteur de chaque barre est la fréquence, sa longueur est la durée, et un court silence sépare les notes](/img/diagrams/projet-notes.svg)](pathname:///img/diagrams/projet-notes.svg)
+
+1. Lancer le programme : le buzzer joue le début d'« Au clair de la lune », onze notes en 5 secondes environ. Le programme s'arrête ensuite tout seul.
+2. Suivre les six premières notes sur le schéma : le mi est la plus aiguë, et la dernière note de l'air est la plus longue.
+3. Dans `AIR`, remplacer le premier `DO` par `MI`, puis relancer : l'air commence par une note plus aiguë.
+4. Dans la boucle `for`, remplacer les deux `300` par `150`, puis relancer : l'air va deux fois plus vite.
+
+## Comment ça marche
+
 Le bloc `try` … `finally` coupe le buzzer même si le programme est interrompu par Ctrl-C ou par **Arrêter**. L'arrêt d'une note jouée avec une durée ne coupe jamais la note suivante, même s'il arrive en retard (voir [Les règles des callbacks](/docs/software/micropython/explorer/avance/timers#les-règles-des-callbacks)).
 
 Le simulateur de STeaMi Python fait entendre le buzzer sans carte (voir [Écouter le buzzer](../../outils/steami-python/simulateur/capteurs-boutons.md#écouter-le-buzzer)).
