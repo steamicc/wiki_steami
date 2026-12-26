@@ -8,6 +8,8 @@ description: 'Régler la fenêtre de mesure, le volume et le décalage du microp
 
 # Régler le microphone
 
+![Un personnage chante devant un microphone ; un autre, casque sur la tête, règle une table de mixage](/img/software/explorer/microphone-reglages-banniere.webp)
+
 Trois réglages changent la mesure du [niveau sonore](/docs/software/arduino/explorer/son/microphone/niveau) : la durée de la fenêtre, le volume et le décalage. Sans réglage, le microphone marche déjà : la fenêtre dure 100 ms et le volume vaut 5.
 
 ## Essayer

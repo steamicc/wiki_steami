@@ -8,6 +8,8 @@ description: 'La release et les composants trouvés.'
 
 # Afficher la carte détectée
 
+![Un personnage fait l'appel avec sa liste ; deux répondent en levant la main, le troisième rêve](/img/software/explorer/carte-detectee-banniere.webp)
+
 Pour savoir quelle carte la bibliothèque a reconnue et quels composants répondent, ce programme affiche la release reconnue, d'où vient la réponse, puis l'état de chaque composant :
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/board_info.py

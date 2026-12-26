@@ -8,6 +8,8 @@ description: "La température et l'humidité de la carte face à une référence
 
 # Comparer la carte à un thermomètre Xiaomi
 
+![Deux thermomètres côte à côte, l'un un peu plus haut que l'autre ; un personnage examine l'écart à la loupe](/img/software/explorer/radio-reference-banniere.webp)
+
 Ce programme sert à **contrôler les capteurs de la carte**. Il compare sa température et son humidité à celles d'un thermo-hygromètre Xiaomi **LYWSD03MMC** posé à côté d'elle, qui diffuse ses mesures dans ses annonces Bluetooth. Une photo de l'écran suffit pour garder la trace de la comparaison.
 
 **Matériel** : une carte avec sa [pile radio](/docs/software/preparer/pile-radio), et un LYWSD03MMC avec le micrologiciel [pvvx](https://github.com/pvvx/ATC_MiThermometer), au format « custom », « atc1441 » ou BTHome v2 non chiffré. Le micrologiciel d'origine chiffre ses données : le programme le signale, mais ne peut pas les lire.

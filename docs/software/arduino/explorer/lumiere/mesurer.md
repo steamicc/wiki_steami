@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Mesurer la lumière et la couleur
 
+![Une lampe éclaire un personnage ; un autre examine à la loupe un carré rouge, un vert et un bleu](/img/software/explorer/lumiere-mesurer-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, deux fois par seconde, la lumière reçue par le capteur et ses parts de rouge, de vert et de bleu. Il demande une V1a ou une V1b.
 
 ```cpp file=.external/arduino-steami-sample/examples/lumiere/couleur/couleur.ino

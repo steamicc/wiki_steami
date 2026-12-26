@@ -6,6 +6,8 @@ description: 'Le buzzer sonne à moins de 20 cm, de plus en plus aigu.'
 
 # Une alarme de proximité
 
+![Un personnage approche d'un bocal de biscuits à pas de loup ; un gardien siffle pour l'arrêter](/img/software/explorer/distance-alarme-banniere.webp)
+
 Le buzzer sonne quand un objet est à moins de 20 cm du capteur de distance, et le son devient plus aigu quand il s'approche. La console écrit chaque mesure.
 
 <Blocs sample="vl53l1x/proximity-alert" alt="Programme en blocs : au démarrage, essayer de répéter tant que vrai : affecter à distance la distance du VL53L1X en mm, l'écrire dans la console ; si distance > 0 et distance < 200 alors jouer 1500 - 5 × distance Hz pendant 0 ms, sinon arrêter le son ; attendre 50 millisecondes ; dans tous les cas arrêter le son" />

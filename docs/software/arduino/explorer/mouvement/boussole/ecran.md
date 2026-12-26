@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Une boussole à l'écran avec le pilote
 
+![Une rose des vents tourne entre un personnage qui lit une carte et un autre qui pivote sur lui-même](/img/software/explorer/boussole-ecran-banniere.webp)
+
 Ce croquis écrit le cap en texte sur l'écran des V1a et V1b, et dans le moniteur série sur toutes les cartes.
 
 ```cpp file=.external/arduino-steami-sample/examples/lis2mdl/compass-display/compass-display.ino

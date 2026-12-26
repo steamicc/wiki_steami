@@ -8,6 +8,8 @@ description: "Savoir si un objet est là, sans s'occuper de la distance."
 
 # Détecter un objet proche
 
+![Une porte coulissante s'ouvre devant un personnage qui arrive ; un autre lit sur un banc, plus loin](/img/software/explorer/distance-proximite-banniere.webp)
+
 Ce programme dessine dans la console une jauge qui se remplit quand un objet s'approche, et écrit `near` quand il est tout près. Il ne donne pas de distance : il dit seulement si un objet est plus ou moins proche.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/proximity.py

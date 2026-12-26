@@ -6,6 +6,8 @@ description: 'Lire et modifier les réglages que la carte garde en mémoire.'
 
 # Zone de configuration
 
+![Un personnage pose près de sa fiche d'identité ; un autre ferme un petit coffre avec un cadenas](/img/software/explorer/fichiers-configuration-banniere.webp)
+
 La zone de configuration garde les réglages de la carte : son code de révision, son nom et les calibrations des capteurs. Elle se trouve dans le second microcontrôleur de la carte : ni l'installation de MicroPython ni l'effacement des fichiers ne la touchent.
 
 Les blocs de la zone sont dans **Entrées/Sorties › STeaMi**, sauf le dernier, dans **Capteurs › STeaMi** :

@@ -8,6 +8,8 @@ description: 'La lumière ambiante et sa part de rouge, dans la console.'
 
 # Mesurer la lumière et la couleur
 
+![Une lampe éclaire un personnage ; un autre examine à la loupe un carré rouge, un vert et un bleu](/img/software/explorer/lumiere-mesurer-banniere.webp)
+
 Ce programme écrit dans la console, chaque seconde, la lumière ambiante puis la part de rouge qu'elle contient. Il demande une V1a ou une V1b :
 
 <Blocs sample="lumiere/couleur" alt="Programme en blocs : répéter indéfiniment, écrire la lumière ambiante dans la console, écrire la quantité de rouge dans la console, attendre 1 seconde" />

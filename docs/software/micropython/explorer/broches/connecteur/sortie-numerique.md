@@ -8,6 +8,8 @@ description: 'Mettre une broche à 0 ou à 3,3 V.'
 
 # Sortie numérique
 
+![Un interrupteur levé allume une ampoule ; un autre, baissé, laisse la sienne éteinte](/img/software/explorer/broches-sortie-numerique-banniere.webp)
+
 Une sortie numérique met une broche à 3,3 V ou à 0 V : de quoi allumer une LED. Ce programme fait clignoter dix fois une LED branchée sur P0.
 
 `Pin("P0", Pin.OUT)` met la broche en sortie : `value(1)` ou `on()` la met à 3,3 V, `value(0)` ou `off()` à 0 V.

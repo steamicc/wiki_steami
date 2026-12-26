@@ -4,6 +4,8 @@ sidebar_position: 1
 description: Jouer un son avec le buzzer de la carte STeaMi avec les blocs.
 ---
 
+![Un chef d'orchestre dirige un petit buzzer sur une estrade ; deux personnages dansent](/img/software/explorer/buzzer-banniere.webp)
+
 **[Buzzer STeaMi] jouer … Hz pendant … ms**, dans **Actionneurs › Musique**, lance le son et passe aussitôt au bloc suivant : le son s'arrête seul à la fin de sa durée, pendant que le programme continue. Un nouveau son remplace celui en cours. Pour enchaîner des notes, placer un bloc **attendre** de la même durée après chacune :
 
 ![Programme en blocs : au démarrage, jouer 440 Hz pendant 200 ms avec le buzzer STeaMi, attendre 200 millisecondes, jouer 660 Hz pendant 200 ms, attendre 200 millisecondes, jouer 880 Hz pendant 300 ms, attendre 300 millisecondes, écrire fin dans la console](/img/software/blocs/io-buzzer.webp)

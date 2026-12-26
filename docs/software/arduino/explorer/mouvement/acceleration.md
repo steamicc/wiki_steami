@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Accélération et vitesse de rotation
 
+![Un personnage file sur une planche à roulettes ; un autre tourne sur un tabouret](/img/software/explorer/mouvement-acceleration-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, cinq fois par seconde, l'accélération sur les trois axes et la vitesse de rotation autour de l'axe z, et `secousse !` quand la carte est secouée. Le schéma des axes est sur la page [Mouvement](/docs/software/arduino/explorer/mouvement#les-axes-de-la-carte).
 
 ```cpp file=.external/arduino-steami-sample/examples/mouvement/imu/imu.ino

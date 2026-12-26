@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Chercher les composants des deux bus
 
+![Un personnage frappe à cinq portes, carnet en main ; deux portes s'ouvrent](/img/software/explorer/broches-i2c-scan-banniere.webp)
+
 Ce croquis écrit dans le moniteur série la liste des composants qui répondent sur les deux bus I²C de la carte, puis ne fait plus rien.
 
 ```cpp file=.external/arduino-steami-sample/examples/mcp23009e/i2c-scan/i2c-scan.ino

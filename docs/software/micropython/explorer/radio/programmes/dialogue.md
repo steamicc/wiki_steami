@@ -10,6 +10,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Un dialogue entre deux cartes
 
+![Un personnage pose une question par radio ; l'autre mesure la distance d'un mur et lui répond](/img/software/explorer/radio-dialogue-banniere.webp)
+
 Deux cartes se parlent par une connexion Bluetooth. La première, le **périphérique**, attend et donne la distance qu'elle mesure ; la seconde, le **central**, la cherche, s'y connecte et affiche cette distance. Chacune a son programme : il faut les deux pour essayer. Le format de l'échange est le GATT, celui des objets connectés en Bluetooth.
 
 ## Dialogue BLE, côté périphérique {#ble-steami-talk-peripheral}

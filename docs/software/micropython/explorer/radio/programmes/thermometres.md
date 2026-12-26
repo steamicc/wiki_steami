@@ -10,6 +10,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Relevé de thermomètres Xiaomi
 
+![Des petits capteurs près d'une étagère et d'un radiateur envoient leurs mesures ; un personnage trace la courbe](/img/software/explorer/radio-thermometres-banniere.webp)
+
 Des thermomètres du commerce annoncent leurs mesures en Bluetooth. Ce programme les écoute et trace leur courbe sur l'écran.
 
 La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée. Pour le capteur choisi, l'écran montre la courbe d'une grandeur, son minimum et son maximum et la dernière valeur. Le décodage des trames est dans le module `xiaomi_ble.py` du dossier du programme.

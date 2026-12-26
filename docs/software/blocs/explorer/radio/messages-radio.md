@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Messages radio
 
+![Un personnage à antenne lance un avion en papier ; deux autres en reçoivent chacun un](/img/software/explorer/messages-radio-banniere.webp)
+
 Les blocs **[Radio]** sont la façon la plus simple de faire communiquer deux cartes STeaMi ou plus : pas de connexion ni d'appairage. Une carte envoie un message (un texte, un nombre ou une paire `nom = valeur`) ; toutes les cartes réglées sur le même **groupe** le reçoivent.
 
 <TOCInline toc={toc} />

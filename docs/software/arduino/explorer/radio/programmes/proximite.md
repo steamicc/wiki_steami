@@ -11,6 +11,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Détecteur de proximité
 
+![Un personnage à antenne avance pas à pas vers un autre, dont le tableau montre des barres de plus en plus hautes](/img/software/explorer/radio-proximite-banniere.webp)
+
 Ce croquis estime si une carte est proche ou loin d'une autre, d'après la force du signal Bluetooth.
 
 Deux cartes avec le même croquis. Au démarrage, un compte à rebours de 10 s laisse choisir le rôle : bouton UP tenu, la carte devient la balise `Beacon_M1` ; sinon, elle devient le scanner, qui moyenne la puissance reçue de la balise (RSSI, 2 mesures) et l'affiche en jauge de proximité de 0 à 100 %, de −90 dBm (loin) à −30 dBm (tout près).

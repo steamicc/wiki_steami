@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Détecter un objet proche
 
+![Une porte coulissante s'ouvre devant un personnage qui arrive ; un autre lit sur un banc, plus loin](/img/software/explorer/distance-proximite-banniere.webp)
+
 Savoir si un objet est proche demande moins de code que mesurer sa distance : `SteamiProximity` donne un nombre qui augmente quand l'objet s'approche. Cet exemple de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → Proximity** dans l'Arduino IDE, écrit ses messages en anglais :
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Proximity/Proximity.ino

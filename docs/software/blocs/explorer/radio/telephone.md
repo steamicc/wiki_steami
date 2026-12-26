@@ -8,6 +8,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Communiquer avec un téléphone
 
+![Un personnage tient un thermomètre ; la même température s'affiche sur un grand téléphone](/img/software/explorer/radio-telephone-banniere.webp)
+
 Au-delà des échanges entre cartes, les blocs de **Communication › Bluetooth** proposent deux façons de dialoguer directement avec un téléphone ou une tablette. Toutes deux demandent la [pile radio](./index.md#la-pile-radio).
 
 <TOCInline toc={toc} />

@@ -8,6 +8,8 @@ description: 'Lire un interrupteur branché sur une broche.'
 
 # Entrée numérique
 
+![Un pont levé arrête un personnage ; le même pont baissé le laisse passer](/img/software/explorer/broches-entree-numerique-banniere.webp)
+
 Une entrée numérique lit 0 ou 1 sur une broche : de quoi savoir si un contact est fermé. Ce programme surveille P1 pendant 15 secondes et écrit chaque changement dans la console.
 
 `Pin("P1", Pin.IN, Pin.PULL_UP)` met la broche en entrée avec la résistance de tirage interne : elle lit 1 en l'air et 0 reliée à la masse. `Pin.PULL_DOWN` fait l'inverse, et `Pin.IN` seul la laisse flotter.

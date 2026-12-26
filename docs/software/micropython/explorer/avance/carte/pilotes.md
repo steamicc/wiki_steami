@@ -8,6 +8,8 @@ description: "Créer soi-même le pilote d'un composant, sur le bus de la carte.
 
 # Utiliser ses propres pilotes
 
+![Un personnage assemble une télécommande sur un établi ; un autre s'en sert pour commander un robot](/img/software/explorer/carte-pilotes-banniere.webp)
+
 Les classes de `steami` créent elles-mêmes les pilotes dont elles ont besoin. Un programme peut aussi créer lui-même le pilote d'un composant, sur le bus interne de la carte, que `Steami.i2c()` fournit (c'est `I2C("I2CINT")`, créé à son premier appel). Ce programme crée ainsi les pilotes du fichier du disque USB, que `UsbFile` et `Steami.daplink_flash()` partagent d'ordinaire, et affiche chaque seconde le nom du fichier, sans le modifier :
 
 ```python file=.external/micropython-steami-sample/examples/carte/mes-drivers/main.py

@@ -36,6 +36,8 @@ ancres: ['ce-que-vérifient-les-outils-de-calibration', 'programmes-à-éviter-s
 
 # Calibrations des capteurs
 
+![Un personnage pose un poids sur une balance penchée ; un autre tient un niveau à bulle](/img/software/explorer/fichiers-calibrations-banniere.webp)
+
 Un capteur n'est jamais parfaitement juste. La carte garde donc, dans sa [zone de configuration](./configuration.md), une correction pour plusieurs capteurs, et l'applique d'elle-même à chaque programme.
 
 ## Une calibration appliquée sans rien faire

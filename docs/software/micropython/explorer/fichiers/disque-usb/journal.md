@@ -8,6 +8,8 @@ description: 'Écrire 200 lignes de mesures simulées, les relire et en calculer
 
 # Un journal de mesures
 
+![Un personnage déroule une longue liste de mesures ; un autre en montre le graphique](/img/software/explorer/fichiers-journal-banniere.webp)
+
 Ce programme montre tout le parcours d'un relevé : écrire des mesures dans le [fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb), les relire, puis en calculer le minimum, la moyenne et le maximum. Les mesures sont simulées : aucun capteur n'est lu.
 
 **Matériel** : la carte seule.

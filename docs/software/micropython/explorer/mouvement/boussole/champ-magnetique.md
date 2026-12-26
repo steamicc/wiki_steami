@@ -8,6 +8,8 @@ description: 'Les trois composantes du champ, en microteslas.'
 
 # Le champ magnétique
 
+![Des lignes en pointillés entourent un barreau aimanté ; un personnage en approche une boussole](/img/software/explorer/boussole-champ-magnetique-banniere.webp)
+
 Ce programme écrit dans la console, deux fois par seconde, le champ magnétique mesuré sur les trois axes et son intensité.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/magnetometer.py

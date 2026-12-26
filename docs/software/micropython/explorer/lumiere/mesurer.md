@@ -8,6 +8,8 @@ description: 'La lumière ambiante et ses parts de rouge, de vert et de bleu.'
 
 # Mesurer la lumière et la couleur
 
+![Une lampe éclaire un personnage ; un autre examine à la loupe un carré rouge, un vert et un bleu](/img/software/explorer/lumiere-mesurer-banniere.webp)
+
 Ce programme écrit dans la console, deux fois par seconde, la lumière reçue par le capteur et ses parts de rouge, de vert et de bleu. Il demande une V1a ou une V1b.
 
 ```python file=.external/micropython-steami-sample/examples/lumiere/couleur/main.py

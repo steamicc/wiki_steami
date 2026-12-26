@@ -6,6 +6,8 @@ description: Allumer, éteindre et faire clignoter les LED de la carte STeaMi av
 
 import TOCInline from '@theme/TOCInline';
 
+![Trois projecteurs, rouge, vert et bleu, se mélangent au-dessus d'un personnage émerveillé](/img/software/explorer/leds-banniere.webp)
+
 <TOCInline toc={toc} />
 
 <Blocs sample="io/led" alt="Programme en blocs : répéter indéfiniment, allumer la LED bleue, attendre 500 millisecondes, éteindre la LED bleue, attendre 500 millisecondes" />

@@ -6,6 +6,8 @@ description: 'Compter les appuis faits pendant que le programme attend.'
 
 # Ne perdre aucun appui
 
+![Un personnage glisse des lettres dans une boîte pendant qu'un autre, dos tourné, plante un clou](/img/software/explorer/boutons-appuis-brefs-banniere.webp)
+
 Un programme ne lit pas toujours les boutons au bon moment : il dessine, mesure ou attend. Celui-ci ne les lit qu'une fois par seconde, pendant dix secondes.
 
 <Blocs sample="io/appuis-boucle-lente" alt="Programme en blocs : au démarrage, affecter à a le nombre d'appuis sur le bouton A, écrire la consigne dans la console ; répéter 10 fois : attendre 1 seconde, affecter à a le nombre d'appuis sur le bouton A et à haut le nombre d'appuis sur le bouton Haut, écrire les deux dans la console" />

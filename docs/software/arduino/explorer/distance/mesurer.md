@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Mesurer la distance
 
+![Un personnage éclaire un mur avec une lampe ; la lumière fait l'aller-retour pendant qu'un autre tient un mètre ruban](/img/software/explorer/distance-mesurer-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, deux fois par seconde, la distance de l'objet le plus proche.
 
 ```cpp file=.external/arduino-steami-sample/examples/distance/mesure/mesure.ino

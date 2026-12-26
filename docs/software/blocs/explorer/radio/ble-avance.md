@@ -8,6 +8,8 @@ description: 'Ce que les blocs Bluetooth ne couvrent pas, activités Bluetooth e
 
 # Bluetooth LE avancé
 
+![Deux personnages à antenne se serrent la main ; l'un ouvre une armoire où sont rangés un thermomètre, une ampoule et une cloche](/img/software/explorer/radio-ble-avance-banniere.webp)
+
 Les blocs couvrent les [messages radio par groupe](./messages-radio.md), les [annonces continues](./annonces-radio.md), le [thermomètre Bluetooth](./telephone.md#thermometre-bluetooth) et la [liaison série avec un téléphone](./telephone.md#liaison-avec-un-telephone).
 
 Pour des usages plus techniques, il faut passer au code texte (en basculant dans le mode code de l'éditeur Vittascience, ou en utilisant MicroPython ou Arduino directement) :

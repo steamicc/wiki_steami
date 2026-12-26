@@ -8,6 +8,8 @@ description: 'La température à laquelle la buée apparaît.'
 
 # Le point de rosée
 
+![De la buée couvre un grand verre d'eau glacée ; un personnage essuie ses lunettes embuées](/img/software/explorer/environnement-point-de-rosee-banniere.webp)
+
 Ce programme écrit chaque seconde l'humidité de l'air et son point de rosée.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/humidity.py

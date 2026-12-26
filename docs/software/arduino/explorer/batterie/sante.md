@@ -8,6 +8,8 @@ description: "La capacité restante, l'usure et l'autonomie estimées par la jau
 
 # Capacité, santé et temps restant
 
+![Un médecin écoute une batterie au stéthoscope ; un autre personnage regarde un sablier](/img/software/explorer/batterie-sante-banniere.webp)
+
 La jauge estime ce qui reste dans la batterie, son usure et le temps restant. Cet exemple de la bibliothèque écrit ces valeurs chaque seconde. Il se trouve dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Battery** dans l'Arduino IDE, et écrit ses messages en anglais :
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Battery/Battery.ino

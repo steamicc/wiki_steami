@@ -8,6 +8,8 @@ description: 'Imposer la release quand la détection se trompe.'
 
 # Forcer la release
 
+![Un personnage colle une étiquette sur une caisse ; un autre ouvre une caisse qui porte la même](/img/software/explorer/carte-forcer-banniere.webp)
+
 La bibliothèque reconnaît d'ordinaire la carte toute seule (voir [Comment la carte est reconnue](/docs/software/micropython/explorer/avance/carte#comment-la-carte-est-reconnue)). Sur une carte dont le firmware DAPLink n'a pas de zone de configuration et dont aucun capteur ne répond, la release reste inconnue et le message `E01` s'affiche. Indiquer alors la release au programme, au début, avant la première classe :
 
 ```python norun

@@ -6,6 +6,8 @@ description: "Accéder au pilote d'un composant déjà créé par la bibliothèq
 
 # Les pilotes partagés
 
+![Deux personnages regardent la même étoile dans un télescope à deux oculaires](/img/software/explorer/carte-pilotes-partages-banniere.webp)
+
 Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou la plage de mesure du gyroscope, le programme passe par le pilote partagé du composant. `Steami.is_v1c()` et `Steami.is_v1ab()` testent la release. `Steami.claim()` prépare le pilote d'un composant à la première demande et indique s'il répond : `Status.OK` ou `Status.NOT_RESPONDING`. Le pilote s'obtient par son accesseur, qui fait lui-même ce `claim()` et renvoie `None` si le composant ne répond pas (`from steami import Chip, Status, Steami`) :
 
 | Composant           | Valeur pour `Steami.claim()` | Accesseur                 |

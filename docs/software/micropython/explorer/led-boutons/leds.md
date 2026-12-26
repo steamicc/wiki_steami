@@ -9,6 +9,8 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore activites -->
 
+![Trois projecteurs, rouge, vert et bleu, se mélangent au-dessus d'un personnage émerveillé](/img/software/explorer/leds-banniere.webp)
+
 <TOCInline toc={toc} />
 
 La classe `Led` de la couche `steami` pilote la LED RGB, sur les trois releases :

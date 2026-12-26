@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un thérémine de lumière
 
+![Un personnage passe la main sous une lampe ; des notes de musique s'envolent vers un autre qui écoute](/img/software/explorer/lumiere-theremine-banniere.webp)
+
 Ce croquis joue sur le buzzer une note qui dépend de la lumière reçue par le capteur, comme un thérémine (un instrument dont on joue sans le toucher, en approchant la main). Il demande une V1a ou une V1b.
 
 ```cpp file=.external/arduino-steami-sample/examples/apds9960/light-theremin/light-theremin.ino

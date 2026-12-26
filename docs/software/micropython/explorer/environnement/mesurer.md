@@ -8,6 +8,8 @@ description: "Les trois mesures et l'altitude, dans le même programme."
 
 # Mesurer la température, l'humidité et la pression
 
+![Trois personnages regardent un thermomètre, des gouttes d'eau et un baromètre](/img/software/explorer/environnement-mesurer-banniere.webp)
+
 Ce programme écrit chaque seconde dans la console la température, l'humidité, la pression et l'altitude sur une ligne.
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py

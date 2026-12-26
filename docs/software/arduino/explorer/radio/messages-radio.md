@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Messages radio
 
+![Un personnage à antenne lance un avion en papier ; deux autres en reçoivent chacun un](/img/software/explorer/messages-radio-banniere.webp)
+
 Les **messages radio** sont la façon la plus simple de faire communiquer deux cartes STeaMi ou plus : pas de connexion à ouvrir, pas d'appairage. Une carte envoie un message (un texte, un nombre ou une paire `nom = valeur`) ; toutes les cartes qui écoutent sur le même **groupe** le reçoivent dans une file d'attente.
 
 Les croquis ci-dessous sont complets : voir les [prérequis de `SteamiRadio`](./index.md#prerequis-steamiradio) et la [pile radio](./index.md#la-pile-radio).

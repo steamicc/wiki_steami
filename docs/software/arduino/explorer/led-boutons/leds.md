@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore activites -->
 
+![Trois projecteurs, rouge, vert et bleu, se mélangent au-dessus d'un personnage émerveillé](/img/software/explorer/leds-banniere.webp)
+
 Installation de la bibliothèque STeaMi, origine des croquis et bouton **Essayer sur la carte** : voir [LED, boutons et pads](/docs/software/arduino/explorer/led-boutons).
 
 <TOCInline toc={toc} />

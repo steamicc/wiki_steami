@@ -6,6 +6,8 @@ description: 'Compter les claquements de mains avec le microphone.'
 
 # Compter des claquements
 
+![Un personnage claque des mains ; un autre compte en faisant glisser les boules d'un boulier](/img/software/explorer/microphone-claquements-banniere.webp)
+
 À chaque claquement de mains, la console écrit une ligne, par exemple « Claquement 3 ».
 
 ![L'écran rond d'un projet qui compte les claquements](/img/software/micropython/activites/clap-led-v1c.webp)

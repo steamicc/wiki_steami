@@ -8,6 +8,8 @@ description: "L'adresse de tout ce qui répond, sur la carte et sur les connecte
 
 # Chercher les composants des deux bus
 
+![Un personnage frappe à cinq portes, carnet en main ; deux portes s'ouvrent](/img/software/explorer/broches-i2c-scan-banniere.webp)
+
 Ce programme écrit dans la console la liste des composants qui répondent sur les deux bus I²C de la carte, puis s'arrête.
 
 ```python file=.external/micropython-steami-sample/examples/mcp23009e/i2c-scan/main.py

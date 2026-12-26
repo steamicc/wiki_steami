@@ -8,6 +8,8 @@ description: "La hauteur d'un son : un sifflement, une note."
 
 # La fréquence dominante
 
+![Un gros tuba produit une onde large ; une petite flûte, une onde serrée](/img/software/explorer/microphone-frequence-banniere.webp)
+
 Ce programme écrit dans la console, chaque seconde, la fréquence du son le plus fort, en hertz.
 
 <Blocs sample="microphone/frequence" alt="Programme en blocs : répéter indéfiniment, écrire la fréquence du son à partir de 50 dB dans la console, attendre 1 seconde" />

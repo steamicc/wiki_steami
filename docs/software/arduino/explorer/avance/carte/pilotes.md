@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Utiliser ses propres pilotes
 
+![Un personnage assemble une télécommande sur un établi ; un autre s'en sert pour commander un robot](/img/software/explorer/carte-pilotes-banniere.webp)
+
 Les classes de la bibliothèque créent elles-mêmes les pilotes dont elles ont besoin. Un programme peut aussi créer lui-même le pilote d'un composant, sur le bus de la carte, `Steami.wire()`. Ce pilote peut être une variable globale : `Steami.wire()` crée et démarre le bus I²C interne à son premier appel. Ce programme crée ainsi les pilotes du [fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-usb), que `SteamiUsbFile` et `Steami.daplinkBridge()` partagent d'ordinaire, et affiche chaque seconde le nom du fichier, sans le modifier :
 
 ```cpp file=.external/arduino-steami-sample/examples/carte/mes-drivers/mes-drivers.ino

@@ -11,6 +11,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Compter les tapes
 
+![Deux personnages appuient à toute vitesse sur leur bouton, chacun avec sa pile de jetons, devant un chronomètre](/img/software/explorer/boutons-compter-banniere.webp)
+
 Ce croquis compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran. Le croquis n'utilise ni LED ni buzzer.
 
 ```cpp file=.external/arduino-steami-sample/examples/io/compteur-de-tapes/compteur-de-tapes.ino

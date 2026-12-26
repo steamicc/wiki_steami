@@ -8,6 +8,8 @@ description: "La direction du nord, la carte posée ou tenue à l'horizontale."
 
 # Le cap, carte à plat
 
+![Une grande boussole posée à plat ; un personnage part dans la direction de l'aiguille rouge](/img/software/explorer/boussole-a-plat-banniere.webp)
+
 Ce programme écrit dans la console, deux fois par seconde, le cap de la carte et la direction la plus proche.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/compass.py

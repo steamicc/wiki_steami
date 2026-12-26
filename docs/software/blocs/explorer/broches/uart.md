@@ -6,6 +6,8 @@ description: "Les liaisons série de la carte STeaMi avec les blocs : connecteur
 
 import TOCInline from '@theme/TOCInline';
 
+![Deux personnages se parlent avec un téléphone à ficelle ; des perles avancent une par une le long du fil](/img/software/explorer/broches-uart-banniere.webp)
+
 <TOCInline toc={toc} />
 
 ## Connecteur Jacdac (USART1)

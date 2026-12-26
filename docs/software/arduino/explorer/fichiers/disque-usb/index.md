@@ -19,6 +19,8 @@ lien: '/docs/software/arduino/explorer/fichiers/disque-usb/journal',
 
 # Fichier du disque USB
 
+![Un personnage écrit sur une grande feuille ; la même page apparaît sur l'ordinateur relié par un câble](/img/software/explorer/disque-usb-banniere.webp)
+
 Le DAPLink, le second microcontrôleur de la carte qui fait apparaître le disque USB **STeaMi**, garde un seul fichier dans la mémoire flash externe de 8 Mo. Un programme peut y ajouter des lignes de texte, par exemple un relevé de mesures au format CSV, que l'ordinateur ouvre ensuite comme un fichier ordinaire. Il y écrit avec la classe `SteamiUsbFile`, ou avec le pilote `SteamiDaplinkFlash`.
 
 <AccueilCartes cartes={cartes} />

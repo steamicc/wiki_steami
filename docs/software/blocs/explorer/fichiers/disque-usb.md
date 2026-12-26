@@ -6,6 +6,8 @@ description: "Écrire des mesures dans un fichier et l'ouvrir sur l'ordinateur."
 
 # Fichier du disque USB
 
+![Un personnage écrit sur une grande feuille ; la même page apparaît sur l'ordinateur relié par un câble](/img/software/explorer/disque-usb-banniere.webp)
+
 Quand la carte est branchée, l'ordinateur voit un lecteur **STEAMI**. Un programme peut y écrire un fichier de mesures, à ouvrir ensuite dans un tableur. Les blocs **[Fichier USB]** sont dans **Communication › Log** :
 
 | Bloc                                              | Ce qu'il fait                                                                                                                |

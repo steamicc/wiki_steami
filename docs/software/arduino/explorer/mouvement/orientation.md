@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Orientation et chute
 
+![Le même personnage debout, couché sur le côté, la tête en bas, puis en train de tomber sur un coussin](/img/software/explorer/mouvement-orientation-banniere.webp)
+
 L'accéléromètre dit comment la carte est posée, et si elle tombe. Ces deux exemples de la bibliothèque, **Fichier → Exemples → STeaMi → STEAMI_BOARD → Orientation** et **FreeFall** dans l'Arduino IDE, écrivent leurs messages en anglais. Le premier écrit l'orientation de la carte chaque fois qu'elle change :
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Orientation/Orientation.ino

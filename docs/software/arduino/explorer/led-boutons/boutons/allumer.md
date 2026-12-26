@@ -8,6 +8,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Allumer une LED par bouton
 
+![Un personnage appuie sur un bouton rouge, un autre sur un vert, et leurs lampes s'allument ; la troisième reste éteinte](/img/software/explorer/boutons-allumer-banniere.webp)
+
 Un appui allume une couleur de la LED, le suivant l'éteint : A pour la rouge, B pour la verte, MENU pour la bleue.
 
 ```cpp file=.external/arduino-steami-sample/examples/io/leds-boutons/leds-boutons.ino

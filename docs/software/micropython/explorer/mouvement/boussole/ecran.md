@@ -8,6 +8,8 @@ description: 'Une calibration à plat, puis une rose des vents qui suit le nord.
 
 # Une boussole à l'écran avec le pilote
 
+![Une rose des vents tourne entre un personnage qui lit une carte et un autre qui pivote sur lui-même](/img/software/explorer/boussole-ecran-banniere.webp)
+
 Ce programme calibre la boussole à plat, puis dessine sur l'écran une rose des vents qui suit le nord et écrit le cap dans la console.
 
 ```python file=.external/micropython-steami-sample/examples/lis2mdl/compass-display/main.py

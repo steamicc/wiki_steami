@@ -8,6 +8,8 @@ description: "Charge, courant et temps restant sur l'écran."
 
 # Un tableau de bord de charge
 
+![Un pilote à lunettes tient le volant derrière un tableau de bord : un cadran, une barre et un sablier](/img/software/explorer/batterie-tableau-de-bord-banniere.webp)
+
 Ce programme montre à l'écran l'état de la batterie, sa charge, son courant et le temps restant, et les écrit chaque seconde dans la console.
 
 **Matériel** : la carte et sa batterie.

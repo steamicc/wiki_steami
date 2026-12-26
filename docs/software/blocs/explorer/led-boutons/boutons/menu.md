@@ -6,6 +6,8 @@ description: "Choisir une mesure avec la croix et l'afficher."
 
 # Naviguer dans un menu
 
+![Un personnage montre une ligne éclairée sur un grand menu ; un autre note la commande](/img/software/explorer/boutons-menu-banniere.webp)
+
 Haut et bas parcourent un menu de trois mesures, droite affiche celle qui est choisie, gauche revient au menu.
 
 ![Écran rond de la carte : MENU, puis Batterie, Pression et Humidité, la ligne Pression en surbrillance](/img/software/blocs/ecrans/menu.webp)

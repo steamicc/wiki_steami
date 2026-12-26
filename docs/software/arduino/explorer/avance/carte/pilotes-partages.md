@@ -8,6 +8,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Les pilotes partagés
 
+![Deux personnages regardent la même étoile dans un télescope à deux oculaires](/img/software/explorer/carte-pilotes-partages-banniere.webp)
+
 Les classes par fonction couvrent l'usage courant. Pour une mesure ou un réglage qu'elles n'offrent pas, comme la proximité infrarouge de l'APDS-9960 ou la plage de mesure du gyroscope, le programme passe par le pilote partagé du composant. `Steami.isV1c()` et `Steami.isV1ab()` testent la release. `Steami.claim()` prépare le pilote d'un composant à la première demande et indique s'il répond : `SteamiStatus::OK` ou `SteamiStatus::NOT_RESPONDING`. Le pilote s'obtient par son accesseur, qui fait lui-même ce `claim()` :
 
 | Composant | Valeur pour `Steami.claim()` | Accesseur            |

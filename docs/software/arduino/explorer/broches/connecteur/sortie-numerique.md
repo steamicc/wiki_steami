@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Sortie numérique
 
+![Un interrupteur levé allume une ampoule ; un autre, baissé, laisse la sienne éteinte](/img/software/explorer/broches-sortie-numerique-banniere.webp)
+
 Une sortie numérique met une broche à 3,3 V ou à 0 V : de quoi allumer une LED. Ce croquis fait clignoter dix fois une LED branchée sur P0.
 
 `pinMode(P0, OUTPUT)` met la broche en sortie : `digitalWrite(P0, HIGH)` la met à 3,3 V, `digitalWrite(P0, LOW)` à 0 V.

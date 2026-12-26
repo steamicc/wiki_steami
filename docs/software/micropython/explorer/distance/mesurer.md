@@ -8,6 +8,8 @@ description: "La distance de l'objet le plus proche, en millimètres ou en centi
 
 # Mesurer la distance
 
+![Un personnage éclaire un mur avec une lampe ; la lumière fait l'aller-retour pendant qu'un autre tient un mètre ruban](/img/software/explorer/distance-mesurer-banniere.webp)
+
 Ce programme écrit dans la console, chaque seconde, la distance de l'objet le plus proche.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/distance.py

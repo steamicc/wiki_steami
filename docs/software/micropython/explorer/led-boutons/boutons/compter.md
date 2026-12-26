@@ -10,6 +10,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Compter les tapes
 
+![Deux personnages appuient à toute vitesse sur leur bouton, chacun avec sa pile de jetons, devant un chronomètre](/img/software/explorer/boutons-compter-banniere.webp)
+
 Ce programme compte les tapes brèves sur les sept boutons pendant 20 secondes, en direct à l'écran, avec `Buttons` et `Screen`. Le programme n'utilise ni LED ni buzzer.
 
 **À l'écran**, quelques secondes après le lancement, carte seule :

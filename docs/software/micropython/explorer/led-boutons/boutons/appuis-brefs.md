@@ -8,6 +8,8 @@ description: 'Les appuis brefs faits pendant que le programme travaille.'
 
 # Ne perdre aucun appui
 
+![Un personnage glisse des lettres dans une boîte pendant qu'un autre, dos tourné, plante un clou](/img/software/explorer/boutons-appuis-brefs-banniere.webp)
+
 Un programme ne lit pas toujours les boutons à temps : il dessine sur l'écran, attend une mesure, ou dort. `Buttons` retrouve quand même, à l'appel suivant, un appui bref fait entre deux appels, quel que soit le temps écoulé :
 
 - **A, B et MENU** : `begin()` met une interruption sur les deux fronts de chaque broche, qui fait l'anti-rebond au moment du front. Un appui bref donne, à l'appel suivant, `was_pressed()` et `was_released()` à `True`, et `is_pressed()` à `False`. `get_presses()` compte chacun des appuis faits entre deux appels.

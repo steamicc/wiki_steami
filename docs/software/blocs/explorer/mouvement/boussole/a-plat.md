@@ -8,6 +8,8 @@ description: "La direction du nord, la carte posée ou tenue à l'horizontale."
 
 # Le cap, carte à plat
 
+![Une grande boussole posée à plat ; un personnage part dans la direction de l'aiguille rouge](/img/software/explorer/boussole-a-plat-banniere.webp)
+
 Le cap n'est juste qu'avec la carte tenue à plat. Ce programme dessine une rose des vents qui suit le cap, et écrit la direction dans la console :
 
 <Blocs sample="boussole/cap" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher la boussole au cap, actualiser l'écran, écrire la direction dans la console, attendre 200 millisecondes" />

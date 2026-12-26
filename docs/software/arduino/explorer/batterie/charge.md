@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Lire la charge, la tension et le courant
 
+![Un personnage perché sur un escabeau regarde le niveau d'une grande batterie ; un autre le note](/img/software/explorer/batterie-charge-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, toutes les 2 secondes, la charge, la tension et le courant de la batterie, avec `(en charge)` quand elle se recharge.
 
 ```cpp file=.external/arduino-steami-sample/examples/batterie/niveau/niveau.ino

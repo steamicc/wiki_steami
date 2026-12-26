@@ -8,6 +8,8 @@ description: "La température et l'humidité sur l'écran, les trois mesures dan
 
 # Mesurer la température, l'humidité et la pression
 
+![Trois personnages regardent un thermomètre, des gouttes d'eau et un baromètre](/img/software/explorer/environnement-mesurer-banniere.webp)
+
 Ce programme affiche la température et une barre d'humidité, et écrit les trois mesures dans la console toutes les deux secondes :
 
 <Blocs sample="environnement/meteo" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Météo, afficher la valeur arrondie de la température avec 1 décimale en °C, afficher la barre humidité sur 100, actualiser l'écran, écrire dans la console la température, l'humidité et la pression, attendre 2 secondes" />

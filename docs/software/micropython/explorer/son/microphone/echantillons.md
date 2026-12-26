@@ -8,6 +8,8 @@ description: "Le son brut, pour le tracer ou l'enregistrer."
 
 # Les échantillons
 
+![Un personnage siffle ; une onde faite de petits points arrive jusqu'à un autre](/img/software/explorer/microphone-echantillons-banniere.webp)
+
 Le microphone transforme le son en une suite de nombres, les échantillons, qui suivent la pression de l'air. Le premier programme en lit 100 ms, puis écrit leur nombre, le plus petit et le plus grand.
 
 `readinto(tampon)` remplit un tableau `array('h')` d'échantillons neufs, des entiers de −32 768 à 32 767, à 16 000 par seconde. Elle jette d'abord les échantillons en attente, puis bloque le temps de remplir le tableau, `len(tampon) / 16` millisecondes, et renvoie le nombre d'échantillons copiés, 0 sans microphone. Un autre type de tableau lève une erreur `TypeError`.

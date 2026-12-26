@@ -9,6 +9,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Zone de configuration
 
+![Un personnage pose près de sa fiche d'identité ; un autre ferme un petit coffre avec un cadenas](/img/software/explorer/fichiers-configuration-banniere.webp)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

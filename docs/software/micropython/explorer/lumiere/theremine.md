@@ -8,6 +8,8 @@ description: 'La lumière choisit la note : une main au-dessus du capteur la fai
 
 # Un thérémine de lumière
 
+![Un personnage passe la main sous une lampe ; des notes de musique s'envolent vers un autre qui écoute](/img/software/explorer/lumiere-theremine-banniere.webp)
+
 Ce programme joue sur le buzzer une note qui dépend de la lumière reçue par le capteur, comme un thérémine (un instrument dont on joue sans le toucher, en approchant la main). Il demande une V1a ou une V1b.
 
 ```python file=.external/micropython-steami-sample/examples/apds9960/light-theremin/main.py

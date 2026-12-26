@@ -6,6 +6,8 @@ description: 'Une ligne par seconde, sur les trois axes.'
 
 # Enregistrer le champ magnétique
 
+![Un personnage agite un aimant devant un grand chronomètre ; un autre trace la courbe sur un rouleau de papier](/img/software/explorer/boussole-journal-banniere.webp)
+
 Le champ magnétique change près d'un aimant, d'un moteur ou d'une poutre en fer. La carte l'enregistre chaque seconde : marcher dans une pièce, puis regarder où il a changé.
 
 <Blocs sample="lis2mdl/field-logger" confirmation="Renomme le fichier du disque USB de la carte en CHAMP.CSV et y ajoute une ligne chaque seconde, à chaque démarrage du programme. Les lignes déjà écrites restent." alt="Programme en blocs : au démarrage, nommer le fichier CHAMP extension CSV et, s'il est vide, écrire les titres des colonnes ; tant que le nommage a réussi, écrire une ligne avec les secondes écoulées, le champ sur les axes x, y et z et son intensité, séparés par des points-virgules, puis attendre 1 seconde" />

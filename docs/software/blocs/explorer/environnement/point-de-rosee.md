@@ -8,6 +8,8 @@ description: 'La température à laquelle la buée apparaît.'
 
 # Le point de rosée
 
+![De la buée couvre un grand verre d'eau glacée ; un personnage essuie ses lunettes embuées](/img/software/explorer/environnement-point-de-rosee-banniere.webp)
+
 Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Ce programme l'écrit dans la console toutes les 2 secondes :
 
 <Blocs sample="environnement/rosee" alt="Programme en blocs : répéter indéfiniment, écrire le point de rosée dans la console, attendre 2 secondes" />

@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Enregistrer le champ magnétique
 
+![Un personnage agite un aimant devant un grand chronomètre ; un autre trace la courbe sur un rouleau de papier](/img/software/explorer/boussole-journal-banniere.webp)
+
 Ce croquis mesure le champ magnétique chaque seconde pendant une minute et note les mesures dans un fichier du disque USB, à ouvrir ensuite avec un tableur.
 
 **Matériel** : la carte et un aimant.

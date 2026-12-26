@@ -8,6 +8,8 @@ description: 'Compter les claquements de mains avec le microphone de la carte.'
 
 # Compter des claquements
 
+![Un personnage claque des mains ; un autre compte en faisant glisser les boules d'un boulier](/img/software/explorer/microphone-claquements-banniere.webp)
+
 Ce programme compte les claquements de mains. À chaque claquement, il écrit une ligne dans la console, par exemple `Claquement 3`.
 
 **Matériel** : la carte seule.

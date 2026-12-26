@@ -8,6 +8,8 @@ description: "Les mesures du BME280 et l'altitude, enregistrées toutes les 5 se
 
 # Suivre le temps qu'il fait (V1c)
 
+![Un nuage passe devant le soleil derrière la fenêtre ; un personnage trace une courbe qui descend](/img/software/explorer/environnement-meteo-banniere.webp)
+
 Ce programme demande le capteur BME280, présent sur la V1c seulement. Il enregistre la température, la pression, l'humidité et l'altitude toutes les 5 secondes.
 
 :::warning

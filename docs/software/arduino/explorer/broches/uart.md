@@ -9,6 +9,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore LPUART USART Jacdac jacdac Uart -->
 
+![Deux personnages se parlent avec un téléphone à ficelle ; des perles avancent une par une le long du fil](/img/software/explorer/broches-uart-banniere.webp)
+
 Les croquis sont complets, avec l'installation de la bibliothèque STeaMi : voir [Broches et bus](/docs/software/arduino/explorer/broches).
 
 <TOCInline toc={toc} />

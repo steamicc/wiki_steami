@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Communiquer avec un téléphone
 
+![Un personnage tient un thermomètre ; la même température s'affiche sur un grand téléphone](/img/software/explorer/radio-telephone-banniere.webp)
+
 Au-delà des échanges entre cartes, la STeaMi peut se présenter comme un appareil Bluetooth standard auquel un téléphone ou une tablette se connecte. Elle demande la [pile radio](./index.md#la-pile-radio).
 
 <TOCInline toc={toc} />

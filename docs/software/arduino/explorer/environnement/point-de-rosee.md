@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le point de rosée
 
+![De la buée couvre un grand verre d'eau glacée ; un personnage essuie ses lunettes embuées](/img/software/explorer/environnement-point-de-rosee-banniere.webp)
+
 Le point de rosée est la température à laquelle il faudrait refroidir l'air pour que l'eau qu'il contient commence à se déposer, comme la buée sur une vitre froide. Plus il est proche de la température de l'air, plus l'air est humide.
 
 Cet exemple de la bibliothèque écrit chaque seconde l'humidité et le point de rosée. Il se trouve dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → DewPoint** dans l'Arduino IDE, et écrit ses messages en anglais :

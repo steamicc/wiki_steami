@@ -11,6 +11,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Relevé de thermomètres Xiaomi
 
+![Des petits capteurs près d'une étagère et d'un radiateur envoient leurs mesures ; un personnage trace la courbe](/img/software/explorer/radio-thermometres-banniere.webp)
+
 Des thermomètres du commerce annoncent leurs mesures en Bluetooth. Ce croquis les écoute et trace leur courbe sur l'écran.
 
 La carte écoute les thermo-hygromètres Xiaomi LYWSD03MMC à portée : jusqu'à 8 capteurs et 100 mesures chacun. Pour le capteur choisi, l'écran montre la courbe d'une grandeur, son minimum et son maximum, la dernière valeur et le temps écoulé depuis le démarrage. Le décodage des trames est dans les fichiers `xiaomi_ble.h` et `xiaomi_ble.cpp` du [dossier du croquis](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/ble-thermometer-scanner).

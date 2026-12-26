@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Une alarme d'humidité
 
+![Un personnage prend un bain dans la vapeur ; un autre agite une cloche et ouvre la fenêtre](/img/software/explorer/environnement-alarme-banniere.webp)
+
 Ce croquis surveille l'humidité de l'air : au-delà de 70 %, le buzzer sonne et un message s'écrit dans le moniteur série.
 
 **Matériel** : une V1a ou une V1b seule. Leur capteur WSEN-HIDS n'est pas sur la V1c.

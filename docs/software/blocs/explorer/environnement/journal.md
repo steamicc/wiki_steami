@@ -6,6 +6,8 @@ description: 'Une ligne toutes les cinq secondes, à ouvrir dans un tableur.'
 
 # Enregistrer l'humidité et la température
 
+![Un personnage note la température et l'humidité dans un grand cahier ; un autre tient un chronomètre](/img/software/explorer/environnement-journal-banniere.webp)
+
 La carte mesure l'air toutes les cinq secondes et garde chaque mesure dans le fichier du disque USB, pour en tracer la courbe plus tard.
 
 <Blocs sample="wsen-hids/data-logger" confirmation="Renomme le fichier du disque USB de la carte en MESURES.CSV et y ajoute une ligne toutes les cinq secondes, à chaque démarrage du programme. Les lignes déjà écrites restent." alt="Programme en blocs : au démarrage, nommer le fichier MESURES extension CSV et, s'il est vide, écrire les titres des colonnes ; tant que le nommage a réussi, écrire une ligne avec les secondes écoulées, l'humidité et la température arrondies, séparées par des points-virgules, puis attendre 5 secondes" />
