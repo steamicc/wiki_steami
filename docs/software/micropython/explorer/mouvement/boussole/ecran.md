@@ -8,9 +8,7 @@ description: 'Une calibration à plat, puis une rose des vents qui suit le nord.
 
 # Une boussole à l'écran avec le pilote
 
-**Ce qu'on observe** : l'écran affiche `BOUSSOLE` en haut, `Calibration...` au centre et `Tourner` et `à plat` en bas. Une seconde plus tard, la console demande `Faire tourner la carte à plat sur un tour complet pour la calibration, pendant environ 25 secondes...`. Il faut alors faire tourner la carte posée à plat, écran vers le haut, sur plusieurs tours complets, jusqu'au message `Calibration terminée.`. Pendant la calibration, la console n'écrit rien d'autre. Si la carte n'a pas assez tourné, la console écrit `Un axe n'a pas assez tourné : réinitialiser la carte et recommencer.` à la place de `Calibration terminée.`, et `Erreur de lecture : calibration inchangée.` si une lecture a échoué. Elle rappelle ensuite `Faire tourner la carte à plat sur un tour complet pour un meilleur résultat.`, écrit la ligne de titres `cap_deg,direction`, puis environ quatre lignes par seconde avec le cap en degrés et la direction, par exemple `92.4,E`.
-
-L'écran affiche en même temps une rose des vents, avec les lettres `N`, `E`, `S` et `W` et une aiguille. Quand on tourne la carte, la rose tourne dans l'autre sens : le `N` et l'aiguille restent tournés vers le nord magnétique.
+Ce programme calibre la boussole à plat, puis dessine sur l'écran une rose des vents qui suit le nord et écrit le cap dans la console.
 
 ```python file=.external/micropython-steami-sample/examples/lis2mdl/compass-display/main.py
 
@@ -18,7 +16,20 @@ L'écran affiche en même temps une rose des vents, avec les lettres `N`, `E`, `
 
 **Dossier** : <LienSample id="lis2mdl/compass-display" />.
 
-**Comment ça marche** : quand la carte tourne à plat, seules les composantes x et y du champ terrestre changent : le point (x, y) décrit un cercle. Le champ propre de la carte, lui, tourne avec elle : il s'ajoute toujours de la même façon à x et à y, et déplace tout le cercle loin de l'origine. C'est ce qu'on appelle l'effet **fer dur** (_hard iron_). Sans correction, le cap calculé est faux.
+## Essayer
+
+[![Tourner la carte à plat sur plusieurs tours : les points mesurés dessinent un cercle décalé par le champ de la carte ; une fois ce décalage retiré, l'angle du point donne le cap](/img/diagrams/boussole-ecran.svg)](pathname:///img/diagrams/boussole-ecran.svg)
+
+1. Poser la carte à plat, loin des aimants et du métal, et lancer le programme : l'écran affiche `BOUSSOLE`, `Calibration...`, puis `Tourner` et `à plat` en bas.
+2. Quand la console demande `Faire tourner la carte à plat sur un tour complet pour la calibration, pendant environ 25 secondes...`, faire tourner la carte posée à plat, écran vers le haut, sur plusieurs tours complets, jusqu'au message `Calibration terminée.`. Rien d'autre ne s'écrit pendant ce temps.
+3. L'écran affiche alors une rose des vents, avec les lettres `N`, `E`, `S` et `W` et une aiguille. Tourner la carte : la rose tourne dans l'autre sens, et le `N` et l'aiguille restent tournés vers le nord magnétique.
+4. Lire la console : elle écrit environ quatre lignes par seconde, avec le cap en degrés et la direction, par exemple `92.4,E`. Après un quart de tour rapide, le cap met quelques secondes à rattraper la carte.
+
+Si la carte n'a pas assez tourné, la console écrit `Un axe n'a pas assez tourné : réinitialiser la carte et recommencer.` à la place de `Calibration terminée.`, et `Erreur de lecture : calibration inchangée.` si une lecture a échoué. Dans tous les cas, elle écrit ensuite `Faire tourner la carte à plat sur un tour complet pour un meilleur résultat.` et la ligne de titres `cap_deg,direction`.
+
+## Comment ça marche
+
+Quand la carte tourne à plat, seules les composantes x et y du champ terrestre changent : le point (x, y) décrit un cercle. Le champ propre de la carte, lui, tourne avec elle : il s'ajoute toujours de la même façon à x et à y, et déplace tout le cercle loin de l'origine. C'est ce qu'on appelle l'effet **fer dur** (_hard iron_). Sans correction, le cap calculé est faux.
 
 `calibrate_minmax_2d(samples=1000, delay_ms=20)` lit le champ 1000 fois, une fois toutes les 20 ms (d'où le réglage à 50 mesures par seconde avec `set_continuous(50)`), soit 20 secondes de pauses plus le temps des lectures, environ 25 secondes comme l'annonce le message, en notant le minimum et le maximum de x et de y. Le milieu de chaque intervalle donne le centre du cercle : ce sont les décalages `x_off` et `y_off`, que le pilote retire ensuite de chaque mesure. Le pilote calcule aussi une échelle, la moitié de l'étendue de chaque axe, mais il donne aux deux axes la moyenne des deux : x et y sont divisés par le même nombre, ce qui ne change pas l'angle. Cette calibration ne corrige donc que le décalage. Il faut des tours complets : sans eux, le minimum ou le maximum manque, et le centre est mal placé. `unturned_axis(flat=True)` vérifie ensuite que x et y ont assez varié pendant la calibration (voir [Le pilote en bref](/docs/software/micropython/reference/exemples/lis2mdl#le-driver-en-bref)). Pour recommencer la calibration, cliquer sur **Arrêter**, puis relancer le programme.
 

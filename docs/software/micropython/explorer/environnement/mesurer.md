@@ -8,13 +8,25 @@ description: "Les trois mesures et l'altitude, dans le même programme."
 
 # Mesurer la température, l'humidité et la pression
 
-Ce programme écrit dans la console le nom du composant qui fait chaque mesure, puis, chaque seconde, la température, l'humidité, la pression et l'altitude sur une ligne.
+Ce programme écrit chaque seconde dans la console la température, l'humidité, la pression et l'altitude sur une ligne.
 
 ```python file=.external/micropython-steami-sample/examples/environnement/meteo/main.py
 
 ```
 
 **Dossier** : <LienSample id="environnement/meteo" />.
+
+## Essayer
+
+[![Trois gestes : la main sur la carte fait monter la température, souffler de près fait monter l'humidité, monter un étage fait baisser la pression](/img/diagrams/environnement-mesurer.svg)](pathname:///img/diagrams/environnement-mesurer.svg)
+
+1. Lancer le programme : la console écrit trois lignes `Composant :`, une par mesure, puis une ligne par seconde, par exemple `23.0 °C  35 %  991.9 hPa  180 m`.
+2. Poser la main sur la carte : la température monte peu à peu.
+3. Souffler de près sur la carte : l'humidité monte, puis redescend.
+4. Monter un étage avec la carte : la pression baisse d'environ 0,4 hPa et l'altitude augmente d'environ 3 m.
+5. Poser un thermomètre à côté de la carte, attendre une dizaine de minutes, puis comparer. Sans calibration, une V1c affiche environ 5 °C de plus que l'air, car la carte chauffe : voir [Calibrer la température](/docs/software/micropython/parcours/calibrer/temperature).
+
+## Comment ça marche
 
 `Temperature` donne la température en °C, `Humidity` l'humidité relative en % et `Pressure` la pression en hPa. Sur une V1c, les trois classes utilisent le BME280 et le programme affiche trois fois `Composant : BME280` ; sur une V1a ou une V1b, il affiche `WSEN-HIDS` pour la température et l'humidité, `WSEN-PADS` pour la pression. Si le capteur ne répond pas, les lectures renvoient `nan`.
 

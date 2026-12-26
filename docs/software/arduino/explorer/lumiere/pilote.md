@@ -22,6 +22,16 @@ Composant APDS-9960. Pilote : bibliothèque STeaMi.
 
 <EssayerExemple id="lumiere/driver-apds9960" source="sample" />
 
+## Essayer
+
+[![Les quatre mesures de l'APDS-9960 : la lumière, lue par ce croquis, la couleur, la proximité d'un objet et les gestes](/img/diagrams/lumiere-pilote-arduino.svg)](pathname:///img/diagrams/lumiere-pilote-arduino.svg)
+
+1. Laisser le capteur découvert (au-dessus de l'écran, à droite) : le moniteur série écrit `Lumière ambiante (nombre brut) :` suivi d'un nombre, environ deux fois par seconde.
+2. Approcher la main du capteur : le nombre baisse.
+3. Diriger une lampe vers le capteur : le nombre monte.
+
+## Comment ça marche
+
 La valeur est un nombre brut du capteur, sans unité, qui augmente avec la lumière (pas des lux).
 
 Les exemples **STeaMi → APDS9960** montrent aussi la proximité infrarouge (**proximity**), un nombre brut de ce capteur, et la reconnaissance de gestes (**gesture**). La classe `SteamiProximity`, elle, mesure la proximité avec le capteur de distance, sur les trois releases (voir [Détecter un objet proche](/docs/software/arduino/explorer/distance/proximite)).

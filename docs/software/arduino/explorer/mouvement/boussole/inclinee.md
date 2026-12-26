@@ -10,7 +10,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le cap, carte inclinée
 
-Ce croquis écrit deux caps côte à côte, deux fois par seconde : celui qui suppose la carte à plat, et celui qui est corrigé de l'inclinaison. Pencher la carte sans la tourner pour voir le premier changer alors que le second reste à peu près le même.
+Ce croquis écrit deux caps côte à côte, deux fois par seconde : celui qui suppose la carte à plat, et celui qui est corrigé de l'inclinaison.
 
 ```cpp file=.external/arduino-steami-sample/examples/boussole/inclinee/inclinee.ino
 
@@ -18,7 +18,16 @@ Ce croquis écrit deux caps côte à côte, deux fois par seconde : celui qui su
 
 <EssayerExemple id="boussole/inclinee" source="sample" />
 
-Appuyer d'abord sur MENU et tourner la carte dans tous les sens pendant 12 secondes, sauf si une calibration `cm` est enregistrée sur la carte (voir [Calibration](/docs/software/arduino/explorer/mouvement/boussole/a-plat#calibration)).
+## Essayer
+
+[![La carte vue de côté, la prise USB vers l'est : à plat, les deux caps valent 90° ; côté USB levé ou baissé de 20°, le cap à plat passe à environ 120° ou 60°, le cap compensé reste près de 90°](/img/diagrams/boussole-inclinee.svg)](pathname:///img/diagrams/boussole-inclinee.svg)
+
+1. Appuyer sur MENU et tourner lentement la carte dans tous les sens pendant 12 secondes, jusqu'à `Calibration terminée. Pencher la carte sans la tourner.` (voir [Calibration](/docs/software/arduino/explorer/mouvement/boussole/a-plat#calibration)). Cette étape est inutile si une calibration `cm` est enregistrée sur la carte.
+2. Poser la carte à plat et la tourner pour que le bord qui porte, au dos, le connecteur USB pointe vers l'est : le moniteur série affiche environ `à plat : 90 deg   compensé : 90 deg`.
+3. Lever ce bord d'environ 20°, sans tourner la carte : le cap à plat s'écarte, vers 120 par exemple, alors que le cap compensé reste près de 90.
+4. Baisser ce bord d'environ 20° : le cap à plat s'écarte dans l'autre sens, vers 60 par exemple. Le cap compensé bouge peu.
+
+## Comment ça marche
 
 `headingTiltCompensated()` donne le même cap que `heading()`, corrigé de l'inclinaison de la carte avec l'accéléromètre. Il suit la même convention : 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, 90 vers l'est, 180 vers le sud et 270 vers l'ouest, de 0 à moins de 360. Carte à plat, les deux caps sont égaux. Penchée, jusqu'à 60° environ, la carte garde un cap compensé à peu près stable, alors que le cap à plat s'en écarte. Sur une V1c calibrée, le cap compensé est resté à 6° près du cap mesuré à plat en penchant la carte sur le côté, et à 11° près en levant ou baissant le haut de l'écran.
 

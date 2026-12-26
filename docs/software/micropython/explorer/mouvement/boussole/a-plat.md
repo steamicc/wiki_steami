@@ -8,15 +8,24 @@ description: "La direction du nord, la carte posée ou tenue à l'horizontale."
 
 # Le cap, carte à plat
 
-Ce programme écrit dans la console, deux fois par seconde, le cap de la carte et la direction la plus proche. Tenir la carte à plat, écran vers le haut, et la tourner pour voir le cap changer.
+Ce programme écrit dans la console, deux fois par seconde, le cap de la carte et la direction la plus proche.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/compass.py
 
 ```
 
-Au démarrage, la console affiche `Compass ready. Press MENU to calibrate (12 s).`, ou `No compass:` suivi de la cause quand le capteur ne répond pas. Le cap s'affiche ensuite deux fois par seconde, par exemple `90 deg E`, ou `no heading` quand la mesure échoue.
+## Essayer
 
-Un appui sur MENU calibre la boussole pendant 12 secondes : la console affiche `Calibrating: turn the board in every direction...`, puis `Calibration done.` ; pendant ce temps, tourner lentement la carte dans tous les sens, puis la reposer à plat. Si un axe n'a pas assez tourné, la console affiche `An axis was not turned enough: press MENU to try again.`. Un appui bref sur MENU, fait entre deux mesures, est pris en compte à la mesure suivante. Sans appui, la calibration enregistrée dans la carte, s'il y en a une, reste appliquée.
+[![La carte à plat vue de dessus, dans quatre positions : cap 0° N quand le bord de la prise USB pointe vers le nord, 90° E vers l'est, 180° S vers le sud, 270° W vers l'ouest](/img/diagrams/boussole-a-plat.svg)](pathname:///img/diagrams/boussole-a-plat.svg)
+
+1. Lancer le programme : la console affiche `Compass ready. Press MENU to calibrate (12 s).`, puis le cap deux fois par seconde.
+2. Appuyer sur MENU. La console affiche `Calibrating: turn the board in every direction...` : pendant 12 secondes, tourner lentement la carte [dans tous les sens](#calibration), jusqu'à `Calibration done.`. Si elle affiche `An axis was not turned enough: press MENU to try again.`, recommencer.
+3. Reposer la carte à plat, écran vers le haut, et la tourner jusqu'à lire un cap proche de 0, direction `N` : le bord qui porte, au dos, le connecteur USB pointe vers le nord.
+4. La tourner d'un quart de tour dans le sens des aiguilles d'une montre : la console affiche environ `90 deg E`. Continuer vers le sud (180), puis vers l'ouest (270).
+
+## Comment ça marche
+
+Si le capteur ne répond pas, la console affiche au démarrage `No compass:` suivi de la cause ; quand une mesure échoue, elle affiche `no heading`. Un appui bref sur MENU, fait entre deux mesures, est pris en compte à la mesure suivante. Sans appui, la calibration enregistrée dans la carte, s'il y en a une, reste appliquée.
 
 `Compass` donne le cap de la carte tenue à plat, écran vers le haut :
 
@@ -27,7 +36,11 @@ Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap fa
 
 ## Calibration
 
-Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Deux façons de calibrer :
+Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, souvent plus fort que celui de la Terre (25 à 65 µT) : sans calibration, le cap est faux. Pour calibrer, tourner lentement la carte dans tous les sens pendant 12 secondes, par exemple avec ces trois tours :
+
+[![Trois tours lents pendant les 12 secondes de la calibration : un tour à plat, un tour tête en bas, un tour sur le côté](/img/diagrams/boussole-calibration.svg)](pathname:///img/diagrams/boussole-calibration.svg)
+
+Deux façons de calibrer :
 
 - `boussole.calibrate(12)` mesure pendant 12 secondes, lancée par un appui sur MENU dans le programme ci-dessus. Cette calibration reste en mémoire vive : elle n'est pas enregistrée et se perd au redémarrage du programme. `calibrate(0)` ne fait rien. L'exemple [`compass.py`](/docs/software/micropython/reference/exemples/steami-board/mouvement/boussole) la lance par un appui sur MENU.
 - une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée d'elle-même au premier usage (voir [Calibration](/docs/software/micropython/reference/capteurs#calibration)). Sur une carte qui en a une, ne calibrer qu'au besoin : `calibrate()` la remplace jusqu'au redémarrage. `calibrate(12, save=True)` enregistre une telle calibration (voir [Enregistrer la calibration](#enregistrer-la-calibration)).

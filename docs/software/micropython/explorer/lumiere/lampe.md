@@ -8,11 +8,7 @@ description: "L'écran nomme la couleur dominante d'un objet tenu près du capte
 
 # Nommer la couleur dominante
 
-Ce programme demande une V1a ou une V1b.
-
-**Ce qu'on observe** : la couleur dominante d'un objet s'affiche sur l'écran. Au démarrage, la console écrit un titre, `Lampe de couleur`, encadré de lignes de signes `=`, puis `Ctrl-C pour arrêter.` et `Calibration de la lumière ambiante... Laisser le capteur découvert.`. Pendant un peu plus de trois secondes, l'écran affiche `Calibration...` et `Ne pas couvrir`, en blanc sur fond noir : laisser le capteur découvert, dans la lumière habituelle de la pièce. La console écrit ensuite `Calibration terminée. Limite fixée à :` suivi d'un nombre.
-
-L'écran montre alors `Dominante :` en haut, le nom de la couleur qui domine en dessous (`ROUGE`, `VERT`, `BLEU`, `MIXTE` ou `SOMBRE`), puis les quatre canaux sur deux lignes : `R:` et `G:` sur la première, `B:` et `C:` sur la seconde, par exemple `R:151` ou `C:412`. L'image se renouvelle plusieurs fois par seconde. Le fond est gris clair dans la lumière de la pièce ; il s'assombrit quand une main ou un objet fait de l'ombre au capteur, et le texte passe alors du noir au blanc. Un objet coloré tenu tout près du capteur change le nom affiché. Après la calibration, la console n'écrit plus rien. **Arrêter** fait écrire `Lampe de couleur arrêtée.`, éteint la mesure de lumière et laisse l'écran noir.
+Ce programme affiche sur l'écran la couleur dominante d'un objet. Il demande une V1a ou une V1b.
 
 ```python file=.external/micropython-steami-sample/examples/apds9960/color-lamp/main.py
 
@@ -20,7 +16,19 @@ L'écran montre alors `Dominante :` en haut, le nom de la couleur qui domine en 
 
 **Dossier** : <LienSample id="apds9960/color-lamp" />.
 
-**Comment ça marche** : `Screen()` et `screen.begin()` viennent en premier, tant que la mémoire est encore libre : l'image de l'écran occupe 8 192 octets d'un seul bloc sur une V1a ou une V1b (voir [Si l'écran ne démarre pas](/docs/software/micropython/explorer/ecran#si-lécran-ne-démarre-pas)). Le programme crée ensuite le pilote, sur le bus I²C interne `Steami.i2c()`, et lance les mesures de lumière avec `enable_light_sensor()`. Sur une V1c, il s'arrête à la création du pilote, avant de rien dessiner.
+## Essayer
+
+[![Quatre écrans : la calibration, capteur découvert ; la lumière de la pièce, sur fond gris clair ; un objet rouge tout près, ROUGE ; le capteur couvert, SOMBRE en blanc sur fond noir](/img/diagrams/lumiere-lampe.svg)](pathname:///img/diagrams/lumiere-lampe.svg)
+
+1. Démarrer dans la lumière habituelle de la pièce, sans couvrir le capteur (au-dessus de l'écran, à droite). Pendant un peu plus de trois secondes, l'écran affiche `Calibration...` et `Ne pas couvrir`. La console écrit ensuite `Calibration terminée. Limite fixée à :` suivi d'un nombre.
+2. Regarder l'écran : `Dominante :`, le nom de la couleur (`ROUGE`, `VERT`, `BLEU`, `MIXTE` ou `SOMBRE`), puis les quatre canaux, par exemple `R:151` ou `C:412`. `C:` est le canal clair. L'image se renouvelle plusieurs fois par seconde. Le fond est gris clair.
+3. Approcher un objet rouge tout près du capteur, puis un vert et un bleu, sans bouger ensuite : le nom affiché change. Le fond s'assombrit, car l'objet fait de l'ombre.
+4. Couvrir complètement le capteur : l'écran affiche `SOMBRE`, en blanc sur un fond sombre.
+5. **Arrêter** : la console écrit `Lampe de couleur arrêtée.`, la mesure de lumière s'éteint et l'écran devient noir.
+
+## Comment ça marche
+
+`Screen()` et `screen.begin()` viennent en premier, tant que la mémoire est encore libre : l'image de l'écran occupe 8 192 octets d'un seul bloc sur une V1a ou une V1b (voir [Si l'écran ne démarre pas](/docs/software/micropython/explorer/ecran#si-lécran-ne-démarre-pas)). Le programme crée ensuite le pilote, sur le bus I²C interne `Steami.i2c()`, et lance les mesures de lumière avec `enable_light_sensor()`. Sur une V1c, il s'arrête à la création du pilote, avant de rien dessiner.
 
 Les positions du dessin sont données pour l'écran de 128 pixels. La fonction `texte_en()` les convertit avec `screen.u()` (voir [Coordonnées et mise à l'échelle](/docs/software/micropython/explorer/ecran/dessiner#coordonnées-et-mise-à-léchelle)). La fonction `texte_centre()` calcule la position horizontale d'un texte centré à partir de la largeur de l'écran et de `screen.max_chars`, le nombre de caractères qui tiennent dans cette largeur : un caractère fait 8 pixels de large.
 

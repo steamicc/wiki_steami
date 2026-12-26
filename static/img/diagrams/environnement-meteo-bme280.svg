@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" width="800" height="292"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un étage plus haut : moins de pression, plus d'altitude</title>
+  <desc id="desc">En bas d'un escalier, la carte mesure 991,9 hPa et calcule une altitude de 180 m. Environ 3 mètres plus haut, elle mesure 991,5 hPa et calcule 183 m. Les valeurs changent peu à peu, en une vingtaine de secondes ou plus.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="291" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un étage plus haut : moins de pression, plus d'altitude</text>
+  <path d="M40 270 H316 v-20 h26 v-20 h26 v-20 h26 v-20 h26 v-20 H764" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="50" y="170" width="117.6" height="98.0" rx="11.76"/>
+  <circle cx="108.8" cy="219.0" r="40.18" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect class="carte" x="436" y="70" width="117.6" height="98.0" rx="11.76"/>
+  <circle cx="494.8" cy="119.0" r="40.18" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="182" y="194" text-anchor="start">En bas</text>
+  <text class="nom" x="182" y="220" text-anchor="start" style="fill:#0969da">991,9 hPa</text>
+  <text class="nom" x="182" y="244" text-anchor="start" style="fill:#bc4c00">altitude : 180 m</text>
+  <text class="nom" x="570" y="94" text-anchor="start">Environ 3 m plus haut</text>
+  <text class="nom" x="570" y="120" text-anchor="start" style="fill:#0969da">991,5 hPa</text>
+  <text class="nom" x="570" y="144" text-anchor="start" style="fill:#bc4c00">altitude : 183 m</text>
+  <text class="detail" x="436" y="206" text-anchor="start">Les valeurs changent peu à peu,</text>
+  <text class="detail" x="436" y="226" text-anchor="start">en une vingtaine de secondes ou plus.</text>
+</svg>

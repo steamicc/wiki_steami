@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus de lumière, plus grand nombre</title>
+  <desc id="desc">Trois situations, carte à plat vue de côté, avec les nombres du capteur en barres. Capteur découvert : la lumière donne un grand nombre, et la part de rouge en fait environ un tiers. Main au-dessus du capteur : tous les nombres baissent. Objet rouge tenu tout près : la lumière est moins forte qu'à découvert, mais la part de rouge est la plus grande partie de la lumière reçue.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="305" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus de lumière, plus grand nombre</text>
+  <rect class="carte" x="55" y="174" width="150" height="16" rx="5"/>
+  <rect x="88.0" y="167" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="183" y="168" width="13" height="6" rx="1" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <path class="fleche" d="M167 80 L167 150" marker-end="url(#fl)"/>
+  <path class="fleche" d="M189 84 L189 150" marker-end="url(#fl)"/>
+  <path class="fleche" d="M211 88 L211 150" marker-end="url(#fl)"/>
+  <text class="detail" x="135" y="100" text-anchor="end">lumière</text>
+  <text class="nom" x="135" y="218" text-anchor="middle">Capteur découvert</text>
+  <text class="detail" x="95" y="248" text-anchor="end">lumière</text>
+  <rect x="105" y="236" width="130.0" height="14" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="95" y="272" text-anchor="end">rouge</text>
+  <rect x="105" y="260" width="44.2" height="14" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <line x1="285.0" y1="64.0" x2="285.0" y2="286.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect class="carte" x="315" y="174" width="150" height="16" rx="5"/>
+  <rect x="348.0" y="167" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="443" y="168" width="13" height="6" rx="1" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <path d="M487 108 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="395" y="218" text-anchor="middle">Main au-dessus du capteur</text>
+  <text class="detail" x="355" y="248" text-anchor="end">lumière</text>
+  <rect x="365" y="236" width="28.6" height="14" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="355" y="272" text-anchor="end">rouge</text>
+  <rect x="365" y="260" width="10.4" height="14" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <line x1="545.0" y1="64.0" x2="545.0" y2="286.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect class="carte" x="575" y="174" width="150" height="16" rx="5"/>
+  <rect x="608.0" y="167" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="703" y="168" width="13" height="6" rx="1" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <rect x="677" y="142" width="70" height="12" rx="3" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="712" y="130" text-anchor="middle">objet rouge</text>
+  <text class="nom" x="655" y="218" text-anchor="middle">Objet rouge tout près</text>
+  <text class="detail" x="615" y="248" text-anchor="end">lumière</text>
+  <rect x="625" y="236" width="78.0" height="14" rx="2" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="615" y="272" text-anchor="end">rouge</text>
+  <rect x="625" y="260" width="57.2" height="14" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+</svg>

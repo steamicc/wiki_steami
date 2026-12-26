@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344" width="800" height="344"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus près, plus grand</title>
+  <desc id="desc">La carte est posée à plat, écran vers le haut, et une main descend vers le capteur. À plus de 25,5 cm, la valeur est 0. À 15 cm, elle est de 105. À 5 cm, elle est de 205 et le mot near apparaît, parce que la main est passée sous le seuil de 10 cm. La plus grande valeur possible est proche de 255.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="343" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Plus près, plus grand</text>
+  <line x1="24.0" y1="172.0" x2="776.0" y2="172.0" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="detail" x="24" y="165" text-anchor="start" style="fill:#cf222e">10 cm</text>
+  <rect class="carte" x="68" y="220" width="150" height="16" rx="5"/>
+  <rect x="101.0" y="213" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="189" y="214" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M230 55 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M195 210 V108" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="143" y="266" text-anchor="middle">Plus de 25,5 cm</text>
+  <rect x="68" y="282" width="150" height="16" rx="3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="143" y="324" text-anchor="middle">0</text>
+  <rect class="carte" x="318" y="220" width="150" height="16" rx="5"/>
+  <rect x="351.0" y="213" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="439" y="214" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M480 103 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M445 210 V156" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="393" y="266" text-anchor="middle">15 cm</text>
+  <rect x="318" y="282" width="150" height="16" rx="3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="318" y="282" width="61.76470588235294" height="16" rx="3" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="393" y="324" text-anchor="middle">105</text>
+  <rect class="carte" x="568" y="220" width="150" height="16" rx="5"/>
+  <rect x="601.0" y="213" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="689" y="214" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <path d="M730 143 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="695.0" y1="210.0" x2="695.0" y2="196.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="690.0" y1="210.0" x2="700.0" y2="210.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="690.0" y1="196.0" x2="700.0" y2="196.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <text class="nom" x="643" y="266" text-anchor="middle">5 cm</text>
+  <rect x="568" y="282" width="150" height="16" rx="3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="568" y="282" width="120.58823529411765" height="16" rx="3" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="643" y="324" text-anchor="middle" style="fill:#cf222e">205 near</text>
+</svg>

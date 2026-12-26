@@ -10,7 +10,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le cap, carte à plat
 
-Ce croquis écrit dans le moniteur série, deux fois par seconde, le cap de la carte et la direction la plus proche, par exemple `Cap : 90 deg (E)`. Tenir la carte à plat, écran vers le haut, et la tourner pour voir le cap changer.
+Ce croquis écrit dans le moniteur série, deux fois par seconde, le cap de la carte et la direction la plus proche, par exemple `Cap : 90 deg (E)`.
 
 ```cpp file=.external/arduino-steami-sample/examples/boussole/cap/cap.ino
 
@@ -18,7 +18,18 @@ Ce croquis écrit dans le moniteur série, deux fois par seconde, le cap de la c
 
 <EssayerExemple id="boussole/cap" source="sample" />
 
-Au démarrage, sauf si une calibration `cm` est enregistrée sur la carte (voir [Calibrations](/docs/software/arduino/explorer/avance/carte#calibrations)), la boussole n'est pas calibrée et le cap affiché est faux : appuyer sur MENU, tourner lentement la carte dans tous les sens pendant les 12 secondes, puis la reposer à plat. Le programme ne s'endort pas une demi-seconde entre deux affichages : il lit les boutons toutes les 5 ms environ, si bien que la calibration commence dès l'appui. D'après le code de la bibliothèque, une tape brève sur MENU ne serait pas perdue avec une boucle plus lente : la lecture suivante la retrouve (voir [Ne perdre aucun appui](/docs/software/arduino/explorer/led-boutons/boutons/appuis-brefs)). Pour la même raison, un appui sur MENU pendant la calibration est gardé : à la fin, le programme lance une seconde calibration de 12 secondes.
+## Essayer
+
+[![La carte à plat vue de dessus, dans quatre positions : cap 0° N quand le bord de la prise USB pointe vers le nord, 90° E vers l'est, 180° S vers le sud, 270° W vers l'ouest](/img/diagrams/boussole-a-plat.svg)](pathname:///img/diagrams/boussole-a-plat.svg)
+
+1. Téléverser le croquis : le moniteur série affiche le cap deux fois par seconde. Il est faux tant que la boussole n'est pas calibrée, sauf si une calibration `cm` est enregistrée sur la carte (voir [Calibrations](/docs/software/arduino/explorer/avance/carte#calibrations)).
+2. Appuyer sur MENU. Le moniteur série affiche `Calibration : tourner la carte dans tous les sens pendant 12 s` : tourner lentement la carte [dans tous les sens](#calibration), jusqu'à `Calibration terminée`. S'il affiche `Calibration ratée : recommencer, en tournant la carte dans tous les sens`, recommencer.
+3. Reposer la carte à plat, écran vers le haut, et la tourner jusqu'à lire un cap proche de 0, direction `N` : le bord qui porte, au dos, le connecteur USB pointe vers le nord.
+4. La tourner d'un quart de tour dans le sens des aiguilles d'une montre : le moniteur série affiche environ `Cap : 90 deg (E)`. Continuer vers le sud (180), puis vers l'ouest (270).
+
+## Comment ça marche
+
+Le programme ne s'endort pas une demi-seconde entre deux affichages : il lit les boutons toutes les 5 ms environ, si bien que la calibration commence dès l'appui. D'après le code de la bibliothèque, une tape brève sur MENU ne serait pas perdue avec une boucle plus lente : la lecture suivante la retrouve (voir [Ne perdre aucun appui](/docs/software/arduino/explorer/led-boutons/boutons/appuis-brefs)). Pour la même raison, un appui sur MENU pendant la calibration est gardé : à la fin, le programme lance une seconde calibration de 12 secondes.
 
 `SteamiCompass` donne le cap de la carte tenue à plat, écran vers le haut :
 
@@ -29,9 +40,13 @@ Le cap ne tient pas compte de l'inclinaison : une carte penchée donne un cap fa
 
 ## Calibration
 
-Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, plus fort que celui de la Terre : sans calibration, une V1c a lu 176 µT au total, champ terrestre compris, alors que le champ terrestre seul vaut 25 à 65 µT. Sans calibration, le cap est donc faux. Deux façons de calibrer :
+Le magnétomètre mesure aussi le champ magnétique de la carte elle-même, plus fort que celui de la Terre : sans calibration, une V1c a lu 176 µT au total, champ terrestre compris, alors que le champ terrestre seul vaut 25 à 65 µT. Sans calibration, le cap est donc faux. Pour calibrer, tourner lentement la carte dans tous les sens pendant 12 secondes, par exemple avec ces trois tours :
 
-- `boussole.calibrate(12)` mesure pendant 12 secondes : tourner lentement la carte dans tous les sens pendant ce temps. La calibration reste en mémoire vive, n'est pas enregistrée et se perd au redémarrage, à chaque Reset et à chaque téléversement. Le programme ci-dessus et l'exemple [**STeaMi → STEAMI_BOARD → Compass**](/docs/software/arduino/reference/exemples/steami-board/mouvement/boussole) la lancent par un appui sur MENU.
+[![Trois tours lents pendant les 12 secondes de la calibration : un tour à plat, un tour tête en bas, un tour sur le côté](/img/diagrams/boussole-calibration.svg)](pathname:///img/diagrams/boussole-calibration.svg)
+
+Deux façons de calibrer :
+
+- `boussole.calibrate(12)` mesure pendant 12 secondes. La calibration reste en mémoire vive, n'est pas enregistrée et se perd au redémarrage, à chaque Reset et à chaque téléversement. Le programme ci-dessus et l'exemple [**STeaMi → STEAMI_BOARD → Compass**](/docs/software/arduino/reference/exemples/steami-board/mouvement/boussole) la lancent par un appui sur MENU.
 - une calibration `cm` enregistrée dans la zone de configuration du DAPLink est appliquée automatiquement au démarrage (voir [Calibrations](/docs/software/arduino/explorer/avance/carte#calibrations)). `calibrate(12, true)` enregistre une telle calibration (voir [Enregistrer la calibration](#enregistrer-la-calibration)).
 
 Sur une V1c calibrée avec l'exemple Compass, le cap lu face au nord était proche de 359° (`N`) et face à l'est d'environ 70° (`E`) : la boussole indique une direction, pas un cap précis au degré. Les objets métalliques, les aimants et les câbles proches faussent aussi la mesure.

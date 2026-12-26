@@ -8,9 +8,7 @@ description: 'La lumière choisit la note : une main au-dessus du capteur la fai
 
 # Un thérémine de lumière
 
-Ce programme demande une V1a ou une V1b.
-
-**Ce qu'on observe** : le buzzer joue une note qui dépend de la lumière reçue par le capteur, comme un thérémine (un instrument dont on joue sans le toucher, en approchant la main). Plus le capteur reçoit de lumière, plus la note est aiguë : en approchant la main, on lui fait de l'ombre et la note descend. Le capteur complètement couvert, le buzzer se tait. La console écrit un titre, `Thérémine de lumière`, encadré de lignes de signes `=`, puis trois consignes : `Bouger la main au-dessus du capteur.`, `Le couvrir complètement coupe le son.` et `Ctrl-C pour arrêter.`. Ensuite, à chaque changement de note, elle écrit la lumière, le rang de la note et sa fréquence, par exemple `Lumière : 312 | Note : 7 | Fréquence : 330 Hz`, et `Muet` quand le buzzer se tait. **Arrêter** coupe le buzzer et fait écrire `Thérémine arrêté.`.
+Ce programme joue sur le buzzer une note qui dépend de la lumière reçue par le capteur, comme un thérémine (un instrument dont on joue sans le toucher, en approchant la main). Il demande une V1a ou une V1b.
 
 ```python file=.external/micropython-steami-sample/examples/apds9960/light-theremin/main.py
 
@@ -18,7 +16,19 @@ Ce programme demande une V1a ou une V1b.
 
 **Dossier** : <LienSample id="apds9960/light-theremin" />.
 
-**Comment ça marche** : le programme lit le canal clair avec `ambient_light()` toutes les 20 ms environ, et le transforme en note :
+## Essayer
+
+[![Main loin du capteur : note aiguë ; main proche : l'ombre rend la note plus grave ; capteur couvert : silence](/img/diagrams/lumiere-theremine.svg)](pathname:///img/diagrams/lumiere-theremine.svg)
+
+1. Laisser le capteur découvert (au-dessus de l'écran, à droite) : la note est aiguë si la pièce est bien éclairée. La console écrit la lumière, le rang de la note et sa fréquence, par exemple `Lumière : 312 | Note : 7 | Fréquence : 330 Hz`.
+2. Approcher lentement la main : elle fait de l'ombre et la note descend. La console écrit chaque nouvelle note.
+3. Éloigner la main : la note remonte.
+4. Couvrir complètement le capteur : le buzzer se tait et la console écrit `Muet`.
+5. **Arrêter** : le buzzer se coupe et la console écrit `Thérémine arrêté.`.
+
+## Comment ça marche
+
+Le programme lit le canal clair avec `ambient_light()` toutes les 20 ms environ, et le transforme en note :
 
 - en dessous de 45 (`LUMIERE_MIN`), le buzzer se tait ;
 - de 45 à 569, la plage est découpée en 14 parts égales de 37 ou 38 unités, une par note, de 131 Hz à 784 Hz ;

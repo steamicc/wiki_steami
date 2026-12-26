@@ -4,7 +4,7 @@ sidebar_position: 3
 description: "Les mesures du BME280 et l'altitude, enregistrées toutes les 5 secondes."
 ---
 
-<!-- cspell:ignore activites projets -->
+<!-- cspell:ignore activites projets humidite -->
 
 # Suivre le temps qu'il fait (V1c)
 
@@ -16,15 +16,24 @@ Ce programme **modifie la carte** : il nomme `WEATHER.CSV` le [fichier du disque
 
 :::
 
-**Ce qu'on observe** : la console écrit, toutes les 5 secondes, une ligne de la forme `T : 23.0 C  P : 991.9 hPa  H : 34.9 %RH  Alt : 180 m` : la température, la pression, l'humidité et l'altitude estimée. Les mêmes valeurs s'ajoutent au fichier `WEATHER.CSV`, sous la forme `23.0;991.9;34.9;180`, après la ligne de titres `temperature;pression;humidite;altitude`, écrite seulement si le fichier est vide. Pour voir le fichier à jour sur le lecteur **STEAMI**, débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)).
-
 ```python file=.external/micropython-steami-sample/examples/bme280/weather-station/main.py confirm="Nomme WEATHER.CSV le fichier du disque USB, puis y ajoute une ligne toutes les 5 secondes dans la mémoire flash externe, jusqu'à l'arrêt du programme ; les lignes déjà écrites restent"
 
 ```
 
 **Dossier** : <LienSample id="bme280/weather-station" />.
 
-**Comment ça marche** : ce programme enregistre un relevé dans le fichier du disque USB, avec le pilote `daplink_flash`. Le croquis Arduino de la page [Suivre le temps qu'il fait (V1c)](/docs/software/arduino/explorer/environnement/meteo-bme280) est différent : il suit la tendance de la pression toutes les 10 secondes, sans rien écrire sur la carte.
+## Essayer
+
+[![En bas d'un escalier, 991,9 hPa et une altitude de 180 m. Environ 3 m plus haut, 991,5 hPa et 183 m. Les valeurs changent peu à peu](/img/diagrams/environnement-meteo-bme280.svg)](pathname:///img/diagrams/environnement-meteo-bme280.svg)
+
+1. Lancer le programme : toutes les 5 secondes, la console écrit une ligne de la forme `T : 23.0 C  P : 991.9 hPa  H : 34.9 %RH  Alt : 180 m` : la température, la pression, l'humidité et l'altitude estimée.
+2. Monter un étage avec la carte : la pression baisse d'environ 0,4 hPa et l'altitude augmente d'environ 3 m, peu à peu, à cause du filtre.
+3. Souffler de près sur la carte : l'humidité monte.
+4. Débrancher le câble USB, et aussi la batterie si elle est branchée, puis rebrancher : le fichier `WEATHER.CSV` du lecteur **STEAMI** est à jour (voir [Fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb)). Il contient les mêmes valeurs, sous la forme `23.0;991.9;34.9;180`, après la ligne de titres `temperature;pression;humidite;altitude`.
+
+## Comment ça marche
+
+Ce programme enregistre un relevé dans le fichier du disque USB, avec le pilote `daplink_flash`. Le croquis Arduino de la page [Suivre le temps qu'il fait (V1c)](/docs/software/arduino/explorer/environnement/meteo-bme280) est différent : il suit la tendance de la pression toutes les 10 secondes, sans rien écrire sur la carte.
 
 Le capteur est réglé pour des mesures de pression peu bruitées : `set_oversampling()` prend deux échantillons pour la température et l'humidité, seize pour la pression, ce qui porte une mesure à 49 ms au plus, et `set_iir_filter(FILTER_16)` active le filtre le plus fort. `set_continuous(standby=STANDBY_1000_MS)` fait mesurer le capteur en continu, avec une pause d'une seconde : environ une mesure par seconde. Dans la boucle, `read()` ne déclenche rien : il lit la dernière mesure terminée, et le programme n'en garde qu'une sur cinq environ. D'après la fiche technique de Bosch, avec ce filtre, il faut une vingtaine de mesures, ici une vingtaine de secondes, pour que la valeur lue suive les trois quarts d'un changement de pression ou de température.
 

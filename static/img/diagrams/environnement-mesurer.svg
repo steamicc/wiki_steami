@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 308" width="800" height="308"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un geste pour changer chaque mesure</title>
+  <desc id="desc">Trois gestes. La main sur la carte : la température monte. Souffler de près sur la carte : l'humidité monte. Monter un étage avec la carte : la pression baisse.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="307" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un geste pour changer chaque mesure</text>
+  <line x1="267.0" y1="64.0" x2="267.0" y2="296.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="533.0" y1="64.0" x2="533.0" y2="296.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect class="carte" x="59" y="154" width="150" height="16" rx="5"/>
+  <rect x="92.0" y="147" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M182 94 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="325" y="154" width="150" height="16" rx="5"/>
+  <rect x="358.0" y="147" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M366 84 q8 11 0 22 q-8 11 0 22" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M400 84 q8 11 0 22 q-8 11 0 22" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M434 84 q8 11 0 22 q-8 11 0 22" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M562 184 h70 v-14 h16 v-14 h16 v-14 h16 v-14 h16 v-14 h70" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(564 134) scale(0.46)">  <rect class="carte" x="0" y="0" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="60.0" cy="50.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+</g><g transform="translate(706 64) scale(0.46)">  <rect class="carte" x="0" y="0" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="60.0" cy="50.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+</g>  <path class="fleche" d="M628 118 L 690 82" marker-end="url(#fl)"/>
+  <text class="nom" x="134" y="216" text-anchor="middle">Main sur la carte</text>
+  <rect x="44" y="234" width="180" height="50" rx="8" fill="#ffffff" stroke="#cf222e" stroke-width="1.8"/>
+  <path d="M66 272 V247 m-6 6 l6 -6 l6 6" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="146" y="264" text-anchor="middle" style="fill:#cf222e">température : monte</text>
+  <text class="nom" x="400" y="216" text-anchor="middle">Souffler de près</text>
+  <rect x="310" y="234" width="180" height="50" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.8"/>
+  <path d="M332 272 V247 m-6 6 l6 -6 l6 6" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="412" y="264" text-anchor="middle" style="fill:#0969da">humidité : monte</text>
+  <text class="nom" x="664" y="216" text-anchor="middle">Monter un étage</text>
+  <rect x="574" y="234" width="180" height="50" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.8"/>
+  <path d="M596 246 V271 m-6 -6 l6 6 l6 -6" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="676" y="264" text-anchor="middle" style="fill:#1a7f37">pression : baisse</text>
+</svg>

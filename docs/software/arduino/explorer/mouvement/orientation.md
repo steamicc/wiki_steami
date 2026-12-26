@@ -37,7 +37,7 @@ Le second bipe et compte les chutes :
 
 La page [Exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board/mouvement/chute-libre) présente cet exemple en détail.
 
-`isFalling()` vaut `true` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `isFalling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 5 ms. Pour essayer, laisser tomber la carte de quelques centimètres sur un coussin.
+`isFalling()` vaut `true` pendant une chute libre : la carte qui tombe ne mesure presque plus la pesanteur, et `strength()` passe sous 0,3 g. `isFalling(0.5)` change ce seuil, en g. Une chute de 10 cm ne dure qu'environ 140 ms : la boucle doit mesurer souvent, ici toutes les 5 ms.
 
 Si le capteur ne répond pas, `orientation()` renvoie un texte vide (`""`) et `isFalling()` renvoie `false`.
 
@@ -48,3 +48,17 @@ Un troisième croquis, plus court, joue un la (880 Hz, 300 ms) sur le buzzer tan
 ```
 
 <EssayerExemple id="mouvement/chute" source="sample" />
+
+## Essayer
+
+Pour la position :
+
+[![Six positions de la carte et le nom de chacune : BOTTOM_EDGE_DOWN, connecteur en bas ; TOP_EDGE_DOWN, tête en bas ; RIGHT_EDGE_DOWN et LEFT_EDGE_DOWN, sur un bord ; SCREEN_UP et SCREEN_DOWN, à plat](/img/diagrams/axes-carte.svg)](pathname:///img/diagrams/axes-carte.svg)
+
+Pour la chute :
+
+[![Carte dans la main : 1 g ; carte en chute : moins de 0,3 g, chute détectée ; carte sur le coussin : de nouveau 1 g](/img/diagrams/mouvement-orientation.svg)](pathname:///img/diagrams/mouvement-orientation.svg)
+
+1. Avec **Orientation**, tourner lentement la carte et la poser sur chacun de ses bords : le moniteur série écrit un nom à chaque changement, avec souvent `MOVING` entre deux positions.
+2. Avec **FreeFall**, laisser tomber la carte de quelques centimètres sur un coussin : un bip, puis `Fall 1` dans le moniteur série. Le nombre augmente à chaque chute.
+3. Avec le troisième croquis, refaire la même chute : le buzzer joue un la, sans rien écrire.
