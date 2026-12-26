@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Ce que montre l'écran, du soir au matin</title>
+  <desc id="desc">Cinq écrans successifs. Un, au coucher : la lumière, le son, la température et le message A : démarrer. Deux, pendant 30 secondes : les mêmes mesures et la durée, 0 min. Trois, toute la nuit : une page noire. Quatre, au lever : un appui sur B rallume la page, qui montre 9 h 10 min. Cinq, un appui sur A met en pause : l'écran propose A : reprendre. Valeurs d'exemple.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="859" height="359" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Ce que montre l'écran, du soir au matin</text>
+  <circle cx="92.0" cy="142.0" r="68" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="92.0" y="108.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">Chambre</text>
+  <text x="92.0" y="140.0" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">2.4</text>
+  <text x="92.0" y="158.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">%</text>
+  <text x="92.0" y="176.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">38 dB 19.2 °C</text>
+  <text x="92.0" y="192.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">A : démarrer</text>
+  <circle cx="92.0" cy="238.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="92" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="92" y="270" text-anchor="middle">Au coucher</text>
+  <text class="detail" x="92" y="290" text-anchor="middle">appuyer sur A</text>
+  <text class="detail" x="92" y="307" text-anchor="middle">et noter l'heure</text>
+  <path class="fleche" d="M164 142 H187" marker-end="url(#fl)"/>
+  <circle cx="261.0" cy="142.0" r="68" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="261.0" y="108.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">Chambre</text>
+  <text x="261.0" y="140.0" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">2.4</text>
+  <text x="261.0" y="158.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">%</text>
+  <text x="261.0" y="176.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">38 dB 19.2 °C</text>
+  <text x="261.0" y="192.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">0 min</text>
+  <circle cx="261.0" cy="238.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="261" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="261" y="270" text-anchor="middle">30 secondes</text>
+  <text class="detail" x="261" y="290" text-anchor="middle">vérifier que rien</text>
+  <text class="detail" x="261" y="307" text-anchor="middle">n'est signalé</text>
+  <path class="fleche" d="M333 142 H356" marker-end="url(#fl)"/>
+  <circle cx="430.0" cy="142.0" r="68" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="430.0" cy="238.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="430" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="430" y="270" text-anchor="middle">Toute la nuit</text>
+  <text class="detail" x="430" y="290" text-anchor="middle">page noire,</text>
+  <text class="detail" x="430" y="307" text-anchor="middle">le relevé continue</text>
+  <path class="fleche" d="M502 142 H525" marker-end="url(#fl)"/>
+  <circle cx="599.0" cy="142.0" r="68" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="599.0" y="108.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">Chambre</text>
+  <text x="599.0" y="140.0" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">12.6</text>
+  <text x="599.0" y="158.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">%</text>
+  <text x="599.0" y="176.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">41 dB 18.4 °C</text>
+  <text x="599.0" y="192.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">9 h 10 min</text>
+  <circle cx="599.0" cy="238.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="599" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="599" y="270" text-anchor="middle">Au lever</text>
+  <text class="detail" x="599" y="290" text-anchor="middle">un appui sur B</text>
+  <text class="detail" x="599" y="307" text-anchor="middle">rallume la page</text>
+  <path class="fleche" d="M671 142 H694" marker-end="url(#fl)"/>
+  <circle cx="768.0" cy="142.0" r="68" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="768.0" y="108.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">Chambre</text>
+  <text x="768.0" y="140.0" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">12.6</text>
+  <text x="768.0" y="158.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">%</text>
+  <text x="768.0" y="176.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">41 dB 18.4 °C</text>
+  <text x="768.0" y="192.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#ffffff">A : reprendre</text>
+  <circle cx="768.0" cy="238.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="768" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="768" y="270" text-anchor="middle">Pour arrêter</text>
+  <text class="detail" x="768" y="290" text-anchor="middle">un appui sur A,</text>
+  <text class="detail" x="768" y="307" text-anchor="middle">page allumée</text>
+  <text class="detail" x="24" y="342" text-anchor="start">Valeurs d'exemple. Le grand nombre est la lumière ; en dessous, le son de la dernière seconde et la température.</text>
+</svg>

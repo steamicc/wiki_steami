@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois minutes pour faire connaissance</title>
+  <desc id="desc">Dessin d'exemple. Le bouton A lance le relevé. Pendant une minute, la classe se tait et l'écran affiche Lieu 1. Le bouton B passe au Lieu 2 : la classe chuchote. Le bouton B passe au Lieu 3 : la classe discute et le nombre monte. Le bouton A met en pause.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="363" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois minutes pour faire connaissance</text>
+  <rect x="580" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="678.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">exemple, dessin</text>
+  <rect x="63" y="72" width="174" height="246" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="128.0" cy="106.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M108.5 141.1 q0 -19.5 19.5 -19.5 q19.5 0 19.5 19.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="178.0" cy="106.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M158.5 141.1 q0 -19.5 19.5 -19.5 q19.5 0 19.5 19.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150.0" cy="212.0" r="58" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="150.0" y="181.8" text-anchor="middle" font-size="15.66" font-weight="400" fill="#ffffff">Lieu 1</text>
+  <text x="150.0" y="216.6" text-anchor="middle" font-size="30.16" font-weight="700" fill="#ffffff">46</text>
+  <text x="150.0" y="231.7" text-anchor="middle" font-size="13.34" font-weight="400" fill="#ffffff">dB</text>
+  <text x="150.0" y="249.1" text-anchor="middle" font-size="13.34" font-weight="400" fill="#ffffff">40 s</text>
+  <text class="nom" x="150" y="294" text-anchor="middle">Se taire</text>
+  <text class="detail" x="150" y="311" text-anchor="middle">une minute</text>
+  <rect x="313" y="72" width="174" height="246" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="378.0" cy="106.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M358.5 141.1 q0 -19.5 19.5 -19.5 q19.5 0 19.5 19.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M397.1 95.0 A22 22 0 0 1 397.1 117.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="428.0" cy="106.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M408.5 141.1 q0 -19.5 19.5 -19.5 q19.5 0 19.5 19.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="400.0" cy="212.0" r="58" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="400.0" y="181.8" text-anchor="middle" font-size="15.66" font-weight="400" fill="#ffffff">Lieu 2</text>
+  <text x="400.0" y="216.6" text-anchor="middle" font-size="30.16" font-weight="700" fill="#ffffff">54</text>
+  <text x="400.0" y="231.7" text-anchor="middle" font-size="13.34" font-weight="400" fill="#ffffff">dB</text>
+  <text x="400.0" y="249.1" text-anchor="middle" font-size="13.34" font-weight="400" fill="#ffffff">1 min</text>
+  <text class="nom" x="400" y="294" text-anchor="middle">Chuchoter</text>
+  <text class="detail" x="400" y="311" text-anchor="middle">une minute</text>
+  <rect x="563" y="72" width="174" height="246" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="628.0" cy="106.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M608.5 141.1 q0 -19.5 19.5 -19.5 q19.5 0 19.5 19.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M647.1 95.0 A22 22 0 0 1 647.1 117.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M655.0 90.5 A31 31 0 0 1 655.0 121.5" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M662.8 86.0 A40 40 0 0 1 662.8 126.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="692.0" cy="106.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M672.5 141.1 q0 -19.5 19.5 -19.5 q19.5 0 19.5 19.5 z" fill="#dbe9f7" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="650.0" cy="212.0" r="58" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="650.0" y="181.8" text-anchor="middle" font-size="15.66" font-weight="400" fill="#ffffff">Lieu 3</text>
+  <text x="650.0" y="216.6" text-anchor="middle" font-size="30.16" font-weight="700" fill="#ffffff">66</text>
+  <text x="650.0" y="231.7" text-anchor="middle" font-size="13.34" font-weight="400" fill="#ffffff">dB</text>
+  <text x="650.0" y="249.1" text-anchor="middle" font-size="13.34" font-weight="400" fill="#ffffff">2 min</text>
+  <text class="nom" x="650" y="294" text-anchor="middle">Discuter</text>
+  <text class="detail" x="650" y="311" text-anchor="middle">une minute</text>
+  <circle cx="31.0" cy="212.0" r="17" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="31.0" y="217.8" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">A</text>
+  <circle cx="275.0" cy="212.0" r="17" fill="#bc4c00" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="275.0" y="217.8" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">B</text>
+  <circle cx="525.0" cy="212.0" r="17" fill="#bc4c00" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="525.0" y="217.8" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">B</text>
+  <circle cx="769.0" cy="212.0" r="17" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="769.0" y="217.8" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">A</text>
+  <text class="detail" x="31" y="250" text-anchor="middle">départ</text>
+  <text class="detail" x="275" y="250" text-anchor="middle">suivant</text>
+  <text class="detail" x="525" y="250" text-anchor="middle">suivant</text>
+  <text class="detail" x="769" y="250" text-anchor="middle">pause</text>
+  <text class="detail" x="400" y="346" text-anchor="middle">Un appui sur B change de numéro : la carte ne sait pas ce qui se passe, il faut le noter.</text>
+</svg>

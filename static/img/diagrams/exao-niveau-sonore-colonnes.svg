@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 398" width="880" height="398"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une colonne pour l'heure, à gauche des décibels</title>
+  <desc id="desc">Dessin d'exemple. À gauche, la feuille de calcul : temps_s, reprise, lieu, puis une colonne D ajoutée pour l'heure, calculée avec =$H$1+A2/86400, puis niveau_db en E et max_db en F. Les colonnes D, E et F sont à sélectionner ensemble. À droite, le graphique XY obtenu : l'heure en bas, et deux courbes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="397" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une colonne pour l'heure, à gauche des décibels</text>
+  <rect x="660" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="758.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">exemple, dessin</text>
+  <rect x="24" y="64" width="416" height="225" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="24" y="64" width="416" height="25" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="64" width="30" height="225" rx="0" fill="#eaeef2" stroke="none" stroke-width="1.5"/>
+  <rect x="228" y="89" width="62" height="200" rx="0" fill="#fff8c5" stroke="none" stroke-width="1.5"/>
+  <rect x="290" y="89" width="80" height="200" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="370" y="89" width="70" height="200" rx="0" fill="#fff1e5" stroke="none" stroke-width="1.5"/>
+  <line x1="24.0" y1="89.0" x2="440.0" y2="89.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="114.0" x2="440.0" y2="114.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="139.0" x2="440.0" y2="139.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="164.0" x2="440.0" y2="164.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="189.0" x2="440.0" y2="189.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="214.0" x2="440.0" y2="214.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="239.0" x2="440.0" y2="239.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="24.0" y1="264.0" x2="440.0" y2="264.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="54.0" y1="64.0" x2="54.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="120.0" y1="64.0" x2="120.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="182.0" y1="64.0" x2="182.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="228.0" y1="64.0" x2="228.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="290.0" y1="64.0" x2="290.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <line x1="370.0" y1="64.0" x2="370.0" y2="289.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <rect x="24" y="64" width="416" height="225" rx="0" fill="none" stroke="#57606a" stroke-width="1.5"/>
+  <text x="87.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">A</text>
+  <text x="151.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">B</text>
+  <text x="205.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">C</text>
+  <text x="259.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">D</text>
+  <text x="330.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">E</text>
+  <text x="405.0" y="81.0" text-anchor="middle" font-size="13" font-weight="700" fill="#57606a">F</text>
+  <text x="39.0" y="106.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">1</text>
+  <text x="87.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">temps_s</text>
+  <text x="151.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">reprise</text>
+  <text x="205.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">lieu</text>
+  <text x="259.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">heure</text>
+  <text x="330.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">niveau_db</text>
+  <text x="405.0" y="106.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">max_db</text>
+  <text x="39.0" y="131.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">2</text>
+  <text x="87.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="151.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:15</text>
+  <text x="330.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328"></text>
+  <text x="405.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328"></text>
+  <text x="39.0" y="156.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">3</text>
+  <text x="87.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">300</text>
+  <text x="151.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:20</text>
+  <text x="330.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">51,5</text>
+  <text x="405.0" y="156.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">62,4</text>
+  <text x="39.0" y="181.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">4</text>
+  <text x="87.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">600</text>
+  <text x="151.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:25</text>
+  <text x="330.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">51,5</text>
+  <text x="405.0" y="181.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">63,2</text>
+  <text x="39.0" y="206.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">5</text>
+  <text x="87.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">900</text>
+  <text x="151.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:30</text>
+  <text x="330.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">52,8</text>
+  <text x="405.0" y="206.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">60,0</text>
+  <text x="39.0" y="231.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">6</text>
+  <text x="87.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1200</text>
+  <text x="151.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:35</text>
+  <text x="330.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">50,1</text>
+  <text x="405.0" y="231.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">59,4</text>
+  <text x="39.0" y="256.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">7</text>
+  <text x="87.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1500</text>
+  <text x="151.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:40</text>
+  <text x="330.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">54,8</text>
+  <text x="405.0" y="256.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">66,3</text>
+  <text x="39.0" y="281.0" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">8</text>
+  <text x="87.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1800</text>
+  <text x="151.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">0</text>
+  <text x="205.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">1</text>
+  <text x="259.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">08:45</text>
+  <text x="330.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">52,3</text>
+  <text x="405.0" y="281.0" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">59,9</text>
+  <line x1="228.0" y1="299.0" x2="228.0" y2="307.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="440.0" y1="299.0" x2="440.0" y2="307.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="228.0" y1="307.0" x2="440.0" y2="307.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <text class="nom" x="334.0" y="326" text-anchor="middle">à sélectionner ensemble</text>
+  <rect x="24" y="346" width="16" height="16" rx="0" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="detail" x="48" y="359" text-anchor="start">D : colonne ajoutée. En D2 : =$H$1+A2/86400</text>
+  <text class="detail" x="48" y="379" text-anchor="start">En H1 : 08:15, l'heure de l'appui sur A</text>
+  <line x1="520.0" y1="274.0" x2="836.0" y2="274.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="512" y="278.0" text-anchor="end">40</text>
+  <line x1="520.0" y1="231.5" x2="836.0" y2="231.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="512" y="235.5" text-anchor="end">50</text>
+  <line x1="520.0" y1="189.0" x2="836.0" y2="189.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="512" y="193.0" text-anchor="end">60</text>
+  <line x1="520.0" y1="146.5" x2="836.0" y2="146.5" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="512" y="150.5" text-anchor="end">70</text>
+  <line x1="520.0" y1="104.0" x2="836.0" y2="104.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="512" y="108.0" text-anchor="end">80</text>
+  <line x1="520.0" y1="104.0" x2="520.0" y2="274.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="520.0" y1="274.0" x2="836.0" y2="274.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="836" y="316" text-anchor="end"></text>
+  <text class="nom" x="486" y="90" text-anchor="start">niveau (dB estimés)</text>
+  <line x1="555.1" y1="274.0" x2="555.1" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="555.1111111111111" y="294" text-anchor="middle">8 h 30</text>
+  <line x1="625.3" y1="274.0" x2="625.3" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="625.3333333333334" y="294" text-anchor="middle">9 h</text>
+  <line x1="695.6" y1="274.0" x2="695.6" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="695.5555555555555" y="294" text-anchor="middle">9 h 30</text>
+  <line x1="765.8" y1="274.0" x2="765.8" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="765.7777777777778" y="294" text-anchor="middle">10 h</text>
+  <line x1="836.0" y1="274.0" x2="836.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="836.0" y="294" text-anchor="middle">10 h 30</text>
+  <polyline points="531.7,178.6 543.4,175.3 555.1,189.2 566.8,191.6 578.5,162.4 590.2,189.4 601.9,181.5 613.6,176.0 625.3,179.2 637.0,169.2 648.7,171.7 660.4,142.5 672.1,144.3 683.9,125.7 695.6,120.4 707.3,120.0 719.0,134.2 730.7,114.2 742.4,123.9 754.1,109.1 765.8,130.9 777.5,141.6 789.2,223.9 800.9,217.1 812.6,216.0 824.3,178.0 836.0,175.4" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="531.7,225.3 543.4,225.1 555.1,219.5 566.8,231.2 578.5,211.3 590.2,221.5 601.9,222.8 613.6,217.9 625.3,214.9 637.0,218.4 648.7,218.4 660.4,175.2 672.1,174.1 683.9,173.9 695.6,171.0 707.3,168.3 719.0,175.4 730.7,158.3 742.4,168.3 754.1,159.4 765.8,168.3 777.5,174.9 789.2,260.0 800.9,259.6 812.6,252.9 824.3,214.3 836.0,211.9" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="fleche" d="M448 188 H470" marker-end="url(#fl)"/>
+  <text class="nom" x="520" y="324" text-anchor="start">XY (dispersion), Points et lignes</text>
+  <text class="detail" x="520" y="344" text-anchor="start">D, à gauche, donne l'axe horizontal ;</text>
+  <text class="detail" x="520" y="362" text-anchor="start">E et F donnent les deux courbes.</text>
+</svg>

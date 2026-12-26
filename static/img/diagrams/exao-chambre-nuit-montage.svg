@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 462" width="900" height="462"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La chambre équipée, la nuit</title>
+  <desc id="desc">Une chambre la nuit et, en grand, le dessus du meuble. Un : le lit est laissé libre, sans carte, ni chargeur, ni câble. Deux : la carte est debout sur un meuble, rien dessus ni contre elle. Trois : un carton debout, entre l'écran et le lit, garde la lueur de son côté. Quatre : le Light Sensor, au bout de son câble, est posé loin de l'écran, face à la pièce. Cinq : le chargeur USB est dans une prise loin du lit.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="899" height="461" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La chambre équipée, la nuit</text>
+  <rect x="24" y="60" width="480" height="276" rx="6" fill="#2f3b5c" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="336" width="480" height="10" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="68" y="84" width="84" height="84" rx="3" fill="#24304f" stroke="#dfe5f2" stroke-width="4"/>
+  <circle cx="128.0" cy="108.0" r="11" fill="#fff3c4" stroke="none" stroke-width="1.5"/>
+  <circle cx="86.0" cy="104.0" r="1.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="100.0" cy="140.0" r="1.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="84.0" cy="150.0" r="1.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="136.0" cy="146.0" r="1.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <line x1="110.0" y1="84.0" x2="110.0" y2="168.0" stroke="#dfe5f2" stroke-width="3" stroke-linecap="round"/>
+  <rect x="40" y="244" width="10" height="92" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="268" y="274" width="8" height="62" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="48" y="302" width="222" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="50" y="282" width="218" height="21" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="54" y="268" width="50" height="16" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="86.0" cy="260.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M74 256 q10 -14 25 -2" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M102 282 q6 -26 34 -25 q50 -10 106 6 q18 4 20 19 z" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="394" y="286" width="26" height="34" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="403.0" cy="303.0" r="2.2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="411.0" cy="303.0" r="2.2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M363 238 V276 C363 304 380 303 402 303" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="328" y="236" width="164" height="9" rx="2" fill="#d4a72c" stroke="#1f2328" stroke-width="0.8"/>
+  <rect x="334" y="245" width="8" height="91" rx="0" fill="#d4a72c" stroke="#1f2328" stroke-width="0.8"/>
+  <rect x="478" y="245" width="8" height="91" rx="0" fill="#d4a72c" stroke="#1f2328" stroke-width="0.8"/>
+  <path d="M372.4 199.28 L348.4 178.88 V236 H376.0 Z" fill="#9fc3ff" opacity=".22"/>
+  <path d="M384.4 182.48 C384.4 168.08 361.6 165.68 361.6 190.88 V236" fill="none" stroke="#c9d1d9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M404.8 199.28 C419.2 199.28 419.2 233.0 436.0 233.0" fill="none" stroke="#c9d1d9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="346.0" y="171.68" width="3.0" height="64.32" rx="0.6" fill="#c08d52" stroke="#1f2328" stroke-width="0.8"/>
+  <rect x="373.6" y="232.4" width="28.799999999999997" height="3.5999999999999996" rx="0.6" fill="#d4a72c" stroke="#1f2328" stroke-width="0.8"/>
+  <g transform="translate(388 197.5) rotate(0) scale(0.6)">
+<path d="M0 -30.73A30.73 30.73 0 0 1 30.1 -6.27A1.1 1.1 0 0 1 29 -5.17L25.7 -5.17A0.9 0.9 0 0 0 25.7 -3.37L29.75 -3.37A0.9 0.9 0 0 1 30.65 -2.47L30.65 2.47A0.9 0.9 0 0 1 29.75 3.37L25.7 3.37A0.9 0.9 0 0 0 25.7 5.17L29 5.17A1.1 1.1 0 0 1 30.1 6.27L29.53 8.49L28.99 10.18L28.35 11.84L27.62 13.46L26.8 15.03L25.89 16.54L24.76 19.77L24.1 21.89L23.66 23.56L23.36 24.98L23.18 26.29L23.08 27.6L23.06 29.07L23.13 30.8L23.33 33.08L23.71 36.26L24.42 41.34L25.9 50.94L25.9 59.2A2 2 0 0 1 23.9 61.19L22.71 61.19L22.53 60.28L20.68 60.28L20.5 61.19L12.54 61.19L12.37 60.28L10.53 60.28L10.35 61.19L1.11 61.19L0.94 60.28L-0.91 60.28L-1.09 61.19L-10.31 61.19L-10.49 60.28L-12.33 60.28L-12.51 61.19L-20.47 61.19L-20.65 60.28L-22.5 60.28L-22.68 61.19L-23.9 61.19A2 2 0 0 1 -25.9 59.2L-25.9 50.94L-24.42 41.34L-23.71 36.26L-23.33 33.08L-23.13 30.8L-23.06 29.07L-23.08 27.6L-23.18 26.29L-23.36 24.98L-23.66 23.56L-24.1 21.89L-24.76 19.77L-25.89 16.54L-26.8 15.03L-27.62 13.46L-28.35 11.84L-28.99 10.18L-29.53 8.49L-30.1 6.27A1.1 1.1 0 0 1 -29 5.17L-25.7 5.17A0.9 0.9 0 0 0 -25.7 3.37L-29.75 3.37A0.9 0.9 0 0 1 -30.65 2.47L-30.65 -2.47A0.9 0.9 0 0 1 -29.75 -3.37L-25.7 -3.37A0.9 0.9 0 0 0 -25.7 -5.17L-29 -5.17A1.1 1.1 0 0 1 -30.1 -6.27A30.73 30.73 0 0 1 0 -30.73Z" fill="#1a1a1a"/><path d="M-24.2 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-21.599999999999998" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-14 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-2.6 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="0.0" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M8.8 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M19 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="21.6" cy="54.2" r="1.7" fill="#e0f2f1"/><circle r="21.3" fill="#bdbdb8"/><rect x="-11.5" y="15" width="23" height="10.5" fill="#bdbdb8"/><circle r="19.5" fill="#000"/><rect x="-2.8" y="28.7" width="5.6" height="5.6" rx=".6" fill="#f6f8fa"/><rect x="-2.6" y="36.6" width="5.2" height="5.2" fill="#8c8c8c"/><circle cy="39.2" r="1.3" fill="#111"/><rect x="-19.3" y="35.3" width="5.8" height="5.8" transform="rotate(45 -16.4 38.2)" fill="#8c8c8c"/><circle cx="-16.4" cy="38.2" r="1.3" fill="#111"/><rect x="14.7" y="32.5" width="5" height="5" transform="rotate(50 17.2 35)" fill="#8c8c8c"/><circle cx="17.2" cy="35" r="1.3" fill="#111"/><rect x="9.5" y="36.5" width="5" height="5" transform="rotate(50 12 39)" fill="#8c8c8c"/><circle cx="12" cy="39" r="1.3" fill="#111"/></g>
+  <rect x="434.8" y="230.6" width="15.6" height="5.3999999999999995" rx="0.8999999999999999" fill="#f6f8fa" stroke="#1f2328" stroke-width="0.8"/>
+  <rect x="440.2" y="228.8" width="4.8" height="1.7999999999999998" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="442.6" y1="224.0" x2="442.6" y2="216.2" stroke="#ffd866" stroke-width="1.2" stroke-dasharray="1.7999999999999998 1.7999999999999998" stroke-linecap="round"/>
+  <line x1="445.8" y1="225.1" x2="451.6" y2="219.6" stroke="#ffd866" stroke-width="1.2" stroke-dasharray="1.7999999999999998 1.7999999999999998" stroke-linecap="round"/>
+  <line x1="439.5" y1="225.1" x2="433.6" y2="219.6" stroke="#ffd866" stroke-width="1.2" stroke-dasharray="1.7999999999999998 1.7999999999999998" stroke-linecap="round"/>
+  <rect x="334" y="162" width="152" height="86" rx="6" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="486.0" y1="162.0" x2="532.0" y2="60.0" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <line x1="486.0" y1="248.0" x2="532.0" y2="346.0" stroke="#57606a" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <circle cx="160.0" cy="232.0" r="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="160.0" cy="232.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="160" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="436.0" cy="303.0" r="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="436.0" cy="303.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="436" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <rect x="532" y="60" width="344" height="286" rx="6" fill="#2f3b5c" stroke="#ffffff" stroke-width="0"/>
+  <rect x="532" y="312" width="344" height="34" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <path d="M623.8 207.95999999999998 L555.8 150.15999999999997 V312 H634.0 Z" fill="#9fc3ff" opacity=".22"/>
+  <path d="M657.8 160.35999999999999 C657.8 119.55999999999999 593.2 112.75999999999998 593.2 184.15999999999997 V312" fill="none" stroke="#c9d1d9" stroke-width="4.08" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M715.6 207.95999999999998 C756.4 207.95999999999998 756.4 303.5 804.0 303.5" fill="none" stroke="#c9d1d9" stroke-width="3.06" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="549.0" y="129.76" width="8.5" height="182.24" rx="1.7" fill="#c08d52" stroke="#1f2328" stroke-width="0.8"/>
+  <rect x="627.2" y="301.8" width="81.6" height="10.2" rx="1.7" fill="#d4a72c" stroke="#1f2328" stroke-width="0.8"/>
+  <g transform="translate(668 202.9) rotate(0) scale(1.7)">
+<path d="M0 -30.73A30.73 30.73 0 0 1 30.1 -6.27A1.1 1.1 0 0 1 29 -5.17L25.7 -5.17A0.9 0.9 0 0 0 25.7 -3.37L29.75 -3.37A0.9 0.9 0 0 1 30.65 -2.47L30.65 2.47A0.9 0.9 0 0 1 29.75 3.37L25.7 3.37A0.9 0.9 0 0 0 25.7 5.17L29 5.17A1.1 1.1 0 0 1 30.1 6.27L29.53 8.49L28.99 10.18L28.35 11.84L27.62 13.46L26.8 15.03L25.89 16.54L24.76 19.77L24.1 21.89L23.66 23.56L23.36 24.98L23.18 26.29L23.08 27.6L23.06 29.07L23.13 30.8L23.33 33.08L23.71 36.26L24.42 41.34L25.9 50.94L25.9 59.2A2 2 0 0 1 23.9 61.19L22.71 61.19L22.53 60.28L20.68 60.28L20.5 61.19L12.54 61.19L12.37 60.28L10.53 60.28L10.35 61.19L1.11 61.19L0.94 60.28L-0.91 60.28L-1.09 61.19L-10.31 61.19L-10.49 60.28L-12.33 60.28L-12.51 61.19L-20.47 61.19L-20.65 60.28L-22.5 60.28L-22.68 61.19L-23.9 61.19A2 2 0 0 1 -25.9 59.2L-25.9 50.94L-24.42 41.34L-23.71 36.26L-23.33 33.08L-23.13 30.8L-23.06 29.07L-23.08 27.6L-23.18 26.29L-23.36 24.98L-23.66 23.56L-24.1 21.89L-24.76 19.77L-25.89 16.54L-26.8 15.03L-27.62 13.46L-28.35 11.84L-28.99 10.18L-29.53 8.49L-30.1 6.27A1.1 1.1 0 0 1 -29 5.17L-25.7 5.17A0.9 0.9 0 0 0 -25.7 3.37L-29.75 3.37A0.9 0.9 0 0 1 -30.65 2.47L-30.65 -2.47A0.9 0.9 0 0 1 -29.75 -3.37L-25.7 -3.37A0.9 0.9 0 0 0 -25.7 -5.17L-29 -5.17A1.1 1.1 0 0 1 -30.1 -6.27A30.73 30.73 0 0 1 0 -30.73Z" fill="#1a1a1a"/><path d="M-24.2 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-21.599999999999998" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-14 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="-11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M-2.6 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="0.0" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M8.8 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="11.4" cy="54.2" r="1.7" fill="#e0f2f1"/><path d="M19 59.5v-5.3a2.6 2.6 0 0 1 5.2 0v5.3z" fill="#d2b827"/><circle cx="21.6" cy="54.2" r="1.7" fill="#e0f2f1"/><circle r="21.3" fill="#bdbdb8"/><rect x="-11.5" y="15" width="23" height="10.5" fill="#bdbdb8"/><circle r="19.5" fill="#000"/><rect x="-2.8" y="28.7" width="5.6" height="5.6" rx=".6" fill="#f6f8fa"/><rect x="-2.6" y="36.6" width="5.2" height="5.2" fill="#8c8c8c"/><circle cy="39.2" r="1.3" fill="#111"/><rect x="-19.3" y="35.3" width="5.8" height="5.8" transform="rotate(45 -16.4 38.2)" fill="#8c8c8c"/><circle cx="-16.4" cy="38.2" r="1.3" fill="#111"/><rect x="14.7" y="32.5" width="5" height="5" transform="rotate(50 17.2 35)" fill="#8c8c8c"/><circle cx="17.2" cy="35" r="1.3" fill="#111"/><rect x="9.5" y="36.5" width="5" height="5" transform="rotate(50 12 39)" fill="#8c8c8c"/><circle cx="12" cy="39" r="1.3" fill="#111"/></g>
+  <rect x="800.6" y="296.7" width="44.199999999999996" height="15.299999999999999" rx="2.55" fill="#f6f8fa" stroke="#1f2328" stroke-width="0.8"/>
+  <rect x="815.9" y="291.6" width="13.6" height="5.1" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <line x1="822.7" y1="278.0" x2="822.7" y2="255.9" stroke="#ffd866" stroke-width="2.72" stroke-dasharray="5.1 5.1" stroke-linecap="round"/>
+  <line x1="831.6" y1="281.1" x2="848.2" y2="265.6" stroke="#ffd866" stroke-width="2.72" stroke-dasharray="5.1 5.1" stroke-linecap="round"/>
+  <line x1="813.8" y1="281.1" x2="797.2" y2="265.6" stroke="#ffd866" stroke-width="2.72" stroke-dasharray="5.1 5.1" stroke-linecap="round"/>
+  <path d="M560 331 H542 M547 326 L542 331 L547 336" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="566.0" y="335.0" text-anchor="start" font-size="12" font-weight="700" fill="#1f2328">vers le lit</text>
+  <text x="575.0" y="304.0" text-anchor="middle" font-size="11" font-weight="700" fill="#dbe7ff">lueur</text>
+  <circle cx="728.0" cy="150.0" r="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="728.0" cy="150.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="728" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="549.0" cy="112.0" r="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="549.0" cy="112.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="549" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="846.0" cy="262.0" r="14" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="846.0" cy="262.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="846" y="267" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <circle cx="36.0" cy="376.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="36" y="381" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="58" y="376" text-anchor="start">Le lit, laissé libre</text>
+  <text class="detail" x="58" y="395" text-anchor="start">Ni carte, ni chargeur, ni câble.</text>
+  <circle cx="328.0" cy="376.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="328" y="381" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="350" y="376" text-anchor="start">La carte sur un meuble</text>
+  <text class="detail" x="350" y="395" text-anchor="start">Rien dessus, rien contre elle.</text>
+  <circle cx="620.0" cy="376.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="620" y="381" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="642" y="376" text-anchor="start">Un carton debout</text>
+  <text class="detail" x="642" y="395" text-anchor="start">Il garde la lueur de son côté.</text>
+  <circle cx="36.0" cy="424.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="36" y="429" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="58" y="424" text-anchor="start">Le Light Sensor</text>
+  <text class="detail" x="58" y="443" text-anchor="start">Loin de l'écran, face à la pièce.</text>
+  <circle cx="328.0" cy="424.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="328" y="429" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="350" y="424" text-anchor="start">Le chargeur USB</text>
+  <text class="detail" x="350" y="443" text-anchor="start">Dans une prise loin du lit.</text>
+</svg>

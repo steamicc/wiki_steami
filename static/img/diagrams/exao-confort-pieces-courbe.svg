@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 598" width="880" height="598"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une journée d'hiver et une nuit, dans les deux salles</title>
+  <desc id="desc">Dessin de deux graphiques, de 8 h à 8 h le lendemain. Température : dans la salle aérée, elle chute à chaque ouverture de fenêtre, vers 10 h, 12 h et 16 h, puis remonte ; amplitude 3,5 degrés. Dans la salle peu aérée, elle reste régulière et baisse la nuit ; amplitude 2,7 degrés. Humidité : dans la salle peu aérée, elle monte pendant les cours et redescend le soir ; dans la salle aérée, elle fait un pic à chaque ouverture puis passe plus bas. Les amplitudes sont presque égales, 10,9 et 11,1 points. La nuit, l'humidité de la salle peu aérée baisse puis reste plate, celle de la salle aérée remonte lentement.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="597" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une journée d'hiver et une nuit, dans les deux salles</text>
+  <rect x="660" y="20" width="196" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="758.0" y="37.0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">allure attendue, dessin</text>
+  <line x1="70.0" y1="274.0" x2="670.0" y2="274.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="278.0" text-anchor="end">16</text>
+  <line x1="70.0" y1="238.8" x2="670.0" y2="238.8" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="242.8" text-anchor="end">17</text>
+  <line x1="70.0" y1="203.6" x2="670.0" y2="203.6" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="207.6" text-anchor="end">18</text>
+  <line x1="70.0" y1="168.4" x2="670.0" y2="168.4" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="172.4" text-anchor="end">19</text>
+  <line x1="70.0" y1="133.2" x2="670.0" y2="133.2" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="137.2" text-anchor="end">20</text>
+  <line x1="70.0" y1="98.0" x2="670.0" y2="98.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="102.0" text-anchor="end">21</text>
+  <line x1="70.0" y1="98.0" x2="70.0" y2="274.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70.0" y1="274.0" x2="670.0" y2="274.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="670" y="316" text-anchor="end"></text>
+  <text class="nom" x="36" y="84" text-anchor="start">température (°C)</text>
+  <rect x="120.0" y="98" width="6.25" height="176" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="170.0" y="98" width="6.25" height="176" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="270.0" y="98" width="6.25" height="176" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <polyline points="70.0,147.3 74.2,143.8 78.3,143.8 82.5,140.2 86.7,133.2 90.8,129.7 95.0,126.2 99.2,126.2 103.3,126.2 107.5,126.2 111.7,126.2 115.8,126.2 120.0,126.2 124.2,133.2 128.3,133.2 132.5,129.7 136.7,126.2 140.8,126.2 145.0,126.2 149.2,126.2 153.3,126.2 157.5,126.2 161.7,126.2 165.8,126.2 170.0,126.2 174.2,133.2 178.3,136.7 182.5,140.2 186.7,140.2 190.8,140.2 195.0,143.8 199.2,143.8 203.3,143.8 207.5,143.8 211.7,143.8 215.8,143.8 220.0,143.8 224.2,133.2 228.3,129.7 232.5,129.7 236.7,126.2 240.8,126.2 245.0,126.2 249.2,126.2 253.3,126.2 257.5,126.2 261.7,126.2 265.8,126.2 270.0,126.2 274.2,136.7 278.3,140.2 282.5,140.2 286.7,143.8 290.8,143.8 295.0,143.8 299.2,150.8 303.3,154.3 307.5,157.8 311.7,161.4 315.8,161.4 320.0,161.4 324.2,164.9 328.3,164.9 332.5,164.9 336.7,164.9 340.8,168.4 345.0,168.4 349.2,168.4 353.3,168.4 357.5,168.4 361.7,171.9 365.8,171.9 370.0,171.9 374.2,171.9 378.3,171.9 382.5,175.4 386.7,175.4 390.8,175.4 395.0,175.4 399.2,179.0 403.3,179.0 407.5,179.0 411.7,179.0 415.8,182.5 420.0,182.5 424.2,182.5 428.3,182.5 432.5,182.5 436.7,186.0 440.8,186.0 445.0,186.0 449.2,186.0 453.3,189.5 457.5,189.5 461.7,189.5 465.8,189.5 470.0,193.0 474.2,193.0 478.3,193.0 482.5,193.0 486.7,196.6 490.8,196.6 495.0,196.6 499.2,196.6 503.3,200.1 507.5,200.1 511.7,200.1 515.8,200.1 520.0,203.6 524.2,203.6 528.3,203.6 532.5,203.6 536.7,207.1 540.8,207.1 545.0,207.1 549.2,207.1 553.3,207.1 557.5,210.6 561.7,210.6 565.8,210.6 570.0,210.6 574.2,214.2 578.3,214.2 582.5,214.2 586.7,214.2 590.8,214.2 595.0,217.7 599.2,217.7 603.3,217.7 607.5,217.7 611.7,217.7 615.8,221.2 620.0,221.2 624.2,203.6 628.3,193.0 632.5,186.0 636.7,186.0 640.8,182.5 645.0,182.5 649.2,182.5 653.3,182.5 657.5,182.5 661.7,182.5 665.8,182.5 670.0,182.5" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="70.0,147.3 74.2,143.8 78.3,143.8 82.5,140.2 86.7,133.2 90.8,129.7 95.0,126.2 99.2,126.2 103.3,126.2 107.5,126.2 111.7,126.2 115.8,126.2 120.0,126.2 124.2,249.4 128.3,238.8 132.5,182.5 136.7,154.3 140.8,140.2 145.0,133.2 149.2,129.7 153.3,129.7 157.5,129.7 161.7,129.7 165.8,129.7 170.0,129.7 174.2,238.8 178.3,235.3 182.5,189.5 186.7,168.4 190.8,157.8 195.0,150.8 199.2,150.8 203.3,147.3 207.5,147.3 211.7,147.3 215.8,147.3 220.0,147.3 224.2,140.2 228.3,136.7 232.5,133.2 236.7,133.2 240.8,133.2 245.0,133.2 249.2,133.2 253.3,133.2 257.5,133.2 261.7,133.2 265.8,129.7 270.0,129.7 274.2,235.3 278.3,231.8 282.5,189.5 286.7,168.4 290.8,157.8 295.0,154.3 299.2,161.4 303.3,164.9 307.5,168.4 311.7,168.4 315.8,171.9 320.0,171.9 324.2,175.4 328.3,175.4 332.5,175.4 336.7,175.4 340.8,175.4 345.0,179.0 349.2,179.0 353.3,179.0 357.5,179.0 361.7,179.0 365.8,182.5 370.0,182.5 374.2,182.5 378.3,182.5 382.5,186.0 386.7,186.0 390.8,186.0 395.0,186.0 399.2,186.0 403.3,189.5 407.5,189.5 411.7,189.5 415.8,189.5 420.0,193.0 424.2,193.0 428.3,193.0 432.5,193.0 436.7,196.6 440.8,196.6 445.0,196.6 449.2,196.6 453.3,196.6 457.5,200.1 461.7,200.1 465.8,200.1 470.0,200.1 474.2,203.6 478.3,203.6 482.5,203.6 486.7,203.6 490.8,207.1 495.0,207.1 499.2,207.1 503.3,207.1 507.5,210.6 511.7,210.6 515.8,210.6 520.0,210.6 524.2,214.2 528.3,214.2 532.5,214.2 536.7,214.2 540.8,214.2 545.0,217.7 549.2,217.7 553.3,217.7 557.5,217.7 561.7,221.2 565.8,221.2 570.0,221.2 574.2,221.2 578.3,221.2 582.5,224.7 586.7,224.7 590.8,224.7 595.0,224.7 599.2,224.7 603.3,228.2 607.5,228.2 611.7,228.2 615.8,228.2 620.0,228.2 624.2,210.6 628.3,200.1 632.5,193.0 636.7,189.5 640.8,189.5 645.0,189.5 649.2,189.5 653.3,186.0 657.5,186.0 661.7,186.0 665.8,186.0 670.0,186.0" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="676.0" y1="249.4" x2="708.0" y2="249.4" stroke="#0969da" stroke-width="2" stroke-linecap="round"/>
+  <line x1="676.0" y1="126.2" x2="708.0" y2="126.2" stroke="#0969da" stroke-width="2" stroke-linecap="round"/>
+  <path d="M692 246.4 V129.2" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="699.0" y="192.8" text-anchor="start" font-size="13" font-weight="700" fill="#0969da">3,5 °C</text>
+  <line x1="768.0" y1="221.2" x2="800.0" y2="221.2" stroke="#bc4c00" stroke-width="2" stroke-linecap="round"/>
+  <line x1="768.0" y1="126.2" x2="800.0" y2="126.2" stroke="#bc4c00" stroke-width="2" stroke-linecap="round"/>
+  <path d="M784 218.2 V129.2" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="791.0" y="178.7" text-anchor="start" font-size="13" font-weight="700" fill="#bc4c00">2,7 °C</text>
+  <line x1="70.0" y1="274.0" x2="70.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="70.0" y="294" text-anchor="middle">8 h</text>
+  <line x1="170.0" y1="274.0" x2="170.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="170.0" y="294" text-anchor="middle">12 h</text>
+  <line x1="270.0" y1="274.0" x2="270.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="270.0" y="294" text-anchor="middle">16 h</text>
+  <line x1="370.0" y1="274.0" x2="370.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="370.0" y="294" text-anchor="middle">20 h</text>
+  <line x1="470.0" y1="274.0" x2="470.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="470.0" y="294" text-anchor="middle">0 h</text>
+  <line x1="570.0" y1="274.0" x2="570.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="570.0" y="294" text-anchor="middle">4 h</text>
+  <line x1="670.0" y1="274.0" x2="670.0" y2="279.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="670.0" y="294" text-anchor="middle">8 h</text>
+  <line x1="70.0" y1="522.0" x2="670.0" y2="522.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="526.0" text-anchor="end">36</text>
+  <line x1="70.0" y1="486.8" x2="670.0" y2="486.8" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="490.8" text-anchor="end">40</text>
+  <line x1="70.0" y1="451.6" x2="670.0" y2="451.6" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="455.6" text-anchor="end">44</text>
+  <line x1="70.0" y1="416.4" x2="670.0" y2="416.4" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="420.4" text-anchor="end">48</text>
+  <line x1="70.0" y1="381.2" x2="670.0" y2="381.2" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="385.2" text-anchor="end">52</text>
+  <line x1="70.0" y1="346.0" x2="670.0" y2="346.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="350.0" text-anchor="end">56</text>
+  <line x1="70.0" y1="346.0" x2="70.0" y2="522.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70.0" y1="522.0" x2="670.0" y2="522.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="670" y="564" text-anchor="end"></text>
+  <text class="nom" x="36" y="332" text-anchor="start">humidité relative (%)</text>
+  <rect x="120.0" y="346" width="6.25" height="176" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="170.0" y="346" width="6.25" height="176" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <rect x="270.0" y="346" width="6.25" height="176" rx="0" fill="#ddf4ff" stroke="none" stroke-width="1.5"/>
+  <polyline points="70.0,469.2 74.2,472.7 78.3,474.5 82.5,475.4 86.7,474.5 90.8,471.8 95.0,466.6 99.2,461.3 103.3,456.9 107.5,451.6 111.7,446.3 115.8,441.0 120.0,435.8 124.2,432.2 128.3,431.4 132.5,429.6 136.7,426.1 140.8,421.7 145.0,418.2 149.2,413.8 153.3,409.4 157.5,405.8 161.7,401.4 165.8,397.9 170.0,394.4 174.2,390.9 178.3,390.9 182.5,392.6 186.7,395.3 190.8,397.9 195.0,400.6 199.2,403.2 203.3,405.8 207.5,408.5 211.7,411.1 215.8,413.8 220.0,416.4 224.2,418.2 228.3,416.4 232.5,413.8 236.7,410.2 240.8,405.8 245.0,402.3 249.2,398.8 253.3,394.4 257.5,390.9 261.7,387.4 265.8,383.8 270.0,380.3 274.2,377.7 278.3,377.7 282.5,379.4 286.7,382.1 290.8,385.6 295.0,388.2 299.2,386.5 303.3,386.5 307.5,387.4 311.7,388.2 315.8,390.0 320.0,392.6 324.2,394.4 328.3,396.2 332.5,398.8 336.7,400.6 340.8,402.3 345.0,404.1 349.2,405.8 353.3,408.5 357.5,409.4 361.7,411.1 365.8,412.9 370.0,414.6 374.2,416.4 378.3,417.3 382.5,419.0 386.7,419.9 390.8,421.7 395.0,422.6 399.2,424.3 403.3,425.2 407.5,426.1 411.7,427.0 415.8,427.8 420.0,428.7 424.2,429.6 428.3,430.5 432.5,431.4 436.7,432.2 440.8,433.1 445.0,434.0 449.2,434.0 453.3,434.9 457.5,435.8 461.7,435.8 465.8,436.6 470.0,437.5 474.2,437.5 478.3,438.4 482.5,438.4 486.7,438.4 490.8,439.3 495.0,439.3 499.2,440.2 503.3,440.2 507.5,440.2 511.7,440.2 515.8,441.0 520.0,441.0 524.2,441.0 528.3,441.0 532.5,441.9 536.7,441.9 540.8,441.9 545.0,441.9 549.2,441.9 553.3,441.9 557.5,441.9 561.7,441.9 565.8,441.9 570.0,441.9 574.2,441.9 578.3,441.9 582.5,441.9 586.7,441.9 590.8,441.9 595.0,441.9 599.2,441.9 603.3,441.9 607.5,441.9 611.7,441.9 615.8,441.9 620.0,441.9 624.2,455.1 628.3,463.0 632.5,466.6 636.7,468.3 640.8,469.2 645.0,470.1 649.2,471.0 653.3,471.0 657.5,471.8 661.7,471.8 665.8,472.7 670.0,472.7" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="70.0,469.2 74.2,472.7 78.3,474.5 82.5,475.4 86.7,474.5 90.8,471.8 95.0,466.6 99.2,461.3 103.3,456.9 107.5,451.6 111.7,446.3 115.8,441.0 120.0,435.8 124.2,390.0 128.3,413.8 132.5,447.2 136.7,460.4 140.8,463.0 145.0,461.3 149.2,456.9 153.3,452.5 157.5,448.1 161.7,442.8 165.8,437.5 170.0,433.1 174.2,397.0 178.3,420.8 182.5,453.4 186.7,469.2 190.8,476.2 195.0,479.8 199.2,482.4 203.3,483.3 207.5,484.2 211.7,485.0 215.8,485.0 220.0,485.9 224.2,484.2 228.3,480.6 232.5,475.4 236.7,470.1 240.8,463.9 245.0,458.6 249.2,453.4 253.3,448.1 257.5,442.8 261.7,437.5 265.8,432.2 270.0,427.8 274.2,397.9 278.3,420.8 282.5,451.6 286.7,465.7 290.8,472.7 295.0,476.2 299.2,473.6 303.3,471.0 307.5,470.1 311.7,469.2 315.8,469.2 320.0,468.3 324.2,468.3 328.3,468.3 332.5,468.3 336.7,468.3 340.8,468.3 345.0,468.3 349.2,468.3 353.3,468.3 357.5,468.3 361.7,468.3 365.8,468.3 370.0,468.3 374.2,468.3 378.3,467.4 382.5,467.4 386.7,467.4 390.8,467.4 395.0,467.4 399.2,467.4 403.3,466.6 407.5,466.6 411.7,466.6 415.8,466.6 420.0,465.7 424.2,465.7 428.3,465.7 432.5,464.8 436.7,464.8 440.8,464.8 445.0,463.9 449.2,463.9 453.3,463.9 457.5,463.0 461.7,463.0 465.8,462.2 470.0,462.2 474.2,462.2 478.3,461.3 482.5,461.3 486.7,460.4 490.8,460.4 495.0,459.5 499.2,459.5 503.3,458.6 507.5,458.6 511.7,458.6 515.8,457.8 520.0,457.8 524.2,456.9 528.3,456.9 532.5,456.0 536.7,456.0 540.8,455.1 545.0,455.1 549.2,454.2 553.3,454.2 557.5,453.4 561.7,453.4 565.8,452.5 570.0,452.5 574.2,451.6 578.3,451.6 582.5,451.6 586.7,450.7 590.8,450.7 595.0,449.8 599.2,449.8 603.3,449.0 607.5,449.0 611.7,448.1 615.8,448.1 620.0,448.1 624.2,460.4 628.3,468.3 632.5,472.7 636.7,474.5 640.8,475.4 645.0,476.2 649.2,476.2 653.3,476.2 657.5,477.1 661.7,477.1 665.8,477.1 670.0,477.1" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="676.0" y1="485.9" x2="708.0" y2="485.9" stroke="#0969da" stroke-width="2" stroke-linecap="round"/>
+  <line x1="676.0" y1="390.0" x2="708.0" y2="390.0" stroke="#0969da" stroke-width="2" stroke-linecap="round"/>
+  <path d="M692 482.9 V393.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="699.0" y="443.0" text-anchor="start" font-size="13" font-weight="700" fill="#0969da">10,9 points</text>
+  <line x1="768.0" y1="475.4" x2="800.0" y2="475.4" stroke="#bc4c00" stroke-width="2" stroke-linecap="round"/>
+  <line x1="768.0" y1="377.7" x2="800.0" y2="377.7" stroke="#bc4c00" stroke-width="2" stroke-linecap="round"/>
+  <path d="M784 472.4 V380.7" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="791.0" y="431.5" text-anchor="start" font-size="13" font-weight="700" fill="#bc4c00">11,1 points</text>
+  <line x1="70.0" y1="522.0" x2="70.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="70.0" y="542" text-anchor="middle">8 h</text>
+  <line x1="170.0" y1="522.0" x2="170.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="170.0" y="542" text-anchor="middle">12 h</text>
+  <line x1="270.0" y1="522.0" x2="270.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="270.0" y="542" text-anchor="middle">16 h</text>
+  <line x1="370.0" y1="522.0" x2="370.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="370.0" y="542" text-anchor="middle">20 h</text>
+  <line x1="470.0" y1="522.0" x2="470.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="470.0" y="542" text-anchor="middle">0 h</text>
+  <line x1="570.0" y1="522.0" x2="570.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="570.0" y="542" text-anchor="middle">4 h</text>
+  <line x1="670.0" y1="522.0" x2="670.0" y2="527.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="670.0" y="542" text-anchor="middle">8 h</text>
+  <text class="nom" x="738" y="86" text-anchor="middle">amplitude</text>
+  <text class="detail" x="404" y="404" text-anchor="start" style="fill:#bc4c00">la vapeur de la journée s'échappe</text>
+  <text class="detail" x="404" y="509" text-anchor="start" style="fill:#0969da">l'air refroidit, le verre rétrécit</text>
+  <line x1="70.0" y1="574.0" x2="96.0" y2="574.0" stroke="#0969da" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="104" y="578" text-anchor="start" style="fill:#1f2328">salle aérée</text>
+  <line x1="210.0" y1="574.0" x2="236.0" y2="574.0" stroke="#bc4c00" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="244" y="578" text-anchor="start" style="fill:#1f2328">salle peu aérée</text>
+  <rect x="380" y="564" width="14" height="18" rx="0" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="detail" x="402" y="578" text-anchor="start" style="fill:#1f2328">fenêtre ouverte 15 minutes dans la salle aérée</text>
+</svg>

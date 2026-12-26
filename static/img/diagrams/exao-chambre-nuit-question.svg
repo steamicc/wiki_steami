@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 382" width="800" height="382"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Pendant que tout le monde dort, que se passe-t-il ?</title>
+  <desc id="desc">Une chambre la nuit, avec une personne endormie. Quatre questions autour d'elle : une lumière dehors, un bruit, l'air plus chaud près du radiateur, une porte qui s'ouvre. Au matin, la personne qui dormait ne peut pas répondre.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="381" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Pendant que tout le monde dort, que se passe-t-il ?</text>
+  <rect x="24" y="60" width="752" height="262" rx="6" fill="#eef1f7" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="322" width="752" height="10" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="72" y="92" width="110" height="110" rx="3" fill="#24304f" stroke="#57606a" stroke-width="3"/>
+  <circle cx="156.0" cy="116.0" r="10" fill="#fff3c4" stroke="none" stroke-width="1.5"/>
+  <circle cx="94.0" cy="114.0" r="1.4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="118.2" cy="105.2" r="1.4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="88.5" cy="147.0" r="1.4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="127.0" cy="136.0" r="1.4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <line x1="127.0" y1="92.0" x2="127.0" y2="202.0" stroke="#57606a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="250" y="230" width="10" height="92" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="472" y="260" width="8" height="62" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="258" y="288" width="216" height="10" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="260" y="268" width="212" height="21" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="264" y="254" width="50" height="16" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="296.0" cy="246.0" r="13" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M284 242 q10 -14 25 -2" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M312 268 q6 -26 34 -25 q50 -10 100 6 q18 4 20 19 z" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M322 206 h16 l-16 18 h16" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M350 178 h12 l-12 14 h12" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M640 322 V152 h84 v170" fill="#ffffff" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="712.0" cy="242.0" r="4" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <rect x="516" y="262" width="12" height="52" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="531" y="262" width="12" height="52" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="546" y="262" width="12" height="52" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="561" y="262" width="12" height="52" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="576" y="262" width="12" height="52" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="591" y="262" width="12" height="52" rx="4" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M524 252 q5 -8 0 -16 M550 252 q5 -8 0 -16 M576 252 q5 -8 0 -16" fill="none" stroke="#cf222e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M190 174 q5 6 0 12" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M197 170 q7 10 0 20" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M204 166 q9 14 0 28" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="127" y="226" text-anchor="middle" style="fill:#bc4c00">une lumière dehors ?</text>
+  <text class="nom" x="232" y="152" text-anchor="middle" style="fill:#bc4c00">un bruit ?</text>
+  <text class="nom" x="556" y="218" text-anchor="middle" style="fill:#bc4c00">l'air plus chaud ?</text>
+  <text class="nom" x="682" y="142" text-anchor="middle" style="fill:#bc4c00">une porte ?</text>
+  <text class="detail" x="400" y="362" text-anchor="middle">Au matin, impossible de le dire : la personne qui dormait n'était pas un témoin.</text>
+</svg>
