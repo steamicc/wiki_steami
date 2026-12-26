@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 436" width="800" height="436"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une grandeur à la fois, la croix pour changer</title>
+  <desc id="desc">La carte vue de face. L'écran affiche Météo, 6.4 degrés, Température entre deux chevrons, et A : démarrer. En bas à gauche de la carte, la croix change la grandeur affichée : température, humidité, pression, vent, lumière. En bas à droite, le bouton A démarre le relevé, puis le met en pause.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="435" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une grandeur à la fois, la croix pour changer</text>
+  <rect x="122.52" y="73.88" width="34.96" height="9.200000000000001" rx="2" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <path d="M62.7 233.5 A96.6 96.6 0 1 1 217.3 233.5 C209.0 263.4 212.7 286.4 221.9 337.0 L221.9 369.2 L58.1 369.2 L58.1 337.0 C67.3 286.4 71.0 263.4 62.7 233.5 Z" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="58.11999999999999" y="339.3" width="163.76000000000002" height="29.900000000000002" rx="0" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <circle cx="72.4" cy="348.5" r="5.5200000000000005" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="106.2" cy="348.5" r="5.5200000000000005" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="140.0" cy="348.5" r="5.5200000000000005" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="173.8" cy="348.5" r="5.5200000000000005" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="207.6" cy="348.5" r="5.5200000000000005" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+  <circle cx="140.0" cy="176.0" r="69.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="140.0" y="144.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">Météo</text>
+  <text x="140.0" y="180.0" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">6.4</text>
+  <text x="140.0" y="196.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">°C</text>
+  <text x="140.0" y="212.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">&lt;Température&gt;</text>
+  <text x="140.0" y="227.0" text-anchor="middle" font-size="12" font-weight="400" fill="#ffffff">A : démarrer</text>
+  <rect x="86.18" y="293.3" width="23.0" height="23.0" rx="4" fill="#ffffff" stroke="#bc4c00" stroke-width="2.5"/>
+  <circle cx="97.7" cy="304.8" r="4.140000000000001" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="186.9" cy="286.4" r="11.040000000000001" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="186.9" y="291.4" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">A</text>
+  <circle cx="168.5" cy="309.4" r="11.040000000000001" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="168.5" y="314.4" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1f2328">B</text>
+  <path d="M97 316 V396 H262" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="270" y="392" text-anchor="start" style="fill:#bc4c00">La croix, à gauche ou à droite</text>
+  <text class="detail" x="270" y="411" text-anchor="start">change la grandeur affichée</text>
+  <path class="fleche" d="M262 285 H202" marker-end="url(#fl)"/>
+  <text class="nom" x="270" y="281" text-anchor="start" style="fill:#1a7f37">Bouton A</text>
+  <text class="detail" x="270" y="300" text-anchor="start">démarre le relevé, puis met en pause</text>
+  <circle cx="322.0" cy="128.0" r="40" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="322.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">6.4</text>
+  <text x="322.0" y="147.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">°C</text>
+  <text class="nom" x="322" y="194" text-anchor="middle">Température</text>
+  <text class="detail" x="322" y="213" text-anchor="middle">Env Sensor</text>
+  <path class="fleche" d="M364 128 h20" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <circle cx="426.0" cy="128.0" r="40" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="426.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">81</text>
+  <text x="426.0" y="147.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">%</text>
+  <text class="nom" x="426" y="194" text-anchor="middle">Humidité</text>
+  <text class="detail" x="426" y="213" text-anchor="middle">Env Sensor</text>
+  <path class="fleche" d="M468 128 h20" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <circle cx="530.0" cy="128.0" r="40" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="530.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">1006.7</text>
+  <text x="530.0" y="147.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">hPa</text>
+  <text class="nom" x="530" y="194" text-anchor="middle">Pression</text>
+  <text class="detail" x="530" y="213" text-anchor="middle">dans la carte</text>
+  <path class="fleche" d="M572 128 h20" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <circle cx="634.0" cy="128.0" r="40" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="634.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">30</text>
+  <text x="634.0" y="147.0" text-anchor="middle" font-size="11" font-weight="400" fill="#ffffff">tours/min</text>
+  <text class="nom" x="634" y="194" text-anchor="middle">Vent</text>
+  <text class="detail" x="634" y="213" text-anchor="middle">facultatif</text>
+  <path class="fleche" d="M676 128 h20" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <circle cx="738.0" cy="128.0" r="40" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="738.0" y="136.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">--</text>
+  <text class="nom" x="738" y="194" text-anchor="middle">Lumière</text>
+  <text class="detail" x="738" y="213" text-anchor="middle">facultatif</text>
+</svg>

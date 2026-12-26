@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 408" width="800" height="408"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une période du ressort</title>
+  <desc id="desc">Cinq positions de la masse, de gauche à droite. Tout en bas, puis au milieu en montant, tout en haut, au milieu en descendant, et de nouveau tout en bas : une période est passée. La ligne qui relie les positions dessine une vague.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="407" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une période : monter, redescendre, revenir au même point</text>
+  <line x1="50.0" y1="223.0" x2="750.0" y2="223.0" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polyline points="100.0,267.0 105.0,266.9 110.0,266.8 115.0,266.5 120.0,266.0 125.0,265.5 130.0,264.8 135.0,264.1 140.0,263.2 145.0,262.2 150.0,261.1 155.0,259.9 160.0,258.6 165.0,257.2 170.0,255.7 175.0,254.1 180.0,252.4 185.0,250.7 190.0,248.9 195.0,247.0 200.0,245.0 205.0,243.0 210.0,240.9 215.0,238.8 220.0,236.6 225.0,234.4 230.0,232.1 235.0,229.9 240.0,227.6 245.0,225.3 250.0,223.0 255.0,220.7 260.0,218.4 265.0,216.1 270.0,213.9 275.0,211.6 280.0,209.4 285.0,207.2 290.0,205.1 295.0,203.0 300.0,201.0 305.0,199.0 310.0,197.1 315.0,195.3 320.0,193.6 325.0,191.9 330.0,190.3 335.0,188.8 340.0,187.4 345.0,186.1 350.0,184.9 355.0,183.8 360.0,182.8 365.0,181.9 370.0,181.2 375.0,180.5 380.0,180.0 385.0,179.5 390.0,179.2 395.0,179.1 400.0,179.0 405.0,179.1 410.0,179.2 415.0,179.5 420.0,180.0 425.0,180.5 430.0,181.2 435.0,181.9 440.0,182.8 445.0,183.8 450.0,184.9 455.0,186.1 460.0,187.4 465.0,188.8 470.0,190.3 475.0,191.9 480.0,193.6 485.0,195.3 490.0,197.1 495.0,199.0 500.0,201.0 505.0,203.0 510.0,205.1 515.0,207.2 520.0,209.4 525.0,211.6 530.0,213.9 535.0,216.1 540.0,218.4 545.0,220.7 550.0,223.0 555.0,225.3 560.0,227.6 565.0,229.9 570.0,232.1 575.0,234.4 580.0,236.6 585.0,238.8 590.0,240.9 595.0,243.0 600.0,245.0 605.0,247.0 610.0,248.9 615.0,250.7 620.0,252.4 625.0,254.1 630.0,255.7 635.0,257.2 640.0,258.6 645.0,259.9 650.0,261.1 655.0,262.2 660.0,263.2 665.0,264.1 670.0,264.8 675.0,265.5 680.0,266.0 685.0,266.5 690.0,266.8 695.0,266.9 700.0,267.0" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="72.0" y1="70.0" x2="128.0" y2="70.0" stroke="#8c959f" stroke-width="6" stroke-linecap="round"/>
+  <polyline points="100.0,72.0 100.0,80.0 89.0,87.8 111.0,103.5 89.0,119.2 111.0,134.9 89.0,150.6 111.0,166.3 89.0,182.1 111.0,197.8 89.0,213.4 111.0,229.2 100.0,237.0 100.0,245.0" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="81" y="250.0" width="38" height="34" rx="5" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="nom" x="100" y="316" text-anchor="middle" style="fill:#1a7f37">Tout en bas</text>
+  <text class="detail" x="100" y="335" text-anchor="middle">elle s'arrête un instant</text>
+  <line x1="222.0" y1="70.0" x2="278.0" y2="70.0" stroke="#8c959f" stroke-width="6" stroke-linecap="round"/>
+  <polyline points="250.0,72.0 250.0,80.0 239.0,85.7 261.0,97.0 239.0,108.2 261.0,119.6 239.0,130.8 261.0,142.2 239.0,153.4 261.0,164.8 239.0,176.1 261.0,187.4 250.0,193.0 250.0,201.0" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="231" y="206.0" width="38" height="34" rx="5" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <path class="fleche" d="M282 242.0 V202.0" marker-end="url(#fl)"/>
+  <text class="nom" x="250" y="316" text-anchor="middle" style="fill:#57606a">Au milieu</text>
+  <text class="detail" x="250" y="335" text-anchor="middle">elle monte très vite</text>
+  <line x1="372.0" y1="70.0" x2="428.0" y2="70.0" stroke="#8c959f" stroke-width="6" stroke-linecap="round"/>
+  <polyline points="400.0,72.0 400.0,80.0 389.0,83.5 411.0,90.3 389.0,97.2 411.0,104.2 389.0,111.0 411.0,118.0 389.0,124.8 411.0,131.8 389.0,138.7 411.0,145.6 400.0,149.0 400.0,157.0" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="381" y="162.0" width="38" height="34" rx="5" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="nom" x="400" y="316" text-anchor="middle" style="fill:#57606a">Tout en haut</text>
+  <text class="detail" x="400" y="335" text-anchor="middle">elle s'arrête un instant</text>
+  <line x1="522.0" y1="70.0" x2="578.0" y2="70.0" stroke="#8c959f" stroke-width="6" stroke-linecap="round"/>
+  <polyline points="550.0,72.0 550.0,80.0 539.0,85.7 561.0,97.0 539.0,108.2 561.0,119.6 539.0,130.8 561.0,142.2 539.0,153.4 561.0,164.8 539.0,176.1 561.0,187.4 550.0,193.0 550.0,201.0" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="531" y="206.0" width="38" height="34" rx="5" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <path class="fleche" d="M582 202.0 V242.0" marker-end="url(#fl)"/>
+  <text class="nom" x="550" y="316" text-anchor="middle" style="fill:#57606a">Au milieu</text>
+  <text class="detail" x="550" y="335" text-anchor="middle">elle descend très vite</text>
+  <line x1="672.0" y1="70.0" x2="728.0" y2="70.0" stroke="#8c959f" stroke-width="6" stroke-linecap="round"/>
+  <polyline points="700.0,72.0 700.0,80.0 689.0,87.8 711.0,103.5 689.0,119.2 711.0,134.9 689.0,150.6 711.0,166.3 689.0,182.1 711.0,197.8 689.0,213.4 711.0,229.2 700.0,237.0 700.0,245.0" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="681" y="250.0" width="38" height="34" rx="5" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="nom" x="700" y="316" text-anchor="middle" style="fill:#1a7f37">Tout en bas</text>
+  <text class="detail" x="700" y="335" text-anchor="middle">retour au départ</text>
+  <path class="fleche" d="M100 362 H700" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="400" y="386" text-anchor="middle">une période T</text>
+</svg>

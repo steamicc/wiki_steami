@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" width="760" height="326"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Avec un anémomètre à coupelles</title>
+  <desc id="desc">Vu de côté, un anémomètre à gobelets : des bras horizontaux tournent au sommet d'un pied vertical. Les gobelets sont couchés, tous ouverts dans le même sens de rotation. L'aimant est collé sous un bras, près de l'axe. Le Magnet Sensor est fixé au pied, juste sous le passage de l'aimant.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="759" height="325" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Avec un anémomètre à coupelles</text>
+  <rect x="245" y="120" width="10" height="170" rx="3" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="190" y="290" width="120" height="14" rx="3" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="110" y="115" width="280" height="8" rx="3" fill="#cfe5ff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="250.0" cy="119.0" r="8" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <circle cx="100.0" cy="119.0" r="26" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="100.0" cy="119.0" r="21" fill="#c9d1d9" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="400.0" cy="119.0" r="26" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="400.0" cy="119.0" r="17" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="288" y="124" width="16" height="9" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <rect x="255" y="162" width="30" height="10" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="275" y="144" width="42" height="18" rx="4" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <line x1="428.0" y1="114.0" x2="440.0" y2="96.0" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="305.0" y1="130.0" x2="440.0" y2="158.0" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="319.0" y1="155.0" x2="440.0" y2="216.0" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="257.0" y1="250.0" x2="440.0" y2="274.0" stroke="#1f2328" stroke-width="1.2" stroke-linecap="round"/>
+  <text class="nom" x="448" y="96" text-anchor="start">Les gobelets, couchés</text>
+  <text class="detail" x="448" y="115" text-anchor="start">tous ouverts dans le même sens de rotation</text>
+  <text class="nom" x="448" y="158" text-anchor="start">L'aimant, sous un bras</text>
+  <text class="detail" x="448" y="177" text-anchor="start">près de l'axe</text>
+  <text class="nom" x="448" y="216" text-anchor="start">Le Magnet Sensor</text>
+  <text class="detail" x="448" y="235" text-anchor="start">fixé au pied, sous le passage de l'aimant</text>
+  <text class="nom" x="448" y="274" text-anchor="start">Le pied</text>
+  <text class="detail" x="448" y="293" text-anchor="start">il ne tourne pas</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 462" width="860" height="462"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le montage de l'activité Ensoleillement</title>
+  <desc id="desc">Vue de côté d'une fenêtre. Le Soleil éclaire, à travers la vitre, le Light Sensor collé à plat sur le rebord, sous une feuille blanche. Un câble descend jusqu'à la carte, posée à l'ombre sous le rebord et alimentée par un chargeur USB.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="859" height="461" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le montage, vu de côté</text>
+  <rect x="26" y="62" width="204" height="380" rx="0" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="44" y="430" text-anchor="start" style="fill:#57606a">dehors</text>
+  <text class="detail" x="262" y="84" text-anchor="start" style="fill:#57606a">dans la salle</text>
+  <rect x="230" y="62" width="20" height="46" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="230" y="274" width="20" height="168" rx="0" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <rect x="237" y="108" width="6" height="166" rx="0" fill="#b6d7f5" stroke="#0969da" stroke-width="1.5"/>
+  <rect x="226" y="266" width="144" height="10" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <rect x="250" y="430" width="276" height="12" rx="2" fill="#d4a72c" stroke="none" stroke-width="1.5"/>
+  <line x1="121.0" y1="128.0" x2="129.0" y2="128.0" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="112.5" y1="148.5" x2="118.2" y2="154.2" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="92.0" y1="157.0" x2="92.0" y2="165.0" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="71.5" y1="148.5" x2="65.8" y2="154.2" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="63.0" y1="128.0" x2="55.0" y2="128.0" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="71.5" y1="107.5" x2="65.8" y2="101.8" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="92.0" y1="99.0" x2="92.0" y2="91.0" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <line x1="112.5" y1="107.5" x2="118.2" y2="101.8" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="92.0" cy="128.0" r="24" fill="#f2cc60" stroke="#9a6700" stroke-width="1.5"/>
+  <line x1="122.0" y1="146.0" x2="300.0" y2="247.0" stroke="#d4a72c" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+  <rect x="284" y="252" width="54" height="14" rx="3" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="302" y="247" width="18" height="5" rx="1" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M276 266 V240 H346 V266" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M338 260 C392 262 392 316 356 346 " fill="none" stroke="#1f2328" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect class="carte" x="268" y="324" width="120.0" height="100.0" rx="12.0"/>
+  <circle cx="328.0" cy="374.0" r="41.0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="328.0" y="381" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">47.4</text>
+  <rect x="470" y="372" width="34" height="44" rx="5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="481.0" cy="388.0" r="2.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="493.0" cy="388.0" r="2.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M388 396 C420 420 440 396 470 398" fill="none" stroke="#57606a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="574.0" cy="82.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="574" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="596" y="82" text-anchor="start">Une fenêtre dégagée</text>
+  <text class="detail" x="596" y="101" text-anchor="start">ni arbre ni mur en face, si possible</text>
+  <circle cx="574.0" cy="146.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="574" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="596" y="146" text-anchor="start">Le Light Sensor, bien à plat</text>
+  <text class="detail" x="596" y="165" text-anchor="start">collé, le capteur vers le haut</text>
+  <circle cx="574.0" cy="210.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="574" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="596" y="210" text-anchor="start">Une feuille blanche</text>
+  <text class="detail" x="596" y="229" text-anchor="start">seulement si le soleil l'éblouit</text>
+  <circle cx="574.0" cy="274.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="574" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="596" y="274" text-anchor="start">La carte, à l'ombre</text>
+  <text class="detail" x="596" y="293" text-anchor="start">posée sous le rebord</text>
+  <circle cx="574.0" cy="338.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="574" y="343" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="596" y="338" text-anchor="start">Un chargeur USB</text>
+  <text class="detail" x="596" y="357" text-anchor="start">pour tenir toute la journée</text>
+  <circle cx="266.0" cy="170.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="266" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="262.0" cy="254.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="262" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="362.0" cy="234.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="362" y="239" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="408.0" cy="344.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="408" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <circle cx="487.0" cy="354.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="487" y="359" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+</svg>

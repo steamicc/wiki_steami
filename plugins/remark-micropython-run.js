@@ -43,6 +43,9 @@
  *                                               épinglée dans demo.json (scripts/fetch-demo.sh).
  *                                               Demande un scénario dans e2e/scenarios.mjs
  *
+ *   ```python file=… replie                  → le code est replié sous la barre de boutons :
+ *                                               « Voir le programme (N lignes) » (attribut replie=N)
+ *
  * id du composant : `<chemin de la page sous docs/>#<rang du bloc de code dans
  * la page, à partir de 1>`.
  *
@@ -95,6 +98,7 @@ function lireMeta(meta) {
     run: false,
     norun: false,
     simuler: false,
+    replie: false,
     confirm: undefined,
     consigne: undefined,
     files: undefined,
@@ -106,6 +110,7 @@ function lireMeta(meta) {
     if (jeton === 'run') resultat.run = true;
     else if (jeton === 'norun') resultat.norun = true;
     else if (jeton === 'simuler') resultat.simuler = true;
+    else if (jeton === 'replie') resultat.replie = true;
     else if (cle === 'confirm') resultat.confirm = valeur;
     else if (cle === 'consigne') resultat.consigne = valeur.trim();
     else if (cle === 'files') resultat.files = valeur.split(',').filter(Boolean);
@@ -370,6 +375,7 @@ function remarkMicropythonRun() {
       if (meta.simuler && !meta.run && !programmeSample) {
         refuser('`simuler` demande aussi `run` sur un bloc qui ne vient pas du sample');
       }
+      if (meta.replie && meta.norun) refuser('`replie` demande la barre de boutons, pas `norun`');
       if (meta.norun) return null;
       if (!meta.run && !programmeSample) {
         if (!exempleLib) return null;
@@ -405,6 +411,9 @@ function remarkMicropythonRun() {
       if (fichiers.length > 0) attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
       if (dependances.length > 0) {
         attributs.push(attribut('dependances', JSON.stringify(dependances)));
+      }
+      if (meta.replie) {
+        attributs.push(attribut('replie', String(noeud.value.trimEnd().split('\n').length)));
       }
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
       if (meta.simuler) {

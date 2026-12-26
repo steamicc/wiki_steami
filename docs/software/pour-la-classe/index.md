@@ -38,6 +38,8 @@ La page du wiki donne le programme, son explication et un défi. La **fiche de c
 | Mesurer l'inclinaison       | 30 min | rien                | [blocs](/docs/software/blocs/apprendre/mesurer/inclinaison), [MicroPython](/docs/software/micropython/apprendre/mesurer/inclinaison), [Arduino](/docs/software/arduino/apprendre/mesurer/inclinaison)                   | [LAB](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i09-inclinaison-accelerometre) |
 | Collecter des données       | 50 min | rien                | [blocs](/docs/software/blocs/apprendre/mesurer/collecter-donnees), [MicroPython](/docs/software/micropython/apprendre/mesurer/collecter-donnees), [Arduino](/docs/software/arduino/apprendre/mesurer/collecter-donnees) | [LAB](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i15-collecter-donnees)         |
 
+**Pour les sciences** : les activités [ExAO](./exao/index.md) (expérimentation assistée par ordinateur) mesurent un temps de réaction, un saut, un mouvement, un pendule, un ressort, une éolienne, l'ensoleillement, l'isolation d'une maquette ou la météo, en MicroPython. Chaque page donne le protocole et l'exploitation des mesures, avec la carte seule ou des modules Jacdac.
+
 ### Montages
 
 | Activité                     | Durée  | En plus de la carte            | Page du wiki                                                                                                                                                                                                         | Fiche de classe                                                                                  |

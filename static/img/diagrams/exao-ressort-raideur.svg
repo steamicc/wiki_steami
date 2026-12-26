@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 388" width="800" height="388"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">T² et la masse avancent ensemble</title>
+  <desc id="desc">Deux graphiques à partir de mesures simulées. À gauche, la période en fonction de la masse : la courbe s'aplatit. À droite, la période au carré : les points s'alignent sur une droite qui passe par zéro, de pente environ 3,95.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="387" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">T² et la masse avancent ensemble</text>
+  <rect x="626" y="20" width="150" height="24" rx="12" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="701" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6700">mesures simulées</text>
+  <line x1="70.0" y1="326.0" x2="360.0" y2="326.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="330.0" text-anchor="end">0</text>
+  <line x1="70.0" y1="278.1" x2="360.0" y2="278.1" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="282.0833333333333" text-anchor="end">0,25</text>
+  <line x1="70.0" y1="230.2" x2="360.0" y2="230.2" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="234.16666666666666" text-anchor="end">0,5</text>
+  <line x1="70.0" y1="182.2" x2="360.0" y2="182.2" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="186.25" text-anchor="end">0,75</text>
+  <line x1="70.0" y1="134.3" x2="360.0" y2="134.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="62" y="138.33333333333331" text-anchor="end">1</text>
+  <line x1="70.0" y1="96.0" x2="70.0" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="70.0" y1="326.0" x2="70.0" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="70.0" y="346" text-anchor="middle">0</text>
+  <line x1="152.9" y1="96.0" x2="152.9" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="152.9" y1="326.0" x2="152.9" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="152.8571428571429" y="346" text-anchor="middle">0,1</text>
+  <line x1="235.7" y1="96.0" x2="235.7" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="235.7" y1="326.0" x2="235.7" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="235.71428571428575" y="346" text-anchor="middle">0,2</text>
+  <line x1="318.6" y1="96.0" x2="318.6" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="318.6" y1="326.0" x2="318.6" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="318.57142857142856" y="346" text-anchor="middle">0,3</text>
+  <line x1="70.0" y1="96.0" x2="70.0" y2="326.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70.0" y1="326.0" x2="360.0" y2="326.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="360" y="368" text-anchor="end">masse (kg)</text>
+  <text class="nom" x="36" y="82" text-anchor="start">période T (s)</text>
+  <polyline points="70.0,326.0 73.3,301.9 76.6,291.9 79.9,284.3 83.3,277.8 86.6,272.1 89.9,267.0 93.2,262.3 96.5,257.9 99.8,253.7 103.1,249.8 106.5,246.1 109.8,242.6 113.1,239.2 116.4,235.9 119.7,232.7 123.0,229.7 126.3,226.7 129.7,223.8 133.0,221.0 136.3,218.3 139.6,215.6 142.9,213.0 146.2,210.5 149.5,208.0 152.9,205.6 156.2,203.2 159.5,200.8 162.8,198.6 166.1,196.3 169.4,194.1 172.7,191.9 176.1,189.8 179.4,187.6 182.7,185.6 186.0,183.5 189.3,181.5 192.6,179.5 195.9,177.5 199.3,175.6 202.6,173.7 205.9,171.8 209.2,169.9 212.5,168.1 215.8,166.2 219.1,164.4 222.5,162.6 225.8,160.9 229.1,159.1 232.4,157.4 235.7,155.7 239.0,154.0 242.3,152.3 245.7,150.7 249.0,149.0 252.3,147.4 255.6,145.8 258.9,144.2 262.2,142.6 265.5,141.0 268.9,139.4 272.2,137.9 275.5,136.4 278.8,134.8 282.1,133.3 285.4,131.8 288.7,130.3 292.1,128.9 295.4,127.4 298.7,125.9 302.0,124.5 305.3,123.1 308.6,121.6 311.9,120.2 315.3,118.8 318.6,117.4 321.9,116.0 325.2,114.7 328.5,113.3 331.8,111.9 335.1,110.6 338.5,109.2 341.8,107.9 345.1,106.6 348.4,105.3" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="156.2" cy="203.1" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="156.2" cy="203.3" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="239.0" cy="154.1" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="239.0" cy="153.9" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="321.9" cy="115.9" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="321.9" cy="116.1" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <line x1="466.0" y1="326.0" x2="756.0" y2="326.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="458" y="330.0" text-anchor="end">0</text>
+  <line x1="466.0" y1="260.3" x2="756.0" y2="260.3" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="458" y="264.2857142857143" text-anchor="end">0,4</text>
+  <line x1="466.0" y1="194.6" x2="756.0" y2="194.6" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="458" y="198.57142857142856" text-anchor="end">0,8</text>
+  <line x1="466.0" y1="128.9" x2="756.0" y2="128.9" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="458" y="132.85714285714283" text-anchor="end">1,2</text>
+  <line x1="466.0" y1="96.0" x2="466.0" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="466.0" y1="326.0" x2="466.0" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="466.0" y="346" text-anchor="middle">0</text>
+  <line x1="548.9" y1="96.0" x2="548.9" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="548.9" y1="326.0" x2="548.9" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="548.8571428571429" y="346" text-anchor="middle">0,1</text>
+  <line x1="631.7" y1="96.0" x2="631.7" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="631.7" y1="326.0" x2="631.7" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="631.7142857142858" y="346" text-anchor="middle">0,2</text>
+  <line x1="714.6" y1="96.0" x2="714.6" y2="326.0" stroke="#eaeef2" stroke-width="1" stroke-linecap="round"/>
+  <line x1="714.6" y1="326.0" x2="714.6" y2="331.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="714.5714285714286" y="346" text-anchor="middle">0,3</text>
+  <line x1="466.0" y1="96.0" x2="466.0" y2="326.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="466.0" y1="326.0" x2="756.0" y2="326.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="nom" x="756" y="368" text-anchor="end">masse (kg)</text>
+  <text class="nom" x="432" y="82" text-anchor="start">T² (s²)</text>
+  <line x1="466.0" y1="326.0" x2="747.7" y2="105.5" stroke="#bc4c00" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="552.2" cy="258.5" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="552.2" cy="258.7" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="635.0" cy="193.8" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="635.0" cy="193.5" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="717.9" cy="128.7" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <circle cx="717.9" cy="129.0" r="5" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="627.5714285714286" y="257.0" text-anchor="start" style="fill:#bc4c00">pente ≈ 3,95 s²/kg</text>
+</svg>
