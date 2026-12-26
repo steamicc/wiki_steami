@@ -20,7 +20,21 @@ Un vote à main levée, avec des boutons. Chaque personne vote une fois : bouton
 - [capteur d'aimant](../aimant.md) (Magnet Sensor) et un aimant ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
-Les câbles permettent de poser les deux boutons loin de la carte, sur une table où passent les votants.
+## Montage
+
+[![La carte, le bouton carré pour oui, le bouton rotatif pour non, le capteur d'aimant et l'anneau de LED sont sur un même câble. Avant le vote, les deux nombres sont à zéro et l'anneau est gris pâle. Après trois oui et un non, l'anneau a six LED vertes et deux rouges. L'aimant remet tout à zéro](/img/diagrams/jacdac-vote.svg)](pathname:///img/diagrams/jacdac-vote.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser les deux boutons sur une table où passent les votants, aussi loin de la carte que les câbles le permettent. Placer une étiquette « OUI » près du bouton carré et une étiquette « NON » près du bouton rotatif.
+3. Garder l'aimant loin de son capteur : c'est lui qui efface le vote.
+
+## Essayer
+
+1. Lancer le croquis. L'écran affiche « OUI 0 » et « NON 0 », et l'anneau est gris pâle.
+2. Voter oui : appuyer sur le bouton carré. Un son aigu confirme le vote et la colonne verte monte.
+3. Voter non : appuyer sur le bouton rotatif, sans le tourner. Un son grave confirme le vote et la colonne rouge monte.
+4. Regarder l'anneau : il se partage comme les voix. Avec trois oui et un non, six LED sont vertes et deux sont rouges.
+5. Approcher l'aimant de son capteur : un bip sonne et le vote repart de zéro. Éloigner l'aimant avant le vote suivant.
 
 ## Le croquis
 

@@ -11,7 +11,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Radar de recul
 
-Le buzzer fait des bips de plus en plus rapprochés quand un obstacle approche, comme dans une voiture qui recule. Sous 10 cm, le son est continu. Au-delà de 1 m, le radar se tait. L'écran affiche la distance et une barre qui se remplit.
+Le buzzer fait des bips de plus en plus rapprochés quand un obstacle approche, comme dans une voiture qui recule. À 10 cm ou moins, le son est continu. Au-delà de 1 m, le radar se tait. L'écran affiche la distance et une barre qui se remplit.
 
 <video src="/img/software/jacdac/radar.webm" poster="/img/software/jacdac/radar.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : un obstacle approche, la barre se remplit et passe du vert au jaune puis au rouge"></video>
 
@@ -19,7 +19,21 @@ Le buzzer fait des bips de plus en plus rapprochés quand un obstacle approche, 
 
 - [capteur de distance](../sonar.md) (Sonar Sensor).
 
-Viser une surface plane et dure, comme un livre. Sans le module, le radar se tait et l'écran affiche « Module absent ».
+## Montage
+
+[![La carte et le capteur de distance sont reliés par un câble. Obstacle à plus de 1 mètre : silence, en vert. À 80 centimètres : bips espacés, en vert. À 30 centimètres : bips rapprochés, en jaune. À 10 centimètres ou moins : son continu, en rouge](/img/diagrams/jacdac-radar.svg)](pathname:///img/diagrams/jacdac-radar.svg)
+
+1. Brancher le capteur de distance sur le connecteur Jacdac de la carte. Si le radar se tait et que l'écran affiche « Module absent », vérifier le câble.
+2. Poser le capteur au bord d'une table, tourné vers un espace vide de plus de 1 m.
+3. Prendre un livre pour servir d'obstacle : il faut une surface plane et dure. Le tenir bien en face du capteur.
+
+## Essayer
+
+1. Tenir le livre à plus de 1 m du capteur. L'écran affiche la distance en vert, la barre est vide et le radar se tait.
+2. Approcher lentement le livre. À 1 m, les premiers bips arrivent, bien espacés, et la barre commence à se remplir.
+3. Continuer : les bips se rapprochent. À partir de 50 cm, le nombre et la barre passent au jaune.
+4. À 10 cm, tout devient rouge et le son est continu.
+5. Reculer le livre : les bips reviennent, de plus en plus espacés, puis le silence.
 
 ## Le croquis
 

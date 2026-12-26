@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 428" width="800" height="428"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus le livre est près, plus les bips se rapprochent</title>
+  <desc id="desc">La carte STeaMi et le capteur de distance sont reliés par un câble. En bas, quatre lignes : à gauche le capteur, devant lui un livre de plus en plus proche, à droite les bips. À 120 centimètres, en vert : silence. À 80 centimètres, en vert : bips espacés. À 30 centimètres, en jaune : bips rapprochés. À 10 centimètres, en rouge : son continu.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="427" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus le livre est près, plus les bips se rapprochent</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="450" cy="86" r="8" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><path d="M463 79.5 q5.33333 6.5 0 13" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M469 76.5 q7.33333 9.5 0 19" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M475 73.5 q9.33333 12.5 0 25" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de distance</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <rect x="40" y="209" width="30" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M74 222 H402" stroke="#2da44e" stroke-width="6"/>
+  <rect x="406" y="204" width="12" height="36" rx="2" fill="#0969da" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="428" y="227" text-anchor="start">120 cm</text>
+  <path class="axe" d="M590 218 h170"/>
+  <text class="detail" x="675" y="244" text-anchor="middle">silence</text>
+  <rect x="40" y="263" width="30" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M74 276 H290" stroke="#2da44e" stroke-width="6"/>
+  <rect x="294" y="258" width="12" height="36" rx="2" fill="#0969da" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="316" y="281" text-anchor="start">80 cm</text>
+  <path class="axe" d="M590 272 h170"/>
+  <rect x="590" y="264" width="5" height="16" fill="#1f2328"/>
+  <rect x="649.444" y="264" width="5" height="16" fill="#1f2328"/>
+  <rect x="708.889" y="264" width="5" height="16" fill="#1f2328"/>
+  <text class="detail" x="675" y="298" text-anchor="middle">bips espacés</text>
+  <rect x="40" y="317" width="30" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M74 330 H150" stroke="#ffbf23" stroke-width="6"/>
+  <rect x="154" y="312" width="12" height="36" rx="2" fill="#0969da" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="176" y="335" text-anchor="start">30 cm</text>
+  <path class="axe" d="M590 326 h170"/>
+  <rect x="590" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="610.556" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="631.111" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="651.667" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="672.222" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="692.778" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="713.333" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="733.889" y="318" width="5" height="16" fill="#1f2328"/>
+  <rect x="754.444" y="318" width="5" height="16" fill="#1f2328"/>
+  <text class="detail" x="675" y="352" text-anchor="middle">bips rapprochés</text>
+  <rect x="40" y="371" width="30" height="26" rx="4" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M74 384 H94" stroke="#e5534b" stroke-width="6"/>
+  <rect x="98" y="366" width="12" height="36" rx="2" fill="#0969da" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="120" y="389" text-anchor="start">10 cm</text>
+  <path class="axe" d="M590 380 h170"/>
+  <rect x="590" y="372" width="170" height="16" fill="#1f2328"/>
+  <text class="detail" x="675" y="406" text-anchor="middle">son continu</text>
+</svg>

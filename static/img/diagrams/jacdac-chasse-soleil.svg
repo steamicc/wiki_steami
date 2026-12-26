@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Tourner le module, regarder la jauge</title>
+  <desc id="desc">Le capteur solaire est branché sur la carte. Au départ, il est de côté : la jauge est verte, avec une lumière de 40 % et un record de 40 %. Face à la lumière, la jauge monte à 80 % et le record aussi. En continuant le tour, le capteur s'en éloigne : la lumière baisse à 30 %, la jauge est jaune et le record reste à 80 %. De retour face à la lumière, la jauge redevient verte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="417" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Tourner le module, regarder la jauge</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="444" y="75" width="36" height="24" rx="2" fill="#0a3069" stroke="#1f2328" stroke-width="1.5"/><path d="M456 75 V99 M468 75 V99 M444 87 H480" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">solaire</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">à tourner</text>
+  <text class="detail" x="462" y="197" text-anchor="middle" style="fill:#1f2328">lentement</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <circle cx="48" cy="240" r="9" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M61.0 240.0 L66.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M57.2 249.2 L60.7 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M48.0 253.0 L48.0 258.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38.8 249.2 L35.3 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M35.0 240.0 L30.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38.8 230.8 L35.3 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M48.0 227.0 L48.0 222.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M57.2 230.8 L60.7 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(80 48 326)"><rect x="28" y="320" width="40" height="12" rx="2" fill="#0a3069" stroke="#1f2328" stroke-width="1.5"/><path class="fleche" d="M48 318 V299" marker-end="url(#fl)"/></g>
+  <circle cx="142" cy="296" r="54" fill="#1f2328"/>
+  <path d="M108.1 329.9 A48 48 0 1 1 175.9 329.9" fill="none" stroke="#57606a" stroke-width="7"/>
+  <path d="M108.1 329.9 A48 48 0 0 1 120.2 253.2" fill="none" stroke="#4ac26b" stroke-width="7"/>
+  <text x="142" y="297" font-size="19" font-weight="700" fill="#4ac26b" text-anchor="middle">40 %</text>
+  <text x="142" y="316" font-size="13" fill="#ffffff" text-anchor="middle">Record</text><text x="142" y="331" font-size="13" fill="#ffffff" text-anchor="middle">40 %</text>
+  <text class="nom" x="114" y="380" text-anchor="middle">Départ</text>
+  <text class="detail" x="114" y="400" text-anchor="middle">premier record</text>
+  <circle cx="239" cy="240" r="9" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M252.0 240.0 L257.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M248.2 249.2 L251.7 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M239.0 253.0 L239.0 258.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M229.8 249.2 L226.3 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M226.0 240.0 L221.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M229.8 230.8 L226.3 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M239.0 227.0 L239.0 222.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M248.2 230.8 L251.7 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(0 239 326)"><rect x="219" y="320" width="40" height="12" rx="2" fill="#0a3069" stroke="#1f2328" stroke-width="1.5"/><path class="fleche" d="M239 318 V299" marker-end="url(#fl)"/></g>
+  <circle cx="333" cy="296" r="54" fill="#1f2328"/>
+  <path d="M299.1 329.9 A48 48 0 1 1 366.9 329.9" fill="none" stroke="#57606a" stroke-width="7"/>
+  <path d="M299.1 329.9 A48 48 0 1 1 380.4 288.5" fill="none" stroke="#4ac26b" stroke-width="7"/>
+  <text x="333" y="297" font-size="19" font-weight="700" fill="#4ac26b" text-anchor="middle">80 %</text>
+  <text x="333" y="316" font-size="13" fill="#ffffff" text-anchor="middle">Record</text><text x="333" y="331" font-size="13" fill="#ffffff" text-anchor="middle">80 %</text>
+  <text class="nom" x="305" y="380" text-anchor="middle">Face à la lumière</text>
+  <text class="detail" x="305" y="400" text-anchor="middle">le record monte</text>
+  <circle cx="430" cy="240" r="9" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M443.0 240.0 L448.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M439.2 249.2 L442.7 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M430.0 253.0 L430.0 258.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M420.8 249.2 L417.3 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M417.0 240.0 L412.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M420.8 230.8 L417.3 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M430.0 227.0 L430.0 222.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M439.2 230.8 L442.7 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(-110 430 326)"><rect x="410" y="320" width="40" height="12" rx="2" fill="#0a3069" stroke="#1f2328" stroke-width="1.5"/><path class="fleche" d="M430 318 V299" marker-end="url(#fl)"/></g>
+  <circle cx="524" cy="296" r="54" fill="#1f2328"/>
+  <path d="M490.1 329.9 A48 48 0 1 1 557.9 329.9" fill="none" stroke="#57606a" stroke-width="7"/>
+  <path d="M490.1 329.9 A48 48 0 0 1 485.2 267.8" fill="none" stroke="#ffd33d" stroke-width="7"/>
+  <text x="524" y="297" font-size="19" font-weight="700" fill="#ffd33d" text-anchor="middle">30 %</text>
+  <text x="524" y="316" font-size="13" fill="#ffffff" text-anchor="middle">Record</text><text x="524" y="331" font-size="13" fill="#ffffff" text-anchor="middle">80 %</text>
+  <text class="nom" x="496" y="380" text-anchor="middle">Plus loin</text>
+  <text class="detail" x="496" y="400" text-anchor="middle">la jauge devient jaune</text>
+  <circle cx="621" cy="240" r="9" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M634.0 240.0 L639.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M630.2 249.2 L633.7 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M621.0 253.0 L621.0 258.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M611.8 249.2 L608.3 252.7" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M608.0 240.0 L603.0 240.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M611.8 230.8 L608.3 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M621.0 227.0 L621.0 222.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <path d="M630.2 230.8 L633.7 227.3" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(0 621 326)"><rect x="601" y="320" width="40" height="12" rx="2" fill="#0a3069" stroke="#1f2328" stroke-width="1.5"/><path class="fleche" d="M621 318 V299" marker-end="url(#fl)"/></g>
+  <circle cx="715" cy="296" r="54" fill="#1f2328"/>
+  <path d="M681.1 329.9 A48 48 0 1 1 748.9 329.9" fill="none" stroke="#57606a" stroke-width="7"/>
+  <path d="M681.1 329.9 A48 48 0 1 1 762.4 288.5" fill="none" stroke="#4ac26b" stroke-width="7"/>
+  <text x="715" y="297" font-size="19" font-weight="700" fill="#4ac26b" text-anchor="middle">80 %</text>
+  <text x="715" y="316" font-size="13" fill="#ffffff" text-anchor="middle">Record</text><text x="715" y="331" font-size="13" fill="#ffffff" text-anchor="middle">80 %</text>
+  <text class="nom" x="687" y="380" text-anchor="middle">Retour</text>
+  <text class="detail" x="687" y="400" text-anchor="middle">verte : bonne direction</text>
+</svg>

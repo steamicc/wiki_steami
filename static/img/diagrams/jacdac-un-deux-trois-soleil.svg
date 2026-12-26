@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Tourner au vert, ne plus bouger au rouge</title>
+  <desc id="desc">La carte, le bouton rotatif et l'anneau de LED sont sur un même câble. En bas, les feux. Vert : tourner, pendant 1,5 à 4 secondes. Orange : lâcher, pendant 0,6 seconde. Rouge : ne plus toucher, pendant 1,5 à 3,5 secondes. Le vert revient ensuite : la jauge est gardée si rien n'a bougé, vidée après un seul cran. Depuis le vert, 60 crans mènent à la victoire : la jauge de l'écran est pleine.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="459" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Tourner au vert, ne plus bouger au rouge</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <circle cx="400" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M400 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">rotatif</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <circle cx="524" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="524" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="533.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="538" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="533.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="524" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="514.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="510" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="514.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <circle cx="110" cy="266" r="58" fill="#1f2328"/>
+  <text x="110" y="271.333" font-size="16" font-weight="700" fill="#3fb950" text-anchor="middle">GAGNÉ !</text>
+  <circle cx="303" cy="266" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="303" cy="228" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="329.9" cy="239.1" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="341" cy="266" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="329.9" cy="292.9" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="303" cy="304" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="276.1" cy="292.9" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="265" cy="266" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="276.1" cy="239.1" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="497" cy="266" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="497" cy="228" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="523.9" cy="239.1" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="535" cy="266" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="523.9" cy="292.9" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="497" cy="304" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="470.1" cy="292.9" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="459" cy="266" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="470.1" cy="239.1" r="9" fill="#ff8c1a" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="266" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="690" cy="228" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="239.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="728" cy="266" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="292.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="304" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="292.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="652" cy="266" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="239.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <path class="fleche" d="M243 266 H178" marker-end="url(#fl)"/>
+  <text class="detail" x="210.5" y="254" text-anchor="middle">60 crans</text>
+  <path class="fleche" d="M363 266 H437" marker-end="url(#fl)"/>
+  <path class="fleche" d="M557 266 H630" marker-end="url(#fl)"/>
+  <text class="nom" x="110" y="348" text-anchor="middle">Gagner</text>
+  <text class="detail" x="110" y="368" text-anchor="middle">trois tours en tout</text>
+  <text class="nom" x="303" y="348" text-anchor="middle" style="fill:#1a7f37">Tourner</text>
+  <text class="detail" x="303" y="368" text-anchor="middle">vert, 1,5 à 4 s</text>
+  <text class="nom" x="497" y="348" text-anchor="middle" style="fill:#bc4c00">Lâcher</text>
+  <text class="detail" x="497" y="368" text-anchor="middle">orange, 0,6 s</text>
+  <text class="nom" x="690" y="348" text-anchor="middle" style="fill:#cf222e">Ne plus toucher</text>
+  <text class="detail" x="690" y="368" text-anchor="middle">rouge, 1,5 à 3,5 s</text>
+  <path class="fleche" d="M690 380 V400 H303 V380" marker-end="url(#fl)"/>
+  <text class="detail" x="497" y="420" text-anchor="middle">rien n'a bougé : la jauge est gardée</text>
+  <text class="detail" x="497" y="440" text-anchor="middle" style="fill:#cf222e">un seul cran : la jauge est vidée</text>
+</svg>

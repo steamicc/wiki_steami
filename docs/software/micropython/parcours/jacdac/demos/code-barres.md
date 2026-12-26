@@ -48,6 +48,22 @@ Le nombre 5 s'écrit 0101 en binaire. Il a déjà deux barres larges, donc la pa
 
 Pour lire, poser la bille sur le blanc du départ et attendre le petit bip. Rouler ensuite lentement, à environ 3 cm par seconde, jusqu'au blanc de l'autre côté.
 
+## Montage
+
+[![La carte, le capteur de ligne et l'anneau de LED sont sur un même câble. Poser la bille sur le blanc et attendre un bip, rouler sur les barres, puis lire le résultat : le nombre 5 en vert, avec 0101 sur l'anneau, ou Relire en rouge](/img/diagrams/jacdac-code-barres.svg)](pathname:///img/diagrams/jacdac-code-barres.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Préparer la feuille du nombre 5 (voir [Dessiner un code](#dessiner)) et la fixer à plat avec du ruban adhésif.
+3. Lancer le programme. L'écran affiche « Rouler lentement » et l'anneau est éteint. Si l'écran affiche « Module absent », vérifier le câble du capteur de ligne.
+
+## Essayer
+
+1. Placer la bille à gauche des barres et ne plus bouger : le petit bip vient au bout de 1 seconde.
+2. Traverser les sept barres, tout droit et sans s'arrêter. Deux bips aigus : l'écran affiche 5 et « 0101 ».
+3. Comparer avec l'anneau : ses quatre premières LED sont bleue, verte, bleue, verte. Les autres restent éteintes.
+4. Soulever la bille dès que le résultat s'affiche, la placer cette fois à droite des barres et attendre un nouveau bip. Rouler vers la gauche : l'écran affiche « Relire », l'anneau devient rouge et un bip grave retentit.
+5. Dessiner un autre nombre et le faire lire à quelqu'un qui ne le connaît pas.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-code-barres/main.py

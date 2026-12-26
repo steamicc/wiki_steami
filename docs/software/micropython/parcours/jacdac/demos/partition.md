@@ -26,6 +26,23 @@ Au démarrage, l'écran demande de bouger le curseur des notes, puis celui des d
 - [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
+## Montage
+
+[![La carte, deux curseurs, le bouton carré, le bouton rotatif et l'anneau de LED sont sur un même câble. Les deux curseurs règlent la note et sa durée, affichées à l'écran. Le bouton carré ajoute la note, et une LED de plus s'allume à sa couleur. Le bouton rotatif joue la partition, et la LED de la note jouée devient blanche](/img/diagrams/jacdac-partition.svg)](pathname:///img/diagrams/jacdac-partition.svg)
+
+1. Brancher les cinq modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser les deux curseurs côte à côte et décider lequel donnera les notes. Une étiquette sur chacun aide à s'en souvenir.
+3. Lancer le programme. Quand l'écran affiche « Bouger le curseur des notes », faire glisser ce curseur d'un bout à l'autre : un tout petit mouvement ne suffit pas.
+4. Quand l'écran affiche « Bouger le curseur des durées », faire glisser l'autre.
+
+## Essayer
+
+1. Régler la note avec le premier curseur, puis sa durée avec le second. L'écran affiche par exemple « Sol » et « Noire ».
+2. Appuyer sur le bouton carré : la note sonne, une LED s'allume et l'écran affiche « 1/8 notes ».
+3. Ajouter d'autres notes. Pour le début d'« Au clair de la lune » : Do, Do, Do, Ré en noires, puis Mi, Ré en blanches.
+4. Appuyer sur le bouton rotatif : la partition joue, et la LED de la note en cours devient blanche.
+5. Continuer jusqu'à « 8/8 notes ». Un appui de plus sur le bouton carré efface tout et enregistre la première note d'une nouvelle partition.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-partition/main.py

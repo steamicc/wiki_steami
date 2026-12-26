@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 464" width="800" height="464"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une voix par appui</title>
+  <desc id="desc">La carte, le bouton carré pour oui, le bouton rotatif pour non, le capteur d'aimant et l'anneau de LED sont sur un même câble. En bas, deux moments. Avant le vote : l'écran affiche oui 0 et non 0, l'anneau est gris pâle. Après trois oui et un non : la colonne verte est trois fois plus haute que la rouge, et l'anneau a six LED vertes et deux rouges. L'aimant ramène au premier moment.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="463" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Une voix par appui</text>
+  <path class="cable" d="M152 100 H648"/>
+  <rect class="carte" x="97" y="58" width="110" height="92" rx="12"/><circle cx="152" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="152" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="221" y="58" width="110" height="92" rx="8"/>
+  <rect x="261" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="267" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="276" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="276" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M276 150 V166"/>
+  <text class="detail" x="276" y="181" text-anchor="middle" style="fill:#1f2328">oui</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <circle cx="400" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M400 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">non</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <path d="M515 72 V88 A9 9 0 0 0 533 88 V72" fill="none" stroke="#1f2328" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M515 73 V88 A9 9 0 0 0 533 88 V73" fill="none" stroke="#cf222e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="511" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="529" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">d'aimant</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">effacer</text>
+  <rect class="gris" x="593" y="58" width="110" height="92" rx="8"/>
+  <circle cx="648" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="648" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="657.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="662" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="657.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="638.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="634" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="638.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="648" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="648" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="140" cy="284" r="66" fill="#1f2328"/>
+  <rect x="102" y="302" width="24" height="0" fill="#3fb950"/>
+  <text x="114" y="318" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">OUI 0</text>
+  <rect x="154" y="302" width="24" height="0" fill="#ff3b30"/>
+  <text x="166" y="318" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">NON 0</text>
+  <circle cx="266" cy="284" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="266" cy="246" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="292.9" cy="257.1" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="304" cy="284" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="292.9" cy="310.9" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="266" cy="322" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="239.1" cy="310.9" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="228" cy="284" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="239.1" cy="257.1" r="9" fill="#e6e8eb" stroke="#8c959f" stroke-width="1"/>
+  <text class="nom" x="200" y="376" text-anchor="middle">Avant le vote</text>
+  <text class="detail" x="200" y="396" text-anchor="middle">anneau gris pâle</text>
+  <circle cx="540" cy="284" r="66" fill="#1f2328"/>
+  <rect x="502" y="248" width="24" height="54" fill="#3fb950"/>
+  <text x="514" y="318" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">OUI 3</text>
+  <rect x="554" y="284" width="24" height="18" fill="#ff3b30"/>
+  <text x="566" y="318" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">NON 1</text>
+  <circle cx="666" cy="284" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="666" cy="246" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="692.9" cy="257.1" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="704" cy="284" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="692.9" cy="310.9" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="666" cy="322" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="639.1" cy="310.9" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="628" cy="284" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="639.1" cy="257.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <text class="nom" x="600" y="376" text-anchor="middle">Trois oui, un non</text>
+  <text class="detail" x="600" y="396" text-anchor="middle">6 LED vertes, 2 rouges</text>
+  <path class="fleche" d="M326 284 H462" marker-end="url(#fl)"/>
+  <text class="detail" x="394" y="272" text-anchor="middle">4 appuis</text>
+  <path class="fleche" d="M600 406 V424 H200 V406" marker-end="url(#fl)"/>
+  <text class="detail" x="400" y="444" text-anchor="middle">aimant : remise à zéro</text>
+</svg>

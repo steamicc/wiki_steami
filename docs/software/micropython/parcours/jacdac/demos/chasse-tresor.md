@@ -27,6 +27,23 @@ Un joueur cache un aimant sous l'un de plusieurs gobelets retournés, pendant qu
 
 Le capteur ignore les champs faibles : sa force vaut 0 en dessous d'environ 12 %. Le trésor se cherche donc de près, à quelques centimètres.
 
+## Montage
+
+[![La carte, le capteur d'aimant, l'anneau de LED et le bouton carré sont sur un même câble. La sonde passe au-dessus de trois gobelets. Loin de l'aimant : anneau éteint et silence. Plus près : trois LED et des bips. Juste au-dessus : l'anneau presque plein, le trésor est trouvé](/img/diagrams/jacdac-chasse-tresor.svg)](pathname:///img/diagrams/jacdac-chasse-tresor.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre. Garder le câble le plus long pour le capteur d'aimant : c'est la sonde.
+2. Lancer le programme et faire un essai : poser l'aimant sous un gobelet, puis la sonde dessus. L'écran doit afficher « Trouvé ! Appuyer ». Sinon, prendre un gobelet plus bas ou un aimant plus fort.
+3. Écarter la sonde et appuyer sur le bouton carré : la chasse peut commencer.
+4. Retourner les gobelets sur la table, espacés d'une largeur de main.
+
+## Jouer
+
+1. Le chercheur ferme les yeux. L'autre joueur cache l'aimant sous un gobelet.
+2. Le chercheur promène la sonde lentement, juste au-dessus des gobelets. Loin de l'aimant, l'anneau est éteint et le buzzer se tait. L'écran affiche « Cherche l'aimant ».
+3. Au premier bip, ralentir : l'aimant est tout près. Aller du côté où l'anneau se remplit et où les bips s'accélèrent.
+4. Quand la force atteint 80 %, l'écran affiche « Trouvé ! Appuyer » et une mélodie joue. Soulever le gobelet pour vérifier.
+5. Écarter la sonde, échanger les rôles et cacher l'aimant. Appuyer ensuite sur le bouton carré pour lancer la nouvelle chasse.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-chasse-tresor/main.py

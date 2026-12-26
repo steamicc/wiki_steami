@@ -20,6 +20,22 @@ Un Pong à un joueur sur l'écran de la carte, avec le curseur comme manette : i
 - [anneau de LED](../anneau.md) (RGB Ring) ;
 - [bouton carré](../boutons.md) (Keycap Button).
 
+## Montage
+
+[![La carte, le curseur, l'anneau de LED et le bouton carré sont sur un même câble. Quatre moments du jeu : la raquette renvoie la balle, un bout de la raquette l'envoie de côté, une balle manquée sort de l'écran, et une des trois LED rouges de l'anneau s'éteint](/img/diagrams/jacdac-pong.svg)](pathname:///img/diagrams/jacdac-pong.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser l'anneau et le bouton carré près de la carte.
+3. Prendre le curseur en main, couché, avant de lancer le croquis : la première balle part aussitôt.
+
+## Jouer
+
+1. Au départ, trois LED de l'anneau sont rouges et la balle descend vers la raquette jaune.
+2. Faire glisser le curseur : la raquette le suit. Si elle part du mauvais côté, retourner le curseur.
+3. Renvoyer la balle : un bip sonne, le score augmente d'un point et la balle accélère. Toucher la balle avec un bout de la raquette l'envoie de côté.
+4. Manquer la balle : un son grave retentit et une LED s'éteint. Le score reste, et une nouvelle balle part, à la vitesse du début.
+5. Après la troisième balle manquée, l'écran affiche « Perdu ! Score » et le nombre de points. Appuyer sur le bouton carré pour rejouer.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-pong/jacdac-pong.ino

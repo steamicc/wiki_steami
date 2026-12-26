@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">L'aiguille suit la température</title>
+  <desc id="desc">La carte, le capteur de température et d'humidité, le module Servo et le module Power sont sur un même câble. Le servomoteur est sur la sortie 1 du module Servo, le chargeur sur le module Power. Le cadran est un demi-cercle, avec 10 degrés Celsius à gauche, 40 à droite et une graduation tous les 5 degrés. D'abord, lancer sans aiguille : le servomoteur tourne puis s'arrête. Ensuite, fixer l'aiguille sur la température de l'écran, ici 20 degrés. Enfin, réchauffer le capteur : l'aiguille va vers la droite.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="415" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">L'aiguille suit la température</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <rect x="334" y="69" width="8" height="24" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="338" cy="95" r="7" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/><path d="M338 92 V79" fill="none" stroke="#cf222e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">température</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">et humidité</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="445" y="81" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><circle cx="455" cy="81" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M455 81 L472 71" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">Servo</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">servomoteur</text>
+  <text class="detail" x="462" y="197" text-anchor="middle" style="fill:#1f2328">sur la sortie 1</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <path d="M590 69 L576 89 H586 L582 103 L596 82 H586 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <path d="M73 324 A72 72 0 0 1 217 324 Z" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <path d="M73.0 324.0 L85.0 324.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="59" y="329" text-anchor="middle">10</text>
+  <path d="M82.6 288.0 L88.7 291.5" stroke="#1f2328" stroke-width="2"/>
+  <path d="M109.0 261.6 L115.0 272.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="102" y="254.522" text-anchor="middle">20</text>
+  <path d="M145.0 252.0 L145.0 259.0" stroke="#1f2328" stroke-width="2"/>
+  <path d="M181.0 261.6 L175.0 272.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="188" y="254.522" text-anchor="middle">30</text>
+  <path d="M207.4 288.0 L201.3 291.5" stroke="#1f2328" stroke-width="2"/>
+  <path d="M217.0 324.0 L205.0 324.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="231" y="329" text-anchor="middle">40</text>
+  <rect x="130" y="314" width="30" height="36" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="145" cy="324" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="145" y="378" text-anchor="middle">1. Lancer sans aiguille</text>
+  <text class="detail" x="145" y="398" text-anchor="middle">le servomoteur se place</text>
+  <path d="M328 324 A72 72 0 0 1 472 324 Z" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <path d="M328.0 324.0 L340.0 324.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="314" y="329" text-anchor="middle">10</text>
+  <path d="M337.6 288.0 L343.7 291.5" stroke="#1f2328" stroke-width="2"/>
+  <path d="M364.0 261.6 L370.0 272.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="357" y="254.522" text-anchor="middle">20</text>
+  <path d="M400.0 252.0 L400.0 259.0" stroke="#1f2328" stroke-width="2"/>
+  <path d="M436.0 261.6 L430.0 272.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="443" y="254.522" text-anchor="middle">30</text>
+  <path d="M462.4 288.0 L456.3 291.5" stroke="#1f2328" stroke-width="2"/>
+  <path d="M472.0 324.0 L460.0 324.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="486" y="329" text-anchor="middle">40</text>
+  <rect x="385" y="314" width="30" height="36" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M400 324 L373.0 277.2" stroke="#cf222e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="400" cy="324" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="400" y="378" text-anchor="middle">2. Fixer l'aiguille</text>
+  <text class="detail" x="400" y="398" text-anchor="middle">sur la température de l'écran</text>
+  <path d="M583 324 A72 72 0 0 1 727 324 Z" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <path d="M583.0 324.0 L595.0 324.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="569" y="329" text-anchor="middle">10</text>
+  <path d="M592.6 288.0 L598.7 291.5" stroke="#1f2328" stroke-width="2"/>
+  <path d="M619.0 261.6 L625.0 272.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="612" y="254.522" text-anchor="middle">20</text>
+  <path d="M655.0 252.0 L655.0 259.0" stroke="#1f2328" stroke-width="2"/>
+  <path d="M691.0 261.6 L685.0 272.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="698" y="254.522" text-anchor="middle">30</text>
+  <path d="M717.4 288.0 L711.3 291.5" stroke="#1f2328" stroke-width="2"/>
+  <path d="M727.0 324.0 L715.0 324.0" stroke="#1f2328" stroke-width="2"/>
+  <text class="detail" x="741" y="329" text-anchor="middle">40</text>
+  <rect x="640" y="314" width="30" height="36" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M655 324 L682.0 277.2" stroke="#cf222e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="655" cy="324" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="655" y="378" text-anchor="middle">3. Réchauffer le capteur</text>
+  <text class="detail" x="655" y="398" text-anchor="middle">l'aiguille va vers la droite</text>
+</svg>

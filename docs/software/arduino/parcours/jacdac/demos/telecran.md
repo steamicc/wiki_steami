@@ -21,6 +21,24 @@ Les deux curseurs sont identiques. Au démarrage, l'écran demande de bouger le 
 - deux [curseurs](../curseur.md) (Slider) : le kit A n'en contient qu'un ;
 - [bouton carré](../boutons.md) (Keycap Button).
 
+## Montage
+
+[![La carte, deux curseurs et le bouton carré sont sur un même câble. Le curseur horizontal seul trace un trait couché, le vertical seul un trait debout, les deux ensemble une courbe. Le bouton carré efface le dessin](/img/diagrams/jacdac-telecran.svg)](pathname:///img/diagrams/jacdac-telecran.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser un curseur couché, pour aller de gauche à droite, et l'autre debout, pour aller de haut en bas.
+3. Lancer le croquis. Quand l'écran affiche « Bouger le curseur horizontal », faire glisser le curseur couché d'un bout à l'autre : un tout petit mouvement ne suffit pas.
+4. Quand l'écran affiche « Bouger le curseur vertical », faire glisser l'autre. Un cercle gris apparaît : c'est le bord de la feuille.
+5. Si le crayon part dans le mauvais sens, tourner ce curseur d'un demi-tour sur la table.
+
+## Essayer
+
+1. Bouger un seul curseur : le trait est bien droit, couché ou debout.
+2. Bouger les deux en même temps : le trait penche ou devient une courbe.
+3. Pousser le curseur vertical à fond, puis faire glisser l'horizontal d'un bout à l'autre : le trait suit le bord rond de l'écran.
+4. Appuyer sur le bouton carré : le dessin s'efface. Le crayon repart de l'endroit où il était.
+5. Dessiner une maison ou un escalier, sans lever le crayon.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-telecran/jacdac-telecran.ino

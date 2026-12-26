@@ -19,6 +19,22 @@ Le jeu de la cour de récréation, avec une molette. Quand l'anneau de LED est v
 - [bouton rotatif](../boutons.md) (Rotary Button) ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
+## Montage
+
+[![La carte, le bouton rotatif et l'anneau de LED sont sur un même câble. Anneau vert : tourner. Anneau orange : lâcher. Anneau rouge : ne plus toucher. Le vert revient ensuite ; un cran tourné au rouge vide la jauge. Au bout de 60 crans, l'écran affiche Gagné](/img/diagrams/jacdac-un-deux-trois-soleil.svg)](pathname:///img/diagrams/jacdac-un-deux-trois-soleil.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser l'anneau à côté de l'écran, pour voir les deux d'un coup d'œil.
+3. Prendre le bouton rotatif en main avant de lancer le croquis : le premier feu vert s'allume aussitôt. Si l'écran affiche « Brancher : » et le nom d'un module, vérifier son câble.
+
+## Jouer
+
+1. **Anneau vert** : tourner le bouton rotatif, dans un sens ou dans l'autre. La jauge de l'écran se remplit.
+2. **Anneau orange** : lâcher tout de suite la molette. Le rouge arrive 0,6 seconde plus tard. Surveiller l'anneau, car l'écran affiche encore « VERT ».
+3. **Anneau rouge** : ne plus toucher à la molette. Si elle tourne d'un seul cran, un son grave retentit, l'écran affiche « BOUGÉ ! » et la jauge se vide.
+4. Attendre le retour du vert, puis tourner de nouveau. Sans faute au rouge, la jauge repart d'où elle était.
+5. Au bout de 60 crans, l'écran affiche un visage content et « GAGNÉ ! », et une mélodie joue. Appuyer sur le bouton rotatif pour rejouer.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-un-deux-trois-soleil/jacdac-un-deux-trois-soleil.ino

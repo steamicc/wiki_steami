@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 446" width="800" height="446"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Regarder la suite, puis la refaire</title>
+  <desc id="desc">La carte, le bouton rotatif et l'anneau de LED sont sur un même câble. En bas, quatre moments. Regarder : la carte montre la suite, une couleur à la fois ; ici, le quart rouge brille. Tourner : cinq crans du bouton rotatif font briller le quart suivant, ici le vert. Appuyer : le bouton rotatif valide la couleur. Si toute la suite est juste, on revient au début avec une couleur de plus. En cas d'erreur, tout l'anneau devient rouge et la partie est finie.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="445" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Regarder la suite, puis la refaire</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <circle cx="400" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M400 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">tourner et appuyer</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <circle cx="524" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="524" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="533.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="538" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="533.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="524" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="514.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="510" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="514.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">de LED</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">quatre couleurs</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="110" cy="284" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="110" cy="246" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="136.9" cy="257.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="148" cy="284" r="9" fill="#cdeed6" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="136.9" cy="310.9" r="9" fill="#cdeed6" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="110" cy="322" r="9" fill="#cfe3fb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="83.13" cy="310.9" r="9" fill="#cfe3fb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="72" cy="284" r="9" fill="#fff0c2" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="83.13" cy="257.1" r="9" fill="#fff0c2" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="303" cy="284" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="303" cy="246" r="9" fill="#ffd8d5" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="329.9" cy="257.1" r="9" fill="#ffd8d5" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="341" cy="284" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="329.9" cy="310.9" r="9" fill="#2da44e" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="303" cy="322" r="9" fill="#cfe3fb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="276.1" cy="310.9" r="9" fill="#cfe3fb" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="265" cy="284" r="9" fill="#fff0c2" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="276.1" cy="257.1" r="9" fill="#fff0c2" stroke="#8c959f" stroke-width="1"/>
+  <g transform="translate(497 292) scale(1.7)"><circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M0 -4 V-14" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path class="fleche" d="M497 232 V260" marker-end="url(#fl)"/>
+  <circle cx="690" cy="284" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="690" cy="246" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="257.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="728" cy="284" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="310.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="322" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="310.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="652" cy="284" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="257.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <path class="fleche" d="M170 284 H243" marker-end="url(#fl)"/>
+  <path class="fleche" d="M363 284 H437" marker-end="url(#fl)"/>
+  <path class="fleche" d="M557 284 H630" marker-end="url(#fl)"/>
+  <text class="detail" x="593.5" y="272" text-anchor="middle">erreur</text>
+  <text class="nom" x="110" y="356" text-anchor="middle">Regarder</text>
+  <text class="detail" x="110" y="376" text-anchor="middle">une couleur à la fois</text>
+  <text class="nom" x="303" y="356" text-anchor="middle">Tourner</text>
+  <text class="detail" x="303" y="376" text-anchor="middle">5 crans : quart suivant</text>
+  <text class="nom" x="497" y="356" text-anchor="middle">Appuyer</text>
+  <text class="detail" x="497" y="376" text-anchor="middle">valider la couleur</text>
+  <text class="nom" x="690" y="356" text-anchor="middle">Perdu !</text>
+  <text class="detail" x="690" y="376" text-anchor="middle">tout rouge</text>
+  <path class="fleche" d="M497 388 V406 H110 V388" marker-end="url(#fl)"/>
+  <text class="detail" x="303.5" y="426" text-anchor="middle">suite juste : une couleur de plus</text>
+</svg>

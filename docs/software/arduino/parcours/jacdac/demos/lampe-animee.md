@@ -23,6 +23,22 @@ Une lampe qui se règle à la main. L'anneau de LED joue cinq animations : arc-e
 
 Sans curseur, la vitesse reste moyenne ; sans capteur de lumière, la luminosité ne change pas.
 
+## Montage
+
+[![La carte, l'anneau de LED, le bouton carré, le curseur et le capteur de lumière sont sur un même câble. Chaque appui sur le bouton carré passe à l'animation suivante : arc-en-ciel, comète, respiration, feu de camp, gyrophare, puis de nouveau arc-en-ciel](/img/diagrams/jacdac-lampe-animee.svg)](pathname:///img/diagrams/jacdac-lampe-animee.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser le capteur de lumière à découvert, un peu à l'écart de l'anneau, pour qu'il mesure la lumière de la pièce.
+3. Mettre le curseur vers le milieu, puis lancer le croquis.
+
+## Essayer
+
+1. Au départ, les couleurs de l'arc-en-ciel tournent sur l'anneau. L'écran affiche « Arc-en-ciel » et une barre pour la vitesse.
+2. Faire glisser le curseur d'un bout à l'autre : l'animation ralentit ou accélère, et la barre suit.
+3. Appuyer sur le bouton carré : l'écran affiche « Comète », et une LED blanche tourne avec sa traîne bleue.
+4. Approcher la main du capteur de lumière : l'anneau baisse, sans s'éteindre. Retirer la main : il remonte.
+5. Appuyer encore pour voir « Respiration », « Feu de camp » et « Gyrophare ». L'appui suivant ramène à l'arc-en-ciel.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-lampe-animee/jacdac-lampe-animee.ino

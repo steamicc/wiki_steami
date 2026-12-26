@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 366" width="800" height="366"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois doses, une couleur</title>
+  <desc id="desc">En haut, la carte STeaMi, deux curseurs, le bouton rotatif et l'anneau de LED sont reliés par un même câble. Le premier curseur dose le rouge, le second le vert, le bouton rotatif le bleu, et l'anneau montre le mélange. En bas, quatre mélanges, avec les trois barres de l'écran et l'anneau. Rouge et vert à fond : jaune. Vert et bleu à fond : cyan. Rouge et bleu à fond : magenta. Les trois à fond : blanc.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="365" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Trois doses, une couleur</text>
+  <path class="cable" d="M152 100 H648"/>
+  <rect class="carte" x="97" y="58" width="110" height="92" rx="12"/><circle cx="152" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="152" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="221" y="58" width="110" height="92" rx="8"/>
+  <path d="M258 86 H294" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="274" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="276" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M276 150 V166"/>
+  <text class="detail" x="276" y="181" text-anchor="middle" style="fill:#1f2328">rouge</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <path d="M382 86 H418" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="398" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">vert</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <circle cx="524" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M524 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">bleu</text>
+  <rect class="gris" x="593" y="58" width="110" height="92" rx="8"/>
+  <circle cx="648" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="648" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="657.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="662" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="657.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="648" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="638.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="634" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="638.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="648" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="648" y="139" text-anchor="middle">de LED</text>
+  <path class="fil" d="M648 150 V166"/>
+  <text class="detail" x="648" y="181" text-anchor="middle" style="fill:#1f2328">le mélange</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <rect x="34" y="226" width="68" height="72" rx="8" fill="#1f2328"/>
+  <rect x="43" y="237" width="50" height="10" fill="#ff4d4d" stroke="#ff4d4d" stroke-width="1.5"/>
+  <rect x="43" y="257" width="50" height="10" fill="#3fd15a" stroke="#3fd15a" stroke-width="1.5"/>
+  <rect x="43" y="277" width="50" height="10" fill="none" stroke="#5b7bff" stroke-width="1.5"/>
+  <circle cx="154" cy="262" r="28" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="154.0" cy="234.0" r="6" fill="#ffff00"/>
+  <circle cx="173.8" cy="242.2" r="6" fill="#ffff00"/>
+  <circle cx="182.0" cy="262.0" r="6" fill="#ffff00"/>
+  <circle cx="173.8" cy="281.8" r="6" fill="#ffff00"/>
+  <circle cx="154.0" cy="290.0" r="6" fill="#ffff00"/>
+  <circle cx="134.2" cy="281.8" r="6" fill="#ffff00"/>
+  <circle cx="126.0" cy="262.0" r="6" fill="#ffff00"/>
+  <circle cx="134.2" cy="242.2" r="6" fill="#ffff00"/>
+  <text class="nom" x="112" y="326" text-anchor="middle">Jaune</text>
+  <text class="detail" x="112" y="345" text-anchor="middle">rouge et vert</text>
+  <rect x="226" y="226" width="68" height="72" rx="8" fill="#1f2328"/>
+  <rect x="235" y="237" width="50" height="10" fill="none" stroke="#ff4d4d" stroke-width="1.5"/>
+  <rect x="235" y="257" width="50" height="10" fill="#3fd15a" stroke="#3fd15a" stroke-width="1.5"/>
+  <rect x="235" y="277" width="50" height="10" fill="#5b7bff" stroke="#5b7bff" stroke-width="1.5"/>
+  <circle cx="346" cy="262" r="28" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="346.0" cy="234.0" r="6" fill="#00ffff"/>
+  <circle cx="365.8" cy="242.2" r="6" fill="#00ffff"/>
+  <circle cx="374.0" cy="262.0" r="6" fill="#00ffff"/>
+  <circle cx="365.8" cy="281.8" r="6" fill="#00ffff"/>
+  <circle cx="346.0" cy="290.0" r="6" fill="#00ffff"/>
+  <circle cx="326.2" cy="281.8" r="6" fill="#00ffff"/>
+  <circle cx="318.0" cy="262.0" r="6" fill="#00ffff"/>
+  <circle cx="326.2" cy="242.2" r="6" fill="#00ffff"/>
+  <text class="nom" x="304" y="326" text-anchor="middle">Cyan</text>
+  <text class="detail" x="304" y="345" text-anchor="middle">vert et bleu</text>
+  <rect x="418" y="226" width="68" height="72" rx="8" fill="#1f2328"/>
+  <rect x="427" y="237" width="50" height="10" fill="#ff4d4d" stroke="#ff4d4d" stroke-width="1.5"/>
+  <rect x="427" y="257" width="50" height="10" fill="none" stroke="#3fd15a" stroke-width="1.5"/>
+  <rect x="427" y="277" width="50" height="10" fill="#5b7bff" stroke="#5b7bff" stroke-width="1.5"/>
+  <circle cx="538" cy="262" r="28" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="538.0" cy="234.0" r="6" fill="#ff00ff"/>
+  <circle cx="557.8" cy="242.2" r="6" fill="#ff00ff"/>
+  <circle cx="566.0" cy="262.0" r="6" fill="#ff00ff"/>
+  <circle cx="557.8" cy="281.8" r="6" fill="#ff00ff"/>
+  <circle cx="538.0" cy="290.0" r="6" fill="#ff00ff"/>
+  <circle cx="518.2" cy="281.8" r="6" fill="#ff00ff"/>
+  <circle cx="510.0" cy="262.0" r="6" fill="#ff00ff"/>
+  <circle cx="518.2" cy="242.2" r="6" fill="#ff00ff"/>
+  <text class="nom" x="496" y="326" text-anchor="middle">Magenta</text>
+  <text class="detail" x="496" y="345" text-anchor="middle">rouge et bleu</text>
+  <rect x="610" y="226" width="68" height="72" rx="8" fill="#1f2328"/>
+  <rect x="619" y="237" width="50" height="10" fill="#ff4d4d" stroke="#ff4d4d" stroke-width="1.5"/>
+  <rect x="619" y="257" width="50" height="10" fill="#3fd15a" stroke="#3fd15a" stroke-width="1.5"/>
+  <rect x="619" y="277" width="50" height="10" fill="#5b7bff" stroke="#5b7bff" stroke-width="1.5"/>
+  <circle cx="730" cy="262" r="28" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="730.0" cy="234.0" r="6" fill="#ffffff"/>
+  <circle cx="749.8" cy="242.2" r="6" fill="#ffffff"/>
+  <circle cx="758.0" cy="262.0" r="6" fill="#ffffff"/>
+  <circle cx="749.8" cy="281.8" r="6" fill="#ffffff"/>
+  <circle cx="730.0" cy="290.0" r="6" fill="#ffffff"/>
+  <circle cx="710.2" cy="281.8" r="6" fill="#ffffff"/>
+  <circle cx="702.0" cy="262.0" r="6" fill="#ffffff"/>
+  <circle cx="710.2" cy="242.2" r="6" fill="#ffffff"/>
+  <text class="nom" x="688" y="326" text-anchor="middle">Blanc</text>
+  <text class="detail" x="688" y="345" text-anchor="middle">les trois à fond</text>
+</svg>

@@ -19,7 +19,19 @@ L'écran devient un niveau de maçon. Une bulle va vers le côté le plus haut d
 
 - [accéléromètre](../accelerometre.md) (Accelerometer).
 
-Tenir le module dans le même sens que l'écran, texte lisible. Sans le module, la bulle disparaît et l'écran affiche « Module absent ».
+## Montage
+
+[![La carte et l'accéléromètre sont reliés par un câble. Module à plat : bulle verte au milieu, 0 degré. Côté droit un peu levé : bulle jaune vers la droite, 15 degrés. Côté droit levé de 30 degrés : bulle jaune au bord du cadran](/img/diagrams/jacdac-niveau.svg)](pathname:///img/diagrams/jacdac-niveau.svg)
+
+1. Brancher l'accéléromètre sur le connecteur Jacdac de la carte. Si l'écran affiche « Module absent » et qu'il n'y a pas de bulle, vérifier le câble.
+2. Poser la carte et le module côte à côte, dans le même sens : le texte du module et celui de l'écran se lisent tous les deux à l'endroit.
+
+## Essayer
+
+1. Poser le module à plat sur la table. Si elle est horizontale, la bulle est verte, au milieu du petit cercle, et l'écran affiche « 0° », « 1° » ou « 2° ».
+2. Soulever un peu le côté droit du module. La bulle part vers la droite, devient jaune, et le nombre de degrés augmente.
+3. Soulever les autres côtés, l'un après l'autre : la bulle va toujours vers le côté le plus haut. À partir de 30 degrés, elle reste contre le bord du cadran.
+4. Poser le module sur un livre et glisser des feuilles de papier sous le côté le plus bas, jusqu'à ce que la bulle devienne verte : le livre est de niveau.
 
 ## Le croquis
 

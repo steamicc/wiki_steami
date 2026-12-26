@@ -20,7 +20,29 @@ Fabriquer une couleur avec ses trois composantes, comme le fait un écran ou une
 - [bouton rotatif](../boutons.md) (Rotary Button) ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
-Au démarrage, l'écran demande de bouger le curseur du rouge, puis celui du vert.
+## Montage
+
+[![La carte, deux curseurs, le bouton rotatif et l'anneau de LED sont sur un même câble. Les curseurs dosent le rouge et le vert, le bouton rotatif le bleu. Rouge et vert donnent du jaune, vert et bleu du cyan, rouge et bleu du magenta, et les trois à fond du blanc](/img/diagrams/jacdac-melangeur.svg)](pathname:///img/diagrams/jacdac-melangeur.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser les deux curseurs côte à côte et décider lequel dosera le rouge. Une étiquette sur chacun aide à s'en souvenir.
+3. Lancer le croquis. Quand l'écran affiche « Bouger le curseur du rouge », faire glisser ce curseur d'un bout à l'autre : un tout petit mouvement ne suffit pas.
+4. Quand l'écran affiche « Bouger le curseur du vert », faire glisser l'autre. Les trois barres apparaissent.
+
+## Essayer
+
+1. Mettre les deux curseurs à zéro : le bleu est à zéro au départ, donc l'anneau s'éteint.
+2. Pousser le curseur du rouge : sa barre se remplit, et l'anneau devient rouge.
+3. Tourner le bouton rotatif vers la droite : le bleu augmente à chaque cran. Il est à fond au bout d'un tour.
+4. Essayer les mélanges du tableau.
+5. Laisser le rouge à fond, sans bleu, et monter le vert peu à peu : l'anneau passe du rouge à l'orange, puis au jaune.
+
+| Rouge  | Vert   | Bleu   | Couleur de l'anneau |
+| ------ | ------ | ------ | ------------------- |
+| à fond | à fond | zéro   | jaune               |
+| zéro   | à fond | à fond | cyan                |
+| à fond | zéro   | à fond | magenta             |
+| à fond | à fond | à fond | blanc               |
 
 ## Le croquis
 

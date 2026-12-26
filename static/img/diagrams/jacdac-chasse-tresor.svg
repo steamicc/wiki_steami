@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 388" width="800" height="388"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Plus la sonde est près, plus l'anneau se remplit</title>
+  <desc id="desc">La carte STeaMi, le capteur d'aimant, l'anneau de LED et le bouton carré sont branchés sur un même câble. En bas, trois fois les mêmes gobelets retournés, avec un aimant caché sous celui de droite. Loin : la sonde est au-dessus du gobelet de gauche, l'anneau est éteint et le buzzer se tait. Plus près : la sonde est au-dessus du gobelet du milieu, trois LED vertes sont allumées et des bips sonnent. Trouvé : la sonde est au-dessus de l'aimant, six LED sont allumées, du vert au rouge, et une mélodie joue.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="387" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Plus la sonde est près, plus l'anneau se remplit</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path d="M329 72 V88 A9 9 0 0 0 347 88 V72" fill="none" stroke="#1f2328" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M329 73 V88 A9 9 0 0 0 347 88 V73" fill="none" stroke="#cf222e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="325" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="343" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">d'aimant</text>
+  <path class="fil" d="M338 150 V166"/>
+  <text class="detail" x="338" y="181" text-anchor="middle" style="fill:#1f2328">la sonde</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="462" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="462" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="476" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="462" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="448" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de LED</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <rect x="571" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="577" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">nouvelle chasse</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <text class="nom" x="140" y="230" text-anchor="middle">Loin</text>
+  <path d="M37 288 H63 L69 334 H31 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M83 288 H109 L115 334 H77 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M129 288 H155 L161 334 H123 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="131" y="320" width="11" height="10" fill="#cf222e" stroke="#1f2328"/><rect x="142" y="320" width="11" height="10" fill="#ffffff" stroke="#1f2328"/>
+  <path class="cable" d="M50 268 V248"/><rect x="36" y="262" width="28" height="16" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="220" cy="304" r="26" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="220" cy="278" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="238.4" cy="285.6" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="246" cy="304" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="238.4" cy="322.4" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="220" cy="330" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="201.6" cy="322.4" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="194" cy="304" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="201.6" cy="285.6" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="140" y="362" text-anchor="middle">silence</text>
+  <text class="nom" x="400" y="230" text-anchor="middle">Plus près</text>
+  <path d="M297 288 H323 L329 334 H291 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M343 288 H369 L375 334 H337 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M389 288 H415 L421 334 H383 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="391" y="320" width="11" height="10" fill="#cf222e" stroke="#1f2328"/><rect x="402" y="320" width="11" height="10" fill="#ffffff" stroke="#1f2328"/>
+  <path class="cable" d="M356 268 V248"/><rect x="342" y="262" width="28" height="16" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="480" cy="304" r="26" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="480" cy="278" r="7" fill="#00ff00" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="498.4" cy="285.6" r="7" fill="#24db00" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="506" cy="304" r="7" fill="#48b700" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="498.4" cy="322.4" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="480" cy="330" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="461.6" cy="322.4" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="454" cy="304" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="461.6" cy="285.6" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="400" y="362" text-anchor="middle">des bips, de plus en plus rapprochés</text>
+  <text class="nom" x="660" y="230" text-anchor="middle">Trouvé !</text>
+  <path d="M557 288 H583 L589 334 H551 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M603 288 H629 L635 334 H597 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M649 288 H675 L681 334 H643 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="651" y="320" width="11" height="10" fill="#cf222e" stroke="#1f2328"/><rect x="662" y="320" width="11" height="10" fill="#ffffff" stroke="#1f2328"/>
+  <path class="cable" d="M662 268 V248"/><rect x="648" y="262" width="28" height="16" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="740" cy="304" r="26" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="740" cy="278" r="7" fill="#00ff00" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="758.4" cy="285.6" r="7" fill="#24db00" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="766" cy="304" r="7" fill="#48b700" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="758.4" cy="322.4" r="7" fill="#6d9200" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="740" cy="330" r="7" fill="#916e00" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="721.6" cy="322.4" r="7" fill="#b64900" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="714" cy="304" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="721.6" cy="285.6" r="7" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="660" y="362" text-anchor="middle">une mélodie</text>
+</svg>

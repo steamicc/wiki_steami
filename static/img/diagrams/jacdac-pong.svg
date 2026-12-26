@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" width="800" height="432"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Renvoyer la balle, garder ses trois vies</title>
+  <desc id="desc">La carte, le curseur, l'anneau de LED et le bouton carré sont sur un même câble. Le curseur déplace la raquette, le bouton carré relance une partie. En bas, quatre moments. Renvoyer : la balle touche le milieu de la raquette et repart droit, un point de plus. Viser : elle touche un bout de la raquette et part de côté. Manquer : elle passe à côté de la raquette et sort de l'écran. Une vie en moins : l'anneau n'a plus que deux LED rouges sur trois.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="431" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Renvoyer la balle, garder ses trois vies</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path d="M320 86 H356" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="336" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="338" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M338 150 V166"/>
+  <text class="detail" x="338" y="181" text-anchor="middle" style="fill:#1f2328">la raquette</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="462" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="462" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="476" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="471.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="462" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="448" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="452.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">de LED</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">les vies</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <rect x="571" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="577" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">rejouer</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="110" cy="292" r="72" fill="#1f2328"/>
+  <circle cx="303" cy="292" r="72" fill="#1f2328"/>
+  <circle cx="497" cy="292" r="72" fill="#1f2328"/>
+  <rect x="95" y="340" width="30" height="5" fill="#ffbf23"/>
+  <path d="M110.0 335.0 L110.0 278.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="110.0" cy="278.0" r="5" fill="#ffffff"/>
+  <text x="110" y="250" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <rect x="276" y="340" width="30" height="5" fill="#ffbf23"/>
+  <path d="M302.0 335.0 L339.0 286.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="339.0" cy="286.0" r="5" fill="#ffffff"/>
+  <text x="303" y="250" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <rect x="460" y="340" width="30" height="5" fill="#ffbf23"/>
+  <path d="M499.0 272.0 L523.0 352.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="523.0" cy="352.0" r="5" fill="#ffffff"/>
+  <text x="497" y="250" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <path class="fleche" d="M579 292 H630" marker-end="url(#fl)"/>
+  <circle cx="690" cy="292" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="690" cy="254" r="9" fill="#ff4d4d" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="265.1" r="9" fill="#ff4d4d" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="728" cy="292" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="318.9" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="330" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="318.9" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="652" cy="292" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="265.1" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <text class="nom" x="110" y="392" text-anchor="middle">Renvoyer</text>
+  <text class="detail" x="110" y="412" text-anchor="middle">un point de plus</text>
+  <text class="nom" x="303" y="392" text-anchor="middle">Viser</text>
+  <text class="detail" x="303" y="412" text-anchor="middle">un bout : de côté</text>
+  <text class="nom" x="497" y="392" text-anchor="middle">Manquer</text>
+  <text class="detail" x="497" y="412" text-anchor="middle">la balle sort de l'écran</text>
+  <text class="nom" x="690" y="392" text-anchor="middle">Une vie en moins</text>
+  <text class="detail" x="690" y="412" text-anchor="middle">une LED rouge s'éteint</text>
+</svg>

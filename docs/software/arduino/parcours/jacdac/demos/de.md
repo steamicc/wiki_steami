@@ -22,6 +22,22 @@ Secouer l'accéléromètre lance le dé : des faces défilent de plus en plus le
 
 Sans le vibreur, le dé marche quand même.
 
+## Montage
+
+[![La carte, l'accéléromètre et le vibreur sont sur un même câble. Secouer l'accéléromètre : des faces défilent, puis la dernière reste. Pour un 4, le vibreur vibre quatre fois](/img/diagrams/jacdac-de.svg)](pathname:///img/diagrams/jacdac-de.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser la carte sur la table. Garder assez de câble libre pour secouer l'accéléromètre sans tirer sur la carte.
+3. Poser le vibreur sous les doigts de l'autre main, pour bien sentir les vibrations.
+
+## Essayer
+
+1. Au départ, l'écran montre la face 1, avec son point rouge, et « Secouer le module ».
+2. Prendre l'accéléromètre en main et le secouer d'un coup sec. Huit faces défilent, de plus en plus lentement.
+3. La dernière face reste à l'écran : c'est le résultat. Il s'affiche aussi dans le moniteur série, par exemple « Tirage : 4 ».
+4. Compter les vibrations : il y en a autant que de points.
+5. Attendre la fin des vibrations pour relancer le dé. Une secousse faite trop tôt ne compte pas.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-de/jacdac-de.ino

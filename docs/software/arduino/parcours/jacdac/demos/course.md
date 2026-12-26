@@ -20,7 +20,21 @@ Deux joueurs, deux boutons : le joueur rouge tape sur le bouton carré, le joueu
 - [bouton carré et bouton rotatif](../boutons.md) (Keycap Button, Rotary Button) ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
-Les câbles Jacdac permettent d'écarter les joueurs, chacun son bouton.
+## Montage
+
+[![La carte, le bouton carré du joueur rouge, le bouton rotatif du joueur bleu et l'anneau de LED sont sur un même câble. L'écran compte 3, 2, 1. Pendant la course, chaque appui remplit une barre de l'écran et fait avancer une lumière sur l'anneau. À 30 appuis, tout l'anneau prend la couleur du gagnant](/img/diagrams/jacdac-course.svg)](pathname:///img/diagrams/jacdac-course.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Donner le bouton carré au joueur rouge et le bouton rotatif au joueur bleu. Les écarter autant que les câbles le permettent.
+3. Poser la carte et l'anneau entre les deux joueurs.
+
+## Jouer
+
+1. Lancer le croquis. L'écran affiche « Prêts ? » et compte 3, 2, 1, avec un bip à chaque chiffre. Les appuis faits avant le départ ne comptent pas.
+2. Un bip plus aigu donne le départ et l'écran affiche « Partez ! ». Appuyer le plus vite possible. Le joueur bleu appuie sur le bouton rotatif : le tourner ne sert à rien.
+3. À chaque appui, la barre du joueur se remplit et sa lumière avance d'une LED sur l'anneau. Une LED violette porte les deux lumières à la fois.
+4. Au bout de 30 appuis, l'anneau prend la couleur du gagnant. L'écran affiche « ROUGE GAGNE » ou « BLEU GAGNE », et une mélodie joue.
+5. Attendre une seconde après la mélodie, puis appuyer sur l'un des deux boutons pour relancer une course.
 
 ## Le croquis
 

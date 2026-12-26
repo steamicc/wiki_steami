@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 444" width="800" height="444"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un joueur en haut, un joueur en bas</title>
+  <desc id="desc">La carte et deux curseurs sont sur un même câble : le premier est au joueur jaune, le second au joueur vert, qui peut prendre un bouton rotatif à la place. En bas, quatre moments. Choisir : l'écran demande au joueur jaune, puis au joueur vert, de bouger son curseur. Renvoyer : la raquette verte, en haut, et la raquette jaune, en bas, se renvoient la balle. Manquer : la balle passe à côté de la raquette verte et le jaune marque un point. Gagner : l'écran affiche que le jaune gagne, 5 à 3.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="443" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Un joueur en haut, un joueur en bas</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <path d="M382 86 H418" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="398" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="400" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">joueur jaune</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <path d="M506 86 H542" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="522" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="524" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">joueur vert</text>
+  <text class="detail" x="524" y="197" text-anchor="middle" style="fill:#1f2328">(ou bouton rotatif)</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <circle cx="110" cy="304" r="72" fill="#1f2328"/>
+  <text x="110" y="285.667" font-size="20" font-weight="700" fill="#ffbf23" text-anchor="middle">Jaune</text>
+  <text x="110" y="308.667" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Bouger</text>
+  <text x="110" y="327.667" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">son curseur</text>
+  <circle cx="303" cy="304" r="72" fill="#1f2328"/>
+  <rect x="296" y="251" width="30" height="5" fill="#3fb950"/>
+  <rect x="278" y="352" width="30" height="5" fill="#ffbf23"/>
+  <text x="255" y="310" font-size="16" font-weight="700" fill="#3fb950" text-anchor="middle">2</text>
+  <text x="351" y="310" font-size="16" font-weight="700" fill="#ffbf23" text-anchor="middle">3</text>
+  <circle cx="497" cy="304" r="72" fill="#1f2328"/>
+  <rect x="460" y="251" width="30" height="5" fill="#3fb950"/>
+  <rect x="488" y="352" width="30" height="5" fill="#ffbf23"/>
+  <text x="449" y="310" font-size="16" font-weight="700" fill="#3fb950" text-anchor="middle">2</text>
+  <text x="545" y="310" font-size="16" font-weight="700" fill="#ffbf23" text-anchor="middle">4</text>
+  <path d="M309.0 256.0 L297.0 338.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="297.0" cy="338.0" r="5" fill="#ffffff"/>
+  <path d="M505.0 347.0 L517.0 242.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="517.0" cy="242.0" r="5" fill="#ffffff"/>
+  <circle cx="690" cy="304" r="72" fill="#1f2328"/>
+  <text x="690" y="280" font-size="17" font-weight="700" fill="#ffbf23" text-anchor="middle">Jaune</text>
+  <text x="690" y="313" font-size="26" font-weight="700" fill="#ffbf23" text-anchor="middle">5-3</text>
+  <text x="690" y="338" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">gagne !</text>
+  <text class="nom" x="110" y="404" text-anchor="middle">Choisir</text>
+  <text class="detail" x="110" y="424" text-anchor="middle">le jaune, puis le vert</text>
+  <text class="nom" x="303" y="404" text-anchor="middle">Renvoyer</text>
+  <text class="detail" x="303" y="424" text-anchor="middle">la balle accélère</text>
+  <text class="nom" x="497" y="404" text-anchor="middle">Manquer</text>
+  <text class="detail" x="497" y="424" text-anchor="middle">un point pour l'autre</text>
+  <text class="nom" x="690" y="404" text-anchor="middle">Gagner</text>
+  <text class="detail" x="690" y="424" text-anchor="middle">le premier à 5</text>
+</svg>
