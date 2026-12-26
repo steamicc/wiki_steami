@@ -6,8 +6,9 @@ description: "Faire soulever une masse par le vent, suivre sa montée avec la ca
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter néodyme Betz releve PENTE -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter néodyme Betz releve PENTE exao eolienne -->
 
 # Quelle puissance une éolienne fournit-elle pour soulever 50 g ?
 
@@ -261,5 +262,25 @@ Pendant un essai, **A** l'abandonne. Pendant l'enregistrement, qui dure plusieur
 - **Compter les tours par minute.** L'activité [Vitesse d'une éolienne](./eolienne-tours.md) compare plusieurs vents, sans masse à soulever.
 
 **Dossier du programme** : <LienSample id="exao/eolienne-levage" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+- La masse est réglée sur 50 g. Pour une autre, [modifier `MASSE_KG`](./index.md#arduino-reglages) dans le croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/eolienne-levage/eolienne-levage.ino
+
+```
+
+<EssayerExemple id="exao/eolienne-levage" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB LEVAGE.CSV et y ajoute les mesures à la fin de chaque essai ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/eolienne-levage" langage="arduino" />.
 
 _Adapté de la fiche [Construire une machine éolienne à 50 g](https://wiki.labaixbidouille.com/ressources/thedexterlab/machine-vent-poids) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

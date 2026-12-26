@@ -6,6 +6,7 @@ description: 'Une carte STeaMi par salle, une journée et une nuit de mesures : 
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore exao humidite releve MEDIANE -->
@@ -403,5 +404,25 @@ C'est tentant, car chacun respire et transpire toute la journée. Mais il manque
 </details>
 
 **Dossier du programme** : <LienSample id="exao/confort-pieces" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il a été essayé sur une vraie carte, avec des appuis simulés.
+- Le bouton convient pour essayer. Avant de comparer deux salles, régler la température de chaque carte avec Arduino, même si elle l'était déjà avec MicroPython : la carte peut chauffer autrement. `ECART_C` se [change dans le croquis](./index.md#arduino-reglages).
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/confort-pieces/confort-pieces.ino
+
+```
+
+<EssayerExemple id="exao/confort-pieces" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB CONFORT.CSV et y ajoute une ligne toutes les 10 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/confort-pieces" langage="arduino" />.
 
 _Adapté de la fiche [Étudier l'isolation des murs et les îlots de fraîcheur](https://wiki.labaixbidouille.com/ressources/steamcity/insulation) (phase 1) du projet SteamCity (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

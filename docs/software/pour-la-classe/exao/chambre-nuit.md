@@ -6,6 +6,7 @@ description: 'Laisser la carte STeaMi veiller une nuit : lumière, niveau sonore
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore Jacdac jacdac KittenBot exao releve lumiere humidite agitation -->
@@ -587,6 +588,47 @@ Une coupure peut aussi réveiller quelqu'un : quand le courant revient, l'écran
 - **Étudier le sommeil lui-même.** La [fiche d'origine](https://wiki.labaixbidouille.com/ressources/steamcity/zzz) propose un travail documentaire sur le sommeil et ses rythmes, et une étude sur plusieurs nuits.
 
 **Dossiers des programmes** : <LienSample id="exao/chambre-nuit" /> et <LienSample id="exao/agitation-nuit" />.
+
+## Avec Arduino {#arduino}
+
+Deux croquis Arduino font les mêmes relevés, avec les mêmes boutons et les mêmes fichiers de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+### La chambre
+
+- Il a été essayé sur une vraie carte, avec des appuis simulés, mais pas pendant une nuit entière.
+- Le bouton convient à la vraie nuit. La fausse nuit de 6 minutes demande `PERIODE_S = 10` : [modifier ce réglage](./index.md#arduino-reglages) dans le croquis.
+- Refaire le réglage de la température (`ECART_C`) avec Arduino, car la carte peut chauffer autrement.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/chambre-nuit/chambre-nuit.ino
+
+```
+
+<EssayerExemple id="exao/chambre-nuit" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB CHAMBRE.CSV et y ajoute une ligne toutes les 2 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/chambre-nuit" langage="arduino" />.
+
+### Le bracelet
+
+- La règle reste la même : [ne pas encore porter la carte la nuit](#agitation).
+- Il a été essayé sur une vraie carte posée, jamais au poignet. Le seuil `SEUIL_G` est provisoire.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/agitation-nuit/agitation-nuit.ino
+
+```
+
+<EssayerExemple id="exao/agitation-nuit" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB AGITE.CSV et y ajoute une ligne par minute après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/agitation-nuit" langage="arduino" />.
 
 _Adapté de la fiche [Étudier la lumière et le sommeil](https://wiki.labaixbidouille.com/ressources/steamcity/zzz) du projet SteamCity (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). La fiche d'origine suit sept nuits avec une mesure toutes les 15 minutes ; le relevé est ici d'une seule nuit, avec une ligne toutes les 2 minutes._
 

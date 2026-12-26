@@ -6,8 +6,9 @@ description: 'Poser un capteur de lumière près d’une fenêtre, le laisser tr
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter lumiere Uccle -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter lumiere Uccle exao -->
 
 # À quel moment de la journée reçoit-on le plus de lumière ?
 
@@ -287,5 +288,24 @@ _Données : Institut royal météorologique de Belgique, [observations automatiq
 [Le capteur de lumière Jacdac](../../micropython/parcours/jacdac/lumiere.md) présente un programme bien plus court, pour débuter.
 
 **Dossier du programme** : <LienSample id="exao/ensoleillement" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/ensoleillement/ensoleillement.ino
+
+```
+
+<EssayerExemple id="exao/ensoleillement" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB SOLEIL.CSV et y ajoute une ligne toutes les 2 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/ensoleillement" langage="arduino" />.
 
 _Adapté des fiches [Étudier un panneau solaire sur une journée](https://wiki.labaixbidouille.com/ressources/thedexterlab/panneau-solaire-journee) et [Étudier l'énergie de la lumière](https://wiki.labaixbidouille.com/ressources/thedexterlab/lumiere-energie) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

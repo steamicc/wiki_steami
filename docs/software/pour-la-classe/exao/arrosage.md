@@ -7,7 +7,7 @@ description: "Une sonde dans la terre, une petite pompe et deux seuils : constru
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter arrosage humidite_sol_pct hystérésis immergeable -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter arrosage humidite_sol_pct hystérésis immergeable exao -->
 
 # Comment arroser une plante sans la noyer ?
 
@@ -334,5 +334,29 @@ EN ATTENTE : variations de la vraie sonde dans une terre au repos, hausse par do
 - **Regarder les modules de plus près** : [la sonde d'humidité du sol](../../micropython/parcours/jacdac/humidite-sol.md), [le relais](../../micropython/parcours/jacdac/relais.md) et [le module Power](../../micropython/parcours/jacdac/power.md).
 
 **Dossier du programme** : <LienSample id="exao/arrosage" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+:::danger Pas de bouton pour ce croquis
+
+Il commande une pompe et n'a tourné que sur un ordinateur. Personne n'a encore vérifié ce que fait le relais quand un programme est envoyé pendant une dose. Suivre d'abord toutes les précautions de cette page, essayer sans eau, et **couper l'interrupteur de la pompe avant chaque envoi**. La pompe ne reste jamais en service sans quelqu'un à côté.
+
+:::
+
+- Pour l'essayer, l'ouvrir dans [l'Arduino IDE ou un Codespace](./index.md#arduino-reglages). `DOSE_S` et `ATTENTE_S` se règlent au même endroit.
+- Il n'a pas de page finale « Arrêt ». Si le programme se bloque, la carte redémarre seule.
+
+<details>
+<summary>Voir le croquis</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/arrosage/arrosage.ino norun
+
+```
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/arrosage" langage="arduino" />.
 
 _Adapté de la fiche [Automatiser l'arrosage d'une plante](https://wiki.labaixbidouille.com/ressources/thedexterlab/beau-jardin-21-siecle) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

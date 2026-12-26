@@ -6,8 +6,9 @@ description: 'Accrocher une masse à un ressort, la lâcher, et retrouver la rai
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Skylab -->
+<!-- cspell:ignore Skylab exao -->
 
 # Comment trouver la raideur d'un ressort en le laissant osciller ?
 
@@ -261,3 +262,22 @@ Avec certaines masses, un balancement de côté apparaît même après un bon l�
 - **Comparer avec un pendule.** Il a lui aussi son rythme, mais [la masse n'y joue pas le même rôle](./pendule.md).
 
 **Dossier du programme** : <LienSample id="exao/ressort" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/ressort/ressort.ino
+
+```
+
+<EssayerExemple id="exao/ressort" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB RESSORT.CSV et y ajoute les mesures de chaque série après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/ressort" langage="arduino" />.

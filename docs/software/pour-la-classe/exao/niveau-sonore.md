@@ -6,6 +6,7 @@ description: 'Écouter, parier, puis laisser la carte STeaMi relever le niveau s
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore releve suivi SOMMEPROD exao -->
@@ -451,5 +452,25 @@ Inutile de le lire pour faire l'activité. Pour les curieux, la moyenne d'énerg
 </details>
 
 **Dossier du programme** : <LienSample id="exao/niveau-sonore" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il a été essayé sur une vraie carte, avec des appuis simulés.
+- Le bouton convient au relevé d'une journée, avec une ligne toutes les 5 minutes. Le premier essai et la visite de plusieurs lieux demandent `PERIODE_S = 10` : [modifier ce réglage](./index.md#arduino-reglages) dans le croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/niveau-sonore/niveau-sonore.ino
+
+```
+
+<EssayerExemple id="exao/niveau-sonore" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB BRUIT.CSV et y ajoute une ligne toutes les 5 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/niveau-sonore" langage="arduino" />.
 
 _Adapté des fiches [Mesurer le bruit dans la classe](https://wiki.labaixbidouille.com/ressources/steamcity/decibel-detective) et [Cartographier le son du quartier](https://wiki.labaixbidouille.com/ressources/steamcity/sound-squad) du projet SteamCity (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Ces fiches prévoient une semaine de relevé, dans la classe ou dans chaque lieu ; le protocole est ici plus court._

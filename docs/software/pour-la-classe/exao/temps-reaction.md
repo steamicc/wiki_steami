@@ -6,8 +6,9 @@ description: 'Un bip ou une lumière, un doigt sur le bouton : mesurer son temps
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore lumiere ECARTYPE MEDIANE RACINE fich Dexter -->
+<!-- cspell:ignore lumiere ECARTYPE MEDIANE RACINE fich Dexter exao -->
 
 # Réagit-on plus vite à un son ou à une lumière ?
 
@@ -234,5 +235,25 @@ Les essais refusés ne sont ni enregistrés ni comptés dans la moyenne. Le fich
 - **Lire un programme plus court** sur la même idée : [Le chronomètre de réaction](../../micropython/projets/jeux/reaction-timer.md).
 
 **Dossier du programme** : <LienSample id="exao/temps-reaction" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+- Le bouton l'envoie avec ses réglages d'origine. Une série compte cinq essais ; [changer `ESSAIS_PAR_SERIE`](./index.md#arduino-reglages) demande de recompiler le croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/temps-reaction/temps-reaction.ino
+
+```
+
+<EssayerExemple id="exao/temps-reaction" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB REACTION.CSV et y ajoute une ligne par essai ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/temps-reaction" langage="arduino" />.
 
 _Adapté des fiches [Mesurer le temps de réaction](https://wiki.labaixbidouille.com/ressources/thedexterlab/temps-reaction-demi-seconde) et [Mesurer l'effet des distractions sur le temps de réaction](https://wiki.labaixbidouille.com/ressources/thedexterlab/distraction-temps-reaction) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
