@@ -1,7 +1,7 @@
 ---
 title: Pads
 sidebar_position: 3
-description: 'Réagir quand un doigt touche un pad de la carte.'
+description: 'Réagir quand un fil relie un pad de la carte à GND.'
 ---
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
@@ -35,15 +35,35 @@ Cet exemple de la bibliothèque allume une LED branchée sur P28 tant que P24 es
 
 <EssayerExemple id="STEAMI_BOARD/Pads" />
 
-Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affiche `No pad expander: no answer` et ne fait plus rien. Sans câblage, il affiche `P24 open: LED off` et attend. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais ; il est présenté dans [Exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board/entrees-sorties/pads).
+## Essayer
 
-Le croquis suivant, plus court, ne demande aucun câblage. Il lit P24 en entrée avec la résistance de tirage et écrit sa valeur dans le moniteur série chaque seconde : 1 quand le pad est libre, 0 quand il est relié à GND. Pour l'essayer, relier P24 à un pad GND avec un fil à pince crocodile.
+[![Montage : un fil à pinces crocodile de P24 au pad GND de gauche ; à droite, le pad 3V3, une résistance de 220 Ω, une LED et le pad P28, l'anode du côté de 3V3](/img/diagrams/commandes-pads-led.svg)](pathname:///img/diagrams/commandes-pads-led.svg)
+
+1. Débrancher la carte du câble USB, et de sa batterie si elle en a une. Brancher la LED et sa résistance comme sur le schéma, et accrocher une pince du fil à P24. Ne jamais relier 3V3 et GND, ni avec un fil, ni avec une pince : c'est un court-circuit.
+2. Relire le montage, rebrancher la carte et lancer le croquis : la LED reste éteinte, et le moniteur série écrit `P24 open: LED off`.
+3. Toucher le pad GND de gauche avec l'autre pince : la LED s'allume, le buzzer fait un bip bref, et le moniteur série écrit `P24 grounded: LED on`.
+4. Retirer la pince de GND : la LED s'éteint, et `P24 open: LED off` s'écrit de nouveau.
+5. Sans LED ni résistance, le fil seul suffit pour essayer le contact : le bip et les messages sont les mêmes.
+
+## Comment ça marche
+
+Si l'extenseur ne répond pas, `setInput()` renvoie `false` : le programme affiche `No pad expander: no answer` et ne fait plus rien. L'exemple est dans **Fichier → Exemples → STeaMi → STEAMI_BOARD → Pads** de l'Arduino IDE, et ses messages sont en anglais ; il est présenté dans [Exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board/entrees-sorties/pads).
+
+## Lire un pad sans montage {#lire-un-pad}
+
+Le croquis suivant, plus court, ne demande ni LED ni résistance. Il lit P24 en entrée avec la résistance de tirage et écrit sa valeur dans le moniteur série chaque seconde.
 
 ```cpp file=.external/arduino-steami-sample/examples/io/pads/pads.ino
 
 ```
 
 <EssayerExemple id="io/pads" source="sample" />
+
+[![Un fil à pinces crocodile de P24 au pad GND de gauche : P24 vaut 1 sans le fil, 0 avec](/img/diagrams/commandes-pads.svg)](pathname:///img/diagrams/commandes-pads.svg)
+
+1. Lancer le croquis sans rien brancher : le moniteur série écrit `1` chaque seconde.
+2. Accrocher une pince d'un fil crocodile à P24, et toucher le pad GND de gauche avec l'autre : la ligne suivante écrit `0`. Ne jamais relier 3V3 et GND, ni avec un fil, ni avec une pince : c'est un court-circuit.
+3. Retirer la pince de GND : `1` revient.
 
 ## Les pads avec le pilote MCP23009E {#les-pads-avec-le-driver-mcp23009e}
 

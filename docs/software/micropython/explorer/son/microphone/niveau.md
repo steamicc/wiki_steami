@@ -11,7 +11,7 @@ import micropython from '@site/micropython.json';
 
 # Le niveau sonore
 
-Ce programme mesure le bruit autour de la carte. Deux fois par seconde, il affiche le niveau sonore sur l'écran, en décibels (dB), et l'écrit dans la console. Parler ou taper dans les mains pour voir le nombre monter.
+Ce programme mesure le bruit autour de la carte. Deux fois par seconde, il affiche le niveau sonore sur l'écran, en décibels (dB), et l'écrit dans la console.
 
 **Matériel** : la carte seule.
 
@@ -21,11 +21,24 @@ Ce programme mesure le bruit autour de la carte. Deux fois par seconde, il affic
 
 **Dossier** : <LienSample id="microphone/niveau" />.
 
+## Essayer
+
+[![Échelle de 30 à 100 dB : une pièce calme avec un ordinateur allumé se place environ entre 50 et 60, une voix près de la carte à 70 ou plus ; 30 est le bruit propre du microphone, et à 100 le microphone est dépassé](/img/diagrams/son-niveau.svg)](pathname:///img/diagrams/son-niveau.svg)
+
+1. Poser la carte et faire silence : le nombre au centre de l'écran est le bruit de la pièce. La console écrit le même niveau, avec ses décimales.
+2. Parler près de la carte : le nombre monte, par exemple à 70 dB ou plus.
+3. Taper plusieurs fois dans les mains : le nombre fait un bond. Un claquement tombé entre deux lectures ne se voit pas, car la carte n'affiche que deux mesures par seconde.
+4. Approcher la carte d'un ordinateur allumé, puis l'éloigner : comparer les deux nombres.
+
 Dans une pièce calme, avec un ordinateur qui tourne à côté, l'écran montre :
 
 ![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.webp)
 
-Si le microphone n'envoie aucun son, la bibliothèque écrit une fois `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `nan`, et `begin()` renvoie `False`.
+## Comment ça marche
+
+Le programme lit le niveau avec `read()`, l'arrondit pour l'écran et l'écrit sans l'arrondir dans la console, puis attend 500 ms.
+
+Si le microphone n'envoie aucun son, l'écran affiche « Pas de son », et la bibliothèque écrit une fois `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`. Les lectures renvoient ensuite `nan`, et `begin()` renvoie `False`.
 
 ## Avec une jauge {#afficher-le-niveau-sur-lécran}
 

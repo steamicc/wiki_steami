@@ -11,13 +11,25 @@ import exemplesArduino from '@site/exemples-arduino.json';
 
 # La fréquence dominante
 
-Ce croquis écrit dans le moniteur série, environ quatre fois par seconde, la fréquence du son le plus fort, par exemple `440 Hz`, ou `son trop faible`. Siffler ou jouer une note près de la carte pour voir la valeur changer.
+Ce croquis écrit dans le moniteur série, environ quatre fois par seconde, la fréquence du son le plus fort, par exemple `440 Hz`, ou `son trop faible`.
 
 ```cpp file=.external/arduino-steami-sample/examples/microphone/frequence/frequence.ino
 
 ```
 
 <EssayerExemple id="microphone/frequence" source="sample" />
+
+## Essayer
+
+[![Un son grave de 500 Hz fait 5 vagues en 10 millisecondes, un son aigu de 1000 Hz en fait 10 ; un son trop faible, sous 50 dB, n'a pas de fréquence à lire](/img/diagrams/son-frequence.svg)](pathname:///img/diagrams/son-frequence.svg)
+
+1. Lancer le croquis sans faire de bruit. Dans une pièce assez calme, le moniteur série écrit `son trop faible`. Sinon, le bruit de fond donne des nombres qui sautent.
+2. Siffler une note et la tenir : la valeur reste à peu près la même, par exemple `1200 Hz`.
+3. Siffler plus aigu, puis plus grave : la valeur monte, puis descend.
+4. Avec un générateur de sons sur un téléphone ou un ordinateur, jouer un son de 500 Hz, puis de 1000 Hz : le moniteur série écrit environ `500 Hz`, puis `1000 Hz`.
+5. Parler : la valeur saute d'une ligne à l'autre.
+
+## Comment ça marche
 
 `frequency()` enregistre 512 nouveaux échantillons, soit 32 ms de son, et renvoie leur fréquence la plus forte, en hertz. L'appel bloque le programme 35 ms environ. Il renvoie `NAN` sans microphone, au volume 0, ou quand le niveau de ces échantillons, en dB SPL, décalages compris, reste sous 50 dB SPL : `frequency(40)` abaisse ce seuil. Ce son n'est pas celui de la fenêtre de `read()` : c'est le son qui suit l'appel. Le calcul prend environ 5 Ko sur la pile pendant l'appel (les 512 échantillons et deux tableaux de 512 nombres à virgule), puis les rend.
 

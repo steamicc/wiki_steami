@@ -25,7 +25,17 @@ Ce croquis envoie un texte sur la ligne et le relit, sans rien brancher :
 
 <EssayerExemple id="communication/jacdac" source="sample" />
 
-Sur une V1c, sans rien brancher, le moniteur affiche `Relu : STeaMi` toutes les 2 secondes : TX et RX sont bien reliés sur la carte. `flush()` attend que le dernier octet soit parti ; les 20 ms suivantes laissent le temps aux octets reçus d'arriver.
+### Essayer
+
+[![Sur la carte, la sortie TX (PB6) et l'entrée RX (PB7) sont reliées à la même ligne, celle du connecteur Jacdac : le texte STeaMi envoyé par TX revient par RX](/img/diagrams/broches-jacdac.svg)](pathname:///img/diagrams/broches-jacdac.svg)
+
+1. Débrancher les modules Jacdac : ils parlent sur la même ligne. Ne relier aucun fil au connecteur : l'une de ses broches porte du 5 V.
+2. Lancer le croquis : sur une V1c, le moniteur série écrit `Relu : STeaMi` toutes les 2 secondes. TX et RX sont bien reliés sur la carte.
+3. Dans `jacdac.print("STeaMi")`, remplacer `STeaMi` par un autre mot court, sans accent, puis téléverser de nouveau : c'est ce mot qui revient.
+
+### Comment ça marche
+
+`flush()` attend que le dernier octet soit parti ; les 20 ms suivantes laissent le temps aux octets reçus d'arriver.
 
 ## Console série (LPUART1)
 
@@ -39,12 +49,10 @@ Ce croquis écrit « Bonjour ! » dans le moniteur série, puis envoie chaque se
 
 <EssayerExemple id="communication/console" source="sample" />
 
-Le moniteur série écrit :
+### Essayer la console
 
-```text
-Bonjour !
-@Graph:Température:25.15|
-@Graph:Température:25.16|
-```
+[![La carte envoie « Bonjour ! », puis chaque seconde une ligne comme @Graph:Température:25.15| ; le bouton Graphique du site Vittascience ajoute un point à la courbe à chaque ligne](/img/diagrams/broches-console.svg)](pathname:///img/diagrams/broches-console.svg)
 
-La température a deux décimales dans la ligne envoyée par le croquis.
+1. Lancer le croquis, moniteur série à 115200 bauds : `Bonjour !` s'écrit, puis une ligne `@Graph` chaque seconde environ, avec la température à deux décimales.
+2. Poser la main sur la carte : la température monte peu à peu.
+3. Dans la console du site Vittascience, cliquer sur **Graphique** : la température se trace en courbe.

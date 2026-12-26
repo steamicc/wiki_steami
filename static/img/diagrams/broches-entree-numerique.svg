@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le fil touche GND, P1 passe à 0</title>
+  <desc id="desc">Un fil part de la broche P1. À gauche, son autre bout est en l'air : P1 lit 1 et le programme écrit « P1 en l'air ». À droite, il touche GND : P1 lit 0 et le programme écrit « P1 relié à GND ».</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le fil touche GND, P1 passe à 0</text>
+  <rect x="60" y="62" width="130" height="150" rx="12" fill="#202124" stroke="none" stroke-width="1.5"/>
+  <text x="112.0" y="127.0" text-anchor="middle" font-size="19" font-weight="700" fill="#ffbf23">STeaMi</text>
+  <text x="112.0" y="147.0" text-anchor="middle" font-size="13" fill="#ffffff">connecteur</text>
+  <text x="112.0" y="163.0" text-anchor="middle" font-size="13" fill="#ffffff">edge</text>
+  <polyline points="212.0,96.0 290.0,96.0 290.0,140.0" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="290.0" cy="144.0" r="5" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+  <rect x="168" y="83" width="44" height="26" rx="5" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text x="190" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1d">P1</text>
+  <rect x="168" y="165" width="44" height="26" rx="5" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text x="190" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1d">GND</text>
+  <text class="nom" x="200" y="244" text-anchor="middle">Le fil est en l'air</text>
+  <text class="detail" x="200" y="268" text-anchor="middle">P1 lit 1</text>
+  <text class="detail" x="200" y="290" text-anchor="middle" style="fill:#0969da">« P1 en l'air »</text>
+  <rect x="460" y="62" width="130" height="150" rx="12" fill="#202124" stroke="none" stroke-width="1.5"/>
+  <text x="512.0" y="127.0" text-anchor="middle" font-size="19" font-weight="700" fill="#ffbf23">STeaMi</text>
+  <text x="512.0" y="147.0" text-anchor="middle" font-size="13" fill="#ffffff">connecteur</text>
+  <text x="512.0" y="163.0" text-anchor="middle" font-size="13" fill="#ffffff">edge</text>
+  <polyline points="612.0,96.0 690.0,96.0 690.0,178.0 612.0,178.0" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="568" y="83" width="44" height="26" rx="5" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1d">P1</text>
+  <rect x="568" y="165" width="44" height="26" rx="5" fill="#ffbf23" stroke="none" stroke-width="1.5"/>
+  <text x="590" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1d">GND</text>
+  <text class="nom" x="600" y="244" text-anchor="middle">Le fil touche GND</text>
+  <text class="detail" x="600" y="268" text-anchor="middle">P1 lit 0</text>
+  <text class="detail" x="600" y="290" text-anchor="middle" style="fill:#0969da">« P1 relié à GND »</text>
+  <line x1="400.0" y1="62.0" x2="400.0" y2="292.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+</svg>

@@ -12,8 +12,6 @@ La carte écoute son propre buzzer. Le programme joue 2000, 3000 et 4000 Hz avec
 
 **Matériel** : une carte, V1a, V1b ou V1c.
 
-**Ce qu'on observe** : trois bips, puis un écran OK ou ÉCHEC. La console donne, pour chaque son, la fréquence mesurée, le niveau et le verdict.
-
 ![Écran rond de 240 pixels d'une V1c après le test : TEST BUZZER en haut, OK en grands caractères verts, puis 3/3 sons et RESET : refaire en gris](/img/software/micropython/activites/buzzer-self-test-v1c.webp)
 
 Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horloge du microphone vient de l'oscillateur interne, moins précis que le quartz.
@@ -23,5 +21,14 @@ Le croquis Arduino passe la tolérance à 2 % : avec le cœur STM32duino, l'horl
 ```
 
 **Dossier** : <LienSample id="activites/buzzer-self-test" />.
+
+## Essayer
+
+[![Le buzzer joue 2000 Hz ; le microphone entend 2000 Hz ou presque : OK ; il entend 4000 Hz : ÉCHEC, harmonique x2 ; il entend moins de 50 dB SPL : ÉCHEC, trop faible](/img/diagrams/son-auto-test.svg)](pathname:///img/diagrams/son-auto-test.svg)
+
+1. Faire silence, puis lancer le programme : la console écrit le niveau de fond de la pièce, en dB SPL, une estimation sans étalonnage.
+2. Écouter les trois bips, de plus en plus aigus. L'écran montre la fréquence jouée, et la console écrit une ligne par son : la fréquence entendue, le niveau et le verdict.
+3. Lire le bilan sur l'écran : OK en vert ou ÉCHEC en rouge, avec le nombre de sons reconnus sur 3.
+4. Appuyer sur RESET pour refaire le test, cette fois en faisant du bruit près de la carte : un bruit fort peut fausser une mesure et faire échouer un son.
 
 **En Arduino** : [Auto-test du buzzer](/docs/software/arduino/explorer/son/microphone/auto-test).

@@ -20,6 +20,16 @@ Le connecteur Jacdac n'a pas de bloc : voir [Connecteur Jacdac (USART1)](/docs/s
 
 <Blocs sample="communication/console" alt="Programme en blocs : au démarrage, écrire Bonjour ! dans la console ; répéter indéfiniment, tracer le graphe Température avec la température du BME280, attendre 1 seconde" />
 
+### Essayer
+
+[![La carte envoie « Bonjour ! », puis chaque seconde une ligne comme @Graph:Température:25.15| ; le bouton Graphique du site Vittascience ajoute un point à la courbe à chaque ligne](/img/diagrams/broches-console.svg)](pathname:///img/diagrams/broches-console.svg)
+
+1. Lancer le programme : la console du site écrit `Bonjour !`.
+2. Cliquer sur **Graphique**, à droite de la console : un point s'ajoute à la courbe chaque seconde environ.
+3. Poser la main sur la carte : la courbe monte peu à peu.
+
+### Comment ça marche
+
 Dans la console, chaque valeur du graphe passe sous une forme que le site reconnaît :
 
 ```text

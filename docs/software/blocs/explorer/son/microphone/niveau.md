@@ -12,6 +12,15 @@ Ce programme affiche le bruit autour de la carte sur l'écran, en décibels, et 
 
 <Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
 
+## Essayer
+
+[![Échelle de 30 à 100 dB : une pièce calme avec un ordinateur allumé se place environ entre 50 et 60, une voix près de la carte à 70 ou plus ; 30 est le bruit propre du microphone, et à 100 le microphone est dépassé](/img/diagrams/son-niveau.svg)](pathname:///img/diagrams/son-niveau.svg)
+
+1. Poser la carte et faire silence : le nombre au centre de l'écran est le bruit de la pièce. La console écrit le même niveau, avec ses décimales.
+2. Parler près de la carte : le nombre monte, par exemple à 70 dB ou plus.
+3. Taper plusieurs fois dans les mains : le nombre fait un bond. Un claquement tombé entre deux lectures ne se voit pas, car la carte n'affiche que deux mesures par seconde.
+4. Approcher la carte d'un ordinateur allumé, puis l'éloigner : comparer les deux nombres.
+
 Dans une pièce calme, avec un ordinateur qui tourne à côté :
 
 ![Écran rond de 240 pixels d'une V1c : Son en titre, 62 dB au centre](/img/software/blocs/microphone-niveau-v1c.webp)

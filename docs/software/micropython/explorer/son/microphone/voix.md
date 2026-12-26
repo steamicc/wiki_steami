@@ -10,15 +10,25 @@ description: "La LED verte s'allume tant que quelqu'un parle."
 
 Ce programme allume la LED verte tant que quelqu'un parle près de la carte, et ne réagit ni aux coups ni au bruit de fond.
 
-**Ce qu'on observe** : la console écrit `Parler près de la carte.`, puis, deux fois par seconde, une ligne d'état, sous la forme `niveau … dBFS  fond … dBFS  passages par zéro …` : le niveau des 20 dernières millisecondes, le bruit de fond suivi par le programme et le taux de passages par zéro. Parler près de la carte : après un court délai, la LED verte s'allume et la console écrit `Voix`. Quand la parole s'arrête, la LED reste allumée encore 400 ms, puis s'éteint, et la console écrit `Silence (parole de … ms)` avec la durée de la parole. Un claquement de mains ou un coup sur la table, trop bref, n'allume pas la LED. **Arrêter** éteint la LED.
-
 ```python file=.external/micropython-steami-sample/examples/imp34dt05/voice-activity-detector/main.py
 
 ```
 
 **Dossier** : <LienSample id="imp34dt05/voice-activity-detector" />.
 
-**Comment ça marche** : le programme lit lui-même les échantillons du microphone (voir [Les échantillons](/docs/software/micropython/explorer/son/microphone/echantillons)). Il les range par **trames** de 320 échantillons, soit 20 ms de son, dans un tableau `array('h')`. `readinto(vue[remplis:], True)` remplit la fin de la trame et attend qu'elle soit pleine, 20 ms au plus : le `memoryview` permet d'écrire dans une partie du tableau sans le copier. L'anneau du pilote ne garde que 64 ms d'échantillons : le calcul fait sur une trame doit rester nettement plus court, sinon des échantillons se perdent (`overruns()` les compte).
+## Essayer
+
+[![Courbe du niveau sonore : un claquement, trop bref, laisse la LED éteinte ; une voix à plus de 10 dB au-dessus du bruit de fond l'allume, une courte pause ne l'éteint pas, et elle s'éteint 400 ms après la fin de la parole](/img/diagrams/son-voix.svg)](pathname:///img/diagrams/son-voix.svg)
+
+1. Lancer le programme et faire silence : la console écrit `Parler près de la carte.`, puis, deux fois par seconde, une ligne d'état sous la forme `niveau … dBFS  fond … dBFS  passages par zéro …`. Ce sont le niveau des 20 dernières millisecondes, le bruit de fond suivi par le programme et le taux de passages par zéro.
+2. Parler près de la carte : après un court délai, la LED s'allume en vert et la console écrit `Voix`.
+3. Se taire : la LED reste allumée encore 400 ms, puis s'éteint. La console écrit `Silence (parole de … ms)`, avec la durée de la parole.
+4. Taper une fois dans les mains, ou donner un coup sur la table : ce bruit est trop bref, la LED reste éteinte.
+5. Cliquer sur **Arrêter** : la LED s'éteint.
+
+## Comment ça marche
+
+Le programme lit lui-même les échantillons du microphone (voir [Les échantillons](/docs/software/micropython/explorer/son/microphone/echantillons)). Il les range par **trames** de 320 échantillons, soit 20 ms de son, dans un tableau `array('h')`. `readinto(vue[remplis:], True)` remplit la fin de la trame et attend qu'elle soit pleine, 20 ms au plus : le `memoryview` permet d'écrire dans une partie du tableau sans le copier. L'anneau du pilote ne garde que 64 ms d'échantillons : le calcul fait sur une trame doit rester nettement plus court, sinon des échantillons se perdent (`overruns()` les compte).
 
 Pour chaque trame, `compute_rms()` puis `rms_to_dbfs()` donnent son niveau, et `taux_passages_par_zero()` la part des échantillons consécutifs qui changent de signe. Une trame compte comme de la voix à deux conditions :
 

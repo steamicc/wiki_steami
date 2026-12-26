@@ -12,17 +12,25 @@ Ce programme mesure le bruit d'une salle et en garde une ligne toutes les 10 sec
 
 **Matériel** : la carte seule.
 
-**Ce qu'on observe** : la console écrit le nom du fichier, par exemple `Fichier : SOUND.CSV`, puis `Journal du niveau sonore toutes les 10 s.` Ensuite, toutes les 10 secondes, la LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, sous la forme `secondes,niveau moyen,niveau le plus fort,plus fort échantillon`. Bouton A tenu enfoncé au démarrage, la console écrit, après le nom du fichier, `Bouton A tenu : effacement du fichier...`.
-
-Pour voir les lignes, arrêter le programme, puis débrancher le câble USB, et aussi la batterie si elle est branchée, et rebrancher : le fichier apparaît sur le disque USB de la carte. Un tableur l'ouvre comme un fichier CSV et peut tracer la courbe du niveau.
-
 ```python file=.external/micropython-steami-sample/examples/imp34dt05/sound-logger/main.py confirm="Écrit dans le fichier du disque USB de la carte (flash externe du DAPLink) : le nomme SOUND.CSV s'il n'a pas encore de nom, puis y ajoute une ligne toutes les 10 secondes. Bouton A tenu enfoncé au démarrage : efface d'abord tout le contenu du fichier."
 
 ```
 
 **Dossier** : <LienSample id="imp34dt05/sound-logger" />.
 
-**Comment ça marche** : le programme vérifie d'abord que le pont I²C du DAPLink répond, sur le [bus I²C interne](/docs/software/micropython/explorer/broches/i2c#bus-interne-i2c1) ; sinon, il écrit `Pont DAPLink introuvable.` et s'arrête. La puce DAPLink ne garde qu'un fichier, partagé avec les autres exemples qui enregistrent des mesures :
+## Essayer
+
+[![Pendant dix secondes, le microphone écoute. Le niveau moyen et le plus fort forment une ligne du fichier, avec les secondes. Débrancher puis rebrancher la carte pour lire le fichier sur l'ordinateur](/img/diagrams/son-journal.svg)](pathname:///img/diagrams/son-journal.svg)
+
+1. Lancer le programme : la console écrit le nom du fichier, par exemple `Fichier : SOUND.CSV`, puis `Journal du niveau sonore toutes les 10 s.`
+2. Attendre 10 secondes sans bruit. La LED bleue s'allume le temps d'écrire une ligne dans le fichier, et la console écrit la même ligne, par exemple `10,52.7,58.3,310` : les secondes, le niveau moyen, le niveau le plus fort et le plus fort échantillon.
+3. Parler, puis taper une fois dans les mains : dans la ligne suivante, le niveau le plus fort monte plus que le niveau moyen.
+4. Arrêter le programme, puis débrancher le câble USB, et aussi la batterie si elle est branchée, et rebrancher : le fichier apparaît sur le disque USB de la carte. Un tableur l'ouvre comme un fichier CSV et peut tracer la courbe du niveau.
+5. Pour repartir d'un fichier vide, tenir le bouton A enfoncé pendant le lancement, jusqu'au message `Bouton A tenu : effacement du fichier...`. **Tout le contenu du fichier est effacé** : copier d'abord sur l'ordinateur les lignes à garder.
+
+## Comment ça marche
+
+Le programme vérifie d'abord que le pont I²C du DAPLink répond, sur le [bus I²C interne](/docs/software/micropython/explorer/broches/i2c#bus-interne-i2c1) ; sinon, il écrit `Pont DAPLink introuvable.` et s'arrête. La puce DAPLink ne garde qu'un fichier, partagé avec les autres exemples qui enregistrent des mesures :
 
 - un fichier qui n'a jamais été nommé n'a pas de nom lisible, et `get_filename()` lève alors une erreur : le programme le nomme `SOUND.CSV` avec `set_filename()`. Un fichier qui a déjà un nom le garde, même s'il a été donné par un autre exemple : les lignes du niveau sonore s'ajoutent alors à son contenu ;
 - bouton A enfoncé au démarrage, `clear_flash()` efface tout le contenu du fichier ; le nom reste ;

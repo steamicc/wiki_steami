@@ -24,4 +24,13 @@ utime.sleep_ms(300)
 print('fin')
 ```
 
+## Essayer
+
+[![Trois notes en escalier : 440 Hz pendant 200 ms, 660 Hz pendant 200 ms, puis 880 Hz, la plus aiguë, pendant 300 ms](/img/diagrams/son-buzzer.svg)](pathname:///img/diagrams/son-buzzer.svg)
+
+1. Lancer le programme : le buzzer joue trois notes, de plus en plus aiguës, puis la console écrit « fin ».
+2. Écouter la dernière note : elle dure 300 ms, un peu plus que les deux autres.
+3. Remplacer 880 par 440 : la dernière note a maintenant la même hauteur que la première.
+4. Retirer le premier bloc **attendre** : la deuxième note remplace aussitôt la première, qui ne s'entend plus.
+
 **En faire un projet** : [La mélodie de Tetris](/docs/software/blocs/projets/musique/melodie-tetris), [Envoyer du Morse](/docs/software/blocs/projets/musique/envoyer-du-morse).

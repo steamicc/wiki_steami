@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" width="800" height="318"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Haut et bas choisissent, droite ouvre, gauche revient</title>
+  <desc id="desc">Trois écrans de la carte. Au démarrage, le titre MENU et trois lignes, Batterie, Pression et Humidité ; Batterie est choisie. La flèche du bas passe à Pression, la flèche du haut revient à Batterie, et le menu tourne en rond. La flèche de droite ouvre Pression : l'écran montre 1013 hPa, un exemple de valeur mesurée. La flèche de gauche revient au menu.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="317" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Haut et bas choisissent, droite ouvre, gauche revient</text>
+  <circle cx="116.0" cy="162.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="116" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#c9d1d9">MENU</text>
+  <rect x="46" y="122" width="140" height="23" rx="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text x="54" y="138" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">&gt;</text>
+  <text x="70" y="138" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">Batterie</text>
+  <text x="70" y="162" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Pression</text>
+  <text x="70" y="186" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Humidité</text>
+  <text x="116" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">Droite : voir</text>
+  <circle cx="400.0" cy="162.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="400" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#c9d1d9">MENU</text>
+  <text x="354" y="138" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Batterie</text>
+  <rect x="330" y="146" width="140" height="23" rx="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <text x="338" y="162" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">&gt;</text>
+  <text x="354" y="162" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">Pression</text>
+  <text x="354" y="186" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Humidité</text>
+  <text x="400" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">Droite : voir</text>
+  <circle cx="684.0" cy="162.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="684" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#c9d1d9">Pression</text>
+  <text x="684" y="166" text-anchor="middle" font-size="34" font-weight="600" fill="#ffffff">1013</text>
+  <text x="684" y="190" text-anchor="middle" font-size="15" font-weight="600" fill="#c9d1d9">hPa</text>
+  <text x="684" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">Gauche : retour</text>
+  <text class="nom" x="258" y="134" text-anchor="middle">bas</text>
+  <path class="fleche" d="M212 144 H304" marker-end="url(#fl)"/>
+  <path class="fleche" d="M304 180 H212" marker-end="url(#fl)"/>
+  <text class="nom" x="258" y="202" text-anchor="middle">haut</text>
+  <text class="nom" x="542" y="134" text-anchor="middle">droite</text>
+  <path class="fleche" d="M496 144 H588" marker-end="url(#fl)"/>
+  <path class="fleche" d="M588 180 H496" marker-end="url(#fl)"/>
+  <text class="nom" x="542" y="202" text-anchor="middle">gauche</text>
+  <text class="nom" x="116" y="278" text-anchor="middle">Batterie est choisie</text>
+  <text class="detail" x="116" y="298" text-anchor="middle">au démarrage</text>
+  <text class="nom" x="400" y="278" text-anchor="middle">Pression est choisie</text>
+  <text class="detail" x="400" y="298" text-anchor="middle">le menu tourne en rond</text>
+  <text class="nom" x="684" y="278" text-anchor="middle">Pression est ouverte</text>
+  <text class="detail" x="684" y="298" text-anchor="middle">valeur mesurée, par exemple</text>
+</svg>

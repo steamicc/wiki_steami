@@ -20,6 +20,17 @@ Sans interruption vers le microcontrôleur, ces callbacks sont appelés pendant 
 
 **Dossier** : <LienSample id="io/callbacks-dpad" />.
 
+## Essayer
+
+[![Un seul appui sur la flèche du haut, avec un rebond du contact : le callback est appelé deux fois, la classe des boutons compte un appui](/img/diagrams/commandes-dpad.svg)](pathname:///img/diagrams/commandes-dpad.svg)
+
+1. Lancer le programme : la console écrit `Appuyer sur UP pendant 15 secondes`.
+2. Appuyer une fois sur la flèche du haut : la console écrit par exemple `UP : callback 1, Buttons 1`.
+3. Appuyer une dizaine de fois : les deux nombres montent. Si le contact rebondit, celui du callback prend de l'avance.
+4. Appuyer sur une autre flèche : rien ne s'écrit. Le programme se termine au bout de 15 secondes.
+
+## Comment ça marche
+
 Le callback voit les mêmes appuis que `was_pressed()`, mais sans anti-rebond : il est appelé à chaque passage à 0 que trouve une lecture de l'expandeur, et un rebond de la flèche peut l'appeler une fois de plus. Le nombre du callback peut donc dépasser celui de `Buttons`. Pour compter les appuis, préférer `was_pressed()` ou `get_presses()`. `disable_interrupt()` retire seulement les callbacks du programme : `Buttons` continue à suivre la flèche. Après un `reset()` de l'expandeur, ou un `power_on()` qui suit un `power_off()`, l'appel suivant de `Buttons` remet en place le suivi des flèches (tant que l'expandeur est éteint, elles sont lues relâchées).
 
 :::caution La ligne d'interruption 0

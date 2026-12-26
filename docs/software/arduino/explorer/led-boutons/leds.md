@@ -28,13 +28,22 @@ Cet exemple se téléverse depuis la page [Exemples STEAMI_BOARD](/docs/software
 
 Les couleurs se nomment `SteamiLed::RED`, `SteamiLed::GREEN` et `SteamiLed::BLUE`. Chaque couleur est allumée ou éteinte, sans intensité. `SteamiLed` n'a pas de `begin()` : sa déclaration ne touche pas à la carte, et le premier appel met les trois broches en sortie. Tous les objets `SteamiLed` pilotent la même LED.
 
-Le plus court des programmes fait clignoter la LED bleue, 500 ms allumée puis 500 ms éteinte :
+Le plus court des programmes fait clignoter la LED bleue :
 
 ```cpp file=.external/arduino-steami-sample/examples/io/led/led.ino
 
 ```
 
 <EssayerExemple id="io/led" source="sample" />
+
+## Essayer
+
+[![La LED RGB, sous l'écran, et ses mélanges : rouge et vert donnent du jaune, vert et bleu du cyan, rouge et bleu du magenta, les trois du blanc](/img/diagrams/commandes-leds.svg)](pathname:///img/diagrams/commandes-leds.svg)
+
+1. Lancer ce dernier croquis. La LED, sous l'écran, clignote en bleu : 500 ms allumée, 500 ms éteinte. Elle est très lumineuse : ne pas la regarder de près.
+2. Remplacer les deux `SteamiLed::BLUE` par `SteamiLed::RED` et téléverser : la LED clignote en rouge.
+3. Ajouter `led.on(SteamiLed::GREEN);` sous la ligne qui allume le rouge, et `led.off(SteamiLed::GREEN);` sous celle qui l'éteint : la LED clignote en jaune, le mélange du rouge et du vert.
+4. Pour voir les sept couleurs du schéma, lancer le croquis des sept couleurs, dans [Avec les broches](#avec-les-broches) : chacune dure 0,8 s, et le moniteur série écrit son nom.
 
 ## Avec les broches
 
