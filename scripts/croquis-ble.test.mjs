@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { croquisBluetooth, ecrireListe } from './croquis-ble.mjs';
-import { pileRadioVisible } from '../src/components/PileRadio/etat.mjs';
+import { pileRadioVisible } from '@steamicc/docusaurus-steami/pile-radio/etat.mjs';
 
 function exemples(fichiers) {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'croquis-ble-'));
