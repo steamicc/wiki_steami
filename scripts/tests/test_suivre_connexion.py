@@ -1,6 +1,7 @@
-"""Contrôles de suivre-connexion.yml : suivi de la version npm de
-@steamicc/board-connection (paquet du dépôt steamicc/micropython-steami-editor),
-épinglée en version exacte dans package.json et package-lock.json.
+"""Contrôles de suivre-connexion.yml : suivi des versions npm de
+@steamicc/board-connection et de @steamicc/docusaurus-steami (paquets du dépôt
+steamicc/micropython-steami-editor), épinglées en version exacte dans package.json et
+package-lock.json. Les essais suivent le premier ; TestDocusaurus, ce qui change pour le second.
 
 Les étapes sont exécutées pour de vrai (bash), avec le faux `gh` de
 test_suivre_prs_robot (faux_gh.py), un faux `npm` (faux_npm.py) et un dépôt git
@@ -115,7 +116,12 @@ class BacNpm(Bac):
         executable(self.bin / "npm", f'#!/bin/sh\nexec python3 "{FAUX_NPM}" "$@"\n')
 
     def lancer(self, script, env, etat):
-        env = {"FAUX_NPM_LOG": str(self.dir / "npm.jsonl"), **env}
+        env = {
+            "FAUX_NPM_LOG": str(self.dir / "npm.jsonl"),
+            "PAQUET": "board-connection",
+            "PREFIXE": PREFIXE,
+            **env,
+        }
         return super().lancer(script, env, etat)
 
     def appels_npm(self):
@@ -650,6 +656,128 @@ class TestFermeture(unittest.TestCase):
         self.assertLess(titres.index("Signale la reconstruction de la branche"), fusion)
         fusion = etape("Active la fusion automatique")
         self.assertEqual(fusion["if"], "steps.comparaison.outputs.nouvelle == 'true'")
+
+
+DOCUSAURUS = {"PAQUET": "docusaurus-steami", "PREFIXE": "chore/suivre-docusaurus-"}
+
+
+class TestDocusaurus(unittest.TestCase):
+    """Le second paquet : ses propres branches, et la copie du service worker."""
+
+    PAQUET = "@steamicc/docusaurus-steami"
+    BRANCHE = "chore/suivre-docusaurus-v0-2-0"
+
+    def ecrire(self, dossier):
+        """Les deux paquets : le robot ne doit toucher que le sien."""
+        ecrire_paquets(dossier, "0.12.1")
+        for nom in ("package.json", "package-lock.json"):
+            texte = (dossier / nom).read_text(encoding="utf-8")
+            donnees = json.loads(texte)
+            racine = donnees if nom == "package.json" else donnees["packages"][""]
+            racine["dependencies"][self.PAQUET] = "0.1.0"
+            if nom == "package-lock.json":
+                donnees["packages"][f"node_modules/{self.PAQUET}"] = {
+                    "version": "0.1.0"
+                }
+            (dossier / nom).write_text(
+                json.dumps(donnees, indent=2) + "\n", encoding="utf-8"
+            )
+
+    def test_les_deux_paquets_sont_suivis_l_un_apres_l_autre(self):
+        tache = flux()["jobs"]["suivre"]
+        self.assertEqual(
+            tache["strategy"],
+            {
+                "fail-fast": False,
+                "max-parallel": 1,
+                "matrix": {
+                    "include": [
+                        {"paquet": "board-connection", "prefixe": PREFIXE},
+                        {
+                            "paquet": DOCUSAURUS["PAQUET"],
+                            "prefixe": DOCUSAURUS["PREFIXE"],
+                        },
+                    ]
+                },
+            },
+        )
+        self.assertEqual(
+            tache["env"],
+            {"PAQUET": "${{ matrix.paquet }}", "PREFIXE": "${{ matrix.prefixe }}"},
+        )
+
+    def test_comparaison(self):
+        bac = BacNpm(self)
+        self.ecrire(bac.travail)
+        res, s, _ = bac.lancer(
+            etape(COMPARAISON)["run"],
+            {**DOCUSAURUS, "FAUX_NPM_VERSION": "0.2.0"},
+            {"prs": [pr(20, PREFIXE + "v0-2-0")]},
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(s.get("actuel"), "0.1.0")
+        self.assertEqual(s.get("branche"), self.BRANCHE)
+        self.assertEqual(s.get("ouvrir"), "true")
+
+    def epingler(self, isolation):
+        bac = BacNpm(self)
+        origine = bac.dir / "origine.git"
+        git("init", "-q", "--bare", "-b", "main", str(origine), cwd=bac.dir)
+        shutil.rmtree(bac.travail)
+        git("clone", "-q", str(origine), str(bac.travail), cwd=bac.dir)
+        self.ecrire(bac.travail)
+        (bac.travail / ".gitignore").write_text("node_modules\n", encoding="utf-8")
+        (bac.travail / "static").mkdir()
+        (bac.travail / "static" / "isolation.js").write_text("v1\n", encoding="utf-8")
+        git("add", ".", cwd=bac.travail)
+        git("commit", "-qm", "base", cwd=bac.travail)
+        git("push", "-q", "origin", "HEAD:main", cwd=bac.travail)
+        fichier = bac.dir / "bundle.json"
+        fichier.write_text(bundle(), encoding="utf-8")
+        env = {
+            **DOCUSAURUS,
+            "DERNIERE": "0.2.0",
+            "BRANCHE": self.BRANCHE,
+            "RECONSTRUIRE": "",
+            "TETE": "",
+            "FAUX_NPM_ATTEST": ATTESTATION,
+            "FAUX_NPM_ISOLATION": isolation,
+            "FAUX_TELECHARGEMENT": str(fichier),
+        }
+        res, _, _ = bac.lancer(etape(EPINGLAGE)["run"], env, {"prs": []})
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertEqual(
+            git("log", "-1", "--format=%s", self.BRANCHE, cwd=origine),
+            f"chore(configs): suivre {self.PAQUET} 0.2.0",
+        )
+        dependances = json.loads(
+            git("show", f"{self.BRANCHE}:package.json", cwd=origine)
+        )["dependencies"]
+        self.assertEqual(dependances[self.PAQUET], "0.2.0")
+        self.assertEqual(dependances[PAQUET], "0.12.1")
+        return git(
+            "diff", "--name-only", "main", self.BRANCHE, cwd=origine
+        ).splitlines()
+
+    def test_service_worker_inchange_deux_fichiers(self):
+        self.assertEqual(
+            sorted(self.epingler("v1\n")), ["package-lock.json", "package.json"]
+        )
+
+    def test_service_worker_change_recopie_dans_static(self):
+        self.assertEqual(
+            sorted(self.epingler("v2\n")),
+            ["package-lock.json", "package.json", "static/isolation.js"],
+        )
+
+    def test_ne_ferme_que_ses_propres_pr(self):
+        bac = BacNpm(self)
+        _, _, appels = bac.lancer(
+            etape(FERMETURE_A_JOUR)["run"],
+            {**DOCUSAURUS, "EPINGLEE": "0.2.0"},
+            {"prs": [pr(10, PREFIXE + "v0-2-0"), pr(11, self.BRANCHE)]},
+        )
+        self.assertEqual([a[2] for a in appels if a[:2] == ["pr", "close"]], ["11"])
 
 
 class TestFichierDuWorkflow(unittest.TestCase):

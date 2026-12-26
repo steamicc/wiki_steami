@@ -1,8 +1,16 @@
 # =====================================================================
-# suivre-connexion.yml : suit les versions npm du paquet @steamicc/board-connection
-# (connexion à la carte par WebUSB), publié par steamicc/micropython-steami-editor
-# (semantic-release, tags board-connection-vX.Y.Z, publication de confiance avec provenance) et
-# épinglé en version exacte dans package.json et package-lock.json.
+# suivre-connexion.yml : suit les versions npm des deux paquets publiés par
+# steamicc/micropython-steami-editor (semantic-release, tags <paquet>-vX.Y.Z,
+# publication de confiance avec provenance) et épinglés en version exacte dans
+# package.json et package-lock.json :
+# - @steamicc/board-connection : connexion à la carte par WebUSB ;
+# - @steamicc/docusaurus-steami : ce que ce wiki partage avec celui du LAB
+#   (« Simuler »). Le robot recopie aussi son service worker dans
+#   static/isolation.js, que le site doit servir lui-même.
+#
+# Chaque paquet a sa tâche, l'une après l'autre, et ses branches :
+# chore/suivre-connexion-* et chore/suivre-docusaurus-*. Les exemples
+# ci-dessous sont ceux du premier.
 #
 # Une fois par jour, à la demande et après chaque release du paquet (déclenché
 # par steamicc/micropython-steami-editor, `gh workflow run suivre-connexion.yml`
@@ -40,7 +48,7 @@
 # (attestation absente, d'une autre origine, ou audit en échec) fait échouer
 # le run (::error::) : aucune branche ni PR, et les anciennes PR ne sont pas
 # fermées ; le passage suivant recommence. Le commit ne contient que
-# package.json et package-lock.json.
+# package.json et package-lock.json (et static/isolation.js, s'il a changé).
 #
 # Les PR `chore/suivre-connexion-*` plus anciennes encore ouvertes, ouvertes par
 # l'App dans ce dépôt, sont fermées avec le commentaire « Superseded by #n. »
@@ -100,10 +108,23 @@ concurrency:
 
 jobs:
   suivre:
-    name: nouvelle version de @steamicc/board-connection ?
+    name: nouvelle version de @steamicc/${{ matrix.paquet }} ?
     # Ne pas tourner dans les forks.
     if: github.repository == 'steamicc/wiki_steami'
     runs-on: ubuntu-latest
+    # Un paquet après l'autre, et l'échec de l'un n'arrête pas l'autre.
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - paquet: board-connection
+            prefixe: chore/suivre-connexion-
+          - paquet: docusaurus-steami
+            prefixe: chore/suivre-docusaurus-
+    env:
+      PAQUET: ${{ matrix.paquet }}
+      PREFIXE: ${{ matrix.prefixe }}
     steps:
       # Pas de repli sur GITHUB_TOKEN : ses PR attendent une approbation du CI.
       - name: Vérifie les secrets de la GitHub App
@@ -164,9 +185,9 @@ jobs:
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
         run: |
           set -euo pipefail
-          actuel=$(jq -r '.dependencies["@steamicc/board-connection"] // ""' package.json)
+          actuel=$(jq -r --arg p "@steamicc/$PAQUET" '.dependencies[$p] // ""' package.json)
           # Dist-tag latest du registre npm.
-          derniere=$(npm view @steamicc/board-connection@latest version)
+          derniere=$(npm view "@steamicc/$PAQUET@latest" version)
           # X.Y.Z strict (pas de zéro en tête), sur la valeur entière : une valeur
           # sur plusieurs lignes est refusée.
           semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
@@ -194,7 +215,7 @@ jobs:
           fi
           # Points remplacés par des tirets : .validate-branch-namerc.js refuse les points
           # après chore/, et le hook pre-commit bloquerait les commits faits sur la branche.
-          branche="chore/suivre-connexion-v${derniere//./-}"
+          branche="${PREFIXE}v${derniere//./-}"
           # --head filtre sur le seul nom de branche : il trouve aussi les PR venues
           # d'un fork avec une branche du même nom. On ne garde que les PR dont la
           # branche est dans ce dépôt (isCrossRepository faux).
@@ -309,9 +330,9 @@ jobs:
           depot_attendu="https://github.com/steamicc/micropython-steami-editor"
           workflow_attendu=".github/workflows/release.yml"
           # La version publiée doit porter une attestation de provenance SLSA.
-          attestation=$(npm view "@steamicc/board-connection@$DERNIERE" dist.attestations --json 2>/dev/null || true)
+          attestation=$(npm view "@steamicc/$PAQUET@$DERNIERE" dist.attestations --json 2>/dev/null || true)
           if ! jq -e '.provenance.predicateType | type == "string"' <<<"$attestation" >/dev/null 2>&1; then
-            refuser "La version $DERNIERE de @steamicc/board-connection n'a pas d'attestation de provenance sur npm : aucune PR."
+            refuser "La version $DERNIERE de @steamicc/$PAQUET n'a pas d'attestation de provenance sur npm : aucune PR."
           fi
           # Bundle des attestations (registre npm), puis charge DSSE du prédicat de provenance.
           url=$(jq -r '.url // ""' <<<"$attestation")
@@ -325,21 +346,29 @@ jobs:
               | .predicate.buildDefinition.externalParameters.workflow
               | "\(.repository) \(.path)"] | first // ""' "$bundle" 2>/dev/null || true)
           if [ "$origine" != "$depot_attendu $workflow_attendu" ]; then
-            refuser "La provenance de @steamicc/board-connection@$DERNIERE désigne « ${origine:-aucune origine lisible} » au lieu de « $depot_attendu $workflow_attendu » : aucune PR."
+            refuser "La provenance de @steamicc/$PAQUET@$DERNIERE désigne « ${origine:-aucune origine lisible} » au lieu de « $depot_attendu $workflow_attendu » : aucune PR."
           fi
           # Sans scripts : ni ceux du paquet, ni ceux du wiki (husky) ne tournent.
-          npm install --save-exact --ignore-scripts "@steamicc/board-connection@$DERNIERE"
+          npm install --save-exact --ignore-scripts "@steamicc/$PAQUET@$DERNIERE"
           if ! npm audit signatures; then
-            refuser "npm audit signatures a échoué après l'installation de @steamicc/board-connection@$DERNIERE : aucune PR."
+            refuser "npm audit signatures a échoué après l'installation de @steamicc/$PAQUET@$DERNIERE : aucune PR."
           fi
-          installee=$(jq -r '.dependencies["@steamicc/board-connection"]' package.json)
+          installee=$(jq -r --arg p "@steamicc/$PAQUET" '.dependencies[$p]' package.json)
           if [ "$installee" != "$DERNIERE" ]; then
             echo "::error::package.json épingle « $installee » au lieu de $DERNIERE."
             exit 1
           fi
-          # Seuls package.json et package-lock.json doivent changer.
+          # Le service worker de « Simuler » est servi par le site lui-même : sa
+          # copie suit le paquet (scripts/isolation-build.test.mjs les compare).
+          copie=()
+          if [ "$PAQUET" = docusaurus-steami ]; then
+            copie=(static/isolation.js)
+            cp node_modules/@steamicc/docusaurus-steami/src/service-worker/isolation.js static/isolation.js
+          fi
+          # Seuls package.json, package-lock.json et cette copie peuvent changer.
           modifies=$(git status --porcelain | awk '{print $2}' | sort | paste -sd' ')
-          if [ "$modifies" != "package-lock.json package.json" ]; then
+          if [ "$modifies" != "package-lock.json package.json" ] &&
+            [ "$modifies" != "package-lock.json package.json ${copie[*]}" ]; then
             echo "::error::Fichiers modifiés inattendus : $modifies"
             exit 1
           fi
@@ -348,8 +377,8 @@ jobs:
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
           git switch -c "$BRANCHE"
-          git add package.json package-lock.json
-          git commit -m "chore(configs): suivre @steamicc/board-connection $DERNIERE"
+          git add package.json package-lock.json "${copie[@]}"
+          git commit -m "chore(configs): suivre @steamicc/$PAQUET $DERNIERE"
           if [ "$RECONSTRUIRE" = "true" ]; then
             # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
             git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"
@@ -368,19 +397,23 @@ jobs:
         run: |
           set -euo pipefail
           corps="$RUNNER_TEMP/corps.md"
+          copie=""
+          if [ "$PAQUET" = docusaurus-steami ]; then
+            copie=", et la copie du service worker (\`static/isolation.js\`) s'il a changé"
+          fi
           cat > "$corps" <<EOT
-          Le paquet \`@steamicc/board-connection\` a une nouvelle version : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
-          - Release : https://github.com/steamicc/micropython-steami-editor/releases/tag/board-connection-v$DERNIERE
-          - npm : https://www.npmjs.com/package/@steamicc/board-connection/v/$DERNIERE
+          Le paquet \`@steamicc/$PAQUET\` a une nouvelle version : \`$DERNIERE\` (le wiki épingle \`$ACTUEL\`).
+          - Release : https://github.com/steamicc/micropython-steami-editor/releases/tag/$PAQUET-v$DERNIERE
+          - npm : https://www.npmjs.com/package/@steamicc/$PAQUET/v/$DERNIERE
 
-          Cette PR change seulement \`package.json\` et \`package-lock.json\`. Le robot a vérifié avant d'épingler que la version porte une attestation de provenance sur npm et que \`npm audit signatures\` réussit.
+          Cette PR change seulement \`package.json\` et \`package-lock.json\`$copie. Le robot a vérifié avant d'épingler que la version porte une attestation de provenance sur npm et que \`npm audit signatures\` réussit.
 
           Le CI (\`build.yml\`) vérifie le build du wiki avec la nouvelle version. Un échec indique un changement d'API à reprendre sur cette branche avant de fusionner.
 
           La fusion automatique (squash) est activée : la PR est fusionnée dès que le CI est vert, y compris après des commits ajoutés sur la branche. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant.
           EOT
           url=$(gh pr create --base main --head "$BRANCHE" \
-            --title "chore(configs): suivre @steamicc/board-connection $DERNIERE" \
+            --title "chore(configs): suivre @steamicc/$PAQUET $DERNIERE" \
             --body-file "$corps")
           echo "PR ouverte : $url"
           echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
@@ -397,7 +430,7 @@ jobs:
 
       # Une PR d'une version plus ancienne épinglerait un paquet dépassé et
       # entrerait en conflit avec celle-ci. Seules les PR de l'App, dans ce dépôt,
-      # et dont la branche est chore/suivre-connexion-*, sont fermées.
+      # et dont la branche commence par $PREFIXE, sont fermées.
       - name: Ferme les PR des versions dépassées
         if: steps.comparaison.outputs.nouvelle == 'true'
         env:
@@ -414,9 +447,9 @@ jobs:
           # Pas de --author (index de recherche en retard) : filtre sur l'auteur en jq.
           anciennes=$(gh pr list --state open --limit 200 \
             --json number,headRefName,isCrossRepository,author \
-            | jq -r --arg branche "$BRANCHE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
+            | jq -r --arg branche "$BRANCHE" --arg prefixe "$PREFIXE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
               '.[] | select((.isCrossRepository | not)
-                and (.headRefName | startswith("chore/suivre-connexion-"))
+                and (.headRefName | startswith($prefixe))
                 and .headRefName != $branche
                 and (.author.login == $a1 or .author.login == $a2)) | .number')
           for n in $anciennes; do
@@ -443,9 +476,9 @@ jobs:
           set -euo pipefail
           anciennes=$(gh pr list --state open --limit 200 \
             --json number,headRefName,isCrossRepository,author \
-            | jq -r --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
+            | jq -r --arg prefixe "$PREFIXE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
               '.[] | select((.isCrossRepository | not)
-                and (.headRefName | startswith("chore/suivre-connexion-"))
+                and (.headRefName | startswith($prefixe))
                 and (.author.login == $a1 or .author.login == $a2)) | .number')
           for n in $anciennes; do
             etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --paginate \
