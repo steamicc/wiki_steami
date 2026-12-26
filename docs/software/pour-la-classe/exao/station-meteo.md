@@ -12,6 +12,8 @@ import micropython from '@site/micropython.json';
 
 # La pression de l'air annonce-t-elle la pluie ?
 
+![Du soleil à la pluie : entre les deux, une puce prend des notes à côté d'un baromètre à aiguille](/img/software/exao/station-meteo-banniere.webp)
+
 Sur les vieux baromètres de salon, une aiguille va de « Tempête » à « Beau temps ». Pourtant, l'appareil ne voit ni les nuages ni la pluie. Il ne mesure qu'une chose : la pression de l'air.
 
 Peut-on vraiment prévoir la pluie ainsi ? Faire parier la classe : si la pression baisse aujourd'hui, pleuvra-t-il demain **à coup sûr**, **souvent**, ou **ni plus ni moins** que d'habitude ? Une station météo installée à la fenêtre va aider à trancher.

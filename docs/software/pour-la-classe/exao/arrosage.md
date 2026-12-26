@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Comment arroser une plante sans la noyer ?
 
+![Trois plantes en pot : la première manque d'eau, la deuxième en reçoit juste assez, la troisième est noyée](/img/software/exao/arrosage-banniere.webp)
+
 Au retour des vacances, la plante du salon est toute sèche. Le voisin trop gentil, lui, l'a arrosée chaque jour : ses racines baignent dans l'eau. Entre les deux, il faut mesurer, verser un peu, attendre, puis mesurer encore.
 
 Une carte peut-elle s'en charger ? Avant de commencer, faire parier la classe. L'eau vient d'être versée : combien de temps faut-il pour que la sonde, plantée dans la terre, la remarque ? **Aussitôt**, **quelques secondes** ou **plusieurs minutes** ? Tout le réglage de l'arrosage dépend de cette réponse.

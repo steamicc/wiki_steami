@@ -12,6 +12,8 @@ import micropython from '@site/micropython.json';
 
 # Que se passe-t-il dans une chambre pendant la nuit ?
 
+![La nuit, une puce dort ; par la fenêtre, un camion passe, phares allumés. Sur une étagère, une autre puce veille et prend des notes](/img/software/exao/chambre-nuit-banniere.webp)
+
 Lundi, première heure. Les réponses à « bien dormi ? » fusent : « un camion m'a réveillé », « il faisait trop chaud », « moi, rien entendu ». Un camion à quelle heure ? Combien de degrés ? Personne ne sait. C'est normal : dans une chambre, la nuit, il n'y a pas de témoin. La seule personne présente dormait.
 
 [![Une chambre la nuit, avec une personne endormie. Autour d'elle, quatre questions : une lumière dehors, un bruit, l'air plus chaud près du radiateur, une porte qui s'ouvre](/img/diagrams/exao-chambre-nuit-question.svg)](pathname:///img/diagrams/exao-chambre-nuit-question.svg)

@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Comment trouver la raideur d'un ressort en le laissant osciller ?
 
+![Trois ressorts identiques suspendus à une barre : plus la masse accrochée est grosse, plus le ressort s'allonge](/img/software/exao/ressort-banniere.webp)
+
 Comment peser un astronaute, là où tout flotte ? Dans la station Skylab, dans les années 1970, l'équipage s'installait sur un siège monté sur des ressorts et le laissait osciller. Plus la personne est massive, plus le va-et-vient est lent. Le rythme du ressort remplace la balance.
 
 Sur une table de classe, l'expérience se fait dans l'autre sens : la masse est connue, et c'est le ressort qui livre son secret, sa **raideur**. Avant de commencer, faire parier la classe. Si la masse double, la durée d'un aller-retour double-t-elle aussi ? Et si on tire deux fois plus fort sur le ressort avant de lâcher ?

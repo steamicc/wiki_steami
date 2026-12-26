@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Réagit-on plus vite à un son ou à une lumière ?
 
+![Une lampe s'allume : une puce, très concentrée, appuie aussitôt sur un gros bouton rouge. Une autre puce regarde son téléphone qui sonne](/img/software/exao/temps-reaction-banniere.webp)
+
 Un vélo descend une rue. Un ballon surgit entre deux voitures, un enfant juste derrière. Le cycliste freine « tout de suite »… mais pas tout à fait. Entre le moment où il voit le ballon et celui où ses doigts serrent les freins, le vélo continue d'avancer.
 
 Combien de temps dure ce petit retard ? Est-il plus court quand on entend le danger que quand on le voit ? Et si un téléphone sonne au même moment ? Avant de mesurer, faire voter la classe : **le son ou la lumière** ? Chacun garde son pari par écrit.

@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # À quel moment de la journée reçoit-on le plus de lumière ?
 
+![Deux puces assises au bord d'une fenêtre regardent la course du soleil dans le ciel, du matin au soir ; un nuage passe](/img/software/exao/ensoleillement-banniere.webp)
+
 Où poser une plante qui aime le soleil ? À quelle heure lancer la machine à laver quand le toit porte des panneaux solaires ? Pour répondre, il faut savoir comment la lumière change au fil de la journée, et l'œil est mauvais juge : il s'adapte sans prévenir. Une salle de classe bien éclairée paraît claire ; dehors, en plein soleil d'été, il y a pourtant plus de cent fois plus de lumière.
 
 Un capteur, lui, ne s'habitue pas. Avant de l'installer, faire voter la classe : par beau temps, la lumière est-elle la plus forte **à midi pile**, **avant** ou **après** ? Noter les votes au tableau. La réponse viendra le lendemain.

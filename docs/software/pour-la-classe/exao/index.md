@@ -8,131 +8,133 @@ description: 'Dix-sept expériences de sciences où la carte STeaMi fait les mes
 import TOCInline from '@theme/TOCInline';
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot SteamCity exao assechement fich meteo periode -->
+<!-- cspell:ignore illustree Jacdac jacdac KittenBot SteamCity exao assechement fich meteo periode -->
 
 export const cartes = [
 {
 titre: 'Temps de réaction',
 texte: 'Réagit-on plus vite à un son ou à une lumière ? Et quand un téléphone sonne ?',
-image: '/img/software/exao/temps-reaction-video.webp',
-alt: "L'écran de la carte affiche un temps de réaction en millisecondes ; à côté, un doigt appuie sur le bouton A",
+image: '/img/software/exao/temps-reaction-vignette.webp',
+alt: "Une lampe s'allume et une puce, très concentrée, appuie aussitôt sur un gros bouton rouge",
 lien: '/docs/software/pour-la-classe/exao/temps-reaction',
 },
 {
 titre: 'Accélération du corps',
 texte: 'Sauter avec la carte contre soi, puis retrouver la poussée, le vol et la réception sur la courbe.',
-image: '/img/software/exao/acceleration-corps-video.webp',
-alt: "Une silhouette en plein saut, la carte tenue contre elle ; dessous, la courbe de l'accélération",
+image: '/img/software/exao/acceleration-corps-vignette.webp',
+alt: 'Une puce pendant un saut : elle pousse, vole, puis se reçoit',
 lien: '/docs/software/pour-la-classe/exao/acceleration-corps',
 },
 {
 titre: 'Position et temps',
 texte: 'Faire rouler une petite voiture devant la carte, et lire sa vitesse sur un graphique.',
-image: '/img/software/exao/position-temps-video.webp',
-alt: "Un chariot s'éloigne de la carte ; dessous, la distance augmente en ligne droite selon le temps",
+image: '/img/software/exao/position-temps-vignette.webp',
+alt: "Un chariot s'éloigne le long d'un mètre ruban ; ses positions passées restent dessinées en pâle",
 lien: '/docs/software/pour-la-classe/exao/position-temps',
 },
 {
 titre: "Oscillations d'un ressort",
 texte: 'Laisser une masse rebondir au bout d’un ressort, et découvrir la raideur de ce ressort.',
-image: '/img/software/exao/ressort-video.webp',
-alt: "Une masse suspendue à un ressort oscille au-dessus de la carte ; l'écran affiche la période",
+image: '/img/software/exao/ressort-vignette.webp',
+alt: "Trois ressorts identiques suspendus à une barre : plus la masse accrochée est grosse, plus le ressort s'allonge",
 lien: '/docs/software/pour-la-classe/exao/ressort',
 },
 {
 titre: "Période d'un pendule",
 texte: 'Fil plus long ou masse plus lourde : chercher ce qui ralentit le balancement.',
-image: '/img/software/exao/pendule-video.webp',
-alt: "Une masse se balance au bout d'un fil, au-dessus d'un capteur ; l'écran affiche une période de 1,421 seconde",
+image: '/img/software/exao/pendule-vignette.webp',
+alt: "Une puce vient de lâcher la bille d'un pendule ; une autre suit des yeux son aller-retour",
 lien: '/docs/software/pour-la-classe/exao/pendule',
 },
 {
 titre: "Vitesse d'une éolienne",
 texte: 'Compter les tours par minute, puis rapprocher ou éloigner le ventilateur.',
-image: '/img/software/exao/eolienne-tours-video.webp',
-alt: "Une éolienne tourne devant un ventilateur ; l'écran affiche sa vitesse en tours par minute",
+image: '/img/software/exao/eolienne-tours-vignette.webp',
+alt: 'Une puce tient un ventilateur qui souffle sur une petite éolienne ; une autre, penchée dans le vent, regarde tourner les pales',
 lien: '/docs/software/pour-la-classe/exao/eolienne-tours',
 },
 {
 titre: "Puissance d'une éolienne",
 texte: 'Faire soulever une masse par le vent, et calculer la puissance obtenue.',
-image: '/img/software/exao/eolienne-levage-video.webp',
-alt: "Une éolienne enroule un fil et soulève une masse ; l'écran affiche la hauteur en millimètres",
+image: '/img/software/exao/eolienne-levage-vignette.webp',
+alt: "Le vent fait tourner un petit moulin posé au bord d'une table ; son axe enroule un fil et une bille monte",
 lien: '/docs/software/pour-la-classe/exao/eolienne-levage',
 },
 {
 titre: 'Ensoleillement',
 texte: 'Laisser la carte près d’une fenêtre du matin au soir, et repérer les nuages sur la courbe.',
-image: '/img/software/exao/ensoleillement-video.webp',
-alt: "Le ciel, le soleil et un nuage ; dessous, la courbe de la lumière reçue ; l'écran affiche un pourcentage",
+image: '/img/software/exao/ensoleillement-vignette.webp',
+alt: "Deux puces assises au bord d'une fenêtre regardent la course du soleil dans le ciel, du matin au soir ; un nuage passe",
 lien: '/docs/software/pour-la-classe/exao/ensoleillement',
 },
 {
 titre: "Isolation d'une maison",
 texte: 'Une boîte à chaussures, une bouteille d’eau tiède : quel isolant garde le mieux la chaleur ?',
-image: '/img/software/exao/isolation-maquette-video.webp',
-alt: "Une boîte entourée d'isolant contient une bouteille d'eau tiède ; l'écran de la carte affiche la température de dedans",
+image: '/img/software/exao/isolation-maquette-vignette.webp',
+alt: 'Deux maisons en carton dans le froid : la première, nue, laisse partir beaucoup de chaleur ; la seconde, en pull et en bonnet, presque pas',
 lien: '/docs/software/pour-la-classe/exao/isolation-maquette',
 },
 {
 titre: 'Station météo',
 texte: 'Laisser la carte à la fenêtre plusieurs jours, et chercher si la pression annonçait la pluie.',
-image: '/img/software/exao/station-meteo-video.webp',
-alt: "L'écran affiche 987,2 hPa sous la pluie, pendant que la courbe de pression atteint son point le plus bas",
+image: '/img/software/exao/station-meteo-vignette.webp',
+alt: "Du soleil à la pluie : entre les deux, une puce prend des notes à côté d'un baromètre à aiguille",
 lien: '/docs/software/pour-la-classe/exao/station-meteo',
 },
 {
 titre: 'Panneau orienté',
 texte: 'Un panneau en carton se tourne vers la lampe. Reçoit-il beaucoup plus de lumière qu’un panneau immobile ?',
-image: '/img/software/exao/panneau-oriente-video.webp',
-alt: "Vu de dessus, un panneau en carton porté par un servo se tourne vers la lampe ; l'écran affiche la lumière reçue",
+image: '/img/software/exao/panneau-oriente-vignette.webp',
+alt: "Une puce tourne un panneau solaire vers la lampe qui l'éclaire",
 lien: '/docs/software/pour-la-classe/exao/panneau-oriente',
 },
 {
 titre: "Assèchement d'un sol",
 texte: "Suivre un pot de terre pendant plusieurs jours : un ventilateur le fait-il sécher beaucoup plus vite ?",
-image: '/img/software/exao/assechement-sol-video.webp',
-alt: "Un ventilateur souffle sur un pot de terre ; la courbe d'humidité descend plus vite que celle de l'essai sans ventilateur, en gris",
+image: '/img/software/exao/assechement-sol-vignette.webp',
+alt: "Deux pots de terre : l'un est encore humide ; l'autre, devant un ventilateur, est sec et craquelé",
 lien: '/docs/software/pour-la-classe/exao/assechement-sol',
 },
 {
 titre: 'Arrosage automatique',
 texte: "Une sonde dans la terre, une petite pompe : arroser une plante sans la noyer, et découvrir pourquoi il faut attendre.",
-image: '/img/software/exao/arrosage-video.webp',
-alt: "Une petite pompe arrose une plante en pot ; la courbe d'humidité monte par paliers, une dose à la fois, jusqu'au seuil haut",
+image: '/img/software/exao/arrosage-vignette.webp',
+alt: "Deux plantes en pot : l'une reçoit quelques gouttes et se porte bien, l'autre est noyée",
 lien: '/docs/software/pour-la-classe/exao/arrosage',
 },
 {
 titre: 'Lumière et distance',
 texte: "S'éloigner d'une lampe et découvrir que, deux fois plus loin, on reçoit quatre fois moins de lumière.",
-image: '/img/software/exao/inverse-carre-video.webp',
-alt: "Une lampe éclaire le capteur reculé à 80 cm ; sur la courbe, la lumière est environ quatre fois plus faible chaque fois que la distance double",
+image: '/img/software/exao/inverse-carre-vignette.webp',
+alt: "Près de la lampe, une puce est éblouie ; loin d'elle, une autre plisse les yeux pour lire dans la pénombre",
 lien: '/docs/software/pour-la-classe/exao/inverse-carre',
 },
 {
 titre: 'Niveau sonore',
 texte: "Poser la carte dans la classe, à la cantine ou au CDI, et comparer les décibels à ce que chacun a ressenti.",
-image: '/img/software/exao/niveau-sonore-video.webp',
-alt: "La carte posée dans une salle affiche le niveau sonore en décibels et le numéro du lieu",
+image: '/img/software/exao/niveau-sonore-vignette.webp',
+alt: 'Deux puces tapent sur des casseroles ; à côté, des barres de plus en plus hautes',
 lien: '/docs/software/pour-la-classe/exao/niveau-sonore',
 },
 {
 titre: 'Confort des pièces',
 texte: 'Une carte par salle, un jour et une nuit : la température et l’humidité varient-elles moins quand on aère ?',
-image: '/img/software/exao/confort-pieces-video.webp',
-alt: "La carte, posée en hauteur dans une salle de classe, relève la température et l'humidité",
+image: '/img/software/exao/confort-pieces-vignette.webp',
+alt: "Deux salles de classe : fenêtre ouverte, une puce garde son écharpe ; fenêtre fermée, une autre s'évente dans l'air lourd",
 lien: '/docs/software/pour-la-classe/exao/confort-pieces',
 },
 {
 titre: 'Chambre la nuit',
 texte: 'Bruit, lumière et température : ce qui se passe dans une chambre pendant que tout le monde dort.',
-image: '/img/software/exao/chambre-nuit-video.webp',
-alt: "Une chambre la nuit ; la carte relève le bruit, la lumière et la température, page éteinte",
+image: '/img/software/exao/chambre-nuit-vignette.webp',
+alt: 'Une puce dort ; par la fenêtre, un camion passe dans la nuit, phares allumés',
 lien: '/docs/software/pour-la-classe/exao/chambre-nuit',
 },
 ];
 
 # Expérimenter avec la carte (ExAO)
+
+![Trois puces au laboratoire : l'une arrose une plante, l'autre lâche un pendule, la troisième regarde une courbe](/img/software/exao/index-banniere.webp)
 
 Une masse se balance au bout d'un fil. À chaque passage, le nombre affiché par la carte augmente de un. Au bout de vingt et un passages, la réponse tombe : un aller-retour dure 1,421 seconde. Personne n'a touché à un chronomètre.
 
@@ -179,7 +181,7 @@ Pour la deuxième séance, [Position et temps](./position-temps.md) se fait auss
 
 ## Choisir une activité
 
-<AccueilCartes cartes={cartes} />
+<AccueilCartes cartes={cartes} illustree />
 
 ### Avec la carte seule
 

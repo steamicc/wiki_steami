@@ -12,6 +12,8 @@ import micropython from '@site/micropython.json';
 
 # En combien de temps la terre d'un pot sèche-t-elle ?
 
+![Deux pots de terre : l'un est encore humide ; l'autre, devant un ventilateur, est sec et craquelé](/img/software/exao/assechement-sol-banniere.webp)
+
 Le lundi, la terre du pot est noire et bien mouillée. Le vendredi, elle est claire et poussiéreuse. Où est passée l'eau, et à quel moment est-elle partie ? Personne ne peut surveiller un pot jour et nuit. Une sonde, elle, le peut.
 
 Le linge sèche plus vite quand il y a du vent. Et la terre ? Faire parier la classe : si un ventilateur souffle sur le pot toute la journée, la terre perdra-t-elle la moitié de son eau **à peine plus vite**, **une fois et demie plus vite**, ou **trois fois plus vite** ? Noter les votes : il faudra quelques jours pour connaître la réponse.

@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # À quelle vitesse tourne une éolienne selon le vent ?
 
+![Une puce tient un ventilateur qui souffle sur une petite éolienne ; une autre, penchée dans le vent, regarde tourner les pales](/img/software/exao/eolienne-tours-banniere.webp)
+
 Au bord de la route, une rangée d'éoliennes. Certains jours, elles tournent toutes ; d'autres jours, aucune ne bouge, alors qu'on sent de l'air sur le visage. C'est qu'une éolienne a besoin d'un vent minimal pour démarrer : de l'ordre de 10 à 15 km/h pour les grandes. À l'inverse, vers 90 km/h, on les arrête pour les protéger.
 
 Une petite éolienne de classe se comporte-t-elle ainsi ? Avant d'allumer le ventilateur, faire parier les élèves : si on le place **deux fois plus loin**, l'éolienne tournera-t-elle deux fois moins vite ? Et finira-t-elle par s'arrêter ?

@@ -12,6 +12,8 @@ import micropython from '@site/micropython.json';
 
 # Où et quand y a-t-il du bruit ?
 
+![D'un côté, une puce lit au calme ; de l'autre, deux puces tapent sur des casseroles. Entre les deux, des barres de plus en plus hautes](/img/software/exao/niveau-sonore-banniere.webp)
+
 Fin de matinée, travail de groupe. Un élève se plaint du bruit, un autre répond que c'était pire hier, un troisième n'a rien remarqué. Qui a raison ? Impossible de trancher : chacun a entendu la même salle, mais personne n'a gardé de trace, et l'oreille s'habitue.
 
 Une carte posée sur une étagère, elle, ne s'habitue pas. Elle note le niveau sonore du matin au soir. La classe peut alors comparer ce qu'elle a **ressenti** à ce qui a été **mesuré**, et découvrir que les deux ne racontent pas toujours la même histoire.

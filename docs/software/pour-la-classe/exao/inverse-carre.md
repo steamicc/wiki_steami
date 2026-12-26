@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Deux fois plus loin de la lampe, combien de lumière en moins ?
 
+![Près de la lampe, une puce est éblouie ; loin d'elle, une autre plisse les yeux pour lire dans la pénombre](/img/software/exao/inverse-carre-banniere.webp)
+
 Le soir, pour mieux lire, on rapproche son livre de la lampe. Quelques dizaines de centimètres suffisent à tout changer. À l'autre bout de la chambre, la même lampe ne permet presque plus de lire, et pourtant elle brille toujours autant.
 
 Avant de commencer, faire parier la classe : si l'on se place **deux fois plus loin** de la lampe, reçoit-on **deux fois**, **trois fois** ou **quatre fois** moins de lumière ? Noter les votes au tableau. Beaucoup choisissent « deux fois », et c'est bien naturel.
