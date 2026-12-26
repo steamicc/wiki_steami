@@ -9,7 +9,7 @@ description: "Voir la carte STeaMi interroger un module Jacdac, la réponse et l
 
 # Observer le fil Jacdac
 
-Brancher un module Jacdac, et il marche. Aucune adresse à régler, aucune broche à choisir. Mieux : trois modules à la suite les uns des autres marchent aussi, sur un seul fil de données. Comment la carte sait-elle qui vient d'arriver ?
+Un module Jacdac marche dès qu'il est branché, sans adresse à régler ni broche à choisir. Trois modules à la suite les uns des autres marchent aussi, sur un seul fil de données. Chacun se présente tout seul, et l'analyseur permet de l'entendre.
 
 ## Voir une question et sa réponse
 
@@ -33,7 +33,7 @@ Ce programme lit le module Light Sensor deux fois par seconde :
 - **La phrase** dit qui parle : « La carte demande sa mesure au capteur de lumière (module 82f3). Le module répond 50 %. »
 - **Les cases** sont sur deux rangs, la **Question** puis la **Réponse**. Un clic sur une case dit à quoi elle sert. Leurs nombres sont écrits en hexadécimal (voir [Les bits et les octets](./index.md#les-bits-et-les-octets)).
 - **Les bits** se lisent comme sur la [voie série](./serie.md) : un départ, huit bits, un arrêt.
-- **Le signal** n'a qu'une ligne. Dans le simulateur, il est **dessiné** à partir des octets : ce n'est pas une mesure.
+- **Le signal** n'a qu'une ligne. Dans le simulateur, il est [dessiné, pas mesuré](./index.md#lire-un-échange).
 
 ## Un seul fil, chacun son tour
 
@@ -45,11 +45,11 @@ Un message s'appelle une **trame**. Un long niveau bas l'ouvre, un autre la ferm
 
 Contrairement au [bus I²C](./i2c.md), il n'y a pas de chef : un bouton Jacdac annonce un appui sans attendre qu'on l'interroge.
 
-## « Je suis là » : le secret du branchement
+## « Je suis là » : comment un module se présente
 
 Chaque module porte un **identifiant** de huit octets, comme un numéro de série. L'éditeur n'en montre que le début : **82f3** pour le module simulé. Deux capteurs de lumière identiques ont deux identifiants différents, et la carte ne les confond pas.
 
-Reste à se faire connaître. Environ toutes les demi-secondes, chaque module envoie une **annonce** : son identifiant, et la liste de ce qu'il sait faire. La carte n'a qu'à écouter. Si les annonces s'arrêtent une ou deux secondes, le module est considéré comme parti.
+Pour se faire connaître, chaque module envoie environ toutes les demi-secondes une **annonce** : son identifiant, et la liste de ce qu'il sait faire. La carte n'a qu'à écouter. Si les annonces s'arrêtent une ou deux secondes, le module est considéré comme parti.
 
 Sous la liste, **Trafic de fond** rassemble ces trames. L'ouvrir et cliquer sur l'une d'elles : « Le module 82f3 annonce sa présence et ses services : capteur de lumière. » La carte s'annonce aussi, sans service.
 
@@ -66,7 +66,7 @@ L'octet de poids faible, celui qui compte le moins. Les deux octets 0x00 puis 0x
 
 </details>
 
-## Pour aller voir
+## À essayer
 
 Partir du programme de lumière, déjà observé.
 
@@ -84,7 +84,7 @@ Partir du programme de lumière, déjà observé.
 <details>
 <summary>Réponse</summary>
 
-Quelques fois : les échanges affichent **sans réponse**. Puis les questions cessent. Dans le **Trafic de fond**, les annonces du module 82f3 se sont tues, et la carte en a tiré la conséquence. Cliquer sur **Brancher** : les annonces reviennent, et les mesures aussi, sans relancer le programme.
+Quelques fois : les échanges affichent **sans réponse**. Puis les questions cessent. Dans le **Trafic de fond**, il n'y a plus de nouvelle annonce du module 82f3 : la carte le considère comme parti et ne l'interroge plus. Cliquer sur **Brancher** : les annonces reviennent, et les mesures aussi, sans relancer le programme.
 
 </details>
 
@@ -93,11 +93,11 @@ Quelques fois : les échanges affichent **sans réponse**. Puis les questions ce
 1. Brancher le module Light Sensor sur le connecteur Jacdac (voir [Jacdac](../../../parcours/jacdac/index.md)), puis [connecter la carte](../carte.md#connecter-la-carte).
 2. Observer la même ligne, avec **Carte** choisi. L'éditeur installe la bibliothèque `jacdac` si elle manque.
 
-Le signal est alors **mesuré** sur la ligne DATA. L'éditeur donne aussi le délai avant la réponse du module. Seuls les deux premiers passages par la ligne sont capturés : le premier prépare souvent le module, le deuxième est souvent plus complet.
+Le signal est alors **mesuré** sur la ligne DATA. L'éditeur donne aussi le délai avant la réponse du module. Seuls les deux premiers passages par la ligne sont capturés. Regarder plutôt le deuxième : le premier sert souvent à préparer le module.
 
 Si aucun échange ne s'affiche et que la console dit « not on the Jacdac bus », vérifier le branchement du module.
 
-Sur une V1c, une question et sa réponse ont duré 864,5 µs, dont 250,5 µs de silence avant la réponse. Chacun son tour, même à cette vitesse : un module laisse toujours un blanc avant de parler.
+Sur une V1c, une question et sa réponse ont duré 864,5 µs, dont 250,5 µs de silence avant la réponse. Ce blanc se voit sur le signal : le module attend avant de parler, comme décrit plus haut.
 
 ## Voir aussi
 

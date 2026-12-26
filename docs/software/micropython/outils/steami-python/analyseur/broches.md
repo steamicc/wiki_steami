@@ -41,7 +41,7 @@ Cette capture se fait sur la vraie carte. Aucun montage n'est nécessaire : la b
 
 [![Le sous-onglet Réglage libre avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.webp)](pathname:///img/software/steami-python/analyseur-reglages.webp)
 
-Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1. Comme une balle qui tombe, les contacts d'un bouton peuvent se toucher plusieurs fois avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun : recommencer, la chasse demande un peu de patience.
+Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1. Les contacts d'un bouton peuvent rebondir l'un contre l'autre, comme une balle qui tombe, avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun : recommencer plusieurs fois.
 
 ## Les réglages
 
@@ -75,6 +75,23 @@ Chaque broche a son **chronogramme** : la ligne est en haut quand la broche vaut
 Sur la capture, A et B sont placés sur deux montées successives de P1 : le signal dure 1 ms, soit 1 kHz, et reste à 1 pendant 25 % du temps. C'est le **rapport cyclique** d'un signal PWM.
 
 **Télécharger la capture (CSV)** enregistre la capture pour un tableur : une colonne `temps (ms)`, puis une colonne par broche.
+
+## À essayer : l'appui le plus bref
+
+Combien de temps dure l'appui le plus bref possible sur le bouton A ? Parier d'abord sur un nombre de millisecondes. Le simulateur suffit.
+
+1. Vérifier que **Simulateur** est choisi, puis ouvrir **Réglage libre**. Choisir **P5**, **1 kHz**, **2 s** et le déclenchement **P5 passe à 0**.
+2. Cliquer sur **Capturer**, puis toucher le bouton A le plus brièvement possible.
+3. Placer le repère **A** au début de l'appui, à l'instant 0, et le repère **B** au moment où la ligne remonte. Le temps entre les deux est la durée de l'appui.
+
+Recommencer trois fois : la durée est-elle toujours la même ?
+
+<details>
+<summary>Question : pendant un appui de 80 ms, combien de fois la broche est-elle lue ?</summary>
+
+80 fois : à 1 kHz, il y a une lecture par milliseconde. À 10 kHz, il y en aurait 800. Un geste très bref pour un doigt laisse à la carte le temps de regarder bien des fois.
+
+</details>
 
 ## Quand la capture n'aboutit pas
 

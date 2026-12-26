@@ -10,9 +10,9 @@ import TOCInline from '@theme/TOCInline';
 
 # L'analyseur logique
 
-Un programme écrit `t.read()`, et 21,5 °C arrive. D'où vient ce nombre ? Pas du microcontrôleur, qui exécute le programme : la température est mesurée par une autre puce, posée ailleurs sur la carte. Il a donc fallu la lui demander, et elle a répondu.
+Un programme écrit `t.read()`, et 21,5 °C arrive. D'où vient ce nombre ? Pas du microcontrôleur, qui exécute le programme : la température est mesurée par une autre puce, posée ailleurs sur la carte. Le microcontrôleur lui a donc posé une question, et cette puce a répondu.
 
-La réponse passe en moins d'une milliseconde, sur deux fils de cuivre. Elle est invisible, et une nouvelle part à chaque lecture. L'onglet **Analyseur logique**, sous le code, permet de suivre la conversation, de la phrase jusqu'aux bits. Aucune carte n'est nécessaire pour commencer : le simulateur suffit.
+La réponse passe en moins d'une milliseconde, sur deux pistes de cuivre, et rien ne se voit. L'onglet **Analyseur logique**, sous le code, montre cette conversation : d'abord en français, puis bit par bit. Aucune carte n'est nécessaire pour commencer : le simulateur suffit.
 
 Sur cette page :
 
@@ -34,7 +34,7 @@ print("temp:", v)
 2. Ouvrir l'onglet **Analyseur logique**. Le sous-onglet **I²C** est déjà choisi.
 3. Dans le code, cliquer sur la ligne `v = t.read()`.
 4. Cliquer sur **Essayer et observer la ligne 6**. Le programme se lance, et la liste des échanges se remplit.
-5. Dans la liste, cliquer sur la dernière ligne : **BME280 → carte**, **8 octets**.
+5. Dans la liste, cliquer sur le dernier échange : **BME280 → carte**, **8 octets**.
 6. À droite, cliquer sur la case **0x76 É**, juste après **D** : ses bits s'affichent.
 
 Le panneau est petit : tirer son bord vers le haut, ou cliquer sur **Agrandir le panneau du bas**. Sur cette page et les suivantes, un clic sur une image l'ouvre en grand.
@@ -45,7 +45,7 @@ Au-dessus de la liste, l'éditeur donne la valeur obtenue : « Après la ligne 6
 
 ## Les bits et les octets
 
-Sur un fil, une puce ne sait faire que deux choses : mettre la ligne en haut (1) ou en bas (0). Températures, textes et images passent tous par là. Trois mots suffisent pour lire l'analyseur :
+Vu par l'analyseur, un fil n'a que deux états : en haut (1) ou en bas (0). Températures, textes et images passent tous par là. Trois mots suffisent pour lire l'analyseur :
 
 - un **bit** vaut 0 ou 1 ;
 - huit bits forment un **octet**, un nombre de 0 à 255 (voir [Compter en binaire](../../../apprendre/bases/binaire.md)). Ses bits sont numérotés de 0 à 7 : le bit 0 compte pour 1, le bit 7 pour 128 ;
@@ -60,7 +60,7 @@ Le même échange se lit à quatre niveaux, du plus lisible au plus proche du fi
 | la phrase  | « La carte lit 8 octets dans le BME280 (0x76) : … »      | qui parle à qui, et de quoi                                       |
 | les octets | une case par octet, entre **D** (début) et **A** (arrêt) | ce qui passe sur le fil, dans l'ordre ; ✓ : l'octet est bien reçu |
 | les bits   | les huit 0 ou 1 de la case choisie                       | comment un nombre s'écrit sur un fil                              |
-| le signal  | les lignes SCL et SDA                                    | à quel moment chaque bit se lit : quand SCL est à 1               |
+| le signal  | deux lignes : SCL, l'horloge, et SDA, les données        | à quel moment chaque bit se lit : quand SCL est à 1               |
 
 Ce que veulent dire **0x76** et les autres cases est raconté dans [Le bus I²C](./i2c.md).
 
@@ -74,31 +74,27 @@ Dans le simulateur, il n'y a pas de fil. L'éditeur **dessine** le signal à par
 
 Un **bus** est un ensemble de fils, avec une règle du jeu pour s'en servir. Pourquoi quatre règles, et pas une seule ? Parce qu'il faut choisir : peu de fils, beaucoup de vitesse, ou beaucoup d'appareils faciles à brancher.
 
-|                             | [I²C](./i2c.md)       | [Série](./serie.md)  | [Jacdac](./jacdac.md)      | [SPI](./spi.md)              |
-| --------------------------- | --------------------- | -------------------- | -------------------------- | ---------------------------- |
-| Fils de signal              | 2 pour tous           | 1 par sens           | 1 pour tous                | 3, plus 1 par module         |
-| Qui donne le rythme ?       | la carte, sur SCL     | une vitesse convenue | une vitesse convenue       | la carte, sur SCK            |
-| Comment viser un appareil ? | par son adresse       | un seul en face      | par son identifiant        | par son fil de sélection     |
-| Accusé de réception ?       | après chaque octet    | non                  | seulement s'il est demandé | non                          |
-| Où, sur la STeaMi ?         | les capteurs internes | vers l'ordinateur    | le connecteur Jacdac       | l'écran, les broches P13-P16 |
+| Bus                   | Sur la STeaMi                  | Fils de signal       | Le rythme          |
+| --------------------- | ------------------------------ | -------------------- | ------------------ |
+| [I²C](./i2c.md)       | presque tous les capteurs      | 2 pour tous          | donné par la carte |
+| [Série](./serie.md)   | le texte vers l'ordinateur     | 1 par sens           | convenu d'avance   |
+| [Jacdac](./jacdac.md) | les modules Jacdac             | 1 pour tous          | convenu d'avance   |
+| [SPI](./spi.md)       | l'écran, les broches P13 à P16 | 3, plus 1 par module | donné par la carte |
 
-Un **accusé de réception** est un signe du destinataire : « bien reçu ». Sans lui, celui qui parle ne sait pas s'il a été entendu.
+Quand plusieurs appareils partagent les mêmes fils, il faut dire à qui l'on parle. L'I²C appelle chaque puce par son **adresse**, Jacdac reconnaît chaque module à son **identifiant**, et le SPI tire un fil de plus vers chaque module. La voie série n'a pas ce souci : il n'y a qu'un appareil en face.
+
+Dernière différence : l'**accusé de réception**, un signe du destinataire qui veut dire « bien reçu ». Sans lui, celui qui parle ne sait pas s'il a été entendu. L'I²C en prévoit un pour chaque octet, Jacdac seulement s'il est demandé. La voie série et le SPI n'en ont pas.
 
 ## Quel sous-onglet choisir
 
-| Sous-onglet                       | Ce qu'il montre                                         | Avec                                      |
-| --------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
-| [**I²C**](./i2c.md)               | les échanges avec les capteurs de la carte              | simulateur, carte                         |
-| [**Série**](./serie.md)           | le texte envoyé à l'ordinateur par `print()`            | simulateur, carte                         |
-| [**Jacdac**](./jacdac.md)         | les questions aux modules Jacdac, et leurs réponses     | simulateur, carte                         |
-| [**SPI**](./spi.md)               | les octets échangés par les broches P13 à P16           | simulateur, carte                         |
-| [**Réglage libre**](./broches.md) | les niveaux 0 ou 1 de quelques broches, au fil du temps | carte ; boutons A et B dans le simulateur |
+Les quatre premiers sous-onglets portent le nom d'un bus. Ils marchent dans le simulateur comme sur la carte. **SPI** montre les broches P13 à P16, pas l'écran.
 
-Le bouton **Pas à pas**, dans le sous-onglet **I²C**, arrête le programme à chaque ligne : voir [Suivre un programme pas à pas](./pas-a-pas.md).
+- [**Réglage libre**](./broches.md) ne cherche pas d'octets : il montre si une broche est à 0 ou à 1, au fil du temps. Dans le simulateur, il observe les boutons A et B ; sur la carte, d'autres broches aussi.
+- [**Pas à pas**](./pas-a-pas.md), un bouton du sous-onglet **I²C**, arrête le programme à chaque ligne, dans le simulateur seulement.
 
 ## Sur la carte
 
-Les vraies lignes s'observent de la même façon :
+Le signal des vrais fils s'observe de la même façon :
 
 1. [Connecter la carte](../carte.md#connecter-la-carte). Le choix passe sur **Carte**.
 2. Cliquer sur la ligne `v = t.read()`, puis sur **Essayer et observer la ligne 6**.

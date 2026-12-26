@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 334" width="440" height="334"
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">L'échange SPI, un anneau de seize bits</title>
-  <desc id="desc">Huit cases dans la carte, huit cases dans le module, reliées en anneau par MOSI et MISO. À chaque coup d'horloge, chaque bit avance d'une case.</desc>
+  <desc id="desc">Huit cases dans la carte, bits 7 à 0, et huit cases dans le module, bits 0 à 7, reliées en anneau par MOSI et MISO. À chaque coup d'horloge, chaque bit avance d'une case.</desc>
   <defs>
     <style>
       .sch-fond { fill: #ffffff; stroke: #d0d7de; }
@@ -23,50 +23,66 @@
     </style>
   </defs>
 
-  <rect class="sch-fond" x="0.5" y="0.5" width="439" height="299" rx="12"/>
+  <rect class="sch-fond" x="0.5" y="0.5" width="439" height="333" rx="12"/>
   <text class="sch-titre" x="20" y="32">Seize bits qui tournent en rond</text>
   <text class="sch-nom sch-milieu" x="220" y="66">Dans la carte : 0x53</text>
-  <text class="sch-nom sch-milieu" x="220" y="254">Dans le module : 0x3C</text>
+  <text class="sch-nom sch-milieu" x="220" y="288">Dans le module : 0x3C</text>
   <rect class="sch-bloc sch-mcu" x="76" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="94.0" y="101">0</text>
-  <rect class="sch-bloc sch-mem" x="76" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="94.0" y="221">0</text>
+  <text class="sch-detail sch-milieu" x="94.0" y="131">7</text>
+  <rect class="sch-bloc sch-mem" x="76" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="94.0" y="237">0</text>
+  <text class="sch-detail sch-milieu" x="94.0" y="267">0</text>
   <rect class="sch-bloc sch-mcu" x="112" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="130.0" y="101">1</text>
-  <rect class="sch-bloc sch-mem" x="112" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="130.0" y="221">0</text>
+  <text class="sch-detail sch-milieu" x="130.0" y="131">6</text>
+  <rect class="sch-bloc sch-mem" x="112" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="130.0" y="237">0</text>
+  <text class="sch-detail sch-milieu" x="130.0" y="267">1</text>
   <rect class="sch-bloc sch-mcu" x="148" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="166.0" y="101">0</text>
-  <rect class="sch-bloc sch-mem" x="148" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="166.0" y="221">1</text>
+  <text class="sch-detail sch-milieu" x="166.0" y="131">5</text>
+  <rect class="sch-bloc sch-mem" x="148" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="166.0" y="237">1</text>
+  <text class="sch-detail sch-milieu" x="166.0" y="267">2</text>
   <rect class="sch-bloc sch-mcu" x="184" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="202.0" y="101">1</text>
-  <rect class="sch-bloc sch-mem" x="184" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="202.0" y="221">1</text>
+  <text class="sch-detail sch-milieu" x="202.0" y="131">4</text>
+  <rect class="sch-bloc sch-mem" x="184" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="202.0" y="237">1</text>
+  <text class="sch-detail sch-milieu" x="202.0" y="267">3</text>
   <rect class="sch-bloc sch-mcu" x="220" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="238.0" y="101">0</text>
-  <rect class="sch-bloc sch-mem" x="220" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="238.0" y="221">1</text>
+  <text class="sch-detail sch-milieu" x="238.0" y="131">3</text>
+  <rect class="sch-bloc sch-mem" x="220" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="238.0" y="237">1</text>
+  <text class="sch-detail sch-milieu" x="238.0" y="267">4</text>
   <rect class="sch-bloc sch-mcu" x="256" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="274.0" y="101">0</text>
-  <rect class="sch-bloc sch-mem" x="256" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="274.0" y="221">1</text>
+  <text class="sch-detail sch-milieu" x="274.0" y="131">2</text>
+  <rect class="sch-bloc sch-mem" x="256" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="274.0" y="237">1</text>
+  <text class="sch-detail sch-milieu" x="274.0" y="267">5</text>
   <rect class="sch-bloc sch-mcu" x="292" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="310.0" y="101">1</text>
-  <rect class="sch-bloc sch-mem" x="292" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="310.0" y="221">0</text>
+  <text class="sch-detail sch-milieu" x="310.0" y="131">1</text>
+  <rect class="sch-bloc sch-mem" x="292" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="310.0" y="237">0</text>
+  <text class="sch-detail sch-milieu" x="310.0" y="267">6</text>
   <rect class="sch-bloc sch-mcu" x="328" y="78" width="36" height="36" rx="0"/>
   <text class="sch-nom sch-milieu" x="346.0" y="101">1</text>
-  <rect class="sch-bloc sch-mem" x="328" y="198" width="36" height="36" rx="0"/>
-  <text class="sch-nom sch-milieu" x="346.0" y="221">0</text>
-  <path class="sch-fil sch-donnees" d="M72 96 H36 V216 H64"/>
-  <path transform="translate(73 216)" d="M-9 -6 L0 0 L-9 6 Z" fill="#00796b"/>
-  <path class="sch-fil sch-retour" d="M368 216 H404 V96 H376"/>
+  <text class="sch-detail sch-milieu" x="346.0" y="131">0</text>
+  <rect class="sch-bloc sch-mem" x="328" y="214" width="36" height="36" rx="0"/>
+  <text class="sch-nom sch-milieu" x="346.0" y="237">0</text>
+  <text class="sch-detail sch-milieu" x="346.0" y="267">7</text>
+  <path class="sch-fil sch-donnees" d="M72 96 H36 V232 H64"/>
+  <path transform="translate(73 232)" d="M-9 -6 L0 0 L-9 6 Z" fill="#00796b"/>
+  <path class="sch-fil sch-retour" d="M368 232 H404 V96 H376"/>
   <path transform="translate(367 96)" d="M9 -6 L0 0 L9 6 Z" fill="#303f9f"/>
-  <text class="sch-nom" x="46" y="161">MOSI</text>
-  <text class="sch-nom" x="354" y="161">MISO</text>
-  <text class="sch-detail sch-milieu" x="220" y="138">À chaque coup d'horloge SCK,</text>
-  <text class="sch-detail sch-milieu" x="220" y="156">chaque bit avance d'une case.</text>
-  <text class="sch-nom sch-milieu" x="220" y="180">8 coups : octets échangés</text>
-  <text class="sch-detail sch-milieu" x="220" y="280">Le bit 7 de chaque octet sort en premier.</text>
+  <text class="sch-nom" x="46" y="169">MOSI</text>
+  <text class="sch-nom" x="354" y="169">MISO</text>
+  <text class="sch-detail sch-milieu" x="220" y="156">À chaque coup d'horloge SCK,</text>
+  <text class="sch-detail sch-milieu" x="220" y="174">chaque bit avance d'une case.</text>
+  <text class="sch-nom sch-milieu" x="220" y="198">8 coups : octets échangés</text>
+  <text class="sch-detail sch-milieu" x="220" y="316">Petits chiffres : numéros des bits. Le 7 sort en premier.</text>
 </svg>

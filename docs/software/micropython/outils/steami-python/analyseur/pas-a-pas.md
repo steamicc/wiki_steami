@@ -32,7 +32,7 @@ print("moyenne:", total / 3)
 3. Cliquer sur **Étape suivante** jusqu'à « Prochaine ligne : 8 ». La ligne qui va s'exécuter est surlignée dans le code.
 4. Cliquer encore une fois : la ligne 8 s'exécute. À gauche, **v** vaut maintenant **21.5 (changée)**. À droite s'affichent les **Échanges de la ligne 8** : ce que la carte et le capteur de température se sont dit pendant cette ligne, par le bus I²C (voir [Le bus I²C](./i2c.md)).
 5. Avant une autre lecture, faire glisser le curseur **Température** : la valeur suivante de **v** change.
-6. Continuer jusqu'à « Fin du programme », en surveillant **total** grossir à chaque tour. La moyenne est dans la console.
+6. Continuer jusqu'à « Fin du programme », en regardant **total** grossir à chaque tour. La moyenne est dans la console.
 
 [![Le pas à pas arrêté avant la ligne 9, surlignée dans le code : les boutons Étape suivante, Continuer et Arrêter, les variables t, total, n et v, avec v = 21.5 (changée), et les 7 échanges de la ligne 8](/img/software/steami-python/analyseur-pas-a-pas.webp)](pathname:///img/software/steami-python/analyseur-pas-a-pas.webp)
 

@@ -9,7 +9,7 @@ description: "Comprendre le bus I²C de la carte STeaMi en le regardant : adress
 
 # Observer le bus I²C
 
-Température, distance, boussole, mouvement : les capteurs de la carte sont tous branchés sur les deux mêmes fils. Quand la carte pose une question, tous l'entendent. Comment se fait-il qu'un seul réponde ?
+Température, distance, boussole, mouvement : ces capteurs sont tous branchés sur les deux mêmes fils. Quand la carte pose une question, tous l'entendent. Comment se fait-il qu'un seul réponde ?
 
 ## Voir un appel
 
@@ -23,6 +23,12 @@ n = bus.readfrom_mem(0x76, 0xD0, 1)
 print(hex(n[0]))
 ```
 
+Le programme contient trois nombres :
+
+- **0x76** est l'adresse du BME280, le capteur de température : c'est le nombre auquel il répond ;
+- **0xD0** est le numéro d'un **registre**, une petite case de sa mémoire, comme un tiroir numéroté. Son identité est rangée là ;
+- **1** est le nombre d'octets à lire.
+
 1. Ouvrir le programme dans STeaMi Python et vérifier que **Simulateur** est choisi.
 2. Ouvrir l'onglet **Analyseur logique**, sous-onglet **I²C**.
 3. Dans le code, cliquer sur la ligne `n = bus.readfrom_mem(0x76, 0xD0, 1)`, puis sur **Essayer et observer la ligne 4**.
@@ -30,19 +36,21 @@ print(hex(n[0]))
 
 L'éditeur traduit : « La carte lit 1 octet dans le BME280 (0x76) : son numéro d'identité (registre 0xD0). » Les cases se lisent comme un dialogue :
 
-| Case       | Ce qui se dit                                                       |
-| ---------- | ------------------------------------------------------------------- |
-| **D**      | la carte prend la parole                                            |
-| **0x76 É** | « 0x76 ? C'est pour écrire. » ✓ : le BME280 est là                  |
-| **0xD0**   | « Tiroir 0xD0. » ✓ : bien reçu                                      |
-| **D**      | la carte recommence, sans lâcher la parole                          |
-| **0x76 L** | « 0x76 ? Cette fois, c'est pour lire. » ✓ : toujours là             |
-| **0x60**   | le BME280 donne le contenu du tiroir : 0x60, le numéro de ce modèle |
-| **A**      | la carte a fini, les lignes sont libres                             |
+| Case         | Ce qui se dit                                                       |
+| ------------ | ------------------------------------------------------------------- |
+| **D**        | la carte prend la parole                                            |
+| **0x76 É**   | « 0x76 ? C'est pour écrire. » ✓ : le BME280 est là                  |
+| **0xD0**     | « Tiroir 0xD0. » ✓ : bien reçu                                      |
+| **D**        | la carte recommence, sans lâcher la parole                          |
+| **0x76 L**   | « 0x76 ? Cette fois, c'est pour lire. » ✓ : toujours là             |
+| **0x60 fin** | le BME280 donne le contenu du tiroir : 0x60, le numéro de ce modèle |
+| **A**        | la carte a fini, les lignes sont libres                             |
+
+Une case n'a pas de ✓ : **0x60 fin**. Un oubli ? La réponse est [un peu plus bas](#bien-recu).
 
 ## Deux lignes pour tout le monde
 
-[![La carte et trois capteurs, le BME280 (0x76), le VL53L1X (0x29) et le LIS2MDL (0x1E), reliés aux deux mêmes lignes SCL et SDA ; deux résistances relient chaque ligne au 3,3 V et la tiennent à 1 au repos](/img/diagrams/analyseur-i2c-lignes.svg)](pathname:///img/diagrams/analyseur-i2c-lignes.svg)
+[![La carte et trois capteurs, le BME280 (0x76), le VL53L1X (0x29) et le LIS2MDL (0x1E), reliés aux deux mêmes lignes SCL et SDA ; deux résistances, une par ligne, les relient au 3,3 V et les tiennent à 1 au repos](/img/diagrams/analyseur-i2c-lignes.svg)](pathname:///img/diagrams/analyseur-i2c-lignes.svg)
 
 **SCL** porte l'horloge : la carte y bat la mesure. **SDA** porte les données, dans les deux sens.
 
@@ -50,23 +58,31 @@ Au repos, les deux lignes sont à 1, et ce n'est pas un hasard. Chaque ligne est
 
 ## Qui a le droit de parler
 
-La scène ressemble à une classe où l'on ne répond que si son nom est appelé. Sur ce bus, seule la carte ouvre la conversation. Elle annonce une **adresse**, un nombre propre à chaque puce ; les autres se taisent.
+La scène ressemble à une classe où l'on ne répond que si son nom est appelé. Sur ce bus, seule la carte ouvre la conversation. Elle annonce une **adresse**, un nombre différent pour chaque puce de la carte. La puce appelée répond, les autres se taisent.
 
-L'image s'arrête là : un capteur ne peut pas lever le doigt. S'il a du nouveau, il attend la prochaine question, ou il utilise un autre fil que le bus.
+L'adresse dépend du modèle de la puce : ce n'est pas un numéro de série. Deux puces identiques sur le même bus peuvent donc porter la même adresse, et répondre ensemble, comme deux élèves qui ont le même prénom.
 
-Encore faut-il reconnaître le **début** d'un appel au milieu des 0 et des 1. L'astuce est dans l'horloge. Pendant un message, SDA ne change que lorsque SCL est à 0. Pour le début et l'arrêt, la carte enfreint exprès cette règle : SDA descend (**D**) ou remonte (**A**) alors que SCL est à 1. Aucun bit ne peut être confondu avec eux.
+L'image de la classe a une limite : un capteur ne peut pas lever le doigt. S'il a du nouveau, il attend la prochaine question, ou il utilise un autre fil que le bus.
 
-## « Bien reçu » ou silence
+Encore faut-il reconnaître le **début** d'un appel au milieu des 0 et des 1. L'astuce est dans l'horloge.
+
+[![Les lignes SCL et SDA d'un message raccourci à deux bits : SDA descend pendant que SCL est à 1, c'est le début ; SDA reste immobile chaque fois que SCL est à 1, le temps de lire un bit 1 puis un bit 0 ; SDA remonte pendant que SCL est à 1, c'est l'arrêt](/img/diagrams/analyseur-i2c-debut-arret.svg)](pathname:///img/diagrams/analyseur-i2c-debut-arret.svg)
+
+Pour un bit, SDA se place pendant que SCL est à 0, puis ne bouge plus tant que SCL est à 1 : c'est le moment de lire. Pour le début et l'arrêt, la carte enfreint exprès cette règle. SDA descend (**D**) ou remonte (**A**) alors que SCL est à 1. Aucun bit ne peut être confondu avec eux.
+
+À vérifier dans l'éditeur, sur le signal de l'échange : tout à gauche, SDA descend pendant que SCL est encore en haut. Cela n'arrive jamais au milieu d'un octet : seulement une seconde fois, au deuxième **D**, quand la carte recommence.
+
+## « Bien reçu » ou silence {#bien-recu}
 
 Après huit bits, celui qui parlait lâche SDA pour un neuvième coup d'horloge. C'est au destinataire de tirer la ligne à 0 : c'est l'**accusé de réception**, la coche ✓.
 
 Et si personne n'est là ? Personne ne tire, le ressort garde la ligne à 1, et l'éditeur affiche ✗. Une puce absente se voit donc dès le premier octet.
 
-Reste la case **0x60 fin**, sans coche. La carte n'accuse pas réception du dernier octet, exprès : c'est sa façon de dire au capteur que cela suffit.
+Et la case **0x60 fin**, sans coche ? Cette fois, c'est la carte qui reçoit. Elle n'accuse pas réception du dernier octet, exprès : c'est sa façon de dire au capteur que cela suffit.
 
 ## Des tiroirs numérotés
 
-Une puce range ses réglages et ses mesures dans des **registres**, des tiroirs d'un octet qui portent un numéro.
+Une puce range ses réglages et ses mesures dans ses registres, un octet par tiroir.
 
 [![Les registres du BME280 dessinés comme des tiroirs : 0xD0 contient 0x60, son identité ; de 0xF7 à 0xF9, trois octets de pression ; de 0xFA à 0xFC, trois octets de température ; 0xFD et 0xFE, deux octets d'humidité ; une flèche descend de 0xF7 à 0xFE](/img/diagrams/analyseur-i2c-registres.svg)](pathname:///img/diagrams/analyseur-i2c-registres.svg)
 
@@ -81,7 +97,7 @@ La lettre fait partie de l'octet envoyé : l'adresse 0x76 part comme 0xEC pour �
 
 </details>
 
-## Pour aller voir
+## À essayer
 
 Chaque fois, parier sur le résultat avant de cliquer.
 
@@ -124,7 +140,7 @@ Les trois octets de température, bien sûr, mais aussi des octets de pression e
 - L'horloge SCL n'est pas aussi régulière que sur le dessin : c'est le programme de la carte qui la fabrique, coup par coup.
 - Seul le bus interne, celui des capteurs de la carte, est observé. Le connecteur Qwiic ne l'est pas.
 
-Dans le simulateur, la liste montre aussi le **pont DAPLink**. Ce n'est pas un capteur : c'est une autre puce de la carte, où le programme lit la configuration de la carte.
+Dans le simulateur, la liste de la première observation commence par le **pont DAPLink**, une autre puce de la carte. Le programme y lit la configuration avant de s'adresser au capteur.
 
 Sur une carte V1a ou V1b, rien ne répond à l'adresse 0x76 : la température vient d'un autre capteur (voir [Révisions](../../../../../hardware/revisions.md)).
 
