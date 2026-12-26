@@ -12,6 +12,8 @@ Vérifier si une table ou une étagère est bien horizontale, comme avec un nive
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le niveau dans la page.
+
 ## Essayer
 
 [![Carte à plat, la bulle est au centre. Carte penchée, la bulle va vers le côté le plus haut](/img/diagrams/projet-niveau.svg)](pathname:///img/diagrams/projet-niveau.svg)
@@ -28,7 +30,7 @@ Une croix, un carré au centre et la bulle. Quand la carte est à plat, le fond 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/ism330dl/spirit-level/main.py
+```python file=.external/micropython-steami-sample/examples/ism330dl/spirit-level/main.py simuler consigne="Attendre une seconde, puis bouger les deux inclinaisons : la bulle se déplace."
 
 ```
 

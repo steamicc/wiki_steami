@@ -12,6 +12,8 @@ Voir ce qui change dans la matière quand elle passe de solide à liquide, puis 
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le modèle dans la page.
+
 ## Essayer
 
 1. Regarder les particules au départ : à moins de 26 °C, elles forment un **solide**.
@@ -36,7 +38,7 @@ Compter les particules dans chaque état : leur **nombre** ne change jamais.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/etats-matiere/main.py
+```python file=.external/micropython-steami-sample/examples/projets/etats-matiere/main.py simuler consigne="Bouger la Température : solide sous 26 °C, liquide jusqu'à 30 °C, gaz au-dessus."
 
 ```
 

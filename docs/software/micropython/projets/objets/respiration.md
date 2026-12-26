@@ -12,6 +12,8 @@ Respirer calmement en suivant un cercle qui grandit et rétrécit. Quelques minu
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, montre le cercle dans la page.
+
 ## Essayer
 
 [![Le cercle grandit quand on inspire, garde sa taille quand on bloque sa respiration, puis rétrécit plus lentement quand on souffle](/img/diagrams/projet-respiration.svg)](pathname:///img/diagrams/projet-respiration.svg)
@@ -32,7 +34,7 @@ Un cercle bleu et, au centre, ce qu'il faut faire : « Inspire », « Bloque » 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/respiration/main.py
+```python file=.external/micropython-steami-sample/examples/projets/respiration/main.py simuler consigne="Inspirer quand le cercle grandit, souffler quand il rétrécit. A met en pause."
 
 ```
 

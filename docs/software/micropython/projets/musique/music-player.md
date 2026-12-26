@@ -12,6 +12,8 @@ Choisir une musique de jeu vidéo avec la croix et l'écouter sur le buzzer.
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le lecteur dans la page.
+
 ## Écouter
 
 [![Une mélodie est une suite de notes. Chaque note a une fréquence, qui fait sa hauteur, et une durée. Un court silence sépare les notes](/img/diagrams/projet-notes.svg)](pathname:///img/diagrams/projet-notes.svg)
@@ -30,7 +32,7 @@ Choisir une musique de jeu vidéo avec la croix et l'écouter sur le buzzer.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/mcp23009e/music-player/main.py
+```python file=.external/micropython-steami-sample/examples/mcp23009e/music-player/main.py simuler consigne="Activer le son, puis choisir une mélodie avec une flèche de la croix."
 
 ```
 

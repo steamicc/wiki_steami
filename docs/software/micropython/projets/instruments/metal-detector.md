@@ -12,6 +12,8 @@ Chercher des objets en fer cachés. Plus la carte s'en approche, plus le bip est
 
 **Matériel** : la carte et un objet en fer ou en acier (ciseaux, tournevis, clé de serrage) ou un aimant.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le détecteur dans la page.
+
 ## Essayer
 
 [![Sans objet, le champ magnétique garde sa valeur de repos. Près d'un objet en fer, il s'en écarte. La carte bipe quand l'écart dépasse 8 microteslas](/img/diagrams/projet-metaux.svg)](pathname:///img/diagrams/projet-metaux.svg)
@@ -28,7 +30,7 @@ Garder la carte dans le même sens : la pencher peut suffire à la faire biper.
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/lis2mdl/metal-detector/main.py
+```python file=.external/micropython-steami-sample/examples/lis2mdl/metal-detector/main.py simuler consigne="Attendre trois secondes, puis monter Aimant : l'alerte se déclenche."
 
 ```
 

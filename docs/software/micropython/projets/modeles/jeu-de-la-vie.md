@@ -12,6 +12,8 @@ Faire naître des formes surprenantes à partir de deux règles très simples. C
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le jeu dans la page.
+
 ## Essayer
 
 [![Une case vivante survit avec 2 ou 3 voisines vivantes. Une case vide prend vie avec exactement 3 voisines. Une case vivante meurt avec 0 ou 1 voisine, et avec 4 voisines ou plus](/img/diagrams/projet-jeu-de-la-vie.svg)](pathname:///img/diagrams/projet-jeu-de-la-vie.svg)
@@ -31,7 +33,7 @@ Chaque carré vert est une case vivante. Le nombre en bas est celui des généra
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/jeu-de-la-vie/main.py
+```python file=.external/micropython-steami-sample/examples/projets/jeu-de-la-vie/main.py simuler consigne="Regarder les cellules évoluer. A tire une nouvelle grille, B met en pause."
 
 ```
 

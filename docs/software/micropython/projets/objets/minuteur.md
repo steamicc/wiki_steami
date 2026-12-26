@@ -12,11 +12,13 @@ Un minuteur de cuisine compte à rebours, puis sonne. Celui-ci est réglé pour 
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 35 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance le minuteur dans la page.
+
 ## Le programme
 
 A lance 3 minutes, B 6 minutes et MENU 9 minutes. L'écran montre le temps restant et une barre qui se vide. À zéro, l'alarme sonne, puis le menu revient.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i14-minuteur/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i14-minuteur/main.py simuler consigne="Choisir la durée : A pour 3 minutes, B pour 6, MENU pour 9."
 
 ```
 

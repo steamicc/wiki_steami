@@ -14,11 +14,13 @@ L'air joué ici est « Korobeïniki », une chanson russe de 1861, devenue cél�
 
 **Matériel** : la carte seule, aucun montage. **Durée** : environ 30 minutes.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, joue la mélodie dans la page.
+
 ## Le programme
 
 Le buzzer joue la mélodie en boucle, jusqu'à l'arrêt du programme. Un tour dure environ 13 secondes.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique/main.py simuler consigne="Activer le son pour entendre la mélodie. Elle recommence sans fin."
 
 ```
 

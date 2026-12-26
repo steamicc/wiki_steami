@@ -12,6 +12,8 @@ Fabriquer une serrure qui s'ouvre avec un code secret : cinq directions à faire
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance la serrure dans la page.
+
 ## Essayer
 
 [![Le code est haut, haut, bas, gauche, droite. Cinq appuis justes ouvrent la serrure. À la première erreur, il faut tout recommencer](/img/diagrams/projet-serrure.svg)](pathname:///img/diagrams/projet-serrure.svg)
@@ -27,7 +29,7 @@ Après chaque appui, la suite déjà faite, par exemple `Saisie : UP-UP-DOWN` po
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/mcp23009e/combination-lock/main.py
+```python file=.external/micropython-steami-sample/examples/mcp23009e/combination-lock/main.py simuler consigne="Faire la combinaison sur la croix : haut, haut, bas, gauche, droite."
 
 ```
 

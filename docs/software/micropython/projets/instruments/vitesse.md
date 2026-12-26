@@ -12,6 +12,8 @@ Mesurer la vitesse d'une main qui s'approche, sans la toucher. La carte fait com
 
 **Matériel** : la carte seule.
 
+**Sans carte** : le bouton **Simuler**, au-dessus du programme, lance la mesure dans la page.
+
 ## Essayer
 
 [![La carte est posée écran vers le haut et la main descend vers elle. Le chronomètre démarre quand la main passe à 60 cm et s'arrête quand elle passe à 20 cm. Elle a parcouru 40 cm : 0,4 m en 0,5 s donnent 0,8 m/s](/img/diagrams/projet-vitesse.svg)](pathname:///img/diagrams/projet-vitesse.svg)
@@ -34,7 +36,7 @@ Au centre, la dernière vitesse, en mètres par seconde (m/s). En bas, en vert, 
 
 ## Le programme
 
-```python file=.external/micropython-steami-sample/examples/projets/vitesse/main.py
+```python file=.external/micropython-steami-sample/examples/projets/vitesse/main.py simuler consigne="Mettre Distance à 1000 mm, puis descendre le curseur sous 200 mm, en une seconde ou deux."
 
 ```
 

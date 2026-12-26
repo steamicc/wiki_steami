@@ -327,4 +327,322 @@ export const SCENARIOS = {
       }).toPass({ timeout: 25_000, intervals: [50] });
     },
   },
+
+  // Musique. Le son lui-même ne s'entend pas ici.
+  'mcp23009e/dpad-piano': {
+    async jouer({ carte }) {
+      await carte.bouton('Activer le son').click();
+      await expect(async () => {
+        await appuyer(carte, 'Croix : haut');
+        await expect(carte.texte).toContainText('Note : UP', { timeout: 300 });
+      }).toPass();
+    },
+  },
+
+  'inovmicro/i06-code-morse': {
+    async jouer({ carte }) {
+      await carte.bouton('Activer le son').click();
+      await appuyer(carte, 'Bouton A');
+      await appuyer(carte, 'Bouton B');
+      await expect(carte.texte).toContainText('.-');
+    },
+  },
+
+  'io/melodie': {
+    async jouer({ carte }) {
+      await appuyer(carte, 'Bouton A');
+      await expect(carte.texte).toContainText('Mélodie joyeuse');
+    },
+  },
+
+  'inovmicro/i07-musique': {
+    async jouer({ carte }) {
+      await carte.bouton('Activer le son').click();
+      await expect(carte.bouton('Couper le son')).toBeVisible();
+    },
+  },
+
+  'projets/metronome': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Croix : droite'));
+      await appuyer(carte, 'Bouton A');
+      await expect(carte.texte).toContainText('Tempo 110 à 4 temps');
+      await led(carte, 'rouge');
+    },
+  },
+
+  // Un point puis un tiret : la lettre A.
+  'mcp23009e/morse-code': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('DOWN');
+      await appuyer(carte, 'Croix : droite');
+      await expect(carte.texte).toContainText('Point -> .');
+      await carte.bouton('Croix : droite').click({ delay: 800 });
+      await expect(carte.texte).toContainText('Tiret -> .-');
+      await appuyer(carte, 'Croix : gauche');
+      await expect(carte.texte).toContainText('Lettre : A');
+    },
+  },
+
+  'mcp23009e/music-player': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Lecteur de mélodies');
+      await carte.bouton('Activer le son').click();
+      await appuyer(carte, 'Croix : haut');
+      await expect(carte.bouton('Couper le son')).toBeVisible();
+    },
+  },
+
+  'io/roi-de-la-montagne': {
+    jouer: ({ carte }) => expect(carte.texte).toContainText('Tour 1'),
+  },
+
+  'inovmicro/i08-theremine-ecran': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Distance', '100'));
+      await change(carte, () => regler(carte, 'Distance', '400'));
+    },
+  },
+
+  'activites/tuner': {
+    async jouer({ carte }) {
+      await regler(carte, 'Bruit', '80');
+      await regler(carte, 'Fréquence du son', '440');
+      await expect(carte.texte).toContainText('Hz  A4');
+    },
+  },
+
+  // Objets.
+  'inovmicro/i12-alarme-mouvement': {
+    async jouer({ carte }) {
+      await regler(carte, 'Distance', '1000');
+      await appuyer(carte, 'Bouton MENU');
+      await expect(carte.texte).toContainText('Alarme ARMÉE');
+      await pause(1500);
+      await regler(carte, 'Distance', '100');
+      await expect(carte.texte).toContainText('Présence détectée !');
+    },
+  },
+
+  'projets/badge': {
+    async jouer({ carte }) {
+      await carte.bouge();
+      await appuyer(carte, 'Retourner');
+      await carte.fige();
+      await appuyer(carte, 'Retourner');
+      await carte.bouge();
+    },
+  },
+
+  'projets/bougie': {
+    async jouer({ carte }) {
+      await regler(carte, 'Bruit', '95');
+      await expect(carte.texte).toContainText('Éteinte');
+      await regler(carte, 'Bruit', '40');
+      await expect(async () => {
+        await appuyer(carte, 'Bouton A');
+        await expect(carte.texte).toContainText('Allumée', { timeout: 500 });
+      }).toPass();
+    },
+  },
+
+  'activites/clap-led': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Taper des mains');
+      await appuyer(carte, 'Taper dans les mains');
+      await led(carte, 'bleue');
+    },
+  },
+
+  'mcp23009e/combination-lock': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Saisir la séquence');
+      const saisie = [];
+      for (const [sens, nom] of [
+        ['haut', 'UP'],
+        ['haut', 'UP'],
+        ['bas', 'DOWN'],
+        ['gauche', 'LEFT'],
+        ['droite', 'RIGHT'],
+      ]) {
+        await appuyer(carte, `Croix : ${sens}`);
+        saisie.push(nom);
+        await expect(carte.texte).toContainText(`Saisie : ${saisie.join('-')}`);
+      }
+      await expect(carte.texte).toContainText('OUVERT');
+    },
+  },
+
+  'inovmicro/i14-minuteur': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await change(carte, () => pause(1000));
+    },
+  },
+
+  'projets/respiration': {
+    async jouer({ carte }) {
+      await carte.bouge();
+      await appuyer(carte, 'Bouton A');
+      await carte.fige();
+    },
+  },
+
+  // La créature réclame après une seconde ; son menu suit alors la croix.
+  'bq27441/tamagotchi': {
+    async jouer({ carte }) {
+      await carte.dessine();
+      await pause(3000);
+      await change(carte, () => appuyer(carte, 'Croix : bas'));
+    },
+  },
+
+  'projets/tortue': {
+    async jouer({ carte }) {
+      for (const dessin of ['Étoile', 'Spirale', 'Rosace']) {
+        await change(carte, () => appuyer(carte, 'Bouton A'));
+        await expect(carte.texte).toContainText(dessin);
+      }
+    },
+  },
+
+  'projets/tour-de-magie': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Champ au repos');
+      await regler(carte, 'Aimant', '100');
+      await expect(carte.texte).toContainText('Abracadabra !');
+    },
+  },
+
+  // Instruments.
+  'projets/etages': {
+    async jouer({ carte }) {
+      await carte.dessine();
+      await regler(carte, 'Pression', '1000');
+      await expect(carte.texte).toContainText('Étages : 1');
+    },
+  },
+
+  'projets/isolant-phonique': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('A : mesurer');
+      await regler(carte, 'Bruit', '80');
+      await appuyer(carte, 'Bouton A');
+      await expect(carte.texte).toContainText('Référence :', { timeout: 10_000 });
+      await regler(carte, 'Bruit', '70');
+      await appuyer(carte, 'Bouton B');
+      await expect(carte.texte).toContainText(/Matériau 1 : \d/, { timeout: 10_000 });
+    },
+  },
+
+  'projets/podometre': {
+    async jouer({ carte }) {
+      await carte.dessine();
+      await appuyer(carte, 'Secouer');
+      await expect(carte.texte).toContainText('Pas : 1');
+    },
+  },
+
+  'activites/sound-meter': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Bruit', '90'));
+      await expect(carte.texte).toContainText(/(8[5-9]|9\d)\.\d dB SPL/);
+    },
+  },
+
+  'steami-screen/station-env': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Température', '35'));
+      await expect(carte.texte).toContainText('T:35');
+    },
+  },
+
+  'projets/thermometre-mini-maxi': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Température', '35'));
+      await expect(carte.texte).toContainText('maxi: 35');
+    },
+  },
+
+  'projets/vitesse': {
+    async jouer({ carte }) {
+      await expect(async () => {
+        await regler(carte, 'Distance', '1000');
+        await pause(1000);
+        await regler(carte, 'Distance', '400');
+        await pause(1000);
+        await regler(carte, 'Distance', '100');
+        await expect(carte.texte).toContainText('m/s, en', { timeout: 1000 });
+      }).toPass();
+    },
+  },
+
+  'steami-board/weather-station': {
+    jouer: ({ carte }) => change(carte, () => appuyer(carte, 'Bouton A')),
+  },
+
+  // Modèles.
+  'projets/etats-matiere': {
+    async jouer({ carte }) {
+      await regler(carte, 'Température', '10');
+      await expect(carte.texte).toContainText('Solide à 10');
+      await regler(carte, 'Température', '40');
+      await expect(carte.texte).toContainText('Gaz à 40');
+    },
+  },
+
+  'projets/jeu-de-la-vie': {
+    async jouer({ carte }) {
+      await expect(async () => {
+        await appuyer(carte, 'Bouton A');
+        await expect(carte.texte).toContainText('cellules', { timeout: 500 });
+      }).toPass();
+    },
+  },
+
+  'projets/pi-au-hasard': { finit: true, jouer: ({ carte }) => carte.bouge() },
+
+  // Les capteurs dont le programme importe le pilote lui-même.
+  'ism330dl/falling-blocks': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await change(carte, () => regler(carte, 'Inclinaison gauche / droite', '45'));
+    },
+  },
+
+  // Un labyrinthe tiré au hasard : l'un des deux sens est libre au départ.
+  'ism330dl/maze-game': {
+    async jouer({ carte }) {
+      await carte.dessine();
+      await change(carte, async () => {
+        for (const valeur of ['-45', '45', '0'])
+          for (const axe of ['Inclinaison avant / arrière', 'Inclinaison gauche / droite']) {
+            await regler(carte, axe, valeur);
+            await pause(500);
+          }
+      });
+    },
+  },
+
+  'vl53l1x/parking-sensor': {
+    async jouer({ carte }) {
+      await regler(carte, 'Distance', '100');
+      await expect(carte.texte).toContainText(/Distance : (9\d|10\d) mm/);
+    },
+  },
+
+  'ism330dl/spirit-level': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Incliner la carte');
+      await change(carte, () => regler(carte, 'Inclinaison gauche / droite', '20'));
+    },
+  },
+
+  'lis2mdl/metal-detector': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText('Approcher un objet', { timeout: 10_000 });
+      await regler(carte, 'Aimant', '100');
+      await expect(carte.texte).toContainText('ALERTE');
+    },
+  },
 };
