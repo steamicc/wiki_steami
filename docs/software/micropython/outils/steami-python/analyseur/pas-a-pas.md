@@ -30,11 +30,11 @@ print("moyenne:", total / 3)
 1. Ouvrir le programme dans STeaMi Python et vérifier que **Simulateur** est choisi.
 2. Ouvrir l'onglet **Analyseur logique**, sous-onglet **I²C**, puis cliquer sur **Pas à pas**. Le programme s'arrête avant la ligne 1 : « Prochaine ligne : 1 ».
 3. Cliquer sur **Étape suivante** jusqu'à « Prochaine ligne : 8 ». La ligne qui va s'exécuter est surlignée dans le code.
-4. Cliquer encore une fois : la ligne 8 s'exécute. À gauche, **v** vaut maintenant **21.5 (changée)**. À droite s'affichent les **Échanges de la ligne 8**.
+4. Cliquer encore une fois : la ligne 8 s'exécute. À gauche, **v** vaut maintenant **21.5 (changée)**. À droite s'affichent les **Échanges de la ligne 8** : ce que la carte et le capteur de température se sont dit pendant cette ligne, par le bus I²C (voir [Lire un échange](./index.md#lire-un-échange)).
 5. Avant une autre lecture, faire glisser le curseur **Température** : la valeur suivante de **v** change.
 6. Continuer jusqu'à « Fin du programme ». La moyenne est dans la console.
 
-![Le pas à pas arrêté avant la ligne 9, surlignée dans le code : les boutons Étape suivante, Continuer et Arrêter, les variables t, total, n et v, avec v = 21.5 (changée), et les 7 échanges de la ligne 8](/img/software/steami-python/analyseur-pas-a-pas.webp)
+[![Le pas à pas arrêté avant la ligne 9, surlignée dans le code : les boutons Étape suivante, Continuer et Arrêter, les variables t, total, n et v, avec v = 21.5 (changée), et les 7 échanges de la ligne 8](/img/software/steami-python/analyseur-pas-a-pas.webp)](pathname:///img/software/steami-python/analyseur-pas-a-pas.webp)
 
 ## Les boutons
 
@@ -42,7 +42,7 @@ print("moyenne:", total / 3)
 - **Continuer** laisse le programme avancer sans s'arrêter. Le bouton devient **Mettre en pause**, pour reprendre pas à pas.
 - **Arrêter** met fin au programme.
 
-Un clic sur un échange montre ses octets et ses bits, comme dans [Lire un échange](./index.md#lire-un-échange).
+Un clic sur un échange montre ses octets et ses bits.
 
 <details>
 <summary>Question : après la ligne 9, deux variables ont changé. Pourquoi ?</summary>
