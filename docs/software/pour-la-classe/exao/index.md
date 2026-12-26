@@ -276,6 +276,26 @@ Deux autres façons de démarrer demandent le même geste :
 - **Depuis l'éditeur en ligne STeaMi Python**, utile pour changer un réglage du programme : choisir **Carte** à côté du bouton, tenir **B**, puis cliquer sur **Essayer**. Le bouton de la page du wiki, lui, relance toujours le programme d'origine.
 - **Avec un programme enregistré sur la carte** : tenir **B** et appuyer brièvement sur **Reset**, le petit bouton au dos de la carte.
 
+## Avec Arduino {#arduino}
+
+Chaque activité existe aussi en Arduino. Le croquis se trouve en bas de sa page, sous le titre « Avec Arduino ». Pour la classe, le choix du langage ne change presque rien : les boutons, l'écran et le fichier de mesures sont les mêmes. Un relevé commencé dans un langage devrait pouvoir se continuer dans l'autre ; cela n'a pas encore été essayé sur une carte. Seul le dernier chiffre d'une mesure diffère parfois, à cause de l'arrondi.
+
+Pour essayer un croquis, déplier son bloc, cliquer sur **Essayer sur la carte**, puis sur **Lancer quand même**. L'arrosage fait exception : il commande une pompe, et [sa page](./arrosage.md#arduino) donne les précautions à prendre.
+
+Trois choses changent :
+
+- **Le croquis reste sur la carte.** Il redémarre avec elle, sans rien enregistrer de plus. C'est pratique pour les relevés longs, qui se lancent alors depuis leur page, sans passer par l'éditeur en ligne.
+- **Il remplace MicroPython** et les programmes enregistrés sur la carte : copier d'abord ceux à garder. Le fichier de mesures, lui, reste en place ; mieux vaut tout de même le [copier](#recuperer-les-mesures) avant. Pour revenir en arrière, lancer une activité en MicroPython et accepter de réinstaller le logiciel.
+- **Rien d'autre à installer.** Le croquis contient déjà de quoi parler aux modules Jacdac.
+
+### Changer un réglage {#arduino-reglages}
+
+Le bouton envoie toujours le croquis d'origine. Pour changer une durée ou corriger la température :
+
+1. Ouvrir le **dossier du croquis**, dont le lien est au bas de chaque page, et copier **tous ses fichiers** : le fichier `.ino` seul ne suffit pas.
+2. Ouvrir ce dossier dans [l'Arduino IDE](../../arduino/demarrer/installation.md), ou en reprendre les fichiers dans un [Codespace](../../arduino/outils/codespace/index.md).
+3. Changer la valeur au début du croquis, puis le téléverser. Les réglages portent le même nom qu'en MicroPython.
+
 ## Récupérer les mesures {#recuperer-les-mesures}
 
 Pendant l'expérience, la carte écrit dans son fichier, mais l'ordinateur ne voit pas les nouvelles lignes. Pour qu'il relise le fichier, il faut éteindre complètement la carte, puis la rebrancher.

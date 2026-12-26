@@ -6,8 +6,9 @@ description: 'Un carton, deux capteurs et un petit moteur : comparer un panneau 
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter servo servomoteur temps_s gauche_pct droite_pct -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter servo servomoteur temps_s gauche_pct droite_pct exao -->
 
 # Un panneau qui suit la lumière en reçoit-il plus ?
 
@@ -258,5 +259,26 @@ Quand un module manque, le bras s'arrête et rien n'est écrit. La série repren
 - **Suivre le vrai Soleil.** Il monte et descend aussi : la fiche [Ensoleillement](./ensoleillement.md) montre l'effet sur une journée. Imaginer, sur le papier, où placer un second servo.
 
 **Dossier du programme** : <LienSample id="exao/panneau-oriente" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il n'a tourné que sur un ordinateur, pas encore sur une carte.
+- Garder les doigts loin du bras au démarrage : son premier mouvement va droit au milieu.
+- Pour changer `ZONE_MORTE`, [modifier les réglages](./index.md#arduino-reglages) du croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/panneau-oriente/panneau-oriente.ino
+
+```
+
+<EssayerExemple id="exao/panneau-oriente" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB PANNEAU.CSV et y ajoute une ligne toutes les 2 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/panneau-oriente" langage="arduino" />.
 
 _Adapté de la fiche [Construire un panneau solaire auto-orientable](https://wiki.labaixbidouille.com/ressources/thedexterlab/panneau-solaire-auto-orientable) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

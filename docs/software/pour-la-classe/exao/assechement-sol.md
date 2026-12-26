@@ -6,6 +6,7 @@ description: "Un pot de terre mouillée, une sonde, une balance et la carte STea
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore Jacdac jacdac Dexter exao humidite_sol_pct humidite_air_pct assechement assèchement releve suivi -->
@@ -302,5 +303,26 @@ EN ATTENTE : dispersion du vrai Moisture Sensor dans une terre qui ne change pas
 </details>
 
 **Dossier du programme** : <LienSample id="exao/assechement-sol" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Le relevé a été essayé sur une vraie carte, mais sans la sonde.
+- Refaire le réglage de la température avec Arduino, car la carte peut chauffer autrement. `ECART_C` et `PERIODE_S` se [changent dans le croquis](./index.md#arduino-reglages).
+- Sur l'écran plus petit des V1a et V1b, « Capteur absent » devient « Sonde absente ».
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/assechement-sol/assechement-sol.ino
+
+```
+
+<EssayerExemple id="exao/assechement-sol" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB SOL.CSV et y ajoute une ligne toutes les 10 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/assechement-sol" langage="arduino" />.
 
 _Adapté de la fiche [Automatiser l'arrosage d'une plante](https://wiki.labaixbidouille.com/ressources/thedexterlab/beau-jardin-21-siecle) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

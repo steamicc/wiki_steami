@@ -6,6 +6,7 @@ description: 'Construire une petite station météo avec la carte STeaMi, la lai
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 import micropython from '@site/micropython.json';
 
 <!-- cspell:ignore Jacdac jacdac KittenBot Dexter SteamCity exao meteo humidite vent_tr_min lumiere releve suivi -->
@@ -307,5 +308,26 @@ Les trois journées sont à télécharger, toutes avec un départ à minuit : [m
 </details>
 
 **Dossier du programme** : <LienSample id="exao/station-meteo" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Le relevé a été essayé sur une vraie carte, mais ni pendant plusieurs jours, ni avec un anémomètre.
+- Pour écrire une ligne toutes les demi-heures, [modifier `PERIODE_S`](./index.md#arduino-reglages) dans le croquis.
+- Sur l'écran plus petit des V1a et V1b, « Capteur absent » devient « Sans capteur ».
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/station-meteo/station-meteo.ino
+
+```
+
+<EssayerExemple id="exao/station-meteo" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB METEO.CSV et y ajoute une ligne toutes les 10 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/station-meteo" langage="arduino" />.
 
 _Adapté des fiches [Construire une station météo complète](https://wiki.labaixbidouille.com/ressources/thedexterlab/solution-meteo) du projet The Dexter Lab (Erasmus+) et [Végétaliser la ville](https://wiki.labaixbidouille.com/ressources/steamcity/plants-city) du projet SteamCity (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

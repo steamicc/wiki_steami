@@ -6,8 +6,9 @@ description: "Une boîte à chaussures, une bouteille d'eau tiède et la carte S
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter dedans_c dehors_c MOYENNE -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter dedans_c dehors_c MOYENNE exao -->
 
 # Quel isolant garde le mieux la chaleur ?
 
@@ -254,5 +255,24 @@ Le fichier contient cinq séries de 30 minutes avec deux modules, sept avec un s
 - **Lancer un concours.** Même boîte, même eau, 2 cm d'épaisseur au plus et des matériaux de récupération : quel groupe garde le plus grand écart ?
 
 **Dossier du programme** : <LienSample id="exao/isolation-maquette" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il n'a tourné que sur un ordinateur, pas encore sur une carte.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/isolation-maquette/isolation-maquette.ino
+
+```
+
+<EssayerExemple id="exao/isolation-maquette" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB ISOLE.CSV et y ajoute une ligne toutes les 10 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/isolation-maquette" langage="arduino" />.
 
 _Adapté des fiches [Réduire sa consommation d'énergie](https://wiki.labaixbidouille.com/ressources/thedexterlab/reduire-energie) du projet The Dexter Lab (Erasmus+) et [Étudier l'isolation des murs et les îlots de fraîcheur](https://wiki.labaixbidouille.com/ressources/steamcity/insulation) du projet SteamCity, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

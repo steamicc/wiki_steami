@@ -6,8 +6,9 @@ description: "Léger en l'air, lourd à la réception : suivre un saut avec l'ac
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Dexter LiPo NB.SI ACCEL norme_g temps_ms -->
+<!-- cspell:ignore Dexter LiPo NB.SI ACCEL norme_g temps_ms exao -->
 
 # Que ressent le corps pendant un saut ?
 
@@ -249,5 +250,25 @@ Toujours comparer la durée trouvée avec la courbe. Une flexion rapide peut, el
 - **Apprivoiser les trois axes.** [Mouvement](../../micropython/explorer/mouvement/index.md) montre ce que lit chaque axe selon la position de la carte.
 
 **Dossier du programme** : <LienSample id="exao/acceleration-corps" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+- Une série dure 2 secondes. Pour l'ascenseur, qui en demande 10, [changer les réglages](./index.md#arduino-reglages) du croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/acceleration-corps/acceleration-corps.ino
+
+```
+
+<EssayerExemple id="exao/acceleration-corps" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB ACCEL.CSV et y ajoute 100 lignes par série après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/acceleration-corps" langage="arduino" />.
 
 _Adapté de la fiche [Mesurer l'accélération du corps](https://wiki.labaixbidouille.com/ressources/thedexterlab/corps-acceleration) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

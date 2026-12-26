@@ -6,8 +6,9 @@ description: "S'éloigner d'une lampe, mesurer la lumière à chaque distance, e
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter halogène DECALAGE lumiere corrigee diffusante -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter halogène DECALAGE lumiere corrigee diffusante exao -->
 
 # Deux fois plus loin de la lampe, combien de lumière en moins ?
 
@@ -252,5 +253,25 @@ Un appui sur **A** pendant une mesure l'arrête, sans rien écrire. Après un re
 - **Lire le module en quelques lignes.** [Le capteur solaire Jacdac](../../micropython/parcours/jacdac/soleil.md) présente un programme bien plus court.
 
 **Dossier du programme** : <LienSample id="exao/inverse-carre" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il n'a tourné que sur un ordinateur, pas encore sur une carte.
+- Pour corriger la distance avec `DECALAGE_MM`, [modifier les réglages](./index.md#arduino-reglages) du croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/inverse-carre/inverse-carre.ino
+
+```
+
+<EssayerExemple id="exao/inverse-carre" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB CARRE.CSV et y ajoute une ligne par point ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/inverse-carre" langage="arduino" />.
 
 _Activité nouvelle, qui prolonge la fiche [Étudier l'énergie de la lumière](https://wiki.labaixbidouille.com/ressources/thedexterlab/lumiere-energie) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). La fiche d'origine montre que la lumière transporte de l'énergie ; celle-ci mesure comment la lumière reçue change avec la distance._

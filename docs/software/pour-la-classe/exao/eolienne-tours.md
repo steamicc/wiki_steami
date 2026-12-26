@@ -6,8 +6,9 @@ description: "Éloigner un ventilateur d'une petite éolienne et mesurer, en tou
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter néodyme anémomètre MOYENNE eolienne -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter néodyme anémomètre MOYENNE eolienne exao -->
 
 # À quelle vitesse tourne une éolienne selon le vent ?
 
@@ -281,5 +282,25 @@ La ligne `AIMANTS_PAR_TOUR` se change de la même façon, si plusieurs aimants s
 - **Sortir dans la cour.** Avec un anémomètre, suivre le vent pendant une récréation, loin des murs et des arbres. À quoi ressemble la courbe d'une rafale ?
 
 **Dossier du programme** : <LienSample id="exao/eolienne-tours" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+- Il compte un aimant par tour et relève la vitesse toutes les 5 secondes. Pour changer `AIMANTS_PAR_TOUR` ou `FENETRE_S`, [modifier les réglages](./index.md#arduino-reglages) du croquis.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/eolienne-tours/eolienne-tours.ino
+
+```
+
+<EssayerExemple id="exao/eolienne-tours" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB EOLIENNE.CSV et y ajoute une ligne toutes les 5 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/eolienne-tours" langage="arduino" />.
 
 _Adapté des fiches [Construire une station météo complète](https://wiki.labaixbidouille.com/ressources/thedexterlab/solution-meteo) et [Construire une machine éolienne à 50 g](https://wiki.labaixbidouille.com/ressources/thedexterlab/machine-vent-poids) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

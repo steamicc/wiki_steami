@@ -27,3 +27,16 @@ test('version illisible → erreur', () => {
     assert.throws(() => urlSample(version, 'a/b'), /version/, String(version));
   }
 });
+
+test('croquis Arduino : l’autre dépôt', () => {
+  assert.equal(
+    urlSample('v1.42.0', 'exao/pendule', 'arduino'),
+    'https://github.com/steamicc/arduino-steami-sample/tree/v1.42.0/examples/exao/pendule',
+  );
+});
+
+test('langage inconnu → erreur', () => {
+  for (const langage of ['blocs', '', null, 'toString']) {
+    assert.throws(() => urlSample('v1.0.2', 'a/b', langage), /langage/, String(langage));
+  }
+});

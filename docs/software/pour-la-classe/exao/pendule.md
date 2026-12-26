@@ -6,8 +6,9 @@ description: 'Fil plus long, masse plus lourde : chercher ce qui ralentit un pen
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 
-<!-- cspell:ignore Jacdac jacdac KittenBot Dexter Christiaan Huygens RACINE néodyme periode -->
+<!-- cspell:ignore Jacdac jacdac KittenBot Dexter Christiaan Huygens RACINE néodyme periode exao -->
 
 # De quoi dépend la période d'un pendule ?
 
@@ -220,5 +221,24 @@ Le compteur saute toujours le nombre 20 : la carte se tient prête pour le derni
 - **Regarder le capteur de plus près.** [Le capteur d'aimant Jacdac](../../micropython/parcours/jacdac/aimant.md) montre comment lire la force de l'aimant.
 
 **Dossier du programme** : <LienSample id="exao/pendule" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/pendule/pendule.ino
+
+```
+
+<EssayerExemple id="exao/pendule" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB PENDULE.CSV et y ajoute une ligne par série ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/pendule" langage="arduino" />.
 
 _Adapté de la fiche [Mesurer le temps au pendule](https://wiki.labaixbidouille.com/ressources/thedexterlab/mesurer-temps-pendule) du projet The Dexter Lab (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

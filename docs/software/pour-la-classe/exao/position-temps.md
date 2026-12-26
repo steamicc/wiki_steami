@@ -6,6 +6,9 @@ description: "Un chariot avance, s'arrête, repart : la carte STeaMi relève sa 
 ---
 
 import TOCInline from '@theme/TOCInline';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
+<!-- cspell:ignore exao -->
 
 # Comment lire une vitesse sur un graphique ?
 
@@ -263,3 +266,22 @@ Pas avec une bonne précision. Sans frottement et sans roues à faire tourner, l
 - **Mesurer une vitesse sans graphique.** Le projet [Mesurer une vitesse sans contact](../../micropython/projets/instruments/vitesse.md) chronomètre une main entre deux distances.
 
 **Dossier du programme** : <LienSample id="exao/position-temps" />.
+
+## Avec Arduino {#arduino}
+
+Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
+
+- Il démarre sur une vraie carte, mais l'expérience n'a pas encore été faite avec lui.
+
+<details>
+<summary>Voir le croquis et l'essayer</summary>
+
+```cpp file=.external/arduino-steami-sample/examples/exao/position-temps/position-temps.ino
+
+```
+
+<EssayerExemple id="exao/position-temps" source="sample" confirmation="Remplace MicroPython et les programmes enregistrés sur la carte. Nomme le fichier du disque USB POSITION.CSV et y ajoute les mesures de chaque série après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" />
+
+</details>
+
+**Dossier du croquis** : <LienSample id="exao/position-temps" langage="arduino" />.
