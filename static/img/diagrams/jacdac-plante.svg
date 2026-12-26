@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 412" width="800" height="412"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Apprendre à la carte ce que veut dire « sec »</title>
+  <desc id="desc">Le capteur d'humidité du sol est branché sur la carte. Sa lame est dans la terre du pot. Terre sèche : appuyer sur A, l'écran affiche un visage triste et 0 %. Terre arrosée, quelques minutes après : appuyer sur B, l'écran affiche un visage content et 100 %. Les jours suivants, sous 30 %, le visage redevient triste et un bip sonne.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="411" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Apprendre à la carte ce que veut dire « sec »</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M462 69 C467 77 471 81 471 87 A9 9 0 0 1 453 87 C453 81 457 77 462 69 Z" fill="#54aeff" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M443 102 H481" fill="none" stroke="#7d4e00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">humidité</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">du sol</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">lame dans</text>
+  <text class="detail" x="462" y="197" text-anchor="middle" style="fill:#1f2328">la terre</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <path d="M44 288 H120 L112 344 H52 Z" fill="#c9a27a" stroke="#9a6700" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M68 288 q-2 -26 -14 -34" fill="none" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="47" cy="264" rx="6" ry="12" fill="#c69026" stroke="#1a7f37" transform="rotate(30 47 264)"/>
+  <rect x="91" y="262" width="20" height="24" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M96 288 H106 V318 L101 326 L96 318 Z" fill="#ffffff" stroke="#1f2328"/>
+  <circle cx="188" cy="294" r="48" fill="#1f2328"/>
+  <circle cx="175" cy="274" r="4" fill="#ffd33d"/><circle cx="201" cy="274" r="4" fill="#ffd33d"/>
+  <path d="M172 300 q16 -13 32 0" fill="none" stroke="#ffd33d" stroke-width="4" stroke-linecap="round"/>
+  <text x="188" y="324" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">0 %</text>
+  <text class="nom" x="140" y="372" text-anchor="middle">Appuyer sur A</text>
+  <text class="detail" x="140" y="392" text-anchor="middle">terre sèche</text>
+  <path d="M304 288 H380 L372 344 H312 Z" fill="#6b4a2f" stroke="#9a6700" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M328 288 V248" fill="none" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="321" cy="248" rx="6" ry="12" fill="#4ac26b" stroke="#1a7f37" transform="rotate(-45 321 248)"/>
+  <ellipse cx="336" cy="248" rx="6" ry="12" fill="#4ac26b" stroke="#1a7f37" transform="rotate(45 336 248)"/>
+  <rect x="351" y="262" width="20" height="24" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M356 288 H366 V318 L361 326 L356 318 Z" fill="#ffffff" stroke="#1f2328"/>
+  <circle cx="448" cy="294" r="48" fill="#1f2328"/>
+  <circle cx="435" cy="274" r="4" fill="#4ac26b"/><circle cx="461" cy="274" r="4" fill="#4ac26b"/>
+  <path d="M432 290 q16 13 32 0" fill="none" stroke="#4ac26b" stroke-width="4" stroke-linecap="round"/>
+  <text x="448" y="324" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">100 %</text>
+  <text class="nom" x="400" y="372" text-anchor="middle">Appuyer sur B</text>
+  <text class="detail" x="400" y="392" text-anchor="middle">quelques minutes après l'eau</text>
+  <path d="M564 288 H640 L632 344 H572 Z" fill="#b08860" stroke="#9a6700" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M588 288 q-2 -26 -14 -34" fill="none" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="567" cy="264" rx="6" ry="12" fill="#c69026" stroke="#1a7f37" transform="rotate(30 567 264)"/>
+  <rect x="611" y="262" width="20" height="24" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M616 288 H626 V318 L621 326 L616 318 Z" fill="#ffffff" stroke="#1f2328"/>
+  <circle cx="708" cy="294" r="48" fill="#1f2328"/>
+  <circle cx="695" cy="274" r="4" fill="#ffd33d"/><circle cx="721" cy="274" r="4" fill="#ffd33d"/>
+  <path d="M692 300 q16 -13 32 0" fill="none" stroke="#ffd33d" stroke-width="4" stroke-linecap="round"/>
+  <text x="708" y="324" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">29 %</text>
+  <text class="nom" x="660" y="372" text-anchor="middle">Un bip : à arroser !</text>
+  <text class="detail" x="660" y="392" text-anchor="middle">la terre a séché, sous 30 %</text>
+</svg>

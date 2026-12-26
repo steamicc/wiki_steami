@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 412" width="800" height="412"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trop chaud : le relais ferme le circuit</title>
+  <desc id="desc">La carte, le capteur de température et d'humidité, le relais et le module Power sont sur un même câble. Le module Power a son chargeur. Le circuit du ventilateur est à part : un fil va de la pile au relais, puis du relais au ventilateur ; l'autre fil va directement du ventilateur à la pile. Quand la température dépasse la consigne, le ventilateur passe d'Arrêt à En marche. Il s'arrête quand elle est redescendue un demi-degré sous la consigne.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="411" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Trop chaud : le relais ferme le circuit</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <rect x="334" y="69" width="8" height="24" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="338" cy="95" r="7" fill="#cf222e" stroke="#1f2328" stroke-width="1.5"/><path d="M338 92 V79" fill="none" stroke="#cf222e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">température</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">et humidité</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M442 91 H450 L471 77 M474 91 H482" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="450" cy="91" r="2.5" fill="#1f2328"/><circle cx="474" cy="91" r="2.5" fill="#1f2328"/>
+  <text class="detail" x="462" y="131" text-anchor="middle">relais</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">ventilateur</text>
+  <text class="detail" x="462" y="197" text-anchor="middle" style="fill:#1f2328">et sa pile</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <path d="M590 69 L576 89 H586 L582 103 L596 82 H586 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <rect class="gris" x="36" y="262" width="80" height="52" rx="6"/>
+  <text class="nom" x="76" y="293" text-anchor="middle">pile</text>
+  <rect class="gris" x="156" y="262" width="80" height="52" rx="6"/>
+  <text class="nom" x="196" y="293" text-anchor="middle">relais</text>
+  <path d="M116 288 H156" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M236 288 H280" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M76 314 V366 H312 V320" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="312" cy="288" r="32" fill="#ffffff" stroke="#57606a" stroke-width="2"/>
+  <ellipse cx="312" cy="274" rx="8" ry="13" fill="#8c959f" transform="rotate(0 312 288)"/>
+  <ellipse cx="312" cy="274" rx="8" ry="13" fill="#8c959f" transform="rotate(120 312 288)"/>
+  <ellipse cx="312" cy="274" rx="8" ry="13" fill="#8c959f" transform="rotate(240 312 288)"/>
+  <circle cx="312" cy="288" r="4" fill="#1f2328"/>
+  <text class="detail" x="312" y="246" text-anchor="middle">ventilateur</text>
+  <text class="detail" x="176" y="246" text-anchor="middle">un fil passe par le relais</text>
+  <text class="detail" x="194" y="386" text-anchor="middle">l'autre va directement à la pile</text>
+  <line class="sep" x1="376" y1="232" x2="376" y2="392"/>
+  <rect x="404" y="272" width="130" height="58" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="3"/>
+  <text class="nom" x="469" y="296" text-anchor="middle">Arrêt</text>
+  <text class="detail" x="469" y="317" text-anchor="middle">relais ouvert</text>
+  <rect x="630" y="272" width="130" height="58" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="3"/>
+  <text class="nom" x="695" y="296" text-anchor="middle" style="fill:#1a7f37">En marche</text>
+  <text class="detail" x="695" y="317" text-anchor="middle">relais fermé</text>
+  <path class="fleche" d="M469 271 V254 H695 V270" marker-end="url(#fl)"/>
+  <text class="detail" x="582" y="242" text-anchor="middle">plus chaud que la consigne</text>
+  <path class="fleche" d="M695 331 V350 H469 V332" marker-end="url(#fl)"/>
+  <text class="detail" x="582" y="370" text-anchor="middle">un demi-degré sous la consigne</text>
+</svg>

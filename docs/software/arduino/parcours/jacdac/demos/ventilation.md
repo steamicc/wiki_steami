@@ -22,13 +22,35 @@ Un petit ventilateur démarre quand il fait trop chaud et s'arrête quand la tem
 - [module Power](../power.md) avec son chargeur ;
 - un ventilateur de 5 V avec sa pile ou son alimentation, dont un fil passe par le contact du relais.
 
-Sans ventilateur, écouter le clic du relais. Pour essayer sans attendre, baisser la consigne avec A ou réchauffer le capteur dans la main.
-
 :::danger Jamais le secteur
 
 Le contact du relais accepte 5 V et 1 A au plus, selon KittenBot. Ne jamais y brancher un appareil relié à une prise électrique.
 
 :::
+
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour un relais. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le croquis (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans le moniteur série.
+
+:::
+
+[![La carte, le capteur de température et d'humidité, le relais et le module Power sont sur un même câble. Un fil du ventilateur passe par le relais, l'autre va directement à la pile. Le ventilateur démarre au-dessus de la consigne et s'arrête un demi-degré plus bas](/img/diagrams/jacdac-ventilation.svg)](pathname:///img/diagrams/jacdac-ventilation.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre, et le chargeur sur le module Power.
+2. Laisser la pile débranchée. Relier un fil du ventilateur à une vis du bornier vert du relais, et l'autre vis à la pile. Relier le second fil du ventilateur directement à la pile.
+3. Vérifier que rien ne touche les pales, puis brancher la pile.
+
+Sans ventilateur, la démo marche aussi : le clic du relais suffit pour suivre ce qui se passe.
+
+## Essayer
+
+1. Lancer le croquis. L'écran affiche la température en blanc, la consigne et « Arrêt ».
+2. Appuyer plusieurs fois sur le bouton A, jusqu'à ce que la consigne passe sous la température. Le relais fait un clic, le ventilateur tourne, la température passe au vert et l'écran affiche « En marche ».
+3. Appuyer plusieurs fois sur le bouton B : la consigne remonte et le ventilateur s'arrête.
+4. Régler la consigne juste au-dessus de la température, puis tenir le capteur dans la main. Il se réchauffe et le ventilateur démarre.
+5. Lâcher le capteur et attendre. Le ventilateur s'arrête quand la température est redescendue un demi-degré sous la consigne.
 
 ## Le croquis
 

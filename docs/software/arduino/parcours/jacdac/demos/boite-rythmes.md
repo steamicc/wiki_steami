@@ -10,7 +10,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Boîte à rythmes
 
-Les 8 LED de l'anneau sont les 8 pas d'un rythme qui tourne en boucle : la LED blanche avance de deux pas à chaque battement, et le buzzer frappe sur les pas allumés en bleu. Le bouton rotatif choisit un pas, en orange, et le bouton carré l'allume ou l'éteint. Le curseur règle le tempo, de 60 à 240 battements par minute. L'écran montre la grille des 8 pas et le tempo.
+Les 8 LED de l'anneau sont les 8 pas d'un rythme qui tourne en boucle : la LED blanche avance de deux pas à chaque battement, et le buzzer frappe sur les pas allumés en bleu. Le bouton rotatif choisit un pas, en orange s'il est éteint, en violet s'il est allumé, et le bouton carré l'allume ou l'éteint. Le curseur règle le tempo, de 60 à 240 battements par minute. L'écran montre la grille des 8 pas et le tempo.
 
 <video src="/img/software/jacdac/boite-rythmes.webm" poster="/img/software/jacdac/boite-rythmes.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : une LED blanche parcourt les huit pas ; le bouton rotatif choisit un pas, le bouton carré l'allume et le curseur change le tempo"></video>
 
@@ -21,6 +21,22 @@ Les 8 LED de l'anneau sont les 8 pas d'un rythme qui tourne en boucle : la LED b
 - [curseur](../curseur.md) (Slider).
 
 Sans curseur, le tempo reste à 120 battements par minute.
+
+## Montage
+
+[![La carte, l'anneau de LED, le bouton rotatif, le bouton carré et le curseur sont sur un même câble. Une LED blanche avance sur l'anneau, et un pas bleu frappe. Le bouton rotatif choisit un pas éteint, en orange. Le bouton carré l'allume, et il devient violet](/img/diagrams/jacdac-boite-rythmes.svg)](pathname:///img/diagrams/jacdac-boite-rythmes.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Placer le bouton rotatif et le bouton carré côte à côte : l'un choisit un pas, l'autre l'allume ou l'éteint.
+3. Mettre le curseur vers le milieu, puis lancer le croquis.
+
+## Essayer
+
+1. Écouter : un premier rythme joue tout seul. Le buzzer frappe chaque fois que la LED blanche passe sur un pas allumé. Le pas 1 est la case de gauche à l'écran.
+2. Tourner le bouton rotatif pour choisir un pas éteint. Sa LED devient orange, et l'écran entoure sa case en jaune.
+3. Appuyer sur le bouton carré : la LED devient violette, et le buzzer frappe aussi sur ce pas. Un autre appui l'éteint.
+4. Bouger le curseur : le rythme ralentit ou accélère, et l'écran affiche les battements par minute.
+5. Composer un rythme : les pas 1 et 5 donnent un son grave, les autres un son plus aigu.
 
 ## Le croquis
 

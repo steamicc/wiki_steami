@@ -19,6 +19,24 @@ Un Pong pour deux : la raquette verte est en haut, la jaune en bas, et chaque jo
 - deux [curseurs](../curseur.md) (Slider) : le kit A n'en contient qu'un ;
 - ou un curseur et un [bouton rotatif](../boutons.md) (Rotary Button), que prend alors le joueur vert.
 
+## Montage
+
+[![La carte, le curseur du joueur jaune et celui du joueur vert sont sur un même câble ; un bouton rotatif peut remplacer le curseur vert. Quatre moments du jeu : chaque joueur bouge son curseur pour le choisir, les raquettes se renvoient la balle, une balle manquée donne un point à l'autre, et le premier à 5 points gagne](/img/diagrams/jacdac-pong-duel.svg)](pathname:///img/diagrams/jacdac-pong-duel.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre, avant de lancer le croquis.
+2. Donner un module à chaque joueur. Le jaune joue en bas de l'écran, le vert en haut.
+3. Lancer le croquis. L'écran affiche « Jaune » et « Bouger son curseur » : le joueur jaune bouge franchement son curseur, et le vert ne touche pas au sien. La carte sait alors quel curseur est à qui.
+4. L'écran affiche « Vert » : c'est au joueur vert de bouger son curseur. La partie commence aussitôt.
+
+Avec un seul curseur, la quatrième étape n'a pas lieu : la partie commence dès que le joueur jaune a bougé le sien.
+
+## Jouer
+
+1. La première balle part du centre vers le joueur jaune. Faire glisser le curseur pour placer la raquette. Si elle part du mauvais côté, retourner le curseur. Avec le bouton rotatif, tourner dans le sens des aiguilles d'une montre emmène la raquette vers la droite.
+2. Renvoyer la balle : un bip sonne et la balle accélère. Un bout de la raquette l'envoie de côté.
+3. Si un joueur manque la balle, un son grave retentit et l'autre marque un point. La balle suivante part vers celui qui a manqué.
+4. À 5 points, l'écran affiche le gagnant et le score, par exemple « Jaune », « 5-3 », « gagne ! ». Appuyer sur le bouton A de la carte pour rejouer : chacun garde son module.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-pong-duel/jacdac-pong-duel.ino

@@ -20,6 +20,23 @@ Si la balle sort de l'écran, celui dont c'est la moitié l'a manquée et l'autr
 
 - deux [curseurs](../curseur.md) (Slider) : le kit A n'en contient qu'un.
 
+## Montage
+
+[![La carte, le curseur du joueur vert et celui du joueur jaune sont sur un même câble. Quatre moments du jeu : chaque joueur bouge son curseur pour le choisir, les deux arcs se renvoient la balle, une balle qui sort à gauche donne un point au jaune, et le premier à 5 points gagne](/img/diagrams/jacdac-pong-moities.svg)](pathname:///img/diagrams/jacdac-pong-moities.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Donner un curseur à chaque joueur. Le vert s'installe à gauche de la carte, le jaune à droite.
+3. Lancer le croquis. L'écran affiche « GAUCHE », « Vert » et « Bouger son curseur » : le joueur vert bouge franchement son curseur, et le jaune ne touche pas au sien. La carte sait alors quel curseur est à qui.
+4. L'écran affiche « DROITE » et « Jaune » : c'est au joueur jaune de bouger son curseur. La partie commence aussitôt.
+
+## Jouer
+
+1. Tenir le curseur debout et le faire glisser : la raquette monte et descend. Si elle va à l'envers, retourner le curseur.
+2. La première balle part du centre, vers la gauche ou vers la droite, au hasard. La renvoyer : un bip sonne et la balle accélère.
+3. Toucher la balle avec le milieu de la raquette : elle repart vers le centre. Avec un bout, elle part de côté et peut revenir dans la même moitié.
+4. Si la balle sort, un son grave retentit et l'autre joueur marque un point. La balle suivante part vers celui qui a manqué.
+5. À 5 points, l'écran affiche le gagnant et le score, par exemple « Vert », « 5-3 », « gagne ! ». Appuyer sur le bouton A de la carte pour rejouer : chacun garde son curseur.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-pong-moities/jacdac-pong-moities.ino

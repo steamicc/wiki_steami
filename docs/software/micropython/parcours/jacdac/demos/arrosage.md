@@ -37,7 +37,7 @@ Les essais avec les vrais modules restent à faire : des réglages peuvent encor
 - une petite pompe de 5 V et 1 A au plus, avec sa propre pile ou alimentation ;
 - une réserve d'eau et une plante en pot.
 
-Un des deux fils de la pompe passe par le contact du relais. Seule la lame du capteur va dans la terre : garder les composants et la carte au sec.
+Seule la lame du capteur va dans la terre : garder les composants et la carte au sec.
 
 :::danger Jamais le secteur
 
@@ -50,6 +50,30 @@ Le contact du relais accepte 5 V et 1 A au plus, selon KittenBot. Ne jamais y br
 Si la carte s'arrête pendant une dose, le contact peut rester fermé et la pompe continuer. Prendre une petite réserve, qui ne puisse rien inonder, et couper l'alimentation de la pompe avant d'arrêter la carte ou de la reprogrammer.
 
 :::
+
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour un relais. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le programme (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans la console.
+
+:::
+
+[![La carte, le capteur d'humidité, le bouton rotatif, l'anneau de LED, le relais et le module Power sont sur un même câble. Un fil de la pompe passe par le relais, l'autre va directement à la pile. Terre sèche : la pompe tourne 3 secondes, puis attend 20 secondes, et recommence si la terre est encore sèche. Après cinq doses sans effet, l'écran affiche « Réserve vide ? »](/img/diagrams/jacdac-arrosage.svg)](pathname:///img/diagrams/jacdac-arrosage.svg)
+
+1. Brancher les cinq modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre, et le chargeur sur le module Power.
+2. Laisser la pile débranchée. Relier un fil de la pompe à une vis du bornier vert du relais, et l'autre vis à la pile. Relier le second fil de la pompe directement à la pile.
+3. Planter la lame du capteur dans la terre du pot.
+4. Placer la pompe dans la réserve et le bout du tuyau au-dessus de la terre, plus haut que l'eau de la réserve. Sinon, l'eau peut continuer à couler quand la pompe s'arrête.
+5. Poser la carte, les modules et la pile plus haut que l'eau et à l'écart.
+
+## Essayer
+
+1. Lancer le programme, la pile toujours débranchée. L'écran affiche l'humidité et « Seuil 30 % ». Si la terre est déjà plus sèche, une dose commence aussitôt : attendre la fin de la pause.
+2. Tourner le bouton rotatif : le seuil change de 2 % par cran. Le régler au-dessus de l'humidité. L'anneau devient orange, le relais fait un clic et l'écran affiche « Pompe en marche », puis « Pause » 3 secondes plus tard.
+3. Régler le seuil au-dessous de l'humidité. L'anneau devient bleu et, à la fin de la pause, l'écran affiche « Pompe arrêtée ».
+4. Brancher la pile de la pompe, puis remonter le seuil : l'eau coule pendant 3 secondes. Vérifier qu'elle tombe bien dans le pot.
+5. Si l'écran affiche « Réserve vide ? », vérifier l'eau et le tuyau avant d'appuyer sur le bouton rotatif : la pompe repart aussitôt si la terre est encore sèche.
 
 ## Le programme
 

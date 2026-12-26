@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 462" width="800" height="462"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La bulle va vers le côté le plus haut</title>
+  <desc id="desc">La carte STeaMi et l'accéléromètre sont reliés par un câble. En bas, trois écrans, et sous chacun le module vu de face. À plat : bulle verte au milieu, 0 degré. Un peu penché, côté droit levé de 15 degrés : bulle jaune à droite du milieu. Très penché, 30 degrés : la bulle jaune touche le bord du cadran.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="461" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">La bulle va vers le côté le plus haut</text>
+  <path class="cable" d="M338 100 H462"/>
+  <rect class="carte" x="283" y="58" width="110" height="92" rx="12"/><circle cx="338" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="338" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path class="fleche" d="M456 90 v-22" marker-end="url(#fl)" style="stroke-width:1.5"/><path class="fleche" d="M456 90 h24" marker-end="url(#fl)" style="stroke-width:1.5"/><path class="fleche" d="M456 90 l-13 11" marker-end="url(#fl)" style="stroke-width:1.5"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">accéléro-</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">mètre</text>
+  <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
+  <circle cx="140" cy="268" r="65" fill="#1f2328"/>
+  <circle cx="140" cy="262" r="44.2" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="140" cy="262" r="11.7" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="140" cy="262" r="7.8" fill="#3fb950"/>
+  <text x="140" y="323" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">0°</text>
+  <path class="axe" d="M80 402 H200"/>
+  <rect x="100" y="388" width="80" height="13" rx="3" fill="#8c959f" stroke="#57606a" stroke-width="1.5" transform="rotate(0 100 401)"/>
+  <text class="nom" x="140" y="426" text-anchor="middle">À plat</text>
+  <text class="detail" x="140" y="445" text-anchor="middle">bulle verte, au milieu</text>
+  <circle cx="400" cy="268" r="65" fill="#1f2328"/>
+  <circle cx="400" cy="262" r="44.2" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="400" cy="262" r="11.7" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="418.842" cy="262" r="7.8" fill="#ffbf23"/>
+  <text x="400" y="323" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">15°</text>
+  <path class="axe" d="M340 402 H460"/>
+  <rect x="360" y="388" width="80" height="13" rx="3" fill="#8c959f" stroke="#57606a" stroke-width="1.5" transform="rotate(-15 360 401)"/>
+  <text class="nom" x="400" y="426" text-anchor="middle">Un peu penché</text>
+  <text class="detail" x="400" y="445" text-anchor="middle">bulle jaune, vers la droite</text>
+  <circle cx="660" cy="268" r="65" fill="#1f2328"/>
+  <circle cx="660" cy="262" r="44.2" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="660" cy="262" r="11.7" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="696.4" cy="262" r="7.8" fill="#ffbf23"/>
+  <text x="660" y="323" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">30°</text>
+  <path class="axe" d="M600 402 H720"/>
+  <rect x="620" y="388" width="80" height="13" rx="3" fill="#8c959f" stroke="#57606a" stroke-width="1.5" transform="rotate(-30 620 401)"/>
+  <text class="nom" x="660" y="426" text-anchor="middle">Très penché</text>
+  <text class="detail" x="660" y="445" text-anchor="middle">bulle jaune, contre le bord</text>
+</svg>

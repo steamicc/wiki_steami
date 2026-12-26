@@ -33,7 +33,26 @@ Les essais avec les vrais modules restent à faire : des réglages peuvent encor
 - [anneau de LED](../anneau.md) (LED Lights, ou RGB Ring du kit A) ;
 - les boutons A et B de la carte.
 
-Garder les modules et la carte au sec, hors de portée de l'eau et de la pluie. Pour essayer sans cuve, tenir le capteur au-dessus d'un livre posé sur la table, puis le monter et le descendre.
+Garder les modules et la carte au sec, hors de portée de l'eau et de la pluie.
+
+## Montage
+
+[![La carte, le capteur de distance et l'anneau de LED sont sur un même câble. Le capteur est au-dessus de l'eau. Eau à 20 cm : 100 % et huit LED bleues. À 60 cm : 50 % et quatre LED bleues. À 92 cm : 10 %, l'anneau est rouge et un bip sonne](/img/diagrams/jacdac-cuve.svg)](pathname:///img/diagrams/jacdac-cuve.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Pour un premier essai sans eau, poser un livre sur une table : il joue le rôle de la surface. Tenir le capteur au-dessus, dirigé vers le bas.
+3. Pour une vraie cuve, fixer ensuite le capteur face à l'eau, plus haut que le niveau de la cuve pleine. Rien ne doit passer entre le capteur et l'eau.
+
+## Essayer
+
+Les distances de ces étapes sont celles du réglage de départ.
+
+1. Tenir le capteur à 20 cm du livre. L'écran affiche 100 % et tout l'anneau est bleu.
+2. Monter le capteur à 60 cm : l'écran affiche environ 50 % et quatre LED restent allumées.
+3. Monter le capteur à plus de 85 cm. Un bip sonne, tout l'anneau devient rouge et l'écran affiche « Réserve basse ».
+4. Redescendre à 70 cm : l'anneau redevient bleu.
+5. Changer l'échelle : tenir le capteur à 50 cm et appuyer sur le bouton A. Cette distance devient celle de la cuve vide, et l'alerte se déclenche.
+6. Si l'écran affiche « Réglage refusé », les distances « vide » et « pleine » sont trop proches : il faut au moins 5 cm entre les deux.
 
 ## Le programme
 

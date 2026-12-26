@@ -30,6 +30,28 @@ Pour la démonstration, lancer le programme avec l'anneau seul, puis brancher le
 
 Les six modules du kit A : [anneau de LED](../anneau.md), [curseur](../curseur.md), [bouton rotatif et bouton carré](../boutons.md), [capteur de lumière](../lumiere.md) et [capteur d'aimant](../aimant.md), plus un aimant.
 
+## Montage
+
+[![La carte et les six modules du kit A sont sur un même câble, l'anneau de LED branché en premier. L'anneau seul a huit LED bleues. Le curseur ajouté choisit combien de LED restent allumées. Le bouton rotatif ajouté change la couleur. À l'écran, le nom de chaque module branché passe au vert](/img/diagrams/jacdac-plug-and-play.svg)](pathname:///img/diagrams/jacdac-plug-and-play.svg)
+
+1. Brancher **seulement l'anneau de LED** sur le connecteur Jacdac de la carte.
+2. Garder à portée de main les cinq autres modules, leurs câbles et l'aimant.
+3. Lancer le programme. L'anneau devient tout bleu, et l'écran affiche « Anneau » en vert, les autres noms en gris.
+
+## Essayer
+
+Laisser le programme tourner et brancher les modules un par un. L'ordre est libre : à chaque fois, le nom du module passe au vert.
+
+| Module branché     | Geste                                | Ce qui se passe                                              |
+| ------------------ | ------------------------------------ | ------------------------------------------------------------ |
+| curseur            | le faire glisser d'un bout à l'autre | de 0 à 8 LED s'allument                                      |
+| bouton rotatif     | le tourner d'un tour complet         | l'anneau passe par toutes les couleurs de l'arc-en-ciel      |
+| capteur de lumière | approcher la main, puis la retirer   | l'anneau baisse, puis remonte                                |
+| capteur d'aimant   | approcher l'aimant, puis l'éloigner  | l'anneau devient rouge, puis reprend sa couleur              |
+| bouton carré       | appuyer                              | les huit LED font un flash blanc, même si le curseur est à 0 |
+
+Avant d'approcher l'aimant, laisser au moins une LED allumée avec le curseur, et choisir une autre couleur que le rouge : sinon, le changement ne se voit pas.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-plug-and-play/main.py

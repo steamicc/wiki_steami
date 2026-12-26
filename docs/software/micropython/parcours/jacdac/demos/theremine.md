@@ -28,6 +28,22 @@ Un instrument de musique sans clavier. Le curseur choisit la note, sur la gamme 
 
 Le programme mesure la lumière de la pièce à sa première lecture : ne pas cacher le capteur au démarrage.
 
+## Montage
+
+[![La carte, le curseur, le capteur de lumière, l'anneau de LED et le bouton carré sont sur un même câble. Main loin du capteur, la note est stable. Main proche, elle tremble un peu. Capteur presque caché, elle tremble beaucoup](/img/diagrams/jacdac-theremine.svg)](pathname:///img/diagrams/jacdac-theremine.svg)
+
+1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser le capteur de lumière à plat, avec assez de place pour passer la main au-dessus.
+3. Placer le curseur sous l'autre main : une main choisit la note, l'autre la fait trembler.
+
+## Essayer
+
+1. Lancer le programme : une note sonne tout de suite, sans s'arrêter. L'écran affiche son nom.
+2. Faire glisser le curseur lentement d'un bout à l'autre : quinze notes se suivent, et l'anneau change de couleur à chacune.
+3. S'arrêter sur une note, puis descendre la main vers le capteur de lumière, sans le toucher : la note tremble de plus en plus.
+4. Retirer la main : la note redevient stable. Si elle tremble encore, la lumière de la pièce a baissé : relancer le programme.
+5. Appuyer sur le bouton carré : le son s'arrête. Un autre appui le remet.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-theremine/main.py

@@ -37,6 +37,23 @@ La canne sert à jouer à deux, dans une pièce dégagée, avec un guide. Elle n
 
 :::
 
+## Montage
+
+[![La carte, le capteur de distance et le vibreur sont sur un même câble. À plus de 150 cm, aucune vibration. À 100 cm, en vert, elles sont lentes et faibles. À 50 cm, en jaune, plus rapides et plus fortes. À moins de 20 cm, en rouge, presque continues](/img/diagrams/jacdac-canne.svg)](pathname:///img/diagrams/jacdac-canne.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Donner au joueur le capteur dans une main et le vibreur dans l'autre. Le guide tient la carte et marche à côté de lui, sans tirer sur les câbles.
+3. Dégager la pièce : rien au sol, ni marche ni câble.
+
+## Jouer
+
+1. Commencer les yeux ouverts, face à un mur, à plus de 150 cm. L'écran affiche « Rien à 150 cm » et rien ne vibre.
+2. Avancer lentement vers le mur. Les vibrations commencent, lentes et faibles, puis se rapprochent. La distance s'affiche en vert, puis en jaune à partir de 75 cm.
+3. S'arrêter à moins de 20 cm : la vibration est presque continue et la distance est en rouge.
+4. Le joueur ferme maintenant les yeux et cherche le mur avec les vibrations. Le guide lit l'écran et l'arrête avant tout choc.
+5. Pour faire une pause, appuyer sur le bouton A : un bip sonne et l'écran affiche « Pause : A ». Un second appui, avec un bip plus aigu, reprend le jeu.
+6. Si deux bips graves se répètent, s'arrêter : un module est débranché. L'écran affiche « Sonar absent » ou « Vibreur absent ».
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-canne/main.py

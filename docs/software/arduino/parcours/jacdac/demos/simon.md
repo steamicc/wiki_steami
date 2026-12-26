@@ -20,7 +20,21 @@ Le jeu de mémoire Simon sur l'anneau de LED, coupé en quatre quarts : rouge, v
 - [bouton rotatif](../boutons.md) (Rotary Button) ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
-Un quart de tour de molette, 5 crans, passe au quart suivant.
+## Montage
+
+[![La carte, le bouton rotatif et l'anneau de LED sont sur un même câble. Quatre moments du jeu : l'anneau montre une suite de couleurs, tourner le bouton choisit un quart, appuyer valide la couleur, et une erreur allume tout l'anneau en rouge. Une suite juste revient au début avec une couleur de plus](/img/diagrams/jacdac-simon.svg)](pathname:///img/diagrams/jacdac-simon.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser l'anneau bien en vue et le bouton rotatif sous la main du joueur.
+3. Lancer le croquis. Si l'écran affiche « Brancher : » et le nom d'un module, vérifier son câble.
+
+## Jouer
+
+1. L'écran affiche « Regarde ». Une couleur brille sur l'anneau et sa note joue : la retenir.
+2. L'écran affiche « À toi ». Tourner le bouton rotatif pour faire briller cette couleur. Un quart de tour, soit 5 crans, passe à la couleur suivante.
+3. Appuyer sur le bouton rotatif pour valider : la note de la couleur joue.
+4. La carte rejoue la suite avec une couleur de plus. La refaire dans l'ordre, un appui par couleur. Si la même couleur revient deux fois de suite, appuyer deux fois.
+5. À la première erreur, tout l'anneau devient rouge et un son grave retentit. L'écran affiche « Perdu ! Appuyer » et le nombre de manches réussies. Appuyer sur le bouton rotatif pour rejouer.
 
 ## Le croquis
 

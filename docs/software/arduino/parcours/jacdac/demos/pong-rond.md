@@ -21,6 +21,25 @@ Les deux arcs arrêtent la balle. Celui qui vient de jouer a donc intérêt à s
 - deux [boutons rotatifs](../boutons.md) (Rotary Button) : ils tournent sans fin, comme les arcs, mais le kit A n'en contient qu'un ;
 - ou un bouton rotatif et un [curseur](../curseur.md) (Slider), que prend alors le joueur jaune : d'un bout à l'autre, il fait faire un tour complet à son arc.
 
+## Montage
+
+[![La carte, le bouton rotatif du joueur vert et celui du joueur jaune sont sur un même câble ; un curseur peut remplacer le bouton jaune. Quatre moments du jeu : chaque joueur tourne son bouton pour le choisir, l'arc vert renvoie la balle verte qui devient jaune, la balle jaune sort et donne un point au vert, et le premier à 5 points gagne](/img/diagrams/jacdac-pong-rond.svg)](pathname:///img/diagrams/jacdac-pong-rond.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre, avant de lancer le croquis.
+2. Donner un module à chaque joueur. Avec un seul bouton rotatif, il est pour le joueur vert.
+3. Lancer le croquis. L'écran affiche « Vert » et « Tourner son bouton » : le joueur vert tourne son bouton, et le jaune ne touche pas au sien. La carte sait alors quel bouton est à qui.
+4. L'écran affiche « Jaune » : c'est au joueur jaune de tourner son bouton. La partie commence aussitôt.
+
+Avec un seul bouton rotatif, la quatrième étape n'a pas lieu : la partie commence dès que le joueur vert a tourné le sien.
+
+## Jouer
+
+1. Tourner le bouton rotatif : l'arc tourne dans le même sens, tout autour de l'écran.
+2. La première balle est verte : le joueur vert place son arc devant elle. Un bip sonne, la balle accélère et devient jaune.
+3. C'est au tour du joueur jaune. Le vert s'écarte, pour ne pas arrêter la balle à sa place.
+4. Si la balle sort, un son grave retentit. L'autre joueur marque un point, et celui qui a manqué doit renvoyer la balle suivante.
+5. À 5 points, l'écran affiche le gagnant et le score, par exemple « Vert », « 5-3 », « gagne ! ». Appuyer sur un bouton rotatif pour rejouer : chacun garde son module.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-pong-rond/jacdac-pong-rond.ino

@@ -19,6 +19,21 @@ Une lumière blanche tourne sur l'anneau de LED, et une LED verte marque la cibl
 - [anneau de LED](../anneau.md) (RGB Ring) ;
 - [bouton carré](../boutons.md) (Keycap Button).
 
+## Montage
+
+[![La carte, l'anneau de LED et le bouton carré sont sur un même câble. La lumière blanche tourne vers la cible verte : attendre. La lumière est sur la cible : appuyer, un point. Un appui à côté : l'anneau devient rouge, une vie de moins](/img/diagrams/jacdac-roue-chance.svg)](pathname:///img/diagrams/jacdac-roue-chance.svg)
+
+1. Brancher les deux modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser l'anneau à plat, bien en vue, et le bouton carré sous la main.
+
+## Jouer
+
+1. Au départ, l'écran affiche le score 0 et « Vies : 3 ». Repérer la LED verte sur l'anneau : c'est la cible.
+2. Suivre la lumière blanche. Au début, elle fait un tour en 2 secondes environ.
+3. Appuyer sur le bouton carré quand la lumière blanche recouvre la LED verte. Un bip aigu : un point de plus, la cible change et la roue accélère.
+4. Si l'appui tombe à côté, l'anneau devient rouge un instant, un son grave retentit et une vie est perdue. La cible et la vitesse ne changent pas.
+5. Après trois erreurs, l'anneau s'éteint et l'écran affiche « Perdu ! Appuyer ». Noter le score, puis appuyer pour rejouer. La roue atteint sa vitesse maximale au dixième point.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-roue-chance/jacdac-roue-chance.ino
@@ -30,7 +45,7 @@ Une lumière blanche tourne sur l'anneau de LED, et une LED verte marque la cibl
 ## Comment ça marche
 
 - La lumière avance d'une LED par tour de boucle. Le délai entre deux LED commence à 250 ms et perd 15 % à chaque point, sans descendre sous 50 ms.
-- `wasPressed()` dit si le bouton a été appuyé pendant que la lumière était sur la LED courante : le module garde l'appui en mémoire, même s'il a lieu pendant la pause.
+- `wasPressed()` dit si le bouton a été appuyé pendant que la lumière était sur la LED courante : l'appui est gardé en mémoire, même s'il a lieu pendant la pause.
 - `random(NB_LED)` tire la nouvelle cible parmi les 8 LED.
 - L'écran n'est redessiné qu'après un appui : il ne ralentit pas la roue.
 

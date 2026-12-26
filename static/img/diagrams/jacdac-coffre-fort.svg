@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 406" width="800" height="406"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois chiffres, puis la clé</title>
+  <desc id="desc">La carte STeaMi, le bouton rotatif, le capteur d'aimant et l'anneau de LED sont branchés sur un même câble. En bas, quatre écrans. Tourner : l'écran montre Chiffre 1 et le 7, un clic dit que c'est le bon. Appuyer : le 7 est gardé, l'écran passe au chiffre 2. Une flèche ramène au premier écran : en cas d'erreur, tout est à refaire. Approcher la clé : le code 7 2 4 est trouvé, il manque l'aimant. Ouvert : un visage vert sourit et une mélodie joue.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="405" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Trois chiffres, puis la clé</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <circle cx="338" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M338 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M338 150 V166"/>
+  <text class="detail" x="338" y="181" text-anchor="middle" style="fill:#1f2328">la molette</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M453 72 V88 A9 9 0 0 0 471 88 V72" fill="none" stroke="#1f2328" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M453 73 V88 A9 9 0 0 0 471 88 V73" fill="none" stroke="#cf222e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="449" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="467" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">d'aimant</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">l'aimant est la clé</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <circle cx="586" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="586" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="595.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="600" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="595.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="586" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="576.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="572" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="576.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="110" cy="272" r="50" fill="#1f2328"/>
+  <text x="110" y="249" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Chiffre 1</text>
+  <text x="110" y="283" font-size="28" font-weight="700" fill="#ffbf23" text-anchor="middle">7</text>
+  <text x="110" y="303" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">_ _ _</text>
+  <text class="nom" x="110" y="346" text-anchor="middle">Tourner</text>
+  <text class="detail" x="110" y="365" text-anchor="middle">un clic : bon chiffre</text>
+  <circle cx="303" cy="272" r="50" fill="#1f2328"/>
+  <text x="303" y="249" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Chiffre 2</text>
+  <text x="303" y="283" font-size="28" font-weight="700" fill="#ffbf23" text-anchor="middle">7</text>
+  <text x="303" y="303" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7 _ _</text>
+  <text class="nom" x="303" y="346" text-anchor="middle">Appuyer</text>
+  <text class="detail" x="303" y="365" text-anchor="middle">le chiffre est gardé</text>
+  <circle cx="497" cy="272" r="50" fill="#1f2328"/>
+  <text x="497" y="249" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Code trouvé</text>
+  <text x="497" y="283" font-size="28" font-weight="700" fill="#ffbf23" text-anchor="middle">4</text>
+  <text x="497" y="303" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7 2 4</text>
+  <text class="nom" x="497" y="346" text-anchor="middle">Approcher la clé</text>
+  <text class="detail" x="497" y="365" text-anchor="middle">l'aimant, près du capteur</text>
+  <circle cx="690" cy="272" r="50" fill="#1f2328"/><circle cx="676" cy="256" r="5" fill="#3fb950"/><circle cx="704" cy="256" r="5" fill="#3fb950"/><path d="M668 270 Q690 294 712 270" fill="none" stroke="#3fb950" stroke-width="4" stroke-linecap="round"/>
+  <text x="690" y="306" font-size="13" font-weight="700" fill="#3fb950" text-anchor="middle">OUVERT !</text>
+  <text class="nom" x="690" y="346" text-anchor="middle">Ouvert</text>
+  <text class="detail" x="690" y="365" text-anchor="middle">une mélodie</text>
+  <path class="fleche" d="M168 272 H245" marker-end="url(#fl)"/>
+  <path class="fleche" d="M361 272 H439" marker-end="url(#fl)"/>
+  <path class="fleche" d="M555 272 H632" marker-end="url(#fl)"/>
+  <text class="detail" x="400" y="256" text-anchor="middle">3 chiffres</text>
+  <path class="fleche" d="M303 374 V388 H110 V376" marker-end="url(#fl)"/>
+  <text class="detail" x="206.5" y="382" text-anchor="middle">erreur : tout refaire</text>
+</svg>

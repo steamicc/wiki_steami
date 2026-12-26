@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 426" width="800" height="426"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le premier à 30 appuis gagne</title>
+  <desc id="desc">La carte, le bouton carré du joueur rouge, le bouton rotatif du joueur bleu et l'anneau de LED sont sur un même câble. En bas, trois moments. Attendre : l'écran affiche Prêts et compte 3, 2, 1. Appuyer : la barre rouge et la barre bleue de l'écran se remplissent, et une lumière rouge et une lumière bleue avancent sur l'anneau. Gagner : le joueur rouge arrive à 30 appuis, tout l'anneau devient rouge.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="425" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le premier à 30 appuis gagne</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <rect x="323" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="329" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="338" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="338" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M338 150 V166"/>
+  <text class="detail" x="338" y="181" text-anchor="middle" style="fill:#1f2328">joueur rouge</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <circle cx="462" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M462 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">joueur bleu</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <circle cx="586" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="586" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="595.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="600" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="595.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="586" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="576.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="572" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="576.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="110" cy="292" r="66" fill="#1f2328"/>
+  <text x="110" y="286.833" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Prêts ?</text>
+  <text x="110" y="322.833" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <circle cx="330" cy="292" r="66" fill="#1f2328"/>
+  <text x="330" y="260.333" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">COURSE</text>
+  <text x="330" y="278.333" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+  <text x="330" y="296.333" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+  <text x="330" y="314.333" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+  <text x="330" y="332.333" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Partez !</text>
+  <rect x="286" y="272" width="88" height="13" fill="none" stroke="#ff3b30" stroke-width="1.5"/>
+  <rect x="286" y="272" width="55.7" height="13" fill="#ff3b30"/>
+  <rect x="286" y="297" width="88" height="13" fill="none" stroke="#3b8bff" stroke-width="1.5"/>
+  <rect x="286" y="297" width="35.2" height="13" fill="#3b8bff"/>
+  <circle cx="470" cy="292" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="470" cy="254" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="496.9" cy="265.1" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="508" cy="292" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="496.9" cy="318.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="470" cy="330" r="9" fill="#3b8bff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="443.1" cy="318.9" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="432" cy="292" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="443.1" cy="265.1" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="292" r="38" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="690" cy="254" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="265.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="728" cy="292" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="716.9" cy="318.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="690" cy="330" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="318.9" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="652" cy="292" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="663.1" cy="265.1" r="9" fill="#ff3b30" stroke="#8c959f" stroke-width="1"/>
+  <path class="fleche" d="M186 292 H254" marker-end="url(#fl)"/>
+  <path class="fleche" d="M530 292 H630" marker-end="url(#fl)"/>
+  <text class="nom" x="110" y="386" text-anchor="middle">Attendre</text>
+  <text class="detail" x="110" y="406" text-anchor="middle">3, 2, 1</text>
+  <text class="nom" x="400" y="386" text-anchor="middle">Appuyer</text>
+  <text class="detail" x="400" y="406" text-anchor="middle">un appui : la barre et la lumière avancent</text>
+  <text class="nom" x="690" y="386" text-anchor="middle">Gagner</text>
+  <text class="detail" x="690" y="406" text-anchor="middle">tout l'anneau en rouge</text>
+</svg>

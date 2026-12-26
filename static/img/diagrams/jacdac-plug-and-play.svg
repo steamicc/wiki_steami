@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 414" width="800" height="414"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Chaque module branché ajoute son effet</title>
+  <desc id="desc">En haut, la carte STeaMi et les six modules sont reliés par un même câble : l'anneau de LED, le curseur, qui règle le nombre de LED, le bouton rotatif, qui règle la couleur, le capteur de lumière, qui règle la luminosité, le capteur d'aimant, qui rend l'anneau rouge, et le bouton carré, qui fait un flash blanc. En bas, les modules arrivent un par un, sans rien relancer. L'anneau seul : son nom est vert à l'écran, ses huit LED sont bleues. Avec le curseur : son nom passe au vert, et cinq LED restent allumées. Avec le bouton rotatif : son nom passe au vert, et les LED changent de couleur.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="413" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Chaque module branché ajoute son effet</text>
+  <path class="cable" d="M77.7143 100 H722.286"/>
+  <rect class="carte" x="31" y="58" width="93.4286" height="92" rx="12"/><circle cx="77.7143" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="77.7143" y="141" text-anchor="middle">STeaMi</text>
+  <rect class="gris" x="138.429" y="58" width="93.4286" height="92" rx="8"/>
+  <circle cx="185.143" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="185.1" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="195" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="199.1" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="195" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="185.1" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="175.2" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="171.1" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="175.2" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="185.143" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="185.143" y="139" text-anchor="middle">de LED</text>
+  <path class="fil" d="M185.143 150 V166"/>
+  <text class="detail" x="185.143" y="181" text-anchor="middle" style="fill:#1f2328">à brancher</text>
+  <text class="detail" x="185.143" y="197" text-anchor="middle" style="fill:#1f2328">en premier</text>
+  <rect class="gris" x="245.857" y="58" width="93.4286" height="92" rx="8"/>
+  <path d="M274.571 86 H310.571" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="290.571" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="292.571" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M292.571 150 V166"/>
+  <text class="detail" x="292.571" y="181" text-anchor="middle" style="fill:#1f2328">nombre</text>
+  <text class="detail" x="292.571" y="197" text-anchor="middle" style="fill:#1f2328">de LED</text>
+  <rect class="gris" x="353.286" y="58" width="93.4286" height="92" rx="8"/>
+  <circle cx="400" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M400 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">couleur</text>
+  <rect class="gris" x="460.714" y="58" width="93.4286" height="92" rx="8"/>
+  <circle cx="507.429" cy="86" r="8" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/><path d="M519.4 86 L524.4 86" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M515.9 94.49 L519.4 98.02" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M507.4 98 L507.4 103" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M498.9 94.49 L495.4 98.02" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M495.4 86 L490.4 86" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M498.9 77.51 L495.4 73.98" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M507.4 74 L507.4 69" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M515.9 77.51 L519.4 73.98" fill="none" stroke="#1f2328" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="507.429" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="507.429" y="139" text-anchor="middle">de lumière</text>
+  <path class="fil" d="M507.429 150 V166"/>
+  <text class="detail" x="507.429" y="181" text-anchor="middle" style="fill:#1f2328">luminosité</text>
+  <rect class="gris" x="568.143" y="58" width="93.4286" height="92" rx="8"/>
+  <path d="M605.857 72 V88 A9 9 0 0 0 623.857 88 V72" fill="none" stroke="#1f2328" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M605.857 73 V88 A9 9 0 0 0 623.857 88 V73" fill="none" stroke="#cf222e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="601.857" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><rect x="619.857" y="69" width="8" height="7" rx="0" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="614.857" y="123" text-anchor="middle">capteur</text>
+  <text class="detail" x="614.857" y="139" text-anchor="middle">d'aimant</text>
+  <path class="fil" d="M614.857 150 V166"/>
+  <text class="detail" x="614.857" y="181" text-anchor="middle" style="fill:#1f2328">rouge</text>
+  <rect class="gris" x="675.571" y="58" width="93.4286" height="92" rx="8"/>
+  <rect x="707.286" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="713.286" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="722.286" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="722.286" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M722.286 150 V166"/>
+  <text class="detail" x="722.286" y="181" text-anchor="middle" style="fill:#1f2328">flash</text>
+  <text class="detail" x="722.286" y="197" text-anchor="middle" style="fill:#1f2328">blanc</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <circle cx="92" cy="292" r="64" fill="#1f2328"/>
+  <text x="92" y="254" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">Anneau</text>
+  <text x="92" y="271" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Curseur</text>
+  <text x="92" y="288" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Bouton rotatif</text>
+  <text x="92" y="305" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Lumière</text>
+  <text x="92" y="322" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Aimant</text>
+  <text x="92" y="339" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Bouton carré</text>
+  <circle cx="202" cy="292" r="29" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="202.0" cy="263.0" r="6" fill="#4c8dff"/>
+  <circle cx="222.5" cy="271.5" r="6" fill="#4c8dff"/>
+  <circle cx="231.0" cy="292.0" r="6" fill="#4c8dff"/>
+  <circle cx="222.5" cy="312.5" r="6" fill="#4c8dff"/>
+  <circle cx="202.0" cy="321.0" r="6" fill="#4c8dff"/>
+  <circle cx="181.5" cy="312.5" r="6" fill="#4c8dff"/>
+  <circle cx="173.0" cy="292.0" r="6" fill="#4c8dff"/>
+  <circle cx="181.5" cy="271.5" r="6" fill="#4c8dff"/>
+  <text class="nom" x="136" y="380" text-anchor="middle">L'anneau seul</text>
+  <text class="detail" x="136" y="399" text-anchor="middle">huit LED bleues</text>
+  <circle cx="356" cy="292" r="64" fill="#1f2328"/>
+  <text x="356" y="254" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">Anneau</text>
+  <text x="356" y="271" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">Curseur</text>
+  <text x="356" y="288" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Bouton rotatif</text>
+  <text x="356" y="305" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Lumière</text>
+  <text x="356" y="322" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Aimant</text>
+  <text x="356" y="339" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Bouton carré</text>
+  <circle cx="466" cy="292" r="29" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="466.0" cy="263.0" r="6" fill="#4c8dff"/>
+  <circle cx="486.5" cy="271.5" r="6" fill="#4c8dff"/>
+  <circle cx="495.0" cy="292.0" r="6" fill="#4c8dff"/>
+  <circle cx="486.5" cy="312.5" r="6" fill="#4c8dff"/>
+  <circle cx="466.0" cy="321.0" r="6" fill="#4c8dff"/>
+  <circle cx="445.5" cy="312.5" r="6" fill="#57606a"/>
+  <circle cx="437.0" cy="292.0" r="6" fill="#57606a"/>
+  <circle cx="445.5" cy="271.5" r="6" fill="#57606a"/>
+  <text class="nom" x="400" y="380" text-anchor="middle">Avec le curseur</text>
+  <text class="detail" x="400" y="399" text-anchor="middle">il choisit combien de LED</text>
+  <circle cx="620" cy="292" r="64" fill="#1f2328"/>
+  <text x="620" y="254" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">Anneau</text>
+  <text x="620" y="271" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">Curseur</text>
+  <text x="620" y="288" font-size="13" font-weight="700" fill="#4ade80" text-anchor="middle">Bouton rotatif</text>
+  <text x="620" y="305" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Lumière</text>
+  <text x="620" y="322" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Aimant</text>
+  <text x="620" y="339" font-size="13" font-weight="700" fill="#8c959f" text-anchor="middle">Bouton carré</text>
+  <circle cx="730" cy="292" r="29" fill="none" stroke="#1f2328" stroke-width="20"/>
+  <circle cx="730.0" cy="263.0" r="6" fill="#ff9500"/>
+  <circle cx="750.5" cy="271.5" r="6" fill="#ff9500"/>
+  <circle cx="759.0" cy="292.0" r="6" fill="#ff9500"/>
+  <circle cx="750.5" cy="312.5" r="6" fill="#ff9500"/>
+  <circle cx="730.0" cy="321.0" r="6" fill="#ff9500"/>
+  <circle cx="709.5" cy="312.5" r="6" fill="#57606a"/>
+  <circle cx="701.0" cy="292.0" r="6" fill="#57606a"/>
+  <circle cx="709.5" cy="271.5" r="6" fill="#57606a"/>
+  <text class="nom" x="664" y="380" text-anchor="middle">Avec le bouton rotatif</text>
+  <text class="detail" x="664" y="399" text-anchor="middle">il change la couleur</text>
+</svg>

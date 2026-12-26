@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux curseurs, un crayon</title>
+  <desc id="desc">En haut, la carte STeaMi, deux curseurs et le bouton carré sont reliés par un même câble. Le premier curseur déplace le crayon de gauche à droite, le second de haut en bas. En bas, quatre écrans ronds. Le curseur horizontal trace un trait couché. Le curseur vertical trace un trait debout. Les deux ensemble tracent une courbe. Le bouton carré efface le dessin, et le crayon reste à sa place.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="401" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Deux curseurs, un crayon</text>
+  <path class="cable" d="M214 100 H586"/>
+  <rect class="carte" x="159" y="58" width="110" height="92" rx="12"/><circle cx="214" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="214" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path d="M320 86 H356" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="336" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="338" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M338 150 V166"/>
+  <text class="detail" x="338" y="181" text-anchor="middle" style="fill:#1f2328">gauche et droite</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <path d="M444 86 H480" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="460" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="462" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">haut et bas</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <rect x="571" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="577" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">efface</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="112" cy="280" r="56" fill="#1f2328" stroke="#8c959f" stroke-width="2"/>
+  <g transform="translate(112 280)"><path d="M-34 -14 H22" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="-14" r="4.5" fill="#ffbf23"/></g>
+  <text class="nom" x="112" y="362" text-anchor="middle">Horizontal seul</text>
+  <text class="detail" x="112" y="381" text-anchor="middle">un trait couché</text>
+  <circle cx="304" cy="280" r="56" fill="#1f2328" stroke="#8c959f" stroke-width="2"/>
+  <g transform="translate(304 280)"><path d="M-34 -14 H22V24" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="24" r="4.5" fill="#ffbf23"/></g>
+  <text class="nom" x="304" y="362" text-anchor="middle">Vertical seul</text>
+  <text class="detail" x="304" y="381" text-anchor="middle">un trait debout</text>
+  <circle cx="496" cy="280" r="56" fill="#1f2328" stroke="#8c959f" stroke-width="2"/>
+  <g transform="translate(496 280)"><path d="M-34 -14 H22V24C6 44 -30 34 -30 14 C-30 -6 4 -4 6 16" fill="none" stroke="#ffbf23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="16" r="4.5" fill="#ffbf23"/></g>
+  <text class="nom" x="496" y="362" text-anchor="middle">Les deux ensemble</text>
+  <text class="detail" x="496" y="381" text-anchor="middle">une courbe</text>
+  <circle cx="688" cy="280" r="56" fill="#1f2328" stroke="#8c959f" stroke-width="2"/>
+  <g transform="translate(688 280)"><circle cx="6" cy="16" r="4.5" fill="#ffbf23"/></g>
+  <text class="nom" x="688" y="362" text-anchor="middle">Bouton carré</text>
+  <text class="detail" x="688" y="381" text-anchor="middle">le dessin est effacé</text>
+  <path class="fleche" d="M182 280 H234" marker-end="url(#fl)"/>
+  <path class="fleche" d="M374 280 H426" marker-end="url(#fl)"/>
+  <path class="fleche" d="M566 280 H618" marker-end="url(#fl)"/>
+</svg>

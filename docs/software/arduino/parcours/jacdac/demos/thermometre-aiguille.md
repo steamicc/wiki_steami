@@ -22,7 +22,28 @@ Un servomoteur sert d'aiguille : il tourne de 180 à 0 degrés quand la tempéra
 - [module Power](../power.md) avec son chargeur ;
 - du carton pour l'aiguille et le cadran.
 
-Dessiner un cadran en demi-cercle et le coller derrière le servomoteur, avec une graduation tous les 5 °C, soit tous les 30 degrés. Si l'aiguille tourne à l'envers, échanger les valeurs de `ANGLE_FROID` et `ANGLE_CHAUD`.
+## Montage
+
+:::warning Module Power obligatoire
+
+Le connecteur de la carte ne fournit pas assez de courant pour un servomoteur. Brancher le module Power sur la chaîne Jacdac, et son chargeur sur une prise, avant de lancer le croquis (voir [Alimentation](../index.md#alimentation)). Si le module Power manque, le message `J05` s'affiche dans le moniteur série.
+
+:::
+
+[![La carte, le capteur de température et d'humidité, le module Servo avec un servomoteur sur la sortie 1 et le module Power sont sur un même câble. Lancer sans aiguille, fixer l'aiguille sur la température de l'écran, puis réchauffer le capteur : l'aiguille va vers la droite du cadran, de 10 à 40 °C](/img/diagrams/jacdac-thermometre-aiguille.svg)](pathname:///img/diagrams/jacdac-thermometre-aiguille.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Brancher le servomoteur sur la **sortie 1** du module Servo, et le chargeur sur le module Power.
+3. Dessiner un cadran en demi-cercle : 10 °C à gauche, 40 °C à droite, et une graduation tous les 5 °C, soit tous les 30 degrés. Le coller derrière le servomoteur.
+4. Lancer le croquis **sans aiguille**. Le servomoteur tourne, puis s'arrête à l'angle qui correspond à la température.
+5. Fixer alors l'aiguille, sans forcer, pour qu'elle montre sur le cadran la température affichée à l'écran.
+
+## Essayer
+
+1. Comparer l'aiguille et l'écran : ils donnent la même température, mise à jour chaque seconde.
+2. Tenir le capteur dans la main. La température monte et l'aiguille avance vers 40 °C.
+3. Lâcher le capteur : l'aiguille revient lentement.
+4. Si l'aiguille tourne à l'envers, la retirer et échanger les valeurs de `ANGLE_FROID` et `ANGLE_CHAUD`. Relancer le croquis, puis fixer de nouveau l'aiguille sur la température de l'écran.
 
 ## Le croquis
 

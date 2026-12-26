@@ -29,6 +29,22 @@ Ne jamais regarder le soleil en face : c'est l'écran qu'il faut regarder.
 
 :::
 
+## Montage
+
+[![Le capteur solaire est branché sur la carte. Au départ, la jauge est verte et le record vaut la première mesure. Face à la lumière, le record monte. Plus loin, la jauge devient jaune et le record reste. De retour face à la lumière, elle redevient verte](/img/diagrams/jacdac-chasse-soleil.svg)](pathname:///img/diagrams/jacdac-chasse-soleil.svg)
+
+1. Brancher le capteur solaire sur le connecteur Jacdac de la carte.
+2. S'installer près d'une fenêtre, ou dans une pièce éclairée par une seule lampe.
+3. Poser la carte, écran visible, et tenir le module à la main.
+
+## Essayer
+
+1. Lancer le programme. L'écran affiche la lumière et « Record », avec la même valeur ou presque. La jauge est verte.
+2. Tourner lentement le module. Quand il reçoit plus de lumière, le record monte. Quand il en reçoit moins, le record reste et la jauge devient jaune.
+3. Finir le tour, puis revenir en arrière en regardant l'écran. S'arrêter quand la jauge redevient verte : le module est dans la meilleure direction.
+4. Cacher le module avec la main : la lumière baisse, la jauge devient jaune et le record ne change pas.
+5. Changer de place et appuyer sur le bouton A : le record est effacé et la chasse recommence.
+
 ## Le programme
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-chasse-soleil/main.py

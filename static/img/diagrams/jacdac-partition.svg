@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une note, une durée, une LED</title>
+  <desc id="desc">En haut, la carte STeaMi, deux curseurs, le bouton carré, le bouton rotatif et l'anneau de LED sont reliés par un même câble. Le premier curseur règle la note, le second la durée. En bas, trois étapes. Régler : l'écran affiche la note Sol, Noire, 2 notes sur 8. Ajouter avec le bouton carré : une troisième LED s'allume, à la couleur de la note. Jouer avec le bouton rotatif : la LED de la note jouée passe au blanc, l'une après l'autre.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="403" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Une note, une durée, une LED</text>
+  <path class="cable" d="M90 100 H710"/>
+  <rect class="carte" x="35" y="58" width="110" height="92" rx="12"/><circle cx="90" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="90" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="159" y="58" width="110" height="92" rx="8"/>
+  <path d="M196 86 H232" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="212" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="214" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M214 150 V166"/>
+  <text class="detail" x="214" y="181" text-anchor="middle" style="fill:#1f2328">la note</text>
+  <rect class="gris" x="283" y="58" width="110" height="92" rx="8"/>
+  <path d="M320 86 H356" fill="none" stroke="#8c959f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="336" y="75" width="9" height="22" rx="3" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="338" y="131" text-anchor="middle">curseur</text>
+  <path class="fil" d="M338 150 V166"/>
+  <text class="detail" x="338" y="181" text-anchor="middle" style="fill:#1f2328">la durée</text>
+  <rect class="gris" x="407" y="58" width="110" height="92" rx="8"/>
+  <rect x="447" y="71" width="30" height="30" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><rect x="453" y="77" width="18" height="18" rx="4" fill="#8c959f" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="462" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="462" y="139" text-anchor="middle">carré</text>
+  <path class="fil" d="M462 150 V166"/>
+  <text class="detail" x="462" y="181" text-anchor="middle" style="fill:#1f2328">ajoute</text>
+  <rect class="gris" x="531" y="58" width="110" height="92" rx="8"/>
+  <circle cx="586" cy="86" r="16" fill="#ffffff" stroke="#1f2328" stroke-width="2"/><path d="M586 82 V72" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="586" y="123" text-anchor="middle">bouton</text>
+  <text class="detail" x="586" y="139" text-anchor="middle">rotatif</text>
+  <path class="fil" d="M586 150 V166"/>
+  <text class="detail" x="586" y="181" text-anchor="middle" style="fill:#1f2328">joue</text>
+  <rect class="gris" x="655" y="58" width="110" height="92" rx="8"/>
+  <circle cx="710" cy="86" r="14" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+  <circle cx="710" cy="72" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="719.9" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="724" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="719.9" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="710" cy="100" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="700.1" cy="95.9" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="696" cy="86" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <circle cx="700.1" cy="76.1" r="3.8" fill="#ffbf23" stroke="#8c959f" stroke-width="1"/>
+  <text class="detail" x="710" y="123" text-anchor="middle">anneau</text>
+  <text class="detail" x="710" y="139" text-anchor="middle">de LED</text>
+  <line class="sep" x1="24" y1="200" x2="776" y2="200"/>
+  <circle cx="135" cy="275" r="50" fill="#1f2328"/>
+  <text x="135" y="271" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Sol</text>
+  <text x="135" y="292" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Noire</text>
+  <text x="135" y="309" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2/8 notes</text>
+  <text class="nom" x="135" y="349" text-anchor="middle">Régler</text>
+  <text class="detail" x="135" y="368" text-anchor="middle">avec les deux</text>
+  <text class="detail" x="135" y="384" text-anchor="middle">curseurs</text>
+  <circle cx="400" cy="275" r="38" fill="none" stroke="#1f2328" stroke-width="24"/>
+  <circle cx="400.0" cy="237.0" r="8" fill="#ff3b30"/>
+  <circle cx="426.9" cy="248.1" r="8" fill="#ffe600"/>
+  <circle cx="438.0" cy="275.0" r="8" fill="#00e5ff"/>
+  <circle cx="426.9" cy="301.9" r="8" fill="#57606a"/>
+  <circle cx="400.0" cy="313.0" r="8" fill="#57606a"/>
+  <circle cx="373.1" cy="301.9" r="8" fill="#57606a"/>
+  <circle cx="362.0" cy="275.0" r="8" fill="#57606a"/>
+  <circle cx="373.1" cy="248.1" r="8" fill="#57606a"/>
+  <text class="nom" x="400" y="349" text-anchor="middle">Ajouter</text>
+  <text class="detail" x="400" y="368" text-anchor="middle">une LED de plus,</text>
+  <text class="detail" x="400" y="384" text-anchor="middle">à la couleur de la note</text>
+  <circle cx="665" cy="275" r="38" fill="none" stroke="#1f2328" stroke-width="24"/>
+  <circle cx="665.0" cy="237.0" r="8" fill="#ff3b30"/>
+  <circle cx="691.9" cy="248.1" r="8" fill="#ffffff"/>
+  <circle cx="703.0" cy="275.0" r="8" fill="#00e5ff"/>
+  <circle cx="691.9" cy="301.9" r="8" fill="#57606a"/>
+  <circle cx="665.0" cy="313.0" r="8" fill="#57606a"/>
+  <circle cx="638.1" cy="301.9" r="8" fill="#57606a"/>
+  <circle cx="627.0" cy="275.0" r="8" fill="#57606a"/>
+  <circle cx="638.1" cy="248.1" r="8" fill="#57606a"/>
+  <text class="nom" x="665" y="349" text-anchor="middle">Jouer</text>
+  <text class="detail" x="665" y="368" text-anchor="middle">le blanc suit</text>
+  <text class="detail" x="665" y="384" text-anchor="middle">la note jouée</text>
+  <path class="fleche" d="M219 275 H315" marker-end="url(#fl)"/>
+  <text class="detail" x="267" y="263" text-anchor="middle">bouton carré</text>
+  <path class="fleche" d="M484 275 H580" marker-end="url(#fl)"/>
+  <text class="detail" x="532" y="263" text-anchor="middle">bouton rotatif</text>
+</svg>

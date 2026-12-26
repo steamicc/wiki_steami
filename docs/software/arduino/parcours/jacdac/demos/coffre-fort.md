@@ -20,6 +20,23 @@ Le coffre a un code secret de trois chiffres, tiré au hasard. Le bouton rotatif
 - [capteur d'aimant](../aimant.md) (Magnet Sensor) et un aimant ;
 - [anneau de LED](../anneau.md) (RGB Ring).
 
+## Montage
+
+[![La carte, le bouton rotatif, le capteur d'aimant et l'anneau de LED sont sur un même câble. Tourner jusqu'au clic, appuyer pour garder le chiffre, recommencer jusqu'au troisième, puis approcher l'aimant : le coffre s'ouvre. Une erreur ramène au premier chiffre](/img/diagrams/jacdac-coffre-fort.svg)](pathname:///img/diagrams/jacdac-coffre-fort.svg)
+
+1. Brancher les trois modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
+2. Poser l'aimant à part, loin du capteur : c'est la clé, elle ne sert qu'à la fin.
+3. Lancer le croquis. Si l'écran affiche « Brancher : » et le nom d'un module, vérifier le câble de ce module.
+
+## Jouer
+
+1. Au départ, l'écran affiche « Chiffre 1 » et trois tirets à la place du code. Se mettre au calme : le clic est très court.
+2. Tourner la molette lentement. Le chiffre de l'écran change tous les deux crans et une LED orange tourne sur l'anneau. Un petit clic signale le bon chiffre.
+3. S'arrêter sur ce chiffre et appuyer sur la molette. Un bip le confirme et il s'inscrit dans le code.
+4. Chercher de même les deux autres chiffres. Un chiffre peut revenir plusieurs fois.
+5. En cas d'erreur, l'anneau devient rouge, un son grave retentit et le code s'efface de l'écran. Le code secret, lui, reste le même : refaire les chiffres déjà trouvés.
+6. Quand l'écran affiche « Approcher la clé », passer l'aimant devant le capteur. L'écran affiche « OUVERT ! » et une mélodie joue. Appuyer sur la molette pour chercher un nouveau code.
+
 ## Le croquis
 
 ```cpp file=.external/arduino-steami-sample/examples/communication/jacdac-coffre-fort/jacdac-coffre-fort.ino

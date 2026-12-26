@@ -22,7 +22,24 @@ L'écran donne un visage à une plante en pot : content quand la terre est humid
 
 Seule la lame du capteur va dans la terre, jusqu'au trait « max » : garder les composants et la carte au sec.
 
-Chaque terre donne des valeurs différentes. Pour régler l'échelle, appuyer sur A quand la terre est sèche, puis arroser, attendre quelques minutes et appuyer sur B. Le pourcentage affiché va alors de 0 (terre sèche) à 100 (terre arrosée). Ce réglage est oublié quand la carte s'éteint ou que le programme redémarre.
+## Montage
+
+[![Le capteur d'humidité du sol est branché sur la carte, sa lame dans la terre du pot. Terre sèche : appuyer sur A, l'écran affiche 0 % et un visage triste. Terre arrosée, quelques minutes après : appuyer sur B, il affiche 100 % et un visage content. Plus tard, sous 30 %, un bip sonne et le visage est triste](/img/diagrams/jacdac-plante.svg)](pathname:///img/diagrams/jacdac-plante.svg)
+
+1. Brancher le capteur sur le connecteur Jacdac de la carte.
+2. Planter la lame dans la terre du pot. Choisir une plante qui a besoin d'eau : le réglage commence avec une terre sèche.
+3. Poser la carte à côté du pot, à un endroit que l'eau de l'arrosage n'atteint pas.
+
+## Essayer
+
+Chaque terre donne des valeurs différentes. Les deux boutons apprennent à la carte ce que veulent dire « sec » et « arrosé » dans ce pot.
+
+1. Lancer le croquis. L'écran affiche un visage et un pourcentage, qui n'est pas encore réglé pour cette terre.
+2. Quand la terre est sèche, appuyer sur le bouton A. L'écran affiche « 0 % » et « J'ai soif », avec un visage triste.
+3. Arroser, attendre quelques minutes, puis appuyer sur le bouton B. L'écran affiche « 100 % » et « Tout va bien », avec un visage content.
+4. Laisser la carte allumée et la terre sécher. Sous 30 %, un bip sonne et le visage redevient triste : il est temps d'arroser.
+
+Le réglage est oublié quand la carte s'éteint ou que le croquis redémarre : refaire alors les étapes 2 et 3.
 
 ## Le croquis
 
