@@ -24,6 +24,12 @@ Une petite éolienne de classe se comporte-t-elle ainsi ? Avant d'allumer le ven
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai, avec le module. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : un aimant qui signale chaque tour
@@ -109,6 +115,8 @@ La dernière colonne se remplit plus tard, avec le tableur. S'il reste du temps,
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : une éolienne calculée a remplacé la vraie. Ils montrent la démarche ; ceux de la classe seront différents, et sans doute moins réguliers.
+
+[Télécharger ces mesures (CSV)](/docs/exao/eolienne-tours-simulee.csv) : 47 lignes, une toutes les 5 secondes, avec des pauses entre les séries.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

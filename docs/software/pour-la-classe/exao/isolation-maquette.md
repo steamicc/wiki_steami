@@ -24,6 +24,12 @@ Une boîte à chaussures servira de maison, et une bouteille d'eau tiède de rad
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme a tourné sur une vraie carte, mais avec des modules imités par une seconde carte, et pas encore avec les vrais. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : comparer l'écart entre dedans et dehors
@@ -122,6 +128,8 @@ Une série ne demande presque personne : elle peut tourner pendant un autre trav
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : le vrai programme a tourné avec une boîte calculée. Ceux de la classe seront différents, et moins réguliers.
+
+[Télécharger les cinq séries (CSV)](/docs/exao/isolation-maquette-simulee.csv) : 905 lignes, une toutes les 10 secondes.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

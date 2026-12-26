@@ -24,6 +24,12 @@ Sur une table de classe, l'expérience se fait dans l'autre sens : la masse est 
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : suivre la masse sans la toucher
@@ -119,6 +125,8 @@ Garder la même masse. Comparer un départ à 3 cm et un départ à 5 cm, avec d
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés**, avec un ressort calculé de 10 N/m, supposé sans masse. Ils montrent la démarche ; ceux de la classe seront moins réguliers.
+
+[Télécharger ces séries (CSV)](/docs/exao/ressort-simulee.csv) : 1 578 lignes. Le temps repart de 0 à chaque série.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

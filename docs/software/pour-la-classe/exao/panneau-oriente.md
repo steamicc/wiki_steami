@@ -27,6 +27,12 @@ Le jeu en vaut-il la chandelle ? La classe peut comparer les deux sur une table,
 
 Vu le nombre de modules, un seul montage pour toute la classe convient très bien : un élève déplace la lampe, un autre donne le temps, un troisième lit l'écran.
 
+:::note Une fiche à essayer avant la classe
+
+Le programme a tourné sur une vraie carte, mais avec des modules imités par une seconde carte, et pas encore avec les vrais. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : comparer la gauche et la droite
@@ -128,6 +134,8 @@ La croix et le bouton B ne répondent qu'à l'arrêt : aucun risque de changer d
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : le vrai programme a tourné avec une lampe, des capteurs et un servo calculés. Ils montrent la démarche ; ceux de la classe seront moins réguliers.
+
+[Télécharger les quatre séries (CSV)](/docs/exao/panneau-oriente-simulee.csv) : 281 lignes, une toutes les 2 secondes.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

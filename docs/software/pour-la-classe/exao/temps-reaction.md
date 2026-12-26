@@ -24,6 +24,12 @@ Combien de temps dure ce petit retard ? Est-il plus court quand on entend le dan
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : chronométrer entre le signal et l'appui
@@ -102,6 +108,8 @@ La carte ne connaît pas le nom des élèves. Tenir une feuille de passage, avec
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : ils ont été tirés au hasard autour de valeurs plausibles. Le tirage a été choisi parce qu'il contient un piège fréquent. Il montre comment lire des mesures ; il ne dit pas qui, du son ou de la lumière, gagne dans la réalité.
+
+[Télécharger ces vingt essais (CSV)](/docs/exao/temps-reaction-simulee.csv), pour s'exercer au tableur.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

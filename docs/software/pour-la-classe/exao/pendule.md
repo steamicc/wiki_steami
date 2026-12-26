@@ -24,6 +24,12 @@ Mais qu'est-ce qui fixe ce rythme ? Avant de commencer, faire voter la classe : 
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai, avec le module. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : un chronomètre qui voit passer l'aimant
@@ -102,6 +108,8 @@ La carte ne connaît pas la longueur du fil. La noter à chaque essai, en face d
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : un pendule calculé a remplacé le vrai. Ils montrent la démarche ; ceux de la classe seront moins réguliers.
+
+[Télécharger ces huit essais (CSV)](/docs/exao/pendule-simulee.csv). Les longueurs sont, dans l'ordre, 1 m, 75 cm, 50 cm et 25 cm, avec deux essais chacune.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

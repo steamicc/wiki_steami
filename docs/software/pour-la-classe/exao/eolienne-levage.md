@@ -24,6 +24,12 @@ Avant de mesurer, faire parier la classe : combien en faudrait-il pour égaler l
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai, avec le module. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 L'éolienne peut être l'œuvre des élèves : la fiche [Construire une machine éolienne à 50 g](https://wiki.labaixbidouille.com/ressources/thedexterlab/machine-vent-poids) du Wiki@LAB propose plusieurs modèles, et le système qui enroule le fil.
@@ -122,6 +128,8 @@ Noter aussi les essais ratés : certains sont dans le fichier, sans rien qui les
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : une éolienne calculée a remplacé la vraie. Une autre éolienne donnera d'autres valeurs.
+
+[Télécharger ces essais (CSV)](/docs/exao/eolienne-levage-simulee.csv) : 555 lignes. Le temps repart de 0 à chaque essai.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

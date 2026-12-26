@@ -22,6 +22,12 @@ Avant de commencer, montrer le chariot sur la table, bien à plat. Chaque élèv
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : noter la distance, encore et encore
@@ -104,6 +110,8 @@ Surprise : ce chariot roule à 30 cm/s avant comme après l'arrêt, et pourtant 
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : un chariot calculé a remplacé le vrai, avec une petite dispersion des mesures. Ceux de la classe seront moins réguliers.
+
+[Télécharger ces séries (CSV)](/docs/exao/position-temps-simulee.csv) : 393 lignes. Le temps repart de 0 à chaque série.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 
@@ -201,6 +209,8 @@ La vitesse est-elle vraiment constante ? Couper le trajet en deux : la même for
 ## Un chariot qui accélère : le plan incliné
 
 [![Une planche inclinée avec la carte en haut. Le chariot descend, et ses positions à intervalles de temps égaux sont de plus en plus écartées. À droite, mesures simulées : la distance reste constante, puis augmente de plus en plus vite](/img/diagrams/exao-position-temps-pente.svg)](pathname:///img/diagrams/exao-position-temps-pente.svg)
+
+[Télécharger les mesures simulées du dessin (CSV)](/docs/exao/position-temps-pente-simulee.csv) : 131 lignes, une seule descente.
 
 1. Glisser la cale de 3 cm sous un bout de la planche. Fixer avec de l'adhésif la carte et les livres qui la tiennent **en haut**, l'écran vers le bas de la pente, et le chiffon en bas.
 2. Retenir le chariot par l'avant avec une règle, à une quinzaine de centimètres de la carte.

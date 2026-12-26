@@ -24,6 +24,12 @@ Un capteur, lui, ne s'habitue pas. Avant de l'installer, faire voter la classe :
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai, avec le module. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : un guetteur qui note la lumière toutes les 2 minutes
@@ -113,6 +119,8 @@ Un tableau à recopier pour les observations :
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : un ciel calculé, celui de Paris début février, a remplacé le vrai, sans tenir compte de la vitre. Ils montrent la démarche ; une vraie journée sera moins sage.
+
+[Télécharger cette journée simulée (CSV)](/docs/exao/ensoleillement-simulee.csv) : 718 lignes, une toutes les 2 minutes environ, à partir de 8 h 00.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

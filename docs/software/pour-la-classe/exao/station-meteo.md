@@ -26,6 +26,12 @@ Peut-on vraiment prévoir la pluie ainsi ? Faire parier la classe : si la pressi
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme a tourné sur une vraie carte, mais avec des modules imités par une seconde carte, et pas encore avec les vrais. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : peser l'air
@@ -121,6 +127,8 @@ Le fichier a de la place pour deux jours et demi au moins. Pour une semaine, dan
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : le vrai programme a tourné avec une météo calculée. Une vraie courbe sera moins régulière.
+
+[Télécharger ces trois jours (CSV)](/docs/exao/station-meteo-simulee.csv) : 361 lignes, une toutes les 10 minutes, à partir du lundi à 8 h.
 
 {/*
 EN ATTENTE : remplacer par la courbe et le CSV relevés
@@ -255,6 +263,8 @@ Voici trois lieux, eux aussi **simulés** : le pied d'un mur tourné vers le sud
 | Pied du mur nord |      26,9 °C       |      40 %       |                  1 h 50                  |
 
 Le mur sud convient à des plantes de plein soleil, qui supportent la chaleur et la sécheresse. Les deux autres lieux demandent des plantes d'ombre ou de mi-ombre. Et si le but est de **rafraîchir** la cour, c'est le mur sud qui en a le plus besoin. La carte ne mesure ni le sol ni l'arrosage : à la classe de compléter l'enquête.
+
+Les trois journées sont à télécharger, toutes avec un départ à minuit : [mur sud (CSV)](/docs/exao/station-meteo-mur-sud-simulee.csv), [sous les arbres (CSV)](/docs/exao/station-meteo-arbres-simulee.csv) et [mur nord (CSV)](/docs/exao/station-meteo-mur-nord-simulee.csv).
 
 ## Si ça ne marche pas
 

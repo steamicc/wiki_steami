@@ -25,6 +25,12 @@ Le linge sèche plus vite quand il y a du vent. Et la terre ? Faire parier la cl
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme n'a tourné que dans une simulation : il n'a pas encore été essayé sur une carte avec les vrais modules. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : une balance et une sonde
@@ -148,6 +154,8 @@ Un groupe peut faire l'essai sans ventilateur et un autre l'essai avec, la même
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : le vrai programme a tourné avec un pot de terre calculé. La réponse de la sonde est supposée, et une vraie courbe sera moins régulière.
+
+Les deux fichiers sont à télécharger : [sans ventilateur (CSV)](/docs/exao/assechement-sol-simulee.csv) et [avec ventilateur (CSV)](/docs/exao/assechement-sol-ventilateur-simulee.csv). Chacun contient 193 lignes, une toutes les 30 minutes.
 
 {/*
 EN ATTENTE : remplacer par la courbe et le CSV relevés

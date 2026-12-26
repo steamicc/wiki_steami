@@ -24,6 +24,12 @@ Alors, que ressent-on vraiment ? Avant de commencer, demander à la classe de pa
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : la carte ressent la poussée du sol
@@ -118,6 +124,8 @@ Avant de remplir la colonne « À la jambe », faire un nouveau pari. À la réc
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : un saut calculé a remplacé le vrai. Ils montrent la démarche ; ceux de la classe seront moins réguliers.
+
+[Télécharger ces quatre séries (CSV)](/docs/exao/acceleration-corps-simulee.csv) : la vérification sur la table, puis les trois sauts, de 100 lignes chacun.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

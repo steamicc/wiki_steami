@@ -30,6 +30,12 @@ Vu le matériel, un seul montage pour toute la classe convient très bien. Un é
 
 Le petit projet [Arrosage automatique](../../micropython/parcours/jacdac/demos/arrosage.md) construit déjà un appareil semblable. Cette fiche y ajoute un relevé dans un fichier, et l'étude des réglages : pourquoi deux seuils, et pourquoi attendre.
 
+:::note Une fiche à essayer avant la classe
+
+Le programme n'a tourné que dans une simulation : il n'a pas encore été essayé sur une carte avec les vrais modules. Les mesures données en exemple sont simulées. **Aucune pompe n'a encore été commandée par cette fiche.** L'adulte fait seul tout le montage avant la séance, à blanc puis avec de l'eau, en suivant les précautions ci-dessous.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : verser peu, attendre, recommencer
@@ -165,6 +171,8 @@ Les seuils réglés avec la croix reviennent à 15 et 40 % quand le programme re
 
 Les nombres de cette partie et de la suivante sont **simulés** : le vrai programme a tourné avec une terre et une pompe calculées. Ils montrent la démarche ; un vrai pot réagira autrement, plus vite ou plus lentement.
 
+[Télécharger cette séance (CSV)](/docs/exao/arrosage-simulee.csv) : 85 lignes, pour s'exercer au tableur sans pompe et sans eau.
+
 {/*
 EN ATTENTE : remplacer par la courbe et le CSV relevés
 */}
@@ -221,6 +229,8 @@ Le programme s'en protège déjà : il demande cinq mesures de suite sous le seu
 
 [![Deux relevés simulés de sept jours. Avec les seuils 15 et 40 %, trois arrosages de quatre ou cinq doses. Avec les seuils 15 et 16 %, sept arrosages d'une dose, et une terre qui reste entre 14 et 23 %](/img/diagrams/exao-arrosage-semaine.svg)](pathname:///img/diagrams/exao-arrosage-semaine.svg)
 
+Les deux semaines sont à télécharger : [seuils 15 et 40 % (CSV)](/docs/exao/arrosage-semaine-simulee.csv) et [seuils 15 et 16 % (CSV)](/docs/exao/arrosage-semaine-seuil-unique-simulee.csv).
+
 - **Avec deux seuils éloignés**, la terre est bien arrosée tous les trois jours, puis elle sèche.
 - **Avec deux seuils collés**, elle reçoit une petite gorgée chaque jour ou presque, et reste toujours assez sèche : 18 % en moyenne, contre 27 %.
 
@@ -231,6 +241,8 @@ Aucun des deux n'est faux : cela dépend de la plante. Un cactus et une fougère
 Le réglage s'appelle `ATTENTE_S`, en secondes. Il vaut 600, soit 10 minutes.
 
 [![Trois relevés simulés de 75 minutes. Avec 10 minutes d'attente, cinq doses et 44 % à la fin. Avec 3 minutes, six doses et 49 %. Avec 30 secondes, le programme s'arrête après trois doses, alors que l'humidité monte ensuite à 31 %](/img/diagrams/exao-arrosage-attente.svg)](pathname:///img/diagrams/exao-arrosage-attente.svg)
+
+À comparer avec [la séance de l'exemple (CSV)](/docs/exao/arrosage-simulee.csv) : [3 minutes d'attente (CSV)](/docs/exao/arrosage-attente-3-min-simulee.csv) et [30 secondes d'attente (CSV)](/docs/exao/arrosage-attente-30-s-simulee.csv).
 
 - **Avec 3 minutes**, la sixième dose part à 16 minutes, alors que l'eau des précédentes est encore en route. L'humidité finit à 49 % : le dépassement a doublé, de 4 à 9 points.
 - **Avec 30 secondes**, trois doses partent en moins de deux minutes, avant que la sonde ait vu une hausse nette. Le programme croit la réserve vide, s'arrête et demande « Vérifier l'eau ». L'eau était pourtant bien là : l'humidité monte ensuite à 31 %.

@@ -25,6 +25,12 @@ Avant de commencer, faire parier la classe : si l'on se place **deux fois plus l
 
 :::
 
+:::note Une fiche à essayer avant la classe
+
+Le programme n'a tourné que dans une simulation : il n'a pas encore été essayé sur une carte avec les vrais modules. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+
+:::
+
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
 ## L'idée : la même lumière, étalée sur plus de surface
@@ -124,6 +130,8 @@ Pas besoin d'atteindre la marque au millimètre, puisque la carte écrit la dist
 ## Un exemple, du début à la fin
 
 Les nombres de cette partie sont **simulés** : le vrai programme a tourné avec une lampe calculée, plate et large de 8 cm, dans une pièce qui renvoie un peu de lumière. Le module y est supposé parfait. Les mesures de la classe seront moins régulières.
+
+[Télécharger ces sept points (CSV)](/docs/exao/inverse-carre-simulee.csv), pour s'exercer au tableur.
 
 <!-- EN ATTENTE : remplacer par la courbe et le CSV relevés -->
 

@@ -131,6 +131,14 @@ Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
+:::note Des fiches à essayer avant la classe
+
+Les mesures données en exemple dans les fiches sont **simulées** : chaque page le dit, et propose les fichiers à télécharger. Elles servent à préparer la séance ou à s'exercer au tableur, pas à connaître le résultat d'une vraie expérience.
+
+Les programmes des activités avec la carte seule ou le kit A ont démarré sur une vraie carte, mais les expériences n'ont pas encore été faites en entier. Ceux du kit B n'ont tourné qu'avec des modules imités, et ceux du Climate Action Kit seulement en simulation. Le début de chaque fiche le précise.
+
+:::
+
 ## Par où commencer
 
 Pour une première séance, choisir **[Temps de réaction](./temps-reaction.md)**. La carte donne un signal, l'élève appuie le plus vite possible, et son temps s'affiche.
