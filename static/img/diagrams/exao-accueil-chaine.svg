@@ -45,8 +45,7 @@
   <text x="250.0" y="118.0" text-anchor="middle" font-size="9" font-weight="400" fill="#ffffff">Pendule</text>
   <text x="250.0" y="142.0" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">1.421</text>
   <text x="250.0" y="156.0" text-anchor="middle" font-size="9" font-weight="400" fill="#ffffff">s</text>
-  <rect class="gris" x="218.41" y="206.85000000000002" width="13.5" height="13.5" rx="4"/>
-  <circle cx="225.2" cy="213.6" r="2.43" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <path d="M221.9 203.9 h6.5 v6.5 h6.5 v6.5 h-6.5 v6.5 h-6.5 v-6.5 h-6.5 v-6.5 h6.5 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="277.5" cy="202.8" r="6.48" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
   <text x="277.5" y="205.7" text-anchor="middle" font-size="8.100000000000001" font-weight="700" fill="#1f2328">A</text>
   <circle cx="266.7" cy="216.3" r="6.48" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>

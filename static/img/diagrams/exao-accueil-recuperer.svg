@@ -52,8 +52,7 @@
   <circle cx="283.4" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
   <circle cx="298.9" cy="264.8" r="2.52" fill="#ffffff" stroke="none" stroke-width="1.5"/>
   <circle cx="268.0" cy="186.0" r="31.5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect class="gris" x="243.43" y="239.55" width="10.5" height="10.5" rx="4"/>
-  <circle cx="248.7" cy="244.8" r="1.89" fill="#57606a" stroke="none" stroke-width="1.5"/>
+  <path d="M246.2 237.2 h5.0 v5.0 h5.0 v5.0 h-5.0 v5.0 h-5.0 v-5.0 h-5.0 v-5.0 h5.0 Z" fill="#ffffff" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="289.4" cy="236.4" r="5.04" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
   <text x="289.4" y="238.7" text-anchor="middle" font-size="6.3" font-weight="700" fill="#1f2328">A</text>
   <circle cx="281.0" cy="246.9" r="5.04" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
