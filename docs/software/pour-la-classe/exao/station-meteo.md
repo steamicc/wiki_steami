@@ -313,7 +313,7 @@ Les trois journées sont à télécharger, toutes avec un départ à minuit : [m
 
 Un croquis Arduino fait la même expérience, avec les mêmes boutons et le même fichier de mesures. [Ce qui change avec Arduino](./index.md#arduino) est expliqué sur l'accueil.
 
-- Le relevé a été essayé sur une vraie carte, mais pas pendant plusieurs jours.
+- Le relevé a été essayé sur une vraie carte, mais ni pendant plusieurs jours, ni avec un anémomètre.
 - Pour écrire une ligne toutes les demi-heures, [modifier `PERIODE_S`](./index.md#arduino-reglages) dans le croquis.
 - Sur l'écran plus petit des V1a et V1b, « Capteur absent » devient « Sans capteur ».
 

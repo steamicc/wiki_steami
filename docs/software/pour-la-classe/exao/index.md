@@ -278,14 +278,14 @@ Deux autres façons de démarrer demandent le même geste :
 
 ## Avec Arduino {#arduino}
 
-Chaque activité existe aussi en Arduino. Le croquis se trouve en bas de sa page, sous le titre « Avec Arduino ». Pour la classe, le choix du langage ne change presque rien : les boutons, l'écran et le fichier de mesures sont les mêmes. Un relevé commencé dans un langage peut même se continuer dans l'autre. Seul le dernier chiffre d'une mesure diffère parfois, à cause de l'arrondi.
+Chaque activité existe aussi en Arduino. Le croquis se trouve en bas de sa page, sous le titre « Avec Arduino ». Pour la classe, le choix du langage ne change presque rien : les boutons, l'écran et le fichier de mesures sont les mêmes. Un relevé commencé dans un langage devrait pouvoir se continuer dans l'autre ; cela n'a pas encore été essayé sur une carte. Seul le dernier chiffre d'une mesure diffère parfois, à cause de l'arrondi.
 
 Pour essayer un croquis, déplier son bloc, cliquer sur **Essayer sur la carte**, puis sur **Lancer quand même**. L'arrosage fait exception : il commande une pompe, et [sa page](./arrosage.md#arduino) donne les précautions à prendre.
 
 Trois choses changent :
 
 - **Le croquis reste sur la carte.** Il redémarre avec elle, sans rien enregistrer de plus. C'est pratique pour les relevés longs, qui se lancent alors depuis leur page, sans passer par l'éditeur en ligne.
-- **Il remplace MicroPython** et les programmes enregistrés sur la carte : copier d'abord ceux à garder. Le fichier de mesures, lui, n'est pas effacé. Pour revenir en arrière, lancer une activité en MicroPython et accepter de réinstaller le logiciel.
+- **Il remplace MicroPython** et les programmes enregistrés sur la carte : copier d'abord ceux à garder. Le fichier de mesures, lui, reste en place ; mieux vaut tout de même le [copier](#recuperer-les-mesures) avant. Pour revenir en arrière, lancer une activité en MicroPython et accepter de réinstaller le logiciel.
 - **Rien d'autre à installer.** Le croquis contient déjà de quoi parler aux modules Jacdac.
 
 ### Changer un réglage {#arduino-reglages}
