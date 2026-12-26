@@ -8,13 +8,14 @@
   FAUX_NPM_AUDIT    code de sortie de `npm audit signatures` (0 par défaut)
 et note chaque appel (une ligne JSON) dans $FAUX_NPM_LOG.
 `npm install --save-exact <paquet>@X.Y.Z` réécrit package.json et package-lock.json
-dans le dossier courant, comme le ferait npm."""
+dans le dossier courant, comme le ferait npm. Pour docusaurus-steami, il pose aussi le
+service worker du paquet, au contenu $FAUX_NPM_ISOLATION."""
 
 import json
 import os
 import sys
 
-PAQUET = "@steamicc/board-connection"
+PAQUET = "@steamicc/" + os.environ["PAQUET"]
 
 
 def reecrire(chemin, modifier):
@@ -58,6 +59,11 @@ def main():
 
         reecrire("package.json", paquet)
         reecrire("package-lock.json", verrou)
+        if "FAUX_NPM_ISOLATION" in os.environ:
+            dossier = f"node_modules/{PAQUET}/src/service-worker"
+            os.makedirs(dossier)
+            with open(f"{dossier}/isolation.js", "w", encoding="utf-8") as f:
+                f.write(os.environ["FAUX_NPM_ISOLATION"])
         return
     if args[:2] == ["audit", "signatures"]:
         code = int(os.environ.get("FAUX_NPM_AUDIT", "0"))
