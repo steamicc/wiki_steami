@@ -170,7 +170,7 @@ L'humidité est recalculée avec ce réglage : elle en profite aussi.
 
 :::danger Rien d'électrique dans le lit
 
-La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison. Une seule exception, facultative : le [bracelet](#agitation), avec ses propres règles, dans un boîtier fermé et sans aucun câble.
+La carte, son chargeur et, s'il y en a une, sa batterie restent **hors du lit**, sur un support stable. Ne rien poser dessus et ne pas les couvrir : la carte chauffe un peu. Faire passer le câble là où personne ne marche la nuit. L'installation se fait avec un adulte de la maison. Le [bracelet](#agitation), facultatif, a ses propres règles, et ne se porte pas encore la nuit.
 
 :::
 
@@ -349,21 +349,21 @@ Qui sait, au matin, combien de fois il s'est retourné ? Une carte portée au po
 
 Cette partie est **facultative**. Elle demande une **seconde carte**, sans module, avec une batterie, un boîtier fermé et un bracelet. Elle touche de plus près à l'intimité que la première : refaire le point sur [les règles du début](#avant-tout), et obtenir une autorisation qui parle aussi de ce bracelet. Le programme n'envoie rien par radio : les nombres restent dans la carte jusqu'à ce que quelqu'un copie le fichier.
 
-:::info Pas encore essayé au poignet
+:::warning Ne pas encore porter la carte la nuit
 
-Le [boîtier à imprimer](https://github.com/steamicc/steami-3d-prints/issues/7) est en préparation. La chaleur du boîtier fermé, la durée de la batterie et le bon seuil restent à mesurer. En attendant, s'en tenir à [l'essai en classe](#bracelet-en-classe), carte tenue dans la main.
+Le [boîtier à imprimer](https://github.com/steamicc/steami-3d-prints/issues/7) est en préparation, et personne n'a encore dormi avec. Quatre points restent à [vérifier avant tout port](https://github.com/steamicc/steami-3d-prints/issues/27), surtout par un enfant : la chaleur du boîtier fermé pendant une nuit entière, posé et non porté ; la durée de la batterie ; sa protection contre l'écrasement ; l'ouverture du bracelet quand on tire dessus. Le bon seuil n'est pas connu non plus. En attendant, s'en tenir à [l'essai en classe](#bracelet-en-classe), carte tenue dans la main. La suite décrit la nuit prévue, une fois ces points vérifiés.
 
 :::
 
 [![Deux vues du bracelet. De dessus : la carte est couchée dans le sens du bras, dans un boîtier fermé, tenu par deux sangles. En bout : un cache sur l'écran, la carte, la batterie en dessous, et la sangle qui fait le tour du bras, avec son attache dessous. Aucun câble la nuit : la batterie se charge le jour, bracelet retiré](/img/diagrams/exao-chambre-nuit-agitation-montage.svg)](pathname:///img/diagrams/exao-chambre-nuit-agitation-montage.svg)
 
 {/*
-À COMPLÉTER : modèle 3D du boîtier-bracelet, photo du bracelet porté, chaleur du boîtier fermé sous une couverture, autonomie mesurée sur batterie. Retirer ensuite l'encadré « Pas encore essayé au poignet ».
+À COMPLÉTER : modèle 3D du boîtier-bracelet, photo du bracelet porté, chaleur du boîtier fermé sous une couverture, autonomie mesurée sur batterie. Retirer ensuite l'encadré « Ne pas encore porter la carte la nuit », quand steami-3d-prints#27 est levée.
 */}
 
 :::danger Une batterie au poignet
 
-- **Boîtier rigide et fermé obligatoire** : jamais de carte nue ni de batterie qui dépasse. Les boutons **A** et **B** restent accessibles.
+- **Boîtier rigide et fermé obligatoire** : jamais de carte nue ni de batterie qui dépasse. La batterie y est protégée de l'écrasement. Les boutons **A** et **B** restent accessibles, mais à l'abri d'un appui du dormeur.
 - **Un adulte vérifie** le boîtier, le bracelet et la batterie avant chaque nuit. Écarter une batterie gonflée, abîmée, mouillée ou chaude.
 - **Aucun câble la nuit.** Charger la batterie dans la journée, bracelet retiré, sous surveillance, puis débrancher.
 - Le bracelet doit **s'ouvrir si l'on tire dessus**, et ne pas serrer.
