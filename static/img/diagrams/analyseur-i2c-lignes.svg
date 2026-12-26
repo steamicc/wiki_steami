@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Deux lignes I²C pour tout le monde</title>
+  <desc id="desc">Les lignes SCL et SDA relient la carte et trois capteurs : BME280 0x76, VL53L1X 0x29, LIS2MDL 0x1E. Deux résistances relient les lignes au 3,3 V.</desc>
+  <defs>
+    <style>
+      .sch-fond { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc { stroke-width: 1.5; }
+      .sch-mcu  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mem  { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-tmp  { fill: #fff3cd; stroke: #916700; }
+      .sch-ext  { fill: #f6f8fa; stroke: #57606a; }
+      .sch-titre  { font-size: 17px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 14px; fill: #57606a; }
+      .sch-milieu { text-anchor: middle; }
+      .sch-fil { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .sch-horloge { stroke: #916700; }
+      .sch-donnees { stroke: #00796b; }
+      .sch-retour { stroke: #303f9f; }
+      .sch-trait { fill: none; stroke: #57606a; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="439" height="299" rx="12"/>
+  <text class="sch-titre" x="20" y="32">Deux lignes pour tout le monde</text>
+  <path class="sch-trait" d="M54 62 H100"/>
+  <path class="sch-trait" d="M62 62 V128"/>
+  <rect class="sch-bloc sch-ext" x="56" y="74" width="12" height="30" rx="2"/>
+  <circle cx="62" cy="128" r="4" fill="#916700"/>
+  <path class="sch-trait" d="M78 62 V158"/>
+  <rect class="sch-bloc sch-ext" x="72" y="74" width="12" height="30" rx="2"/>
+  <circle cx="78" cy="158" r="4" fill="#00796b"/>
+  <text class="sch-detail" x="110" y="67">3,3 V</text>
+  <text class="sch-detail" x="110" y="94">Au repos, deux résistances</text>
+  <text class="sch-detail" x="110" y="112">tiennent les lignes à 1.</text>
+  <path class="sch-fil sch-horloge" d="M48 128 H424"/>
+  <path class="sch-fil sch-donnees" d="M48 158 H424"/>
+  <text class="sch-nom" x="12" y="133">SCL</text>
+  <text class="sch-nom" x="12" y="163">SDA</text>
+  <path class="sch-fil sch-horloge" d="M48 128 V200"/>
+  <path class="sch-fil sch-donnees" d="M94 158 V200"/>
+  <circle cx="48" cy="128" r="4" fill="#916700"/>
+  <circle cx="94" cy="158" r="4" fill="#00796b"/>
+  <rect class="sch-bloc sch-mcu" x="20" y="200" width="94" height="76" rx="6"/>
+  <text class="sch-nom sch-milieu" x="67" y="224">Carte</text>
+  <text class="sch-detail sch-milieu" x="67" y="244">appelle</text>
+  <path class="sch-fil sch-horloge" d="M154 128 V200"/>
+  <path class="sch-fil sch-donnees" d="M184 158 V200"/>
+  <circle cx="154" cy="128" r="4" fill="#916700"/>
+  <circle cx="184" cy="158" r="4" fill="#00796b"/>
+  <rect class="sch-bloc sch-mem" x="122" y="200" width="94" height="76" rx="6"/>
+  <text class="sch-nom sch-milieu" x="169" y="224">BME280</text>
+  <text class="sch-detail sch-milieu" x="169" y="244">0x76</text>
+  <text class="sch-detail sch-milieu" x="169" y="264">température</text>
+  <path class="sch-fil sch-horloge" d="M256 128 V200"/>
+  <path class="sch-fil sch-donnees" d="M286 158 V200"/>
+  <circle cx="256" cy="128" r="4" fill="#916700"/>
+  <circle cx="286" cy="158" r="4" fill="#00796b"/>
+  <rect class="sch-bloc sch-mem" x="224" y="200" width="94" height="76" rx="6"/>
+  <text class="sch-nom sch-milieu" x="271" y="224">VL53L1X</text>
+  <text class="sch-detail sch-milieu" x="271" y="244">0x29</text>
+  <text class="sch-detail sch-milieu" x="271" y="264">distance</text>
+  <path class="sch-fil sch-horloge" d="M358 128 V200"/>
+  <path class="sch-fil sch-donnees" d="M388 158 V200"/>
+  <circle cx="358" cy="128" r="4" fill="#916700"/>
+  <circle cx="388" cy="158" r="4" fill="#00796b"/>
+  <rect class="sch-bloc sch-mem" x="326" y="200" width="94" height="76" rx="6"/>
+  <text class="sch-nom sch-milieu" x="373" y="224">LIS2MDL</text>
+  <text class="sch-detail sch-milieu" x="373" y="244">0x1E</text>
+  <text class="sch-detail sch-milieu" x="373" y="264">boussole</text>
+</svg>

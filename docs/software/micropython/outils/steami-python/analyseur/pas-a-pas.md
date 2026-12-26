@@ -1,13 +1,13 @@
 ---
 title: Suivre un programme pas à pas
 sidebar_label: Pas à pas
-sidebar_position: 5
+sidebar_position: 6
 description: 'Exécuter un programme MicroPython ligne par ligne dans le simulateur de STeaMi Python, et voir ses variables et ses échanges I²C à chaque étape.'
 ---
 
 # Suivre un programme pas à pas
 
-Un programme va trop vite pour être suivi des yeux. Le bouton **Pas à pas** l'arrête avant chaque ligne et montre la valeur de ses variables. Il marche dans le simulateur seulement.
+Que contient `total` au milieu de la boucle ? Une fois le programme lancé, impossible à dire : il est déjà fini. Le bouton **Pas à pas** passe le film au ralenti. Il arrête le programme avant chaque ligne et montre la valeur de ses variables. Il marche dans le simulateur seulement.
 
 ## Suivre une boucle
 
@@ -30,9 +30,9 @@ print("moyenne:", total / 3)
 1. Ouvrir le programme dans STeaMi Python et vérifier que **Simulateur** est choisi.
 2. Ouvrir l'onglet **Analyseur logique**, sous-onglet **I²C**, puis cliquer sur **Pas à pas**. Le programme s'arrête avant la ligne 1 : « Prochaine ligne : 1 ».
 3. Cliquer sur **Étape suivante** jusqu'à « Prochaine ligne : 8 ». La ligne qui va s'exécuter est surlignée dans le code.
-4. Cliquer encore une fois : la ligne 8 s'exécute. À gauche, **v** vaut maintenant **21.5 (changée)**. À droite s'affichent les **Échanges de la ligne 8** : ce que la carte et le capteur de température se sont dit pendant cette ligne, par le bus I²C (voir [Lire un échange](./index.md#lire-un-échange)).
+4. Cliquer encore une fois : la ligne 8 s'exécute. À gauche, **v** vaut maintenant **21.5 (changée)**. À droite s'affichent les **Échanges de la ligne 8** : ce que la carte et le capteur de température se sont dit pendant cette ligne, par le bus I²C (voir [Le bus I²C](./i2c.md)).
 5. Avant une autre lecture, faire glisser le curseur **Température** : la valeur suivante de **v** change.
-6. Continuer jusqu'à « Fin du programme ». La moyenne est dans la console.
+6. Continuer jusqu'à « Fin du programme », en surveillant **total** grossir à chaque tour. La moyenne est dans la console.
 
 [![Le pas à pas arrêté avant la ligne 9, surlignée dans le code : les boutons Étape suivante, Continuer et Arrêter, les variables t, total, n et v, avec v = 21.5 (changée), et les 7 échanges de la ligne 8](/img/software/steami-python/analyseur-pas-a-pas.webp)](pathname:///img/software/steami-python/analyseur-pas-a-pas.webp)
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" width="440" height="236"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La lettre B sur la ligne TX</title>
+  <desc id="desc">Ligne au repos à 1, bit de départ à 0, bits 0 à 7 : 0 1 0 0 0 0 1 0, bit d'arrêt à 1, repos à 1.</desc>
+  <defs>
+    <style>
+      .sch-fond { fill: #ffffff; stroke: #d0d7de; }
+      .sch-bloc { stroke-width: 1.5; }
+      .sch-mcu  { fill: #e0f2f1; stroke: #00796b; }
+      .sch-mem  { fill: #e8eaf6; stroke: #303f9f; }
+      .sch-tmp  { fill: #fff3cd; stroke: #916700; }
+      .sch-ext  { fill: #f6f8fa; stroke: #57606a; }
+      .sch-titre  { font-size: 17px; font-weight: 700; fill: #1f2328; }
+      .sch-nom    { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .sch-detail { font-size: 14px; fill: #57606a; }
+      .sch-milieu { text-anchor: middle; }
+      .sch-fil { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .sch-horloge { stroke: #916700; }
+      .sch-donnees { stroke: #00796b; }
+      .sch-retour { stroke: #303f9f; }
+      .sch-trait { fill: none; stroke: #57606a; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="sch-fond" x="0.5" y="0.5" width="439" height="235" rx="12"/>
+  <text class="sch-titre" x="20" y="32">La lettre B sur la ligne TX</text>
+  <rect class="sch-bloc sch-mem" x="50" y="72" width="34" height="74" rx="0"/>
+  <rect class="sch-bloc sch-mcu" x="84" y="72" width="272" height="74" rx="0"/>
+  <rect class="sch-bloc sch-mem" x="356" y="72" width="34" height="74" rx="0"/>
+  <path class="sch-fil sch-donnees" d="M16 84 H50 V134 H84 H118 V84 H152 V134 H186 H220 H254 H288 V84 H322 V134 H356 V84 H390 H424"/>
+  <text class="sch-nom sch-milieu" x="67.0" y="114">0</text>
+  <text class="sch-nom sch-milieu" x="101.0" y="114">0</text>
+  <text class="sch-detail sch-milieu" x="101.0" y="165">0</text>
+  <text class="sch-nom sch-milieu" x="135.0" y="114">1</text>
+  <text class="sch-detail sch-milieu" x="135.0" y="165">1</text>
+  <text class="sch-nom sch-milieu" x="169.0" y="114">0</text>
+  <text class="sch-detail sch-milieu" x="169.0" y="165">2</text>
+  <text class="sch-nom sch-milieu" x="203.0" y="114">0</text>
+  <text class="sch-detail sch-milieu" x="203.0" y="165">3</text>
+  <text class="sch-nom sch-milieu" x="237.0" y="114">0</text>
+  <text class="sch-detail sch-milieu" x="237.0" y="165">4</text>
+  <text class="sch-nom sch-milieu" x="271.0" y="114">0</text>
+  <text class="sch-detail sch-milieu" x="271.0" y="165">5</text>
+  <text class="sch-nom sch-milieu" x="305.0" y="114">1</text>
+  <text class="sch-detail sch-milieu" x="305.0" y="165">6</text>
+  <text class="sch-nom sch-milieu" x="339.0" y="114">0</text>
+  <text class="sch-detail sch-milieu" x="339.0" y="165">7</text>
+  <text class="sch-nom sch-milieu" x="373.0" y="114">1</text>
+  <text class="sch-detail sch-milieu" x="67.0" y="62">départ</text>
+  <text class="sch-detail sch-milieu" x="373.0" y="62">arrêt</text>
+  <text class="sch-detail sch-milieu" x="70.4" y="165">bit n°</text>
+  <path class="sch-trait" d="M84 176 V184 H356 V176"/>
+  <text class="sch-nom sch-milieu" x="220" y="204">8 bits : 0x42, la lettre B</text>
+  <text class="sch-detail sch-milieu" x="220" y="223">Le bit 0 passe en premier.</text>
+</svg>

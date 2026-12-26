@@ -1,7 +1,7 @@
 ---
 title: Observer les broches
 sidebar_label: Les broches
-sidebar_position: 4
+sidebar_position: 5
 description: "Observer l'état des broches de la carte STeaMi au fil du temps avec le sous-onglet Réglage libre de l'analyseur logique de STeaMi Python."
 ---
 
@@ -11,11 +11,13 @@ import TOCInline from '@theme/TOCInline';
 
 # Observer les broches
 
-Le sous-onglet **Réglage libre** de l'[analyseur logique](./index.md) montre si des broches de la carte valent 0 ou 1 au fil du temps. Il sert à voir ce qui va trop vite pour `print()` : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes. Pour les échanges de la carte avec ses capteurs, les autres sous-onglets sont plus simples : ils donnent directement les octets.
+Un doigt appuie une fois sur un bouton. Le contact, lui, s'est-il fermé une seule fois ? L'œil ne peut pas le dire, `print()` non plus : tout va trop vite.
+
+Le sous-onglet **Réglage libre** de l'[analyseur logique](./index.md) filme des broches de la carte et montre, instant par instant, si elles valent 0 ou 1 : un appui sur un bouton, une commande de servomoteur, un échange entre deux cartes. Pour les échanges de la carte avec ses capteurs, les autres sous-onglets sont plus simples : ils donnent directement les octets.
 
 Sans carte, il observe les boutons A et B du [simulateur](../simulateur/observer.md#voir-le-signal-dun-bouton) : de quoi apprendre à lire et à mesurer un signal. Les autres broches demandent la vraie carte.
 
-Il lit des niveaux logiques, pas des tensions : il dit 0 ou 1, jamais 1,7 V.
+Il lit des niveaux logiques, pas des tensions. Ce n'est pas un voltmètre : il dit 0 ou 1, jamais 1,7 V.
 
 Sur cette page :
 
@@ -39,14 +41,14 @@ Cette capture se fait sur la vraie carte. Aucun montage n'est nécessaire : la b
 
 [![Le sous-onglet Réglage libre avant la première capture : P5 cochée, fréquence 10 kHz, durée 1 s, déclenchement P5 passe à 0, et le bouton Capturer](/img/software/steami-python/analyseur-reglages.webp)](pathname:///img/software/steami-python/analyseur-reglages.webp)
 
-Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1, quand les contacts d'un bouton se touchent plusieurs fois avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun.
+Le tracé descend à 0 au moment de l'appui et remonte quand le bouton est relâché. En agrandissant le début avec la loupe **+**, chercher d'éventuels **rebonds** : plusieurs passages rapides entre 0 et 1. Comme une balle qui tombe, les contacts d'un bouton peuvent se toucher plusieurs fois avant de se stabiliser. Beaucoup d'appuis n'en montrent aucun : recommencer, la chasse demande un peu de patience.
 
 ## Les réglages
 
 Après une capture, les réglages se replient derrière un bouton qui les résume, à côté de **Capturer** : cliquer dessus pour les changer.
 
 - **Broches à observer** : jusqu'à quatre parmi P1, P3, P4, P5, P7, P8, P10 et P11, sur le [connecteur de la carte](../../../../../hardware/main-components/connectors/edge-connector.md). P5 et P11 sont aussi les boutons A et B.
-- **Fréquence** : le nombre de lectures par seconde. La prendre au moins dix fois plus grande que celle du signal : 100 kHz pour un signal de 10 kHz au plus.
+- **Fréquence** : le nombre de lectures par seconde, comme le nombre d'images par seconde d'un film. Trop basse, elle manque ce qui se passe entre deux lectures. La prendre au moins dix fois plus grande que celle du signal : 100 kHz pour un signal de 10 kHz au plus.
 - **Durée** : les choix dépendent de la fréquence, car la mémoire de la carte limite le nombre de lectures.
 - **Déclenchement** : **Tout de suite**, ou au moment où une broche observée passe à 0 ou à 1. Dans ce cas, la capture attend au plus 10 secondes, et l'instant 0 du tracé est celui du changement.
 

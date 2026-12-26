@@ -1,17 +1,15 @@
 ---
 title: Observer le bus SPI
 sidebar_label: Le bus SPI
-sidebar_position: 3
-description: "Voir un échange SPI de la carte STeaMi dans l'analyseur logique de STeaMi Python : chaque octet envoyé en ramène un, avec et sans fil entre P14 et P15."
+sidebar_position: 4
+description: "Voir un échange SPI de la carte STeaMi dans l'analyseur logique de STeaMi Python, et comprendre pourquoi chaque octet envoyé en ramène toujours un."
 ---
 
 <!-- cspell:ignore baudrate readinto envoi recu -->
 
 # Observer le bus SPI
 
-Le **SPI** sert à échanger vite avec un module, comme un écran. Il a quatre lignes : **CS** choisit le module, **SCK** donne le rythme, **MOSI** va de la carte vers le module, et **MISO** revient du module vers la carte. À chaque coup d'horloge, un bit part et un autre arrive.
-
-Huit bits forment un octet, un nombre que l'éditeur écrit en **hexadécimal**, comme 0x53 : voir [Les bits et les octets](./index.md#les-bits-et-les-octets).
+L'écran de la V1c a 240 × 240 points, soit 57 600 points à colorier pour une seule image. Pour un tel débit, la carte utilise un autre bus que pour ses capteurs : le **SPI**. Il va vite, et il a une étrange manie : impossible d'envoyer un octet sans en recevoir un.
 
 ## Recevoir ce qu'on envoie
 
@@ -42,12 +40,26 @@ print(recu)
 
 [![Le sous-onglet SPI, avec Fil entre P14 et P15 coché : l'échange de 6 octets, les octets envoyés au-dessus des octets reçus, identiques, le schéma des lignes CS, SCK, MOSI et MISO, puis les bits de l'octet 0x53 envoyé et reçu](/img/software/steami-python/analyseur-spi.webp)](pathname:///img/software/steami-python/analyseur-spi.webp)
 
-## Lire un échange
-
 - **La phrase** dit ce qui part et ce qui revient : « La carte envoie 6 octets : le texte « STeaMi ». En même temps, elle en reçoit 6 : les mêmes. »
-- **Les cases** vont par deux : **Envoyé** en haut, **Reçu** en bas.
-- **Les bits** sont dans l'ordre de passage. Ils sont numérotés de 7 à 0 : le bit 7 part en premier.
-- **Le signal** montre CS à 0 pendant l'échange : le module est sélectionné. MOSI et MISO ont ici le même dessin, à cause du fil. Ce signal est **dessiné** à partir des octets : ce n'est pas une mesure.
+- **Les cases** vont par deux : **Envoyé** en haut, **Reçu** en bas, en hexadécimal (voir [Les bits et les octets](./index.md#les-bits-et-les-octets)).
+- **Les bits** sont dans l'ordre de passage : le bit 7 part en premier, à l'inverse de la [voie série](./serie.md).
+- **Le signal** montre CS à 0 pendant l'échange. MOSI et MISO ont ici le même dessin, à cause du fil. Ce signal est **dessiné** à partir des octets : ce n'est pas une mesure.
+
+## Un anneau de seize bits
+
+[![Huit cases dans la carte et huit cases dans le module, reliées en anneau : les bits sortent de la carte par MOSI, entrent dans le module, et ceux du module reviennent par MISO ; à chaque coup d'horloge, chaque bit avance d'une case](/img/diagrams/analyseur-spi-anneau.svg)](pathname:///img/diagrams/analyseur-spi-anneau.svg)
+
+La carte et le module ont chacun huit cases, une par bit. Deux fils les relient en anneau : **MOSI** va de la carte vers le module, **MISO** revient du module vers la carte. La carte donne le rythme sur **SCK**. À chaque coup, tout l'anneau avance d'une case : un bit sort de chaque côté, un autre y entre. Après huit coups, les deux octets ont changé de place.
+
+D'où l'étrange manie : envoyer et recevoir sont un seul et même geste.
+
+L'image a une limite. Le module ne peut pas répondre à un octet qu'il est encore en train de recevoir. L'octet qui revient était donc prêt avant. En général, la carte envoie sa demande, puis des octets sans importance, juste pour faire tourner l'anneau et ramener la réponse.
+
+## Un fil pour choisir, aucun pour dire merci
+
+Pas d'adresse ici. Chaque module a son propre fil de sélection, **CS**, au repos à 1. La carte le met à 0 pour dire « c'est à ce module », et le remet à 1 pour finir. Le prix à payer : un fil de plus par module, là où l'I²C se contente de deux fils pour tous.
+
+Pas d'accusé de réception non plus. Si aucun module n'est branché, la carte envoie ses octets, reçoit quelque chose, et ne remarque rien. Le programme doit vérifier lui-même, par exemple en demandant au module un nombre connu d'avance.
 
 <details>
 <summary>Question : sans le fil, combien d'octets la carte reçoit-elle ?</summary>
@@ -55,6 +67,34 @@ print(recu)
 Décocher **Fil entre P14 et P15**, puis cliquer de nouveau sur **Essayer et observer la ligne 10**. La carte reçoit encore 6 octets, tous à **0x00**.
 
 En SPI, chaque octet envoyé en ramène toujours un, même si personne ne répond. Recevoir des octets ne prouve donc pas qu'un module est branché : il faut regarder leur valeur.
+
+</details>
+
+## Pourquoi c'est rapide
+
+Rien ne se perd : ni adresse, ni accusé de réception, ni bit de départ. Un coup d'horloge, un bit dans chaque sens. En I²C, il faut aussi laisser à la résistance le temps de ramener la ligne à 1.
+
+Avec `baudrate=1_000_000`, l'horloge bat un million de fois par seconde : un coup dure 1 µs. « STeaMi » fait 6 × 8 = 48 bits, donc **48 µs**. Sur une carte V1c, l'éditeur a mesuré **47,50 µs**. Où est passée la demi-microseconde ? L'échange est mesuré du premier front de SCK au dernier. Or, pendant la seconde moitié du dernier coup, SCK est déjà revenue au repos.
+
+La lettre B de la voie série prenait près de 87 µs. Ici, six lettres passent en 48 µs.
+
+## Pour aller voir
+
+**1. Oublier de choisir.** Remettre le fil, ajouter `#` devant `cs.off()`, et observer encore la ligne 10. La carte recevra-t-elle ses octets ?
+
+<details>
+<summary>Réponse</summary>
+
+Oui, car un simple fil ne regarde pas CS. Mais l'éditeur prévient : « P16 n'est pas à 0 : un module dont la sélection est sur P16 n'écoute pas. » Un vrai module serait resté muet.
+
+</details>
+
+**2. Seulement lire.** Retirer le `#`, puis remplacer la ligne 10 par `recu = spi.read(6)`. Que va envoyer la carte ?
+
+<details>
+<summary>Réponse</summary>
+
+Six octets à **0x00**. Pour recevoir, il faut faire tourner l'anneau, donc envoyer quelque chose. Et comme le fil ramène ce qui part, la carte lit six zéros.
 
 </details>
 
@@ -74,3 +114,4 @@ Deux limites :
 ## Voir aussi
 
 - [Bus SPI](../../../explorer/broches/spi.md) : le bus de l'écran et celui des broches P13 à P16.
+- [Le bus I²C](./i2c.md) : deux fils, des adresses et des accusés de réception.

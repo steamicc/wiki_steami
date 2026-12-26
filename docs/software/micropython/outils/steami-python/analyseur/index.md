@@ -1,7 +1,7 @@
 ---
 title: L'analyseur logique
 sidebar_position: 8
-description: "Voir ce que la carte STeaMi et un capteur se disent pendant une ligne du programme, avec l'analyseur logique de STeaMi Python : un premier échange I²C, dans le simulateur puis sur la carte."
+description: "Voir ce que la carte STeaMi et ses capteurs se disent pendant une ligne du programme : une première observation, puis les bus I²C, série, Jacdac et SPI comparés, avec l'analyseur logique de STeaMi Python."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -10,25 +10,15 @@ import TOCInline from '@theme/TOCInline';
 
 # L'analyseur logique
 
-Un programme écrit `t.read()`, et une température arrive. Entre les deux, la carte a parlé avec un capteur. L'onglet **Analyseur logique**, sous le code, montre cette conversation, de la phrase jusqu'aux bits.
+Un programme écrit `t.read()`, et 21,5 °C arrive. D'où vient ce nombre ? Pas du microcontrôleur, qui exécute le programme : la température est mesurée par une autre puce, posée ailleurs sur la carte. Il a donc fallu la lui demander, et elle a répondu.
 
-Aucune carte n'est nécessaire pour commencer : le simulateur suffit.
+La réponse passe en moins d'une milliseconde, sur deux fils de cuivre. Elle est invisible, et une nouvelle part à chaque lecture. L'onglet **Analyseur logique**, sous le code, permet de suivre la conversation, de la phrase jusqu'aux bits. Aucune carte n'est nécessaire pour commencer : le simulateur suffit.
 
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
 
-## Les bits et les octets
-
-L'analyseur montre des nombres. Quelques mots suffisent pour les lire :
-
-- un **bit** vaut 0 ou 1 ;
-- huit bits forment un **octet**, un nombre de 0 à 255 (voir [Compter en binaire](../../../apprendre/bases/binaire.md)). Ses bits sont numérotés de 0 à 7 : le bit 0 compte pour 1, le bit 7 pour 128 ;
-- l'éditeur écrit les octets en **hexadécimal**, une écriture plus courte qui commence par **0x** : 0x76 est le nombre 118.
-
 ## Première observation : lire une température
-
-La carte parle à ses capteurs par un **bus I²C** : deux fils partagés par tous. **SCL** porte l'horloge, qui donne le rythme. **SDA** porte les données. Chaque appareil a une **adresse**, et ne répond que si la carte l'appelle.
 
 ```python run
 from steami import Temperature
@@ -51,13 +41,19 @@ Le panneau est petit : tirer son bord vers le haut, ou cliquer sur **Agrandir le
 
 [![Le sous-onglet I²C après l'observation de la ligne 6 : la valeur v = 21.5, la liste des échanges, et l'échange de 8 octets avec le BME280, montré par une phrase, des cases, le schéma des lignes SCL et SDA, puis les bits de l'octet d'adresse 0xEC](/img/software/steami-python/analyseur-i2c.webp)](pathname:///img/software/steami-python/analyseur-i2c.webp)
 
-Au-dessus de la liste, l'éditeur donne la valeur obtenue : « Après la ligne 6 (1er passage) : v = 21.5 ».
+Au-dessus de la liste, l'éditeur donne la valeur obtenue : « Après la ligne 6 (1er passage) : v = 21.5 ». Le signe ◆ marque les échanges qui ont eu lieu **pendant** la ligne observée. Il y en a plusieurs : pour une seule température, la carte vérifie des réglages, lance une mesure et attend qu'elle soit finie. Les échanges sans ◆ datent d'un autre moment, ici la préparation de la carte et du capteur.
 
-Le signe ◆ marque les échanges qui ont eu lieu **pendant** la ligne observée. Les autres ont eu lieu à un autre moment du programme : ici, la préparation de la carte et du capteur. Le **pont DAPLink**, en haut de la liste, n'est pas un capteur : c'est une autre puce de la carte, où le programme lit la configuration de la carte.
+## Les bits et les octets
+
+Sur un fil, une puce ne sait faire que deux choses : mettre la ligne en haut (1) ou en bas (0). Températures, textes et images passent tous par là. Trois mots suffisent pour lire l'analyseur :
+
+- un **bit** vaut 0 ou 1 ;
+- huit bits forment un **octet**, un nombre de 0 à 255 (voir [Compter en binaire](../../../apprendre/bases/binaire.md)). Ses bits sont numérotés de 0 à 7 : le bit 0 compte pour 1, le bit 7 pour 128 ;
+- l'éditeur écrit les octets en **hexadécimal**, une écriture plus courte qui commence par **0x** : 0x76 est le nombre 118. Deux signes suffisent alors pour n'importe quel octet, de 0x00 à 0xFF.
 
 ## Lire un échange
 
-Le même échange se lit à quatre niveaux :
+Le même échange se lit à quatre niveaux, du plus lisible au plus proche du fil :
 
 | Niveau     | Ce qui s'affiche                                         | Ce qu'il apprend                                                  |
 | ---------- | -------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -66,16 +62,7 @@ Le même échange se lit à quatre niveaux :
 | les bits   | les huit 0 ou 1 de la case choisie                       | comment un nombre s'écrit sur un fil                              |
 | le signal  | les lignes SCL et SDA                                    | à quel moment chaque bit se lit : quand SCL est à 1               |
 
-**0x76** est l'adresse du capteur BME280, qui mesure la température, la pression et l'humidité. **0xF7** est le numéro de la première case de sa mémoire que la carte veut lire, un **registre**.
-
-<details>
-<summary>Question : pourquoi l'adresse 0x76 apparaît-elle deux fois ?</summary>
-
-La carte fait deux choses. Elle écrit d'abord au capteur (**É**) le numéro du registre qui l'intéresse. Puis elle lit (**L**) ce que contient le capteur à partir de là. À chaque changement de sens, elle recommence par **D** et par l'adresse.
-
-La lettre fait partie de l'octet envoyé : l'adresse 0x76 part comme 0xEC pour écrire, et comme 0xED pour lire.
-
-</details>
+Ce que veulent dire **0x76** et les autres cases est raconté dans [Le bus I²C](./i2c.md).
 
 :::note[Dessiné ou mesuré]
 
@@ -83,11 +70,25 @@ Dans le simulateur, il n'y a pas de fil. L'éditeur **dessine** le signal à par
 
 :::
 
+## Quatre bus, quatre façons de se parler
+
+Un **bus** est un ensemble de fils, avec une règle du jeu pour s'en servir. Pourquoi quatre règles, et pas une seule ? Parce qu'il faut choisir : peu de fils, beaucoup de vitesse, ou beaucoup d'appareils faciles à brancher.
+
+|                             | [I²C](./i2c.md)       | [Série](./serie.md)  | [Jacdac](./jacdac.md)      | [SPI](./spi.md)              |
+| --------------------------- | --------------------- | -------------------- | -------------------------- | ---------------------------- |
+| Fils de signal              | 2 pour tous           | 1 par sens           | 1 pour tous                | 3, plus 1 par module         |
+| Qui donne le rythme ?       | la carte, sur SCL     | une vitesse convenue | une vitesse convenue       | la carte, sur SCK            |
+| Comment viser un appareil ? | par son adresse       | un seul en face      | par son identifiant        | par son fil de sélection     |
+| Accusé de réception ?       | après chaque octet    | non                  | seulement s'il est demandé | non                          |
+| Où, sur la STeaMi ?         | les capteurs internes | vers l'ordinateur    | le connecteur Jacdac       | l'écran, les broches P13-P16 |
+
+Un **accusé de réception** est un signe du destinataire : « bien reçu ». Sans lui, celui qui parle ne sait pas s'il a été entendu.
+
 ## Quel sous-onglet choisir
 
 | Sous-onglet                       | Ce qu'il montre                                         | Avec                                      |
 | --------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
-| **I²C** (cette page)              | les échanges avec les capteurs de la carte              | simulateur, carte                         |
+| [**I²C**](./i2c.md)               | les échanges avec les capteurs de la carte              | simulateur, carte                         |
 | [**Série**](./serie.md)           | le texte envoyé à l'ordinateur par `print()`            | simulateur, carte                         |
 | [**Jacdac**](./jacdac.md)         | les questions aux modules Jacdac, et leurs réponses     | simulateur, carte                         |
 | [**SPI**](./spi.md)               | les octets échangés par les broches P13 à P16           | simulateur, carte                         |
@@ -97,23 +98,13 @@ Le bouton **Pas à pas**, dans le sous-onglet **I²C**, arrête le programme à 
 
 ## Sur la carte
 
-Le même programme s'observe sur la vraie carte :
+Les vraies lignes s'observent de la même façon :
 
 1. [Connecter la carte](../carte.md#connecter-la-carte). Le choix passe sur **Carte**.
 2. Cliquer sur la ligne `v = t.read()`, puis sur **Essayer et observer la ligne 6**.
 3. Choisir un échange dans la liste.
 
-Ce qui change :
-
-- la liste ne contient que les échanges mesurés pendant la ligne observée. Au-dessus, l'éditeur écrit « Mesuré sur la carte · pendant la ligne 6, 1er passage », puis le nombre d'échanges ;
-- sous le signal, il donne la durée réelle de l'échange ;
-- l'horloge SCL n'est pas aussi régulière que sur le dessin : c'est le programme de la carte qui la fabrique, coup par coup ;
-- dans une boucle, seuls les deux premiers passages par la ligne sont capturés ;
-- seul le bus interne, celui des capteurs de la carte, est observé. Le connecteur Qwiic ne l'est pas.
-
-[![Le même échange de 8 octets mesuré sur la carte : la valeur v = 24.17, 9 échanges dans la liste, les lignes SCL et SDA avec des créneaux de largeurs inégales, et la durée de l'échange, 644 µs](/img/software/steami-python/analyseur-i2c-carte.webp)](pathname:///img/software/steami-python/analyseur-i2c-carte.webp)
-
-Sur une carte V1a ou V1b, la température vient d'un autre capteur : son nom et son adresse sont différents (voir [Révisions](../../../../../hardware/revisions.md)).
+La liste ne contient alors que ce qui a été mesuré pendant la ligne observée. Dans une boucle, seuls les deux premiers passages par la ligne sont capturés. La page de chaque bus montre ce qui change encore.
 
 ## Quand rien ne s'affiche
 
