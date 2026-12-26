@@ -64,6 +64,8 @@ Une chambre est un lieu privé. Avant de parler de capteurs, expliquer ce qui se
 >
 > Date et signature :
 
+La partie sur le bracelet est à retirer pour l'instant : [il ne se porte pas encore la nuit](#agitation).
+
 </details>
 
 ## Écouter, puis prévoir
