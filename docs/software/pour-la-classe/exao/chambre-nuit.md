@@ -497,3 +497,5 @@ Une coupure peut aussi réveiller quelqu'un : quand le courant revient, l'écran
 **Dossiers des programmes** : <LienSample id="exao/chambre-nuit" /> et <LienSample id="exao/agitation-nuit" />.
 
 _Adapté de la fiche [Étudier la lumière et le sommeil](https://wiki.labaixbidouille.com/ressources/steamcity/zzz) du projet SteamCity (Erasmus+), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). La fiche d'origine suit sept nuits avec une mesure toutes les 15 minutes ; le relevé est ici d'une seule nuit, avec une ligne toutes les 2 minutes._
+
+_Main du schéma du bracelet : [Twemoji](https://github.com/jdecked/twemoji), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), tournée et recolorée._
