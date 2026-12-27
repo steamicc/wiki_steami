@@ -5,6 +5,6 @@
   "stm32duino": "3.1.0",
   "STM32duinoBLE": "1.5.0",
   "arduino-cli": "1.6.0",
-  "STeaMi": "v0.99.0",
-  "image": "2026.12.92"
+  "STeaMi": "v0.101.0",
+  "image": "2026.12.94"
 }
