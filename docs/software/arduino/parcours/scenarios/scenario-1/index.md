@@ -39,6 +39,8 @@ ancres: ['scenario-1-peripheral-2'],
 
 Trois cartes forment une chaîne : le capteur `STeaMi-S` annonce une distance, le relais `STeaMi-R` en tire une commande, et l'actionneur `STeaMi-A` fait clignoter sa LED selon cette commande. La commande vaut 1 (LED verte) quand un objet est à 300 mm au plus du capteur, et 0 (LED rouge) au-delà ou quand le capteur ne voit rien.
 
+[![Trois cartes reliées par radio. Le capteur STeaMi-S est à plat, une main au-dessus. Main proche : il annonce 114 mm, le relais STeaMi-R annonce le code 1, et l'actionneur STeaMi-A allume sa LED verte. Main loin : 450 mm, code 0, LED rouge.](/img/diagrams/scenario-1-chaine.svg)](pathname:///img/diagrams/scenario-1-chaine.svg)
+
 Chaque rôle a son croquis, à envoyer sur sa carte. Il existe en deux versions, à lire dans cet ordre : la **version simplifiée** utilise la classe `SteamiRadio` de la bibliothèque STeaMi, la **version complète** écrit tout avec STM32duinoBLE. Les trois langages se comprennent : une carte programmée en MicroPython ou en blocs peut tenir un des rôles (voir [Réseaux de cartes](/docs/software/arduino/parcours/scenarios)).
 
 **Matériel** : trois cartes V1c, V1b ou V1a, une par rôle, chacune avec sa [pile radio](/docs/software/preparer/pile-radio).

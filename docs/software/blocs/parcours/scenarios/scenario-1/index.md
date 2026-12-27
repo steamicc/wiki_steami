@@ -39,6 +39,8 @@ ancres: ['scenario-1-peripheral-2'],
 
 Trois cartes forment une chaîne : le capteur `STeaMi-S` annonce une distance, le relais `STeaMi-R` en tire une commande, et l'actionneur `STeaMi-A` allume sa LED selon cette commande. La commande vaut 1 (LED verte) quand un objet est à 300 mm au plus du capteur, et 0 (LED rouge) au-delà ou quand le capteur ne voit rien. Chaque rôle a son programme, avec le nom de la carte écrit dedans.
 
+[![Trois cartes reliées par radio. Le capteur STeaMi-S est à plat, une main au-dessus. Main proche : il annonce 114 mm, le relais STeaMi-R annonce le code 1, et l'actionneur STeaMi-A allume sa LED verte. Main loin : 450 mm, code 0, LED rouge.](/img/diagrams/scenario-1-chaine.svg)](pathname:///img/diagrams/scenario-1-chaine.svg)
+
 :::warning Ne pas mêler les scénarios
 
 Le code 0 veut dire « loin » dans le scénario 1 et « proche » dans le scénario 2. Ne pas faire tourner les deux scénarios à portée l'un de l'autre.
