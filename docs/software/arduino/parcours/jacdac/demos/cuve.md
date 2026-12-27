@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Cuve d'eau de pluie
 
+![Un personnage sur une échelle regarde au fond d'une cuve presque vide ; un autre agite une cloche](/img/software/jacdac/demo-cuve-banniere.webp)
+
 Un sonar placé au-dessus de l'eau mesure la distance jusqu'à la surface. L'écran affiche le niveau en pourcentage et l'anneau le montre en bleu. Sous 20 %, l'anneau devient rouge et un bip prévient.
 
 Pour régler l'échelle, appuyer sur **A** quand la cuve est vide et sur **B** quand elle est pleine. Au départ, la cuve est vide à 100 cm du capteur et pleine à 20 cm. Ce réglage est oublié quand la carte s'éteint ou redémarre.

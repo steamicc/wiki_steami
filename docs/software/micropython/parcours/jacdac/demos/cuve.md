@@ -9,6 +9,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : un sonar mesure 
 
 # Cuve d'eau de pluie
 
+![Un personnage sur une échelle regarde au fond d'une cuve presque vide ; un autre agite une cloche](/img/software/jacdac/demo-cuve-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

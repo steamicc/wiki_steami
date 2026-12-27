@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le curseur Jacdac
 
+![Un personnage pousse une grosse boule le long d'un rail ; un autre est assis dessus, les bras en l'air](/img/software/jacdac/jacdac-curseur-banniere.webp)
+
 Le module Slider du kit Jacdac A de KittenBot est un curseur qui glisse d'un bout à l'autre. La bibliothèque donne sa position en pourcentage, de 0 à 100.
 
 <PhotosJacdac modules={['slider']} />

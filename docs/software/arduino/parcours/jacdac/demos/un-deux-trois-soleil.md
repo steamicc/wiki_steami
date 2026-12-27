@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # 1, 2, 3, soleil
 
+![Un personnage se retourne contre son mur ; derrière lui, deux autres s'immobilisent, une jambe en l'air](/img/software/jacdac/demo-un-deux-trois-soleil-banniere.webp)
+
 Le jeu de la cour de récréation, avec une molette. Quand l'anneau de LED est vert, tourner le bouton rotatif fait avancer : chaque cran compte, dans un sens comme dans l'autre, et la jauge de l'écran se remplit. L'anneau passe à l'orange, puis au rouge : il faut alors lâcher la molette. Un seul cran au rouge renvoie au départ. Arriver au bout de la jauge, 60 crans soit trois tours, fait gagner. Les durées du vert et du rouge changent à chaque fois. Un appui sur la molette relance une partie.
 
 <video src="/img/software/jacdac/un-deux-trois-soleil.webm" poster="/img/software/jacdac/un-deux-trois-soleil.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : la jauge avance quand l'anneau est vert, retombe à zéro après un cran tourné au rouge, puis arrive au bout"></video>

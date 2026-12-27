@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Les servomoteurs avec Jacdac
 
+![Un grand rapporteur en demi-cercle ; un personnage déplace le bras, un autre montre où l'arrêter](/img/software/jacdac/jacdac-servo-banniere.webp)
+
 Le module Servo du kit Jacdac B de KittenBot commande deux servomoteurs, branchés sur ses connecteurs à trois broches. Un servomoteur tourne jusqu'à l'angle demandé et s'y maintient.
 
 <PhotosJacdac modules={['servo']} />

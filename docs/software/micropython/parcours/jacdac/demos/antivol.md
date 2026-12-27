@@ -9,6 +9,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : une alarme sonne
 
 # Antivol
 
+![Un voleur masqué touche une coupe et une alarme rouge s'allume ; le gardien tient un aimant](/img/software/jacdac/demo-antivol-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

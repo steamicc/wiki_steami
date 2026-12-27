@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : porter un accél
 
 # L'œuf à porter
 
+![Un personnage concentré porte un œuf dans une cuillère ; un autre pleure le sien, cassé par terre](/img/software/jacdac/demo-oeuf-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

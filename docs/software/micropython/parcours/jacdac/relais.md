@@ -9,6 +9,8 @@ description: 'Le module Jacdac Relay sur la carte STeaMi en MicroPython : ouvrir
 
 # Le relais Jacdac
 
+![Un personnage actionne un levier ; la vanne d'un canal s'ouvre et l'eau fait tourner une petite roue](/img/software/jacdac/jacdac-relais-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

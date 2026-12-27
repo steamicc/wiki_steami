@@ -8,6 +8,8 @@ description: 'Deux boutons, deux curseurs ou deux anneaux Jacdac sur la carte ST
 
 # Plusieurs modules du même type
 
+![Deux jumeaux portent la même écharpe, l'une avec un point, l'autre avec deux ; un personnage montre celui de droite](/img/software/jacdac/jacdac-plusieurs-modules-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

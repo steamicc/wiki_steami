@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Antivol
 
+![Un voleur masqué touche une coupe et une alarme rouge s'allume ; le gardien tient un aimant](/img/software/jacdac/demo-antivol-banniere.webp)
+
 Une alarme protège un objet précieux : l'accéléromètre, fixé dessus, sent qu'on le déplace. Un aimant sert de clé. L'approcher du capteur d'aimant met l'alarme en marche : reposer alors l'objet et ne plus y toucher pendant 3 secondes. Ensuite, si l'objet bouge ou si l'accéléromètre est débranché, la sirène sonne, l'anneau clignote en rouge et le vibreur vibre. Approcher de nouveau l'aimant arrête tout.
 
 <video src="/img/software/jacdac/antivol.webm" poster="/img/software/jacdac/antivol.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : un aimant met l'alarme en marche, l'objet bouge, la sirène se déclenche avec l'anneau qui clignote en rouge, puis l'aimant l'arrête"></video>

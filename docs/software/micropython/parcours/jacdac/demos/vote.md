@@ -8,6 +8,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : un vote oui ou n
 
 # Vote de la classe
 
+![Un personnage glisse un jeton vert dans une urne, un autre tient un rouge ; un troisième montre le résultat en barres](/img/software/jacdac/demo-vote-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

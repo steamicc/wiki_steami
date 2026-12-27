@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Course à deux joueurs
 
+![Deux personnages courent sur une piste vers le ruban d'arrivée](/img/software/jacdac/demo-course-banniere.webp)
+
 Deux joueurs, deux boutons : le joueur rouge tape sur le bouton carré, le joueur bleu appuie sur le bouton rotatif. Après le compte à rebours, chaque appui fait avancer la lumière du joueur sur l'anneau de LED et sa barre sur l'écran. Le premier à 30 appuis gagne. Un appui de l'un ou l'autre relance une course.
 
 <video src="/img/software/jacdac/course.webm" poster="/img/software/jacdac/course.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux barres et les deux lumières avancent à chaque appui, puis le rouge gagne"></video>

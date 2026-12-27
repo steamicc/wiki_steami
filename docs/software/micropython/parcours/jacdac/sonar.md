@@ -9,6 +9,8 @@ description: "Le module Jacdac Sonar Sensor sur la carte STeaMi en MicroPython :
 
 # Le capteur de distance Jacdac
 
+![Une chauve-souris envoie des ondes vers un rocher ; un personnage tend l'oreille vers celles qui reviennent](/img/software/jacdac/jacdac-sonar-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

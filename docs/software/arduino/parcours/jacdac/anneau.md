@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # L'anneau de LED Jacdac
 
+![Un grand anneau porte huit boules de couleurs différentes ; un personnage en peint une au pinceau](/img/software/jacdac/jacdac-anneau-banniere.webp)
+
 Le module RGB Ring du kit Jacdac A de KittenBot est un anneau de LED de couleur. Chaque LED (un pixel) prend une couleur donnée par ses trois composantes rouge, verte et bleue, de 0 à 255.
 
 <PhotosJacdac modules={['rgb-ring']} />

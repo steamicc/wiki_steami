@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Dé à secouer
 
+![Un dé géant roule en l'air ; un personnage vient de le lancer, un autre croise les doigts](/img/software/jacdac/demo-de-banniere.webp)
+
 Secouer l'accéléromètre lance le dé : des faces défilent de plus en plus lentement, puis la dernière reste à l'écran. Le vibreur vibre alors autant de fois que le dé a de points : le résultat se lit aussi les yeux fermés.
 
 <video src="/img/software/jacdac/de.webm" poster="/img/software/jacdac/de.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : une secousse du module fait défiler les faces du dé, puis le vibreur compte les points"></video>

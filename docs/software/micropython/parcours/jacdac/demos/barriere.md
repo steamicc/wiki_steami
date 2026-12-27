@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : un servomoteur l
 
 # Barrière de parking
 
+![Une barrière rouge et blanche se lève devant une petite voiture ; un personnage tient un compteur](/img/software/jacdac/demo-barriere-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

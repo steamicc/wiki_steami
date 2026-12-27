@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur d'humidité du sol Jacdac
 
+![Un pot de fleur vu en coupe, sec en haut et humide en bas ; un personnage enfonce une sonde dans la terre](/img/software/jacdac/jacdac-humidite-sol-banniere.webp)
+
 Le module Moisture Sensor du Climate Action Kit de Forward Education se plante dans la terre d'un pot et mesure son humidité.
 
 <PhotosJacdac modules={['moisture-sensor']} />

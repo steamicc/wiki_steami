@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Tir à la corde
 
+![Deux personnages tirent sur une corde, rouge d'un côté et bleue de l'autre, avec un nœud blanc au milieu](/img/software/jacdac/demo-tir-corde-banniere.webp)
+
 Deux joueurs tirent sur une corde de lumière. Le joueur rouge tape sur le bouton carré, le joueur bleu appuie sur le bouton rotatif. La bande est rouge d'un côté et bleue de l'autre, avec un nœud blanc entre les deux, que chaque appui pousse d'une LED vers l'adversaire. Le premier qui remplit toute la bande de sa couleur gagne.
 
 <video src="/img/software/jacdac/tir-corde.webm" poster="/img/software/jacdac/tir-corde.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : après le décompte, les appuis des deux joueurs déplacent le nœud blanc, puis la bande prend la couleur du vainqueur"></video>

@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Vote de la classe
 
+![Un personnage glisse un jeton vert dans une urne, un autre tient un rouge ; un troisième montre le résultat en barres](/img/software/jacdac/demo-vote-banniere.webp)
+
 Un vote à main levée, avec des boutons. Chaque personne vote une fois : bouton carré pour oui, appui sur le bouton rotatif pour non. L'écran trace les deux colonnes et les nombres de voix ; l'anneau de LED se partage en vert pour le oui et en rouge pour le non, selon les proportions. Approcher l'aimant du capteur d'aimant remet le vote à zéro.
 
 <video src="/img/software/jacdac/vote.webm" poster="/img/software/jacdac/vote.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : chaque appui fait monter la colonne des oui ou des non, l'anneau se partage en vert et rouge, puis l'aimant remet tout à zéro"></video>

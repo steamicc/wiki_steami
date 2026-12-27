@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur de distance Jacdac
 
+![Une chauve-souris envoie des ondes vers un rocher ; un personnage tend l'oreille vers celles qui reviennent](/img/software/jacdac/jacdac-sonar-banniere.webp)
+
 Le module Sonar Sensor du Climate Action Kit de Forward Education mesure la distance de l'objet placé devant lui. L'un de ses deux cylindres envoie un son trop aigu pour être entendu, l'autre écoute l'écho : plus l'écho tarde, plus l'objet est loin.
 
 <PhotosJacdac modules={['sonar-sensor']} />

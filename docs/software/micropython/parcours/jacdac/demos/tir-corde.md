@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : deux joueurs tir
 
 # Tir à la corde
 
+![Deux personnages tirent sur une corde, rouge d'un côté et bleue de l'autre, avec un nœud blanc au milieu](/img/software/jacdac/demo-tir-corde-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

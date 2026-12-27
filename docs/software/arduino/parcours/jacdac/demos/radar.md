@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Radar de recul
 
+![Une petite voiture envoie des ondes vers une pile de cartons ; un personnage lève les mains pour l'arrêter](/img/software/jacdac/demo-radar-banniere.webp)
+
 Le buzzer fait des bips de plus en plus rapprochés quand un obstacle approche, comme dans une voiture qui recule. À 10 cm ou moins, le son est continu. Au-delà de 1 m, le radar se tait. L'écran affiche la distance et une barre qui se remplit.
 
 <video src="/img/software/jacdac/radar.webm" poster="/img/software/jacdac/radar.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : un obstacle approche, la barre se remplit et passe du vert au jaune puis au rouge"></video>

@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Trésor à l'aveugle
 
+![Un personnage aux yeux bandés promène un détecteur sur le sable, tout près d'un coffre à moitié enfoui](/img/software/jacdac/demo-tresor-aveugle-banniere.webp)
+
 Un joueur cache un aimant sous l'un de plusieurs gobelets. Le chercheur ferme les yeux, tient le vibreur dans une main et promène le capteur d'aimant avec l'autre. Plus l'aimant est proche, plus les vibrations sont fortes et rapprochées. Une longue vibration annonce le trésor, et l'écran montre la force du champ aux spectateurs.
 
 <video src="/img/software/jacdac/tresor-aveugle.webm" poster="/img/software/jacdac/tresor-aveugle.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : le capteur s'approche de l'aimant, la jauge monte, les vibrations se rapprochent, puis l'écran annonce le trésor"></video>

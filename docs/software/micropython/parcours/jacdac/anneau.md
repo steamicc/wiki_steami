@@ -9,6 +9,8 @@ description: 'Le module Jacdac RGB Ring sur la carte STeaMi en MicroPython : cou
 
 # L'anneau de LED Jacdac
 
+![Un grand anneau porte huit boules de couleurs différentes ; un personnage en peint une au pinceau](/img/software/jacdac/jacdac-anneau-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

@@ -9,6 +9,8 @@ description: 'Le module Jacdac Power sur la carte STeaMi en MicroPython : alimen
 
 # Le module d'alimentation Jacdac
 
+![Un cuisinier sert de la soupe dans une marmite en forme de batterie à deux personnages affamés](/img/software/jacdac/jacdac-power-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

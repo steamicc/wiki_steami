@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Ventilation automatique
 
+![Un ventilateur à pile rafraîchit un personnage qui a chaud ; un autre surveille un grand thermomètre](/img/software/jacdac/demo-ventilation-banniere.webp)
+
 Un petit ventilateur démarre quand il fait trop chaud et s'arrête quand la température est redescendue. Au départ, la consigne est 2 degrés au-dessus de la température mesurée. Le bouton A de la carte la baisse d'un demi-degré, le bouton B la monte.
 
 <video src="/img/software/jacdac/ventilation.webm" poster="/img/software/jacdac/ventilation.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la température monte, le relais met le ventilateur en marche, puis l'arrête quand elle est redescendue"></video>

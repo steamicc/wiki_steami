@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Lampe animée
 
+![Un personnage passe la main au-dessus d'une lampe ronde d'où sortent des volutes de couleur ; un autre l'admire](/img/software/jacdac/demo-lampe-animee-banniere.webp)
+
 Une lampe qui se règle à la main. L'anneau de LED joue cinq animations : arc-en-ciel qui tourne, comète, respiration, feu de camp et gyrophare. Le bouton carré passe à l'animation suivante, le curseur règle la vitesse, et la main au-dessus du capteur de lumière baisse la luminosité. L'écran affiche le nom de l'animation et la vitesse.
 
 <video src="/img/software/jacdac/lampe-animee.webm" poster="/img/software/jacdac/lampe-animee.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : l'anneau joue l'arc-en-ciel, la comète, la respiration, le feu de camp puis le gyrophare ; le curseur change la vitesse et le bouton carré l'animation"></video>

@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Télécran
 
+![Deux personnages tournent chacun un bouton d'un grand écran à dessin ; une maison y est tracée d'un seul trait](/img/software/jacdac/demo-telecran-banniere.webp)
+
 Le jouet à dessin, avec deux curseurs : l'un déplace le crayon de gauche à droite, l'autre de haut en bas, et le trait reste sur l'écran. La feuille est tout l'écran rond : au bord, le crayon suit le cercle. Le bouton carré efface le dessin.
 
 <video src="/img/software/jacdac/telecran.webm" poster="/img/software/jacdac/telecran.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux curseurs dessinent une fleur, le bouton carré l'efface, puis un cercle commence"></video>

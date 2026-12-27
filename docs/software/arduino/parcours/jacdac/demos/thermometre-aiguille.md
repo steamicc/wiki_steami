@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Thermomètre à aiguille
 
+![Une aiguille montre l'orange sur un cadran allant du bleu au rouge ; un personnage grelotte à gauche, un autre a chaud à droite](/img/software/jacdac/demo-thermometre-aiguille-banniere.webp)
+
 Un servomoteur sert d'aiguille : il tourne de 180 à 0 degrés quand la température passe de 10 à 40 °C. L'écran affiche la même température, pour régler le cadran.
 
 <video src="/img/software/jacdac/thermometre-aiguille.webm" poster="/img/software/jacdac/thermometre-aiguille.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la température monte puis redescend, et l'aiguille du servomoteur la suit sur le cadran"></video>

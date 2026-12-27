@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Les boutons Jacdac
 
+![Un personnage saute à pieds joints sur un gros bouton carré ; un autre tourne un gros bouton rond](/img/software/jacdac/jacdac-boutons-banniere.webp)
+
 Le kit Jacdac A de KittenBot a deux boutons : le bouton carré (Keycap Button), qu'on enfonce, et le bouton rotatif (Rotary Button), qu'on tourne et qu'on peut aussi enfoncer.
 
 <PhotosJacdac modules={['keycap-button', 'rotary-button']} />

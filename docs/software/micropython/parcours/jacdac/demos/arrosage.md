@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : une petite pompe
 
 # Arrosage automatique
 
+![Un personnage verse quelques gouttes avec une tasse sur une plante assoiffée ; un autre apporte un seau d'eau](/img/software/jacdac/demo-arrosage-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

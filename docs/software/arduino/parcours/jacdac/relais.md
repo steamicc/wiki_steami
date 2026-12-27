@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le relais Jacdac
 
+![Un personnage actionne un levier ; la vanne d'un canal s'ouvre et l'eau fait tourner une petite roue](/img/software/jacdac/jacdac-relais-banniere.webp)
+
 Le module Relay du kit Jacdac B de KittenBot est un interrupteur commandé par le croquis. Son contact, sur le bornier vert, ouvre ou ferme le circuit d'un autre appareil : une lampe à pile, un petit ventilateur.
 
 <PhotosJacdac modules={['relay']} />

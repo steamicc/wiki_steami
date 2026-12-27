@@ -9,6 +9,8 @@ description: "Le module Jacdac Magnet Sensor sur la carte STeaMi en MicroPython 
 
 # Le capteur d'aimant Jacdac
 
+![Un personnage avance avec un gros aimant en fer à cheval ; l'aiguille d'un cadran monte devant un autre, surpris](/img/software/jacdac/jacdac-aimant-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

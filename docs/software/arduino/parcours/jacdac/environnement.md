@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur de température et d'humidité Jacdac
 
+![Un personnage dehors, sous un arbre, tient un thermomètre et une goutte d'eau ; un autre l'écoute de son fauteuil avec un cornet](/img/software/jacdac/jacdac-environnement-banniere.webp)
+
 Le module Env Sensor du kit Jacdac B de KittenBot mesure la température et l'humidité de l'air. Au bout de son câble, il ne reçoit pas la chaleur de la carte, qui fausse les mesures de ses propres capteurs.
 
 <PhotosJacdac modules={['env-sensor']} />

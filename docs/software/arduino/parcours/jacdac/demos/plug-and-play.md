@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Plug and play
 
+![Un personnage emboîte des briques de couleur en file ; deux autres arrivent, chacun avec la sienne](/img/software/jacdac/demo-plug-and-play-banniere.webp)
+
 Le croquis tourne, et les modules se branchent au fur et à mesure. L'écran liste les six modules du kit A : en vert ceux qui sont branchés, en gris les autres. Dès qu'un module arrive, il ajoute son effet à l'anneau de LED, sans relancer le croquis :
 
 - le curseur choisit le nombre de LED allumées ;

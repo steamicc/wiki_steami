@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : des vibrations d
 
 # Canne vibrante
 
+![Un personnage aux yeux bandés avance avec une canne vers un mur de coussins ; un autre marche derrière lui](/img/software/jacdac/demo-canne-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

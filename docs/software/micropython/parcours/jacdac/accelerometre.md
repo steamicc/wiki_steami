@@ -9,6 +9,8 @@ description: 'Le module Jacdac Accelerometer sur la carte STeaMi en MicroPython 
 
 # L'accéléromètre Jacdac
 
+![Un personnage secoue une grande boule à neige ; un autre garde l'équilibre sur une planche à bascule](/img/software/jacdac/jacdac-accelerometre-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

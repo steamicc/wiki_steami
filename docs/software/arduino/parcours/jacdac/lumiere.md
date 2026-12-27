@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur de lumière Jacdac
 
+![Un personnage ouvre un rideau ; la lumière du soleil éclaire un autre qui porte des lunettes noires](/img/software/jacdac/jacdac-lumiere-banniere.webp)
+
 Le module Light Sensor du kit Jacdac A de KittenBot mesure la lumière qu'il reçoit. La bibliothèque la donne en pourcentage, de 0 (obscurité) à 100.
 
 <PhotosJacdac modules={['light-sensor']} />

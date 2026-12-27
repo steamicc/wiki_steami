@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Bras robot
 
+![Un personnage lève le bras ; un bras articulé fait le même geste en soulevant un cube, et un autre applaudit](/img/software/jacdac/demo-bras-banniere.webp)
+
 Un bras à deux servomoteurs se conduit à la main : le curseur commande le premier, le bouton rotatif le second. Le bouton carré change de mode, dans cet ordre :
 
 1. LIBRE (anneau bleu) : conduire le bras ;

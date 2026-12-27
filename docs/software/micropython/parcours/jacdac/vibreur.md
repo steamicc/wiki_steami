@@ -9,6 +9,8 @@ description: "Le module Jacdac Haptic Output sur la carte STeaMi en MicroPython 
 
 # Le vibreur Jacdac
 
+![Un gros réveil saute sur une table en vibrant ; un personnage tremble avec lui, un autre rit](/img/software/jacdac/jacdac-vibreur-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

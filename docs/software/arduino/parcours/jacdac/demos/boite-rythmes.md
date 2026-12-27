@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Boîte à rythmes
 
+![Un personnage joue de la batterie ; un autre tourne un anneau de huit lampes, dont trois allumées](/img/software/jacdac/demo-boite-rythmes-banniere.webp)
+
 Les 8 LED de l'anneau sont les 8 pas d'un rythme qui tourne en boucle : la LED blanche avance de deux pas à chaque battement, et le buzzer frappe sur les pas allumés en bleu. Le bouton rotatif choisit un pas, en orange s'il est éteint, en violet s'il est allumé, et le bouton carré l'allume ou l'éteint. Le curseur règle le tempo, de 60 à 240 battements par minute. L'écran montre la grille des 8 pas et le tempo.
 
 <video src="/img/software/jacdac/boite-rythmes.webm" poster="/img/software/jacdac/boite-rythmes.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : une LED blanche parcourt les huit pas ; le bouton rotatif choisit un pas, le bouton carré l'allume et le curseur change le tempo"></video>

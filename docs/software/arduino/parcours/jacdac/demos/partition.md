@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Partition à deux mains
 
+![Un personnage accroche une note à une grande partition ; un autre la joue au piano](/img/software/jacdac/demo-partition-banniere.webp)
+
 Composer une mélodie de 8 notes avec deux curseurs : l'un choisit la note, de do à do aigu, l'autre sa durée, croche, noire ou blanche, et l'écran les affiche. Le bouton carré ajoute la note à la partition et la fait entendre ; chaque note enregistrée allume une LED de l'anneau, à la couleur de sa hauteur. Un appui sur le bouton rotatif joue toute la partition, LED après LED. Une neuvième note commence une nouvelle partition.
 
 Au démarrage, l'écran demande de bouger le curseur des notes, puis celui des durées : le croquis sait ainsi lequel est lequel.

@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Chasse au trésor avec des modules Jacdac
 
+![Un personnage passe un détecteur au-dessus de trois gobelets retournés ; des étincelles brillent sur celui du milieu](/img/software/jacdac/demo-chasse-tresor-banniere.webp)
+
 Un joueur cache un aimant sous l'un de plusieurs gobelets retournés, pendant que l'autre ne regarde pas. Le chercheur promène le capteur d'aimant au-dessus des gobelets, au bout de son câble, comme une sonde : plus l'aimant est proche, plus l'anneau de LED se remplit, du vert au rouge, plus la jauge de l'écran monte et plus les bips du buzzer se rapprochent. À partir de 80 %, le trésor est trouvé. Éloigner alors la sonde de l'aimant : un appui sur le bouton carré relance une chasse.
 
 <video src="/img/software/jacdac/chasse-tresor.webm" poster="/img/software/jacdac/chasse-tresor.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : plus l'aimant approche, plus la jauge monte et plus l'anneau se remplit, jusqu'au trésor trouvé"></video>
