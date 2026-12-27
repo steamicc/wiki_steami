@@ -12,6 +12,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 **Ce qu'on observe** : un cube en fil de fer tourne sur lui-même au centre de l'écran, autour de deux axes à la fois. Le croquis détecte l'écran de la carte et fonctionne sur les trois releases. Sur la V1c, deux faces opposées sont tracées en rouge et en cyan, et les quatre arêtes qui les relient en jaune. Sur une V1a ou une V1b, le cube est blanc, plus petit et plus lent. Toutes les arêtes restent visibles, même celles de l'arrière. La console n'écrit rien, sauf `Pas d'écran :` suivi de la raison, quand l'écran ne démarre pas : le croquis s'arrête alors.
 
+![Écran rond d'une V1c à trois moments : un cube en fil de fer, une face rouge, une face cyan et quatre arêtes jaunes, vu sous trois angles](/img/software/micropython/jumelles/ecran-cube-3d-v1c.webp)
+
 ```cpp file=.external/arduino-steami-sample/examples/gc9a01/cube-3d/cube-3d.ino
 
 ```

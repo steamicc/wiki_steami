@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" width="800" height="270"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le son dure autant que l’appui</title>
+  <desc id="desc">Deux courbes l’une sous l’autre. En haut, le bouton A est appuyé trois fois, plus ou moins longtemps. En bas, le buzzer reçoit un signal carré pendant chaque appui, et rien entre les appuis.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="269" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le son dure autant que l’appui</text>
+  <text class="nom" x="24" y="96" text-anchor="start">Bouton A</text>
+  <text class="nom" x="24" y="196" text-anchor="start">Buzzer</text>
+  <polyline points="130.0,112.0 200.0,112.0 200.0,72.0 360.0,72.0 360.0,112.0 470.0,112.0 470.0,72.0 520.0,72.0 520.0,112.0 610.0,112.0 610.0,72.0 730.0,72.0 730.0,112.0 776.0,112.0" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="280.0" y="64" text-anchor="middle" style="fill:#0969da">appuyé</text>
+  <line x1="200.0" y1="118.0" x2="200.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <line x1="360.0" y1="118.0" x2="360.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <text class="detail" x="495.0" y="64" text-anchor="middle" style="fill:#0969da">appuyé</text>
+  <line x1="470.0" y1="118.0" x2="470.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <line x1="520.0" y1="118.0" x2="520.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <text class="detail" x="670.0" y="64" text-anchor="middle" style="fill:#0969da">appuyé</text>
+  <line x1="610.0" y1="118.0" x2="610.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <line x1="730.0" y1="118.0" x2="730.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <polyline points="130.0,212.0 200.0,212.0 200.0,172.0 205.0,172.0 205.0,212.0 210.0,212.0 210.0,172.0 215.0,172.0 215.0,212.0 220.0,212.0 220.0,172.0 225.0,172.0 225.0,212.0 230.0,212.0 230.0,172.0 235.0,172.0 235.0,212.0 240.0,212.0 240.0,172.0 245.0,172.0 245.0,212.0 250.0,212.0 250.0,172.0 255.0,172.0 255.0,212.0 260.0,212.0 260.0,172.0 265.0,172.0 265.0,212.0 270.0,212.0 270.0,172.0 275.0,172.0 275.0,212.0 280.0,212.0 280.0,172.0 285.0,172.0 285.0,212.0 290.0,212.0 290.0,172.0 295.0,172.0 295.0,212.0 300.0,212.0 300.0,172.0 305.0,172.0 305.0,212.0 310.0,212.0 310.0,172.0 315.0,172.0 315.0,212.0 320.0,212.0 320.0,172.0 325.0,172.0 325.0,212.0 330.0,212.0 330.0,172.0 335.0,172.0 335.0,212.0 340.0,212.0 340.0,172.0 345.0,172.0 345.0,212.0 350.0,212.0 350.0,172.0 355.0,172.0 355.0,212.0 360.0,212.0 470.0,212.0 470.0,172.0 475.0,172.0 475.0,212.0 480.0,212.0 480.0,172.0 485.0,172.0 485.0,212.0 490.0,212.0 490.0,172.0 495.0,172.0 495.0,212.0 500.0,212.0 500.0,172.0 505.0,172.0 505.0,212.0 510.0,212.0 510.0,172.0 515.0,172.0 515.0,212.0 520.0,212.0 610.0,212.0 610.0,172.0 615.0,172.0 615.0,212.0 620.0,212.0 620.0,172.0 625.0,172.0 625.0,212.0 630.0,212.0 630.0,172.0 635.0,172.0 635.0,212.0 640.0,212.0 640.0,172.0 645.0,172.0 645.0,212.0 650.0,212.0 650.0,172.0 655.0,172.0 655.0,212.0 660.0,212.0 660.0,172.0 665.0,172.0 665.0,212.0 670.0,212.0 670.0,172.0 675.0,172.0 675.0,212.0 680.0,212.0 680.0,172.0 685.0,172.0 685.0,212.0 690.0,212.0 690.0,172.0 695.0,172.0 695.0,212.0 700.0,212.0 700.0,172.0 705.0,172.0 705.0,212.0 710.0,212.0 710.0,172.0 715.0,172.0 715.0,212.0 720.0,212.0 720.0,172.0 725.0,172.0 725.0,212.0 730.0,212.0 776.0,212.0" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="130" y="248" text-anchor="start">Pendant l’appui, la tension du buzzer monte et descend 440 fois par seconde : c’est la note la.</text>
+</svg>

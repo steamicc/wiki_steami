@@ -10,6 +10,8 @@ description: 'Une animation en quatre dessins de 16 × 16 points, sur toutes les
 
 **Ce qu'on observe** : un œil stylisé, dessiné en gros carrés blancs, au-dessus et un peu à gauche du centre de l'écran : un contour arrondi, un peu irrégulier sur la droite, avec des motifs à l'intérieur. Il reste ouvert un peu plus d'une seconde et demie (1,2 seconde au tout premier tour), puis cligne en un tiers de seconde environ : il se plisse, se ferme, et il n'en reste qu'un trait horizontal dans le contour, puis se rouvre. Il recommence ensuite sans fin, environ toutes les deux secondes. **Arrêter** efface l'écran. Le programme tourne aussi sur la V1c, où l'œil est agrandi à la taille de l'écran de 240 pixels.
 
+![L'écran rond, quatre fois : l'œil ouvert, plissé, mi-clos et fermé, en gros carrés blancs](/img/software/micropython/jumelles/ecran-oeil-v1c.webp)
+
 ```python file=.external/micropython-steami-sample/examples/ssd1327/blink-animation/main.py
 
 ```

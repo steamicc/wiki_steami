@@ -25,6 +25,8 @@ douze n'est pas un nombre entier : ignoré
 Total : 50
 ```
 
+![Cinq textes passent par int(). 12, 30 et 8 donnent un nombre, ajouté au total. douze et 4.5 lèvent une erreur ValueError : except les ignore et le total ne change pas. Total : 12, 12, 42, 42 puis 50.](/img/diagrams/bases-erreurs.svg)
+
 Nommer l'erreur attendue est important. `except:` seul cacherait aussi les fautes du programme, et empêcherait de l'arrêter avec Ctrl-C.
 
 **Défi** : accepter aussi les nombres à virgule. Le total doit alors donner 54.5.

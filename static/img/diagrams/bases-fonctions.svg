@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 272" width="800" height="272"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois appels, une seule fonction</title>
+  <desc id="desc">La fonction clignoter allume, attend, éteint, et recommence autant de fois que le dit le paramètre fois. Trois appels : clignoter(Led.RED) donne trois éclairs rouges, clignoter(Led.GREEN, 5) cinq éclairs verts, clignoter(Led.BLUE, fois=1) un éclair bleu.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="271" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois appels, une seule fonction</text>
+  <rect class="carte" x="24" y="60" width="250" height="190" rx="8"/>
+  <text x="149" y="92" text-anchor="middle" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1f2328">def clignoter</text>
+  <text x="149" y="116" text-anchor="middle" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#57606a">(couleur, fois=3)</text>
+  <line x1="48.0" y1="134.0" x2="250.0" y2="134.0" stroke="#9ccbc6" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="149" y="164" text-anchor="middle">allumer</text>
+  <text class="detail" x="149" y="186" text-anchor="middle">attendre</text>
+  <text class="nom" x="149" y="210" text-anchor="middle">éteindre</text>
+  <text class="detail" x="149" y="232" text-anchor="middle">recommencer « fois » fois</text>
+  <path class="fleche" d="M540 84 H566" marker-end="url(#fl)"/>
+  <text x="300" y="85" text-anchor="start" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#cf222e">clignoter(Led.RED)</text>
+  <text class="detail" x="300" y="106" text-anchor="start">fois non précisé : 3</text>
+  <line x1="603.0" y1="84.0" x2="609.0" y2="84.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="599.8" y1="91.8" x2="604.0" y2="96.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="592.0" y1="95.0" x2="592.0" y2="101.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="584.2" y1="91.8" x2="580.0" y2="96.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="581.0" y1="84.0" x2="575.0" y2="84.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="584.2" y1="76.2" x2="580.0" y2="72.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="592.0" y1="73.0" x2="592.0" y2="67.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="599.8" y1="76.2" x2="604.0" y2="72.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="592.0" cy="84.0" r="7" fill="#e5383b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="645.0" y1="84.0" x2="651.0" y2="84.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="641.8" y1="91.8" x2="646.0" y2="96.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="634.0" y1="95.0" x2="634.0" y2="101.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="626.2" y1="91.8" x2="622.0" y2="96.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="623.0" y1="84.0" x2="617.0" y2="84.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="626.2" y1="76.2" x2="622.0" y2="72.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="634.0" y1="73.0" x2="634.0" y2="67.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="641.8" y1="76.2" x2="646.0" y2="72.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="634.0" cy="84.0" r="7" fill="#e5383b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="687.0" y1="84.0" x2="693.0" y2="84.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="683.8" y1="91.8" x2="688.0" y2="96.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="676.0" y1="95.0" x2="676.0" y2="101.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="668.2" y1="91.8" x2="664.0" y2="96.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="665.0" y1="84.0" x2="659.0" y2="84.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="668.2" y1="76.2" x2="664.0" y2="72.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="676.0" y1="73.0" x2="676.0" y2="67.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="683.8" y1="76.2" x2="688.0" y2="72.0" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="676.0" cy="84.0" r="7" fill="#e5383b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="300.0" y1="120.0" x2="776.0" y2="120.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <path class="fleche" d="M540 150 H566" marker-end="url(#fl)"/>
+  <text x="300" y="151" text-anchor="start" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1a7f37">clignoter(Led.GREEN, 5)</text>
+  <text class="detail" x="300" y="172" text-anchor="start">fois vaut 5</text>
+  <line x1="603.0" y1="150.0" x2="609.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="599.8" y1="157.8" x2="604.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="592.0" y1="161.0" x2="592.0" y2="167.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="584.2" y1="157.8" x2="580.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="581.0" y1="150.0" x2="575.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="584.2" y1="142.2" x2="580.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="592.0" y1="139.0" x2="592.0" y2="133.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="599.8" y1="142.2" x2="604.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="592.0" cy="150.0" r="7" fill="#2fbf5b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="645.0" y1="150.0" x2="651.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="641.8" y1="157.8" x2="646.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="634.0" y1="161.0" x2="634.0" y2="167.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="626.2" y1="157.8" x2="622.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="623.0" y1="150.0" x2="617.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="626.2" y1="142.2" x2="622.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="634.0" y1="139.0" x2="634.0" y2="133.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="641.8" y1="142.2" x2="646.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="634.0" cy="150.0" r="7" fill="#2fbf5b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="687.0" y1="150.0" x2="693.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="683.8" y1="157.8" x2="688.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="676.0" y1="161.0" x2="676.0" y2="167.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="668.2" y1="157.8" x2="664.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="665.0" y1="150.0" x2="659.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="668.2" y1="142.2" x2="664.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="676.0" y1="139.0" x2="676.0" y2="133.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="683.8" y1="142.2" x2="688.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="676.0" cy="150.0" r="7" fill="#2fbf5b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="729.0" y1="150.0" x2="735.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="725.8" y1="157.8" x2="730.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="718.0" y1="161.0" x2="718.0" y2="167.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="710.2" y1="157.8" x2="706.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="707.0" y1="150.0" x2="701.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="710.2" y1="142.2" x2="706.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="718.0" y1="139.0" x2="718.0" y2="133.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="725.8" y1="142.2" x2="730.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="718.0" cy="150.0" r="7" fill="#2fbf5b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="771.0" y1="150.0" x2="777.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="767.8" y1="157.8" x2="772.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="760.0" y1="161.0" x2="760.0" y2="167.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="752.2" y1="157.8" x2="748.0" y2="162.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="749.0" y1="150.0" x2="743.0" y2="150.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="752.2" y1="142.2" x2="748.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="760.0" y1="139.0" x2="760.0" y2="133.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="767.8" y1="142.2" x2="772.0" y2="138.0" stroke="#2fbf5b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="760.0" cy="150.0" r="7" fill="#2fbf5b" stroke="#57606a" stroke-width="1.5"/>
+  <line x1="300.0" y1="186.0" x2="776.0" y2="186.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <path class="fleche" d="M540 216 H566" marker-end="url(#fl)"/>
+  <text x="300" y="217" text-anchor="start" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0969da">clignoter(Led.BLUE, fois=1)</text>
+  <text class="detail" x="300" y="238" text-anchor="start">fois vaut 1</text>
+  <line x1="603.0" y1="216.0" x2="609.0" y2="216.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="599.8" y1="223.8" x2="604.0" y2="228.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="592.0" y1="227.0" x2="592.0" y2="233.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="584.2" y1="223.8" x2="580.0" y2="228.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="581.0" y1="216.0" x2="575.0" y2="216.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="584.2" y1="208.2" x2="580.0" y2="204.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="592.0" y1="205.0" x2="592.0" y2="199.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <line x1="599.8" y1="208.2" x2="604.0" y2="204.0" stroke="#3d8bfd" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="592.0" cy="216.0" r="7" fill="#3d8bfd" stroke="#57606a" stroke-width="1.5"/>
+</svg>

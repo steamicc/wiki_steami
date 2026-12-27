@@ -14,6 +14,8 @@ description: 'Combiner deux boutons.'
 
 ```
 
+![Le bas de la carte V1c, quatre fois. Aucun bouton : la LED est éteinte. A seul ou B seul : la LED est bleue, car a or b est vrai. A et B ensemble : la LED est verte, car a and b est vrai.](/img/diagrams/bases-et-ou-non.svg)
+
 | A      | B      | `a and b` | `a or b` | `not a` |
 | ------ | ------ | --------- | -------- | ------- |
 | lâché  | lâché  | faux      | faux     | vrai    |

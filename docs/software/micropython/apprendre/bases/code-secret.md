@@ -22,6 +22,8 @@ Chiffré : ERQMRXU VWHDPL
 Déchiffré : BONJOUR STEAMI
 ```
 
+![Le mot BONJOUR devient ERQMRXU : B, le nombre 66, devient E, le nombre 69, et ainsi de suite, trois rangs plus loin. Après Z, on revient à A : X devient A, Y devient B, Z devient C.](/img/diagrams/bases-code-secret.svg)
+
 `% 26` fait revenir à A après Z. Les espaces ne sont pas des lettres de A à Z : le `if` les laisse passer sans les changer.
 
 **Défi** : retrouver le message sans connaître la clé, en essayant les 25 possibles.

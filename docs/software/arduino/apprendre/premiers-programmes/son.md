@@ -12,6 +12,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Le buzzer joue un la, 440 Hz, tant que le bouton A est appuyé.
 
+![Deux courbes l’une sous l’autre. En haut, le bouton A est appuyé trois fois, plus ou moins longtemps. En bas, le buzzer reçoit un signal carré pendant chaque appui, et rien entre les appuis.](/img/diagrams/bases-son.svg)
+
 `tone(broche, fréquence)` produit un signal carré à la fréquence demandée, en hertz. `tone(broche, fréquence, durée)` s'arrête seul après la durée indiquée en millisecondes.
 
 ```cpp file=.external/arduino-steami-sample/examples/io/jouer-son/jouer-son.ino
