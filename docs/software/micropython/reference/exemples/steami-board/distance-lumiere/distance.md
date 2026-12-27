@@ -17,6 +17,8 @@ Exemple `distance.py` de la couche `steami` ([micropython-steami-lib](https://gi
 
 La console écrit `Distance sensor: VL53L1X`, puis une distance chaque seconde, par exemple `182 mm (18.2 cm)`. La main qui s'approche du capteur, sur le bord de la partie ronde à droite de l'écran, fait baisser la valeur. `no result` s'affiche quand le capteur ne donne pas de mesure.
 
+[![La carte est à plat sur la table. La main à 45 cm au-dessus : la console écrit 450 mm (45.0 cm). La main plus près : 182 mm (18.2 cm).](/img/diagrams/exemple-distance.svg)](pathname:///img/diagrams/exemple-distance.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/distance.py

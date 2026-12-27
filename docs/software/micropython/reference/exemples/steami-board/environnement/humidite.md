@@ -17,6 +17,8 @@ Exemple `humidity.py` de la couche `steami` ([micropython-steami-lib](https://gi
 
 La console écrit `Humidity sensor: BME280` sur une V1c, puis l'humidité et le point de rosée une fois par seconde, par exemple `45.2 %RH, dew point 10.8 C`.
 
+[![Au repos : 45.2 %RH, dew point 10.8 C. En soufflant doucement sur le capteur : 71.8 %RH, dew point 18.2 C.](/img/diagrams/exemple-humidite.svg)](pathname:///img/diagrams/exemple-humidite.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/humidity.py

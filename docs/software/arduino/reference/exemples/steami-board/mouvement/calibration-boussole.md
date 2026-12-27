@@ -19,6 +19,8 @@ Exemple **CompassCalibration** de la bibliothèque STeaMi (**Fichier → Exemple
 
 La console écrit `Press A to calibrate and save, B to calibrate without saving.`, puis chaque seconde le cap, comme [Compass](./boussole.md), par exemple `273 deg W`. Après un appui sur A ou sur B, la console écrit `Calibrating for 12 s: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes. Elle écrit ensuite, après A, `Calibration saved: it stays after a reset.`, ou `Not saved: the board was not turned enough, a reading failed, or the config zone could not be written.` ; après B, `Calibration done (in RAM only).`, ou `Calibration failed: the board was not turned enough, or a reading failed.`
 
+[![Appuyer sur A, tourner la carte dans tous les sens pendant 12 secondes : la calibration est enregistrée, puis le cap s'écrit chaque seconde. Le bouton B calibre sans enregistrer.](/img/diagrams/exemple-calibration-boussole-arduino.svg)](pathname:///img/diagrams/exemple-calibration-boussole-arduino.svg)
+
 Cet exemple **modifie la carte** : un appui sur A écrit la calibration de la boussole dans la zone de configuration du DAPLink (clé `cm`). La zone est effacée puis réécrite ; ses autres réglages sont gardés.
 
 ## Le programme

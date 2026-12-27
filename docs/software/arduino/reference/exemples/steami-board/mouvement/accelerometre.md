@@ -19,6 +19,8 @@ Exemple **Accelerometer** de la bibliothèque STeaMi (**Fichier → Exemples →
 
 La console écrit `Accelerometer: ISM330DL`, puis cinq fois par seconde l'accélération sur les trois axes et sa norme, par exemple `x=0.01 y=-0.02 z=-1.00 g, strength 1.00`. Carte posée à plat, écran vers le haut, z vaut environ −1 g ; en penchant la carte, cette valeur passe sur x ou y, mais la norme reste proche de 1 g. Une secousse franche ajoute `SHAKEN` en fin de ligne.
 
+[![À plat, écran vers le haut, z vaut environ −1 g. Debout, connecteur en bas, la même valeur passe sur x. Secouée, la norme dépasse 2 g et SHAKEN s'ajoute.](/img/diagrams/exemple-accelerometre.svg)](pathname:///img/diagrams/exemple-accelerometre.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Accelerometer/Accelerometer.ino

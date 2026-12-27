@@ -19,6 +19,8 @@ Exemple **Buttons** de la bibliothèque STeaMi (**Fichier → Exemples → STeaM
 
 La console écrit `Buttons ready.`, puis une ligne à chaque appui et à chaque relâchement des sept boutons : `A pressed`, `A released`, `UP pressed`… Un bouton maintenu n'écrit qu'une ligne `pressed`, puis `released` quand on le lâche. Un bouton déjà enfoncé au démarrage ne compte pas comme un appui : s'il est relâché ensuite, seule la ligne `released` s'écrit. Le bouton Reset ne fait pas partie des sept : il redémarre la carte.
 
+[![Appuyer sur le bouton A écrit A pressed ; le relâcher écrit A released. La flèche du haut du D-PAD écrit UP pressed.](/img/diagrams/exemple-boutons-arduino.svg)](pathname:///img/diagrams/exemple-boutons-arduino.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Buttons/Buttons.ino

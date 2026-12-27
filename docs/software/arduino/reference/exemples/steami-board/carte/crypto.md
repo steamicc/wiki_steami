@@ -17,6 +17,8 @@ Exemple **Crypto** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi
 
 Une seule carte suffit. L'écran affiche d'abord `Hello STeaMi` sous le titre `Caesar clear`. Appuyer sur **A** pour voir le texte chiffré par un décalage de 3, puis la phrase retrouvée. Les pages suivantes montrent les nombres `n`, `e` et `d` des clés RSA, le mot `saucisse`, les nombres qui représentent son chiffrement et le mot retrouvé. Le dernier appui ramène à la première page.
 
+[![L'écran montre Hello STeaMi, puis, après un appui sur A, Khoor VWhdPl, la même phrase décalée de 3 lettres, puis la phrase retrouvée. Les pages suivantes font de même avec RSA.](/img/diagrams/exemple-crypto-arduino.svg)](pathname:///img/diagrams/exemple-crypto-arduino.svg)
+
 Le moniteur série à 115 200 bauds écrit toutes les étapes dès le démarrage. Il termine par `Both round trips are exact.` lorsque les deux déchiffrements retrouvent bien les textes de départ.
 
 ## Le programme

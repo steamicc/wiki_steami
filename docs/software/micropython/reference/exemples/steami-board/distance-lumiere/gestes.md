@@ -17,6 +17,8 @@ Exemple `gesture.py` de la couche `steami` ([micropython-steami-lib](https://git
 
 Sur une V1a ou une V1b seulement, la console écrit `Gesture sensor: APDS-9960`, puis une ligne à chaque geste reconnu quand une main balaie le capteur : `LEFT`, `RIGHT`, `UP` ou `DOWN`. Rien ne s'écrit tant qu'il n'y a pas de geste. Sur une V1c, la console écrit le message `E20` de `Gesture`, puis `No gesture sensor: not on this board`, et le programme s'arrête.
 
+[![V1a et V1b : la main balaie le capteur et chaque geste reconnu écrit LEFT, RIGHT, UP ou DOWN. Sur une V1c, sans capteur de gestes, la console le signale.](/img/diagrams/exemple-gestes.svg)](pathname:///img/diagrams/exemple-gestes.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/gesture.py

@@ -17,6 +17,8 @@ Exemple `light.py` de la couche `steami` ([micropython-steami-lib](https://githu
 
 Sur une V1a ou une V1b seulement, la console écrit `Light sensor: APDS-9960`, puis deux fois par seconde un nombre, par exemple `light 152`, qui augmente sous une lampe et diminue quand on masque le capteur.
 
+[![V1a et V1b : sous une lampe la console écrit light 152, capteur masqué light 9. Sur une V1c, sans capteur de lumière, elle le signale.](/img/diagrams/exemple-lumiere.svg)](pathname:///img/diagrams/exemple-lumiere.svg)
+
 Sur une V1c, la console écrit `[STeaMi] Light: this STeaMi is a V1c, it has no light sensor (APDS-9960 is on V1a/V1b only). read() will return 0. (E20)`, puis `No light sensor: not on this board`, et le programme s'arrête.
 
 ## Le programme

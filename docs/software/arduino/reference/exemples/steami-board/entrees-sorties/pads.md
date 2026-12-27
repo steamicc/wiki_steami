@@ -21,6 +21,8 @@ Exemple **Pads** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi �
 
 La console écrit d'abord `P24 open: LED off`. Quand le fil à pince crocodile relie P24 à la masse, la LED branchée sur P28 s'allume, le buzzer fait un bip bref et la console écrit `P24 grounded: LED on` ; quand le contact cesse, la LED s'éteint et la console écrit `P24 open: LED off`. Rien ne s'écrit tant que l'état ne change pas.
 
+[![Le haut de la carte V1c vu de face. À gauche de l'écran, de bas en haut, les pads 3V3, P24, P25 et GND ; à droite, de bas en haut, 3V3, P29, P28 et GND. Un fil à pinces crocodile relie P24 au pad GND de gauche : c'est le contact. À droite, le pad 3V3 est relié à une résistance de 220 ohms, puis à une LED, puis au pad P28 : l'anode de la LED est du côté de 3V3, la cathode du côté de P28. La LED s'allume quand P28 est mis à 0.](/img/diagrams/commandes-pads-led.svg)](pathname:///img/diagrams/commandes-pads-led.svg)
+
 Si l'extenseur ne répond pas, la console écrit `No pad expander: no answer` après le message `E10`, et plus rien ensuite.
 
 ## Le programme

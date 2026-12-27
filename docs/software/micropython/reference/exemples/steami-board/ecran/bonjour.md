@@ -17,6 +17,8 @@ Exemple `hello_world.py` de la bibliothèque `steami_screen` ([micropython-steam
 
 `HELLO` s'écrit en gris en haut, un compteur en grands chiffres blancs au centre, sous le petit mot `Demo` en gris, et deux lignes en gris foncé en bas : `screen`, puis `Hello world`. Le compteur part de `0` et augmente de 1 environ chaque seconde, un peu moins vite en réalité : la pause d'une seconde s'ajoute au temps de dessiner l'image et de l'envoyer à l'écran. Chaque nouveau lancement le fait repartir de `0`. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels.
 
+![Écran rond d'une V1c pendant l'exemple : HELLO en gris en haut, Demo puis 7 en grands chiffres blancs au centre, screen et Hello world en gris foncé en bas](/img/software/micropython/exemples/bonjour.webp)
+
 L'exemple n'utilise aucun capteur et n'écrit rien dans la console : seule la bibliothèque y écrit la ligne de la release, puis le message `E30` ou `E31` si l'écran ne démarre pas.
 
 ## Le programme

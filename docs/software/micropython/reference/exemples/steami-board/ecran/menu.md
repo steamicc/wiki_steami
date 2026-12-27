@@ -17,6 +17,8 @@ Exemple `ddap_menu.py` de la bibliothèque `steami_screen` ([micropython-steami-
 
 `Menu` en haut, puis les éléments de la liste, un par ligne, en gris : `Temperature`, `Humidity`, `Distance`, `Light`, `Battery` et `Proximity`. L'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre rectangulaire gris foncé. Au démarrage, c'est `Temperature`. Le bouton DOWN du D-PAD descend la sélection d'un élément, UP la remonte, et la liste boucle : DOWN sur `Proximity` revient à `Temperature`, UP sur `Temperature` passe à `Proximity`. Un bouton maintenu enfoncé fait défiler la sélection d'un élément par image : toutes les 250 ms environ, plus le temps de dessiner l'image et de l'envoyer.
 
+<video src="/img/software/micropython/exemples/menu-video.webm" poster="/img/software/micropython/exemples/menu-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et du D-PAD : DOWN descend la sélection jusqu'à Proximity, la liste défile d'une ligne, puis UP la remonte"></video>
+
 Sur une V1c, l'écran de 240 pixels n'affiche que cinq lignes : la liste défile pour garder l'élément sélectionné visible, et `Proximity` n'apparaît que quand la sélection descend. Sur une V1a ou une V1b, l'écran de 128 pixels affiche les six lignes, en niveaux de gris. Aucun bouton ne valide le choix : l'exemple montre seulement le déplacement de la sélection.
 
 La console ne reçoit que la ligne de la release. Si l'extenseur ne répond pas, le programme s'arrête sur une `OSError` dès le réglage des boutons.

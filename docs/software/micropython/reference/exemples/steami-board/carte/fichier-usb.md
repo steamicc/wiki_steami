@@ -19,6 +19,8 @@ Cet exemple **modifie la carte** : il nomme le fichier du disque USB `TEMP.CSV` 
 
 La console écrit toutes les 10 secondes la ligne ajoutée au fichier du disque USB : les secondes écoulées depuis le démarrage, puis la température, séparées par une virgule, par exemple `20,23.45`. Pour effacer d'abord le fichier, maintenir le bouton A enfoncé au lancement : la console écrit `Button A held: erasing the file (up to about 20 s).`, et le fichier recommence par l'en-tête `seconds,temperature_c`. Si l'effacement n'est pas confirmé, elle écrit `Erase failed: the file keeps its content.`, et les lignes s'ajoutent après l'ancien contenu.
 
+[![Toutes les 10 secondes, la ligne ajoutée au fichier s'écrit aussi dans la console. Le bouton A maintenu au lancement efface d'abord le fichier. Après débranchement et rebranchement, le lecteur STEAMI montre TEMP.CSV.](/img/diagrams/exemple-fichier-usb.svg)](pathname:///img/diagrams/exemple-fichier-usb.svg)
+
 Pour lire le fichier, débrancher la carte, et aussi la batterie si elle est branchée, puis la rebrancher : le lecteur **STEAMI** montre alors `TEMP.CSV`, à ouvrir dans un tableur.
 
 ## Le programme

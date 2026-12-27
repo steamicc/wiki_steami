@@ -17,6 +17,8 @@ Exemple `temperature.py` de la couche `steami` ([micropython-steami-lib](https:/
 
 La console écrit la ligne de la release, puis le capteur utilisé (`Temperature sensor: BME280` sur une V1c), puis la température une fois par seconde, par exemple `23.4 C`.
 
+[![Carte au repos : 23.4 C. Un doigt posé sur le capteur, en haut à droite de l'écran : la valeur monte, par exemple 25.1 C.](/img/diagrams/exemple-temperature.svg)](pathname:///img/diagrams/exemple-temperature.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/temperature.py

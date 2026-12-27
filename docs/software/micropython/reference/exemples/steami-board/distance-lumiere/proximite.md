@@ -17,6 +17,8 @@ Exemple `proximity.py` de la couche `steami` ([micropython-steami-lib](https://g
 
 La console écrit `Proximity sensor: VL53L1X`, puis deux fois par seconde une jauge de 20 caractères et la proximité, de 0 à 254, par exemple `[##############......] 180 near`. La main qui s'approche du capteur remplit la jauge ; `near` s'ajoute sous 100 mm. Sans cible, ou au-delà de 255 mm, la ligne est `[....................]   0`.
 
+[![Rien devant la carte : la jauge est vide et la proximité vaut 0. La main à quelques centimètres : la jauge se remplit, la proximité vaut 180 et near s'ajoute.](/img/diagrams/exemple-proximite.svg)](pathname:///img/diagrams/exemple-proximite.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/proximity.py

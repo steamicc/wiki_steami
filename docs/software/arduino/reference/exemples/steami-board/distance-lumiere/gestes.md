@@ -19,6 +19,8 @@ Exemple **Gesture** de la bibliothèque STeaMi (**Fichier → Exemples → STeaM
 
 Sur une V1a ou une V1b, la console écrit `Gesture sensor: APDS-9960`, puis une ligne à chaque geste reconnu quand une main balaie le capteur : `LEFT`, `RIGHT`, `UP` ou `DOWN`. Rien ne s'écrit tant qu'il n'y a pas de geste. Sur une V1c, la console écrit le message `E20` de `SteamiGesture`, puis `No gesture sensor: not on this board`, et plus rien ensuite.
 
+[![V1a et V1b : la main balaie le capteur et chaque geste reconnu écrit LEFT, RIGHT, UP ou DOWN. Sur une V1c, sans capteur de gestes, la console le signale.](/img/diagrams/exemple-gestes.svg)](pathname:///img/diagrams/exemple-gestes.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Gesture/Gesture.ino

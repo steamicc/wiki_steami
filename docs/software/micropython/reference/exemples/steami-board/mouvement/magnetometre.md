@@ -17,6 +17,8 @@ Exemple `magnetometer.py` de la couche `steami` ([micropython-steami-lib](https:
 
 La console écrit `Magnetometer: LIS2MDL - press MENU to calibrate (12 s).`, puis deux fois par seconde le champ magnétique sur les trois axes et son intensité, par exemple `x=12.3 y=-40.1 z=-55.6 uT, strength 69.6`. Avant calibration, ces valeurs contiennent le champ propre de la carte et peuvent dépasser de loin le champ terrestre (25 à 65 µT).
 
+[![Appuyer sur MENU et tourner la carte dans tous les sens pendant 12 secondes. L'intensité vaut ensuite 25 à 65 µT, et augmente beaucoup près d'un aimant.](/img/diagrams/exemple-magnetometre.svg)](pathname:///img/diagrams/exemple-magnetometre.svg)
+
 Après un appui sur MENU, la console écrit `Calibrating: turn the board in every direction...` : tourner lentement la carte dans tous les sens pendant 12 secondes, jusqu'à `Calibration done.`. Si un axe n'a pas été assez tourné, elle écrit à la place `An axis was not turned enough: press MENU to try again.`. Loin des aimants et des objets métalliques, l'intensité vaut ensuite environ 25 à 65 µT ; elle change quand un aimant ou un objet en acier s'approche.
 
 ## Le programme

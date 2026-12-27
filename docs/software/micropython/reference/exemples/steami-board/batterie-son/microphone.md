@@ -17,6 +17,8 @@ Exemple `microphone.py` de la couche `steami` ([micropython-steami-lib](https://
 
 La console écrit `Microphone: IMP34DT05`, puis cinq lignes par seconde : le niveau sonore estimé, en dB SPL, et entre parenthèses le plus fort échantillon, par exemple `51.9 dB SPL (peak 234)`. Les valeurs en dB SPL sont des **estimations** : sans étalonnage de la carte, elles ne remplacent pas un sonomètre (voir plus bas).
 
+[![Dans le calme, la console écrit par exemple 51.9 dB SPL (peak 234). Un son plus fort près de la carte : 68.1 dB SPL (peak 1023).](/img/diagrams/exemple-microphone.svg)](pathname:///img/diagrams/exemple-microphone.svg)
+
 Si le microphone n'envoie aucun son, la console écrit `[STeaMi] Microphone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`, puis `No microphone: no answer`, et plus rien ensuite.
 
 ## Le programme

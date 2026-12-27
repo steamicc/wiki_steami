@@ -19,6 +19,8 @@ Exemple **Gyroscope** de la bibliothèque STeaMi (**Fichier → Exemples → STe
 
 La console écrit `Gyroscope: ISM330DL`, puis cinq fois par seconde la vitesse de rotation autour des trois axes, par exemple `x=0.3 y=-0.2 z=0.1 dps`. Au repos, les valeurs restent proches de 0. En faisant tourner la carte posée à plat sur la table, z s'écarte de 0, puis revient près de 0 dès que la carte s'arrête.
 
+[![Carte immobile : les trois valeurs restent proches de 0. Tournée à plat sur la table, z s'écarte de 0.](/img/diagrams/exemple-gyroscope.svg)](pathname:///img/diagrams/exemple-gyroscope.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Gyroscope/Gyroscope.ino

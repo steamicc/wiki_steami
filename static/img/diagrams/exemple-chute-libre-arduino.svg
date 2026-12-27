@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 298" width="800" height="298"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un bip à chaque chute</title>
+  <desc id="desc">La carte tenue au-dessus d’un coussin : rien ne s’écrit. Lâchée de quelques centimètres : le buzzer bipe et la console écrit Fall 1.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="297" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Un bip à chaque chute</text>
+  <rect class="pan" x="24" y="54" width="212" height="108" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <path d="M60 152.0 q-8 -14 4 -18 q66 -10 132 0 q12 4 4 18 Z" fill="#dbe9ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g><rect x="87.4" y="84.0" width="8.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="110.2" y="84.0" width="6.4" height="4.5" rx="1" fill="#e8dcc0"/><rect x="95.2" y="70.0" width="44.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="97.2" y="69.0" width="40.1" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="154.5" y="74.5" width="5.8" height="4.0" rx="1" fill="#9a9da1"/><rect x="156.3" y="72.0" width="2.1" height="3.0" rx="1" fill="#2b2b2b"/><rect x="146.6" y="75.5" width="5.8" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="85.0" y="77.5" width="90.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="167.1" y="77.5" width="7.9" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <g transform="translate(160 67.0) scale(.75)"><path d="M240 0 H20 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 H240 z" fill="#ffe3c9" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">Tenir la carte au-dessus d’un coussin</text>
+  <text class="detail" x="256" y="91" text-anchor="start">quelques centimètres suffisent</text>
+  <rect class="con" x="256" y="102" width="520" height="32" rx="6"/>
+  <text class="c0" x="268" y="122" xml:space="preserve">(rien ne s’écrit)</text>
+  <rect class="pan" x="24" y="174" width="212" height="108" rx="8"/>
+  <clipPath id="s174"><rect x="25" y="175" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s174)">
+  <path d="M60 272.0 q-8 -14 4 -18 q66 -10 132 0 q12 4 4 18 Z" fill="#dbe9ff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g><rect x="87.4" y="226.0" width="8.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="110.2" y="226.0" width="6.4" height="4.5" rx="1" fill="#e8dcc0"/><rect x="95.2" y="212.0" width="44.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="97.2" y="211.0" width="40.1" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="154.5" y="216.5" width="5.8" height="4.0" rx="1" fill="#9a9da1"/><rect x="156.3" y="214.0" width="2.1" height="3.0" rx="1" fill="#2b2b2b"/><rect x="146.6" y="217.5" width="5.8" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="85.0" y="219.5" width="90.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="167.1" y="219.5" width="7.9" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <line x1="106.0" y1="188.0" x2="106.0" y2="206.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="130.0" y1="188.0" x2="130.0" y2="206.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="154.0" y1="188.0" x2="154.0" y2="206.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="192" text-anchor="start">La lâcher</text>
+  <text class="detail" x="256" y="211" text-anchor="start">le buzzer bipe et la chute est comptée</text>
+  <rect class="con" x="256" y="222" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="242" xml:space="preserve">Fall 1</text>
+</svg>
