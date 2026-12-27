@@ -34,7 +34,7 @@ Cliquer sur **Ouvrir dans STeaMi Python**, au-dessus du programme. Dans l'édite
 
 ## Ce que le programme doit afficher
 
-Une ligne par mesure, faite seulement de nombres, avec ou sans nom :
+Une ligne par mesure, faite de nombres, avec ou sans nom, avec ou sans unité :
 
 | Le programme écrit                    | La ligne affichée           | Résultat                                          |
 | ------------------------------------- | --------------------------- | ------------------------------------------------- |
@@ -43,9 +43,12 @@ Une ligne par mesure, faite seulement de nombres, avec ou sans nom :
 | `print((x, y, z))`                    | `(0.1, 0.2, 0.98)`          | trois courbes sur le même graphique               |
 | `print("temp:", t)`                   | `temp: 21.5`                | un graphique nommé `temp`                         |
 | `print("temp:", t, "hum:", h)`        | `temp: 21.5 hum: 40`        | deux graphiques, `temp` et `hum`                  |
+| `print("Distance :", d, "mm")`        | `Distance : 123 mm`         | un graphique nommé `Distance (mm)`                |
 | `print("accel.x:", x, "accel.y:", y)` | `accel.x: 0.1 accel.y: 0.2` | un graphique `accel`, avec les courbes `x` et `y` |
 
-Le **point** dans un nom réunit donc plusieurs courbes sur un même graphique, ce qui convient aux valeurs de même unité. Sans point, chaque nom a son graphique et son échelle.
+Le nom peut avoir plusieurs mots. L'**unité** se place après le nombre, ou entre parenthèses après le nom : elle rejoint alors le nom du graphique et celui de la colonne du fichier CSV. Une ligne peut contenir plusieurs mesures, comme `P : 1013.2 hPa  T : 21.5 °C`.
+
+Le **point** dans un nom réunit plusieurs courbes sur un même graphique, ce qui convient aux valeurs de même unité. Sans point, chaque nom a son graphique et son échelle.
 
 ### Un tableau de mesures {#tableau}
 
@@ -66,7 +69,12 @@ C'est la forme des programmes des activités [ExAO](../../../pour-la-classe/exao
 
 ### Ce qui n'est pas tracé {#pas-trace}
 
-Une ligne qui contient autre chose, comme `Température : 21.5 °C`, n'est pas tracée : elle reste dans la console. Un nom s'écrit sans espace.
+Les autres lignes restent dans la console, sans être tracées :
+
+- une phrase, comme `Il fait 21.5 °C dans la salle` ;
+- un mot inconnu après le nombre, comme `Score : 12 points`. Les unités lues sont celles des mesures courantes : `°C`, `%`, `hPa`, `mm`, `cm`, `m`, `g`, `mA`, `V`, `dB`, `ms`, `s`, `Hz`, `lx`… ;
+- un nom qui contient un nombre à part, comme `Tour 3 : 12 ms` : il y aurait un graphique par tour. Écrire plutôt `Tour : 12 ms` ;
+- un nombre à virgule décimale, comme `21,5 °C`. `print()` écrit toujours un point.
 
 Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/console.md#le-graphique) sont tracées aussi.
 
