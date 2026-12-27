@@ -37,6 +37,8 @@ Le STM32WB55RG a été sélectionné pour ses capacités multiprotocoles sans fi
 
 Le MCU organise ses périphériques sur plusieurs bus pour séparer les usages internes et externes :
 
+[![Autour du STM32WB55, trois liaisons restent dans la carte : I2C1 pour les capteurs, la jauge et le STM32F103, SPI1 pour l'écran, UART pour la console vers le STM32F103. Deux bus vont aux connecteurs : I2C3 sur P19 et P20 du connecteur de bord et sur les prises Qwiic, SPI2 sur P13 à P15. Un module mal branché dehors ne bloque pas les capteurs de la carte.](/img/diagrams/conception-bus.svg)](pathname:///img/diagrams/conception-bus.svg)
+
 - **I2C1** (interne) : capteurs, jauge batterie ; bus partagé avec le STM32F103
 - **I2C3** (externe) : connecteur edge, STEMMA/Qwiic
 - **SPI1** (interne) : écran (OLED sur la V1a et la V1b, TFT sur la V1c)
@@ -45,7 +47,9 @@ Le MCU organise ses périphériques sur plusieurs bus pour séparer les usages i
 
 ### Pourquoi un bus I2C unique pour les capteurs (FCT-39) ?
 
-Regrouper tous les capteurs internes sur I2C1 simplifie le routage PCB et permet au STM32F103 (DAPLink) d'accéder également aux capteurs via le même bus. Chaque capteur possède sa propre ligne d'interruption pour éviter le polling.
+Regrouper tous les capteurs internes sur I2C1 simplifie le routage PCB et permet au STM32F103 (DAPLink) d'accéder également aux capteurs via le même bus. Les capteurs de distance et de mouvement et la boussole ont chacun leur ligne d'interruption : le programme n'a pas à les interroger sans cesse.
+
+[![Sur la V1c, les deux fils SCL et SDA du bus I2C1 relient le STM32WB55 à sept composants, chacun avec son adresse : la boussole LIS2MDL à 0x1E, le MCP23009 à 0x20, le capteur de distance VL53L1X à 0x29, le STM32F103 à 0x3B, la jauge BQ27441 à 0x55, le capteur de mouvement ISM330DLC à 0x6B et le BME280 à 0x76. Sans bus partagé, il faudrait quatorze fils.](/img/diagrams/conception-un-seul-bus.svg)](pathname:///img/diagrams/conception-un-seul-bus.svg)
 
 ## Voir aussi
 

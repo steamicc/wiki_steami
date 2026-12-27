@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 366" width="800" height="366"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un bus partagé : deux fils pour sept composants</title>
+  <desc id="desc">Sur la V1c, les deux fils SCL et SDA du bus I2C1 relient le STM32WB55 à sept composants, chacun avec son adresse : la boussole LIS2MDL à 0x1E, le MCP23009 à 0x20, le capteur de distance VL53L1X à 0x29, le STM32F103 à 0x3B, la jauge BQ27441 à 0x55, le capteur de mouvement ISM330DLC à 0x6B et le BME280 à 0x76. Sans bus partagé, il faudrait quatorze fils.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="365" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un bus partagé : deux fils pour sept composants</text>
+  <rect x="36" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="36" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="52" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="52" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="68" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="68" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="84" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="84" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="100" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="100" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="116" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="116" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="132" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="132" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="148" y="58" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="148" y="128" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="18" y="76" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="174" y="76" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="18" y="92" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="174" y="92" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="18" y="108" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="174" y="108" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="64" width="150" height="64" rx="6" fill="#24292f" stroke="#00796b" stroke-width="2.5"/>
+  <text x="99" y="91.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">STM32WB55</text>
+  <text x="99" y="110.5" text-anchor="middle" font-size="13" font-weight="400" fill="#c9d1d9">bus I2C1</text>
+  <path d="M60 134 V164 H776" fill="none" stroke="#00796b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 134 V188 H776" fill="none" stroke="#303f9f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="228" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#00796b">SCL</text>
+  <text x="228" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#303f9f">SDA</text>
+  <path d="M60 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="60.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="100.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="28" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="78" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">LIS2MDL</text>
+  <text x="78" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">boussole</text>
+  <rect x="46" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="78" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x1E</text>
+  <path d="M174 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M198 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="174.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="198.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="136" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="186" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">MCP23009</text>
+  <text x="186" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">croix, pads</text>
+  <rect x="154" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="186" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x20</text>
+  <path d="M282 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M306 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="282.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="306.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="244" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="294" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">VL53L1X</text>
+  <text x="294" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">distance</text>
+  <rect x="262" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="294" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x29</text>
+  <path d="M390 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M414 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="390.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="414.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="352" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="402" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">STM32F103</text>
+  <text x="402" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">fichiers</text>
+  <rect x="370" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="402" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x3B</text>
+  <path d="M498 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M522 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="498.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="522.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="460" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="510" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">BQ27441</text>
+  <text x="510" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">jauge</text>
+  <rect x="478" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="510" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x55</text>
+  <path d="M606 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M630 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="606.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="630.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="568" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="618" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">ISM330DLC</text>
+  <text x="618" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">mouvement</text>
+  <rect x="586" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="618" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x6B</text>
+  <path d="M714 164 V226" fill="none" stroke="#00796b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M738 188 V226" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="714.0" cy="164.0" r="4" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <circle cx="738.0" cy="188.0" r="4" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <rect x="676" y="226" width="100" height="86" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text x="726" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">BME280</text>
+  <text x="726" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">air</text>
+  <rect x="694" y="278" width="64" height="24" rx="12" fill="#fff1e8" stroke="none" stroke-width="1.5"/>
+  <text x="726" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">0x76</text>
+  <text x="400" y="346" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Chaque composant ne répond qu'à son adresse. Sans bus partagé, il faudrait quatorze fils.</text>
+</svg>

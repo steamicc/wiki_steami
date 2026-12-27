@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Des bus séparés pour la carte et pour le dehors</title>
+  <desc id="desc">Autour du STM32WB55, trois liaisons restent dans la carte : I2C1 pour les capteurs, la jauge et le STM32F103, SPI1 pour l'écran, UART pour la console vers le STM32F103. Deux bus vont aux connecteurs : I2C3 sur P19 et P20 du connecteur de bord et sur les prises Qwiic, SPI2 sur P13 à P15. Un module mal branché dehors ne bloque pas les capteurs de la carte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="409" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Des bus séparés pour la carte et pour le dehors</text>
+  <rect x="24" y="58" width="268" height="300" rx="12" fill="#e0f2f1" stroke="none" stroke-width="1.5"/>
+  <text x="158" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#00796b">Dans la carte</text>
+  <rect x="508" y="58" width="268" height="300" rx="12" fill="#f3e5f5" stroke="none" stroke-width="1.5"/>
+  <text x="642" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#7b1fa2">Vers les connecteurs</text>
+  <rect x="338" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="338" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="354" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="354" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="370" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="370" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="386" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="386" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="402" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="402" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="418" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="418" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="434" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="434" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="450" y="136" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="450" y="272" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="154" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="154" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="170" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="170" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="186" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="186" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="202" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="202" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="218" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="218" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="234" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="234" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="250" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="474" y="250" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="326" y="142" width="148" height="130" rx="6" fill="#24292f" stroke="#00796b" stroke-width="2.5"/>
+  <text x="400" y="193" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">STM32WB55</text>
+  <text x="400" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#c9d1d9">Cortex-M4</text>
+  <text x="400" y="231" text-anchor="middle" font-size="13" font-weight="400" fill="#c9d1d9">64 MHz</text>
+  <rect x="40" y="98" width="226" height="70" rx="8" fill="#ffffff" stroke="#00796b" stroke-width="1.5"/>
+  <text x="153" y="128.5" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">I2C1</text>
+  <text x="153" y="147.5" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">capteurs, jauge, STM32F103</text>
+  <path d="M266 133 H300 V168 H318" fill="none" stroke="#00796b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="184" width="226" height="70" rx="8" fill="#ffffff" stroke="#00796b" stroke-width="1.5"/>
+  <text x="153" y="214.5" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">SPI1</text>
+  <text x="153" y="233.5" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">écran</text>
+  <path d="M266 219 H300 V206 H318" fill="none" stroke="#00796b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="40" y="270" width="226" height="70" rx="8" fill="#ffffff" stroke="#00796b" stroke-width="1.5"/>
+  <text x="153" y="300.5" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">UART</text>
+  <text x="153" y="319.5" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">console, vers le STM32F103</text>
+  <path d="M266 305 H300 V244 H318" fill="none" stroke="#00796b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="526" y="120" width="234" height="82" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="643" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">I2C3</text>
+  <text x="643" y="166" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">connecteur de bord : P19, P20</text>
+  <text x="643" y="185" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">prises Qwiic</text>
+  <path d="M526 161 H500 V172 H482" fill="none" stroke="#7b1fa2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="526" y="238" width="234" height="82" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="643" y="274.5" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">SPI2</text>
+  <text x="643" y="293.5" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">connecteur de bord : P13 à P15</text>
+  <path d="M526 279 H500 V244 H482" fill="none" stroke="#7b1fa2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="390" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Un module mal branché dehors ne bloque pas les capteurs de la carte : ils ne sont pas sur le même bus.</text>
+</svg>

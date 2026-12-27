@@ -96,6 +96,8 @@ Le détail par release est donné dans la page [Écran](../hardware/main-compone
 | CS_OLED               | PD0           |
 | RST_OLED              | PA12          |
 
+[![Face avant de la V1c, prise USB en haut. Au-dessus de l'écran, de gauche à droite : LED_CHG, LED_STATUS, LED_BLE. Sous l'écran, au centre : LED_RBG. À droite, au-dessus du bouton A : LED_DAP puis LED_COM.](/img/diagrams/leds-carte.svg)](pathname:///img/diagrams/leds-carte.svg)
+
 #### LED RGB utilisateur
 
 - **Composant** : Wurth 150505M173300 (LED RGB SMD 5050)
@@ -121,6 +123,8 @@ Seuls les repères sérigraphiés des LEDs changent entre les releases (LED2 à 
 ### Boutons de contrôle (FP9)
 
 Le système nécessite 7 boutons utilisateur au total. Les boutons directionnels passent par l'expandeur GPIO MCP23009 pour économiser des broches MCU.
+
+[![À gauche, les boutons A, B et MENU ont chacun leur broche du STM32WB55 : PA7, PA8 et PA0. A est aussi sur P5, B sur P11, et MENU réveille la carte. À droite, les quatre directions de la croix, UP, DOWN, LEFT et RIGHT, passent par le MCP23009 et les deux fils du bus I2C1.](/img/diagrams/conception-boutons.svg)](pathname:///img/diagrams/conception-boutons.svg)
 
 #### Boutons directionnels (via MCP23009)
 
@@ -165,6 +169,8 @@ Deux signaux touchent à l'alimentation (feuilles FP2 et FP14 des schémas) :
 ### Sortie audio (FP10)
 
 Un buzzer électromagnétique permet la génération de sons : une bobine de 16 Ω fait vibrer une membrane, comme dans un haut-parleur. Il est alimenté en +3V3 par R68 (0 Ω) et commandé par le transistor MOSFET T2, avec une diode de roue libre D15 qui protège T2 quand le courant de la bobine est coupé. Ce montage est identique sur les trois releases.
+
+[![La broche PA11 du STM32WB55 envoie un signal carré, à 440 Hz pour un la. Il ouvre et ferme le transistor T2, qui laisse passer ou coupe le courant de la bobine de 16 ohms, alimentée en 3,3 V. La membrane vibre et produit le son. La diode D15 protège le transistor à chaque coupure.](/img/diagrams/conception-buzzer.svg)](pathname:///img/diagrams/conception-buzzer.svg)
 
 - **Composant** : PUI Audio SMT-0825-S-HT-R
 - **Type** : Transducteur électromagnétique montage en surface

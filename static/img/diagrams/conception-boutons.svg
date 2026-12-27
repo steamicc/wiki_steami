@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 356" width="800" height="356"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois boutons directs, quatre par un seul bus</title>
+  <desc id="desc">À gauche, les boutons A, B et MENU ont chacun leur broche du STM32WB55 : PA7, PA8 et PA0. A est aussi sur P5, B sur P11, et MENU réveille la carte. À droite, les quatre directions de la croix, UP, DOWN, LEFT et RIGHT, passent par le MCP23009 et les deux fils du bus I2C1.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="355" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois boutons directs, quatre par un seul bus</text>
+  <rect x="332" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="332" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="348" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="348" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="364" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="364" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="380" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="380" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="396" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="396" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="412" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="412" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="428" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="428" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="444" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="444" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="460" y="90" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="460" y="308" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="108" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="108" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="124" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="124" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="140" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="140" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="156" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="156" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="172" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="172" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="188" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="188" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="204" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="204" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="220" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="220" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="236" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="236" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="252" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="252" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="268" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="268" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="314" y="284" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="480" y="284" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="320" y="96" width="160" height="212" rx="6" fill="#24292f" stroke="#00796b" stroke-width="2.5"/>
+  <text x="400" y="207" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">STM32WB55</text>
+  <rect x="150" y="102" width="40" height="40" rx="5" fill="#8b949e" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="170.0" cy="122.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="136" y="120" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328">A</text>
+  <text x="136" y="139" text-anchor="end" font-size="13" font-weight="400" fill="#57606a">aussi sur P5</text>
+  <path d="M196 122 L308 122" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="308.0,122.0 299.9,125.9 299.9,118.1 308.0,122.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="252" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">PA7</text>
+  <rect x="150" y="182" width="40" height="40" rx="5" fill="#8b949e" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="170.0" cy="202.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="136" y="200" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328">B</text>
+  <text x="136" y="219" text-anchor="end" font-size="13" font-weight="400" fill="#57606a">aussi sur P11</text>
+  <path d="M196 202 L308 202" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="308.0,202.0 299.9,205.9 299.9,198.1 308.0,202.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="252" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">PA8</text>
+  <rect x="150" y="262" width="40" height="40" rx="5" fill="#8b949e" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="170.0" cy="282.0" r="12" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="136" y="280" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328">MENU</text>
+  <text x="136" y="299" text-anchor="end" font-size="13" font-weight="400" fill="#57606a">réveille la carte</text>
+  <path d="M196 282 L308 282" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="308.0,282.0 299.9,285.9 299.9,278.1 308.0,282.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="252" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">PA0</text>
+  <rect x="564" y="160" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="564" y="246" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="580" y="160" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="580" y="246" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="596" y="160" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="596" y="246" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="612" y="160" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="612" y="246" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="628" y="160" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="628" y="246" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="644" y="160" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="644" y="246" width="7" height="6" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="546" y="178" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="664" y="178" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="546" y="194" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="664" y="194" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="546" y="210" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="664" y="210" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="546" y="226" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="664" y="226" width="6" height="7" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="552" y="166" width="112" height="80" rx="6" fill="#24292f" stroke="#bc4c00" stroke-width="2.5"/>
+  <text x="608" y="201.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">MCP23009</text>
+  <text x="608" y="220.5" text-anchor="middle" font-size="13" font-weight="400" fill="#c9d1d9">0x20</text>
+  <path d="M488 198 H542" fill="none" stroke="#00796b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M488 214 H542" fill="none" stroke="#303f9f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="515" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#00796b">I2C1</text>
+  <path d="M728 160 l46 46 l-46 46 l-46 -46 Z" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="728.0" cy="176.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="728" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">UP</text>
+  <circle cx="728.0" cy="236.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="728" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">DOWN</text>
+  <circle cx="698.0" cy="206.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <circle cx="758.0" cy="206.0" r="7" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <path d="M672 206 H682" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="728" y="300" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">croix : UP, DOWN,</text>
+  <text x="728" y="318" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">LEFT, RIGHT</text>
+  <text x="228" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">une broche par bouton</text>
+  <text x="608" y="336" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">deux fils partagés</text>
+</svg>

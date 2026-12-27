@@ -43,6 +43,8 @@ Les exigences sont communes aux trois releases de la carte. Quand l'implémentat
 
 La carte intègre des capteurs embarqués couvrant distance, mouvement et environnement, ainsi que la lumière sur la V1a et la V1b. Les capteurs I2C sont regroupés sur un bus interne commun ; certains disposent de lignes d'interruption individuelles (VL53L1X, ISM330DLC, LIS2MDL).
 
+[![Sur la face avant de la STeaMi V1c : le BME280, qui mesure la température, l'humidité et la pression, en haut à droite de l'écran, le capteur de distance VL53L1X juste au-dessous et le microphone IMP34DT05 en bas à droite de l'écran. Sur la face arrière, au centre : le capteur de mouvement ISM330DLC et la boussole LIS2MDL.](/img/diagrams/conception-capteurs.svg)](pathname:///img/diagrams/conception-capteurs.svg)
+
 Les capteurs de distance et de mouvement sont les mêmes sur les trois releases. Les capteurs d'environnement et de lumière diffèrent (voir [Capteurs d'environnement](#capteurs-denvironnement)).
 
 #### Capteur de distance VL53L1X
@@ -139,6 +141,8 @@ Le capteur de température doit être thermiquement éloigné de tout composant 
 
 Côté STM32F103, le bus arrive sur PB10/PB11 à partir de l'indice B1 (V1b, V1c) : c'est le périphérique I2C2 du STM32F103, relié à l'I2C1 du STM32WB55 (encadré « I2C2_STM32F103 = I2C1_STM32WB55 » de la feuille FP14). Sur ces releases, PB6/PB7 portent USART1_TX/RX vers le connecteur J9. Sur les indices A et A1 (V1a), le bus arrive sur PB6/PB7, l'I2C1 du STM32F103.
 
+[![Le STM32WB55RG, maître du bus I2C1 (PB8 SCL, PB9 SDA), et ses sept esclaves avec leur adresse 7 bits : ISM330DLC 0x6B, LIS2MDL 0x1E, VL53L1X 0x29, MCP23009 0x20, BQ27441 0x55, pont DAPLink du STM32F103 0x3B (PB10, PB11) et BME280 0x76. Pull-up R15 et R16 de 4,7 kΩ. Interruptions INT_ACC (PC13), INT_MAG (PD1), INT_DIST (PB12) et INT_EXPANDER (PB0).](/img/diagrams/bus-i2c-v1c.svg)](pathname:///img/diagrams/bus-i2c-v1c.svg)
+
 ### Extension GPIO (FP7)
 
 L'expandeur MCP23009 fournit 8 GPIO supplémentaires, utilisés pour les boutons directionnels et les pads crocodile.
@@ -173,6 +177,8 @@ Le connecteur edge fournit un accès aux broches P0-P20 avec support pour :
 - SPI (P13-P15)
 - I2C (P19-P20)
 - PWM (P7, P10, P11)
+
+[![Les 25 contacts du connecteur edge compatible micro:bit, de gauche à droite sur la face avant : P0 à P20, 3V3 et GND, avec la broche du STM32WB55 et les fonctions de chaque contact. Brochage identique sur V1a, V1b et V1c.](/img/diagrams/edge-connector.svg)](pathname:///img/diagrams/edge-connector.svg)
 
 #### Connecteur STEMMA/Qwiic
 
