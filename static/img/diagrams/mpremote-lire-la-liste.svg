@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="900" height="288"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Lire une ligne de mpremote connect list</title>
+  <desc id="desc">Une ligne de mpremote connect list, de gauche à droite : le port, /dev/ttyACM4, qui peut changer au branchement ; le numéro de série, propre à chaque carte et qui ne change jamais ; l'identifiant USB, 0d28:0204, celui d'une interface DAPLink ; le nom, STeaMi CMSIS-DAP, qui confirme que c'est une STeaMi.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="899" height="287" rx="12"/>
+  <text class="titre" x="24" y="40" text-anchor="start">Lire une ligne de mpremote connect list</text>
+  <rect x="24" y="60" width="852" height="46" rx="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="38" y="88" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13.6" font-weight="400" fill="#ffd43b" xml:space="preserve">/dev/ttyACM4</text>
+  <text x="157.5" y="88" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13.6" font-weight="400" fill="#79c0ff" xml:space="preserve">08390001066eff56…97969908</text>
+  <text x="383.5" y="88" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13.6" font-weight="400" fill="#7ee787" xml:space="preserve">0d28:0204</text>
+  <text x="478.5" y="88" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13.6" font-weight="400" fill="#c9d1d9" xml:space="preserve">Arm</text>
+  <text x="524.3" y="88" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13.6" font-weight="400" fill="#7ee787" xml:space="preserve">STeaMi CMSIS-DAP</text>
+  <path d="M38 112 V118 H136 V112" fill="none" stroke="#9a6700" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87 118 V132 H114 V146" fill="none" stroke="#9a6700" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24.0" y="146" width="180" height="84" rx="8" fill="#fff8d6" stroke="#9a6700" stroke-width="1.5"/>
+  <text class="nom" x="114" y="171" text-anchor="middle">Port</text>
+  <text class="detail" x="114" y="193" text-anchor="middle">peut changer</text>
+  <text class="detail" x="114" y="212" text-anchor="middle">au branchement</text>
+  <path d="M158 112 V118 H362 V112" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M260 118 V132 H324 V146" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="214.0" y="146" width="220" height="84" rx="8" fill="#e7f1fd" stroke="#0969da" stroke-width="1.5"/>
+  <text class="nom" x="324" y="171" text-anchor="middle">Numéro de série</text>
+  <text class="detail" x="324" y="193" text-anchor="middle">propre à chaque carte,</text>
+  <text class="detail" x="324" y="212" text-anchor="middle">ne change jamais</text>
+  <path d="M383 112 V118 H457 V112" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M420 118 V132 H546 V146" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="444.0" y="146" width="204" height="84" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="546" y="171" text-anchor="middle">Identifiant USB</text>
+  <text class="detail" x="546" y="193" text-anchor="middle">celui d'une interface</text>
+  <text class="detail" x="546" y="212" text-anchor="middle">DAPLink</text>
+  <path d="M524 112 V118 H655 V112" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M590 118 V132 H766 V146" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="660.0" y="146" width="212" height="84" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="766" y="171" text-anchor="middle">Nom</text>
+  <text class="detail" x="766" y="193" text-anchor="middle">la carte est bien</text>
+  <text class="detail" x="766" y="212" text-anchor="middle">une STeaMi</text>
+  <text class="detail" x="24" y="266" text-anchor="start">Le numéro de série est raccourci ici. Une ligne qui contient None est un port interne de l'ordinateur : l'ignorer.</text>
+</svg>
