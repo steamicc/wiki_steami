@@ -43,6 +43,8 @@ Le capteur peut aussi signaler chaque nouvelle mesure sur une broche d'interrupt
 
 **Ce qu'on observe** : la console écrit une ligne par seconde environ, avec la pression et la température, par exemple `P=1008.42 hPa  T=24.31 C`. La pression change peu dans une pièce : en soulevant la carte d'un mètre, elle baisse d'environ 0,12 hPa, un écart qui devrait se voir sur la deuxième décimale, en comparant quelques lignes avant et après.
 
+[![V1a et V1b seulement. En bas : P=1008.42 hPa T=24.31 C. Un étage plus haut : P=1008.05 hPa T=24.27 C.](/img/diagrams/pilote-wsen-pads-lire-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-lire-arduino.svg)
+
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/read_pressure_temperature/read_pressure_temperature.ino
 
 ```
@@ -57,6 +59,8 @@ Comme le capteur mesure une fois par seconde, la mesure suivante est déjà prê
 
 **Ce qu'on observe** : la console écrit dix lignes, une par demi-seconde environ, avec la pression et la température, par exemple `P: 1008.42 hPa  T: 24.31 °C`, puis plus rien : le programme s'arrête après la dixième lecture. Pour le relancer, appuyer sur le bouton Reset de la carte.
 
+[![V1a et V1b seulement. Le capteur mesure en continu ; le programme lit la dernière valeur toutes les demi-secondes : P: 1008.42 hPa T: 24.31 °C.](/img/diagrams/pilote-wsen-pads-continu-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-continu-arduino.svg)
+
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/continuous_reader/continuous_reader.ino
 
 ```
@@ -70,6 +74,8 @@ En mesure continue, ces deux fonctions ne déclenchent aucune mesure : elles lis
 ## one_shot_reader {#one_shot_reader}
 
 **Ce qu'on observe** : la même chose qu'avec [continuous_reader](#continuous_reader) : dix lignes, une par demi-seconde environ, par exemple `P: 1008.42 hPa  T: 24.31 °C`, puis plus rien. Si le capteur ne répond pas à temps, la ligne est remplacée par `WSEN-PADS read failed.` et le programme passe à la lecture suivante. La différence ne se voit pas sur la console : elle est dans la façon dont le capteur mesure.
+
+[![V1a et V1b seulement. À chaque lecture, le programme demande une mesure, puis le capteur se rendort. La console écrit la même chose : P: 1008.42 hPa T: 24.31 °C.](/img/diagrams/pilote-wsen-pads-une-mesure-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-une-mesure-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/one_shot_reader/one_shot_reader.ino
 
@@ -88,6 +94,8 @@ Entre deux lectures, le capteur ne mesure pas, ce qui économise de l'énergie :
 ```text
 T: 24.3°C [############--------] | P:1008.4hPa [#########-----------]
 ```
+
+[![V1a et V1b seulement. À 24,3 °C, la barre de température a 12 dièses sur 20. Dans une pièce plus chaude, à 26,6 °C, elle s'allonge : 15 dièses. La ligne se voit dans un terminal, pas dans la console de la page.](/img/diagrams/pilote-wsen-pads-barres-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-barres-arduino.svg)
 
 La barre de température va de 15 °C (vide) à 30 °C (pleine) : chaque `#` vaut 0,75 °C. Celle de pression va de 960 à 1060 hPa : chaque `#` vaut 5 hPa, soit une quarantaine de mètres d'altitude, si bien qu'elle ne bouge presque pas dans une pièce.
 
@@ -109,6 +117,8 @@ Le programme met en forme les nombres avec `dtostrf()`, avec une décimale, sur 
 
 **Ce qu'on observe** : au démarrage, la console écrit `Pressure monitor started` puis `Alert threshold: 1000 hPa`. Ensuite, elle n'écrit rien tant que la pression reste au-dessus du seuil : le programme n'affiche jamais la pression elle-même. Quand la pression passe sous 1000 hPa, la console écrit une fois `ALERT: pressure dropped below 1000 hPa` ; quand elle repasse au-dessus, une fois `INFO: pressure back above 1000 hPa`. Si la pression est déjà sous le seuil au démarrage, ce qui est courant à plus d'une centaine de mètres d'altitude, l'alerte s'affiche dès la première lecture.
 
+[![V1a et V1b seulement. Ici, 1000,2 hPa en bas : rien ne s'écrit. Un étage plus haut, 999,8 hPa : la console écrit ALERT. De retour en bas : INFO.](/img/diagrams/pilote-wsen-pads-alerte-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-alerte-arduino.svg)
+
 Pour voir l'alerte sans attendre une tempête, remplacer le seuil `PRESSURE_ALERT_HPA`, un nombre entier de hPa, par l'entier juste en dessous de la pression du moment, lue par exemple avec [read_pressure_temperature](#read_pressure_temperature), puis recompiler l'exemple, par exemple dans un [Codespace](../../outils/codespace/index.md). Avec une pression de 1008,42 hPa et un seuil de 1008, monter la carte d'environ 3,5 m, un peu plus d'un étage, suffit à passer sous le seuil (1 hPa correspond à environ 8 m d'altitude).
 
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/threshold_alert/threshold_alert.ino
@@ -127,6 +137,8 @@ Le capteur mesure la pression du lieu, pas la pression ramenée au niveau de la 
 
 **Ce qu'on observe** : toutes les 10 secondes, la console écrit la pression et une tendance, par exemple `P: 1008.42 hPa, Pressure is stable`. La première ligne se termine par `N/A` : il faut au moins deux valeurs pour comparer. Ensuite, la tendance vaut `stable`, `rising` (la pression monte : beau temps à venir, d'après le commentaire de l'exemple) ou `falling` (la pression baisse : pluie ou vent à venir).
 
+[![V1a et V1b seulement. Carte immobile : stable. Après deux étages de montée : falling, la pression baisse. En redescendant : rising.](/img/diagrams/pilote-wsen-pads-tendance-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-tendance-arduino.svg)
+
 Avec les réglages d'origine, la tendance reste `stable` sur une carte immobile : l'exemple ne compare que des mesures prises à moins de deux minutes d'écart, trop peu pour une évolution météo (voir plus bas). Pour la voir changer, emporter la carte au moins deux étages plus haut et l'y laisser : quelques dizaines de secondes plus tard, la ligne se termine par `falling`, puis revient à `stable` quand les valeurs gardées ont surtout été mesurées à la nouvelle hauteur. En montant, la pression baisse : c'est bien `falling` qui s'affiche. En redescendant, la console écrit de même `rising`.
 
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/pressure_trend/pressure_trend.ino
@@ -144,6 +156,8 @@ Les dix valeurs couvrent une minute et demie, et les milieux des deux moitiés s
 ## altitude {#altitude}
 
 **Ce qu'on observe** : la console écrit une ligne par seconde environ, avec la pression et l'altitude estimée, par exemple `P=1000.00 hPa  alt=110.9 m`. Cette altitude peut être fausse de plusieurs dizaines de mètres selon la météo du jour, mais elle suit bien les changements de hauteur : en montant d'un étage, elle augmente d'environ 3 m.
+
+[![V1a et V1b seulement. À 1000,0 hPa : 110.9 m. Un étage plus haut, la pression baisse et l'altitude gagne environ 3 m.](/img/diagrams/pilote-wsen-pads-altitude-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-altitude-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/altitude/altitude.ino
 
@@ -175,6 +189,8 @@ Calibration:
 --------------------------------------------------
 ```
 
+[![V1a et V1b seulement. Le programme connaît l'altitude du lieu, 12 m, et en déduit la pression au niveau de la mer. Un étage plus haut, l'altitude affichée passe à 15.2 m.](/img/diagrams/pilote-wsen-pads-altitude-connue-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-altitude-connue-arduino.svg)
+
 Ensuite, elle écrit chaque seconde l'altitude et la pression, par exemple `Altitude:   12.0 m | Pressure: 1008.4 hPa`. Au départ, l'altitude affichée est proche de l'altitude connue, 12 m dans l'exemple ; elle suit ensuite les changements de hauteur de la carte, d'environ 3 m par étage.
 
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/altitude_calibration/altitude_calibration.ino
@@ -200,6 +216,8 @@ La calibration repose sur une seule mesure, faite au démarrage, et suppose que 
 ## floor_detector {#floor_detector}
 
 **Ce qu'on observe** : au démarrage, la console écrit `Calibrating reference altitude (floor 0)...`. Pendant une dizaine de secondes, garder la carte immobile, à hauteur constante : la console écrit ensuite l'altitude de référence, par exemple `Reference altitude: 112.3 m`. Cet endroit devient l'étage 0. En emportant la carte un étage plus haut, par l'escalier ou l'ascenseur, la console écrit par exemple `Floor: 1  (Δ=1.8 m)` ; en redescendant, `Floor: 0  (Δ=1.0 m)`. La ligne apparaît dès que l'écart franchit le seuil (voir plus bas), souvent avant d'arriver à l'étage : le Δ affiché est l'écart d'altitude à ce moment-là, pas la hauteur de l'étage. Le programme n'écrit rien tant que l'étage ne change pas.
+
+[![V1a et V1b seulement. L'endroit du lancement devient l'étage 0. Un étage plus haut, la console écrit 1 ; de retour en bas, 0.](/img/diagrams/pilote-wsen-pads-etages-arduino.svg)](pathname:///img/diagrams/pilote-wsen-pads-etages-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/WSEN-PADS/floor_detector/floor_detector.ino
 

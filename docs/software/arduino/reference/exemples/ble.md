@@ -68,6 +68,8 @@ Un détail de la bibliothèque explique comment le nom arrive au récepteur. Une
 
 **Ce qu'on observe** : après la ligne de la bibliothèque qui donne la release de la carte, par exemple `[STeaMi] Board V1c (read from the board config, revision 131)`, la console écrit le capteur utilisé, `Temperature sensor: BME280` sur une V1c, puis `BLE Beacon ready: STeaMi-Beacon`, avec le nom choisi, puis chaque seconde la température diffusée, par exemple `Advertising — T = 23.47 C`. Ce que la carte émet se voit depuis un autre appareil. Dans une application de scan BLE sur téléphone, comme nRF Connect ou LightBlue, une balise nommée `STeaMi-Beacon` apparaît, avec deux octets de données du fabricant, d'identifiant `0x0059`, qui changent avec la température.
 
+[![La carte diffuse chaque seconde sa température sous le nom STeaMi-Beacon. Une application de scan BLE sur un téléphone montre ce nom et deux octets de données, 0x09 0x2B pour 23,47 °C.](/img/diagrams/pilote-ble-balise-arduino.svg)](pathname:///img/diagrams/pilote-ble-balise-arduino.svg)
+
 Si aucun capteur de température ne répond, la bibliothèque écrit un message codé (voir [Les messages](/docs/software/arduino/explorer/avance/carte/messages)), puis la console écrit `No temperature sensor:` suivi de la raison, par exemple `No temperature sensor: no answer`, et l'exemple s'arrête, avant même de démarrer la radio. Si une lecture échoue ensuite, la console écrit `Temperature read failed, advertising not updated.` : l'annonce n'est pas mise à jour, et le programme réessaie une seconde plus tard.
 
 **Matériel** : une carte, de n'importe quelle release. Pour voir les annonces : un téléphone avec une application de scan BLE, ou une deuxième carte avec [BleRssiProximity](#blerssiproximity).
@@ -87,6 +89,8 @@ Une annonce transporte peu d'octets. Plutôt qu'un nombre à virgule sur quatre 
 ## BleRssiProximity {#blerssiproximity}
 
 **Ce qu'on observe** : après `BLE RSSI Proximity Scanner`, `Looking for: STeaMi-Beacon` et `Scanning...`, la console écrit une ligne à chaque annonce reçue de la balise, plusieurs fois par seconde, sous forme de jauge : `RSSI: -52 dBm | [===========>        ] 63%`. Quand les deux cartes se rapprochent, le RSSI monte vers -30 dBm et la jauge se remplit ; quand elles s'éloignent, ou qu'une main ou un corps passe entre elles, elle se vide. Tant que la balise n'est pas reçue, rien ne s'affiche après `Scanning...` : c'est ce qu'écrit une carte seule, sans balise à portée, par exemple une V1c d'essai.
+
+[![Deux cartes côte à côte : RSSI: -38 dBm, 86%. Éloignées : RSSI: -76 dBm, 23%. Une main entre les deux : RSSI: -82 dBm, 13%.](/img/diagrams/pilote-ble-distance-arduino.svg)](pathname:///img/diagrams/pilote-ble-distance-arduino.svg)
 
 **Matériel** : deux cartes, de n'importe quelle release. L'une exécute [BleBeacon](#blebeacon), avec son nom d'origine `STeaMi-Beacon` ; l'autre exécute BleRssiProximity.
 

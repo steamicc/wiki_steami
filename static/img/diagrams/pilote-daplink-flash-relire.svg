@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le fichier recopié dans la console</title>
+  <desc id="desc">Le fichier NOTES.TXT ne contient que la ligne hello. Le programme écrit son nom, son contenu, puis sa longueur : 6 octets, 5 lettres et le retour à la ligne.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="249" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le fichier recopié dans la console</text>
+  <rect class="pan" x="24" y="54" width="212" height="180" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="178" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <rect x="46" y="100.0" width="168" height="88" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="46" y="100.0" width="168" height="20" rx="6" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="56" y="115.0" text-anchor="start">STEAMI</text>
+  <rect x="60" y="130.0" width="26" height="34" rx="3" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="94" y="152.0" text-anchor="start">NOTES.TXT</text>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">Le fichier contient une ligne</text>
+  <text class="detail" x="256" y="91" text-anchor="start">hello : 5 lettres et un retour à la ligne</text>
+  <rect class="con" x="256" y="102" width="520" height="122" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">Reading file: NOTES.TXT</text>
+  <text class="c" x="268" y="140" xml:space="preserve"></text>
+  <text class="c" x="268" y="158" xml:space="preserve">hello</text>
+  <text class="c" x="268" y="176" xml:space="preserve"></text>
+  <text class="c" x="268" y="194" xml:space="preserve">---</text>
+  <text class="c" x="268" y="212" xml:space="preserve">6 bytes (first 1024 bytes at most)</text>
+</svg>

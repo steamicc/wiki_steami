@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Ce que répond le DAPLink</title>
+  <desc id="desc">Le programme interroge le DAPLink sur le bus I²C : adresse 0x3B, identifiant 0x4C, zone de configuration de 1024 octets. Si le DAPLink ne répond pas, une seule ligne : DAPLink bridge not found.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="369" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Ce que répond le DAPLink</text>
+  <rect class="pan" x="24" y="54" width="212" height="180" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="178" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <rect x="36" y="120.0" width="74" height="48" rx="5" fill="#24292f" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="73" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">STM32WB55</text>
+  <text x="73" y="157" text-anchor="middle" font-size="9.5" font-weight="400" fill="#c9d1d9">le programme</text>
+  <rect x="150" y="120.0" width="74" height="48" rx="5" fill="#24292f" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="187" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DAPLink</text>
+  <text x="187" y="157" text-anchor="middle" font-size="10.5" font-weight="400" fill="#c9d1d9">0x3B</text>
+  <path d="M114 144.0 L146 144.0" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="146.0,144.0 137.9,147.9 137.9,140.1 146.0,144.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="114.0,144.0 122.1,140.1 122.1,147.9 114.0,144.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="130" y="132" text-anchor="middle" font-size="10" font-weight="400" fill="#57606a">I²C</text>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">Le DAPLink répond</text>
+  <text class="detail" x="256" y="91" text-anchor="start">chaque ligne est la réponse à une question</text>
+  <rect class="con" x="256" y="102" width="520" height="122" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">=== DAPLink bridge info ===</text>
+  <text class="c" x="268" y="140" xml:space="preserve">Address:     0x3B</text>
+  <text class="c" x="268" y="158" xml:space="preserve">WHO_AM_I:    0x4C</text>
+  <text class="c" x="268" y="176" xml:space="preserve">Busy:        no</text>
+  <text class="c" x="268" y="194" xml:space="preserve">Error:       0x00</text>
+  <text class="c" x="268" y="212" xml:space="preserve">Config zone: yes, 1024 bytes</text>
+  <rect class="pan" x="24" y="246" width="212" height="108" rx="8"/>
+  <clipPath id="s246"><rect x="25" y="247" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s246)">
+  <rect x="36" y="276.0" width="74" height="48" rx="5" fill="#24292f" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="73" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">STM32WB55</text>
+  <text x="73" y="313" text-anchor="middle" font-size="9.5" font-weight="400" fill="#c9d1d9">le programme</text>
+  <rect x="150" y="276.0" width="74" height="48" rx="5" fill="#8b949e" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="187" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DAPLink</text>
+  <text x="187" y="313" text-anchor="middle" font-size="10.5" font-weight="400" fill="#c9d1d9">0x3B</text>
+  <line x1="114.0" y1="300.0" x2="146.0" y2="300.0" stroke="#bc4c00" stroke-width="2" stroke-linecap="round"/>
+  <path d="M124 292.0 l12 16 m0 -16 l-12 16" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="130" y="288" text-anchor="middle" font-size="10" font-weight="400" fill="#57606a">I²C</text>
+  </g>
+  <text class="nom" x="256" y="264" text-anchor="start">Le DAPLink ne répond pas</text>
+  <text class="detail" x="256" y="283" text-anchor="start">le programme s’arrête là</text>
+  <rect class="con" x="256" y="294" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="314" xml:space="preserve">DAPLink bridge not found (WHO_AM_I no answer, expected 0x4C).</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 298" width="800" height="298"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La valeur monte quand la main approche</title>
+  <desc id="desc">V1a et V1b seulement. Main loin : proximity=12. Main proche : proximity=180.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="297" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">La valeur monte quand la main approche</text>
+  <rect class="pan" x="24" y="54" width="212" height="108" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <line x1="40.0" y1="142.0" x2="220.0" y2="142.0" stroke="#b08d57" stroke-width="4" stroke-linecap="round"/>
+  <g><rect x="73.2" y="134.0" width="11.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="103.6" y="134.0" width="8.5" height="4.5" rx="1" fill="#e8dcc0"/><rect x="83.6" y="120.0" width="58.8" height="8.0" rx="2" fill="#bdbdb9"/><rect x="86.2" y="119.0" width="53.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="162.6" y="124.5" width="7.7" height="4.0" rx="1" fill="#9a9da1"/><rect x="165.1" y="122.0" width="2.8" height="3.0" rx="1" fill="#2b2b2b"/><rect x="152.1" y="125.5" width="7.7" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="70.0" y="127.5" width="120.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="179.5" y="127.5" width="10.5" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <g transform="translate(114 57.0) scale(.75)"><path d="M240 0 H20 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 H240 z" fill="#ffe3c9" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M96 117.0 L96 76.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="96.0,76.0 99.9,84.1 92.1,84.1 96.0,76.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="96.0,117.0 92.1,108.9 99.9,108.9 96.0,117.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">La main est loin</text>
+  <text class="detail" x="256" y="91" text-anchor="start">V1a et V1b seulement</text>
+  <rect class="con" x="256" y="102" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">proximity=12</text>
+  <rect class="pan" x="24" y="174" width="212" height="108" rx="8"/>
+  <clipPath id="s174"><rect x="25" y="175" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s174)">
+  <line x1="40.0" y1="262.0" x2="220.0" y2="262.0" stroke="#b08d57" stroke-width="4" stroke-linecap="round"/>
+  <g><rect x="73.2" y="254.0" width="11.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="103.6" y="254.0" width="8.5" height="4.5" rx="1" fill="#e8dcc0"/><rect x="83.6" y="240.0" width="58.8" height="8.0" rx="2" fill="#bdbdb9"/><rect x="86.2" y="239.0" width="53.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="162.6" y="244.5" width="7.7" height="4.0" rx="1" fill="#9a9da1"/><rect x="165.1" y="242.0" width="2.8" height="3.0" rx="1" fill="#2b2b2b"/><rect x="152.1" y="245.5" width="7.7" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="70.0" y="247.5" width="120.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="179.5" y="247.5" width="10.5" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <g transform="translate(114 195.0) scale(.75)"><path d="M240 0 H20 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 H240 z" fill="#ffe3c9" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M96 237.0 L96 214.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="96.0,214.0 99.9,222.1 92.1,222.1 96.0,214.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="96.0,237.0 92.1,228.9 99.9,228.9 96.0,237.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="192" text-anchor="start">La main s’approche</text>
+  <text class="detail" x="256" y="211" text-anchor="start">la valeur monte, jusqu’à 255 au plus</text>
+  <rect class="con" x="256" y="222" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="242" xml:space="preserve">proximity=180</text>
+</svg>

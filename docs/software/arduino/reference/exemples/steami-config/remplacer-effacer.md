@@ -25,6 +25,8 @@ import TOCInline from '@theme/TOCInline';
 Boot count: 1
 ```
 
+[![Chaque démarrage de la carte ajoute 1 au compteur : Boot count: 1, puis Boot count: 2. Le nombre est gardé même carte débranchée.](/img/diagrams/pilote-config-compteur-arduino.svg)](pathname:///img/diagrams/pilote-config-compteur-arduino.svg)
+
 Le nombre augmente de 1 à chaque démarrage : appuyer sur le bouton Reset pour le voir grandir. Sur une zone sans compteur, il vaut 1 ; sur une zone vide, la ligne `The config zone is empty: a new one is written.` le précède. Le compteur ne compte que les démarrages faits pendant que l'exemple est sur la carte. [show_config](./lecture.md#show_config) l'affiche aussi, sur sa ligne `Boot count:`. Le programme ne fait plus rien ensuite.
 
 Le programme s'arrête sans rien écrire dans la zone, et sans la ligne `Boot count:`, sur les messages d'erreur de `openConfig()`, décrits dans [Les précautions des exemples](./ecriture.md#les-précautions-des-exemples). Comme calibrate_microphone, il ne s'arrête pas quand `Steami.begin()` ne reconnaît pas la release : le compteur n'en dépend pas.
@@ -63,6 +65,8 @@ This replaces the whole DAPLink config zone with fictitious values: the board na
 The board then applies the demo calibrations to its sensors and reads revision 131 (V1c) from the zone.
 Press A within 10 s to write them; B (or no press) cancels.
 ```
+
+[![Le programme demande une confirmation. Le bouton A remplace la zone par des valeurs de démonstration. Le bouton B annule, et sans appui pendant 10 secondes rien n'est écrit.](/img/diagrams/pilote-config-demo-arduino.svg)](pathname:///img/diagrams/pilote-config-demo-arduino.svg)
 
 La suite dépend du bouton :
 
@@ -135,6 +139,8 @@ Après un appui sur le bouton **A**, il efface **toute** la zone, et l'effacemen
 This erases the whole DAPLink config zone: the board name and revision, the calibrations and the boot counter are lost.
 Press A within 10 s to erase it; B (or no press) cancels.
 ```
+
+[![Le programme demande une confirmation. Le bouton A efface la zone de configuration. Le bouton B annule, et sans appui pendant 10 secondes rien n'est effacé.](/img/diagrams/pilote-config-effacer-arduino.svg)](pathname:///img/diagrams/pilote-config-effacer-arduino.svg)
 
 La suite dépend du bouton :
 

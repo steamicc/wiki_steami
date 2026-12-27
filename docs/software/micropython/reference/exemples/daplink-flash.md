@@ -66,6 +66,8 @@ Busy:     False
 Filename: LOG.CSV
 ```
 
+[![Le programme interroge le DAPLink et écrit une fois ses réponses, dont le nom du fichier, LOG.CSV. C'est le fichier que montre le lecteur STEAMI.](/img/diagrams/pilote-daplink-flash-infos.svg)](pathname:///img/diagrams/pilote-daplink-flash-infos.svg)
+
 Le programme s'arrête plus tôt dans deux cas :
 
 - le STM32F103 ne répond pas sur le bus I²C : le programme s'arrête sur une `OSError` dès la ligne `WHO_AM_I` ;
@@ -94,6 +96,8 @@ seconds,light
 Logged: 1,517
 Logged: 11,520
 ```
+
+[![Au lancement, le programme relit le début du fichier. Toutes les 10 secondes, il ajoute une ligne et l'écrit aussi dans la console. Après un débranchement et un rebranchement, le lecteur STEAMI montre les nouvelles lignes.](/img/diagrams/pilote-daplink-flash-journal.svg)](pathname:///img/diagrams/pilote-daplink-flash-journal.svg)
 
 Le fichier garde son nom : l'exemple ne l'appelle **LOG.CSV** que s'il n'en a pas encore, et dans ce cas la ligne `File: …` n'apparaît pas. La première ligne enregistrée peut valoir 1 seconde plutôt que 0 : la relecture du début du fichier prend près d'une seconde. Les valeurs de cet extrait sont données pour l'exemple. Le programme tourne jusqu'à un clic sur **Arrêter**.
 
@@ -157,6 +161,8 @@ hello
 6 bytes
 ```
 
+[![Le fichier NOTES.TXT ne contient que la ligne hello. Le programme écrit son nom, son contenu, puis sa longueur : 6 octets, 5 lettres et le retour à la ligne.](/img/diagrams/pilote-daplink-flash-relire.svg)](pathname:///img/diagrams/pilote-daplink-flash-relire.svg)
+
 La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur. Un firmware DAPLink trop ancien pour relire le fichier arrête le programme sur une `OSError` (voir [Le pilote en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde par kilo-octet. Comme pour [`flash_info.py`](#flash_info), un fichier qui n'a jamais reçu de nom arrête le programme sur une `UnicodeError`, et un DAPLink absent sur une `OSError`.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/read_file.py
@@ -189,6 +195,8 @@ temperature;humidity;pressure
 
 ```
 
+[![Le programme efface le fichier, y écrit quatre lignes et les relit dans la console. Après un débranchement et un rebranchement, le lecteur STEAMI montre DATA.CSV, qui s'ouvre dans un tableur.](/img/diagrams/pilote-daplink-flash-csv.svg)](pathname:///img/diagrams/pilote-daplink-flash-csv.svg)
+
 `hex()` écrit l'identifiant en minuscules, `0x4c`. `Flash erased.` arrive une demi-seconde après la première ligne, mais l'effacement n'est pas forcément fini : c'est `Data written.` qui peut se faire attendre, de moins d'une seconde à une vingtaine de secondes selon la taille de l'ancien fichier. Après un débranchement puis un rebranchement de la carte, le lecteur **STEAMI** montre le fichier **DATA.CSV** avec ces quatre lignes : l'en-tête, puis trois relevés de température, d'humidité et de pression. Ces valeurs sont écrites dans le programme : elles ne viennent d'aucun capteur.
 
 Le programme n'intercepte aucune erreur : un DAPLink absent l'arrête sur une `OSError` avant toute modification, et une écriture refusée, sur une `OSError` qui indique le registre d'erreur (`DAPLink Flash write error: 0x…`).
@@ -217,6 +225,8 @@ Erasing flash...
 Done. Flash is empty.
 ERROR: 0x00
 ```
+
+[![Le programme efface le fichier LOG.CSV et écrit Done. Flash is empty. Après un débranchement et un rebranchement, le lecteur STEAMI ne montre plus de fichier.](/img/diagrams/pilote-daplink-flash-effacer.svg)](pathname:///img/diagrams/pilote-daplink-flash-effacer.svg)
 
 `Done. Flash is empty.` s'affiche une seconde après `Erasing flash...`, sans vérification : pour un gros fichier, le DAPLink continue d'effacer après la fin du programme, une vingtaine de secondes au plus pour une mémoire pleine. Après un débranchement puis un rebranchement de la carte, le fichier n'apparaît plus sur le lecteur **STEAMI** : un fichier vide n'y est pas montré. Il garde pourtant son nom, que la prochaine écriture réutilise.
 

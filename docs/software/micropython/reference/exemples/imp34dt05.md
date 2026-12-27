@@ -69,6 +69,8 @@ Trois points comptent pour les exemples :
 
 **Ce qu'on observe** : la console écrit une ligne cinq fois par seconde, le niveau sonore estimé, en dB SPL, par exemple `51.3 dB SPL`. Sur une V1c, une pièce calme, ordinateur allumé, lit entre 50 et 53 dB SPL environ (voir [Ce que vaut l'estimation](/docs/software/micropython/explorer/son/microphone/niveau#ce-que-vaut-lestimation)). Parler, siffler ou claquer des mains près de la carte : la valeur monte, puis redescend dès que le silence revient.
 
+[![Dans une pièce calme : 51.3 dB SPL. En parlant près de la carte : 72.6 dB SPL.](/img/diagrams/pilote-imp34dt05-niveau.svg)](pathname:///img/diagrams/pilote-imp34dt05-niveau.svg)
+
 ```python file=.external/micropython-steami-lib/lib/im34dt05/examples/sound_level.py
 
 ```
@@ -80,6 +82,8 @@ Le niveau en dB SPL se déduit de la valeur efficace. Avec une valeur efficace d
 ## `clap_detector.py` {#clapdetector}
 
 **Ce qu'on observe** : la console écrit `Clap your hands near the board.` Chaque claquement de mains près de la carte allume ou éteint la LED bleue, et la console écrit le numéro du claquement, la valeur du plus fort échantillon (`peak`) et le bruit de fond mesuré juste avant (`background RMS`), sous la forme `Clap #1  peak …  background RMS …`. Sans claquement, rien d'autre ne s'affiche après le premier message. Une voix ou un bruit continu ne déclenche en général rien, une fois le bruit de fond installé ; le début brusque d'un son fort tout près peut compter, comme un claquement de doigts ou un coup sur la table. **Arrêter** éteint la LED.
+
+[![Un claquement de mains près de la carte allume la LED bleue et la console écrit Clap #1. Le claquement suivant éteint la LED et écrit Clap #2.](/img/diagrams/pilote-imp34dt05-claps.svg)](pathname:///img/diagrams/pilote-imp34dt05-claps.svg)
 
 ```python file=.external/micropython-steami-lib/lib/im34dt05/examples/clap_detector.py
 
@@ -97,6 +101,8 @@ Après un claquement, le programme ignore le son pendant 300 ms (`HOLD_OFF_MS`) 
 ## `frequency_meter.py` {#frequencymeter}
 
 **Ce qu'on observe** : la console écrit `Make a sound: whistle, sing or play a note.`, puis trois ou quatre lignes par seconde. Quand un son assez fort arrive, une ligne donne sa fréquence dominante, la note la plus proche, l'écart avec cette note et le niveau, comme un accordeur. Pour un son de 440 Hz, le la du diapason, la ligne commence par `440.0 Hz  A4 +0 cents` ; pour un son de 3000 Hz, par `3000.0 Hz  F#7 +23 cents`. Le niveau suit entre parenthèses, par exemple `(-20 dBFS)`. Sous −50 dBFS, ou sans fréquence mesurable, la ligne est `(too quiet)`. Dans une pièce un peu bruyante, le bruit de fond peut dépasser ce seuil : sans son net, la console donne alors des fréquences qui changent d'une ligne à l'autre, sans signification. Siffler, chanter une note, ou en jouer une avec un instrument ou une application de téléphone, près de la carte.
+
+[![Un la à 440 Hz près du microphone : 440.0 Hz, A4 +0 cents. Un son plus aigu, sifflé : 1240.0 Hz, D#6 -6 cents. Dans le silence : too quiet.](/img/diagrams/pilote-imp34dt05-frequence.svg)](pathname:///img/diagrams/pilote-imp34dt05-frequence.svg)
 
 ```python file=.external/micropython-steami-lib/lib/im34dt05/examples/frequency_meter.py
 
