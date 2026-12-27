@@ -23,25 +23,22 @@
 
   <rect class="fond" x="0.5" y="0.5" width="799" height="341" rx="12"/>
   <text class="titre" x="24" y="38" text-anchor="start">La distance de l’objet le plus proche</text>
-  <rect class="carte" x="68" y="220" width="150" height="16" rx="5"/>
-  <rect x="101.0" y="213" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect x="189" y="214" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(286 0) scale(-1 1)"><rect x="72.1" y="230.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="110.1" y="230.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="85.0" y="216.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="88.3" y="215.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="183.8" y="220.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="186.8" y="218.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="170.6" y="221.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="68.0" y="223.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="204.8" y="223.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <rect x="189" y="214" width="12" height="10" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
   <path d="M230 63 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path class="fleche" d="M195 210 V116" marker-start="url(#fl)" marker-end="url(#fl)"/>
   <text class="nom" x="143" y="266" text-anchor="middle">Main à 25 cm</text>
   <text class="titre" x="143" y="296" text-anchor="middle" style="fill:#0969da">250 mm</text>
   <text class="detail" x="143" y="320" text-anchor="middle">25 cm</text>
-  <rect class="carte" x="318" y="220" width="150" height="16" rx="5"/>
-  <rect x="351.0" y="213" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect x="439" y="214" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(786 0) scale(-1 1)"><rect x="322.1" y="230.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="360.1" y="230.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="335.0" y="216.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="338.3" y="215.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="433.8" y="220.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="436.8" y="218.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="420.6" y="221.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="318.0" y="223.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="454.8" y="223.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <rect x="439" y="214" width="12" height="10" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
   <path d="M480 123 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path class="fleche" d="M445 210 V176" marker-start="url(#fl)" marker-end="url(#fl)"/>
   <text class="nom" x="393" y="266" text-anchor="middle">Main à 10 cm</text>
   <text class="titre" x="393" y="296" text-anchor="middle" style="fill:#0969da">100 mm</text>
   <text class="detail" x="393" y="320" text-anchor="middle">10 cm</text>
-  <rect class="carte" x="568" y="220" width="150" height="16" rx="5"/>
-  <rect x="601.0" y="213" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect x="689" y="214" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(1286 0) scale(-1 1)"><rect x="572.1" y="230.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="610.1" y="230.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="585.0" y="216.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="588.3" y="215.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="683.8" y="220.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="686.8" y="218.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="670.6" y="221.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="568.0" y="223.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="704.8" y="223.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <rect x="689" y="214" width="12" height="10" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
   <text class="nom" x="643" y="266" text-anchor="middle">Rien à portée</text>
   <text class="titre" x="643" y="296" text-anchor="middle" style="fill:#57606a">-1</text>
   <text class="detail" x="643" y="320" text-anchor="middle">pas de mesure</text>

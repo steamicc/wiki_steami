@@ -25,8 +25,7 @@
   <text class="titre" x="24" y="38" text-anchor="start">Pendant la chute, la carte ne mesure presque plus rien</text>
   <rect x="48" y="180" width="170" height="26" rx="12" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
   <text class="detail" x="133" y="198" text-anchor="middle">coussin</text>
-  <rect class="carte" x="78" y="74" width="110" height="16" rx="5"/>
-  <rect x="102.2" y="67" width="61.60000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(266 0) scale(-1 1)"><rect x="81.0" y="84.0" width="10.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="108.8" y="84.0" width="7.8" height="4.5" rx="1" fill="#e8dcc0"/><rect x="90.4" y="70.0" width="53.9" height="8.0" rx="2" fill="#bdbdb9"/><rect x="92.9" y="69.0" width="49.1" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="162.9" y="74.5" width="7.1" height="4.0" rx="1" fill="#9a9da1"/><rect x="165.1" y="72.0" width="2.6" height="3.0" rx="1" fill="#2b2b2b"/><rect x="153.3" y="75.5" width="7.1" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="78.0" y="77.5" width="110.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="178.3" y="77.5" width="9.7" height="6.5" rx="1.5" fill="#d2b827"/></g>
 <g transform="translate(255 72) scale(.9)">  <path d="M-13 8 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
   <text class="nom" x="133" y="236" text-anchor="middle">Dans la main</text>
@@ -37,8 +36,7 @@
   <line x1="267.0" y1="64.0" x2="267.0" y2="310.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
   <rect x="315" y="180" width="170" height="26" rx="12" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
   <text class="detail" x="400" y="198" text-anchor="middle">coussin</text>
-  <rect class="carte" x="345" y="122" width="110" height="16" rx="5"/>
-  <rect x="369.2" y="115" width="61.60000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(800 0) scale(-1 1)"><rect x="348.0" y="132.0" width="10.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="375.8" y="132.0" width="7.8" height="4.5" rx="1" fill="#e8dcc0"/><rect x="357.4" y="118.0" width="53.9" height="8.0" rx="2" fill="#bdbdb9"/><rect x="359.9" y="117.0" width="49.1" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="429.9" y="122.5" width="7.1" height="4.0" rx="1" fill="#9a9da1"/><rect x="432.1" y="120.0" width="2.6" height="3.0" rx="1" fill="#2b2b2b"/><rect x="420.3" y="123.5" width="7.1" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="345.0" y="125.5" width="110.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="445.3" y="125.5" width="9.7" height="6.5" rx="1.5" fill="#d2b827"/></g>
   <line x1="365.0" y1="72.0" x2="365.0" y2="104.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
   <line x1="400.0" y1="72.0" x2="400.0" y2="104.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
   <line x1="435.0" y1="72.0" x2="435.0" y2="104.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
@@ -51,8 +49,7 @@
   <line x1="534.0" y1="64.0" x2="534.0" y2="310.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
   <rect x="582" y="180" width="170" height="26" rx="12" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
   <text class="detail" x="667" y="198" text-anchor="middle">coussin</text>
-  <rect class="carte" x="612" y="162" width="110" height="16" rx="5"/>
-  <rect x="636.2" y="155" width="61.60000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(1334 0) scale(-1 1)"><rect x="615.0" y="172.0" width="10.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="642.8" y="172.0" width="7.8" height="4.5" rx="1" fill="#e8dcc0"/><rect x="624.4" y="158.0" width="53.9" height="8.0" rx="2" fill="#bdbdb9"/><rect x="626.9" y="157.0" width="49.1" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="696.9" y="162.5" width="7.1" height="4.0" rx="1" fill="#9a9da1"/><rect x="699.1" y="160.0" width="2.6" height="3.0" rx="1" fill="#2b2b2b"/><rect x="687.3" y="163.5" width="7.1" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="612.0" y="165.5" width="110.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="712.3" y="165.5" width="9.7" height="6.5" rx="1.5" fill="#d2b827"/></g>
   <text class="nom" x="667" y="236" text-anchor="middle">Sur le coussin</text>
   <rect class="gris" x="617" y="250" width="100" height="14" rx="8"/>
   <rect x="617" y="250" width="100" height="14" rx="7" fill="#9a6700" stroke="none" stroke-width="1.5"/>

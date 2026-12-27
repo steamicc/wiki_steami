@@ -24,15 +24,13 @@
   <rect class="fond" x="0.5" y="0.5" width="799" height="335" rx="12"/>
   <text class="titre" x="24" y="38" text-anchor="start">Plus près, plus vite</text>
   <path d="M190 56 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect class="carte" x="80" y="206" width="150" height="16" rx="5"/>
-  <rect x="113" y="199" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(310 0) scale(-1 1)"><rect x="84.1" y="216.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="122.1" y="216.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="97.0" y="202.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="100.3" y="201.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="195.8" y="206.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="198.8" y="204.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="182.6" y="207.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="80.0" y="209.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="216.8" y="209.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
   <path class="fleche" d="M155 196 V110" marker-start="url(#fl)" marker-end="url(#fl)"/>
   <text class="nom" x="155" y="250" text-anchor="middle">Plus de 20 cm</text>
   <line x1="75.0" y1="284.0" x2="235.0" y2="284.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
   <text class="detail" x="155" y="316" text-anchor="middle">silence</text>
   <path d="M435 96 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect class="carte" x="325" y="206" width="150" height="16" rx="5"/>
-  <rect x="358" y="199" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(800 0) scale(-1 1)"><rect x="329.1" y="216.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="367.1" y="216.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="342.0" y="202.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="345.3" y="201.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="440.8" y="206.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="443.8" y="204.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="427.6" y="207.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="325.0" y="209.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="461.8" y="209.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
   <path class="fleche" d="M400 196 V150" marker-start="url(#fl)" marker-end="url(#fl)"/>
   <text class="nom" x="400" y="250" text-anchor="middle">15 cm</text>
   <line x1="320.0" y1="284.0" x2="480.0" y2="284.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
@@ -42,8 +40,7 @@
   <rect x="475.0" y="274" width="5" height="20" rx="2" fill="#9a6700" stroke="none" stroke-width="1.5"/>
   <text class="detail" x="400" y="316" text-anchor="middle">bips espacés</text>
   <path d="M680 136 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect class="carte" x="570" y="206" width="150" height="16" rx="5"/>
-  <rect x="603" y="199" width="84" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(1290 0) scale(-1 1)"><rect x="574.1" y="216.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="612.1" y="216.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="587.0" y="202.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="590.3" y="201.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="685.8" y="206.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="688.8" y="204.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="672.6" y="207.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="570.0" y="209.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="706.8" y="209.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
   <text class="nom" x="645" y="250" text-anchor="middle">5 cm</text>
   <line x1="565.0" y1="284.0" x2="725.0" y2="284.0" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
   <rect x="568.0" y="274" width="5" height="20" rx="2" fill="#cf222e" stroke="none" stroke-width="1.5"/>
